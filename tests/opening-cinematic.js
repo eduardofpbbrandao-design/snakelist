@@ -140,7 +140,7 @@ async function shot(p, name) { if (SHOTS) await p.screenshot({ path: SHOTS + '/'
     await s.p.waitForTimeout(1200);
     const off = await s.p.evaluate(() => ({ cine: !!window.SL_CINE, on: !!window.SL_CINE_ON, scene: !!document.querySelector('.cine, .cine-ui, .cine-mark'), wall: !!document.querySelector('#intro .photo-wall .ph'), cls: document.getElementById('intro').className, n: window.SL_HERO_PHOTOS.length }));
     ok(!off.cine && !off.on && !off.scene && off.wall && !/cine/.test(off.cls), 'preview off: the old opening (wall of photos), nothing cinematic built (' + off.cls + ')');
-    ok(off.n === 15, 'preview off: the opening photos are the same 15 as before');
+    ok(off.n === 11, 'preview off: the opening photos are the live rotation (11 - see docs/audit/opening-final.md)');
     let glided = false; s.p.on('console', () => {});
     ok(await waitDone(s.p, 60000), 'preview off: the old opening ends');
     glided = await s.p.evaluate(() => document.getElementById('intro').classList.contains('intro-glide') || document.getElementById('intro').classList.contains('intro-gone'));

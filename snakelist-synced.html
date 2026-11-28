@@ -3505,7 +3505,13 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     document.addEventListener("sl-hero-entered", function () { listen(false); onHeroCls(); }, { once: true });
     document.getElementById("hero-cue").addEventListener("click", enter);
     // v6.20: a scroll made during the opening carries on down into SnakeList once the opening has handed over to the photo
-    var goIn = function () { if (window.__introWantsIn && !entered && !hero.hidden) requestAnimationFrame(function () { requestAnimationFrame(enter); }); };
+    // (the opening no longer waits for the page to have arrived, so a scroll can reach the photo screen while SnakeList is still being
+    // read in: it carries on down once the page is in - at most 1.5 s after it is read - so the list is not entered half-built,
+    // its buttons still being made while you scroll)
+    var goIn = function () { if (!(window.__introWantsIn && !entered && !hero.hidden)) return;
+      var f = function () { if (f.done) return; f.done = true; requestAnimationFrame(function () { requestAnimationFrame(enter); }); };
+      var afterRead = function () { if (document.readyState === "complete") f(); else { window.addEventListener("load", f, { once: true }); setTimeout(f, 1500); } };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", afterRead, { once: true }); else afterRead(); };
     if (window.__introDone) goIn(); else document.addEventListener("sl-intro-done", goIn, { once: true });
     var cta = document.getElementById("hero-go-btn"); if (cta) cta.addEventListener("click", function (e) { e.stopPropagation(); enter(); });
     hero.addEventListener("click", function (e) { if (e.target.closest("a, button")) return; if (!blocked()) enter(); }); // clicking the photo does the same
