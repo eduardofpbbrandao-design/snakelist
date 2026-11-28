@@ -135,7 +135,9 @@ function logicTests() {
       // nested interactive elements: none in the calendar
       ok(await p.evaluate(() => document.querySelectorAll('#sl-ev-adv button button, #sl-ev-adv button a, #sl-ev-adv a button').length === 0), 'no button inside a button in the calendar');
       await p.keyboard.press('Escape');
-      // a reload: the skip explanation is folded away now (explained once)
+      // a reload: the skip explanation is folded away now (explained once). Closing the panel pops its Back-button
+      // history entry a moment later - let that finish first, or it aborts the reload
+      await sleep(1200);
       await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.advent && SL_EVENTS.time.trusted(), null, { timeout: 40000 });
       await p.evaluate(() => SL_EVENTS.advent.open()); await p.waitForSelector('#sl-ev-adv .sl-ev-howskip');
       ok(await p.evaluate(() => !document.querySelector('#sl-ev-adv .sl-ev-howskip').open), 'next time the skip explanation is folded (one tap to read it again)');
