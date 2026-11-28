@@ -1967,6 +1967,21 @@
   .cap-link:hover { background: none; } /* "9 countries + 1 territory": clickable, but nothing lights up on hover */
   .fuzzy-note { margin: 4px 0 12px; padding: 9px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font: 13.5px 'Inter', sans-serif; color: var(--text); }
   .note-btn[data-n]::after { content: " · " attr(data-n) " encounters"; color: var(--text-muted); }
+  /* v6.43 My Sightings reads like a field journal: on each card the date and the place of your newest encounter on their
+     own lines (and whether it was found alive or dead), how many times you found it, then your photo; a tap opens them all
+     to see or edit (only in this tab - the checklist's cards keep their one-line button). Nothing saved changes: this is
+     only how the same note button is drawn */
+  html.sl-in-sightings #grid .card.done .note-btn:is([data-when], [data-where]) { flex-basis: 100%; white-space: pre-line; font: 500 13.5px/1.45 'Inter', sans-serif !important;
+    letter-spacing: 0 !important; padding: 9px 12px; border-radius: 10px; }
+  html.sl-in-sightings #grid .card.done .note-btn[data-when], html.sl-in-sightings #grid .card.done .note-btn[data-where] {
+    border: 1px solid var(--border); border-left: 3px solid var(--map-on, #58b351); background: var(--surface-hover, rgba(88,179,81,.06)); }
+  html.sl-in-sightings #grid .note-btn[data-when]::before { content: "Seen " attr(data-when); content: "Seen " attr(data-when) / ""; }
+  html.sl-in-sightings #grid .note-btn[data-where]::before { content: attr(data-where); content: attr(data-where) / ""; }
+  html.sl-in-sightings #grid .note-btn[data-when][data-where]::before { content: "Seen " attr(data-when) "\A" attr(data-where); content: "Seen " attr(data-when) "\A" attr(data-where) / ""; }
+  html.sl-in-sightings #grid .note-btn[data-when][data-where][data-cond="alive"]::before { content: "Seen " attr(data-when) " \B7  alive\A" attr(data-where); content: "Seen " attr(data-when) " \B7  alive\A" attr(data-where) / ""; }
+  html.sl-in-sightings #grid .note-btn[data-when][data-where][data-cond="dead"]::before { content: "Seen " attr(data-when) " \B7  found dead\A" attr(data-where); content: "Seen " attr(data-when) " \B7  found dead\A" attr(data-where) / ""; }
+  html.sl-in-sightings #grid .note-btn[data-n]::after { content: "\A" attr(data-n) " encounters \2014  tap to see or edit them"; content: "\A" attr(data-n) " encounters \2014  tap to see or edit them" / ""; font-size: 12.5px; color: var(--text-muted); }
+  html.sl-in-sightings #grid .card.done .note-btn:is([data-when], [data-where]) + .photo-btn { flex-basis: 100%; }
   .note-card { max-height: calc(100vh - 40px); overflow-y: auto; }
   .note-encs { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
   .note-enc, .note-enc-add { font-family: 'Inter', sans-serif; font-size: 12px; padding: 5px 10px; border-radius: 99px; cursor: pointer;
@@ -2065,26 +2080,8 @@
     .grid { grid-template-columns: 1fr; }
   }
 
-  /* Phones only get the app held sideways: on a phone held upright (decided by the script
-     right after the gate's markup, from the physical screen size - see there) this covers
-     everything, intro, sign-in and tour included, until it's turned. */
-  .rotate-gate { display: none; }
-  html.sl-rotate .rotate-gate { display: flex; }
-  html.sl-rotate, html.sl-rotate body { overflow: hidden; }
-  @media all {
-    .rotate-gate {
-      position: fixed; inset: 0; z-index: 1000;
-      /* sized in vmin, so it reads the same whether or not the host page set a mobile viewport */
-      flex-direction: column; align-items: center; justify-content: center; gap: 4.5vmin;
-      padding: 8vmin; text-align: center;
-      background: linear-gradient(180deg, #256846 0%, #17472d 60%, #0e2f1e 100%); color: #eef6ee;
-    }
-    .rotate-gate svg { width: 22vmin; height: 22vmin; animation: rotate-hint 2.4s ease-in-out infinite; }
-    .rotate-gate b { font-family: 'EB Garamond', serif; font-weight: 600; font-size: 7.5vmin; letter-spacing: 0.01em; color: #9be07c; }
-    .rotate-gate p { margin: 0; max-width: 26ch; font-family: 'Inter', sans-serif; font-size: 4vmin; line-height: 1.5; color: #a8c9b4; }
-  }
-  @keyframes rotate-hint { 0%, 25% { transform: rotate(0deg); } 55%, 100% { transform: rotate(-90deg); } }
-  @media (prefers-reduced-motion: reduce) { .rotate-gate svg { animation: none; transform: rotate(-90deg); } }
+  /* (the old "Turn your phone sideways" gate is gone: every reading feature works upright; only a 3D scene may
+     suggest turning the phone, as a hint you can close) */
 
 </style>
 <script>/* v5.73: start reading the opening logo's built-in letters (above) straight away */ try { document.fonts.load('600 1em "SL Mark"', "SnakeList"); document.fonts.load('500 1em "SL Mark"', "List"); } catch (e) {}</script>
@@ -2097,11 +2094,6 @@
   <g id="i-check" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></g>
 </defs></svg>
 
-  <div class="rotate-gate" role="alert">
-    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5"></rect><path d="M29 51h6"></path></svg>
-    <b>Turn your phone sideways</b>
-    <p>SnakeList is made for a wide screen. Rotate your phone to landscape to use it.</p>
-  </div>
   <script>
     // v6.13 (iPad): small stand-ins for what older iPads' Safari doesn't have yet (iPadOS 15.0-15.3: Array/String .at,
     // findLast, Object.hasOwn), so nothing in SnakeList (the 3D viewer uses .at) stops with an error there
@@ -8932,20 +8924,23 @@
   </div>
   <div class="note-sheet" id="note-sheet" role="dialog" aria-modal="true" aria-label="Log a sighting">
     <div class="note-card">
-      <h2 id="note-title"></h2>
+      <div class="note-head"><h2 id="note-title"></h2>
       <p class="note-sub" id="note-sub"></p>
+      <button type="button" class="note-x" id="note-x" aria-label="Close">&times;</button></div>
       <div class="note-encs" id="note-encs" hidden></div>
       <div class="note-field note-cond-f"><span id="note-cond-lbl">How did you find it?</span>
         <div class="note-cond" id="note-cond" role="radiogroup" aria-labelledby="note-cond-lbl"><button type="button" class="note-cond-b" data-cond="alive" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Alive</button><button type="button" class="note-cond-b" data-cond="dead" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Dead</button></div></div>
       <div class="note-field"><span id="note-date-lbl">Date seen</span>
         <div class="note-date-row"><select id="note-prec" aria-label="How exact is the date"><option value="day">Exact day</option><option value="month">Month only</option><option value="year">Year only</option><option value="none">Don't know</option></select>
         <input type="date" id="note-date" aria-labelledby="note-date-lbl"><input type="month" id="note-month" placeholder="2024-05" aria-labelledby="note-date-lbl" hidden><input type="number" id="note-year" inputmode="numeric" min="1900" max="2100" placeholder="2024" aria-labelledby="note-date-lbl" hidden></div>
-        <p class="note-hint">Not sure of the exact day? Pick "Month only", "Year only" or "Don't know".</p></div>
+        <p class="note-hint">Not sure of the day? Choose Month only, Year only or Don't know.</p></div>
       <label class="note-field"><span>Where</span><input type="text" id="note-where" placeholder="Tortuguero, Costa Rica" autocomplete="off"></label>
       <label class="note-approx"><input type="checkbox" id="note-approx"> The place is only roughly right</label>
       <div class="note-locs"><button type="button" id="note-gps">Use my location</button><button type="button" id="note-map">Pick on the map</button></div>
       <div class="note-pick" id="note-pick" hidden></div>
       <p class="note-loc-msg" id="note-loc-msg" hidden></p>
+      <div class="note-field note-photo-f"><span id="note-photo-lbl">Your photos</span>
+        <div class="note-photo"><button type="button" id="note-photo" aria-describedby="note-photo-n">Add a photo</button><small id="note-photo-n">Kept for this snake, saved straight away</small></div></div>
       <p class="note-err" id="note-err" role="alert" hidden></p>
       <button type="button" class="note-add" id="note-add">+ Add another time you found it</button>
       <div class="note-actions">
@@ -10312,6 +10307,7 @@
     fillFields(encList[encIdx]); paintEncs();
     noteSave.disabled = false;
     noteSheet.classList.add("open"); // no auto-focus: the keyboard only opens when you tap "Where" yourself
+    notePhotoWatch();
   }
   window.SL_openNote = openNote;
   // v5.68: "+ Add another time you found it" - keeps what is filled in and starts a new, empty encounter
@@ -10344,6 +10340,28 @@
     closeNote();
   }
   document.getElementById("note-cancel").addEventListener("click", tryClose);
+  document.getElementById("note-x").addEventListener("click", tryClose); // (v6.43: the X at the top - same as Cancel)
+  // v6.43: your photos of this snake, from the sighting form - the card's own photo button does the work (its photos are
+  // saved at once, separately from the dates and places, exactly as from the card)
+  const notePhotoB = document.getElementById("note-photo");
+  let notePhotoObs = null;
+  function notePhotoPaint() {
+    const pb = noteBtn && noteBtn.closest(".card") && noteBtn.closest(".card").querySelector(".photo-btn");
+    notePhotoB.closest(".note-field").hidden = !pb;
+    if (pb) notePhotoB.textContent = pb.classList.contains("has-photo") ? "See your photos" : "Add a photo";
+    return pb;
+  }
+  function notePhotoWatch() {
+    if (notePhotoObs) { notePhotoObs.disconnect(); notePhotoObs = null; }
+    const pb = notePhotoPaint();
+    if (pb && window.MutationObserver) { notePhotoObs = new MutationObserver(notePhotoPaint); notePhotoObs.observe(pb, { attributes: true, attributeFilter: ["class"] }); }
+  }
+  notePhotoB.addEventListener("click", () => { const pb = notePhotoPaint(); if (pb) pb.click(); });
+  // the keyboard: the field you tap is scrolled into the middle of the card once the keyboard is up
+  noteSheet.addEventListener("focusin", (e) => {
+    const t = e.target; if (!t || !t.matches || !t.matches("input:not([type=checkbox]), select, textarea")) return;
+    setTimeout(() => { if (noteSheet.classList.contains("open") && document.activeElement === t && document.documentElement.classList.contains("sl-kb")) try { t.scrollIntoView({ block: "center" }); } catch (err) {} }, 380);
+  });
   // the place, from your live location or a tap on the map
   const noteMsg = document.getElementById("note-loc-msg"), notePick = document.getElementById("note-pick");
   let notePicker = null;
@@ -12154,8 +12172,10 @@
     // that has real state-level data to build a city list from
     let searchMatches = [];
     const shownIds = [];
+    let encN = 0; // (My Sightings: every encounter logged for the snakes listed - a snake seen 3 times counts 3)
     orderedCards().forEach((card) => {
       const hit = matches(card);
+      if (hit && tab === "sightings" && window.SL_readEnc) { const nb = card.querySelector(".note-btn"); if (nb) encN += window.SL_readEnc(nb).length; }
       if (hit && drawn < renderLimit) { shownIds.push(card.dataset.id); drawn++; shown++; }
       else if (hit) { shown++; }
       if (hit && query) searchMatches.push(card);
@@ -12185,6 +12205,7 @@
     document.getElementById("tab-sightings").innerHTML = sightIcon() + SL_DSW(" My Sightings", " My sightings") + tabN(seen);
     document.getElementById("tab-guide").classList.toggle("active", tab === "guide");
     document.getElementById("tab-sightings").classList.toggle("active", tab === "sightings");
+    document.documentElement.classList.toggle("sl-in-sightings", tab === "sightings"); // (v6.43: the journal look of My Sightings)
     document.getElementById("tab-wish").innerHTML = TAB_STAR + " Want to see" + tabN(wishCount());
     document.getElementById("tab-wish").classList.toggle("active", tab === "wish");
     document.getElementById("tab-follow").innerHTML = BELL_ICON + " Following" + tabN(followCount());
@@ -12227,7 +12248,7 @@
         : tab === "guide" ? shown.toLocaleString() + " species" + (drawn < shown ? " · showing " + drawn.toLocaleString() : "")
         : tab === "wish" ? shown + " snake" + (shown === 1 ? "" : "s") + " you want to see"
         : tab === "follow" ? "Your following list · " + shown + " snake" + (shown === 1 ? "" : "s")
-        : shown + " snake" + (shown === 1 ? "" : "s") + " logged";
+        : shown + " species seen" + (encN ? " · " + encN.toLocaleString() + " encounter" + (encN === 1 ? "" : "s") + " logged" : "");
 
     const empty = document.getElementById("empty");
     // nothing found for a typed name: try the closest snake name instead, and say so
@@ -24042,7 +24063,23 @@ window.SL_GEO_READY = new Promise(function (res) {
     var sr = stage.getBoundingClientRect(), W = sr.width, H = sr.height, sheet = W < 600, pv = sgPV();
     sgPop.classList.toggle("sgc-sheet", sheet);
     sgPop.classList.toggle("sg2-pop", pv);
-    if (sheet) { sgPop.style.left = sgPop.style.top = sgPop.style.maxHeight = ""; return; }
+    if (sheet) {
+      sgPop.style.left = sgPop.style.top = sgPop.style.maxHeight = "";
+      // v6.43: on a phone the card is a sheet along the bottom of the SCREEN (it was squeezed into the bottom of the map, a
+      // few lines tall, its words cut off) - and the page moves once so the picked dot is above the sheet, not under it
+      document.documentElement.classList.toggle("sg-sheet-on", !pv);
+      if (!pv && SG.openM && sgPop._sgFor !== SG.openM && !stage.classList.contains("full")) {
+        sgPop._sgFor = SG.openM;
+        var mm = SG.openM, in3 = window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on();
+        if (mm.sx != null && sgCv && !in3) {
+          // (the sheet's full height, not its height now - its photo and facts may still be loading)
+          var cr3 = sgCv.getBoundingClientRect(), dy = cr3.top + mm.sy, top3 = innerHeight - Math.max(sgPop.offsetHeight, Math.min(innerHeight * 0.66, 600)) - 16;
+          if (dy > top3 - 36 || dy < 70) window.scrollBy({ top: dy - Math.max(90, top3 / 2), behavior: "auto" });
+        }
+      }
+      return;
+    }
+    document.documentElement.classList.remove("sg-sheet-on");
     if (pv) { // docked on the right of the map, under its own buttons' column; on the left (below the map's buttons) when the dot is there
       var pw2 = sgPop.offsetWidth, m2 = SG.openM, dx2 = null;
       if (m2 && m2.sx != null && sgCv && !(window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on())) { var cr2 = sgCv.getBoundingClientRect(); dx2 = cr2.left - sr.left + m2.sx; }
@@ -24070,6 +24107,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     sgPop.style.left = Math.round(left) + "px"; sgPop.style.top = Math.round(top) + "px";
   }
   window.addEventListener("resize", sgPlaceSoon);
+  // (the room the phone sheet needs under the page goes when the card closes)
+  if (window.MutationObserver) new MutationObserver(function () { if (sgPop.hidden) { document.documentElement.classList.remove("sg-sheet-on"); sgPop._sgFor = null; } }).observe(sgPop, { attributes: true, attributeFilter: ["hidden"] });
   var ANNOT = { 1: ["Life stage", { 2: "Adult", 3: "Teneral", 5: "Pupa", 6: "Nymph", 7: "Egg", 8: "Juvenile", 4: "Larva" }], 9: ["Sex", { 10: "Female", 11: "Male" }], 17: ["Alive or dead", { 18: "Alive", 19: "Dead", 20: "Cannot be determined" }] };
   var GRADE = { research: ["Research grade", "the community agrees on the identification"], needs_id: ["Needs ID", "not yet confirmed by the community"], casual: ["Casual", "missing a date, place, photo or other evidence"] };
   function fmtDate(ymd) {
@@ -26601,6 +26640,38 @@ window.SL_GEO_READY = new Promise(function (res) {
   .note-card { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-sizing: border-box; }
   @media (max-height: 520px) { .note-pick { height: min(240px, 52dvh); } .note-sub { margin-bottom: 10px; } }
   .note-pick svg { width: 100%; height: 100%; display: block; user-select: none; }
+  /* v6.43: the sighting form behaves like SnakeList's other panels - centred, its own scroll, the name and an X always at
+     the top, Save / Cancel always at the bottom (they used to scroll away on a phone), and never under the keyboard */
+  .note-card { padding: 0 22px; position: relative; }
+  .note-head { position: sticky; top: 0; z-index: 3; margin: 0 -22px 0; padding: 18px 56px 12px 22px; background: var(--surface); }
+  .note-head .note-sub { margin: 0; }
+  .note-x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font: 400 22px/1 'Inter', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .note-x:hover { border-color: var(--gold-soft); }
+  .note-x:focus-visible, .note-photo button:focus-visible { outline: 3px solid #9be07c; outline-offset: 2px; }
+  .note-head + .note-encs { margin-top: 2px; }
+  .note-head + .note-encs[hidden] + .note-field { margin-top: 4px; }
+  .note-actions { position: sticky; bottom: 0; z-index: 3; margin: 16px -22px 0; padding: 12px 22px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--surface);
+    border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .note-photo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .note-photo button { padding: 8px 14px; border-radius: 10px; border: 1px solid #58b351; background: transparent; color: var(--text); font: 600 13px 'Inter', sans-serif; cursor: pointer; }
+  .note-photo button:hover { border-color: var(--gold-soft); }
+  .note-photo small { font: 12px 'Inter', sans-serif; color: var(--text-muted); }
+  /* phones: a sheet that rises from the bottom, like Settings, Achievements and Share there (it was a card floating in the
+     middle, unlike every other panel on a phone) */
+  @media (max-width: 640px) {
+    .note-sheet { align-items: flex-end; padding: 0; }
+    .note-sheet .note-card { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 18px 18px 0 0; border-bottom: 0; padding: 0 16px; animation: sl-aup .28s cubic-bezier(.2,.9,.3,1); }
+    .note-head { margin: 0 -16px; padding: 10px 56px 12px 16px; }
+    .note-head::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 99px; background: var(--border); }
+    .note-head h2 { margin-top: 12px; }
+    .note-x { top: 20px; }
+    .note-actions { margin: 16px -16px 0; padding-left: 16px; padding-right: 16px; }
+  }
+  @media (max-width: 640px) and (prefers-reduced-motion: reduce) { .note-sheet .note-card { animation: none; } }
+  /* the on-screen keyboard is up: the card fits the space above it and starts at the top, so the field you type in shows */
+  html.sl-kb .note-sheet { align-items: flex-start; }
+  html.sl-kb .note-sheet .note-card { max-height: calc(100dvh - var(--sl-kb, 0px) - 24px); }
   .note-pick path { fill: var(--map-off, #c9ccbb); stroke: var(--map-line, #a9ac99); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
   .note-pick path.on { fill: var(--map-on, #58b351); }
   .note-pick .cam-dot { fill: #e0a526; stroke: #fff; }
@@ -27489,7 +27560,7 @@ window.SL_welcome = function (u, back) {
     <p class="ed-sub">Tick the snakes you want to stay at the top of the Species Checklist. Everything else is shuffled each time you open SnakeList.</p>
     <input type="text" class="ed-search" id="ed-search" placeholder="Search for a snake to add&hellip;" autocomplete="off">
     <div class="ed-list" id="ed-list"></div>
-    <div class="ed-btns"><button type="button" class="ed-stay" id="ed-stay">Stay as this</button><button type="button" class="ed-clear" id="ed-clear">Shuffle all again</button><button type="button" class="ed-cancel" id="ed-cancel">Cancel</button></div>
+    <div class="ed-btns"><button type="button" class="ed-stay" id="ed-stay">Keep these at the top</button><button type="button" class="ed-clear" id="ed-clear">Shuffle all again</button><button type="button" class="ed-cancel" id="ed-cancel">Cancel</button></div>
   </div>
 </div>
 <script>
@@ -29247,6 +29318,13 @@ html.sgv-lock, html.sgv-lock body { overflow: hidden; }
 /* a phone (or a narrow map): a sheet along the bottom of the map, the map still showing above it */
 #sg-pop.sg-card.sgc-sheet { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: min(64%, 520px); }
 #sg-pop.sg-card.sgc-sheet .sg-ph img { height: 150px; }
+/* v6.43: the phone sheet is on the screen, not inside the map - the same width and place every time, its own scroll, the X
+   always at its top, clear of the home bar (it was held inside the map's box: at most 64% of a ~430 px map, so the photo
+   took nearly all of it and the facts were cut off) */
+#sg-pop.sg-card.sgc-sheet:not(.sg2-pop) { position: fixed; z-index: 420; left: 8px !important; right: 8px; top: auto !important;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: 560px; margin: 0 auto; max-height: min(66vh, 600px); max-height: min(66dvh, 600px);
+  box-shadow: 0 -4px 28px rgba(0,0,0,.32); }
+html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can always move the picked dot above the sheet) */
 /* ---- PREVIEW "sightings" (batch109): the sighting panel docked at the side of the map (a sheet on a phone), the whole
    photo first, facts in a readable order; a compact key and a row of filter chips. Only with the preview on. ---- */
 #sg-pop.sg-card.sg2-pop { width: 344px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
@@ -32480,7 +32558,7 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
 (function () {
   var D = document, root = D.querySelector(".sl-root");
   var SKIP = /^(intro|sl-hero|tour-layer|creator-frame)$/, TAGS = /^(SCRIPT|STYLE|LINK|TEMPLATE|META|svg|INPUT)$/i;
-  var CLOSE = '.sl3d-x, [data-close], [aria-label="Close"], [aria-label^="Close "], [aria-label="close"], .close, [id$="-close"], [class*="-close"], [class$="-x"], [class*="-x "]';
+  var CLOSE = '.sl3d-x, [data-close], [aria-label="Close"], [aria-label^="Close "], [aria-label="close"], .close, [id$="-close"], [class*="-close"], [class$="-x"]:not([data-del]):not([aria-label^="Remove"]), [class*="-x "]:not([data-del]):not([aria-label^="Remove"])'; // (v6.43: never a Remove-this-photo X)
   function kids(p) { return p ? [].slice.call(p.children) : []; }
   function cands() { return kids(D.body).concat(kids(root)); }
   function covers(e, cs) {
@@ -32668,7 +32746,7 @@ html .globe-stage.full { border-style: solid; border-color: var(--earth-void); b
   };
 
   // ----- Back closes the top panel
-  var CLOSE = '.sl3d-x, [data-close], [aria-label="Close"], [aria-label^="Close "], [aria-label="close"], .close, [id$="-close"], [class*="-close"], [class$="-x"], [class*="-x "]';
+  var CLOSE = '.sl3d-x, [data-close], [aria-label="Close"], [aria-label^="Close "], [aria-label="close"], .close, [id$="-close"], [class*="-close"], [class$="-x"]:not([data-del]):not([aria-label^="Remove"]), [class*="-x "]:not([data-del]):not([aria-label^="Remove"])'; // (v6.43: never a Remove-this-photo X)
   function stage() { var s = D.querySelector(".globe-stage.full"); return vis(s) ? s : null; }
   function tops() {
     var L = [];
@@ -33054,7 +33132,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
   // v6.28: "Follow device" was taken out of "Open SnakeList in" - a saved "device" becomes Last used
   if (lg("sl-open-theme") === "device") ls("sl-open-theme", null);
   var body = setDlg.querySelector(".sl-pbody");
-  function row(ic, title, sub, ctl, extra) { return '<div class="sl-srow' + (extra || "") + '"><span class="sl-sic">' + SVG(IC[ic]) + '</span><span class="sl-stx"><b>' + title + "</b>" + (sub ? "<small" + (sub.id ? ' id="' + sub.id + '"' : "") + ">" + (sub.t || sub) + "</small>" : "") + "</span>" + ctl + "</div>"; }
+  function row(ic, title, sub, ctl, extra) { return '<div class="sl-srow' + (extra || "") + '"><span class="sl-sic">' + SVG(IC[ic]) + '</span><span class="sl-stx"><b>' + title + "</b>" + (sub ? "<small" + (sub.id ? ' id="' + sub.id + '"' : "") + ">" + (typeof sub === "object" ? (sub.t || "") : sub) + "</small>" : "") + "</span>" + ctl + "</div>"; }
   function sw(id, label) { return '<button type="button" class="sl-sw" role="switch" id="' + id + '" aria-label="' + esc(label) + '" aria-checked="false"></button>'; }
   function seg(id, label, opts) { return '<div class="sl-seg" role="group" id="' + id + '" aria-label="' + esc(label) + '">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + "</button>"; }).join("") + "</div>"; }
   function range(id, label) { return '<input type="range" class="sl-srange" id="' + id + '" min="50" max="100" step="5" aria-label="' + esc(label) + '"><span class="sl-sval" id="' + id + '-v"></span>'; }
@@ -33083,7 +33161,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     tabp("lang",
     '<section class="sl-sgrp"><h3>Language & Region</h3><div class="sl-sgrid">' +
       row("lang", "Language", "Display SnakeList in another language (translated by Google)", '<button type="button" class="sl-sbtn" id="ss-lang"></button>') +
-      row("pin", "Location sharing", { id: "ss-loc-s", t: "" }, sw("ss-loc", "Location sharing")) +
+      row("pin", "Share my location", { id: "ss-loc-s", t: "" }, sw("ss-loc", "Share my location")) +
     "</div></section>") +
     tabp("account",
     '<section class="sl-sgrp"><h3>Account</h3><div class="sl-sgrid">' +
