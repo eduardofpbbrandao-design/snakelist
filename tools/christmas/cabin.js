@@ -262,6 +262,7 @@
       '<path d="' + gl + '" fill="none" stroke="#1b3a26" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="' + gl + '" fill="none" stroke="#2f6b43" stroke-width="7" stroke-dasharray="2 4" stroke-linecap="round"/>' +
       '<g class="xc-glights">' + gb + '</g>' +
       '<g class="xc-stockings"></g><g class="xc-basket-logs" transform="translate(' + (A.basket || [902, 470]).join(" ") + ')"></g>' +
+      '<ellipse class="xc-tpool" cx="452" cy="532" rx="230" ry="38" fill="#ffd98a" fill-opacity=".1" filter="url(#xc-blur)"/>' +
       '<g class="xc-tree"><ellipse class="xc-tglow" cx="452" cy="300" rx="230" ry="260" fill="url(#xc-treeglow)"/><g class="xc-ribbon"></g><g class="xc-tlights"></g><g class="xc-baubles"></g><g class="xc-orn"></g><g class="xc-topper"></g></g>' +
       // the firelight falling on what is near it: the hearth floor, the stone breast, the mantel's underside and the rug's edge
       '<g class="xc-warm" aria-hidden="true"><ellipse cx="' + fx + '" cy="' + (fy + 38) + '" rx="200" ry="44" fill="#ffad4a" opacity=".3" filter="url(#xc-blur)"/>' +

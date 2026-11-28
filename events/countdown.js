@@ -267,12 +267,35 @@
       (el && !(sub && st.open) ? '<p class="sl-ev-early">' + ic("crown", 14) + esc(el) + "</p>" : "") +
       '<p class="sl-ev-desc">' + esc(PUB && ev.publicDescription && !st.go ? ev.publicDescription : ev.description) + "</p></div></div>";
   }
+  /* what the event holds, in the order people use it: the Advent Calendar, the Cabin, the grand prize, the
+     achievements (the preview only; read-only - the numbers come from the Advent Calendar's own state) */
+  function insideHtml(st) {
+    var ev = st && st.ev, cfg = EV.cfg || {}, gp = cfg.grandPrize, adv = ev && ev.advent && EV.advent && EV.advent.event === ev ? EV.advent : null;
+    var cabin = !!(window.XM && window.XM.cabin && window.XM.cabin.open);
+    if (!adv) return '<div class="sl-ev-row">' + '<button type="button" class="sl-ev-btn pri" data-go="advent">' + ic("door") + "Advent Calendar</button>" +
+      '<button type="button" class="sl-ev-btn" data-go="ach">' + ic("star") + "Seasonal achievements</button></div>";
+    var s = adv.stats ? adv.stats() : { covered: 0, complete: false }, n = s.covered || 0, N = ev.advent.days;
+    var aSub = st.open && st.door ? "Door " + st.door + " is open today" : "Door 1 opens " + EV.localTime(ev.advent.firstDoor, { day: "numeric", month: "long" });
+    var h = '<section class="sl-ev-inside" aria-label="Inside the event"><h3 class="sl-ev-h3 sl-ev-inside-h">Inside the event</h3><div class="sl-ev-tiles">' +
+      '<button type="button" class="sl-ev-tile is-advent" data-go="advent"><span class="sl-ev-tile-ic">' + ic("door", 22) + "</span>" +
+      "<span class=\"sl-ev-tile-t\"><b>Advent Calendar</b><small>" + N + " doors, one a day · " + n + " of " + N + " covered</small><em>" + esc(aSub) + "</em></span>" + ic("arrow", 16) + "</button>" +
+      (cabin ? '<button type="button" class="sl-ev-tile is-cabin" data-go="cabin"><span class="sl-ev-tile-ic">' + ic("flame", 22) + "</span>" +
+        "<span class=\"sl-ev-tile-t\"><b>Christmas Cabin</b><small>Decorate the tree, keep the fire going, open task presents</small><em>Your cosy room</em></span>" + ic("arrow", 16) + "</button>" : "") +
+      "</div>";
+    if (gp) h += '<button type="button" class="sl-ev-rbox sl-ev-legendary sl-ev-gpmini ' + (s.complete ? "is-done" : n ? "is-progress" : "is-locked") + '" data-go="advent">' +
+      '<span class="sl-ev-rbox-art">' + EV.art.serpent(s.complete ? "" : "dim") + "</span>" +
+      '<span class="sl-ev-rbox-txt"><span class="sl-ev-gp-k">Grand prize · all ' + N + " doors</span>" +
+      '<span class="sl-ev-rbox-t"><b>' + esc(gp.name) + '</b><span class="sl-ev-limited">Limited</span></span>' +
+      '<span class="sl-ev-rbar" aria-hidden="true"><i style="width:' + Math.round(n / N * 100) + '%"></i></span>' +
+      '<small class="sl-ev-rbox-p">' + (s.complete ? "Unlocked - it's in your collection" : n + " / " + N + " doors · once in a lifetime") + "</small></span></button>";
+    h += '<button type="button" class="sl-ev-tile sl-ev-tile-slim is-ach" data-go="ach"><span class="sl-ev-tile-ic">' + ic("star", 20) + "</span>" +
+      "<span class=\"sl-ev-tile-t\"><b>Seasonal achievements</b><small>Christmas badges to collect while the event lasts</small></span>" + ic("arrow", 16) + "</button></section>";
+    return h;
+  }
   function panelHtml(st) {
     var h = st ? heroHtml(st) : '<p class="sl-ev-muted">No event is coming up right now.</p>';
-    if (!PUB) h += '<div class="sl-ev-row">' +
-      '<button type="button" class="sl-ev-btn pri" data-go="advent">' + ic("door") + "Advent Calendar</button>" +
+    if (!PUB) h += insideHtml(st) + '<div class="sl-ev-row sl-ev-more">' +
       '<button type="button" class="sl-ev-btn" data-go="subscribe">' + ic("crown") + "Subscriber benefits</button>" +
-      '<button type="button" class="sl-ev-btn" data-go="ach">' + ic("star") + "Seasonal achievements</button>" +
       '<button type="button" class="sl-ev-btn" data-go="cursor">' + ic("cursor") + "Cursor customization</button></div>";
     var up = EV.upcoming().filter(function (e) { return !st || e.id !== st.ev.id; });
     if (up.length) h += '<h3 class="sl-ev-h3">Coming up</h3><ul class="sl-ev-list">' + up.map(function (e) {
@@ -296,6 +319,7 @@
       var g = e.target.closest("[data-go]"); if (!g) return;
       var w = g.getAttribute("data-go");
       if (w === "advent") { var go = EV.xmasOpener(); if (go) go(); }
+      if (w === "cabin" && window.XM && XM.cabin) { P.close(); XM.cabin.open(true); }
       if (w === "subscribe" && EV.subscribe) EV.subscribe.open();
       if (w === "cursor" && EV.cursor) EV.cursor.open();
       if (w === "ach") { P.close(); if (window.SL_openAch) window.SL_openAch(); setTimeout(function () { var s = D.getElementById("sl-ev-ach"); if (s) s.scrollIntoView({ block: "start" }); }, 80); }
@@ -428,6 +452,8 @@
   // the clock for other event modules (the New Year preview counts down with the very same digits)
   EV.clock = { html: clockHtml, set: setDigits, spokenMin: spokenMin, compact: compact, when: whenShort };
   EV.on("sub", function () { lastKey = ""; pKey = "~"; tick(); });
+  // the "Inside the event" cards follow the Advent Calendar (doors covered, grand-prize progress)
+  EV.on("advent", function () { var o = P && P.isConnected && P.querySelector(".sl-ev-inside"), st = o && EV.countdownState(); if (o && st) { var f = D.createElement("div"); f.innerHTML = insideHtml(st); if (f.firstChild) o.replaceWith(f.firstChild); } });
   EV.on("time", function () { lastKey = ""; tick(); });
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", tick); else tick();
 })();
