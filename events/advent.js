@@ -125,11 +125,16 @@
   function statsHtml() {
     var now = EV.time.now(), sk = L.skipsLeft(E, ST.state), str = now == null ? 0 : L.streak(E, ST.state, now), nx = now == null ? { have: 0, need: 3 } : L.toNextSkip(E, ST.state, now);
     var dots = ""; for (var i = 0; i < nx.need; i++) dots += '<i class="' + (i < nx.have ? "on" : "") + '"></i>';
-    var sub = EV.isSubscriber();
+    var sub = EV.isSubscriber(), miss = 0;
+    // missed days that a skip can still recover (read-only, from the same state the doors are drawn from)
+    if (now != null) for (var d = 1; d <= N; d++) if (L.status(E, ST.state, d, now) === "missed") miss++;
+    var used = (ST.state.earnedUsed || 0);
     return '<div class="sl-ev-adv-stats">' +
       '<div class="sl-ev-stat" title="Doors in a row, opened on their day or covered with a skip"><small>Streak</small><b data-stat="streak">' + str + " day" + (str === 1 ? "" : "s") + '</b><span class="dots" aria-hidden="true">' + dots + '</span><span class="sl-ev-stat-sub">' + (nx.need - nx.have) + " more to a free skip</span></div>" +
-      '<div class="sl-ev-stat"><small>Free skips left</small><b data-stat="earned">' + sk.earned + '</b><span class="sl-ev-stat-sub">' + sk.earnedTotal + " earned so far</span></div>" +
-      '<div class="sl-ev-stat"><small>Subscriber skips left</small>' + (sub ? '<b data-stat="sub">' + sk.sub + " / " + sk.cap + '</b><span class="sl-ev-stat-sub">for this event</span>' : '<b class="sl-ev-stat-lock"><span class="sl-ev-lock">' + ic("lock", 11) + " Subscribers</span></b>") + "</div></div>";
+      '<div class="sl-ev-stat"><small>Free skips left</small><b data-stat="earned">' + sk.earned + '</b><span class="sl-ev-stat-sub">' + sk.earnedTotal + " earned · " + used + " used</span></div>" +
+      '<div class="sl-ev-stat"><small>Subscriber skips left</small>' + (sub ? '<b data-stat="sub">' + sk.sub + " / " + sk.cap + '</b><span class="sl-ev-stat-sub">for this event</span>' : '<b class="sl-ev-stat-lock"><span class="sl-ev-lock">' + ic("lock", 11) + " Subscribers</span></b>") + "</div>" +
+      '<div class="sl-ev-stat is-missed' + (miss ? "" : " none") + '" title="Days that have passed without their door - a skip can still recover them"><small>Missed days</small><b data-stat="missed">' + miss + '</b><span class="sl-ev-stat-sub">' +
+      (miss ? "can still be recovered with a skip" : "none - every past day is covered") + "</span></div></div>";
   }
   function clockLine() {
     var now = EV.time.now();
@@ -146,7 +151,7 @@
   function keyHtml() {
     return '<ul class="sl-ev-key" aria-label="What the doors show">' +
       '<li class="k-claim">' + ic("gift", 13) + "<span><b>Today</b> - claim it</span></li>" +
-      '<li class="k-done">' + ic("check", 13) + "<span><b>Opened</b></span></li>" +
+      '<li class="k-done">' + ic("check", 13) + "<span><b>Opened</b> - or recovered</span></li>" +
       '<li class="k-recover">' + ic("skip", 13) + "<span><b>Missed</b> - recover with a skip</span></li>" +
       '<li class="k-reserve">' + ic("gift", 13) + "<span><b>Reserved</b> - unwraps on its day</span></li>" +
       '<li class="k-locked">' + ic("lock", 13) + "<span><b>Coming</b>" + (E.advent.skipCanClaimFuture ? " - a skip can reserve it" : "") + "</span></li></ul>";
@@ -179,13 +184,14 @@
     return '<div class="sl-ev-cal"><div class="sl-ev-doors" role="list">' + ORDER.map(function (d) {
       var st = L.status(E, ST.state, d, now), r = REWARD[d], c = ST.state.doors[d], tg = st === "locked" ? L.skipTarget(E, ST.state, d, now) : "";
       var rsv = st === "claimed" && L.reserved(E, ST.state, d, now), rdy = st === "claimed" && !rsv && ready(d, now);
-      var cls = rsv ? "is-reserved" : rdy ? "is-ready" : "is-" + st;
+      var rec = st === "claimed" && !rsv && !rdy && c && c.via !== "day" && !L.wasReserved(E, ST.state, d);
+      var cls = (rsv ? "is-reserved" : rdy ? "is-ready" : "is-" + st) + (rec ? " is-recovered" : "");
       var lab = "Door " + d + ": " + (rsv ? "reserved - its reward is unwrapped on " + dayName(d, { day: "numeric", month: "long" }) :
         rdy ? "reserved, and its day has come - unwrap it!" :
         st === "claimed" ? r.name + (c.via === "skip" ? " (covered with a free skip)" : c.via === "sub" ? " (covered with a subscriber skip)" : " (opened on its day)") :
         st === "open" ? "today's door - claim it!" : st === "missed" ? "missed - recover it with a skip" : st === "closed" ? "closed" :
         "opens " + EV.localTime(L.unlockAt(E, d), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }) + (tg === "reserve" ? " (or reserve it now with a skip)" : ""));
-      var word = rsv ? ic("gift", 10) + "Reserved" : rdy ? ic("gift", 10) + "Unwrap!" : st === "open" ? ic("gift", 10) + "Claim" : st === "missed" ? ic("skip", 10) + "Missed" : "";
+      var word = rsv ? ic("gift", 10) + "Reserved" : rdy ? ic("gift", 10) + "Unwrap!" : st === "open" ? ic("gift", 10) + "Claim" : st === "missed" ? ic("skip", 10) + "Missed" : rec ? ic("skip", 10) + "Recovered" : "";
       var showInside = st === "claimed" && !rsv && !rdy, isToday = now != null && d === L.today(E, now);
       return '<button type="button" role="listitem" class="sl-ev-door ' + cls + (c ? " via-" + c.via : "") + (tg === "reserve" ? " can-reserve" : "") + (isToday ? " is-today" : "") + '" data-day="' + d + '" aria-label="' + esc((isToday ? "Today. " : "") + lab) + '" title="' + esc(lab) + '">' +
         (isToday ? '<span class="today" aria-hidden="true">Today</span>' : "") +
