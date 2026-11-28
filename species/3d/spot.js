@@ -216,16 +216,33 @@ export function prepare(sp) {
     try {
       const x = m.cv.getContext('2d', { willReadFrequently: true }), n = 2 ** m.z, cx = (X0 * n - m.tx0) * m.px, cy = (Y0 * n - m.ty0) * m.px, mpp = Wm / (n * m.px), rr = Math.max(2, Math.round(r / mpp));
       const x0 = clamp(cx - rr | 0, 0, m.cv.width - 2), y0 = clamp(cy - rr | 0, 0, m.cv.height - 2), w = Math.min(rr * 2, m.cv.width - x0), h = Math.min(rr * 2, m.cv.height - y0);
-      const d = x.getImageData(x0, y0, w, h).data; let L = 0, E = 0, R = 0, B = 0, G = 0, D = 0, c = 0;
-      for (let i = 0; i < d.length; i += 4 * 3) { if (d[i + 3] < 200) continue; const l = pixLum(d[i], d[i + 1], d[i + 2]), e = pixExg(d[i], d[i + 1], d[i + 2]); L += l; E += e; R += d[i]; B += d[i + 2]; if (e > 0.05) G++; if (l < 0.2) D++; c++; }
+      const d = x.getImageData(x0, y0, w, h).data; let L = 0, E = 0, R = 0, B = 0, G = 0, D = 0, Wt = 0, c = 0;
+      for (let i = 0; i < d.length; i += 4 * 3) { if (d[i + 3] < 200) continue; const l = pixLum(d[i], d[i + 1], d[i + 2]), e = pixExg(d[i], d[i + 1], d[i + 2]); L += l; E += e; R += d[i]; B += d[i + 2]; if (e > 0.05) G++; if (l < 0.2) D++; if (d[i + 2] > d[i] * 1.35 + 6 && l < 0.55) Wt++; c++; }
       if (c < 50) return null;
-      return { L: L / c, E: E / c, R: R / c, B: B / c, green: G / c, dark: D / c };
+      return { L: L / c, E: E / c, R: R / c, B: B / c, green: G / c, dark: D / c, water: Wt / c }; // (water: blue well over red - lakes, rivers and the sea; foliage and soil are redder than they are blue)
     } catch (e) { return null; } // (a picture we may not read)
   }
   const dryOf = (q) => !!q && q.E < 0.06 && q.dark < 0.08 && q.L > 0.34 && q.green < 0.42;
-  function chooseKind(o, m) {
-    let k = o && kindFromOsm(o.areas), why = k ? 'map' : '';
+  const PVs = preview();
+  // the land height's range (highest minus lowest, m) within r metres of the point (Terrarium tiles: height = R*256 + G + B/256 - 32768)
+  function relief(m, r) {
+    try {
+      const x = m.cv.getContext('2d', { willReadFrequently: true }), n = 2 ** m.z, cx = (X0 * n - m.tx0) * m.px, cy = (Y0 * n - m.ty0) * m.px, mpp = Wm / (n * m.px), rr = Math.max(2, Math.round(r / mpp));
+      const x0 = clamp(cx - rr | 0, 0, m.cv.width - 2), y0 = clamp(cy - rr | 0, 0, m.cv.height - 2), w = Math.min(rr * 2, m.cv.width - x0), h = Math.min(rr * 2, m.cv.height - y0);
+      const d = x.getImageData(x0, y0, w, h).data; let lo = 1e9, hi = -1e9;
+      for (let i = 0; i < d.length; i += 4) { const v = d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768; if (v < lo) lo = v; if (v > hi) hi = v; }
+      return hi > lo ? hi - lo : 0;
+    } catch (e) { return 0; }
+  }
+  function chooseKind(o, m, dm) {
+    let k = o && kindFromOsm(o.areas), why = k ? 'map' : '', lab = '';
     const q = satStats(m, 25), qw = satStats(m, 120);
+    // (preview "spot", batch: seen on real sightings - a rattlesnake on a lake shore and a sea krait on a reef read as forest
+    // and grassland, the dark water's green taken for leaves; and a rock rattlesnake's limestone canyon as forest. Water in the
+    // picture right round the point makes it a shore or riverbank; steep land (the land height: 35 m or more within 100 m)
+    // that is not under dense forest is a rocky slope)
+    if (!k && PVs && q && q.water > 0.3) { const sea = (sp.habs || []).some((h) => /^(sea|shore)$/.test(h.k)); k = sea ? 'shore' : 'riverbank'; why = 'satellite'; lab = sea ? 'Shore' : 'Water\'s edge'; }
+    if (!k && PVs && q && dm) { const rl = relief(dm, 100); if (rl > 35 && q.dark < 0.4 && q.L > 0.28) { k = 'arid'; why = 'satellite'; lab = 'Rocky slope'; } }
     if (!k && q) { // the satellite picture's colours within ~25 m (and ~120 m for dry land)
       k = q.E > 0.12 && q.dark > 0.2 ? 'forest' : dryOf(qw || q) ? (q.L > 0.58 && q.green < 0.3 ? 'sand' : 'arid') : q.E > 0.05 && q.L < 0.3 ? 'forest' : q.E > 0.03 ? 'grass' : q.L > 0.55 && q.R > q.B * 1.15 ? 'sand' : q.R > q.B * 1.12 ? 'arid' : null; why = k ? 'satellite' : '';
     } else if (k && /^(grass|heath)$/.test(k) && dryOf(qw)) { k = 'arid'; why = 'satellite'; } // (a park or "grassland" in a desert is desert scrub)
@@ -245,14 +262,15 @@ export function prepare(sp) {
     const habs = sp.habs || [];
     if (k === 'arid' && habs.some((h) => h.k === 'sand') && !habs.some((h) => h.k === 'arid')) k = 'sand';
     if (!k) k = (habs[0] && habs[0].k) || 'grass';
+    if (k === 'sea') k = 'shore'; // (batch: the viewer's open-sea look laid a water surface over the whole place, with grass tufts standing on it - a sighting is on a shore at most)
     const L = { forest: 'Woodland', rainforest: 'Rainforest', grass: 'Grassland', heath: 'Scrub and heath', arid: 'Rocky desert', sand: 'Sand dunes', riverbank: 'Riverbank', swamp: 'Swamp' };
     const own = habs.find((h) => h.k === k);
     if (window.SL_3D_TEST) window.__slSpotSat = { q, qw };
-    return Object.assign({ k, l: L[k] || k, why }, own && own.f ? { f: own.f } : {});
+    return Object.assign({ k, l: lab || L[k] || k, why }, own && own.f ? { f: own.f } : {});
   }
 
   const S = {
-    ready: (ms) => timeout(rawP.then(([o, m]) => chooseKind(o, m)), ms || 4000, null).then((h) => (S.pick = h || { k: (sp.habs && sp.habs[0] && sp.habs[0].k) || 'grass', l: '', why: 'species' })),
+    ready: (ms) => timeout(rawP.then(([o, m]) => chooseKind(o, m)), ms || 4000, null).then((h) => (S.pick = h || { k: ((sp.habs && sp.habs[0] && sp.habs[0].k) || 'grass').replace(/^sea$/, 'shore'), l: '', why: 'species' })),
     plugin: (V, ui) => makePlugin(V, ui),
     refetch,
     dispose() { dead = true; if (ctlr) try { ctlr.abort(); } catch (e) { /* */ } for (const im of live) { im.onload = im.onerror = null; try { im.src = ''; } catch (e) { /* */ } } live.length = 0;
@@ -292,7 +310,10 @@ export function prepare(sp) {
     const cT = card.querySelector('.spot-card-t'), cM = card.querySelector('.spot-miss'), cS = card.querySelector('.spot-st'), cL = card.querySelector('.spot-layers ul'), cR = card.querySelector('.spot-retry');
     V.on(cT, 'click', () => { const o = card.classList.toggle('spot-shut'); cT.setAttribute('aria-expanded', String(!o)); });
     { const pb = card.querySelector('.spot-ph'); if (pb) V.on(pb, 'click', () => { const hb = st.querySelector('.sp3d-hb'); if (hb && hb.getAttribute('aria-pressed') !== 'true') hb.click(); }); }
-    if (phone || (st.clientWidth || 999) < 560) { card.classList.add('spot-shut'); cT.setAttribute('aria-expanded', 'false'); }
+    // (batch: the sighting's photo opens beside the scene at once, leaving the scene about 650 px wide - the open card then
+    // covered the snake in the first view; it starts shut there too, its title still saying what is missing)
+    const narrow = () => phone || (st.clientWidth || 999) < 760 || !!(sp.photo && sp.photo.src);
+    if (narrow()) { card.classList.add('spot-shut'); cT.setAttribute('aria-expanded', 'false'); }
     label = document.createElement('div'); label.className = 'spot-pin'; label.setAttribute('aria-hidden', 'true');
     label.innerHTML = '<b>' + (obsc ? 'Somewhere in this area' : acc >= 15 ? 'Centre of the observation area' : 'Seen here') + '</b>' + (sp.dayTxt || (!obsc && acc >= 15) ? '<span>' + esc([!obsc && acc >= 15 ? '±' + fmtM(acc) : '', sp.dayTxt || ''].filter(Boolean).join(' · ')) + '</span>' : '');
     label.hidden = true;
@@ -300,6 +321,16 @@ export function prepare(sp) {
     credit.innerHTML = 'Satellite pictures <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics · Land height <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a> · Roads and water &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
     st.append(card, label, credit);
     const status = (t) => { cS.textContent = t || ''; cS.hidden = !t; };
+    // (preview "spot", batch: which kind of land the scene shows, and where that came from - the place's own data, or only the
+    // species' usual habitat when the place's data couldn't be read)
+    let repicked = false;
+    const habNote = () => {
+      if (!PV) return; let el = card.querySelector('.spot-hab'); if (!el) { el = document.createElement('p'); el.className = 'spot-hab'; card.querySelector('.spot-honest').after(el); }
+      const pk = S.pick || {}, src = pk.why === 'map' ? 'from OpenStreetMap\'s land cover here' : pk.why === 'satellite' ? 'read from the satellite picture of the place' : 'the species\' usual habitat - the place\'s own land cover couldn\'t be read';
+      const KL = { forest: 'Woodland', rainforest: 'Rainforest', grass: 'Grassland', heath: 'Scrub and heath', arid: 'Rocky desert', sand: 'Sand dunes', riverbank: 'Riverbank', swamp: 'Swamp', shore: 'Shore', sea: 'Sea', gibber: 'Stony desert', clay: 'Dry clay plain', litter: 'Woodland floor', soil: 'Bare soil' };
+      el.textContent = 'Scene type: ' + (pk.l || KL[kindNow()] || kindNow()) + ' (' + src + '). Plants and ground are typical of it, not the real ones.';
+    };
+    habNote();
     status('');
     // v6.35 (preview "spot"): a night scene stays night, but a labelled Inspection light (on at first) lights the snake
     // and the ground round it - turned off, only the moon lights the place, as it was
@@ -321,7 +352,7 @@ export function prepare(sp) {
       // (what is missing is never hidden: the card's title says it even while the card is shut - on a phone the open card
       // would cover the whole scene, so it stays shut there)
       const nMiss = o ? LAYERS.filter(([k]) => o[k] !== true).length : 0; cM.textContent = nMiss ? nMiss + (nMiss > 1 ? ' layers' : ' layer') + ' missing' : ''; cM.hidden = !nMiss;
-      if (miss && card.classList.contains('spot-shut') && !phone && (st.clientWidth || 999) >= 560) { card.classList.remove('spot-shut'); cT.setAttribute('aria-expanded', 'true'); }
+      if (miss && card.classList.contains('spot-shut') && !narrow()) { card.classList.remove('spot-shut'); cT.setAttribute('aria-expanded', 'true'); }
     };
     layers(null);
     V.on(cR, 'click', () => {
@@ -348,6 +379,14 @@ export function prepare(sp) {
       const job = (async () => {
         const [mN, mF, mD, osm] = await Promise.all([timeout(near, 25000, null), timeout(far, 25000, null), timeout(dem, 20000, null), timeout(osmP, 22000, null)]);
         if (dead || ctx.scene !== sceneNow) return;
+        // (preview "spot", batch: the 3D view opens after at most 1.2 s, and when the satellite picture hadn't come by then the
+        // place took the SPECIES' habitat look - so every sighting of a species got the same scene, a rainforest snake's
+        // forest even on a farm track. Once the data is here the land cover is read from it, and if the place is a
+        // different kind of land the scene is rebuilt as that kind - once)
+        if (PV && !repicked && (mN || osm)) {
+          repicked = true; const pk = chooseKind(osm, mN, mD);
+          if (pk && pk.why && pk.why !== 'species') { S.pick = pk; habNote(); if (pk.k !== kindNow() && V.P && V.P.scene && V.rebuild) { const sc = Object.assign({}, V.P.scene, { kind: pk.k }); delete sc.flavor; if (pk.f) sc.flavor = pk.f; V.P.scene = sc; V.rebuild(); return; } }
+        }
         build({ scene, ctx, Rb, F, poseInfo, dist2snake, mN, mF, mD, osm, low, S: A.S });
       })().catch((e) => { console.warn('spot', e); status('The real place couldn\'t be built just now.'); layers({ sat: false, dem: false, osm: false }); });
       ctx.natureReady = job;
@@ -843,12 +882,43 @@ export function prepare(sp) {
     });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.receiveShadow = true; im.castShadow = false; im.name = 'spot-litter'; scene.add(im);
   }
-  // grass tufts (grassland, woods, scrub, wetland) or stones (desert), only close to the snake
+  // (preview "spot", batch: a rainforest floor is not bare ground under tall trunks - ferns, palm and tree seedlings, broad-leaved
+// herbs knee- to head-high stand all round; here a few hundred crossed fern-and-seedling cards, kept clear of the snake)
+function understory(scene, Tg, dist2snake, roadDist, inWater, F, Rb, low, track) {
+  const THREE = TH; if (!THREE) return;
+  const r = rng(71), rad = Math.max(16, Rb * 9), want = low ? 120 : phoneLike() ? 220 : 420, pts = [];
+  for (let i = 0; i < want * 4 && pts.length < want; i++) { const a = r() * TAU, d = Math.max(Rb * 1.4, 0.7) + Math.sqrt(r()) * rad, x = Math.cos(a) * d, z = Math.sin(a) * d; if (dist2snake(x, z) < Math.max(0.5, F.w0 * 8)) continue; if (roadDist(x, z) < 0.4 || inWater(x, z)) continue; pts.push([x, z]); }
+  if (!pts.length) return;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d'), rr = rng(23);
+  for (let f = 0; f < 7; f++) { // fronds from the base, each a rachis with paired leaflets
+    const ang = -Math.PI / 2 + (rr() - 0.5) * 1.7, len = 150 + rr() * 90, bx = 128, by = 254, g = 90 + rr() * 70 | 0;
+    x.strokeStyle = `rgb(${g * 0.6 | 0},${g},${g * 0.45 | 0})`; x.fillStyle = x.strokeStyle; x.lineWidth = 2.2;
+    const ex = bx + Math.cos(ang) * len, ey = by + Math.sin(ang) * len, cx = bx + Math.cos(ang) * len * 0.5 + (rr() - 0.5) * 40, cy = by + Math.sin(ang) * len * 0.5;
+    x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(cx, cy, ex, ey); x.stroke();
+    for (let k = 2; k < 22; k++) { const t = k / 22, px = (1 - t) * (1 - t) * bx + 2 * (1 - t) * t * cx + t * t * ex, py = (1 - t) * (1 - t) * by + 2 * (1 - t) * t * cy + t * t * ey, lw = 26 * (1 - t * 0.8);
+      for (const sd of [-1, 1]) { const la = ang + sd * 1.15; x.beginPath(); x.ellipse(px + Math.cos(la) * lw * 0.5, py + Math.sin(la) * lw * 0.5, lw * 0.5, 3.2 * (1 - t * 0.5), la, 0, TAU); x.fill(); } }
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; track(t);
+  const parts = []; for (let k = 0; k < 3; k++) { const c = new THREE.PlaneGeometry(1, 1); c.translate(0, 0.5, 0); c.rotateY((k / 3) * Math.PI); parts.push(c); }
+  const P = [], UV = [], I = []; let n = 0; for (const c of parts) { const pa = c.attributes.position, ua = c.attributes.uv; for (let i = 0; i < pa.count; i++) { P.push(pa.getX(i), pa.getY(i), pa.getZ(i)); UV.push(ua.getX(i), ua.getY(i)); } for (const v3 of c.index.array) I.push(v3 + n); n += pa.count; c.dispose(); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I); g.computeVertexNormals(); track(g);
+  let m = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.8, metalness: 0 });
+  if (NAT && NAT.vegetation) m = NAT.vegetation(THREE, m, { near: true });
+  track(m);
+  const im = new THREE.InstancedMesh(g, m, pts.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color();
+  pts.forEach(([x2, z], i) => { const h = 0.35 + r() ** 1.5 * 1.3; e.set((r() - 0.5) * 0.15, r() * TAU, (r() - 0.5) * 0.15); q.setFromEuler(e); m4.compose(v.set(x2, Tg(x2, z) - 0.02, z), q, s.set(h * (0.9 + r() * 0.5), h, h * (0.9 + r() * 0.5))); im.setMatrixAt(i, m4); col.setHSL(0.22 + r() * 0.08, 0.35 + r() * 0.25, 0.32 + r() * 0.2, THREE.SRGBColorSpace); im.setColorAt(i, col); });
+  im.receiveShadow = true; im.castShadow = !low; im.name = 'spot-understory'; im.instanceMatrix.needsUpdate = true; scene.add(im);
+}
+// grass tufts (grassland, woods, scrub, wetland) or stones (desert), only close to the snake
   function groundCover(scene, kind, Tg, dist2snake, roadDist, inWater, F, Rb, low, track, colAt) {
     const THREE = TH; if (!THREE) return;
     const r = rng(53), dry = /^(arid|sand|gibber|clay)$/.test(kind), rad = Math.max(14, Rb * 8), pts = [];
-    const want = dry ? (low ? 900 : 2600) : kind === 'forest' || kind === 'rainforest' ? (low ? 120 : 360) : (low ? 700 : 2200);
-    for (let i = 0; i < want * 3 && pts.length < want; i++) { const a = r() * TAU, d = (dry ? 0.05 : Math.max(Rb * 1.1, 0.4)) + (dry ? r() ** 1.7 : Math.sqrt(r())) * rad, x = Math.cos(a) * d, z = Math.sin(a) * d; if (dist2snake(x, z) < F.w0 * 2.5 + 0.06) continue; if (roadDist(x, z) < 0.25 || inWater(x, z)) continue; pts.push([x, z]); }
+    const PVg = preview(), sandy = PVg && kind === 'sand';
+    // (preview "spot", batch: no grass tufts standing on water the satellite picture shows - a reef or a lake - when
+    // OpenStreetMap's water outlines are missing)
+    const wetPix = (x, z) => { if (!PVg || !colAt) return false; const c = colAt(x, z); return !!c && c[2] > c[0] * 1.35 + 6 && pixLum(c[0], c[1], c[2]) < 0.55; }; // (preview "spot", batch: dunes are sand - a scatter of grit and the odd pebble, not a gibber plain's stone pavement)
+    const want = dry ? (sandy ? (low ? 250 : 700) : low ? 900 : 2600) : kind === 'forest' || kind === 'rainforest' ? (low ? 120 : 360) : (low ? 700 : 2200);
+    for (let i = 0; i < want * 3 && pts.length < want; i++) { const a = r() * TAU, d = (dry ? 0.05 : Math.max(Rb * 1.1, 0.4)) + (dry ? r() ** 1.7 : Math.sqrt(r())) * rad, x = Math.cos(a) * d, z = Math.sin(a) * d; if (dist2snake(x, z) < F.w0 * 2.5 + 0.06) continue; if (roadDist(x, z) < 0.25 || inWater(x, z) || wetPix(x, z)) continue; pts.push([x, z]); }
     if (!pts.length) return;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color();
     if (dry) {
@@ -859,11 +929,12 @@ export function prepare(sp) {
       // v6.35 (audit: "the ground's stones are oversized next to the snake"): real desert pavement is pebbles a few
       // centimetres across with the odd stone of 10-20 cm - these were up to half a metre (boulders bigger than a taipan's
       // head, all pale); now many small ones in the gibber colours (dark grey and red-brown), a few bigger
-      pts.forEach(([x, z], i) => { const sz = 0.005 + r() ** 2 * 0.025 + (r() < 0.03 ? 0.02 + r() * 0.04 : 0); e.set(r(), r() * TAU, r()); q.setFromEuler(e); m4.compose(v.set(x, Tg(x, z) + sz * 0.1, z), q, s.set(sz, sz * (0.6 + r() * 0.4), sz * (0.8 + r() * 0.4))); im.setMatrixAt(i, m4); if (r() < 0.5) col.setHSL(0.03 + r() * 0.05, 0.3 + r() * 0.2, 0.26 + r() * 0.16, THREE.SRGBColorSpace); else col.setHSL(0.58 + r() * 0.06, 0.05 + r() * 0.08, 0.24 + r() * 0.16, THREE.SRGBColorSpace); im.setColorAt(i, col); });
+      pts.forEach(([x, z], i) => { const sz = sandy ? 0.003 + r() ** 3 * 0.012 : 0.005 + r() ** 2 * 0.025 + (r() < 0.03 ? 0.02 + r() * 0.04 : 0); e.set(r(), r() * TAU, r()); q.setFromEuler(e); m4.compose(v.set(x, Tg(x, z) + sz * 0.1, z), q, s.set(sz, sz * (0.6 + r() * 0.4), sz * (0.8 + r() * 0.4))); im.setMatrixAt(i, m4); if (PVg && kind !== 'gibber') col.setHSL(0.06 + r() * 0.06, 0.05 + r() * 0.12, 0.3 + r() * 0.28, THREE.SRGBColorSpace); /* (preview, batch: the gibber plain's red-brown and blue-grey stones are Australian desert pavement; other dry land gets pale grey-brown rock) */ else if (r() < 0.5) col.setHSL(0.03 + r() * 0.05, 0.3 + r() * 0.2, 0.26 + r() * 0.16, THREE.SRGBColorSpace); else col.setHSL(0.58 + r() * 0.06, 0.05 + r() * 0.08, 0.24 + r() * 0.16, THREE.SRGBColorSpace); im.setColorAt(i, col); });
       im.castShadow = im.receiveShadow = true; im.name = 'spot-stones'; im.instanceMatrix.needsUpdate = true; scene.add(im); return;
     }
     // under trees: fallen leaves lying flat all round the snake (the forest floor, not bare earth)
     if (/^(forest|rainforest|swamp)$/.test(kind)) leafLitter(scene, kind, Tg, dist2snake, roadDist, inWater, F, Rb, low, track);
+    if (PVg && kind === 'rainforest') understory(scene, Tg, dist2snake, roadDist, inWater, F, Rb, low, track);
     // a tuft: three crossed blades cards with a drawn grass picture (cut out), swaying with the viewer's own wind
     const cv = document.createElement('canvas'); cv.width = 128; cv.height = 128; const x = cv.getContext('2d'), rr = rng(9);
     for (let i = 0; i < 46; i++) { const bx = 10 + rr() * 108, h = 40 + rr() * 86, lean = (rr() - 0.5) * 40, v2 = 140 + rr() * 110 | 0; x.strokeStyle = `rgb(${v2},${v2},${v2})`; x.lineWidth = 0.9 + rr() * 1.4; x.beginPath(); x.moveTo(bx, 128); x.quadraticCurveTo(bx + lean * 0.3, 128 - h * 0.6, bx + lean, 128 - h); x.stroke(); }
