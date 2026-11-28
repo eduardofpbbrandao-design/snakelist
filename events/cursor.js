@@ -110,7 +110,7 @@
   var unlocks = EV.ls.get(UKEY, {}) || {};
 
   /* ================= locks ================= */
-  function xmasShown() { return !(EV.pub && !CFG.xmasPublic); }
+  function xmasShown() { return EV.xmasOn ? EV.xmasOn() : !(EV.pub && !CFG.xmasPublic); }
   function visible(it) { return !(it.season === "xmas" && !xmasShown()); }
   function seaEarned() { return EV.seasonal ? EV.seasonal.earned() : {}; }
   // a door's cursor reward unlocks once the door is open - a door reserved for a later day with a skip only on its day

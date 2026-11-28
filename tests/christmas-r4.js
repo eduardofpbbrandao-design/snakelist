@@ -46,7 +46,7 @@ const door = (at, via, extra) => Object.assign({ at, via, run: 1, ahead: 0, bonu
 function logicTests() {
   const E = CFG.events.filter((e) => e.id === 'xmas2026')[0];
   ok(E.advent.skipCanClaimFuture === true, 'config: skips may reserve future days (Eduardo\'s rule)');
-  ok(CFG.xmasPublic === false, 'config: xmasPublic stays false');
+  ok(CFG.xmasPublic === 'auto', 'config: xmasPublic is "auto" (on by itself at the start, by the server\'s time - tests/launch-dec1.js)');
   const now = T0 + 4 * DAY + 3600e3;                    // 5 December, 01:00 UTC: door 5 is today's
   let s = L.empty();
   ok(L.check(E, s, 9, T0 - DAY, 'skip').ok === false, 'before the calendar starts no door can be reserved');

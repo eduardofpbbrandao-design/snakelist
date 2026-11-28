@@ -515,6 +515,24 @@
   EV.on("time", function () { render(); });
   load();
 
-  EV.advent = { open: open, claim: claim, load: load, state: function () { return ST.state; }, kind: function () { return ST.kind; }, stats: stats,
+  /* everything the streak / skips display needs, in one place (worked out by events/advent-logic.js, trusted time only):
+       streak       covered doors in a row up to today (opened on their day or covered by a skip)
+       nextSkip     { have, need, left } - progress to the next free skip (every advent.streakForSkip in a row)
+       skips        { free, freeEarned, freeUsed, sub, subUsed, subCap, subscriber } - free (streak) skips and
+                    subscriber skips, counted apart; sub/subCap only mean something while subscriber is true
+       recoverable  missed days a skip can still recover now;  reservable  upcoming days a skip can reserve now
+       covered / reserved / doors / total   the 24's progress (doors = covered whose reward is unwrapped)
+       today        today's door (0 before 1 December, days+1 after the 24th), complete  the grand prize is won */
+  function summary() {
+    var now = EV.time.now(), s = ST.state, sk = L.skipsLeft(E, s), st = L.stats(E, s, now), nx = now == null ? { have: 0, need: E.advent.streakForSkip } : L.toNextSkip(E, s, now);
+    var rec = [], res = [];
+    if (now != null) for (var d = 1; d <= N; d++) { var tg = L.skipTarget(E, s, d, now); if (tg === "missed") rec.push(d); else if (tg === "reserve") res.push(d); }
+    return { trusted: now != null, today: now == null ? 0 : L.today(E, now), streak: now == null ? 0 : L.streak(E, s, now),
+             nextSkip: { have: nx.have, need: nx.need, left: nx.need - nx.have },
+             skips: { free: sk.earned, freeEarned: sk.earnedTotal, freeUsed: s.earnedUsed, sub: sk.sub, subUsed: sk.subUsed, subCap: sk.cap, subscriber: EV.isSubscriber() },
+             recoverable: rec, reservable: res, covered: st.covered, reserved: st.reserved, doors: st.doors, total: N, complete: st.complete, kind: ST.kind };
+  }
+
+  EV.advent = { open: open, claim: claim, load: load, state: function () { return ST.state; }, kind: function () { return ST.kind; }, stats: stats, summary: summary,
                 inventory: inventory, openInventory: openInventory, reasonText: reasonText, event: E };
 })();

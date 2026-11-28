@@ -81,7 +81,8 @@ PAGE_REPORT_CSS = (
 # the Christmas preview switch, shared with build-site.py (the source, with its notes, is tools/xmas_loader.js)
 XMAS_LOADER_JS = (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "xmas_loader.js"), encoding="utf-8").read().split("*/", 1)[1].strip()
                   .replace("__ROOT__", 'new URL("../",document.currentScript&&document.currentScript.src||L.href).href')
-                  .replace("__KIND__", '(L.href.indexOf(root+"species/")===0?"xm-sp":"xm-site")') + "\n")
+                  .replace("__KIND__", '(L.href.indexOf(root+"species/")===0?"xm-sp":"xm-site")')
+                  .replace("__XMLIVE__", __import__("importlib").import_module("tools.xmas_live").window_js()) + "\n")
 PAGE_REPORT_JS = r"""
 // v5.93: the Report button (the same as the app's): a short form that opens a pre-filled email to the creator
 (function(){if(!document.querySelector||document.querySelector('.sl-report,#report-btn'))return;

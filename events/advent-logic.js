@@ -23,7 +23,12 @@
      run = L + 1 (the block ending with this door when it was covered), ahead = R.
    mask: 24 characters, "1" for a covered door (the Firestore rules check L and R against the stored mask). */
 (function (root, f) {
-  if (typeof module === "object" && module.exports) module.exports = f(); else root.SL_ADVENT_LOGIC = f();
+  if (typeof module === "object" && module.exports) module.exports = f();
+  else {
+    root.SL_ADVENT_LOGIC = f();
+    // loaded after events/core.js (the public event going live by itself): hand the rules to it
+    if (root.SL_EVENTS && !root.SL_EVENTS.logic) root.SL_EVENTS.logic = root.SL_ADVENT_LOGIC;
+  }
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
   var DAY = 864e5;

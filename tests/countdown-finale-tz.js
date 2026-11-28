@@ -117,9 +117,9 @@ const ready = (p) => p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.count
   let worst = 0; for (let i = 0; i < cc.length; i++) { let k = 0; for (let j = i; j < cc.length && cc[j][0] - cc[i][0] < 1000; j++) k++; worst = Math.max(worst, k); }
   ok(cc.length >= 8 && worst <= 2, 'last 10 s: red and green alternate (' + cc.length + ' changes), at most 2 in any second (' + worst + ')');
   await main.p.waitForTimeout(400);
-  const z = await main.p.evaluate(() => ({ boom: (document.querySelector('#sl-ev-cd .sl-ev-boom') || {}).textContent, go: SL_EVENTS.countdownState().go, xm: SL_EVENTS_CONFIG.xmasPublic }));
+  const z = await main.p.evaluate(() => ({ boom: (document.querySelector('#sl-ev-cd .sl-ev-boom') || {}).textContent, go: SL_EVENTS.countdownState().go, xm: !!SL_EVENTS.live }));
   ok(z.boom === 'SnakeList Christmas is here!', 'zero: "SnakeList Christmas is here!" (' + z.boom + ')');
-  ok(z.go === null && z.xm === false, 'zero: the Christmas event is not switched on');
+  ok(z.go === null && z.xm === false, 'zero: the Christmas event is not switched on (the finale preview\'s pretend clock never switches it on - only the server\'s time does)');
   await main.p.waitForFunction(() => !document.getElementById('sl-ev-fin'), null, { timeout: 15000 });
   ok(await main.p.evaluate(() => /coming to SnakeList today/.test(document.querySelector('#sl-ev-cd .sl-ev-hero').textContent)), 'after zero: the glow ends and the countdown carries on as usual (coming today)');
   for (const x of [main, typer, calm]) { ok(!x.p.errs.length, 'finale: no page errors ' + x.p.errs.join(' | ')); await x.ctx.close(); }

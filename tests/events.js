@@ -33,6 +33,8 @@ async function open(b, o) {
       return r.fulfill({ status: 200, headers: { Date: new Date(t + p.skew).toUTCString(), 'Cache-Control': 'no-store' }, body: '' });
     }
     if (u.pathname.startsWith('/events/')) evFetches.push(u.pathname);
+    // o.xmasPublicFalse: config.js as if the Christmas event were switched off for the public (xmasPublic: false)
+    if (o.xmasPublicFalse && u.pathname === '/events/config.js') return r.fulfill({ status: 200, headers: { 'Content-Type': 'application/javascript' }, body: fs.readFileSync(path.join(ROOT, 'events', 'config.js'), 'utf8').replace(/xmasPublic: "auto"/, 'xmasPublic: false') });
     if (u.pathname.startsWith('/christmas/')) xmFetches.push(u.pathname);
     const f = path.join(ROOT, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname));
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
@@ -139,9 +141,9 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await ctx.close();
   }
 
-  console.log('--- public countdown: reaching zero (Christmas event not switched on for everyone)');
+  console.log('--- public countdown: reaching zero (Christmas event not switched on for everyone: xmasPublic false)');
   {
-    const { ctx, p, errs } = await pubOpen({ time: T('2026-11-30T23:55:00Z') , returning: true });
+    const { ctx, p, errs } = await pubOpen({ time: T('2026-11-30T23:55:00Z') , returning: true, xmasPublicFalse: true });
     await p.waitForSelector('#sl-ev-banner', { timeout: 60000 });
     await p.waitForFunction(() => SL_EVENTS.time.trusted(), null, { timeout: 30000 });
     await p.click('#sl-ev-banner'); await p.waitForSelector('#sl-ev-cd .sl-ev-clock');
@@ -161,17 +163,15 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await p.keyboard.press('Escape');
     await p.evaluate(() => window.scrollTo(0, 0));
     await shot(p, 'public-zero-banner');
-    // the separate Christmas release switches the event on: then (and only then) the button appears and works
-    await p.evaluate(() => { SL_EVENTS.cfg.xmasPublic = true; window.SL_XMAS_OPEN = () => { window.__xmOpened = (window.__xmOpened || 0) + 1; }; });
-    await p.clock.runFor(600);
-    ok(/Explore the Christmas event/.test(await p.textContent('#sl-ev-banner')), 'with xmasPublic on and the event there, the banner offers "Explore the Christmas event"');
+    // switching the event on (xmasPublic true): it goes live at once - the Advent Calendar loads and the button opens it
+    await p.evaluate(() => { SL_EVENTS.cfg.xmasPublic = true; });
+    await p.clock.runFor(1500);
+    await p.waitForFunction(() => SL_EVENTS.live && SL_EVENTS.advent && /Explore the Christmas event/.test(document.getElementById('sl-ev-banner').textContent), null, { timeout: 30000 });
+    ok(true, 'with xmasPublic on, the event goes live and the banner offers "Explore the Christmas event"');
     await p.click('#sl-ev-banner'); await p.waitForSelector('#sl-ev-cd .sl-ev-cta');
     await p.click('#sl-ev-cd .sl-ev-cta');
-    ok(await p.evaluate(() => window.__xmOpened === 1), 'and its button opens the Christmas event');
+    ok(!!(await p.waitForSelector('#sl-ev-adv', { timeout: 10000 }).catch(() => null)), 'and its button opens the Advent Calendar');
     await p.keyboard.press('Escape');
-    await p.evaluate(() => { SL_EVENTS.cfg.xmasPublic = true; delete window.SL_XMAS_OPEN; });
-    await p.clock.runFor(600);
-    ok(!/Explore/.test(await p.textContent('#sl-ev-banner')), 'xmasPublic on but nothing to open: still no dead button');
     ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
     await ctx.close();
   }
@@ -182,9 +182,11 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await p.waitForSelector('#sl-ev-banner', { timeout: 60000 });
     await p.waitForFunction(() => SL_EVENTS.time.trusted(), null, { timeout: 30000 });
     await p.waitForTimeout(400);
+    // (xmasPublic "auto": the event switched itself on at 1 December 00:00 - tests/launch-dec1.js has the details)
+    await p.waitForFunction(() => SL_EVENTS.live && SL_EVENTS.advent && /Explore/.test(document.getElementById('sl-ev-pub').textContent), null, { timeout: 30000 });
     const t = await p.textContent('#sl-ev-pub');
-    ok(/coming to SnakeList soon/.test(t) && /Time until Christmas/i.test(t) && /Coming soon/i.test(t), 'banner: coming soon, counting to Christmas');
-    ok(evFetches.every((f) => PUB_OK.test(f)), 'countdown files only');
+    ok(/Explore the Christmas event/.test(t) && /Time until Christmas/i.test(t) && /Live now · door 5 open/i.test(t), 'banner: live, door 5 open, counting to Christmas');
+    ok(evFetches.every((f) => PUB_OK.test(f) || /^\/events\/(advent-logic|advent|achievements|subscribe|cursor)\.js$/.test(f)) && !evFetches.some((f) => /newyear/.test(f)), 'the event\'s own files, no New Year preview');
     await p.evaluate(() => window.scrollTo(0, document.getElementById('sl-ev-pub').getBoundingClientRect().top + scrollY - 120));
     await p.waitForTimeout(300);
     ok(await noOverflow(p), 'no sideways scrolling on a phone');
@@ -240,6 +242,8 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await shot(p, 'countdown-final-seconds');
     const s1 = await p.textContent('#sl-ev-cd [data-u="s"]');
     await p.clock.runFor(9000);
+    // (the server's Date header is whole seconds, so the trusted clock can sit up to a second behind: give it 2 s more)
+    for (let i = 0; i < 8 && !(await p.$('#sl-ev-cd .sl-ev-burst')); i++) await p.clock.runFor(250);
     ok(await p.evaluate(() => !!document.querySelector('#sl-ev-cd .sl-ev-burst .sl-ev-boom')), 'reaching zero plays the completion burst');
     ok(/has begun|SnakeList Christmas is here!/.test(await p.textContent('#sl-ev-cd .sl-ev-burst')), 'burst says the event has begun (was ' + s1 + 's)');
     await shot(p, 'countdown-zero-burst');

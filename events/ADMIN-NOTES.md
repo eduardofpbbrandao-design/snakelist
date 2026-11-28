@@ -55,3 +55,16 @@ Delete the `complimentary` document (or set `status` to `canceled`), and run the
 A button or a hidden code in the app that grants a subscription could be found and used by anyone, and it
 would mean the app pretends a purchase happened. Keeping it as an admin-only step in the console is safe
 and honest.
+
+## Christmas 2026 goes live by itself (1 December 00:00 Lisbon)
+
+`events/config.js` has `xmasPublic: "auto"`: at the xmas2026 `start` (2026-12-01T00:00:00Z = midnight in Lisbon) the
+event switches itself on for every visitor, judged by the server's time (the Date header, `events/core.js`), so
+nothing has to be deployed at midnight. Before that, visitors get only the public countdown.
+
+- From the start: the Advent Calendar, seasonal achievements, cursor and subscriber page load for everyone, and the
+  Christmas decorations (`christmas/`) load from start to end. A page left open at midnight switches over by itself.
+- `?christmas=off` turns the decorations off for that browser tab; `?christmas` still opens the preview before the start.
+- To stop it: set `xmasPublic: false` and rebuild (`python3 build-site.py`, `python3 build_species.py`) - the builds
+  copy the dates into the decorations switch (`tools/xmas_live.py`). `true` switches it on now, whatever the date.
+- Tests: `node tests/launch-dec1.js` (simulated dates, no real accounts).

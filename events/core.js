@@ -39,10 +39,19 @@
   EV.event = function (id) { return CFG.events.filter(function (e) { return e.id === id; })[0] || null; };
   // the events this page may show: all of them in the preview, only config.js publicEvents in public mode
   function shown(e) { return !PUB || (CFG.publicEvents || []).indexOf(e.id) >= 0; }
+  // is the Christmas event switched on for this viewer? Always in the preview; in public mode per config.js xmasPublic:
+  // true, false, or "auto" = from the xmas2026 start by the TRUSTED time (no server time yet = not yet). After the
+  // event's end it stays true, so what people earned (rewards, achievements, cursors) is still shown.
+  EV.xmasOn = function (now) {
+    if (!PUB) return true;
+    var c = CFG.xmasPublic; if (c === true) return true; if (c !== "auto") return false;
+    if (now === undefined) now = EV.time.now();
+    var x = EV.event("xmas2026"); return !!x && now != null && now >= EV.ms(x.start);
+  };
   // what opens the Christmas event from the countdown's button, or null when nothing can (then no button is shown):
-  // in the preview the Advent Calendar; in public mode only once config.js xmasPublic is true AND the event is there
+  // in the preview the Advent Calendar; in public mode only once the event is switched on (EV.xmasOn) AND it is there
   EV.xmasOpener = function () {
-    if (PUB && !CFG.xmasPublic) return null;
+    if (PUB && !EV.xmasOn()) return null;
     if (EV.advent && EV.advent.open) return EV.advent.open;
     return PUB && typeof window.SL_XMAS_OPEN === "function" ? window.SL_XMAS_OPEN : null;
   };
@@ -92,6 +101,10 @@
         if (!isFinite(d)) throw new Error("no Date header");
         // the header is whole seconds, stamped about halfway through the round trip
         T.base = d + 500 + (t1 - t0) / 2; T.perf = t1; T.source = "server"; T.failed = false; T.at = t1;
+        // how far this device's clock is from the server's, for the next page load's early guesses only
+        // (tools/xmas_loader.js and tools/events_loader.js decide what to fetch before there is a server time;
+        // nothing unlocks from it - everything is checked again against the server's time here)
+        EV.ls.set("sl-ev-skew", Math.round(T.base - Date.now()));
         EV.emit("time", EV.time.now());
         return EV.time.now();
       }).catch(function (e) { T.failed = true; EV.emit("time", null); return null; }).then(function (v) { T.pending = null; return v; });
@@ -157,7 +170,9 @@
     if (id === A.uid) return;
     A.uid = id; S.real = false; S.realEnd = null;
     if (A.unsubSub) { try { A.unsubSub(); } catch (e) {} A.unsubSub = null; }
-    if (id && !PUB) watchSubscription(id);   // public mode: subscriptions aren't live, so they're never looked up
+    // public mode: a subscription is only looked up once the Christmas event is live for everyone (EV.live) - and
+    // then only the server-written customers/{uid}/subscriptions, never the preview's TEST switch
+    if (id && (!PUB || EV.live)) watchSubscription(id);
     EV.emit("auth", u); EV.emit("sub", EV.isSubscriber());
   }
   setInterval(authTick, 1500); setTimeout(authTick, 0);
@@ -182,7 +197,7 @@
   // the preview-only TEST switch: local to this browser, labelled everywhere, never written to the account
   EV.testMode = function () { return !!(window.SL_EV && window.SL_EV.on) && EV.ls.get("sl-ev-test-sub", 0) === 1; };
   EV.setTestMode = function (on) { if (on) EV.ls.set("sl-ev-test-sub", 1); else EV.ls.del("sl-ev-test-sub"); EV.emit("sub", EV.isSubscriber()); EV.emit("mode"); };
-  EV.isSubscriber = function () { return !PUB && (S.real || EV.testMode()); };
+  EV.isSubscriber = function () { return (!PUB || EV.live) && (S.real || EV.testMode()); };
   EV.subscription = function () { return { active: EV.isSubscriber(), real: S.real, test: EV.testMode(), periodEnd: S.realEnd }; };
 
   /* ---------------- panels (the same size and look as the Achievements panel) ---------------- */
@@ -226,4 +241,42 @@
   // the official SnakeList S (the page's own #mark-snake), placed in a box
   EV.mark = function (x, y, w, extra) { return '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + (w * 0.93) + '" viewBox="-23.5 2 156 145.5"' + (extra || "") + '><use href="#mark-snake"></use></svg>'; };
   EV.hooks = {};   // other helpers (the Cabin) can register mount points here; see advent.js
+
+  /* ---------------- going live by itself (config.js xmasPublic "auto") ----------------
+     Public mode starts with the countdown only. The moment the TRUSTED time reaches the Christmas event's start (at
+     page load, or with the page open at midnight) the rest of the event loads for everyone - the Advent Calendar,
+     the seasonal achievements, the subscriber page and the cursor - and EV.live turns true ("live" is emitted).
+     Before that nothing more is fetched. The Christmas decorations (tools/xmas_loader.js) are checked against the
+     same time: switched on from start to end, and - if this device's clock had them on too early - vetoed with one
+     reload, so nothing shows before the start. */
+  EV.live = false;
+  var MODS = ["advent-logic", "advent", "achievements", "subscribe", "cursor"];
+  function goLive() {
+    if (EV.live || !PUB) return;
+    var w = window.SL_EV; if (!w || !w.js) return;
+    EV.live = w.live = true;
+    D.documentElement.classList.add("sl-ev-pub-live");   // (not "sl-ev-live": that is the LIVE pill in events.css)
+    MODS.forEach(function (n) { if (n !== "advent-logic" || !window.SL_ADVENT_LOGIC) w.js(n); });
+    A.uid = undefined; authTick();                // a signed-in account's subscription is looked up now (verified only)
+    EV.emit("live", true);
+  }
+  function decorations(now) {
+    var W = window.SL_XMAS_WINDOW; if (!W || now == null || CFG.xmasPublic === false) return;
+    if (now >= W[0] && now < W[1]) { if (!window.XM && !window.SL_XMAS_OFF && window.SL_XMAS_LIVE) window.SL_XMAS_LIVE(now); return; }
+    // on too early (this device's clock is ahead, and nobody asked for the preview): off again, with one reload
+    if (now < W[0] && window.XM && window.XM.auto) {
+      try {
+        if (sessionStorage.getItem("sl-xmas-vetoed") === "1") return;
+        sessionStorage.setItem("sl-xmas-veto", String(W[0])); sessionStorage.setItem("sl-xmas-vetoed", "1");
+      } catch (e) { return; }
+      location.reload();
+    }
+  }
+  function liveTick() {
+    var now = EV.time.now(); if (now == null) return;
+    decorations(now);
+    if (PUB && !EV.live && EV.xmasOn(now)) goLive();
+  }
+  EV.on("time", liveTick);
+  setInterval(function () { if (!D.hidden) liveTick(); }, 1000);
 })();

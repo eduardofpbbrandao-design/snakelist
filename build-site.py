@@ -145,6 +145,9 @@ head = head.replace("__SL_UPDATE_CHECK__", UPDATE_CHECK, 1)
 head = head.replace("<script>/*SLC*/</script>", "<script>" + open("sl-consent.js", encoding="utf-8").read().replace("</script", "<\\/script") + "</script>", 1)
 # the Christmas preview switch (tools/xmas_loader.js): does nothing unless the visitor opens ?christmas
 _xm = open("tools/xmas_loader.js", encoding="utf-8").read().split("*/", 1)[1].strip()
+# ... and, with events/config.js xmasPublic "auto", on by itself during the event (tools/xmas_live.py reads its dates)
+import sys as _sys; _sys.path.insert(0, "tools"); import xmas_live as _xl
+_xm = _xm.replace("__XMLIVE__", _xl.window_js())
 # the events preview switch (tools/events_loader.js): does nothing unless the visitor opens ?preview=events
 import hashlib as _hl, glob as _gl
 # the previews registry (tools/previews.js): which previews are on here / in the account - before the events switch

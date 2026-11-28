@@ -28,11 +28,15 @@ function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css
 ["config","advent-logic","core","art","countdown","advent","achievements","subscribe","cursor","newyear"].forEach(function(n){js(n)})}
 window.SL_EV_PREVIEW_LOAD=function(){if(window.SL_EV)return!!window.SL_EV.on;full();return true};
 if(on){full();return}
+// someone who took part in the Christmas event (progress kept in this browser): its modules keep loading after it ends
+function had(){try{for(var i=0;i<S.length;i++)if(/^sl-ev-(advent|ach|cur)/.test(S.key(i)))return true}catch(e){}return false}
 var ran=0;function start(){if(ran)return;ran=1;var idle=window.requestIdleCallback||function(f){setTimeout(f,60)};
-setTimeout(function(){idle(function(){if(window.SL_EV)return;js("config",function(){var C=window.SL_EVENTS_CONFIG,t=Date.now(),M=2*864e5;
+setTimeout(function(){idle(function(){if(window.SL_EV)return;js("config",function(){var C=window.SL_EVENTS_CONFIG,t=Date.now(),M=2*864e5,x;
+try{t+=+S.getItem("sl-ev-skew")||0}catch(e){}
 if(!C||!C.publicCountdown||window.SL_EV)return;
-if(!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M}))return;
-window.SL_EV={on:false,pub:true,root:root};h.classList.add("sl-ev-pub");css();["core","art","countdown"].forEach(function(n){js(n)})})},{timeout:4000})},1500)}
+x=C.xmasPublic&&(C.events||[]).filter(function(e){return e.id==="xmas2026"})[0];
+if(!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M})&&!(x&&t>=Date.parse(x.start)-M&&had()))return;
+window.SL_EV={on:false,pub:true,root:root,js:js};h.classList.add("sl-ev-pub");css();["core","art","countdown"].forEach(function(n){js(n)})})},{timeout:4000})},1500)}
 function hero(){var x=d.getElementById("sl-hero");if(window.__heroEntered||!x||x.hidden||window.__slCdFinPv)start();else d.addEventListener("sl-hero-entered",start,{once:true})}
 if(window.__introDone)hero();else{d.addEventListener("sl-intro-done",hero,{once:true});
 window.addEventListener("load",function(){setTimeout(function(){if(!window.__introDone&&!d.getElementById("intro"))start()},60000)})}}catch(e){}})();

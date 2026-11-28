@@ -16,12 +16,19 @@
     // are counted down, and nothing about subscriptions, early access, Advent, Cabin or cursor is shown in it.
     publicCountdown: true,
     publicEvents: ["xmas2026"],
-    // is the Christmas event itself (Advent Calendar, Cabin...) switched on for everyone? It is released separately
-    // (planned for 1 December). While false, the public countdown never shows an "Explore the Christmas event"
-    // button - at zero it says the event is coming today (countdown.publicToday / publicSoon) instead. When true,
-    // the button shows only if something can open the event: SL_EVENTS.advent, or window.SL_XMAS_OPEN() provided
-    // by that release.
-    xmasPublic: false,
+    // is the Christmas event itself (Advent Calendar, Cabin, decorations...) switched on for everyone?
+    //   "auto" - it switches itself on at the event's start (xmas2026 start below, 1 December 00:00 Lisbon), judged
+    //            by the trusted server time (events/core.js EV.time), so nothing has to be deployed at midnight and
+    //            nothing shows early. Before the start every visitor gets only the public countdown, as before.
+    //            From the start the full event loads for everyone (Advent Calendar, seasonal achievements, cursor,
+    //            subscriber page) and, from start to end, the Christmas decorations (tools/xmas_loader.js); after the
+    //            end, what people earned stays theirs (the event modules keep loading for anyone with progress).
+    //   false  - never for the public (the countdown says the event is coming today / soon at zero instead).
+    //   true   - on for everyone now, whatever the date (a manual override).
+    // The "Explore the Christmas event" button shows only if something can open the event: SL_EVENTS.advent, or
+    // window.SL_XMAS_OPEN(). The website's builds read this value and the xmas2026 dates (build-site.py,
+    // build_species.py, tools/build_artifact.py via tools/xmas_live.py) - rebuild after changing them.
+    xmasPublic: "auto",
     // where the trusted clock comes from: a HEAD request to this page; the server's Date header is the time
     timeProbe: "",              // "" = this page's own address
     timeResync: 10 * 60 * 1000, // ms between re-checks while the page stays open
@@ -93,7 +100,9 @@
           publicSoon: "The Christmas event is coming to SnakeList soon",
           publicZero: "December is here!",                 // the words in the burst at zero
           after: [
-            { at: "2026-12-25T00:00:00Z", label: "Time until Christmas" },
+            // done: the words in the burst at zero; dayOf: the countdown's greeting for the 24 hours from that moment
+            // (Christmas Day: from 25 December 00:00 Lisbon = 00:00 UTC), while the clock counts on to New Year
+            { at: "2026-12-25T00:00:00Z", label: "Time until Christmas", done: "Merry Christmas!", dayOf: "Merry Christmas from SnakeList!" },
             // local: true - midnight in each viewer's own time zone (not one instant for everybody)
             { at: "2027-01-01T00:00:00Z", local: true, label: "Time until New Year" }
           ]
