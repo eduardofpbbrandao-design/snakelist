@@ -11,6 +11,44 @@
   window.SL_DSW = function (a, b) { return d.classList.contains("sl-pv-design") ? b : a; };
 })();
 </script>
+<script>
+// The opening: decided here, in the head, before anything is painted - the browser can paint SnakeList's light
+// background while the body is still arriving (seen on a slow connection: two pale frames before the dark opening).
+// came back to SnakeList from one of its own pages (Back, or a link like "Open in SnakeList"
+// or the logo) within half an hour, with no ?link asking for something particular: SnakeList
+// carries on where you were instead of starting over (a refresh still starts at the top)
+// v6.11: the page was reloaded within a minute of the opening having played (by anything - a sync, an update, Restart):
+// the opening is not played a second time, SnakeList opens straight on the photo
+window.SL_QUICK_REOPEN = (function () {
+  try { var n = performance.getEntriesByType("navigation")[0]; if (!n || n.type !== "reload" || /[?&](sp|map|f|hab|type|fam|q)=/.test(location.search)) return false;
+    var t = +sessionStorage.getItem("sl-opening-at") || 0; return t > 0 && Date.now() - t < 60000; } catch (e) { return false; }
+})();
+window.SL_CAME_BACK = (function () {
+  try {
+    var n = performance.getEntriesByType("navigation")[0], t = n && n.type;
+    if (t === "back_forward") return true;
+    // batch110 (mobile): a phone put SnakeList away in the background and has now loaded it again - the browser threw the
+    // page away to save memory (document.wasDiscarded), or the installed app was reopened within 5 minutes of being left:
+    // you carry on where you were, the opening does not play again
+    if (!/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search)) {
+      if (document.wasDiscarded) return true;
+      var app = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      var away = +localStorage.getItem("sl-hidden-at") || 0;
+      if (app && away && Date.now() - away < 5 * 60000 && (t === "navigate" || t === "reload")) return true;
+    }
+    if (t !== "navigate" || location.search) return false;
+    var r = document.referrer ? new URL(document.referrer) : null;
+    if (!r || r.origin !== location.origin) return false;
+    if (/^\/(index\.html)?$/.test(r.pathname)) return false;
+    var s = JSON.parse(sessionStorage.getItem("sl-list-pos") || "null");
+    return !!(s && s.t && Date.now() - s.t < 12 * 3600 * 1000);
+  } catch (e) { return false; }
+})();
+// the opening will play: its dark green is the page's background from the very first frame (the browser can paint the page's
+// light background before the opening itself has arrived - a pale flash at the start); the opening's own script keeps it
+// (sl-intro-lock, same rule) and takes it off when the opening ends
+try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_CAME_BACK || window.SL_QUICK_REOPEN)) document.documentElement.classList.add("sl-intro-lock"); } catch (e) {}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,20 +191,26 @@
   .intro {
     position: fixed; inset: 0; z-index: 50;
     display: flex; align-items: center; justify-content: center;
-    overflow: hidden; background: #08180f;
-    /* v4.93: not an empty dark screen - a soft glow of SnakeList green the photographs rise out of */
-    background: radial-gradient(85% 70% at 50% 46%, #1d5234 0%, #12371f 42%, #0a2013 75%, #06140b 100%);
+    overflow: hidden; background: transparent;
   }
+  /* v4.93: not an empty dark screen - a soft glow of SnakeList green the photographs rise out of. (It is a layer of its own,
+     under everything else in the opening, so it can fade away with the wall when the opening hands over to the photo - it used
+     to vanish in one frame there, the thin gaps between the photos switching from dark green to the photo at once.) */
+  .intro::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(85% 70% at 50% 46%, #1d5234 0%, #12371f 42%, #0a2013 75%, #06140b 100%); }
   /* held on its first frame only for the moment it takes the script just under it to run (v5.73: it no longer waits for
      the rest of the page, the big photo or the downloaded fonts - it starts the moment it is on screen) */
   .intro.intro-hold, .intro.intro-hold * { animation-play-state: paused !important; }
+  /* (the soft green light alone may already open while the photos are being made ready - it is only light, so the start is
+     never an empty screen; everything else starts together, on one clock, once the photos and the logo's letters are ready) */
+  .intro.intro-hold::before { animation-play-state: running !important; }
   /* v5.52: a loading screen - v5.73: only if the opening itself can't start yet after half a second */
   .intro-loading { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px;
     font: 600 15px/1.3 'Inter', system-ui, sans-serif; color: #dff3d6; letter-spacing: .01em; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
   .intro-loading i { width: 30px; height: 30px; border-radius: 50%; border: 3.5px solid rgba(155,224,124,.25); border-top-color: #9be07c; box-sizing: border-box; animation: sl-introspin .8s linear infinite; }
   /* v5.73: only if the opening still can't start after half a second (never on a normal load). An animation, not a
      transition: a transition never runs on the first frame, so the words used to show at once, from the very first frame */
-  .intro.intro-hold .intro-loading { animation: sl-ld-in .25s ease .5s both; }
+  .intro.intro-hold .intro-loading { animation: sl-ld-in .25s ease 1.1s both; } /* (the opening waits up to 2.5 s for its photos) */
   @keyframes sl-ld-in { from { opacity: 0; } to { opacity: 1; } }
   .intro.intro-hold .intro-loading, .intro.intro-hold .intro-loading i { animation-play-state: running !important; }
   @keyframes sl-introspin { to { transform: rotate(360deg); } }
@@ -187,17 +231,27 @@
      plays that was a bright pale stripe down the right of the dark opening on computers; it now has the opening's darkest green */
   /* ...and the page under the opening (body, .sl-root) is that green too while it plays: before the opening itself had arrived the
      browser could paint SnakeList's light background for a frame - a pale flash at the very start */
-  html.sl-intro-lock, html.sl-intro-lock body, html.sl-intro-lock .sl-root { background: #06140b; }
+  /* (the very ground of the opening - its green light (.intro::after) under its dark wash (.photo-scrim) - so the frames before the
+     opening itself has arrived already look exactly like its first frame: no flat dark step, no change when it arrives) */
+  html.sl-intro-lock { background-color: #06140b; background-attachment: fixed; background-image:
+    radial-gradient(46% 30% at 50% 50%, rgba(6,20,12,0.62) 0%, rgba(6,20,12,0.42) 55%, rgba(6,20,12,0) 100%),
+    radial-gradient(120% 90% at 50% 50%, rgba(8,24,15,0.22) 40%, rgba(8,24,15,0.55) 100%),
+    linear-gradient(180deg, rgba(18,66,38,0.18), rgba(8,24,15,0.32)),
+    radial-gradient(85% 70% at 50% 46%, #1d5234 0%, #12371f 42%, #0a2013 75%, #06140b 100%); }
+  html.sl-intro-lock body, html.sl-intro-lock .sl-root { background: transparent; }
   /* the tick: a GPU layer of its own and a softer, longer draw */
   .intro-box { transform: translateZ(0); backface-visibility: hidden; }
   /* v4.92: a plain, slower crossfade (no zoom) - the photo underneath is already drawn, so nothing flashes */
   .intro-wipe { opacity: 0; transition: opacity 0.8s cubic-bezier(.4,0,.2,1); pointer-events: none; }
   /* v4.92: the wall and its shade dissolve into the photo while the logo glides down to its place on it */
-  .intro.intro-glide { background: transparent; transition: background-color 1s cubic-bezier(.4,0,.2,1); }
+  /* the hand-over: the dark ground and the green light fade with the wall (same length as the wall's fade, --gl) */
+  .intro.intro-glide::after { opacity: 0; transition: opacity var(--gl, 1s) cubic-bezier(.4,0,.2,1) var(--gd, 0s); }
+  .intro.intro-glide::before { animation: intro-light-out var(--gl, 1s) cubic-bezier(.4,0,.2,1) var(--gd, 0s) both; }
+  @keyframes intro-light-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1); } }
   .intro.intro-glide .photo-zoom, .intro.intro-glide .photo-scrim { opacity: 0; transition: opacity 1.1s cubic-bezier(.4,0,.2,1), scale 1.3s cubic-bezier(.3,0,.2,1); }
-  .intro.intro-glide .photo-zoom { scale: 1.06; } /* v4.93: a slow push through the wall into the photo */
+  .intro.intro-glide:not(.intro-glide-js) .photo-zoom { scale: 1.06; } /* v4.93: a slow push through the wall into the photo */
   .intro.intro-glide.intro-wipe { transition: opacity 0.22s ease; } /* v4.93: a quick hand-over, no double logo */
-  .intro.intro-glide-js .photo-zoom, .intro.intro-glide-js .photo-scrim { transition: none; } /* v6.11: moved frame by frame (see fade()) */
+  .intro.intro-glide-js .photo-zoom, .intro.intro-glide-js .photo-scrim { transition: none; } /* moved by the opening's own timeline (see fade()) */
   .intro-line { transform-origin: 50% 50%; will-change: transform; }
   .intro-gone { display: none; }
 
@@ -354,8 +408,17 @@
     .intro-box .tick-wipe, .intro-box .tick-unwipe { transform: none; animation: none; -webkit-mask-image: none; mask-image: none; }
     .intro-box .tick-detail, .tick-dia, .tick-rattle { opacity: 1; animation: none; }
     .intro-title { color: #9fe08a; }
-    .intro-wipe { transition: none; }
   }
+  /* reduced motion (the system setting, or Settings > Reduce motion): nothing moves - the photos and the logo fade in together,
+     in place, and later the opening fades into the photo (the timeline in the opening's script does the fades) */
+  @media (prefers-reduced-motion: reduce) { .intro.intro-hold .photo-wall .ph, .intro.intro-hold .intro-box, .intro.intro-hold .intro-title { opacity: 0; }
+    .photo-wall .ph, .intro-box, .intro-title { transition: opacity 0.7s ease; } }
+  html.sl-calm .photo-wall .ph, html.sl-calm .intro-box, html.sl-calm .intro-title { transition: opacity 0.7s ease; }
+  html.sl-calm .photo-zoom, html.sl-calm .photo-wall, html.sl-calm .photo-wall .ph, html.sl-calm .intro-box, html.sl-calm .intro-title, html.sl-calm .intro::before, html.sl-calm .photo-scrim::after { animation: none; }
+  html.sl-calm .photo-wall .ph, html.sl-calm .intro-box, html.sl-calm .intro-title, html.sl-calm .intro::before { opacity: 1; transform: none; }
+  html.sl-calm .intro.intro-hold .photo-wall .ph, html.sl-calm .intro.intro-hold .intro-box, html.sl-calm .intro.intro-hold .intro-title { opacity: 0; }
+  html.sl-calm .intro-box .tick-wipe, html.sl-calm .intro-box .tick-unwipe { transform: none; animation: none; -webkit-mask-image: none; mask-image: none; }
+  html.sl-calm .intro-box .tick-detail { opacity: 1; animation: none; }
 
   .sl-header { max-width: 900px; margin: 0 auto 22px; }
   .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--moss); margin: 0 0 6px; }
@@ -2148,23 +2211,27 @@
     // Chosen here, at the very top, so its download starts at once (a preload); the photo screen below puts it in place.
     // [file name, common name, scientific name, its SnakeList page, widths made, photo credit] - species-photos/hero/CREDITS.txt
     (function () {
-      var P = window.SL_HERO_PHOTOS = [["rough-green-hq", "Smooth Green Snake", "Opheodrys vernalis", "smooth-green-snake-opheodrys-vernalis", [900, 1400, 2000, 2560], "", {"pm": "81% 50%"}], ["corallus-hortulana", "Amazon Tree Boa", "Corallus hortulana", "amazon-tree-boa-corallus-hortulana", [900, 1400, 1920], "Photo: Geoff Gallice, CC BY 2.0 (Wikimedia Commons)", {"pm": "0% 50%"}], ["morelia-viridis", "Green Tree Python", "Morelia viridis", "green-tree-python-morelia-viridis", [900, 1400, 1920], "Photo: JJ Harrison, CC BY-SA 3.0 (Wikimedia Commons)", {"pm": "50% 50%"}], ["dendroaspis-angusticeps", "Green Mamba", "Dendroaspis angusticeps", "green-mamba-dendroaspis-angusticeps", [900, 1400, 1920], "Photo: Holger Krisp, CC BY 3.0 (Wikimedia Commons)", {"pm": "29% 50%"}], ["naja-kaouthia", "Monocled Cobra", "Naja kaouthia", "monocled-cobra-naja-kaouthia", [900, 1400, 1920], "Photo: Charles J. Sharp, CC BY-SA 4.0 (Wikimedia Commons)", {"pm": "24% 50%"}], ["oxybelis-aeneus", "Brown Vinesnake", "Oxybelis aeneus", "brown-vinesnake-oxybelis-aeneus", [900, 1400, 1920], "Photo: Brian Gratwicke, CC BY 2.0 (Wikimedia Commons)", {"pm": "14% 50%"}], ["zamenis-scalaris", "Ladder Snake", "Zamenis scalaris", "ladder-snake-zamenis-scalaris", [900, 1400, 1920], "Photo: Benny Trapp (crop: Papa Lima Whiskey 2), CC BY 3.0 (Wikimedia Commons)", {"pm": "24% 50%"}], ["echis-omanensis", "Oman Saw-scaled Viper", "Echis omanensis", "oman-saw-scaled-viper-echis-omanensis", [900, 1400, 1920], "Photo: Arabella Willing, CC BY 4.0 (iNaturalist)", {"lg": [0.6, 0.9, 0.6], "pm": "11% 50%"}], ["farancia-erytrogramma", "Rainbow Snake", "Farancia erytrogramma", "rainbow-snake-farancia-erytrogramma", [900, 1400, 1920], "Photo: Joshua Liverman, CC BY 4.0 (iNaturalist)", {"pm": "76% 50%"}], ["agkistrodon-contortrix", "Copperhead", "Agkistrodon contortrix", "copperhead-agkistrodon-contortrix", [900, 1400, 1920], "Photo: Alan Rockefeller, CC BY 4.0 (iNaturalist)", {"pm": "76% 50%"}], ["ahaetulla-prasina", "Asian Vine Snake", "Ahaetulla prasina", "asian-vine-snake-ahaetulla-prasina", [900, 1400, 1920], "Photo: Eric Lopes, CC BY-SA 4.0 (iNaturalist)", {"lg": [0.6, 0.9, 0.42], "pm": "100% 50%"}], ["corallus-caninus", "Emerald Tree Boa", "Corallus caninus", "emerald-tree-boa-corallus-caninus", [900, 1400, 1920], "Photo: eloise kerroux, CC BY 4.0 (iNaturalist)", {"pm": "37% 50%"}], ["trimeresurus-insularis", "White-lipped Island Pitviper", "Trimeresurus insularis", "white-lipped-island-pitviper-trimeresurus-insularis", [900, 1400, 1920], "Photo: James Hunt, CC BY 4.0 (iNaturalist)", {"pm": "71% 50%"}], ["lampropeltis-gentilis", "Central Plains Milksnake", "Lampropeltis gentilis", "central-plains-milksnake-lampropeltis-gentilis", [900, 1400, 1920], "Photo: evangrimes, CC BY 4.0 (iNaturalist)", {"lg": [0.6, 0.9, 0.42], "pm": "100% 50%"}], ["micrurus-tener", "Texas Coral Snake", "Micrurus tener", "texas-coral-snake-micrurus-tener", [900, 1400, 1920], "Photo: Brady Reed, CC0 (iNaturalist)", {"lg": [0.6, 0.9, 0.42], "pm": "100% 50%", "lgm": [0.9, 1.12, 0.5]}]];
+      var P = window.SL_HERO_PHOTOS = [["corallus-hortulana", "Amazon Tree Boa", "Corallus hortulana", "amazon-tree-boa-corallus-hortulana", [900, 1400, 1920], "Photo: Geoff Gallice, CC BY 2.0 (Wikimedia Commons)", {"pm": "0% 50%", "fo": [0.33, 0.16], "lgm": [0.88, 1.18, 0.5]}], ["morelia-viridis", "Green Tree Python", "Morelia viridis", "green-tree-python-morelia-viridis", [900, 1400, 1920], "Photo: JJ Harrison, CC BY-SA 3.0 (Wikimedia Commons)", {"pm": "32% 50%", "fo": [0.465, 0.385], "lgm": [0.88, 1.18, 0.5]}], ["dendroaspis-angusticeps", "Green Mamba", "Dendroaspis angusticeps", "green-mamba-dendroaspis-angusticeps", [900, 1400, 1920], "Photo: Holger Krisp, CC BY 3.0 (Wikimedia Commons)", {"pm": "0% 50%", "fo": [0.355, 0.335], "lgm": [0.88, 1.18, 0.5]}], ["naja-kaouthia", "Monocled Cobra", "Naja kaouthia", "monocled-cobra-naja-kaouthia", [900, 1400, 1920], "Photo: Charles J. Sharp, CC BY-SA 4.0 (Wikimedia Commons)", {"pm": "0% 50%", "fo": [0.39, 0.38], "lgm": [0.88, 1.18, 0.5]}], ["oxybelis-aeneus", "Brown Vinesnake", "Oxybelis aeneus", "brown-vinesnake-oxybelis-aeneus", [900, 1400, 1920], "Photo: Brian Gratwicke, CC BY 2.0 (Wikimedia Commons)", {"pm": "8% 50%", "fo": [0.42, 0.33], "lgm": [0.88, 1.18, 0.5]}], ["zamenis-scalaris", "Ladder Snake", "Zamenis scalaris", "ladder-snake-zamenis-scalaris", [900, 1400, 1920], "Photo: Benny Trapp (crop: Papa Lima Whiskey 2), CC BY 3.0 (Wikimedia Commons)", {"pm": "0% 50%", "fo": [0.345, 0.39], "lgm": [0.88, 1.18, 0.5]}], ["farancia-erytrogramma", "Rainbow Snake", "Farancia erytrogramma", "rainbow-snake-farancia-erytrogramma", [900, 1400, 1920], "Photo: Joshua Liverman, CC BY 4.0 (iNaturalist)", {"pm": "100% 50%", "fo": [0.74, 0.41], "lgm": [0.88, 1.18, 0.5]}], ["agkistrodon-contortrix", "Copperhead", "Agkistrodon contortrix", "copperhead-agkistrodon-contortrix", [900, 1400, 1920], "Photo: Alan Rockefeller, CC BY 4.0 (iNaturalist)", {"pm": "100% 50%", "fo": [0.66, 0.4], "lgm": [0.88, 1.18, 0.5]}], ["ahaetulla-prasina", "Asian Vine Snake", "Ahaetulla prasina", "asian-vine-snake-ahaetulla-prasina", [900, 1400, 1920], "Photo: Eric Lopes, CC BY-SA 4.0 (iNaturalist)", {"lg": [0.6, 0.9, 0.42], "pm": "100% 50%", "fo": [0.655, 0.537], "lgm": [0.88, 1.18, 0.5]}], ["corallus-caninus", "Emerald Tree Boa", "Corallus caninus", "emerald-tree-boa-corallus-caninus", [900, 1400, 1920], "Photo: eloise kerroux, CC BY 4.0 (iNaturalist)", {"pm": "7% 50%", "fo": [0.418, 0.428], "lgm": [0.88, 1.18, 0.5]}], ["trimeresurus-insularis", "White-lipped Island Pitviper", "Trimeresurus insularis", "white-lipped-island-pitviper-trimeresurus-insularis", [900, 1400, 1920], "Photo: James Hunt, CC BY 4.0 (iNaturalist)", {"pm": "53% 50%", "fo": [0.505, 0.25], "lgm": [0.88, 1.18, 0.5]}]];
+      // left out of the rotation and of Settings (kept only so that a photo someone already chose in Settings still opens): rough-green-hq - photographer and licence not recorded; lampropeltis-gentilis - head too small at full screen; micrurus-tener - head too small, at the edge of the frame; echis-omanensis - camouflaged on a busy background: snake and logo hard to read full screen
+      var RETIRED = window.SL_HERO_RETIRED = [["rough-green-hq", "Smooth Green Snake", "Opheodrys vernalis", "smooth-green-snake-opheodrys-vernalis", [900, 1400, 2000, 2560], "", {"pm": "79% 50%", "fo": [0.555, 0.2]}], ["echis-omanensis", "Oman Saw-scaled Viper", "Echis omanensis", "oman-saw-scaled-viper-echis-omanensis", [900, 1400, 1920], "Photo: Arabella Willing, CC BY 4.0 (iNaturalist)", {"lg": [0.6, 0.9, 0.6], "pm": "0% 50%", "fo": [0.4, 0.462]}], ["lampropeltis-gentilis", "Central Plains Milksnake", "Lampropeltis gentilis", "central-plains-milksnake-lampropeltis-gentilis", [900, 1400, 1920], "Photo: evangrimes, CC BY 4.0 (iNaturalist)", {"lg": [0.6, 0.9, 0.42], "pm": "100% 50%", "fo": [0.86, 0.562]}], ["micrurus-tener", "Texas Coral Snake", "Micrurus tener", "texas-coral-snake-micrurus-tener", [900, 1400, 1920], "Photo: Brady Reed, CC0 (iNaturalist)", {"lg": [0.6, 0.9, 0.42], "pm": "100% 50%", "lgm": [0.9, 1.12, 0.5], "fo": [0.862, 0.648]}]];
       // PREVIEW (cinematic opening - preview key "cinematic" or ?opening=cinematic; waiting for Eduardo's OK): the curated pool of
       // opening photos (data/hero-pool.json, copied here by tools/hero_pool.py) is used instead of the list above. Off: nothing changes.
       var CINE = false; try { var oq = /[?&]opening=([a-z]+)/.exec(location.search); CINE = oq ? oq[1] === "cinematic" : localStorage.getItem("sl-art-preview-cinematic") === "1"; } catch (e) {}
       window.SL_CINE_ON = CINE;
       if (CINE) P = window.SL_HERO_PHOTOS = /*HERO_POOL*/[["corallus-hortulana","Amazon Tree Boa","Corallus hortulana","amazon-tree-boa-corallus-hortulana",[900,1400,1920],"Photo: Geoff Gallice, CC BY 2.0 (Wikimedia Commons)",{"pm":"0% 50%","fo":[0.33,0.16]}],["morelia-viridis","Green Tree Python","Morelia viridis","green-tree-python-morelia-viridis",[900,1400,1920],"Photo: JJ Harrison, CC BY-SA 3.0 (Wikimedia Commons)",{"pm":"50% 50%","fo":[0.465,0.385]}],["dendroaspis-angusticeps","Green Mamba","Dendroaspis angusticeps","green-mamba-dendroaspis-angusticeps",[900,1400,1920],"Photo: Holger Krisp, CC BY 3.0 (Wikimedia Commons)",{"pm":"29% 50%","fo":[0.355,0.335]}],["naja-kaouthia","Monocled Cobra","Naja kaouthia","monocled-cobra-naja-kaouthia",[900,1400,1920],"Photo: Charles J. Sharp, CC BY-SA 4.0 (Wikimedia Commons)",{"pm":"24% 50%","fo":[0.39,0.38]}],["oxybelis-aeneus","Brown Vinesnake","Oxybelis aeneus","brown-vinesnake-oxybelis-aeneus",[900,1400,1920],"Photo: Brian Gratwicke, CC BY 2.0 (Wikimedia Commons)",{"pm":"14% 50%","fo":[0.42,0.33]}],["zamenis-scalaris","Ladder Snake","Zamenis scalaris","ladder-snake-zamenis-scalaris",[900,1400,1920],"Photo: Benny Trapp (crop: Papa Lima Whiskey 2), CC BY 3.0 (Wikimedia Commons)",{"pm":"24% 50%","fo":[0.345,0.39]}],["echis-omanensis","Oman Saw-scaled Viper","Echis omanensis","oman-saw-scaled-viper-echis-omanensis",[900,1400,1920],"Photo: Arabella Willing, CC BY 4.0 (iNaturalist)",{"pm":"11% 50%","fo":[0.4,0.462],"lg":[0.6,0.9,0.6]}],["farancia-erytrogramma","Rainbow Snake","Farancia erytrogramma","rainbow-snake-farancia-erytrogramma",[900,1400,1920],"Photo: Joshua Liverman, CC BY 4.0 (iNaturalist)",{"pm":"76% 50%","fo":[0.74,0.41]}],["agkistrodon-contortrix","Copperhead","Agkistrodon contortrix","copperhead-agkistrodon-contortrix",[900,1400,1920],"Photo: Alan Rockefeller, CC BY 4.0 (iNaturalist)",{"pm":"76% 50%","fo":[0.66,0.4]}],["ahaetulla-prasina","Asian Vine Snake","Ahaetulla prasina","asian-vine-snake-ahaetulla-prasina",[900,1400,1920],"Photo: Eric Lopes, CC BY-SA 4.0 (iNaturalist)",{"pm":"100% 50%","fo":[0.655,0.537],"lg":[0.6,0.9,0.42]}],["corallus-caninus","Emerald Tree Boa","Corallus caninus","emerald-tree-boa-corallus-caninus",[900,1400,1920],"Photo: eloise kerroux, CC BY 4.0 (iNaturalist)",{"pm":"37% 50%","fo":[0.418,0.428]}],["trimeresurus-insularis","White-lipped Island Pitviper","Trimeresurus insularis","white-lipped-island-pitviper-trimeresurus-insularis",[900,1400,1920],"Photo: James Hunt, CC BY 4.0 (iNaturalist)",{"pm":"71% 50%","fo":[0.505,0.25]}],["bothriechis-schlegelii","Eyelash Viper","Bothriechis schlegelii","eyelash-viper-bothriechis-schlegelii",[900,1400,1920],"Photo: Daniel Mesa, CC BY (iNaturalist)",{"pm":"72% 50%","fo":[0.72,0.18]}],["bungarus-fasciatus","Banded Krait","Bungarus fasciatus","banded-krait-bungarus-fasciatus",[900,1200],"Photo: Ramit Singal, CC BY (iNaturalist)",{"pm":"66% 50%","fo":[0.66,0.36]}],["craspedocephalus-gramineus","Common Bamboo Viper","Craspedocephalus gramineus","common-bamboo-viper-craspedocephalus-gramineus",[900,1400,1920],"Photo: Tejas M, CC BY (iNaturalist)",{"pm":"55% 50%","fo":[0.55,0.27]}],["dispholidus-typus","Boomslang","Dispholidus typus","boomslang-dispholidus-typus",[900,1177],"Photo: Wynand Uys, CC BY (iNaturalist)",{"pm":"39% 50%","fo":[0.39,0.39]}],["elaphe-quatuorlineata","Four-lined Snake","Elaphe quatuorlineata","four-lined-snake-elaphe-quatuorlineata",[900,1400,1920],"Photo: milan kořínek, CC BY (iNaturalist)",{"pm":"76% 50%","fo":[0.76,0.31]}],["gonyosoma-oxycephalum","Red-Tailed Racer","Gonyosoma oxycephalum","red-tailed-racer-gonyosoma-oxycephalum",[900,1400,1920],"Photo: Bernard DUPONT, CC BY (iNaturalist)",{"pm":"71% 50%","fo":[0.71,0.42]}],["natrix-natrix","Grass Snake","Natrix natrix","grass-snake-natrix-natrix",[900,1400,1920],"Photo: Andreas Eichler, CC BY-SA (iNaturalist)",{"pm":"34% 50%","fo":[0.335,0.465]}],["pseudechis-porphyriacus","Australian Black Snake","Pseudechis porphyriacus","australian-black-snake-pseudechis-porphyriacus",[900,1400,1920],"Photo: Richard Fuller, CC0 (iNaturalist)",{"pm":"56% 50%","fo":[0.56,0.43]}],["tropidolaemus-wagleri","Wagler's Pit Viper","Tropidolaemus wagleri","wagler-s-pit-viper-tropidolaemus-wagleri",[900,1400,1920],"Photo: diego_cue, CC BY-SA (iNaturalist)",{"pm":"52% 50%","fo":[0.52,0.47]}],["vipera-berus","European Adder","Vipera berus","european-adder-vipera-berus",[900,1400,1920],"Photo: Johan Kjær Prehn, CC BY (iNaturalist)",{"pm":"33% 50%","fo":[0.33,0.37]}]]/*END_HERO_POOL*/;
-      // v6.20: the very first visit always opens on the Smooth Green Snake; after that a different photo each visit (never the one
-      // from last time), and the same photo for the whole visit (a reload keeps it)
+      // The very first visit opens on the Asian Vine Snake (v6.20 opened on the Smooth Green Snake, whose photographer and licence
+      // are not recorded); after that a different photo each visit (never the one from last time - sl-hero-last), and the same
+      // photo for the whole visit (sl-hero-now: a reload keeps it).
       // v6.28 (Eduardo): Settings can fix the opening photo - one of these (sl-hero-pick = its file name), or your own photo
-      // ("own", kept on this device in IndexedDB), or Random (nothing saved: the rule below). The first-visit rule only applies
-      // when nothing was chosen.
+      // ("own", kept on this device in IndexedDB), or Random (nothing saved: the rule above). The first-visit rule only applies
+      // when nothing was chosen. A photo chosen earlier that has since left the rotation still opens for whoever chose it.
       var last = null, now = null, want = null; try { last = localStorage.getItem("sl-hero-last"); now = sessionStorage.getItem("sl-hero-now"); want = localStorage.getItem("sl-hero-pick"); } catch (e) {}
-      var find = function (n) { for (var i = 0; i < P.length; i++) if (P[i][0] === n) return i; return -1; };
-      var pick = want && want !== "own" ? find(want) : -1;
-      if (pick < 0) pick = find(now);
-      if (pick < 0) {
-        if (last == null) pick = Math.max(0, find(CINE ? "ahaetulla-prasina" : "rough-green-hq")); // (the cinematic preview: the Asian Vine Snake)
+      var find = function (n, L) { L = L || P; for (var i = 0; i < L.length; i++) if (L[i][0] === n) return i; return -1; };
+      var pick = want && want !== "own" ? find(want) : -1, kept = null;
+      if (pick < 0 && want && want !== "own" && !CINE && find(want, RETIRED) >= 0) kept = RETIRED[find(want, RETIRED)];
+      if (pick < 0 && !kept) pick = find(now);
+      if (pick < 0 && !kept) {
+        if (last == null) pick = Math.max(0, find("ahaetulla-prasina"));
         else { pick = Math.floor(Math.random() * P.length); if (P[pick][0] === last && P.length > 1) pick = (pick + 1 + Math.floor(Math.random() * (P.length - 1))) % P.length; }
         try { localStorage.setItem("sl-hero-last", P[pick][0]); sessionStorage.setItem("sl-hero-now", P[pick][0]); } catch (e) {}
       }
@@ -2173,7 +2240,7 @@
         h.src = "species-photos/hero/" + h[0] + "-" + h[4][h[4].length - 1] + ".webp";
         h.sizes = "(min-aspect-ratio: 1544/1000) 100vw, 155vh"; return h;
       };
-      var h = window.SL_HERO = prep(P[pick]);
+      var h = window.SL_HERO = prep(kept || P[pick]);
       // your own photo: read from this device's storage straight away (a few milliseconds); the photo screen waits for it and
       // falls back to the photo picked above if it is missing
       window.SL_HERO_DB = function () { return new Promise(function (res, rej) { if (!window.indexedDB) return rej(); var r = indexedDB.open("sl-hero", 1);
@@ -2201,40 +2268,7 @@
       try { if (h[6] && h[6].pm) document.documentElement.style.setProperty("--hero-pm", h[6].pm); } catch (e) {} // (its own crop on upright phones)
       try { if (!h.own && !/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search)) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.setAttribute("imagesrcset", h.srcset); l.setAttribute("imagesizes", h.sizes); l.setAttribute("fetchpriority", "high"); document.head.appendChild(l); } } catch (e) {}
     })();
-    // came back to SnakeList from one of its own pages (Back, or a link like "Open in SnakeList"
-    // or the logo) within half an hour, with no ?link asking for something particular: SnakeList
-    // carries on where you were instead of starting over (a refresh still starts at the top)
-    // v6.11: the page was reloaded within a minute of the opening having played (by anything - a sync, an update, Restart):
-    // the opening is not played a second time, SnakeList opens straight on the photo
-    window.SL_QUICK_REOPEN = (function () {
-      try { var n = performance.getEntriesByType("navigation")[0]; if (!n || n.type !== "reload" || /[?&](sp|map|f|hab|type|fam|q)=/.test(location.search)) return false;
-        var t = +sessionStorage.getItem("sl-opening-at") || 0; return t > 0 && Date.now() - t < 60000; } catch (e) { return false; }
-    })();
-    window.SL_CAME_BACK = (function () {
-      try {
-        var n = performance.getEntriesByType("navigation")[0], t = n && n.type;
-        if (t === "back_forward") return true;
-        // batch110 (mobile): a phone put SnakeList away in the background and has now loaded it again - the browser threw the
-        // page away to save memory (document.wasDiscarded), or the installed app was reopened within 5 minutes of being left:
-        // you carry on where you were, the opening does not play again
-        if (!/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search)) {
-          if (document.wasDiscarded) return true;
-          var app = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
-          var away = +localStorage.getItem("sl-hidden-at") || 0;
-          if (app && away && Date.now() - away < 5 * 60000 && (t === "navigate" || t === "reload")) return true;
-        }
-        if (t !== "navigate" || location.search) return false;
-        var r = document.referrer ? new URL(document.referrer) : null;
-        if (!r || r.origin !== location.origin) return false;
-        if (/^\/(index\.html)?$/.test(r.pathname)) return false;
-        var s = JSON.parse(sessionStorage.getItem("sl-list-pos") || "null");
-        return !!(s && s.t && Date.now() - s.t < 12 * 3600 * 1000);
-      } catch (e) { return false; }
-    })();
-    // the opening will play: its dark green is the page's background from the very first frame (the browser can paint the page's
-    // light background before the opening itself has arrived - a pale flash at the start); the opening's own script keeps it
-    // (sl-intro-lock, same rule) and takes it off when the opening ends
-    try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_CAME_BACK || window.SL_QUICK_REOPEN)) document.documentElement.classList.add("sl-intro-lock"); } catch (e) {}
+    // (SL_QUICK_REOPEN, SL_CAME_BACK and the opening's dark first frame (sl-intro-lock) are decided at the very top of the page, in the head)
     // v4.84: the NEW tags are on from the very first frame (the full check, with the version, runs later and can take them off)
     try { if (!localStorage.getItem("sl-new-seen-3d") && +(localStorage.getItem("sl-ver-n") || 0) < 500) document.documentElement.classList.add("sl-new-3d"); } catch (e) {}
     // a refresh starts at the top of the app, not wherever the page was scrolled to
@@ -2900,106 +2934,186 @@
         else requestAnimationFrame(function () { requestAnimationFrame(off); }); };
       var unhideLater = function () {
         if (!document.querySelector("#sl-hero:not([hidden])")) { unhide(); return; }
-        var rest = (window.__heroRevealT || 0) + 3300 - performance.now(); // the photo's slow settle (3.2 s) is over
+        var rest = (window.__heroRevealT || 0) + ((T && T.settle) || 3200) + 100 - performance.now(); // the photo's slow settle is over
         setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(unhide, { timeout: 700 }); else unhide(); }, Math.max(0, rest));
       };
+      // ---- The opening as ONE timeline (Eduardo, many times: "make it smooth") ----
+      // It used to be about a dozen clocks that knew nothing of each other (each wall photo waiting for itself, the logo and tick on
+      // their own CSS clocks, a 2.1 s timer, a "is the page calm yet" poll of up to 3.8 s, a 4.5 s fallback, a glide moved frame by
+      // frame on the page's busy thread, a 0.22 s finish timer, the photo's own 3.2 s settle, a 9 s timer for the words, the 15 s
+      // watchdog). Recorded, that gave: an empty screen, then the logo, then the photos popping in one by one; a long still wall;
+      // a glide in slow motion (a 1.1 s move took 3.7 s while SnakeList was being read in); and on a slow connection a hard cut.
+      // Now:
+      //   hold  - the wall's eight photos are decoded and the logo's letters are in (the green light may already open)
+      //   in    - everything of the wall starts on the same frame (its CSS animations, released together)
+      //   look  - the wall drifts; the hand-over starts at a fixed time after "in" - and only once the photo is decoded
+      //   hand-over - all its moves are Web Animations on transform and opacity, made in one go, so they share one start and the
+      //           graphics chip plays them (SnakeList still arriving cannot slow them down): the logo glides onto the photo's
+      //           identical logo, the wall, its ground and its light fade, the photo layer pulls back around the snake's head
+      //   landed - the photo's own logo is shown under the gliding one and the opening fades (the logo is only ever revealed once)
+      // A returning visitor gets the same opening, shorter; reduced motion: nothing moves - fades only. A scroll, tap or key at any
+      // moment hurries what is left (never cuts it) and then carries on down into SnakeList.
+      var de0 = document.documentElement;
+      var RM = function () { return !!((window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || de0.classList.contains("sl-calm")); };
+      var seen = false; try { seen = localStorage.getItem("sl-intro-seen") === "1"; } catch (e) {}
+      var T = seen ? { rate: 1.6, look: 1250, glide: 800, fade: 750, push: 1000, settle: 2400, out: 220, rmLook: 1100 }
+                   : { rate: 1, look: 2100, glide: 1100, fade: 1000, push: 1300, settle: 3200, out: 220, rmLook: 1700 };
+      var HURRY = 1.8; // a scroll/tap/key: what is left plays this much faster
+      var tl = window.SL_INTRO_TL = { seen: seen, T: T, marks: {} }; // (the timeline's moments, for the tests)
+      var mark = function (k) { if (!tl.marks[k]) tl.marks[k] = Math.round(performance.now()); };
+      var anims = [], handing = false, releasedAt = 0, due0 = 0;
+      // a scroll, tap or key: a hand-over already on the clock but still waiting starts now (every part of it moved on by the same
+      // amount - nothing jumps), and whatever is left plays faster
+      var hurry = function () {
+        var list = anims.slice(); try { (intro.getAnimations ? intro.getAnimations({ subtree: true }) : []).forEach(function (a) { if (list.indexOf(a) < 0) list.push(a); }); } catch (e) {}
+        var left = due0 - performance.now();
+        if (handing && left > 0) { due0 = performance.now(); list.forEach(function (a) { if (a.__ho) try { a.currentTime = (a.currentTime || 0) + left; } catch (e) {} }); }
+        list.forEach(function (a) { try { if (a.playState !== "finished" && a.playbackRate < HURRY) { if (a.updatePlaybackRate) a.updatePlaybackRate(HURRY); else a.playbackRate = HURRY; } } catch (e) {} });
+      };
+      var end = function () {
+        if (window.__introDone) return; // (the watchdog below already ended it)
+        intro.classList.add("intro-gone");
+        window.__introDone = true; mark("done");
+        try { sessionStorage.setItem("sl-opening-at", String(Date.now())); localStorage.setItem("sl-intro-seen", "1"); } catch (e) {}
+        document.dispatchEvent(new Event("sl-intro-done"));
+        unhideLater();
+      };
+      // the photo the opening hands over to, decoded (its own <img> - decode() makes sure it can be drawn whole at once). If it fails,
+      // the next photo of the rotation is tried (never the one from last visit). Answers true once decoded, false if none would load.
+      var photoReady = function () {
+        return new Promise(function (res) {
+          var hp = document.querySelector("#sl-hero .hero-media img:not(.hero-fill)"), tries = 0;
+          if (!hp) return res(true);
+          (function wait() {
+            if (window.SL_HERO && window.SL_HERO.own && !hp.getAttribute("src")) { setTimeout(wait, 60); return; } // (your own photo is still being read from this device)
+            var fail = function () {
+              var P = window.SL_HERO_PHOTOS || [], H = window.SL_HERO, last = null; try { last = localStorage.getItem("sl-hero-last"); } catch (e) {}
+              if (tries++ < 2 && window.SL_HERO_USE && P.length > 1) { var i = P.indexOf(H), nx = null;
+                for (var k = 1; k <= P.length && !nx; k++) { var c = P[((i < 0 ? 0 : i) + k) % P.length]; if (c !== H && c[0] !== last) nx = c; }
+                if (nx) { window.SL_HERO_USE(nx[0]); try { sessionStorage.setItem("sl-hero-now", nx[0]); } catch (e) {} setTimeout(wait, 30); return; } }
+              res(false);
+            };
+            var dec = function () { if (!hp.decode) return res(true); hp.decode().then(function () { res(true); }, fail); };
+            if (hp.complete && hp.naturalWidth) dec(); else if (hp.complete && hp.getAttribute("src")) fail();
+            else { hp.addEventListener("load", dec, { once: true }); hp.addEventListener("error", fail, { once: true }); }
+          })();
+        });
+      };
+      var heroWait = function (md, hp) { // the photo layer waits invisible, then fades in once its photo can be drawn
+        if (!md || !hp) return; md.classList.add("hm-wait");
+        var show = function () { md.classList.remove("hm-wait"); var h = document.getElementById("sl-hero"); if (h && h.__placeLogo) h.__placeLogo(); };
+        var dec = function () { (hp.decode ? hp.decode() : Promise.resolve()).then(show, show); };
+        if (hp.complete && hp.naturalWidth) dec(); else { hp.addEventListener("load", dec, { once: true }); hp.addEventListener("error", show, { once: true }); }
+      };
+      // the hand-over, all made in one go (one clock). `wait`: when everything it needs is already there at the start of the look
+      // (the photo screen and its decoded photo), it is put on the clock right then, starting `wait` ms later - so even a page busy
+      // being read in cannot hold the wall still longer than planned (the graphics chip starts it on time).
+      var handOver = function (photoOk, wait) {
+        if (handing) return; handing = true; wait = Math.max(0, wait || 0); mark("handover"); tl.wait = Math.round(wait);
+        due0 = performance.now() + wait;
+        var heroNext = document.querySelector("#sl-hero:not([hidden])"), heroEl = document.getElementById("sl-hero");
+        if (!heroNext) unhide(); // (no photo screen this time: SnakeList itself is drawn now, under the opening)
+        var md = heroEl && heroEl.querySelector(".hero-media"), hp = md && md.querySelector("img:not(.hero-fill)");
+        if (heroNext && !photoOk) heroWait(md, hp);
+        var line = intro.querySelector(".intro-line"), calm = RM(), fast = window.__introSkipped ? HURRY : 1;
+        // the photo's logo (still hidden) takes the opening logo's exact size, so nothing grows or shrinks on screen
+        try { if (heroNext && line && window.__matchHeroLogo) window.__matchHeroLogo(line.offsetWidth); } catch (e) {}
+        if (md && heroNext) md.style.transition = "none"; // (its settle is played below, on this clock)
+        if (heroEl) { heroEl.classList.add("hero-reveal"); window.__heroRevealT = performance.now() + wait; }
+        var ht = heroNext && (heroNext.querySelector(".hero-line") || heroNext.querySelector(".hero-title"));
+        var a = line && line.getBoundingClientRect(), b = ht && ht.getBoundingClientRect();
+        var canGlide = !calm && intro.animate && a && b && a.width && b.width && b.bottom <= window.innerHeight + 2;
+        var land = function (faded) {
+          if (window.__introDone) return;
+          mark("landed");
+          if (heroEl) heroEl.classList.add("hero-landed");
+          // the photo's identical logo is now under the gliding one: the opening fades (no crossfade between two logos)
+          intro.classList.add("intro-wipe");
+          var out = calm ? 650 : T.out, fa = faded || (intro.animate ? intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: out / fast, easing: "ease", fill: "forwards" }) : null);
+          if (fa) { if (!faded) anims.push(fa); fa.finished.then(end, end); } setTimeout(end, out / fast + 600); // (and never later than this)
+        };
+        if (!canGlide) {
+          // reduced motion (or nothing to glide to): the photo screen is already in place underneath, the opening simply fades away
+          var fl = function () { land(); };
+          if (wait) setTimeout(fl, wait); else fl();
+          return;
+        }
+        var k = b.width / a.width, dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + k * a.height / 2) - (a.top + a.height / 2);
+        intro.style.setProperty("--gl", Math.round(T.fade) + "ms"); intro.style.setProperty("--gd", Math.round(wait) + "ms");
+        intro.classList.add("intro-glide", "intro-glide-js");
+        var io = "cubic-bezier(.65,0,.35,1)", opt = function (d, e, dl) { return { duration: d, delay: wait + (dl || 0), easing: e || io, fill: "both" }; };
+        var add = function (an) { if (an) { an.__ho = 1; anims.push(an); } return an; };
+        var zoom = intro.querySelector(".photo-zoom"), scrim = intro.querySelector(".photo-scrim");
+        var g = add(line.animate([{ transform: "none" }, { transform: "translate(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px) scale(" + k.toFixed(5) + ")" }], opt(T.glide)));
+        // (the wall's own CSS zoom-in is taken off first, from where it is now: an element whose transform is still held by a CSS
+        // animation cannot have another transform animation played by the graphics chip - it fell back to the page's busy thread)
+        if (zoom) { var z0 = getComputedStyle(zoom).transform; zoom.style.animation = "none";
+          add(zoom.animate([{ transform: z0 && z0 !== "none" ? z0 : "scale(1)" }, { transform: "scale(1.06)" }], opt(T.push, "cubic-bezier(.3,0,.2,1)"))); add(zoom.animate([{ opacity: 1 }, { opacity: 0 }], opt(T.fade, "cubic-bezier(.4,0,.2,1)"))); }
+        if (scrim) add(scrim.animate([{ opacity: 1 }, { opacity: 0 }], opt(T.fade, "cubic-bezier(.4,0,.2,1)")));
+        // the photo layer settles from a touch closer (a gentle camera pull-back) - on the same clock
+        if (md && heroNext && md.animate) add(md.animate([{ transform: "scale(1.07)" }, { transform: "none" }], opt(T.settle, "cubic-bezier(.16,.6,.2,1)")));
+        // ...and the landing itself is on the same clock too, not left to the page's busy thread: the photo's identical logo is
+        // switched on under the gliding one the moment it arrives, and the opening fades right after (the page's own bookkeeping -
+        // hero-landed, the words - follows whenever the page gets to it; nothing on screen waits for it)
+        var htl = heroNext.querySelector(".hero-title");
+        if (htl) add(htl.animate([{ opacity: 0 }, { opacity: 1 }], opt(1, "linear", Math.max(0, T.glide - 1))));
+        var fo = add(intro.animate([{ opacity: 1 }, { opacity: 0 }], opt(T.out, "ease", T.glide)));
+        // (the dark ground and the green light: CSS, started by intro-glide with the same wait - tagged so a skip moves them on too)
+        try { intro.getAnimations({ subtree: true }).forEach(function (an) { if (an.animationName === "intro-light-out" || (an.transitionProperty === "opacity" && an.effect && an.effect.pseudoElement)) { an.__ho = 1; if (anims.indexOf(an) < 0) anims.push(an); } }); } catch (e) {}
+        // (no start time is forced on them: they all start together on the first frame the graphics chip actually shows them - a page
+        // still busy being read in can only make that a moment later, it can never make the motion skip ahead)
+        if (fast !== 1) hurry();
+        var landed = false, once = function () { if (!landed) { landed = true; land(fo); } };
+        g.ready.then(function () { tl.glideStart = Math.round(g.startTime + wait); }, function () {});
+        g.finished.then(once, once);
+      };
+      // put the whole hand-over on the clock at the start of the look when it can be (see handOver); otherwise it starts when the look
+      // is over (and its photo decoded)
+      var plan = function (look) {
+        var due = performance.now() + look, md = document.querySelector("#sl-hero:not([hidden]) .hero-media"), hp = md && md.querySelector("img:not(.hero-fill)");
+        if (hp && hp.complete && hp.naturalWidth && !(window.SL_HERO && window.SL_HERO.own)) photoReady().then(function (ok) {
+          if (ok && !handing && !done && due - performance.now() > 150) { done = true; requestAnimationFrame(function () { handOver(true, due - performance.now()); }); }
+        });
+        setTimeout(window.__dismissIntro, look);
+      };
+      // the moment of the hand-over: as soon as it is asked for (the look is over, or a scroll/tap/key) AND the photo screen is in the
+      // page AND its photo is decoded. The wall keeps drifting meanwhile; after 6.5 s (1.2 s when hurried) it hands over anyway and
+      // the photo fades in once it is ready.
+      var deadline = 0;
       window.__dismissIntro = function () {
+        if (handing) { if (window.__introSkipped) hurry(); return; }
+        var cap = performance.now() + (window.__introSkipped ? 1200 : 6500);
+        deadline = deadline ? Math.min(deadline, cap) : cap;
         if (done) return;
         done = true;
-        // draw the page behind first (two frames), then fade the opening away over it
-        // v4.93: when the photo screen is what comes next, only it is drawn now - the rest of SnakeList (thousands
-        // of cards) is laid out after the opening, under the photo, so the transition starts at once and stays smooth
-        var root = intro.closest(".sl-root"), heroNext = document.querySelector("#sl-hero:not([hidden])");
-        if (root && !heroNext) unhide();
-        // ...and let it settle (its first layout and paint) before the fade starts, so the fade runs smoothly
-        var faded = false, fade = function () {
-          if (faded) return; faded = true;
-          var finish = function (ms) {
-            intro.classList.add("intro-wipe");
-            setTimeout(function () {
-              if (window.__introDone) return; // (the watchdog below already ended it)
-              intro.classList.add("intro-gone");
-              window.__introDone = true;
-              try { sessionStorage.setItem("sl-opening-at", String(Date.now())); } catch (e) {}
-              document.dispatchEvent(new Event("sl-intro-done"));
-              unhideLater();
-            }, ms);
-          };
-          // v4.92: the logo is shown once. It glides from the middle of the screen to its place on the photo
-          // while the wall of photos dissolves into it, then hands over to the photo's own logo in the same spot.
-          var hp = document.querySelector("#sl-hero .hero-media img:not(.hero-fill)");
-          if (hp && heroNext && !fade.waited) { // v4.93: never dissolve into a photo that hasn't arrived (no dark flash)
-            // v5.73: ...or that isn't decoded yet (decoding it just as it starts to move made the motion stop for a moment)
-            fade.waited = true; faded = false;
-            var go2 = function () { if (!faded) fade(); }, dec = function () { if (hp.decode) hp.decode().then(go2, go2); else go2(); };
-            if (hp.complete) dec(); else { hp.addEventListener("load", dec, { once: true }); hp.addEventListener("error", go2, { once: true }); }
-            setTimeout(go2, 1800);
-            return;
-          }
-          var heroEl = document.getElementById("sl-hero"); if (heroEl) { heroEl.classList.add("hero-reveal"); window.__heroRevealT = performance.now(); }
-          var line = intro.querySelector(".intro-line");
-          // v5.12: the photo's logo (still hidden) takes the opening logo's exact size, so nothing grows or shrinks on screen
-          try { if (line && window.__matchHeroLogo) window.__matchHeroLogo(line.offsetWidth); } catch (e) {}
-          var ht = document.querySelector("#sl-hero:not([hidden]) .hero-line") || document.querySelector("#sl-hero:not([hidden]) .hero-title");
-          var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-          var a = line && line.getBoundingClientRect(), b = ht && ht.getBoundingClientRect();
-          if (calm || !a || !b || !a.width || !b.width || b.bottom > window.innerHeight + 2) { finish(820); return; }
-          var k = b.width / a.width, dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + k * a.height / 2) - (a.top + a.height / 2); /* v5.78: tops (and so the letters) line up exactly, not just the middles */
-          intro.classList.add("intro-glide", "intro-glide-js");
-          // v5.78: once it has landed (exactly over the photo's identical logo), the photo's logo is shown at full strength
-          // under it and only then does the opening fade - no crossfade between two different logos, no dip, no jump
-          var landed = false, land = function () { if (landed) return; landed = true; if (heroEl) heroEl.classList.add("hero-landed"); requestAnimationFrame(function () { finish(220); }); };
-          // v6.11 (Eduardo: "it stops ... then suddenly shows the photo"): the glide and the wall's dissolve are moved frame by frame,
-          // on frames actually shown. A CSS transition counts from the moment it is set: when the page was busy just then, the
-          // first frame shown was already its end - the wall vanished and the logo jumped down in one go. Here a slow moment can
-          // only hold the motion for that moment; it never skips any of it.
-          var fades = [].slice.call(intro.querySelectorAll(".photo-zoom, .photo-scrim")), zoom = intro.querySelector(".photo-zoom");
-          var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }, el = 0, last = null;
-          var step = function (now) {
-            if (last == null) last = now; el += Math.min(Math.max(0, now - last), 70); last = now; // (a slow frame moves it on by at most 70 ms)
-            // v6.20: skipped by a scroll or a tap - the same motion, quicker (0.65 s), so nothing is cut but no one waits
-            var T = window.__introSkipped ? 0.6 : 1;
-            var e = ease(Math.min(1, el / (1100 * T))), f = ease(Math.min(1, el / (1000 * T)));
-            line.style.transform = "translate(" + (dx * e).toFixed(2) + "px," + (dy * e).toFixed(2) + "px) scale(" + (1 + (k - 1) * e).toFixed(5) + ")";
-            fades.forEach(function (x) { x.style.opacity = (1 - f).toFixed(4); });
-            if (zoom) zoom.style.scale = (1 + 0.06 * ease(Math.min(1, el / (1300 * T)))).toFixed(5);
-            if (el < 1100 * T) requestAnimationFrame(step); else land();
-          };
-          requestAnimationFrame(step);
-        };
-        requestAnimationFrame(function () { requestAnimationFrame(function () {
-          // v5.73: the move to the photo starts once the page has arrived and SnakeList's own start-up work has died down
-          // (the page has loaded and its thread answers on time for half a second); until then the wall simply keeps drifting. Moving on while
-          // that work was still going made the move stop and start again.
-          var calmly = function () {
-            var c0 = performance.now(), last = c0, quiet = 0;
-            (function check() {
-              var now = performance.now(); quiet = now - last - 50 < 25 ? quiet + 1 : 0; last = now;
-              // v6.20: it moves on as soon as the page has been read in and is calm (it used to wait for every last image, up to
-              // 3.8 s); but never while the page is still being read in - the glide stuttered then (measured: 12 s for a 1.1 s glide on
-              // a slow device). A scroll or tap moves on at once.
-              var rs = document.readyState;
-              if (rs !== "loading" && ((rs === "complete" && quiet >= 6) || quiet >= 10 || now - c0 > 3800)) fade(); else setTimeout(check, 50);
-            })();
-          };
-          if (window.__introSkipped) fade(); // v4.93: skipped - no waiting
-          else calmly();
-        }); });
-        setTimeout(function late() { if (window.__introSkipped || document.readyState !== "loading") fade(); else setTimeout(late, 250); }, window.__introSkipped ? 1800 : 4500); // never hold the opening longer than this once the page is in
+        var pr = null;
+        (function tick() {
+          if (handing) return;
+          if (!document.getElementById("sl-hero") && document.readyState === "loading" && performance.now() < deadline) { setTimeout(tick, 60); return; }
+          if (!document.querySelector("#sl-hero:not([hidden])")) { handOver(true); return; }
+          if (!pr) { pr = photoReady(); pr.then(function (ok) { if (!handing) requestAnimationFrame(function () { handOver(ok); }); }); }
+          if (performance.now() >= deadline) { handOver(false); return; }
+          setTimeout(tick, 60);
+        })();
       };
       // v6.13 (iPad: "it did not open or respond"): a watchdog. However the opening goes - a photo that never decodes, a
-      // timer the browser held back, an error somewhere on the page - after 15 s it is over: the opening is taken away, the
-      // page can scroll again and SnakeList is drawn. (A normal opening is long finished by then, so nothing changes for it.)
+      // timer the browser held back, an error somewhere on the page - after 15 s it is over: the page can scroll again and SnakeList
+      // is drawn. It no longer cuts: the opening fades away (0.45 s) over the photo screen.
       setTimeout(function dog() {
         if (window.__introDone) return;
-        // v6.20: the logo is gliding onto the photo right now - let that finish (it ends itself within a few seconds) rather than cut it
+        // the logo is gliding onto the photo right now - let that finish (it ends itself within a few seconds) rather than cut it
         if (intro.classList.contains("intro-glide") && !dog.waited) { dog.waited = true; setTimeout(dog, 4000); return; }
-        done = true; window.__introDone = true;
-        try { intro.classList.add("intro-gone"); } catch (e) {}
+        done = true; handing = true;
         try { var hw = document.getElementById("sl-hero"); if (hw) { hw.classList.add("hero-reveal"); hw.classList.add("hero-landed"); if (!window.__heroRevealT) window.__heroRevealT = performance.now(); } } catch (e) {}
-        try { unhide(); } catch (e) {}
-        document.documentElement.classList.remove("sl-intro-lock");
-        try { document.dispatchEvent(new Event("sl-intro-done")); } catch (e) {}
+        var fin = function () {
+          if (window.__introDone) return; window.__introDone = true; mark("done");
+          try { intro.classList.add("intro-gone"); } catch (e) {}
+          try { unhide(); } catch (e) {}
+          document.documentElement.classList.remove("sl-intro-lock");
+          try { document.dispatchEvent(new Event("sl-intro-done")); } catch (e) {}
+        };
+        try { intro.classList.add("intro-wipe"); var fo = intro.animate && intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: "forwards" }); if (fo) fo.finished.then(fin, fin); } catch (e) {}
+        setTimeout(fin, 1200);
       }, 15000);
       // PREVIEW (cinematic opening): it plays on its own single timeline (the script above); this one keeps the scroll lock,
       // drawing SnakeList under the photo afterwards and the watchdog
@@ -3010,12 +3124,14 @@
         document.addEventListener("DOMContentLoaded", function () { document.dispatchEvent(new Event("sl-intro-done")); });
       } else {
         // v5.73: the opening starts the moment it is on screen. It waits for nothing that has to be downloaded: not the
-        // rest of SnakeList, not the big photo (only needed at the very end) and not the fonts (the logo's letters are
-        // built into the page). A photo of the wall that hasn't arrived yet waits on its own and fades in once it's ready.
+        // rest of SnakeList, not the big photo (only needed at the hand-over) and not the fonts (the logo's letters and the
+        // wall's photos are built into the page) - only for those to be decoded, below.
         var go = false, t0 = 0, release = function () {
-          if (go) return; go = true; t0 = performance.now();
+          if (go) return; go = true; t0 = performance.now(); releasedAt = t0; mark("in");
           // v5.12: its final size (the photo's logo), set the moment before it appears
           try { var hr0 = document.getElementById("sl-hero"); if (hr0 && hr0.__placeLogo) hr0.__placeLogo(); else if (window.__sizeIntroLogo) window.__sizeIntroLogo(); } catch (e) {}
+          // a returning visitor: the same wall, played faster (its green light keeps its own pace - it has already started)
+          try { if (T.rate !== 1 && intro.getAnimations) intro.getAnimations({ subtree: true }).forEach(function (an) { if (an.animationName && an.animationName !== "intro-light" && an.animationName !== "wall-drift") an.playbackRate = T.rate; }); } catch (e) {}
           intro.classList.remove("intro-hold");
           // v5.38: if the logo's typeface arrives after it is already showing, keep the logo exactly as wide as it first
           // appeared - the letters swap shape, but it never grows or shrinks (its width is taken once it can't be resized any more)
@@ -3033,25 +3149,27 @@
               ro.observe(il0);
             }
           } catch (e) {}
-          setTimeout(window.__dismissIntro, 2100); // time to look at the photographs (v6.20: the wall fills in ~1.4 s; was 2.6 s)
+          plan(RM() ? T.rmLook : T.look); // time to look at the photographs (the wall fills in ~1.4 s)
         };
         // the logo can still be given its final size while it is invisible (it starts fading in after 0.22 s): the photo's
         // own script, just below, sizes it as soon as it runs
         window.__introSizable = function () { return !go || performance.now() - t0 < 180; };
-        // each photo of the wall waits on its own until it has arrived and is decoded (the rest of the opening plays on)
+        // the opening starts once all eight photos of the wall are decoded and the logo's built-in letters are in, so everything starts
+        // together on the same frame (it used to start at once: the logo and tick first, on an empty screen, then each photo popping in
+        // whenever it happened to be ready). It never waits more than 2.5 s for them: a photo still not ready then fades in on its own.
+        var waits = [];
         [].slice.call(intro.querySelectorAll(".ph")).forEach(function (el) {
           var m = /url\((['"]?)(.*?)\1\)/.exec(el.style.backgroundImage || "");
           if (!m || !window.Image) return;
           var im = new Image(); im.src = m[2];
           el.classList.add("ph-wait");
           var ok = function () { el.classList.remove("ph-wait"); };
-          if (im.decode) im.decode().then(ok, ok); else { im.onload = im.onerror = ok; if (im.complete) ok(); }
+          waits.push(im.decode ? im.decode().then(ok, ok) : new Promise(function (r) { im.onload = im.onerror = function () { ok(); r(); }; if (im.complete) { ok(); r(); } }));
         });
-        // the logo's built-in letters take a few milliseconds; never wait more than a quarter of a second for them
         var fontsIn = Promise.resolve();
-        try { if (document.fonts && document.fonts.load) fontsIn = Promise.all([document.fonts.load('600 1em "SL Mark"', "SnakeList"), document.fonts.load('500 1em "SL Mark"', "List")]); } catch (e) {}
-        fontsIn.then(release, release);
-        setTimeout(release, 250);
+        try { if (document.fonts && document.fonts.load) fontsIn = Promise.all([document.fonts.load('600 1em "SL Mark"', "SnakeList"), document.fonts.load('500 1em "SL Mark"', "List")]).catch(function () {}); } catch (e) {}
+        Promise.all(waits.concat([fontsIn])).then(release, release);
+        setTimeout(release, 2500);
         // v4.93: never make anyone sit through it - a scroll, a swipe, a tap or a key goes straight to the photo
         var skipEvs = ["wheel", "touchmove", "pointerdown", "keydown"], skip = function (e) {
           if (e.type === "keydown" && !/^(ArrowDown|PageDown| |Enter|Escape|Spacebar)$/.test(e.key)) return;
@@ -3060,7 +3178,7 @@
           // is not lost - the opening hands over to the photo at once (quickly) and then carries on down into SnakeList, as the
           // same scroll on the photo would. The page itself never moves under the opening, so nothing jumps.
           if ((e.type === "wheel" && e.deltaY > 0 && !e.ctrlKey) || e.type === "touchmove" || (e.type === "keydown" && /^(ArrowDown|PageDown| |Spacebar)$/.test(e.key))) window.__introWantsIn = true;
-          window.__introSkipped = true; release(); window.__dismissIntro();
+          window.__introSkipped = true; release(); hurry(); window.__dismissIntro();
         };
         skipEvs.forEach(function (n) { window.addEventListener(n, skip, { capture: true, passive: true }); });
         document.addEventListener("sl-intro-done", function () { skipEvs.forEach(function (n) { window.removeEventListener(n, skip, true); }); }, { once: true });
@@ -3095,9 +3213,19 @@
      of the screen, its edges melting into the soft blurred copy of itself behind it */
   @media (min-aspect-ratio: 1/1) { .hero-media img:not(.hero-fill) { top: 5%; height: 64%; } } /* v4.97: zoomed out more */
   /* v4.93: as the photo appears it settles slowly from a touch closer to its resting size (a gentle camera pull-back) */
-  .hero-media img { transition: scale 3.2s cubic-bezier(.16,.6,.2,1); }
-  .sl-hero.hero-wait:not(.hero-reveal) .hero-media img { scale: 1.07; }
-  @media (prefers-reduced-motion: reduce) { .hero-media img { transition: none; } .sl-hero.hero-wait:not(.hero-reveal) .hero-media img { scale: 1; } }
+  /* (the whole photo layer - the photo, its soft surround and a Christmas hat on it - pulls back as one, around the snake's own head
+     (--hero-fo, set per photo by placeLogo), so the head stays where it is while the rest settles; the opening's timeline plays it) */
+  .hero-media { transform-origin: var(--hero-fo, 50% 40%); transition: transform 3.2s cubic-bezier(.16,.6,.2,1); }
+  .sl-hero.hero-wait:not(.hero-reveal) .hero-media { transform: scale(1.07); }
+  @media (prefers-reduced-motion: reduce) { .hero-media { transition: none; } .sl-hero.hero-wait:not(.hero-reveal) .hero-media { transform: none; } }
+  html.sl-calm .hero-media { transition: none; } html.sl-calm .sl-hero.hero-wait:not(.hero-reveal) .hero-media { transform: none; }
+  /* a photo is never shown before it is decoded: if the opening ever has to hand over before its photo is ready (a very slow
+     connection), the photo waits invisible and fades in once it can be drawn whole */
+  .hero-media.hm-wait img:not(.hero-fill), .hero-media.hm-wait .hero-fillc, .hero-media.hm-wait .hero-fill { opacity: 0; }
+  .hero-media img:not(.hero-fill) { transition: opacity 0.6s ease; }
+  /* while the photo screen is on, the strip kept for the scrollbar on computers has the photo screen's dark green (it was a pale
+     line down the right of the photo from the moment the opening ended) */
+  html.sl-on-hero:not(.sl-intro-lock) { background: #0f2a17; }
   .hero-media .hero-fill { object-fit: cover; filter: blur(28px) saturate(1.1) brightness(0.8); transform: scale(1.12); }
   /* a soft shade at the top and bottom so the words read, and a gentle dark edge at the bottom of the screen */
   .hero-shade { position: absolute; inset: 0; pointer-events: none;
@@ -3270,7 +3398,7 @@
     <img alt="" fetchpriority="high" decoding="async">
     <script>
       // v6.11: the opening photo chosen at the top of the page (window.SL_HERO), put in place - both copies, the same file
-      (function () { var h = window.SL_HERO; if (!h) h = { srcset: "species-photos/hero/rough-green-hq-900.webp 900w, species-photos/hero/rough-green-hq-1400.webp 1400w, species-photos/hero/rough-green-hq-2000.webp 2000w, species-photos/hero/rough-green-hq-2560.webp 2560w", src: "species-photos/hero/rough-green-hq-2560.webp", sizes: "(min-aspect-ratio: 1544/1000) 100vw, 155vh" };
+      (function () { var h = window.SL_HERO; if (!h) h = { srcset: "species-photos/hero/ahaetulla-prasina-900.webp 900w, species-photos/hero/ahaetulla-prasina-1400.webp 1400w, species-photos/hero/ahaetulla-prasina-1920.webp 1920w", src: "species-photos/hero/ahaetulla-prasina-1920.webp", sizes: "(min-aspect-ratio: 1544/1000) 100vw, 155vh" };
         var s = document.currentScript, ims = s.parentNode.querySelectorAll("img");
         // v6.28: your own photo (Settings) is read from this device; if it is gone, the photo picked for this visit instead
         if (h.own && window.SL_HERO_OWN) { var fb = h.fallback; window.SL_HERO_OWN.then(function (u) { window.SL_HERO_USE("own", u); }, function () { if (fb) window.SL_HERO_USE(fb[0]); }); return; }
@@ -3287,7 +3415,7 @@
     <p class="hero-sub hero-lede">Explore, identify and discover all <span data-sl-total>4,243</span> snake species of the world, with photos, range maps and your own checklist.</p>
     <button type="button" class="hero-go-btn" id="hero-go-btn">Explore the species<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m6 13 6 6 6-6"></path></svg></button>
   </div>
-  <a class="hero-sp" id="hero-sp" href="species/smooth-green-snake-opheodrys-vernalis" aria-description="Open its SnakeList page">Smooth Green Snake <i>Opheodrys vernalis</i></a>
+  <a class="hero-sp" id="hero-sp" href="species/asian-vine-snake-ahaetulla-prasina" aria-description="Open its SnakeList page">Asian Vine Snake <i>Ahaetulla prasina</i></a>
   <script>
     // v6.11: the name (and the photographer) of the snake in the photo chosen for this visit
     (window.SL_HERO_NAME = function () { var h = window.SL_HERO, a = document.getElementById("hero-sp"); if (!h || !a) return;
@@ -3311,10 +3439,12 @@
       document.addEventListener("sl-intro-done", go, { once: true });
       if (window.MutationObserver) new MutationObserver(function () { if (/intro-(wipe|gone)/.test(intro.className)) go(); }).observe(intro, { attributes: true, attributeFilter: ["class"] });
     }
-    setTimeout(go, 9000); // never leave the words hidden
+    setTimeout(function () { if (window.__introDone || !intro) go(); }, 9000); // never leave the words hidden (but never show them under a still-playing opening either)
     // v4.80: the opening is its own screen. Any scroll down on it (wheel, trackpad, finger, keys) glides you to
     // SnakeList, just like "Scroll to continue"; scrolling up at the very top of SnakeList glides back to the photo.
     var calmQ = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    // while the photo screen is on: html.sl-on-hero (the scrollbar's strip on computers takes its dark green - see the CSS)
+    var onHeroCls = function () { document.documentElement.classList.toggle("sl-on-hero", !hero.hidden && !window.__heroEntered); };
     function heroH() { return hero.hidden ? 0 : hero.offsetHeight; }
     var gliding = false, glideT = 0;
     function glide(to) {
@@ -3372,7 +3502,7 @@
     function listen(on) { var f = on ? "addEventListener" : "removeEventListener";
       window[f]("wheel", onWheel, { passive: false }); window[f]("touchstart", onTs, { passive: true }); window[f]("touchmove", onTm, { passive: false }); window[f]("keydown", onKey); }
     if (!entered) listen(true);
-    document.addEventListener("sl-hero-entered", function () { listen(false); }, { once: true });
+    document.addEventListener("sl-hero-entered", function () { listen(false); onHeroCls(); }, { once: true });
     document.getElementById("hero-cue").addEventListener("click", enter);
     // v6.20: a scroll made during the opening carries on down into SnakeList once the opening has handed over to the photo
     var goIn = function () { if (window.__introWantsIn && !entered && !hero.hidden) requestAnimationFrame(function () { requestAnimationFrame(enter); }); };
@@ -3401,7 +3531,9 @@
     function placeLogo() {
       var im = hero.querySelector(".hero-media img:not(.hero-fill)"), cp = hero.querySelector(".hero-copy"), tt = hero.querySelector(".hero-title"), bl = hero.querySelector(".hero-below");
       if (!im || !cp || !tt || hero.hidden) return;
-      var hr = hero.getBoundingClientRect(), r = im.getBoundingClientRect(); if (!r.width || !r.height) return;
+      // (the photo's box from its layout, not from the screen: the photo layer may be in the middle of its settle - scaled - just now)
+      var hr = hero.getBoundingClientRect(), r = { left: hr.left + im.offsetLeft, top: hr.top + im.offsetTop, width: im.offsetWidth, height: im.offsetHeight }; if (!r.width || !r.height) return;
+      r.right = r.left + r.width; r.bottom = r.top + r.height;
       var cs = getComputedStyle(im), cover = cs.objectFit === "cover", ratio = 2560 / 1658;
       var s = cover ? Math.max(r.width / ratio, r.height) : Math.min(r.width / ratio, r.height), dw = s * ratio, dh = s;
       var pos = (cs.objectPosition || "50% 50%").split(" ").map(function (v) { return parseFloat(v) / 100; });
@@ -3415,8 +3547,11 @@
       // side), so the logo never sits on that snake's head
       // (lgm: upright screens, where the logo is as wide as the photo - may sit lower, on the photo's soft lower edge)
       var o6 = (window.SL_HERO && window.SL_HERO[6]) || {}, upright = hr.width < hr.height, lg = (upright && o6.lgm) || o6.lg || [0.6, 0.9, 0.5];
+      // the photo layer's settle (and anything else that scales it) is centred on this snake's head, so the head stays put
+      var fo = o6.fo || [0.5, 0.42], md0 = im.parentNode; if (md0 && md0.style) md0.style.setProperty("--hero-fo", (ox + fo[0] * dw).toFixed(1) + "px " + (oy + fo[1] * dh).toFixed(1) + "px");
       var cx = ox + lg[2] * dw, y0 = oy + lg[0] * dh, y1 = upright && o6.lgm ? oy + lg[1] * dh : Math.min(oy + lg[1] * dh, visB); // v5.06: a little bigger, its top still under the chin
-      var fs = Math.max(30, Math.min(100 * (visR - visL) * (cover ? 0.88 : 0.66) / lw, 100 * (hr.width - 24) / lw, 100 * (y1 - y0) / lh, 150));
+      // (x 1.07: the logo keeps the size it has always had - it used to be measured on the photo while that was still drawn 7% larger)
+      var fs = Math.max(30, Math.min(1.07 * 100 * (visR - visL) * (cover ? 0.88 : 0.66) / lw, 100 * (hr.width - 24) / lw, 1.07 * 100 * (y1 - y0) / lh, 150));
       if (hero.__forceW) fs = 100 * hero.__forceW / lw; // v5.12: the same size as the opening logo
       var w = lw * fs / 100, h = lh * fs / 100;
       cx = Math.max(visL + w / 2 + 6, Math.min(visR - w / 2 - 6, cx)); if (!(cx > 0) || visR - visL < w + 12) cx = (visL + visR) / 2;
@@ -3539,7 +3674,7 @@
         var on = tg.classList.contains("active") && !entered; if (on === !hero.hidden) return;
         // keep the tab row exactly where it was on screen while the hero comes or goes above it
         var tabs = document.querySelector(".tabs"), y0 = tabs ? tabs.getBoundingClientRect().top : 0;
-        hero.hidden = !on; if (on) { placeLogo(); placeCredit(); } else if (window.__introDone && window.__introUnhide) window.__introUnhide();
+        hero.hidden = !on; onHeroCls(); if (on) { placeLogo(); placeCredit(); } else if (window.__introDone && window.__introUnhide) window.__introUnhide();
         if (tabs && window.scrollY > 0) { var dy = tabs.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollBy(0, dy); }
       };
       sync();
@@ -3562,6 +3697,7 @@
     // coming back from a SnakeList page (or a link that opens a place in the app): straight back to where you were, no photo
     if (window.SL_CAME_BACK || /[?&](sp|map|f|hab|type|fam|q)=/.test(location.search)) { entered = true; window.__heroEntered = true; listen(false); }
     try { wordmark(); } catch (e) {} // v5.78: the opening logo is already in the page - copied at once, so it is measured as it will be shown
+    onHeroCls();
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { wordmark(); wire(); placeLogo(); }); else { wordmark(); wire(); placeLogo(); }
   })();
 </script>

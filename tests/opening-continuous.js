@@ -25,9 +25,12 @@ function inPage() {
   document.addEventListener('sl-intro-done', () => { L.introDone++; L.doneAt = t(); });
   document.addEventListener('sl-hero-entered', () => { L.enteredAt = t(); });
   const onPhoto = () => { const h = document.getElementById('sl-hero'); return h && !h.hidden && !window.__heroEntered; };
+  // (the opening is watched from the moment it is in the page: its hand-over can be put on the clock long before the rest of the
+  // page has arrived - DOMContentLoaded is too late to see it)
+  const watchIntro = (intro) => new MutationObserver(() => { if (intro.classList.contains('intro-glide') && !L.glideAt) { L.glides++; L.glideAt = t(); } if (intro.classList.contains('intro-gone') && !L.goneAt) L.goneAt = t(); }).observe(intro, { attributes: true, attributeFilter: ['class'] });
+  const findIntro = new MutationObserver(() => { const i = document.getElementById('intro'); if (i) { findIntro.disconnect(); watchIntro(i); } });
+  findIntro.observe(document, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', () => {
-    const intro = document.getElementById('intro');
-    if (intro) new MutationObserver(() => { if (intro.classList.contains('intro-glide') && !L.glideAt) { L.glides++; L.glideAt = t(); } if (intro.classList.contains('intro-gone') && !L.goneAt) L.goneAt = t(); }).observe(intro, { attributes: true, attributeFilter: ['class'] });
     const wn = document.getElementById('wn-sheet'), lv = document.getElementById('sl-level');
     const chk = () => { if (wn && wn.classList.contains('open') && onPhoto()) L.wnOverPhoto++; if (lv && lv.classList.contains('open') && onPhoto()) L.lvOverPhoto++; };
     [wn, lv].forEach((el) => { if (el) new MutationObserver(chk).observe(el, { attributes: true, attributeFilter: ['class'] }); });
@@ -53,6 +56,7 @@ async function run(b, o) {
   await p.waitForTimeout(4500); // the photo settles, SnakeList is drawn under it
   await cdp.send('Page.stopScreencast');
   const L = await p.evaluate(() => window.__OC);
+  const TLs = await p.evaluate(() => window.SL_INTRO_TL && window.SL_INTRO_TL.glideStart); if (TLs) L.glideAt = TLs; // (the motion itself: its start may be planned ahead)
   // frame differences, measured in a canvas (each frame shrunk to 160 x 100, mean absolute grey difference 0-255)
   const an = await ctx.newPage();
   const diffs = await an.evaluate(async (fr) => {
