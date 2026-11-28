@@ -1008,7 +1008,7 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     inject += "<script>" + PREVIEWS_HEAD_JS.replace("__PREVIEWS__", compact(previews)) + "</script>\n"
     if any(p["key"] == "xmas" for p in previews):
         loader = open(os.path.join(ROOT, "tools", "xmas_loader.js"), encoding="utf-8").read().split("*/", 1)[1].strip()
-        loader = loader.replace("__ROOT__", 'new URL("./",location.href).href').replace("__KIND__", '"xm-app"')
+        loader = loader.replace("__ROOT__", 'new URL("./",location.href).href').replace("__KIND__", '"xm-app"').replace("__XMLIVE__", "null")  # the testing copy: its Previews switch decides
         inject += "<script>" + loader + "</script>\n"
     if any(p["key"] == "events" for p in previews):
         import hashlib

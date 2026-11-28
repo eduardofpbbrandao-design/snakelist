@@ -38,11 +38,15 @@
       st.kind = "open"; st.target = EV.ms(ev.start); st.label = "Opens for everyone in"; st.done = ev.short + " is open for everyone!";
     } else {
       st.kind = "open";
-      var next = (cdc(ev).after || []).filter(function (a) { return EV.atMs(a) > now; })[0];
-      if (next) { st.target = EV.atMs(next); st.label = next.label; st.done = next.label.replace(/^Time until /, "") + "!"; }
+      var aft = cdc(ev).after || [], next = aft.filter(function (a) { return EV.atMs(a) > now; })[0];
+      if (next) { st.target = EV.atMs(next); st.label = next.label; st.done = next.done || next.label.replace(/^Time until /, "") + "!"; }
       else { st.target = EV.ms(ev.end); st.label = "Ends in"; st.done = ev.short + " has ended"; }
       var a = ev.advent && EV.logic && (!PUB || EV.xmasOpener()) ? ev.advent : null, nd = a ? EV.logic.today(ev, now) + 1 : 0;
       if (a && nd >= 2 && nd <= a.days + 1) st.door = nd - 1;     // doors open so far
+      // the day itself (the 24 hours from an "after" moment with a dayOf - Christmas Day): its own greeting, while the
+      // clock counts on to the next moment (New Year)
+      var day = aft.filter(function (x) { return x.dayOf && now >= EV.atMs(x) && now < EV.atMs(x) + DAY; })[0];
+      if (day) st.greeting = day.dayOf;
     }
     st.left = st.target - now;
     // once open: what the button opens (null = nothing can yet, so no button - see EV.xmasOpener in core.js)
@@ -145,6 +149,7 @@
   // public mode, open but the Christmas event isn't switched on for everyone yet: "coming today" (its first day) / "soon"
   function comingText(st) { var c = cdc(st.ev); return st.now < EV.ms(st.ev.start) + DAY ? (c.publicToday || "Coming today") : (c.publicSoon || "Coming soon"); }
   function tagText(st) {
+    if (st.open && st.greeting) return st.greeting;
     if (PUB) return !st.open ? (cdc(st.ev).publicTag || "Coming soon") : st.go ? "Live now" + (st.door ? " · door " + st.door + " open" : "") : st.now < EV.ms(st.ev.start) + DAY ? "Coming today" : "Coming soon";
     if (st.phase === "early") return "Subscriber early access · open now";
     if (st.phase === "live") return "Live now" + (st.door ? " · door " + st.door + " open" : "");
@@ -173,7 +178,7 @@
     var dn = dense();
     B.className = "sl-ev-banner sl-ev-t-" + st.ev.theme + (st.open ? " sl-ev-is-open" : "") + heat(st.left) + (dn ? " sl-ev-dense" : "");
     if (W) W.classList.toggle("sl-ev-dense", dn);
-    var key = st.ev.id + "|" + st.phase + "|" + st.kind + "|" + st.label + "|" + st.door + "|" + !!st.go + "|" + (st.open && PUB && !st.go ? comingText(st) : "");
+    var key = st.ev.id + "|" + st.phase + "|" + st.kind + "|" + st.label + "|" + st.door + "|" + !!st.go + "|" + (st.greeting || "") + "|" + (st.open && PUB && !st.go ? comingText(st) : "");
     if (key !== lastKey) { var keep = B.querySelector(".sl-ev-burst"); B.innerHTML = bannerHtml(st); if (keep) B.appendChild(keep); lastKey = key; }
     else {
       setDigits(B, st.left);
@@ -287,7 +292,7 @@
     if (EV.time.failed()) return "Couldn't check the time with the server, so nothing can be unlocked until you're back online. (The countdown uses this device's clock.)";
     return "Checking the time with the server…";
   }
-  function pkey(st) { return st ? st.ev.id + st.phase + st.kind + st.label + !!st.go + (st.open && PUB && !st.go ? comingText(st) : "") : ""; }
+  function pkey(st) { return st ? st.ev.id + st.phase + st.kind + st.label + !!st.go + (st.greeting || "") + (st.open && PUB && !st.go ? comingText(st) : "") : ""; }
   EV.openCountdown = function () {
     var st = EV.countdownState();
     P = EV.panel("sl-ev-cd", "Events", panelHtml(st), { cls: st ? "sl-ev-t-" + st.ev.theme : "", onClose: function () { P = null; } });

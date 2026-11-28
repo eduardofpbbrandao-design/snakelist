@@ -7,7 +7,7 @@
    Earned ones are kept for good (this browser + the account's eventProgress/{uid}/achievements, create-only).
    Fairness: doors recovered with SUBSCRIBER skips never count (see advent-logic stats: fairDoors, bestRun, door13);
    days covered by the free (streak) skips do. Nothing is earned from a time that isn't the server's.
-   Christmas stays hidden from the public until config.js xmasPublic is true. */
+   Christmas stays hidden from the public until the event is switched on for everyone (config.js xmasPublic, EV.xmasOn). */
 (function () {
   "use strict";
   var EV = window.SL_EVENTS; if (!EV) return;
@@ -19,7 +19,7 @@
   EV.on("mode", function () { earned = EV.ls.get(KEY(), {}) || {}; paint(); });
 
   // Christmas (and its Cabin) only where the Christmas event is switched on for this viewer
-  function shownEvent(id) { return !(EV.pub && !CFG.xmasPublic && id === "xmas2026") && !!EV.event(id); }
+  function shownEvent(id) { return !(id === "xmas2026" && !EV.xmasOn()) && !!EV.event(id); }
   function defs() { return CFG.achievements.filter(function (a) { return shownEvent(a.event); }); }
   function inWindow(ev, now) { return now != null && now >= EV.ms(ev.start) && now < EV.ms(ev.end); }
   function dayKey(t) { var d = new Date(t); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }

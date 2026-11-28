@@ -47,8 +47,8 @@
       '<button type="button" class="sl-ev-btn pri" data-act="buy" aria-disabled="true" style="width:100%;margin-top:6px">' + ic("lock") + "Subscriptions are coming soon</button>" +
       '<p class="sl-ev-muted" style="margin-top:6px">When payments are switched on you will see the final price, tax and billing period here before paying, and get a confirmation email with this information.</p>' +
       promoHtml() +
-      '<h3 class="sl-ev-h3">Preview test switch</h3><div class="sl-ev-note"><div class="sl-ev-switch"><span><b>Pretend to be a subscriber</b><br><span class="sl-ev-muted">Test mode &mdash; not a real subscription. Only in this preview, only in this browser; it never changes your account, and test progress is kept apart.</span></span>' +
-      '<button type="button" class="sl-ev-btn" data-act="test" aria-pressed="' + sub.test + '">' + (sub.test ? "On" : "Off") + "</button></div></div>";
+      (EV.pub ? "" : '<h3 class="sl-ev-h3">Preview test switch</h3><div class="sl-ev-note"><div class="sl-ev-switch"><span><b>Pretend to be a subscriber</b><br><span class="sl-ev-muted">Test mode &mdash; not a real subscription. Only in this preview, only in this browser; it never changes your account, and test progress is kept apart.</span></span>' +
+      '<button type="button" class="sl-ev-btn" data-act="test" aria-pressed="' + sub.test + '">' + (sub.test ? "On" : "Off") + "</button></div></div>");
     return h;
   }
   function promoHtml() {

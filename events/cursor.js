@@ -106,7 +106,7 @@
   var unlocks = EV.ls.get(UKEY, {}) || {};
 
   /* ================= locks ================= */
-  function xmasShown() { return !(EV.pub && !CFG.xmasPublic); }
+  function xmasShown() { return EV.xmasOn ? EV.xmasOn() : !(EV.pub && !CFG.xmasPublic); }
   function visible(it) { return !(it.season === "xmas" && !xmasShown()); }
   function seaEarned() { return EV.seasonal ? EV.seasonal.earned() : {}; }
   function doorOpen(n) { try { var st = EV.advent && EV.advent.state(); return !!(st && st.doors && st.doors[n]); } catch (e) { return false; } }
