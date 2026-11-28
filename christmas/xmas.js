@@ -394,7 +394,8 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   /* ================= the "Christmas preview" pill ================= */
   function exitUrl() { var u = new URL(location.href); u.searchParams.set("christmas", "off"); return u.pathname + u.search + u.hash; }
   function pill() {
-    if (D.querySelector(".xm-pill") || store.get("pill") === "off" || window.self !== window.top) return;
+    // (the real event, switched on for everyone - XM.live, tools/xmas_loader.js - is not a preview: no label)
+    if (XM.live || D.querySelector(".xm-pill") || store.get("pill") === "off" || window.self !== window.top) return;
     var p = D.createElement("div"); p.className = "xm-pill"; p.setAttribute("role", "note"); p.setAttribute("aria-label", "Christmas preview of SnakeList");
     p.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" stroke="#D8B76A" stroke-width="2" stroke-linecap="round"/></svg>' +
       '<span>Christmas preview</span>' + (XM.forced ? "" : '<a href="' + exitUrl() + '">Exit preview</a>') +
@@ -839,7 +840,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     mo.observe(D.documentElement, { childList: true, subtree: true });
     D.addEventListener("DOMContentLoaded", function () { mo.disconnect(); });
   }
-  if (D.title && D.title.indexOf("Christmas preview") < 0) D.title += " · Christmas preview";
+  if (!XM.live && D.title && D.title.indexOf("Christmas preview") < 0) D.title += " · Christmas preview";
 
   /* ================= the festive hover: a colour that rises up a button =================
      On a computer, the button under the mouse fills from the bottom with a festive colour (a gold edge on top of it),
