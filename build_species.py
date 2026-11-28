@@ -969,7 +969,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # the meta description: the 3D viewer first (so it survives truncation), then what the page says
         cut = desc.startswith(label + " ")
         has = (["photos"] if img_of(c) else []) + (["facts", "where its fossils were found"] if c["fossil"] else (["a range map"] if c["countries"] else []) + ["facts"])
-        mdesc = ("Explore %s in 3D, with %s. " % (label if c["is_sci"] else "the " + label, ", ".join(has[:-1]) + " and " + has[-1] if len(has) > 1 else has[0])) + (
+        mdesc = (("See %s, with %s. " if c["fossil"] else "Explore %s in 3D, with %s. ") % (label if c["is_sci"] else "the " + label, ", ".join(has[:-1]) + " and " + has[-1] if len(has) > 1 else has[0])) + (
             ("It " + desc[len(label) + 1:]) if cut else desc)
         mdesc = mdesc if len(mdesc) <= 300 else mdesc[:297].rsplit(" ", 1)[0] + "..."
         url = SITE + "species/" + page_name(c)
@@ -1188,7 +1188,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             # (design preview: the new wording says what its 3D model is, since the page offers Explore in 3D)
             ph = ('<figure class="sp-photo sp-nophoto sp-fossilfig"><div><b>Known only from fossils</b><span><span class="ds-o">No photo can exist, and its colours '
                   'and pattern are unknown, so SnakeList shows no life reconstruction.</span><span class="ds-n">No photo can exist, and its real colours '
-                  'and pattern are unknown. Its 3D model (Explore in 3D) is a reconstruction: the size and shape follow the fossils, while the colours and pattern are borrowed from living relatives.</span></span></div></figure>')
+                  'and pattern are unknown. No scientifically supported 3D reconstruction is available, so SnakeList does not invent one.</span></span></div></figure>')
         elif photo:
             who, _, lic = p[2].rpartition(", ")
             if not who: who, lic = p[2], ""
@@ -1527,7 +1527,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         if not ld[0]["alternateName"]: del ld[0]["alternateName"]
         if not ld[0]["parentTaxon"]: del ld[0]["parentTaxon"]
         elif not ld[0]["parentTaxon"]["parentTaxon"]: del ld[0]["parentTaxon"]["parentTaxon"]
-        if m3:
+        if m3 and not c["fossil"]:  # fossils: no 3D reconstruction is shown (the viewer says so), so no 3DModel either
             ld[0]["subjectOf"] = {"@id": url + "#real"}
             ld.append({"@context": "https://schema.org", "@type": "3DModel", "@id": url + "#real", "name": "%s 3D model" % (nm if not c["is_sci"] else sci),
                        "url": url + "#real", "description": m3 + " It opens in an interactive WebGL viewer on this page (\u201cExplore in 3D\u201d); it is not a scan of a real snake.",
