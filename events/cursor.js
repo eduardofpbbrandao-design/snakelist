@@ -3,6 +3,9 @@
    choose), a SIZE, a COLOUR (or a colour mode), a TRAIL, a CLICK effect and a HOVER effect, plus Advanced settings,
    named saved presets ("Save" under "Reset to the normal pointer") and seasonal collections (Christmas, New Year,
    Halloween, Anniversary).
+   The mouse pointer itself changes: each style is drawn as SVG and turned into crisp PNGs (1x and 2x, via
+   image-set), at most 32 x 32 px, with a matching pointer for links and buttons. The default ("Normal Pointer") is
+   the computer's own arrow.
    Locks: some items are earned with achievements, Advent doors or seasonal events (see CAT below). Locked ones show
    what earns them and can be PREVIEWED, never equipped, until earned; once earned they stay earned (sl-ev-cursor-unlocks,
    also kept in the account). An unlock shows a message with a Preview button - it never changes the cursor by itself.
@@ -27,13 +30,14 @@
   // lock: { ach: id } an app achievement, { sea: id } a seasonal achievement (config.js), { door: n } an Advent door
   // season: which seasonal collection it belongs to (shown in the Seasonal tab)
   var STYLES = [
-    { id: "classic", name: "Classic Pointer" }, { id: "modern", name: "Modern Arrow" }, { id: "dot", name: "Minimal Dot" },
+    { id: "system", name: "Normal Pointer", note: "your computer's own arrow" }, { id: "classic", name: "Classic Pointer" }, { id: "modern", name: "Modern Arrow" }, { id: "dot", name: "Minimal Dot" },
     { id: "cross", name: "Precision Crosshair" }, { id: "diamond", name: "Emerald Diamond" }, { id: "head", name: "Snake Head" },
     { id: "leaf", name: "Leaf Pointer" }, { id: "snake", name: "My Snake", note: "a snake of the species you choose" },
     { id: "fang", name: "Snake Fang", lock: { ach: "xMystery" } }, { id: "camera", name: "Camera Accent", lock: { ach: "ph25" } },
     { id: "compass", name: "Compass", lock: { ach: "rng250" } }, { id: "gserpent", name: "Golden Serpent", lock: { ach: "sp500" } },
     { id: "xstar", name: "Christmas Star", season: "xmas", lock: { sea: "f-pioneer" } }, { id: "candycane", name: "Candy Cane", season: "xmas", lock: { sea: "x-enth15" } },
     { id: "gsnake", name: "Golden Snake", season: "xmas", lock: { door: 5 } }, { id: "flake", name: "Snowflake", season: "xmas", lock: { door: 20 } },
+    { id: "eshead", name: "Emerald Snake Head", season: "xmas", lock: { door: 16 } },
     { id: "festive", name: "Festive Emerald", season: "xmas", lock: { door: 13 } }, { id: "winter", name: "Winter Serpent", season: "xmas", lock: { door: 10 } },
     { id: "xserpent", name: "Legendary Christmas Serpent", season: "xmas", lock: { sea: "x-perfect" }, legendary: true },
     { id: "ny2027", name: "Golden 2027 Pointer", season: "ny", lock: { sea: "n-collector" } }, { id: "midstar", name: "Midnight Star", season: "ny", lock: { sea: "n-midnight" } },
@@ -77,14 +81,14 @@
     { id: "starburst", name: "Star Burst", season: "ny", lock: { sea: "n-midnight" } }, { id: "nysparkle", name: "New Year Sparkle", season: "ny", lock: { sea: "n-collector" } }
   ];
   var HOVERS = [
-    { id: "classic", name: "Classic", note: "the usual hand on links and buttons" }, { id: "glow", name: "Subtle Glow" }, { id: "ring", name: "Ring Highlight" },
+    { id: "match", name: "Matching Pointer", note: "your cursor, lit up in gold, on links and buttons" }, { id: "classic", name: "Classic", note: "the usual hand on links and buttons" }, { id: "glow", name: "Subtle Glow" }, { id: "ring", name: "Ring Highlight" },
     { id: "expand", name: "Gentle Expansion" }, { id: "accent", name: "Accent Change" }, { id: "dotexp", name: "Minimal Dot Expansion" }
   ];
   var SEASONS = [["xmas", "Christmas"], ["ny", "New Year"], ["halloween", "Halloween"], ["anniv", "Anniversary"]];
   var KINDS = { style: STYLES, colour: COLOURS, trail: TRAILS, click: CLICKS, hover: HOVERS, mode: MODES };
   var PKEYS = { style: "style", colour: "colour", trail: "effect", click: "click", hover: "hover", mode: "mode" };
   function find(kind, id) { return (KINDS[kind] || []).filter(function (x) { return x.id === id; })[0] || null; }
-  var DEF = { style: "classic", size: "normal", colour: "emerald", custom: "#16A34A", mode: "solid", effect: "none", click: "none", hover: "classic", snake: "",
+  var DEF = { style: "system", size: "normal", colour: "emerald", custom: "#16A34A", mode: "solid", effect: "none", click: "none", hover: "match", snake: "",
               len: 50, intensity: 60, fade: 50, psize: 100, speed: 100, clickOn: true, hoverOn: true, reduced: false };
   // older saves ({ colour, effect } with the first set of colours) carry over
   var OLDC = { green: "emerald", blue: "ocean" };
@@ -109,7 +113,16 @@
   function xmasShown() { return !(EV.pub && !CFG.xmasPublic); }
   function visible(it) { return !(it.season === "xmas" && !xmasShown()); }
   function seaEarned() { return EV.seasonal ? EV.seasonal.earned() : {}; }
-  function doorOpen(n) { try { var st = EV.advent && EV.advent.state(); return !!(st && st.doors && st.doors[n]); } catch (e) { return false; } }
+  // a door's cursor reward unlocks once the door is open - a door reserved for a later day with a skip only on its day
+  // (like the rest of its reward), and never from a clock we can't trust
+  function doorOpen(n) {
+    try {
+      var st = EV.advent && EV.advent.state(); if (!(st && st.doors && st.doors[n])) return false;
+      var L = window.SL_ADVENT_LOGIC, E = EV.event && EV.event("xmas2026"), now = EV.time.now();
+      if (L && E && L.wasReserved(E, st, n)) return now != null && !L.reserved(E, st, n, now);
+      return true;
+    } catch (e) { return false; }
+  }
   function lockMet(l) {
     if (!l) return true;
     if (l.ach) return !!(window.SL_ACH && window.SL_ACH.earned(l.ach) != null);
@@ -124,6 +137,13 @@
     if (l.ach) { var a = window.SL_ACH && window.SL_ACH.list().filter(function (x) { return x.id === l.ach; })[0]; return "Earn the “" + (a ? a.name : l.ach) + "” achievement" + (a ? " (" + a.note.replace(/\.$/, "") + ")" : ""); }
     if (l.sea) { var s = CFG.achievements.filter(function (x) { return x.id === l.sea; })[0]; return "Earn the “" + (s ? s.name : l.sea) + "” seasonal achievement" + (s ? " (" + s.desc.replace(/\.$/, "") + ")" : ""); }
     if (l.door) return "Open Advent Calendar door " + l.door + " (Christmas 2026)";
+    return "";
+  }
+  // the short form shown on a locked card: what earns it
+  function lockShort(l) {
+    if (l.ach) { var a = window.SL_ACH && window.SL_ACH.list().filter(function (x) { return x.id === l.ach; })[0]; return "Achievement: " + (a ? a.name : l.ach); }
+    if (l.sea) { var s = CFG.achievements.filter(function (x) { return x.id === l.sea; })[0], ev = s && CFG.events.filter(function (e) { return e.id === s.event; })[0]; return (ev ? (ev.short || ev.name) + " achievement: " : "Event achievement: ") + (s ? s.name : l.sea); }
+    if (l.door) return "Advent present - door " + l.door;
     return "";
   }
   // notice new unlocks: kept for good, with a message that offers a preview (never equips by itself)
@@ -152,7 +172,7 @@
   // everything chosen is either the plain default or something this person earned
   function allEarned(p) {
     function ok(kind, id, def) { var it = find(kind, id); return id === def || !!(it && it.lock && unlocked(kind, it)); }
-    return ok("style", p.style, "classic") && ok("trail", p.effect, "none") && ok("click", p.click, "none") && p.hover === "classic" &&
+    return (p.style === "classic" || ok("style", p.style, "system")) && ok("trail", p.effect, "none") && ok("click", p.click, "none") && (p.hover === "classic" || p.hover === "match") &&
       (p.colour === "emerald" || ok("colour", p.colour, "emerald")) && p.mode === "solid";
   }
   function entitled(p) { return EV.isSubscriber() || allEarned(p); }
@@ -212,25 +232,83 @@
   var SNAKE_SUGGEST = ["oxyuranus-microlepidotus", "dendroaspis-polylepis", "morelia-viridis", "ophiophagus-hannah", "pantherophis-guttatus", "python-regius", "micrurus-fulvius", "crotalus-atrox"];
 
   /* ================= drawing the pointer (SVG, 32 x 32, hotspot in the same units) ================= */
-  function snakeBody(col, col2, pat, P, extra) {
-    var path = "M5.5 5.5C12 5 9.5 13 16 14.5S20 24.5 28 27.5";
-    var o = '<path d="' + path + '" fill="none" stroke="' + P.halo + '" stroke-width="8.5" stroke-linecap="round"/>' +
-      '<path d="' + path + '" fill="none" stroke="' + P.line + '" stroke-width="7" stroke-linecap="round"/>' +
-      '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="5.2" stroke-linecap="round"/>';
-    if (pat === "band") o += '<path d="' + path + '" fill="none" stroke="' + col2 + '" stroke-width="5.2" stroke-dasharray="2.2 3.4"/>';
-    else if (pat === "coral") o += '<path d="' + path + '" fill="none" stroke="#f2d23a" stroke-width="5.2" stroke-dasharray="1.2 6.8" stroke-dashoffset="2"/><path d="' + path + '" fill="none" stroke="' + col2 + '" stroke-width="5.2" stroke-dasharray="2.4 5.6"/>';
-    else if (pat === "stripe") o += '<path d="' + path + '" fill="none" stroke="' + col2 + '" stroke-width="1.5" stroke-linecap="round"/>';
-    else if (pat === "blotch") o += '<path d="' + path + '" fill="none" stroke="' + col2 + '" stroke-width="3.4" stroke-dasharray="3 3.6" stroke-linecap="round"/>';
-    else if (pat === "spot") o += '<path d="' + path + '" fill="none" stroke="' + col2 + '" stroke-width="2.4" stroke-dasharray=".1 3.6" stroke-linecap="round"/>';
-    else if (pat === "zig") o += '<path d="' + path + '" fill="none" stroke="' + col2 + '" stroke-width="2" stroke-dasharray="1.6 1.6"/>';
-    else if (pat === "scale") o += '<path d="' + path + '" fill="none" stroke="' + col2 + '" stroke-width="2.2" stroke-dasharray=".1 2.4" stroke-linecap="round" opacity=".8"/>';
-    else o += '<path d="' + path + '" fill="none" stroke="' + shade(col.charAt(0) === "#" ? col : "#16A34A", .35) + '" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>';
-    // the head, its eye and a forked tongue whose tip is the hotspot
-    o += '<path d="M1.2 1.2 3.2 2.4M1.2 1.2 2.4 3.2M2.6 2.6 4.6 4.6" stroke="#d6283a" stroke-width="1" stroke-linecap="round" fill="none"/>' +
-      '<ellipse cx="7" cy="7" rx="4.6" ry="3.4" transform="rotate(45 7 7)" fill="' + col + '" stroke="' + P.line + '" stroke-width="1.3"/>' +
-      '<circle cx="6.3" cy="8.6" r=".95" fill="#111"/><circle cx="8.6" cy="6.3" r=".95" fill="#111"/>' + (extra || "");
-    return { d: o, x: 1, y: 1, big: true };
+  // the snake pointers: a real snake seen from above - a head with a snout, jaw, eyes and brow scales, a neck narrower
+  // than the head, a body that thickens and then tapers to a fine tail along an S-curve - and a forked tongue whose
+  // tip is the hotspot (top left, where the system arrow's tip is)
+  var SN = (function () {
+    var K = [[11.6, 11.6], [14.2, 13.8], [17, 12.6], [19, 16.4], [17.6, 21], [19.6, 25], [24.4, 26.6], [29.6, 29.8]], c = [], i, j;
+    for (i = 0; i < K.length - 1; i++) for (j = 0; j < 8; j++) {   // Catmull-Rom through the key points
+      var p0 = K[Math.max(0, i - 1)], p1 = K[i], p2 = K[i + 1], p3 = K[Math.min(K.length - 1, i + 2)], t = j / 8, t2 = t * t, t3 = t2 * t;
+      c.push([0, 1].map(function (a) { return .5 * (2 * p1[a] + (-p0[a] + p2[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t2 + (-p0[a] + 3 * p1[a] - 3 * p2[a] + p3[a]) * t3); }));
+    }
+    c.push(K[K.length - 1]);
+    var L = [], R = [], n = c.length;
+    c.forEach(function (q, k) {
+      var a = c[Math.max(0, k - 1)], b = c[Math.min(n - 1, k + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, s = k / (n - 1);
+      var w = s < .16 ? 2.3 + 1.6 * s / .16 : 3.9 * Math.pow(1 - (s - .16) / .84, .9) + .3;    // half-width: neck, body, tail
+      L.push([q[0] - dy / l * w, q[1] + dx / l * w]); R.push([q[0] + dy / l * w, q[1] - dx / l * w]);
+    });
+    function f(v) { return v.toFixed(2); }
+    var body = "M" + L.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join("L") + "L" + R.reverse().map(function (q) { return f(q[0]) + " " + f(q[1]); }).join("L") + "Z";
+    var spine = "M" + c.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join("L");
+    return { body: body, spine: spine };
+  })();
+  // the head in its own frame: pointing along +x, centred on the jaw; rotate(225) turns it to the top left
+  var HEAD = "M7.4 0C7.4-.9 6.6-1.7 5.2-2.4 3.4-3.3 1.4-3.9-.6-3.8-2.2-3.7-3.3-2.7-3.3 0-3.3 2.7-2.2 3.7-.6 3.8 1.4 3.9 3.4 3.3 5.2 2.4 6.6 1.7 7.4.9 7.4 0z";
+  function headSvg(col, line, halo, k, eye, tg) {
+    // k: scale; tg: where the tongue forks and ends; the tongue first (under the head), then the head, its brow scales and eyes
+    tg = tg || [9.1, 10.3, .8];
+    return '<path d="M6.8 0H' + tg[0] + 'M' + tg[0] + ' 0L' + tg[1] + ' -' + tg[2] + 'M' + tg[0] + ' 0L' + tg[1] + ' ' + tg[2] + '" stroke="#c81e3a" stroke-width="' + (.95 / k).toFixed(2) + '" stroke-linecap="round" fill="none"/>' +
+      '<path d="' + HEAD + '" fill="' + col + '" stroke="' + line + '" stroke-width="' + (1.1 / k).toFixed(2) + '" stroke-linejoin="round"/>' +
+      '<path d="M4.8-1.6C3.8-2.5 2.4-2.9.9-2.9M4.8 1.6C3.8 2.5 2.4 2.9.9 2.9" stroke="' + (eye.brow || "rgba(255,255,255,.55)") + '" stroke-width="' + (.7 / k).toFixed(2) + '" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="2.6" cy="-2.55" rx="1.15" ry=".9" fill="' + (eye.iris || "#f5c542") + '" stroke="#111" stroke-width="' + (.45 / k).toFixed(2) + '"/><ellipse cx="2.6" cy="2.55" rx="1.15" ry=".9" fill="' + (eye.iris || "#f5c542") + '" stroke="#111" stroke-width="' + (.45 / k).toFixed(2) + '"/>' +
+      '<path d="M2.2-2.55h.8M2.2 2.55h.8" stroke="#111" stroke-width="' + (.42 / k).toFixed(2) + '" stroke-linecap="round"/>' +
+      '<circle cx="6.5" cy="-.7" r=".3" fill="#111"/><circle cx="6.5" cy=".7" r=".3" fill="#111"/>';
   }
+  function snakeBody(col, col2, pat, P, extra) {
+    var S = SN.spine, cp = '<clipPath id="snb"><path d="' + SN.body + '"/></clipPath>';
+    var o = '<path d="' + SN.body + '" fill="' + P.halo + '" stroke="' + P.halo + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<g transform="translate(9.6 9.6) rotate(225)"><path d="' + HEAD + '" fill="' + P.halo + '" stroke="' + P.halo + '" stroke-width="2.4"/></g>' +
+      '<path d="' + SN.body + '" fill="' + col + '"/>';
+    var pt = "";
+    function line(w, dash, colr, off, extraAttr) { return '<path d="' + S + '" fill="none" stroke="' + (colr || col2) + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (off ? ' stroke-dashoffset="' + off + '"' : "") + (extraAttr || "") + "/>"; }
+    if (pat === "band") pt = line(8, "1.8 3.6", null, -2);
+    else if (pat === "coral") pt = line(8, "1.4 6.2", "#f2d23a", -1) + line(8, "2.6 5", null, -3.2);
+    else if (pat === "stripe") pt = line(1.3, "", null, 0, ' stroke-linecap="round"');
+    else if (pat === "blotch") pt = line(3.6, "2.6 3", null, -1, ' stroke-linecap="round"');
+    else if (pat === "spot") pt = line(2.2, ".1 3.2", null, 0, ' stroke-linecap="round"');
+    else if (pat === "zig") pt = line(2.2, "1.4 1.4");
+    else if (pat === "scale") pt = line(4.6, ".1 1.7", null, 0, ' stroke-linecap="round" opacity=".55"') + line(1.4, "", null, 0, ' opacity=".5"');
+    // shading: a lit ridge down the back and a darker flank, so it is round and not a flat ribbon
+    o += '<g clip-path="url(#snb)">' + pt + line(1.1, "", "rgba(255,255,255,.38)", 0, ' transform="translate(-.8 -.6)" stroke-linecap="round"') + "</g>";
+    o += '<path d="' + SN.body + '" fill="none" stroke="' + P.line + '" stroke-width="1" stroke-linejoin="round"/>';
+    o += '<g transform="translate(9.6 9.6) rotate(225)">' + headSvg(col, P.line, P.halo, 1, {}) + "</g>" + (extra || "");
+    return { d: o, x: 3, y: 3, big: true, defs: cp };
+  }
+  // the Christmas pointers
+  var XSTAR = (function () {   // a faceted gold star with one point to the top left (the hotspot)
+    var C = 13, R = 13, r = 5.2, o = [], n = [], i, h = "";
+    for (i = 0; i < 5; i++) { var a = (225 + i * 72) * Math.PI / 180, b = a + 36 * Math.PI / 180; o.push([C + Math.cos(a) * R, C + Math.sin(a) * R]); n.push([C + Math.cos(b) * r, C + Math.sin(b) * r]); }
+    function f(q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }
+    var out = "M" + o.map(function (q, k) { return f(q) + "L" + f(n[k]); }).join("L") + "Z";
+    for (i = 0; i < 5; i++) {
+      var pv = n[(i + 4) % 5];
+      h += '<path d="M' + C + " " + C + "L" + f(pv) + "L" + f(o[i]) + 'Z" fill="' + (i < 2 || i === 4 ? "#fff1a8" : "#f2c230") + '"/>' +
+           '<path d="M' + C + " " + C + "L" + f(o[i]) + "L" + f(n[i]) + 'Z" fill="' + (i === 0 || i === 4 ? "#e8ad1c" : "#b9800c") + '"/>';
+    }
+    return { out: out, facets: h };
+  })();
+  var FLAKE = (function () {   // six arms with two pairs of branches each and a hexagon heart; the hotspot is its centre
+    var d = "", i;
+    for (i = 0; i < 6; i++) {
+      var a = (i * 60 - 90) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+      var pt = function (l, w) { return (16 + ca * l - sa * w).toFixed(2) + " " + (16 + sa * l + ca * w).toFixed(2); };
+      d += "M" + pt(2.6, 0) + "L" + pt(13, 0) + "M" + pt(6, 0) + "L" + pt(8.6, 2.6) + "M" + pt(6, 0) + "L" + pt(8.6, -2.6) + "M" + pt(9.4, 0) + "L" + pt(11.2, 1.8) + "M" + pt(9.4, 0) + "L" + pt(11.2, -1.8);
+    }
+    var hx = []; for (i = 0; i < 6; i++) { var b = (i * 60 - 90) * Math.PI / 180; hx.push((16 + Math.cos(b) * 3).toFixed(2) + " " + (16 + Math.sin(b) * 3).toFixed(2)); }
+    return { arms: d, hex: "M" + hx.join("L") + "Z" };
+  })();
+  var CANE = "M4 4 19.5 19.5a5 5 0 1 0 7-7";
   function ink(P, d) { return '<path d="' + d + '" fill="none" stroke="' + P.halo + '" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="' + d + '" fill="' + P.fill + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>'; }
   var ARROW = "M4 3v21.5l5.6-5.3 3.9 8.6 3.6-1.6-3.9-8.4H21z";
   function shape(id, P, p) {
@@ -247,18 +325,29 @@
       case "camera": return { d: ink(P, ARROW) + two + '<rect x="17" y="19.5" width="12" height="9" rx="2" fill="#1f2937" stroke="#fff" stroke-width="1"/><circle cx="23" cy="24" r="2.6" fill="#7dd3fc" stroke="#fff" stroke-width=".9"/><rect x="19" y="18" width="3.5" height="2" rx=".6" fill="#1f2937"/>', x: 4, y: 3 };
       case "compass": return { d: '<circle cx="18" cy="18" r="10" fill="' + P.halo + '"/><circle cx="18" cy="18" r="8.8" fill="#fffaf0" stroke="' + P.line + '" stroke-width="1.3"/><path d="M18 10.5v2M18 23.5v2M10.5 18h2M23.5 18h2" stroke="#6b7280" stroke-width="1"/>' +
         '<path d="M3.5 3.5 20.5 16.5 16.5 20.5z" fill="' + P.fill + '" stroke="' + P.line + '" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.5 16.5 27 27 16.5 20.5z" fill="#9ca3af" stroke="' + P.line + '" stroke-width="1"/><circle cx="18.5" cy="18.5" r="1.4" fill="' + P.line + '"/>', x: 4, y: 4 };
-      case "xstar": case "midstar": var st = "M13 2.5l3.1 7 7.6.7-5.8 5 1.8 7.4L13 18.7l-6.7 3.9 1.8-7.4-5.8-5 7.6-.7z";
+      case "xstar": return { d: '<path d="' + XSTAR.out + '" fill="' + P.halo + '" stroke="' + P.halo + '" stroke-width="3" stroke-linejoin="round"/>' + XSTAR.facets +
+        '<path d="' + XSTAR.out + '" fill="none" stroke="#6b4600" stroke-width="1.1" stroke-linejoin="round"/><path d="M27 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#fffbe6" stroke="#6b4600" stroke-width=".5"/>', x: 4, y: 4 };
+      case "midstar": var st = "M13 2.5l3.1 7 7.6.7-5.8 5 1.8 7.4L13 18.7l-6.7 3.9 1.8-7.4-5.8-5 7.6-.7z";
         var sp = id === "xstar" ? { fill: "#facc15", line: "#7a5a00", halo: P.halo } : { fill: "#c7d2fe", line: "#1e1b4b", halo: "rgba(10,10,40,.6)" };
         return { d: '<path d="' + st + '" fill="none" stroke="' + sp.halo + '" stroke-width="3.4" stroke-linejoin="round"/><path d="' + st + '" fill="' + sp.fill + '" stroke="' + sp.line + '" stroke-width="1.3" stroke-linejoin="round"/><circle cx="13" cy="12.6" r="1.3" fill="#fff"/>' + (id === "midstar" ? '<path d="M24 22a4 4 0 1 0 4 5 3.2 3.2 0 0 1-4-5z" fill="#fde68a" stroke="#1e1b4b" stroke-width=".8"/>' : ""), x: 13, y: 12 };
-      case "candycane": return { d: '<path d="M4 4 19.5 19.5a5 5 0 1 0 7-7" fill="none" stroke="' + P.halo + '" stroke-width="7" stroke-linecap="round"/><path d="M4 4 19.5 19.5a5 5 0 1 0 7-7" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/><path d="M4 4 19.5 19.5a5 5 0 1 0 7-7" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2.6 2.6"/>', x: 4, y: 4 };
-      case "flake": var fl = "M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M16 3l-2.5 2.5M16 3l2.5 2.5M16 29l-2.5-2.5M16 29l2.5-2.5";
-        return { d: '<path d="' + fl + '" stroke="rgba(15,40,70,.6)" stroke-width="4" stroke-linecap="round"/><path d="' + fl + '" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2" fill="#7dd3fc"/>', x: 16, y: 16 };
+      case "candycane": return { d: '<path d="' + CANE + '" fill="none" stroke="' + P.halo + '" stroke-width="7.6" stroke-linecap="round"/><path d="' + CANE + '" fill="none" stroke="#7f1d1d" stroke-width="6" stroke-linecap="round"/>' +
+        '<path d="' + CANE + '" fill="none" stroke="#fffaf5" stroke-width="4.4" stroke-linecap="round"/><path d="' + CANE + '" fill="none" stroke="#dc2626" stroke-width="4.4" stroke-dasharray="2 2.3" stroke-dashoffset="-1"/>' +
+        '<path d="M4.6 3.4 19.8 18.6" stroke="rgba(255,255,255,.75)" stroke-width=".9" stroke-linecap="round"/><circle cx="25.6" cy="23.6" r="1.5" fill="#dc2626" stroke="#7f1d1d" stroke-width=".6"/><path d="M24.4 22.4c-2.2-.4-3.4.6-3.8 2.2 1.8.3 3.2-.4 3.8-2.2z" fill="#15803d" stroke="#14532d" stroke-width=".5"/>', x: 3, y: 3 };
+      case "flake": return { d: '<path d="' + FLAKE.arms + '" stroke="rgba(8,47,73,.85)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + FLAKE.hex + '" fill="rgba(8,47,73,.85)" stroke="rgba(8,47,73,.85)" stroke-width="2.4"/>' +
+        '<path d="' + FLAKE.arms + '" stroke="#f0f9ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + FLAKE.hex + '" fill="#7dd3fc" stroke="#f0f9ff" stroke-width=".9"/><circle cx="16" cy="16" r=".9" fill="#fff"/>', x: 16, y: 16 };
       case "festive": return { d: ink({ fill: "#16A34A", line: "#fff", halo: P.halo }, ARROW) + '<circle cx="20" cy="25" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1"/><rect x="19" y="20.4" width="2" height="1.6" fill="#facc15"/><path d="M8 7l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" fill="#facc15"/>', x: 4, y: 3 };
       case "ny2027": return { d: ink({ fill: "url(#gg)", line: "#5a4100", halo: P.halo }, ARROW) + '<text x="17.5" y="30" font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#fde68a" stroke="#5a4100" stroke-width=".5">27</text>',
         defs: '<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#e3b341"/><stop offset="1" stop-color="#a87a10"/></linearGradient>', x: 4, y: 3 };
       case "silverc": return { d: ink({ fill: "url(#gs)", line: "#334155", halo: P.halo }, ARROW) + '<path d="M22 6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#e2e8f0" stroke="#334155" stroke-width=".5"/>',
         defs: '<linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>', x: 4, y: 3 };
       case "eyes": return { d: '<path d="M3 3h26v14H3z" fill="none"/><ellipse cx="9" cy="10" rx="6" ry="4.4" fill="#111" stroke="' + P.halo + '" stroke-width="1.5"/><ellipse cx="23" cy="10" rx="6" ry="4.4" fill="#111" stroke="' + P.halo + '" stroke-width="1.5"/><ellipse cx="9" cy="10" rx="4.4" ry="3" fill="#facc15"/><ellipse cx="23" cy="10" rx="4.4" ry="3" fill="#facc15"/><path d="M9 7.2v5.6M23 7.2v5.6" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>', x: 16, y: 10 };
+      case "eshead": var EK = 1.95;   // the Emerald Snake Head: a big emerald python head with gold brow scales and crown plates
+        return { defs: '<radialGradient id="esg" cx=".55" cy=".5" r=".7"><stop offset="0" stop-color="#4ade80"/><stop offset=".55" stop-color="#059669"/><stop offset="1" stop-color="#064e3b"/></radialGradient>',
+          d: '<g transform="translate(16.4 16.4) rotate(225) scale(' + EK + ')"><path d="M-2.4-2.4C-4.4-2.1-6.2-1.8-7.6-1.5V1.5C-6.2 1.8-4.4 2.1-2.4 2.4z" fill="' + P.halo + '" stroke="' + P.halo + '" stroke-width="' + (2.4 / EK).toFixed(2) + '"/>' +
+          '<path d="' + HEAD + '" fill="' + P.halo + '" stroke="' + P.halo + '" stroke-width="' + (2.4 / EK).toFixed(2) + '"/>' +
+          '<path d="M-2.4-2.4C-4.4-2.1-6.2-1.8-7.6-1.5V1.5C-6.2 1.8-4.4 2.1-2.4 2.4z" fill="#047857" stroke="#052e1c" stroke-width="' + (1 / EK).toFixed(2) + '"/>' +
+          headSvg("url(#esg)", "#052e1c", P.halo, EK, { brow: "#f5c542", iris: "#facc15" }, [8.2, 8.9, .55]) +
+          '<path d="M5.6-.9 6.4 0 5.6.9M4.3-1.5V1.5M1.6-1.4 2.6 0 1.6 1.4M-.6-2-1.8 0-.6 2" stroke="#f5c542" stroke-width="' + (.42 / EK).toFixed(2) + '" fill="none" stroke-linejoin="round" opacity=".9"/></g>', x: 5, y: 5 };
       case "snake": var lk = snakeLook(p.snake || "oxyuranus-microlepidotus"); return snakeBody(lk[0], lk[1], lk[2], P);
       case "gserpent": return withDefs(snakeBody("url(#gold)", "#fff3b0", "scale", { line: "#5a4100", halo: P.halo }), GOLD);
       case "gsnake": return withDefs(snakeBody("url(#gold)", "#a87a10", "band", { line: "#5a4100", halo: P.halo }), GOLD);
@@ -271,43 +360,97 @@
   }
   var GOLD = '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#e3b341"/><stop offset=".75" stop-color="#a87a10"/><stop offset="1" stop-color="#f5d76e"/></linearGradient>';
   function withDefs(s, d) { s.defs = (s.defs || "") + d; return s; }
-  var PX = { small: 22, normal: 28, large: 36 };
-  // the CSS value for a pointer: variant "" (normal) or the hover look (glow, ring, expand, accent, dotexp)
-  function cursorCss(p, variant) {
-    var P = paint(p, variant === "accent"), s = shape(p.style, P, p), px = PX[p.size] || 28;
-    if (s.big) px = Math.round(px * 1.18);
-    if (variant === "expand" || variant === "dotexp") px = Math.round(px * 1.22);
-    px = Math.min(px, 64);
-    var k = px / 32, hx = Math.round(s.x * k), hy = Math.round(s.y * k), under = "";
+  // sizes in CSS pixels. Browsers refuse cursors bigger than 32 px near the edge of the window (and some refuse them
+  // altogether), so nothing is ever larger than 32 x 32
+  var PX = { small: 22, normal: 27, large: 32 };
+  // the SVG for a pointer: variant "" (normal), "match" (the same pointer, lit up, for links and buttons) or one of
+  // the hover looks (glow, ring, expand, accent, dotexp). Returns { svg, px, x, y } - the hotspot in CSS pixels.
+  function cursorSvg(p, variant) {
+    var P = paint(p, variant === "accent"), s = shape(p.style, P, p), px = PX[p.size] || 27;
+    if (s.big) px = Math.round(px * 1.15);
+    if (variant === "expand" || variant === "dotexp" || variant === "match") px = Math.round(px * 1.12);
+    px = Math.min(px, 32);
+    var k = px / 32, under = "", over = "";
     if (variant === "glow") under = '<radialGradient id="hg"><stop offset="0" stop-color="' + P.base + '" stop-opacity=".55"/><stop offset="1" stop-color="' + P.base + '" stop-opacity="0"/></radialGradient><circle cx="' + s.x + '" cy="' + s.y + '" r="9" fill="url(#hg)"/>';
     if (variant === "ring") under = '<circle cx="' + s.x + '" cy="' + s.y + '" r="6.5" fill="none" stroke="' + P.halo + '" stroke-width="3"/><circle cx="' + s.x + '" cy="' + s.y + '" r="6.5" fill="none" stroke="' + P.base + '" stroke-width="1.6"/>';
     if (variant === "dotexp") under = '<circle cx="' + s.x + '" cy="' + s.y + '" r="5.5" fill="' + P.base + '" opacity=".45"/>';
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 32 32" fill="none"><defs>' + P.defs + (s.defs || "") + "</defs>" + under + s.d + "</svg>";
-    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") ' + hx + " " + hy;
+    // the matching pointer (links and buttons): the same pointer, a touch smaller, with a gold outline and a spark
+    var wrapA = "", wrapB = "", hx = s.x, hy = s.y;
+    if (variant === "match") {
+      under = '<filter id="mg" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="d"/><feFlood flood-color="#f2b81c"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+      wrapA = '<g filter="url(#mg)" transform="translate(1.5 1.5) scale(.9)">'; wrapB = "</g>"; hx = 1.5 + s.x * .9; hy = 1.5 + s.y * .9;
+      over = '<path d="M27.5 2.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#fde68a" stroke="#7a5200" stroke-width=".6"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 32 32" fill="none"><defs>' + P.defs + (s.defs || "") + "</defs>" + under + wrapA + s.d + wrapB + over + "</svg>";
+    return { svg: svg, px: px, x: Math.round(hx * k), y: Math.round(hy * k) };
   }
+  // every pointer is also drawn as crisp PNGs (1x and 2x, for sharp screens), once, and kept: an SVG cursor is
+  // blurry or ignored in some browsers. Until they are ready (a few milliseconds) the SVG is used.
+  var PNG = {}, pngWait = {};
+  function rasterize(c) {
+    if (PNG[c.svg] || pngWait[c.svg] || typeof Image === "undefined") return;
+    pngWait[c.svg] = 1;
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var out = [1, 2].map(function (sc) {
+          var cv = D.createElement("canvas"); cv.width = cv.height = c.px * sc;
+          var x = cv.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, c.px * sc, c.px * sc); return cv.toDataURL("image/png");
+        });
+        PNG[c.svg] = out;
+      } catch (e) { PNG[c.svg] = ["", ""]; }
+      delete pngWait[c.svg];
+      clearTimeout(rasterize.t); rasterize.t = setTimeout(function () { applyPointer(); UIS.forEach(function (u) { u.pvcss(); }); }, 0);
+    };
+    img.onerror = function () { PNG[c.svg] = ["", ""]; delete pngWait[c.svg]; };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(c.svg);
+  }
+  // the CSS declarations for one pointer: the SVG first, then the PNG, then the PNG pair for sharp screens - a
+  // browser uses the last one it understands. `fall` is what to use when an image can't be shown (auto / pointer).
+  function cursorDecl(c, fall) {
+    var hs = " " + c.x + " " + c.y, svgUrl = 'url("data:image/svg+xml,' + encodeURIComponent(c.svg) + '")', png = PNG[c.svg];
+    var d = "cursor: " + svgUrl + hs + ", " + fall + ";";
+    if (png && png[0]) {
+      var u1 = 'url("' + png[0] + '")', u2 = 'url("' + png[1] + '")';
+      d += " cursor: " + u1 + hs + ", " + fall + ";" +
+        " cursor: -webkit-image-set(" + u1 + " 1x, " + u2 + " 2x)" + hs + ", " + fall + ";" +
+        " cursor: image-set(" + u1 + " 1x, " + u2 + " 2x)" + hs + ", " + fall + ";";
+    } else rasterize(c);
+    return d;
+  }
+  function cursorCss(p, variant) { var c = cursorSvg(p, variant); return 'url("data:image/svg+xml,' + encodeURIComponent(c.svg) + '") ' + c.x + " " + c.y; }
   function iconSvg(p, size) {   // the same drawing as a little picture for the buttons
+    if (p.style === "system") return '<svg viewBox="0 0 32 32" width="' + (size || 26) + '" height="' + (size || 26) + '" fill="none" aria-hidden="true"><path d="M5 3v21l5.4-5.2 3.8 8.4 3.4-1.5-3.8-8.3H21z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>';
     var P = paint(p), s = shape(p.style, P, p);
     return '<svg viewBox="0 0 32 32" width="' + (size || 26) + '" height="' + (size || 26) + '" fill="none" aria-hidden="true"><defs>' + P.defs + (s.defs || "") + "</defs>" + s.d + "</svg>";
   }
 
   /* ================= applying it to the page ================= */
+  // links and buttons get the matching pointer; text fields keep the I-beam; the map and 3D models keep their grab
+  // hands (also while dragging); disabled controls keep "not-allowed"
   var INTER = "a[href], button, [role=button], [role=tab], [role=switch], summary, label[for], select, .card";
   var TEXTY = 'input:not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]), textarea, [contenteditable=""], [contenteditable="true"]';
+  var GRAB = ".leaflet-grab, .maplibregl-canvas-container.maplibregl-interactive, .mapboxgl-canvas-container.mapboxgl-interactive, .sp3d-canvas";
+  var GRABBING = ".leaflet-dragging .leaflet-grab, .maplibregl-canvas-container.maplibregl-interactive:active, .mapboxgl-canvas-container.mapboxgl-interactive:active, .sp3d-canvas:active";
   function pageCss(p, scope) {
-    var root = scope || "html.sl-ev-cur", base = cursorCss(p, ""), hov = !p.hoverOn || p.hover === "classic" ? "pointer" : cursorCss(p, p.hover) + ", pointer";
+    var root = scope || "html.sl-ev-cur";
     var sel = function (list) { return list.split(",").map(function (x) { return root + " " + x.trim(); }).join(", "); };
-    return (scope ? root : "html.sl-ev-cur, html.sl-ev-cur body") + " { cursor: " + base + ", auto; }\n" +
-      sel(INTER) + " { cursor: " + hov + "; }\n" +
+    // "Normal pointer": the computer's own arrow - only the trail and effects (if any) are added
+    if (p.style === "system") return "";
+    var base = cursorDecl(cursorSvg(p, ""), "auto");
+    var hov = !p.hoverOn || p.hover === "classic" ? "cursor: pointer;" : cursorDecl(cursorSvg(p, p.hover), "pointer");
+    return (scope ? root : "html.sl-ev-cur, html.sl-ev-cur body") + " { " + base + " }\n" +
+      sel(INTER) + " { " + hov + " }\n" +
       sel(TEXTY) + " { cursor: text; }\n" +
+      sel(GRAB) + " { cursor: grab; }\n" + sel(GRABBING) + " { cursor: grabbing; }\n" +
       sel("button:disabled, input:disabled, select:disabled, textarea:disabled, [aria-disabled=true]") + " { cursor: not-allowed; }\n";
   }
   var styleEl = null;
   function applyPointer() {
-    var on = active();
-    D.documentElement.classList.toggle("sl-ev-cur", on);
-    if (!on) { if (styleEl) { styleEl.remove(); styleEl = null; } return; }
+    var on = active(), css = on ? pageCss(pref) : "";
+    D.documentElement.classList.toggle("sl-ev-cur", on && !!css);
+    if (!css) { if (styleEl) { styleEl.remove(); styleEl = null; } return; }
     if (!styleEl) { styleEl = D.createElement("style"); styleEl.id = "sl-ev-cur-style"; D.head.appendChild(styleEl); }
-    var css = pageCss(pref);
     if (styleEl.textContent !== css) styleEl.textContent = css;
   }
 
@@ -521,11 +664,12 @@
   function UI(root, inPanel) { this.root = root; this.tab = "styles"; this.prev = null; this.saving = false; this.q = ""; this.inPanel = inPanel; this.PF = null; UIS.push(this); this.render(); this.wire(); }
   function repaintAll() { UIS = UIS.filter(function (u) { return u.root.isConnected; }); UIS.forEach(function (u) { u.render(); }); }
   // what the preview shows: what is equipped, or a locked/unequipped item being tried
-  UI.prototype.view = function () { var p = Object.assign({}, pref); if (this.prev) p[PKEYS[this.prev.kind]] = this.prev.id; return norm(p); };
+  UI.prototype.view = function () { var p = Object.assign({}, pref); if (this.prev) { p[PKEYS[this.prev.kind]] = this.prev.id; if ((this.prev.kind === "colour" || this.prev.kind === "mode") && p.style === "system") p.style = "classic"; } return norm(p); };
   function sw(kind, it, on, inner, extraCls, style) {
     var lk = it.lock && !unlocked(kind, it);
     return '<button type="button" class="sl-ev-sw' + (extraCls || "") + (lk ? " is-locked" : "") + '" data-' + (kind === "trail" ? "effect" : kind) + '="' + it.id + '" aria-pressed="' + on + '"' + (style ? ' style="' + style + '"' : "") +
-      (lk ? ' aria-label="' + esc(it.name) + ' (locked: ' + esc(lockText(it.lock)) + ')" title="Locked: ' + esc(lockText(it.lock)) + '"' : "") + ">" + inner + (lk ? '<span class="sl-ev-swlock">' + ic("lock", 11) + "</span>" : "") + "</button>";
+      (lk ? ' aria-label="' + esc(it.name) + ' (locked: ' + esc(lockText(it.lock)) + ')" title="Locked: ' + esc(lockText(it.lock)) + '"' : "") + ">" + inner +
+      (lk ? '<span class="sl-ev-swlock">' + ic("lock", 11) + '</span><small class="sl-ev-swwhy">' + esc(lockShort(it.lock)) + "</small>" : "") + "</button>";
   }
   function styleSw(it, cur) { var p = Object.assign({}, pref, { style: it.id }); return sw("style", it, cur === it.id, '<span class="sl-ev-swic">' + iconSvg(norm(p), 26) + "</span><span>" + esc(it.name) + "</span>", " sl-ev-stsw"); }
   function colourSw(it, cur) {
@@ -604,15 +748,22 @@
       (this.prev ? '<div class="sl-ev-note sl-ev-prevnote">' + ic(lk ? "lock" : "spark", 14) + " Previewing <b>" + esc(lkItem ? lkItem.name : "") + "</b>" + (lk ? " - locked. " + esc(lockText(lkItem.lock)) + "." : ".") +
         ' <span class="sl-ev-row" style="margin:6px 0 0"><button type="button" class="sl-ev-btn pri" data-act="equip"' + (lk ? " disabled" : "") + ">Equip</button>" +
         '<button type="button" class="sl-ev-btn" data-act="unprev">Reset preview</button></span></div>' : "") +
-      '<div class="sl-ev-cpane" role="tabpanel">' + this.pane() + "</div>" +
+      // the preview stays in view (at the top) while you scroll through the choices
       '<div class="sl-ev-curprev" data-prev><div class="sl-ev-pv-half sl-ev-pv-dark"><button type="button" class="sl-ev-pvbtn" tabindex="-1">Button</button><a href="#" class="sl-ev-pvlink" tabindex="-1" onclick="return false">A link</a></div>' +
         '<div class="sl-ev-pv-half sl-ev-pv-light"><input type="text" class="sl-ev-pvin" tabindex="-1" aria-label="Sample text field" placeholder="Text field"><span class="sl-ev-pvtarget" aria-hidden="true"></span></div>' +
-        '<span class="sl-ev-pvtip">' + (sup ? "Move your pointer here to preview, and click to see the click effect" : "Preview needs a mouse or trackpad") + "</span><canvas></canvas></div>" +
+        '<span class="sl-ev-pvnow">' + iconSvg(v, 18) + "<b>" + esc(this.nowName(v)) + "</b></span>" +
+        '<span class="sl-ev-pvtip">' + (sup ? "Move your pointer here to try it - over the button and link, in the text field, and click" : "Preview needs a mouse or trackpad") + "</span><canvas></canvas></div>" +
+      '<div class="sl-ev-cpane" role="tabpanel">' + this.pane() + "</div>" +
       '<div class="sl-ev-row"><button type="button" class="sl-ev-btn" data-act="reset">Reset to the normal pointer</button></div>' +
       '<div class="sl-ev-row"><button type="button" class="sl-ev-btn" data-act="save">' + ic("check", 15) + " Save</button></div>" +
       (this.saving ? '<div class="sl-ev-savebox"><label>Name this cursor <input type="text" maxlength="32" data-pname placeholder="e.g. Inland taipan + green glow" value="' + esc(this.suggestName()) + '"></label><button type="button" class="sl-ev-btn pri" data-act="psave">Save to my cursors</button><button type="button" class="sl-ev-btn" data-act="pcancel">Cancel</button></div>' : "") +
       '<p class="sl-ev-muted">' + (sub ? (sup ? "Changes are saved straight away" + (EV.user() ? " to your account." : " on this device.") : "") : "Your choice is remembered.") + " Save keeps the whole look (style, colour, trail, click and hover) as a named cursor you can pick again. If a subscription ends, the normal pointer comes back and your choices are kept.</p>" +
       (EV.reducedMotion() ? '<p class="sl-ev-muted">Your device asks for reduced motion, so moving trails are shown as a still glow and click effects as a quick fade.</p>' : "");
+  };
+  // what the preview is showing, in words: "Golden Snake · Falling Snowflakes · Snow Burst"
+  UI.prototype.nowName = function (v) {
+    var st = v.style === "snake" && v.snake ? snakeName(v.snake) || "My Snake" : (find("style", v.style) || {}).name || "Cursor";
+    return [st, v.effect !== "none" ? (find("trail", v.effect) || {}).name : "", v.click !== "none" ? (find("click", v.click) || {}).name : ""].filter(Boolean).join(" · ");
   };
   UI.prototype.suggestName = function () {
     var v = pref, st = v.style === "snake" && v.snake ? snakeName(v.snake) : (find("style", v.style) || {}).name, tr = v.effect !== "none" ? " + " + (find("trail", v.effect) || {}).name : "";
@@ -626,12 +777,17 @@
     if (y) y.scrollTop = sy;
     var box = this.root.querySelector("[data-prev]"), cv = box.querySelector("canvas"), v = this.view();
     this.PF = new Fx(cv, function () { return box.getBoundingClientRect(); }); this.PF.set(v);
-    // the preview area shows the pointer, its hover look on the sample button and link, and the system cursor in the text field
+    this.pvcss();
+    if (fq) { var q = this.root.querySelector(".sl-ev-snakeq"); if (q) { q.focus({ preventScroll: true }); q.setSelectionRange(q.value.length, q.value.length); } }
+  };
+  // the preview area shows the pointer, its hover look on the sample button and link, and the I-beam in the text field
+  UI.prototype.pvcss = function () {
+    if (!this.root.isConnected) return;
     var sc = this.root.querySelector("style.sl-ev-pvcss") || D.createElement("style"); sc.className = "sl-ev-pvcss";
     var id = this.root.id || (this.root.id = "sl-ev-cui-" + UIS.indexOf(this));
-    sc.textContent = supported() ? pageCss(v, "#" + id + " .sl-ev-curprev").replace(/\.card/g, ".sl-ev-pvtarget") : "";
-    this.root.appendChild(sc);
-    if (fq) { var q = this.root.querySelector(".sl-ev-snakeq"); if (q) { q.focus({ preventScroll: true }); q.setSelectionRange(q.value.length, q.value.length); } }
+    var css = supported() ? pageCss(this.view(), "#" + id + " .sl-ev-curprev").replace(/\.card/g, ".sl-ev-pvtarget") : "";
+    if (sc.textContent !== css) sc.textContent = css;
+    if (!sc.parentNode) this.root.appendChild(sc);
   };
   UI.prototype.wire = function () {
     var self = this, R = this.root;
@@ -666,7 +822,7 @@
       if (t.hasAttribute("data-ctabsel")) { self.tab = t.value; self.render(); var s = R.querySelector("[data-ctabsel]"); if (s) s.focus(); }
       else if (t.hasAttribute("data-tog")) { pref[t.getAttribute("data-tog")] = t.checked; save(); repaintAll(); }
       else if (t.hasAttribute("data-range")) { pref[t.getAttribute("data-range")] = +t.value; save(); repaintAll(); }
-      else if (t.hasAttribute("data-custom")) { pref.custom = t.value; pref.colour = "custom"; save(); repaintAll(); }
+      else if (t.hasAttribute("data-custom")) { pref.custom = t.value; pref.colour = "custom"; if (pref.style === "system") pref.style = "classic"; save(); repaintAll(); }
     });
     R.addEventListener("input", function (e) {
       var t = e.target;
@@ -679,7 +835,10 @@
   UI.prototype.pick = function (kind, id) {
     var it = find(kind, id); if (!it) return;
     if (it.lock && !unlocked(kind, it)) { this.prev = { kind: kind, id: id }; this.render(); return; }
-    this.prev = null; pref[PKEYS[kind]] = id; save(); repaintAll();
+    this.prev = null; pref[PKEYS[kind]] = id;
+    // a colour shows on a drawn pointer: choosing one while on the computer's own arrow switches to the Classic Pointer
+    if ((kind === "colour" || kind === "mode") && pref.style === "system") pref.style = "classic";
+    save(); repaintAll();
   };
 
   /* ================= where it lives ================= */
@@ -732,5 +891,5 @@
   EV.cursor = { open: open, showItem: showItem, apply: apply, pref: function () { return Object.assign({}, pref); }, presets: function () { return presets.slice(); },
                 active: active, supported: supported, nameOf: nameOf, unlocked: function (key) { var m = /^(style|trail|click|colour):(.+)$/.exec(key || ""), it = m && find(m[1], m[2]); return !!(it && unlocked(m[1], it)); },
                 catalogue: KINDS, check: checkUnlocks, css: function (p, v) { return cursorCss(norm(p || pref), v || ""); },
-                mountSettings: function (c) { autoSettings = false; mountSettings(c); }, _fx: function () { return G; } };
+                mountSettings: function (c) { autoSettings = false; mountSettings(c); }, _fx: function () { return G; }, _svg: cursorSvg };
 })();

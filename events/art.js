@@ -131,28 +131,28 @@
     function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
     function nrm(a) { var l = Math.sqrt(dot(a, a)) || 1; return mul(a, 1 / l); }
     // 1. the spine: the coil (tail on the outside, spiralling in and up), then the neck and head
-    var pts = [], i, BR = .135;
-    var turns = 2.35, R0 = .95, R1 = .5, th0 = 2.3;
+    var pts = [], i, BR = .125, HW = .17;
+    var turns = 2.3, R0 = 1, R1 = .5, th0 = 2.85;
     for (i = 0; i <= 400; i++) {
       var u = i / 400, th = th0 + u * turns * Math.PI * 2, r = R0 + (R1 - R0) * u;
-      var y = BR * .92 + Math.max(0, u * turns - .55) * .14 + (u < .06 ? -.05 * (1 - u / .06) : 0);
+      var y = BR * .92 + Math.max(0, u * turns - .55) * .15 + (u < .08 ? -.07 * (1 - u / .08) : 0);
       pts.push(v(Math.cos(th) * r, y, Math.sin(th) * r));
     }
     var e0 = pts[pts.length - 1], e1 = pts[pts.length - 2], t0 = nrm(sub(e0, e1));
-    // the head held level and turned three-quarters to the viewer (its length shows, so it reads as a head, not a tube end)
-    var hd = nrm(v(-.86, -.1, .5)), hStart = v(.1, 1.16, .2);
-    var c1 = add(e0, mul(add(t0, v(0, .9, 0)), .42)), c2 = sub(hStart, mul(nrm(add(hd, v(0, -.9, -.3))), .5));
-    for (i = 1; i <= 120; i++) {
-      var s = i / 120, a = 1 - s;
+    // the neck rises out of the coil and bends forward, so the head is held level and turned three-quarters to the
+    // viewer; the curve arrives at the head ALONG the head's own direction (no kink, nothing sticking out behind it)
+    var hd = nrm(v(-.74, -.14, .66)), HL = .64, hStart = v(e0[0] + hd[0] * .26, 1, e0[2] + hd[2] * .26);
+    var c1 = add(e0, add(mul(t0, .18), v(0, .45, 0))), c2 = add(sub(hStart, mul(hd, .3)), v(0, -.06, 0));
+    for (i = 1; i <= 140; i++) {
+      var s = i / 140, a = 1 - s;
       pts.push(add(add(mul(e0, a * a * a), mul(c1, 3 * a * a * s)), add(mul(c2, 3 * a * s * s), mul(hStart, s * s * s))));
     }
-    var HL = .72;
     for (i = 1; i <= 40; i++) pts.push(add(hStart, mul(hd, HL * i / 40)));
     // resample by arc length
     var acc = [0]; for (i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.sqrt(dot(sub(pts[i], pts[i - 1]), sub(pts[i], pts[i - 1]))));
     var LEN = acc[acc.length - 1], headFrom = 1 - HL / LEN, sp = [], j = 0;
     // more rings on the head (where the detail is)
-    function tAt(k) { var q = k / (M - 1), h = .82; return q < h ? q / h * headFrom : headFrom + (q - h) / (1 - h) * (1 - headFrom); }
+    function tAt(k) { var q = k / (M - 1), h = .84; return q < h ? q / h * headFrom : headFrom + (q - h) / (1 - h) * (1 - headFrom); }
     for (var k = 0; k < M; k++) {
       var want = tAt(k) * LEN; while (j < acc.length - 2 && acc[j + 1] < want) j++;
       var f = (want - acc[j]) / ((acc[j + 1] - acc[j]) || 1); sp.push({ p: add(pts[j], mul(sub(pts[j + 1], pts[j]), f)), t: tAt(k) });
@@ -161,40 +161,55 @@
     for (k = 0; k < M; k++) { var pa = sp[Math.max(0, k - 1)].p, pb = sp[Math.min(M - 1, k + 1)].p; sp[k].T = nrm(sub(pb, pa)); }
     var Nn = nrm(cross(cross(sp[0].T, v(0, 1, 0)), sp[0].T));
     for (k = 0; k < M; k++) { var T = sp[k].T; Nn = nrm(sub(Nn, mul(T, dot(Nn, T)))); sp[k].N = Nn; sp[k].B = cross(T, Nn); }
-    // the head: keep its crown facing up (a snake holds its head level) - blend the frame towards world-up there
+    // the neck and head: the head is held level with its crown up. The twist that needs is spread smoothly along the
+    // whole neck (the smallest turn that gets there), so the back stays the back - no belly showing on the neck
+    var kH = M - 1; while (kH > 0 && sp[kH - 1].t >= headFrom) kH--;
+    var Th = sp[kH].T, upH = nrm(sub(v(0, 1, 0), mul(Th, Th[1]))), twist = Math.atan2(dot(cross(sp[kH].N, upH), Th), dot(sp[kH].N, upH));
+    var nkFrom = headFrom - (1 - headFrom) * 2.6;
+    function rot(a, T, ang) { return add(mul(a, Math.cos(ang)), add(mul(cross(T, a), Math.sin(ang)), mul(T, dot(T, a) * (1 - Math.cos(ang))))); }
     for (k = 0; k < M; k++) {
-      var w = Math.min(1, Math.max(0, (sp[k].t - (headFrom - .05)) / .05));
-      if (w > 0) { var up = nrm(sub(v(0, 1, 0), mul(sp[k].T, sp[k].T[1]))); sp[k].N = nrm(add(mul(sp[k].N, 1 - w), mul(up, w))); sp[k].B = nrm(cross(sp[k].T, sp[k].N)); }
+      var w = Math.min(1, Math.max(0, (sp[k].t - nkFrom) / (headFrom - nkFrom)));
+      w = w * w * (3 - 2 * w);
+      if (w > 0) { sp[k].N = nrm(rot(sp[k].N, sp[k].T, twist * w)); sp[k].B = nrm(cross(sp[k].T, sp[k].N)); }
     }
-    // 3. the profile: half-width (sideways) and half-height of each ring
+    // 3. the profile: half-width (sideways), and half-height above and below the spine, of each ring
+    function sm(e0, e1, x0) { var q = Math.min(1, Math.max(0, (x0 - e0) / (e1 - e0))); return q * q * (3 - 2 * q); }
+    var NECK = .62;
     function prof(t) {
-      var hw, hh;
-      // a slim neck just behind the head, so the head stands out from the body (a python's head is clearly wider)
-      if (t < .3) hw = BR * Math.pow(t / .3, .62); else if (t < headFrom - .12) hw = BR; else hw = BR * (1 - .4 * Math.min(1, (t - (headFrom - .12)) / .1));
-      hw = Math.max(hw, .006); hh = hw * .92;
-      if (t >= headFrom - .012) {
-        var q = (t - headFrom) / (1 - headFrom);    // 0 at the back of the head .. 1 at the snout
-        // broad temples over the jaw muscles, then a long taper to a rounded snout: the python's spade-shaped head
-        var jaw = q < .32 ? .085 + .12 * Math.sin(Math.max(0, q + .02) / .34 * Math.PI / 2) : .205 - .135 * Math.pow((q - .32) / .68, 1.35);
-        var cap = q > .88 ? Math.sqrt(Math.max(0, 1 - Math.pow((q - .88) / .12, 2))) : 1;
-        hw = jaw * (q > .88 ? .4 + .6 * cap : 1); hh = hw * (.58 - .12 * q);
+      var hw;
+      // a long, fine tail; the heavy middle of the body; a slim neck - the head is clearly wider than the neck
+      if (t < .32) hw = BR * (.03 + .97 * Math.pow(t / .32, .8));
+      else hw = BR * (1 + .06 * Math.sin((t - .32) / (headFrom - .32) * Math.PI));
+      hw *= 1 - (1 - NECK) * sm(headFrom - .1, headFrom - .015, t);
+      var top = hw * .9, bot = hw * .9;
+      if (t >= headFrom - .015) {
+        var q = Math.max(0, (t - headFrom) / (1 - headFrom));    // 0 at the back of the head .. 1 at the snout
+        // the python's head: broad temples over the jaw muscles, then a long, straight-sided taper to a rounded snout
+        var n0 = NECK * BR / HW, wid = q < .3 ? n0 + (1 - n0) * Math.sin(q / .3 * Math.PI / 2) : 1 - .55 * Math.pow((q - .3) / .62, 1.15);
+        if (q > .92) wid = .45 * Math.sqrt(Math.max(0, 1 - Math.pow((q - .92) / .08, 2)));
+        var hwH = HW * Math.max(.02, wid), blend = sm(headFrom - .015, headFrom + .03, t);
+        hw = hw * (1 - blend) + hwH * blend;
+        // a flat crown, a deep jaw at the back of the head that thins towards the chin
+        top = hw * (.6 - .1 * q); bot = hw * (.78 - .28 * q);
+        top = hw * .9 * (1 - blend) + top * blend; bot = hw * .9 * (1 - blend) + bot * blend;
       }
-      return [hw, hh];
+      return [Math.max(hw, .004), Math.max(top, .003), Math.max(bot, .003)];
     }
     // 4. the camera: three-quarter view, a little from above
-    var az = -.32, el = .4, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+    var az = -.32, el = .34, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
     function cam(p) { var x1 = p[0] * ca - p[2] * sa, z1 = p[0] * sa + p[2] * ca; return [x1, p[1] * ce - z1 * se, p[1] * se + z1 * ce]; }
     var VIEW = v(0, 0, 1);
-    function camDir(n) { var c = cam(n); return c; }
+    function ringPt(k, ph, lift) {
+      var pr = prof(sp[k].t), cs = Math.cos(ph), sn = Math.sin(ph), hh = cs >= 0 ? pr[1] : pr[2], l = lift || 1;
+      return { P: add(sp[k].p, add(mul(sp[k].N, cs * hh * l), mul(sp[k].B, sn * pr[0] * l))), n: nrm(add(mul(sp[k].N, cs / hh), mul(sp[k].B, sn / pr[0]))), w: pr[0] };
+    }
     // rings of vertices (staggered every other ring: overlapping scale rows)
     var rings = [];
     for (k = 0; k < M; k++) {
-      var pr = prof(sp[k].t), ring = [], off = (k % 2) * .5;
+      var ring = [], off = (k % 2) * .5;
       for (var m = 0; m <= K; m++) {
-        var ph = (m + off) / K * Math.PI * 2, cs = Math.cos(ph), sn = Math.sin(ph);
-        var P = add(sp[k].p, add(mul(sp[k].N, cs * pr[1]), mul(sp[k].B, sn * pr[0])));
-        var Nm = nrm(add(mul(sp[k].N, cs / pr[1]), mul(sp[k].B, sn / pr[0])));
-        ring.push({ c: cam(P), n: camDir(Nm), ph: ph });
+        var ph = (m + off) / K * Math.PI * 2, rp = ringPt(k, ph);
+        ring.push({ c: cam(rp.P), n: cam(rp.n), ph: ph });
       }
       rings.push(ring);
     }
@@ -206,32 +221,37 @@
     // 6. lights
     var Lk = nrm(v(-.55, .7, .55)), Lf = nrm(v(.7, .2, .4)), Lr = nrm(v(.2, .5, -.9)), H = nrm(add(Lk, VIEW));
     function mix(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
-    var EM = [14, 122, 74], EMD = [6, 62, 38], GOLD = [233, 192, 74], BELLY = [236, 214, 150], LIP = [244, 226, 168];
+    var EM = [12, 128, 78], EMD = [5, 64, 40], EML = [40, 170, 104], GOLD = [228, 182, 62], GOLDL = [255, 226, 140], BELLY = [240, 206, 120], LIP = [246, 230, 176];
     function hash(a, b) { var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
+    // the rings of each gold crossband (a band every BAND rings, edged by darker emerald), from the neck to near the tail tip
+    var kHead = 0; while (kHead < M - 1 && sp[kHead].t < headFrom) kHead++;
+    var BAND = Math.round(M / 24), BW = Math.max(2, Math.round(BAND * .16));
+    function band(k) { if (k < BAND * 1.5 || k > kHead - BAND * .9) return -1; var r = (kHead - k) % BAND; return r < BW ? 1 : r === BW || r === BAND - 1 ? 0 : -1; }
     // base colour of the scale at ring k, around-angle ph (0 = top of the back, pi = belly)
     function base(k, mi, ph) {
       var t = sp[k].t, d = Math.abs(((ph + Math.PI) % (Math.PI * 2)) - Math.PI), q = (t - headFrom) / (1 - headFrom);
-      if (t >= headFrom) {
-        if (d > 1.85) return { c: LIP, metal: .2, belly: 1 };                                    // pale lips and chin
-        // a dark stripe from the eye back to the angle of the jaw: gives the face its shape
-        if (d > 1.2 && d < 1.6 && q < .62) return { c: EMD, metal: .1 };
-        if (d < .34 && q > .3 && q < .58) return { c: mix(EM, GOLD, .62), metal: .8 };                    // one pair of gold crown plates
-        return { c: mix(EMD, EM, .35 + q * .6), metal: .18 };                                    // a darker crown than the body
+      if (t >= headFrom - .004) {
+        if (d > 2.05) return { c: LIP, metal: .2, belly: 1 };                                    // pale chin and throat
+        if (d > 1.72) return { c: mix(LIP, GOLD, .25), metal: .3, lip: 1 };                       // the labial (lip) scales
+        // the crown: large plates, emerald with gold edges; the snout darker, a gold mask through the eye
+        if (d > 1.15 && d < 1.45 && q > .18 && q < .7) return { c: mix(EMD, EM, .25), metal: .1 };
+        return { c: mix(EMD, EML, .25 + q * .45), metal: .2, plate: 1 };
       }
-      if (d > 2.25) return { c: mix(BELLY, [214, 186, 110], (k % 4 < 2) ? 0 : .35), metal: .25, belly: 1 };  // ventral scutes
-      // a gold chain along the back - a diamond every 22 rows - with small gold flank spots between them (a tree python's)
-      var ph16 = k % 22, wdia = ph16 < 11 ? ph16 / 11 : (22 - ph16) / 11;
-      if (k > 24 && d < .08 + .42 * wdia && ph16 > 3 && ph16 < 19) return { c: mix(GOLD, [255, 226, 140], wdia * .3), metal: 1 };
-      if (k > 24 && d > 1.2 && d < 1.5 && ph16 === 0) return { c: GOLD, metal: 1 };
-      var dark = d > 1.75 ? .35 : 0;
-      return { c: mix(mix(EM, [32, 158, 96], hash(mi, k) * .22), EMD, dark), metal: .1 };
+      if (d > 2.42) return { c: mix(BELLY, [206, 160, 70], .25 + .3 * Math.max(0, 1 - (d - 2.42) / .7)), metal: .45, belly: 1 };  // the wide ventral scutes
+      var bd = band(k);
+      if (bd === 1 && d < 2.2) return { c: mix(GOLD, GOLDL, Math.max(0, 1 - d) * .35), metal: 1 };      // gold crossbands
+      if (bd === 0 && d < 2.2) return { c: EMD, metal: .1 };                                          // their dark edges
+      // a fine gold line along the spine (gold-tipped vertebral scales) between the bands
+      if (d < .14 && k > BAND && k < kHead - 4 && k % 3 === 0) return { c: mix(GOLD, EM, .35), metal: .8 };
+      var dark = d > 1.9 ? .3 : 0, lite = d < .9 ? .12 : 0;
+      return { c: mix(mix(mix(EM, EML, lite + hash(mi, k) * .2), EMD, dark), [12, 120, 70], 0), metal: .15 };
     }
     function shade(b, n) {
       var nd = Math.max(0, dot(n, Lk)), fd = Math.max(0, dot(n, Lf)) * .35, rim = Math.pow(1 - Math.max(0, n[2]), 2.6) * Math.max(0, dot(n, Lr) + .35);
-      var spec = Math.pow(Math.max(0, dot(n, H)), b.metal > .5 ? 18 : 40) * (b.metal > .5 ? 1.1 : .45);
+      var spec = Math.pow(Math.max(0, dot(n, H)), b.metal > .5 ? 16 : 36) * (b.metal > .5 ? 1.15 : .5);
       var amb = .3 + .12 * n[1];
       var c = [0, 1, 2].map(function (i) {
-        var lit = b.c[i] * (amb + nd * .82 + fd) + (b.metal > .5 ? b.c[i] : 255) * spec * (b.metal > .5 ? .9 : .5) + 230 * rim * .55 * (i === 2 ? .55 : i === 1 ? .82 : 1);
+        var lit = b.c[i] * (amb + nd * .82 + fd) + (b.metal > .5 ? b.c[i] : 255) * spec * (b.metal > .5 ? .9 : .5) + 230 * rim * .5 * (i === 2 ? .5 : i === 1 ? .85 : 1);
         return Math.max(0, Math.min(255, Math.round(lit)));
       });
       return c;
@@ -246,58 +266,97 @@
     }
     quads.sort(function (p, q) { return p.z - q.z; });
     // the shadow on the ground
-    var g0 = scr(cam(v(-.05, 0, .05))), gr = x.createRadialGradient(g0[0], g0[1], 0, g0[0], g0[1], sc * 1.35);
-    gr.addColorStop(0, "rgba(0,0,0,.42)"); gr.addColorStop(1, "rgba(0,0,0,0)");
-    x.save(); x.translate(g0[0], g0[1]); x.scale(1, .42); x.translate(-g0[0], -g0[1]); x.fillStyle = gr; x.beginPath(); x.arc(g0[0], g0[1], sc * 1.35, 0, 7); x.fill(); x.restore();
+    var g0 = scr(cam(v(-.05, 0, .05))), gr = x.createRadialGradient(g0[0], g0[1], 0, g0[0], g0[1], sc * 1.4);
+    gr.addColorStop(0, "rgba(0,0,0,.45)"); gr.addColorStop(.7, "rgba(0,0,0,.18)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    x.save(); x.translate(g0[0], g0[1]); x.scale(1, .42); x.translate(-g0[0], -g0[1]); x.fillStyle = gr; x.beginPath(); x.arc(g0[0], g0[1], sc * 1.4, 0, 7); x.fill(); x.restore();
     var lw = Math.max(.35, px / 900);
     x.lineJoin = "round";
+    function rgb(c, a) { return a == null ? "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")" : "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
     quads.forEach(function (q) {
       var b = base(q.k, q.m, q.ph), c = shade(b, q.n), p = q.p;
       x.beginPath(); x.moveTo(p[0][0], p[0][1]); x.lineTo(p[1][0], p[1][1]); x.lineTo(p[2][0], p[2][1]); x.lineTo(p[3][0], p[3][1]); x.closePath();
-      x.fillStyle = "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"; x.fill();
-      // the scale's own rim: a darker edge where it overlaps the next one, a lit edge along its keel
-      x.strokeStyle = "rgba(" + Math.round(c[0] * .45) + "," + Math.round(c[1] * .45) + "," + Math.round(c[2] * .45) + "," + (b.belly ? .55 : .7) + ")";
-      x.lineWidth = lw * (b.belly ? 1.2 : 1); x.stroke();
-      if (px > 300 && !b.belly && q.n[2] > .25) {
-        var cx0 = (p[0][0] + p[1][0] + p[2][0] + p[3][0]) / 4, cy0 = (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4;
-        x.beginPath(); x.moveTo(cx0 + (p[3][0] - cx0) * .55, cy0 + (p[3][1] - cy0) * .55); x.lineTo(cx0 + (p[2][0] - cx0) * .55, cy0 + (p[2][1] - cy0) * .55);
-        x.strokeStyle = "rgba(255,250,220," + (.1 + .25 * Math.max(0, dot(q.n, H))) + ")"; x.lineWidth = lw * 1.1; x.stroke();
+      // each scale is lighter at its free (tail-side) edge and shaded where it tucks under the next: real overlap
+      if (px > 300 && !b.belly) {
+        var m0 = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], m1 = [(p[2][0] + p[3][0]) / 2, (p[2][1] + p[3][1]) / 2];
+        var lg = x.createLinearGradient(m1[0], m1[1], m0[0], m0[1]);
+        lg.addColorStop(0, rgb(c.map(function (v0) { return Math.round(v0 * .62); })));
+        lg.addColorStop(.55, rgb(c)); lg.addColorStop(1, rgb(c.map(function (v0) { return Math.min(255, Math.round(v0 * 1.12 + 8)); })));
+        x.fillStyle = lg;
+      } else x.fillStyle = rgb(c);
+      x.fill();
+      // the scale's own rim: dark where it overlaps; on the emerald body the edges catch a little gold
+      var edge = b.metal > .5 && !b.belly ? [70, 48, 8] : b.belly ? c.map(function (v0) { return Math.round(v0 * .5); }) : [8, 40, 24];
+      if (b.belly) { x.beginPath(); x.moveTo(p[0][0], p[0][1]); x.lineTo(p[1][0], p[1][1]); x.strokeStyle = rgb(edge, .7); x.lineWidth = lw * 1.4; x.stroke(); }   // scutes: only the edges across the body
+      else { x.strokeStyle = rgb(edge, b.plate || b.lip ? .3 : .75); x.lineWidth = lw * (b.plate ? .7 : 1); x.stroke(); }
+      if (px > 300 && !b.belly && !b.lip && q.n[2] > .3 && b.metal < .5) {
+        // a thin gold glint along the free edge of the lit scales
+        x.beginPath(); x.moveTo(p[0][0] * .8 + p[3][0] * .2, p[0][1] * .8 + p[3][1] * .2); x.lineTo(p[1][0] * .8 + p[2][0] * .2, p[1][1] * .8 + p[2][1] * .2);
+        x.strokeStyle = "rgba(240,206,110," + (.08 + .3 * Math.pow(Math.max(0, dot(q.n, H)), 3)) + ")"; x.lineWidth = lw * 1.1; x.stroke();
       }
     });
     // 8. the face, on the head's surface (only the parts that face the viewer)
     function surf(t, ph, lift) {
       var kk = 0; while (kk < M - 1 && sp[kk].t < t) kk++;
-      var pr = prof(t), cs = Math.cos(ph), sn = Math.sin(ph), l = lift || 1;
-      var P = add(sp[kk].p, add(mul(sp[kk].N, cs * pr[1] * l), mul(sp[kk].B, sn * pr[0] * l)));
-      var Nm = nrm(add(mul(sp[kk].N, cs / pr[1]), mul(sp[kk].B, sn / pr[0])));
-      return { s: scr(cam(P)), n: cam(Nm), w: pr[0] * sc };
+      var rp = ringPt(kk, ph, lift);
+      return { s: scr(cam(rp.P)), n: cam(rp.n), w: rp.w * sc };
     }
     function hT(q) { return headFrom + q * (1 - headFrom); }
-    // the mouth line from the snout to the angle of the jaw, and the labial pits below it
+    function path(list, close) { x.beginPath(); list.forEach(function (s0, ii) { if (ii) x.lineTo(s0.s[0], s0.s[1]); else x.moveTo(s0.s[0], s0.s[1]); }); if (close) x.closePath(); }
+    // the crown plates: a pair of internasals and prefrontals on the snout, the frontal between the eyes, parietals behind
+    (function () {
+      var plates = [[.8, .93, 0, .42], [.66, .8, 0, .52], [.4, .64, -.22, .22], [.2, .4, 0, .5]];
+      plates.forEach(function (pl) {
+        [pl[2] === 0 ? [-1, 1] : [0]].forEach(function (sides) {
+          sides.forEach(function (sd) {
+            var a = sd === 0 ? pl[2] : sd < 0 ? -pl[3] : 0, bph = sd === 0 ? pl[3] : sd < 0 ? 0 : pl[3];
+            var poly = [surf(hT(pl[0]), a, 1.01), surf(hT(pl[0]), bph, 1.01), surf(hT(pl[1]), bph * .85, 1.01), surf(hT(pl[1]), a * .85, 1.01)];
+            if ((poly[0].n[2] + poly[2].n[2]) < 0) return;
+            path(poly, true); x.strokeStyle = "rgba(4,40,22,.7)"; x.lineWidth = lw * 2; x.stroke();
+            x.strokeStyle = "rgba(240,200,90,.7)"; x.lineWidth = lw * .9; x.stroke();
+          });
+        });
+      });
+    })();
+    // the lip scales (labials): a row of plates along the upper jaw, with the python's heat pits; the mouth line below
     [-1, 1].forEach(function (side) {
-      var line = [], pits = [];
-      for (var q = .08; q <= .985; q += .02) { var s0 = surf(hT(q), Math.PI / 2 * side + side * .62); line.push(s0); if (q > .55 && q < .93 && Math.round(q * 50) % 4 === 0) pits.push(surf(hT(q), Math.PI / 2 * side + side * .82)); }
+      var top = [], line = [], A = Math.PI / 2 * side;
+      for (var q = .1; q <= .97; q += .02) { line.push(surf(hT(q), A + side * 1.2)); top.push(surf(hT(q), A + side * .78)); }
       if (line[Math.floor(line.length / 2)].n[2] < 0) return;
-      x.beginPath(); line.forEach(function (s0, ii) { if (ii) x.lineTo(s0.s[0], s0.s[1]); else x.moveTo(s0.s[0], s0.s[1]); });
-      x.strokeStyle = "rgba(20,30,18,.85)"; x.lineWidth = lw * 2.2; x.lineCap = "round"; x.stroke();
-      pits.forEach(function (s0) { if (s0.n[2] < .05) return; x.fillStyle = "rgba(25,30,20,.8)"; x.beginPath(); x.ellipse(s0.s[0], s0.s[1], s0.w * .05, s0.w * .022, 0, 0, 7); x.fill(); });
+      path(line); x.strokeStyle = "rgba(18,26,14,.9)"; x.lineWidth = lw * 2.4; x.lineCap = "round"; x.stroke();
+      path(top); x.strokeStyle = "rgba(60,44,10,.55)"; x.lineWidth = lw * 1.2; x.stroke();
+      for (var n0 = 0; n0 < line.length; n0 += 3) {
+        var a0 = line[n0], b0 = top[n0]; if (a0.n[2] < .05) continue;
+        x.beginPath(); x.moveTo(a0.s[0], a0.s[1]); x.lineTo(b0.s[0], b0.s[1]); x.strokeStyle = "rgba(60,44,10,.6)"; x.lineWidth = lw; x.stroke();
+        if (n0 > line.length * .45 && n0 < line.length * .9) {
+          var cx0 = (a0.s[0] * .55 + b0.s[0] * .45), cy0 = (a0.s[1] * .55 + b0.s[1] * .45);
+          x.fillStyle = "rgba(30,24,10,.75)"; x.beginPath(); x.ellipse(cx0 + (line[Math.min(line.length - 1, n0 + 1)].s[0] - a0.s[0]) * .5, cy0, a0.w * .05, a0.w * .03, 0, 0, 7); x.fill();
+        }
+      }
     });
-    // nostrils
-    [-1, 1].forEach(function (side) { var s0 = surf(hT(.95), side * .75); if (s0.n[2] < .05) return; x.fillStyle = "#0b1a10"; x.beginPath(); x.ellipse(s0.s[0], s0.s[1], s0.w * .16, s0.w * .1, -.4 * side, 0, 7); x.fill(); });
-    // the eyes: socket, gold iris, vertical slit pupil, corneal highlight, the brow ridge (supraocular) above
+    // nostrils, on the sides of the snout tip
+    [-1, 1].forEach(function (side) { var s0 = surf(hT(.94), side * .95); if (s0.n[2] < .05) return; x.fillStyle = "#0b1a10"; x.beginPath(); x.ellipse(s0.s[0], s0.s[1], s0.w * .2, s0.w * .12, -.3 * side, 0, 7); x.fill(); });
+    // the eyes: socket, gold iris, vertical slit pupil, corneal highlight - and the supraocular scale above, like a brow
     [-1, 1].forEach(function (side) {
-      var s0 = surf(hT(.5), side * 1.02, 1.02); if (s0.n[2] < .02) return;
-      var ex = s0.s[0], ey = s0.s[1], er = Math.max(1.2, s0.w * .3), sq = Math.max(.35, s0.n[2]);
-      x.save(); x.translate(ex, ey); x.rotate(-.18 * side); x.scale(Math.max(.5, sq), 1);
-      x.fillStyle = "#08140c"; x.beginPath(); x.arc(0, 0, er * 1.2, 0, 7); x.fill();
+      var s0 = surf(hT(.56), side * 1.08, 1.03); if (s0.n[2] < .02) return;
+      var ex = s0.s[0], ey = s0.s[1], er = Math.max(1.2, BR * sc * .2), sq = Math.max(.45, Math.min(1, s0.n[2] * 1.2));
+      var fw = surf(hT(.66), side * 1.08, 1.03), ang = Math.atan2(fw.s[1] - ey, fw.s[0] - ex);
+      x.save(); x.translate(ex, ey); x.rotate(ang); x.scale(1, 1); x.rotate(-ang); x.scale(sq, 1);
+      x.fillStyle = "#06120a"; x.beginPath(); x.arc(0, 0, er * 1.22, 0, 7); x.fill();
       var ig = x.createRadialGradient(-er * .25, -er * .3, er * .1, 0, 0, er);
-      ig.addColorStop(0, "#fff1b0"); ig.addColorStop(.45, "#e9b23a"); ig.addColorStop(1, "#8a5a10");
+      ig.addColorStop(0, "#fff3b8"); ig.addColorStop(.45, "#e8b23a"); ig.addColorStop(.85, "#9a6512"); ig.addColorStop(1, "#5a3a08");
       x.fillStyle = ig; x.beginPath(); x.arc(0, 0, er, 0, 7); x.fill();
-      x.fillStyle = "#050806"; x.beginPath(); x.ellipse(0, 0, er * .2, er * .86, 0, 0, 7); x.fill();
-      x.fillStyle = "rgba(255,255,255,.9)"; x.beginPath(); x.ellipse(-er * .38, -er * .42, er * .22, er * .15, -.5, 0, 7); x.fill();
-      x.strokeStyle = "rgba(255,255,255,.25)"; x.lineWidth = lw; x.beginPath(); x.arc(0, 0, er * .95, 3.6, 5.4); x.stroke();
+      x.strokeStyle = "rgba(90,55,10,.5)"; x.lineWidth = lw * .6; for (var r0 = 0; r0 < 12; r0++) { var aa = r0 / 12 * Math.PI * 2; x.beginPath(); x.moveTo(Math.cos(aa) * er * .3, Math.sin(aa) * er * .3); x.lineTo(Math.cos(aa) * er * .9, Math.sin(aa) * er * .9); x.stroke(); }
+      x.fillStyle = "#040604"; x.beginPath(); x.ellipse(0, 0, er * .2, er * .88, 0, 0, 7); x.fill();
+      x.fillStyle = "rgba(255,255,255,.92)"; x.beginPath(); x.ellipse(-er * .38, -er * .44, er * .24, er * .15, -.5, 0, 7); x.fill();
+      x.fillStyle = "rgba(255,255,255,.35)"; x.beginPath(); x.arc(er * .4, er * .42, er * .1, 0, 7); x.fill();
       x.restore();
-      x.strokeStyle = "rgba(10,40,24,.8)"; x.lineWidth = lw * 2.4; x.beginPath(); x.arc(ex, ey + er * .25, er * 1.35, Math.PI * 1.12, Math.PI * 1.88); x.stroke();
+      // the supraocular: a big shield-shaped scale over the eye, emerald with a gold edge, casting a little shade
+      var b0 = surf(hT(.47), side * .74, 1.03), b1 = surf(hT(.56), side * .66, 1.05), b2 = surf(hT(.66), side * .76, 1.03), b3 = surf(hT(.57), side * .92, 1.03);
+      x.beginPath(); x.moveTo(b0.s[0], b0.s[1]); x.quadraticCurveTo(b1.s[0], b1.s[1] - er * .3, b2.s[0], b2.s[1]); x.quadraticCurveTo(b3.s[0], b3.s[1] + er * .1, b0.s[0], b0.s[1]); x.closePath();
+      var sg = x.createLinearGradient(b1.s[0], b1.s[1] - er, b3.s[0], b3.s[1] + er * .3);
+      sg.addColorStop(0, "#3fbf7f"); sg.addColorStop(1, "#0b5a36"); x.fillStyle = sg; x.fill();
+      x.strokeStyle = "rgba(232,190,80,.95)"; x.lineWidth = lw * 1.5; x.stroke();
+      x.strokeStyle = "rgba(0,20,10,.45)"; x.lineWidth = lw * 2; x.beginPath(); x.arc(ex, ey, er * 1.3, ang - 2.4, ang - .6); x.stroke();
     });
     // where the tongue comes out (for the overlay): the snout tip, in the 200 x 200 picture's units
     var tipS = scr(cam(add(sp[M - 1].p, mul(sp[M - 1].T, .01)))), dirS = scr(cam(add(sp[M - 1].p, mul(sp[M - 1].T, .3))));

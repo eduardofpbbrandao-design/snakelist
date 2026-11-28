@@ -366,6 +366,15 @@ details.sl-ev-more summary { cursor: pointer; font-weight: 600; }
 .sl-ev-pvtarget { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #c8323f; box-shadow: inset 0 0 0 5px #f4f1e8, inset 0 0 0 9px #c8323f; }
 .sl-ev-pvtip { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 500 10.5px 'Inter', sans-serif; color: #8a9a8f; pointer-events: none; }
 .sl-ev-curprev canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* in the Cursor panel the preview stays at the top while the choices scroll under it */
+#sl-ev-cur .sl-ev-curprev { position: sticky; top: 0; z-index: 3; border-style: solid; box-shadow: 0 6px 14px -8px rgba(0,0,0,.35); }
+.sl-ev-pvnow { position: absolute; left: 50%; top: 7px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% - 16px); padding: 3px 10px 3px 5px; border-radius: 999px;
+  background: rgba(255,255,255,.92); color: #1d2b22; font: 600 11.5px 'Inter', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.sl-ev-pvnow b { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+/* a locked card says what earns it */
+.sl-ev-sw.is-locked { flex-wrap: wrap; row-gap: 1px; }
+.sl-ev-swwhy { flex-basis: 100%; font: 500 10.5px/1.25 'Inter', sans-serif; color: var(--text-muted); white-space: normal; }
+.sl-ev-stsw .sl-ev-swwhy { padding-left: 32px; }
 .sl-ev-cur-sec h3 { display: flex; align-items: center; gap: 6px; }
 @media (max-width: 560px) {
   .sl-ev-ctabs { display: none; } .sl-ev-ctabsel { display: block; margin: 4px 0 8px; }
@@ -424,6 +433,26 @@ details.sl-ev-more summary { cursor: pointer; font-weight: 600; }
 .sla-card.sl-ev-rbox .sla-cdesc, .sla-card.sl-ev-rbox .sla-crw, .sla-card.sl-ev-rbox .sla-cprog em, .sla-card.sl-ev-rbox .sla-st { color: var(--xr-d); }
 .sla-card.sl-ev-rbox.sl-ev-legendary .sla-cname { color: var(--xl-t); font-family: 'Fraunces', serif; }
 .sla-card.sl-ev-rbox.sl-ev-legendary .sla-cdesc, .sla-card.sl-ev-rbox.sl-ev-legendary .sla-crw { color: var(--xl-d); }
+/* Christmas achievement medals: an emerald medal with a gold rim and a gold icon (muted until it is earned), a
+   readable rarity pill and a slightly bolder progress bar */
+.sla-card.sl-ev-xach .sla-art { background: radial-gradient(circle at 34% 28%, #3c9c66, #155536 58%, #0b2f1e) !important; color: #F3D27A !important;
+  box-shadow: 0 0 0 2px #0d2a1c, 0 0 0 3.5px #D9B65F, 0 3px 8px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.25) !important; }
+.sla-card.sl-ev-xach .sla-art.is-off { background: radial-gradient(circle at 34% 28%, #2f5543, #1a3628 60%, #11251b) !important; color: rgba(243,210,122,.62) !important;
+  box-shadow: 0 0 0 2px #0d2a1c, 0 0 0 3.5px rgba(217,182,95,.42), inset 0 -3px 6px rgba(0,0,0,.25) !important; }
+.sla-card.sl-ev-xach.is-done .sla-art { box-shadow: 0 0 0 2px #0d2a1c, 0 0 0 3.5px #F0CC7A, 0 0 14px rgba(240,204,122,.45), inset 0 -3px 6px rgba(0,0,0,.2) !important; }
+.sla-card.sl-ev-xach .sla-art-lock { background: #0f2a1d; border-color: rgba(217,182,95,.55); color: #E9CD87; }
+.sla-card.sl-ev-xach .sla-art.sl-ev-xach-serp { background: radial-gradient(circle at 50% 40%, #fff3c4, #e6c56a 55%, #8a6514) !important; overflow: hidden; }
+.sla-card.sl-ev-xach .sla-art.sl-ev-xach-serp.is-off { background: radial-gradient(circle at 50% 40%, #6b6a52, #3b3a2a 70%) !important; }
+.sla-card.sl-ev-xach .sl-ev-xach-serp .sla-art-in { width: 118%; height: 118%; filter: none; }
+.sla-card.sl-ev-xach .sl-ev-xach-serp .sla-art-in svg { width: 100%; height: 100%; }
+.sla-card.sl-ev-xach .sla-rtag { -webkit-background-clip: border-box; background-clip: border-box; background: rgba(0,0,0,.28) !important; border: 1px solid rgba(255,255,255,.12);
+  padding: 1px 7px; border-radius: 999px; font-size: 9.5px; color: #cfe3d6 !important; width: max-content; }
+.sla-card.sl-ev-xach.r-uncommon .sla-rtag { color: #94E6AC !important; } .sla-card.sl-ev-xach.r-rare .sla-rtag { color: #9CCBFF !important; }
+.sla-card.sl-ev-xach.r-epic .sla-rtag { color: #DDBBFF !important; } .sla-card.sl-ev-xach.r-legendary .sla-rtag { color: #F0CC7A !important; border-color: rgba(240,204,122,.45); }
+.sla-card.sl-ev-xach.r-mythic .sla-rtag { color: #FFB3DE !important; border-color: rgba(255,179,222,.4); }
+.sla-card.sl-ev-xach .sl-abar { height: 8px; }
+.sla-card.sl-ev-xach .sla-cprog em { font-weight: 700; color: var(--xr-t); }
+.sla-card.sl-ev-xach.is-done .sla-st { color: #9BE0A8; font-weight: 700; }
 .sla-card.sl-ev-rbox .sl-ev-limited { margin: 2px 6px 2px 0; align-self: flex-start; justify-self: start; width: max-content; }
 /* collection tiles */
 .sl-ev-item.sl-ev-rbox { padding: 8px 6px 9px; }

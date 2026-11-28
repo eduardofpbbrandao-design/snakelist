@@ -444,6 +444,9 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await p.evaluate(() => SL_EVENTS.seasonal.evaluate());
     const e = await p.evaluate(() => SL_EVENTS.seasonal.earned());
     ok(e['x-legend'] && e['x-perfect'], 'Legendary Serpent + Perfect Christmas achievements');
+    // closing the panels pops their Back-button history entries (history.go) a moment later - let that finish, or the
+    // reload below is aborted by it
+    await p.waitForTimeout(1200);
     await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.time.trusted());
     await p.evaluate(() => SL_EVENTS.advent.open()); await p.waitForSelector('#sl-ev-adv .sl-ev-door');
     await p.click('#sl-ev-adv .sl-ev-door[data-day="24"]'); await p.waitForSelector('.sl-ev-reveal'); await p.click('.sl-ev-reveal [data-close]');

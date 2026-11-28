@@ -146,8 +146,11 @@
       [].forEach.call(dlg.querySelectorAll('.sla-card[data-ach="' + a.id + '"]'), function (c) {
         if (c._xmd) return; c._xmd = 1;
         var got = earned[a.id] != null;
-        c.classList.add("sl-ev-rbox", got ? "is-done" : c.classList.contains("is-progress") ? "is-progress" : "is-locked");
+        c.classList.add("sl-ev-rbox", "sl-ev-xach", got ? "is-done" : c.classList.contains("is-progress") ? "is-progress" : "is-locked");
         if (a.legendary) c.classList.add("sl-ev-legendary");
+        // the Legendary Serpent's medal shows the Serpent itself, not a line icon
+        var art = a.icon === "serpent" && c.querySelector(".sla-art-in");
+        if (art && !art.querySelector(".sl-ev-serpent")) { art.innerHTML = EV.art.serpent(got ? "" : "dim", "small"); art.parentNode.classList.add("sl-ev-xach-serp"); }
         var nm = c.querySelector(".sla-cname");
         if (a.limited && nm && !c.querySelector(".sl-ev-limited")) nm.insertAdjacentHTML("afterend", '<span class="sl-ev-limited" title="Once in a lifetime: it can only be earned during ' + esc(ev.short || ev.name) + '">Limited</span>');
       });
