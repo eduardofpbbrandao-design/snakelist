@@ -30163,13 +30163,6 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     more.addEventListener("click", function () { /* the snake's own page, like the card's See more info */ location.href = ((window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id)) || "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html")); });
     box.append(seen, more); hd.appendChild(box);
   }
-  // a real photograph of the snake (SnakeList's own drawings of fossil snakes don't count)
-  function realPhoto(id) {
-    var P = window.SL_PHOTOS, it = P && P.items && P.items[id];
-    if (it) return !/^Illustration/.test(String(it[2] || ""));
-    var X = window.SL_EXTRA_PHOTOS && window.SL_EXTRA_PHOTOS[id];
-    return !!(X && X.url);
-  }
   function fossilNote(id) {
     var h = ov && ov.querySelector(".sl3d-host"); if (!h) return;
     if (!document.getElementById("sl3d-fossil-css")) { var st = document.createElement("style"); st.id = "sl3d-fossil-css";
@@ -30180,11 +30173,16 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         + ".sl3d-fossil button{margin-top:6px;border:0;border-radius:999px;padding:11px 20px;min-height:44px;font:600 15px Inter,system-ui,sans-serif;background:#2e7d32;color:#fff;cursor:pointer}"
         + ".sl3d-fossil button:focus-visible{outline:3px solid #8fd46c;outline-offset:2px}";
       document.head.appendChild(st); }
-    h.innerHTML = '<div class="sl3d-fossil" role="status"><div class="sl3d-fossil-ic" aria-hidden="true">🦴</div>'
-      + '<h3>3D Reconstruction Unavailable</h3>'
-      + '<p>A 3D reconstruction of this extinct snake is not currently available.</p>'
+    // (batch: the honest note for any snake without a model we can stand behind - "model": a living species with no usable
+    // model, otherwise a fossil with no scientifically supported reconstruction; the same look as v6.34's note)
+    var noModel = arguments[1] === "model";
+    h.innerHTML = '<div class="sl3d-fossil" role="status">' + (noModel ? '' : '<div class="sl3d-fossil-ic" aria-hidden="true">🦴</div>')
+      + (noModel ? '<h3>3D Model Unavailable</h3><p>A reliable 3D reconstruction is not currently available for this species.</p>'
+        + '<p>Its photos, range map and information are on its species page.</p><button type="button">See its species page</button></div>'
+        : '<h3>3D Reconstruction Unavailable</h3>'
+      + '<p>A scientifically supported 3D reconstruction is not currently available.</p>'
       + '<p>Explore its fossil discoveries and scientific information while we work on expanding our prehistoric snake collection.</p>'
-      + '<button type="button">See its fossil discoveries</button></div>';
+      + '<button type="button">See its fossil discoveries</button></div>');
     h.querySelector("button").addEventListener("click", function () { location.href = ((window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id)) || "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html")); });
     cardActs(id);
   }
@@ -30193,10 +30191,12 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     if (spot) curSpot = spot;
     getModels().then(function (m) {
       var p = m[id];
-      if (!p) { say("This snake doesn't have a 3D model yet."); return; }
+      if (!p || p.noModel) { fossilNote(id, "model"); return; }
       // v6.34 (Eduardo): a fossil snake with no real photo of it gets no made-up model - a clear note instead,
       // with its species page (fossil discoveries and scientific information) one tap away
-      if (!spot && /f/.test((p.auto && p.auto.x) || "") && !realPhoto(id)) { fossilNote(id); return; }
+      // (batch: every fossil species - none has a scientifically supported reconstruction, only generated bodies, so a photo
+      // added for it no longer brings one back; recently extinct species known from museum specimens keep their model)
+      if (/f/.test((p.auto && p.auto.x) || "")) { fossilNote(id); return; }
       if (!gl()) { say("This browser or device can't show 3D graphics (WebGL is off or not supported)."); return; }
       return Promise.all([getViewer(), spot ? getSpot() : null]).then(function (r) {
         var mod = r[0], sm = r[1];

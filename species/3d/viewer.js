@@ -379,6 +379,17 @@ const REAL_LOOK = {
   // smooth green snake (field guides; SnakeList photo): small and very slender, plain bright green above, pale yellow to
   // white below, smooth satin scales (not wet plastic), a round black pupil in a dark iris
   'opheodrys-vernalis': { h: { iris: '#262414', irisInner: '#3a3a1e', lw: 1.8 }, scales: { gloss: 0.62 }, colors: { belly: '#eceebf' } },
+  // common death adder (batch, against its SnakeList photo and the Australian Museum account): the head was a small elapid
+  // oval on a body twice its width, glossy as plastic. A death adder has a broad, flat, viper-like triangular head, wider
+  // than its neck and about as wide as its (short, thick, not tube-like) body, raised brows over the eyes, and dull scales
+  'acanthophis-antarcticus': { h: { shape: 'tri', w: 1.12, wFixed: 1, len: 0.06, h: 0.56, hFixed: 1, snout: 0.56, snoutH: 0.66, jaw: 0.8, brow: 0.12, tip: 0.62 },
+    body: { ld: 16.5 }, scales: { gloss: 0.3 } },
+  // puff adder (batch, against its SnakeList photo and field-guide accounts): rendered, it was a warm orange-brown sausage
+  // ringed by broad dark bands edged in pale lines - a kingsnake's look. The real snake is grey-brown to tan, stout but not a
+  // tube (about 1:13), and its pattern is a row of pale, backward-pointing chevrons (V's) along the back with dark between them,
+  // which stop at the flanks; the flanks have their own dark blotches
+  'bitis-arietans': { body: { ld: 12.8 }, colors: { dorsal: '#7f7461', lateral: '#857864', mottle: 0.26 },
+    patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'chevron') Object.assign(l, l.edgeColor ? { vk: 14, wid: 0.4, len: 0.085, color: '#e2d4a2' } : { vk: 6.5, wid: 0.42, len: 0.24, color: '#3b2f22' }); } },
 };
 function realLook(p, id) {
   const L = REAL_LOOK[id]; if (!L || !p) return p;
@@ -387,6 +398,7 @@ function realLook(p, id) {
   if (L.body) Object.assign(q.auto ? (q.auto.bx = q.auto.bx || {}) : (q.body = q.body || {}), L.body);
   if (L.scales) Object.assign(q.auto ? (q.auto.sx = q.auto.sx || {}) : (q.scales = q.scales || {}), L.scales);
   if (L.colors) Object.assign(q.auto ? (q.auto.cx = q.auto.cx || {}) : (q.colors = q.colors || {}), L.colors);
+  if (L.patch && !q.auto) L.patch(q);
   return q;
 }
 function realism(q, id) {
@@ -405,11 +417,17 @@ function realism(q, id) {
   H.specK = 0.72; // (the spectacle's reflections restrained)
   if (R.snout && LONGSNOUT_SET.has(g)) Object.assign(H, { len: Math.min(0.058, H.len * 1.12), snout: Math.min(H.snout, 0.36), tip: 0.24, tipR: 0.06, capK: 0.6 }); // (a little longer, the snout drawn out to a point; the head was already narrow)
   if (R.hog && !H.snoutUp) Object.assign(H, { snoutUp: 0.45, upturn: 0.5, upLen: 0.34, tip: 0.3 });
+  // (batch: the keeled rostral's ridge and the upturn together made a hooked horn on the snout tip, notched behind it; a real
+  // hognose's snout rises smoothly to a shovel-like point - lower, longer ridge and a gentler upturn)
+  if (R.hog) Object.assign(H, { snoutUp: Math.min(H.snoutUp, 0.2), upturn: Math.min(H.upturn || 0.5, 0.3), upLen: Math.max(H.upLen || 0.34, 0.46) });
   // the head and neck held a little off the ground in a resting, alert snake on the ground (a head laid flat in line with the
   // body was much of the worm look) - not in burrowers, sea snakes, or snakes in trees, on a coil or rearing
-  const Po = Object.assign({}, q.pose || {}); if ((Po.kind || 'wave') === 'wave' && !['blind', 'burrow', 'sea', 'sandboa'].includes(grp)) { Po.lift = Math.max(Po.lift != null ? Po.lift : 0.35, 0.9); Po.liftLen = Math.max(Po.liftLen || 2.6, 4.2); }
+  const Po = Object.assign({}, q.pose || {}); if ((Po.kind || 'wave') === 'wave' && !['blind', 'burrow', 'sea', 'sandboa'].includes(grp)) { Po.lift = Math.max(Po.lift != null ? Po.lift : 0.35, 0.42); Po.liftLen = Math.max(Po.liftLen || 2.6, 4.6); Po.droop = 0.35; } // (batch: was 0.9 - the head hovered almost two head heights up, its shadow well clear of it, on a straight ramp of neck: a floating head. Now the chin is a little off the ground, the head tipped nose-down, the neck curving up to it)
   if (grp !== 'blind') { S.gloss = (S.gloss != null ? S.gloss : 0.5) * 0.84; S.coatK = 0.8; } // (less of a plastic coat; blind snakes really are glassy)
-  return Object.assign({}, q, { body: B, head: H, scales: S, pose: Po, realism: grp });
+  // (batch: the flank ocelli of anacondas - pale-centred dark rings - came out as tall narrow bars, a third as long as they
+  // were high round the thick body, like stitches; real ones are round, about as long as high)
+  const pat = (q.pattern || []).map((l) => (l.type === 'blotch' && l.inner && l.mirror && l.a > 0.4 && l.len < 0.5 ? Object.assign({}, l, { count: Math.round(l.count * 0.72), len: 0.56, wid: 0.105, jit: 0.4, sj: 0.4, inner: Object.assign({}, l.inner, { r: 0.46 }) }) : l));
+  return Object.assign({}, q, { body: B, head: H, scales: S, pose: Po, pattern: pat, realism: grp });
 }
 function normProfile(p, id) {
   { const hs = HEAD_SET[id || p.id]; if (hs) p = Object.assign({}, p, { head: Object.assign({}, p.head, hs) }); } // v6.26: the hand-set heads
@@ -911,7 +929,9 @@ function makePose(P, F, seed) {
   // v5.83: a real branch is not level: it droops towards its thin end (past the head) and rises gently into the tree,
   // with a slight bow along the way - and the snake lying on it follows it
   const bY = perch ? (x) => { const f = clamp(x / L, 0, 1); return -Math.min(0.1, L * 0.06) * (1 - f) * (1 - f) + Math.min(0.025, L * 0.014) * Math.sin(f * 5.1 + 0.6); } : null;
-  const Ly = special ? eAt : (x) => lift * (1 - sstep(F.Hl * 0.7, liftLen, x)) + eAt(x) + perch + (bY ? bY(x) : 0);
+  // (preview "3d", batch: droop - a raised head is held a little nose-down, the chin nearer the ground than the back of the jaw)
+  const droop = pose.droop || 0, hx0 = F.Hl * 0.7;
+  const Ly = special ? eAt : (x) => lift * (1 - sstep(hx0, liftLen, x)) * (droop && x < hx0 ? 1 - droop * (1 - x / hx0) : 1) + eAt(x) + perch + (bY ? bY(x) : 0);
   // (v5.62: a draped snake's 'up' at each point is away from the branch, so the belly lies on it)
   const upAt = special && special.N ? (x) => { const f = clamp(x / ds, 0, N - 1.0001), i = Math.floor(f), t = f - i, a = special.N[i], b = special.N[i + 1]; return new THREE.Vector3(lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)).normalize(); } : null;
   return { pts, at, Ly, bY, ds, N, stacked, perch, upAt, raised: !!(special && special.raised), drape: special && special.drape };
@@ -3735,7 +3755,23 @@ function withLook(p, id) {
   if (L.patch) L.patch(q); // v6.20: a species' pattern layers adjusted in place
   return q;
 }
+// (batch, Eduardo: "don't invent prehistoric anatomy") a fossil species has only a generated body - no scientifically supported
+// reconstruction - so wherever the viewer is mounted for one (the species pages' own 3D button too, not only the app's
+// panel), it shows the honest note instead of a model. The returned object stands in for the viewer: every method is a no-op.
+function noReconstruction(host, opts) {
+  const id = String(opts.id || ''), page = (typeof window !== 'undefined' && window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id)) || '';
+  const P = 'margin:0;max-width:520px;font:400 16px/1.55 Inter,system-ui,sans-serif';
+  host.innerHTML = '<div class="sl3d-fossil" role="status" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:320px;height:100%;padding:32px 24px;box-sizing:border-box;color:#24321f;background:#f6f8f2">'
+    + '<div aria-hidden="true" style="font-size:44px;line-height:1">🦴</div>'
+    + '<h3 style="margin:0;font:700 clamp(20px,2.6vw,26px)/1.25 Fraunces,Georgia,serif;color:#2e7d32">3D Reconstruction Unavailable</h3>'
+    + '<p style="' + P + '">A scientifically supported 3D reconstruction is not currently available.</p>'
+    + '<p style="' + P + '">Explore its fossil discoveries and scientific information while we work on expanding our prehistoric snake collection.</p>'
+    + (page ? '<a href="' + page.replace(/"/g, '&quot;') + '" style="margin-top:6px;border-radius:999px;padding:11px 20px;font:600 15px Inter,system-ui,sans-serif;background:#2e7d32;color:#fff;text-decoration:none">See its fossil discoveries</a>' : '') + '</div>';
+  const stub = { canvas: document.createElement('canvas'), unavailable: true, dispose() { host.innerHTML = ''; } };
+  return new Proxy(stub, { get: (t, k) => (k in t ? t[k] : typeof k === 'string' ? () => {} : undefined) });
+}
 export function mount(host, opts) {
+  { const pr = opts.profile || {}; if (!opts.allowFossil && /f/.test((pr.auto && pr.auto.x) || '')) return noReconstruction(host, opts); }
   const RZ = opts.realism != null ? !!opts.realism : realismOn(); // v6.35: the "3d" preview's realism pass
   const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = RZ ? realism(P0, opts.id) : P0, seed = strSeed(opts.id || P.name || 'snake');
   { const gH = HEAD_GENUS[String(opts.id || '').split('-')[0]]; if (gH) P.head = Object.assign({}, gH, P.head); } // v5.53
