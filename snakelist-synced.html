@@ -9750,7 +9750,7 @@
     c._q = (
       c.querySelector(".card-name").textContent + " " +
       c.querySelector(".card-sci").textContent + " " +
-      c.dataset.type + " " + c._continents.join(" ") + " " +
+      c.dataset.type + " " + (c.dataset.family || "") + " " + c._continents.join(" ") + " " +
       c._countries.join(" ")
     ).toLowerCase();
   });
@@ -31798,6 +31798,14 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       '<button type="button" class="nd-x" aria-label="Close">&times;</button>';
     panel.hidden = false;
     if (window.SL_promptShown) window.SL_promptShown();
+    // it never stays over the cards: it goes by itself after 10 s, or as soon as you scroll the list or change tab
+    // (only hidden for this visit - it is not switched off; the country card at the top of the list stays)
+    clearTimeout(show._t); show._t = setTimeout(hide, 10000);
+    if (!show._w) {
+      show._w = 1; var t0 = Date.now();
+      window.addEventListener("scroll", function () { if (Date.now() - t0 > 1500 && panel && !panel.hidden) hide(); }, { passive: true });
+      document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".tab-btn")) hide(); }, true);
+    }
   }
   function start() {
     if (away() || ssGet("sl-ipc-shown")) return;
