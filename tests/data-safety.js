@@ -44,6 +44,9 @@ async function run(b, label, ctxOpts) {
   const ctx = await b.newContext(ctxOpts);
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   p.on('dialog', (d) => d.dismiss());
+  // (from Dec 1 2026 Christmas switches on for everyone by itself - xmasPublic "auto"; this check is about the
+  // countdown-only state before that, so it serves the config with the event not switched on, whatever today's date)
+  await p.route(/\/events\/config\.js(\?|$)/, async (r) => { const res = await r.fetch(); const body = (await res.text()).replace(/xmasPublic:\s*"auto"/, 'xmasPublic: false'); r.fulfill({ response: res, body }); });
   // the Christmas preview is a switch: a normal visit must not fetch anything from christmas/. From events/ it may fetch
   // ONLY the public countdown's own files (config.js, core.js, art.js, countdown.js, events.css, its two fonts) - never
   // the Advent Calendar, achievements, subscription or cursor code

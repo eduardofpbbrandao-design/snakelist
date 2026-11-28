@@ -66,6 +66,9 @@ async function browser(b, o) {
   const p = await ctx.newPage(); const errs = [], reqs = [];
   p.on('pageerror', (e) => errs.push(e.message)); p.on('dialog', (d) => d.dismiss());
   p.on('request', (r) => reqs.push(r.url()));
+  // (from Dec 1 2026 Christmas switches on for everyone by itself - xmasPublic "auto"; this check is about the
+  // countdown-only state before that, so it serves the config with the event not switched on, whatever today's date)
+  await p.route(/\/events\/config\.js(\?|$)/, async (r) => { const res = await r.fetch(); const body = (await res.text()).replace(/xmasPublic:\s*"auto"/, 'xmasPublic: false'); r.fulfill({ response: res, body }); });
   await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => {
     if (/gstatic\.com\/firebasejs\/.*firebase-app-compat\.js/.test(r.request().url())) return r.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_FB });
     if (/gstatic\.com\/firebasejs\//.test(r.request().url())) return r.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
