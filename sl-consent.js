@@ -155,10 +155,10 @@
   // ---- SnakeList's own banner (the app has its own markup, #ck-bar; the other pages get this one) ----
   var bar = null, panel = null, lastFocus = null;
   var STYLE = ".slc-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:9200;max-width:760px;margin:0 auto;display:flex;gap:14px;align-items:center;padding:12px 14px 12px 16px;border-radius:16px;font:13px/1.45 Inter,system-ui,sans-serif;animation:slcUp .3s ease-out}" +
-    ".slc-bar p{margin:0;flex:1}.slc-bar b{font-weight:600}.slc-bar a{color:inherit}" +
+    ".slc-bar p{margin:0;flex:1}.slc-bar b{font-weight:600}.slc-bar a{color:inherit;font-weight:600}" +
     ".slc-btns{display:flex;gap:8px;flex:none}" +
     ".slc-btns button,.slc-acts button{padding:9px 14px;border-radius:10px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid rgba(88,179,81,.55);background:transparent;color:inherit}" +
-    ".slc-btns .slc-yes,.slc-acts .slc-yes{background:#58b351;color:#fff;border-color:#58b351}" +
+    ".slc-btns .slc-yes,.slc-acts .slc-yes{background:#58b351;color:#102A20;border-color:#58b351}" +
     ".slc-btns button:focus-visible,.slc-acts button:focus-visible,.slc-sw:focus-visible,.slc-x:focus-visible{outline:2px solid #58b351;outline-offset:2px}" +
     "@keyframes slcUp{from{transform:translateY(16px);opacity:0}}" +
     "@media (prefers-reduced-motion:reduce){.slc-bar,.slc-panel{animation:none!important}}" +

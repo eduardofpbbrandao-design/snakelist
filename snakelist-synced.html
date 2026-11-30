@@ -25156,9 +25156,10 @@ window.SL_GEO_READY = new Promise(function (res) {
 
   .ck-bar p { margin: 0; flex: 1; }
   .ck-bar b { font-weight: 600; }
+  .ck-bar a { color: inherit; font-weight: 600; }
   .ck-btns { display: flex; gap: 8px; flex: none; }
   .ck-btns button { padding: 9px 14px; border-radius: 10px; font: 600 13px 'Inter', sans-serif; cursor: pointer; border: 1px solid rgba(88,179,81,0.45); }
-  .ck-yes { background: #58b351; color: #fff; border-color: #58b351 !important; }
+  .ck-yes { background: #58b351; color: #102A20; border-color: #58b351 !important; }
   .ck-no { background: transparent; color: #f0f8ec; }
   @media (max-width: 600px) { .ck-bar { flex-direction: column; align-items: stretch; left: 10px; right: 10px; bottom: 10px; } .ck-btns button { flex: 1; } }
   /* (cookies preview, Settings > Previews) cookie question: Reject / Manage / Accept - kept small on phones.
@@ -29762,7 +29763,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   .sl3d-ov { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px;
     --bg:#f1f6ee; --card:#fbfdf9; --text:#183020; --muted:#55705b; --line:#d5e4cf; --g:#2f8a3a; --tag:#e3f0dc; --tagline:#a9cf9c;
     background: var(--card); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow-y: auto; border-radius: inherit; }
-  [data-sl-theme="dark"] .sl3d-ov { --bg:#1a4630; --card:#1f5338; --text:#e3eedf; --muted:#9db59f; --line:#2c3d30; --g:#4fa64a; --tag:#1f3323; --tagline:#3f6a45; }
+  [data-sl-theme="dark"] .sl3d-ov { --bg:#1a4630; --card:#1f5338; --text:#e3eedf; --muted:#b3c9b5; --line:#2c3d30; --g:#4fa64a; --tag:#1f3323; --tagline:#3f6a45; }
   .globe-stage.sl3d-open .sp-info-wrap, .globe-stage.sl3d-open .td-toggle { display: none; }
   /* v4.73: with a model open in the map, only the model shows - the map's own buttons above it (See provinces, See species, the search...) step aside */
   body.sl3d-on .globe-btns, body.sl3d-on .heat-search, body.sl3d-on .map-caption, body.sl3d-on #map-chip { display: none !important; }
