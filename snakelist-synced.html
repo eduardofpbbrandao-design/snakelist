@@ -8764,7 +8764,7 @@
           <div class="globe-zoom">
             <button type="button" id="globe-in" aria-label="Zoom in">+</button>
             <button type="button" id="globe-out" aria-label="Zoom out">&minus;</button>
-            <button type="button" id="globe-reset" aria-label="Reset view" title="Reset view: back to the whole world (what you picked, your search and filters stay)">&#8635;</button>
+            <button type="button" id="globe-reset" aria-label="Reset view" title="Reset view: back to the whole world (what you picked, your search and filters stay)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg></button>
             <button type="button" id="globe-full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
           </div>
           <p class="globe-hint">Drag to explore &middot; scroll to zoom &middot; click any country</p><script>/* v6.20: a touch screen gets touch words from the start (the legend code only reworded it later) */ (function () { var h = document.currentScript.previousElementSibling; if (h && window.matchMedia && matchMedia("(pointer: coarse)").matches) h.innerHTML = "Drag to explore &middot; pinch to zoom &middot; tap a country"; })();</script>
@@ -16005,10 +16005,12 @@ window.SL_GEO_READY = new Promise(function (res) {
     // (not while a snake's area shows: its own greens alone, so the two never mix)
     if (areaShow) window.SL_HEAT_LINE = null;
     else if (window.SL_HEAT_DRAW) window.SL_HEAT_DRAW(ctx, b, w, h, heatFill);
+    lyrBegin();
     borders(toFlat);
     if (!areaShow) drawMultiStates();
     drawIslands(toFlat);
     if (statesMode && !areaShow) drawCountryProvinces(toFlat, statesMode);
+    lyrEnd();
     if (areaShow) placeAreaKey();
     drawContinentShow(toFlat);
     // the close-up's town names and its credit - and with land coloured in (heatmap, habitats, a range, a picked
@@ -16046,10 +16048,12 @@ window.SL_GEO_READY = new Promise(function (res) {
       ctx.save();
       if (areaShow) window.SL_HEAT_LINE = null;
       else if (window.SL_HEAT_DRAW) window.SL_HEAT_DRAW(ctx, b, W, H, heatFill);
+      lyrBegin();
       borders(to);
       if (!areaShow) drawMultiStates();
       drawIslands(to);
       if (statesMode && !areaShow) drawCountryProvinces(to, statesMode);
+      lyrEnd();
       drawContinentShow(to);
       ctx.restore();
       drawPins();
@@ -16427,6 +16431,75 @@ window.SL_GEO_READY = new Promise(function (res) {
     return document.documentElement.getAttribute("data-sl-theme") === "dark" ? "rgba(190,224,200,0.34)" : "#7f8c74";
   }
   window.SL_BORDER = BORDER;
+  // v6.45: two levels of line, each with one colour and one width everywhere: countries (and coasts) and,
+  // a little thinner, states/provinces - a dark line of their own that reads on every shade of their green.
+  // Both grow a little as you zoom in (0.8 px for the whole world up to ~1.25 px close up).
+  // (plainLand: the states are plain land colour - one state tapped - so at night, on the dark land, they take the light line)
+  function STATE_LINE(plainLand) {
+    if (window.SL_HEAT_LINE) return window.SL_HEAT_LINE;
+    return plainLand && document.documentElement.getAttribute("data-sl-theme") === "dark" ? BORDER() : "rgba(34,58,38,0.42)";
+  }
+  function lineW(level) {
+    var c = 0.8 + 0.45 * Math.max(0, Math.min(1, Math.log(Math.max(1, fz)) / Math.LN2 / 9));
+    return level ? Math.max(0.55, c * 0.72) : c;
+  }
+  window.SL_BORDER_W = lineW;
+  // a dark shadow under the light lines on the satellite photo, so a border still reads on pale desert or snow
+  function lineHalo(g) { if (window.SL_MAP_SAT || OVB) { g.shadowColor = "rgba(0,0,0,0.95)"; g.shadowBlur = 2 * ((g.getTransform && g.getTransform().a) || 1); } }
+  // Lines drawn over colours that were laid on top of the first borders (states, lit-up countries'
+  // coasts, islands) go through two see-through layers instead of straight onto the map, each drawn
+  // solid and laid on once at the level's own transparency: where two of these lines meet or run along
+  // the same edge they no longer add up into a brighter, thicker line, and a state line along a coast
+  // is taken out under the coast's line - one line per edge, one colour per level.
+  var LYR = [{}, {}], lyrOn = false;
+  function lyrRGBA(c) {
+    var m = /^rgba?\(([^)]+)\)/.exec(c || ""), a = 1;
+    if (m) { var p = m[1].split(","); if (p.length > 3) a = parseFloat(p[3]); return ["rgb(" + p.slice(0, 3).join(",") + ")", isNaN(a) ? 1 : a]; }
+    return [c, 1];
+  }
+  function lyrBegin() {
+    lyrOn = !!(window.Path2D && ctx.getTransform);
+    if (!lyrOn) return;
+    var W = ctx.canvas.width, H = ctx.canvas.height, T = ctx.getTransform();
+    LYR.forEach(function (L) {
+      if (!L.cv) { L.cv = document.createElement("canvas"); L.g = L.cv.getContext("2d"); }
+      if (L.cv.width !== W || L.cv.height !== H) { L.cv.width = W; L.cv.height = H; }
+      else if (L.used) { L.g.setTransform(1, 0, 0, 1, 0, 0); L.g.clearRect(0, 0, W, H); }
+      L.g.setTransform(T); L.used = false;
+    });
+  }
+  // level 0: country lines and coasts, 1: state lines; clip: only inside this shape (a coast drawn again
+  // over the colours inside it - the half of the line outside was never covered)
+  function lineStroke(level, path, clip, col) {
+    col = col || (level ? STATE_LINE() : BORDER()); var w = lineW(level);
+    if (!lyrOn || !path) {
+      ctx.save(); if (clip) ctx.clip(clip);
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = "round"; if (!level) lineHalo(ctx);
+      if (path) ctx.stroke(path); else ctx.stroke();
+      ctx.restore(); return;
+    }
+    var L = LYR[level], ca = lyrRGBA(col), g = L.g;
+    g.save(); if (clip) g.clip(clip);
+    g.strokeStyle = ca[0]; g.lineWidth = w; g.lineJoin = "round"; g.stroke(path);
+    g.restore(); L.used = true; L.a = ca[1];
+  }
+  // a line drawn straight on the map over these (the tapped state's bright edge): nothing of the layer on it
+  function lyrErase(level, path, width, clip) {
+    var L = LYR[level]; if (!lyrOn || !L.used || !path) return;
+    L.g.save(); if (clip) L.g.clip(clip); L.g.globalCompositeOperation = "destination-out"; L.g.lineWidth = width + 0.5; L.g.lineJoin = "round"; L.g.stroke(path); L.g.restore();
+  }
+  function lyrEnd() {
+    if (!lyrOn) return;
+    lyrOn = false;
+    var C = LYR[0], S = LYR[1];
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (S.used) {
+      if (C.used) { S.g.save(); S.g.setTransform(1, 0, 0, 1, 0, 0); S.g.globalCompositeOperation = "destination-out"; S.g.drawImage(C.cv, 0, 0); S.g.restore(); }
+      ctx.globalAlpha = S.a; ctx.drawImage(S.cv, 0, 0);
+    }
+    if (C.used) { ctx.globalAlpha = C.a; lineHalo(ctx); ctx.drawImage(C.cv, 0, 0); }
+    ctx.restore();
+  }
   function borders(to) {
     // drawn while dragging too (just with fewer points), so a searched species' countries and
     // the borders don't vanish while the map is held down and moved
@@ -16496,16 +16569,16 @@ window.SL_GEO_READY = new Promise(function (res) {
     var dCover = window.SL_DETAIL_COVER || 0;
     shapePath(to, inView, stride, true);
     ctx.strokeStyle = lineColor;
-    ctx.lineWidth = 0.85;
+    ctx.lineWidth = lineW(0);
     ctx.lineJoin = "round";
-    if (dCover < 1) { ctx.globalAlpha = 1 - dCover; STROKE(); ctx.globalAlpha = 1; }
+    if (dCover < 1) { ctx.save(); ctx.globalAlpha = 1 - dCover; lineHalo(ctx); STROKE(); ctx.restore(); }
     // the picked country: the same line, just thicker, along exactly the same outline
     // (not while a snake's colours show: only its range is marked then - v5.78)
     if (selected && !areaShow) {
       shapePath(to, function (r) { return (r.code === selected || ENCLAVE[r.code] === selected) && (r.e - r.w) / 360 * vb[2] > 8; }, stride, true);
       // a green of its own, not the grey of the other borders - grey on the green fill read as a pale halo
       // (light mode: the map's own SnakeList green, #3f7d43 - the old #1f4a26 read as an almost black line)
-      ctx.strokeStyle = window.SL_MAP_SAT || OVB ? lineColor : document.documentElement.getAttribute("data-sl-theme") === "dark" ? "rgba(225,245,215,0.8)" : "#3f7d43"; ctx.lineWidth = 1.4; ctx.lineJoin = "round";
+      ctx.strokeStyle = window.SL_MAP_SAT || OVB ? lineColor : document.documentElement.getAttribute("data-sl-theme") === "dark" ? "rgba(225,245,215,0.8)" : "#3f7d43"; ctx.lineWidth = lineW(0) + 0.55; ctx.lineJoin = "round";
       STROKE();
     }
   }
@@ -17039,11 +17112,12 @@ window.SL_GEO_READY = new Promise(function (res) {
     ctx.save();
     if (clipP) ctx.clip(clipP);
     if (!heatIsOn()) Object.keys(shades).forEach(function (q) { ctx.fillStyle = q === "none" ? NO_SPECIES_COLOR : stateShadeColor(+q); ctx.fill(shades[q]); });
-    ctx.strokeStyle = BORDER(); ctx.lineWidth = 0.85; ctx.lineJoin = "round"; ctx.stroke(lines);
     ctx.restore();
+    lineStroke(1, lines, clipP);
     // the states' lines leave the coast and the country borders to the country's own line: drawn once more on
-    // top of their colours (as drawCountryProvinces does), round the pieces of land big enough to carry it
-    strokeBigRings(function (r) { return !!coastOf[r.code]; }, 12, BORDER(), 0.85);
+    // top of their colours (as drawCountryProvinces does), round the pieces of land big enough to carry it -
+    // only its inside half: the outside half was never covered
+    strokeBigRings(function (r) { return !!coastOf[r.code]; }, 12, clipP);
   }
 
   // ---- See islands -----------------------------------------------------------------------------
@@ -17165,7 +17239,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // the light edge round a picked or lit-up country, drawn only round the pieces of land big
   // enough on screen to carry it - round a small island the edge was wider than the island,
   // so the islands of a picked country showed as white specks instead of green land
-  function strokeBigRings(want, minPx, style, width) {
+  function strokeBigRings(want, minPx, clip) {
     if (!window.Path2D || !POLY || !POLY.length || !POLY[0].L) return false;
     var bx = flatBox(), kx = bx[2] / 360, ky = bx[3] / 180, v = viewLL(), lvl = detailLevel(), close = needClip(), M = viewMatrix();
     var P = new Path2D(), any = false, seamCodes = {};
@@ -17179,13 +17253,11 @@ window.SL_GEO_READY = new Promise(function (res) {
       if ((r.e - r.w) * kx < minPx && (r.no - r.s) * ky < minPx) continue;
       if (ringPathInto(P, r, lvl, close, toScreenLL, M)) any = true;
     }
-    ctx.save(); ctx.strokeStyle = style; ctx.lineWidth = width; ctx.lineJoin = "round";
-    if (any) ctx.stroke(P);
+    if (any) lineStroke(0, P, clip);
     if (Object.keys(seamCodes).length) {
       shapePath(toScreenLL, function (o) { return seamCodes[o.code]; }, 1, true);
-      ctx.strokeStyle = style; ctx.lineWidth = width; STROKE();
+      lineStroke(0, LASTP, clip);
     }
-    ctx.restore();
     return true;
   }
   function toScreenLL(lon, lat) { var b = flatBox(); return [b[0] + (lon + 180) / 360 * b[2], b[1] + (90 - lat) / 180 * b[3]]; }
@@ -17226,7 +17298,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       // white specks on the pale light-mode sea
       var nightI = document.documentElement.getAttribute("data-sl-theme") === "dark";
       if (!heatIsOn()) { ctx.globalAlpha = 0.85; ctx.fillStyle = on; ctx.fill(fill); }
-      ctx.globalAlpha = 1; ctx.strokeStyle = BORDER(); ctx.lineWidth = 0.85; ctx.lineJoin = "round"; ctx.stroke(fill);
+      ctx.globalAlpha = 1; lineStroke(0, fill, fill); // (its inside half: the outside half is the border drawn before)
     }
     ctx.globalAlpha = 1; if (!heatIsOn()) fillDots(to, function (r) { return r.dot && (!sc || r.code === sc) && ringInProv(r); }, 2.2);
     ctx.restore();
@@ -17246,8 +17318,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     ctx.save();
     // filled in, like a lit-up country - not just their outline (none with the heatmap on: only the heatmap shows)
     if (!heatIsOn()) { ctx.globalAlpha = 0.85; ctx.fillStyle = on; ctx.fill(fills); }
-    ctx.globalAlpha = 1; ctx.strokeStyle = BORDER(); ctx.lineWidth = 0.85; ctx.lineJoin = "round"; ctx.stroke(fills);
     ctx.restore();
+    lineStroke(0, fills, fills); // (their edges are coasts: the country line, its inside half)
   }
   function heatIsOn() { return !!(window.SL_HEAT_IS_ON && window.SL_HEAT_IS_ON()); }
 
@@ -17267,6 +17339,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     var clip = pp ? countryClip(cc, M) : null;
     if (clip) ctx.clip(clip);
     ctx.lineJoin = "round";
+    var lines = window.Path2D ? new Path2D() : null; // every state line, drawn once (a shared edge was drawn twice)
     list.forEach(function (s, i) {
       var n = tally[i], it = pp && pp.items[i], path = null;
       if (it) { if (!boxInView(it, v)) return; path = stateOnScreen(it, lvl, M, false); }
@@ -17287,10 +17360,10 @@ window.SL_GEO_READY = new Promise(function (res) {
         if (path) ctx.fill(path); else ctx.fill();
         ctx.globalAlpha = 1;
       }
-      ctx.strokeStyle = BORDER();
-      ctx.lineWidth = 0.85;
-      if (it) ctx.stroke(stateOnScreen(it, lvl, M, true)); else ctx.stroke();
+      if (it && lines) lines.addPath(stateOnScreen(it, lvl, M, true));
+      else { ctx.strokeStyle = STATE_LINE(fade && !heatOn); ctx.lineWidth = lineW(1); if (it) ctx.stroke(stateOnScreen(it, lvl, M, true)); else ctx.stroke(); }
     });
+    if (lines) lineStroke(1, lines, clip, STATE_LINE(fade && !heatOn));
     // the clicked state gets a thin line in the bright green the Seen styling lifts to -
     // light enough to read on dark-green states too. Drawn last so no neighbour paints over it.
     if (fade) {
@@ -17304,13 +17377,13 @@ window.SL_GEO_READY = new Promise(function (res) {
       ctx.globalAlpha = 1;
       ctx.strokeStyle = lift;
       ctx.lineWidth = 2;
-      if (pk) ctx.stroke(stateOnScreen(pit, lvl, M, 2)); else ctx.stroke();
+      if (pk) { var pkl = stateOnScreen(pit, lvl, M, 2); ctx.stroke(pkl); lyrErase(1, pkl, 2, clip); } else ctx.stroke();
     }
     ctx.restore();
     // the coast once more, on top: clipped to it, the states end in a clean, even edge - round
     // the pieces of land big enough on screen for it (a small island keeps its land colour)
     if (clip) { var ccs = {}; [cc].concat(CLIP_ALSO[cc] || []).forEach(function (c) { ccs[c] = 1; });
-      if (!strokeBigRings(function (r) { return !!ccs[r.code]; }, 12, BORDER(), 0.85)) { ctx.strokeStyle = BORDER(); ctx.lineWidth = 0.85; ctx.lineJoin = "round"; ctx.stroke(countryClip(cc, M, true)); } }
+      if (!strokeBigRings(function (r) { return !!ccs[r.code]; }, 12, clip)) lineStroke(0, countryClip(cc, M, true), clip); }
   }
 
   // which of the shown states/provinces holds this lon/lat (even-odd, so holes such as
@@ -22385,9 +22458,10 @@ window.SL_GEO_READY = new Promise(function (res) {
     });
     // coasts, lake shores and borders: the map's one border line, the same width as everywhere else
     ctx.strokeStyle = pal.line;
-    if (P.sea) { ctx.lineWidth = 0.85 * px; ctx.stroke(P.sea); }
-    if (P.b4) { ctx.lineWidth = 0.7 * px; ctx.setLineDash([4 * px, 3 * px]); ctx.stroke(P.b4); ctx.setLineDash([]); }
-    if (P.b2) { ctx.lineWidth = 1.1 * px; ctx.stroke(P.b2); }
+    var bw = window.SL_BORDER_W || function (l) { return l ? 0.7 : 0.85; };
+    if (P.sea) { ctx.lineWidth = bw(0) * px; ctx.stroke(P.sea); }
+    if (P.b4) { ctx.lineWidth = bw(1) * px; ctx.setLineDash([4 * px, 3 * px]); ctx.stroke(P.b4); ctx.setLineDash([]); }
+    if (P.b2) { ctx.lineWidth = bw(0) * px; ctx.stroke(P.b2); }
     ctx.restore();
   }
   function vtGrow(Zc, px) { return function (w0, z0) { return Math.max(0.5, Math.min(w0 * 4, w0 * Math.pow(1.45, Zc - z0))) * px; }; }
@@ -22399,7 +22473,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     ctx.fillStyle = pal.sea;
     if (P.pond) ctx.fill(P.pond);
     if (P.sea) ctx.fill(P.sea);
-    if (!under && P.sea) { ctx.strokeStyle = pal.line; ctx.lineWidth = 0.85 * px; ctx.stroke(P.sea); }
+    if (!under && P.sea) { ctx.strokeStyle = pal.line; ctx.lineWidth = (window.SL_BORDER_W ? window.SL_BORDER_W(0) : 0.85) * px; ctx.stroke(P.sea); }
   }
   // the detail for one view: draws what's loaded, asks for what isn't. Returns how much it covered.
   function vtPaint(ctx, b, w, h, Zc, alpha, water) {
