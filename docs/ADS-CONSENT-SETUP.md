@@ -5,22 +5,25 @@ SnakeList's code is ready. Two things must now be set in the **AdSense account**
 1. Google's own **consent message** for Europe and for US states.
 2. The **Auto ads** settings, so ads never cover SnakeList's buttons, maps, photos or the Advent Calendar.
 
-It takes about 20 minutes. Nothing breaks if you do it later. Until it is done, visitors in Europe only see ads that are **not personalised**, which earn less.
+It takes about 20 minutes. Nothing breaks if you do it later, but **until Google's European message is published, visitors in Europe (EEA, UK, Switzerland) see no ads at all** (see "Europe before Google's message is published" below).
 
 ---
 
 ## Why Google's own message?
 
-In the European Economic Area (EEA), the UK and Switzerland, Google requires sites that show its ads to use a **Google-certified consent tool (CMP)**. Google's own one, **Privacy & messaging**, is free and certified. The AdSense script on SnakeList already loads it, so it only needs to be switched on.
+In the European Economic Area (EEA), the UK and Switzerland, Google requires sites that show its ads to use a **Google-certified consent tool (CMP)**. Google's own one, **Privacy & messaging**, is free and certified. SnakeList loads it with Google's own Privacy & messaging tag (`fundingchoicesmessages.google.com/i/pub-0736553562389933?ers=1`, see `sl-consent.js`), so it only needs to be switched on.
 
 ### What the site does by itself
 
 - **Before anyone answers**
   - Google is told "denied" for everything (Consent Mode v2): no ad cookies, no analytics cookies.
-  - Outside Europe, the ads script does not load at all until the visitor answers.
+  - The ads script (`adsbygoogle.js`) is **not requested at all** - on the app and on every other page, in Europe and everywhere else.
 - **In Europe**
+  - Only Google's consent message is loaded. The ads script loads only after it has given a valid answer (a TCF consent string): the visitor's answer now, or the one they gave on an earlier visit.
+  - "Consent" in Google's message: normal ads. "Do not consent": Google serves only **limited ads** (no cookies, not personalised) - that is what Google's own policy allows with a "no" in its certified message.
   - When Google's message is switched on, SnakeList's own cookie bar is **not** shown, so nobody is asked twice.
   - The answer given in Google's message is used for Google Analytics and for "Picked for you" too.
+  - If Google's message says the visitor is not in Europe after all (it knows the real location; SnakeList only guesses from the time zone), the rules for everywhere else apply.
 - **Everywhere else**, SnakeList's own green cookie bar shows three buttons:
   - **Accept cookies**
   - **Reject**: ads are limited and not personalised, and no ad cookies are used.
@@ -30,6 +33,15 @@ In the European Economic Area (EEA), the UK and Switzerland, Google requires sit
   - or in **Settings → More → Cookie choices**.
 
   In Europe, Cookie choices reopens Google's message.
+- **Pages with a photo still waiting for permission** (a CC BY-NC photo, see `docs/PHOTO-PERMISSIONS.md`) have **no ads at all**, so such a photo is never shown next to ads. `tools/add_adsense.py` marks them (`data-noads`) at every build; when the photographer says yes (or the photo is replaced), the next build puts the ads back.
+
+### Europe before Google's message is published
+
+Until the European regulations message in Part 1 is **published**, SnakeList shows **no ads in Europe** (the ads script is never requested there) and its own cookie bar asks only about Google Analytics. Why not "non-personalised ads" as before:
+
+- Since January 2024 Google requires a Google-certified consent tool for ads to visitors in the EEA, the UK and Switzerland. Without one, Google treats the traffic as having no valid consent; at best only limited ads could serve, and the ads script itself may still read or store things on the device, which EU/UK law (ePrivacy) allows only with consent.
+- Showing nothing is the safe choice: no ad request, no ad cookie, nothing to argue about. It costs only the European ad income until the message is published.
+- Once the message is published, nothing in the code has to change: Google's message appears, and the ads follow its answer.
 
 ---
 
@@ -151,4 +163,5 @@ the site removes that ad straight away. The dashboard settings above are still t
 
   An older answer from before ads were asked about counts as "answered, ads not personalised".
 - "Europe" is guessed from the browser's time zone. Google's own message uses the visitor's real location: when it is present, it always wins.
-- Test: `PORT=<port> node tests/consent.js` (serve the built site first).
+- Test: `PORT=<port> node tests/consent.js [screenshot-dir]` (serve the built site first with `python3 -m http.server <port> --bind 127.0.0.1`). Google is never contacted: the AdSense script and Google's consent message are replaced by small fakes (a fake TCF v2.2 API), and every outside request is logged.
+- The cookie bar was a preview (Settings > Previews > "New cookie bar") until 1 Dec 2026; it is now on for everyone (`tools/previews.js` no longer lists it, and the app always sets `html.sl-pv-cookies`).

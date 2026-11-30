@@ -169,27 +169,27 @@ const closeSettings = (p) => p.keyboard.press('Escape');
       ok(errs.length === 0, 'no page errors ' + JSON.stringify(errs.slice(0, 3)));
       await ctx.close();
     }
-    // ---------------------------------------------------------------- e) ?preview=all: the five previews waiting for approval
+    // ---------------------------------------------------------------- e) ?preview=all: the four previews waiting for approval (the cookie bar is on for everyone since 1 Dec 2026)
     console.log('--- e) ?preview=all');
     {
       const { ctx, p, errs } = await browser(b);
       await p.goto(BASE + 'index.html?preview=all', { waitUntil: 'load', timeout: 240000 });
       await enter(p);
-      const st = await p.evaluate(() => ({ cls: ['opening', 'design', 'cookies', 'tutorial', 'finale'].filter((k) => document.documentElement.classList.contains('sl-pv-' + k)),
+      const st = await p.evaluate(() => ({ cls: ['opening', 'design', 'tutorial', 'finale'].filter((k) => document.documentElement.classList.contains('sl-pv-' + k)),
         ev: localStorage.getItem('sl-art-preview-events'), menu: localStorage.getItem('sl-art-preview-menu'), ds: document.getElementById('sl-ds-css').media, tour: document.getElementById('sl-tour-css').media,
         api: { ds: !!window.__slDS, tour: !!window.SL_TOUR, tz: !!window.SL_TZ }, q: location.search }));
-      ok(st.cls.length === 5, 'the five previews are on, each a class on <html> (' + st.cls.join(', ') + ')');
+      ok(st.cls.length === 4, 'the four previews are on, each a class on <html> (' + st.cls.join(', ') + ')');
       ok(st.ev === null && st.menu === '1', 'the events preview is left alone; the Previews section is remembered');
       ok(st.ds === 'all' && st.tour === 'all' && st.api.ds && st.api.tour && st.api.tz, 'the new design, tutorial and time zone are running');
       ok(!/preview=/.test(st.q), 'the switch is taken out of the address');
       ok(await openSettings(p), 'Settings shows the Previews section');
       const keys = await p.evaluate(() => [].map.call(document.querySelectorAll('#sl-set-previews [data-pv]'), (x) => x.getAttribute('data-pv') + '=' + x.getAttribute('aria-checked')));
-      ok(['opening', 'design', 'cookies', 'tutorial', 'finale', 'country', 'spot', 'sightings', '3d', 'mobile'].every((k) => keys.indexOf(k + '=true') >= 0) && keys.length === 13, 'all thirteen switches are listed, the ten for approval on (' + keys.join(' ') + ')');
+      ok(['opening', 'design', 'tutorial', 'finale', 'country', 'spot', 'sightings', '3d', 'mobile'].every((k) => keys.indexOf(k + '=true') >= 0) && keys.indexOf('cookies=true') < 0 && keys.indexOf('cookies=false') < 0 && keys.length === 12, 'all twelve switches are listed, the nine for approval on, no cookie-bar preview (' + keys.join(' ') + ')');
       if (SHOTS) { await p.locator('#sl-set-previews').scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await p.locator('#sl-set-previews').screenshot({ path: path.join(SHOTS, 'settings-previews-all.png') }); }
       await closeSettings(p);
       await p.goto(BASE + 'index.html?preview=off', { waitUntil: 'load', timeout: 240000 });
       await ready(p);
-      const off = await p.evaluate(() => ({ cls: /sl-pv-/.test(document.documentElement.className), ds: document.getElementById('sl-ds-css').media, any: window.SL_PREVIEWS.any(), lbl: (document.querySelector('#grid .card .lbl-mark') || {}).textContent }));
+      const off = await p.evaluate(() => ({ cls: /sl-pv-(?!cookies)/.test(document.documentElement.className), ds: document.getElementById('sl-ds-css').media, any: window.SL_PREVIEWS.any(), lbl: (document.querySelector('#grid .card .lbl-mark') || {}).textContent }));
       ok(!off.cls && off.ds === 'not all' && !off.any && off.lbl === 'Mark Seen', '?preview=off: everything as today (' + JSON.stringify(off) + ')');
       ok(!(await openSettings(p)), 'not signed in, with none on: no Previews section');
       await closeSettings(p);
