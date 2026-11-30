@@ -66,7 +66,7 @@ const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.joi
     ok(m.display === 'standalone' && m.start_url && m.scope && m.id, 'manifest: standalone, start_url, scope and id');
     ok(!/landscape|portrait/.test(m.orientation || ''), 'manifest: the orientation is not forced (' + m.orientation + ')');
     ok(m.icons.some((i) => /maskable/.test(i.purpose) && /512/.test(i.sizes)) && m.icons.some((i) => /any/.test(i.purpose || 'any') && /192/.test(i.sizes)), 'manifest: 192 and 512 icons, one of them maskable');
-    ok(m.icons.every((i) => fs.existsSync(path.join(ROOT, 'app', i.src))), 'manifest: every icon file is there');
+    ok(m.icons.every((i) => fs.existsSync(path.join(ROOT, 'app', i.src.split('?')[0]))), 'manifest: every icon file is there (addresses carry ?v=<hash>)');
     ok(/^#[0-9a-f]{6}$/i.test(m.theme_color) && /^#[0-9a-f]{6}$/i.test(m.background_color), 'manifest: theme and background colours');
     ok(JSON.stringify(old) === JSON.stringify(m), 'the older manifest name says the same');
     const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').slice(0, 20000);
