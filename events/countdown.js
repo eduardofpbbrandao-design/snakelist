@@ -166,8 +166,20 @@
       '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>" +
       '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (st.phase === "live" && st.door ? '<span class="sl-ev-b-badge"></span>' : "");
   }
+  // v6.50 (Eduardo: "the filter buttons are in the sky"): the box goes into the page only once events.css has arrived. The
+  // scripts can run before it, and the box was then put in unstyled for a moment and grew to its real size afterwards - the
+  // tabs, search, filters and cards under it jumping down. (If the styles never come, it goes in after 8 s anyway.)
+  var cssOk = false, cssT0 = Date.now();
+  function cssReady() {
+    if (cssOk) return true;
+    var ls = D.querySelectorAll('link[rel="stylesheet"][href*="events.css"]'), i;
+    if (!ls.length || Date.now() - cssT0 > 8000) return (cssOk = true);
+    for (i = 0; i < ls.length; i++) if (ls[i].sheet) return (cssOk = true);
+    return false;
+  }
   function banner() {
     var tabs = D.querySelector(".tabs"); if (!tabs) return;
+    if (!B && !cssReady()) return;
     var st = EV.countdownState();
     if (!st) { if (B) { B.remove(); B = null; } if (W) { W.remove(); W = null; } return; }
     if (!B) {
