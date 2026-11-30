@@ -53,8 +53,6 @@ var DEFS=[
   live:function(){return true}},
  {key:"design",label:"New design",about:"The design overhaul: clearer colours and contrast, fonts, cards, dialogs, bigger touch targets, phone tabs, wording - and your own photo with \"Taken on\" in My sightings",
   live:function(){return false}},
- {key:"cookies",label:"New cookie bar",about:"Accept / Reject / Manage, Cookie choices in Settings and at the bottom of the page",
-  live:function(){return false}},
  {key:"tutorial",label:"New tutorial",about:"Quick Tour, Full Tutorial and short guides, with Back and a progress bar (the ? button opens it)",
   live:function(){return false}},
  {key:"cinematic",label:"Cinematic opening",about:"A new opening: the logo assembles in a tropical night, a warm light opens onto a curated snake photo (Skip, sound, Replay in Settings)",
@@ -75,7 +73,7 @@ var DEFS=[
  {key:"mobile",label:"Phones and tablets",about:"A shorter header on phones and on a phone held sideways (the tabs and the search on the first screen), the Map tab bringing the whole map onto the screen, and a taller map on an upright iPad",
   live:function(){return false}}
 ];
-var ALL=["opening","design","cookies","tutorial","finale","country","spot","sightings","3d","mobile"],MENU=PRE+"menu";
+var ALL=["opening","design","tutorial","finale","country","spot","sightings","3d","mobile"],MENU=PRE+"menu";
 function def(k){for(var i=0;i<DEFS.length;i++)if(DEFS[i].key===k)return DEFS[i];return null}
 function on(k){try{return S.getItem(PRE+k)==="1"}catch(e){return false}}
 function emit(){try{document.dispatchEvent(new CustomEvent("sl-previews-changed"))}catch(e){}}
@@ -178,19 +176,20 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
    tools/add_adsense.py adds <script src="sl-consent.js" defer> to the other pages). See docs/ADS-CONSENT-SETUP.md.
    - Google Consent Mode v2: everything is "denied" before any Google tag runs; it changes only with the visitor's choice.
    - Europe (EEA, UK, Switzerland - guessed from the time zone): Google's own certified consent message (AdSense >
-     Privacy & messaging) decides about ads. When it is there, SnakeList's own banner is not shown at all and the
-     visitor's answer to Google's message is used for analytics too. Until it is switched on, ads there stay
-     non-personalised and SnakeList's banner asks only about analytics.
+     Privacy & messaging, loaded on its own with Google's Privacy & messaging tag) decides about ads. The AdSense
+     script loads ONLY once that message has given a valid TCF signal (the visitor's stored or new answer); with
+     "Do not consent" Google serves limited ads (no cookies, not personalised). When Google's message is there,
+     SnakeList's own banner is not shown at all and the visitor's answer to it is used for analytics too. Without
+     the message (not published yet, blocked), there are NO ads at all there and SnakeList's banner asks only about
+     analytics. If the message says the visitor is not in Europe after all (gdprApplies false), the rules for
+     everywhere else apply.
    - Everywhere else: SnakeList's banner (Accept / Reject / Manage). The ads script loads only after an answer; with
      Reject, ads are limited / non-personalised and use no ad cookies.
+   - A page whose script tag has data-noads (species pages whose photo still waits for its photographer's permission,
+     see tools/add_adsense.py) never loads any ads: only the cookie question about analytics.
    - Auto-placed ads are never left inside the header, the map, the cards and photos, the 3D viewer, the events or
      any panel (a MutationObserver that only runs once the ads script is on the page).
-   PREVIEW (Settings > Previews > "Cookie bar", localStorage sl-art-preview-cookies = "1"): everything a visitor SEES of
-   this file - the new Reject / Manage / Accept bar on the other pages, the Manage panel, the "Cookie choices" links -
-   shows only with that switch on. The protective part (Consent Mode v2 "denied" defaults, Google's consent message in
-   Europe, the ad placement guard, and in the app no ads script before an answer outside Europe) runs for everyone.
-   On the other pages, with the switch off, nobody is asked there yet, so the ads script still loads (as before), but
-   with everything "denied" and non-personalised ads until the visitor answers in SnakeList. */
+   (Until 1 Dec 2026 the visible part was a preview, Settings > Previews > "Cookie bar"; it is now on for everyone.) */
 (function () {
   "use strict";
   var W = window, D = document;
@@ -198,12 +197,11 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
   var CLIENT = "ca-pub-0736553562389933";
   var me = D.currentScript, APP = !!W.SLC_APP;
   var ROOT = (me && me.getAttribute("data-root")) || "";
+  var NOADS = !!(me && me.hasAttribute("data-noads")) || !!W.SLC_NOADS;
   W.dataLayer = W.dataLayer || [];
   if (typeof W.gtag !== "function") W.gtag = function () { W.dataLayer.push(arguments); };
   var gtag = W.gtag;
 
-  // the cookies preview (see above): only its visible part waits for this switch
-  function PV() { try { return localStorage.getItem("sl-art-preview-cookies") === "1"; } catch (e) { return false; } }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   // ---- where the visitor probably is (EEA / UK / Switzerland need Google's certified consent message) ----
   var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
@@ -221,7 +219,7 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
   function adsOk() { return !STRICT && ls("sl-ads") === "yes"; }
   function answered() { return ls("sl-consent") != null; }
   var cmp = null;          // null: not known yet, true: Google's consent message handles this visitor, false: it doesn't
-  var known = !STRICT, waiting = [], adsWanted = false, adsIn = false;
+  var known = !STRICT, waiting = [], adsWanted = false, adsIn = false, tcOk = false, fcIn = false;
 
   function push() {
     var u = { analytics_storage: analytics() ? "granted" : "denied" };
@@ -278,8 +276,9 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
         try {
           W.__tcfapi("addEventListener", 2, function (tc, ok) {
             if (!ok || !tc) return;
-            if (tc.gdprApplies === false) { if (cmp === null) setCmp(false); return; }
-            if (tc.gdprApplies) { setCmp(true); if (tc.eventStatus === "tcloaded" || tc.eventStatus === "useractioncomplete") fromTcf(tc); }
+            // not in Europe after all (Google knows the real location): the rules for everywhere else
+            if (tc.gdprApplies === false) { if (cmp !== true && STRICT) { STRICT = false; W.SLC.strict = false; if (answered()) push(); setCmp(false); if (adsWanted) loadAds(); } return; }
+            if (tc.gdprApplies) { setCmp(true); if (tc.eventStatus === "tcloaded" || tc.eventStatus === "useractioncomplete") { fromTcf(tc); if (!tcOk && tc.tcString) { tcOk = true; if (adsWanted) loadAds(); } } }
           });
         } catch (e) { setCmp(false); }
         // a message that never answers (switched off, blocked) must not keep SnakeList's own question away for ever
@@ -290,27 +289,44 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
     })();
   }
 
-  // ---- the ads script: only after the defaults above, and (outside Europe) only after an answer ----
+  // ---- Google's consent message on its own (the Privacy & messaging tag): no ads, it only asks ----
+  function fcTag() {
+    if (fcIn) return; fcIn = true;
+    var s = D.createElement("script"); s.async = true;
+    s.src = "https://fundingchoicesmessages.google.com/i/" + CLIENT.replace("ca-", "") + "?ers=1";
+    s.onload = watchCmp; s.onerror = function () { setCmp(false); };
+    (D.head || D.documentElement).appendChild(s);
+    // Google's tag also wants this marker frame (it tells Google's other tags that the message is on the page)
+    (function sig() { if (W.frames.googlefcPresent) return; if (!D.body) return setTimeout(sig, 50);
+      var f = D.createElement("iframe"); f.style.cssText = "width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;display:none"; f.name = "googlefcPresent"; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; D.body.appendChild(f); })();
+  }
+
+  // ---- the ads script: only after the defaults above; in Europe only after a valid answer to Google's consent
+  // message (TCF), everywhere else only after an answer to SnakeList's question; never on a data-noads page ----
   function loadAds() {
     adsWanted = true;
-    // (the other pages without the cookies preview have no question to answer yet: denied + non-personalised until then)
-    if (adsIn || (!STRICT && !answered() && (APP || PV()))) return;
+    if (adsIn || NOADS) return;
+    if (STRICT) { fcTag(); if (!tcOk) return; }
+    else if (!answered()) return;
     adsIn = true; push(); guard();
     var s = D.createElement("script"); s.async = true; s.crossOrigin = "anonymous";
     s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CLIENT;
-    if (STRICT) { s.onload = watchCmp; s.onerror = function () { setCmp(false); }; }
     (D.head || D.documentElement).appendChild(s);
   }
+  // a page without ads in Europe needs no consent message: SnakeList's own question (analytics only) is asked straight away
+  if (NOADS && STRICT) { cmp = false; known = true; }
 
   // ---- ad placement safety ----
-  var NOADS = "header, nav, dialog, [role=dialog], [aria-modal=true], [data-sl-noads], #sl-hero, #grid, .card, figure, .map-wrap, .map-sheet, " +
-    ".lmap, .leaflet-container, .quiz-map-box, .sl3d-bd, .sl-achdlg, .sl-achbox, [id^=sl-ev-], [class*=sl-ev-], [class*=xm-], .sp-head, .sp-photo, .sp-gal, .ck-bar, .slc-bar, .slc-panel";
+  var NOADSEL = "header, nav, dialog, [role=dialog], [aria-modal=true], [data-sl-noads], #sl-hero, #grid, .card, figure, .map-wrap, .map-sheet, " +
+    ".lmap, .leaflet-container, .quiz-map-box, .sl3d-bd, .sl-achdlg, .sl-achbox, [id^=sl-ev-], [class*=sl-ev-], [class*=xm-], .sp-head, .sp-photo, .sp-gal, .sp-map, .ck-bar, .slc-bar, .slc-panel, " +
+    // the Christmas Cabin (section#xm-cabin.xc), the New Year banner and celebration, the photo viewer
+    "#xm-cabin, .xc, [id^=xm-], [class*=sl-ny-], .photo-lightbox, .photo-zoom, .photo-wall, [id^=tab-], .tab-btn";
   var guarded = false;
   function fix(n) {
     var el = n.classList && n.classList.contains("google-auto-placed") ? n : (n.tagName === "INS" && n.className.indexOf("adsbygoogle") >= 0 ? n : null);
     if (!el || el.hasAttribute("data-anchor-status") || el.hasAttribute("data-vignette-loaded")) return; // overlays: see the CSS below
     // (html and body don't count: the events put their own classes on them)
-    for (var p = el.parentElement; p && p !== D.body && p !== D.documentElement; p = p.parentElement) if (p.matches(NOADS)) { el.remove(); return; }
+    for (var p = el.parentElement; p && p !== D.body && p !== D.documentElement; p = p.parentElement) if (p.matches(NOADSEL)) { el.remove(); return; }
   }
   function guard() {
     if (guarded) return; guarded = true;
@@ -362,15 +378,15 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
   function privacy() { return (APP ? "https://snakelist.com/" : ROOT) + "privacy.html#analytics"; }
   function hideBar() { if (bar) bar.hidden = true; var a = D.getElementById("ck-bar"); if (a && cmp) a.hidden = true; }
   function showBar() {
-    if (APP || answered() || cmp || !PV()) return;
+    if (APP || answered() || cmp) return;
     css();
     if (!bar) {
       bar = D.createElement("div"); bar.className = "slc-bar"; bar.id = "slc-bar"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Cookies");
-      bar.innerHTML = "<p><b>Cookies?</b> " + (STRICT ? "With your OK, Google Analytics may use cookies to count visits." :
+      bar.innerHTML = "<p><b>Cookies?</b> " + (STRICT || NOADS ? "With your OK, Google Analytics may use cookies to count visits." :
         "With your OK, Google Analytics may use cookies to count visits and Google may personalise the ads. Without it, those cookies stay off.") +
         ' <a href="' + privacy() + '">Privacy</a></p><div class="slc-btns"><button type="button" class="slc-no">Reject</button><button type="button" class="slc-more">Manage</button><button type="button" class="slc-yes">Accept cookies</button></div>';
       bar.querySelector(".slc-no").onclick = function () { choose({ analytics: false, ads: false }); };
-      bar.querySelector(".slc-yes").onclick = function () { choose({ analytics: true, ads: true }); };
+      bar.querySelector(".slc-yes").onclick = function () { choose({ analytics: true, ads: NOADS ? undefined : true }); };
       bar.querySelector(".slc-more").onclick = function () { manage(); };
       D.body.appendChild(bar);
     }
@@ -384,8 +400,8 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
     var a = answered() ? analytics() : false, ad = answered() ? ls("sl-ads") === "yes" : false;
     lastFocus = D.activeElement;
     var bd = D.createElement("div"); bd.className = "slc-bd"; bd.id = "slc-manage";
-    var adsRow = STRICT
-      ? '<p class="slc-note">Ads: in Europe, Google\'s own consent message asks about ads. Until you say yes there, any ads on SnakeList are not personalised.</p>'
+    var adsRow = NOADS ? '<p class="slc-note">This page shows no ads.</p>' : STRICT
+      ? '<p class="slc-note">Ads: in Europe, Google\'s own consent message asks about ads. SnakeList loads no ads before you have answered it, and with &ldquo;Do not consent&rdquo; any ads are not personalised and use no ad cookies.</p>'
       : '<div class="slc-row"><span><b>Advertising personalisation</b><small>Lets Google use cookies to show ads based on your interests. Off: ads may still appear, but they aren\'t personalised and use no ad cookies.</small></span>' +
         '<button type="button" class="slc-sw" role="switch" id="slc-ads" aria-label="Advertising personalisation" aria-checked="' + ad + '"></button></div>';
     bd.innerHTML = '<div class="slc-panel" role="dialog" aria-modal="true" aria-labelledby="slc-h"><div class="slc-hd"><div><h2 id="slc-h">Cookie choices</h2>' +
@@ -401,8 +417,8 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
     bd.querySelector(".slc-x").onclick = function () { closePanel(); };
     bd.onclick = function (e) { if (e.target === bd) closePanel(); };
     bd.querySelector(".slc-no").onclick = function () { closePanel(); choose({ analytics: false, ads: false }); };
-    bd.querySelector(".slc-yes").onclick = function () { closePanel(); choose({ analytics: true, ads: !STRICT }); };
-    bd.querySelector(".slc-save").onclick = function () { var o = { analytics: sw("slc-an") }; if (!STRICT) o.ads = sw("slc-ads"); closePanel(); choose(o); };
+    bd.querySelector(".slc-yes").onclick = function () { closePanel(); choose({ analytics: true, ads: !STRICT && !NOADS ? true : undefined }); };
+    bd.querySelector(".slc-save").onclick = function () { var o = { analytics: sw("slc-an") }; if (!STRICT && !NOADS) o.ads = sw("slc-ads"); closePanel(); choose(o); };
     bd.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closePanel(); }
       if (e.key === "Tab") { var f = bd.querySelectorAll("button, a"), first = f[0], last = f[f.length - 1];
@@ -422,7 +438,7 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
 
   function whenKnown(f) { if (known) f(); else waiting.push(f); }
   W.SLC = {
-    strict: STRICT, choose: choose, manage: manage, loadAds: loadAds, whenKnown: whenKnown, answered: answered,
+    strict: STRICT, noads: NOADS, choose: choose, manage: manage, loadAds: loadAds, whenKnown: whenKnown, answered: answered,
     known: function () { return known; }, cmpHandles: function () { return cmp === true; },
     state: function () { return { analytics: analytics(), ads: adsOk(), answered: answered(), strict: STRICT, cmp: cmp }; }
   };
@@ -437,7 +453,7 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
   if (!APP) {
     var start = function () {
       var f = D.querySelector(".sl-foot .sl-flinks, .site-foot .links, footer");
-      if (f && PV() && !f.querySelector("[data-slc-open]")) { var l = D.createElement("a"); l.href = "#cookie-choices"; l.setAttribute("data-slc-open", ""); l.textContent = "Cookie choices"; if (f.tagName === "FOOTER" && !f.classList.contains("links")) { f.appendChild(D.createTextNode(" ")); } f.appendChild(l); }
+      if (f && !f.querySelector("[data-slc-open]")) { var l = D.createElement("a"); l.href = "#cookie-choices"; l.setAttribute("data-slc-open", ""); l.textContent = "Cookie choices"; if (f.tagName === "FOOTER" && !f.classList.contains("links")) { f.appendChild(D.createTextNode(" ")); } f.appendChild(l); }
       if (!answered()) whenKnown(function () { setTimeout(showBar, 600); });
       var later = function () { loadAds(); };
       if (D.readyState === "complete") setTimeout(later, 300); else W.addEventListener("load", function () { setTimeout(later, 300); }, { once: true });
@@ -487,6 +503,7 @@ window.addEventListener("load",function(){setTimeout(function(){if(!window.__int
   var d = document.documentElement;
   try { ["design", "cookies", "tutorial", "finale", "opening", "mobile"].forEach(function (k) {
     if (!d.classList.contains("sl-pv-" + k) && !(window.SL_PREVIEWS && window.SL_PREVIEWS.on) && localStorage.getItem("sl-art-preview-" + k) === "1") d.classList.add("sl-pv-" + k); }); } catch (e) {}
+  d.classList.add("sl-pv-cookies"); // the new cookie bar (Reject / Manage / Accept, Cookie choices) is no longer a preview: on for everyone
   window.SL_PV_ON = function (k) { return d.classList.contains("sl-pv-" + k); };
   window.SL_DSW = function (a, b) { return d.classList.contains("sl-pv-design") ? b : a; };
 })();
@@ -27990,6 +28007,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (web && !get("sl-consent") && tourSeen() && !tourOn() && !sheet.classList.contains("open")) {
     // v5.68: never over the opening or the photo, and not with another pop-up
     if (window.SL_canPrompt && !window.SL_canPrompt(bar)) { if (!maybeCookies.q) { maybeCookies.q = 1; window.SL_whenPrompt(function () { maybeCookies.q = 0; maybeCookies(); }); } return; }
+    if (SLC) { var ca = bar.querySelector(".ck-ads"); if (ca) ca.hidden = !!SLC.strict; } // (Google's message may have found the visitor outside Europe)
     bar.hidden = false; if (window.SL_promptShown) window.SL_promptShown(); } }
   window.SL_showCookies = function () { if (web && !get("sl-consent") && !(SLC && SLC.cmpHandles()) && !sheet.classList.contains("open")) bar.hidden = false; };
   // v4.83: after a while in SnakeList without an account: "Want to keep your progress? Sign in" (once per visit)

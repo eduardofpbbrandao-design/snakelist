@@ -7,6 +7,7 @@
   var d = document.documentElement;
   try { ["design", "cookies", "tutorial", "finale", "opening", "mobile"].forEach(function (k) {
     if (!d.classList.contains("sl-pv-" + k) && !(window.SL_PREVIEWS && window.SL_PREVIEWS.on) && localStorage.getItem("sl-art-preview-" + k) === "1") d.classList.add("sl-pv-" + k); }); } catch (e) {}
+  d.classList.add("sl-pv-cookies"); // the new cookie bar (Reject / Manage / Accept, Cookie choices) is no longer a preview: on for everyone
   window.SL_PV_ON = function (k) { return d.classList.contains("sl-pv-" + k); };
   window.SL_DSW = function (a, b) { return d.classList.contains("sl-pv-design") ? b : a; };
 })();
@@ -25920,6 +25921,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (web && !get("sl-consent") && tourSeen() && !tourOn() && !sheet.classList.contains("open")) {
     // v5.68: never over the opening or the photo, and not with another pop-up
     if (window.SL_canPrompt && !window.SL_canPrompt(bar)) { if (!maybeCookies.q) { maybeCookies.q = 1; window.SL_whenPrompt(function () { maybeCookies.q = 0; maybeCookies(); }); } return; }
+    if (SLC) { var ca = bar.querySelector(".ck-ads"); if (ca) ca.hidden = !!SLC.strict; } // (Google's message may have found the visitor outside Europe)
     bar.hidden = false; if (window.SL_promptShown) window.SL_promptShown(); } }
   window.SL_showCookies = function () { if (web && !get("sl-consent") && !(SLC && SLC.cmpHandles()) && !sheet.classList.contains("open")) bar.hidden = false; };
   // v4.83: after a while in SnakeList without an account: "Want to keep your progress? Sign in" (once per visit)
