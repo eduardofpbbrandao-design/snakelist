@@ -77,9 +77,9 @@ async function shot(p, name) { if (SHOTS) await p.screenshot({ path: SHOTS + '/'
       ok(dur > 2500 && dur < 7500, size + ': assembly to hand-over took ' + Math.round(dur) + ' ms (whole page: start ' + Math.round(r.a) + ' ms, hand-over ' + Math.round(r.oc.doneAt) + ' ms)');
       ok(!lts.length, size + ': no long task over 100 ms during the sequence ' + JSON.stringify(lts));
       ok(r.oc.done === 1 && s.navs() === 1, size + ': it played once, no reload');
-      const hero = await s.p.evaluate(() => { const b = document.getElementById('hero-go-btn'), r = b.getBoundingClientRect(), t = document.querySelector('#sl-hero .hero-title'), im = document.querySelector('#sl-hero .hero-media img:not(.hero-fill)');
+      const hero = await s.p.evaluate(() => { const b = document.querySelector('#sl-hero .hero-words'), r = b.getBoundingClientRect(), t = document.querySelector('#sl-hero .hero-title'), im = document.querySelector('#sl-hero .hero-media img:not(.hero-fill)');
         return { btn: r.width > 0 && r.bottom <= innerHeight && getComputedStyle(b).opacity > 0.9, title: getComputedStyle(t).opacity, img: im && im.complete && im.naturalWidth > 0, scene: !!document.querySelector('.cine'), seen: localStorage.getItem('sl-cine-seen') }; });
-      ok(hero.btn && +hero.title > 0.9 && hero.img, size + ': then the photo, its logo and the Explore button are on screen');
+      ok(hero.btn && +hero.title > 0.9 && hero.img, size + ': then the photo, its logo and the three words (Explore - Identify - Discover) are on screen');
       if (hero.scene) hero.scene = !(await s.p.waitForFunction(() => !document.querySelector('.cine'), null, { timeout: 8000 }).then(() => true, () => false));
       ok(!hero.scene && hero.seen === '1', size + ': the scene is taken away afterwards, and remembered as seen');
       await shot(s.p, 'cine-end-' + size);
