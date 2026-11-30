@@ -809,60 +809,152 @@ html.sl-calm .sl-ev-door.sl-ev-pulse { animation: none; outline: 3px solid var(-
 .sl-ev-pubwrap.sl-ev-dense .sl-ev-min { top: -6px; }
 
 /* =============================================================================================================
-   New Year 2026-2027 (preview key "newyear", events/newyear.js): midnight blue, deep green, gold and silver.
+   New Year 2026-2027 (preview key "newyear", events/newyear.js + events/lounge.js) - its own evening look:
+   midnight navy, champagne gold, silver, soft white and a little purple (never Christmas red or green).
    The same tokens as every event theme (--ev-a/b background, --ev-c accent, --ev-d detail, --ev-ink text), so the
    countdown, panels and pills all follow; html.sl-ny is set while the New Year theme is showing.
    ============================================================================================================= */
-.sl-ev-t-newyear { --ev-a: #142453; --ev-b: #0B1530; --ev-c: #D8B76A; --ev-d: #0F4A35; --ev-ink: #F4F6FA; --ny-silver: #C9D3DE; --ny-green: #0F4A35; }
+.sl-ev-t-newyear { --ev-a: #1B2559; --ev-b: #0A1230; --ev-c: #E6CF97; --ev-d: #4B3C8F; --ev-ink: #FBF8F1;
+  --ny-navy: #0A1230; --ny-navy2: #16204D; --ny-gold: #E6CF97; --ny-gold2: #B8965A; --ny-silver: #CDD5E1; --ny-white: #FBF8F1; --ny-violet: #8E7CD6; --ny-violet2: #3A2F73; }
 /* the Christmas cover decorations step aside for the New Year (the Cabin, Advent and every reward stay) */
 html.sl-ny .xm-corner, html.sl-ny .xm-phat, html.sl-ny #sl-hero .xm-snow { display: none !important; }
-/* "HAPPY NEW YEAR 2026-2027!" above the logo, between two snakes in party hats */
-.sl-ny-top { display: flex; align-items: flex-end; justify-content: flex-start; gap: 6px; margin: 6px 0 -2px; }
-.sl-ny-top p { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 14px 6px; border-radius: 12px;
-  background: linear-gradient(160deg, #142453, #0B1530); border: 1px solid rgba(216,183,106,.45); box-shadow: inset 0 1px 0 rgba(216,183,106,.35), 0 4px 12px rgba(11,21,48,.25); }
-.sl-ny-top b { font: 800 clamp(13px, 2.6vw, 17px)/1.15 "SL Outfit", Inter, sans-serif; letter-spacing: .06em; color: #F3DC9C; text-align: center; }
-.sl-ny-say { font: 700 9.5px/1 Inter, sans-serif; letter-spacing: .14em; color: #C9D3DE; }
+/* the party hat replaces the Santa hat: SnakeList's own S wears it through window.SL_MARK (snakelist-synced.html);
+   the New Year art and the party snakes set their own hats */
+.sl-ny-snake, html.sl-ny .sl-header, html.sl-ny #sl-hero, html.sl-ny .sl-ny-card { --xm-hat-o: 0; }
+.sl-ev-nymark { --xm-hat-o: 0; --sl-ph-o: 0; }
+
+/* "HAPPY NEW YEAR 2026-2027!" above the logo, between two little snakes in party hats */
+.sl-ny-top { display: flex; align-items: flex-end; justify-content: flex-start; gap: 6px; margin: 6px 0 14px; max-width: 100%; }
+.sl-ny-top p { position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 18px 8px; border-radius: 14px; min-width: 0;
+  background: radial-gradient(120% 160% at 50% 0%, #26306A 0%, #141C45 45%, #0A1230 100%); border: 1px solid rgba(230,207,151,.55);
+  box-shadow: inset 0 1px 0 rgba(241,221,168,.45), inset 0 -10px 24px rgba(142,124,214,.18), 0 6px 18px rgba(10,18,48,.28); overflow: hidden; }
+.sl-ny-top b { font: 800 clamp(13px, 2.7vw, 18px)/1.15 "SL Outfit", Inter, sans-serif; letter-spacing: .08em; text-align: center; white-space: nowrap;
+  color: #F1DDA8; background: linear-gradient(100deg, #E6CF97 0%, #FBF8F1 38%, #D4B06A 60%, #F1DDA8 100%); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sl-ny-shine 6s ease-in-out infinite; }
+.sl-ny-say { font: 700 9.5px/1 Inter, sans-serif; letter-spacing: .18em; color: #CDD5E1; }
+.sl-ny-spk { position: absolute; inset: 0; pointer-events: none; }
+.sl-ny-spk i { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: #FBF8F1; opacity: 0;
+  box-shadow: 0 0 6px 1px rgba(241,221,168,.8); animation: sl-ny-twinkle 2.6s ease-in-out var(--d) infinite; }
 .sl-ny-snake { width: 40px; height: 46px; flex: none; overflow: visible; }
-/* the New Year card: the countdown to local midnight, fireworks inside it, the Christmas rewards kept */
-.sl-ny-card { position: relative; overflow: hidden; isolation: isolate; width: calc(100% - 32px); max-width: 1248px; margin: 10px auto 10px; border-radius: 16px; color: var(--ev-ink);
-  background: radial-gradient(120% 140% at 85% 0%, #1F3570 0%, #142453 38%, #0B1530 75%), #0B1530; border: 1px solid rgba(216,183,106,.32);
-  box-shadow: inset 0 1px 0 rgba(216,183,106,.4), 0 8px 22px rgba(11,21,48,.3); font-family: "SL Outfit", Inter, sans-serif; }
-.sl-ny-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, #0F4A35, #1E7A55 30%, #C9D3DE 60%, #D8B76A); opacity: .85; }
+@keyframes sl-ny-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@keyframes sl-ny-twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: .9; transform: scale(1); } }
+@media (max-width: 420px) { .sl-ny-top { gap: 2px; } .sl-ny-top p { padding: 6px 10px 7px; } .sl-ny-top b { letter-spacing: .03em; font-size: clamp(12px, 3.6vw, 15px); } .sl-ny-snake { width: 32px; height: 38px; } }
+
+/* the New Year card: the countdown to local midnight, fireworks inside it, the rewards, the Lounge */
+.sl-ny-card { position: relative; overflow: hidden; isolation: isolate; width: calc(100% - 32px); max-width: 1248px; margin: 12px auto; border-radius: 18px; color: var(--ev-ink);
+  background: radial-gradient(90% 120% at 88% -10%, rgba(142,124,214,.38) 0%, rgba(58,47,115,.0) 55%), radial-gradient(120% 140% at 10% 120%, #1B2559 0%, #0E1638 45%, #0A1230 80%), #0A1230;
+  border: 1px solid rgba(230,207,151,.38); box-shadow: inset 0 1px 0 rgba(241,221,168,.45), 0 10px 28px rgba(10,18,48,.32); font-family: "SL Outfit", Inter, sans-serif; }
+.sl-ny-card::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .55;
+  background-image: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 32% 70%, #fff, transparent), radial-gradient(1.5px 1.5px at 58% 18%, #F1DDA8, transparent),
+    radial-gradient(1px 1px at 74% 64%, #fff, transparent), radial-gradient(1px 1px at 90% 30%, #CDD5E1, transparent), radial-gradient(1.5px 1.5px at 46% 46%, #B9ACEB, transparent); }
+.sl-ny-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #4B3C8F, #8E7CD6 22%, #CDD5E1 50%, #E6CF97 78%, #B8965A); opacity: .9; }
 .sl-ny-fw { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.sl-ny-in { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 12px 16px 14px 12px; }
-.sl-ny-art { flex: none; width: 58px; height: 58px; display: grid; place-items: center; }
-.sl-ny-art svg { width: 58px; height: 58px; overflow: visible; }
-.sl-ny-txt { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.sl-ny-txt small { align-self: flex-start; font: 600 11px/1.2 "SL Outfit", Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #0B1530; background: #C9D3DE; padding: 3px 8px; border-radius: 999px; }
-.sl-ny-txt b { font-weight: 800; font-size: 19px; line-height: 1.15; }
-.sl-ny-txt em { font: 500 13px/1.3 "SL Outfit", Inter, sans-serif; font-style: normal; color: #F3DC9C; }
+.sl-ny-in { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; padding: 16px 18px 12px 14px; }
+.sl-ny-head { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.sl-ny-art { flex: none; width: 62px; height: 62px; display: grid; place-items: center; }
+.sl-ny-art svg { width: 62px; height: 62px; overflow: visible; filter: drop-shadow(0 4px 10px rgba(230,207,151,.25)); }
+.sl-ny-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sl-ny-txt small { align-self: flex-start; font: 600 10.5px/1.2 "SL Outfit", Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #0A1230;
+  background: linear-gradient(180deg, #E4E9F0, #CDD5E1); padding: 3px 9px; border-radius: 999px; }
+.sl-ny-txt b { font-weight: 800; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.12; letter-spacing: .01em; color: #FBF8F1; }
+.sl-ny-txt em { font: 500 13px/1.35 "SL Outfit", Inter, sans-serif; font-style: normal; color: #F1DDA8; }
 .sl-ny-clock { flex: none; }
-.sl-ny-card .sl-ev-g { border-color: rgba(201,211,222,.3); box-shadow: inset 0 1px 0 rgba(201,211,222,.5), 0 3px 8px rgba(0,0,0,.3); }
-.sl-ny-card .sl-ev-g small { color: rgba(244,246,250,.75); }
-.sl-ny-acts { flex: none; display: flex; gap: 8px; flex-wrap: wrap; }
-.sl-ny-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; cursor: pointer;
-  font: 600 13.5px Inter, sans-serif; color: #0B1530; background: linear-gradient(180deg, #E9CD87, #D8B76A); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-.sl-ny-btn:hover { filter: brightness(1.06); }
-.sl-ny-btn:focus-visible { outline: 3px solid #F4F6FA; outline-offset: 2px; }
-.sl-ny-btn.sl-ny-ghost { color: #F4F6FA; background: rgba(201,211,222,.12); border: 1px solid rgba(201,211,222,.4); box-shadow: none; }
-@media (max-width: 760px) { .sl-ny-clock { order: 3; flex: 1 1 100%; } .sl-ny-clock .sl-ev-clock.sl-ev-mini { width: auto; max-width: 320px; margin: 0; } .sl-ny-acts { order: 4; } .sl-ny-art { width: 46px; height: 46px; } .sl-ny-art svg { width: 46px; height: 46px; } }
+.sl-ny-card .sl-ev-clock.sl-ny-big { width: 300px; gap: 7px; }
+.sl-ny-card .sl-ev-g { background: linear-gradient(180deg, rgba(251,248,241,.09), rgba(10,18,48,.35)); border: 1px solid rgba(230,207,151,.34);
+  box-shadow: inset 0 1px 0 rgba(241,221,168,.45), 0 4px 10px rgba(0,0,0,.3); }
+.sl-ny-card .sl-ny-big .sl-ev-num { font-size: 30px; color: #FBF8F1; }
+.sl-ny-card .sl-ny-big .sl-ev-g[data-u="s"] .sl-ev-num { color: #F1DDA8; }
+.sl-ny-card .sl-ev-g small { color: rgba(205,213,225,.85); }
+.sl-ny-card.sl-ny-soon .sl-ev-g { border-color: rgba(241,221,168,.75); box-shadow: inset 0 1px 0 rgba(241,221,168,.6), 0 0 18px rgba(230,207,151,.35); }
+.sl-ny-acts { flex: 0 1 auto; min-width: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.sl-ny-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: 600 13.5px Inter, sans-serif; color: #0A1230; background: linear-gradient(180deg, #F1DDA8, #D9BC7E); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 3px 10px rgba(0,0,0,.28); }
+.sl-ny-btn:hover { filter: brightness(1.05); }
+.sl-ny-btn:focus-visible { outline: 3px solid #FBF8F1; outline-offset: 2px; }
+.sl-ny-btn.sl-ny-ghost { color: #FBF8F1; background: rgba(205,213,225,.1); border: 1px solid rgba(205,213,225,.38); box-shadow: none; }
+.sl-ny-btn.sl-ny-ghost:hover { background: rgba(205,213,225,.18); }
+/* the rewards strip under the countdown */
+.sl-ny-rwbox:empty { display: none; }
+.sl-ny-rw { padding: 0 18px 16px; }
+.sl-ny-rwh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 2px 0 8px; padding-top: 10px; border-top: 1px solid rgba(205,213,225,.16); }
+.sl-ny-rwh span { font: 700 11.5px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #E6CF97; }
+.sl-ny-rwh small { font: 500 12px/1.2 Inter, sans-serif; color: rgba(205,213,225,.8); }
+.sl-ny-rw ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.sl-ny-rwi { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 10px; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(251,248,241,.07), rgba(251,248,241,.02)); border: 1px solid rgba(205,213,225,.18); }
+.sl-ny-rwic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #0A1230;
+  background: radial-gradient(circle at 35% 30%, #FBF8F1, #CDD5E1 60%, #8E9BAE); box-shadow: 0 0 0 2px rgba(205,213,225,.25); }
+.sl-ny-rwi.r-rare .sl-ny-rwic, .sl-ny-rwi.r-epic .sl-ny-rwic { background: radial-gradient(circle at 35% 30%, #FBF0D2, #E6CF97 55%, #B8965A); box-shadow: 0 0 0 2px rgba(230,207,151,.35); }
+.sl-ny-rwi.r-uncommon .sl-ny-rwic { background: radial-gradient(circle at 35% 30%, #EEEAFB, #B9ACEB 55%, #6E5BB8); }
+.sl-ny-rwt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sl-ny-rwt b { font: 700 13.5px/1.2 "SL Outfit", Inter, sans-serif; color: #FBF8F1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-ny-rwt small { font: 500 11.5px/1.25 Inter, sans-serif; color: rgba(205,213,225,.85); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-ny-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.sl-ny-meta .sl-ny-bar { flex: 1; margin: 0; }
+.sl-ny-bar { display: block; height: 4px; margin-top: 3px; border-radius: 4px; background: rgba(205,213,225,.18); overflow: hidden; }
+.sl-ny-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8E7CD6, #E6CF97); }
+.sl-ny-st { flex: none; font: 600 9.5px/1 Inter, sans-serif; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #CDD5E1;
+  padding: 3px 6px; border-radius: 999px; border: 1px solid rgba(205,213,225,.3); }
+.sl-ny-rwi.is-earned { border-color: rgba(230,207,151,.55); background: linear-gradient(180deg, rgba(230,207,151,.16), rgba(230,207,151,.04)); }
+.sl-ny-rwi.is-earned .sl-ny-st { color: #0A1230; background: #E6CF97; border-color: #E6CF97; }
+@media (max-width: 760px) {
+  .sl-ny-card { width: calc(100% - 24px); }
+  .sl-ny-in { padding: 14px 14px 10px; }
+  .sl-ny-clock { order: 3; flex: 1 1 100%; }
+  .sl-ny-card .sl-ev-clock.sl-ny-big { width: auto; max-width: 360px; margin: 0; }
+  .sl-ny-acts { order: 4; flex: 1 1 100%; }
+  .sl-ny-btn { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
+  .sl-ny-art, .sl-ny-art svg { width: 48px; height: 48px; }
+  .sl-ny-rw { padding: 0 14px 14px; }
+  .sl-ny-rw ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) { .sl-ny-card .sl-ny-big .sl-ev-num { font-size: 24px; } .sl-ny-btn { font-size: 12.5px; } }
+
+/* the last ten seconds: a big, calm number in the middle of the screen (never takes clicks) */
+.sl-ny-ten { position: fixed; left: 50%; top: 50%; z-index: 2590; transform: translate(-50%, -50%); pointer-events: none; display: grid; justify-items: center; gap: 4px;
+  width: min(62vw, 260px); aspect-ratio: 1; place-content: center; border-radius: 50%; color: #FBF8F1; text-align: center;
+  background: radial-gradient(circle, rgba(27,37,89,.94) 0%, rgba(10,18,48,.92) 62%, rgba(10,18,48,.0) 72%);
+  filter: drop-shadow(0 10px 30px rgba(10,18,48,.45)); }
+.sl-ny-ten::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 2px solid rgba(230,207,151,.65); box-shadow: 0 0 24px rgba(230,207,151,.35), inset 0 0 24px rgba(142,124,214,.3); }
+.sl-ny-ten-k { position: relative; font: 700 11px/1 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #CDD5E1; }
+.sl-ny-ten b { position: relative; font: 800 clamp(64px, 20vw, 104px)/1 "SL Outfit", Inter, sans-serif; font-variant-numeric: tabular-nums; color: #F1DDA8;
+  text-shadow: 0 0 22px rgba(230,207,151,.55); }
+.sl-ny-ten b.tick { animation: sl-ny-tick .9s cubic-bezier(.2,.7,.2,1); }
+.sl-ny-ten.last b { color: #FBF8F1; text-shadow: 0 0 28px rgba(185,172,235,.8), 0 0 10px rgba(241,221,168,.8); }
+@keyframes sl-ny-tick { 0% { transform: scale(1.35); opacity: .2; } 35% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
 /* midnight: the celebration (Skip / Escape; it also ends by itself) */
-.sl-ny-cel { position: fixed; inset: 0; z-index: 2600; display: grid; place-items: center; padding: 16px; isolation: isolate; color: #F4F6FA; text-align: center;
-  background: radial-gradient(120% 90% at 50% 20%, #1F3570, #0B1530 60%, #050A1A); animation: sl-afade .3s ease-out; }
+.sl-ny-cel { position: fixed; inset: 0; z-index: 2600; display: grid; place-items: center; padding: 16px; isolation: isolate; color: #FBF8F1; text-align: center;
+  background: radial-gradient(90% 70% at 50% 18%, #2A2F72 0%, #141C45 45%, #0A1230 75%, #050919 100%); animation: sl-afade .3s ease-out; }
+.sl-ny-cel::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .7;
+  background-image: radial-gradient(1px 1px at 8% 12%, #fff, transparent), radial-gradient(1px 1px at 22% 58%, #fff, transparent), radial-gradient(1.5px 1.5px at 41% 9%, #F1DDA8, transparent),
+    radial-gradient(1px 1px at 63% 32%, #fff, transparent), radial-gradient(1.5px 1.5px at 79% 14%, #B9ACEB, transparent), radial-gradient(1px 1px at 91% 48%, #fff, transparent), radial-gradient(1px 1px at 52% 72%, #CDD5E1, transparent); }
 .sl-ny-cel.out { opacity: 0; transition: opacity .25s; }
 .sl-ny-cel .sl-ny-fw { z-index: -1; }
-.sl-ny-cel-in { display: grid; justify-items: center; gap: 8px; max-width: 440px; }
-.sl-ny-cel-k { margin: 0; font: 700 11px/1.2 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #C9D3DE; }
-.sl-ny-cel h2 { margin: 0; font: 800 clamp(30px, 8vw, 52px)/1.05 "SL Outfit", Inter, sans-serif; color: #F3DC9C; text-shadow: 0 2px 24px rgba(216,183,106,.45); }
-.sl-ny-cel p { margin: 0; font: 500 15px/1.4 Inter, sans-serif; color: rgba(244,246,250,.86); }
-.sl-ny-cel-snakes { display: flex; gap: 18px; }
+.sl-ny-cel-in { display: grid; justify-items: center; gap: 10px; max-width: 480px; padding: 26px 22px 22px; border-radius: 22px;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(27,37,89,.75), rgba(10,18,48,.55)); border: 1px solid rgba(230,207,151,.35); box-shadow: inset 0 1px 0 rgba(241,221,168,.35), 0 20px 50px rgba(0,0,0,.35); }
+.sl-ny-cel-k { margin: 0; font: 700 11px/1.2 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #CDD5E1; }
+.sl-ny-yr { position: relative; height: 1.1em; overflow: hidden; font: 800 clamp(30px, 8vw, 44px)/1.1 "SL Outfit", Inter, sans-serif; letter-spacing: .06em; }
+.sl-ny-yr span { display: block; }
+.sl-ny-yr .o { color: rgba(205,213,225,.55); animation: sl-ny-out 1.6s cubic-bezier(.6,0,.3,1) .5s forwards; }
+.sl-ny-yr .n { position: absolute; inset: 0; color: #F1DDA8; transform: translateY(100%); animation: sl-ny-in 1.6s cubic-bezier(.6,0,.3,1) .5s forwards; }
+@keyframes sl-ny-out { to { transform: translateY(-100%); opacity: 0; } }
+@keyframes sl-ny-in { to { transform: translateY(0); } }
+.sl-ny-cel h2 { margin: 0; font: 800 clamp(30px, 8vw, 52px)/1.05 "SL Outfit", Inter, sans-serif; color: #F1DDA8;
+  background: linear-gradient(100deg, #E6CF97 0%, #FBF8F1 40%, #D4B06A 62%, #F1DDA8 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: sl-ny-shine 4s ease-in-out infinite; filter: drop-shadow(0 2px 18px rgba(230,207,151,.35)); }
+.sl-ny-cel p { margin: 0; font: 500 15px/1.45 Inter, sans-serif; color: rgba(251,248,241,.88); }
+.sl-ny-cel-snakes { display: flex; gap: 22px; }
 .sl-ny-cel-snakes .sl-ny-snake { width: 72px; height: 84px; }
-.sl-ny-cel .sl-ny-btn { margin-top: 10px; min-width: 120px; justify-content: center; }
-@media (prefers-reduced-motion: reduce) { .sl-ny-cel { animation: none; } }
-/* the party hat replaces the Santa hat: on the party snakes, the New Year art, and the logo once it is the New Year */
-.sl-ny-snake, .sl-ev-nymark, html.sl-ny .sl-header, html.sl-ny #sl-hero, html.sl-ny .sl-ny-card { --xm-hat-o: 0; }
-.sl-ny-acts { flex: 0 1 auto; min-width: 0; } .sl-ny-btn { white-space: nowrap; }
-@media (max-width: 760px) { .sl-ny-acts { flex: 1 1 100%; } .sl-ny-btn { flex: 1 1 auto; justify-content: center; padding: 0 12px; } }
+.sl-ny-cel .sl-ny-btn { margin-top: 8px; min-width: 120px; justify-content: center; }
+@media (prefers-reduced-motion: reduce) {
+  .sl-ny-cel { animation: none; }
+  .sl-ny-top b, .sl-ny-cel h2 { animation: none; background-position: 50% 0; }
+  .sl-ny-spk i { animation: none; opacity: .5; transform: none; }
+  .sl-ny-yr .o { display: none; } .sl-ny-yr .n { position: static; transform: none; animation: none; }
+  .sl-ny-ten b.tick { animation: none; }
+}
+html.sl-calm .sl-ny-top b, html.sl-calm .sl-ny-cel h2, html.sl-calm .sl-ny-spk i, html.sl-calm .sl-ny-ten b.tick { animation: none; }
 /* the Christmas palette, one set for everything: deep evergreen #123D2A / #216B45, cranberry #A92E3E, ivory #FFF8ED, gold #D8B76A (sparingly) */
 .sl-ev-t-xmas { --ev-a: #216B45; --ev-b: #123D2A; --ev-c: #D8B76A; --ev-d: #A92E3E; --ev-ink: #FFF8ED; }
 
@@ -1135,3 +1227,82 @@ html.sl-calm .sl-ev-doors > .sl-ev-door:not(.is-claimed):hover .leaf { transform
 :root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-b-go { background: #216B45; color: #FFF8ED; }
 :root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-b-dense { color: #173D29; }
 :root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas:focus-visible { outline-color: #216B45; }
+   The Midnight Lounge (events/lounge.js; New Year preview): the Christmas Cabin's New Year sister - a tab whose
+   room replaces the page below the tabs while it is open. Midnight navy, champagne gold, silver, a little purple.
+   ============================================================================================================= */
+body.sl-lounge-on .sl-body > .tabs ~ :not(#sl-lounge):not(script):not(style) { display: none !important; }
+body.sl-lounge-on #sl-hero, body.sl-lounge-on .hero-cue { display: none !important; }
+.tab-btn.nl-tab { display: inline-flex; align-items: center; gap: 6px; }
+.tab-btn.nl-tab svg { flex: none; color: #8E7CD6; }
+body.sl-lounge-on .tabs .tab-btn.active:not(.nl-tab) { color: var(--text-muted) !important; font-weight: 500 !important; border-bottom-color: transparent !important; }
+body.sl-lounge-on .tabs .tab-btn.active:not(.nl-tab) .tab-n { color: inherit !important; }
+.tabs .tab-btn.nl-tab.nl-active { color: var(--text); font-weight: 600; border-bottom-color: #B8965A; }
+.nl { margin: 16px 0 28px; font-family: Inter, system-ui, sans-serif; }
+.nl-head { margin: 0 0 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.nl-head h2 { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 600 clamp(22px, 3vw, 28px)/1.2 Fraunces, Georgia, serif; color: var(--text); }
+.nl-head h2 svg { width: .9em; height: .9em; color: #8E7CD6; }
+.nl-head p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+.nl-head p b { color: #6E5BB8; font-weight: 700; }
+[data-sl-theme="dark"] .nl-head p b { color: #B9ACEB; }
+.nl-room { border-radius: 18px; overflow: hidden; color: #FBF8F1; background: linear-gradient(180deg, #0E1638, #0A1230); border: 1px solid rgba(230,207,151,.4);
+  box-shadow: inset 0 1px 0 rgba(241,221,168,.35), 0 18px 40px rgba(10,18,48,.3); }
+.nl-stage { position: relative; aspect-ratio: 1000 / 560; max-height: 76vh; width: 100%; overflow: hidden; background: #090F2B; }
+.nl-stage > svg, .nl-fwbox { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nl-fwbox { pointer-events: none; }
+.nl-fwbox .sl-ny-fw { z-index: 0; }
+.nl-hot { cursor: pointer; outline: none; }
+.nl-hot .nl-lbl { opacity: 0; transition: opacity .18s; pointer-events: none; }
+.nl-hot:hover .nl-lbl, .nl-hot:focus-visible .nl-lbl { opacity: 1; }
+.nl-hot:hover > :not(.nl-pin):not(.nl-lbl), .nl-hot:focus-visible > :not(.nl-pin):not(.nl-lbl) { filter: drop-shadow(0 0 6px rgba(241,221,168,.75)); }
+.nl-hot:focus-visible .nl-pin circle { stroke: #FBF8F1; stroke-width: 3; }
+.nl-pin { animation: nl-pulse 2.8s ease-in-out infinite; }
+@keyframes nl-pulse { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
+.nl-fs { all: unset; position: absolute; top: 10px; right: 10px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: #FBF8F1; background: rgba(10,18,48,.6); border: 1px solid rgba(230,207,151,.5); }
+.nl-fs:focus-visible { outline: 3px solid #FBF8F1; outline-offset: 2px; }
+.nl-ctrl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 12px; border-top: 1px solid rgba(230,207,151,.25); }
+.nl-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 8px 12px; border-radius: 12px; cursor: pointer; min-width: 0;
+  color: #FBF8F1; background: linear-gradient(180deg, rgba(251,248,241,.1), rgba(251,248,241,.03)); border: 1px solid rgba(205,213,225,.28); }
+.nl-btn svg { flex: none; color: #E6CF97; }
+.nl-btn span { display: flex; flex-direction: column; min-width: 0; font: 600 14px/1.2 Inter, sans-serif; }
+.nl-btn small { font: 500 11.5px/1.25 Inter, sans-serif; color: rgba(205,213,225,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nl-btn:hover { border-color: rgba(230,207,151,.6); background: linear-gradient(180deg, rgba(230,207,151,.16), rgba(230,207,151,.05)); }
+.nl-btn:focus-visible { outline: 3px solid #FBF8F1; outline-offset: 2px; }
+.nl-btn[aria-pressed="false"] { opacity: .7; } .nl-btn[aria-pressed="false"] svg { color: #8E9BAE; }
+@media (max-width: 860px) { .nl-ctrl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-ctrl .nl-btn:last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .nl-room { margin: 0 -4px; border-radius: 14px; } .nl-btn { min-height: 48px; } .nl-btn small { display: none; } }
+.nl.nl-full { position: fixed; inset: 0; z-index: 2100; margin: 0; background: #070B22; display: flex; flex-direction: column; }
+.nl.nl-full .nl-head { display: none; }
+.nl.nl-full .nl-room { flex: 1; display: flex; flex-direction: column; border: 0; border-radius: 0; }
+.nl.nl-full .nl-stage { flex: 1; aspect-ratio: auto; max-height: none; }
+.nl.nl-full .nl-fs { top: calc(10px + env(safe-area-inset-top)); }
+.nl.nl-full .nl-ctrl { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) { .nl-pin { animation: none; } }
+html.sl-calm .nl-pin { animation: none; }
+/* the Lounge's panels (EV.panel): the same evening look */
+.nl-dlg .sl-achbox { background: radial-gradient(120% 80% at 50% 0%, #1B2559, #0A1230 70%); color: #FBF8F1; border-color: rgba(230,207,151,.45); }
+.nl-dlg .sl-ahead h2 { color: #F1DDA8; }
+.nl-dlg .sl-aclose { color: #FBF8F1; }
+.nl-dlg p { color: rgba(251,248,241,.9); line-height: 1.45; }
+.nl-pv { font-size: 12.5px; padding: 8px 10px; border-radius: 10px; background: rgba(142,124,214,.18); border: 1px solid rgba(185,172,235,.35); }
+.nl-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 10px 0 14px; font-size: 14px; }
+.nl-dl dt { color: #CDD5E1; font-weight: 600; } .nl-dl dd { margin: 0; color: #FBF8F1; }
+.nl-k { margin: 14px 0 8px !important; font: 700 11px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #E6CF97 !important; }
+.nl-ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; } .nl-ul li::marker { color: #E6CF97; }
+.nl-note, .nl-sub, .nl-sm { font-size: 13px; color: rgba(205,213,225,.9) !important; }
+.nl-big { font: 800 30px/1.1 "SL Outfit", Inter, sans-serif; color: #F1DDA8 !important; margin: 4px 0 8px; }
+.nl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.nl-col { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px 10px; border-radius: 12px; text-align: center;
+  background: rgba(251,248,241,.05); border: 1px solid rgba(205,213,225,.2); }
+.nl-col:hover { border-color: rgba(230,207,151,.6); } .nl-col:focus-visible { outline: 3px solid #FBF8F1; outline-offset: 2px; }
+.nl-col b { font: 600 12.5px/1.2 Inter, sans-serif; color: #FBF8F1; } .nl-col small { font-size: 11px; color: #CDD5E1; }
+.nl-medal { display: grid; place-items: center; border-radius: 50%; color: #0A1230; box-shadow: 0 0 0 3px rgba(230,207,151,.25), 0 6px 14px rgba(0,0,0,.35); }
+.nl-medal.nl-dim { filter: grayscale(.65) brightness(.75); }
+.nl-one { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.nl-one h3 { margin: 6px 0 0; font: 700 20px/1.2 "SL Outfit", Inter, sans-serif; color: #F1DDA8; }
+.nl-rar { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #CDD5E1 !important; }
+.nl-bar { width: 70%; height: 6px; }
+.nl-xm { display: grid; gap: 8px; justify-items: start; }
+.nl-rwl { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nl-rwl .sl-ny-rwt small { white-space: normal; }
+.nl-gets { color: #F1DDA8 !important; }

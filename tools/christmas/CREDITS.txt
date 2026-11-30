@@ -28,6 +28,33 @@ Re-encoded for the web (Opus .webm and AAC .m4a, loudness evened out); not other
      https://incompetech.com/music/royalty-free/mp3-royaltyfree/Silent%20Night.mp3
   Credit line: Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons:
   By Attribution 4.0 License. The songs themselves are traditional and in the public domain.
+
+Public-domain recordings (added 2026-11-30), from Wikimedia Commons. Each is a work of the
+United States Air Force (its bands' members, on duty), so it is in the public domain in the
+United States (17 U.S.C. 105; Commons licence tag PD-USGov-Military-Air Force), and the Air
+Force lists them as public-domain music (https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/).
+The compositions are traditional / old and in the public domain. Note: US federal works are
+public domain in the US; a few other countries do not apply that rule to foreign government
+works, but the US Air Force releases these recordings for free public use.
+Downloaded as Commons' own Ogg Vorbis transcode of each file, then re-encoded for the web like
+the songs above (Opus .webm and AAC .m4a, loudness evened out to -16 LUFS); not otherwise changed.
+  6. "Hark the Herald Angels Sing" - Concert Band of the United States Air Force Heritage of
+     America Band, from "Holly and Ivy" (1993). Composition: Felix Mendelssohn, adapted by
+     MSgt Aldo Forte (USAF). -> hark-the-herald.webm / .m4a
+     https://commons.wikimedia.org/wiki/File:Hark_the_Herald_Angels_Sing_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3
+  7. "O Holy Night" - Starlifter and Roots in Blue, United States Air Force Band of Mid-America,
+     from "The Spirit of the Season" (2020). Composition: Adolphe Adam; arrangement SSgt Tim Davis
+     and SrA David Duneman (USAF). -> o-holy-night.webm / .m4a
+     https://commons.wikimedia.org/wiki/File:O_Holy_Night_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+  8. "The First Noel" - Starlifter and Roots in Blue, United States Air Force Band of Mid-America,
+     from "The Spirit of the Season" (2020). Traditional; arrangement SSgt Tim Davis and SrA David
+     Duneman (USAF). -> the-first-noel.webm / .m4a
+     https://commons.wikimedia.org/wiki/File:The_First_Noel_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+  Credit line (not required for public-domain works, given as a courtesy): Performed by
+  United States Air Force bands; public domain.
+Not used: famous modern recordings (e.g. "All I Want for Christmas Is You") are copyrighted;
+a "Joy to the World" (USAF Concert Band, 2004) download could not be checked as complete, so it
+was left out.
 The fireplace sound is made in the browser by code (Web Audio); nothing is downloaded for it.
 
 The snake S in the Christmas icon and logo is SnakeList's own logo, taken from the live

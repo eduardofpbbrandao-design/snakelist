@@ -286,16 +286,31 @@ open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, lastmod(u)) for u in ALL_URLS) + "</urlset>\n")
 json.dump(DATES, open(DATES_FILE, "w"), separators=(",", ":"), sort_keys=True)
 import json
+# the icons' addresses carry their own content hash (?v=): a changed picture is a new address, so the browsers that
+# refresh an installed app's icon (Chrome / Edge on Android, Windows, Mac, ChromeOS) see that it changed
+def _icons(files):
+    out = []
+    for f, sz, pur in files:
+        try: v = hashlib.sha1(open("app/" + f, "rb").read()).hexdigest()[:8]
+        except OSError: v = ""
+        out.append({"src": f + ("?v=" + v if v else ""), "sizes": sz, "type": "image/png", "purpose": pur})
+    return out
+ICONS = _icons([("icon-192-b.png", "192x192", "any"), ("icon-512-b.png", "512x512", "any"), ("icon-maskable-512-b.png", "512x512", "maskable")])
+# December: the Christmas icons (tools/app-icons-xmas.js). The manifest file itself stays the normal one; inside the
+# Christmas window (events/config.js xmas2026 start..end, tools/xmas_live.py) the offline helper (sw.js) answers the
+# manifest's address with these icons instead, and from the end the normal ones again - nothing has to be deployed.
+XMAS_ICONS = _icons([("icon-192-xmas.png", "192x192", "any"), ("icon-512-xmas.png", "512x512", "any"), ("icon-maskable-512-xmas.png", "512x512", "maskable")]) \
+    if os.path.isfile("app/icon-512-xmas.png") else None
+XMAS_WIN = _xl.window()
 MANIFEST = json.dumps({
     "name": "SnakeList", "short_name": "SnakeList", "description": desc + " Made by Eduardo Brandao.",
     "id": "/",  # same as the old default (the start URL) so installed apps keep their identity
-    "start_url": "./../", "scope": "./../", "display": "standalone", "display_override": ["window-controls-overlay", "standalone"], "orientation": "any",
+    # an app window of its own (no address bar); "minimal-ui" where a browser can't do standalone
+    "start_url": "./../", "scope": "./../", "display": "standalone", "display_override": ["window-controls-overlay", "standalone", "minimal-ui"], "orientation": "any",
     # lets the website ask the browser "is the SnakeList app installed on this device?"
     "related_applications": [{"platform": "webapp", "url": "https://snakelist.com/app/snakelist.webmanifest"}],
     "background_color": "#1F5A3A", "theme_color": "#1F5A3A", "lang": "en", "dir": "ltr", "categories": ["education", "reference"],
-    "icons": [{"src": "icon-192-b.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-              {"src": "icon-512-b.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-              {"src": "icon-maskable-512-b.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+    "icons": ICONS,
     # real screenshots for the install sheet (wide = desktop / landscape), in this order
     "screenshots": [{"src": "screenshots/" + f, "sizes": "2048x960", "type": "image/jpeg", "form_factor": "wide", "label": l} for f, l in (
         ("1-homepage.jpg", "SnakeList homepage: the snake life list with every snake species in the world"),
@@ -311,7 +326,11 @@ for f in ("app/snakelist.webmanifest", "app/manifest.webmanifest"):
 # never reloaded by itself). Other pages wait at most a few seconds for the network before their
 # saved copy is used. Photos, map data, icons and the UI pictures are kept after their first load.
 # The cache keeps its name, so the photos and map data saved by earlier versions stay.
-open("sw.js", "w").write(r"""const CACHE = 'snakelist-v8';
+open("sw.js", "w").write((r"""const CACHE = 'snakelist-v8';
+// December: the installed app's Christmas icon (build-site.py XMAS_ICONS; [start, end] ms = events/config.js xmas2026).
+// Inside the window the app manifest's address is answered with the Christmas icons, outside it with the normal ones,
+// so Chrome / Edge refresh the installed app's icon when they next check the manifest - nothing is deployed for it.
+const XMAS = __SW_XMAS__;""").replace("__SW_XMAS__", json.dumps({"win": list(XMAS_WIN), "icons": XMAS_ICONS}) if XMAS_WIN and XMAS_ICONS else "null") + r"""
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.match('./').then((hit) => hit || c.add('./')))); });
 // photos that were changed in place (v4.79: white borders cropped) - their saved copies are thrown away once
 const REFRESHED = ['/species-photos/p2.jpg', '/species-photos/p44.jpg', '/species-photos/p65.jpg', '/species-photos/t/2-13.webp', '/species-photos/t/44-10.webp', '/species-photos/t/65-18.webp', '/species-photos/p1.jpg', '/species-photos/p3.jpg', '/species-photos/t/1-1.webp', '/species-photos/t/1-11.webp', '/species-photos/t/1-17.webp', '/species-photos/t/2-22.webp', '/species-photos/t/3-4.webp', '/species-photos/t/3-17.webp', '/species-photos/p4.jpg', '/species-photos/p5.jpg', '/species-photos/p7.jpg', '/species-photos/t/4-14.webp', '/species-photos/t/5-6.webp', '/species-photos/t/5-12.webp', '/species-photos/t/5-22.webp', '/species-photos/t/7-15.webp', '/species-photos/t/7-21.webp', '/species-photos/p8.jpg', '/species-photos/p9.jpg', '/species-photos/p10.jpg', '/species-photos/p11.jpg', '/species-photos/t/8-12.webp', '/species-photos/t/8-21.webp', '/species-photos/t/8-22.webp', '/species-photos/t/9-2.webp', '/species-photos/t/10-5.webp', '/species-photos/t/11-9.webp', '/species-photos/t/11-19.webp', '/species-photos/p89.jpg', '/species-photos/t/89-20.webp', '/species-photos/p13.jpg', '/species-photos/p14.jpg', '/species-photos/p15.jpg', '/species-photos/t/13-0.webp', '/species-photos/t/14-0.webp', '/species-photos/t/14-11.webp', '/species-photos/t/15-9.webp', '/species-photos/t/15-23.webp', '/species-photos/t/13-9.webp', '/species-photos/t/14-18.webp', '/species-photos/p16.jpg', '/species-photos/p17.jpg', '/species-photos/p18.jpg', '/species-photos/p19.jpg', '/species-photos/t/16-0.webp', '/species-photos/t/17-11.webp', '/species-photos/t/18-23.webp', '/species-photos/t/19-17.webp', '/species-photos/t/17-3.webp']; // photo batches 1-6: replaced photos are fetched again
@@ -397,6 +416,16 @@ self.addEventListener('fetch', (e) => {
       e.waitUntil(fresh.catch(() => {}));
       return within(fresh, 3500).then((r) => (r && r.ok ? r : hit));
     }));
+    return;
+  }
+  if (/\/app\/(snakelist|manifest)\.webmanifest$/.test(url.pathname)) {
+    // the app manifest: always the newest from the network (the saved copy offline), with the season's icons
+    const season = (r) => {
+      const now = Date.now();
+      if (!r || !r.ok || !XMAS || !(now >= XMAS.win[0] && now < XMAS.win[1])) return r;
+      return r.clone().json().then((m) => { m.icons = XMAS.icons; return new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/manifest+json', 'Cache-Control': 'no-cache' } }); }, () => r);
+    };
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(keep(req)).catch(() => caches.match(req)).then(season).then((r) => r || Response.error()));
     return;
   }
   if (/\/(app|brand)\//.test(url.pathname)) {
