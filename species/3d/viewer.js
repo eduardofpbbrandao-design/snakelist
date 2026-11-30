@@ -8,7 +8,7 @@
 let THREE = null;
 // v4.80: the realistic scenery (trees, 3D leaf litter, rocks, sky) lives in nature.js
 import * as NATURE from './nature.js?r=630'; // (a new name whenever these change, so no browser keeps an old copy)
-import * as EXTRA from './extras.js?r=638'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
+import * as EXTRA from './extras.js?r=645'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
 import * as DAYNIGHT from './daynight.js?r=635'; // v6.14: Day / Night (and the plugin hooks "See the spot", spot.js, uses)
 export function useThree(t) { THREE = t; }
 // v6.13: Array .at() for iPads on iPadOS 15.0-15.3 (it came in 15.4); the species pages load this without SnakeList's own copy
@@ -99,21 +99,23 @@ function merge(a, b) { const o = Object.assign({}, a); for (const k in b) o[k] =
 // Natricines and racers have a long, narrow head barely wider than the neck; vipers a broad triangle on a thin neck;
 // cobras a head about as wide as the neck, mambas a long coffin-shaped one; blind snakes no distinct head at all.
 const HEAD_FORM = {
-  natricine: { lw: 1.75, hb: [0.62, 0.85], hn: 1.25, len: [0.028, 0.044], h: 0.76, hl: 0.44, cheek: 0.05, lor: 0.022, crown: 0.05, smile: 0.06 },
-  colubrine: { lw: 1.7, hb: [0.6, 0.86], hn: 1.2, len: [0.026, 0.044], h: 0.74, hl: 0.43, cheek: 0.045, lor: 0.02, crown: 0.045, smile: 0.05 },
+  // (v6.45: the length-to-width ratios of colubrids, elapids, pythons and boas lowered 5-9% - beside their photos most heads
+  // read too thin: a garter, rat, king or water snake's head is about 1.5-1.6 times as long as wide, not 1.7-1.75)
+  natricine: { lw: 1.6, hb: [0.62, 0.88], hn: 1.25, len: [0.028, 0.044], h: 0.76, hl: 0.44, cheek: 0.05, lor: 0.022, crown: 0.05, smile: 0.06 },
+  colubrine: { lw: 1.58, hb: [0.6, 0.9], hn: 1.2, len: [0.026, 0.044], h: 0.74, hl: 0.43, cheek: 0.045, lor: 0.02, crown: 0.045, smile: 0.05 },
   broad: { lw: 1.42, hb: [0.68, 1.15], hn: 1.5, len: [0.026, 0.05], hl: 0.45, cheek: 0.08, lor: 0.018, crown: 0.06, smile: 0.05 }, // cat-eyed and tree snakes, snail-eaters, hognoses: a broad head on a thin neck
   vine: { lw: 2.0, hb: [0.6, 1.7], hn: 1.5, len: [0.03, 0.055], hl: 0.34, cheek: 0.05, lor: 0.035, crown: 0.03, smile: 0.06 }, // (a long head on a thin neck)
   burrow: { lw: 1.35, hb: [0.6, 0.9], hn: 1.0, len: [0.02, 0.04], hl: 0.5, cheek: 0, lor: 0, crown: 0.02, smile: 0.015 },
-  elapid: { lw: 1.65, hb: [0.6, 0.9], hn: 1.1, len: [0.025, 0.04], h: 0.7, hl: 0.44, cheek: 0.055, lor: 0.014, crown: 0.05, smile: 0.04 },
-  cobra: { lw: 1.55, hb: [0.65, 0.95], hn: 1.05, len: [0.025, 0.04], h: 0.68, hl: 0.42, cheek: 0.04, lor: 0.012, crown: 0.04, smile: 0.03 },
+  elapid: { lw: 1.55, hb: [0.6, 0.9], hn: 1.1, len: [0.025, 0.04], h: 0.7, hl: 0.44, cheek: 0.055, lor: 0.014, crown: 0.05, smile: 0.04 },
+  cobra: { lw: 1.48, hb: [0.65, 0.95], hn: 1.05, len: [0.025, 0.04], h: 0.68, hl: 0.42, cheek: 0.04, lor: 0.012, crown: 0.04, smile: 0.03 },
   mamba: { lw: 2.05, hb: [0.6, 0.88], hn: 1.15, len: [0.025, 0.04], h: 0.72, hl: 0.4, cheek: 0.035, lor: 0.03, crown: 0.035, smile: 0.08 },
   deathadder: { lw: 1.2, hb: [0.85, 1.25], hn: 1.75, len: [0.04, 0.07], hl: 0.4, cheek: 0.07, lor: 0.02, crown: 0.03, smile: 0.03 },
   sea: { lw: 1.7, hb: [0.5, 0.8], hn: 1.05, len: [0.025, 0.05], hl: 0.42, cheek: 0.02, lor: 0, crown: 0.03, smile: 0.02 },
   viper: { lw: 1.18, hb: [0.62, 1.2], hn: 2.0, len: [0.04, 0.06], hl: 0.4, lor: 0.03, crown: 0.02, smile: 0.05 }, // (v5.93: broader - from above the heads read as long narrow shields)
   bitis: { lw: 1.05, hb: [0.6, 1.25], hn: 2.1, len: [0.045, 0.075], hl: 0.36, lor: 0.025, crown: 0.015, smile: 0.04 },
   pitviper: { lw: 1.18, hb: [0.7, 1.2], hn: 1.9, len: [0.04, 0.062], hl: 0.42, lor: 0.04, crown: 0.02, smile: 0.05 },
-  python: { lw: 1.55, hb: [0.5, 0.8], hn: 1.45, len: [0.03, 0.055], hl: 0.42, cheek: 0.07, lor: 0.03, crown: 0.05, smile: 0.035 },
-  boa: { lw: 1.65, hb: [0.5, 0.8], hn: 1.4, len: [0.03, 0.055], hl: 0.44, cheek: 0.07, lor: 0.028, crown: 0.05, smile: 0.025 },
+  python: { lw: 1.48, hb: [0.5, 0.85], hn: 1.45, len: [0.03, 0.055], hl: 0.42, cheek: 0.07, lor: 0.03, crown: 0.05, smile: 0.035 },
+  boa: { lw: 1.55, hb: [0.5, 0.85], hn: 1.4, len: [0.03, 0.055], hl: 0.44, cheek: 0.07, lor: 0.028, crown: 0.05, smile: 0.025 },
   sandboa: { lw: 1.25, hb: [0.6, 0.95], hn: 1.05, len: [0.025, 0.04], hl: 0.48, cheek: 0.02, lor: 0, crown: 0.03, smile: 0.0 },
 };
 // v6.26 (heads, species by species): hand-set head shapes for the best-known species, from field-guide proportions; about 40
@@ -126,7 +128,7 @@ const HEAD_FORM = {
 const HEAD_SET_SRC = `
 oxyuranus-microlepidotus sm .03 cr .06
 oxyuranus-scutellatus hl .40 sn .52 eye .16 ex .31 lor .025 sm .05
-opheodrys-vernalis eye .2 sm .04
+opheodrys-vernalis eye .17 ea 64 sn .6 sm .04
 opheodrys-aestivus hl .36 sn .5 eye .22 ex .32 sm .06
 pseudonaja-textilis hl .42 sn .55 eye .15 ck .035 sm .04
 notechis-scutatus hl .47 sn .66 sh .8 eye .12 ck .07 cr .06
@@ -378,7 +380,7 @@ const REAL_LOOK = {
     body: { neck: 0.66, ld: 37 }, scales: { gloss: 0.52 } },
   // smooth green snake (field guides; SnakeList photo): small and very slender, plain bright green above, pale yellow to
   // white below, smooth satin scales (not wet plastic), a round black pupil in a dark iris
-  'opheodrys-vernalis': { h: { iris: '#262414', irisInner: '#3a3a1e', lw: 1.8 }, scales: { gloss: 0.62 }, colors: { belly: '#eceebf' } },
+  'opheodrys-vernalis': { h: { iris: '#262414', irisInner: '#3a3a1e', lw: 1.7 }, scales: { gloss: 0.62 }, colors: { belly: '#efeee2' } }, // (v6.45: white belly, broader head)
   // common death adder (batch, against its SnakeList photo and the Australian Museum account): the head was a small elapid
   // oval on a body twice its width, glossy as plastic. A death adder has a broad, flat, viper-like triangular head, wider
   // than its neck and about as wide as its (short, thick, not tube-like) body, raised brows over the eyes, and dull scales
@@ -447,8 +449,14 @@ function normProfile(p, id) {
   if (form && !q.head.wFixed) {
     const sx = Math.sqrt(q.body.xs), lwT = q.head.lw != null ? q.head.lw : q.head.minR != null ? Math.max(q.head.minR, 1.2) : form.lw;
     let len = clamp(q.head.len, form.len[0], form.len[1]), w = q.head.w;
-    if ((len * q.body.ld) / (w * sx) < lwT) w = (len * q.body.ld) / (lwT * sx); // (too broad for its length: narrower)
-    w = Math.min(w, form.hb[1]);
+    // (v6.45, Eduardo: "many real snakes have a normal, fairly broad head, but in 3D the heads are too thin": the ratio was
+    // only met one way - a head too broad was made narrower, but a head too narrow for its length stayed narrow (the smooth
+    // green snake's came out 2.15 times as long as wide for its target of 1.65). Now it is met both ways, and a slender
+    // snake's head may be a little broader than its thin body, as it is in life)
+    const lwNow = (len * q.body.ld) / (w * sx);
+    const widen = form !== HEAD_FORM.sea && form !== HEAD_FORM.vine && form !== HEAD_FORM.mamba; // (sea snakes' small heads, vine snakes' and mambas' long ones stay as they were)
+    if (lwNow < lwT || (widen && lwNow > lwT * 1.04)) w = (len * q.body.ld) / (lwT * sx);
+    w = Math.min(w, Math.max(form.hb[1], clamp(0.85 + (q.body.ld - 40) * 0.012, 0.85, 1.15)));
     if (w < form.hb[0]) { w = form.hb[0]; len = Math.min(Math.max(len, (lwT * w * sx) / q.body.ld), form.len[1]); }
     // (a width-based eye was sized for the old head: a much narrower head takes its family's eye size instead)
     const eyeL = q.head.eyeL == null && w < q.head.w * 0.92 && EYE_L[q.plan] ? EYE_L[q.plan] : q.head.eyeL;
@@ -694,7 +702,7 @@ function makeBodyFns(P, quality) {
   // head outline seen from above: 'tri' (vipers: straight sides widening to the jaw angles, then a sharp
   // step down to a thin neck), 'oval' (most other snakes: sides curve out quickly), 'blunt' (blind snakes)
   const shape = Hd.shape || 'oval', jaw = Hd.jaw, sn = Hd.snout;
-  const mid = Hd.mid != null ? Hd.mid : shape === 'tri' ? lerp(sn, 1, (0.45 - 0.13) / (jaw - 0.13)) : shape === 'blunt' ? 1 : lerp(sn, 1, 0.72);
+  const mid = Hd.mid != null ? Hd.mid : shape === 'tri' ? lerp(sn, 1, (0.45 - 0.13) / (jaw - 0.13)) : shape === 'blunt' ? 1 : lerp(sn, 1, 0.8); // (v6.45: 0.8, was 0.72 - a colubrid's head is nearly as wide at the eyes as at the jaws, a rounded loaf from above, not a wedge)
   const back = Hd.back != null ? Hd.back : shape === 'blunt' ? 1 : lerp(0.92, 0.8, (hw - B.neck) / Math.max(0.01, hw)) * (shape === 'tri' ? 0.9 : 1); // v5.28: viper heads end in a sharp step to the neck (v5.93: with rounded rear corners - the bulge of the temporal muscles and venom glands - easing into the neck: it was a hard step that read as a box on a stick)
   const neckLen = Hd.neckLen != null ? Hd.neckLen : shape === 'tri' ? 0.3 : 0.5;
   const tip = Hd.tip != null ? Hd.tip : shape === 'blunt' ? 0.75 : shape === 'tri' ? 0.66 : 0.55; // (v5.93: a viper's snout ends blunt and broad, not in a point)
@@ -1871,6 +1879,9 @@ function headData(P, F, quality) {
         // is pale, and the green starts at the groove above it, not at a painted line across the scales
         let k2 = aa2 >= mA ? 1 : s.k === 'lab' ? 1 : s.k === 'rost' ? sstep(mA - band - 0.03, mA - band + 0.01, aa2) : 0;
         if (k2 > 0 && aa2 < mA && s.k === 'lab') { const s2 = seeds[id2[k]]; if (s2 && s2.k !== 'lab' && s2.k !== 'ilab' && s2.k !== 'rost') k2 *= 0.55 + 0.45 * sstep(0.2, 0.9, gdist[k]); } // (soft right at the suture)
+        // (v6.45: but never higher than the band - to just under the eye - and lower behind the eye, down to the corner of the
+        // mouth, where it runs into the pale throat: the tall rear lip scales were pale up to the crown, a white blotch)
+        if (k2 > 0 && aa2 < mA && s.k === 'lab') { const bx = band * (1 - 0.7 * sstep(H.eyeX, J, x / Hl)); k2 *= 1 - sstep(bx - 0.012, bx + 0.012, mA - aa2); }
         if (k2 > 0.001) { col = lipC; al = 0.95 * k2 * (1 - sstep(J * 0.92, J * 1.05, x / Hl)); } }
       if (bars && x < J * Hl * 1.05) { // dark bars along the sutures between lip scales, widest at the lip
         let bd = 1e9, bk = 1, aa = Math.abs(a); for (const b of barSegs) { if (Math.abs(x - b[0]) > b[3] * 3) continue; const t = clamp((aa - b[1]) / (b[2] - b[1]), 0, 1), w = lerp(b[3], b[3] * 0.45, t), e = Math.hypot(x - lerp(b[0], b[4], t), (aa - lerp(b[1], b[2], t)) * hcR[r]) / w; if (e < bd) { bd = e; bk = b[5]; } }
@@ -1901,9 +1912,10 @@ function patternTex(d) {
 }
 // v4.81: the full-detail pattern is painted in a background worker (this same module) while the model is already
 // on screen with a quick, coarser one; on its own the full one took 1-2 s before anything could be shown
-function patternInWorker(P, quality, seed, hsq) {
+function patternInWorker(P, quality, seed, hsq, onW) {
   return new Promise((res, rej) => {
     let w; try { w = new Worker(import.meta.url, { type: 'module' }); } catch (e) { rej(e); return; }
+    if (onW) onW(w); // (v6.45: so closing the view stops it - it went on working for up to 30 s after the view had closed)
     const t = setTimeout(() => { w.terminate(); rej(new Error('timeout')); }, 30000);
     w.onmessage = (e) => { clearTimeout(t); w.terminate(); if (e.data && e.data.data) res(e.data); else rej(new Error('worker')); };
     w.onerror = (e) => { clearTimeout(t); w.terminate(); rej(e); };
@@ -2296,7 +2308,7 @@ function buildEyes(P, F, body, pat) {
         // the spectacle: clear in the middle, taking on the skin's colour at its rim, where the scales round the eye overlap it
         const rim = sstep(0.84, 1.0, rho) * (1 - sstep(1.06, 1.14, rho)), sk = skinAt(x, th);
         if (H.lipFull) { const band = H.lipFull > 0.01 && H.lipFull < 1 ? H.lipFull : 0.12, mAn = Math.PI * 0.56 / Math.PI, k = sstep(mAn - band - 0.015, mAn - band + 0.015, Math.abs(th) / Math.PI), lc = hex(H.lipColor || P.colors.belly).map((v) => Math.pow(v / 255, 2.2)); for (let q = 0; q < 3; q++) sk[q] = lerp(sk[q], lc[q], k); } // (v5.78: the pale lip scales reach up to the eye: the scales round it take that colour there too)
-        col.push(sk[0], sk[1], sk[2], rim); spa.push(1 - sstep(0.76, 0.97, rho)); // (v5.78: the spectacle's reflections fade out at its rim, where its steep edge flared into a bright ring) // (v5.53: a clear spectacle - a milky one made the eye a pale disc)
+        col.push(sk[0], sk[1], sk[2], rim); spa.push(1 - sstep(0.6, 0.86, rho)); // (v6.45: from 0.6 - at 0.76-0.97 the steep edge still caught the sun in a thin bright crescent that outlined the eye like a cartoon's) (v5.78: the spectacle's reflections fade out at its rim, where its steep edge flared into a bright ring) // (v5.53: a clear spectacle - a milky one made the eye a pale disc)
       }
     }
     const idx = [];
@@ -3733,8 +3745,32 @@ function uiCSSInject() {
 // v5.78: species rebuilt against photos in this version, ahead of the next models.json build (the same values are in
 // tools/auto_models.py CURATED, so a rebuild gives the same result): they override the profile's head
 const SPECIES_LOOK = {
-  'opheodrys-vernalis': { h: { iris: '#16150d', irisInner: '#232110', eyeRing: null, pupilW: 0.22, eye: null, eyeL: 0.19, eyeX: 0.36, eyeA: 50, len: 0.031, w: 0.9, h: 0.78, snoutH: 0.64, jaw: 0.82, lips: 'pale', lipColor: '#bcd672', bulge: 0.045, brow: 0.07, taper: 0.3, tongue: '#c42a38', tongueTip: '#141012', lw: 1.65, hFixed: 1, groove: 0.16, headRelief: 0.14, snout: 0.52, lipFull: null }, body: { hn: 1.3 },
-    scales: { cavity: 0.22, gloss: 0.78, relief: 0.55 }, colors: { edgeK: 0.25 } },
+  // (v6.45, Eduardo beside a photo: the belly is white in life, not yellow; the eyes were far too big and bulging and the head
+  // plates cartoonish: belly, chin and the whole lip scales cream-white (the white lips run into the white throat, so they no
+  // longer end in a blotch); a smaller eye set lower on the side of the head (it looked up and out like a frog's, so from the
+  // front both eyes filled the face) and nearly flush; flatter shields with finer sutures; a rounder, broader snout)
+  'opheodrys-vernalis': { h: { iris: '#16150d', irisInner: '#232110', eyeRing: null, pupilW: 0.22, eye: null, eyeL: 0.165, eyeX: 0.35, eyeA: 64, len: 0.031, w: 1.05, h: 0.74, snoutH: 0.64, jaw: 0.8, lips: 'pale', lipColor: '#f1f0e3', lipFull: 0.11, bulge: 0.025, brow: 0.05, taper: 0.3, tongue: '#c42a38', tongueTip: '#141012', lw: 1.65, hFixed: 1, groove: 0.1, headRelief: 0.08, snout: 0.6 }, body: { hn: 1.3 },
+    scales: { cavity: 0.22, gloss: 0.78, relief: 0.55 }, colors: { edgeK: 0.25, belly: '#efeee2', bellyA: 0.68 } },
+  // v6.45 (beside six research-grade iNaturalist photos each): the copperhead's crossbands chestnut, not brick red, on a
+  // pinkish tan that is not near-white; the reticulated python's head olive-gold, not yellow, its eye line thin
+  'agkistrodon-contortrix': { h: {}, colors: { dorsal: '#b28866', lateral: '#ae8664', sat: 0.95 }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch') Object.assign(l, { color: '#7a4a2e', edgeColor: '#4e2c1a' }); else if (l.type === 'cap') l.color = '#a8784e'; } },
+  'malayopython-reticulatus': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'cap') l.color = '#8e7446'; if (l.type === 'line' && l.color === '#120c06') l.wid = Math.min(l.wid, 0.016); } } },
+  'dendroaspis-polylepis': { h: { iris: '#2c2a24', irisInner: '#4c4838' } }, // (v6.45: a black mamba's eye is dark, not pale-ringed)
+  // v6.45: the Brazilian rainbow boa's back is a chain of big black rings (they were small dots on a plain orange body), its
+  // flanks dark spots with a pale crescent above, its crown three dark lines
+  'epicrates-cenchria': { h: {}, colors: { dorsal: '#b0602c', lateral: '#ae6430' }, patch: (q) => { const P = q.pattern || [];
+    if (P[0]) Object.assign(P[0], { wid: 0.5, len: 1.25, count: 24, color: '#c27434', edge: 0.24 });
+    if (P[1]) Object.assign(P[1], { wid: 0.15, len: 0.5, count: 26, inner: { r: 0.45, color: '#e0a868' } });
+    P.push({ type: 'line', p0: [0.3, 0.1], p1: [1.1, 0.12], wid: 0.025, color: '#2a1a12', mirror: true }); } },
+  // v6.45: the Burmese python is golden tan between its dark brown, black-edged blotches - it read as cream with brick-red
+  // blotches
+  'python-bivittatus': { h: {}, colors: { dorsal: '#b09662', lateral: '#ac9260', sat: 0.92 }, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#6b4b30' || l.color === '#6e5034') l.color = '#5a3f26'; if (l.inner) l.inner.color = '#b49c68'; } } },
+  'lampropeltis-triangulum': { h: { iris: '#2e2620', irisInner: '#4a3c30' } }, // (v6.45: dark eyes, as in every photo)
+  // v6.45: the saw-scaled viper's pattern was too faint to see: a warmer brown, pale dark-edged saddles, a bright wavy
+  // white line low on each flank
+  'echis-carinatus': { h: {}, colors: { dorsal: '#8e6e50', lateral: '#8a6c50' }, patch: (q) => { const P = q.pattern || [];
+    if (P[0]) Object.assign(P[0], { color: '#e4d4b2', edgeColor: '#4a3626', edge: 0.2, wid: 0.16 }); if (P[1]) P[1].color = '#5a4432'; if (P[2]) Object.assign(P[2], { color: '#f0e6d0', wid: 0.045 }); } },
+  'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#8e6c40'; if (l.color === '#9c7b4a') l.color = '#86663e'; } } }, // (v6.45: wild ball pythons' blotches a duller olive-brown, not bright tan)
   // the inland taipan against its SnakeList photo (will-hunt) and the Australian Museum account: a deep, rounded "coffin" head
   // (deeper than the body's own depth, the snout high and rounded), glossy smooth scales, and a warmer olive-brown
   // (v5.93: against research-grade iNaturalist photos of adults: a longer, less bulbous head - deep, but the snout tapering to a
@@ -3745,7 +3781,58 @@ const SPECIES_LOOK = {
     // ended in a ruler-straight ring right behind the head)
     patch: (q) => { for (const l of q.pattern || []) if (l.type === 'cap') Object.assign(l, { x1: 1.15, soft: 0.28, vee: 0.25 }); } },
 };
+// v6.45 (Eduardo: "mostly all species have wrong head shapes, patterns, colours - look online, not just one photo"): species
+// re-checked against several research-grade iNaturalist photos each (and their published descriptions where reachable);
+// listed in tools/3d-audit-log.md (v6.45). Keys as in the generated profiles (tools/auto_models.py): d back, lat flanks,
+// c pattern colour, b belly, t pattern, es eye stripe, h head, bx body, sx scales, cx colour extras; pat REPLACES the
+// generated extra layers (so a rebuilt models.json keeps the fix). Applied at run time on top of models.json.
+const AUTO_FIX = {
+  // Madagascar tree boas: olive-green (east) or olive-gold to brown (west) with dark, pale-edged rhomboid saddles that
+  // alternate down each side, a dark stripe behind the eye; a big, broad, triangular head of small granular scales with
+  // deep lip pits, slit pupils, on a clear thin neck (was: beige with python-like hourglass blotches, a narrow smooth head)
+  'sanzinia-madagascariensis': { d: '#6c7748', lat: '#6f784a', b: '#d9d4b6', c: '#2a281c', t: 'uniform', es: ['#2a2418', 0.05],
+    pat: [{ type: 'blotch', t: [0.05, 0.96], count: 30, a: 0.27, mirror: true, alt: true, wid: 0.36, len: 0.92, shape: 'diamond', color: '#262418', inner: { r: 0.45, color: '#717c56' }, edgeColor: '#c9cdae', edge: 0.07, edgeOut: true, warp: 0.55, jit: 0.15, sj: 0.2 }],
+    h: { pits: 'labial', shape: 'tri', len: 0.052, w: 0.95, wFixed: 1, pupil: 'slit', iris: '#8c8a66', irisInner: '#a8a682', eyeL: 0.1, eyeA: 58 }, bx: { hn: 2.2, ld: 24, tri: 0.3, tail: 0.12, tailShape: 'prehensile' } },
+  'sanzinia-volontany': { d: '#857246', lat: '#82704a', b: '#d8ccaa', c: '#33261a', t: 'uniform', es: ['#2e2216', 0.05],
+    pat: [{ type: 'blotch', t: [0.05, 0.96], count: 30, a: 0.27, mirror: true, alt: true, wid: 0.36, len: 0.92, shape: 'diamond', color: '#2e2216', inner: { r: 0.45, color: '#8a7650' }, edgeColor: '#d8bc58', edge: 0.08, edgeOut: true, warp: 0.55, jit: 0.15, sj: 0.2 }],
+    h: { pits: 'labial', shape: 'tri', len: 0.052, w: 0.95, wFixed: 1, pupil: 'slit', iris: '#8a7a56', irisInner: '#a8966e', eyeL: 0.1, eyeA: 58 }, bx: { hn: 2.2, ld: 24, tri: 0.3, tail: 0.12, tailShape: 'prehensile' } },
+  // Madagascar ground boas: heavy, brown (A. madagascariensis) or grey-brown to pinkish (A. dumerili) with dark rhomboid
+  // or hourglass saddles edged in cream, dark pale-centred blotches low on the flanks, a dark stripe behind the eye
+  'acrantophis-madagascariensis': { d: '#957756', lat: '#8e7356', b: '#dccfb4', c: '#3a2618', t: 'uniform', es: ['#3a2618', 0.055],
+    pat: [{ type: 'blotch', t: [0.05, 0.95], count: 26, a: 0, wid: 0.34, len: 0.85, shape: 'diamond', color: '#3a2618', edgeColor: '#e4d6b2', edge: 0.1, edgeOut: true, warp: 0.4, jit: 0.08, sj: 0.15 },
+      { type: 'blotch', t: [0.05, 0.95], count: 26, phase: 0.5, a: 0.6, mirror: true, wid: 0.16, len: 0.5, shape: 'round', color: '#3a2618', inner: { r: 0.5, color: '#c4ae86' }, warp: 0.4, jit: 0.2 }],
+    h: { len: 0.042 }, bx: { ld: 17 }, cx: { mottle: 0.16 } },
+  'acrantophis-dumerili': { d: '#8c7c6c', lat: '#86786a', b: '#d6ccbc', c: '#3a2a20', t: 'uniform', es: ['#3a2a20', 0.055],
+    pat: [{ type: 'blotch', t: [0.05, 0.95], count: 28, a: 0, wid: 0.34, len: 0.85, shape: 'diamond', color: '#3a2a20', edgeColor: '#e2d6c0', edge: 0.1, edgeOut: true, warp: 0.4, jit: 0.08, sj: 0.15 },
+      { type: 'blotch', t: [0.05, 0.95], count: 28, phase: 0.5, a: 0.6, mirror: true, wid: 0.16, len: 0.5, shape: 'round', color: '#3a2a20', inner: { r: 0.5, color: '#bca88e' }, warp: 0.4, jit: 0.2 }],
+    h: { len: 0.042 }, bx: { ld: 17 }, cx: { mottle: 0.16 } },
+  // green anaconda: olive with paired round black spots on the back and round black-ringed orange-yellow ocelli low on
+  // the flanks (they were tall yellow slots), a narrow orange stripe behind the eye edged in black
+  'eunectes-murinus': { d: '#4f5634', lat: '#585d38', t: 'uniform', pat: [
+    { type: 'line', p0: [0.32, 0.3], p1: [1.5, 0.42], wid: 0.026, color: '#c47c30', mirror: true }, { type: 'line', p0: [0.32, 0.22], p1: [1.5, 0.33], wid: 0.024, color: '#15130e', mirror: true },
+    { type: 'blotch', t: [0.04, 0.97], count: 40, a: 0.14, mirror: true, alt: true, wid: 0.15, len: 0.55, shape: 'round', color: '#15130e', warp: 0.4, jit: 0.2, sj: 0.25 },
+    { type: 'blotch', t: [0.04, 0.97], count: 40, a: 0.54, mirror: true, wid: 0.09, len: 0.75, shape: 'round', color: '#15130e', inner: { r: 0.55, color: '#c8903a' }, warp: 0.4, jit: 0.3, sj: 0.3 }] },
+  // grass snake: white-cream lip scales with black sutures; common garter snake and grass snake: dark irises with a gold
+  // ring, not bright yellow eyes
+  'natrix-natrix': { h: { lipColor: '#ece6ca', iris: '#4e3e24', irisInner: '#b8903e' } },
+  'thamnophis-sirtalis': { h: { iris: '#4a3e2c', irisInner: '#9a7c44' } },
+  // yellow anaconda: olive-yellow, crowded with black blotches and saddles, round black flank spots (were tall slots), black
+  // stripes on the head (through the eye and down the crown)
+  'eunectes-notaeus': { d: '#a08c46', lat: '#9c8844', t: 'uniform', pat: [
+    { type: 'line', p0: [0.3, 0.3], p1: [1.5, 0.42], wid: 0.03, color: '#17130c', mirror: true }, { type: 'line', p0: [0.25, 0.06], p1: [1.4, 0.1], wid: 0.03, color: '#17130c', mirror: true },
+    { type: 'blotch', t: [0.04, 0.97], count: 44, a: 0.12, mirror: true, alt: true, wid: 0.18, len: 0.6, shape: 'round', color: '#17130c', warp: 0.5, jit: 0.25, sj: 0.3 },
+    { type: 'blotch', t: [0.04, 0.97], count: 44, a: 0.5, mirror: true, wid: 0.1, len: 0.7, shape: 'round', color: '#17130c', warp: 0.5, jit: 0.3, sj: 0.3 }] },
+  'naja-haje': { d: '#3a2e24', lat: '#3e3226', h: { iris: '#2a221c', irisInner: '#4a3a2c' } }, // Egyptian cobra: dark brown to near-black, dark eyes
+};
+function fixAuto(p, id) {
+  const F = AUTO_FIX[id]; if (!F || !p || !p.auto) return p;
+  const q = JSON.parse(JSON.stringify(p)), a = q.auto;
+  for (const k in F) { const v = F[k]; if (v && typeof v === 'object' && !Array.isArray(v) && ['h', 'bx', 'sx', 'cx'].includes(k)) a[k] = Object.assign({}, a[k] || {}, v); else a[k] = JSON.parse(JSON.stringify(v)); }
+  if (a.x) { a.x = a.x.replace('g', ''); if (!a.x) delete a.x; }
+  return q;
+}
 function withLook(p, id) {
+  p = fixAuto(p, id);
   const L = SPECIES_LOOK[id]; if (!L || !p) return p;
   const q = JSON.parse(JSON.stringify(p)), tgt = q.auto ? (q.auto.h = q.auto.h || {}) : (q.head = q.head || {});
   for (const k in L.h) { if (L.h[k] == null) delete tgt[k]; else tgt[k] = L.h[k]; }
@@ -3770,9 +3857,24 @@ function noReconstruction(host, opts) {
   const stub = { canvas: document.createElement('canvas'), unavailable: true, dispose() { host.innerHTML = ''; } };
   return new Proxy(stub, { get: (t, k) => (k in t ? t[k] : typeof k === 'string' ? () => {} : undefined) });
 }
+// the graphics chip's name (asked once per page: each ask made and threw away a whole WebGL context)
+let gpuSeen = null;
+function gpuName() {
+  if (gpuSeen != null) return gpuSeen;
+  try { const c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), e = g && g.getExtension('WEBGL_debug_renderer_info'); gpuSeen = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''; if (g && g.getExtension('WEBGL_lose_context')) g.getExtension('WEBGL_lose_context').loseContext(); } catch (err) { gpuSeen = ''; }
+  return gpuSeen;
+}
+// v6.45: mount() hands back one viewer that can be rebuilt in place at another quality (Quality behind Show more): the page
+// keeps the same object (its canvas, leaveModes and dispose always reach the viewer that is showing)
 export function mount(host, opts) {
   { const pr = opts.profile || {}; if (!opts.allowFossil && /f/.test((pr.auto && pr.auto.x) || '')) return noReconstruction(host, opts); }
-  const RZ = opts.realism != null ? !!opts.realism : realismOn(); // v6.35: the "3d" preview's realism pass
+  let cur = null;
+  const start = (o) => { cur = mountOne(host, Object.assign({}, o, { requality: (q) => { const c = cur; cur = null; if (c) c.dispose(); start(Object.assign({}, opts, { quality: q })); } })); };
+  start(opts);
+  return { get canvas() { return cur ? cur.canvas : null; }, leaveModes: () => cur && cur.leaveModes(), dispose() { const c = cur; cur = null; if (c) c.dispose(); } };
+}
+function mountOne(host, opts) {
+  const RZ =opts.realism != null ? !!opts.realism : realismOn(); // v6.35: the "3d" preview's realism pass
   const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = RZ ? realism(P0, opts.id) : P0, seed = strSeed(opts.id || P.name || 'snake');
   { const gH = HEAD_GENUS[String(opts.id || '').split('-')[0]]; if (gH) P.head = Object.assign({}, gH, P.head); } // v5.53
   const reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -3784,10 +3886,16 @@ export function mount(host, opts) {
   const lowDevice = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2;
   const phoneLike = Math.min(screen.width, screen.height) < 820 && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || Math.min(screen.width, screen.height) < 500;
   // software rendering (no GPU: SwiftShader, llvmpipe) is treated as a low-end device
-  const softGL = (() => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), e = g && g.getExtension('WEBGL_debug_renderer_info'), r = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''; if (g && g.getExtension('WEBGL_lose_context')) g.getExtension('WEBGL_lose_context').loseContext(); return /swiftshader|llvmpipe|software/i.test(r); } catch (err) { return false; } })();
-  const autoQ = softGL || lowDevice || (phoneLike && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3)) ? 'low' : phoneLike ? 'medium' : 'high';
+  const gpu = gpuName(), softGL = /swiftshader|llvmpipe|software/i.test(gpu);
+  // v6.45 (Eduardo: "the 3D is far too laggy"): High (about a million triangles a frame, soft 2048 shadows, up to twice the
+  // pixels) only on a graphics card that is known to be strong; laptops and tablets with a built-in graphics chip (Intel,
+  // AMD's built-in Radeon, Mali, Adreno, PowerVR, Apple's tablets) and anything unknown start on Balanced
+  const strongGPU = /nvidia|geforce|quadro|rtx|gtx|radeon (rx|pro)|radeon\(tm\) (rx|pro)|apple m\d/i.test(gpu) && !/intel|mali|adreno|powervr|apple gpu/i.test(gpu);
+  const autoQ = softGL || lowDevice || (phoneLike && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3)) ? 'low' : phoneLike || !strongGPU ? 'medium' : 'high';
   try { localStorage.removeItem('sl-3d-quality'); } catch (e) { /* private mode */ } // (the old Detail button's choice)
-  const quality = opts.quality || window.SL_3D_QUALITY || autoQ;
+  // v6.45: Quality (behind Show more): Performance, Balanced or High, remembered on this device; until one is chosen, the device's own
+  let tierPick = null; try { const t = localStorage.getItem('sl-3d-tier'); if (t === 'low' || t === 'medium' || t === 'high') tierPick = t; } catch (e) { /* private mode */ }
+  const quality = opts.quality || window.SL_3D_QUALITY || tierPick || autoQ;
   // v5.93: the snake's habitats (Habitats, behind Show more, when it has more than one); the last one you chose for this
   // snake is remembered on this device
   let habList = habitatsOf(opts.id); const scene0 = P.scene;
@@ -3866,6 +3974,14 @@ export function mount(host, opts) {
   [bMouth, fb.eat, fb.slither].forEach((b) => b && !b.hasAttribute('aria-pressed') && b.setAttribute('aria-pressed', 'false'));
   const gView = grp('View', 'sp3d-seg', [bNormal, bAnat, bScale]), gAct = grp('Actions', '', [bMouth, fb.eat, fb.slither]), gReset = grp('Reset', '', [bReset]);
   vg2.className = 'sp3d-grp sp3d-cam'; vg2.setAttribute('aria-label', 'Camera'); bar.appendChild(vg2);
+  // v6.45: Quality behind Show more - Performance (smoothest on slow devices), Balanced, High (sharpest); the device's own
+  // to start with, remembered once chosen. Choosing another builds the view again at that quality.
+  const gQ = el('span', 'sp3d-grp sp3d-seg sp3d-qgrp'); gQ.setAttribute('role', 'group'); gQ.setAttribute('aria-label', 'Quality');
+  for (const [q, t] of [['low', 'Performance'], ['medium', 'Balanced'], ['high', 'High']]) {
+    const b = el('button', 'sp3d-b', t); b.type = 'button'; b.setAttribute('aria-pressed', String(q === quality)); gQ.appendChild(b);
+    on(b, 'click', () => { if (q === quality || !opts.requality) return; try { localStorage.setItem('sl-3d-tier', q); } catch (e) { /* private mode */ } opts.requality(q); });
+  }
+  bar.appendChild(gQ);
   // v5.93: Habitats (only for a snake that lives in more than one): Habitats opens the list of its habitats beside it, the
   // one shown is green; choosing another rebuilds the surroundings round the same snake and view
   // v6.02 (Eduardo: "make the habitats button next to reset but to the left of reset"): on the main line, just left of
@@ -3884,7 +4000,7 @@ export function mount(host, opts) {
   [...bar.children].forEach((c) => { if (c.classList.contains('sp3d-b') && c !== bReset) gAct.appendChild(c); }); // (any other action button extras.js adds)
   // v5.05: the main buttons stay in view; the camera buttons are behind Show more / Show less
   const bMore = el('button', 'sp3d-b sp3d-morebtn', 'Show more'); bMore.type = 'button'; bMore.setAttribute('aria-expanded', 'false');
-  [vg2].concat(fx.moreButtons || []).forEach((b) => b.classList.add('sp3d-more'));
+  [vg2, gQ].concat(fx.moreButtons || []).forEach((b) => b.classList.add('sp3d-more'));
   bar.classList.add('sp3d-few');
   // v5.50: Show more sits on its own line under the main buttons (like See all families), and the extra buttons open below it
   const br1 = el('span', 'sp3d-br'), br2 = el('span', 'sp3d-br'); br1.setAttribute('aria-hidden', 'true'); br2.setAttribute('aria-hidden', 'true');
@@ -4113,7 +4229,7 @@ float slScale(vec2 m) {
         if (d.headH && headSkin) headSkin.setHeights(d.headH);
         dirty = true; kick(); };
       const hsq = headSkin ? { xCut: headSkin.grid.xCut, M: body.M, hi: gq === 'high' } : null;
-      ctx.patternReady = patternInWorker(P, quality, seed, hsq).then(swap).catch(() => new Promise((r) => setTimeout(() => { if (alive && ctx.scene === sceneNow) { const d = patternData(P, F, body, lat, quality, seed); d.head = headData(P, F, quality); if (headSkin) d.headH = headSkinHeights(P, F, headSkin.grid); swap(d); } r(); }, 60)));
+      ctx.patternReady = patternInWorker(P, quality, seed, hsq, (w) => cleanups.push(() => w.terminate())).then(swap).catch(() => new Promise((r) => setTimeout(() => { if (alive && ctx.scene === sceneNow) { const d = patternData(P, F, body, lat, quality, seed); d.head = headData(P, F, quality); if (headSkin) d.headH = headSkinHeights(P, F, headSkin.grid); swap(d); } r(); }, 60)));
     } else ctx.patternReady = Promise.resolve();
     snakeGroup = new THREE.Group(); snakeGroup.add(mesh);
     // v5.83: the sculpted head (buildHeadSkin: real raised head scales, grooves, nostrils, pits, brow and two jaws) in place
@@ -4375,7 +4491,7 @@ float slScale(vec2 m) {
     if (window.SL_3D_TEST) (window.__slFrames || (window.__slFrames = [])).push(performance.now() - tF0);
     lastF = tF0;
     if (moving) kick();
-    else if (amb && alive && !raf) raf = requestAnimationFrame(ambTick); // v5.73: the scenery keeps moving gently (v5.93: paced, below)
+    else if (amb && alive && !raf && performance.now() - lastUser < IDLE_STOP) raf = requestAnimationFrame(ambTick); // v5.73: the scenery keeps moving gently (v5.93: paced, below; v6.45: until it has been left alone for 2 minutes)
   }
   // v5.93: the wind in the grass and the water are drawn on the screen's own beat - every frame, or every 2nd, 3rd or 4th
   // frame - never on a timer (the old 30-50 ms timer drifted against the screen's refresh, so the grass moved in uneven
@@ -4386,7 +4502,10 @@ float slScale(vec2 m) {
   function ambTick(ts) {
     raf = 0; if (!alive) return;
     if (pace.lastTs) { const d = ts - pace.lastTs; if (d > 4 && d < 60) pace.vs += (d - pace.vs) * 0.1; } pace.lastTs = ts;
-    const per = Math.max(1, Math.round(16.7 / pace.vs)), need = per * Math.max(pace.skip, performance.now() - lastUser > 45000 ? 4 : 1); // (left alone for a while: slower, to save the battery)
+    // (v6.45: the scenery alone at most 30 times a second on every quality - a breeze in the grass needs no more, and it kept a
+    // phone's or laptop's graphics chip busy at 60 drawings a second while nobody touched anything; left alone for 20 s, 15
+    // times a second; after 2 minutes it stops until the view is touched again - see frame())
+    const idleT = performance.now() - lastUser, per = Math.max(1, Math.round(16.7 / pace.vs)), need = per * Math.max(pace.skip, idleT > 20000 ? 4 : 2);
     if (kicked || ++pace.cnt >= need) { pace.cnt = 0; ambOnly = !kicked; frame(); }
     else raf = requestAnimationFrame(ambTick);
   }
@@ -4399,7 +4518,7 @@ float slScale(vec2 m) {
     if (slow) { if (pace.skip < 3) pace.skip++; else if (pace.dens > 0.45) pace.dens = Math.max(0.45, pace.dens - 0.15); else if (pace.kIdle > 0.75) pace.kIdle = Math.max(0.75, pace.kIdle - 0.08); }
     else if (fast) { if (pace.kIdle < 1) pace.kIdle = Math.min(1, pace.kIdle + 0.08); else if (pace.dens < 1) pace.dens = Math.min(1, pace.dens + 0.15); else if (pace.skip > pace.skip0) pace.skip--; }
   }
-  const pace = { skip0: quality === 'low' ? 2 : 1, skip: quality === 'low' ? 2 : 1, cnt: 0, vs: 16.7, lastTs: 0, lastR: 0, n: 0, slow: 0, fast: 0, dens: 1, kIdle: 1 };
+  const pace = { skip0: 2, skip: 2, cnt: 0, vs: 16.7, lastTs: 0, lastR: 0, n: 0, slow: 0, fast: 0, dens: 1, kIdle: 1 };
   let kicked = false;
   let lastCamT = -1e9, camSettleT = 0; let holdRender = false, ambT = 0, shadowAge = 0, ambOnly = false, lastUser = performance.now(), lastF = 0, colList = null, shadowDirty = true;
   // v5.78: dynamic resolution - while the view moves, if frames take too long (under ~40 per second) the picture is drawn with
@@ -4418,7 +4537,8 @@ float slScale(vec2 m) {
     if (!moving && dyn.still >= 1 && k !== pace.kIdle) { k = amb ? (k < pace.kIdle ? Math.min(pace.kIdle, k + 0.1) : pace.kIdle) : pace.kIdle; dyn.frames = 0; dyn.ema = 16; } // still: full sharpness (v5.93: in a few small steps, not one jump)
     if (k !== dynK) { dynK = k; const w = stage.clientWidth || 300, h = stage.clientHeight || 200; renderer.setPixelRatio(basePR() * dynK); renderer.setSize(w, h, false); }
   }
-  for (const ev of ['pointerdown', 'wheel', 'keydown', 'touchstart']) on(stage, ev, () => { lastUser = performance.now(); }, { passive: true });
+  const IDLE_STOP = window.SL_3D_IDLE_STOP || 120000;
+  for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) on(stage, ev, () => { const was = performance.now() - lastUser >= IDLE_STOP; lastUser = performance.now(); if (was && !raf) kick(); }, { passive: true }); // (v6.45: a touch wakes a view that had stopped)
   const zeroM = new THREE.Matrix4().makeScale(0, 0, 0), ov = new THREE.Vector3(), od = new THREE.Vector3();
   // v5.93: during See it eat a tree snake's own tree fades (to a quarter) while any of it stands between the camera and the
   // head and prey, and comes back when it no longer does (it is one mesh: tested against its triangles every 6th frame)

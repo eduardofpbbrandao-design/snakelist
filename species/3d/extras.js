@@ -1761,6 +1761,34 @@ export function create(V) {
     return tr;
   }
   const hermite = (p0, t0, p1, t1, n) => { const out = []; for (let k = 0; k <= n; k++) { const t = k / n, h00 = 2 * t * t * t - 3 * t * t + 1, h10 = t * t * t - 2 * t * t + t, h01 = -2 * t * t * t + 3 * t * t, h11 = t * t * t - t * t; out.push(p0.clone().multiplyScalar(h00).addScaledVector(t0, h10).addScaledVector(p1, h01).addScaledVector(t1, h11)); } return out; };
+  // v6.45: of a few lengths for the end tangents, the one whose path bends least sharply (a hermite with long tangents
+  // between near points makes a tiny loop: the head, passing it, spun round in two frames)
+  const bendOf = (pts) => { let mx = 0; for (let k = 1; k + 1 < pts.length; k++) { const ax = pts[k].x - pts[k - 1].x, az = pts[k].z - pts[k - 1].z, bx = pts[k + 1].x - pts[k].x, bz = pts[k + 1].z - pts[k].z, l = (Math.hypot(ax, az) + Math.hypot(bx, bz)) / 2; if (l < 1e-9) continue; mx = Math.max(mx, Math.abs(Math.atan2(ax * bz - az * bx, ax * bx + az * bz)) / l); } return mx; };
+  const smoothHermite = (p0, t0, p1, t1, m, n) => { let best = null, bb = Infinity; for (const f of [1.6, 1.3, 1, 0.78, 0.6, 0.45, 0.33]) { const c = hermite(p0, t0.clone().multiplyScalar(m * f), p1, t1.clone().multiplyScalar(m * f), n), b = bendOf(c); if (b < bb * 0.97) { bb = b; best = c; } } return best; };
+  // v6.45: the shortest path from p0 (heading h0) to p1 arriving heading t1 that never turns tighter than a circle of radius
+  // L/10 (a Dubins path: turn, straight, turn) - so the way home can come in along the line its tail lay on from any side
+  function steerHome(p0, h0, p1, t1, L) {
+    const r = L * 0.1, ds = L / 300, TAU2 = Math.PI * 2, th0 = Math.atan2(h0.z, h0.x), th1 = Math.atan2(t1.z, t1.x);
+    const nrm = (a) => ((a % TAU2) + TAU2) % TAU2, C = (p, th, sg) => [p.x - r * sg * Math.sin(th), p.z + r * sg * Math.cos(th)];
+    let best = null;
+    for (const s0 of [1, -1]) for (const s1 of [1, -1]) {
+      const c0 = C(p0, th0, s0), c1 = C(p1, th1, s1), dx = c1[0] - c0[0], dz = c1[1] - c0[1], D = Math.hypot(dx, dz), al = Math.atan2(dz, dx);
+      let ph; if (s0 === s1) ph = al; else { if (D < 2 * r + 1e-9) continue; ph = al + Math.asin(clamp(2 * r * s0 / D, -1, 1)); }
+      const q0 = [c0[0] + r * s0 * Math.sin(ph), c0[1] - r * s0 * Math.cos(ph)], q1 = [c1[0] + r * s1 * Math.sin(ph), c1[1] - r * s1 * Math.cos(ph)];
+      const sl = (q1[0] - q0[0]) * Math.cos(ph) + (q1[1] - q0[1]) * Math.sin(ph); if (sl < -1e-9) continue;
+      const a0 = nrm(s0 * (ph - th0)), a1 = nrm(s1 * (th1 - ph)), len = r * (a0 + a1) + Math.max(0, sl);
+      if (!best || len < best.len) best = { len, s0, s1, c0, c1, q0, q1, a0, a1, ph };
+    }
+    if (!best) return null;
+    const { s0, s1, c0, c1, q0, q1, a0, a1, ph } = best, out = [p0.clone()], y = (k) => lerp(p0.y, p1.y, k / Math.max(1, best.len / ds));
+    let k = 0;
+    for (let t = ds / r; t < a0; t += ds / r) { const th = th0 + s0 * t; out.push(V3(c0[0] + r * s0 * Math.sin(th), y(++k), c0[1] - r * s0 * Math.cos(th))); }
+    const sl = Math.hypot(q1[0] - q0[0], q1[1] - q0[1]);
+    for (let d = 0; d < sl; d += ds) out.push(V3(q0[0] + Math.cos(ph) * d, y(++k), q0[1] + Math.sin(ph) * d));
+    for (let t = 0; t < a1; t += ds / r) { const th = ph + s1 * t; out.push(V3(c1[0] + r * s1 * Math.sin(th), y(++k), c1[1] - r * s1 * Math.cos(th))); }
+    out.push(p1.clone());
+    return out;
+  }
   const polyLen = (pts) => { let s = 0; for (let k = 1; k < pts.length; k++) s += pts[k].distanceTo(pts[k - 1]); return s; };
   const angBetween = (a, b) => Math.acos(clamp(a.dot(b) / Math.max(1e-12, a.length() * b.length()), -1, 1));
   function startSlither() {
@@ -1809,7 +1837,7 @@ export function create(V) {
         const cost = dist / L * 0.5 + angBetween(hd, dE) * 0.9 + angBetween(dE, tE) * 0.7; if (!best || cost < best.cost) best = { cost, k, sg, dist, tE };
       }
       const { k: kE, sg, dist, tE } = best, m = Math.max(dist, L * 0.35) * 1.1;
-      const lead = hermite(H, hd.clone().multiplyScalar(m), track[kE], tE.clone().multiplyScalar(m), Math.max(12, Math.ceil(dist * 1.6 / (L / 300))));
+      const lead = steerHome(H, hd, track[kE], tE, L) || smoothHermite(H, hd, track[kE], tE, m, Math.max(12, Math.ceil(dist * 1.6 / (L / 300)))); // (v6.45: steered, no tight hook as it sets off)
       const lg = floorAt(lead.map((p) => [p.x, p.z])), nl = lead.length - 1;
       lead.forEach((p, k) => { p.y = lerp(H.y, lg[k], sstep(0, 0.45, k / nl)); });
       S.leadLen = polyLen(lead); S.lap = polyLen(track.concat([track[0]])); span = Math.max(ea, eb);
@@ -1841,6 +1869,29 @@ export function create(V) {
     }
     return pose;
   }
+  // v6.45 (Eduardo: "when the snake slithers it moves, then stops and resets/jumps back"): measured frame by frame, the body
+  // moved evenly but the head snapped round in one or two frames - by up to 170 degrees - where its path has a tight bend
+  // (where the way home meets the resting line, and as it sets off). The head is one rigid piece turned by the neck just
+  // behind it, so a corner in the path swung all of it at once. Now the head's heading follows the path's heading smoothly
+  // (a sixth of a second to catch up, never faster than about 4 turns of 90 degrees a second), the head laid straight out
+  // from the neck along it; w (0 as it leaves and arrives) keeps it exactly on the path at both ends.
+  function smoothHead(pose, R, w, st, dt) {
+    const ih = Math.min(R.N - 3, R.ih), m = Math.max(2, Math.round(ih * 0.5)), S3 = R.S3;
+    const ax = pose[ih * 3] - pose[(ih + m) * 3], az = pose[ih * 3 + 2] - pose[(ih + m) * 3 + 2];
+    if (Math.hypot(ax, az) < 1e-9) return pose;
+    const want = Math.atan2(az, ax);
+    if (st.a == null || !(dt > 0)) st.a = want;
+    else { const d = Math.atan2(Math.sin(want - st.a), Math.cos(want - st.a)), k = 1 - Math.exp(-dt * 6), mx = 6 * dt; st.a += clamp(d * k, -mx, mx); }
+    if (!(w > 0)) return pose;
+    // (the head is laid along that heading from a point a little way down the neck, the neck easing into it - the rig turns the
+    // whole head by the direction at its back, so that is where it must be smooth)
+    const n = Math.max(3, Math.round(ih * 0.6)), b = Math.min(R.N - 1, ih + n), c = Math.cos(st.a), s = Math.sin(st.a), bx = pose[b * 3], bz = pose[b * 3 + 2];
+    for (let j = 0; j < b; j++) {
+      const d = S3[b] - S3[j], k = w * (j <= ih ? 1 : sstep(0, 1, (b - j) / (b - ih)));
+      pose[j * 3] = lerp(pose[j * 3], bx + c * d, k); pose[j * 3 + 2] = lerp(pose[j * 3 + 2], bz + s * d, k);
+    }
+    return pose;
+  }
   function slFeed(S, upTo, maxN = 6000) { // add the path ahead (base points [x, y, z, waves 0..1]) until the trail reaches upTo
     let n = 0;
     while (S.gen && S.tr.end < upTo && n++ < maxN) {
@@ -1854,23 +1905,36 @@ export function create(V) {
   // the way home (on the ground or in water): from the track, where the way is smoothest, to where its tail lay, then along its resting line
   function slitherHomeRoute(S) {
     const R = rig, F = V.info.F, L = F.L, N = R.N, S3 = R.S3, Lr = S3[N - 1], tr = S.tr, rf = S.rf;
-    const Pt = V3(rf[(N - 1) * 3], rf[(N - 1) * 3 + 1], rf[(N - 1) * 3 + 2]), j = Math.max(0, N - 1 - Math.round(N * 0.04));
+    // (v6.45: the way its tail tip points, measured over its last 1% - over its last 4%, a curled tail's chord, the way home
+    // met the resting line at an angle of up to 50 degrees, and the head, passing that corner, swung round in two frames: the
+    // "jump back" Eduardo saw near the end of every slither home)
+    const Pt = V3(rf[(N - 1) * 3], rf[(N - 1) * 3 + 1], rf[(N - 1) * 3 + 2]), j = Math.max(0, N - 1 - Math.max(2, Math.round(N * 0.01)));
     const tt = V3(rf[j * 3] - Pt.x, 0, rf[j * 3 + 2] - Pt.z).normalize(); // (the way its tail pointed)
     slFeed(S, S.h + S.lap * 1.05 + L, 40000);
     let best = null;
     for (let s = S.h + L * 0.08; s < S.h + S.lap; s += L * 0.025) {
       const q = tr.at(s, [0, 0, 0, 0, 0, 0]), Q = V3(q[0], 0, q[2]), tq = tr.dir(s, L * 0.02, true), dv = V3(Pt.x - Q.x, 0, Pt.z - Q.z), dist = dv.length();
       if (s + dist * 1.15 < S.h0 + Lr + S.leadLen * 0.6) continue; // (its own tail must have left the resting place first)
-      const cost = angBetween(tq, dv) * 0.9 + angBetween(dv, tt) * 0.9 + (s - S.h) / L * 0.55 + Math.max(0, L * 0.35 - dist) / L * 4; // (the sooner the better)
+      const turn = angBetween(tq, dv) + angBetween(dv, tt);
+      const cost = turn * 0.9 + (s - S.h) / L * 0.55 + Math.max(0, L * 0.35 - dist) / L * 4 + turn * turn * (L * 0.12) / Math.max(dist, L * 0.01); // (the sooner the better; v6.45: and never a sharp turn in a short way - a 126-degree turn in 2.5% of its length was chosen, a knot the head spun round)
       if (!best || cost < best.cost) best = { cost, s };
     }
     const sQ = best ? best.s : S.h + L * 0.1;
     tr.cut(sQ); S.gen = null;
     const q = tr.at(sQ, [0, 0, 0, 0, 0, 0]), Q = V3(q[0], q[1], q[2]), tq = tr.dir(sQ, L * 0.01, true), dist = Q.distanceTo(Pt), m = Math.max(dist, L * 0.3) * 1.05;
-    const con = hermite(Q, tq.clone().multiplyScalar(m), Pt, tt.clone().multiplyScalar(m), Math.max(10, Math.ceil(dist * 1.5 / (L / 300)))), nc = con.length - 1;
+    // (v6.45: it must arrive heading the way its tail lay. A curve fitted between the two ends made a hairpin just short of its
+    // resting place whenever it came at it from the other side - the body folded round a 100-150 degree corner and the head
+    // spun. Now it steers there like a snake: never turning tighter than a circle a quarter of its length across, it heads
+    // for a point behind where its tail lay, swings in onto the line its tail and body lie along and follows it home)
+    const steer = steerHome(Q, tq, Pt, tt, L);
+    const con = steer || smoothHermite(Q, tq, Pt, tt, m, Math.max(10, Math.ceil(dist * 1.5 / (L / 300))));
+    const nc = con.length - 1;
     { const g = groundYAt(con.map((p) => [p.x, p.z])); con.forEach((p, k) => { const gk = S.wY != null ? Math.max(g[k], S.wY) : g[k]; p.y = lerp(lerp(Q.y, gk, sstep(0, 0.25, k / nc)), Pt.y, sstep(0.7, 1, k / nc)); }); }
     S.bPrev = null; S.bArc = 0;
-    S.gen = (function* () { for (let k = 1; k <= nc; k++) yield [con[k].x, con[k].y, con[k].z, sstep(0, 0.3, k / nc) * (1 - sstep(0.6, 0.92, k / nc)), 0]; })();
+    // (v6.45: the waves die away well before the end - over the last third, and never within a quarter of its length of where
+    // its tail lay: dying away over the last 8% they bent the way home into a hook just short of its resting line, a corner
+    // of nearly 150 degrees that the body then folded round)
+    { const cl = polyLen(con); S.gen = (function* () { for (let k = 1; k <= nc; k++) yield [con[k].x, con[k].y, con[k].z, sstep(0, 0.3, k / nc) * (1 - sstep(0.4, 0.7, k / nc)) * sstep(L * 0.08, L * 0.3, cl * (1 - k / nc)), 0]; })(); }
     slFeed(S, 1e18, 100000);
     { const u = clearProps(con.filter((_, k) => k % 3 === 0).map((p) => [p.x, p.z]), F.w0 * 2.5 + S.amp * 1.2), u0 = S.undo; S.undo = () => { u(); if (u0) u0(); }; }
     // its resting line again, at exactly its own spacing: arriving, it lies exactly as it lay
@@ -1901,6 +1965,7 @@ export function create(V) {
     const pose = S.pose, o = S.o;
     for (let j = 0; j < N; j++) { S.tr.at(S.h - S3[j], o); const k = S.off[j] + S.lift[j] * kW; pose[j * 3] = o[0] + o[3] * k; pose[j * 3 + 1] = o[1] + o[4] * k; pose[j * 3 + 2] = o[2] + o[5] * k; }
     if (kW > 0 && !S.circ) steadyHead(pose, R, kW);
+    if (!S.circ) smoothHead(pose, R, Math.min(1, kW * 3), S.sh || (S.sh = {}), dt);
     if (S.p0) { const e = ease(t / 0.6); if (e >= 1) S.p0 = null; else for (let i = 0; i < pose.length; i++) pose[i] = lerp(S.p0[i], pose[i], e); }
     { // the camera glides along after the middle of the body (until you move it yourself)
       let mx = 0, mz = 0, n = 0; for (let j = 0; j < N; j += 24) { mx += pose[j * 3]; mz += pose[j * 3 + 2]; n++; }
@@ -2936,7 +3001,7 @@ export function create(V) {
     },
     dispose() { alive = false; personWait.delete(V.kick); fx.reset(); if (hdb) hdb.remove(); closeSide(); },
     // for tests: freeze a show at s seconds
-    test: { get P() { return P; }, freeze(s) { if (show && !show.step && show.name === 'eat') eat(); if (show) show.freeze = s; V.kick(); }, /* (v6.13: a hunt still being planned is planned now) */ get show() { return show && { name: show.name, time: show.time, dur: show.dur, diet: show.diet }; }, get slither() { return !!slither; }, get slitherState() { return slither && { h: slither.h, h0: slither.h0, ret: slither.ret, target: slither.target, tree: !!slither.circ, hK: slither.hK, ph: slither.ph }; }, get showInfo() { return show && show.info; }, get anat() { return anat; }, get rig() { return rig; }, get lastTap() { return lastTap; }, dietOf: () => dietOf(P, V.opts.id), side: (k) => toggleSide(k) },
+    test: { get P() { return P; }, get rig() { return rig; }, get slitherS() { return slither; }, freeze(s) { if (show && !show.step && show.name === 'eat') eat(); if (show) show.freeze = s; V.kick(); }, /* (v6.13: a hunt still being planned is planned now) */ get show() { return show && { name: show.name, time: show.time, dur: show.dur, diet: show.diet }; }, get slither() { return !!slither; }, get slitherState() { return slither && { h: slither.h, h0: slither.h0, ret: slither.ret, target: slither.target, tree: !!slither.circ, hK: slither.hK, ph: slither.ph }; }, get showInfo() { return show && show.info; }, get anat() { return anat; }, get rig() { return rig; }, get lastTap() { return lastTap; }, dietOf: () => dietOf(P, V.opts.id), side: (k) => toggleSide(k) },
   };
   return fx;
 }
