@@ -858,3 +858,36 @@ Any marking colour (pattern, speckle, bands, stripes; never the ground or belly)
 19 hand-set species; details and the list in `tools/3d-species-inventory.md`. Colour fixes found on the way: the snout tip
 took the body's plain colour (coral snake's black snout red, banded krait's black snout yellow, yellow-lipped sea krait's
 yellow snout blue, inland taipan's dark snout pale) - now the head's own colours.
+
+## v6.45 (Eduardo: heads too thin, wrong colours, slither jumps, laggy; then "look online, not just one photo")
+
+Method from here on: for each species, six research-grade iNaturalist observations (found by exact taxon id, most-voted
+first, so adults, juveniles and colour forms all show) on one sheet, above the current 3D model from the side and from
+above (Balanced quality, its own habitat). Wikipedia could not be reached from the build machine; the Reptile Database
+was reachable but not yet used. Fixes for generated models are in `species/3d/viewer.js` `AUTO_FIX` (applied at run
+time over models.json, so a rebuilt models.json keeps them); for hand-made profiles in `SPECIES_LOOK` (colours, head,
+and a `patch` of their pattern layers).
+
+General (every species): colubrid, natricine, elapid, cobra, python and boa heads 5-9% broader for their length (the
+length-to-width target was only ever met one way: 3,143 heads were narrower than their target; the smooth green snake's
+came out 2.15 times as long as wide); colubrid heads nearly as wide at the eyes as at the jaws; the eye's spectacle no
+longer has a bright rim; a whole-lip pale colour (lipFull) stops just under the eye and slopes down to the mouth corner.
+
+| Species | Checked against | Verdict / fix |
+|---|---|---|
+| opheodrys-vernalis (Smooth Green Snake) | SnakeList photo + Eduardo's comparison | Belly, chin and lip scales cream-white (were yellow-green); eye smaller (0.17 of head length), lower on the side (64 deg) and nearly flush; flatter shields, finer sutures; broader, rounder snout; head 1.66x as long as wide (was 2.15) |
+| sanzinia-madagascariensis (Madagascar Tree Boa) | 6 iNat photos | Olive-green with dark, pale-edged rhomboid saddles alternating down each side, dark eye stripe; big broad triangular boa head of small scales, labial pits, slit pupil, thin neck (was beige with python hourglass blotches and a narrow head) |
+| sanzinia-volontany (Nosy Komba / western tree boa) | 6 iNat photos | Olive-gold with dark saddles edged yellow; same broad triangular head |
+| acrantophis-madagascariensis, acrantophis-dumerili | 6 iNat photos each | Brown / grey-brown, dark rhomboid saddles edged cream, dark pale-centred flank blotches, eye stripe, heavier body |
+| eunectes-murinus (Green Anaconda) | 6 iNat photos | Duller olive; round black-ringed orange flank ocelli (were tall yellow slots); thinner orange head stripe |
+| epicrates-cenchria (Brazilian Rainbow Boa) | 6 iNat photos | Big black dorsal rings (were small dots), flank spots with pale crescents, crown lines |
+| python-bivittatus (Burmese Python) | 6 iNat photos | Golden-tan ground, dark brown black-edged blotches (read cream with brick-red blotches) |
+| malayopython-reticulatus | 6 iNat photos | Head olive-gold, not yellow; thin eye line |
+| agkistrodon-contortrix (Copperhead) | 6 iNat photos | Chestnut crossbands on pinkish tan (were brick red on near-white). Still to do: the bands should pinch to an hourglass over the spine |
+| echis-carinatus (Saw-scaled Viper) | 6 iNat photos | Pattern was too faint: warmer brown, pale dark-edged saddles, bright wavy flank line |
+| natrix-natrix (Grass Snake) | 6 iNat photos | Cream-white lip scales with black sutures; dark iris with a gold ring |
+| thamnophis-sirtalis, dendroaspis-polylepis, lampropeltis-triangulum | 6 iNat photos each | Dark eyes (were bright yellow or pale-ringed) |
+| agkistrodon-piscivorus, boa-constrictor, bitis-arietans, crotalus-atrox, crotalus-adamanteus, crotalus-cerastes, naja-naja, ophiophagus-hannah, pantherophis-guttatus, morelia-spilota, dispholidus-typus | 6 iNat photos each | Checked, no change this round (colours and pattern type match; notes: puff adder's chevrons read as crossbands from the side, rattlesnake diamonds read as zigzags from the side) |
+
+So far 26 species really checked this way (15 changed). The other ~4,200 have not been checked against several
+references yet; the next ones are the rest of the 150 most-viewed (list in fame order), then whole genera.

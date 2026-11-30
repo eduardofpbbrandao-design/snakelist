@@ -3731,6 +3731,25 @@ const SPECIES_LOOK = {
   // front both eyes filled the face) and nearly flush; flatter shields with finer sutures; a rounder, broader snout)
   'opheodrys-vernalis': { h: { iris: '#16150d', irisInner: '#232110', eyeRing: null, pupilW: 0.22, eye: null, eyeL: 0.165, eyeX: 0.35, eyeA: 64, len: 0.031, w: 1.05, h: 0.74, snoutH: 0.64, jaw: 0.8, lips: 'pale', lipColor: '#f1f0e3', lipFull: 0.11, bulge: 0.025, brow: 0.05, taper: 0.3, tongue: '#c42a38', tongueTip: '#141012', lw: 1.65, hFixed: 1, groove: 0.1, headRelief: 0.08, snout: 0.6 }, body: { hn: 1.3 },
     scales: { cavity: 0.22, gloss: 0.78, relief: 0.55 }, colors: { edgeK: 0.25, belly: '#efeee2', bellyA: 0.68 } },
+  // v6.45 (beside six research-grade iNaturalist photos each): the copperhead's crossbands chestnut, not brick red, on a
+  // pinkish tan that is not near-white; the reticulated python's head olive-gold, not yellow, its eye line thin
+  'agkistrodon-contortrix': { h: {}, colors: { dorsal: '#b28866', lateral: '#ae8664', sat: 0.95 }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch') Object.assign(l, { color: '#7a4a2e', edgeColor: '#4e2c1a' }); else if (l.type === 'cap') l.color = '#a8784e'; } },
+  'malayopython-reticulatus': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'cap') l.color = '#8e7446'; if (l.type === 'line' && l.color === '#120c06') l.wid = Math.min(l.wid, 0.016); } } },
+  'dendroaspis-polylepis': { h: { iris: '#2c2a24', irisInner: '#4c4838' } }, // (v6.45: a black mamba's eye is dark, not pale-ringed)
+  // v6.45: the Brazilian rainbow boa's back is a chain of big black rings (they were small dots on a plain orange body), its
+  // flanks dark spots with a pale crescent above, its crown three dark lines
+  'epicrates-cenchria': { h: {}, colors: { dorsal: '#b0602c', lateral: '#ae6430' }, patch: (q) => { const P = q.pattern || [];
+    if (P[0]) Object.assign(P[0], { wid: 0.36, len: 0.95, count: 26, color: '#c27434', edge: 0.16 });
+    if (P[1]) Object.assign(P[1], { wid: 0.15, len: 0.5, count: 26, inner: { r: 0.45, color: '#e0a868' } });
+    P.push({ type: 'line', p0: [0.3, 0.1], p1: [1.1, 0.12], wid: 0.025, color: '#2a1a12', mirror: true }); } },
+  // v6.45: the Burmese python is golden tan between its dark brown, black-edged blotches - it read as cream with brick-red
+  // blotches
+  'python-bivittatus': { h: {}, colors: { dorsal: '#b09662', lateral: '#ac9260', sat: 0.92 }, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#6b4b30' || l.color === '#6e5034') l.color = '#5a3f26'; if (l.inner) l.inner.color = '#b49c68'; } } },
+  'lampropeltis-triangulum': { h: { iris: '#2e2620', irisInner: '#4a3c30' } }, // (v6.45: dark eyes, as in every photo)
+  // v6.45: the saw-scaled viper's pattern was too faint to see: a warmer brown, pale dark-edged saddles, a bright wavy
+  // white line low on each flank
+  'echis-carinatus': { h: {}, colors: { dorsal: '#8e6e50', lateral: '#8a6c50' }, patch: (q) => { const P = q.pattern || [];
+    if (P[0]) Object.assign(P[0], { color: '#e4d4b2', edgeColor: '#4a3626', edge: 0.2, wid: 0.16 }); if (P[1]) P[1].color = '#5a4432'; if (P[2]) Object.assign(P[2], { color: '#f0e6d0', wid: 0.045 }); } },
   // the inland taipan against its SnakeList photo (will-hunt) and the Australian Museum account: a deep, rounded "coffin" head
   // (deeper than the body's own depth, the snout high and rounded), glossy smooth scales, and a warmer olive-brown
   // (v5.93: against research-grade iNaturalist photos of adults: a longer, less bulbous head - deep, but the snout tapering to a
@@ -3766,6 +3785,16 @@ const AUTO_FIX = {
     pat: [{ type: 'blotch', t: [0.05, 0.95], count: 28, a: 0, wid: 0.34, len: 0.85, shape: 'diamond', color: '#3a2a20', edgeColor: '#e2d6c0', edge: 0.1, edgeOut: true, warp: 0.4, jit: 0.08, sj: 0.15 },
       { type: 'blotch', t: [0.05, 0.95], count: 28, phase: 0.5, a: 0.6, mirror: true, wid: 0.16, len: 0.5, shape: 'round', color: '#3a2a20', inner: { r: 0.5, color: '#bca88e' }, warp: 0.4, jit: 0.2 }],
     h: { len: 0.042 }, bx: { ld: 17 }, cx: { mottle: 0.16 } },
+  // green anaconda: olive with paired round black spots on the back and round black-ringed orange-yellow ocelli low on
+  // the flanks (they were tall yellow slots), a narrow orange stripe behind the eye edged in black
+  'eunectes-murinus': { d: '#4f5634', lat: '#585d38', t: 'uniform', pat: [
+    { type: 'line', p0: [0.32, 0.3], p1: [1.5, 0.42], wid: 0.026, color: '#c47c30', mirror: true }, { type: 'line', p0: [0.32, 0.22], p1: [1.5, 0.33], wid: 0.024, color: '#15130e', mirror: true },
+    { type: 'blotch', t: [0.04, 0.97], count: 40, a: 0.14, mirror: true, alt: true, wid: 0.15, len: 0.55, shape: 'round', color: '#15130e', warp: 0.4, jit: 0.2, sj: 0.25 },
+    { type: 'blotch', t: [0.04, 0.97], count: 40, a: 0.54, mirror: true, wid: 0.09, len: 0.75, shape: 'round', color: '#15130e', inner: { r: 0.55, color: '#c8903a' }, warp: 0.4, jit: 0.3, sj: 0.3 }] },
+  // grass snake: white-cream lip scales with black sutures; common garter snake and grass snake: dark irises with a gold
+  // ring, not bright yellow eyes
+  'natrix-natrix': { h: { lipColor: '#ece6ca', iris: '#4e3e24', irisInner: '#b8903e' } },
+  'thamnophis-sirtalis': { h: { iris: '#4a3e2c', irisInner: '#9a7c44' } },
 };
 function fixAuto(p, id) {
   const F = AUTO_FIX[id]; if (!F || !p || !p.auto) return p;
