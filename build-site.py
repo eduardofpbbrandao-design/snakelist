@@ -326,7 +326,11 @@ for f in ("app/snakelist.webmanifest", "app/manifest.webmanifest"):
 # never reloaded by itself). Other pages wait at most a few seconds for the network before their
 # saved copy is used. Photos, map data, icons and the UI pictures are kept after their first load.
 # The cache keeps its name, so the photos and map data saved by earlier versions stay.
+import hashlib as _hl, re as _re
+_pi = _re.search(r'<script type="application/json" id="photo-index">(.*?)</script>', open("snakelist-synced.html", encoding="utf-8").read(), _re.S)
+PHOTO_STAMP = _hl.sha1((_pi.group(1) if _pi else "").encode("utf-8")).hexdigest()[:10]
 open("sw.js", "w").write((r"""const CACHE = 'snakelist-v8';
+const PHOTO_STAMP = '""" + PHOTO_STAMP + r"""';
 // December: the installed app's Christmas icon (build-site.py XMAS_ICONS; [start, end] ms = events/config.js xmas2026).
 // Inside the window the app manifest's address is answered with the Christmas icons, outside it with the normal ones,
 // so Chrome / Edge refresh the installed app's icon when they next check the manifest - nothing is deployed for it.
@@ -336,6 +340,11 @@ self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches
 const REFRESHED = ['/species-photos/p2.jpg', '/species-photos/p44.jpg', '/species-photos/p65.jpg', '/species-photos/t/2-13.webp', '/species-photos/t/44-10.webp', '/species-photos/t/65-18.webp', '/species-photos/p1.jpg', '/species-photos/p3.jpg', '/species-photos/t/1-1.webp', '/species-photos/t/1-11.webp', '/species-photos/t/1-17.webp', '/species-photos/t/2-22.webp', '/species-photos/t/3-4.webp', '/species-photos/t/3-17.webp', '/species-photos/p4.jpg', '/species-photos/p5.jpg', '/species-photos/p7.jpg', '/species-photos/t/4-14.webp', '/species-photos/t/5-6.webp', '/species-photos/t/5-12.webp', '/species-photos/t/5-22.webp', '/species-photos/t/7-15.webp', '/species-photos/t/7-21.webp', '/species-photos/p8.jpg', '/species-photos/p9.jpg', '/species-photos/p10.jpg', '/species-photos/p11.jpg', '/species-photos/t/8-12.webp', '/species-photos/t/8-21.webp', '/species-photos/t/8-22.webp', '/species-photos/t/9-2.webp', '/species-photos/t/10-5.webp', '/species-photos/t/11-9.webp', '/species-photos/t/11-19.webp', '/species-photos/p89.jpg', '/species-photos/t/89-20.webp', '/species-photos/p13.jpg', '/species-photos/p14.jpg', '/species-photos/p15.jpg', '/species-photos/t/13-0.webp', '/species-photos/t/14-0.webp', '/species-photos/t/14-11.webp', '/species-photos/t/15-9.webp', '/species-photos/t/15-23.webp', '/species-photos/t/13-9.webp', '/species-photos/t/14-18.webp', '/species-photos/p16.jpg', '/species-photos/p17.jpg', '/species-photos/p18.jpg', '/species-photos/p19.jpg', '/species-photos/t/16-0.webp', '/species-photos/t/17-11.webp', '/species-photos/t/18-23.webp', '/species-photos/t/19-17.webp', '/species-photos/t/17-3.webp']; // photo batches 1-6: replaced photos are fetched again
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
   .then(() => caches.open(CACHE)).then((c) => c.keys().then((ks) => Promise.all(ks.filter((k) => REFRESHED.some((p) => new URL(k.url).pathname.endsWith(p))).map((k) => c.delete(k)))))
+  // the photo set changed (a photo replaced in place keeps its file name): every saved photo is thrown away once,
+  // so a card never shows an old saved picture while the photo viewer shows the new one (Pampas Lancehead, v6.49)
+  .then(() => caches.open(CACHE)).then((c) => c.match('/__photo-stamp').then((r) => r ? r.text() : '').then((v) => v === PHOTO_STAMP ? 0
+    : c.keys().then((ks) => Promise.all(ks.filter((k) => /\/species-photos\//.test(new URL(k.url).pathname)).map((k) => c.delete(k))))
+      .then(() => c.put('/__photo-stamp', new Response(PHOTO_STAMP)))))
   .then(() => self.clients.claim())); });
 // the network, but never longer than ms: then null (the saved copy is used and the download still finishes into the cache)
 const within = (p, ms) => new Promise((res) => { const t = setTimeout(() => res(null), ms); p.then((r) => { clearTimeout(t); res(r); }, () => { clearTimeout(t); res(null); }); });
