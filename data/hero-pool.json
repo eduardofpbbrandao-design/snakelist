@@ -12,6 +12,14 @@
   {
    "id": "micrurus-tener",
    "why": "the head is small and at the very edge of the frame"
+  },
+  {
+   "id": "echis-omanensis",
+   "why": "the viper is eating a fish (no feeding scenes in the opening) - removed Nov 2026 photo pass"
+  },
+  {
+   "id": "morelia-viridis",
+   "why": "the snake is small in the frame, seen from above on dark ground - removed Nov 2026 photo pass"
   }
  ],
  "photos": [
@@ -38,32 +46,6 @@
    "crop": {
     "desktop": "50% 50%",
     "phone": "0% 50%"
-   },
-   "inLiveRotation": true
-  },
-  {
-   "id": "morelia-viridis",
-   "species": "morelia-viridis",
-   "name": "Green Tree Python",
-   "sci": "Morelia viridis",
-   "page": "green-tree-python-morelia-viridis",
-   "widths": [
-    900,
-    1400,
-    1920
-   ],
-   "credit": "Photo: JJ Harrison, CC BY-SA 3.0 (Wikimedia Commons)",
-   "licence": "CC BY-SA 3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Green_Tree_Python_0A2A0428.jpg",
-   "author": "JJ Harrison",
-   "commercialOK": true,
-   "focal": [
-    0.465,
-    0.385
-   ],
-   "crop": {
-    "desktop": "50% 50%",
-    "phone": "50% 50%"
    },
    "inLiveRotation": true
   },
@@ -169,37 +151,6 @@
     "desktop": "50% 50%",
     "phone": "24% 50%"
    },
-   "inLiveRotation": true
-  },
-  {
-   "id": "echis-omanensis",
-   "species": "echis-omanensis",
-   "name": "Oman Saw-scaled Viper",
-   "sci": "Echis omanensis",
-   "page": "oman-saw-scaled-viper-echis-omanensis",
-   "widths": [
-    900,
-    1400,
-    1920
-   ],
-   "credit": "Photo: Arabella Willing, CC BY 4.0 (iNaturalist)",
-   "licence": "CC BY 4.0",
-   "source": "https://www.inaturalist.org/observations/285888604",
-   "author": "Arabella Willing",
-   "commercialOK": true,
-   "focal": [
-    0.4,
-    0.462
-   ],
-   "crop": {
-    "desktop": "50% 50%",
-    "phone": "11% 50%"
-   },
-   "logo": [
-    0.6,
-    0.9,
-    0.6
-   ],
    "inLiveRotation": true
   },
   {

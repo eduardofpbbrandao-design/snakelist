@@ -380,3 +380,87 @@ SnakeList shows ads, so every photo must allow commercial use: CC0, public domai
 - Photos with no acceptable commercial-OK replacement were kept and listed in `docs/PHOTO-PERMISSIONS.md` / `data/photo-permissions.json`, with the photographer's iNaturalist username, a link to the original and a message template for asking permission.
 - The species pages' runtime photo finder (for species with no built-in photo, `build_species.py`) now only takes CC0 / CC BY / CC BY-SA iNaturalist photos.
 - Wikimedia Commons pass (species still without a commercial-OK photo after the iNaturalist pass): each species' Wikidata image (P18) was checked on Commons (licence and author from the file's own metadata; NC/ND/fair-use files and files without a named author skipped). 229 species had an openly licensed Commons image; 87 replaced their old photo. Rejected: illustrations and plates, multi-panel figures, preserved specimens in jars or with tags, handled, captive-in-container, on rulers, watermarked, gaping, tiny/blurry or partly hidden snakes, doubtful identifications, and files under 540 px wide (Commons no longer serves full-size originals to scripts). Credits use the Commons author and licence, linked to the Commons file page.
+
+## 2026-11-30 pass: dead snakes, eating snakes, opening photos, broken images
+
+Eduardo: "hundreds or thousands of snakes still show a dead snake", "never show a snake eating", weak opening photos, "the opening photo should be the species' photo too", and a broken image on the Amazon Tree Boa.
+
+### How the photos were checked
+
+- **Every** iNaturalist observation of a snake (Serpentes) annotated *Alive or Dead = Dead* was read from the iNaturalist API (164,224 observations, with their photo ids) and matched against the iNaturalist photo id of each of the 2,935 species photos that come from iNaturalist. Also matched: observations annotated *Evidence of Presence = Molt or Bone* (12,730), and snake observations whose tags or description mention DOR, roadkill, road kill, dead, preserved, specimen, museum, eating, prey, feeding, swallowing or shed skin.
+- Every matched photo was looked at. Text-only matches whose snake is alive were kept (`arizona-elegans`: the notes say "thought it was DOR... it was alive"; `diadophis-punctatus`, `dasypeltis-confusa`, `kladirostratus-acutus`, `hypsiglena-ochrorhynchus`, `dipsas-oreas`).
+- The photos of the 420 best-known species were also looked at by eye on contact sheets (eating, dead, snake not visible).
+- The 164 photos that do not come from iNaturalist (Wikimedia Commons etc.) have no annotation to check; only the best-known of them were looked at. An unannotated dead snake among the ~2,500 lesser-known iNaturalist photos would also not have been found.
+- Replacements: research-grade, wild, CC0 / CC BY / CC BY-SA iNaturalist photos, preferring observations annotated Alive and never Dead/Molt/Bone; each viewed before import (`tools/import_photo_batch.py`). Where no acceptable photo exists the photo was **removed**: an honest "no photo" rather than a dead snake.
+
+### Replaced (41)
+
+| species | reason | new photo | licence | source |
+|---|---|---|---|---|
+| `causus-rhombeatus` | old photo: eating a toad | Shaun Swanepoel (iNat obs. [86752350](https://www.inaturalist.org/observations/86752350)) | CC BY | [photo](https://www.inaturalist.org/photos/142964998) |
+| `pareas-carinatus` | old photo: eating a snail | Seno Nur Rohman (iNat obs. [177196572](https://www.inaturalist.org/observations/177196572)) | CC BY-SA | [photo](https://www.inaturalist.org/photos/308150710) |
+| `agkistrodon-laticinctus` | old photo: snake not visible in the debris | Alina Martin (iNat obs. [151095759](https://www.inaturalist.org/observations/151095759)) | CC BY | [photo](https://www.inaturalist.org/photos/263230132) |
+| `bitis-arietans` | old photo: body only on gravel, head at the edge | Nicola van Berkel (iNat obs. [149576265](https://www.inaturalist.org/observations/149576265)) | CC BY-SA | [photo](https://www.inaturalist.org/photos/257766580) |
+| `pantherophis-emoryi` | old photo: iNaturalist observation marked Dead | John Rosford (iNat obs. [147546682](https://www.inaturalist.org/observations/147546682)) | CC BY | [photo](https://www.inaturalist.org/photos/253907206) |
+| `bothrops-alternatus` | old photo: iNaturalist observation marked Dead | Laura Nicola (iNat obs. [215555844](https://www.inaturalist.org/observations/215555844)) | CC BY | [photo](https://www.inaturalist.org/photos/381115708) |
+| `erythrolamprus-semiaureus` | old photo: iNaturalist observation marked Dead | RAP (iNat obs. [49074443](https://www.inaturalist.org/observations/49074443)) | CC BY | [photo](https://www.inaturalist.org/photos/77893855) |
+| `helicops-infrataeniatus` | old photo: iNaturalist observation marked Dead | Sebastián Gómez Barboza Silveira (iNat obs. [253409179](https://www.inaturalist.org/observations/253409179)) | CC0 | [photo](https://www.inaturalist.org/photos/453732955) |
+| `crotalus-polystictus` | old photo: iNaturalist observation marked Dead | Wouter Beukema (iNat obs. [175667109](https://www.inaturalist.org/observations/175667109)) | CC BY | [photo](https://www.inaturalist.org/photos/305312267) |
+| `leptodeira-punctata` | old photo: iNaturalist observation marked Dead | Francisco Farriols Sarabia (iNat obs. [100273853](https://www.inaturalist.org/observations/100273853)) | CC BY | [photo](https://www.inaturalist.org/photos/167337601) |
+| `cubophis-cantherigerus` | old photo: iNaturalist observation marked Dead (roadkill) | Irene (iNat obs. [147133964](https://www.inaturalist.org/observations/147133964)) | CC0 | [photo](https://www.inaturalist.org/photos/253122960) |
+| `homoroselaps-lacteus` | old photo: iNaturalist observation marked Dead (roadkill) | Justin Ponder (iNat obs. [98627164](https://www.inaturalist.org/observations/98627164)) | CC BY | [photo](https://www.inaturalist.org/photos/164248079) |
+| `homalopsis-nigroventralis` | old photo: iNaturalist observation marked Dead | Ian Dugdale (iNat obs. [327628604](https://www.inaturalist.org/observations/327628604)) | CC BY | [photo](https://www.inaturalist.org/photos/593586491) |
+| `oxyrhopus-melanogenys` | old photo: iNaturalist observation marked Dead | Sebastian Doak (iNat obs. [383532643](https://www.inaturalist.org/observations/383532643)) | CC BY | [photo](https://www.inaturalist.org/photos/742099369) |
+| `dipsas-sanctijoannis` | old photo: iNaturalist observation marked Dead | desertnaturalist (iNat obs. [81387511](https://www.inaturalist.org/observations/81387511)) | CC BY | [photo](https://www.inaturalist.org/photos/133489066) |
+| `demansia-psammophis` | old photo: iNaturalist observation marked Dead | Thomas Mesaglio (iNat obs. [403276554](https://www.inaturalist.org/observations/403276554)) | CC BY | [photo](https://www.inaturalist.org/photos/740417802) |
+| `helicops-leopardinus` | old photo: iNaturalist observation marked Dead | Inacio Oliveira (iNat obs. [372404267](https://www.inaturalist.org/observations/372404267)) | CC BY | [photo](https://www.inaturalist.org/photos/680498891) |
+| `atractaspis-duerdeni` | old photo: iNaturalist observation marked Dead | Marius Burger (iNat obs. [254924629](https://www.inaturalist.org/observations/254924629)) | CC0 | [photo](https://www.inaturalist.org/photos/456730076) |
+| `helicops-modestus` | old photo: iNaturalist observation marked Dead | Reuber Brandão (iNat obs. [412685909](https://www.inaturalist.org/observations/412685909)) | CC BY | [photo](https://www.inaturalist.org/photos/759413498) |
+| `naja-peroescobari` | old photo: iNaturalist observation marked Dead | Ricardo Lima (iNat obs. [151053231](https://www.inaturalist.org/observations/151053231)) | CC0 | [photo](https://www.inaturalist.org/photos/260561826) |
+| `toxicodryas-blandingii` | old photo: iNaturalist observation marked Dead | Marius Burger (iNat obs. [108761166](https://www.inaturalist.org/observations/108761166)) | CC0 | [photo](https://www.inaturalist.org/photos/183180988) |
+| `dolichophis-schmidti` | old photo: iNaturalist observation marked Dead | Tigran Tadevosyan (iNat obs. [55614](https://www.inaturalist.org/observations/55614)) | CC BY | [photo](https://www.inaturalist.org/photos/86904) |
+| `boaedon-perisilvestris` | old photo: iNaturalist observation marked Dead | Marius Burger (iNat obs. [108613921](https://www.inaturalist.org/observations/108613921)) | CC0 | [photo](https://www.inaturalist.org/photos/182903086) |
+| `erythrolamprus-almadensis` | old photo: iNaturalist observation marked Dead | Reuber Brandão (iNat obs. [336689872](https://www.inaturalist.org/observations/336689872)) | CC BY | [photo](https://www.inaturalist.org/photos/611893976) |
+| `psomophis-obtusus` | old photo: iNaturalist observation marked Dead | Eduardo Luis Beltrocco (iNat obs. [21134688](https://www.inaturalist.org/observations/21134688)) | CC BY | [photo](https://www.inaturalist.org/photos/32668232) |
+| `amblyodipsas-ventrimaculata` | old photo: iNaturalist observation marked Dead | Jean (iNat obs. [88519025](https://www.inaturalist.org/observations/88519025)) | CC BY | [photo](https://www.inaturalist.org/photos/146056472) |
+| `atractus-werneri` | old photo: iNaturalist observation marked Dead | Brayan Ramos (iNat obs. [257005015](https://www.inaturalist.org/observations/257005015)) | CC BY | [photo](https://www.inaturalist.org/photos/460939531) |
+| `lycodon-septentrionalis` | old photo: iNaturalist observation marked Dead | Max Tibby (iNat obs. [408580069](https://www.inaturalist.org/observations/408580069)) | CC0 | [photo](https://www.inaturalist.org/photos/751079864) |
+| `coluber-viridiflavus` | old photo: iNaturalist observation marked Dead | Gabriele Vaudano (iNat obs. [85922972](https://www.inaturalist.org/observations/85922972)) | CC BY | [photo](https://www.inaturalist.org/photos/141457981) |
+| `euprepiophis-conspicillata` | old photo: iNaturalist observation marked Dead | W Rao (iNat obs. [155682474](https://www.inaturalist.org/observations/155682474)) | CC BY | [photo](https://www.inaturalist.org/photos/269132802) |
+| `philodryas-varia` | old photo: iNaturalist observation marked Dead | Nicolas Olejnik (iNat obs. [142302207](https://www.inaturalist.org/observations/142302207)) | CC BY | [photo](https://www.inaturalist.org/photos/243942274) |
+| `rhadinaea-hesperia` | old photo: iNaturalist observation marked Dead | Lupo Sajonohi (iNat obs. [84094063](https://www.inaturalist.org/observations/84094063)) | CC0 | [photo](https://www.inaturalist.org/photos/138178381) |
+| `mastigodryas-danieli` | old photo: iNaturalist observation marked Dead | Luis G Restrepo (iNat obs. [9933582](https://www.inaturalist.org/observations/9933582)) | CC BY | [photo](https://www.inaturalist.org/photos/13632171) |
+| `dasypeltis-palmarum` | old photo: iNaturalist observation marked Dead | Marius Burger (iNat obs. [51222218](https://www.inaturalist.org/observations/51222218)) | CC0 | [photo](https://www.inaturalist.org/photos/81368384) |
+| `ovophis-convictus` | old photo: iNaturalist observation marked Dead | dhfischer (iNat obs. [274336854](https://www.inaturalist.org/observations/274336854)) | CC BY | [photo](https://www.inaturalist.org/photos/493214214) |
+| `afrotyphlops-punctatus` | old photo: iNaturalist observation marked Dead | Justin Philbois (iNat obs. [132116295](https://www.inaturalist.org/observations/132116295)) | CC0 | [photo](https://www.inaturalist.org/photos/224939357) |
+| `psomophis-joberti` | old photo: iNaturalist observation marked Dead | Reuber Brandão (iNat obs. [194603219](https://www.inaturalist.org/observations/194603219)) | CC BY | [photo](https://www.inaturalist.org/photos/342115123) |
+| `boiga-irregularis` | old photo: iNaturalist observation marked Dead (on a road) | Nadine Gaffney (iNat obs. [265015546](https://www.inaturalist.org/observations/265015546)) | CC BY | [photo](https://www.inaturalist.org/photos/475952924) |
+| `psammophis-notostictus` | old photo: holding prey (observation notes say eating) | Stefan Wolmarans (iNat obs. [230305538](https://www.inaturalist.org/observations/230305538)) | CC BY | [photo](https://www.inaturalist.org/photos/408915265) |
+| `naja-subfulva` | old photo: swallowing another snake | Nick Schaller (iNat obs. [1133850](https://www.inaturalist.org/observations/1133850)) | CC BY | [photo](https://www.inaturalist.org/photos/1425739) |
+| `pantherophis-guttatus` | old photo: hunting scene with a lizard (observation notes say eating) | evangrimes (iNat obs. [77700408](https://www.inaturalist.org/observations/77700408)) | CC BY | [photo](https://www.inaturalist.org/photos/127094328) |
+
+`coluber-viridiflavus` now shows the same photo as `hierophis-viridiflavus` (one species under two names). `pantherophis-emoryi`: the bottom of the photo was cropped off to remove a printed copyright line (tile in the "cleaned" list).
+
+### Removed: no live, openly licensed photo exists (56)
+
+`amerotyphlops-microstomus`, `oligodon-woodmasoni`, `epictia-bakewelli` (the photo was an Indotyphlops braminus observation), `protobothrops-kaulbacki`, `leptophis-coeruleodorsus`, `calliophis-haematoetron`, `psammophis-phillipsii`, `amerotyphlops-tycherus`, `thrasops-jacksonii`, `micrurus-steindachneri`, `atractus-zebrinus`, `atractus-lancinii`, `gongylosoma-longicauda`, `geophis-rhodogaster`, `aspidura-drummondhayi`, `micrurus-camilae`, `hydrophis-viperinus`, `trilepida-joshuai`, `letheobia-somalica`, `macrocalamus-gentingensis`, `oxyrhopus-doliatus`, `micrurus-peruvianus`, `pseudoboodon-lemniscatus`, `telescopus-rhinopoma`, `rhinophis-lineatus`, `demansia-calodera`, `hypsirhynchus-funereus`, `cylindrophis-subocularis`, `antillotyphlops-monastus`, `prosymna-somalica`, `rhinophis-fergusonianus`, `atractaspis-phillipsi`, `anomochilus-leonardi`, `azemiops-kharini` (the photo was an Azemiops feae observation), `melanophidium-bilineatum`, `liopeltis-rappi` (the photo was another species, Anguiculus dicaprioi), `homalopsis-semizonata`, `incaspis-tachymenoides`, `rhinophis-tricoloratus`, `chilabothrus-granti`, `bothrops-marajoensis`, `pseudoboa-haasi`, `phalotris-labiomaculatus`, `micrurus-isozonus`, `brachyorrhos-gastrotaenius`, `oligodon-erythrogaster`, `anilios-guentheri`, `pseudohaje-nigra`, `mastigodryas-heathii`, `demansia-shinei`, `acutotyphlops-kunuaensis`, `oligodon-modestus`, `sibon-carri`, `demansia-olivacea`, `uropeltis-grandis`, `atractus-vittatus`.
+
+Every one was an iNaturalist observation marked Dead (most of them road-killed snakes). Their cards and pages now say there is no photo. Their permission requests were taken out of `data/photo-permissions.json` and `docs/PHOTO-PERMISSIONS.md`.
+
+Looked at but kept (not dead or eating, and no better open photo): `naja-pallida` (on snake tongs), `rena-dulcis` (finger in frame), `dendroaspis-viridis` (on a road, alive), `hydrophis-platurus` (on a beach), `rhamphiophis-oxyrhynchus` (on gravel).
+
+### Opening (hero) photos
+
+- Removed from the opening: `echis-omanensis` (the viper is eating a fish), `morelia-viridis` (small, seen from above on dark ground); both also from the live list, which also lost `lampropeltis-gentilis` and `micrurus-tener` (head small / at the edge; the cinematic pool already left them out). The opening list now has 11 photos, the pool 20 (`data/hero-pool.json`, `tools/hero_pool.py`).
+- Opening photo = card photo (`tools/hero_to_card.py`): 9 species got their opening photo as their card and page photo, cut to the 540x360 tile around the head, with the opening photo's author, licence and source: `corallus-hortulana`, `dendroaspis-angusticeps`, `naja-kaouthia`, `oxybelis-aeneus`, `zamenis-scalaris`, `farancia-erytrogramma`, `ahaetulla-prasina`, `corallus-caninus`, `trimeresurus-insularis`. The other 11 pool species already showed the same photo. Not done for the Smooth Green Snake (`rough-green-hq`): its photographer and licence are unknown, so it cannot replace a properly licensed card photo.
+
+### Broken images
+
+- All 3,273 photo-index tiles and all 128 sprite sheets exist; all 2,940 iNaturalist photo URLs used by the species pages answer 200; every opening photo exists in all its widths and has its thumbnail.
+- The broken image Eduardo saw (Amazon Tree Boa) is the first choice in Settings > Opening photo in the claude.ai copy: `tools/build_artifact.py` copied `species-photos/hero/*.webp` but not `species-photos/hero/thumb/`, so every choice there was broken. It now copies the thumbnails too.
+
+### Photos found at run time (species without a built-in photo)
+
+- Species pages (`build_species.py`): the runtime photo finder now takes only an iNaturalist sighting annotated **Alive** (CC0/BY/BY-SA). Before, it fell back to iNaturalist's species photo and then the Wikipedia picture, which for rare species were often dead or museum snakes.
+- The app (`snakelist-synced.html`, cards without a built-in photo) still has that fallback (iNaturalist species photo, then Wikipedia, with no licence filter). This pass did not change app code; the three-line fix is waiting to be applied.
+
