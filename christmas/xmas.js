@@ -320,14 +320,24 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     host.appendChild(c);
     var S = { host: host, cv: c, g: c.getContext("2d"), w: 0, h: 0, dpr: 1, fl: [], on: true, dens: (opt && opt.dens) || 1 };
     size(S); snows.push(S);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { S.on = es[0].isIntersecting; kick(); }).observe(host);
+    // v6.50 (memory): a snow canvas off screen (or under a hidden cover) for a couple of seconds lets its picture go;
+    // it is made again, the same size, as soon as it is back on screen
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      S.on = es[es.length - 1].isIntersecting; clearTimeout(S.rt);
+      if (S.on) { if (!S.w) size(S); } else S.rt = setTimeout(function () { if (!S.on) release(S); }, 2000);
+      kick();
+    }).observe(host);
     kick();
     return S;
   }
   XM.makeSnow = makeSnow;
+  function release(S) { if (!S.w) return; S.cv.width = S.cv.height = 1; S.w = S.h = 0; S.fl = []; }
   function size(S) {
-    var r = S.host.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var r = S.host.getBoundingClientRect();
     var w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    // v6.50 (memory, iPad): a screen-sized snow canvas is drawn at 1 pixel per CSS pixel - the flakes are soft dots, and at the
+    // screen's own 2x each cover's snow took ~4x the memory (two covers: ~75 MB on a Retina iPad). Small ones keep up to 1.5x.
+    var dpr = w * h > 300000 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     if (w === S.w && h === S.h && dpr === S.dpr) return;
     S.w = w; S.h = h; S.dpr = dpr; S.cv.width = Math.round(w * dpr); S.cv.height = Math.round(h * dpr);
     var n = Math.round(Math.min(240, Math.max(50, w * h / 4200)) * S.dens);
@@ -364,14 +374,16 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
     var any = false;
     if (D.documentElement.classList.contains("sl3d-lock")) { last = 0; setTimeout(kick, 800); return; }
-    for (var i = 0; i < snows.length; i++) { var S = snows[i]; if (!S.on || S.off || !S.host.isConnected || S.host.offsetParent === null && getComputedStyle(S.host).position !== "fixed") continue; any = true; draw(S, dt); }
+    for (var i = 0; i < snows.length; i++) { var S = snows[i]; if (!S.on || S.off) continue;
+      if (!S.host.isConnected || S.host.offsetParent === null && getComputedStyle(S.host).position !== "fixed") { release(S); continue; } // (v6.50: its cover is gone)
+      if (!S.w) size(S); any = true; draw(S, dt); }
     if (any && !D.hidden && !still()) raf = requestAnimationFrame(frame); else last = 0;
   }
   function kick() { if (!raf && !still() && !D.hidden) { last = 0; raf = requestAnimationFrame(frame); } else if (still()) snows.forEach(function (S) { draw(S, 0); }); }
   XM.kickSnow = kick;
   D.addEventListener("visibilitychange", kick);
   if (RM.addEventListener) RM.addEventListener("change", kick);
-  var rt = 0; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { snows.forEach(size); kick(); }, 150); });
+  var rt = 0; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { snows.forEach(function (S) { if (S.w) size(S); }); kick(); }, 150); });
 
   /* ================= the cover's pine corners (baubles hung on the branches), fairy lights and snow ================= */
   function corner(side) {
