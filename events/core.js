@@ -7,8 +7,8 @@
    Trusted time: the device clock is never trusted for anything that unlocks. The time comes from the web
    server's Date header (a HEAD request to this page) and then runs on performance.now(), so changing the
    device clock afterwards changes nothing. With no answer from the server, nothing unlocks.
-   Subscription status: read ONLY from Firestore customers/{uid}/subscriptions (written by the Stripe
-   extension; the rules let nobody else write there). The preview's TEST switch is local, clearly labelled,
+   Subscription status: read ONLY from Firestore customers/{uid}/subscriptions (written by our stripeWebhook
+   Cloud Function, firebase/functions; the rules let nobody else write there). The preview's TEST switch is local, clearly labelled,
    never touches the account and is ignored outside the preview. */
 (function () {
   "use strict";

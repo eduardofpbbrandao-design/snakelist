@@ -1,4 +1,4 @@
-# Deploying the SnakeList Firestore rules (for Eduardo's dad)
+# Deploying SnakeList's Firebase rules and payment functions (for Eduardo's dad)
 
 `firebase/firestore.rules` protects everything people save in SnakeList's Firebase project (`snakelist-7f5b4`):
 saved lists, trail cameras, and - new - the Advent Calendar, seasonal achievements, the cursor setting and
@@ -34,24 +34,117 @@ mkdir -p /tmp/fbtest && cd /tmp/fbtest && npm i firebase-tools @firebase/rules-u
 cd <repo>/firebase
 NODE_PATH=/tmp/fbtest/node_modules npx firebase emulators:exec --only firestore --project demo-snakelist "node ../tests/firestore-rules.test.js"
 ```
-58 checks; all passed on 2026-11-23 (Firestore emulator, firebase-tools 13).
+79 checks; all passed on 2026-11-30 (Firestore emulator, firebase-tools 13).
 
-## Later: real subscriptions (not built - needs a decision and an account)
 
-The app side of checkout is built (events/subscribe.js): once `stripe.priceId` is set in events/config.js, Subscribe
-opens Stripe Checkout through the extension. Plus is unlocked only by the extension's `customers/{uid}/subscriptions`. To switch it on:
+## Payments: SnakeList Plus with Stripe (test mode first)
 
-1. Upgrade the Firebase project to the **Blaze** plan (needed for Cloud Functions).
-2. Create a **Stripe** account (business details, bank account, VAT / OSS registration as an accountant advises).
-3. Install the Firebase extension **Run Payments with Stripe** (`invertase/firestore-stripe-payments`) with:
-   customers collection `customers`, products collection `products`, "Sync new users to Stripe" on.
-   Its Stripe secret key and webhook signing secret live in Google Secret Manager - never in this repo.
-4. In Stripe: the product **SnakeList Plus** with its yearly price **EUR 4.99** (see `events/PRICING.md`)
-   and give the product the metadata `firebaseRole` = `subscriber` (the rules check that role for subscriber skips).
-5. Then the app needs a small addition (for a developer): create `customers/{uid}/checkout_sessions` docs to open
-   Stripe Checkout, refresh the ID token after paying, show the price/tax before payment, and a "Manage
-   subscription" link to the Stripe customer portal. The client already reads the status ONLY from
-   `customers/{uid}/subscriptions` (which only the extension can write).
-6. The Anniversary free 30 days (21-27 Aug 2027) needs a server function that starts a Stripe subscription with
-   a 30-day trial and **no card**, set to cancel (not charge) when the trial ends. The rules already allow each
-   account to claim it once (`promoClaims/{uid}/promos/anniv2027-free`, `paidAfter` must be `false`).
+The code is ready (`firebase/functions/`, our own Cloud Functions - the Stripe *extension* is no longer used,
+because Firebase Extensions shut down on 31 March 2027; why: `firebase/STRIPE-MIGRATION.md`). These are the
+things only you can do, in your own accounts. Tick them off one by one.
+
+**The golden rule:** secret keys (they start with `sk_`, `rk_` or `whsec_`) are typed ONLY into your own
+terminal when it asks for them. Never paste them in a chat, an email, a file or this repo. Not even to Claude.
+
+### A. Test mode (Stripe sandbox - no real money)
+
+- [ ] **1. Blaze plan.** Firebase console -> project `snakelist-7f5b4` -> Upgrade -> **Blaze** (pay as you go;
+      needed for Cloud Functions; a few test payments cost nothing). Tip: set a budget alert of e.g. EUR 5
+      (Google Cloud console -> Billing -> Budgets & alerts).
+- [ ] **2. A key for the functions, in the Stripe sandbox.** Stripe Dashboard -> make sure the **sandbox** is
+      selected -> Developers -> API keys -> **Create restricted key** -> "Building your own integration".
+      Give it exactly these permissions (everything else: None):
+      - Customers: **Write**
+      - Checkout Sessions: **Write**
+      - Subscriptions: **Read**
+      - Customer portal: **Write**
+      (Easier but less safe: use the sandbox's secret key `sk_test_...` instead.) Keep the tab open.
+- [ ] **3. Update the Firebase tools** (once): `npm install -g firebase-tools` (version 14 or newer), then
+      `firebase login`.
+- [ ] **4. Put the key in Google's safe (Secret Manager).** In a terminal, in the repo's `firebase` folder:
+      ```bash
+      cd firebase
+      firebase functions:secrets:set STRIPE_SECRET_KEY
+      ```
+      It asks for the value: paste the restricted key (`rk_test_...`) and press Enter. Then the webhook secret -
+      you don't have it yet, so for now type `placeholder`:
+      ```bash
+      firebase functions:secrets:set STRIPE_WEBHOOK_SECRET
+      ```
+- [ ] **5. Install and deploy.**
+      ```bash
+      cd functions && npm install && npm test && cd ..
+      firebase deploy --only functions,firestore:rules
+      ```
+      `npm test` should say `pass 23`, `fail 0`. The deploy prints three functions; write down the address of
+      **stripeWebhook** - it looks like `https://europe-west1-snakelist-7f5b4.cloudfunctions.net/stripeWebhook`
+      (or `https://stripewebhook-....run.app`). The settings in `functions/.env` (price, "admins only", live mode
+      off) are not secret and are already filled in.
+- [ ] **6. Tell Stripe where to send payment news (webhook).** Stripe sandbox -> Developers -> **Webhooks** ->
+      Add endpoint (or "Add destination" -> "Your account" -> Webhook endpoint) -> the stripeWebhook address from
+      step 5 -> select exactly these 6 events:
+      - `checkout.session.completed`
+      - `customer.subscription.created`
+      - `customer.subscription.updated`
+      - `customer.subscription.deleted`
+      - `invoice.paid`
+      - `invoice.payment_failed`
+
+      Save, then click **Reveal** next to "Signing secret" (`whsec_...`). Put it in the safe and redeploy:
+      ```bash
+      firebase functions:secrets:set STRIPE_WEBHOOK_SECRET
+      firebase deploy --only functions
+      ```
+- [ ] **7. The customer portal** (where people cancel). Stripe sandbox -> Settings -> Billing -> **Customer
+      portal**: turn on "Cancel subscriptions" -> **At the end of the billing period**; turn **off** "Switch
+      plans" / "Update quantities"; turn on "Update payment methods" and "Invoice history". Save.
+- [ ] **8. Who may test.** While `CHECKOUT_OPEN_TO=admins` (in `functions/.env`) only accounts that have a
+      document in Firestore `admins/{uid}` can open checkout - Eduardo's account already has one (section 3).
+- [ ] **9. Try it** (signed in as Eduardo, on snakelist.com with the events preview):
+      - Subscribe -> tick both boxes -> Stripe's page -> card `4242 4242 4242 4242`, any future date, any CVC
+        -> back on SnakeList, after a few seconds Plus is on. Firestore now has
+        `customers/<uid>/subscriptions/sub_...` with `status: active`.
+      - **Manage subscription** -> Stripe's portal -> **Cancel** -> back on SnakeList you still have Plus (it says
+        `cancel_at_period_end: true` in Firestore) until the end of the year you paid for.
+      - Renewal, without waiting a year - **test clocks**: Stripe sandbox -> Billing -> Subscriptions -> "Test
+        clocks" (or Developers -> Test clocks) -> New simulation -> add a customer with Metadata
+        `firebaseUID` = Eduardo's User UID -> add a subscription with the SnakeList Plus price and card 4242 ->
+        **Advance time** by 1 year and 1 day. Firestore's `current_period_end` moves a year on. Advance past
+        the end after cancelling: the status becomes `canceled` and Plus switches off.
+      - A failed renewal: in the same simulation, once the subscription is active, give the customer the card
+        `4000 0000 0000 0341` as default (it attaches fine but fails when charged), then advance 1 year ->
+        status `past_due`, Plus off.
+      - In Stripe -> Webhooks -> your endpoint, every event should show **200**. If one shows 400, the signing
+        secret in step 6 is wrong.
+
+### B. Live (real money) - only after test mode works and a grown-up has said yes
+
+- [ ] Stripe account activated (business details, bank account; VAT / OSS as the accountant advises).
+- [ ] In **live** mode: create the product SnakeList Plus with its EUR 4.99 yearly price again (live prices are
+      new ids), set up the customer portal again (step 7), and create a live restricted key (step 2).
+- [ ] `firebase functions:secrets:set STRIPE_SECRET_KEY` (live key), add a live webhook endpoint (step 6) and
+      `firebase functions:secrets:set STRIPE_WEBHOOK_SECRET` (live signing secret).
+- [ ] `functions/.env`: `STRIPE_PRICE_ID=` the live price id, `CHECKOUT_OPEN_TO=everyone`,
+      `ALLOW_LIVE_MODE=true` (and `STRIPE_AUTOMATIC_TAX=true` if Stripe Tax is set up). `firebase deploy --only functions`.
+- [ ] `events/config.js` -> `subscription.stripe`: the live `priceId` and `mode: "live"`; rebuild the site
+      (`python3 build-site.py`) and publish.
+- [ ] Buy it once yourself with a real card, check Plus switches on, then cancel and refund it in Stripe.
+
+### C. If the old Stripe *extension* was ever installed
+
+Our functions replace it completely, so remove it - **after** step 9 works:
+1. Firebase console -> **Extensions** -> "Run Payments with Stripe" -> Manage -> **Uninstall** (or
+   `firebase ext:list` then `firebase ext:uninstall <its instance id>`, e.g. `firestore-stripe-payments`).
+   Do it before 31 March 2027 - after that, extensions can't be uninstalled from the console any more.
+2. Stripe -> Developers -> Webhooks: delete the extension's old endpoint (its address contains
+   `ext-firestore-stripe-payments`). Keep the new `stripeWebhook` one.
+3. Google Cloud console -> Security -> Secret Manager: delete the extension's secrets (names starting with
+   `ext-firestore-stripe-payments-`). Do NOT delete `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET`.
+4. Nothing to move by hand: customers the extension made (`customers/{uid}.stripeId`) are found by the new
+   functions, and their subscriptions are rewritten by the next Stripe event.
+
+### Later: the Anniversary free 30 days (21-27 Aug 2027)
+
+Still to build: a server function that starts a Stripe subscription with a 30-day trial and **no card**, set to
+cancel (not charge) when the trial ends. The rules already allow each account to claim it once
+(`promoClaims/{uid}/promos/anniv2027-free`, `paidAfter` must be `false`).

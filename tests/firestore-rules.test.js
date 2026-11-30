@@ -133,7 +133,12 @@ async function claim(f, uid, day, via, over) {
   await ok(assertFails(A.doc('customers/alice').set({ stripeId: 'x' })), 'a user cannot write their customer record');
   await ok(assertSucceeds(A.doc('customers/alice/subscriptions/s1').get()), 'a user can read their own subscriptions');
   await ok(assertFails(db('mallory').doc('customers/alice/subscriptions/s1').get()), 'nobody else can');
-  await ok(assertSucceeds(A.collection('customers/alice/checkout_sessions').add({ price: 'price_x' })), 'a user can ask for a checkout session (Stripe extension)');
+  await ok(assertSucceeds(A.doc('customers/alice').get()), 'a user can read their own customer record');
+  await ok(assertFails(db('mallory').doc('customers/alice').get()), '... nobody else can');
+  await ok(assertFails(A.collection('customers/alice/checkout_sessions').add({ price: 'price_x' })), 'the app can no longer write checkout sessions (the createCheckoutSession function opens checkout)');
+  await ok(assertFails(A.doc('customers/alice/subscriptions/s1').update({ current_period_end: 1 })), 'a user cannot extend their own subscription');
+  await ok(assertFails(A.doc('stripeEvents/evt_1').get()), 'webhook bookkeeping is server only (read)');
+  await ok(assertFails(A.doc('stripeEvents/evt_1').set({ type: 'x' })), 'webhook bookkeeping is server only (write)');
   await ok(assertSucceeds(A.doc('promoClaims/alice/promos/anniv2027-free').set({ promo: 'anniv2027-free', at: ST(), paidAfter: false })), 'anniversary promo claimed once (in its window)');
   await ok(assertFails(A.doc('promoClaims/alice/promos/anniv2027-free').set({ promo: 'anniv2027-free', at: ST(), paidAfter: false })), '... and never twice');
   await ok(assertFails(db('bob').doc('promoClaims/bob/promos/anniv2027-free').set({ promo: 'anniv2027-free', at: ST(), paidAfter: true })), 'a promo can never be set to turn into a paid plan');

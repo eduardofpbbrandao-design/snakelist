@@ -1,10 +1,12 @@
 /* SnakeList Plus - the subscription page (a panel): benefits, price (EUR 4.99 a year, config.js), billing period,
    renewal, cancellation, refund + EU/Portuguese withdrawal-right statement with the two express consents, the premium
    decorations (labelled, locked), the Anniversary promotion and - in the preview only - a TEST switch.
-   Checkout: Subscribe writes customers/{uid}/checkout_sessions/{id} = { price, mode: "subscription", success_url,
-   cancel_url }; the Firebase extension "Run Payments with Stripe" (server side, holds the secret key) fills in the
-   Stripe Checkout url, and the page goes there. Plus is unlocked ONLY by customers/{uid}/subscriptions, which only
-   that extension writes after Stripe confirms the payment (firebase/firestore.rules) - never by this page. */
+   Checkout: Subscribe calls our Cloud Function createCheckoutSession (firebase/functions - it holds the Stripe
+   secret key and only sells the one allowed price), which answers with the Stripe Checkout url, and the page goes
+   there. Manage subscription calls createPortalSession (Stripe's customer portal). Plus is unlocked ONLY by
+   customers/{uid}/subscriptions, which only the stripeWebhook function writes after Stripe confirms the payment
+   (firebase/firestore.rules) - never by this page. Until the functions are deployed, the page says payments
+   aren't switched on yet. */
 (function () {
   "use strict";
   var EV = window.SL_EVENTS; if (!EV) return;
@@ -18,7 +20,7 @@
   function priced() { return !!SC.priceAnnounced; }
   // checkout can only open once a real Stripe price id is configured
   // in test mode (Stripe sandbox) only the owner's account can open checkout, so nobody gets Plus with a test card
-  function canBuy() { return !!(SC.stripe && /^price_\w+$/.test(SC.stripe.priceId || "")) && (SC.stripe.mode === "live" || !EV.pub || !!(window.SL_FB && SL_FB.isCreator && SL_FB.isCreator())); }
+  function canBuy() { return !!(SC.stripe && SC.stripe.backend === "functions" && /^price_\w+$/.test(SC.stripe.priceId || "")) && (SC.stripe.mode === "live" || !EV.pub || !!(window.SL_FB && SL_FB.isCreator && SL_FB.isCreator())); }
   function testMode() { return !SC.stripe || SC.stripe.mode !== "live"; }
   function per() { return (SC.intervalCount > 1 ? SC.intervalCount + " " : "") + SC.interval + (SC.intervalCount > 1 ? "s" : ""); }
   function html() {
@@ -54,7 +56,8 @@
   }
   function buyHtml(sub) {
     var full = 'style="width:100%;margin-top:6px"';
-    if (sub.real) return SC.stripe && SC.stripe.portalUrl ? '<a class="sl-ev-btn" ' + full + ' href="' + esc(SC.stripe.portalUrl) + '" target="_blank" rel="noopener">Manage subscription</a>' : "";
+    if (sub.real) return SC.stripe && SC.stripe.backend === "functions" ? '<button type="button" class="sl-ev-btn" data-act="portal" ' + full + ">Manage subscription</button>"
+      : SC.stripe && SC.stripe.portalUrl ? '<a class="sl-ev-btn" ' + full + ' href="' + esc(SC.stripe.portalUrl) + '" target="_blank" rel="noopener">Manage subscription</a>' : "";
     if (!canBuy()) return '<button type="button" class="sl-ev-btn pri" data-act="buy" aria-disabled="true" ' + full + ">" + ic("lock") + "Subscriptions are coming soon</button>";
     if (!EV.user()) return '<button type="button" class="sl-ev-btn pri" data-act="signin" ' + full + ">Sign in to subscribe</button>" +
       '<p class="sl-ev-muted" style="margin-top:6px">Plus is linked to your SnakeList account, so you need to be signed in.</p>';
@@ -89,31 +92,69 @@
       if (w === "signin") { try { var gb = D.getElementById("g-btn"); if (gb) { EV.closePanels && EV.closePanels(); gb.click(); } } catch (er) {} }
       if (w === "test") { EV.setTestMode(!EV.testMode()); render(); }
       if (w === "promo") claimPromo();
+      if (w === "portal") portal(a);
     });
     return P;
   }
-  var busy = false;
+  var busy = false, OFF = "Payments aren’t switched on yet - nothing was charged.";
+  // the Cloud Functions client (firebase-functions-compat from gstatic, the same version as the app's Firebase)
+  var fnP = null;
+  function fns() {
+    if (fnP) return fnP;
+    fnP = EV.db().then(function () {
+      if (firebase.functions) return;
+      return new Promise(function (res, rej) {
+        var sc = D.createElement("script");
+        sc.src = "https://www.gstatic.com/firebasejs/" + (firebase.SDK_VERSION || "10.12.5") + "/firebase-functions-compat.js";
+        sc.onload = res; sc.onerror = function () { rej({ code: "functions/unavailable" }); }; D.head.appendChild(sc);
+      });
+    }).then(function () { return firebase.app().functions(SC.stripe.region || "europe-west1"); });
+    fnP.catch(function () { fnP = null; });
+    return fnP;
+  }
+  function callFn(name, data) {
+    return fns().then(function (f) { return f.httpsCallable(name, { timeout: 30000 })(data); }).then(function (r) { return (r && r.data) || {}; });
+  }
+  // what to tell the person when a call fails: a function that isn't deployed yet shows up as not-found, or (no
+  // CORS headers on Google's 404) as a bare "internal" error - both mean payments aren't switched on yet
+  function why(e, what) {
+    var c = String((e && e.code) || "").replace(/^functions\//, ""), m = (e && e.message) || "";
+    if (!c || c === "not-found" || c === "unavailable" || c === "unimplemented" || (c === "internal" && /^internal$/i.test(m))) return OFF;
+    if (c === "already-exists") return "You already have SnakeList Plus on this account - nothing was charged.";
+    if (c === "unauthenticated") return "Please sign in again, then try once more. Nothing was charged.";
+    if (c === "deadline-exceeded") return what + " didn't open - please try again. Nothing was charged.";
+    if (c === "permission-denied" || c === "failed-precondition") return (m || OFF).replace(/\.?$/, ".").replace(/ - nothing was charged\.$/, ".") + " Nothing was charged.";
+    return what + " couldn't start" + (m && !/^internal$/i.test(m) ? ": " + m.replace(/\.$/, "") : "") + ". Nothing was charged.";
+  }
+  function rid() {
+    var a = new Uint8Array(12), s = "";
+    try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < a.length; i++) a[i] = Math.random() * 256; }
+    for (var j = 0; j < a.length; j++) s += ("0" + a[j].toString(16)).slice(-2);
+    return "req_" + s;
+  }
   function checkout(btn) {
     var u = EV.user(); if (!u || busy) return;
     busy = true; btn.setAttribute("aria-disabled", "true"); btn.textContent = "Opening secure checkout…";
     var back = location.href.split("#")[0].split("?")[0], done = function (msg) { busy = false; render(); if (msg) EV.toast(msg); };
-    var stop = setTimeout(function () { if (off) off(); done("Checkout didn't open - please try again. Nothing was charged."); }, 30000), off = null;
-    EV.db().then(function (db) {
-      return db.collection(SC.customersCollection).doc(u.uid).collection("checkout_sessions").add({
-        price: SC.stripe.priceId, mode: "subscription", allow_promotion_codes: false,
-        success_url: back + "?plus=success", cancel_url: back + "?plus=cancel",
-        metadata: { uid: u.uid }
-      });
-    }).then(function (ref) {
-      off = ref.onSnapshot(function (snap) {
-        var d = snap.data() || {};
-        if (d.error) { clearTimeout(stop); off(); done("Checkout couldn't start: " + (d.error.message || "please try again") + ". Nothing was charged."); }
-        else if (d.url) { clearTimeout(stop); off(); location.assign(d.url); }
-      }, function () { clearTimeout(stop); done("Checkout couldn't start - please try again. Nothing was charged."); });
-    }, function () { clearTimeout(stop); done("Checkout couldn't start - please check your connection. Nothing was charged."); });
+    callFn("createCheckoutSession", {
+      priceId: SC.stripe.priceId, successUrl: back + "?plus=success", cancelUrl: back + "?plus=cancel",
+      requestId: rid(), consents: { start: true, lose: true }
+    }).then(function (d) {
+      if (d.url && /^https:\/\/checkout\.stripe\.com\//.test(d.url)) location.assign(d.url);
+      else done("Checkout couldn't start - please try again. Nothing was charged.");
+    }, function (e) { done(why(e, "Checkout")); });
+  }
+  function portal(btn) {
+    if (!EV.user() || busy) return;
+    busy = true; btn.setAttribute("aria-disabled", "true"); btn.textContent = "Opening…";
+    var done = function (msg) { busy = false; render(); if (msg) EV.toast(msg); };
+    callFn("createPortalSession", { returnUrl: location.href.split("#")[0].split("?")[0] }).then(function (d) {
+      if (d.url && /^https:\/\/billing\.stripe\.com\//.test(d.url)) location.assign(d.url);
+      else done("Couldn't open your subscription settings - please try again.");
+    }, function (e) { done(why(e, "Subscription settings").replace(/ Nothing was charged\.$/, "").replace(/ - nothing was charged\.$/, ".")); });
   }
   // back from Stripe: refresh the account's token (stripeRole) and say what happened; Plus itself switches on when
-  // the extension writes the subscription (core.js watches it)
+  // the stripeWebhook function writes the subscription (core.js watches it)
   (function back() {
     var m = /[?&]plus=(success|cancel)/.exec(location.search); if (!m) return;
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}

@@ -1,0 +1,5 @@
+node_modules/
+*.log
+# local-only overrides (secrets never go in any .env file - they live in Secret Manager)
+.env.local
+.secret.local
