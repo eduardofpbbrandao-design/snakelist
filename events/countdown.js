@@ -6,7 +6,7 @@
    button and the clock then counts on to Christmas, then to New Year (events/config.js: countdown.after).
    Times come from EV.time (the server's clock, see core.js) - the device clock is never trusted.
    PUBLIC mode (EV.pub, every visitor; config.js publicCountdown): the same banner and panel, but nothing about
-   subscriptions, early access, Advent, achievements or cursor, a minimise button (remembered in this browser), and
+   subscriptions, early access, Advent, achievements or cursor, no minimise button (it is always there), and
    the "Explore" button only when the Christmas event is really switched on for everyone (EV.xmasOpener()); until
    then it says the event is coming today / soon. */
 (function () {
@@ -26,21 +26,21 @@
     if (now == null) now = EV.time.display();
     var ev = EV.featured(now); if (!ev) return null;
     var sub = EV.isSubscriber(), ph = EV.phase(ev, now, sub), st = { ev: ev, phase: ph, now: now, open: ph === "live" || ph === "early" };
-    var ea = ev.earlyAccess ? EV.ms(ev.earlyAccess) : null;
+    var ea = ev.earlyAccess ? EV.evMs(ev, "earlyAccess") : null;
     if (ph === "upcoming") {
       var early = ea != null && sub && now < ea;
       st.kind = early ? "early-access" : "public";
-      st.target = early ? ea : EV.ms(ev.start);
+      st.target = early ? ea : EV.evMs(ev, "start");
       st.label = early ? "Your subscriber early access opens in" : PUB ? "Opens in" : "Public opening in";
       st.done = early ? "You're in early!" : ev.short + " has begun!";
       if (PUB && !EV.xmasOpener()) st.done = cdc(ev).publicZero || st.done;
     } else if (ph === "early") {
-      st.kind = "open"; st.target = EV.ms(ev.start); st.label = "Opens for everyone in"; st.done = ev.short + " is open for everyone!";
+      st.kind = "open"; st.target = EV.evMs(ev, "start"); st.label = "Opens for everyone in"; st.done = ev.short + " is open for everyone!";
     } else {
       st.kind = "open";
       var aft = cdc(ev).after || [], next = aft.filter(function (a) { return EV.atMs(a) > now; })[0];
       if (next) { st.target = EV.atMs(next); st.label = next.label; st.done = next.done || next.label.replace(/^Time until /, "") + "!"; }
-      else { st.target = EV.ms(ev.end); st.label = "Ends in"; st.done = ev.short + " has ended"; }
+      else { st.target = EV.evMs(ev, "end"); st.label = "Ends in"; st.done = ev.short + " has ended"; }
       var a = ev.advent && EV.logic && (!PUB || EV.xmasOpener()) ? ev.advent : null, nd = a ? EV.logic.today(ev, now) + 1 : 0;
       if (a && nd >= 2 && nd <= a.days + 1) st.door = nd - 1;     // doors open so far
       // the day itself (the 24 hours from an "after" moment with a dayOf - Christmas Day): its own greeting, while the
@@ -57,8 +57,8 @@
   /* the early-access line, worded from the configured dates so it can never promise more than they give */
   function earlyLine(ev) {
     if (!ev.earlyAccess || PUB) return "";
-    var days = Math.round((EV.ms(ev.start) - EV.ms(ev.earlyAccess)) / DAY);
-    var from = EV.localTime(ev.earlyAccess, { day: "numeric", month: "long" });
+    var days = Math.round((EV.evMs(ev, "start") - EV.evMs(ev, "earlyAccess")) / DAY);
+    var from = EV.localTime(EV.evMs(ev, "earlyAccess"), { day: "numeric", month: "long" });
     return days >= 10 ? "Subscribers get early access 10 or more days before · from " + from
       : "Early access for subscribers · " + days + " day" + (days === 1 ? "" : "s") + " before, from " + from;
   }
@@ -106,7 +106,8 @@
   function srHtml(st) { return '<span class="sl-ev-sr" data-sr aria-live="polite" aria-atomic="true">' + esc(st.label + ": " + spokenMin(st.left)) + "</span>"; }
   function setSr(root, st) { var el = root && root.querySelector("[data-sr]"), t = st.label + ": " + spokenMin(st.left); if (el && el.textContent !== t) el.textContent = t; }
   // the moment the clock counts to, in this viewer's own time, with the time zone named
-  function whenShort(t) { var z = tzName(); return EV.localTime(t, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + (z ? z.split("/").pop().replace(/_/g, " ") + " time" : "your time"); }
+  // (automatic: "local time" - the visitor's own; a zone chosen in Settings: its city's name)
+  function whenShort(t) { var z = EV.tzChosen(); return EV.localTime(t, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + (z ? z.split("/").pop().replace(/_/g, " ") + " time" : "local time"); }
   // dense screens (the map): the banner shrinks to one slim line
   // (also while the New Year card shows: one countdown card is enough, the Christmas banner stays as a slim line)
   function dense() { var m = D.getElementById("tab-map"); return !!(m && m.classList.contains("active")) || D.body.classList.contains("map-full") || D.documentElement.classList.contains("sl-ny"); }
@@ -147,17 +148,17 @@
   /* ---------------- the homepage banner ---------------- */
   var B = null, lastKey = "";
   // public mode, open but the Christmas event isn't switched on for everyone yet: "coming today" (its first day) / "soon"
-  function comingText(st) { var c = cdc(st.ev); return st.now < EV.ms(st.ev.start) + DAY ? (c.publicToday || "Coming today") : (c.publicSoon || "Coming soon"); }
+  function comingText(st) { var c = cdc(st.ev); return st.now < EV.evMs(st.ev, "start") + DAY ? (c.publicToday || "Coming today") : (c.publicSoon || "Coming soon"); }
   function tagText(st) {
     if (st.open && st.greeting) return st.greeting;
-    if (PUB) return !st.open ? (cdc(st.ev).publicTag || "Coming soon") : st.go ? "Live now" + (st.door ? " · door " + st.door + " open" : "") : st.now < EV.ms(st.ev.start) + DAY ? "Coming today" : "Coming soon";
+    if (PUB) return !st.open ? (cdc(st.ev).publicTag || "Coming soon") : st.go ? "Live now" + (st.door ? " · door " + st.door + " open" : "") : st.now < EV.evMs(st.ev, "start") + DAY ? "Coming today" : "Coming soon";
     if (st.phase === "early") return "Subscriber early access · open now";
     if (st.phase === "live") return "Live now" + (st.door ? " · door " + st.door + " open" : "");
     return st.kind === "early-access" ? "Subscriber early access" : "Public opening";
   }
   function bannerHtml(st) {
     var ev = st.ev, c = cdc(ev);
-    var sub = st.open ? (PUB && !st.go ? comingText(st) : (c.openButton || "Explore the event")) : (c.comes || EV.localTime(ev.start, { day: "numeric", month: "long" }));
+    var sub = st.open ? (PUB && !st.go ? comingText(st) : (c.openButton || "Explore the event")) : (c.comes || EV.localTime(EV.evMs(ev, "start"), { day: "numeric", month: "long" }));
     return '<span class="sl-ev-b-art">' + EV.art.event(ev.theme) + "</span>" +
       '<span class="sl-ev-b-txt"><small>' + esc(tagText(st)) + "</small><b>" + esc(ev.name) + "</b><em>" + esc(sub) + "</em></span>" +
       '<span class="sl-ev-b-right"><span class="sl-ev-b-lab">' + esc(st.label) + "</span>" + clockHtml(st.left, "sl-ev-mini") +
@@ -189,35 +190,25 @@
     if (B.getAttribute("aria-label") !== al) B.setAttribute("aria-label", al);
     crossing(B, st, B);
   }
-  /* public mode: the banner sits in a wrapper with a small minimise button; minimised, it is a slim pill instead
-     (remembered in this browser, per event: localStorage sl-ev-cd-min = the event's id) */
-  var W = null, PILL = null, MINK = "sl-ev-cd-min";
-  function isMin(st) { return EV.ls.get(MINK, null) === st.ev.id; }
-  function setMin(st, on) {
-    if (on) EV.ls.set(MINK, st.ev.id); else EV.ls.del(MINK);
-    lastKey = ""; pillTxt = ""; banner();
-    try { (on ? PILL : B).focus({ preventScroll: true }); } catch (e) {}
-  }
+  /* public mode: the banner sits in a wrapper (#sl-ev-pub). It has no minimise button and can't be closed (Eduardo, 30 Nov 2026). */
+  var W = null, PILL = null;
   function compact(ms) { var p = parts(ms); return (p.d ? p.d + "d " : "") + two(p.h) + "h " + two(p.m) + "m"; }
   var pillTxt = "";
   // returns true when minimised (the banner itself needn't be drawn)
   function pubWrap(tabs, st) {
     if (!W) {
       W = D.createElement("div"); W.id = "sl-ev-pub"; W.className = "sl-ev-pubwrap";
-      var mn = D.createElement("button"); mn.type = "button"; mn.className = "sl-ev-min";
-      mn.setAttribute("aria-label", "Minimise the countdown"); mn.title = "Minimise";
-      mn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>';
-      mn.addEventListener("click", function () { var s2 = EV.countdownState(); if (s2) setMin(s2, true); });
-      PILL = D.createElement("button"); PILL.type = "button"; PILL.className = "sl-ev-pill"; PILL.id = "sl-ev-pill";
-      PILL.addEventListener("click", function () { var s2 = EV.countdownState(); if (s2) setMin(s2, false); });
-      W.appendChild(B); W.appendChild(mn); W.appendChild(PILL);
+      // (no minimise button any more: the countdown is always there and can't be closed - Eduardo, 30 Nov 2026.
+      // An old "minimised" choice in this browser, localStorage sl-ev-cd-min, is simply ignored.)
+      PILL = D.createElement("button"); PILL.type = "button"; PILL.className = "sl-ev-pill"; PILL.id = "sl-ev-pill"; PILL.hidden = true;
+      W.appendChild(B);
     }
     if (!W.isConnected || W.nextElementSibling !== tabs) tabs.parentNode.insertBefore(W, tabs);
-    var min = isMin(st);
-    W.className = "sl-ev-pubwrap sl-ev-t-" + st.ev.theme + (min ? " is-min" : "");
-    B.hidden = min; PILL.hidden = !min; W.querySelector(".sl-ev-min").hidden = min;
+    var min = false;
+    W.className = "sl-ev-pubwrap sl-ev-t-" + st.ev.theme;
+    B.hidden = false;
     if (!min) return false;
-    var t = st.ev.short + " · " + (st.open && !st.go ? (st.now < EV.ms(st.ev.start) + DAY ? "coming today" : "coming soon") : compact(st.left));
+    var t = st.ev.short + " · " + (st.open && !st.go ? (st.now < EV.evMs(st.ev, "start") + DAY ? "coming today" : "coming soon") : compact(st.left));
     if (t !== pillTxt) {
       pillTxt = t;
       PILL.innerHTML = '<span class="sl-ev-pill-art">' + EV.art.event(st.ev.theme) + "</span><span>" + esc(t) + "</span>" + ic("arrow", 14);
@@ -250,7 +241,7 @@
   var P = null, pKey = "";
   function heroHtml(st) {
     var ev = st.ev, c = cdc(ev), sub = EV.isSubscriber(), el = earlyLine(ev), tz = tzName();
-    var opens = st.kind === "early-access" ? ev.earlyAccess : ev.start;
+    var opens = EV.evMs(ev, st.kind === "early-access" ? "earlyAccess" : "start");
     var whenLab = st.kind === "early-access" ? "Your early access opens" : PUB ? "Starts" : "Opens for everyone";
     var tag = '<p class="sl-ev-tag' + (st.open ? " is-live" : "") + '">' + esc(tagText(st)) + "</p>";
     var body = st.open && PUB && !st.go
@@ -268,7 +259,7 @@
       "<h3>" + esc(ev.name) + "</h3>" + (!PUB && st.phase === "early" && sub ? EV.earlyNoteHtml(ev) : "") + body +
       '<p class="sl-ev-when">' + esc(whenLab) + " <b>" + esc(EV.localTime(opens, { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" })) + "</b>" +
       (tz ? '<span class="sl-ev-tz">Your time zone: ' + esc(EV.finalePreview ? tz.replace(/_/g, " ") + (EV.tzChosen() ? " (chosen in Settings)" : " (automatic)") : tz) + "</span>" : "") +
-      '<span class="sl-ev-utc">Same moment everywhere: ' + esc(new Date(EV.ms(opens)).toUTCString().replace(" GMT", " UTC")) + "</span></p>" +
+      '<span class="sl-ev-utc">' + (ev.local ? "It starts at midnight in your own time zone (Settings &gt; Time zone)" : "Same moment everywhere: " + esc(new Date(opens).toUTCString().replace(" GMT", " UTC"))) + "</span></p>" +
       (el && !(sub && st.open) ? '<p class="sl-ev-early">' + ic("crown", 14) + esc(el) + "</p>" : "") +
       '<p class="sl-ev-desc">' + esc(PUB && ev.publicDescription && !st.go ? ev.publicDescription : ev.description) + "</p></div></div>";
   }
@@ -280,7 +271,7 @@
     if (!adv) return '<div class="sl-ev-row">' + '<button type="button" class="sl-ev-btn pri" data-go="advent">' + ic("door") + "Advent Calendar</button>" +
       '<button type="button" class="sl-ev-btn" data-go="ach">' + ic("star") + "Seasonal achievements</button></div>";
     var s = adv.stats ? adv.stats() : { covered: 0, complete: false }, n = s.covered || 0, N = ev.advent.days;
-    var aSub = st.open && st.door ? "Door " + st.door + " is open today" : "Door 1 opens " + EV.localTime(ev.advent.firstDoor, { day: "numeric", month: "long" });
+    var aSub = st.open && st.door ? "Door " + st.door + " is open today" : "Door 1 opens " + EV.localTime(EV.wallMs(ev.advent.firstDoor), { day: "numeric", month: "long" });
     var h = '<section class="sl-ev-inside" aria-label="Inside the event"><h3 class="sl-ev-h3 sl-ev-inside-h">Inside the event</h3><div class="sl-ev-tiles">' +
       '<button type="button" class="sl-ev-tile is-advent" data-go="advent"><span class="sl-ev-tile-ic">' + ic("door", 22) + "</span>" +
       "<span class=\"sl-ev-tile-t\"><b>Advent Calendar</b><small>" + N + " doors, one a day · " + n + " of " + N + " covered</small><em>" + esc(aSub) + "</em></span>" + ic("arrow", 16) + "</button>" +
@@ -305,7 +296,7 @@
     var up = EV.upcoming().filter(function (e) { return !st || e.id !== st.ev.id; });
     if (up.length) h += '<h3 class="sl-ev-h3">Coming up</h3><ul class="sl-ev-list">' + up.map(function (e) {
       return '<li class="sl-ev-t-' + e.theme + '"><span>' + EV.art.event(e.theme) + "</span><span><b>" + esc(e.name) + "</b><small>" +
-        esc(EV.localTime(e.start, { day: "numeric", month: "long", year: "numeric" })) + (!PUB && e.earlyAccess ? " · early access for subscribers" : "") + (!PUB && e.promo && e.promo.label ? " · " + esc(e.promo.label) : "") + "</small></span></li>";
+        esc(EV.localTime(EV.evMs(e, "start"), { day: "numeric", month: "long", year: "numeric" })) + (!PUB && e.earlyAccess ? " · early access for subscribers" : "") + (!PUB && e.promo && e.promo.label ? " · " + esc(e.promo.label) : "") + "</small></span></li>";
     }).join("") + "</ul>";
     h += '<p class="sl-ev-muted" style="margin-top:10px" data-timecheck>' + timeLine() + "</p>";
     return h;

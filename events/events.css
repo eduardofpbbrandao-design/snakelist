@@ -1077,3 +1077,61 @@ html.sl-calm .sl-ev-doors > .sl-ev-door:not(.is-claimed):hover .leaf { transform
   .sl-ev-reveal .sl-ev-rv-card h3 { font-size: 19px; }
   .sl-ev-reveal .sl-ev-rv-card .sl-ev-btn { margin-top: 8px; min-height: 40px; }
 }
+
+/* =============================================================================================================
+   Launch night (Eduardo, 30 Nov 2026): the public countdown box follows light / dark mode, has no minimise button,
+   is smaller on phones, and its number boxes sit further to the left (on every width).
+   Light mode = no data-sl-theme="dark" on <html> (the app's theme switch; see snakelist-synced.html).
+   ============================================================================================================= */
+.sl-ev-min { display: none !important; }
+/* the clock sits right after the title, not pushed against the arrow */
+@media (min-width: 761px) {
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-txt { flex: 0 1 auto; max-width: 42%; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-right { flex: 1 1 auto; align-items: flex-start; padding-left: clamp(16px, 4vw, 56px); }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-lab { padding-left: 2px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-right .sl-ev-clock.sl-ev-mini { margin: 0; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-when { padding-left: 2px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-go { margin-left: auto; }
+}
+/* phones and small tablets: a smaller box; the label, then the number boxes from the left, then the time */
+@media (max-width: 760px) {
+  .sl-ev-pubwrap { width: calc(100% - 24px); margin: 8px auto 10px; }
+  .sl-ev-banner:not(.sl-ev-dense) { gap: 6px 10px; padding: 9px 10px 10px; border-radius: 14px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-art { width: 42px; height: 42px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-art svg { width: 40px; height: 40px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-txt b { font-size: 16px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-txt em { font-size: 12.5px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-right { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 4px 8px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-lab { display: block; order: 1; flex: 1 1 100%; max-width: none; font-size: 10px; line-height: 1.2; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-clock.sl-ev-mini { order: 2; flex: 0 1 300px; width: auto; max-width: 300px; margin: 0; gap: 5px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-when { order: 3; flex: 1 1 100%; text-align: left; white-space: normal; }
+  .sl-ev-mini .sl-ev-num { font-size: 20px; }
+  .sl-ev-mini .sl-ev-g { padding: 5px 2px 4px; gap: 2px; border-radius: 9px; }
+  .sl-ev-mini .sl-ev-g small { font-size: 8.5px; letter-spacing: .05em; }
+}
+@media (max-width: 400px) {
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-art { width: 34px; height: 34px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-art svg { width: 32px; height: 32px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-txt b { font-size: 15px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-txt small { font-size: 10px; letter-spacing: .05em; padding: 3px 7px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-clock.sl-ev-mini { flex-basis: 100%; max-width: 270px; gap: 4px; }
+  .sl-ev-mini .sl-ev-num { font-size: 18px; }
+}
+@media (max-width: 360px) { .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-lab { display: block; } }
+
+/* light mode: a light, snowy box with evergreen numbers (dark mode keeps the deep evergreen one) */
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas, :root:not([data-sl-theme="dark"]) .sl-ev-pill.sl-ev-pill, :root:not([data-sl-theme="dark"]) .sl-ev-pubwrap.sl-ev-t-xmas .sl-ev-pill {
+  --ev-ink: #173D29; --ev-c: #8A6A1F;
+  color: #173D29; background: linear-gradient(160deg, #FFFDF7 0%, #F1F6EA 100%); border-color: #C9D8BD;
+  box-shadow: inset 0 1px 0 #fff, 0 6px 18px rgba(36,64,42,.12);
+}
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas:hover { border-color: #A9C29A; }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-b-art svg { filter: drop-shadow(0 2px 3px rgba(23,61,41,.25)); }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-b-lab, :root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-b-when { color: #4E6A57; }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-g { background: linear-gradient(180deg, #FFFFFF, #EEF4E7); border-color: #C9D8BD; box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(36,64,42,.12); }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-g small { color: #4E6A57; }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-num, :root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-dg i { color: #173D29; }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas.sl-ev-hot .sl-ev-g[data-u="s"] .sl-ev-num { color: #A92E3E; }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-b-go { background: #216B45; color: #FFF8ED; }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas .sl-ev-b-dense { color: #173D29; }
+:root:not([data-sl-theme="dark"]) .sl-ev-banner.sl-ev-t-xmas:focus-visible { outline-color: #216B45; }

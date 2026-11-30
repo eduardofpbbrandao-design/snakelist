@@ -1,7 +1,7 @@
 // Events preview (events/*): countdown, early access, Advent Calendar claims/streaks/skips, trusted time vs. device
 // clock, subscriber-skip cap (TEST switch), grand prize, seasonal achievements, cursor customization, reduced
 // motion, phone + desktop layout, cursor-effect performance - and, without the preview switch, the PUBLIC countdown
-// only (just its own files, after the opening; no subscription / early access / Advent; minimise; zero; December).
+// only (just its own files, straight away; no subscription / early access / Advent; no minimise; zero; December).
 // Run: python3 build-site.py, then  node tests/events.js [screenshot-dir]
 // No web server needed: the repo's files are served to the browser straight from disk (page.route), and the
 // "server" Date header the app trusts is answered from the fake clock (page.clock) plus a chosen skew.
@@ -44,7 +44,9 @@ async function open(b, o) {
     localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-tour-seen', '1'); localStorage.setItem('sl-news-off', '1'); localStorage.setItem('sl-level-seen', '1');
     if (seed && !sessionStorage.getItem('seeded')) { Object.keys(seed).forEach((k) => localStorage.setItem(k, seed[k])); sessionStorage.setItem('seeded', '1'); }
   }, o.seed || null);
-  if (o.returning) await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1')); });
+  if (o.returning) await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1'));
+    // (a returning visitor has seen the Christmas welcome pop-up - tests/launch-dec1.js does the same; it would sit over the clicks here)
+    localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); });
   if (o.initScript) await p.addInitScript(o.initScript);
   if (o.time) await p.clock.install({ time: o.time });
   await p.goto(HOST + 'index.html' + (o.query == null ? '?preview=events' : o.query), { waitUntil: 'load', timeout: 120000 });
@@ -95,7 +97,8 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     ok(evFetches.length > 0 && evFetches.every((f) => PUB_OK.test(f)), 'only the countdown\'s own files are fetched: ' + evFetches.join(', '));
     ok(xmFetches.length === 0, 'nothing from christmas/ is fetched');
     const adds = await p.evaluate(() => window.__evAdds);
-    ok(adds.length > 0 && adds.every((a) => a.introDone && !a.onPhoto), 'every events/ file was requested only after the opening had finished (' + adds.length + ')');
+    // (Eduardo, 30 Nov 2026: the countdown box is there from the start - its files are fetched straight away, not after the opening)
+    ok(adds.length > 0 && !adds[0].introDone, 'the countdown\'s files are requested straight away, while the opening is still playing (' + adds.length + ')');
     ok(await p.evaluate(() => document.getElementById('sl-ev-pub').nextElementSibling === document.querySelector('.tabs')), 'banner sits right above the tabs');
     const bt = await p.textContent('#sl-ev-pub');
     ok(/SnakeList Christmas 2026/.test(bt) && /Comes December 1/.test(bt) && /Opens in/i.test(bt), 'banner: "SnakeList Christmas 2026 - Comes December 1 - Opens in"');
@@ -104,21 +107,15 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     const t = await pubText(p);
     ok(!NOADS.test(t), 'no subscription, early-access, Advent, cursor or achievements wording anywhere' + ((t.match(NOADS) || [''])[0] ? ' (found "' + t.match(NOADS)[0] + '")' : ''));
     ok(await p.evaluate(() => !document.querySelector('#sl-ev-cd .sl-ev-row, #sl-ev-cd [data-go="subscribe"], #sl-ev-cd .sl-ev-early, #sl-ev-cd .sl-ev-cta')), 'panel: no feature buttons, no early-access line, no Explore button');
-    ok(/Tue, 01 Dec 2026 00:00:00 UTC/.test(t), 'panel shows the opening time');
+    ok(/December 1, 2026|1 December 2026/.test(t) && /midnight in your own time zone/.test(t), 'panel shows the opening time: midnight 1 December in the visitor\'s own time zone');
     await shot(p, 'public-desktop-nov24-panel');
     await p.keyboard.press('Escape');
-    // minimise: remembered in this browser
-    await p.click('#sl-ev-pub .sl-ev-min');
-    ok(await p.evaluate(() => document.getElementById('sl-ev-banner').hidden && !document.getElementById('sl-ev-pill').hidden), 'the minimise button turns the banner into a slim pill');
-    ok(await p.evaluate(() => localStorage.getItem('sl-ev-cd-min')) === '"xmas2026"', 'remembered for this visitor');
-    await shot(p, 'public-desktop-minimised');
-    await p.reload({ waitUntil: 'load' });
-    await p.waitForFunction(() => window.__introDone, null, { timeout: 90000 });
-    await p.evaluate(() => { const h = document.getElementById('sl-hero'); if (h && !h.hidden) window.scrollBy(0, 400); });
-    await p.waitForSelector('#sl-ev-pill:not([hidden])', { timeout: 60000 });
-    ok(await p.evaluate(() => document.getElementById('sl-ev-banner').hidden), 'a returning visit keeps it minimised');
-    await p.click('#sl-ev-pill');
-    ok(await p.evaluate(() => !document.getElementById('sl-ev-banner').hidden && document.getElementById('sl-ev-pill').hidden && !localStorage.getItem('sl-ev-cd-min')), 'the pill brings the banner back');
+    // no minimise button: the countdown can't be closed (Eduardo, 30 Nov 2026); an old "minimised" choice is ignored
+    ok(await p.evaluate(() => !document.querySelector('#sl-ev-pub .sl-ev-min') && !document.getElementById('sl-ev-banner').hidden), 'no minimise button - the countdown box can\'t be closed');
+    await p.evaluate(() => localStorage.setItem('sl-ev-cd-min', '"xmas2026"'));
+    await p.reload({ waitUntil: 'domcontentloaded' }).catch(() => p.reload({ waitUntil: 'domcontentloaded' }));
+    await p.waitForSelector('#sl-ev-banner', { timeout: 60000 });
+    ok(await p.evaluate(() => !document.getElementById('sl-ev-banner').hidden && !!document.getElementById('sl-ev-banner').offsetHeight && localStorage.getItem('sl-ev-cd-min') === '"xmas2026"'), 'an old minimised choice is ignored (and left untouched): the box is there');
     ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
     await ctx.close();
   }
@@ -190,16 +187,12 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await p.evaluate(() => window.scrollTo(0, document.getElementById('sl-ev-pub').getBoundingClientRect().top + scrollY - 120));
     await p.waitForTimeout(300);
     ok(await noOverflow(p), 'no sideways scrolling on a phone');
-    ok(await p.evaluate(() => { const a = document.getElementById('sl-ev-banner').getBoundingClientRect(), m = document.querySelector('#sl-ev-pub .sl-ev-min').getBoundingClientRect(); return a.left >= 0 && a.right <= innerWidth && m.right <= innerWidth && m.width >= 24; }), 'banner and its minimise button fit the phone screen');
+    ok(await p.evaluate(() => { const a = document.getElementById('sl-ev-banner').getBoundingClientRect(); return a.left >= 0 && a.right <= innerWidth && !document.querySelector('#sl-ev-pub .sl-ev-min'); }), 'banner (no minimise button) button fit the phone screen');
     await shot(p, 'public-phone-dec5-banner');
     await p.click('#sl-ev-banner'); await p.waitForSelector('#sl-ev-cd .sl-ev-clock');
     ok(await p.evaluate(() => { const r = document.querySelector('#sl-ev-cd .sl-achbox').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), 'panel fits the phone');
     await shot(p, 'public-phone-dec5-panel');
     await p.keyboard.press('Escape');
-    await p.click('#sl-ev-pub .sl-ev-min');
-    await p.evaluate(() => window.scrollTo(0, document.getElementById('sl-ev-pub').getBoundingClientRect().top + scrollY - 120));
-    ok(await p.evaluate(() => { const r = document.getElementById('sl-ev-pill').getBoundingClientRect(); return r.height <= 40 && r.right <= innerWidth; }), 'minimised on a phone: one slim line');
-    await shot(p, 'public-phone-minimised');
     ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
     await ctx.close();
   }
@@ -225,7 +218,8 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
 
   console.log('--- countdown to the start of Christmas 2026 (viewer in New York)');
   {
-    const { ctx, p, errs } = await open(b, { time: T('2026-11-30T23:58:00Z'), ctx: { timezoneId: 'America/New_York' } });
+    // (Christmas starts at midnight in the visitor's own time zone: New York's midnight is 05:00 UTC)
+    const { ctx, p, errs } = await open(b, { time: T('2026-12-01T04:58:00Z'), ctx: { timezoneId: 'America/New_York' } });
     await p.waitForSelector('#sl-ev-banner');
     ok(await p.evaluate(() => /Christmas 2026/.test(document.getElementById('sl-ev-banner').textContent)), 'banner above the tabs names the event');
     ok(await p.evaluate(() => document.getElementById('sl-ev-banner').nextElementSibling === document.querySelector('.tabs')), 'banner sits right above the tabs');
@@ -233,9 +227,9 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await p.waitForSelector('#sl-ev-cd .sl-ev-clock');
     const txt = await p.textContent('#sl-ev-cd');
     ok(/Early access for subscribers/.test(txt), 'shows the "Early access for subscribers" badge');
-    ok(/EST/.test(txt) && /November 30, 2026|30 November 2026|Nov 30, 2026/.test(txt), 'start time shown in the viewer\'s local time (30 Nov, EST)');
-    ok(/Tue, 01 Dec 2026 00:00:00 UTC/.test(txt), 'and the single official UTC instant');
-    await p.clock.pauseAt(T('2026-11-30T23:59:51Z'));   // (the page took real seconds to load; from here on the clock only moves when told)
+    ok(/EST/.test(txt) && /December 1, 2026|1 December 2026|Dec 1, 2026/.test(txt) && /12:00\s?AM|00:00/.test(txt), 'start time: midnight 1 Dec in the viewer\'s local time (EST)');
+    ok(/midnight in your own time zone/.test(txt), 'and says it is midnight in the visitor\'s own time zone');
+    await p.clock.pauseAt(T('2026-12-01T04:59:51Z'));   // (the page took real seconds to load; from here on the clock only moves when told)
     await p.clock.runFor(300);
     ok(await p.evaluate(() => document.querySelector('#sl-ev-cd .sl-ev-box').classList.contains('sl-ev-final')), 'last 10 seconds: the countdown escalates (final mode)');
     ok(await p.evaluate(() => document.getElementById('sl-ev-banner').classList.contains('sl-ev-hot')), 'banner heats up in the last minute');

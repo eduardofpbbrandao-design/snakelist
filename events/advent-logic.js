@@ -33,8 +33,15 @@
   "use strict";
   var DAY = 864e5;
   function ms(x) { return typeof x === "number" ? x : Date.parse(x); }
-  function unlockAt(ev, day) { return ms(ev.advent.firstDoor) + (day - 1) * DAY; }
-  function closesAt(ev) { return ms(ev.advent.recoverUntil); }
+  // an event with local: true (Christmas 2026): door N opens at 00:00 on its day in the visitor's own time zone
+  // (events/core.js SL_EVENTS.wallMs: Settings > Time zone, else the device's). Without a page (the Node tests) the
+  // dates are read as UTC, as before.
+  function wall(ev, w) {
+    var E = typeof window !== "undefined" && window.SL_EVENTS;
+    return ev.local && E && E.wallMs ? E.wallMs(w) : w;
+  }
+  function unlockAt(ev, day) { return wall(ev, ms(ev.advent.firstDoor) + (day - 1) * DAY); }
+  function closesAt(ev) { return wall(ev, ms(ev.advent.recoverUntil)); }
   function empty() { return { doors: {}, earned: 0, earnedUsed: 0, subUsed: 0, claimed: 0 }; }
   function norm(s) {
     s = s || {};
@@ -62,8 +69,9 @@
   // the door whose own 24 hours contain `now` (0 before the first, days+1 after the last)
   function today(ev, now) {
     if (now == null) return 0;
-    var d = Math.floor((now - ms(ev.advent.firstDoor)) / DAY) + 1;
-    return d < 1 ? 0 : Math.min(d, ev.advent.days + 1);
+    if (now < unlockAt(ev, 1)) return 0;
+    for (var d = 1; d <= ev.advent.days; d++) if (now < unlockAt(ev, d + 1)) return d;
+    return ev.advent.days + 1;
   }
   function status(ev, s, day, now) {
     if (s.doors[day]) return "claimed";

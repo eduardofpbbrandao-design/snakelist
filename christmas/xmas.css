@@ -105,6 +105,9 @@ html.xm .xm-music-btn.on::after { content: ""; position: absolute; inset: -3px; 
 .xm-set-audio h3 { margin: 14px 0 8px; font: 700 13px Inter, sans-serif; }
 .xm-set-news { margin-top: 10px; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid #D8B76A; background: #123D2A; color: #FFF8ED; font: 600 13px Inter, sans-serif; cursor: pointer; }
 .xm-set-news:hover { background: #216B45; } .xm-set-news:focus-visible { outline: 3px solid #D8B76A; outline-offset: 2px; }
+/* light mode: a light button with a gold edge (dark mode keeps the evergreen one) - Eduardo, 30 Nov 2026 */
+:root:not([data-sl-theme="dark"]) .xm-set-news { background: var(--surface, #fbfdf8); color: var(--text, #24321f); border-color: #C9A656; }
+:root:not([data-sl-theme="dark"]) .xm-set-news:hover { background: var(--surface-hover, #eef3e8); }
 
 /* ============ "Show me": the ring round the thing and the note beside it ============ */
 .xm-pt-ring { position: fixed; z-index: 2400; pointer-events: none; border-radius: 12px; border: 2.5px solid #58b351;
@@ -156,6 +159,9 @@ html.xm .xm-music-btn.on::after { content: ""; position: absolute; inset: -3px; 
 
 /* ============ "Merry Christmas from SnakeList!" ============ */
 .xm-wl-card { display: flex; flex-direction: column; }
+/* sized to what it holds - no empty space under the six cards before "Explore SnakeList" (Eduardo, 30 Nov 2026) */
+.xm-panel.xm-wl-card { height: auto; max-height: min(90vh, 960px); }
+@media (max-width: 640px) { .xm-panel.xm-wl-card { height: auto; max-height: 92vh; max-height: 92dvh; } }
 .xm-wl-msg { margin: 0 0 16px; color: var(--text-muted, #5b6b55); }
 .xm-wl-sub { margin: 0 0 8px; font: 600 11px/1.3 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted, #5b6b55); }
 .xm-wl-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
@@ -168,7 +174,7 @@ html.xm .xm-music-btn.on::after { content: ""; position: absolute; inset: -3px; 
 .xm-wl-list b { font-size: 15px; color: var(--text, #24321f); }
 .xm-wl-list span { grid-column: 1; font-size: 13.5px; color: var(--text-muted, #5b6b55); }
 .xm-wl-list svg { grid-column: 2; grid-row: 1 / 3; color: var(--text-muted, #5b6b55); }
-.xm-wl-go { margin-top: auto; align-self: stretch; min-height: 48px; border-radius: 12px; border: 0; cursor: pointer; font: 600 15.5px Inter, system-ui, sans-serif;
+.xm-wl-go { margin-top: 0; flex: none; align-self: stretch; min-height: 48px; border-radius: 12px; border: 0; cursor: pointer; font: 600 15.5px Inter, system-ui, sans-serif;
   color: var(--on-fill, #fff); background: var(--gold-fill, #58b351); }
 html.xm-welcome-open .tour-layer, html.xm-welcome-open .ck-bar { visibility: hidden !important; }
 

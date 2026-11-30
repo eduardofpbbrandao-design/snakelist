@@ -4,7 +4,8 @@
    countdown.js and events.css (+ the Outfit fonts), after the opening has finished.
 
    Times are single official instants in UTC (ISO strings ending in Z). Every viewer sees them in their own
-   local time, but a door, an event or a promotion opens at the same moment for everybody.
+   local time, but a door, an event or a promotion opens at the same moment for everybody - EXCEPT an event marked
+   local: true (Christmas 2026), whose dates are wall-clock times in each visitor's own time zone (events/core.js EV.wallMs).
    The Firestore rules (firebase/firestore.rules) repeat the Advent dates - change both together. */
 (function (root) {
   "use strict";
@@ -17,7 +18,7 @@
     publicCountdown: true,
     publicEvents: ["xmas2026"],
     // is the Christmas event itself (Advent Calendar, Cabin, decorations...) switched on for everyone?
-    //   "auto" - it switches itself on at the event's start (xmas2026 start below, 1 December 00:00 Lisbon), judged
+    //   "auto" - it switches itself on at the event's start (xmas2026 start below, 1 December 00:00 in the visitor's own time zone), judged
     //            by the trusted server time (events/core.js EV.time), so nothing has to be deployed at midnight and
     //            nothing shows early. Before the start every visitor gets only the public countdown, as before.
     //            From the start the full event loads for everyone (Advent Calendar, seasonal achievements, cursor,
@@ -85,6 +86,9 @@
     events: [
       {
         id: "xmas2026", name: "SnakeList Christmas 2026", short: "Christmas 2026", theme: "xmas", firstEver: true,
+        // local: true - every date of this event (start, end, Advent doors, Christmas Day) is a WALL-CLOCK time: midnight in
+        // the visitor's own time zone (Settings > Time zone, else the device's), not one instant for everybody (Eduardo, 30 Nov 2026)
+        local: true,
         // the public countdown says only this (what the event holds is announced when it is switched on: xmasPublic)
         publicDescription: "SnakeList's very first event: Christmas with SnakeList, this December.",
         description: "The first ever SnakeList event: a 24-door Advent Calendar in the Christmas Cabin, festive decorations, streak skips and the Legendary Christmas Serpent for everyone who opens all 24 doors.",
@@ -101,8 +105,8 @@
           publicZero: "December is here!",                 // the words in the burst at zero
           after: [
             // done: the words in the burst at zero; dayOf: the countdown's greeting for the 24 hours from that moment
-            // (Christmas Day: from 25 December 00:00 Lisbon = 00:00 UTC), while the clock counts on to New Year
-            { at: "2026-12-25T00:00:00Z", label: "Time until Christmas", done: "Merry Christmas!", dayOf: "Merry Christmas from SnakeList!" },
+            // (Christmas Day: from 25 December 00:00 in the visitor's time zone), while the clock counts on to New Year
+            { at: "2026-12-25T00:00:00Z", local: true, label: "Time until Christmas", done: "Merry Christmas!", dayOf: "Merry Christmas from SnakeList!" },
             // local: true - midnight in each viewer's own time zone (not one instant for everybody)
             { at: "2027-01-01T00:00:00Z", local: true, label: "Time until New Year" }
           ]
@@ -138,7 +142,7 @@
         free: ["New Year achievements", "Fireworks decoration"], subscriber: []
       },
       {
-        id: "firstever", name: "First Ever SnakeList Event", short: "First Ever Event", theme: "xmas", meta: true, inside: "xmas2026",
+        id: "firstever", name: "First Ever SnakeList Event", short: "First Ever Event", theme: "xmas", meta: true, inside: "xmas2026", local: true,
         description: "A badge for everyone who took part in SnakeList's very first event, Christmas 2026. It can never be earned again.",
         start: "2026-12-01T00:00:00Z", end: "2027-01-01T00:00:00Z"
       },
