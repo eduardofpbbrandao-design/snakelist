@@ -11,3 +11,6 @@ __pycache__/
 
 # viewer3d.js test output
 tests/out/
+
+# Cloud Functions dependencies (npm install in firebase/functions)
+firebase/functions/node_modules/

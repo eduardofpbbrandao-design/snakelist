@@ -31,7 +31,9 @@ subscriber skips, premium decorations, cursor customization) - no "TEST MODE" la
 
 Subscriber **skips** and the **bonus rewards** of each Advent door are also checked by the server rules
 (`firebase/firestore.rules`, `isSubscriber()`), which read a custom claim `stripeRole: "subscriber"` on the
-sign-in token. The Stripe extension normally sets it; for a complimentary account set it once yourself with
+sign-in token. Our `stripeWebhook` Cloud Function (firebase/functions) sets it for paying subscribers (and keeps it
+while any `active`/`trialing` subscription document exists, so a complimentary one counts too); for a
+complimentary account set it once yourself with
 the Firebase Admin SDK (from a computer with the project's service-account key - never put that key in the app):
 
 ```js

@@ -9,7 +9,8 @@ rules_version = '2';
 //   eventProgress/{uid}/...    Advent Calendar claims and seasonal achievements (events preview)
 //   promoClaims/{uid}/...      once-per-account promotions (the Anniversary free period)
 //   prefs/{uid}                small settings saved to the account (cursor customization)
-//   customers/..., products/.. written ONLY by the Stripe "Run Payments with Stripe" extension (server side)
+//   customers/{uid}/...        SnakeList Plus: written ONLY by our Cloud Functions (firebase/functions, Admin SDK)
+//   stripeEvents/{id}          webhook events already handled (server only, nobody can read or write it)
 //
 // The Advent dates below must match events/config.js (xmas2026: door N opens 2026-12-01 00:00 local time + N-1 days
 // (checked here as 00:00Z +- the time-zone margins, zoneEarly/zoneLate),
@@ -25,7 +26,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isUser(uid) { return signedIn() && request.auth.uid == uid; }
     function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
-    // set on the ID token by the Stripe extension from the product's metadata (firebaseRole: "subscriber")
+    // set on the ID token by the stripeWebhook Cloud Function while a subscription is active or trialing
     function isSubscriber() { return signedIn() && request.auth.token.get('stripeRole', '') == 'subscriber'; }
 
     // ---------------------------------------------------------------- saved lists (as before)
@@ -147,19 +148,15 @@ service cloud.firestore {
                    && (!('cursor' in request.resource.data) || (request.resource.data.cursor is map && request.resource.data.cursor.size() <= 4));
     }
 
-    // ---------------------------------------------------------------- payments (Stripe extension)
-    // Only the extension (Admin SDK, which ignores these rules) writes subscriptions and payments.
+    // ---------------------------------------------------------------- payments (Cloud Functions + Stripe)
+    // Only the functions in firebase/functions (Admin SDK, which ignores these rules) write here: the Stripe
+    // customer id, and each subscription after Stripe confirms it (stripeWebhook). Checkout is opened by calling
+    // the createCheckoutSession function - the app itself never writes anything under customers/.
     match /customers/{uid} {
       allow read: if isUser(uid);
       allow write: if false;
-      match /checkout_sessions/{id} { allow read, create: if isUser(uid); allow update, delete: if false; }
       match /subscriptions/{id} { allow read: if isUser(uid); allow write: if false; }
-      match /payments/{id} { allow read: if isUser(uid); allow write: if false; }
     }
-    match /products/{id} {
-      allow read: if true;
-      match /prices/{p} { allow read: if true; }
-      match /tax_rates/{t} { allow read: if true; }
-    }
+    match /stripeEvents/{id} { allow read, write: if false; }
   }
 }

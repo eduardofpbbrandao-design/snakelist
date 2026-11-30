@@ -1,0 +1,85 @@
+/* SnakeList Cloud Functions (2nd gen) - SnakeList Plus payments with Stripe.
+   Replaces the Firebase extension "Run Payments with Stripe" (Firebase Extensions shut down on 31 March 2027 -
+   see firebase/STRIPE-MIGRATION.md). The logic is in payments.js; this file only wires it to Firebase.
+
+   createCheckoutSession  callable, signed in: opens Stripe Checkout for the ONE allowed price (STRIPE_PRICE_ID)
+   createPortalSession    callable, signed in: Stripe's customer portal (cancel, card, invoices) for that account
+   stripeWebhook          HTTPS: Stripe tells us about payments; signature checked; writes
+                          customers/{uid}/subscriptions/{id} and the stripeRole custom claim
+
+   Secrets live in Google Secret Manager, never in this repo:
+     firebase functions:secrets:set STRIPE_SECRET_KEY
+     firebase functions:secrets:set STRIPE_WEBHOOK_SECRET
+   Settings (asked for on the first deploy, then kept in functions/.env.snakelist-7f5b4 - not secret): see DEPLOY.md */
+"use strict";
+
+const { onCall, onRequest, HttpsError } = require("firebase-functions/v2/https");
+const { setGlobalOptions, logger } = require("firebase-functions/v2");
+const { defineSecret, defineString, defineBoolean } = require("firebase-functions/params");
+const { initializeApp } = require("firebase-admin/app");
+const { getFirestore, Timestamp, FieldValue } = require("firebase-admin/firestore");
+const { getAuth } = require("firebase-admin/auth");
+const Stripe = require("stripe");
+const { makePayments, PaymentError } = require("./payments");
+
+// keep in step with events/config.js subscription.stripe.region
+const REGION = "europe-west1";
+setGlobalOptions({ region: REGION, maxInstances: 5 });
+
+const STRIPE_SECRET_KEY = defineSecret("STRIPE_SECRET_KEY");
+const STRIPE_WEBHOOK_SECRET = defineSecret("STRIPE_WEBHOOK_SECRET");
+const STRIPE_PRICE_ID = defineString("STRIPE_PRICE_ID", {
+  default: "price_1Uhap3Rrk4Su0TFbGHLi2gyQ",
+  description: "The only Stripe price people can buy (SnakeList Plus, EUR 4.99 a year)"
+});
+const CHECKOUT_OPEN_TO = defineString("CHECKOUT_OPEN_TO", {
+  default: "admins",
+  description: "\"admins\" = only accounts in Firestore admins/{uid} can open checkout (testing); \"everyone\" = all signed-in accounts"
+});
+const STRIPE_AUTOMATIC_TAX = defineBoolean("STRIPE_AUTOMATIC_TAX", { default: false, description: "Use Stripe Tax at checkout (needs Stripe Tax set up)" });
+const ALLOW_LOCALHOST_URLS = defineBoolean("ALLOW_LOCALHOST_URLS", { default: true, description: "Also allow http://localhost return addresses (testing)" });
+const ALLOW_LIVE_MODE = defineBoolean("ALLOW_LIVE_MODE", { default: false, description: "Must be true before a live Stripe key can take real money" });
+
+initializeApp();
+let client = null;
+const payments = makePayments({
+  stripe: () => client || (client = new Stripe(STRIPE_SECRET_KEY.value())),
+  db: getFirestore(),
+  auth: getAuth(),
+  ts: (s) => Timestamp.fromMillis(s * 1000),
+  serverTime: () => FieldValue.serverTimestamp(),
+  config: () => ({
+    priceId: STRIPE_PRICE_ID.value(),
+    checkoutOpenTo: CHECKOUT_OPEN_TO.value(),
+    automaticTax: STRIPE_AUTOMATIC_TAX.value(),
+    allowLocalhost: ALLOW_LOCALHOST_URLS.value(),
+    allowLive: ALLOW_LIVE_MODE.value(),
+    secretKey: STRIPE_SECRET_KEY.value(),
+    webhookSecret: STRIPE_WEBHOOK_SECRET.value()
+  }),
+  log: logger
+});
+
+// a callable's errors reach the app as { code, message }; anything unexpected is logged and stays vague
+const callable = (fn) => async (request) => {
+  try { return await fn(request); } catch (e) {
+    if (e instanceof PaymentError) throw new HttpsError(e.code, e.message);
+    logger.error("payments error", { message: e && e.message, type: e && e.type });
+    throw new HttpsError("internal", "Checkout couldn't start - please try again. Nothing was charged.");
+  }
+};
+
+exports.createCheckoutSession = onCall({ secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET] }, callable(payments.createCheckoutSession));
+exports.createPortalSession = onCall({ secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET] }, callable(payments.createPortalSession));
+
+exports.stripeWebhook = onRequest({ secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET] }, async (req, res) => {
+  if (req.method !== "POST") { res.status(405).send("POST only"); return; }
+  try {
+    const r = await payments.handleWebhook(req.rawBody, req.get("stripe-signature"));
+    res.status(r.status).send(r.body);
+  } catch (e) {
+    // a 500 makes Stripe send the event again later
+    logger.error("webhook failed", { message: e && e.message });
+    res.status(500).send("error");
+  }
+});
