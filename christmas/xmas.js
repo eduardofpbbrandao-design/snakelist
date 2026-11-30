@@ -587,8 +587,10 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   };
 
   /* ================= Christmas audio: the fireplace and the Christmas music, mixed together =================
-     The music is real recorded performances of Christmas songs (Kevin MacLeod, incompetech.com, CC BY 4.0 - see
-     CREDITS.txt): a playlist that plays in order and repeats, streamed from christmas/music/ and loaded only when
+     The music is real recorded performances of Christmas songs (Kevin MacLeod, incompetech.com, CC BY 4.0, and -
+     since 2026-11-30 - three public-domain recordings by United States Air Force bands; see CREDITS.txt for every
+     source and licence. Famous modern recordings such as "All I Want for Christmas Is You" are copyrighted and can't
+     be used): a playlist that plays in order and repeats, streamed from christmas/music/ and loaded only when
      the music button is first pressed (nothing is preloaded). It goes through Web Audio, so its volume works on
      iPad / iPhone too (Safari ignores an audio element's own volume). The fire is made on the spot with Web Audio.
      The fire sits in the background and the music on top; each has its own volume. Volumes are kept in
@@ -628,7 +630,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     function emit() { ls.forEach(function (f) { try { f(st); } catch (e) {} }); }
 
     /* ---- the songs: recordings, one after another, then round again ---- */
-    var SONGS = ["jingle-bells", "we-wish-you", "deck-the-halls", "o-christmas-tree", "silent-night"];
+    var SONGS = ["jingle-bells", "we-wish-you", "hark-the-herald", "deck-the-halls", "o-holy-night", "o-christmas-tree", "the-first-noel", "silent-night"];
     var el = null, song = 0, ext = null;
     function songUrl(i) {
       if (!ext) {

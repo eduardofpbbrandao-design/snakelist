@@ -8,7 +8,8 @@
  "display": "standalone",
  "display_override": [
   "window-controls-overlay",
-  "standalone"
+  "standalone",
+  "minimal-ui"
  ],
  "orientation": "any",
  "related_applications": [
@@ -27,19 +28,19 @@
  ],
  "icons": [
   {
-   "src": "icon-192-b.png",
+   "src": "icon-192-b.png?v=aadc9cdc",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-512-b.png",
+   "src": "icon-512-b.png?v=a5937fd7",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-maskable-512-b.png",
+   "src": "icon-maskable-512-b.png?v=53fe93ef",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
