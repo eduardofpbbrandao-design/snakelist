@@ -21624,9 +21624,11 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   // version 3: photos are looked up again, now only ones marked as a live snake come first
   // (version 2 dropped maps saved by older versions)
-  if ((store("sl-xphoto-v") || 0) < 3) {
+  // version 4 (photo pass, Nov 2026): only a sighting marked "Alive" - iNaturalist's species photo and Wikipedia's picture
+  // were often a dead or museum snake for rare species, so they are no longer used (an honest "no photo" instead)
+  if ((store("sl-xphoto-v") || 0) < 4) {
     X = window.SL_EXTRA_PHOTOS = {};
-    store("sl-xphoto", X); store("sl-xphoto-v", 3);
+    store("sl-xphoto", X); store("sl-xphoto-v", 4);
   }
   var xs = document.createElement("style"); document.head.appendChild(xs);
   function applyX() {
@@ -21642,7 +21644,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (window.SL_NOPHOTO_ON && window.SL_NOPHOTO_ON() && window.SL_REFRESH) { clearTimeout(refreshT); refreshT = setTimeout(window.SL_REFRESH, 1500); }
   }
   function bestSighting(t) {
-    return getJSON(INAT + "observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=3&taxon_id=" + t.id).then(function (d) {
+    return getJSON(INAT + "observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=3&photo_license=cc0,cc-by,cc-by-sa&taxon_id=" + t.id).then(function (d) {
       var o = (d.results || []).filter(function (x) { return x.photos && x.photos[0] && x.photos[0].url && !(x.taxon && x.taxon.id !== t.id && x.taxon.rank === "species"); })[0];
       if (!o) return 0;
       var ph = o.photos[0];
@@ -21658,15 +21660,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     // first a sighting people marked "Alive" (never a dead snake), then iNaturalist's chosen
     // photo of the species, then Wikipedia's
     return taxonOf(s.sci).then(function (t) {
-      return (t ? bestSighting(t) : Promise.resolve(0)).then(function (v) {
-        if (v) return v;
-        if (t && t.photo && !notPhoto(t.photo)) return { url: t.photo, credit: (t.credit || "iNaturalist").replace(/^\(c\)\s*/i, "") };
-        return wiki(s.sci).then(function (w) {
-          var img = w && (w.originalimage || w.thumbnail);
-          var src = w && w.thumbnail ? w.thumbnail.source : img && img.source;
-          return img && !notPhoto(img.source) && !notPhoto(src) ? { url: src, credit: "Wikipedia" } : 0;
-        });
-      });
+      return (t ? bestSighting(t) : Promise.resolve(0)).then(function (v) { return v && !notPhoto(v.url) ? v : 0; });
     }).then(function (v) { X[id] = v; store("sl-xphoto", X); if (v) found(); }, function () { delete asked[id]; });
   }
   if (!("IntersectionObserver" in window)) return;
