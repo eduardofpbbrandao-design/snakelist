@@ -3739,7 +3739,7 @@ const SPECIES_LOOK = {
   // v6.45: the Brazilian rainbow boa's back is a chain of big black rings (they were small dots on a plain orange body), its
   // flanks dark spots with a pale crescent above, its crown three dark lines
   'epicrates-cenchria': { h: {}, colors: { dorsal: '#b0602c', lateral: '#ae6430' }, patch: (q) => { const P = q.pattern || [];
-    if (P[0]) Object.assign(P[0], { wid: 0.36, len: 0.95, count: 26, color: '#c27434', edge: 0.16 });
+    if (P[0]) Object.assign(P[0], { wid: 0.5, len: 1.25, count: 24, color: '#c27434', edge: 0.24 });
     if (P[1]) Object.assign(P[1], { wid: 0.15, len: 0.5, count: 26, inner: { r: 0.45, color: '#e0a868' } });
     P.push({ type: 'line', p0: [0.3, 0.1], p1: [1.1, 0.12], wid: 0.025, color: '#2a1a12', mirror: true }); } },
   // v6.45: the Burmese python is golden tan between its dark brown, black-edged blotches - it read as cream with brick-red
@@ -3750,6 +3750,7 @@ const SPECIES_LOOK = {
   // white line low on each flank
   'echis-carinatus': { h: {}, colors: { dorsal: '#8e6e50', lateral: '#8a6c50' }, patch: (q) => { const P = q.pattern || [];
     if (P[0]) Object.assign(P[0], { color: '#e4d4b2', edgeColor: '#4a3626', edge: 0.2, wid: 0.16 }); if (P[1]) P[1].color = '#5a4432'; if (P[2]) Object.assign(P[2], { color: '#f0e6d0', wid: 0.045 }); } },
+  'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#8e6c40'; if (l.color === '#9c7b4a') l.color = '#86663e'; } } }, // (v6.45: wild ball pythons' blotches a duller olive-brown, not bright tan)
   // the inland taipan against its SnakeList photo (will-hunt) and the Australian Museum account: a deep, rounded "coffin" head
   // (deeper than the body's own depth, the snout high and rounded), glossy smooth scales, and a warmer olive-brown
   // (v5.93: against research-grade iNaturalist photos of adults: a longer, less bulbous head - deep, but the snout tapering to a
@@ -3795,6 +3796,13 @@ const AUTO_FIX = {
   // ring, not bright yellow eyes
   'natrix-natrix': { h: { lipColor: '#ece6ca', iris: '#4e3e24', irisInner: '#b8903e' } },
   'thamnophis-sirtalis': { h: { iris: '#4a3e2c', irisInner: '#9a7c44' } },
+  // yellow anaconda: olive-yellow, crowded with black blotches and saddles, round black flank spots (were tall slots), black
+  // stripes on the head (through the eye and down the crown)
+  'eunectes-notaeus': { d: '#a08c46', lat: '#9c8844', t: 'uniform', pat: [
+    { type: 'line', p0: [0.3, 0.3], p1: [1.5, 0.42], wid: 0.03, color: '#17130c', mirror: true }, { type: 'line', p0: [0.25, 0.06], p1: [1.4, 0.1], wid: 0.03, color: '#17130c', mirror: true },
+    { type: 'blotch', t: [0.04, 0.97], count: 44, a: 0.12, mirror: true, alt: true, wid: 0.18, len: 0.6, shape: 'round', color: '#17130c', warp: 0.5, jit: 0.25, sj: 0.3 },
+    { type: 'blotch', t: [0.04, 0.97], count: 44, a: 0.5, mirror: true, wid: 0.1, len: 0.7, shape: 'round', color: '#17130c', warp: 0.5, jit: 0.3, sj: 0.3 }] },
+  'naja-haje': { d: '#3a2e24', lat: '#3e3226', h: { iris: '#2a221c', irisInner: '#4a3a2c' } }, // Egyptian cobra: dark brown to near-black, dark eyes
 };
 function fixAuto(p, id) {
   const F = AUTO_FIX[id]; if (!F || !p || !p.auto) return p;

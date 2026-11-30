@@ -887,7 +887,10 @@ longer has a bright rim; a whole-lip pale colour (lipFull) stops just under the 
 | echis-carinatus (Saw-scaled Viper) | 6 iNat photos | Pattern was too faint: warmer brown, pale dark-edged saddles, bright wavy flank line |
 | natrix-natrix (Grass Snake) | 6 iNat photos | Cream-white lip scales with black sutures; dark iris with a gold ring |
 | thamnophis-sirtalis, dendroaspis-polylepis, lampropeltis-triangulum | 6 iNat photos each | Dark eyes (were bright yellow or pale-ringed) |
-| agkistrodon-piscivorus, boa-constrictor, bitis-arietans, crotalus-atrox, crotalus-adamanteus, crotalus-cerastes, naja-naja, ophiophagus-hannah, pantherophis-guttatus, morelia-spilota, dispholidus-typus | 6 iNat photos each | Checked, no change this round (colours and pattern type match; notes: puff adder's chevrons read as crossbands from the side, rattlesnake diamonds read as zigzags from the side) |
+| eunectes-notaeus (Yellow Anaconda) | 6 iNat photos | Olive-yellow crowded with black blotches, round black flank spots (were slots), black head stripes |
+| python-regius (Ball Python) | 6 iNat photos | Blotches duller olive-brown, not bright tan |
+| naja-haje (Egyptian Cobra) | 6 iNat photos | Dark brown to near-black, dark eyes (was mid brown) |
+| agkistrodon-piscivorus, boa-constrictor, bitis-arietans, crotalus-atrox, crotalus-adamanteus, crotalus-cerastes, bitis-gabonica, naja-naja, ophiophagus-hannah, pantherophis-guttatus, morelia-spilota, dispholidus-typus | 6 iNat photos each | Checked, no change this round (colours and pattern type match; notes: puff adder's chevrons read as crossbands from the side, rattlesnake diamonds read as zigzags from the side) |
 
-So far 26 species really checked this way (15 changed). The other ~4,200 have not been checked against several
+So far 30 species really checked this way (19 changed); each change was rendered again and compared. The other ~4,200 have not been checked against several
 references yet; the next ones are the rest of the 150 most-viewed (list in fame order), then whole genera.
