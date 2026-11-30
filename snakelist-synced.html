@@ -27541,7 +27541,7 @@ window.SL_welcome = function (u, back) {
       if (el.classList.contains("sl-tagrow")) { x = 0; y = 0; }
       var es = td;
       if (!el.classList.contains("td-card-btn")) { var k = id + "~" + i; el.setAttribute("data-pop", k); es = '#fav-layer [data-pop="' + k + '"]'; }
-      css += es + "{transform-origin:" + (cx - x) + "px " + (cy - y) + "px" + (popped ? ";transform:translateY(-3px) scale(1.035)" : "") + "}";
+      css += es + "{transform-origin:" + (cx - x) + "px " + (cy - y) + "px" + (popped ? ";transform:translateY(-3px)" : "") + "}";
     });
     return css;
   }
@@ -27556,7 +27556,7 @@ window.SL_welcome = function (u, back) {
     var keep = shrink.css; // the cards still shrinking back keep their growth points
     if (!c || !c.offsetParent) { popSt.textContent = keep; popPrev = ""; return; }
     var sel = popSel(popId), td = '#td-layer [data-card="' + popId + '"]', motion = !still.matches;
-    var css = sel + "{z-index:4;box-shadow:0 10px 24px rgba(20,50,25,0.22),0 3px 8px rgba(20,50,25,0.12)" + (motion ? ";transform:translateY(-3px) scale(1.035)" : "") + "}";
+    var css = sel + "{z-index:4;box-shadow:0 10px 24px rgba(20,50,25,0.22),0 3px 8px rgba(20,50,25,0.12)" + (motion ? ";transform:translateY(-3px)" : "") /* (ui-pass, Eduardo: "the tags fly away and snap back" - the card and the tags laid over it now only lift together by the same 3 px (no grow around a far-away point), so they can never drift apart) */ + "}";
     if (motion) css += partsCss(popId, true); // the layers' parts grow from the card's middle point (v4.92: no snapping it flat to measure)
     if (instant) {
       // the layers were just redrawn: straight back to popped out, without playing the grow again
