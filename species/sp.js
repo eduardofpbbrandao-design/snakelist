@@ -376,7 +376,10 @@ n.innerHTML='Your email app should open with it ready to send. If it didn’t, <
 (function(){var on=!!window.SL_XMAS_FORCE,K="sl-xmas-preview",L=location,XL=[1796083200000,1798761600000],S=null,LS=null,off=false;try{S=window.sessionStorage;LS=window.localStorage;var m=/[?&](?:christmas(?:=([^&#]*))?|theme=christmas)(?=[&#]|$)/.exec(L.search);
 if(m){if(m[1]==="off"||m[1]==="0")S.setItem(K,"0");else S.setItem(K,"1");var u=new URL(L.href);u.searchParams.delete("christmas");if(u.searchParams.get("theme")==="christmas")u.searchParams.delete("theme");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 off=S.getItem(K)==="0";on=on||S.getItem(K)==="1"}catch(e){}
-function inWin(t){return!!XL&&t>=XL[0]&&t<XL[1]}
+function zo(z,t){try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:z,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(new Date(t)).forEach(function(p){o[p.type]=+p.value});return Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second)-Math.floor(t/1e3)*1e3}catch(e){return-new Date(t).getTimezoneOffset()*6e4}}
+function wall(w){if(!w)return w;var z="";try{z=LS&&LS.getItem("sl-tz")||"";if(z)new Intl.DateTimeFormat("en",{timeZone:z})}catch(e){z=""}try{z=z||Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+if(!z)return w+new Date(w).getTimezoneOffset()*6e4;var a=zo(z,w),t=w-a,b=zo(z,t);if(b!==a)t=w-b;return Math.max(t,w-504e5)}
+function inWin(t){return!!XL&&t>=wall(XL[0])&&t<wall(XL[1])}
 function guess(){try{var k=+(LS&&LS.getItem("sl-ev-skew"))||0,t=Date.now()+k,v=+(S&&S.getItem("sl-xmas-veto"))||0;return inWin(t)&&!(v&&t<v)}catch(e){return false}}
 var d=document,h=d.documentElement,root=new URL("../",document.currentScript&&document.currentScript.src||L.href).href,kind=(L.href.indexOf(root+"species/")===0?"xm-sp":"xm-site");
 function load(live,early){if(window.XM)return;window.XM={root:root+"christmas/",kind:kind,forced:!!window.SL_XMAS_FORCE,live:!!live,auto:!!live&&!on};h.classList.add("xm",kind);

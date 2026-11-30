@@ -21,7 +21,7 @@
   // Christmas (and its Cabin) only where the Christmas event is switched on for this viewer
   function shownEvent(id) { return !(id === "xmas2026" && !EV.xmasOn()) && !!EV.event(id); }
   function defs() { return CFG.achievements.filter(function (a) { return shownEvent(a.event); }); }
-  function inWindow(ev, now) { return now != null && now >= EV.ms(ev.start) && now < EV.ms(ev.end); }
+  function inWindow(ev, now) { return now != null && now >= EV.evMs(ev, "start") && now < EV.evMs(ev, "end"); }
   function dayKey(t) { var d = new Date(t); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   // the numbers each achievement is measured against
   function stats() {
@@ -34,7 +34,7 @@
     s.cabinVisit = vis.cabin ? 1 : 0;
     // achievements of the app itself dated inside an event's window (New Year: Fresh Start; anniversary: Collector)
     var dates = EV.ls.get("sl-ach-dates", {}) || {};
-    function achIn(id) { var ev = EV.event(id); if (!ev) return 0; var n0 = EV.ms(ev.start), n1 = EV.ms(ev.end); return Object.keys(dates).filter(function (k) { var t = Date.parse(dates[k]); return isFinite(t) && t >= n0 && t < n1; }).length; }
+    function achIn(id) { var ev = EV.event(id); if (!ev) return 0; var n0 = EV.evMs(ev, "start"), n1 = EV.evMs(ev, "end"); return Object.keys(dates).filter(function (k) { var t = Date.parse(dates[k]); return isFinite(t) && t >= n0 && t < n1; }).length; }
     s.nyAch = achIn("newyear2027") ? 1 : 0; s.annAch = achIn("anniversary2027");
     // the Cabin: what is unlocked (free rewards + the grand prize; subscriber extras don't count) and what is shown
     var inv = []; try { inv = EV.advent && EV.advent.inventory ? EV.advent.inventory() || [] : []; } catch (e) { inv = []; }
@@ -67,7 +67,7 @@
     if (an && inWindow(an, now)) { var ak = dayKey(now); vis.annDays = vis.annDays || {}; if (!vis.annDays[ak]) { vis.annDays[ak] = 1; ch = true; } }
     // Welcome Home: the Christmas Cabin on screen while the event is open
     var cab = D.getElementById("xm-cabin");
-    if (!vis.cabin && cab && cab.offsetParent !== null && xm && now >= EV.ms(xm.earlyAccess || xm.start) && now < EV.ms(xm.end)) { vis.cabin = new Date(now).toISOString(); ch = true; }
+    if (!vis.cabin && cab && cab.offsetParent !== null && xm && now >= EV.evMs(xm, xm.earlyAccess ? "earlyAccess" : "start") && now < EV.evMs(xm, "end")) { vis.cabin = new Date(now).toISOString(); ch = true; }
     if (ch) EV.ls.set(VIS, vis);
   }
   function evaluate() {
@@ -81,7 +81,7 @@
         if (value(a, s) < a.goal) return;
         // nothing is earned from a time we can't trust, or before the event starts
         if (s.now == null) return;
-        if (ev && s.now < EV.ms(ev.start)) return;
+        if (ev && s.now < EV.evMs(ev, "start")) return;
         earned[a.id] = new Date(s.now).toISOString(); fresh.push(a);
       });
     }
@@ -120,13 +120,13 @@
   /* ---------------- for the Achievements panel ---------------- */
   function dateRange(ev) {
     var o = { day: "numeric", month: "short", year: "numeric" };
-    return EV.localTime(ev.start, o) + " – " + EV.localTime(EV.ms(ev.end) - 1, o);
+    return EV.localTime(EV.evMs(ev, "start"), o) + " – " + EV.localTime(EV.evMs(ev, "end") - 1, o);
   }
   var SUB = { xmas2026: "Christmas 2026", newyear2027: "New Year 2026–2027", anniversary2027: "Anniversary 2027", halloween2027: "Halloween 2027", snakeday2027: "World Snake Day 2027" };
   var ORDER = ["xmas2026", "newyear2027", "anniversary2027", "halloween2027", "snakeday2027"];
   function item(a, s) {
     var ev = EV.event(a.event), now = s.now, got = earned[a.id] != null;
-    var ended = now != null && now >= EV.ms(ev.end), before = now == null || now < EV.ms(ev.start), have = Math.min(value(a, s), a.goal);
+    var ended = now != null && now >= EV.evMs(ev, "end"), before = now == null || now < EV.evMs(ev, "start"), have = Math.min(value(a, s), a.goal);
     var cat = a.cat || "seasonal";
     if (ended && cat === "seasonal") cat = "legacy";
     return { id: a.id, cat: cat, sub: (SUB[a.event] || ev.short) + (cat === "legacy" ? " · Limited edition" : ""), event: a.event, eventStart: ev.start,

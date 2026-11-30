@@ -34,8 +34,34 @@
   EV.ms = function (x) { return typeof x === "number" ? x : Date.parse(x); };
   // a moment that is the same WALL-CLOCK time everywhere ({ at, local: true }, e.g. New Year's midnight): the date and
   // time written in `at` (read as UTC) become that date and time in the viewer's own time zone. Otherwise the instant.
-  EV.localWall = function (x) { var d = new Date(EV.ms(x)); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()).getTime(); };
-  EV.atMs = function (a) { return a && a.local ? EV.localWall(a.at) : EV.ms(a && a.at); };
+  // Since 30 Nov 2026 (Eduardo): "local" means the time zone chosen in Settings > Time zone, else this device's own
+  // (EV.tzName below) - Christmas starts at midnight 1 December wherever the visitor is.
+  var FMT = {};
+  function zoneParts(z, t) {
+    var f = FMT[z]; if (!f) f = FMT[z] = new Intl.DateTimeFormat("en-US", { timeZone: z, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" });
+    var o = {}; f.formatToParts(new Date(t)).forEach(function (p) { o[p.type] = +p.value; }); return o;
+  }
+  // the zone's offset from UTC at instant t, in ms (Europe/Lisbon in December: 0; Pacific/Auckland: +13 h)
+  EV.tzOffset = function (z, t) {
+    try { if (!z) throw 0; var o = zoneParts(z, t); return Date.UTC(o.year, o.month - 1, o.day, o.hour % 24, o.minute, o.second) - Math.floor(t / 1000) * 1000; }
+    catch (e) { return -new Date(t).getTimezoneOffset() * 60000; }
+  };
+  // a wall-clock time (written as UTC in config.js: "2026-12-01T00:00:00Z" = 1 December 00:00) -> the instant it is that
+  // time in zone z (default: the zone in use). Never earlier than UTC+14 (the earliest zone on Earth) allows.
+  var WC = {};
+  EV.wallMs = function (x, z) {
+    var w = EV.ms(x); z = z || EV.tzName();
+    var k = z + "|" + w; if (WC[k] != null) return WC[k];
+    var o1 = EV.tzOffset(z, w), t = w - o1, o2 = EV.tzOffset(z, t);
+    if (o2 !== o1) t = w - o2;
+    t = Math.max(t, w - 14 * 36e5);
+    return (WC[k] = t);
+  };
+  EV.localWall = function (x) { return EV.wallMs(x); };
+  EV.atMs = function (a) { return a && a.local ? EV.wallMs(a.at) : EV.ms(a && a.at); };
+  // an event's start / end / earlyAccess / countdownFrom as an instant: for an event with local: true (Christmas) the
+  // wall-clock time in the viewer's zone, else the one instant written in config.js
+  EV.evMs = function (ev, k) { var v = ev && ev[k]; if (v == null) return null; return ev.local ? EV.wallMs(v) : EV.ms(v); };
   EV.event = function (id) { return CFG.events.filter(function (e) { return e.id === id; })[0] || null; };
   // the events this page may show: all of them in the preview, only config.js publicEvents in public mode
   function shown(e) { return !PUB || (CFG.publicEvents || []).indexOf(e.id) >= 0; }
@@ -46,7 +72,7 @@
     if (!PUB) return true;
     var c = CFG.xmasPublic; if (c === true) return true; if (c !== "auto") return false;
     if (now === undefined) now = EV.time.now();
-    var x = EV.event("xmas2026"); return !!x && now != null && now >= EV.ms(x.start);
+    var x = EV.event("xmas2026"); return !!x && now != null && now >= EV.evMs(x, "start");
   };
   // what opens the Christmas event from the countdown's button, or null when nothing can (then no button is shown):
   // in the preview the Advent Calendar; in public mode only once the event is switched on (EV.xmasOn) AND it is there
@@ -120,7 +146,7 @@
   EV.phase = function (ev, now, subscriber) {
     if (typeof ev === "string") ev = EV.event(ev);
     if (!ev || now == null) return "unknown";
-    var s = EV.ms(ev.start), e = EV.ms(ev.end), ea = ev.earlyAccess ? EV.ms(ev.earlyAccess) : null;
+    var s = EV.evMs(ev, "start"), e = EV.evMs(ev, "end"), ea = ev.earlyAccess ? EV.evMs(ev, "earlyAccess") : null;
     if (now >= e) return "ended";
     if (now >= s) return "live";
     if (subscriber && ea != null && now >= ea) return "early";
@@ -130,20 +156,19 @@
   // the event the homepage countdown is about: the soonest one (not a meta badge) that hasn't ended and whose countdown has begun
   EV.featured = function (now) {
     if (now == null) now = EV.time.display();
-    var list = CFG.events.filter(function (e) { return !e.meta && shown(e) && now < EV.ms(e.end) && now >= EV.ms(e.countdownFrom || e.start) - 0; });
-    list.sort(function (a, b) { return EV.ms(a.start) - EV.ms(b.start); });
+    var list = CFG.events.filter(function (e) { return !e.meta && shown(e) && now < EV.evMs(e, "end") && now >= EV.evMs(e, e.countdownFrom ? "countdownFrom" : "start"); });
+    list.sort(function (a, b) { return EV.evMs(a, "start") - EV.evMs(b, "start"); });
     return list[0] || null;
   };
   EV.upcoming = function (now) {
     if (now == null) now = EV.time.display();
-    return CFG.events.filter(function (e) { return !e.meta && shown(e) && now < EV.ms(e.end); }).sort(function (a, b) { return EV.ms(a.start) - EV.ms(b.start); });
+    return CFG.events.filter(function (e) { return !e.meta && shown(e) && now < EV.evMs(e, "end"); }).sort(function (a, b) { return EV.evMs(a, "start") - EV.evMs(b, "start"); });
   };
   // the time zone every event and door time is shown in: the one chosen in Settings (window.SL_TZ in the app,
   // localStorage sl-tz), else "Automatic" = this device's own. Said in words next to a time ("your local time, Europe/Lisbon")
   function tzOk(z) { if (!z || typeof z !== "string") return false; try { new Intl.DateTimeFormat("en", { timeZone: z }); return true; } catch (e) { return false; } }
   EV.tzDevice = function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } };
   EV.tzChosen = function () {
-    if (!window.__slCdFinPv) return ""; // (the time zone setting is part of the countdown finale preview for now)
     if (window.SL_TZ && window.SL_TZ.chosen) return window.SL_TZ.chosen();
     var z = ""; try { z = localStorage.getItem("sl-tz") || ""; } catch (e) {}
     return tzOk(z) ? z : "";
@@ -158,7 +183,7 @@
     catch (e) { try { delete o.timeZone; return new Date(EV.ms(t)).toLocaleString(undefined, o); } catch (e2) { return new Date(EV.ms(t)).toString(); } }
   };
   // Settings changed the time zone: everything that shows a time redraws (countdown.js listens for "tz")
-  D.addEventListener("sl-tz-changed", function () { EV.emit("tz", EV.tzName()); });
+  D.addEventListener("sl-tz-changed", function () { WC = {}; EV.emit("tz", EV.tzName()); });
 
   /* ---------------- account (Firebase, through the app's own SL_FB) ---------------- */
   var A = { uid: null, db: null, unsubSub: null };
@@ -260,8 +285,10 @@
     A.uid = undefined; authTick();                // a signed-in account's subscription is looked up now (verified only)
     EV.emit("live", true);
   }
+  // the decorations' window (tools/xmas_loader.js): wall-clock times, midnight in the visitor's own time zone
+  function xmWin() { var W = window.SL_XMAS_WINDOW; return W ? [W[0] ? EV.wallMs(W[0]) : 0, EV.wallMs(W[1])] : null; }
   function decorations(now) {
-    var W = window.SL_XMAS_WINDOW; if (!W || now == null || CFG.xmasPublic === false) return;
+    var W = xmWin(); if (!W || now == null || CFG.xmasPublic === false) return;
     if (now >= W[0] && now < W[1]) { if (!window.XM && !window.SL_XMAS_OFF && window.SL_XMAS_LIVE) window.SL_XMAS_LIVE(now); return; }
     // on too early (this device's clock is ahead, and nobody asked for the preview): off again, with one reload
     if (now < W[0] && window.XM && window.XM.auto) {
@@ -272,10 +299,27 @@
       location.reload();
     }
   }
+  /* the countdown reaching zero with the page open (Eduardo, 30 Nov 2026): SnakeList reopens itself straight into the
+     Christmas opening - one reload, from the top of the page, so the Christmas cover, logo and welcome are there from the
+     first frame (tools/xmas_loader.js writes them in before the page draws). Once per start (sessionStorage), never in a loop. */
+  var wasOff = null;
+  function reopen() {
+    var x = EV.event("xmas2026"), k = "sl-xmas-reopened", v = String(x ? EV.evMs(x, "start") : 0);
+    try { if (sessionStorage.getItem(k) === v) return false; sessionStorage.setItem(k, v); sessionStorage.removeItem("sl-xmas-veto"); sessionStorage.removeItem("sl-xmas-vetoed"); } catch (e) { return false; }
+    try { history.scrollRestoration = "manual"; } catch (e) {}
+    try { window.scrollTo(0, 0); } catch (e) {}
+    EV.emit("reopen", true);
+    location.reload();
+    return true;
+  }
+  EV.reopen = reopen;
   function liveTick() {
     var now = EV.time.now(); if (now == null) return;
+    var on = EV.xmasOn(now);
+    if (PUB && on && wasOff === true && CFG.xmasPublic === "auto" && !EV.finalePreview && reopen()) return;
+    if (PUB) wasOff = !on;
     decorations(now);
-    if (PUB && !EV.live && EV.xmasOn(now)) goLive();
+    if (PUB && !EV.live && on) goLive();
   }
   EV.on("time", liveTick);
   setInterval(function () { if (!D.hidden) liveTick(); }, 1000);

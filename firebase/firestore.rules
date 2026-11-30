@@ -11,7 +11,8 @@ rules_version = '2';
 //   prefs/{uid}                small settings saved to the account (cursor customization)
 //   customers/..., products/.. written ONLY by the Stripe "Run Payments with Stripe" extension (server side)
 //
-// The Advent dates below must match events/config.js (xmas2026: door N opens 2026-12-01T00:00Z + N-1 days,
+// The Advent dates below must match events/config.js (xmas2026: door N opens 2026-12-01 00:00 local time + N-1 days
+// (checked here as 00:00Z +- the time-zone margins, zoneEarly/zoneLate),
 // is "on time" for 24 hours; a skip covers one door the person chooses - a missed one (recovered), or (skipFuture())
 // an upcoming one (reserved: its reward stays hidden until its day) once door 1 has opened - until 2027-01-01T00:00Z).
 // Free skips: one per 3 covered doors in a row (opened on their day OR covered by a skip) - see events/advent-logic.js.
@@ -45,6 +46,11 @@ service cloud.firestore {
     function adventFirst() { return timestamp.date(2026, 12, 1); }
     function adventUnlock(d) { return adventFirst() + duration.value(d - 1, 'd'); }
     function adventEnd() { return timestamp.date(2027, 1, 1); }
+    // Christmas 2026 is local: door N opens at 00:00 of its day in the visitor's own time zone (events/config.js
+    // local: true, Eduardo 30 Nov 2026). Time zones run from UTC+14 to UTC-12, so a door's local day is somewhere
+    // inside [its UTC day - 14 h, its UTC day + 12 h]; the server checks that widest window (the app checks the exact one).
+    function zoneEarly() { return duration.value(14, 'h'); }
+    function zoneLate() { return duration.value(12, 'h'); }
     // events/config.js advent.skipCanClaimFuture (Eduardo 2026-11-24: a skip may also reserve an upcoming day)
     function skipFuture() { return true; }
     function zeroSummary() { return { 'earned': 0, 'earnedUsed': 0, 'subUsed': 0, 'claimed': 0, 'mask': '000000000000000000000000' }; }
@@ -62,11 +68,11 @@ service cloud.firestore {
       return x.keys().hasOnly(['day', 'at', 'via', 'run', 'ahead', 'bonus']) && x.keys().hasAll(['day', 'at', 'via', 'run', 'ahead', 'bonus'])
         && day == string(d) && d >= 1 && d <= 24 && x.day == d
         && x.at == request.time
-        && request.time < adventEnd()
+        && request.time < adventEnd() + zoneLate()
         && x.via in ['day', 'skip', 'sub']
         // on its day: only during its own 24 hours. A skip: a missed door, or an upcoming one (never today's)
-        && (x.via == 'day' ? (request.time >= adventUnlock(d) && request.time < adventUnlock(d + 1))
-                           : (request.time >= adventUnlock(d + 1) || (skipFuture() && request.time >= adventFirst() && request.time < adventUnlock(d))))
+        && (x.via == 'day' ? (request.time >= adventUnlock(d) - zoneEarly() && request.time < adventUnlock(d + 1) + zoneLate())
+                           : (request.time >= adventUnlock(d + 1) - zoneEarly() || (skipFuture() && request.time >= adventFirst() - zoneEarly() && request.time < adventUnlock(d) + zoneLate())))
         && x.run is int && x.run >= 1 && x.run <= d && x.ahead is int && x.ahead >= 0 && x.ahead <= 24 - d
         // the door's subscriber bonus rewards: only when a subscription is active as it is covered
         && x.bonus == isSubscriber()

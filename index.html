@@ -30,7 +30,10 @@
 <script>(function(){var on=!!window.SL_XMAS_FORCE,K="sl-xmas-preview",L=location,XL=[1796083200000,1798761600000],S=null,LS=null,off=false;try{S=window.sessionStorage;LS=window.localStorage;var m=/[?&](?:christmas(?:=([^&#]*))?|theme=christmas)(?=[&#]|$)/.exec(L.search);
 if(m){if(m[1]==="off"||m[1]==="0")S.setItem(K,"0");else S.setItem(K,"1");var u=new URL(L.href);u.searchParams.delete("christmas");if(u.searchParams.get("theme")==="christmas")u.searchParams.delete("theme");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 off=S.getItem(K)==="0";on=on||S.getItem(K)==="1"}catch(e){}
-function inWin(t){return!!XL&&t>=XL[0]&&t<XL[1]}
+function zo(z,t){try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:z,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(new Date(t)).forEach(function(p){o[p.type]=+p.value});return Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second)-Math.floor(t/1e3)*1e3}catch(e){return-new Date(t).getTimezoneOffset()*6e4}}
+function wall(w){if(!w)return w;var z="";try{z=LS&&LS.getItem("sl-tz")||"";if(z)new Intl.DateTimeFormat("en",{timeZone:z})}catch(e){z=""}try{z=z||Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+if(!z)return w+new Date(w).getTimezoneOffset()*6e4;var a=zo(z,w),t=w-a,b=zo(z,t);if(b!==a)t=w-b;return Math.max(t,w-504e5)}
+function inWin(t){return!!XL&&t>=wall(XL[0])&&t<wall(XL[1])}
 function guess(){try{var k=+(LS&&LS.getItem("sl-ev-skew"))||0,t=Date.now()+k,v=+(S&&S.getItem("sl-xmas-veto"))||0;return inWin(t)&&!(v&&t<v)}catch(e){return false}}
 var d=document,h=d.documentElement,root=new URL("./",L.href).href,kind="xm-app";
 function load(live,early){if(window.XM)return;window.XM={root:root+"christmas/",kind:kind,forced:!!window.SL_XMAS_FORCE,live:!!live,auto:!!live&&!on};h.classList.add("xm",kind);
@@ -118,7 +121,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"075ee64383",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"b284b431e3",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -127,16 +130,14 @@ window.SL_EV_PREVIEW_LOAD=function(){if(window.SL_EV)return!!window.SL_EV.on;ful
 if(on){full();return}
 // someone who took part in the Christmas event (progress kept in this browser): its modules keep loading after it ends
 function had(){try{for(var i=0;i<S.length;i++)if(/^sl-ev-(advent|ach|cur)/.test(S.key(i)))return true}catch(e){}return false}
-var ran=0;function start(){if(ran)return;ran=1;var idle=window.requestIdleCallback||function(f){setTimeout(f,60)};
-setTimeout(function(){idle(function(){if(window.SL_EV)return;js("config",function(){var C=window.SL_EVENTS_CONFIG,t=Date.now(),M=2*864e5,x;
+var ran=0;function start(){if(ran)return;ran=1;
+(function(){if(window.SL_EV)return;js("config",function(){var C=window.SL_EVENTS_CONFIG,t=Date.now(),M=2*864e5,x;
 try{t+=+S.getItem("sl-ev-skew")||0}catch(e){}
 if(!C||!C.publicCountdown||window.SL_EV)return;
 x=C.xmasPublic&&(C.events||[]).filter(function(e){return e.id==="xmas2026"})[0];
 if(!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M})&&!(x&&t>=Date.parse(x.start)-M&&had()))return;
-window.SL_EV={on:false,pub:true,root:root,js:js};h.classList.add("sl-ev-pub");css();["core","art","countdown"].forEach(function(n){js(n)})})},{timeout:4000})},1500)}
-function hero(){var x=d.getElementById("sl-hero");if(window.__heroEntered||!x||x.hidden||window.__slCdFinPv)start();else d.addEventListener("sl-hero-entered",start,{once:true})}
-if(window.__introDone)hero();else{d.addEventListener("sl-intro-done",hero,{once:true});
-window.addEventListener("load",function(){setTimeout(function(){if(!window.__introDone&&!d.getElementById("intro"))start()},60000)})}}catch(e){}})();</script>
+window.SL_EV={on:false,pub:true,root:root,js:js};h.classList.add("sl-ev-pub");css();["core","art","countdown"].forEach(function(n){js(n)})})})()}
+start()}catch(e){}})();</script>
 <script>
   // installable app: the offline helper, and the browser's install prompt kept for the Install button
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.SL_INSTALL_EVT = e; });
@@ -34778,16 +34779,16 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
 <script>
 // ---- Settings > Time zone: which time zone SnakeList shows event and Advent Calendar times in ------------------
 // localStorage sl-tz = an IANA time zone ("Europe/Lisbon"); none = Automatic (this device's own time zone).
-// Kept on this device, like the rest of Settings. Only how times are SHOWN changes: an event or a door still
-// opens at the same moment for everybody (events/core.js counts with the server-checked clock, never this).
+// Kept on this device, like the rest of Settings. It is the zone the Christmas event (local: true in events/config.js)
+// starts in, the Advent doors open in (00:00 of each day) and the countdowns count to - always against the server-checked clock.
 //   window.SL_TZ: chosen() ("" = automatic), zone() (the one in use), device(), set(zone or ""), ok(zone),
 //                 label(zone), offset(zone) ("GMT+1"), format(time, Intl options) - the shared helper.
 //   A change fires the document events "sl-tz-changed" and "sl-settings-changed" (detail "time-zone").
 //   window.SL_TZ_SETTING_RENDER(container): draws the Settings row (and wires its searchable list) into any
 //   container - one self-contained block, so the Settings layout can move it wherever it likes.
 (function () {
-  // PREVIEW: only with the countdown finale preview on (Settings > Previews > "Countdown finale + time zone")
-  if (window.SL_TZ || !(window.SL_PV_ON && window.SL_PV_ON("finale"))) return;
+  // for everyone since 30 Nov 2026 (it was part of the countdown finale preview before)
+  if (window.SL_TZ) return;
   var KEY = "sl-tz", D = document;
   function stored() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
   function ok(z) { if (!z || typeof z !== "string") return false; try { new Intl.DateTimeFormat("en", { timeZone: z }); return true; } catch (e) { return false; } }
@@ -34866,7 +34867,7 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
     var auto = !f || fold("automatic device " + dz + " " + label(dz)).indexOf(f) >= 0;
     shown = (auto ? [""] : []).concat(list.map(function (x) { return x.z; }));
     hi = f ? 0 : Math.max(0, shown.indexOf(cur));
-    var html = auto ? '<li role="option" data-z="" aria-selected="' + (cur === "") + '"' + (hi === 0 ? ' class="hi"' : "") + ">Automatic (device) <small>" + esc(label(dz)) + " · " + esc(offset(dz)) + "</small></li>" : "";
+    var html = auto ? '<li role="option" data-z="" aria-selected="' + (cur === "") + '"' + (hi === 0 ? ' class="hi"' : "") + ">Automatic (this device) <small>" + esc(label(dz)) + " · " + esc(offset(dz)) + "</small></li>" : "";
     html += list.map(function (x, i) {
       var k = i + (auto ? 1 : 0);
       return '<li role="option" data-z="' + esc(x.z) + '" aria-selected="' + (x.z === cur) + '"' + (k === hi ? ' class="hi"' : "") + ">" + esc(x.city) + " <small>" + esc((x.region ? x.region + " · " : "") + x.off) + "</small></li>";

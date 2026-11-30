@@ -153,7 +153,7 @@ function logicTests() {
       const l2 = await p.evaluate(() => document.getElementById('sl-ev-banner').getAttribute('aria-label'));
       ok(a1 && a1.hidden === 'true', 'the animated digits are hidden from screen readers');
       ok(a1 && a1.label === l2 && !/second/.test(l2), 'the banner\'s spoken name changes at most once a minute (no seconds): ' + l2);
-      ok(a1 && /Dec/.test(a1.when) && /Lisbon time/.test(a1.when), 'the banner shows the date and time zone: ' + (a1 && a1.when));
+      ok(a1 && /Dec/.test(a1.when) && /12:00\s?AM · local time/.test(a1.when), 'the banner shows the date, midnight, in local time (Eduardo, 30 Nov 2026: "local time", not a city): ' + (a1 && a1.when));
       await p.evaluate(() => SL_EVENTS.openCountdown()); await p.waitForSelector('#sl-ev-cd [data-sr]');
       const sr1 = await p.textContent('#sl-ev-cd [data-sr]'); await p.clock.runFor(5000); const sr2 = await p.textContent('#sl-ev-cd [data-sr]');
       ok(sr1 === sr2 && /^Public opening in: \d+ days?/.test(sr1) && !/second/.test(sr1) && await p.getAttribute('#sl-ev-cd [data-sr]', 'aria-live') === 'polite', 'the panel has one polite, visually hidden line, updated per minute: ' + sr1);

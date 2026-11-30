@@ -125,8 +125,20 @@ function logic2() {
       ok(p.ev.every((f) => PUB_OK.test(f)), 'only the countdown\'s own files fetched (' + p.ev.length + ')');
       ok(/Opens in/.test(await banner(p)) && !/Explore/.test(await banner(p)), 'banner: "Opens in", no Explore button');
       await shot(p, 'nov30-2359');
-      await p.clock.runFor(61000); await liveReady(p);
+      // at zero SnakeList reopens itself straight into the Christmas opening: one reload, from the top of the page,
+      // with the decorations written in from the page's first frame (Eduardo, 30 Nov 2026)
+      let navs = 0; p.on('framenavigated', (f) => { if (f === p.mainFrame()) navs++; });
+      const nav = p.waitForNavigation({ timeout: 90000 });
+      await p.clock.runFor(61000); await nav;
+      ok(await p.evaluate(() => !!window.XM && XM.live && document.documentElement.classList.contains('xm') && sessionStorage.getItem('sl-xmas-reopened') !== null), 'at 00:00 the page reopened itself (one reload) with the Christmas decorations from its start');
+      await p.waitForFunction(() => window.__introDone, null, { timeout: 90000 });
+      ok(await p.evaluate(() => window.scrollY) < 50, 'it reopens at the top: the Christmas opening / cover');
+      await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.time.trusted(), null, { timeout: 60000 });
+      await liveReady(p);
       await p.waitForFunction(() => window.XM && document.documentElement.classList.contains('xm'), null, { timeout: 20000 });
+      await p.evaluate(() => { const h = document.getElementById('sl-hero'); if (h && !h.hidden) window.scrollBy(0, 400); });
+      await p.clock.runFor(3000);
+      ok(navs === 1, 'exactly one reload, and no further reloads (' + navs + ')');
       await p.clock.runFor(1500); await sleep(500);
       const z = await p.evaluate(() => ({ htmlDisplay: getComputedStyle(document.documentElement).display, live: SL_EVENTS.live, xmLive: XM.live, pill: !!document.querySelector('.xm-pill'), title: document.title, now: new Date(SL_EVENTS.time.now()).toISOString() }));
       ok(z.live && z.xmLive, 'at 00:00 the event switched itself on (trusted time ' + z.now + ') and the decorations loaded');

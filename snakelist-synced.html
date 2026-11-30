@@ -34262,16 +34262,16 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
 <script>
 // ---- Settings > Time zone: which time zone SnakeList shows event and Advent Calendar times in ------------------
 // localStorage sl-tz = an IANA time zone ("Europe/Lisbon"); none = Automatic (this device's own time zone).
-// Kept on this device, like the rest of Settings. Only how times are SHOWN changes: an event or a door still
-// opens at the same moment for everybody (events/core.js counts with the server-checked clock, never this).
+// Kept on this device, like the rest of Settings. It is the zone the Christmas event (local: true in events/config.js)
+// starts in, the Advent doors open in (00:00 of each day) and the countdowns count to - always against the server-checked clock.
 //   window.SL_TZ: chosen() ("" = automatic), zone() (the one in use), device(), set(zone or ""), ok(zone),
 //                 label(zone), offset(zone) ("GMT+1"), format(time, Intl options) - the shared helper.
 //   A change fires the document events "sl-tz-changed" and "sl-settings-changed" (detail "time-zone").
 //   window.SL_TZ_SETTING_RENDER(container): draws the Settings row (and wires its searchable list) into any
 //   container - one self-contained block, so the Settings layout can move it wherever it likes.
 (function () {
-  // PREVIEW: only with the countdown finale preview on (Settings > Previews > "Countdown finale + time zone")
-  if (window.SL_TZ || !(window.SL_PV_ON && window.SL_PV_ON("finale"))) return;
+  // for everyone since 30 Nov 2026 (it was part of the countdown finale preview before)
+  if (window.SL_TZ) return;
   var KEY = "sl-tz", D = document;
   function stored() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
   function ok(z) { if (!z || typeof z !== "string") return false; try { new Intl.DateTimeFormat("en", { timeZone: z }); return true; } catch (e) { return false; } }
@@ -34350,7 +34350,7 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
     var auto = !f || fold("automatic device " + dz + " " + label(dz)).indexOf(f) >= 0;
     shown = (auto ? [""] : []).concat(list.map(function (x) { return x.z; }));
     hi = f ? 0 : Math.max(0, shown.indexOf(cur));
-    var html = auto ? '<li role="option" data-z="" aria-selected="' + (cur === "") + '"' + (hi === 0 ? ' class="hi"' : "") + ">Automatic (device) <small>" + esc(label(dz)) + " · " + esc(offset(dz)) + "</small></li>" : "";
+    var html = auto ? '<li role="option" data-z="" aria-selected="' + (cur === "") + '"' + (hi === 0 ? ' class="hi"' : "") + ">Automatic (this device) <small>" + esc(label(dz)) + " · " + esc(offset(dz)) + "</small></li>" : "";
     html += list.map(function (x, i) {
       var k = i + (auto ? 1 : 0);
       return '<li role="option" data-z="' + esc(x.z) + '" aria-selected="' + (x.z === cur) + '"' + (k === hi ? ' class="hi"' : "") + ">" + esc(x.city) + " <small>" + esc((x.region ? x.region + " · " : "") + x.off) + "</small></li>";
