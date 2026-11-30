@@ -17,7 +17,8 @@
   // a price is only shown once it is real: announced in config.js AND backed by a Stripe price
   function priced() { return !!SC.priceAnnounced; }
   // checkout can only open once a real Stripe price id is configured
-  function canBuy() { return !!(SC.stripe && /^price_\w+$/.test(SC.stripe.priceId || "")); }
+  // in test mode (Stripe sandbox) only the owner's account can open checkout, so nobody gets Plus with a test card
+  function canBuy() { return !!(SC.stripe && /^price_\w+$/.test(SC.stripe.priceId || "")) && (SC.stripe.mode === "live" || !EV.pub || !!(window.SL_FB && SL_FB.isCreator && SL_FB.isCreator())); }
   function testMode() { return !SC.stripe || SC.stripe.mode !== "live"; }
   function per() { return (SC.intervalCount > 1 ? SC.intervalCount + " " : "") + SC.interval + (SC.intervalCount > 1 ? "s" : ""); }
   function html() {
