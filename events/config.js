@@ -35,22 +35,22 @@
 
     /* ------------------------------------------------------------------ subscription ------------------ */
     subscription: {
-      name: "SnakeList Supporter",
-      // prices are NOT live: there is no payment backend yet, so nothing can be bought. See events/PRICING.md.
+      name: "SnakeList Plus",
+      // the real Stripe price (Product "SnakeList Plus", EUR 4.99 once a year). Checkout charges exactly the Stripe
+      // price behind stripe.priceId; these numbers are only what the page shows and must match it.
       currency: "EUR",
-      price: 0.21,                 // per interval (Eduardo's wish; below Stripe's EUR minimum of 0.50 per charge)
-      interval: "month",           // "month" | "year"
+      price: 4.99,                 // per interval
+      interval: "year",            // "month" | "year"
       intervalCount: 1,
-      priceStatus: "placeholder",  // shown as "price not final"
-      // false until a real Stripe price exists (stripe.priceId filled in): the subscription page then says priceTba
-      // instead of a made-up price, billing period, renewal or cancellation terms. true shows price + billing again.
-      priceAnnounced: false,
+      priceStatus: "final",
+      // true shows the price + billing terms; the Subscribe button works only once stripe.priceId is filled in
+      priceAnnounced: true,
       priceTba: "Price to be announced",
-      // December promotion as Eduardo asked: discount % = the day of the month (Dec 1 = 1 % ... Dec 31 = 31 %)
-      decemberDayDiscount: true,
-      // New Year 2026-27 promotion (configurable; see PRICING.md for why 0.01 can't be charged)
-      newYearPromo: { event: "newyear2027", price: 0.01, alternative: "first month free" },
-      stripe: { publishableKey: "", priceId: "" },   // filled in only when the backend exists - never a secret key here
+      // Stripe (public values only - the secret key lives in the Firebase extension's Secret Manager, never here):
+      //   priceId   - the yearly EUR 4.99 price (price_...); empty = checkout stays switched off
+      //   mode      - "test" (sandbox: card 4242 4242 4242 4242, nothing is really charged) or "live"
+      //   portalUrl - the Stripe customer portal login link (Stripe Dashboard > Settings > Billing > Customer portal)
+      stripe: { priceId: "", mode: "test", portalUrl: "" },
       // Firestore path the Stripe "Run Payments with Stripe" extension writes (clients can only read it)
       customersCollection: "customers",
       activeStatuses: ["active", "trialing"],

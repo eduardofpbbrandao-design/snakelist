@@ -1,23 +1,24 @@
-/* SnakeList events preview - the subscription page (a panel): benefits, price ("Price to be announced" until
-   config.js priceAnnounced is true and a Stripe priceId exists), billing period, renewal, cancellation, refund + EU/Portuguese withdrawal-right statement with the two express consents,
-   the premium decorations (labelled, locked), the Anniversary promotion and - in the preview only - a TEST switch.
-   There is NO payment backend yet: the Subscribe button never activates anything. A real subscription can only come
-   from Firestore customers/{uid}/subscriptions, which only the Stripe extension can write (firebase/firestore.rules). */
+/* SnakeList Plus - the subscription page (a panel): benefits, price (EUR 4.99 a year, config.js), billing period,
+   renewal, cancellation, refund + EU/Portuguese withdrawal-right statement with the two express consents, the premium
+   decorations (labelled, locked), the Anniversary promotion and - in the preview only - a TEST switch.
+   Checkout: Subscribe writes customers/{uid}/checkout_sessions/{id} = { price, mode: "subscription", success_url,
+   cancel_url }; the Firebase extension "Run Payments with Stripe" (server side, holds the secret key) fills in the
+   Stripe Checkout url, and the page goes there. Plus is unlocked ONLY by customers/{uid}/subscriptions, which only
+   that extension writes after Stripe confirms the payment (firebase/firestore.rules) - never by this page. */
 (function () {
   "use strict";
   var EV = window.SL_EVENTS; if (!EV) return;
   var D = document, CFG = EV.cfg, SC = CFG.subscription, esc = EV.esc, ic = EV.art.icon;
 
   function money(v) { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: SC.currency }).format(v); } catch (e) { return "€" + v.toFixed(2); } }
-  // December: the discount in % is the day of the month; rounded to whole cents (half up)
-  EV.priceOn = function (t) {
-    var d = new Date(t), p = SC.price, note = "";
-    if (SC.decemberDayDiscount && d.getUTCMonth() === 11) { var day = d.getUTCDate(); p = Math.round(SC.price * (100 - day)) / 100; note = day + "% off today (December " + day + ")"; }
-    return { price: Math.round(p * 100) / 100, note: note };
-  };
+  // the price shown is exactly the Stripe price (no discounts the checkout wouldn't charge)
+  EV.priceOn = function () { return { price: Math.round(SC.price * 100) / 100, note: "" }; };
   var ICONS = { early: "crown", deco: "gift", extra: "door", skips: "skip", cursor: "cursor", cosmetic: "spark" };
   // a price is only shown once it is real: announced in config.js AND backed by a Stripe price
-  function priced() { return !!(SC.priceAnnounced && SC.stripe && SC.stripe.priceId); }
+  function priced() { return !!SC.priceAnnounced; }
+  // checkout can only open once a real Stripe price id is configured
+  function canBuy() { return !!(SC.stripe && /^price_\w+$/.test(SC.stripe.priceId || "")); }
+  function testMode() { return !SC.stripe || SC.stripe.mode !== "live"; }
   function per() { return (SC.intervalCount > 1 ? SC.intervalCount + " " : "") + SC.interval + (SC.intervalCount > 1 ? "s" : ""); }
   function html() {
     var sub = EV.subscription(), now = EV.time.now(), pr = EV.priceOn(now == null ? EV.time.display() : now);
@@ -26,12 +27,12 @@
     var h = status +
       '<p class="sl-ev-kick">' + esc(SC.name) + "</p>" +
       (priced()
-        ? '<div class="sl-ev-price"><b>' + esc(money(pr.price)) + '</b><span class="sl-ev-muted">/ ' + esc(per()) + "</span>" + (SC.priceStatus === "placeholder" ? ' <span class="sl-ev-lock">price not final</span>' : "") + "</div>" +
-          (pr.note ? '<p class="sl-ev-muted">' + esc(pr.note) + " - in December the discount is the day of the month (1 December 1% … 31 December 31%).</p>" : "") +
-          '<p class="sl-ev-muted">Billed every ' + esc(per()) + ". " + esc(SC.renewal) + "</p>"
+        ? '<div class="sl-ev-price"><b>' + esc(money(pr.price)) + '</b><span class="sl-ev-muted">/ ' + esc(per()) + "</span>" + "</div>" +
+          '<p class="sl-ev-muted">Billed once a ' + esc(per()) + ". " + esc(SC.renewal) + " Any VAT is shown at checkout before you pay.</p>"
         : '<div class="sl-ev-price sl-ev-tba"><b>' + esc(SC.priceTba || "Price to be announced") + "</b></div>" +
           '<p class="sl-ev-muted">The price, billing period, renewal and cancellation terms will be shown here before anyone can subscribe.</p>') +
-      '<div class="sl-ev-note warn"><b>Subscriptions are coming soon.</b> Payments aren’t switched on yet, so nothing can be bought and nothing is charged.</div>' +
+      (!canBuy() ? '<div class="sl-ev-note warn"><b>Subscriptions are coming soon.</b> Payments aren’t switched on yet, so nothing can be bought and nothing is charged.</div>'
+        : testMode() ? '<div class="sl-ev-note warn"><b>Test mode.</b> Payments use Stripe’s sandbox: no real money is charged.</div>' : "") +
       '<h3 class="sl-ev-h3">What you get</h3><ul class="sl-ev-ben">' + SC.benefits.map(function (b) {
         return "<li><span>" + ic(ICONS[b[0]] || "star") + "</span><span><b>" + esc(b[1]) + "</b><small>" + esc(b[2]) + "</small></span></li>";
       }).join("") + "</ul>" +
@@ -44,12 +45,20 @@
       '<h3 class="sl-ev-h3">' + esc(SC.refund.heading) + '</h3><div class="sl-ev-legal"><ul>' + SC.refund.lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" +
       '<label class="sl-ev-check"><input type="checkbox" data-consent="start"> <span>' + esc(SC.refund.consentStart) + "</span></label>" +
       '<label class="sl-ev-check"><input type="checkbox" data-consent="lose"> <span>' + esc(SC.refund.consentLose) + "</span></label></div>" +
-      '<button type="button" class="sl-ev-btn pri" data-act="buy" aria-disabled="true" style="width:100%;margin-top:6px">' + ic("lock") + "Subscriptions are coming soon</button>" +
-      '<p class="sl-ev-muted" style="margin-top:6px">When payments are switched on you will see the final price, tax and billing period here before paying, and get a confirmation email with this information.</p>' +
+      buyHtml(sub) +
       promoHtml() +
       (EV.pub ? "" : '<h3 class="sl-ev-h3">Preview test switch</h3><div class="sl-ev-note"><div class="sl-ev-switch"><span><b>Pretend to be a subscriber</b><br><span class="sl-ev-muted">Test mode &mdash; not a real subscription. Only in this preview, only in this browser; it never changes your account, and test progress is kept apart.</span></span>' +
       '<button type="button" class="sl-ev-btn" data-act="test" aria-pressed="' + sub.test + '">' + (sub.test ? "On" : "Off") + "</button></div></div>");
     return h;
+  }
+  function buyHtml(sub) {
+    var full = 'style="width:100%;margin-top:6px"';
+    if (sub.real) return SC.stripe && SC.stripe.portalUrl ? '<a class="sl-ev-btn" ' + full + ' href="' + esc(SC.stripe.portalUrl) + '" target="_blank" rel="noopener">Manage subscription</a>' : "";
+    if (!canBuy()) return '<button type="button" class="sl-ev-btn pri" data-act="buy" aria-disabled="true" ' + full + ">" + ic("lock") + "Subscriptions are coming soon</button>";
+    if (!EV.user()) return '<button type="button" class="sl-ev-btn pri" data-act="signin" ' + full + ">Sign in to subscribe</button>" +
+      '<p class="sl-ev-muted" style="margin-top:6px">Plus is linked to your SnakeList account, so you need to be signed in.</p>';
+    return '<button type="button" class="sl-ev-btn pri" data-act="buy" ' + full + ">" + ic("crown") + "Subscribe for " + esc(money(SC.price)) + " / " + esc(per()) + "</button>" +
+      '<p class="sl-ev-muted" style="margin-top:6px">You pay on Stripe’s secure page. You’ll see the final price and any tax before paying and get a confirmation email.</p>';
   }
   function promoHtml() {
     var ev = EV.event("anniversary2027"); if (!ev || !ev.promo) return "";
@@ -70,15 +79,51 @@
       var a = e.target.closest("[data-act]"); if (!a) return;
       var w = a.getAttribute("data-act");
       if (w === "buy") {
-        // never a fake activation
+        // never a fake activation: Plus only comes from the server-written subscription
         var c = P.querySelectorAll("[data-consent]:checked").length;
-        EV.toast(c < 2 ? "Before subscribing you would need to tick both boxes above. Subscriptions are coming soon - nothing was charged." : "Subscriptions are coming soon - nothing was charged and nothing was activated.");
+        if (!canBuy()) EV.toast(c < 2 ? "Before subscribing you would need to tick both boxes above. Subscriptions are coming soon - nothing was charged." : "Subscriptions are coming soon - nothing was charged and nothing was activated.");
+        else if (c < 2) EV.toast("Please tick both boxes above first.");
+        else checkout(a);
       }
+      if (w === "signin") { try { var gb = D.getElementById("g-btn"); if (gb) { EV.closePanels && EV.closePanels(); gb.click(); } } catch (er) {} }
       if (w === "test") { EV.setTestMode(!EV.testMode()); render(); }
       if (w === "promo") claimPromo();
     });
     return P;
   }
+  var busy = false;
+  function checkout(btn) {
+    var u = EV.user(); if (!u || busy) return;
+    busy = true; btn.setAttribute("aria-disabled", "true"); btn.textContent = "Opening secure checkout…";
+    var back = location.href.split("#")[0].split("?")[0], done = function (msg) { busy = false; render(); if (msg) EV.toast(msg); };
+    var stop = setTimeout(function () { if (off) off(); done("Checkout didn't open - please try again. Nothing was charged."); }, 30000), off = null;
+    EV.db().then(function (db) {
+      return db.collection(SC.customersCollection).doc(u.uid).collection("checkout_sessions").add({
+        price: SC.stripe.priceId, mode: "subscription", allow_promotion_codes: false,
+        success_url: back + "?plus=success", cancel_url: back + "?plus=cancel",
+        metadata: { uid: u.uid }
+      });
+    }).then(function (ref) {
+      off = ref.onSnapshot(function (snap) {
+        var d = snap.data() || {};
+        if (d.error) { clearTimeout(stop); off(); done("Checkout couldn't start: " + (d.error.message || "please try again") + ". Nothing was charged."); }
+        else if (d.url) { clearTimeout(stop); off(); location.assign(d.url); }
+      }, function () { clearTimeout(stop); done("Checkout couldn't start - please try again. Nothing was charged."); });
+    }, function () { clearTimeout(stop); done("Checkout couldn't start - please check your connection. Nothing was charged."); });
+  }
+  // back from Stripe: refresh the account's token (stripeRole) and say what happened; Plus itself switches on when
+  // the extension writes the subscription (core.js watches it)
+  (function back() {
+    var m = /[?&]plus=(success|cancel)/.exec(location.search); if (!m) return;
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    if (m[1] === "cancel") { setTimeout(function () { EV.toast("Checkout cancelled - nothing was charged."); }, 1200); return; }
+    var tries = 0, t = setInterval(function () {
+      var fu = window.firebase && firebase.auth && firebase.auth().currentUser;
+      if (fu) { fu.getIdToken(true).catch(function () {}); }
+      if (EV.isSubscriber()) { clearInterval(t); EV.toast("Welcome to SnakeList Plus! Your benefits are unlocked."); }
+      else if (++tries > 40) { clearInterval(t); EV.toast("Payment received - Plus can take a minute to switch on. Reload if it hasn't."); }
+    }, 1500);
+  })();
   function render() { if (P && P.isConnected) { var b = P.querySelector(".sl-ev-body"), y = b.scrollTop; b.innerHTML = html(); b.scrollTop = y; } }
   function claimPromo() {
     var ev = EV.event("anniversary2027"), pm = ev.promo, u = EV.user(); if (!u) return;

@@ -38,14 +38,15 @@ NODE_PATH=/tmp/fbtest/node_modules npx firebase emulators:exec --only firestore 
 
 ## Later: real subscriptions (not built - needs a decision and an account)
 
-Nothing in SnakeList can take money yet; the Subscribe button only says "coming soon". To switch it on:
+The app side of checkout is built (events/subscribe.js): once `stripe.priceId` is set in events/config.js, Subscribe
+opens Stripe Checkout through the extension. Plus is unlocked only by the extension's `customers/{uid}/subscriptions`. To switch it on:
 
 1. Upgrade the Firebase project to the **Blaze** plan (needed for Cloud Functions).
 2. Create a **Stripe** account (business details, bank account, VAT / OSS registration as an accountant advises).
 3. Install the Firebase extension **Run Payments with Stripe** (`invertase/firestore-stripe-payments`) with:
    customers collection `customers`, products collection `products`, "Sync new users to Stripe" on.
    Its Stripe secret key and webhook signing secret live in Google Secret Manager - never in this repo.
-4. In Stripe create the product + price (see `events/PRICING.md` - EUR 0.21 per month is below Stripe's minimum)
+4. In Stripe: the product **SnakeList Plus** with its yearly price **EUR 4.99** (see `events/PRICING.md`)
    and give the product the metadata `firebaseRole` = `subscriber` (the rules check that role for subscriber skips).
 5. Then the app needs a small addition (for a developer): create `customers/{uid}/checkout_sessions` docs to open
    Stripe Checkout, refresh the ID token after paying, show the price/tax before payment, and a "Manage
