@@ -38,7 +38,7 @@ async function open(b, uid, activeFor, query) {
     if (u.origin + '/' !== HOST) return r.abort();
     if (u.searchParams.has('sl-time')) return r.fulfill({ status: 200, headers: { Date: new Date().toUTCString() }, body: '' });
     if (u.pathname === '/stripe-checkout') return r.fulfill({ status: 200, headers: { 'Content-Type': 'text/html' }, body: '<title>Stripe Checkout (fake)</title>' });
-    if (u.pathname === '/events/config.js') return r.fulfill({ status: 200, headers: { 'Content-Type': 'application/javascript' }, body: fs.readFileSync(path.join(ROOT, 'events/config.js'), 'utf8').replace('priceId: ""', 'priceId: "' + PRICE + '"') });
+    if (u.pathname === '/events/config.js') return r.fulfill({ status: 200, headers: { 'Content-Type': 'application/javascript' }, body: fs.readFileSync(path.join(ROOT, 'events/config.js'), 'utf8').replace(/priceId: "[^"]*"/, 'priceId: "' + PRICE + '"') });
     const f = path.join(ROOT, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname));
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     return r.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }, body: fs.readFileSync(f) });

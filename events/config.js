@@ -50,7 +50,7 @@
       //   priceId   - the yearly EUR 4.99 price (price_...); empty = checkout stays switched off
       //   mode      - "test" (sandbox: card 4242 4242 4242 4242, nothing is really charged) or "live"
       //   portalUrl - the Stripe customer portal login link (Stripe Dashboard > Settings > Billing > Customer portal)
-      stripe: { priceId: "", mode: "test", portalUrl: "" },
+      stripe: { priceId: "price_1Uhap3Rrk4Su0TFbGHLi2gyQ", mode: "test", portalUrl: "" },
       // Firestore path the Stripe "Run Payments with Stripe" extension writes (clients can only read it)
       customersCollection: "customers",
       activeStatuses: ["active", "trialing"],
