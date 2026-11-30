@@ -856,6 +856,10 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     for f in sorted(os.listdir(os.path.join(ROOT, "species-photos", "hero"))):
         if f.endswith(".webp"):
             put("species-photos/hero/" + f, src=os.path.join(ROOT, "species-photos", "hero", f))
+    # the Settings > Opening photo chooser's thumbnails (without them it showed empty boxes / a broken-picture icon)
+    for f in sorted(os.listdir(os.path.join(ROOT, "species-photos", "hero", "thumb"))):
+        if f.endswith(".webp"):
+            put("species-photos/hero/thumb/" + f, src=os.path.join(ROOT, "species-photos", "hero", "thumb", f))
     put("species-photos/habitats.jpg", src=os.path.join(ROOT, "species-photos", "habitats.jpg"))
     html = sub_once(html, '"path":"species-photos/p%d.jpg"', '"path":"ap/p%d.webp"', "the photo index's sprite path")
     # the cards: the cell of a small sheet instead of one file per species
