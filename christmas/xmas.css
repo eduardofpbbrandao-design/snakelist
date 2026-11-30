@@ -502,11 +502,10 @@ html.sl-calm .xc-warm, html.sl-calm .xc-present, html.sl-calm .xc-firelight { an
 .xc-lights-off .xc-tpool { display: none; }
 /* the presents lift a touch towards you on hover / focus, on top of their slow bob */
 .xc-present > :not(.xc-pglow) { transition: transform .25s cubic-bezier(.22,.8,.32,1.04); transform-box: fill-box; transform-origin: 50% 100%; }
-@media (hover: hover) { .xc-present:hover > :not(.xc-pglow) { transform: translateY(-3px); } }
-.xc-present:focus-visible > :not(.xc-pglow) { transform: translateY(-3px); }
+/* (ui-pass, Eduardo: no hover that moves buttons up and down - the presents only brighten, see above) */
 /* the controls: the same quiet lift as the Christmas panels */
 .xc-room .xc-btn { transition: transform .25s cubic-bezier(.22,.8,.32,1.04), background-color .2s, border-color .2s, box-shadow .2s; }
-@media (hover: hover) { .xc-room .xc-btn:not(:disabled):hover { transform: translateY(-1px); border-color: rgba(241,221,168,.42); box-shadow: 0 6px 14px rgba(0,0,0,.25); } }
+@media (hover: hover) { .xc-room .xc-btn:not(:disabled):hover { border-color: rgba(241,221,168,.42); } } /* (ui-pass: no lift - a plain border change only) */
 @media (prefers-reduced-motion: reduce) { .xc-tpool { animation: none; } .xc-present > *, .xc-room .xc-btn { transition: none !important; transform: none !important; } }
 html.sl-calm .xc-tpool { animation: none; }
 

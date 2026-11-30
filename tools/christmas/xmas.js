@@ -96,9 +96,9 @@
       var a = Math.max(0, c - 3), b = Math.min(n - 1, c + 3);
       while (tops[a] == null) a++; while (tops[b] == null) b--;
       // snow only holds where the edge is nearly level: none past a slope of about 30 degrees
-      var slope = (tops[b] - tops[a]) / Math.max(1e-6, (b - a) * step), f = Math.pow(Math.max(0, 1 - Math.abs(slope) / .85), 1.5), x = x0 + c * step;
+      var slope = (tops[b] - tops[a]) / Math.max(1e-6, (b - a) * step), f = Math.pow(Math.max(0, 1 - Math.abs(slope) / 1.7), .9), x = x0 + c * step;
       // lumpy, like real snow: soft clumps on top of the slow swell
-      th[c] = T * f * (.84 + .14 * Math.sin(x / (T * 2.3) + ph0) + .08 * Math.sin(x / (T * .9) + ph1) + .07 * Math.sin(x / (T * .42) + ph0 * 2.3));
+      th[c] = T * f * (.9 + .08 * Math.sin(x / (T * 2.3) + ph0) + .04 * Math.sin(x / (T * .9) + ph1)); // (ui-pass: an even, soft cap - no lumps that read as blobs)
     }
     for (c = 0; c < n; c++) { if (tops[c] == null) continue; var s = 0, q = 0; for (k = Math.max(0, c - 2); k < Math.min(n, c + 3); k++) if (tops[k] != null) { s += th[k]; q++; } sm[c] = s / q; }
     c = 0; out.hi = []; out.gl = [];
@@ -107,14 +107,14 @@
       var e = c;
       while (e + 1 < n && tops[e + 1] != null && sm[e + 1] >= T * .3 && Math.abs(tops[e + 1] - tops[e]) < T * .6) e++;
       var L = e - c + 1, len = L * step;
-      if (len >= T * 1.5) {
+      if (len >= T * 1.1) {
         // a long flat top holds more snow in its middle; a short one only a thin cap
         var full = Math.min(1, len / (T * 7)), up = [], dn = [];
-        var drip = len > T * 5 && ((rnd * 7 + c) % 1) < .55 ? (((rnd * 13 + e) % 1) < .5 ? .18 + .1 * rnd : .72 + .1 * rnd) : -1;
+        var drip = len > T * 7 && ((rnd * 7 + c) % 1) < .3 ? (((rnd * 13 + e) % 1) < .5 ? .18 + .1 * rnd : .72 + .1 * rnd) : -1;
         for (var j = 0; j < L; j++) {
           var kk = c + j, u = (j + .5) / L, tp = Math.pow(Math.sin(Math.PI * u), .7), xx = x0 + kk * step;
-          var dr = drip < 0 ? 0 : T * .95 * Math.exp(-Math.pow((u - drip) * len / (T * .45), 2));
-          up.push([xx, tops[kk] - sm[kk] * tp * (.7 + .3 * full)]); dn.push([xx, tops[kk] + T * .16 * tp + dr]);
+          var dr = drip < 0 ? 0 : T * .45 * Math.exp(-Math.pow((u - drip) * len / (T * .45), 2));
+          up.push([xx, tops[kk] - sm[kk] * tp * (.7 + .3 * full)]); dn.push([xx, tops[kk] + T * .2 * tp + dr]);
         }
         // the sunlit upper part (brighter than the shaded body below it) and one or two glints on the top
         var mid = up.map(function (p, ii) { return [p[0], p[1] + (dn[ii][1] - p[1]) * .42]; });
@@ -131,7 +131,7 @@
   /* where snow lies: [selector, depth of the snow as a part of the font size, the least depth in px] - the logos get a
      proper layer, the small words of the cover a light dusting */
   var SNOW_SPOTS = [
-    [".sl-header .sl-titletext, .intro-title, .hero-title .intro-title, .hero-mark, .signin-title .sl-titletext, .sl-brand, .site-logo", .11, 2.2]
+    [".sl-header .sl-titletext, .intro-title, .hero-title .intro-title, .hero-mark, .signin-title .sl-titletext, .sl-brand, .site-logo", .155, 3] // (ui-pass, Eduardo: "more snow on the letters")
     // (the cover's small words no longer get a dusting: on small letters it read like accent marks)
   ];
   var PILLS = "#sl-hero .hero-sp";           // a button: the snow lies along its rounded top

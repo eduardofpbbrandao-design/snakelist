@@ -577,7 +577,7 @@ details.sl-ev-more summary { cursor: pointer; font-weight: 600; }
 .sl-ev-door:not(.is-locked):not(.is-closed):active { transform: translateY(-1px) scale(1.04); transition-duration: .12s; }
 /* buttons: lift on hover, press on click */
 .sl-ev-xpanel .sl-ev-btn, .sl-ev-reveal .sl-ev-btn, .sl-ev-cta { transition: transform .25s var(--xr-spring), filter .2s, background-color .2s, box-shadow .2s; }
-@media (hover: hover) { .sl-ev-xpanel .sl-ev-btn:not(:disabled):hover, .sl-ev-reveal .sl-ev-btn:hover, .sl-ev-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(6,24,15,.2); } }
+/* (ui-pass, Eduardo: buttons do not move on hover - only their colour changes) */
 .sl-ev-xpanel .sl-ev-btn:not(:disabled):active, .sl-ev-reveal .sl-ev-btn:active, .sl-ev-cta:active { transform: scale(.96); transition-duration: .1s; }
 /* opening a door: the card arrives, then the two door leaves swing open in 3D, then the reward pops up with sparkles */
 .sl-ev-rv-card { animation: xr-card .5s var(--xr-spring); perspective: 900px; }
@@ -913,8 +913,8 @@ html.sl-ny .xm-corner, html.sl-ny .xm-phat, html.sl-ny #sl-hero .xm-snow { displ
 .sl-ev-tile-slim .sl-ev-tile-ic { width: 36px; height: 36px; border-radius: 10px; }
 .sl-ev-tile:focus-visible, .sl-ev-gpmini:focus-visible { outline: 3px solid var(--x5-gold); outline-offset: 2px; }
 @media (hover: hover) {
-  .sl-ev-tile:hover { transform: translateY(-2px); border-color: rgba(241,221,168,.5); box-shadow: inset 0 1px 0 rgba(241,221,168,.25), 0 10px 22px rgba(6,24,15,.3); }
-  .sl-ev-tile:hover > svg:last-child { transform: translateX(3px); opacity: 1; }
+  .sl-ev-tile:hover { border-color: rgba(241,221,168,.5); } /* (ui-pass: no lift or sliding arrow - a plain border change) */
+  .sl-ev-tile:hover > svg:last-child { opacity: 1; }
 }
 .sl-ev-tile:active { transform: scale(.985); transition-duration: .1s; }
 /* the grand-prize preview: the Legendary box itself (gold border, evergreen, champagne title, gold bar) */
