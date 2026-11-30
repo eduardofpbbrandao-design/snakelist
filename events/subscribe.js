@@ -118,12 +118,13 @@
     var m = /[?&]plus=(success|cancel)/.exec(location.search); if (!m) return;
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
     if (m[1] === "cancel") { setTimeout(function () { EV.toast("Checkout cancelled - nothing was charged."); }, 1200); return; }
-    var tries = 0, t = setInterval(function () {
+    var tries = 0, tick = function () {
       var fu = window.firebase && firebase.auth && firebase.auth().currentUser;
       if (fu) { fu.getIdToken(true).catch(function () {}); }
       if (EV.isSubscriber()) { clearInterval(t); EV.toast("Welcome to SnakeList Plus! Your benefits are unlocked."); }
       else if (++tries > 40) { clearInterval(t); EV.toast("Payment received - Plus can take a minute to switch on. Reload if it hasn't."); }
-    }, 1500);
+    }, t = setInterval(function () { tick(); }, 1500);
+    setTimeout(tick, 300);
   })();
   function render() { if (P && P.isConnected) { var b = P.querySelector(".sl-ev-body"), y = b.scrollTop; b.innerHTML = html(); b.scrollTop = y; } }
   function claimPromo() {

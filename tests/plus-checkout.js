@@ -77,6 +77,7 @@ async function open(b, uid, activeFor, query) {
   await p.waitForFunction(() => SL_EVENTS.isSubscriber(), null, { timeout: 15000 }).catch(() => {});
   ok(await p.evaluate(() => SL_EVENTS.isSubscriber() && SL_EVENTS.subscription().real && !SL_EVENTS.subscription().test), 'after payment: Plus is on, from the real (server-written) subscription');
   ok(await p.evaluate(() => window.__fake.watched === 'customers/uidA/subscriptions'), 'reads the subscription of the signed-in account only');
+  await p.waitForFunction(() => (window.__fake.tokenRefresh || 0) >= 1, null, { timeout: 8000 }).catch(() => {});
   ok(await p.evaluate(() => (window.__fake.tokenRefresh || 0) >= 1), 'refreshes the account token (stripeRole) after paying');
   ok(!/plus=success/.test(p.url()), 'success marker removed from the address');
   await ctx.close();
