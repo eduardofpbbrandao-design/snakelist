@@ -55,7 +55,7 @@ async function run(b, label, ctxOpts) {
   p.on('request', (r) => { const u = new URL(r.url()); if (/^\/christmas\//.test(u.pathname) || (/^\/events\//.test(u.pathname) && !PUB_OK.test(u.pathname))) previewFetches.push(u.pathname); else if (/^\/events\//.test(u.pathname)) countdownFetches.push(u.pathname); });
   await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
   await p.addInitScript((seed) => {
-    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-tour-seen', '1'); localStorage.setItem('sl-news-off', '1');
+    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-tour-seen', '1'); localStorage.setItem('sl-news-off', '1'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); // (since 1 Dec the Christmas welcome would cover the page)
     if (!localStorage.getItem('sl-test-seeded')) { Object.keys(seed).forEach((k) => localStorage.setItem(k, seed[k])); localStorage.setItem('sl-test-seeded', '1'); }
   }, SEED);
   const ready = async () => {

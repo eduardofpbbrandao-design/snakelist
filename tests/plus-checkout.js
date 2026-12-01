@@ -19,7 +19,7 @@ function fake(a) { const uid = a.uid, activeFor = a.activeFor, fn = a.fn || 'ok'
   const U = { uid: uid, email: 'tester@example.test', emailVerified: true, getIdToken: () => { window.__fake.tokenRefresh = (window.__fake.tokenRefresh || 0) + 1; return Promise.resolve('t'); } };
   const subsFor = (u) => (activeFor === u && sessionStorage.getItem('paid') === '1') ? [{ data: () => ({ status: 'active', current_period_end: { toMillis: () => Date.now() + 365 * 864e5 } }) }] : [];
   const coll = (p) => ({
-    doc: (id) => ({ collection: (n) => coll(p + '/' + id + '/' + n), set: (d) => { window.__fake.writes.push({ path: p + '/' + id, data: d }); return Promise.resolve(); } }),
+    doc: (id) => ({ get: () => Promise.resolve({ exists: p === 'admins' && (a.admins || []).includes(id) }), collection: (n) => coll(p + '/' + id + '/' + n), set: (d) => { window.__fake.writes.push({ path: p + '/' + id, data: d }); return Promise.resolve(); } }),
     add: (data) => { window.__fake.writes.push({ path: p, data: data }); return Promise.resolve({ onSnapshot: () => () => {} }); },
     where: () => ({ onSnapshot: (cb) => { const u = p.split('/')[1]; window.__fake.watched = p; cb({ forEach: (f) => subsFor(u).forEach(f) }); return () => {}; } })
   });
@@ -43,7 +43,7 @@ function fake(a) { const uid = a.uid, activeFor = a.activeFor, fn = a.fn || 'ok'
   const t = setInterval(() => { if (window.SL_EVENTS && SL_EVENTS.toast && !SL_EVENTS.toast.__f) { const o = SL_EVENTS.toast; SL_EVENTS.toast = function (m) { window.__fake.toasts.push(String(m)); return o.apply(this, arguments); }; SL_EVENTS.toast.__f = 1; clearInterval(t); } }, 20);
 }
 
-async function open(b, uid, activeFor, query, fn) {
+async function open(b, uid, activeFor, query, fn, admins) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
@@ -58,7 +58,7 @@ async function open(b, uid, activeFor, query, fn) {
     return r.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }, body: fs.readFileSync(f) });
   });
   await p.addInitScript(() => { ['sl-consent'].forEach((k) => localStorage.setItem(k, 'essential')); ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1')); });
-  await p.addInitScript(fake, { uid, activeFor, fn });
+  await p.addInitScript(fake, { uid, admins, activeFor, fn });
   await p.goto(HOST + 'index.html' + (query || '?preview=events'), { waitUntil: 'load', timeout: 120000 });
   await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 });
   await p.waitForTimeout(2000); // authTick (every 1.5 s) picks up the account
@@ -143,6 +143,17 @@ const tick = (p) => p.evaluate(() => { document.querySelectorAll('#sl-ev-sub [da
   ({ ctx, p, errs } = await open(b, 'uidC', null));
   await p.evaluate(() => { SL_EVENTS.cfg.subscription.stripe.priceId = ''; SL_EVENTS.subscribe.open(); });
   ok(await p.evaluate(() => /coming soon/i.test(document.getElementById('sl-ev-sub').innerText)), 'no price id: says coming soon, nothing can be bought');
+  await ctx.close();
+  // public site (Christmas live), sandbox mode: a TEST account that is in admins/{uid} may open checkout; another account may not
+  ({ ctx, p, errs } = await open(b, 'uidT', null, '', 'ok', ['uidT']));
+  await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => { SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
+  ok(await p.evaluate(() => /Subscribe for/.test(document.getElementById('sl-ev-sub').innerText)), 'public site, sandbox: an admin test account sees "Subscribe for ..."');
+  await ctx.close();
+  ({ ctx, p, errs } = await open(b, 'uidX', null, '', 'ok', ['uidT']));
+  await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => { SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
+  ok(await p.evaluate(() => /coming soon/i.test(document.getElementById('sl-ev-sub').innerText)), 'public site, sandbox: an account that is not an admin still sees "coming soon"');
   await ctx.close();
   await b.close();
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED');

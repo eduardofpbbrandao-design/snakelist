@@ -20,7 +20,17 @@
   function priced() { return !!SC.priceAnnounced; }
   // checkout can only open once a real Stripe price id is configured
   // in test mode (Stripe sandbox) only the owner's account can open checkout, so nobody gets Plus with a test card
-  function canBuy() { return !!(SC.stripe && SC.stripe.backend === "functions" && /^price_\w+$/.test(SC.stripe.priceId || "")) && (SC.stripe.mode === "live" || !EV.pub || !!(window.SL_FB && SL_FB.isCreator && SL_FB.isCreator())); }
+  // (v6.52) a test account counts when it is in Firestore admins/{uid} - the same list the createCheckoutSession function
+  // checks (CHECKOUT_OPEN_TO=admins) - not only the owner's own email address
+  var ADM = { uid: null, ok: false, asked: null };
+  function isTester() {
+    var u = EV.user(); if (!u) return false;
+    if (ADM.uid !== u.uid) { ADM.uid = u.uid; ADM.ok = false; ADM.asked = null; }
+    if (!ADM.asked) ADM.asked = EV.db().then(function (db) { return db.collection("admins").doc(u.uid).get(); })
+      .then(function (d) { if (ADM.uid === u.uid && d && d.exists && !ADM.ok) { ADM.ok = true; render(); } }, function () {});
+    return ADM.ok || !!(window.SL_FB && SL_FB.isCreator && SL_FB.isCreator());
+  }
+  function canBuy() { return !!(SC.stripe && SC.stripe.backend === "functions" && /^price_\w+$/.test(SC.stripe.priceId || "")) && (SC.stripe.mode === "live" || !EV.pub || isTester()); }
   function testMode() { return !SC.stripe || SC.stripe.mode !== "live"; }
   function per() { return (SC.intervalCount > 1 ? SC.intervalCount + " " : "") + SC.interval + (SC.intervalCount > 1 ? "s" : ""); }
   function html() {
@@ -177,7 +187,7 @@
       EV.toast("Claimed! (The free period itself is applied by the payment system, which isn't set up yet.)");
     }, function (e) { EV.toast(e && e.code === "permission-denied" ? "This promotion can only be claimed once per account, during the anniversary week." : "Couldn't claim it - please try again."); });
   }
-  EV.on("sub", render);
+  EV.on("sub", render); EV.on("auth", render);
   setInterval(function () { if (P && P.isConnected) { var el = P.querySelector("[data-promo-cd]"), ev = EV.event("anniversary2027"), now = EV.time.now(); if (el && now != null) el.textContent = left(EV.ms(ev.start) - now); } }, 30000);
   EV.subscribe = { open: open, priceOn: EV.priceOn };
 })();
