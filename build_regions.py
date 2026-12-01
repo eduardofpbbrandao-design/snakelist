@@ -682,7 +682,7 @@ def region_page(r, L, G, P, ctx):
     return PAGE.format(title=esc(title), desc=esc(lead), url=url, img=og_img(L), ld=ld, crumbs=crumbs_html(crumbs), h1="Snakes of " + esc(T),
                        sub=esc(a_type(r)[:1].upper() + a_type(r)[1:]), lead=esc(lead),
                        stats=stats_html(rows, "At a glance: unique living species recorded in %s" % T),
-                       cta=('<a class="cy-btn" href="../../?map=%s">View on SnakeList map</a>' % esc(quote(r["name"]))), about=about, toc=toc(S, order),
+                       cta=('<a class="cy-btn sl-cb sl-cb-more" href="../../?map=%s">View on SnakeList map</a>' % esc(quote(r["name"]))), about=about, toc=toc(S, order),
                        body=sections_html(S, order), robots="index,follow,max-image-preview:large" if n >= MIN_INDEX else "noindex,follow",
                        site_head=B.site_header("../../", "species"), site_foot=B.site_footer("../../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it."), author=B.AUTHOR)
 
@@ -740,7 +740,7 @@ def city_page(city, r, L, P, ctx):
     if P: rows.append((nf(len(P)), "possible (%s-level)" % land_word(r["country"])))
     return PAGE.format(title=esc(title), desc=esc(lead), url=url, img=og_img(L), ld=ld, crumbs=crumbs_html(crumbs),
                        h1="Snakes around " + esc(cn), sub=sub, lead=esc(lead), stats=stats_html(rows, "What is known: unique living species, by evidence level"),
-                       cta='<a class="cy-btn" href="../region/%s">All about %s</a>' % (r["key"], esc(T)), about=about,
+                       cta='<a class="cy-btn sl-cb sl-cb-more" href="../region/%s">All about %s</a>' % (r["key"], esc(T)), about=about,
                        toc=toc(S, order, {"district": "In the %s" % t}), body=sections_html(S, order),
                        robots="index,follow,max-image-preview:large" if n >= MIN_INDEX else "noindex,follow",
                        site_head=B.site_header("../../", "species"), site_foot=B.site_footer("../../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it."), author=B.AUTHOR)

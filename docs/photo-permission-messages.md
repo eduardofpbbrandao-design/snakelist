@@ -2,7 +2,7 @@
 
 One message per photographer, listing **all** of their photos that SnakeList would like to keep (written by `tools/permission_messages.py` from `data/photo-permissions.json`; run it again after any change).
 
-**1028 photos from 784 photographers.** Photographers with an iNaturalist account come first (most photos first); the ones without a known account are at the end.
+**1023 photos from 780 photographers.** Photographers with an iNaturalist account come first (most photos first); the ones without a known account are at the end.
 
 How to send one:
 
@@ -14,7 +14,7 @@ iNaturalist limits how many messages a new account can send per day: a few per d
 
 ---
 
-## Herpetonautas ([faunaherpetobr](https://www.inaturalist.org/people/faunaherpetobr)) - 15 photos
+## Herpetonautas ([faunaherpetobr](https://www.inaturalist.org/people/faunaherpetobr)) - 14 photos
 
 **Subject:** Permission to use your snake photos on SnakeList
 
@@ -25,7 +25,6 @@ I help my son run SnakeList (https://snakelist.com), a free website about all th
 
 - Velasco Blackhead (Apostolepis phillipsae): https://www.inaturalist.org/observations/261403751
 - Hawbeack Blackhead (Apostolepis polylepis): https://www.inaturalist.org/observations/261221847
-- Chapada Diamantina Sipo (Chironius diamantina): https://www.inaturalist.org/observations/261175661
 - Chlorosoma dunupyana: https://www.inaturalist.org/observations/329110971
 - Jan's Snail-eater (alternans) (Dipsas alternans): https://www.inaturalist.org/observations/267984061
 - Swamp Liophis (Erythrolamprus frenatus): https://www.inaturalist.org/observations/261163630
@@ -10138,26 +10137,6 @@ Thank you very much!
 
 ---
 
-## Mardi ([mardi_](https://www.inaturalist.org/people/mardi_)) - 1 photo
-
-**Subject:** Permission to use your snake photo on SnakeList
-
-```text
-Hi Mardi,
-
-I help my son run SnakeList (https://snakelist.com), a free website about all the world's snake species, made for snake fans and kids. We love your photo of the Peters' Keelback (Hebius petersii):
-https://www.inaturalist.org/observations/375487129
-
-We would like to show it on that species' page on SnakeList, with your name as the photographer and a link back to your observation. The site carries some ads to pay for its costs, and the licence (CC BY-NC) does not allow that without your OK. Would you be happy for SnakeList to use it, with credit? (If you prefer, changing the licence on iNaturalist to CC BY would also work.)
-
-If you would rather we did not use it, that is completely fine. Just say so and we will take it down.
-
-Thank you very much!
-<your name>, for SnakeList
-```
-
----
-
 ## Marie ([maria_esther_vasquez91](https://www.inaturalist.org/people/maria_esther_vasquez91)) - 1 photo
 
 **Subject:** Permission to use your snake photo on SnakeList
@@ -11047,26 +11026,6 @@ Hi mywildbackyard,
 
 I help my son run SnakeList (https://snakelist.com), a free website about all the world's snake species, made for snake fans and kids. We love your photo of the Cope's Ground Snake (Atractus microrhynchus):
 https://www.inaturalist.org/observations/166365446
-
-We would like to show it on that species' page on SnakeList, with your name as the photographer and a link back to your observation. The site carries some ads to pay for its costs, and the licence (CC BY-NC) does not allow that without your OK. Would you be happy for SnakeList to use it, with credit? (If you prefer, changing the licence on iNaturalist to CC BY would also work.)
-
-If you would rather we did not use it, that is completely fine. Just say so and we will take it down.
-
-Thank you very much!
-<your name>, for SnakeList
-```
-
----
-
-## My World of Bird Photography ([myworldofbirdphotography](https://www.inaturalist.org/people/myworldofbirdphotography)) - 1 photo
-
-**Subject:** Permission to use your snake photo on SnakeList
-
-```text
-Hi My,
-
-I help my son run SnakeList (https://snakelist.com), a free website about all the world's snake species, made for snake fans and kids. We love your photo of the Striped Sand Snake (Psammophis sibilans):
-https://www.inaturalist.org/observations/204704826
 
 We would like to show it on that species' page on SnakeList, with your name as the photographer and a link back to your observation. The site carries some ads to pay for its costs, and the licence (CC BY-NC) does not allow that without your OK. Would you be happy for SnakeList to use it, with credit? (If you prefer, changing the licence on iNaturalist to CC BY would also work.)
 
@@ -13498,26 +13457,6 @@ Thank you very much!
 
 ---
 
-## Shalahuddin Averroes Supartha ([saverroes](https://www.inaturalist.org/people/saverroes)) - 1 photo
-
-**Subject:** Permission to use your snake photo on SnakeList
-
-```text
-Hi Shalahuddin,
-
-I help my son run SnakeList (https://snakelist.com), a free website about all the world's snake species, made for snake fans and kids. We love your photo of the Kapuas Mud Snake (Homalophis gyii):
-https://www.inaturalist.org/observations/232475514
-
-We would like to show it on that species' page on SnakeList, with your name as the photographer and a link back to your observation. The site carries some ads to pay for its costs, and the licence (CC BY-NC) does not allow that without your OK. Would you be happy for SnakeList to use it, with credit? (If you prefer, changing the licence on iNaturalist to CC BY would also work.)
-
-If you would rather we did not use it, that is completely fine. Just say so and we will take it down.
-
-Thank you very much!
-<your name>, for SnakeList
-```
-
----
-
 ## Sociedad por la Biodiversidad de la Costa ([sbc_ec](https://www.inaturalist.org/people/sbc_ec)) - 1 photo
 
 **Subject:** Permission to use your snake photo on SnakeList
@@ -14707,26 +14646,6 @@ Hi Tobias,
 
 I help my son run SnakeList (https://snakelist.com), a free website about all the world's snake species, made for snake fans and kids. We love your photo of the Speckled Wolf Snake (Lycophidion meleagre):
 https://www.inaturalist.org/observations/314970359
-
-We would like to show it on that species' page on SnakeList, with your name as the photographer and a link back to your observation. The site carries some ads to pay for its costs, and the licence (CC BY-NC) does not allow that without your OK. Would you be happy for SnakeList to use it, with credit? (If you prefer, changing the licence on iNaturalist to CC BY would also work.)
-
-If you would rather we did not use it, that is completely fine. Just say so and we will take it down.
-
-Thank you very much!
-<your name>, for SnakeList
-```
-
----
-
-## Tomás Aguirre Vallés ([tomaguivall7](https://www.inaturalist.org/people/tomaguivall7)) - 1 photo
-
-**Subject:** Permission to use your snake photo on SnakeList
-
-```text
-Hi Tomás,
-
-I help my son run SnakeList (https://snakelist.com), a free website about all the world's snake species, made for snake fans and kids. We love your photo of the Vanzolini's Ground Snake (Lygophis vanzolinii):
-https://www.inaturalist.org/observations/249930152
 
 We would like to show it on that species' page on SnakeList, with your name as the photographer and a link back to your observation. The site carries some ads to pay for its costs, and the licence (CC BY-NC) does not allow that without your OK. Would you be happy for SnakeList to use it, with credit? (If you prefer, changing the licence on iNaturalist to CC BY would also work.)
 
