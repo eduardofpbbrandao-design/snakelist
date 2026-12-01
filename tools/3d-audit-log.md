@@ -894,3 +894,73 @@ longer has a bright rim; a whole-lip pale colour (lipFull) stops just under the 
 
 So far 30 species really checked this way (19 changed); each change was rendered again and compared. The other ~4,200 have not been checked against several
 references yet; the next ones are the rest of the 150 most-viewed (list in fame order), then whole genera.
+
+## Pass 2 (Eduardo: "the colours are still incorrect, including colours in eyes, bodies, patterns and shapes of heads")
+
+Method: for each species, 8 research-grade iNaturalist observations found by exact taxon id (most-voted first; for the
+corn snake also 8 of the newest, plus Eduardo's own comparison photo) looked at on one sheet, with SnakeList's sourced
+species account (identification / recognise text; Wikipedia's API refused the build machine with HTTP 429 after one
+article, and the Reptile Database no longer shows its descriptions). The model was rendered before and after each fix
+(Playwright + Chromium SwiftShader, Balanced quality) from the same three cameras: the default view in its habitat, a
+side close-up of the head and a view from above the head and neck (habitat hidden), and the renders were compared with
+the photos by eye. Fixes are in `species/3d/viewer.js` (`SPECIES_LOOK` for hand-made profiles, `AUTO_FIX` for generated
+ones). A note on irises: `brightIris()` lifts any iris darker than 34% lightness, so a dark iris given without
+`irisDark` came out as a pale cream or gold ring (garter snake, milk snake, rat snakes) - pass 2 sets `irisDark` where the
+real eye is dark.
+
+| Species | Before (rendered) | Fix |
+|---|---|---|
+| pantherophis-guttatus (Corn Snake) | Pale pinkish-tan with cherry-red saddles in thick black rings, a solid red bar down the head, a bright orange eye, a narrow head no wider than the neck | Orange to orange-brown ground (#b4703a / flanks #bf7c42, saturation boost off); rusty red-brown saddles (#8f3a1c), larger (34, 0.64 of the spacing) with a thin black edge (0.09, was 0.22); smaller alternating flank blotches with thin edges; the spear-point drawn as one (point forward between the eyes, opening into two dark-edged stripes down the neck to the first saddle); a dark-edged bar across the snout in front of the eyes; a dark-edged stripe from the eye to the jaw angle; checkerboard belly kept; dark coppery red-brown iris (#743624, irisDark); head broader (length/width 1.45, head/neck 1.4) with a rounder, deeper snout |
+| pantherophis-alleghaniensis (Eastern Rat Snake) | Black with black lips and a bright yellow-gold eye; head no wider than the neck | Black with faint traces of the juvenile saddles and flank blotches; white lips, chin and throat (lipFull); grey-chequered belly; dark grey-brown iris; head length/width 1.45, head/neck 1.42 |
+| pantherophis-obsoletus (Western Rat Snake, dark form) | Pale cream eye ring, black lips | Same fixes as the eastern rat snake: dark eye, white lips, faint saddles |
+| ophiophagus-hannah (King Cobra, recheck) | Pale yellow eye ring; broad cream bands | Dark bronze-brown iris; the pale chevrons narrower and fainter (len 0.2, alpha 0.6). The bands still read a little broad from above |
+| crotalus-atrox (Western Diamondback) | Diamonds edged in bold pure-white zigzags | Off-white edge, thinner (0.12, was 0.2); diamonds dusty brown with a paler centre; ground #8c7e6c |
+| crotalus-horridus (Timber Rattlesnake) | Chevrons were broad black bands meeting on the flanks | Narrower jagged chevrons (len 0.3, was 0.42, more warp), thinner pale edge; yellowish-tan ground |
+| crotalus-viridis (Prairie Rattlesnake) | Warm sand ground, blotches in bold white rings | Olive-tan ground (#8e8462), blotches #523e2a with a thin cream edge; duller iris. The white face stripes still read a little heavy |
+| heterodon-platirhinos (Eastern Hognose) | Cold grey-tan, gold eye | Warm yellowish-brown ground (#9c7d4e), brown iris; head length/width 1.3 |
+| heterodon-nasicus (Western Hognose) | Maroon blotches on pale greenish cream, bright orange eye | Sandy tan (#a48c68) with olive-brown blotches in three rows, dark crown and eye bands, brown iris |
+| thamnophis-sirtalis (Common Garter Snake) | The v6.45 dark iris was still lifted to a pale ring | Dark iris with a thin brassy inner ring (irisDark); pale yellowish lips |
+| lampropeltis-triangulum (Eastern Milk Snake) | Tomato-red saddles, pale eye ring, plain grey head | Saddles a deeper red-brown (#6c3424) with a thinner black edge; dark eye (irisDark); a red-brown blotch on the nape round the pale V; a thin dark line behind the eye; warmer grey-tan ground |
+| lampropeltis-californiae (California Kingsnake) | Lips black | Lip scales white with black sutures (barred lips). Bands and dark eye were already right |
+| lampropeltis-getula (Eastern Kingsnake) | Lips black | Lip scales cream-white with black bars; chain pattern kept |
+| pituophis-catenifer (Gopher / Bull Snake) | Purple-brown blotches as broad bands down the flanks, bright gold eye | Squarish dark brown saddles (#3e2a1a) on straw-tan, two rows of smaller flank blotches, the head bar and eye stripe kept; brown iris |
+| nerodia-sipedon (Northern Water Snake) | Bright orange eye | Brown iris (irisDark); slightly greyer brown ground. Bands and blotches kept |
+| coluber-constrictor (North American Racer) | Bright gold eye | Brown to dull orange-brown iris; satin blue-black |
+| masticophis-flagellum (Coachwhip) | Bright gold eye | Brown iris with a coppery inner ring. Dark forebody fading to tan kept |
+| opheodrys-aestivus (Rough Green Snake) | Slightly neon green | A little less saturated grass green (#68a23a). Eye left as set in v4.81 |
+| diadophis-punctatus (Ring-necked Snake) | Jet black, black lips, gold eye | Dark slate grey, yellow-orange lips and chin, yellow-orange belly with small black spots, dark eye. The back still reads nearly black from a distance |
+| storeria-dekayi (DeKay's Brown Snake) | Plain brown, gold eye | Paler stripe down the back bordered by two rows of small dark spots, small spots on the flanks, a dark mark on the side of the head behind the eye, dark eye |
+| agkistrodon-piscivorus (Cottonmouth) | Wet grey plastic look, crossbands barely visible, cheek stripe invisible | Olive-brown (#4f4737), broad dark crossbands visible, duller skin (gloss 0.2), dark cheek stripe with thin pale borders |
+| agkistrodon-contortrix (Copperhead) | Crossbands nearly even in width (the v6.45 to-do) | Hourglass pinched to a narrow waist over the spine and broad on the flanks (h0 0.07, h1 1.9), thinner dark edge. Chestnut on pinkish tan kept |
+| dendroaspis-polylepis (Black Mamba) | The v6.45 dark iris was still lifted to a pale ring | irisDark: a dark eye. Grey-olive body and coffin head kept |
+| dendroaspis-angusticeps (Eastern Green Mamba) | Emerald green, yellow eye ring | Yellower leaf green (#64aa34, saturation 0.95), olive-green iris |
+| oxyuranus-microlepidotus (Inland Taipan, recheck) | Body plain | Each scale darker-edged (scaleEdge), as in photos; only a slight change from a distance |
+| pseudonaja-textilis (Eastern Brown Snake) | Pinkish mauve-brown | Tan-brown with a yellowish-olive cast (#86683f) |
+| notechis-scutatus (Tiger Snake) | Pale eye ring | Dark eye (irisDark); darker olive-brown between the pale bands |
+| pseudechis-porphyriacus (Red-bellied Black Snake) | - | Checked, no change: glossy black, crimson lower flanks, dark eye match the photos |
+| oxyuranus-scutellatus (Coastal Taipan) | Near-black iris | Light coppery-brown iris (as in close-up photos); pale face kept |
+| daboia-russelii (Russell's Viper) | Spots read black | Spot centres chocolate brown inside the black ring, ochre-tan ground |
+| echis-carinatus (Saw-scaled Viper, recheck) | Pure white saddles and zigzag on chocolate (v6.45 overshot) | Sandier brown ground, buff-cream saddles and wavy line, thinner dark edges |
+| bitis-arietans (Puff Adder) | Pale chevrons read as flat rings round the body | The deep-V chevron shape that the realism preview already had now applies for everyone (vk 14 / 6.5, 22 marks), grey-brown ground. From above the V's now point back; from the side they still read partly as bands |
+| bitis-gabonica (Gaboon Viper) | - | Checked, no change: pale dorsal oblongs, dark hourglasses, buff head with the thin midline and dark cheek triangles match |
+| bitis-nasicornis (Rhinoceros Viper) | Plain grey with black chevron bands (a generated guess) | Rebuilt: blue-grey oblong dorsal blotches edged yellow-green, black hourglasses between, dark triangles with crimson centres on the flanks, black arrowhead on the crown, olive-green ground (colours toned down from the first try so they are not cartoon-bright) |
+| lachesis-muta (Bushmaster) | Pale sand ground, gold eye | Warmer orange-tan ground, dark brown eye. Black rhomboids kept |
+| bothrops-asper (Fer-de-lance) | Rufous brown | Olive grey-brown ground with near-black, pale-edged triangles |
+| bothriechis-schlegelii (Eyelash Viper) | Big round black spots, orange-red eye | Finely speckled yellowish olive-green with faint darker saddles, golden-green iris (green-olive morph; the yellow morph is not shown) |
+| corallus-caninus (Emerald Tree Boa) | Big white blocks and long white flank lines | Narrower, broken white bars across the back and a broken white line down the spine on emerald green. Bars still a little bold on the flanks |
+| morelia-viridis (Green Tree Python) | Scattered big white spots | Yellower lime green, a broken line of white scales down the spine, only a few white flank scales |
+| python-regius (Ball Python, recheck) | No pale head stripe | The pale stripe from the snout over the eye to the back of the head added |
+| boa-constrictor | Cold cream-grey | Warmer grey-tan ground; saddles and red tail saddles kept |
+| malayopython-reticulatus | - | Checked, no change since v6.45 |
+| python-bivittatus (Burmese Python, recheck) | Blotches still rendered chestnut-red | Dark olive-brown blotches (#40362a) |
+| natrix-natrix (Grass Snake, recheck) | Brown ground, pale gold eye ring | Olive-grey ground; dark iris (irisDark) with a dull gold inner ring. Yellow and black collar kept |
+| vipera-berus (Adder) | Brown with a thin zigzag | Grey-brown with a broader black zigzag; red-copper eye kept |
+| zamenis-longissimus (Aesculapian Snake) | Mid brown, plain lips | Olive-brown with the white flecks, pale yellowish lips, a faint yellowish patch behind the jaw |
+| malpolon-monspessulanus (Montpellier Snake) | - | Checked, no change: olive with the darker forebody, big eye under a brow ridge |
+
+Totals for pass 2: 47 species checked against 8 research-grade iNaturalist photos each (the corn snake 16, plus Eduardo's
+own comparison) and SnakeList's sourced account: 43 changed, 4 checked with no change (red-bellied black snake, Gaboon viper,
+reticulated python, Montpellier snake). Every changed species was rendered before and after from the same three cameras and the after renders were looked at
+beside the photos; the corn snake went through four render rounds, the rhinoceros viper, emerald tree boa, Burmese python, milk snake,
+cottonmouth, brown snake and green mamba two. Still to do: puff adder chevrons from the side, the king cobra's pale bands, the
+prairie rattlesnake's face stripes, the next species in fame order.
