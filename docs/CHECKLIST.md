@@ -72,7 +72,9 @@ Status: ⬜ Not started · 🟡 In progress · ✅ Verified complete · ⛔ Can'
 | 46 | SnakeList Plus €4.99/year, no €0.21 | ✅ | Page test |
 | 47 | Move off Firebase Extensions to supported functions | ✅ | 23 function tests; Eduardo deployed them (1 Dec) |
 | 48 | Stripe webhook + signing secret | 🟡 | Eduardo is doing it (steps given) |
-| 49 | Test a sandbox payment, renewal, cancellation for the right account | ⬜ | After the webhook works |
+| 48b | Test checkout button for an admin test account | 🟡 | v6.52: opens for accounts in Firestore admins (test 2/2 + full checkout test passes); Eduardo to retry |
+| 48c | Google sign-in reaches Firebase (shows errors instead of failing silently) | 🟡 | v6.52 shows the Firebase error; likely cause: Google client ID belongs to another Google Cloud project — must be allow-listed in Firebase's Google provider |
+| 49 | Test a sandbox payment, renewal, cancellation for the right account | ⬜ | After 48b |
 | 50 | Live payments | ⬜ | Only after 49, Stripe account in a parent's name |
 | 51 | Cookie choice (Accept/Reject/Manage), no ads before consent | 🟡 | Tests with a fake Google pass; Google's EU message must be published in AdSense (Eduardo's dad) |
 | 52 | Photos that can't be used with ads | 🟡 | 21 replaced; 1,028 waiting for permission (their pages ad-free); messages ready; decision A/B for the main page pending |
