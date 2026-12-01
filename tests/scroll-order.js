@@ -41,6 +41,8 @@ async function run(b, label, ctxOpts, touch) {
   const cdp = await ctx.newCDPSession(p);
   await p.goto(BASE + 'index.html', { waitUntil: 'domcontentloaded', timeout: 180000 });
   await sleep(5000);
+  // (F5: a scroll during the opening does nothing - the scroll below is made on the photo)
+  await p.waitForFunction(() => window.__introDone, null, { timeout: 60000 }).catch(() => {}); await sleep(400);
   const vw = ctxOpts.viewport.width, vh = ctxOpts.viewport.height;
   await p.evaluate(() => { window.__SO.on = true; });
   if (touch) { // a swipe up (touch events, as a finger does it)

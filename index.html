@@ -600,7 +600,11 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
   ::-webkit-scrollbar-thumb:hover { background: var(--gold-soft); background-clip: padding-box; }
   ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-  .sl-root { position: relative; min-height: 100vh; background: var(--bg-grad); background-attachment: fixed; box-sizing: border-box; }
+  .sl-root { position: relative; min-height: 100vh; box-sizing: border-box; }
+  /* F5 (1 Dec 2026, "scrolls down normally, not laggy"): the page's green background stays put on the screen, as before, but it is a
+     layer of its own now instead of a "fixed" background: a fixed background made the browser redraw it on the page's busy thread for
+     every frame of every scroll (and of the glide down from the photo) - a moment of work on the page held the scroll still. Same look. */
+  .sl-root::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg-grad); pointer-events: none; }
   [data-sl-theme="dark"] {
     --mark-grad: radial-gradient(circle at 30% 40%, #9ce27e 0%, #74c75a 0%, #5bb048 32%, #3c862d 100%); /* logo B: the brighter sweep on the dark page */
     /* v6.58 (Eduardo: "make the background of SnakeList in dark mode fresher"): a livelier, cleaner forest green that no longer
@@ -744,6 +748,8 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     linear-gradient(180deg, rgba(18,66,38,0.18), rgba(8,24,15,0.32)),
     radial-gradient(85% 70% at 50% 46%, #1d5234 0%, #12371f 42%, #0a2013 75%, #06140b 100%); }
   html.sl-intro-lock body, html.sl-intro-lock .sl-root { background: transparent; }
+  html.sl-intro-lock .sl-root::before { content: none; }
+  html.sl-scroll-hold, html.sl-scroll-hold body { overflow: hidden !important; overscroll-behavior: none; } /* F5: a scroll begun during the opening */
   /* the tick: a GPU layer of its own and a softer, longer draw */
   .intro-box { transform: translateZ(0); backface-visibility: hidden; }
   /* v4.92: a plain, slower crossfade (no zoom) - the photo underneath is already drawn, so nothing flashes */
@@ -5707,6 +5713,10 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       // for it while the page is hidden under the opening made the browser lay out the whole page there and then - seconds of
       // frozen opening on a slow device. The waiting jobs run the moment it is drawn, in the same step, so nothing moves on screen afterwards.
       var drawnQ = [];
+      // F5: SnakeList's list has been read in (sl-list-ready, sent by the list's own script), or the whole page has
+      window.SL_LIST_IN = function () { return !!window.SL_LIST_READY || document.readyState !== "loading"; };
+      window.SL_WHEN_LIST = function (fn) { if (window.SL_LIST_IN()) { fn(); return; } var once = function () { if (once.d) return; once.d = true; fn(); };
+        document.addEventListener("sl-list-ready", once, { once: true }); document.addEventListener("DOMContentLoaded", once, { once: true }); };
       window.SL_WHEN_DRAWN = function (fn) { if (unhidden || !document.querySelector(".sl-root.intro-on")) { fn(); return; } if (drawnQ.indexOf(fn) < 0) drawnQ.push(fn); };
       var flushDrawn = function () { while (drawnQ.length) { var f = drawnQ.shift(); try { f(); } catch (e) {} } };
       var slRoot = intro.closest(".sl-root"), unhidden = false, unhide = window.__introUnhide = function () { if (unhidden) return; unhidden = true; if (!slRoot) { flushDrawn(); return; }
@@ -5729,10 +5739,13 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         // 1 Dec 2026: never while the page is still being read in (on a slow phone the opening is over long before the last of the list
         // has arrived): drawn then, every later piece of the page made the browser lay out the whole list again - seconds of a
         // frozen photo screen and a scroll that did nothing. It is drawn once, as soon as the page has been read.
-        if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", unhideLater, { once: true }); return; }
+        // F5: ...that is, once SnakeList's own list has been read (not the whole page - the map, sign-in and the tutorial come after it)
+        if (!window.SL_LIST_IN()) { window.SL_WHEN_LIST(unhideLater); return; }
         if (!document.querySelector("#sl-hero:not([hidden])")) { unhide(); return; }
-        var rest = (window.__heroRevealT || 0) + ((T && T.settle) || 3200) + 100 - performance.now(); // the photo's slow settle is over
-        setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(unhide, { timeout: 700 }); else unhide(); }, Math.max(0, rest));
+        // F5: no longer after the photo's slow settle (3 s): a scroll on the photo during it had to draw SnakeList first - up to a second of
+        // a photo that did not answer on a phone. The settle is played by the graphics chip, so drawing SnakeList underneath (off screen)
+        // cannot hold it; it is drawn as soon as the page has a quiet moment after the opening.
+        if (window.requestIdleCallback) requestIdleCallback(unhide, { timeout: 700 }); else unhide();
       };
       // ---- The opening as ONE timeline (Eduardo, many times: "make it smooth") ----
       // It used to be about a dozen clocks that knew nothing of each other (each wall photo waiting for itself, the logo and tick on
@@ -5967,18 +5980,37 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         try { if (document.fonts && document.fonts.load) fontsIn = Promise.all([document.fonts.load('600 1em "SL Mark"', "SnakeList"), document.fonts.load('500 1em "SL Mark"', "List")]).catch(function () {}); } catch (e) {}
         Promise.all(waits.concat([fontsIn])).then(release, release);
         setTimeout(release, 6000); // (ui-pass, Eduardo: "start only when it is ready" - it waits longer for its photos; a normal load is ready long before)
-        // v4.93: never make anyone sit through it - a scroll, a swipe, a tap or a key goes straight to the photo
-        var skipEvs = ["wheel", "touchmove", "pointerdown", "keydown"], skip = function (e) {
-          if (e.type === "keydown" && !/^(ArrowDown|PageDown| |Enter|Escape|Spacebar)$/.test(e.key)) return;
-          skipEvs.forEach(function (n) { window.removeEventListener(n, skip, true); });
-          // v6.20 (Eduardo: "visitors can scroll immediately, without waiting for the animation"): a scroll down during the opening
-          // is not lost - the opening hands over to the photo at once (quickly) and then carries on down into SnakeList, as the
-          // same scroll on the photo would. The page itself never moves under the opening, so nothing jumps.
-          if ((e.type === "wheel" && e.deltaY > 0 && !e.ctrlKey) || e.type === "touchmove" || (e.type === "keydown" && /^(ArrowDown|PageDown| |Spacebar)$/.test(e.key))) window.__introWantsIn = true;
+        // v4.93: never make anyone sit through it - a tap, a click or Enter / Escape goes straight to the photo.
+        // F5 (1 Dec 2026, Eduardo: "if you scroll down during the opening SnakeList doesn't let you - only during the photo"): a scroll
+        // (wheel, trackpad, swipe, the scroll keys) during the opening does nothing at all - it is not kept for later either. The
+        // photo's own scrolling also ignores the rest of a scroll that began during the opening (a trackpad's glide, a finger still on
+        // the screen): only a new scroll on the photo goes on into SnakeList.
+        var skipEvs = ["wheel", "touchstart", "touchmove", "touchend", "touchcancel", "pointerdown", "pointerup", "keydown"], tapAt = null, skip = function (e) {
+          var ty = e.type;
+          if (ty === "wheel") { window.__introWheelAt = performance.now(); window.__introWheelTs = e.timeStamp || window.__introWheelAt; return; }
+          if (ty === "touchstart") { window.__introTouch = true; return; }
+          if (ty === "touchmove") { window.__introTouch = true; tapAt = null; return; }
+          if (ty === "touchend" || ty === "touchcancel") { if (!e.touches || !e.touches.length) window.__introTouch = false; return; }
+          if (ty === "keydown") { if (/^(ArrowDown|PageDown| |Spacebar|ArrowUp|PageUp|Home|End)$/.test(e.key)) { window.__introKeyAt = performance.now(); return; }
+            if (!/^(Enter|Escape)$/.test(e.key)) return; }
+          // a finger: only a tap (it lifts where it went down), never a swipe; a mouse or pen: the press itself
+          if (ty === "pointerdown") { if (e.pointerType === "touch") { tapAt = [e.clientX, e.clientY]; return; } if (e.button) return; }
+          if (ty === "pointerup") { if (e.pointerType !== "touch" || !tapAt || Math.abs(e.clientX - tapAt[0]) + Math.abs(e.clientY - tapAt[1]) > 12) { tapAt = null; return; } tapAt = null; }
+          if (window.__introSkipped) return;
           window.__introSkipped = true; release(); hurry(); window.__dismissIntro();
         };
         skipEvs.forEach(function (n) { window.addEventListener(n, skip, { capture: true, passive: true }); });
-        document.addEventListener("sl-intro-done", function () { skipEvs.forEach(function (n) { window.removeEventListener(n, skip, true); }); }, { once: true });
+        // (a scroll still going on when the opening hands over - a finger still on the screen, a trackpad still coasting - cannot be
+        // stopped by the page any more once it has begun: the page stays unscrollable (html.sl-scroll-hold) until that finger is lifted
+        // or the coasting has stopped for a moment; only then can a new scroll on the photo go on into SnakeList)
+        document.addEventListener("sl-intro-done", function () {
+          skipEvs.forEach(function (n) { if (!/^(touchend|touchcancel|wheel)$/.test(n)) window.removeEventListener(n, skip, true); });
+          var de1 = document.documentElement, wheelOn = function () { return performance.now() - (window.__introWheelAt || -1e9) < 300; };
+          var free = function () { if (window.__introTouch || wheelOn()) { setTimeout(free, 120); return; } de1.classList.remove("sl-scroll-hold");
+            ["touchend", "touchcancel", "wheel"].forEach(function (n) { window.removeEventListener(n, skip, true); }); };
+          if (window.__introTouch || wheelOn()) { de1.classList.add("sl-scroll-hold"); setTimeout(free, 120); } else free();
+          setTimeout(function () { window.__introTouch = false; }, 8000); // (never held for good, e.g. a touchend the browser never sent)
+        }, { once: true });
       }
     })();
   </script>
@@ -6060,7 +6092,8 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       // SnakeList now made the browser lay out the whole list again for every piece of the page that arrived after it - on a phone
       // the glide crawled for ten seconds or more and nothing answered. The scroll is kept: the glide starts once the page is read
       // (goIn below - the same way as a scroll made during the opening itself), smooth and whole.
-      if (document.readyState === "loading") { window.__introWantsIn = true; if (!enter.q) { enter.q = true; goIn(); } return; }
+      // F5: ...only until SnakeList's own list has been read (not the whole page), and then at once (goIn)
+      if (!window.SL_LIST_IN || !window.SL_LIST_IN()) { window.__introWantsIn = true; if (!enter.q) { enter.q = true; goIn(); } return; }
       entered = true; gliding = true;
       // v5.73: SnakeList under the photo is drawn now, if it wasn't yet - and all of it before the glide starts (laid out here,
       // at once), so the glide's frames never have to wait for it (half-way through the glide it looked as if SnakeList reloaded)
@@ -6074,8 +6107,24 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       // frames' time between two frames, so a slow frame (SnakeList being drawn under the photo) can never make it skip to the
       // end: every step of the glide is seen. When SnakeList had to be drawn just now, the glide starts once that is on screen.
       hero.classList.add("hero-leaving"); // (Scroll to continue is fixed to the screen: it goes as the glide starts, never left over SnakeList)
+      // F5 (1 Dec 2026, Eduardo: "it scrolls down normally, not laggy"): the glide is the browser's own smooth scroll now, played by the
+      // graphics chip (the green background is no longer a "fixed" background, which kept every scroll on the page's busy thread): the rest
+      // of the page still being read in, or SnakeList's own work, can no longer hold it still or make it stutter. The photo is taken away
+      // (done) once the glide has arrived - which looks exactly the same, whenever the page gets to it. Browsers without smooth scrolling:
+      // the frame-by-frame glide, as before.
       var D = 520, glideFrom = function () {
         var y0 = window.scrollY, y1 = heroH(), el = 0, last = null;
+        if ("scrollBehavior" in document.documentElement.style && !window.SL_GLIDE_FRAMES) {
+          // (it ends when the browser says the scroll has ended - the graphics chip may still be moving it while the page's own idea of
+          // where it is lags behind; ending earlier let the last frames of the glide play on after the photo had gone)
+          var t0 = performance.now(), fin = false, se = "onscrollend" in window, still = 0, py = -1,
+            end = function () { if (fin) return; fin = true; window.removeEventListener("scrollend", end); if (Math.abs(window.scrollY - y1) > 1) window.scrollTo({ top: y1, behavior: "instant" }); done(); };
+          if (se) window.addEventListener("scrollend", end);
+          window.scrollTo({ top: y1, behavior: "smooth" });
+          (function watch() { if (fin) return; var y = window.scrollY; still = y === py ? still + 1 : 0; py = y;
+            if ((!se && Math.abs(y - y1) <= 1 && still >= 2) || performance.now() - t0 > (se ? 3000 : 2000)) { end(); return; } requestAnimationFrame(watch); })();
+          return;
+        }
         (function step(now) { if (last == null) last = now; el += Math.min(Math.max(0, now - last), 34); last = now;
           var k = Math.min(1, el / D), e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1; window.scrollTo(0, y0 + (y1 - y0) * e); if (k < 1) requestAnimationFrame(step); else done(); })(performance.now());
       };
@@ -6088,30 +6137,45 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     }
     // v4.86: these listeners only exist while the photo is on screen - afterwards scrolling and tapping are
     // left entirely to the browser (a "not passive" listener on every touch made iPads slow)
-    var ty = null;
-    var onWheel = function (e) { if (Math.abs(e.deltaY) < 2 || e.ctrlKey) return; if (e.target.closest && e.target.closest(".sl-dd-list, .lang-menu, [role=dialog]")) return; want(e.deltaY > 0 ? 1 : -1, e); };
-    var onTs = function (e) { ty = e.touches.length === 1 ? e.touches[0].clientY : null; };
+    var ty = null, staleW = 0;
+    // F5: the rest of a scroll that began during the opening (a trackpad or a wheel still coasting, a finger still on the screen, a key
+    // held down) is not a scroll on the photo: it is held (the page does not move) until it has stopped for a moment
+    // (by when each was made - e.timeStamp - not when the page got round to it: on a busy phone a scroll made during the opening can
+    // reach the page a second after the photo is there)
+    var staleT = false, doneAt = function () { return (window.SL_INTRO_TL && window.SL_INTRO_TL.marks && window.SL_INTRO_TL.marks.done) || 0; },
+      madeBefore = function (e) { var d = doneAt(); return !!(d && e.timeStamp && e.timeStamp <= d); };
+    var stale = function (e) {
+      if (e.type === "wheel") { var ts = e.timeStamp || performance.now(); if (madeBefore(e)) { staleW = Math.max(staleW, ts); return true; }
+        var w = Math.max(staleW, window.__introWheelTs || 0); if (w && ts - w < 300) { staleW = ts; return true; } return false; }
+      if (e.type === "touchmove") return !!(window.__introTouch || staleT);
+      if (e.type === "keydown") return madeBefore(e) || !!(e.repeat && window.__introKeyAt);
+      return false;
+    };
+    var onWheel = function (e) { if (Math.abs(e.deltaY) < 2 || e.ctrlKey) return; if (stale(e)) { if (!blocked() && onHero() && e.cancelable) e.preventDefault(); return; } if (e.target.closest && e.target.closest(".sl-dd-list, .lang-menu, [role=dialog]")) return; want(e.deltaY > 0 ? 1 : -1, e); };
+    var onTs = function (e) { staleT = !window.__introDone || madeBefore(e) || (staleT && e.touches.length > 1); ty = e.touches.length === 1 && !window.__introTouch && !staleT ? e.touches[0].clientY : null; };
     // (the rest of a swipe that started the glide is held too: the finger still moving used to scroll the page against the
     // glide, so the list shook up and down for a moment as it arrived)
-    var onTm = function (e) { if (ty == null) { if (gliding && e.cancelable) e.preventDefault(); return; } var dy = ty - e.touches[0].clientY; if (Math.abs(dy) < 12) return; want(dy > 0 ? 1 : -1, e); ty = null; };
+    var onTm = function (e) { if (ty == null) { if ((gliding || (stale(e) && !blocked() && onHero())) && e.cancelable) e.preventDefault(); return; } var dy = ty - e.touches[0].clientY; if (Math.abs(dy) < 12) return; want(dy > 0 ? 1 : -1, e); ty = null; if (entered) heldTouch = true; };
+    // F5: ...and the rest of that swipe is still held once the glide has arrived, until the finger is lifted (on a busy phone its last
+    // moves could arrive after the glide and pushed the list on by a few lines, the moment it had come to rest)
+    var heldTouch = false, onTe = function (e) { if (!e.touches || !e.touches.length) { heldTouch = false; staleT = false; window.removeEventListener("touchmove", holdTm, { passive: false }); } },
+      holdTm = function (e) { if (heldTouch && e.cancelable) e.preventDefault(); else if (!heldTouch) window.removeEventListener("touchmove", holdTm, { passive: false }); };
+    window.addEventListener("touchend", onTe, { passive: true }); window.addEventListener("touchcancel", onTe, { passive: true });
     var onKey = function (e) {
       var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (stale(e)) { if (!blocked() && onHero()) e.preventDefault(); return; }
       var k = e.key; if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) want(1, e); else if (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) want(-1, e);
     };
     function listen(on) { var f = on ? "addEventListener" : "removeEventListener";
       window[f]("wheel", onWheel, { passive: false }); window[f]("touchstart", onTs, { passive: true }); window[f]("touchmove", onTm, { passive: false }); window[f]("keydown", onKey); }
     if (!entered) listen(true);
-    document.addEventListener("sl-hero-entered", function () { listen(false); onHeroCls(); }, { once: true });
+    document.addEventListener("sl-hero-entered", function () { listen(false); onHeroCls(); if (heldTouch) window.addEventListener("touchmove", holdTm, { passive: false }); }, { once: true });
     document.getElementById("hero-cue").addEventListener("click", enter);
-    // v6.20: a scroll made during the opening carries on down into SnakeList once the opening has handed over to the photo
-    // (the opening no longer waits for the page to have arrived, so a scroll can reach the photo screen while SnakeList is still being
-    // read in: it carries on down once the page is in - at most 1.5 s after it is read - so the list is not entered half-built,
-    // its buttons still being made while you scroll)
-    var goIn = function () { if (!(window.__introWantsIn && !entered && !hero.hidden)) return;
-      var f = function () { if (f.done) return; f.done = true; requestAnimationFrame(function () { requestAnimationFrame(enter); }); };
-      var afterRead = function () { if (document.readyState === "complete") f(); else { window.addEventListener("load", f, { once: true }); setTimeout(f, 1500); } };
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", afterRead, { once: true }); else afterRead(); };
-    if (window.__introDone) goIn(); else document.addEventListener("sl-intro-done", goIn, { once: true });
+    // F5: a scroll on the photo made before SnakeList's list had been read in goes on down into it the moment the list is there
+    // (not after the whole page: the map, sign-in and the tutorial still arriving no longer hold it back)
+    var goIn = function () { if (!(window.__introWantsIn && !entered && !hero.hidden && window.__introDone)) return;
+      window.SL_WHEN_LIST(function () { if (goIn.done) return; goIn.done = true; requestAnimationFrame(function () { requestAnimationFrame(enter); }); }); };
+    if (window.__introDone) goIn(); else document.addEventListener("sl-intro-done", goIn, { once: true }); // (the preview opening still carries a scroll on)
     var cta = document.getElementById("hero-go-btn"); if (cta) cta.addEventListener("click", function (e) { e.stopPropagation(); enter(); });
     hero.addEventListener("click", function (e) { if (e.target.closest("a, button")) return; if (!blocked()) enter(); }); // clicking the photo does the same
     hero.style.cursor = "pointer";
@@ -16411,6 +16475,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   });
 
   refresh();
+  // F5 (1 Dec 2026): SnakeList's list is drawn (its cards, filters and first page are all set) - the photo can glide down into it now,
+  // without waiting for the rest of the page (the map, sign-in, the tutorial...) to be read in
+  window.SL_LIST_READY = true; try { document.dispatchEvent(new Event("sl-list-ready")); } catch (e) {}
 </script>
 <script>
 (function(){

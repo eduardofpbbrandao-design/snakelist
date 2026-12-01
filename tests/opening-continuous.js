@@ -93,9 +93,9 @@ async function run(b, o) {
   await ctx.close();
 }
 
-// v6.20 (Eduardo: "visitors can scroll immediately, without waiting for the animation"): a scroll down while the opening is
-// still playing is not lost - the opening hands over to the photo at once and carries straight on down into SnakeList,
-// with no reload, no second opening and no frame where the page jumps.
+// F5 (1 Dec 2026, Eduardo: "if you scroll down during the opening SnakeList doesn't let you - only during the photo; and if you do
+// during the photo then it scrolls down normally"): a scroll while the opening is still playing does nothing (the page does not move,
+// the photo stays when it comes); a scroll on the photo then goes on down into SnakeList - with no reload, no second opening.
 async function runScrollEarly(b, phone) {
   const label = (phone ? 'phone' : 'computer') + ', scrolling during the opening';
   const ctx = await b.newContext(phone ? { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
@@ -110,11 +110,19 @@ async function runScrollEarly(b, phone) {
   const t0 = Date.now();
   if (phone) { const cdp = await ctx.newCDPSession(p); let y = 700; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 206, y }] }); for (let i = 0; i < 6; i++) { y -= 30; await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 206, y }] }); await p.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
   else { await p.mouse.move(640, 400); await p.mouse.wheel(0, 200); }
-  const inAt = await p.waitForFunction(() => window.__heroEntered, null, { timeout: 45000 }).then(() => Date.now() - t0).catch(() => null);
+  await p.waitForFunction(() => window.__introDone, null, { timeout: 45000 }).catch(() => {});
+  await p.waitForTimeout(2500);
+  const r0 = await p.evaluate(() => ({ entered: !!window.__heroEntered, y: scrollY, hero: !document.getElementById('sl-hero').hidden }));
+  console.log('-- ' + label + ': ' + (t0 && Date.now() - t0) + ' ms after the scroll: ' + JSON.stringify(r0));
+  ok(!r0.entered && r0.y === 0 && r0.hero, label + ': the scroll did nothing - the photo is on screen, the page has not moved (' + JSON.stringify(r0) + ')');
+  const t1 = Date.now();
+  if (phone) { const cdp = await ctx.newCDPSession(p); let y = 700; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 206, y }] }); for (let i = 0; i < 6; i++) { y -= 30; await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 206, y }] }); await p.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+  else { await p.mouse.move(640, 400); await p.mouse.wheel(0, 200); }
+  const inAt = await p.waitForFunction(() => window.__heroEntered, null, { timeout: 45000 }).then(() => Date.now() - t1).catch(() => null);
   await p.waitForTimeout(800);
   const r = await p.evaluate(() => ({ glides: window.__OC.glides, done: window.__OC.introDone, y: scrollY, heroHidden: document.getElementById('sl-hero').hidden }));
-  console.log('-- ' + label + ': in SnakeList ' + (inAt == null ? 'never' : inAt + ' ms') + ' after the scroll');
-  ok(inAt != null, label + ': the scroll carries on down into SnakeList, with no second scroll needed (in ' + inAt + ' ms - how long depends on how fast the page arrives)');
+  console.log('-- ' + label + ': in SnakeList ' + (inAt == null ? 'never' : inAt + ' ms') + ' after a scroll on the photo');
+  ok(inAt != null && inAt < 4000, label + ': a scroll on the photo then goes on down into SnakeList (in ' + inAt + ' ms)');
   ok(navs === 1 && r.done === 1 && r.glides <= 1, label + ': no reload and the opening ended once (' + JSON.stringify(r) + ')');
   ok(r.heroHidden && r.y < 5, label + ': SnakeList is shown from its top (scroll ' + r.y + ')');
   ok(!errs.length, label + ': no page errors' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
