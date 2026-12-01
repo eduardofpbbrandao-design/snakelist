@@ -865,6 +865,10 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         if f.endswith(".webp"):
             put("species-photos/hero/thumb/" + f, src=os.path.join(ROOT, "species-photos", "hero", "thumb", f))
     put("species-photos/habitats.jpg", src=os.path.join(ROOT, "species-photos", "habitats.jpg"))
+    # v6.52: the habitat buttons' own small photos (cut from habitats.jpg by build-site.py)
+    for f in sorted(os.listdir(os.path.join(ROOT, "species-photos", "hab"))):
+        if f.endswith(".jpg"):
+            put("species-photos/hab/" + f, src=os.path.join(ROOT, "species-photos", "hab", f))
     html = sub_once(html, '"path":"species-photos/p%d.jpg"', '"path":"ap/p%d.webp"', "the photo index's sprite path")
     # the cards: the cell of a small sheet instead of one file per species
     # v6.19: the app builds one rule per card from `img`/`y` (and, on the website, CSS variables instead - never inside the copy)

@@ -103,7 +103,11 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
   ::-webkit-scrollbar-thumb:hover { background: var(--gold-soft); background-clip: padding-box; }
   ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-  .sl-root { position: relative; min-height: 100vh; background: var(--bg-grad); background-attachment: fixed; box-sizing: border-box; }
+  .sl-root { position: relative; min-height: 100vh; box-sizing: border-box; }
+  /* F5 (1 Dec 2026, "scrolls down normally, not laggy"): the page's green background stays put on the screen, as before, but it is a
+     layer of its own now instead of a "fixed" background: a fixed background made the browser redraw it on the page's busy thread for
+     every frame of every scroll (and of the glide down from the photo) - a moment of work on the page held the scroll still. Same look. */
+  .sl-root::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg-grad); pointer-events: none; }
   [data-sl-theme="dark"] {
     --mark-grad: radial-gradient(circle at 30% 40%, #9ce27e 0%, #74c75a 0%, #5bb048 32%, #3c862d 100%); /* logo B: the brighter sweep on the dark page */
     /* v6.58 (Eduardo: "make the background of SnakeList in dark mode fresher"): a livelier, cleaner forest green that no longer
@@ -247,6 +251,8 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     linear-gradient(180deg, rgba(18,66,38,0.18), rgba(8,24,15,0.32)),
     radial-gradient(85% 70% at 50% 46%, #1d5234 0%, #12371f 42%, #0a2013 75%, #06140b 100%); }
   html.sl-intro-lock body, html.sl-intro-lock .sl-root { background: transparent; }
+  html.sl-intro-lock .sl-root::before { content: none; }
+  html.sl-scroll-hold, html.sl-scroll-hold body { overflow: hidden !important; overscroll-behavior: none; } /* F5: a scroll begun during the opening */
   /* the tick: a GPU layer of its own and a softer, longer draw */
   .intro-box { transform: translateZ(0); backface-visibility: hidden; }
   /* v4.92: a plain, slower crossfade (no zoom) - the photo underneath is already drawn, so nothing flashes */
@@ -545,7 +551,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   .filter-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 7px; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
   #habitat-chips .chip.hab-chip { position: relative; color: #fff !important; border-color: var(--gold) !important; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-    background-image: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25)), url("species-photos/habitats.jpg"); background-repeat: no-repeat; padding: 7px 13px; }
+    background-image: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25)), var(--hab, url("species-photos/hab/0.jpg")); background-repeat: no-repeat; padding: 7px 13px; }
   #habitat-chips { display: flex; flex-direction: column; gap: 12px; }
   .hab-sec { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .hab-h { margin: 0; font: 600 12px 'Inter', sans-serif; color: var(--text); }
@@ -2927,6 +2933,10 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
       // for it while the page is hidden under the opening made the browser lay out the whole page there and then - seconds of
       // frozen opening on a slow device. The waiting jobs run the moment it is drawn, in the same step, so nothing moves on screen afterwards.
       var drawnQ = [];
+      // F5: SnakeList's list has been read in (sl-list-ready, sent by the list's own script), or the whole page has
+      window.SL_LIST_IN = function () { return !!window.SL_LIST_READY || document.readyState !== "loading"; };
+      window.SL_WHEN_LIST = function (fn) { if (window.SL_LIST_IN()) { fn(); return; } var once = function () { if (once.d) return; once.d = true; fn(); };
+        document.addEventListener("sl-list-ready", once, { once: true }); document.addEventListener("DOMContentLoaded", once, { once: true }); };
       window.SL_WHEN_DRAWN = function (fn) { if (unhidden || !document.querySelector(".sl-root.intro-on")) { fn(); return; } if (drawnQ.indexOf(fn) < 0) drawnQ.push(fn); };
       var flushDrawn = function () { while (drawnQ.length) { var f = drawnQ.shift(); try { f(); } catch (e) {} } };
       var slRoot = intro.closest(".sl-root"), unhidden = false, unhide = window.__introUnhide = function () { if (unhidden) return; unhidden = true; if (!slRoot) { flushDrawn(); return; }
@@ -2946,9 +2956,16 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
         if (hr && !hr.hidden && !window.__heroEntered) { document.addEventListener("sl-hero-entered", function () { mv(); setTimeout(offWhenStill, 400); }, { once: true }); setTimeout(function () { if (!window.__heroEntered && hr.hidden) offWhenStill(); }, 9000); }
         else requestAnimationFrame(function () { requestAnimationFrame(off); }); };
       var unhideLater = function () {
+        // 1 Dec 2026: never while the page is still being read in (on a slow phone the opening is over long before the last of the list
+        // has arrived): drawn then, every later piece of the page made the browser lay out the whole list again - seconds of a
+        // frozen photo screen and a scroll that did nothing. It is drawn once, as soon as the page has been read.
+        // F5: ...that is, once SnakeList's own list has been read (not the whole page - the map, sign-in and the tutorial come after it)
+        if (!window.SL_LIST_IN()) { window.SL_WHEN_LIST(unhideLater); return; }
         if (!document.querySelector("#sl-hero:not([hidden])")) { unhide(); return; }
-        var rest = (window.__heroRevealT || 0) + ((T && T.settle) || 3200) + 100 - performance.now(); // the photo's slow settle is over
-        setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(unhide, { timeout: 700 }); else unhide(); }, Math.max(0, rest));
+        // F5: no longer after the photo's slow settle (3 s): a scroll on the photo during it had to draw SnakeList first - up to a second of
+        // a photo that did not answer on a phone. The settle is played by the graphics chip, so drawing SnakeList underneath (off screen)
+        // cannot hold it; it is drawn as soon as the page has a quiet moment after the opening.
+        if (window.requestIdleCallback) requestIdleCallback(unhide, { timeout: 700 }); else unhide();
       };
       // ---- The opening as ONE timeline (Eduardo, many times: "make it smooth") ----
       // It used to be about a dozen clocks that knew nothing of each other (each wall photo waiting for itself, the logo and tick on
@@ -3183,18 +3200,37 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
         try { if (document.fonts && document.fonts.load) fontsIn = Promise.all([document.fonts.load('600 1em "SL Mark"', "SnakeList"), document.fonts.load('500 1em "SL Mark"', "List")]).catch(function () {}); } catch (e) {}
         Promise.all(waits.concat([fontsIn])).then(release, release);
         setTimeout(release, 6000); // (ui-pass, Eduardo: "start only when it is ready" - it waits longer for its photos; a normal load is ready long before)
-        // v4.93: never make anyone sit through it - a scroll, a swipe, a tap or a key goes straight to the photo
-        var skipEvs = ["wheel", "touchmove", "pointerdown", "keydown"], skip = function (e) {
-          if (e.type === "keydown" && !/^(ArrowDown|PageDown| |Enter|Escape|Spacebar)$/.test(e.key)) return;
-          skipEvs.forEach(function (n) { window.removeEventListener(n, skip, true); });
-          // v6.20 (Eduardo: "visitors can scroll immediately, without waiting for the animation"): a scroll down during the opening
-          // is not lost - the opening hands over to the photo at once (quickly) and then carries on down into SnakeList, as the
-          // same scroll on the photo would. The page itself never moves under the opening, so nothing jumps.
-          if ((e.type === "wheel" && e.deltaY > 0 && !e.ctrlKey) || e.type === "touchmove" || (e.type === "keydown" && /^(ArrowDown|PageDown| |Spacebar)$/.test(e.key))) window.__introWantsIn = true;
+        // v4.93: never make anyone sit through it - a tap, a click or Enter / Escape goes straight to the photo.
+        // F5 (1 Dec 2026, Eduardo: "if you scroll down during the opening SnakeList doesn't let you - only during the photo"): a scroll
+        // (wheel, trackpad, swipe, the scroll keys) during the opening does nothing at all - it is not kept for later either. The
+        // photo's own scrolling also ignores the rest of a scroll that began during the opening (a trackpad's glide, a finger still on
+        // the screen): only a new scroll on the photo goes on into SnakeList.
+        var skipEvs = ["wheel", "touchstart", "touchmove", "touchend", "touchcancel", "pointerdown", "pointerup", "keydown"], tapAt = null, skip = function (e) {
+          var ty = e.type;
+          if (ty === "wheel") { window.__introWheelAt = performance.now(); window.__introWheelTs = e.timeStamp || window.__introWheelAt; return; }
+          if (ty === "touchstart") { window.__introTouch = true; return; }
+          if (ty === "touchmove") { window.__introTouch = true; tapAt = null; return; }
+          if (ty === "touchend" || ty === "touchcancel") { if (!e.touches || !e.touches.length) window.__introTouch = false; return; }
+          if (ty === "keydown") { if (/^(ArrowDown|PageDown| |Spacebar|ArrowUp|PageUp|Home|End)$/.test(e.key)) { window.__introKeyAt = performance.now(); return; }
+            if (!/^(Enter|Escape)$/.test(e.key)) return; }
+          // a finger: only a tap (it lifts where it went down), never a swipe; a mouse or pen: the press itself
+          if (ty === "pointerdown") { if (e.pointerType === "touch") { tapAt = [e.clientX, e.clientY]; return; } if (e.button) return; }
+          if (ty === "pointerup") { if (e.pointerType !== "touch" || !tapAt || Math.abs(e.clientX - tapAt[0]) + Math.abs(e.clientY - tapAt[1]) > 12) { tapAt = null; return; } tapAt = null; }
+          if (window.__introSkipped) return;
           window.__introSkipped = true; release(); hurry(); window.__dismissIntro();
         };
         skipEvs.forEach(function (n) { window.addEventListener(n, skip, { capture: true, passive: true }); });
-        document.addEventListener("sl-intro-done", function () { skipEvs.forEach(function (n) { window.removeEventListener(n, skip, true); }); }, { once: true });
+        // (a scroll still going on when the opening hands over - a finger still on the screen, a trackpad still coasting - cannot be
+        // stopped by the page any more once it has begun: the page stays unscrollable (html.sl-scroll-hold) until that finger is lifted
+        // or the coasting has stopped for a moment; only then can a new scroll on the photo go on into SnakeList)
+        document.addEventListener("sl-intro-done", function () {
+          skipEvs.forEach(function (n) { if (!/^(touchend|touchcancel|wheel)$/.test(n)) window.removeEventListener(n, skip, true); });
+          var de1 = document.documentElement, wheelOn = function () { return performance.now() - (window.__introWheelAt || -1e9) < 300; };
+          var free = function () { if (window.__introTouch || wheelOn()) { setTimeout(free, 120); return; } de1.classList.remove("sl-scroll-hold");
+            ["touchend", "touchcancel", "wheel"].forEach(function (n) { window.removeEventListener(n, skip, true); }); };
+          if (window.__introTouch || wheelOn()) { de1.classList.add("sl-scroll-hold"); setTimeout(free, 120); } else free();
+          setTimeout(function () { window.__introTouch = false; }, 8000); // (never held for good, e.g. a touchend the browser never sent)
+        }, { once: true });
       }
     })();
   </script>
@@ -3473,7 +3509,14 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     // v4.81: one way only - once you're in SnakeList the photo is gone (you can't scroll back up to it)
     var entered = false;
     function enter() {
-      if (entered || hero.hidden) return; entered = true; gliding = true;
+      if (entered || hero.hidden) return;
+      // 1 Dec 2026 (Eduardo: "scrolling while the opening is running causes lag"): not while the page is still being read in. Drawing
+      // SnakeList now made the browser lay out the whole list again for every piece of the page that arrived after it - on a phone
+      // the glide crawled for ten seconds or more and nothing answered. The scroll is kept: the glide starts once the page is read
+      // (goIn below - the same way as a scroll made during the opening itself), smooth and whole.
+      // F5: ...only until SnakeList's own list has been read (not the whole page), and then at once (goIn)
+      if (!window.SL_LIST_IN || !window.SL_LIST_IN()) { window.__introWantsIn = true; if (!enter.q) { enter.q = true; goIn(); } return; }
+      entered = true; gliding = true;
       // v5.73: SnakeList under the photo is drawn now, if it wasn't yet - and all of it before the glide starts (laid out here,
       // at once), so the glide's frames never have to wait for it (half-way through the glide it looked as if SnakeList reloaded)
       var drawNow = !!(window.__introUnhide && document.querySelector(".sl-root.intro-on"));
@@ -3486,8 +3529,24 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
       // frames' time between two frames, so a slow frame (SnakeList being drawn under the photo) can never make it skip to the
       // end: every step of the glide is seen. When SnakeList had to be drawn just now, the glide starts once that is on screen.
       hero.classList.add("hero-leaving"); // (Scroll to continue is fixed to the screen: it goes as the glide starts, never left over SnakeList)
+      // F5 (1 Dec 2026, Eduardo: "it scrolls down normally, not laggy"): the glide is the browser's own smooth scroll now, played by the
+      // graphics chip (the green background is no longer a "fixed" background, which kept every scroll on the page's busy thread): the rest
+      // of the page still being read in, or SnakeList's own work, can no longer hold it still or make it stutter. The photo is taken away
+      // (done) once the glide has arrived - which looks exactly the same, whenever the page gets to it. Browsers without smooth scrolling:
+      // the frame-by-frame glide, as before.
       var D = 520, glideFrom = function () {
         var y0 = window.scrollY, y1 = heroH(), el = 0, last = null;
+        if ("scrollBehavior" in document.documentElement.style && !window.SL_GLIDE_FRAMES) {
+          // (it ends when the browser says the scroll has ended - the graphics chip may still be moving it while the page's own idea of
+          // where it is lags behind; ending earlier let the last frames of the glide play on after the photo had gone)
+          var t0 = performance.now(), fin = false, se = "onscrollend" in window, still = 0, py = -1,
+            end = function () { if (fin) return; fin = true; window.removeEventListener("scrollend", end); if (Math.abs(window.scrollY - y1) > 1) window.scrollTo({ top: y1, behavior: "instant" }); done(); };
+          if (se) window.addEventListener("scrollend", end);
+          window.scrollTo({ top: y1, behavior: "smooth" });
+          (function watch() { if (fin) return; var y = window.scrollY; still = y === py ? still + 1 : 0; py = y;
+            if ((!se && Math.abs(y - y1) <= 1 && still >= 2) || performance.now() - t0 > (se ? 3000 : 2000)) { end(); return; } requestAnimationFrame(watch); })();
+          return;
+        }
         (function step(now) { if (last == null) last = now; el += Math.min(Math.max(0, now - last), 34); last = now;
           var k = Math.min(1, el / D), e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1; window.scrollTo(0, y0 + (y1 - y0) * e); if (k < 1) requestAnimationFrame(step); else done(); })(performance.now());
       };
@@ -3500,30 +3559,45 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     }
     // v4.86: these listeners only exist while the photo is on screen - afterwards scrolling and tapping are
     // left entirely to the browser (a "not passive" listener on every touch made iPads slow)
-    var ty = null;
-    var onWheel = function (e) { if (Math.abs(e.deltaY) < 2 || e.ctrlKey) return; if (e.target.closest && e.target.closest(".sl-dd-list, .lang-menu, [role=dialog]")) return; want(e.deltaY > 0 ? 1 : -1, e); };
-    var onTs = function (e) { ty = e.touches.length === 1 ? e.touches[0].clientY : null; };
+    var ty = null, staleW = 0;
+    // F5: the rest of a scroll that began during the opening (a trackpad or a wheel still coasting, a finger still on the screen, a key
+    // held down) is not a scroll on the photo: it is held (the page does not move) until it has stopped for a moment
+    // (by when each was made - e.timeStamp - not when the page got round to it: on a busy phone a scroll made during the opening can
+    // reach the page a second after the photo is there)
+    var staleT = false, doneAt = function () { return (window.SL_INTRO_TL && window.SL_INTRO_TL.marks && window.SL_INTRO_TL.marks.done) || 0; },
+      madeBefore = function (e) { var d = doneAt(); return !!(d && e.timeStamp && e.timeStamp <= d); };
+    var stale = function (e) {
+      if (e.type === "wheel") { var ts = e.timeStamp || performance.now(); if (madeBefore(e)) { staleW = Math.max(staleW, ts); return true; }
+        var w = Math.max(staleW, window.__introWheelTs || 0); if (w && ts - w < 300) { staleW = ts; return true; } return false; }
+      if (e.type === "touchmove") return !!(window.__introTouch || staleT);
+      if (e.type === "keydown") return madeBefore(e) || !!(e.repeat && window.__introKeyAt);
+      return false;
+    };
+    var onWheel = function (e) { if (Math.abs(e.deltaY) < 2 || e.ctrlKey) return; if (stale(e)) { if (!blocked() && onHero() && e.cancelable) e.preventDefault(); return; } if (e.target.closest && e.target.closest(".sl-dd-list, .lang-menu, [role=dialog]")) return; want(e.deltaY > 0 ? 1 : -1, e); };
+    var onTs = function (e) { staleT = !window.__introDone || madeBefore(e) || (staleT && e.touches.length > 1); ty = e.touches.length === 1 && !window.__introTouch && !staleT ? e.touches[0].clientY : null; };
     // (the rest of a swipe that started the glide is held too: the finger still moving used to scroll the page against the
     // glide, so the list shook up and down for a moment as it arrived)
-    var onTm = function (e) { if (ty == null) { if (gliding && e.cancelable) e.preventDefault(); return; } var dy = ty - e.touches[0].clientY; if (Math.abs(dy) < 12) return; want(dy > 0 ? 1 : -1, e); ty = null; };
+    var onTm = function (e) { if (ty == null) { if ((gliding || (stale(e) && !blocked() && onHero())) && e.cancelable) e.preventDefault(); return; } var dy = ty - e.touches[0].clientY; if (Math.abs(dy) < 12) return; want(dy > 0 ? 1 : -1, e); ty = null; if (entered) heldTouch = true; };
+    // F5: ...and the rest of that swipe is still held once the glide has arrived, until the finger is lifted (on a busy phone its last
+    // moves could arrive after the glide and pushed the list on by a few lines, the moment it had come to rest)
+    var heldTouch = false, onTe = function (e) { if (!e.touches || !e.touches.length) { heldTouch = false; staleT = false; window.removeEventListener("touchmove", holdTm, { passive: false }); } },
+      holdTm = function (e) { if (heldTouch && e.cancelable) e.preventDefault(); else if (!heldTouch) window.removeEventListener("touchmove", holdTm, { passive: false }); };
+    window.addEventListener("touchend", onTe, { passive: true }); window.addEventListener("touchcancel", onTe, { passive: true });
     var onKey = function (e) {
       var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (stale(e)) { if (!blocked() && onHero()) e.preventDefault(); return; }
       var k = e.key; if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) want(1, e); else if (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) want(-1, e);
     };
     function listen(on) { var f = on ? "addEventListener" : "removeEventListener";
       window[f]("wheel", onWheel, { passive: false }); window[f]("touchstart", onTs, { passive: true }); window[f]("touchmove", onTm, { passive: false }); window[f]("keydown", onKey); }
     if (!entered) listen(true);
-    document.addEventListener("sl-hero-entered", function () { listen(false); onHeroCls(); }, { once: true });
+    document.addEventListener("sl-hero-entered", function () { listen(false); onHeroCls(); if (heldTouch) window.addEventListener("touchmove", holdTm, { passive: false }); }, { once: true });
     document.getElementById("hero-cue").addEventListener("click", enter);
-    // v6.20: a scroll made during the opening carries on down into SnakeList once the opening has handed over to the photo
-    // (the opening no longer waits for the page to have arrived, so a scroll can reach the photo screen while SnakeList is still being
-    // read in: it carries on down once the page is in - at most 1.5 s after it is read - so the list is not entered half-built,
-    // its buttons still being made while you scroll)
-    var goIn = function () { if (!(window.__introWantsIn && !entered && !hero.hidden)) return;
-      var f = function () { if (f.done) return; f.done = true; requestAnimationFrame(function () { requestAnimationFrame(enter); }); };
-      var afterRead = function () { if (document.readyState === "complete") f(); else { window.addEventListener("load", f, { once: true }); setTimeout(f, 1500); } };
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", afterRead, { once: true }); else afterRead(); };
-    if (window.__introDone) goIn(); else document.addEventListener("sl-intro-done", goIn, { once: true });
+    // F5: a scroll on the photo made before SnakeList's list had been read in goes on down into it the moment the list is there
+    // (not after the whole page: the map, sign-in and the tutorial still arriving no longer hold it back)
+    var goIn = function () { if (!(window.__introWantsIn && !entered && !hero.hidden && window.__introDone)) return;
+      window.SL_WHEN_LIST(function () { if (goIn.done) return; goIn.done = true; requestAnimationFrame(function () { requestAnimationFrame(enter); }); }); };
+    if (window.__introDone) goIn(); else document.addEventListener("sl-intro-done", goIn, { once: true }); // (the preview opening still carries a scroll on)
     var cta = document.getElementById("hero-go-btn"); if (cta) cta.addEventListener("click", function (e) { e.stopPropagation(); enter(); });
     hero.addEventListener("click", function (e) { if (e.target.closest("a, button")) return; if (!blocked()) enter(); }); // clicking the photo does the same
     hero.style.cursor = "pointer";
@@ -3690,6 +3764,11 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     function wire() {
       var tg = document.getElementById("tab-guide"); if (!tg) return;
       var sync = function () {
+        // 1 Dec 2026 (Eduardo, Christmas opening: "at the end, the website appears to refresh"): never while the glide down into SnakeList is
+        // under way - enter() hides the photo itself when the glide ends (done). Hiding it mid-glide (any class change on this tab,
+        // e.g. SnakeList's tabs being drawn just then) cut the photo away at once, the glide carried on over the list (mid-list
+        // cards) and then jumped back to the top - it looked as if the page had reloaded.
+        if (entered && !window.__heroEntered) return;
         var on = tg.classList.contains("active") && !entered; if (on === !hero.hidden) return;
         // keep the tab row exactly where it was on screen while the hero comes or goes above it
         var tabs = document.querySelector(".tabs"), y0 = tabs ? tabs.getBoundingClientRect().top : 0;
@@ -8386,7 +8465,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   var light = new WeakMap(); // light card -> [shape, tags]: how to put its parts back
   var shapes = new Map(), tagSets = new Map(); // most cards share the same shape and tags strings
   var tpl = document.createElement("template"), tpl2 = document.createElement("template");
-  var stats = { light: 0, woken: 0, last: "", ms: 0, steps: 0 };
+  var stats = { light: 0, stub: 0, names: 0, woken: 0, last: "", ms: 0, steps: 0 };
   var byId = null;
   function cardById(id) {
     if (!byId || !byId[id]) { byId = {}; [].forEach.call(qsa.call(grid, ".card"), function (c) { byId[c.getAttribute("data-id")] = c; }); }
@@ -8406,9 +8485,72 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     if (at < 0 || html.indexOf(o, at + 1) >= 0) return null;
     return html.slice(0, at) + '<i data-sl-keep="' + i + '"></i>' + html.slice(at + o.length);
   }
+  // v6.52 (Eduardo: "snakelist uses 700 megabytes ... make it like 100"): a light card goes one step further and keeps
+  // no elements at all - just the card itself (its Seen / Want to see / Following classes and data-* never move). Its
+  // names, and its sighting button and photo while they hold nothing of yours, are kept as markup (d[2]) and put back
+  // the moment anything asks for them; a sighting button with your dates and places, or a photo of yours, always stays
+  // in the card (the very same element). 4,243 cards x 6 elements (~25,000 elements and their words) -> 4,243.
+  var keptMarks = new Map(), tagCache = new Map();
+  function stubbed(c) { var d = light.get(c); return !!(d && d[2]); }
+  function plainNote(el) { var a = el.attributes; for (var i = 0; i < a.length; i++) if (/^(data-|style$)/.test(a[i].name)) return false; return !el.firstChild; }
+  function plainPhoto(el) {
+    if (el.className !== "photo-btn" || el.hasAttribute("style")) return false;
+    var a = el.attributes; for (var i = 0; i < a.length; i++) if (/^data-/.test(a[i].name)) return false;
+    return el.children.length === 1 && el.firstElementChild.className === "photo-btn-clear";
+  }
+  function stub(c) {
+    var d = light.get(c);
+    if (!d || d[2] || c.hasAttribute("data-flash-lock") || !allowed()) return false;
+    var a = document.activeElement; if (a && a !== document.body && c.contains(a)) return false;
+    var kids = c.children, kept = [null, null, null, null], out = [null, null, null, null], i, k, any = false;
+    for (k = 0; k < 4; k++) for (i = 0; i < kids.length; i++) if (kids[i].classList.contains(KEEP[k])) { kept[k] = kids[i]; break; }
+    if (!kept[0] || !kept[1]) return false;
+    for (k = 0; k < 4; k++) {
+      var el = kept[k]; if (!el) continue;
+      if (k === 2 && !plainNote(el)) continue;
+      if (k === 3 && !plainPhoto(el)) continue;
+      out[k] = k < 2 ? el.outerHTML : intern(keptMarks, el.outerHTML); any = true;
+    }
+    if (!any) return false;
+    for (k = 0; k < 4; k++) if (out[k] != null) c.removeChild(kept[k]);
+    d[2] = out; stats.stub++;
+    return true;
+  }
+  // the stub's parts back as elements (a light card again): same places, same markup
+  function unstub(c) {
+    var d = light.get(c); if (!d || !d[2]) return;
+    if (window.SL_LIGHT_DEBUG) (window.SL_LIGHT_UNSTUB = window.SL_LIGHT_UNSTUB || []).push((new Error().stack || "").split("\n").slice(2, 6).join(" < "));
+    var out = d[2], ref = c.firstChild, k, el;
+    d[2] = null; stats.stub--;
+    for (k = 0; k < 4; k++) {
+      if (out[k] == null) { el = null; for (var i = 0; i < c.children.length; i++) if (c.children[i].classList.contains(KEEP[k])) { el = c.children[i]; break; } if (el) ref = el.nextSibling; continue; }
+      tpl2.innerHTML = out[k]; el = tpl2.content.firstChild;
+      if (!el) continue;
+      if (k === 1 && window.SL_SCI_NOTRANSLATE) { el.setAttribute("translate", "no"); el.classList.add("notranslate"); }
+      c.insertBefore(el, ref);
+    }
+  }
+  // a stub asked only for its names: a copy of them to read, without building anything in the card
+  var NS = /^\.(card-name|card-sci)(?![\w-])(?:[.#:[][^\s>+~]*)?$/, nsSel = {};
+  function namesOnly(s) {
+    s = String(s);
+    var v = nsSel[s];
+    if (v === undefined) v = nsSel[s] = s.split(",").every(function (p) { return NS.test(p.trim()); });
+    return v;
+  }
+  var tpl3 = document.createElement("template");
+  function namesFrag(c) { stats.names++; var o = light.get(c)[2]; tpl3.innerHTML = (o[0] || "") + (o[1] || ""); return tpl3.content; }
+  function unent(t) { return t.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, function (m, e) { return { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: "\u00a0" }[e]; }); }
+  // a card's name or scientific name as text, without asking the card for an element (k: 0 name, 1 scientific name)
+  function nameText(c, k) {
+    var d = light.get(c);
+    if (d && d[2] && d[2][k] != null) { var m = /^<[^>]*>([\s\S]*)<\/[a-z]+>$/.exec(d[2][k]); if (m) return unent(m[1].replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, "")); }
+    var el = qs.call(c, "." + KEEP[k]); return el ? el.textContent : "";
+  }
   // make one (hidden) card light. Anything unexpected about it and it is simply left whole.
   function lighten(c) {
     if (light.has(c) || c.hasAttribute("data-flash-lock")) return false;
+    if (window.SL_LIGHT_DEBUG) (window.SL_LIGHT_LIT = window.SL_LIGHT_LIT || []).push((new Error().stack || "").split("\n").slice(2, 5).join(" < "));
     var ch = c.childNodes, n = ch.length, i, k;
     if (n < 4) return false;
     for (i = 0; i < n; i++) if (ch[i].nodeType !== 1 || !ch[i].classList.contains(i < 4 ? PARTS[i] : EXTRA)) return false;
@@ -8434,11 +8576,22 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     for (k = 0; k < 4; k++) c.insertBefore(keep[k], top);
     c.removeChild(top); c.removeChild(tags); c.removeChild(wish); c.removeChild(bottom);
     light.set(c, d); stats.light++;
+    photoOff(c);
+    stub(c);
     return true;
+  }
+  // v6.52 (Eduardo: "snakelist uses 700 megabytes"): a light card is never drawn, so it lets go of its photo too (the
+  // photo's file and its decoded picture can then be dropped by the browser); it gets it back as it is made whole (SL_CARD_HOOKS)
+  function photoOff(c) {
+    var st = c.style;
+    if (!st || !st.getPropertyValue("--slp")) return;
+    st.removeProperty("--slp"); st.removeProperty("--slp-y");
+    if (!st.length) c.removeAttribute("style");
   }
   // put a light card's parts back, exactly as they were, with its kept parts back in their places
   function full(c) {
     var d = light.get(c); if (!d) return;
+    if (d[2]) unstub(c);
     light.delete(c); stats.light--;
     tpl.innerHTML = expand(c, d);
     var frag = tpl.content, kept = [], kids = c.children, i, k;
@@ -8451,6 +8604,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     // what the page adds to every whole card (its 3D button, the buttons' tooltips) - added again
     var h = window.SL_CARD_HOOKS;
     if (h) for (i = 0; i < h.length; i++) try { h[i](c); } catch (e) {}
+    if (lazyIds) outWatch(c);
   }
   // A light card still answers questions about the parts it kept (its names, sighting, photo).
   // Asked for anything else (a button, its tags), it is made whole first - so nothing anywhere
@@ -8468,19 +8622,31 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     full(c);
     soon(5000); // light again once it is off screen and nothing has asked for a while
   }
-  EP.querySelector = function (s) { if (light.has(this) && !answers(s)) wake(this, s); return qs.apply(this, arguments); };
-  EP.querySelectorAll = function (s) { if (light.has(this) && !answers(s)) wake(this, s); return qsa.apply(this, arguments); };
+  function ask(c, s) { // -> a stub's copy of its names to look in, or null (then the card itself, made light or whole if needed)
+    if (!answers(s)) { wake(c, s); return null; }
+    var d = light.get(c);
+    if (!d[2]) return null;
+    if (namesOnly(s)) return namesFrag(c);
+    unstub(c); soon(5000); // (light again - a stub - once nothing has asked for a while)
+    return null;
+  }
+  EP.querySelector = function (s) { if (light.has(this)) { var f = ask(this, s); if (f) return f.querySelector(s); } return qs.apply(this, arguments); };
+  EP.querySelectorAll = function (s) { if (light.has(this)) { var f = ask(this, s); if (f) return f.querySelectorAll(s); } return qsa.apply(this, arguments); };
   // the cards about to be shown: whole again (refresh() calls this as it shows them; #page-style too, just in case)
   // v5.83: a long list (Show all, or many pages of Show more) - only the cards on or near the screen are made whole as it
   // is shown; the others stay light (far off they are never drawn, and content-visibility gives each its place, so nothing
   // moves) and are made whole a couple of screens before they come into view: while scrolling, in the scroll event itself
   // (before the next frame is drawn), and also whenever one comes within a few screens (farWatch). Show all used to make
   // all 4,247 cards whole at once first (~800 MB on a computer) and only lighten the far ones afterwards.
-  var LAZY_MIN = 150, lazyIds = null;
+  // v6.52: every list is lazy (not only from 150 cards on): a page of 60 cards kept all 60 whole, and scrolling through
+  // 300 cards made all 300 whole at once (~90 MB on a computer). Now only the cards within a few screens are whole; the
+  // first screens of a newly shown list are made whole straight away (so the scroll down from the opening photo never
+  // builds anything), the rest a couple of screens before they come into view, and those left far behind are light again.
+  var LAZY_MIN = 0, lazyIds = null, firstPage = new Set();
   function lazyOK() { return !!window.IntersectionObserver && "contentVisibility" in document.documentElement.style && allowed(); }
-  function nearFull(ids) {
+  function nearFull(ids, ahead) {
     if (!ids || !stats.light) return;
-    var vh = window.innerHeight || 800, lo = -1.5 * vh, hi = 2.5 * vh, n = ids.length, a = 0, z = n, m, c, r, i, todo = [];
+    var vh = window.innerHeight || 800, lo = -1.5 * vh, hi = (ahead || 2.5) * vh, n = ids.length, a = 0, z = n, m, c, r, i, todo = [];
     // the first card (in the order shown, which is the order on screen) that ends below lo
     while (a < z) { m = (a + z) >> 1; c = cardById(ids[m]); r = c && c.getBoundingClientRect(); if (r && r.bottom < lo) a = m + 1; else z = m; }
     for (i = Math.max(0, a - 4); i < n; i++) {
@@ -8495,7 +8661,11 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     var i, c;
     if (ids.length < LAZY_MIN || !lazyOK()) { lazyIds = null; for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) full(c); } return; }
     lazyIds = ids;
-    nearFull(ids);
+    // the first page (60 cards) is whole straight away, as before: scrolling down from the opening photo into the list never
+    // builds or takes apart anything; only longer lists (Show more, Show all) are built as they come near the screen
+    firstPage = new Set(ids.slice(0, 60));
+    for (i = 0; i < Math.min(ids.length, 60); i++) { c = cardById(ids[i]); if (c && light.has(c)) full(c); }
+    nearFull(ids, 5);
     for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) farWatch(c); }
   }
   // (v6.28: once per frame at most - a finger scroll on an iPad sends several scroll events per frame, each measuring cards)
@@ -8511,6 +8681,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
       var e = PC[c.getAttribute("data-id")];
       if (!e || light.has(c) || qs.call(c, ".card-top, .card-bottom")) return;
       light.set(c, [intern(shapes, PS[e[0]]), intern(tagSets, PT[e[1]])]); stats.light++;
+      stub(c);
     });
     pre.parentNode.removeChild(pre);
   }
@@ -8543,7 +8714,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     if (!allowed()) return;
     if (scrolling()) { soon(1000); return; }
     var shownList = window.SL_SHOWN_IDS, on = new Set(shownList || []);
-    var list = [].filter.call(qsa.call(grid, ".card"), function (c) { return !light.has(c) && !on.has(c.getAttribute("data-id")); });
+    var list = [].filter.call(qsa.call(grid, ".card"), function (c) { return (!light.has(c) || !stubbed(c)) && !on.has(c.getAttribute("data-id")); });
     if (!list.length) return;
     list = list.filter(function (c) { return !c.getClientRects().length; }); // nothing that is laid out
     var i = 0; sweeping = true;
@@ -8552,7 +8723,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
       if (window.SL_SHOWN_IDS !== shownList) { sweeping = false; soon(300); return; }
       if (scrolling()) { sweeping = false; soon(1000); return; } // (the rest once the scrolling stops)
       var t0 = Date.now(), ms = Math.min(16, Math.max(8, dl && dl.timeRemaining ? dl.timeRemaining() : 12));
-      while (i < list.length && Date.now() - t0 < ms) lighten(list[i++]);
+      while (i < list.length && Date.now() - t0 < ms) { var lc = list[i++]; if (!lighten(lc) && light.has(lc)) stub(lc); }
       stats.ms += Date.now() - t0; stats.steps++;
       if (i < list.length) idle(step); else sweeping = false;
     })();
@@ -8563,7 +8734,29 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   // moves; anything that asks a light card for one of its parts makes it whole first, as always.
   // v6.50 (Eduardo: "SnakeList uses half a gigabyte"): from 100 cards on (two pages of Show more), not 400 - a list of 300
   // cards scrolled through kept all 300 whole (~130 MB on a computer); now only the few screens around you are whole
-  var FAR_MIN = 100, farIO = null, farT = 0;
+  var FAR_MIN = 0, farIO = null, farT = 0;
+  // v6.52: a whole card left far behind (4 screens above, or 5.5 below) is made light again a few at a time between
+  // frames, also while the scrolling goes on - so a long scroll never holds hundreds of whole cards at once
+  var outIO = null, outQ = [], outBusy = false;
+  function outWatch(c) {
+    if (!window.IntersectionObserver || !lazyIds) return;
+    if (!outIO) outIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting && !light.has(e.target)) outQ.push(e.target); });
+      if (outQ.length && !outBusy) { outBusy = true; idle(outStep); }
+    }, { rootMargin: "400% 0px 550% 0px" });
+    outIO.observe(c);
+  }
+  function outStep(dl) {
+    var t0 = Date.now(), ms = Math.min(6, Math.max(3, dl && dl.timeRemaining ? dl.timeRemaining() : 4));
+    while (outQ.length && Date.now() - t0 < ms) {
+      var c = outQ.shift(), r;
+      if (light.has(c) || !allowed() || firstPage.has(c.getAttribute("data-id"))) { outIO.unobserve(c); continue; } // (the first page stays whole, as before)
+      r = c.getBoundingClientRect(); var vh = window.innerHeight || 800;
+      if (!r.height || (r.bottom > -4 * vh && r.top < 5.5 * vh)) continue; // back near the screen, or not laid out at all (the list hidden under the opening photo or another tab): stays whole (still watched)
+      if (lighten(c)) { outIO.unobserve(c); farWatch(c); }
+    }
+    if (outQ.length) idle(outStep); else outBusy = false;
+  }
   function farWatch(c) {
     if (!window.IntersectionObserver) return;
     if (!farIO) farIO = new IntersectionObserver(function (es) {
@@ -8578,7 +8771,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     var shown = window.SL_SHOWN_IDS; if (!shown || shown.length < FAR_MIN) return;
     var vh = window.innerHeight || 800, lo = -4 * vh, hi = 5 * vh, list = [];
     for (var i = 0; i < shown.length; i++) {
-      var c = cardById(shown[i]); if (!c || light.has(c)) continue;
+      var c = cardById(shown[i]); if (!c || light.has(c) || i < 60) continue; // (v6.52: the first page stays whole)
       var r = c.getBoundingClientRect(); if (!r.height || (r.bottom > lo && r.top < hi)) continue;
       if (getComputedStyle(c).contentVisibility !== "auto") continue;
       list.push(c);
@@ -8599,15 +8792,20 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     show: show,
     sweep: function () { soon(1); },
     isLight: function (c) { return light.has(c); },
+    nameText: nameText,
+    // is the card's big name its scientific name (no common name)?
+    nameIsSci: function (c) { var d = light.get(c); if (d && d[2] && d[2][0] != null) return /^<[^>]*class="card-name[^"]*\bis-sci\b/.test(d[2][0]); var n = qs.call(c, ".card-name"); return !!(n && n.classList.contains("is-sci")); },
     // a card's tag elements (read only) without making the card whole
+    // (v6.52: read once per kind of tag row - most cards share theirs - instead of building it again for every card)
     tagEls: function (c) {
       var d = light.get(c);
       if (!d) return [].slice.call(qsa.call(c, ".card-tags .tag"));
-      tpl2.innerHTML = d[1];
-      return [].slice.call(tpl2.content.querySelectorAll(".tag"));
+      var t = tagCache.get(d[1]);
+      if (!t) { var tp = document.createElement("template"); tp.innerHTML = d[1]; t = [].slice.call(tp.content.querySelectorAll(".tag")); tagCache.set(d[1], t); }
+      return t.slice();
     },
     wakeAll: function () { [].forEach.call(qsa.call(grid, ".card"), full); },
-    stats: function () { return { light: stats.light, whole: qsa.call(grid, ".card").length - stats.light, woken: stats.woken, last: stats.last, ms: stats.ms, steps: stats.steps, shapes: shapes.size, tagSets: tagSets.size }; },
+    stats: function () { return { light: stats.light, stub: stats.stub, names: stats.names, whole: qsa.call(grid, ".card").length - stats.light, woken: stats.woken, last: stats.last, ms: stats.ms, steps: stats.steps, shapes: shapes.size, tagSets: tagSets.size }; },
   };
 })();
 </script>
@@ -9954,6 +10152,8 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   // so it sits outside the region and hides cards with data-local-* attributes.
   const grid = document.getElementById("grid");
   const cards = Array.from(grid.querySelectorAll(".card"));
+  // (v6.52: a light card's names are read from what it keeps, without building anything - see "light cards")
+  const nameText = (c, k) => window.SL_LIGHT ? window.SL_LIGHT.nameText(c, k) : (c.querySelector(k ? ".card-sci" : ".card-name") || {}).textContent || "";
   // data-search used to be baked into every card, which cost ~0.4MB of markup.
   // Building it once at load is far cheaper than shipping it.
   cards.forEach((c) => {
@@ -9962,8 +10162,8 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     c._continents = c.dataset.continents.split("|");
     c._countries = c.dataset.countries.split("|");
     c._q = (
-      c.querySelector(".card-name").textContent + " " +
-      c.querySelector(".card-sci").textContent + " " +
+      nameText(c, 0) + " " +
+      nameText(c, 1) + " " +
       c.dataset.type + " " + (c.dataset.family || "") + " " + c._continents.join(" ") + " " +
       c._countries.join(" ")
     ).toLowerCase();
@@ -10049,7 +10249,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   let SORT = "default";
   // a refresh starts the app fresh: the sort is back to its default every time
   try { localStorage.removeItem("sl-sort"); } catch (err) {}
-  const sciOf = (c) => { const nm = c.querySelector(".card-name"); return ((nm && nm.classList.contains("is-sci") ? nm : c.querySelector(".card-sci")) || {}).textContent || ""; };
+  const sciOf = (c) => { if (window.SL_LIGHT) return nameText(c, window.SL_LIGHT.nameIsSci(c) ? 0 : 1); const nm = c.querySelector(".card-name"); return ((nm && nm.classList.contains("is-sci") ? nm : c.querySelector(".card-sci")) || {}).textContent || ""; };
   const byName = (a, b) => (a.dataset.name || "").localeCompare(b.dataset.name || "");
   const SORTERS = {
     "name-az": byName,
@@ -12285,7 +12485,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
       FUZ = [];
       const fold = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
       cards.forEach((c) => {
-        const n = fold(c.dataset.name), s = (c.querySelector(".card-sci").textContent || "").toLowerCase().trim();
+        const n = fold(c.dataset.name), s = (nameText(c, 1) || "").toLowerCase().trim();
         [n, s].forEach((t) => { if (t) FUZ.push(t); });
         // places too, so a misspelt country, state or family ("portgual", "queensand") still finds it
         (c.dataset.countries || "").split("|").forEach((t) => { if (t) FUZ.push(fold(t)); });
@@ -13040,8 +13240,9 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     const row = document.getElementById("habitat-chips");
     if (!row || !HAB.sections.length) return;
     const STEP = 6, rowsN = Math.ceil(HAB_BITS.length / HAB.cols);
-    const bg = (t) => t < 0 ? "" : ' style="background-size:100% 100%,' + (HAB.cols * 100) + "% " + (rowsN * 100) + "%;background-position:0 0," +
-      ((t % HAB.cols) / (HAB.cols - 1) * 100).toFixed(3) + "% " + (Math.floor(t / HAB.cols) / Math.max(1, rowsN - 1) * 100).toFixed(3) + '%"';
+    // v6.52 (memory): each button has its own small photo (species-photos/hab/<n>.jpg, cut from the habitats sheet by
+    // build-site.py) - showing one button used to decode the whole 3840 x 1440 sheet (~21 MB)
+    const bg = (t) => t < 0 ? "" : ' style="--hab:url(species-photos/hab/' + t + '.jpg);background-size:100% 100%,100% 100%;background-position:0 0,0 0"';
     const chip = (id, name, t, title, extra) => {
       const cnt = countTotal({ habitats: [id] });
       return cnt ? '<span class="chip hab-chip"' + extra + ' role="button" tabindex="0" data-habitat="' + id + '" aria-description="' + title + '"' + bg(t) + ">" + name + ' <b class="chip-n">' + cnt.toLocaleString() + "</b></span>" : "";
@@ -14117,6 +14318,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   }
   function ensureQuizMap() {
     if (quizMapSvg || !window.SL_WORLD) return quizMapSvg;
+    if (window.SL_WORLD.fill && !window.SL_WORLD.fill()) return null; // (v6.52: the outlines are read when first needed)
     quizMapSvg = window.SL_WORLD.svg.cloneNode(true);
     quizMapSvg.setAttribute("viewBox", "0 0 2754 1398"); // in case the sheet was zoomed on a pill
     // the copy keeps its country codes as data-code instead of ids, so it never clashes with
@@ -14405,6 +14607,9 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   });
 
   refresh();
+  // F5 (1 Dec 2026): SnakeList's list is drawn (its cards, filters and first page are all set) - the photo can glide down into it now,
+  // without waiting for the rest of the page (the map, sign-in, the tutorial...) to be read in
+  window.SL_LIST_READY = true; try { document.dispatchEvent(new Event("sl-list-ready")); } catch (e) {}
 </script>
 <script>
 (function(){
@@ -14510,18 +14715,32 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
 // v4.48: only fetched when something needs it (the Map, the Quiz, a place filter) - or, on a good
 // connection, quietly a few seconds after SnakeList has opened. Never up front on a slow or
 // data-saving connection: an 8 MB download there is what made opening take so long.
+// v6.52 (memory): on the website the outlines come as data (data/geo.json, made by build-site.py from data/geo.js) and are
+// read with JSON.parse - a 7 MB script stayed in memory as its own text (~15 MB) for as long as the page was open; data
+// read this way is let go of once it has been read. Anything wrong with it (an older copy of the site, the claude.ai copy):
+// the script, as before.
+window.SL_GEO_JSON = "data/geo.json";
 window.SL_GEO_READY = new Promise(function (res) {
   var started = false;
   window.SL_LOAD_GEO = function () {
     if (started) return window.SL_GEO_READY; started = true;
-    var sc = document.createElement("script"); sc.src = "data/geo.js"; sc.async = true;
-    sc.onload = function () { res(window.SL_GEO || null); document.dispatchEvent(new Event("sl-geo"));
+    var got = false;
+    var asScript = function () {
+      if (got) return;
+      var sc = document.createElement("script"); sc.src = "data/geo.js"; sc.async = true;
+      sc.onload = function () { sc.remove(); done(); };
+      sc.onerror = function () { started = false; res(null); };
+      document.head.appendChild(sc);
+    };
+    if (window.fetch && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && window.SL_GEO_JSON) {
+      fetch(window.SL_GEO_JSON).then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function (g) { if (!g || !g.prebuilt) throw 0; window.SL_GEO = g; done(); }).catch(asScript);
+    } else asScript();
+    function done() { got = true; res(window.SL_GEO || null); document.dispatchEvent(new Event("sl-geo"));
       // and ~4,000 more towns for "See cities" (GeoNames) - small, and only once the map is wanted
       var sc = document.createElement("script"); sc.src = "data/cities-more.js"; sc.async = true; var cm = sc;
       cm.onload = function () { var L = window.SL_CITIES, M = window.SL_CITIES_MORE || []; if (L && M.length) { M.forEach(function (r) { L.push(r); }); window.SL_CITIES_MORE = null; } };
-      document.head.appendChild(cm); };
-    sc.onerror = function () { started = false; res(null); };
-    document.head.appendChild(sc);
+      document.head.appendChild(cm); }
     return window.SL_GEO_READY;
   };
 });
@@ -14533,7 +14752,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   // to a page iOS already watches closely). On iPads and iPhones it comes only when something needs it, as on slow connections.
   var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
   if (ios) slow = true;
-  function later() { if (window.requestIdleCallback) requestIdleCallback(function () { window.SL_LOAD_GEO(); }, { timeout: 2500 }); else window.SL_LOAD_GEO(); }
+  // v6.52: the quiet early download only puts the file in the browser's cache (and the offline copy); it is read - ~15-30 MB
+  // of map shapes in memory - only when the map, the quiz or a place filter needs it
+  function warm() { var u = window.SL_GEO_JSON; if (window.fetch && u && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use)) fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function () {}, function () {}); else window.SL_LOAD_GEO(); }
+  function later() { if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2500 }); else warm(); }
   // v6.11: ...and never while the opening plays or hands over to the photo (running it then held the motion up): only once you
   // are in SnakeList, or after a good while on the photo
   if (!slow) window.addEventListener("load", function () {
@@ -14547,6 +14769,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("#tab-map, #tab-quiz, #tab-cam, details, .chip, .map-btn, #note-map, #note-gps, [data-chip]");
     if (t) window.SL_LOAD_GEO();
+    if (t && t.id === "tab-quiz" && window.SL_WORLD && window.SL_WORLD.prefetch) window.SL_WORLD.prefetch();
   }, true);
   document.addEventListener("pointerover", function (e) { if (e.target.closest && e.target.closest("#tab-map, #tab-quiz")) window.SL_LOAD_GEO(); }, { passive: true });
 })();
@@ -14607,6 +14830,34 @@ window.SL_GEO_READY = new Promise(function (res) {
   window.STATE_NAME = STATE_NAME; // the quiz (a separate script block) needs this too
   window.SL_COUNTRY_ISO = ISO; // (and the "See snakes from" panel: a country code from your internet connection to SnakeList's own country name)
   window.SL_WORLD = { svg: svg, iso: ISO }; // and the quiz's own "tap where it lives" map
+  // v6.52 (memory): on the website this map's outlines (1.5 MB) are not in the page: data/world-map.svg is read the first time
+  // the map is wanted, and the outlines are let go of again a minute after it is closed (data-sl-lazy, build-site.py)
+  var worldSrc = svg.getAttribute("data-sl-lazy"), worldText = null, worldFreeT = 0;
+  function worldInner(t) { var a = t.indexOf(">", t.indexOf("<svg")) + 1, z = t.lastIndexOf("</svg>"); return a > 0 && z > a ? t.slice(a, z) : ""; }
+  function worldFilled() { return !worldSrc || !!svg.firstElementChild; }
+  function worldPut() { if (!worldFilled() && worldText) svg.innerHTML = worldText; return worldFilled(); }
+  // the outlines now: from what was read before, or read straight away (sync - only if nothing read them before)
+  function worldNow() {
+    clearTimeout(worldFreeT);
+    if (worldPut()) return true;
+    try { var x = new XMLHttpRequest(); x.open("GET", worldSrc, false); x.send(); if (x.status === 200) worldText = worldInner(x.responseText); } catch (e) {}
+    return worldPut();
+  }
+  var worldP = null;
+  function worldLoad() {
+    clearTimeout(worldFreeT);
+    if (worldFilled() || worldText) { worldPut(); return Promise.resolve(); }
+    if (!worldP) worldP = fetch(worldSrc).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { worldText = worldInner(t) || null; worldP = null; }, function () { worldP = null; });
+    return worldP.then(worldPut);
+  }
+  function worldFree() {
+    clearTimeout(worldFreeT);
+    if (!worldSrc) return;
+    worldFreeT = setTimeout(function () { if (!sheet.classList.contains("open") && svg.firstElementChild) { svg.textContent = ""; worldText = null; } }, 60000);
+  }
+  window.SL_WORLD.fill = function () { return worldSrc ? worldNow() : true; };
+  // (the quiz: its text read ahead, so its own copy of the map is made without waiting)
+  window.SL_WORLD.prefetch = function () { if (worldSrc && !worldText && !worldFilled() && !worldP) worldP = fetch(worldSrc).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { worldText = worldInner(t) || null; worldP = null; }, function () { worldP = null; }); };
   // Established invasive populations - places a snake was brought to and now breeds in the
   // wild, outside its native range (the range data on the cards is native only). Shown in
   // orange on the "where it lives" map; the quiz counts them as places it lives too.
@@ -14632,6 +14883,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   window.SL_INVASIVE = INVASIVE;
 
   function show(card) {
+    if (!worldFilled()) { if (worldText) worldPut(); else { worldLoad().then(function () { if (worldFilled()) show(card); }); return; } }
+    clearTimeout(worldFreeT);
     var names = (card.getAttribute("data-countries") || "").split("|").filter(Boolean);
     var stateCodes = (card.getAttribute("data-states") || "").split("|").filter(Boolean);
     var provinces = (card.getAttribute("data-provinces") || "").split("|").filter(Boolean);
@@ -15004,7 +15257,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   document.getElementById("sheet-cities").addEventListener("click", function () {
     sheetMode(this.getAttribute("aria-pressed") === "true" ? null : "cities");
   });
-  function hide() { sheet.classList.remove("open"); clearOverlay(); if (worldViewBox) { svg.setAttribute("viewBox", worldViewBox); homeViewBox = worldViewBox; zoomedTo = null; svg.style.aspectRatio = ""; } }
+  function hide() { if (sheet.classList.contains("open")) worldFree(); sheet.classList.remove("open"); clearOverlay(); if (worldViewBox) { svg.setAttribute("viewBox", worldViewBox); homeViewBox = worldViewBox; zoomedTo = null; svg.style.aspectRatio = ""; } }
   // the quiz (a separate script block) reveals the answer by opening this exact same
   // "where this snake lives" sheet, rather than duplicating the map
   window.showMapSheet = show;
@@ -15623,8 +15876,8 @@ window.SL_GEO_READY = new Promise(function (res) {
       var tags = (window.SL_LIGHT ? window.SL_LIGHT.tagEls(c) : [].slice.call(c.querySelectorAll(".card-tags .tag"))) // without waking light cards
         .filter(function (t) { return !t.querySelector('use[href="#i-pin"]'); })
         .map(function (t) { return t.textContent; });
-      var name = c.querySelector(".card-name").textContent;
-      var sci = c.querySelector(".card-sci").textContent;
+      var name = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent;
+      var sci = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent;
       var countries = (c.getAttribute("data-countries") || "").split("|").filter(Boolean);
       return {
         id: c.getAttribute("data-id"), name: name, sci: sci,
@@ -16675,6 +16928,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   // the same edge they no longer add up into a brighter, thicker line, and a state line along a coast
   // is taken out under the coast's line - one line per edge, one colour per level.
   var LYR = [{}, {}], lyrOn = false;
+  // v6.52 (memory): the map's own canvas goes too while another tab is open - it is made
+  // again at its size, and drawn, the moment the map is back (SL_MAP_WAKE, below)
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (document.body.classList.contains("tab-map") || (window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on())) return; if (cv.width > 1) { cv.width = cv.height = 1; dirty = true; } });
+  (window.SL_MAP_WAKE = window.SL_MAP_WAKE || []).push(function () { if (cv.width <= 1) { dirty = true; invalidate(); } });
   // v6.50: the drawing layers (each as big as the map's canvas) are let go while the map is off screen (SL_MAP_IDLE, below);
   // lyrBegin makes them again at the next drawing
   (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (lyrOn) return; LYR.forEach(function (L) { if (L.cv) { L.cv.width = L.cv.height = 0; L.used = false; } }); });
@@ -21009,7 +21266,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   if (web && grid0) {
     window.SL_CARD_PHOTO = cardPhoto; // (for copies of a card made elsewhere, e.g. the map's species boxes)
-    [].forEach.call(grid0.getElementsByClassName("card"), function (c) { cardPhoto(c); });
+    // v6.52: only the whole cards carry their photo; a light one (off screen, never drawn) gets it as it is made whole
+    var isL = window.SL_LIGHT ? window.SL_LIGHT.isLight : function () { return false; };
+    [].forEach.call(grid0.getElementsByClassName("card"), function (c) { if (!isL(c)) cardPhoto(c); });
+    (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(function (c) { cardPhoto(c); });
     st.textContent = '.card[style*="--slp:"]::before{content:"";cursor:zoom-in;background-image:var(--slp);background-size:100% auto;background-position:50% var(--slp-y)}';
   } else st.textContent = css.join("");
   document.head.appendChild(st);
@@ -22296,7 +22556,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   var habCache = {}, SCI2ID = null;
   function sciToId(sci) {
-    if (!SCI2ID) { SCI2ID = {}; [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) { var e = c.querySelector(".card-sci"); if (e) SCI2ID[e.textContent.trim().toLowerCase()] = c.dataset.id; }); }
+    if (!SCI2ID) { SCI2ID = {}; [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) { var e = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : (c.querySelector(".card-sci") || {}).textContent; if (e) SCI2ID[e.trim().toLowerCase()] = c.dataset.id; }); }
     return SCI2ID[sci] || "";
   }
   function habSet() { // id -> 1 for the picked habitat's snakes, or null
@@ -22314,8 +22574,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   // species names to pick from, straight from the checklist
   var names = [], bySearch = {};
   [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) {
-    var nm = c.querySelector(".card-name").textContent.trim(), sci = c.querySelector(".card-sci").textContent.trim();
-    var isSci = c.querySelector(".card-name").classList.contains("is-sci");
+    var nm = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent).trim(), sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent).trim();
+    var isSci = window.SL_LIGHT ? window.SL_LIGHT.nameIsSci(c) : c.querySelector(".card-name").classList.contains("is-sci");
     var real = isSci ? nm : sci;
     var label = isSci ? nm : nm + " (" + sci + ")";
     names.push(label); bySearch[label.toLowerCase()] = real; bySearch[nm.toLowerCase()] = real; bySearch[real.toLowerCase()] = real;
@@ -22388,6 +22648,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   // for as those arrive (each one redraws the map), middle of the view first.
   var TILES = {}, tileCount = 0, tileUse = 0, tileFails = 0, tileFailAt = 0, tileFlight = 0;
   var TILE_CAP = 170, TILE_KEEP = 125, TILE_FLIGHT = 10, TILE_VIEW = 96;
+  // v6.52 (memory): the satellite tiles (up to ~44 MB of pictures) go while the map is off screen; asked for again when drawn
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (tileFlight) return; Object.keys(TILES).forEach(function (k) { var t = TILES[k]; if (t && t.img) { t.img.onload = t.img.onerror = null; t.img.src = ""; } }); TILES = {}; tileCount = 0; });
   function mercY(lat) { var s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
   function satTile(z, x, y, fetchIt, tpl) {
     var k = (tpl ? tpl.slice(8, 40) + "|" : "") + z + "/" + x + "/" + y, t = TILES[k];
@@ -22782,6 +23044,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     window.SL_MAP_IDLE_IO = new IntersectionObserver(function (es) {
       clearInterval(iv); iv = 0;
       if (!es[es.length - 1].isIntersecting) iv = setInterval(free, 8000); // (again now and then: a tile arriving meanwhile may draw it once more)
+      else (window.SL_MAP_WAKE || []).forEach(function (f) { try { f(); } catch (e) {} }); // v6.52: back on screen - what was let go is made again
     });
     window.SL_MAP_IDLE_IO.observe(st);
   })();
@@ -24076,6 +24339,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // with the map in the same frame, so the dots stay glued to their places and dragging costs
   // almost nothing however many there are. Zooming redraws it (each dot a little ready-made picture).
   var sgLay = { cv: null, key: "", b0: 0, b1: 0, pad: 0 }, sgSprites = {};
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (sgLay.cv) { sgLay.cv.width = sgLay.cv.height = 0; sgLay.key = ""; } sgSprites = {}; }); // v6.52 (made again when drawn)
   function sgSprite(R, dpr) {
     var k = R + "|" + dpr; if (sgSprites[k]) return sgSprites[k];
     var S = Math.ceil((R + 2.6) * dpr) * 2 + 2, c = document.createElement("canvas"); c.width = c.height = S;
@@ -25309,7 +25573,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // checklist data for suggestions
   var SPECIES = [], PER_COUNTRY = {};
   [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) {
-    var nm = c.querySelector(".card-name").textContent.trim(), sci = c.querySelector(".card-sci").textContent.trim();
+    var nm = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent).trim(), sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent).trim();
     SPECIES.push({ name: nm, sci: sci, k: fold(nm), ks: fold(sci), pop: c.hasAttribute("data-popular") });
     (c.getAttribute("data-countries") || "").split("|").forEach(function (n) { if (n) PER_COUNTRY[n] = (PER_COUNTRY[n] || 0) + 1; });
   });
@@ -28075,7 +28339,7 @@ window.SL_welcome = function (u, back) {
   var grid = document.getElementById("grid"), list = document.getElementById("ed-list"), q = document.getElementById("ed-search");
   var byId = {}, all = [];
   [].slice.call(grid.querySelectorAll(".card")).forEach(function (c) {
-    var sci = c.querySelector(".card-sci"), sp = { id: c.dataset.id, name: c.dataset.name, sci: sci ? sci.textContent : "" };
+    var sp = { id: c.dataset.id, name: c.dataset.name, sci: window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : ((c.querySelector(".card-sci") || {}).textContent || "") };
     sp.f = (sp.name + " " + sp.sci).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/-/g, "");
     byId[sp.id] = sp; all.push(sp);
   });
@@ -29245,6 +29509,7 @@ window.SL_welcome = function (u, back) {
   lsSet("sl-lang", cur === "en" ? null : cur);
   // never translated: scientific names, the SnakeList name and logo
   function keep() {
+    window.SL_SCI_NOTRANSLATE = true; // (and the light cards' scientific names, as they are put back)
     document.querySelectorAll(".card-sci, .sl-title, .sl-titletext, .signin-title, .intro-title, .sp-info-sci, [data-sci], .eyebrow .sl-ver").forEach(function (el) { el.setAttribute("translate", "no"); el.classList.add("notranslate"); });
   }
   function setCookie(v) {
@@ -29370,7 +29635,7 @@ window.SL_welcome = function (u, back) {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   function info(id) {
     var c = byId[id]; if (!c) return null;
-    var d = c.dataset, sci = (c.querySelector(".card-sci") || {}).textContent || "";
+    var d = c.dataset, sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : (c.querySelector(".card-sci") || {}).textContent) || "";
     var X = window.SL_FACTS && window.SL_FACTS.EXTINCT || {};
     return { id: id, name: d.name || sci, sci: sci.trim(), genus: sci.trim().split(" ")[0], family: d.family || "", type: d.type || "",
       venom: d.venomous === "1", countries: (d.countries || "").split("|").filter(Boolean), continents: (d.continents || "").split("|").filter(Boolean),
@@ -35448,7 +35713,7 @@ html.sl-on-map .ck-bar:not(.nm-bar) { bottom: auto; top: 12px; }
   if (grid) {
     var cards = grid.querySelectorAll(".card");
     // names first (cheap: one element each), the rest as each card is made whole (SL_CARD_HOOKS) or shown
-    for (var i = 0; i < cards.length; i++) { linkName(cards[i]); if (!isLight(cards[i])) relabel(cards[i]); }
+    for (var i = 0; i < cards.length; i++) if (!isLight(cards[i])) { linkName(cards[i]); relabel(cards[i]); } // (v6.52: a light card's name is linked as it is made whole)
     (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(function (c) { linkName(c); decorate(c); });
     new MutationObserver(function (ms) {
       ms.forEach(function (m) {

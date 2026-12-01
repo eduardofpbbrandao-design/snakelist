@@ -143,7 +143,11 @@ async function run(b, label, ctxOpts) {
   for (let i = 0; i < 2; i++) { await p.evaluate(() => { const m = document.getElementById('more-btn'); if (!m.hidden) m.click(); }); await p.waitForTimeout(500); }
   const complete = await p.evaluate(() => { const v = [...document.querySelectorAll('#grid .card')].filter((c) => getComputedStyle(c).display !== 'none'); return { n: v.length, ok: v.every((c) => c.querySelector('.card-top .card-name') && c.querySelector('.card-bottom .note-btn') && c.querySelector('.card-bottom .seen-btn') && c.querySelector('.td-card-btn')) }; });
   ok(complete.n >= 150 && complete.ok, label + ': after Show more every card on screen is complete (' + complete.n + ')');
-  const td = p.locator('#grid .card .td-card-btn:visible').first();
+  // (a card far off screen is kept light - its buttons are made again when it comes near the screen - so the card is brought on
+  // screen first and its 3D button looked up after)
+  const tdId = await p.locator('#grid .card:has(.td-card-btn):visible').first().getAttribute('data-id');
+  await card(tdId).scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
+  const td = card(tdId).locator('.td-card-btn');
   await td.scrollIntoViewIfNeeded(); await td.click(); await p.waitForTimeout(2500);
   await p.keyboard.press('Escape'); await p.waitForTimeout(500);
   await p.evaluate(() => { const x = document.querySelector('.sl3d-close, .sl3d-x, [aria-label="Close 3D"]'); if (x && x.offsetParent) x.click(); });

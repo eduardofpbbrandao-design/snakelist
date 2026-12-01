@@ -10,7 +10,9 @@
 //     share one start time
 //   * the opening photo: never the same as last visit, stable for the whole visit (a reload keeps it), a photo chosen in Settings
 //     wins (even one that has since left the rotation), and the rotation only has photos with a recorded licence
-//   * a scroll at any moment during the opening is never lost: the opening hurries to the photo and carries on into SnakeList
+//   * F5 (1 Dec 2026, Eduardo: "if you scroll down during the opening SnakeList doesn't let you - only during the photo"): a scroll
+//     during the opening does nothing (the opening plays on at its own pace, nothing is kept for later); a new scroll on the photo then
+//     goes on down into SnakeList at once
 //   * a returning visitor gets a shorter opening than a first visit
 //   * reduced motion: nothing glides - the opening fades into the photo
 //   * no page errors
@@ -149,18 +151,27 @@ async function measure(ctx, frames) {
       await ctx.close();
     }
 
-    // a scroll during the opening: never lost - the opening hurries to the photo and carries on down into SnakeList
+    // F5: a scroll during the opening does nothing - the opening is not hurried and nothing is kept for later; a new scroll on the photo
+    // then goes on down into SnakeList at once
     for (const size of ['computer', 'phone']) {
       const s = await open(b, { size });
       await s.p.goto(BASE, { waitUntil: 'commit', timeout: 120000 });
       await s.p.waitForFunction(() => window.SL_INTRO_TL && window.SL_INTRO_TL.marks.in, null, { timeout: 30000 });
       await s.p.waitForTimeout(400);
-      if (size === 'phone') { const c = await s.ctx.newCDPSession(s.p); await c.send('Input.synthesizeScrollGesture', { x: 195, y: 600, yDistance: -300, speed: 1200 }).catch(() => {}); }
-      else { await s.p.mouse.move(640, 400); await s.p.mouse.wheel(0, 300); }
+      const c = await s.ctx.newCDPSession(s.p);
+      const scroll = async () => { if (size === 'phone') await c.send('Input.synthesizeScrollGesture', { x: 195, y: 600, yDistance: -300, speed: 1200 }).catch(() => {});
+        else { await s.p.mouse.move(640, 400); await s.p.mouse.wheel(0, 300); } };
+      await scroll();
+      const st = await s.p.evaluate(() => ({ skipped: !!window.__introSkipped, wants: !!window.__introWantsIn, y: scrollY }));
+      ok(!st.skipped && !st.wants && st.y === 0, size + ': a scroll during the opening does nothing - not hurried, not kept for later (' + JSON.stringify(st) + ')');
+      await waitDone(s.p); await s.p.waitForTimeout(2500);
+      const r0 = await s.p.evaluate(() => ({ entered: !!window.__heroEntered, y: scrollY, hero: !document.getElementById('sl-hero').hidden }));
+      ok(!r0.entered && r0.y === 0 && r0.hero, size + ': ...the photo stays on screen afterwards (' + JSON.stringify(r0) + ')');
+      await scroll();
       const t0 = Date.now(), entered = await s.p.waitForFunction(() => window.__heroEntered, null, { timeout: 20000 }).then(() => true, () => false);
       const r = await tl(s.p);
-      ok(entered && r.y === 0, size + ': a scroll during the opening carries on into SnakeList (entered ' + entered + ' after ' + (Date.now() - t0) + ' ms, at its top: ' + r.y + ')');
-      ok(r.of.photoAtHandover === true, size + ': ...and the hurried hand-over still waits for the decoded photo');
+      ok(entered && r.y === 0, size + ': a scroll on the photo goes on into SnakeList (entered ' + entered + ' after ' + (Date.now() - t0) + ' ms, at its top: ' + r.y + ')');
+      ok(r.of.photoAtHandover === true, size + ': ...and the hand-over waited for the decoded photo');
       ok(!s.errs.length, size + ': no page errors when scrolling during the opening');
       await s.ctx.close();
     }
