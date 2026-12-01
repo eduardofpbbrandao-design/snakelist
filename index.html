@@ -4945,7 +4945,6 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   html:not([data-sl-theme="dark"]) .lang-menu input::placeholder { color: #66775f; }
   html:not([data-sl-theme="dark"]) .lang-menu input:focus { border-color: #3f7d43; }
 </style>
-<style>" + font + " .sl-mark-ph{opacity:" + ph + "}</style>
 </head>
 <body>
 <div class="sl-root intro-on">
@@ -34039,7 +34038,9 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
 @media (max-width: 640px) { .sl-shr .sl-achbox { width: 100%; } }
 .sl-shr-link { display: flex; gap: 8px; align-items: center; margin: 0 0 14px; }
 .sl-shr-link input { flex: 1; min-width: 0; font: 500 14px 'Inter', sans-serif; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-.sl-shr-go { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.sl-shr-go { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.sl-shr-go a, .sl-shr-go button { text-align: center; line-height: 1.2; min-width: 0; }
+.sl-shr-h { margin: 14px 0 8px; font: 600 12px 'Inter', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
 .sl-shr-go a, .sl-shr-go button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
   font: 600 12.5px 'Inter', sans-serif; cursor: pointer; text-decoration: none; }
 .sl-shr-go a:hover, .sl-shr-go button:hover { border-color: #58b351; }
@@ -34364,8 +34365,17 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     ["telegram", "Telegram", "#2aa3db", '<path d="m21 4-18 7 6 2 2 6 3-4 5 4 2-15Z"></path><path d="m9 13 9-6"></path>', function (t, u) { return "https://t.me/share/url?url=" + encodeURIComponent(u) + "&text=" + encodeURIComponent(t); }],
     ["x", "X", "#111", '<path d="M4 4l16 16M20 4 4 20"></path>', function (t, u) { return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=" + encodeURIComponent(u); }],
     ["facebook", "Facebook", "#1877f2", '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3h-3V7a1 1 0 0 1 1-1h2V3Z"></path>', function (t, u) { return "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(u); }],
+    // (2026-12, Eduardo: "add more websites to share like TikTok") - Reddit and Pinterest have share links; Pinterest
+    // offers the page's pictures to pin (a picture made on this device has no address of its own to give it)
+    ["reddit", "Reddit", "#ff4500", '<ellipse cx="12" cy="14.5" rx="8" ry="5.5"></ellipse><path d="M12 9l1.3-5 3.4.8"></path><circle cx="18.2" cy="5" r="1.4"></circle><path d="M9.2 17.2c1.7.9 3.9.9 5.6 0"></path><circle cx="9" cy="13.6" r=".9" fill="currentColor" stroke="none"></circle><circle cx="15" cy="13.6" r=".9" fill="currentColor" stroke="none"></circle>', function (t, u) { return "https://www.reddit.com/submit?url=" + encodeURIComponent(u) + "&title=" + encodeURIComponent(t); }],
+    ["pinterest", "Pinterest", "#e60023", '<path d="M11.2 12.6 9 21.5"></path><path d="M9.9 15.4c.6.9 1.6 1.3 2.8 1.3 3.2 0 5.3-2.6 5.3-5.9C18 7.6 15.4 5 12 5s-6 2.5-6 5.6c0 1.2.4 2.3 1.2 3"></path>', function (t, u) { return "https://www.pinterest.com/pin/create/button/?url=" + encodeURIComponent(u) + "&description=" + encodeURIComponent(t); }],
     ["email", "Email", "#58b351", '<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path>', function (t, u) { return "mailto:?subject=" + encodeURIComponent("SnakeList") + "&body=" + encodeURIComponent(t + "\n" + u); }]
   ];
+  var APPS = [ // picture apps with no web share link (see openShare)
+    ["tiktok", "TikTok", "#111", '<path d="M13.5 3.5v11a3.6 3.6 0 1 1-3.6-3.6"></path><path d="M13.5 3.5c.5 2.7 2.3 4.4 5 4.6"></path>'],
+    ["instagram", "Instagram", "#c13584", '<rect x="4" y="4" width="16" height="16" rx="4.6"></rect><circle cx="12" cy="12" r="3.7"></circle><circle cx="16.9" cy="7.1" r=".9" fill="currentColor" stroke="none"></circle>']
+  ];
+  var coarse = function () { try { return matchMedia("(pointer: coarse)").matches; } catch (e) { return false; } };
   function copy(text, done) {
     var ok = function () { done(true); }, bad = function () { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(ta); ta.select(); var r = document.execCommand("copy"); ta.remove(); done(r); } catch (e) { done(false); } };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, bad); else bad(); } catch (e) { bad(); }
@@ -34380,16 +34390,29 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
       '<div class="sl-shr-go">' + (native ? '<button type="button" data-a="native"><i style="background:#3f7d43">' + SVG(IC.share) + "</i>Share...</button>" : "") +
       (o.card ? '<button type="button" data-a="img"><i style="background:#8a6d1f">' + SVG('<path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path>') + "</i>Save picture</button>" : "") +
       (o.text ? '<button type="button" data-a="text"><i style="background:#566">' + SVG('<rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>') + "</i>Copy text</button>" : "") +
+      '</div><p class="sl-shr-h">Share to</p><div class="sl-shr-go">' +
+      APPS.map(function (g) { return '<button type="button" data-a="app" data-t="' + g[0] + '"><i style="background:' + g[2] + '">' + SVG(g[3]) + "</i>" + g[1] + "</button>"; }).join("") +
       TG.map(function (g) { return '<a href="' + esc(g[4](o.text || o.title, o.url)) + '" target="_blank" rel="noopener" data-t="' + g[0] + '"><i style="background:' + g[2] + '">' + SVG(g[3]) + "</i>" + g[1] + "</a>"; }).join("") +
       '</div><p class="sl-shr-msg" role="status" aria-live="polite"></p>';
     var msg = shrBody.querySelector(".sl-shr-msg"), say = function (t) { msg.textContent = t; };
     var blob = null;
     if (o.card) { var im = shrBody.querySelector(".sl-shr-card"); try { im.src = o.card.toDataURL("image/png"); o.card.toBlob(function (b) { blob = b; }, "image/png"); } catch (e) { im.remove(); } }
+    var save = function () { try { var l = document.createElement("a"); l.download = o.file || "snakelist.png"; l.href = o.card.toDataURL("image/png"); document.body.appendChild(l); l.click(); l.remove(); return true; } catch (er) { say("Couldn't save the picture."); return false; } };
+    var cardFile = function () { try { return blob && window.File ? new File([blob], o.file || "snakelist.png", { type: "image/png" }) : null; } catch (er) { return null; } };
     shrBody.onclick = function (e) {
       var b = e.target.closest("[data-a]"); if (!b) return; var a = b.dataset.a;
       if (a === "copy") copy(o.url, function (ok) { say(ok ? "Link copied - paste it anywhere." : "Couldn't copy - select the link above and copy it."); var inp = shrBody.querySelector(".sl-shr-link input"); if (!ok) { inp.focus(); inp.select(); } });
       else if (a === "text") copy((o.text || "") + "\n" + o.url, function (ok) { say(ok ? "Text copied." : "Couldn't copy the text."); });
-      else if (a === "img") { try { var l = document.createElement("a"); l.download = o.file || "snakelist.png"; l.href = o.card.toDataURL("image/png"); document.body.appendChild(l); l.click(); l.remove(); say("Picture saved."); } catch (er) { say("Couldn't save the picture."); } }
+      else if (a === "img") { if (save()) say("Picture saved."); }
+      else if (a === "app") {
+        var nm = b.textContent.trim(), fl = cardFile();
+        // on a phone, the share sheet with the picture (that's how TikTok and Instagram take one from a web page);
+        // they have no web link to post to, so elsewhere the picture is saved for posting from the app
+        if (fl && navigator.share && navigator.canShare && coarse() && navigator.canShare({ files: [fl] })) {
+          navigator.share({ files: [fl] }).then(function () { say("Shared!"); }, function (er) { if (!er || er.name !== "AbortError") { if (save()) say("Picture saved - open " + nm + " and post it from your photos."); } });
+        } else if (o.card) { if (save()) say("Picture saved - open " + nm + " and post it from your photos."); }
+        else copy(o.url, function (ok) { say(ok ? "Link copied - open " + nm + " and paste it into your post or bio." : "Couldn't copy - select the link above and copy it."); });
+      }
       else if (a === "native") {
         var data = { title: o.title, text: o.text || "", url: o.url };
         try { if (blob && window.File && navigator.canShare) { var f = new File([blob], o.file || "snakelist.png", { type: "image/png" }); if (navigator.canShare({ files: [f] })) data.files = [f]; } } catch (er) {}
@@ -34420,59 +34443,177 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     var cols = n <= 1 ? 1 : n === 2 || n === 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : 5, slots = n <= 25 ? n : 25;
     return { cols: cols, slots: slots, shown: n <= 25 ? n : 24, more: n > 25 ? n - 24 : 0 };
   }
-  // (2026-12, Eduardo): the picture carries SnakeList's real logo - the S-snake, the name and the tick exactly as in the
-  // page's header, so during Christmas it is the Christmas logo (the hat, the snake's dressing, the snow on the letters,
-  // the stocking), at New Year the New Year S, and otherwise the normal logo. It is rebuilt from the header itself as
-  // one self-contained SVG (the snake's own drawing, the logo's own font, each letter at its own place) and drawn onto
-  // the canvas. If anything is missing the card keeps the name written in the logo's font, as before.
-  function shareLogo(done) {
-    var fin = false, end = function (v) { if (!fin) { fin = true; done(v); } };
+  /*SL_GLYPHS*/window.SL_MARK_GLYPHS={"upm":1000,"w":{"500":{"L":[585,"M50.4 -5Q38.5 -5 31.7 -1.1Q25 2.9 25 8.2Q25 16.3 33.2 20.5Q41.4 24.7 46.4 26.3Q83.7 34.9 102.5 49.1Q121.3 63.3 121.3 95.7V557.4Q121.3 580.8 116.2 592.5Q111 604.1 97.7 610.2Q84.4 616.3 58.9 620.8Q29.9 626.6 29.9 641.4Q29.9 647.7 37.3 650.6Q44.8 653.6 55.7 653.6Q81.3 653.6 101 652.6Q120.7 651.6 139 650.8Q157.3 650 178.7 650Q202.3 650 223.2 650.6Q244.1 651.3 266 652.3Q287.9 653.3 313.1 653.3Q324.7 653.3 331.5 650.5Q338.4 647.7 338.4 641.1Q338.4 633.3 331.2 628.6Q324.1 623.8 309.4 620.8Q271.3 612.4 249.3 601.9Q227.4 591.4 227.4 562.1V98.6Q227.4 68.5 240.8 54.5Q254.2 40.5 296.3 40.5H412.4Q437.7 40.5 457.2 48.7Q476.7 56.9 487.8 67.1Q507 83.8 517.6 99.6Q528.3 115.4 540.4 141Q545 151.9 551.2 161.7Q557.4 171.6 564.2 171.6Q570.7 171.6 573.7 165.3Q576.7 159 576.7 152.7Q576.7 151.4 575.8 148Q574.9 144.6 574.9 142.5Q567.6 115.3 561.9 94.2Q556.3 73 552.8 53.9Q549.3 34.7 547 12.6Q546 5.6 543.2 0.3Q540.4 -5 532.1 -5Q492.6 -5 448.7 -4Q404.9 -3 360 -2.5Q315 -2 271.5 -1Q228 0 188 0Q164.4 0 134.5 -1Q104.6 -2 80.4 -3.5Q56.2 -5 50.4 -5Z"],"S":[475,"M209.2 -15.4Q166.9 -15.4 129.8 -3.8Q92.7 7.8 62.4 30.6Q57.6 34.8 53.2 40.3Q48.8 45.7 46.5 52Q39.8 74.6 37.6 109.1Q35.3 143.5 34.5 171.2Q34.5 178.2 40.3 181.6Q46.2 184.9 54.2 184.9Q60.9 184.9 65.5 182.3Q70.1 179.6 71.9 173.3Q92.8 97.2 133.8 59.6Q174.7 21.9 222.9 21.9Q256.8 21.9 281.6 36.8Q306.4 51.6 320.2 77.4Q333.9 103.2 333.9 135.2Q333.9 173 320.9 197.2Q307.8 221.4 282.8 240.1Q257.8 258.9 220.7 280.6Q180.8 305 142.3 330.9Q103.9 356.9 78.9 391.9Q53.9 427 53.9 478.2Q53.9 531.8 79.7 573.6Q105.4 615.3 154.2 639.6Q203.1 664 271.6 664Q308.2 664 337.6 656.4Q367 648.7 384.7 641.1Q394.2 637.6 399.5 631Q404.9 624.4 407.8 613.8Q413.5 592.8 419.2 564.8Q424.9 536.8 424.9 508.4Q424.9 496.9 408.7 496.9Q400 496.9 391.8 501Q383.6 505.1 381.6 511.4Q362 567 332.3 596.1Q302.5 625.1 257.8 625.1Q227.5 625.1 203.4 614.4Q179.3 603.7 164.8 580.5Q150.3 557.4 150.3 519.5Q150.3 491.8 168.8 468.6Q187.3 445.4 218.9 423.8Q250.4 402.3 288.6 378.7Q330.3 353.9 363.3 326.9Q396.4 299.9 415.4 265.4Q434.5 230.9 434.5 182.6Q434.5 120.1 406.5 75.5Q378.4 30.8 327.8 7.7Q277.2 -15.4 209.2 -15.4Z"],"a":[413,"M121.3 -14Q100.2 -14 80.1 -0.4Q60 13.1 47 33.6Q34.1 54 34.1 74.3Q34.1 107.2 52.7 126.9Q71.3 146.7 110 162.8L207.4 203.7Q227.4 212 231.3 218.4Q235.3 224.8 236 244.5L237.7 305.9Q238.7 332.8 224.8 350.8Q210.9 368.8 184.2 368.8Q170.1 368.8 155.6 363.6Q141.2 358.5 132.4 350.8Q127.2 346.8 125.5 339.6Q123.8 332.5 123.8 324.7Q123.8 320.1 124.5 313.8Q125.1 307.5 125.1 302.9Q125.1 297.3 111.3 288.5Q97.5 279.7 80.1 272.9Q62.7 266.2 51 266.2Q45.1 266.2 41.4 269.8Q37.7 273.5 37.7 279.2Q37.7 295.2 48.3 312.7Q59 330.2 80 347.6Q104.2 368.9 132.6 385.2Q161.1 401.5 188.5 410.9Q216 420.4 236.5 420.4Q278.6 420.4 305.2 391.7Q331.7 363 330.4 318.3L325.4 91.7Q324.4 70.1 334.3 56.1Q344.3 42.1 359.4 42.1Q382.4 42.1 394.9 53.6Q399.4 58.1 402.4 58.1Q407.4 58.1 410.5 54.9Q413.7 51.8 413.7 46.8Q413.7 35.5 400 21.9Q383.2 5 363.7 -4.5Q344.1 -14 325.8 -14Q276.3 -14 245.9 39.7H243.2Q210.2 11.6 181.3 -1.2Q152.5 -14 121.3 -14ZM172.7 40.1Q189.5 40.1 201.2 45.6Q212.9 51.1 222.1 60.9Q226.6 65.6 229.5 73.4Q232.4 81.2 233.1 96.7L235.4 153.8Q236.1 164.2 233.8 168.5Q231.5 172.8 226.1 172.8Q224.1 172.8 219.8 171.9Q215.6 171.1 209 168.3Q164.4 151.1 146.2 132.6Q128 114.1 128 91.9Q128 65.1 142.4 52.6Q156.7 40.1 172.7 40.1Z"],"e":[400,"M212.4 -14.7Q157.7 -14.7 116.1 12.9Q74.6 40.4 51 89.9Q27.4 139.4 27.4 203.6Q27.4 263.3 54.9 312.3Q82.4 361.2 128.4 390.8Q174.5 420.4 229.4 420.4Q270.2 420.4 302.4 403.5Q334.6 386.6 353.1 357.3Q371.6 327.9 371.6 290Q371.6 256.7 341.3 256.7H134.1Q120.1 256.7 114.3 249.1Q108.5 241.4 108.5 220.3Q108.5 175.8 128 139.2Q147.6 102.6 180.6 81Q213.5 59.3 254.1 59.3Q283.8 59.3 308.3 70.7Q332.8 82 353.5 103.2Q357.2 107.3 359.8 109.1Q362.4 110.9 365.4 110.9Q374.3 110.9 374.3 100Q374.3 83.9 359.8 62.4Q346.5 41 324.6 23.4Q302.8 5.8 274.1 -4.5Q245.5 -14.7 212.4 -14.7ZM135.5 291.5H215.5Q240.9 291.5 255.8 292.5Q270.6 293.5 284.3 296.5Q289.3 297.8 291.2 304.3Q293.1 310.8 293.1 320.8Q293.1 348.9 270.2 368.3Q247.3 387.6 215 387.6Q192.8 387.6 171.4 374.7Q150 361.8 136.2 342.3Q122.3 322.9 122.6 302.9Q122.6 291.5 135.5 291.5Z"],"i":[263,"M41.7 -3Q33.6 -3 28.2 -0.1Q22.8 2.9 22.8 8.9Q22.8 16.9 29.5 20.4Q36.1 24 44.1 26Q66.8 31.6 77.7 39Q88.6 46.3 88.6 63.7V280.4Q88.6 310.1 78.8 328.6Q69 347.1 44.1 350.8Q38.8 351.8 36.2 355.6Q33.6 359.3 33.6 365.6Q33.6 378 43.4 379.3Q87.5 388.9 118.7 405.3Q149.9 421.6 165.8 431.6Q177.4 438.9 182.1 438.9Q190.5 438.9 190.5 431.3Q190.2 420.1 187.4 396.1Q184.6 372 182.4 343.9Q180.3 315.8 180.3 292.3V64Q180.3 48.2 191.4 40.2Q202.4 32.2 224.7 26Q232.7 23.7 239.5 20.4Q246.3 17.2 246.3 9.2Q246.3 -2.7 227.7 -2.7Q208.7 -2.7 194.1 -1.4Q179.4 0 165.7 1Q152 2 134 2Q117 2 103.2 1Q89.5 0 75.6 -1.5Q61.7 -3 41.7 -3ZM132.1 507.9Q107.3 507.9 89.8 525.4Q72.3 543 72.3 567.7Q72.3 594.1 89.8 611.6Q107.3 629.2 132.1 629.2Q158.5 629.2 176 611.6Q193.6 594.1 193.6 567.7Q193.6 543 176 525.4Q158.5 507.9 132.1 507.9Z"],"k":[496,"M40 -3Q17.8 -3 17.8 9.2Q17.8 17.2 24.9 20.2Q32 23.3 40.8 26.6Q55.8 31.6 69 38.9Q82.1 46.2 82.1 66.7V560.2Q82.1 592.9 73.1 610Q64.1 627.2 39.1 632.9Q29.6 634.9 29.6 646.8Q29.6 657.7 38.1 659.7Q63.8 665.4 86.6 673Q109.4 680.7 128.9 688.5Q148.5 696.3 163.5 702Q170.4 705 173.9 705Q178.1 705 179.8 702.4Q181.4 699.8 181.4 694.8Q181.4 685.7 177.6 659.6Q173.8 633.5 173.6 584L173.8 239.8Q173.8 229.6 180 229.6Q185.1 229.6 192.9 233.8Q200.7 237.9 209 245.3Q248.6 279.4 276.7 309.4Q304.8 339.3 314.8 351.8Q319.5 357.8 321.6 361.6Q323.8 365.3 323.8 367.6Q323.8 372.6 315.4 377.1Q307 381.5 295.7 383.5Q283.7 386.2 283.7 394.1Q283.7 400.2 290.2 403.5Q296.6 406.7 305.7 406.7H354.7Q371.3 406.7 392.9 409.2Q414.4 411.8 434.3 414.7Q454.1 417.5 464.3 417.8Q477.4 417.8 477.4 407.2Q477.4 400.6 470.7 395.8Q464 391.1 453 388.3Q434.6 383.6 415.9 374.3Q397.2 365.1 379.7 355Q370 349.3 349.2 333.2Q328.4 317.2 304.1 297.1Q279.8 277 259 258.3Q253.3 252.6 253.3 248Q253.3 246.1 254.7 244Q256.2 241.9 257.4 239.6Q282.9 207.9 310 175.9Q337.1 143.9 361.3 118Q385.5 92.1 400.1 76.3Q417.1 59.5 439.5 46.1Q461.8 32.7 477.1 27.4Q487.3 23.7 496.8 20.4Q506.3 17.2 506.3 9.2Q506.3 -3 485.7 -3Q439.1 -3 387.4 -1.5Q335.8 0 285 0Q266.5 0 266.5 10.7Q266.5 17.3 271.8 21.5Q277 25.6 285.2 28.2Q295.3 31.9 301.7 36.5Q308.1 41 308.4 48.6Q308.4 52.2 306 56.2Q303.6 60.3 299.7 65.5L187.4 201.3Q182.6 206.9 179.1 206.9Q173.8 206.3 173.8 199.6Q173.1 185.3 173.1 169.1Q173.1 152.9 173.1 136.4Q173.1 119.7 173.1 101.6Q173.1 83.4 173.8 66.4Q173.8 47.6 182.8 39.8Q191.8 31.9 207.1 26.9Q215.1 23.9 222.2 20.7Q229.2 17.4 229.2 9.4Q229.2 2.4 221.2 -0.3Q213.1 -3 208 -3Q188.7 -3 177.1 -1.5Q165.5 0 155.2 1Q145 2 127 2Q110 2 97.8 1Q85.6 0 72.8 -1.5Q60 -3 40 -3Z"],"n":[541,"M42.8 -3Q34.7 -3 28.8 -0.1Q22.8 2.9 22.8 9.2Q22.8 17.2 29.3 20.4Q35.7 23.6 45.8 26.6Q60.8 30.9 74 37.8Q87.1 44.6 87.1 64.6V284.5Q87.1 309.5 81.3 327.2Q75.5 344.9 52.1 350.7Q48.1 352.4 45 355.5Q41.8 358.6 41.8 365.5Q41.8 377.6 51.1 379.2Q85.8 387.9 114.5 401.1Q143.2 414.2 166.8 429.9Q170.4 431.9 173.7 434Q177.1 436.1 180.4 436.1Q183.8 436.1 185.3 433.5Q186.8 430.9 186.8 427.3Q186.8 420.1 184.3 399.9Q181.8 379.7 181.8 365.7Q181.8 361.7 182.3 357.7Q182.8 353.8 183.8 352.8Q218.6 385.5 256.3 402.9Q294.1 420.4 340.8 420.4Q390.9 420.4 424.1 381Q457.3 341.5 457.3 279.9V64.3Q457.3 44.3 470.4 38Q483.5 31.6 498.5 26.6Q506.5 23.6 513.6 19.7Q520.7 15.7 520.7 7.7Q520.7 1.4 514.1 -0.8Q507.5 -3 501.5 -3Q481.5 -3 468.2 -1.5Q454.9 0 442.6 1Q430.2 2 412.2 2Q395.2 2 382.2 1Q369.2 0 355.7 -1.5Q342.1 -3 322.1 -3Q316.8 -3 310.1 -0.8Q303.3 1.4 303.3 7.7Q303.3 15.7 310.2 19.7Q317.1 23.6 325.1 26.6Q340.1 31.6 352.8 38Q365.5 44.3 365.5 64.3V270.6Q365.5 312.5 343.5 336Q321.4 359.5 284.8 360.2Q253.7 360.2 230.2 350.4Q206.7 340.7 186.8 325.1Q182.8 321.4 180.8 315.4Q178.8 309.3 178.8 303.6V64.3Q178.8 44.3 191.7 37.6Q204.5 30.9 219.2 26.6Q241.1 20.3 241.1 9.2Q241.1 3.2 236.1 0.1Q231.1 -3 222.2 -3Q202.2 -3 188.9 -1.5Q175.5 0 163.6 1Q151.7 2 133.7 2Q116.7 2 103.7 1Q90.8 0 76.8 -1.5Q62.8 -3 42.8 -3Z"],"t":[335,"M199.7 -14Q144.6 -14 115.3 17.2Q85.9 48.3 85.9 108.2V339.6Q85.9 347.9 79.6 351.5Q73.3 355.2 54.2 355.5H45.6Q40 355.5 36 363.7Q32.1 372 32.1 379.8Q32.1 381.8 34.5 385.5Q36.9 389.2 38.8 390.2Q60.3 402.5 80.7 418.2Q101.1 434 118.8 450.1Q136.5 466.2 147.8 478.1Q153.7 483.4 157.8 487Q161.8 490.7 167.7 490.7Q174.2 490.7 178.5 488.1Q182.9 485.5 181.6 476.5L176 426.5Q175 415 181.3 410.8Q187.6 406.7 200.3 406.7H316Q319.5 406.7 322.5 400Q325.5 393.4 325.5 385.5Q325.5 374.5 322.2 364.6Q318.9 354.6 314.6 354.6H217.6Q193.5 354.6 185.6 350Q177.6 345.4 177.6 327.5V133.4Q177.6 91.3 194.8 68.5Q211.9 45.6 243 45.6Q271.7 45.6 286.9 50.6Q302 55.5 314.4 63.1Q317 65.1 319.3 65.1Q323.6 65.1 325.5 60Q327.5 54.9 327.5 48.7Q327.5 43.4 309.4 28Q291.3 12.6 262.3 -0.7Q233.3 -14 199.7 -14Z"],"s":[336,"M151.5 -14Q119.7 -14 91.4 -5.1Q63.1 3.8 41.7 21.1Q35.3 33.6 32.4 61.8Q29.4 89.9 29 113.3Q29 123.5 44.3 123.5Q49.8 123.5 54.1 120.7Q58.5 117.9 59.8 113.6Q74.8 67.2 102 43.1Q129.2 19.1 160.5 19.1Q188.7 19.1 206.8 37.6Q225 56.1 225 82.2Q225 108.9 206.2 127.6Q187.3 146.4 148.1 169.8Q115.8 188.8 93.1 207.6Q70.3 226.5 58.4 248.8Q46.4 271.1 46.4 300.4Q46.4 335.1 63.6 362.1Q80.8 389.1 113.1 404.9Q145.4 420.7 190.4 420.7Q221.6 420.7 244.3 414.2Q267.1 407.8 277.4 400.8Q285.4 390.1 290.6 365.1Q295.8 340.2 295.8 314.8Q295.8 306.7 282.9 306.7Q276.6 306.7 270.4 310.1Q264.1 313.4 262.1 317.7Q249.1 352.7 229.4 371Q209.6 389.2 182 389.2Q157.9 389.2 139 374.5Q120 359.8 120 332.5Q120 310.4 136.3 292.8Q152.5 275.2 188.8 254.9Q249.1 221.6 277.4 192.1Q305.8 162.5 305.8 113.5Q305.8 55.7 264.2 20.9Q222.6 -14 151.5 -14Z"]},"600":{"L":[585,"M46.2 -5Q35.4 -5 29.3 -0.7Q23.2 3.6 23.2 9.2Q23.2 16.5 30.2 21.4Q37.2 26.3 44.1 28.4Q79.8 37.5 96.6 50.5Q113.5 63.5 113.5 95.5V555.1Q113.5 578 108.2 589.7Q103 601.5 89.4 608.1Q75.9 614.7 49.8 619.8Q24.5 625.3 24.5 640.9Q24.5 647.5 31.4 650.8Q38.3 654.1 47.4 654.1Q71.7 654.1 94.2 653.1Q116.8 652.1 138.1 651Q159.4 650 180.3 650Q202.5 650 226 650.8Q249.5 651.5 274 652.5Q298.5 653.5 322.2 653.5Q332.5 653.5 338.3 650.5Q344.1 647.5 344.1 640.4Q344.1 631.7 337.7 627.3Q331.4 622.8 318.8 619.8Q279.6 610.1 261.3 598.6Q243 587.2 243 557.7V100.9Q243 71.6 255.9 58.5Q268.8 45.4 304.6 45.4H413.7Q437.5 45.4 456 53.4Q474.6 61.3 486.8 72.5Q505.2 89 516.9 106.9Q528.5 124.8 539.9 149Q546.8 164.4 552.8 172.3Q558.7 180.1 565.2 180.1Q572.3 180.1 575.3 173.6Q578.3 167 578.3 160.5Q578.3 158.9 577 153.9Q575.6 148.8 575.6 145.6Q568.1 117.4 562.3 96.1Q556.5 74.8 553 55.6Q549.5 36.3 547 13.1Q546 6.1 543 0.5Q539.9 -5 531.4 -5Q501.1 -5 459.3 -4Q417.4 -3 370.2 -2.5Q323 -2 275.5 -1Q228 0 186.2 0Q163.9 0 135.4 -1Q106.9 -2 82.1 -3.5Q57.2 -5 46.2 -5Z"],"S":[484,"M213.9 -14.9Q171.3 -14.9 132.8 -4Q94.3 6.8 61.9 29.3Q56.3 33.8 51.1 39.6Q46 45.5 43.4 52Q35.1 76.9 32.2 113.6Q29.4 150.3 29.6 183.9Q29.6 190.9 35.3 194.2Q41 197.4 49 197.4Q57.3 197.4 61.5 194.6Q65.7 191.8 68.3 185.3Q90 109.9 132.2 68.1Q174.5 26.3 227.3 26.3Q260.1 26.3 283 41.1Q305.9 55.8 318.1 80Q330.3 104.2 330.3 131.9Q330.3 166.8 317.6 189.8Q305 212.9 280 231.3Q255 249.8 216.8 271.2Q176.1 295.1 137.3 321.4Q98.5 347.8 73.5 384.3Q48.5 420.8 48.5 474.9Q48.5 530.8 76.7 573.2Q104.9 615.5 155.8 639.8Q206.7 664 273.9 664Q311 664 343 656.2Q375 648.5 394.3 640.4Q405.1 636.3 410.3 630.1Q415.5 623.9 419.2 611Q424.6 590 429.2 561Q433.7 532.1 433.7 499.9Q433.7 487.8 416.5 487.8Q408 487.8 400.1 492Q392.1 496.3 390.1 502.9Q371.9 560.8 340.6 590.7Q309.3 620.7 263 620.7Q232.4 620.7 210 610.2Q187.6 599.8 174.9 578.3Q162.3 556.9 162.3 522.6Q162.3 497 179.9 475Q197.4 452.9 228.6 431.8Q259.8 410.6 299 386.5Q346.6 358.3 379.3 329.5Q412 300.6 428.8 266.1Q445.6 231.6 445.6 184.9Q445.6 119.4 416.7 74.6Q387.8 29.8 335.8 7.5Q283.7 -14.9 213.9 -14.9Z"],"a":[425,"M125.2 -14Q101.2 -14 79.7 -0.8Q58.2 12.4 44.8 33.2Q31.5 54 31.5 76.4Q31.5 110 51.5 131.3Q71.5 152.6 111.8 169.8L205.1 209.6Q225.1 218.2 229.4 225Q233.7 231.8 234.2 251.3L235.6 310.3Q236.6 338 224.1 355.1Q211.6 372.1 187 372.1Q173.7 372.1 159.8 366.9Q145.9 361.6 138.1 354.1Q133.7 350.1 132.3 343.8Q130.8 337.4 130.8 330.6Q130.8 325.5 131.6 318.1Q132.4 310.6 132.4 305.5Q132.4 299.4 117.4 290.3Q102.4 281.3 83.4 274.2Q64.3 267.2 51 267.2Q44.4 267.2 40 271.9Q35.6 276.6 35.6 283.9Q35.6 299.9 46.4 316.5Q57.2 333 80 351.8Q105.2 373.3 134.9 389.9Q164.7 406.4 193.4 416.3Q222.2 426.1 243.3 426.1Q290.8 426.1 320.1 394.5Q349.4 363 347.8 312.4L342.8 97.6Q341.8 75.5 351.2 60.6Q360.6 45.7 375 45.7Q396.1 45.7 409.2 57.8Q413.1 61.7 416.1 61.7Q421.1 61.7 424.4 58.4Q427.7 55.1 427.7 50.1Q427.7 38.6 411.7 22.6Q394.1 5 373.7 -4.5Q353.2 -14 332.8 -14Q280.2 -14 246.6 41.3H244.2Q211.2 12.1 183.4 -1Q155.6 -14 125.2 -14ZM180.5 45.5Q194.4 45.5 204 50.1Q213.6 54.7 221.4 63.5Q225.3 67.9 227.7 75.1Q230.1 82.2 230.5 94.6L233.1 159Q233.5 168.9 231 172.5Q228.4 176.1 223.5 176.1Q221.5 176.1 217.9 175.4Q214.3 174.7 209 172.2Q171.9 156.5 155.8 139.9Q139.7 123.2 139.7 96.3Q139.7 68.7 153 57.1Q166.3 45.5 180.5 45.5Z"],"e":[408,"M211.9 -14.5Q157.5 -14.5 115.4 13.6Q73.3 41.7 49.2 91.2Q25.1 140.7 25.1 204.1Q25.1 265.4 53.5 315.6Q81.9 365.9 129.7 396Q177.6 426.1 235.1 426.1Q276.7 426.1 309.9 408.4Q343.1 390.8 362.6 360.6Q382 330.5 382 291.8Q382 256.5 351.4 256.5H147.6Q133.6 256.5 127.5 248.7Q121.5 240.9 121.5 220.5Q121.5 179.1 139.7 145.1Q158 111.1 189.1 91.2Q220.3 71.3 259.5 71.3Q289 71.3 313.5 82.5Q338 93.7 360.3 114.1Q363.7 117.4 366.8 119.5Q369.9 121.5 372.9 121.5Q382.6 121.5 382.6 109.9Q382.6 96.4 371.2 76.1Q359.5 52.7 336.8 31.9Q314.2 11 282.3 -1.7Q250.4 -14.5 211.9 -14.5ZM148.5 294.6H218.6Q245.3 294.6 258.2 295.6Q271.1 296.6 282.7 299.6Q287.7 301.1 290 308.6Q292.4 316 292.4 326Q292.4 353.3 271.8 371.6Q251.2 389.9 221.2 389.9Q199.8 389.9 179.9 377.5Q159.9 365.1 147.1 346.2Q134.3 327.3 134.8 307.3Q134.8 294.6 148.5 294.6Z"],"i":[279,"M39.6 -3Q32.3 -3 27 0.3Q21.8 3.6 21.8 9.6Q21.8 17.6 27.7 21.7Q33.5 25.8 41.5 27.8Q65.8 33.9 76.5 41.2Q87.3 48.4 87.3 65.3V281.7Q87.3 313.7 77.2 330Q67.2 346.4 43.4 349.8Q37.8 350.8 35 355.2Q32.3 359.5 32.3 366.1Q32.3 379.8 42.9 381.4Q90.6 391.5 126.5 408.6Q162.4 425.8 180.9 435.8Q194.8 443.3 199.3 443.3Q209.7 443.3 209.7 433.4Q209.1 419.4 206.1 394.8Q203 370.2 200.8 342.5Q198.5 314.8 198.5 290.7V65.8Q198.5 51 209.2 43Q219.8 35 244.2 27.8Q252.2 25.3 258.4 21.7Q264.5 18.2 264.5 10.2Q264.5 -2.5 247.2 -2.5Q228.2 -2.5 210.7 -1.2Q193.1 0 176.6 1Q160 2 142 2Q125 2 108.8 1Q92.6 0 76.1 -1.5Q59.6 -3 39.6 -3ZM139.4 500.6Q111.2 500.6 91 520.9Q70.7 541.2 70.7 569.3Q70.7 599.5 91 619.8Q111.2 640.1 139.4 640.1Q169.6 640.1 189.9 619.8Q210.2 599.5 210.2 569.3Q210.2 541.2 189.9 520.9Q169.6 500.6 139.4 500.6Z"],"k":[521,"M38.2 -3Q16.8 -3 16.8 10.2Q16.8 18.2 23.5 21.8Q30.2 25.4 39.8 28.9Q54.8 33.9 67.2 40.6Q79.5 47.2 79.5 68.3V555Q79.5 585.6 71.4 603.8Q63.4 622 38.4 627.5Q28.3 629.5 28.3 642.1Q28.3 653.8 37.4 655.8Q62.8 661.2 88.9 669.9Q115.1 678.6 138.3 687.6Q161.5 696.5 176.5 702Q184.1 705 188.2 705Q193.4 705 195.2 701.9Q197 698.8 197 693.8Q197 685.5 193.9 662.9Q190.7 640.3 190.2 603.8L190.7 245Q190.7 233.8 197.9 233.8Q202.3 233.8 208.5 237.1Q214.7 240.5 220.7 245.5Q259 278.9 287.6 310.1Q316.2 341.4 326.2 355.1Q330.6 361.1 332.9 365.2Q335.2 369.2 335.2 371.8Q335.2 376.8 327 381.6Q318.7 386.4 305.3 388.4Q293.3 390.9 293.3 399.5Q293.3 406.7 300.2 409.7Q307 412.6 315.3 412.6H364.3Q381.4 412.6 406.6 414.8Q431.8 417 455.6 419.7Q479.3 422.4 490.5 423Q502.9 423 502.9 411.9Q502.9 404.8 496.4 399.7Q490 394.7 479 392.2Q461.1 387.8 440.5 378.2Q419.8 368.7 399.2 356.8Q386.1 349.5 366 334.8Q345.8 320 324.4 302.5Q302.9 285 285 268.4Q279.5 263 279.5 257.9Q279.5 255.2 281.4 253Q283.2 250.7 284.7 248.1Q309.6 216.7 334.1 185.6Q358.6 154.5 381.7 127.9Q404.7 101.2 423.5 80.2Q440.5 62.6 463.6 48.4Q486.8 34.3 502.3 28.7Q511.7 25.3 521.2 21.7Q530.7 18.2 530.7 10.2Q530.7 -3 509.6 -3Q456.3 -3 401.7 -1.5Q347.2 0 296.7 0Q277.6 0 277.6 12.3Q277.6 19.4 283.2 23.7Q288.7 27.9 297.9 31Q307.3 34.5 312.3 38.7Q317.2 42.8 317.8 49.1Q317.8 53.2 315 57.8Q312.1 62.4 307.5 68.6L203 203.4Q199.2 207.6 196.3 207.6Q190.7 206.5 190.7 200.1Q190.3 185.5 190.3 169.6Q190.3 153.6 190.3 137.7Q190.3 121.3 190.3 103Q190.3 84.7 190.7 67.7Q190.7 49.9 198.8 42.2Q206.9 34.5 222.4 29.5Q230.4 26.5 237.1 22.6Q243.8 18.7 243.8 10.7Q243.8 3.7 237 0.4Q230.3 -3 224.1 -3Q204.5 -3 190.6 -1.5Q176.6 0 163.9 1Q151.2 2 133.2 2Q116.2 2 102.1 1Q87.9 0 73 -1.5Q58.2 -3 38.2 -3Z"],"n":[553,"M41.8 -3Q34.5 -3 28.1 0.3Q21.8 3.6 21.8 10.2Q21.8 18.2 28.6 22.1Q35.5 25.9 44.8 28.9Q59.8 33.5 72.2 40.2Q84.5 46.9 84.5 66.9V291.3Q84.5 314.4 78.5 331Q72.4 347.5 51.4 352.3Q47.4 353.7 44.1 357.3Q40.8 360.9 40.8 368.6Q40.8 381.8 50.4 383.9Q84.8 392.3 119.4 405.6Q154.1 418.9 180 434.3Q184.1 436.3 188.3 438.9Q192.4 441.5 196 441.5Q200.7 441.5 202.2 438.4Q203.7 435.3 203.7 431.2Q203.7 423.7 201.2 404.7Q198.7 385.6 198.7 371.6Q198.7 367.6 199.2 363.3Q199.7 359 200.7 358Q235.2 390.4 271.4 408.3Q307.6 426.1 354 426.1Q405.2 426.1 439.4 387.2Q473.6 348.3 473.6 284.3V66.4Q473.6 46.4 486 40.2Q498.3 33.9 513.3 28.9Q521.3 25.9 528 21.6Q534.7 17.3 534.7 9.3Q534.7 2.7 528.5 -0.1Q522.3 -3 516.3 -3Q496.3 -3 480.9 -1.5Q465.5 0 451.1 1Q436.7 2 418.7 2Q401.7 2 386.9 1Q372 0 356.7 -1.5Q341.4 -3 321.4 -3Q315.8 -3 309.7 -0.1Q303.5 2.7 303.5 9.3Q303.5 17.3 310 21.6Q316.4 25.9 324.4 28.9Q339.4 33.9 350.9 40.2Q362.4 46.4 362.4 66.4V269.3Q362.4 309.4 342.6 332Q322.7 354.6 290 355Q263.3 355 242.9 346.8Q222.5 338.6 203.7 324.4Q199.7 320.9 197.7 315.2Q195.7 309.5 195.7 304.1V66.4Q195.7 46.4 207.5 39.9Q219.3 33.5 233.8 28.9Q254.6 22.4 254.6 10.2Q254.6 4.2 249.6 0.6Q244.6 -3 236.8 -3Q216.8 -3 201.7 -1.5Q186.6 0 173.1 1Q159.5 2 141.5 2Q124.5 2 109.3 1Q94.1 0 78 -1.5Q61.8 -3 41.8 -3Z"],"t":[355,"M209.3 -14Q148.8 -14 117.7 18.2Q86.6 50.4 86.6 111V341.9Q86.6 350.5 80.1 354.3Q73.5 358 55.2 358.6H44.3Q38.2 358.6 33.8 368.4Q29.5 378.2 29.5 386.8Q29.5 388.8 31.4 392.3Q33.3 395.7 36 396.7Q58.7 407.4 82.6 424.7Q106.5 442 128 460.5Q149.5 478.9 162.9 491.6Q169.5 497.1 174.1 500.9Q178.7 504.7 185.4 504.7Q193.1 504.7 197.4 501.6Q201.6 498.5 200 487.6L193.9 433.3Q192.9 421.2 199.5 416.9Q206 412.6 218.5 412.6H335.8Q338.7 412.6 341.7 405.9Q344.7 399.1 344.7 392.3Q344.7 379.4 341.1 368.2Q337.6 356.9 333 356.9H237.9Q214.5 356.9 206.2 351.8Q197.9 346.7 197.9 330.6V139.1Q197.9 95.2 215.2 72.5Q232.4 49.8 262.8 49.8Q291.2 49.8 305.6 55.1Q319.9 60.4 331.8 66.7Q334.9 68.7 337.5 68.7Q342 68.7 344.4 63.1Q346.7 57.5 346.7 50.3Q346.7 44.7 327.2 28.9Q307.6 13.1 276.5 -0.5Q245.3 -14 209.3 -14Z"],"s":[348,"M158.3 -14Q125.6 -14 96.2 -5.6Q66.7 2.8 43.3 20.4Q35.5 34.1 32.2 64.2Q28.9 94.3 29 123.4Q29 134.6 46.4 134.6Q53.1 134.6 58.3 130.7Q63.4 126.7 65 122.1Q81.8 78.1 107.9 51.3Q133.9 24.5 167.3 24.5Q194.6 24.5 210.7 42.1Q226.8 59.7 226.8 83.2Q226.8 109.6 207.2 127.8Q187.5 145.9 153.5 165.1Q122.8 182.3 98.5 201Q74.2 219.7 60.1 244.1Q45.9 268.5 45.9 301.7Q45.9 338.7 65 366.6Q84.1 394.5 118.5 410.6Q152.9 426.6 197.9 426.6Q230.1 426.6 255.4 419.8Q280.6 413 291.1 406Q299.1 395.5 304.1 369.3Q309 343 309 313.8Q309 304.6 293.5 304.6Q287 304.6 280.1 308.8Q273.2 312.9 271.2 317.5Q258.2 354.3 238.2 373.2Q218.1 392 191.9 392Q168.5 392 150.1 377.6Q131.7 363.1 131.7 337.4Q131.7 316.1 149.5 298.9Q167.3 281.7 200.2 263.7Q262.6 230.1 290.8 199.7Q319 169.3 319 118.4Q319 57.3 276.9 21.6Q234.8 -14 158.3 -14Z"]}}};/*/SL_GLYPHS*/
+  // (2026-12, Eduardo: "it has to be the same as the opening logo"): the picture carries the opening's own logo - the
+  // big one over the photo - so during Christmas the Christmas logo (the hat, the snake's dressing, the snow on the
+  // letters, the stocking), at New Year the New Year S, and otherwise the normal logo. A copy of the opening logo is
+  // laid out off screen at a set size (the page's own styles, colours and snow are worked out for it there), then
+  // written out as one self-contained SVG: the snake S, the tick and the snow as their own drawings (every colour, hat
+  // and shadow as the page shows them), and the letters as outlines of the logo's own font (SL_MARK_GLYPHS, from
+  // tools/share_logo_glyphs.py) - inside an SVG drawn as a picture the page's fonts can't be used, which is what made
+  // the letters and the S come out wrong before. If anything is missing the card keeps the name in the logo's font.
+  function shareLogo(done, opt) {
+    opt = opt || {};
+    var box = null, fin = false, end = function (v) { if (fin) return; fin = true; try { if (box && !opt.keep) box.remove(); } catch (e) {} done(v); };
+    var G = window.SL_MARK_GLYPHS, NS = "http://www.w3.org/2000/svg", D = document;
     try {
-      var tt = document.querySelector(".sl-header .sl-title .sl-titletext"), host = tt && tt.parentNode;
-      var hr = tt && tt.getBoundingClientRect(); if (!hr || !hr.width) return end(null);
-      var sn = tt.querySelector("svg.snake-s"), tk = host.querySelector("svg.sl-tick"), defs = document.querySelector("svg.mark-defs");
-      if (!sn || !defs) return end(null);
-      var fs = parseFloat(getComputedStyle(tt).fontSize), csS = getComputedStyle(sn);
-      var res = function (s, cs) { return s.replace(/var\((--[\w-]+)\s*,\s*((?:[^()]|\([^()]*\))*)\)/g, function (m, n, fb) { var v = cs.getPropertyValue(n).trim(); return v || fb.trim(); }); };
-      var font = "";
-      [].forEach.call(document.styleSheets, function (sh) { try { [].forEach.call(sh.cssRules || [], function (r) { if (r.type === 5 && /SL Mark/.test(r.style.getPropertyValue("font-family"))) font += r.cssText; }); } catch (e) {} });
-      if (!font) return end(null);
-      var sr = sn.getBoundingClientRect(), kr = tk ? tk.getBoundingClientRect() : hr;
-      var X0 = Math.min(sr.left, hr.left) - fs * .12, Y0 = Math.min(hr.top, sr.top) - fs * .5, X1 = Math.max(kr.right, hr.right) + fs * .3, Y1 = Math.max(hr.bottom, sr.bottom, kr.bottom) + fs * .15;
-      var W = X1 - X0, H = Y1 - Y0, n2 = function (v) { return (+v).toFixed(2); };
-      // the letters: each at its measured place, on the font's own baseline (as the snow on them is laid)
-      var cv = document.createElement("canvas").getContext("2d"), txt = "", base = 0, rg = document.createRange();
-      var w = document.createTreeWalker(tt, NodeFilter.SHOW_TEXT, { acceptNode: function (t) { return t.parentNode.closest("svg, .sr-only") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t;
-      while ((t = w.nextNode())) {
-        var ecs = getComputedStyle(t.parentNode), xs = [], ch = "";
-        cv.font = ecs.fontStyle + " " + ecs.fontWeight + " 100px " + ecs.fontFamily; var asc = (cv.measureText(t.data).fontBoundingBoxAscent || 90) / 100;
-        for (var i = 0; i < t.length; i++) { if (/\s/.test(t.data[i])) continue; rg.setStart(t, i); rg.setEnd(t, i + 1); var r = rg.getBoundingClientRect(); if (!r.width) continue; xs.push(n2(r.left - X0)); ch += t.data[i]; if (!base) base = r.top - Y0 + asc * parseFloat(ecs.fontSize); }
-        if (ch) txt += '<tspan x="' + xs.join(" ") + '" font-weight="' + ecs.fontWeight + '">' + ch.replace(/[<&]/g, "") + "</tspan>";
-      }
-      if (!txt || !base) return end(null);
-      // the letters' sweep of green (the logo's brighter colours, for the card's dark ground) and, at Christmas, the snow lying on them
-      var gx = hr.left - X0 + hr.width * .3, gy = hr.top - Y0 + hr.height * .4, gr = Math.hypot(Math.max(gx, hr.right - X0 - gx), hr.height);
-      var snow = "", cap = tt.querySelector(":scope > .xm-snowcap");
-      if (cap) { var cr = cap.getBoundingClientRect(), F = { s: "#dfe7ec", h: "#fbfaf6", g: "#fff" };
-        [].forEach.call(cap.querySelectorAll("path"), function (p) { var d = p.getAttribute("d"); if (d) snow += '<path d="' + d + '" fill="' + (F[p.getAttribute("class")] || "#fff") + '"/>'; });
-        if (snow) snow = '<g transform="translate(' + n2(cr.left - X0) + " " + n2(cr.top - Y0) + ')" filter="url(#slw-sh)">' + snow + "</g>"; }
-      var tick = "";
-      if (tk) { var tc = tk.cloneNode(true);
-        if (tc.classList.contains("xm-has-stk")) [].slice.call(tc.children).forEach(function (e) { if (!e.classList.contains("xm-stk")) e.remove(); }); // the stocking IS the tick at Christmas
-        ["x", "y", "width", "height"].forEach(function (a, j) { tc.setAttribute(a, n2([kr.left - X0, kr.top - Y0, kr.width, kr.height][j])); });
-        tc.removeAttribute("style"); tc.setAttribute("overflow", "visible"); tick = res(tc.outerHTML, getComputedStyle(tk)); }
-      var xd = document.querySelector("svg.xm-defs"), ph = csS.getPropertyValue("--sl-ph-o").trim() || "0";
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + n2(W) + '" height="' + n2(H) + '" viewBox="0 0 ' + n2(W) + " " + n2(H) + '">' +
-        "" + res(defs.innerHTML, csS) + (xd ? res(xd.innerHTML, csS) : "") +
-        '<defs><radialGradient id="slw-g" gradientUnits="userSpaceOnUse" cx="' + n2(gx) + '" cy="' + n2(gy) + '" r="' + n2(gr) + '"><stop offset="0" stop-color="#a5e58a"/><stop offset=".45" stop-color="#8bd870"/><stop offset="1" stop-color="#6dbf55"/></radialGradient>' +
-        '<filter id="slw-sh" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy=".8" stdDeviation=".7" flood-color="#102c1e" flood-opacity=".38"/></filter></defs>' +
-        '<svg x="' + n2(sr.left - X0) + '" y="' + n2(sr.top - Y0) + '" width="' + n2(sr.width) + '" height="' + n2(sr.height) + '" viewBox="' + (sn.getAttribute("viewBox") || "-23.5 2 156 145.5") + '" overflow="visible"><use href="#mark-snake" xlink:href="#mark-snake"/></svg>' +
-        '<text y="' + n2(base) + '" font-family="\'SL Mark\', \'EB Garamond\', Georgia, serif" font-size="' + n2(fs) + '" fill="url(#slw-g)">' + txt + "</text>" + snow + tick + "</svg>";
-      var im = new Image(); setTimeout(function () { end(null); }, 4000);
-      im.onload = function () { end({ img: im, w: W, h: H, base: base, fs: fs, left: hr.left - X0 }); }; im.onerror = function () { end(null); };
-      im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      var src = opt.src || D.querySelector("#intro .intro-line") || D.querySelector("#sl-hero .hero-line"), mk = D.getElementById("mark-snake");
+      if (!src || !G || !mk) return end(null);
+      var FS = opt.fs || 100;
+      box = D.createElement("section"); box.className = "sl-hero hero-landed sl-shr-mk"; box.setAttribute("aria-hidden", "true");
+      box.style.cssText = "position:fixed;left:-30000px;top:0;width:auto;height:auto;min-height:0;overflow:visible;pointer-events:none;background:none";
+      box.innerHTML = '<div class="hero-copy" style="position:static;padding:0;transform:none;visibility:visible;opacity:1"><p class="hero-title hero-op" style="font-size:' + FS + 'px;margin:0;opacity:1;visibility:visible"><span class="hero-line"></span></p></div>';
+      var line = box.querySelector(".hero-line");
+      line.innerHTML = src.innerHTML.replace(/ aria-label="SnakeList"/, "");
+      [].forEach.call(line.querySelectorAll(".xm-snowcap"), function (n) { n.remove(); }); // laid again below, for this size
+      // the snake S: its drawing written into the letter, so its colours, hat and dressing are worked out right here
+      [].forEach.call(line.querySelectorAll("svg.snake-s use"), function (u) { var g = D.createElementNS(NS, "g"); g.innerHTML = mk.innerHTML; u.parentNode.replaceChild(g, u); });
+      D.body.appendChild(box);
+      var xm = window.XM && window.XM.snowLetters; if (xm) try { xm(); } catch (e) {}
+      setTimeout(function () { try { end(build()); } catch (e) { end(null); } }, xm ? 320 : 20);
     } catch (e) { end(null); }
+
+    function build() {
+      var P = function (v) { return (+v).toFixed(2); }, defs = [], nid = 0, at = function (s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+      var skipDefs = "defs, clipPath, mask, pattern, symbol, linearGradient, radialGradient, filter, marker";
+      // how far everything reaches (the hat, the snow and the stocking stick out of their boxes)
+      var U = null;
+      [].forEach.call(line.querySelectorAll("*"), function (e) {
+        if (e.closest(skipDefs)) return; var cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden") return;
+        var r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
+        U = U ? { l: Math.min(U.l, r.left), t: Math.min(U.t, r.top), r: Math.max(U.r, r.right), b: Math.max(U.b, r.bottom) } : { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      });
+      if (!U) return null;
+      var M = FS * 0.22, X0 = U.l - M, Y0 = U.t - M, W = U.r - U.l + 2 * M, H = U.b - U.t + 2 * M;
+      // CSS colours / gradients -> SVG
+      function stops(parts) {
+        var s = parts.map(function (p) { var m = /^(.*?)(?:\s+(-?[\d.]+)%)?$/.exec(p.trim()); return { c: m[1], o: m[2] != null ? +m[2] / 100 : null }; });
+        if (s[0].o == null) s[0].o = 0; if (s[s.length - 1].o == null) s[s.length - 1].o = 1;
+        for (var i = 1; i < s.length; i++) { if (s[i].o != null) { s[i].o = Math.max(s[i].o, s[i - 1].o); continue; } var j = i; while (s[j].o == null) j++; for (var k = i; k < j; k++) s[k].o = s[i - 1].o + (s[j].o - s[i - 1].o) * (k - i + 1) / (j - i + 1); }
+        return s.map(function (x) { var a = /rgba\(([^)]*)\)/.exec(x.c), col = x.c, op = 1; if (a) { var v = a[1].split(","); col = "rgb(" + v.slice(0, 3).join(",") + ")"; op = +v[3]; }
+          return '<stop offset="' + x.o.toFixed(4) + '" stop-color="' + col + '"' + (op < 1 ? ' stop-opacity="' + op + '"' : "") + "/>"; }).join("");
+      }
+      function split(s) { var out = [], d = 0, cur = ""; for (var i = 0; i < s.length; i++) { var ch = s[i]; if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && !d) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out; }
+      function grad(img, r) { // the first background gradient over box r -> a gradient id (null if it isn't one)
+        var m = /^(radial|linear)-gradient\((.*)\)$/.exec(img.trim()); if (!m) return null;
+        var parts = split(m[2]), id = "slw" + nid++, x = r.left - X0, y = r.top - Y0, w = r.width, h = r.height;
+        if (m[1] === "radial") {
+          var head = /^\s*(rgb|#|[a-z]+\s*\()/.test(parts[0]) && !/\bat\b|circle|ellipse/.test(parts[0]) ? "" : parts.shift();
+          var pm = /at\s+(-?[\d.]+)%\s+(-?[\d.]+)%/.exec(head), cx = x + w * (pm ? +pm[1] / 100 : .5), cy = y + h * (pm ? +pm[2] / 100 : .5);
+          var dx = Math.max(cx - x, x + w - cx), dy = Math.max(cy - y, y + h - cy), rad = Math.sqrt(dx * dx + dy * dy); // circle, farthest-corner
+          var gt = "";
+          if (!/circle/.test(head)) { var ex = dx * Math.SQRT2, ey = dy * Math.SQRT2; rad = ex; gt = ' gradientTransform="translate(' + P(cx) + " " + P(cy) + ") scale(1 " + (ey / ex).toFixed(5) + ") translate(" + P(-cx) + " " + P(-cy) + ')"'; }
+          defs.push('<radialGradient id="' + id + '" gradientUnits="userSpaceOnUse" cx="' + P(cx) + '" cy="' + P(cy) + '" r="' + P(rad) + '"' + gt + ">" + stops(parts) + "</radialGradient>");
+        } else {
+          var ang = 180, am = /^\s*(-?[\d.]+)deg\s*$/.exec(parts[0]), tm = /^\s*to\s+(.*)$/.exec(parts[0]);
+          if (am) { ang = +am[1]; parts.shift(); } else if (tm) { ang = { top: 0, right: 90, bottom: 180, left: 270 }[tm[1].trim()]; if (ang == null) ang = 180; parts.shift(); }
+          var a = ang * Math.PI / 180, sx = Math.sin(a), sy = -Math.cos(a), L = Math.abs(w * sx) + Math.abs(h * sy), mx = x + w / 2, my = y + h / 2;
+          defs.push('<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + P(mx - sx * L / 2) + '" y1="' + P(my - sy * L / 2) + '" x2="' + P(mx + sx * L / 2) + '" y2="' + P(my + sy * L / 2) + '">' + stops(parts) + "</linearGradient>");
+        }
+        return id;
+      }
+      function filt(f) { // a CSS filter of drop-shadows -> an SVG filter id
+        if (!f || f === "none") return null;
+        var re = /drop-shadow\(((?:rgba?\([^)]*\))|#[0-9a-f]+|[a-z]+)\s+(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+([\d.]+)px)?\)/gi, m, fe = "", last = "SourceGraphic", k = 0;
+        while ((m = re.exec(f))) {
+          var c = m[1], op = 1, a = /rgba\(([^)]*)\)/.exec(c); if (a) { var v = a[1].split(","); c = "rgb(" + v.slice(0, 3).join(",") + ")"; op = +v[3]; }
+          fe += '<feDropShadow in="' + last + '" result="d' + k + '" dx="' + m[2] + '" dy="' + m[3] + '" stdDeviation="' + ((+m[4] || 0) / 2) + '" flood-color="' + c + '" flood-opacity="' + op + '"/>'; last = "d" + k++;
+        }
+        if (!fe) return null; var id = "slf" + nid++;
+        defs.push('<filter id="' + id + '" filterUnits="userSpaceOnUse" x="0" y="0" width="' + P(W) + '" height="' + P(H) + '" color-interpolation-filters="sRGB">' + fe + "</filter>");
+        return id;
+      }
+      function maskOf(img, r) { var id = grad(img, r); if (!id) return null; var mid = "slm" + nid++;
+        defs.push('<mask id="' + mid + '" maskUnits="userSpaceOnUse" x="0" y="0" width="' + P(W) + '" height="' + P(H) + '" style="mask-type:alpha"><rect x="' + P(r.left - X0) + '" y="' + P(r.top - Y0) + '" width="' + P(r.width) + '" height="' + P(r.height) + '" fill="url(#' + id + ')"/></mask>');
+        return mid; }
+      // SVG drawings, with the page's own styles written onto every part
+      var PROPS = ["fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-dasharray", "stroke-dashoffset",
+        "opacity", "clip-path", "clip-rule", "mask", "filter", "stop-color", "stop-opacity", "paint-order", "mix-blend-mode", "visibility"];
+      var refs = {};
+      function svgEl(e, top) {
+        var tag = e.tagName, inDefs = !!e.closest(skipDefs), cs = getComputedStyle(e);
+        if (!inDefs && cs.display === "none") return "";
+        if (/^(script|style|title|desc)$/i.test(tag)) return "";
+        var s = "<" + tag;
+        [].forEach.call(e.attributes, function (a) {
+          if (/^(class|style|aria-|role|tabindex|data-)/.test(a.name)) return;
+          if (top && /^(x|y|width|height)$/.test(a.name)) return;
+          s += " " + a.name + '="' + at(a.value) + '"';
+        });
+        var st = PROPS.map(function (p) { var v = cs.getPropertyValue(p); return v && v !== "normal" ? p + ":" + v : ""; }).filter(Boolean);
+        if (!e.hasAttribute("transform") && cs.transform && cs.transform !== "none") st.push("transform:" + cs.transform, "transform-origin:" + cs.transformOrigin, "transform-box:" + cs.transformBox);
+        if (top) { var r = e.getBoundingClientRect(); s += ' x="' + P(r.left - X0) + '" y="' + P(r.top - Y0) + '" width="' + P(r.width) + '" height="' + P(r.height) + '" overflow="visible"'; st = st.filter(function (x) { return !/^(filter|opacity|mask|clip-path|transform)/.test(x); }); }
+        if (st.length) s += ' style="' + at(st.join(";")) + '"';
+        var inner = "";
+        [].forEach.call(e.childNodes, function (n) { if (n.nodeType === 1) inner += svgEl(n); else if (n.nodeType === 3 && /^(text|tspan|textPath)$/.test(tag)) inner += at(n.data); });
+        var whole = s + ">" + inner + "</" + tag + ">";
+        whole.replace(/url\(\s*["']?#([^"')\s]+)|href="#([^"]+)"/g, function (m, a, b) { refs[a || b] = 1; });
+        return whole;
+      }
+      // the letters, as outlines of the logo's font, painted the way the page paints them
+      function fillFor(el) {
+        for (var e = el; e && e !== line; e = e.parentElement) {
+          var cs = getComputedStyle(e), clip = cs.webkitBackgroundClip || cs.backgroundClip;
+          if (cs.backgroundImage && cs.backgroundImage !== "none" && /text/.test(clip)) { var g = grad(split(cs.backgroundImage)[0], e.getBoundingClientRect()); if (g) return "url(#" + g + ")"; }
+        }
+        var c0 = getComputedStyle(el), tf = c0.webkitTextFillColor; return tf && !/rgba\(0, 0, 0, 0\)/.test(tf) ? tf : c0.color;
+      }
+      function textOf(t) {
+        var el = t.parentNode, cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), wt = +cs.fontWeight || 400, rg = D.createRange(), xs = [];
+        var ws = Object.keys(G.w).map(Number).sort(function (a, b) { return Math.abs(a - wt) - Math.abs(b - wt); }), gw = G.w[ws[0]], k = fs / G.upm;
+        for (var i = 0; i < t.length; i++) { var ch = t.data[i]; if (/\s/.test(ch) || !gw[ch]) continue; rg.setStart(t, i); rg.setEnd(t, i + 1); var r = rg.getBoundingClientRect(); if (r.width) xs.push([ch, r.left - X0]); }
+        if (!xs.length) return "";
+        var mkr = D.createElement("span"); mkr.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline;letter-spacing:0"; el.insertBefore(mkr, t.nextSibling);
+        var base = mkr.getBoundingClientRect().top - Y0; mkr.remove();
+        if (out.base == null) out.base = base;
+        var fill = fillFor(el);
+        // (the outline itself is moved into place, not the path - a transform on the path would move its gradient too)
+        var place = function (d, x0, y0) { var c = "", n = 0; return d.replace(/[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g, function (tk) {
+          if (/[A-Za-z]/.test(tk)) { c = tk.toUpperCase(); n = 0; return tk; } var v = +tk, isY = c === "V" || (c !== "H" && n % 2 === 1); n++; return " " + P(isY ? y0 - v * k : x0 + v * k); }); };
+        return '<path fill="' + fill + '" d="' + xs.map(function (x) { return place(gw[x[0]][1], x[1], base); }).join("") + '"/>';
+      }
+      // the page's boxes: their shadows, see-through and soft edges carried over as groups
+      function htmlEl(e) {
+        var cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden" || e.classList.contains("sr-only")) return "";
+        var body = "";
+        [].forEach.call(e.childNodes, function (n) {
+          if (n.nodeType === 3) body += textOf(n);
+          else if (n.nodeType === 1 && n.namespaceURI === NS && n.tagName.toLowerCase() === "svg") body += wrapFx(n, svgEl(n, true));
+          else if (n.nodeType === 1) body += htmlEl(n);
+        });
+        return wrapFx(e, body);
+      }
+      function wrapFx(e, body) {
+        if (!body) return ""; var cs = getComputedStyle(e), a = "", f = filt(cs.filter), r = e.getBoundingClientRect();
+        if (+cs.opacity < 1) a += ' opacity="' + cs.opacity + '"';
+        if (f) a += ' filter="url(#' + f + ')"';
+        var mi = cs.webkitMaskImage || cs.maskImage; if (mi && mi !== "none") { var m = maskOf(split(mi)[0], r); if (m) a += ' mask="url(#' + m + ')"'; }
+        return a ? "<g" + a + ">" + body + "</g>" : body;
+      }
+      var out = { base: null }, body = htmlEl(line);
+      // whatever the drawings point at elsewhere in the page (the snake's gradients and clips, the hat's shading)
+      var have = {}; body.replace(/\sid="([^"]+)"/g, function (m, i) { have[i] = 1; }); defs.join("").replace(/\sid="([^"]+)"/g, function (m, i) { have[i] = 1; });
+      for (var guard = 0; guard < 6; guard++) {
+        var more = Object.keys(refs).filter(function (i) { return !have[i] && D.getElementById(i); }); if (!more.length) break;
+        more.forEach(function (i) { have[i] = 1; var s = svgEl(D.getElementById(i)); s.replace(/\sid="([^"]+)"/g, function (m, j) { have[j] = 1; }); defs.push(s); });
+      }
+      var t0 = line.querySelector(".intro-title, .sl-titletext") || line, tr = t0.getBoundingClientRect();
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + P(W) + '" height="' + P(H) + '" viewBox="0 0 ' + P(W) + " " + P(H) + '"><defs>' + defs.join("") + "</defs>" + body + "</svg>";
+      var lr = line.getBoundingClientRect();
+      return { svg: svg, w: W, h: H, fs: FS, base: out.base, left: tr.left - X0, ox: lr.left - X0, oy: lr.top - Y0 };
+    }
   }
+  // the logo as a picture, ready to draw (null if it can't be made)
+  function shareLogoImg(done, opt) {
+    shareLogo(function (lg) {
+      if (!lg || lg.base == null) return done(null);
+      var im = new Image(), fin = false, end = function (v) { if (!fin) { fin = true; done(v); } };
+      setTimeout(function () { end(null); }, 4000);
+      im.onload = function () { lg.img = im; end(lg); }; im.onerror = function () { end(null); };
+      im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(lg.svg);
+    }, opt);
+  }
+  window.SL_SHARE_LOGO = shareLogoImg; // (also used by the tests that hold the picture's logo against the opening's)
   function drawCard(list, total, pics, logo) {
     var W = 1080, PADX = 64, TOP = 292, FOOT = 112, n = list.length, L = shareLayout(n);
     var gap = L.cols >= 4 ? 18 : 24, cw = L.cols === 1 ? 620 : (W - PADX * 2 - gap * (L.cols - 1)) / L.cols, ph = cw / 2.2;
@@ -34553,7 +34694,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
         note: "SnakeList keeps your list on your device and in your own account, so there's no public page of it to link to. Share this picture or the text instead - the link opens SnakeList." }, from);
     };
     var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("600 92px 'SL Mark'"), document.fonts.load("700 40px Inter"), document.fonts.load("500 34px Inter")]).catch(function () {}) : Promise.resolve();
-    fontsReady.then(function () { shareLogo(function (lg) { go.logo = lg; loadPics(list, go); }); });
+    fontsReady.then(function () { shareLogoImg(function (lg) { go.logo = lg; loadPics(list, go); }); });
   };
   (function () {
     var rowEl = document.getElementById("sl-achrow"); if (!rowEl) return;
