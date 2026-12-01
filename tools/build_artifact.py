@@ -632,7 +632,9 @@ CLAUDE_CHECKS = [
     ("a", ') { formSay("Email accounts work on snakelist.com', True),
     ("b", 'user.kind === "email" && FIREBASE_CONFIG && !(', True),
     ("b", "function switchTo(targetId) {\n    if (", True),
-    ("b", "function startAdd() {\n    if (", True),             # adding an account: snakelist.com only
+    ("b", "function startAdd() {\n    if (", True),
+    ("b", "if (window.fetch && /^https?:$/.test(location.protocol) && !(", True),
+    ("b", "if (window.fetch && u && /^https?:$/.test(location.protocol) && !(", True),  # ...and its early cache warm-up  # map outlines as JSON: snakelist.com only (the artifact keeps the script)             # adding an account: snakelist.com only
     ("b", "acctBox.innerHTML = ", True),
     ("a", ') { say("Sign in with Google works on snakelist.com', True),
     ("a", " ? ' target=\"_blank\" rel=\"noopener\"' : \"\") + \">Open full species page", True),
@@ -657,6 +659,17 @@ def _strip_fffd(out):
                 if b"\xef\xbf\xbd" in b:
                     open(p, "wb").write(b.replace(b"\xef\xbf\xbd", b""))
 
+
+
+def use_habitat_sheet(html):
+    """The live site gives each habitat button its own small photo (less memory); the artifact has a 500-file limit,
+    so its page goes back to cutting the buttons out of the one habitats.jpg sheet."""
+    new_bg = """const bg = (t) => t < 0 ? "" : ' style="--hab:url(species-photos/hab/' + t + '.jpg);background-size:100% 100%,100% 100%;background-position:0 0,0 0"';"""
+    old_bg = """const bg = (t) => t < 0 ? "" : ' style="--hab:url(species-photos/habitats.jpg);background-size:100% 100%,' + (HAB.cols * 100) + "% " + (rowsN * 100) + "%;background-position:0 0," +
+      ((t % HAB.cols) / (HAB.cols - 1) * 100).toFixed(3) + "% " + (Math.floor(t / HAB.cols) / Math.max(1, rowsN - 1) * 100).toFixed(3) + '%"';"""
+    if new_bg not in html:
+        raise SystemExit("build_artifact: the habitat-button photo code changed - update use_habitat_sheet()")
+    return html.replace(new_bg, old_bg).replace('var(--hab, url("species-photos/hab/0.jpg"))', 'var(--hab, url("species-photos/habitats.jpg"))')
 
 def patch_claude_checks(html):
     # the map's sightings layer reads iNaturalist (answered from the snapshot); its heatmap keeps using
@@ -866,9 +879,7 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
             put("species-photos/hero/thumb/" + f, src=os.path.join(ROOT, "species-photos", "hero", "thumb", f))
     put("species-photos/habitats.jpg", src=os.path.join(ROOT, "species-photos", "habitats.jpg"))
     # v6.52: the habitat buttons' own small photos (cut from habitats.jpg by build-site.py)
-    for f in sorted(os.listdir(os.path.join(ROOT, "species-photos", "hab"))):
-        if f.endswith(".jpg"):
-            put("species-photos/hab/" + f, src=os.path.join(ROOT, "species-photos", "hab", f))
+    # (v6.59) the per-habitat tiles are left out of the artifact (500-file limit); its page uses the one sheet instead
     html = sub_once(html, '"path":"species-photos/p%d.jpg"', '"path":"ap/p%d.webp"', "the photo index's sprite path")
     # the cards: the cell of a small sheet instead of one file per species
     # v6.19: the app builds one rule per card from `img`/`y` (and, on the website, CSS variables instead - never inside the copy)
@@ -987,6 +998,7 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     log("  wikipedia intros: %d" % len(wk))
 
     # ---- 4. the app's own checks + the stand-ins ----
+    html = use_habitat_sheet(html)
     html, n = patch_claude_checks(html)
     log("  claude.ai checks answered: %d" % n)
     cfg = {"version": ver, "photos": {"full": "ap/p%d.webp", "cols": cols, "rows": rows, "w": W, "h": H},
