@@ -627,6 +627,8 @@ CLAUDE_CHECKS = [
     ("b", "function vtOff() { return !VT_TD || !window.Path2D || !!(", True),  # OpenFreeMap street detail: blocked in claude.ai
     ("b", "var web = !(", True),                                         # no cookie banner / consent (no analytics here)
     ("b", "load: function () { return FIREBASE_CONFIG && !(", True),    # accounts, sign-in: snakelist.com
+    ("b", "if (!tok || !isGoogleUser() || !FIREBASE_CONFIG || (", True),  # linking Google sign-in to Firebase: snakelist.com
+    ("b", "if (isGoogleUser() && FIREBASE_CONFIG && !(", True),          # ...and its start-up link
     ("a", ') { formSay("Email accounts work on snakelist.com', True),
     ("b", 'user.kind === "email" && FIREBASE_CONFIG && !(', True),
     ("b", "function switchTo(targetId) {\n    if (", True),
