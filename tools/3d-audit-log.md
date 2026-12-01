@@ -931,3 +931,13 @@ real eye is dark.
 | diadophis-punctatus (Ring-necked Snake) | Jet black, black lips, gold eye | Dark slate grey, yellow-orange lips and chin, yellow-orange belly with small black spots, dark eye. The back still reads nearly black from a distance |
 | storeria-dekayi (DeKay's Brown Snake) | Plain brown, gold eye | Paler stripe down the back bordered by two rows of small dark spots, small spots on the flanks, a dark mark on the side of the head behind the eye, dark eye |
 | agkistrodon-piscivorus (Cottonmouth) | Wet grey plastic look, crossbands barely visible, cheek stripe invisible | Olive-brown (#4f4737), broad dark crossbands visible, duller skin (gloss 0.2), dark cheek stripe with thin pale borders |
+| agkistrodon-contortrix (Copperhead) | Crossbands nearly even in width (the v6.45 to-do) | Hourglass pinched to a narrow waist over the spine and broad on the flanks (h0 0.07, h1 1.9), thinner dark edge. Chestnut on pinkish tan kept |
+| dendroaspis-polylepis (Black Mamba) | The v6.45 dark iris was still lifted to a pale ring | irisDark: a dark eye. Grey-olive body and coffin head kept |
+| dendroaspis-angusticeps (Eastern Green Mamba) | Emerald green, yellow eye ring | Yellower leaf green (#64aa34, saturation 0.95), olive-green iris |
+| oxyuranus-microlepidotus (Inland Taipan, recheck) | Body plain | Each scale darker-edged (scaleEdge), as in photos; only a slight change from a distance |
+| pseudonaja-textilis (Eastern Brown Snake) | Pinkish mauve-brown | Tan-brown with a yellowish-olive cast (#86683f) |
+| notechis-scutatus (Tiger Snake) | Pale eye ring | Dark eye (irisDark); darker olive-brown between the pale bands |
+| pseudechis-porphyriacus (Red-bellied Black Snake) | - | Checked, no change: glossy black, crimson lower flanks, dark eye match the photos |
+| oxyuranus-scutellatus (Coastal Taipan) | Near-black iris | Light coppery-brown iris (as in close-up photos); pale face kept |
+| daboia-russelii (Russell's Viper) | Spots read black | Spot centres chocolate brown inside the black ring, ochre-tan ground |
+| echis-carinatus (Saw-scaled Viper, recheck) | Pure white saddles and zigzag on chocolate (v6.45 overshot) | Sandier brown ground, buff-cream saddles and wavy line, thinner dark edges |

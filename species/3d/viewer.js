@@ -3757,7 +3757,7 @@ const SPECIES_LOOK = {
   'malayopython-reticulatus': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'cap') l.color = '#8e7446'; if (l.type === 'line' && l.color === '#120c06') l.wid = Math.min(l.wid, 0.016); } } },
   'dendroaspis-polylepis': { h: { iris: '#2c2a24', irisInner: '#3e3a30', irisDark: 1 } }, // (v6.45: a black mamba's eye is dark, not pale-ringed; pass 2: irisDark - it was still lifted to a pale ring)
   // eastern green mamba: a slightly yellower leaf green (it was emerald) and an olive-green iris, not a yellow ring
-  'dendroaspis-angusticeps': { h: { iris: '#55642a', irisInner: '#76863a', irisDark: 1 }, colors: { dorsal: '#4ca23a', lateral: '#58aa40', belly: '#a8c85c' } },
+  'dendroaspis-angusticeps': { h: { iris: '#55642a', irisInner: '#76863a', irisDark: 1 }, colors: { dorsal: '#64aa34', lateral: '#70b23a', belly: '#b4cc5e', sat: 0.95 } },
   // v6.45: the Brazilian rainbow boa's back is a chain of big black rings (they were small dots on a plain orange body), its
   // flanks dark spots with a pale crescent above, its crown three dark lines
   'epicrates-cenchria': { h: {}, colors: { dorsal: '#b0602c', lateral: '#ae6430' }, patch: (q) => { const P = q.pattern || [];
@@ -3778,8 +3778,10 @@ const SPECIES_LOOK = {
       P.push({ type: 'line', p0: [0.4, 0.38], p1: [0.95, 0.55], wid: 0.026, color: '#4a2a20', mirror: true }); } },
   // v6.45: the saw-scaled viper's pattern was too faint to see: a warmer brown, pale dark-edged saddles, a bright wavy
   // white line low on each flank
-  'echis-carinatus': { h: {}, colors: { dorsal: '#8e6e50', lateral: '#8a6c50' }, patch: (q) => { const P = q.pattern || [];
-    if (P[0]) Object.assign(P[0], { color: '#e4d4b2', edgeColor: '#4a3626', edge: 0.2, wid: 0.16 }); if (P[1]) P[1].color = '#5a4432'; if (P[2]) Object.assign(P[2], { color: '#f0e6d0', wid: 0.045 }); } },
+  // (pass 2: against 8 more photos that was too stark - pure white saddles and zigzag on chocolate: a sandy, paler brown, the
+  // saddles and the wavy line buff-cream, the dark edges thinner)
+  'echis-carinatus': { h: {}, colors: { dorsal: '#9c7e5e', lateral: '#98795c' }, patch: (q) => { const P = q.pattern || [];
+    if (P[0]) Object.assign(P[0], { color: '#d8c6a2', edgeColor: '#4e3a2a', edge: 0.14, wid: 0.15 }); if (P[1]) P[1].color = '#6a5038'; if (P[2]) Object.assign(P[2], { color: '#e2d4b6', wid: 0.04 }); } },
   // v6.52 pass 2 (Eduardo, beside a wild corn snake: "a cartoon" - pale pinkish tan with cherry-red saddles in thick black
   // rings, a red bar down the head, an orange eye). Against 16 research-grade iNaturalist photos and the published accounts:
   // orange to orange-brown ground; big rusty red-brown saddles, wider than long, reaching a third of the way down each side,
@@ -3833,7 +3835,21 @@ const SPECIES_LOOK = {
   'agkistrodon-piscivorus': { h: {}, colors: { dorsal: '#4f4737', lateral: '#544b3a', belly: '#776a54' }, scales: { gloss: 0.2 },
     patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'blotch') Object.assign(l, { color: '#26211a', count: 13, alpha: 0.95 }); if (l.type === 'line' && l.color === '#8a8068') Object.assign(l, { color: '#9a8c6c', wid: 0.022 }); }
       q.pattern.push({ type: 'line', p0: [0.34, 0.37], p1: [1.0, 0.53], wid: 0.014, color: '#8e8266', mirror: true }); } },
-  'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#8e6c40'; if (l.color === '#9c7b4a') l.color = '#86663e'; } } }, // (v6.45: wild ball pythons' blotches a duller olive-brown, not bright tan)
+  // tiger snake: dark eye (the brown iris was lifted to a pale ring); a darker olive-brown between the pale bands
+  'notechis-scutatus': { h: { iris: '#2e2820', irisInner: '#42382c', irisDark: 1 }, colors: { dorsal: '#4c4632', lateral: '#524a34' } },
+  // Russell's viper: the spots' centres a warmer chocolate brown inside the black ring (they read black), an ochre-tan ground
+  'daboia-russelii': { h: {}, colors: { dorsal: '#a08250', lateral: '#9c7e50' }, patch: (q) => { for (const l of q.pattern || []) if (l.inner) l.inner.color = '#6a4428'; } },
+  // puff adder (Eduardo: "fix chevrons"): beside 8 photos the pale chevrons read as flat rings round the body. In life they are
+  // deep V's, the point toward the tail and the arms running forward down the flanks, close together, each with dark between;
+  // on a grey-brown ground (the realism preview already had this: now everyone sees it)
+  'bitis-arietans': { h: {}, colors: { dorsal: '#7f7461', lateral: '#857864', mottle: 0.26 },
+    patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'chevron') Object.assign(l, l.edgeColor ? { vk: 14, wid: 0.4, len: 0.085, color: '#e2d4a2', count: 22 } : { vk: 6.5, wid: 0.42, len: 0.24, color: '#3b2f22', count: 22 }); } },
+  // bushmaster: a warmer orange-tan ground (it was pale sand) between the black rhomboids; a dark brown eye
+  'lachesis-muta': { h: { iris: '#5a4630', irisInner: '#76603e', irisDark: 1 }, colors: { dorsal: '#c08a56', lateral: '#c4905c' } },
+  'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#8e6c40'; if (l.color === '#9c7b4a') l.color = '#86663e'; }
+    q.pattern.push({ type: 'line', p0: [0.12, 0.3], p1: [1.05, 0.33], wid: 0.035, color: '#b49a68', mirror: true }); } }, // (pass 2: the pale stripe from the snout over the eye to the back of the head, in every photo)
+  // fer-de-lance: an olive grey-brown (it was a warm rufous brown) under the pale-edged dark triangles
+  'bothrops-asper': { h: {}, colors: { dorsal: '#76684e', lateral: '#726450' }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch') l.color = '#2e261c'; } }, // (v6.45: wild ball pythons' blotches a duller olive-brown, not bright tan)
   // the inland taipan against its SnakeList photo (will-hunt) and the Australian Museum account: a deep, rounded "coffin" head
   // (deeper than the body's own depth, the snout high and rounded), glossy smooth scales, and a warmer olive-brown
   // (v5.93: against research-grade iNaturalist photos of adults: a longer, less bulbous head - deep, but the snout tapering to a
@@ -3937,6 +3953,32 @@ const AUTO_FIX = {
       { type: 'line', p0: [0.55, 0.42], p1: [1.15, 0.62], wid: 0.06, color: '#3a2c20', mirror: true, aa: 0.3 }] },
   // eastern brown snake: tan to mid-brown with a yellowish-olive cast (it was a pinkish mauve-brown)
   'pseudonaja-textilis': { d: '#86683f', lat: '#8c6e44' },
+  // coastal taipan: a light coppery-brown iris round the round pupil (it was near-black) - the pale face kept
+  'oxyuranus-scutellatus': { h: { iris: '#8a4a24', irisInner: '#a8622e', irisDark: 1 } },
+  // rhinoceros viper: it was grey with black chevron bands. In life it is one of the most colourful vipers: along the spine a
+  // row of blue to purplish oblong blotches edged yellow-green and black, black hourglasses between them, on the flanks dark
+  // triangles with crimson centres edged in blue-green; a black arrowhead on the bluish-green crown
+  'bitis-nasicornis': { d: '#3e4c48', lat: '#46564c', b: '#5a6a5a', t: 'uniform', cx: { mottle: 0.12, sat: 1.0 },
+    h: { iris: '#8c8a4a', irisInner: '#a8a45a' },
+    pat: [{ type: 'blotch', t: [0.08, 0.92], count: 16, phase: 0.5, a: 0, wid: 0.42, len: 0.5, shape: 'hourglass', color: '#141414', warp: 0.25, jit: 0.04 },
+      { type: 'blotch', t: [0.08, 0.92], count: 16, a: 0, wid: 0.2, len: 0.72, shape: 'rect', color: '#4e86a0', inner: { r: 0.5, color: '#6a9eb2' }, edgeColor: '#c4c046', edge: 0.16, edgeOut: true, warp: 0.25, jit: 0.04 },
+      { type: 'blotch', t: [0.08, 0.92], count: 16, phase: 0.5, a: 0.58, mirror: true, wid: 0.2, len: 0.85, shape: 'diamond', color: '#8e2c22', edgeColor: '#141212', edge: 0.22, edgeOut: true, warp: 0.25, jit: 0.04 },
+      { type: 'poly', mirror: true, pts: [[0.12, 0], [0.5, 0.2], [1.05, 0.28], [1.05, 0.14], [0.55, 0.08], [0.3, 0]], color: '#121212' }] },
+  // eyelash viper (green-olive morph, the commonest in photos): finely speckled and mottled yellowish olive-green (it had big
+  // round black spots), faint darker crossbands; a golden-green iris (it was orange-red)
+  'bothriechis-schlegelii': { d: '#868a4c', lat: '#8a8c50', t: 'uniform', cx: { mottle: 0.2, speckle: { p: 0.3, color: '#2a2a1a', k: 0.6 } },
+    h: { iris: '#a49a3e', irisInner: '#c2b656' },
+    pat: [{ type: 'blotch', t: [0.08, 0.95], count: 26, a: 0, wid: 0.5, len: 0.4, shape: 'saddle', color: '#5a5a30', alpha: 0.6, warp: 0.8, jit: 0.2, sj: 0.3 }] },
+  // emerald tree boa: the white marks were big blocks; in life they are narrow, broken white bars across the back, joined by a
+  // broken white line down the spine, on a deeper emerald green
+  'corallus-caninus': { d: '#1f8a38', lat: '#28923c', t: 'uniform',
+    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 30, a: 0, wid: 0.36, len: 0.2, shape: 'rect', color: '#f0f0e8', warp: 0.7, jit: 0.25, sj: 0.3, skip: 0.1 },
+      { type: 'blotch', t: [0.06, 0.95], count: 90, a: 0, wid: 0.03, len: 0.7, shape: 'rect', color: '#f0f0e8', jit: 0.1, skip: 0.35 }] },
+  // green tree python: a yellower lime green (it was a deep saturated green) with a broken line of white scales down the
+  // spine and only a few white scales on the flanks (they were scattered big spots)
+  'morelia-viridis': { d: '#68b42c', lat: '#72ba30', t: 'uniform',
+    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 80, a: 0, wid: 0.03, len: 0.6, shape: 'rect', color: '#f0f0e8', jit: 0.15, skip: 0.35 },
+      { type: 'blotch', t: [0.06, 0.95], count: 30, a: 0.3, mirror: true, alt: true, wid: 0.025, len: 0.4, shape: 'round', color: '#f0f0e8', jit: 0.4, skip: 0.6 }] },
   'naja-haje': { d: '#3a2e24', lat: '#3e3226', h: { iris: '#2a221c', irisInner: '#4a3a2c' } }, // Egyptian cobra: dark brown to near-black, dark eyes
 };
 function fixAuto(p, id) {
