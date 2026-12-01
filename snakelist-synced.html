@@ -1376,7 +1376,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   .sla-none { padding: 18px 0; text-align: center; }
   .sla-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sla-card { position: relative; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s, border-color .18s; }
-  .sla-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(20,60,35,.12); border-color: var(--rc2); }
+  .sla-card:hover { box-shadow: 0 6px 16px rgba(20,60,35,.12); border-color: var(--rc2); }
   .sla-card.is-earned { background: linear-gradient(160deg, color-mix(in srgb, var(--rc) 11%, var(--surface)), var(--surface) 70%); border-color: color-mix(in srgb, var(--rc) 35%, var(--border)); }
   .sla-card.is-locked, .sla-card.is-coming { background: var(--bg); }
   .sla-card.is-gone { opacity: .72; background: var(--bg); }
@@ -1469,7 +1469,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   @keyframes sla-medal { 0% { transform: scale(.2) rotate(-25deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
   @keyframes sla-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .sla-celeb, .sla-celeb *, .sla-card { animation: none !important; transition: none !important; } }
-  html.sl-calm .sla-card { transition: none; } html.sl-calm .sla-card:hover { transform: none; }
+  html.sl-calm .sla-card { transition: none; } html.sl-calm .sla-card:hover {}
   @media (max-width: 640px) {
     .sla-tabs { display: none; } .sla-catsel { display: block; margin: 0 0 8px; } .sla-catsel select { width: 100%; font-size: 14px; padding: 9px 10px; }
     .sla-grid, .sla-catprog { grid-template-columns: minmax(0, 1fr); }
@@ -1709,7 +1709,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   .xa-tile.fresh .xa-art, .xa-latest.fresh .xa-art { animation: ach-medal-in 0.5s cubic-bezier(0.2,0.9,0.3,1.25) both; animation-delay: calc(var(--fx-d, 0ms) + var(--fx-i, 0) * 140ms); }
   @media (hover: hover) and (pointer: fine) {
     .xa-tile { transition: transform .18s ease-out, box-shadow .18s ease-out, border-color .18s ease; }
-    .xa-tile:hover { z-index: 2; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(20,50,30,0.18); border-color: var(--xa-fill); }
+    .xa-tile:hover { z-index: 2; box-shadow: 0 6px 16px rgba(20,50,30,0.18); border-color: var(--xa-fill); }
   }
   @media (max-width: 700px) {
     .xa-hero { grid-template-columns: auto 1fr; padding: 16px 14px; }
@@ -1747,7 +1747,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     .xa-toast-wrap { animation: xa-out 0.01s 4.6s forwards; }
     .xa-toast, .xa-toast-ic, .xa-toast-txt, .xa-tile.fresh .xa-art, .xa-latest.fresh .xa-art { animation: none; }
     .xa-arrow { transition: none; }
-    .xa-tile:hover { transform: none; }
+    .xa-tile:hover {}
   }
   /* My Sightings tab: the SnakeList snake S from the logo, in the tab's own colour */
   #tab-sightings .snake-s { --sl-snake: currentColor; --sl-pat: rgba(0,0,0,0.22); --sl-pat-solid: rgba(0,0,0,0.45); height: 15px; width: 15px; margin: 0; }
@@ -26307,10 +26307,32 @@ window.SL_GEO_READY = new Promise(function (res) {
     appId: "1:807677850538:web:e83ee8655b8b99e02bf1d3"
   };
   var FB_V = "10.12.5", fbP = null, fbUser = null, db = null;
+  // v6.51: a Google sign-in also signs into Firebase Auth (with the same Google key), so the Advent Calendar and
+  // achievements are saved to the account. linkState: "" (not tried) | "linking" | "linked" | "failed"
+  var linkState = "";
+  function lowEmail(e) { return String(e || "").toLowerCase(); }
+  function isGoogleUser() { return !!(user && user.kind !== "email" && user.kind !== "local"); }
+  function fbHasPassword(u) { return !!(u && (u.providerData || []).some(function (p) { return p && p.providerId === "password"; })); }
+  function setLink(st) { if (linkState === st) return; linkState = st; try { document.dispatchEvent(new CustomEvent("sl-account-changed")); } catch (e) {} }
+  function fbLink(tok) {
+    if (!tok || !isGoogleUser() || !FIREBASE_CONFIG || (window.claude && window.claude.use)) return Promise.resolve(null);
+    if (fbUser && lowEmail(fbUser.email) === lowEmail(user.email)) { setLink("linked"); return Promise.resolve(fbUser); }
+    setLink("linking");
+    return loadFB().then(function () {
+      var A = firebase.auth();
+      return A.setPersistence(rememberBox.checked ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION)
+        .then(function () { return A.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(null, tok)); });
+    }).then(function (r) { setLink(r && r.user ? "linked" : "failed"); return r && r.user; },
+      function (e) { setLink("failed"); try { console.warn("SnakeList: couldn't connect the Google sign-in to the account service (" + ((e && (e.code || e.message)) || "error") + ")"); } catch (x) {} return null; });
+  }
   // the trail-camera map layer (and anything else) reaches the SnakeList account service here
   window.SL_FB = {
     load: function () { return FIREBASE_CONFIG && !(window.claude && window.claude.use) ? loadFB().then(function () { return db; }) : Promise.reject(new Error("unavailable")); },
     user: function () { return fbUser; },
+    // v6.51: the account shown in the header (Google or email), even while Firebase isn't connected for it -
+    // the events (Advent, achievements) use this so they never ask a signed-in person to sign in
+    appUser: function () { return user ? { name: user.name || String(user.email || "").split("@")[0], kind: user.kind || "google" } : null; },
+    linkState: function () { return linkState; },
     isCreator: function () { return !!(fbUser && String(fbUser.email || "").toLowerCase() === "eduardo.fpb.brandao@gmail.com" && fbUser.emailVerified); }
   };
   function loadFB() {
@@ -26320,7 +26342,15 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       db = firebase.firestore();
       firebase.auth().onAuthStateChanged(function (u) {
+        // signed into Firebase with Google only: kept just for the Google account the header shows (another
+        // account's leftover session is signed out); the app's own Google user (name, picture, Drive sync) stays
+        if (u && !fbHasPassword(u) && (u.providerData || []).some(function (p) { return p && p.providerId === "google.com"; })) {
+          if (!isGoogleUser() || lowEmail(user.email) !== lowEmail(u.email)) { fbUser = null; firebase.auth().signOut().catch(function () {}); if (isGoogleUser() && token) fbLink(token); return; }
+          fbUser = u; setLink("linked"); paintUser(); return;
+        }
         fbUser = u || null;
+        if (u && isGoogleUser() && lowEmail(user.email) === lowEmail(u.email)) { setLink("linked"); paintUser(); return; } // an email account with Google added
+        if (!u && isGoogleUser()) { if (linkState === "linked") setLink(""); if (token && linkState !== "linking" && linkState !== "failed") fbLink(token); return; }
         if (u) {
           user = { name: u.displayName || String(u.email || "").split("@")[0], email: u.email, kind: "email", verified: !!u.emailVerified };
           put("sl-google", user); markAlive(); paintUser(); syncNow();
@@ -26422,6 +26452,9 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   // signed in with an email account on an earlier visit: reconnect quietly
   if (user && user.kind === "email" && FIREBASE_CONFIG && !(window.claude && window.claude.use)) loadFB().catch(function () {});
+  // v6.51: signed in with Google on an earlier visit: reconnect the account service too (Firebase keeps its own session;
+  // if it has none yet, the Google key from this visit links it)
+  if (isGoogleUser() && FIREBASE_CONFIG && !(window.claude && window.claude.use)) setTimeout(function () { loadFB().catch(function () { setLink("failed"); }); }, 1200);
   function esc(t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   // ---- several SnakeList accounts on one device: each keeps its own list, notes, favourites,
   // quiz score, badges and photos. The account in use lives in localStorage as always; the
@@ -26486,6 +26519,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   try { if (sessionStorage.getItem("sl-open-signin")) { sessionStorage.removeItem("sl-open-signin"); setTimeout(function () { var o = document.querySelector('[data-auth="open"]'); if (o) o.click(); }, 300); } } catch (e) {}
   function paintUser() {
     noteAccount();
+    setTimeout(function () { try { document.dispatchEvent(new CustomEvent("sl-account-changed")); } catch (e) {} }, 0); // v6.51: the events follow the header
     var subEl = document.getElementById("signin-sub");
     if (subEl) { if (user) subEl.textContent = "You're signed in."; else if (subEl.textContent === "You're signed in.") subEl.textContent = "Sign in to keep your sightings safe and in sync."; }
     acctBox.innerHTML = window.claude && window.claude.use ? "" : acctRows();
@@ -26497,7 +26531,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (user) {
       me.hidden = false; btn.hidden = true; remember.hidden = true; form.hidden = true; orLine.hidden = true; if (links) links.hidden = true;
       me.innerHTML = (user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="g-init">' + esc((user.name || "?")[0]) + "</span>") +
-        "<div><b>" + esc(user.name) + "</b><small>" + esc(user.email) + " · " + (user.kind === "local" ? "saved on this device" : token || fbUser ? (syncing ? "syncing…" : get("sl-last-sync") ? "synced " + ago(get("sl-last-sync")) : "your list syncs by itself") : user.kind === "email" ? "connecting…" : "syncs again on your next tap") + "</small></div>" +
+        "<div><b>" + esc(user.name) + "</b><small>" + esc(user.email) + " · " + (user.kind === "local" ? "saved on this device" : token || (fbUser && user.kind === "email") ? (syncing ? "syncing…" : get("sl-last-sync") ? "synced " + ago(get("sl-last-sync")) : "your list syncs by itself") : user.kind === "email" ? "connecting…" : "syncs again on your next tap") + "</small></div>" +
         '<button type="button" class="g-out" id="g-out">Sign out</button>';
       if (hb) hb.innerHTML = '<span class="g-dot">' + (user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : esc((user.name || "?")[0])) + "</span>" + esc((user.name || "").split(" ")[0]);
     } else {
@@ -26509,6 +26543,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (e.target.closest("#g-out")) {
       if (token && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(token, function () {});
       if (fbUser && window.firebase) { fbUser = null; firebase.auth().signOut().catch(function () {}); }
+      setLink("");
       var gone = curAcct(); put("sl-accounts", accounts().filter(function (a) { return a.id !== gone || a.kind === "local"; }));
       user = null; token = null; put("sl-google", null); put("sl-gtoken", null); put("sl-sync-base", null); put("sl-sync-photos", null); paintUser(); say("Signed out. Your list stays on this device.");
     }
@@ -26693,7 +26728,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     }).then(function () { syncing = false; if (again) { again = false; schedule(); } });
   }
   function syncNow() {
-    if (fbUser && db) return syncFire();
+    if (fbUser && db && user && user.kind === "email") return syncFire();
     if (!token) return Promise.resolve();
     if (syncing) { again = true; return Promise.resolve(); }
     syncing = true; if (first) say("Syncing your list…");
@@ -26742,7 +26777,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   function paintData() {
     var st = document.getElementById("sl-data-status"); if (!st) return;
-    var last = get("sl-last-sync"), on = !!(token || fbUser);
+    var last = get("sl-last-sync"), on = !!(token || (fbUser && user && user.kind === "email"));
     st.textContent = "Your list: " + summary(readList(), localPhotos()) + ". Everything you log is saved in this browser straight away" +
       (on ? (syncing ? " and is syncing to your account now." : last ? " and was last synced to your account " + ago(last) + "." : " and syncs to your account.")
         : user ? "; it syncs again when you're connected." : ". Sign in to keep a copy in your account, or download a backup.");
@@ -26886,7 +26921,7 @@ window.SL_GEO_READY = new Promise(function (res) {
           if (!r || !r.access_token) { if (!quiet) say("Sign-in was cancelled."); return; }
           token = r.access_token; tokExp = Date.now() + ((+r.expires_in || 3600) - 120) * 1000; put("sl-gtoken", { t: token, exp: tokExp });
           fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + token } }).then(function (x) { return x.json(); })
-            .then(function (u) { user = { name: u.name || u.email, email: u.email, picture: u.picture }; put("sl-google", user); markAlive(); paintUser(); syncNow(); if (quiet) return; if (window.SL_welcome) window.SL_welcome(user, false); backHome(); },
+            .then(function (u) { user = { name: u.name || u.email, email: u.email, picture: u.picture }; put("sl-google", user); markAlive(); paintUser(); syncNow(); fbLink(token); if (quiet) return; if (window.SL_welcome) window.SL_welcome(user, false); backHome(); },
               function () { paintUser(); syncNow(); });
         }
       });
@@ -27704,7 +27739,7 @@ window.SL_welcome = function (u, back) {
     var c = popId && cardById && cardById[popId];
     var keep = shrink.css; // the cards still shrinking back keep their growth points
     if (!c || !c.offsetParent) { popSt.textContent = keep; popPrev = ""; return; }
-    var sel = popSel(popId), td = '#td-layer [data-card="' + popId + '"]', motion = !still.matches;
+    var sel = popSel(popId), td = '#td-layer [data-card="' + popId + '"]', motion = false; // v6.51 (Eduardo): a hovered card no longer lifts - only its shadow shows
     var css = sel + "{z-index:4;box-shadow:0 10px 24px rgba(20,50,25,0.22),0 3px 8px rgba(20,50,25,0.12)" + (motion ? ";transform:translateY(-3px)" : "") /* (ui-pass, Eduardo: "the tags fly away and snap back" - the card and the tags laid over it now only lift together by the same 3 px (no grow around a far-away point), so they can never drift apart) */ + "}";
     if (motion) css += partsCss(popId, true); // the layers' parts grow from the card's middle point (v4.92: no snapping it flat to measure)
     if (instant) {
@@ -27721,7 +27756,7 @@ window.SL_welcome = function (u, back) {
     popPrev = popId; popId = id;
     // the card being left shrinks back from the same points it grew from
     if (shrinks[id]) { clearTimeout(shrinks[id].t); delete shrinks[id]; } // coming back to a card that was shrinking
-    if (was && !still.matches) {
+    if (was && false) { // (v6.51: nothing lifted, so nothing shrinks back)
       if (shrinks[was]) clearTimeout(shrinks[was].t);
       shrinks[was] = { css: partsCss(was, false), t: setTimeout(function () {
         delete shrinks[was]; if (popId) popApply(true); else popSt.textContent = shrink.css; }, 260) };
@@ -28182,30 +28217,30 @@ window.SL_welcome = function (u, back) {
   @media (hover: hover) and (pointer: fine) {
     .cp-row.cp-sp, .cmp-col, article.fp, .chip:not(#sl-nx):not(#sl-ny) {
       transition: background .15s ease, color .15s ease, border-color .15s ease, filter .2s ease, opacity .2s ease, box-shadow .18s ease-out, transform .18s ease-out; }
-    .cmp-col:hover, article.fp:hover { position: relative; z-index: 2; transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 24px rgba(20,50,25,0.22), 0 3px 8px rgba(20,50,25,0.12); }
-    article.fp:hover { transform: translateY(-3px) scale(1.012); }
+    .cmp-col:hover, article.fp:hover { position: relative; z-index: 2; box-shadow: 0 10px 24px rgba(20,50,25,0.22), 0 3px 8px rgba(20,50,25,0.12); }
+    article.fp:hover {}
     /* Compare's columns sit in a sideways scroller, which would cut off a grown column: room for it, with no change in size */
     .cmp-cols { padding: 12px 8px; margin: -12px -8px; }
-    .cmp-col:hover { transform: translateY(-3px) scale(1.02); }
+    .cmp-col:hover {}
     article.fp.fav:hover { box-shadow: 0 0 0 2px #e0a526, 0 10px 24px rgba(20,50,25,0.22); }
     /* the map's species boxes pop out exactly like the checklist cards (same lift, shadow and timing). A wide row would
        grow far past its edges at the cards' 1.035 (its words slid left and it stuck out of the list), so --sl-pop (set
        below) keeps its growth to what a card's is; the boxes in the grid view are card-sized and get the full 1.035 */
-    .cp-row.cp-sp:hover { position: relative; z-index: 2; transform: translateY(-3px) scale(var(--sl-pop, 1.035)); box-shadow: 0 10px 24px rgba(20,50,25,0.22), 0 3px 8px rgba(20,50,25,0.12); }
+    .cp-row.cp-sp:hover { position: relative; z-index: 2; box-shadow: 0 10px 24px rgba(20,50,25,0.22), 0 3px 8px rgba(20,50,25,0.12); }
     /* room inside the list for the popped box and its lift, with nothing around it moving (the extra padding is
        taken back by the negative margin, and the height limits grow by the same padding) */
     #cp-list { padding: 10px 10px; margin: -10px -10px; max-height: 360px; }
     #country-panel.cp-gridv #cp-list { max-height: 580px; }
-    .chip:not(#sl-nx):not(#sl-ny):hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(20,50,25,0.16); } /* v5.37: a small lift only - it stays the same size (no chubby grow) */    /* v5.42: the Checklist's filter boxes (Snake family, Location...) pop out exactly like the cards when the mouse is on
+    .chip:not(#sl-nx):not(#sl-ny):hover { box-shadow: 0 2px 6px rgba(20,50,25,0.16); } /* v5.37: a small lift only - it stays the same size (no chubby grow) */    /* v5.42: the Checklist's filter boxes (Snake family, Location...) pop out exactly like the cards when the mouse is on
        a closed box or an open box's title row - the same lift, grow and shadow */
     .fsec { transition: box-shadow .18s ease-out, transform .18s ease-out; }
-    .fsec:not([open]):hover, .fsec:has(> summary:hover) { position: relative; z-index: 2; transform: translateY(-3px) scale(1.035); box-shadow: 0 10px 24px rgba(20,50,25,0.22), 0 3px 8px rgba(20,50,25,0.12); }
+    .fsec:not([open]):hover, .fsec:has(> summary:hover) { position: relative; z-index: 2; box-shadow: 0 10px 24px rgba(20,50,25,0.22), 0 3px 8px rgba(20,50,25,0.12); }
     /* v5.42: the tags on each species card pop out with their hover colours instead of getting an extra border */
     .card-tags .tag, .sl-tag { transition: background-color .15s ease, color .15s ease, border-color .15s ease, filter .15s ease, box-shadow .18s ease-out, transform .18s ease-out; }
-    .card-tags .tag:hover, .sl-tag:hover, #grid .card-tags .tag.venom:hover, #grid .card-tags .tag.tag-inv:hover { position: relative; z-index: 2; transform: translateY(-3px) scale(1.035); box-shadow: 0 10px 24px rgba(20,50,25,0.22), 0 3px 8px rgba(20,50,25,0.12); }
+    .card-tags .tag:hover, .sl-tag:hover, #grid .card-tags .tag.venom:hover, #grid .card-tags .tag.tag-inv:hover { position: relative; z-index: 2; box-shadow: 0 10px 24px rgba(20,50,25,0.22), 0 3px 8px rgba(20,50,25,0.12); }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-    .cp-row.cp-sp:hover, .cmp-col:hover, article.fp:hover, .chip:not(#sl-nx):not(#sl-ny):hover , .fsec:not([open]):hover, .fsec:has(> summary:hover), .card-tags .tag:hover, .sl-tag:hover, #grid .card-tags .tag.venom:hover, #grid .card-tags .tag.tag-inv:hover { transform: none; }
+    .cp-row.cp-sp:hover, .cmp-col:hover, article.fp:hover, .chip:not(#sl-nx):not(#sl-ny):hover , .fsec:not([open]):hover, .fsec:has(> summary:hover), .card-tags .tag:hover, .sl-tag:hover, #grid .card-tags .tag.venom:hover, #grid .card-tags .tag.tag-inv:hover {}
   }
   /* the map's species list only ever scrolls up and down: a popped box used to stick out past its side, which made a
      sideways scroll bar flick on and off at the bottom of the list (and the list jumped back when the mouse left) */
@@ -29309,19 +29344,18 @@ html { scrollbar-gutter: stable; } /* the page doesn't jump sideways when its sc
 .cp-state-pill[data-prov]:hover { text-decoration: none; filter: none; }
 @media (hover: hover) and (pointer: fine) {
   .cp-state-pill[data-prov] { position: relative; transition: transform .18s ease-out, box-shadow .18s ease-out; }
-  .cp-state-pill[data-prov]:hover { z-index: 2; transform: translateY(-2px) scale(1.06); box-shadow: 0 4px 10px rgba(20,50,25,0.24), 0 1px 3px rgba(20,50,25,0.14); }
+  .cp-state-pill[data-prov]:hover { z-index: 2; box-shadow: 0 4px 10px rgba(20,50,25,0.24), 0 1px 3px rgba(20,50,25,0.14); }
   /* (the line of pills on a map card has room above and below for the lift) */
   #cp-list .cpc-card .cpc-extra { padding: 4px 3px; margin: -4px -3px; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { .cp-state-pill[data-prov]:hover { transform: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { .cp-state-pill[data-prov]:hover {} }
 /* v5.78: the small things on the map's cards (tags, state pills) pop out like the cards themselves - the same lift and
    1.035 grow - with a shadow in proportion to their size. They had the card's own 10px/24px shadow (and the pills a
    1.06 grow), which spread many times further round a 20px tag than round a card */
 @media (hover: hover) and (pointer: fine) {
-  #cp-list .cpc-card .card-tags .tag:hover, #cp-list .cpc-card .cp-state-pill[data-prov]:hover {
-    transform: translateY(-1px) scale(1.035); box-shadow: 0 2px 5px rgba(20,50,25,0.2), 0 1px 2px rgba(20,50,25,0.12); }
+  #cp-list .cpc-card .card-tags .tag:hover, #cp-list .cpc-card .cp-state-pill[data-prov]:hover { box-shadow: 0 2px 5px rgba(20,50,25,0.2), 0 1px 2px rgba(20,50,25,0.12); }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { #cp-list .cpc-card .card-tags .tag:hover, #cp-list .cpc-card .cp-state-pill[data-prov]:hover { transform: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { #cp-list .cpc-card .card-tags .tag:hover, #cp-list .cpc-card .cp-state-pill[data-prov]:hover {} }
 .card-tags .tag:hover, .sl-tag:hover { text-decoration: none; filter: none; background-color: var(--surface-hover, rgba(127,199,106,.18)); }
 .cam-meta button:hover, #signin-page .signin-link:hover { text-decoration: none; color: var(--gold); }
 #signin-page .signin-link, .signin-link { text-decoration: none; }
@@ -31099,7 +31133,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     font: 600 12px/1.2 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
   .nm-how svg { flex: none; }
   @media (hover: hover) and (pointer: fine) { .nm-how { transition: transform .18s ease-out, box-shadow .18s ease-out, background-color .15s ease; }
-    .nm-how:hover { background: #356b39; border-color: #356b39; transform: translateY(-1px); box-shadow: 0 2px 6px rgba(20,50,25,0.22); } }
+    .nm-how:hover { background: #356b39; border-color: #356b39; box-shadow: 0 2px 6px rgba(20,50,25,0.22); } }
   .nm-how:focus-visible { outline: 2px solid #9be07c; outline-offset: 2px; }
   /* in a species' card on the map: one line under its tags (the card is that much taller) */
   #cp-list .cpc-card .nm-acts { display: flex; align-items: center; gap: 8px; margin: -2px 0 0; min-width: 0; }
@@ -32462,15 +32496,15 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 .sl-lv-opt[aria-pressed="true"] { border-color: #9be07c; background: rgba(88,179,81,.22); box-shadow: 0 0 0 1px rgba(155,224,124,.55), 0 10px 30px rgba(0,0,0,.3); }
 .sl-lv-opt[aria-pressed="true"]::before { transform: translateY(0); }
 @media (hover: hover) and (pointer: fine) {
-  .sl-lv-opt:hover { transform: translateY(-4px) scale(1.03); border-color: #58d36a; box-shadow: 0 16px 36px rgba(0,0,0,.35); }
-  .sl-lv-opt:hover::before { transform: translateY(0); }
+  .sl-lv-opt:hover { border-color: #58d36a; box-shadow: 0 16px 36px rgba(0,0,0,.35); }
+  .sl-lv-opt:hover::before {}
   /* v6.11: pointing at another choice - only that one shows the pointed-at colours; the chosen one keeps just its green edge */
   .sl-lv-opts:has(.sl-lv-opt:hover) .sl-lv-opt[aria-pressed="true"]:not(:hover) { background: rgba(255,255,255,.06); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
-  .sl-lv-opts:has(.sl-lv-opt:hover) .sl-lv-opt[aria-pressed="true"]:not(:hover)::before { transform: translateY(101%); }
+  .sl-lv-opts:has(.sl-lv-opt:hover) .sl-lv-opt[aria-pressed="true"]:not(:hover)::before {}
 }
 .sl-lv-opt:focus-visible { outline: 3px solid #9be07c; outline-offset: 3px; }
 .sl-lv-opt:focus-visible::before { transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) { .sl-lv-opt, .sl-lv-opt::before { transition: none; } .sl-lv-opt:hover { transform: none; } .sl-level.open { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sl-lv-opt, .sl-lv-opt::before { transition: none; } .sl-lv-opt:hover {} .sl-level.open { animation: none; } }
 .sl-lv-ck { margin: 26px auto 0; max-width: 640px; padding: 16px 18px; border-radius: 16px; background: rgba(0,0,0,.22); border: 1px solid rgba(155,224,124,.22); }
 .sl-lv-ck p { margin: 0 0 12px; font: 400 14px/1.5 'Inter', sans-serif; color: #d9eed6; }
 .sl-lv-ck p a { color: #b8f09f; }
@@ -32515,13 +32549,13 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
 .quiz-level-btn.quiz-level-imp b { font-size: 21px; }
 .quiz-level-btn.quiz-level-imp::after { background: linear-gradient(0deg, rgba(255,92,56,.45) 0%, rgba(255,92,56,.16) 55%, rgba(255,92,56,0) 100%); }
 @media (hover: hover) and (pointer: fine) {
-  .quiz-level-btn:hover { transform: translateY(-3px) scale(1.035); background-color: color-mix(in srgb, var(--surface) 88%, rgb(var(--qa))); border-color: rgba(var(--qa), .9);
+  .quiz-level-btn:hover { background-color: color-mix(in srgb, var(--surface) 88%, rgb(var(--qa))); border-color: rgba(var(--qa), .9);
     box-shadow: 0 10px 24px rgba(var(--qa), .22), 0 2px 6px rgba(0,0,0,.08); }
-  .quiz-level-btn.quiz-level-imp:hover { transform: translateY(-3px) scale(1.015); background-color: #3a0f09; border-color: #e2543a; box-shadow: 0 12px 26px rgba(160,40,20,.35); }
-  .quiz-level-btn:hover::after { transform: translateY(0); }
+  .quiz-level-btn.quiz-level-imp:hover { background-color: #3a0f09; border-color: #e2543a; box-shadow: 0 12px 26px rgba(160,40,20,.35); }
+  .quiz-level-btn:hover::after {}
 }
 .quiz-level-btn:focus-visible::after { transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) { .quiz-level-btn, .quiz-level-btn::after { transition: none; } .quiz-level-btn:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .quiz-level-btn, .quiz-level-btn::after { transition: none; } .quiz-level-btn:hover {} }
 @media (max-width: 520px) { .quiz-level-btn { flex-basis: calc(50% - 7px); max-width: none; min-height: 112px; padding: 32px 10px 18px; } .quiz-level-btn b { font-size: 20px; } }
 /* the quiz: "Recommended for you" on the difficulty that fits your choice, and a line to change it */
 .quiz-level-btn .quiz-rec { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); z-index: 2; white-space: nowrap; font-style: normal;
@@ -32825,17 +32859,16 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
 /* the pop: everything that pops grows by about as many pixels as a checklist card does (~10 px), never more - a wide
    filter box no longer swells twice as much, and the small pills lift a little with a small shadow, not a big halo */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .fsec:not([open]):hover, .fsec:has(> summary:hover), .cmp-col:hover, article.fp:hover { transform: translateY(-3px) scale(var(--sl-pop, 1.035)); }
-  .card-tags .tag:hover, .sl-tag:hover, #grid .card-tags .tag.venom:hover, #grid .card-tags .tag.tag-inv:hover, .cp-state-pill[data-prov]:hover {
-    transform: translateY(-2px) scale(var(--sl-pop, 1.035)); box-shadow: 0 3px 8px rgba(20,50,25,0.2), 0 1px 3px rgba(20,50,25,0.12); }
+  .fsec:not([open]):hover, .fsec:has(> summary:hover), .cmp-col:hover, article.fp:hover {}
+  .card-tags .tag:hover, .sl-tag:hover, #grid .card-tags .tag.venom:hover, #grid .card-tags .tag.tag-inv:hover, .cp-state-pill[data-prov]:hover { box-shadow: 0 3px 8px rgba(20,50,25,0.2), 0 1px 3px rgba(20,50,25,0.12); }
 }
 /* ui-pass (Eduardo: "delete the hover where buttons move up and down with changing colours"): buttons no longer lift, grow or
    have a colour wash sliding up inside them - pointed at, they only change colour / border. (Cards still pop out a little.) */
 @media (hover: hover) {
   .chip:not(#sl-nx):not(#sl-ny):hover, .card-tags .tag:hover, .sl-tag:hover, #grid .card-tags .tag.venom:hover, #grid .card-tags .tag.tag-inv:hover,
   .cp-state-pill[data-prov]:hover, #cp-list .cpc-card .card-tags .tag:hover, #cp-list .cpc-card .cp-state-pill[data-prov]:hover,
-  .nm-how:hover { transform: none !important; box-shadow: none; }
-  .sl-lv-opt:hover, .quiz-level-btn:hover, .quiz-level-btn.quiz-level-imp:hover { transform: none !important; }
+  .nm-how:hover { box-shadow: none; }
+  .sl-lv-opt:hover, .quiz-level-btn:hover, .quiz-level-btn.quiz-level-imp:hover {}
 }
 .sl-lv-opt::before, .quiz-level-btn::after { transform: none !important; opacity: 0; transition: opacity .15s ease !important; }
 .sl-lv-opt[aria-pressed="true"]::before { opacity: .9; } .quiz-level-btn:focus-visible::after { opacity: 1; }
@@ -35298,7 +35331,7 @@ img.sl-img-broken { visibility: hidden !important; }
 /* the cards' pop-out (like the checklist cards) on the other grids of boxes that did not have it yet - a little lift and grow */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .sla-card, .xa-tile { transition: transform .18s ease-out, box-shadow .18s ease-out, border-color .18s ease; }
-  .sla-card:hover, .xa-tile:hover { position: relative; z-index: 2; transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 24px rgba(20,50,25,0.2), 0 3px 8px rgba(20,50,25,0.1); }
+  .sla-card:hover, .xa-tile:hover { position: relative; z-index: 2; box-shadow: 0 10px 24px rgba(20,50,25,0.2), 0 3px 8px rgba(20,50,25,0.1); }
 }
 </style>
 <script id="sl-uipass-js">
