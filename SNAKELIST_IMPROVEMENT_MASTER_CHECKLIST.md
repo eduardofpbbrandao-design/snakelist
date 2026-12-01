@@ -8,7 +8,7 @@ Only "VISUALLY VERIFIED" / "FUNCTIONALLY TESTED" count as done, and only with ev
 Evidence (screenshots, metrics) lives in `docs/evidence/` when committed, or is linked from the row.
 Visual changes go live only after Eduardo says "approved".
 
-Last updated: 1 Dec 2026, v6.54.
+Last updated: 1 Dec 2026, v6.55.
 
 ## 0. Now running / next (keep short)
 | Work | Priority | Status |
@@ -19,6 +19,14 @@ Last updated: 1 Dec 2026, v6.54.
 | 3D colours/heads round 2: corn snake + ~40 famous species | P1 | IMPLEMENTING (helper) |
 | Memory toward ~100 MB (Eduardo measured 700 MB) | P0 | IMPLEMENTING (helper) |
 | Plus sandbox test with Eduardo: checkout → webhook → unlock → reload → cancel → renewal | P0 | waiting for Eduardo's retry |
+
+## Small requests of 1 Dec 2026 (evening)
+| # | Area | Request | Pri | Status | Evidence |
+|---|---|---|---|---|---|
+| E1 | Countdown | Delete the red dot on the top-left of the countdown box | — | FUNCTIONALLY TESTED | v6.55: badge gone (checked on the page + screenshot) |
+| E2 | Header | Delete the Wi-Fi mark | — | FUNCTIONALLY TESTED | v6.55: element gone (checked on the page + screenshot) |
+| E3 | Share card | "My snake sightings" share picture shows plain text "SnakeList": must show the Christmas logo during Christmas and the normal logo (S snake + tick) the rest of the year | P1 | IMPLEMENTING | Eduardo's screenshot 1 Dec |
+| E4 | Fossils | EVERY fossil must be in the Fossil filter and have the button underneath saying when it died | P1 | IMPLEMENTING | |
 
 ## Big brief of 1 Dec 2026 ("Complete product-wide quality transformation") — backlog
 Ordered by the brief's priorities. Each row gets evidence before it is marked done.

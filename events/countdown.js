@@ -164,7 +164,7 @@
       '<span class="sl-ev-b-right"><span class="sl-ev-b-lab">' + esc(st.label) + "</span>" + clockHtml(st.left, "sl-ev-mini") +
       '<span class="sl-ev-b-when">' + esc(whenShort(st.target)) + "</span>" +
       '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>" +
-      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (st.phase === "live" && st.door ? '<span class="sl-ev-b-badge"></span>' : "");
+      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>";  // (v6.55) no red dot in the corner - Eduardo asked to delete it
   }
   // v6.50 (Eduardo: "the filter buttons are in the sky"): the box goes into the page only once events.css has arrived. The
   // scripts can run before it, and the box was then put in unstyled for a moment and grew to its real size afterwards - the
