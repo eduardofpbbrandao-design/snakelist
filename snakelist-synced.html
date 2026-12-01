@@ -33879,7 +33879,60 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     var cols = n <= 1 ? 1 : n === 2 || n === 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : 5, slots = n <= 25 ? n : 25;
     return { cols: cols, slots: slots, shown: n <= 25 ? n : 24, more: n > 25 ? n - 24 : 0 };
   }
-  function drawCard(list, total, pics) {
+  // (2026-12, Eduardo): the picture carries SnakeList's real logo - the S-snake, the name and the tick exactly as in the
+  // page's header, so during Christmas it is the Christmas logo (the hat, the snake's dressing, the snow on the letters,
+  // the stocking), at New Year the New Year S, and otherwise the normal logo. It is rebuilt from the header itself as
+  // one self-contained SVG (the snake's own drawing, the logo's own font, each letter at its own place) and drawn onto
+  // the canvas. If anything is missing the card keeps the name written in the logo's font, as before.
+  function shareLogo(done) {
+    var fin = false, end = function (v) { if (!fin) { fin = true; done(v); } };
+    try {
+      var tt = document.querySelector(".sl-header .sl-title .sl-titletext"), host = tt && tt.parentNode;
+      var hr = tt && tt.getBoundingClientRect(); if (!hr || !hr.width) return end(null);
+      var sn = tt.querySelector("svg.snake-s"), tk = host.querySelector("svg.sl-tick"), defs = document.querySelector("svg.mark-defs");
+      if (!sn || !defs) return end(null);
+      var fs = parseFloat(getComputedStyle(tt).fontSize), csS = getComputedStyle(sn);
+      var res = function (s, cs) { return s.replace(/var\((--[\w-]+)\s*,\s*((?:[^()]|\([^()]*\))*)\)/g, function (m, n, fb) { var v = cs.getPropertyValue(n).trim(); return v || fb.trim(); }); };
+      var font = "";
+      [].forEach.call(document.styleSheets, function (sh) { try { [].forEach.call(sh.cssRules || [], function (r) { if (r.type === 5 && /SL Mark/.test(r.style.getPropertyValue("font-family"))) font += r.cssText; }); } catch (e) {} });
+      if (!font) return end(null);
+      var sr = sn.getBoundingClientRect(), kr = tk ? tk.getBoundingClientRect() : hr;
+      var X0 = Math.min(sr.left, hr.left) - fs * .12, Y0 = Math.min(hr.top, sr.top) - fs * .5, X1 = Math.max(kr.right, hr.right) + fs * .3, Y1 = Math.max(hr.bottom, sr.bottom, kr.bottom) + fs * .15;
+      var W = X1 - X0, H = Y1 - Y0, n2 = function (v) { return (+v).toFixed(2); };
+      // the letters: each at its measured place, on the font's own baseline (as the snow on them is laid)
+      var cv = document.createElement("canvas").getContext("2d"), txt = "", base = 0, rg = document.createRange();
+      var w = document.createTreeWalker(tt, NodeFilter.SHOW_TEXT, { acceptNode: function (t) { return t.parentNode.closest("svg, .sr-only") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t;
+      while ((t = w.nextNode())) {
+        var ecs = getComputedStyle(t.parentNode), xs = [], ch = "";
+        cv.font = ecs.fontStyle + " " + ecs.fontWeight + " 100px " + ecs.fontFamily; var asc = (cv.measureText(t.data).fontBoundingBoxAscent || 90) / 100;
+        for (var i = 0; i < t.length; i++) { if (/\s/.test(t.data[i])) continue; rg.setStart(t, i); rg.setEnd(t, i + 1); var r = rg.getBoundingClientRect(); if (!r.width) continue; xs.push(n2(r.left - X0)); ch += t.data[i]; if (!base) base = r.top - Y0 + asc * parseFloat(ecs.fontSize); }
+        if (ch) txt += '<tspan x="' + xs.join(" ") + '" font-weight="' + ecs.fontWeight + '">' + ch.replace(/[<&]/g, "") + "</tspan>";
+      }
+      if (!txt || !base) return end(null);
+      // the letters' sweep of green (the logo's brighter colours, for the card's dark ground) and, at Christmas, the snow lying on them
+      var gx = hr.left - X0 + hr.width * .3, gy = hr.top - Y0 + hr.height * .4, gr = Math.hypot(Math.max(gx, hr.right - X0 - gx), hr.height);
+      var snow = "", cap = tt.querySelector(":scope > .xm-snowcap");
+      if (cap) { var cr = cap.getBoundingClientRect(), F = { s: "#dfe7ec", h: "#fbfaf6", g: "#fff" };
+        [].forEach.call(cap.querySelectorAll("path"), function (p) { var d = p.getAttribute("d"); if (d) snow += '<path d="' + d + '" fill="' + (F[p.getAttribute("class")] || "#fff") + '"/>'; });
+        if (snow) snow = '<g transform="translate(' + n2(cr.left - X0) + " " + n2(cr.top - Y0) + ')" filter="url(#slw-sh)">' + snow + "</g>"; }
+      var tick = "";
+      if (tk) { var tc = tk.cloneNode(true);
+        if (tc.classList.contains("xm-has-stk")) [].slice.call(tc.children).forEach(function (e) { if (!e.classList.contains("xm-stk")) e.remove(); }); // the stocking IS the tick at Christmas
+        ["x", "y", "width", "height"].forEach(function (a, j) { tc.setAttribute(a, n2([kr.left - X0, kr.top - Y0, kr.width, kr.height][j])); });
+        tc.removeAttribute("style"); tc.setAttribute("overflow", "visible"); tick = res(tc.outerHTML, getComputedStyle(tk)); }
+      var xd = document.querySelector("svg.xm-defs"), ph = csS.getPropertyValue("--sl-ph-o").trim() || "0";
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + n2(W) + '" height="' + n2(H) + '" viewBox="0 0 ' + n2(W) + " " + n2(H) + '">' +
+        "<style>" + font + " .sl-mark-ph{opacity:" + ph + "}</style>" + res(defs.innerHTML, csS) + (xd ? res(xd.innerHTML, csS) : "") +
+        '<defs><radialGradient id="slw-g" gradientUnits="userSpaceOnUse" cx="' + n2(gx) + '" cy="' + n2(gy) + '" r="' + n2(gr) + '"><stop offset="0" stop-color="#a5e58a"/><stop offset=".45" stop-color="#8bd870"/><stop offset="1" stop-color="#6dbf55"/></radialGradient>' +
+        '<filter id="slw-sh" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy=".8" stdDeviation=".7" flood-color="#102c1e" flood-opacity=".38"/></filter></defs>' +
+        '<svg x="' + n2(sr.left - X0) + '" y="' + n2(sr.top - Y0) + '" width="' + n2(sr.width) + '" height="' + n2(sr.height) + '" viewBox="' + (sn.getAttribute("viewBox") || "-23.5 2 156 145.5") + '" overflow="visible"><use href="#mark-snake" xlink:href="#mark-snake"/></svg>' +
+        '<text y="' + n2(base) + '" font-family="\'SL Mark\', \'EB Garamond\', Georgia, serif" font-size="' + n2(fs) + '" fill="url(#slw-g)">' + txt + "</text>" + snow + tick + "</svg>";
+      var im = new Image(); setTimeout(function () { end(null); }, 4000);
+      im.onload = function () { end({ img: im, w: W, h: H, base: base, fs: fs, left: hr.left - X0 }); }; im.onerror = function () { end(null); };
+      im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    } catch (e) { end(null); }
+  }
+  function drawCard(list, total, pics, logo) {
     var W = 1080, PADX = 64, TOP = 292, FOOT = 112, n = list.length, L = shareLayout(n);
     var gap = L.cols >= 4 ? 18 : 24, cw = L.cols === 1 ? 620 : (W - PADX * 2 - gap * (L.cols - 1)) / L.cols, ph = cw / 2.2;
     var fs = L.cols === 1 ? 40 : L.cols === 2 ? 32 : L.cols === 3 ? 26 : L.cols === 4 ? 22 : 19, nameH = Math.round(fs * 1.22 * 2 + fs * 0.9), ch = ph + nameH;
@@ -33889,7 +33942,8 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     var gl = c.createRadialGradient(W * 0.85, 0, 0, W * 0.85, 0, W * 0.7); gl.addColorStop(0, "rgba(155,224,124,.16)"); gl.addColorStop(1, "rgba(155,224,124,0)"); c.fillStyle = gl; c.fillRect(0, 0, W, H);
     // the heading: SnakeList, My snake sightings - and the count on the right
     c.textBaseline = "alphabetic"; c.textAlign = "left";
-    c.fillStyle = "#7fd36a"; c.font = "600 92px 'SL Mark', 'EB Garamond', Georgia, serif"; c.fillText("SnakeList", PADX, 150);
+    if (logo) { var lk = 92 / logo.fs; c.drawImage(logo.img, PADX - logo.left * lk, 150 - logo.base * lk, logo.w * lk, logo.h * lk); } // the real logo, its letters where the name was
+    else { c.fillStyle = "#7fd36a"; c.font = "600 92px 'SL Mark', 'EB Garamond', Georgia, serif"; c.fillText("SnakeList", PADX, 150); }
     c.fillStyle = "#cfe8cf"; c.font = "500 34px Inter, system-ui, sans-serif"; c.fillText("My snake sightings", PADX + 4, 206);
     c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "700 150px Inter, system-ui, sans-serif"; c.fillText(n.toLocaleString(), W - PADX, 168);
     c.fillStyle = "#b4ec9f"; c.font = "600 32px Inter, system-ui, sans-serif"; c.fillText((n === 1 ? "species" : "species") + " seen of " + total.toLocaleString(), W - PADX, 218);
@@ -33952,13 +34006,13 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     var names = list.slice(0, 5).map(function (x) { return x.name; }).join(", ");
     var text = list.length ? "I've seen " + list.length + " snake species on SnakeList" + (names ? ": " + names + (list.length > 5 ? " and more" : "") : "") + "! Make your own snake life list:" : "I've started my snake life list on SnakeList. Make your own:";
     var go = function (pics) {
-      var card = null; try { card = drawCard(list, total, pics); card.getContext("2d").getImageData(0, 0, 1, 1); } catch (e) { try { card = drawCard(list, total, []); } catch (e2) { card = null; } }
+      var card = null; try { card = drawCard(list, total, pics, go.logo); card.getContext("2d").getImageData(0, 0, 1, 1); } catch (e) { try { card = drawCard(list, total, []); } catch (e2) { card = null; } }
       window.__slShareCard = card;
       openShare({ title: "Share my sightings", sub: list.length + " species seen", text: text, url: SITE, card: card, file: "my-snakelist-sightings.png", alt: "A picture of your SnakeList sightings",
         note: "SnakeList keeps your list on your device and in your own account, so there's no public page of it to link to. Share this picture or the text instead - the link opens SnakeList." }, from);
     };
     var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("600 92px 'SL Mark'"), document.fonts.load("700 40px Inter"), document.fonts.load("500 34px Inter")]).catch(function () {}) : Promise.resolve();
-    fontsReady.then(function () { loadPics(list, go); });
+    fontsReady.then(function () { shareLogo(function (lg) { go.logo = lg; loadPics(list, go); }); });
   };
   (function () {
     var rowEl = document.getElementById("sl-achrow"); if (!rowEl) return;
