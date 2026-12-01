@@ -9,11 +9,11 @@ Status: ⬜ Not started · 🟡 In progress · ✅ Verified complete · ⛔ Can'
 ## A. Christmas — biggest problems first
 | # | Request | Status | How it was checked / what's left |
 |---|---|---|---|
-| 1 | Advent says "Sign in" while Eduardo is signed in | 🟡 | Being fixed. Cause: Google sign-in isn't linked to the account system the Advent uses |
-| 2 | Delete hover effects where buttons move or colours slide (Christmas + all buttons) | 🟡 | v6.49 removed some; a hover probe (1 Dec) still finds colour washes on card buttons (Mark Seen, Want to see, See more info, 3D, bell). Being fixed + a test for every button |
-| 3 | Stocking tick: only add Christmas stripes, keep the same shape | 🟡 | v6.49 changed the shape — wrong. Being restored to the v6.48 shape with stripes only; before/after pictures required |
-| 4 | SnakeList flashes in the last 10 seconds of a countdown | 🟡 | Not done before. Being built (Christmas Day countdown and later countdowns) |
-| 5 | "View a snake in 3D / Tap your present" hint box covers the 3D view | 🟡 | Being fixed |
+| 1 | Advent says "Sign in" while Eduardo is signed in | 🟡 | v6.51: no Sign in button when signed in (test 16/16 + screenshot). Full syncing to the account needs Google sign-in enabled in Firebase (Authentication → Sign-in method → Google) |
+| 2 | Delete hover effects where buttons move or colours slide (Christmas + all buttons) | ✅ | v6.51: test hovers every button on the page, Christmas tab, Cabin, Advent and welcome panel (10/10) + before/after screenshot |
+| 3 | Stocking tick: only add Christmas stripes, keep the same shape | 🟡 | v6.51: v6.48 shape restored, stripes on the leg only (side-by-side picture checked). Waiting for Eduardo's OK |
+| 4 | SnakeList flashes in the last 10 seconds of a countdown | ✅ | v6.51: test at 24 Dec 23:59:50 in Lisbon and New York (18/18) + screenshot |
+| 5 | "View a snake in 3D / Tap your present" hint box covers the 3D view | ✅ | v6.51: before/after screenshots |
 | 6 | More (realistic) snow on the SnakeList letters | 🟡 | Changed in v6.49; Eduardo hasn't approved the look yet |
 | 7 | Countdown shows straight away (no 20 s wait) | ✅ | Test: box in the page before load finishes (v6.48) |
 | 8 | Christmas at midnight in your own time zone (New Zealand earlier) + time zone setting | ✅ | Tests with simulated dates: Lisbon, Auckland, Los Angeles (v6.48) |
@@ -73,3 +73,6 @@ Status: ⬜ Not started · 🟡 In progress · ✅ Verified complete · ⛔ Can'
 | 50 | Live payments | ⬜ | Only after 49, Stripe account in a parent's name |
 | 51 | Cookie choice (Accept/Reject/Manage), no ads before consent | 🟡 | Tests with a fake Google pass; Google's EU message must be published in AdSense (Eduardo's dad) |
 | 52 | Photos that can't be used with ads | 🟡 | 21 replaced; 1,028 waiting for permission (their pages ad-free); messages ready; decision A/B for the main page pending |
+
+## Test notes
+- `tests/data-safety.js` and `tests/previews.js` fail since 1 Dec on the live site too: they were written for before Christmas started (they expect no Christmas files). They need their clock pinned to November; not a SnakeList bug.
