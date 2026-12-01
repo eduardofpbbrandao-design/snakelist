@@ -91,7 +91,9 @@ cb.textContent=on?'Hide cities':'See cities';cb.setAttribute('aria-pressed',on?'
 [].forEach.call(document.querySelectorAll('.sp-all[data-all]'),function(b){b.addEventListener('click',function(){var l=b.previousElementSibling,o=!l.classList.contains('sp-open');l.classList.toggle('sp-open',o);b.textContent=o?'Show less':b.dataset.all;b.setAttribute('aria-expanded',o?'true':'false')})});
 var im=document.querySelector('.sp-photo img');
 if(im){im.style.cursor='zoom-in';im.addEventListener('click',function(){var o=document.createElement('div');o.className='sp-lb';o.setAttribute('role','dialog');
-var big=new Image();big.alt=im.alt;big.src=im.src.replace('/medium.','/original.');big.onerror=function(){big.onerror=null;big.src=im.src.replace('/medium.','/large.')};
+var big=new Image();big.alt=im.alt;var s0=im.currentSrc||im.src;big.src=s0;
+// F4: the page's own copy shows at once, then the large one, then the largest there is (the original, up to 2048 px)
+if(/\/medium\./.test(s0)){var L=new Image();L.onload=function(){if(document.contains(big))big.src=L.src;var O=new Image();O.onload=function(){if(document.contains(big))big.src=O.src};O.src=s0.replace('/medium.','/original.')};L.src=s0.replace('/medium.','/large.')}
 var x=document.createElement('button');x.type='button';x.className='sp-lb-x';x.textContent='×';x.setAttribute('aria-label','Close');
 o.appendChild(big);o.appendChild(x);document.body.appendChild(o);function close(){o.remove();document.removeEventListener('keydown',k)}function k(e){if(e.key==='Escape')close()}
 o.addEventListener('click',function(e){if(e.target!==big)close()});document.addEventListener('keydown',k)})}
@@ -111,8 +113,9 @@ var i=new Image();i.src=url;i.alt='Photo of '+sci;i.width=500;i.height=333;var c
 f.appendChild(i);f.appendChild(c);nf.replaceWith(f);return true}
 J(API+'taxa?per_page=10&is_active=true&q='+encodeURIComponent(sci)).then(function(d){
 var t=d&&(d.results||[]).filter(function(x){return (x.name||'').toLowerCase()===sci.toLowerCase()})[0];
-return (t?J(API+'observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=3&photo_license='+LIC+'&taxon_id='+t.id):Promise.resolve(null)).then(function(o){
-var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&x.photos[0].license_code})[0];
+return (t?J(API+'observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license='+LIC+'&taxon_id='+t.id):Promise.resolve(null)).then(function(o){
+// (photos SnakeList took out on purpose - eating, dead or hurt - are never found again: NOSHOW, tools/photo-audit.md)
+var NOSHOW={"686444096": 1, "361861740": 1, "469163756": 1, "413023143": 1, "446866738": 1, "59701035": 1, "393889698": 1};var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&x.photos[0].license_code&&!NOSHOW[x.photos[0].id]})[0];
 if(r&&show(r.photos[0].url.replace('/square.','/medium.'),cred(r.photos[0],r.user&&(r.user.name||r.user.login)),'iNaturalist'))return true;
 // photo pass (Nov 2026): no fallback to iNaturalist's species photo or Wikipedia's picture - for rare species those were
 // often a dead or preserved (museum) snake; an honest "no photo" is better than a dead snake
@@ -390,3 +393,10 @@ var l=d.createElement("link");l.rel="stylesheet";l.href=c;p.appendChild(l);var s
 window.SL_XMAS_LIVE=function(t){if(window.XM)return true;if(off||!inWin(t))return false;try{load(true,false)}catch(e){}return!!window.XM};
 window.SL_XMAS_WINDOW=XL;window.SL_XMAS_OFF=off;
 try{var g=!off&&guess();if(on||g)load(g,true)}catch(e){}})();
+
+(function(){function paint(){var st=null;try{st=JSON.parse(localStorage.getItem('sl-web-state')||'null')}catch(e){}st=st||{};
+var D={},W={};(st.done||[]).forEach(function(i){D[i]=1});(st.wish||[]).forEach(function(i){W[i]=1});
+[].forEach.call(document.querySelectorAll('.sl-cb-seen[data-sp]'),function(b){var on=!!D[b.getAttribute('data-sp')];b.classList.toggle('is-on',on);b.setAttribute('aria-label',on?'Seen - open it in SnakeList':'Mark Seen in SnakeList')});
+[].forEach.call(document.querySelectorAll('.sl-cb-want[data-sp]'),function(b){var on=!!W[b.getAttribute('data-sp')];b.classList.toggle('is-on',on)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+window.addEventListener('storage',function(e){if(e.key==='sl-web-state')paint()});window.addEventListener('pageshow',paint)})();

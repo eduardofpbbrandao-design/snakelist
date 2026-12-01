@@ -54,7 +54,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:18px;p
 .sp-pills a{display:inline-block;border:1px solid var(--tagline);background:var(--tag);color:var(--link);text-decoration:none;border-radius:999px;padding:3px 11px;font-size:13.5px}
 .sp-rel,.sp-az{columns:3 220px;padding-left:18px}.sp-rel i,.sp-az i{color:var(--muted);font-size:13px}.sp-muted{color:var(--muted)}
 .sp-lb{position:fixed;inset:0;z-index:50;background:rgba(5,15,9,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
-.sp-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;cursor:default}.sp-lb-x{position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+.sp-lb img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;cursor:default}.sp-lb-x{position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
 #sp-wiki p{margin:10px 0 0}#sp-wiki .src{font-size:12px;color:var(--muted)}.sp-foot{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 34px;border-top:1px solid var(--line)}
 .sl-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;max-width:1120px;margin:0 auto;padding:14px 16px}
 .sl-brand{display:inline-flex;align-items:center;gap:9px;font:700 24px/1 Fraunces,Georgia,'Times New Roman',serif;color:#58b351;text-decoration:none}
@@ -322,3 +322,31 @@ html.sl-pv-design .sp-actions a.sp-btn:not(.sp-btn2),html.sl-pv-design .cy-cta a
 html.sl-pv-design .sp-actions a.sp-btn:not(.sp-btn2):hover,html.sl-pv-design .cy-cta a.cy-btn:hover,html.sl-pv-design .center a.btn:hover,html.sl-pv-design .btn-primary:hover{background: var(--ds-primary-hover) !important; border-color: var(--ds-primary-hover) !important;}
 html.sl-pv-design .sp-actions a.sp-btn:active,html.sl-pv-design .cy-cta a.cy-btn:active,html.sl-pv-design .center a.btn:active{transform: translateY(1px);}
 @media (prefers-color-scheme:dark){html.sl-pv-design{--ds-primary:#8fd46c;--ds-primary-hover:#a5e486;--ds-primary-press:#7cc35a;--ds-on-primary:#0e2f1e;--ds-focus:#b8f09f}}
+/* the checklist cards' buttons (copied from the app's sl-cardbtn block by build_species.py) */
+:root { --cb-text: #24321f; --cb-line: #c8d6bc; --cb-line-hover: #8fbf8f; --cb-fill: #58b351; --cb-on-fill: #ffffff;
+  --cb-more: #4fa64a; --cb-more-hover: #356b39; --cb-wish: rgba(10,22,14,0.62); --cb-wish-hover: rgba(10,22,14,0.8);
+  --cb-wish-line: rgba(255,255,255,0.35); --cb-wish-on: #f2b33d; --cb-wish-on-text: #3a2a05; }
+@media (prefers-color-scheme:dark){:root{--cb-text: #eef6ee; --cb-line: #3f9168; --cb-line-hover: #6fbf8a;}}
+.sl-cb, :is(.sp-actions, .cy-cta) .sl-cb { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;
+  min-height: 0; margin: 0; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--cb-line); background: transparent; background-image: none;
+  color: var(--cb-text); font: 500 12.5px/normal 'Inter', system-ui, sans-serif; letter-spacing: normal; text-decoration: none; white-space: nowrap;
+  cursor: pointer; filter: none; box-shadow: none; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+.sl-cb:hover, :is(.sp-actions, .cy-cta) .sl-cb:hover { border-color: var(--cb-line-hover); color: var(--cb-text); filter: none; }
+.sl-cb span { margin: 0; }
+/* Mark Seen -> Seen (filled green, white words) */
+.sl-cb-seen .lbl-seen, .sl-cb-seen.is-on .lbl-mark { display: none; }
+.sl-cb-seen.is-on .lbl-seen { display: inline; }
+.sl-cb.sl-cb-seen.is-on, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-seen.is-on { background: var(--cb-fill); border-color: var(--cb-fill); color: var(--cb-on-fill); }
+/* See more info (filled green) */
+.sl-cb.sl-cb-more, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-more { background: var(--cb-more); border-color: var(--cb-more); color: #ffffff; }
+.sl-cb.sl-cb-more:hover, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-more:hover { background: var(--cb-more-hover); border-color: var(--cb-more-hover); color: #ffffff; }
+/* 3D (outlined, like Mark Seen, slightly bolder words) */
+.sl-cb.sl-cb-3d, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-3d { font-weight: 600; font-size: 12px; letter-spacing: 0.24px; }
+/* Want to see (the dark pill on the card's photo; amber once it's on the list) */
+.sl-cb.sl-cb-want, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want { gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--cb-wish); border-color: var(--cb-wish-line);
+  color: #ffffff; font-weight: 600; font-size: 11.5px; }
+.sl-cb.sl-cb-want:hover, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want:hover { background: var(--cb-wish-hover); border-color: var(--cb-wish-line); color: #ffffff; }
+:is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want { align-self: center; } /* (its own height, like on the card - not stretched to the row) */
+.sl-cb-want .wish-on, .sl-cb-want.is-on .wish-off { display: none; }
+.sl-cb-want.is-on .wish-on { display: inline; }
+.sl-cb.sl-cb-want.is-on, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want.is-on { background: var(--cb-wish-on); border-color: var(--cb-wish-on); color: var(--cb-wish-on-text); }

@@ -83,6 +83,17 @@ XMAS_LOADER_JS = (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
                   .replace("__ROOT__", 'new URL("../",document.currentScript&&document.currentScript.src||L.href).href')
                   .replace("__KIND__", '(L.href.indexOf(root+"species/")===0?"xm-sp":"xm-site")')
                   .replace("__XMLIVE__", __import__("importlib").import_module("tools.xmas_live").window_js()) + "\n")
+CB_CSS = ""  # filled in by main() from the app's "sl-cardbtn shared" block
+# F6: Mark Seen / Want to see on a page show the same state as the snake's card in the app (the lists are kept on this device,
+# localStorage "sl-web-state" {done: [...], wish: [...]}, the same site) - Seen in green, Want to see in amber
+CB_STATE_JS = r"""
+(function(){function paint(){var st=null;try{st=JSON.parse(localStorage.getItem('sl-web-state')||'null')}catch(e){}st=st||{};
+var D={},W={};(st.done||[]).forEach(function(i){D[i]=1});(st.wish||[]).forEach(function(i){W[i]=1});
+[].forEach.call(document.querySelectorAll('.sl-cb-seen[data-sp]'),function(b){var on=!!D[b.getAttribute('data-sp')];b.classList.toggle('is-on',on);b.setAttribute('aria-label',on?'Seen - open it in SnakeList':'Mark Seen in SnakeList')});
+[].forEach.call(document.querySelectorAll('.sl-cb-want[data-sp]'),function(b){var on=!!W[b.getAttribute('data-sp')];b.classList.toggle('is-on',on)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+window.addEventListener('storage',function(e){if(e.key==='sl-web-state')paint()});window.addEventListener('pageshow',paint)})();
+"""
 PAGE_REPORT_JS = r"""
 // v5.93: the Report button (the same as the app's): a short form that opens a pre-filled email to the creator
 (function(){if(!document.querySelector||document.querySelector('.sl-report,#report-btn'))return;
@@ -458,6 +469,7 @@ def build(app):
     # the Christmas preview switch (tools/xmas_loader.js), on every page that loads sp.js, country.js or sl-fx.js
     # (all of them live in species/, so the site root is one folder up from the script)
     FX_JS += XMAS_LOADER_JS
+    FX_JS += CB_STATE_JS
     # PREVIEW "design": the app's design system (its "sl-ds shared" part: buttons, focus ring, links, filled-green contrast),
     # scoped under html.sl-pv-design, plus the night version of the filled green (the pages follow the device's night mode)
     import ds_scope
@@ -471,7 +483,16 @@ def build(app):
     # every plain text link (in a sentence, a list, a table, the breadcrumbs, the footer) changes colour when pointed at
     LINK_HOVER = (":where(p,li,dd,td,th,nav,small,figcaption,h2,h3,.sl-flinks,.sp-crumbs,.cy-crumbs) a:not([class]):not(.sp-tags *):not(.sp-pills *):not(.sx-chips *):hover"
                   "{color:var(--link-hover)}\n")
-    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS)
+    # F6: the checklist card's own buttons (Mark Seen / Seen, Want to see, See more info, 3D) from the app's "sl-cardbtn shared"
+    # block, last in sp.css and country.css so they look exactly like the cards; night = the device's dark mode
+    global CB_CSS
+    _cb = re.search(r"/\* ---- sl-cardbtn shared start ---- .*?\*/(.*?)/\* ---- sl-cardbtn shared end ---- \*/", app, re.S)
+    if _cb:
+        _cbt = _cb.group(1).strip()
+        _dk = re.search(r'\[data-sl-theme="dark"\] \{([^}]*)\}', _cbt)
+        CB_CSS = ("/* the checklist cards' buttons (copied from the app's sl-cardbtn block by build_species.py) */\n" +
+                  _cbt.replace(_dk.group(0), "@media (prefers-color-scheme:dark){:root{" + _dk.group(1).strip() + "}}") + "\n")
+    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS)
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
@@ -1546,15 +1567,16 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                        "creator": {"@type": "Organization", "name": "SnakeList", "url": SITE}})
         nterr = sum(1 for n in c["countries"] if n in NONSOV)
         if c["fossil"]:
-            actions = '<a class="sp-btn sp-btn2" href="../?sp=%s">Open in the SnakeList app</a>' % c["id"]
+            actions = '<a class="sl-cb sl-cb-more" href="../?sp=%s">Open in the SnakeList app</a>' % c["id"]
             actnote = "Fossil snakes are in SnakeList&rsquo;s checklist too, but there is nothing alive to see."
         else:
-            actions = ('<a class="sp-btn" href="../?sp=%s&amp;do=seen"><span aria-hidden="true">&#10003; </span>Mark seen</a>'
-                       '<a class="sp-btn sp-btn2" href="../?sp=%s&amp;do=want"><span aria-hidden="true">&#9734; </span>Want to see</a>') % (c["id"], c["id"])
-            if c["countries"]: actions += '<a class="sp-btn sp-btn2" href="../?map=%s">View on map</a>' % esc(quote(sci))
+            # F6: the same buttons as the snake's card in the checklist, showing whether it is already on your lists (sl-web-state)
+            actions = ('<a class="sl-cb sl-cb-seen" data-sp="%s" href="../?sp=%s&amp;do=seen"><span class="lbl-mark">Mark Seen</span><span class="lbl-seen"><span aria-hidden="true">&#10003;</span> Seen</span></a>'
+                       '<a class="sl-cb sl-cb-want" data-sp="%s" href="../?sp=%s&amp;do=want"><span class="wish-off"><span aria-hidden="true">&#9734;</span> Want to see</span><span class="wish-on"><span aria-hidden="true">&#9733;</span> Want to see</span></a>') % (c["id"], c["id"], c["id"], c["id"])
+            if c["countries"]: actions += '<a class="sl-cb sl-cb-more" href="../?map=%s">View on map</a>' % esc(quote(sci))
             # (design preview: the app then saves it straight away, with Undo - both wordings, one shown)
-            actnote = ('<span class="ds-o">&ldquo;Mark seen&rdquo; and &ldquo;Want to see&rdquo; open this snake in the SnakeList app, where your lists are kept on your device &ndash; '
-                       'tap the highlighted button on its card.</span><span class="ds-n">&ldquo;Mark seen&rdquo; and &ldquo;Want to see&rdquo; open SnakeList and save this snake to that list straight away (on this device, '
+            actnote = ('<span class="ds-o">&ldquo;Mark Seen&rdquo; and &ldquo;Want to see&rdquo; open this snake in the SnakeList app, where your lists are kept on your device &ndash; '
+                       'tap the highlighted button on its card.</span><span class="ds-n">&ldquo;Mark Seen&rdquo; and &ldquo;Want to see&rdquo; open SnakeList and save this snake to that list straight away (on this device, '
                        'or in your account if you are signed in) &ndash; with Undo if it was a slip.</span> &ldquo;View on map&rdquo; opens SnakeList&rsquo;s map on it.')
         # AdSense review (Dec 2026): a living species page with no reviewed account AND no photo (or a fossil with no account and
         # no fossil-record source) is only SnakeList's checklist data in a template. It stays a page (the app and the lists link
@@ -1592,7 +1614,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             site_head=site_header("../", "species"), site_foot=site_footer("../"),
             crumb_tax=((' &rsaquo; <a href="family/%s">%s</a>' % (slugify(c["family"]), esc(c["family"]))) if c["family"] else "") + ((' &rsaquo; <a href="genus/%s"><i>%s</i></a>' % (slugify(c["genus"]), esc(c["genus"]))) if c["genus"] and not c["fossil"] else ""),
             author=AUTHOR, venom_cls="v" if c["venom"] else "nv",
-            realbtn='<button type="button" class="sp-btn sp-btn2 sp-realbtn" aria-haspopup="dialog">Explore in 3D</button><button type="button" class="sp-btn sp-btn2 sp-anatbtn" aria-haspopup="dialog" aria-description="See its fangs, teeth, glottis, tongue, scales and more, labelled on the 3D model">Anatomy</button>',
+            realbtn='<button type="button" class="sl-cb sl-cb-3d sp-realbtn" aria-haspopup="dialog">Explore in 3D</button><button type="button" class="sl-cb sl-cb-3d sp-anatbtn" aria-haspopup="dialog" aria-description="See its fangs, teeth, glottis, tongue, scales and more, labelled on the 3D model">Anatomy</button>',
             lenattr=len_attr(info),
             mapnote=('<p class="sp-note sp-mapnote">%s</p>' % ("The shaded country is where its fossils were found &ndash; not a living range." if c["fossil"] else
                      ("Shaded countries are those where it was recorded &ndash; it did not live everywhere inside them." if gone else
@@ -1852,7 +1874,7 @@ def hubs(cards, esc, img_of, invasive=None):
     for kind, G in groups.items():
         os.makedirs(OUT + "/" + kind, exist_ok=True)
         if kind == "country":  # the redesigned country pages (country_page below) and the country picker's list
-            open(OUT + "/country.css", "w", encoding="utf-8").write(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY)
+            open(OUT + "/country.css", "w", encoding="utf-8").write(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS)
             open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS)
             with open(OUT + "/countries.json", "w", encoding="utf-8") as fh:
                 json.dump({n: slugify(n) for n in sorted(G) if slugify(n)}, fh, ensure_ascii=False, separators=(",", ":"))
@@ -1872,7 +1894,7 @@ def hubs(cards, esc, img_of, invasive=None):
                 if m: open("%s/country/%s" % (OUT, f), "w", encoding="utf-8").write(
                     country_page(H.unescape(m.group(1).strip()), [], {"_cards": cards}, invasive or {}, esc, f[:-5]))
             continue
-        open(OUT + "/country.css", "w", encoding="utf-8").write(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY)
+        open(OUT + "/country.css", "w", encoding="utf-8").write(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS)
         open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS)
         for name, L in G.items():
             slug = slugify(name)
@@ -2025,7 +2047,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:18px;p
 .sp-pills a{display:inline-block;border:1px solid var(--tagline);background:var(--tag);color:var(--link);text-decoration:none;border-radius:999px;padding:3px 11px;font-size:13.5px}
 .sp-rel,.sp-az{columns:3 220px;padding-left:18px}.sp-rel i,.sp-az i{color:var(--muted);font-size:13px}.sp-muted{color:var(--muted)}
 .sp-lb{position:fixed;inset:0;z-index:50;background:rgba(5,15,9,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
-.sp-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;cursor:default}.sp-lb-x{position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+.sp-lb img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;cursor:default}.sp-lb-x{position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
 #sp-wiki p{margin:10px 0 0}#sp-wiki .src{font-size:12px;color:var(--muted)}.sp-foot{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 34px;border-top:1px solid var(--line)}
 .sl-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;max-width:1120px;margin:0 auto;padding:14px 16px}
 .sl-brand{display:inline-flex;align-items:center;gap:9px;font:700 24px/1 Fraunces,Georgia,'Times New Roman',serif;color:#58b351;text-decoration:none}
@@ -2273,7 +2295,9 @@ cb.textContent=on?'Hide cities':'See cities';cb.setAttribute('aria-pressed',on?'
 [].forEach.call(document.querySelectorAll('.sp-all[data-all]'),function(b){b.addEventListener('click',function(){var l=b.previousElementSibling,o=!l.classList.contains('sp-open');l.classList.toggle('sp-open',o);b.textContent=o?'Show less':b.dataset.all;b.setAttribute('aria-expanded',o?'true':'false')})});
 var im=document.querySelector('.sp-photo img');
 if(im){im.style.cursor='zoom-in';im.addEventListener('click',function(){var o=document.createElement('div');o.className='sp-lb';o.setAttribute('role','dialog');
-var big=new Image();big.alt=im.alt;big.src=im.src.replace('/medium.','/original.');big.onerror=function(){big.onerror=null;big.src=im.src.replace('/medium.','/large.')};
+var big=new Image();big.alt=im.alt;var s0=im.currentSrc||im.src;big.src=s0;
+// F4: the page's own copy shows at once, then the large one, then the largest there is (the original, up to 2048 px)
+if(/\\/medium\\./.test(s0)){var L=new Image();L.onload=function(){if(document.contains(big))big.src=L.src;var O=new Image();O.onload=function(){if(document.contains(big))big.src=O.src};O.src=s0.replace('/medium.','/original.')};L.src=s0.replace('/medium.','/large.')}
 var x=document.createElement('button');x.type='button';x.className='sp-lb-x';x.textContent='\u00d7';x.setAttribute('aria-label','Close');
 o.appendChild(big);o.appendChild(x);document.body.appendChild(o);function close(){o.remove();document.removeEventListener('keydown',k)}function k(e){if(e.key==='Escape')close()}
 o.addEventListener('click',function(e){if(e.target!==big)close()});document.addEventListener('keydown',k)})}
@@ -2293,8 +2317,9 @@ var i=new Image();i.src=url;i.alt='Photo of '+sci;i.width=500;i.height=333;var c
 f.appendChild(i);f.appendChild(c);nf.replaceWith(f);return true}
 J(API+'taxa?per_page=10&is_active=true&q='+encodeURIComponent(sci)).then(function(d){
 var t=d&&(d.results||[]).filter(function(x){return (x.name||'').toLowerCase()===sci.toLowerCase()})[0];
-return (t?J(API+'observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=3&photo_license='+LIC+'&taxon_id='+t.id):Promise.resolve(null)).then(function(o){
-var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&x.photos[0].license_code})[0];
+return (t?J(API+'observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license='+LIC+'&taxon_id='+t.id):Promise.resolve(null)).then(function(o){
+// (photos SnakeList took out on purpose - eating, dead or hurt - are never found again: NOSHOW, tools/photo-audit.md)
+var NOSHOW={"686444096": 1, "361861740": 1, "469163756": 1, "413023143": 1, "446866738": 1, "59701035": 1, "393889698": 1};var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&x.photos[0].license_code&&!NOSHOW[x.photos[0].id]})[0];
 if(r&&show(r.photos[0].url.replace('/square.','/medium.'),cred(r.photos[0],r.user&&(r.user.name||r.user.login)),'iNaturalist'))return true;
 // photo pass (Nov 2026): no fallback to iNaturalist's species photo or Wikipedia's picture - for rare species those were
 // often a dead or preserved (museum) snake; an honest "no photo" is better than a dead snake
@@ -2694,7 +2719,7 @@ COUNTRY = """<!doctype html>
 <header class="cy-head">
 <div class="cy-htext"><h1>{h1}</h1><p class="cy-lead">{lead}</p></div>
 {stats}
-<p class="cy-cta"><a class="cy-btn" href="{cta_href}">{cta_label}</a></p>
+<p class="cy-cta"><a class="cy-btn sl-cb sl-cb-more" href="{cta_href}">{cta_label}</a></p>
 </header>{about}{fgroups}
 <section class="cy-list{big}" aria-labelledby="cy-list-h" data-total="{total}"><h2 id="cy-list-h" class="cy-sr">Species</h2>
 {controls}{count}{grid}

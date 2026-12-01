@@ -73,8 +73,8 @@ const vis = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s);
   ok(await p.evaluate(() => document.documentElement.classList.contains('sl-ts') && Math.abs(parseFloat(getComputedStyle(document.querySelector('#grid .card .card-name')).zoom) - 1.15) < 0.01), 'text size Large: the words grow at once');
   await p.click('#ss-text [data-v="100"]'); await p.waitForTimeout(100);
   ok(await p.evaluate(() => !document.documentElement.classList.contains('sl-ts') && !localStorage.getItem('sl-text-size')), 'Default puts the text size back');
-  await p.click('#ss-calm'); await p.click('#sst-display'); await p.click('#ss-open [data-v="dark"]'); await p.click('#sst-notify'); await p.click('#ss-news'); await p.waitForTimeout(100);
-  ok(await p.evaluate(() => localStorage.getItem('sl-open-theme') === 'dark' && document.documentElement.classList.contains('sl-calm') && localStorage.getItem('sl-news-off') === '0'), 'Open in Dark, reduce motion and What\'s new pop-ups are remembered');
+  await p.click('#ss-calm'); await p.click('#sst-display'); await p.click('#ss-open [data-v="dark"]'); await p.click('#sst-notify'); await p.waitForTimeout(100);
+  ok(await p.evaluate(() => localStorage.getItem('sl-open-theme') === 'dark' && document.documentElement.classList.contains('sl-calm') && !!document.getElementById('ss-allupd-n') && !!document.getElementById('ss-allupd') && !document.getElementById('ss-news')), 'Open in Dark and reduce motion are remembered; no "What\'s new" pop-up switch (it never pops up), "All SnakeList updates" instead');
   ok(await p.evaluate(() => document.getElementById('ss-acct').disabled && document.getElementById('ss-acct').closest('.sl-srow').classList.contains('is-off')), 'Account to open with is greyed out with only one account');
   ok(await p.evaluate(() => document.getElementById('ss-loc').disabled), 'Share my location needs an account (signed out: off)');
   // the language menu opens over the panel

@@ -107,3 +107,31 @@ html.sl-pv-design .cy-tools label{display:flex;flex-direction:column;gap:3px;min
 html.sl-pv-design .cy-name{font:700 16.5px/1.25 Fraunces,Georgia,serif;overflow-wrap:anywhere}
 html.sl-pv-design .cy-sec h2{font:700 21px Fraunces,Georgia,serif;margin:0 0 6px}
 html.sl-pv-design .cy-flogo{font:700 17px Fraunces,Georgia,serif;color:var(--g);text-decoration:none}
+/* the checklist cards' buttons (copied from the app's sl-cardbtn block by build_species.py) */
+:root { --cb-text: #24321f; --cb-line: #c8d6bc; --cb-line-hover: #8fbf8f; --cb-fill: #58b351; --cb-on-fill: #ffffff;
+  --cb-more: #4fa64a; --cb-more-hover: #356b39; --cb-wish: rgba(10,22,14,0.62); --cb-wish-hover: rgba(10,22,14,0.8);
+  --cb-wish-line: rgba(255,255,255,0.35); --cb-wish-on: #f2b33d; --cb-wish-on-text: #3a2a05; }
+@media (prefers-color-scheme:dark){:root{--cb-text: #eef6ee; --cb-line: #3f9168; --cb-line-hover: #6fbf8a;}}
+.sl-cb, :is(.sp-actions, .cy-cta) .sl-cb { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;
+  min-height: 0; margin: 0; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--cb-line); background: transparent; background-image: none;
+  color: var(--cb-text); font: 500 12.5px/normal 'Inter', system-ui, sans-serif; letter-spacing: normal; text-decoration: none; white-space: nowrap;
+  cursor: pointer; filter: none; box-shadow: none; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+.sl-cb:hover, :is(.sp-actions, .cy-cta) .sl-cb:hover { border-color: var(--cb-line-hover); color: var(--cb-text); filter: none; }
+.sl-cb span { margin: 0; }
+/* Mark Seen -> Seen (filled green, white words) */
+.sl-cb-seen .lbl-seen, .sl-cb-seen.is-on .lbl-mark { display: none; }
+.sl-cb-seen.is-on .lbl-seen { display: inline; }
+.sl-cb.sl-cb-seen.is-on, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-seen.is-on { background: var(--cb-fill); border-color: var(--cb-fill); color: var(--cb-on-fill); }
+/* See more info (filled green) */
+.sl-cb.sl-cb-more, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-more { background: var(--cb-more); border-color: var(--cb-more); color: #ffffff; }
+.sl-cb.sl-cb-more:hover, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-more:hover { background: var(--cb-more-hover); border-color: var(--cb-more-hover); color: #ffffff; }
+/* 3D (outlined, like Mark Seen, slightly bolder words) */
+.sl-cb.sl-cb-3d, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-3d { font-weight: 600; font-size: 12px; letter-spacing: 0.24px; }
+/* Want to see (the dark pill on the card's photo; amber once it's on the list) */
+.sl-cb.sl-cb-want, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want { gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--cb-wish); border-color: var(--cb-wish-line);
+  color: #ffffff; font-weight: 600; font-size: 11.5px; }
+.sl-cb.sl-cb-want:hover, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want:hover { background: var(--cb-wish-hover); border-color: var(--cb-wish-line); color: #ffffff; }
+:is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want { align-self: center; } /* (its own height, like on the card - not stretched to the row) */
+.sl-cb-want .wish-on, .sl-cb-want.is-on .wish-off { display: none; }
+.sl-cb-want.is-on .wish-on { display: inline; }
+.sl-cb.sl-cb-want.is-on, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want.is-on { background: var(--cb-wish-on); border-color: var(--cb-wish-on); color: var(--cb-wish-on-text); }

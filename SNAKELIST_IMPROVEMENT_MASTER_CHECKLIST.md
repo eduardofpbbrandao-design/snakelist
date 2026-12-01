@@ -24,11 +24,11 @@ Last updated: 1 Dec 2026, v6.55.
 | # | Area | Request | Pri | Status | Evidence |
 |---|---|---|---|---|---|
 | F1 | Map | Location → city search panel: cities in alphabetical order | P1 | NOT STARTED | |
-| F2 | Search bars | All search bars (location etc.) look like the homepage search bar: white placeholder words, solid box (no lines/gaps), same shape | P1 | NOT STARTED | |
-| F3 | Photos | Milk snake photo still shows it eating a snake — replace; re-scan ALL photos for eating/hurt/inappropriate | P0 | NOT STARTED | |
-| F4 | Photo viewer | Clicking a photo: no name/text on the image; open in high quality | P1 | NOT STARTED | |
+| F2 | Search bars | All search bars (location etc.) look like the homepage search bar: white placeholder words, solid box (no lines/gaps), same shape | P1 | IMPLEMENTED (not deployed, needs Eduardo OK - visual) | One shared style (`#sl-qbar-css`, end of the app) for the 12 panel searches (Location country/state/city, Characteristics, quiz map, map heatmap/habitats/filters, Edit, language/time zone, near-me town, country chooser, achievements): same fill, 1px solid border, 10px corners, 41px height, magnifier and placeholder colour as the homepage bar. Measured in light + dark: all 10 present in the page SAME as `.search-box` (the other 3 only exist while their panel is open, same rule) |
+| F3 | Photos | Milk snake photo still shows it eating a snake — replace; re-scan ALL photos for eating/hurt/inappropriate | P0 | FUNCTIONALLY TESTED | Milk snake (iNat field Eating) replaced with Matt Felperin CC BY. Whole set re-scanned: 2,872 iNat photos matched against ~130k eating/prey/dead/hurt/held observations (45 hits, all viewed) + all 3,043 photos viewed on contact sheets. 19 replaced, 6 removed (eating, no open alternative); runtime finder blocklist (NOSHOW). Details: tools/photo-audit.md (2026-12-01 pass). ~80 hand-held kept (no open alternative) |
+| F4 | Photo viewer | Clicking a photo: no name/text on the image; open in high quality | P1 | IMPLEMENTED | Viewer: zoom buttons moved under the photo, backdrop opaque, nothing drawn on the image (measured: 0 text elements over the photo frame; was 3); the card tile shows at once, then iNat large, then the original (up to 2048 px) loaded straight away (also Wikimedia Commons photos at 2000 px). Species-page viewer: large then original |
 | F5 | Opening | Can't scroll before the photo; scrolling during the photo works and is smooth (not laggy); no reload look at end | P0 | NOT STARTED | |
-| F6 | Species pages | Mark Seen button (and all buttons/colours) on species & other pages identical to the app's checklist cards | P1 | NOT STARTED | |
+| F6 | Species pages | Mark Seen button (and all buttons/colours) on species & other pages identical to the app's checklist cards | P1 | IMPLEMENTED (not deployed, needs Eduardo OK - visual) | App `sl-cardbtn shared` block copied by build_species.py into sp.css + country.css: Mark Seen/Seen, Want to see, View on map / See more info, Explore in 3D / Anatomy and the country/family/genus/region CTA now use the card buttons (measured identical colours, border, radius, font, light + dark); pages show Seen / Want-to-see state from this device (sl-web-state) |
 | F7 | Map | See regions/states etc.: don't grey out everything else; show regions only; when picking a region inside a country, other areas keep their normal colour (not grey) | P1 | NOT STARTED | |
 | F8 | Map | Hover tooltip after See regions: some spots show only the country — always show region + country | P1 | NOT STARTED | |
 | F9 | Map | See cities: many more cities, with the city name next to each dot | P1 | NOT STARTED | |
@@ -38,7 +38,7 @@ Last updated: 1 Dec 2026, v6.55.
 | F13 | Map | Satellite: whole map at the sharp zoomed-in quality without zooming; no blocky 'cubes' while tiles load | P1 | NOT STARTED | |
 | F14 | Map | Clicking a country with an enclave inside: the enclave must not be coloured | P1 | NOT STARTED | |
 | F15 | Map | Regions with no recorded species get a different colour — Eduardo will choose the colour | BLOCKED | BLOCKED | |
-| F16 | Updates | Never show recent updates again after 'stop showing' (remembered on the device, signed in or not); brief: remove the automatic Updates popup completely, keep All Updates in Settings | P0 | NOT STARTED | |
+| F16 | Updates | Never show recent updates again after 'stop showing' (remembered on the device, signed in or not); brief: remove the automatic Updates popup completely, keep All Updates in Settings | P0 | FUNCTIONALLY TESTED | The updates pop-up never opens by itself (any version; tested with seen v5.00 / v6.40 / none, 3 reloads: never - before: opened every time). Settings > About & Help > "All SnakeList updates" (all 500 versions, history kept) + Notifications row button. The old "stop showing" switch is gone (nothing left to stop); other "don't show again" choices are localStorage already |
 | F17 | Christmas | Countdown panel: presents along the bottom | P2 | NOT STARTED | |
 | F18 | Cabin | Stockings red; clicking a stocking gives presents | P1 | NOT STARTED | |
 | F19 | Cabin | Mistletoe on/above the Christmas tree | P2 | NOT STARTED | |
@@ -62,7 +62,7 @@ Last updated: 1 Dec 2026, v6.55.
 | G7 | Plus | Permanent Plus page + nav/account link, Free vs Plus, €4.99/yr auto-renew wording, status + Manage subscription; ad-free = planned | P1 | NOT STARTED |
 | G8 | Plus | Event archive for Plus (revisit past events) — expired limited rewards NEVER claimable, enforced on the server | P1 | NOT STARTED |
 | G9 | Plus | Lifecycle verification: purchase, webhook, persistence, renewal, cancel, failed payment, expiry (needs Eduardo for sandbox actions) | P0 | waiting for Eduardo |
-| G10 | Updates | Remove automatic Updates popup forever; keep All Updates in Settings; Update Videos library in Settings; newest video offered once (per account/device), never during opening/checkout/3D/tasks | P1 | NOT STARTED |
+| G10 | Updates | Remove automatic Updates popup forever; keep All Updates in Settings; Update Videos library in Settings; newest video offered once (per account/device), never during opening/checkout/3D/tasks | P1 | PART DONE: automatic Updates popup removed, All Updates in Settings (see F16); Update Videos library not started |
 | G11 | Video | First official SnakeList update film (real footage, captions, licensed music, MP4 1080p + thumbnail) | P2 | NOT STARTED |
 | G12 | Design | Coherent visual system (buttons, inputs, cards, tabs, dialogs, focus) — keep original colours | P1 | NOT STARTED |
 | G13 | Opening | Cinematic intro identity (snake imagery, S + tick, letters), Skip, quick for returning users | P2 | NOT STARTED |

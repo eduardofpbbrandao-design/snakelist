@@ -464,3 +464,48 @@ Looked at but kept (not dead or eating, and no better open photo): `naja-pallida
 - Species pages (`build_species.py`): the runtime photo finder now takes only an iNaturalist sighting annotated **Alive** (CC0/BY/BY-SA). Before, it fell back to iNaturalist's species photo and then the Wikipedia picture, which for rare species were often dead or museum snakes.
 - The app (`snakelist-synced.html`, cards without a built-in photo) still has that fallback (iNaturalist species photo, then Wikipedia, with no licence filter). This pass did not change app code; the three-line fix is waiting to be applied.
 
+
+## 2026-12-01 pass: the milk snake, and eating / dead / hurt / held photos again
+
+Eduardo: "the Milk snake photo still shows it eating a snake" (checklist F3), and re-scan every photo.
+
+### How the photos were checked
+
+- The *Lampropeltis triangulum* photo (Zac Peterson, iNat obs. 222365596) is on an observation with the iNaturalist field **Eating** - the milk snake swallowing another snake. Replaced.
+- **Every** iNaturalist photo SnakeList uses (2,872) was matched against all snake observations (Serpentes) with the observation field *Eating* (10,253), *Prey* / *Diet* / *Eaten by*, and against snake observations whose description or tags mention eating, prey, feeding, swallowing, meal, constricting, killed, dead, roadkill, DOR, injured, wounded, hurt, hand, holding, handled, caught, frog, toad, lizard, mouse, rat, bird, fish or egg (iNaturalist search, ~130,000 observations). 45 photos matched; every one was looked at.
+- **All 3,043 species photos** were also looked at by eye on numbered contact sheets (48 per sheet, 64 sheets) for eating, prey, dead, hurt, containers, open-mouth gapes and snakes held in a hand.
+- Replacements: research-grade, wild, CC0 / CC BY / CC BY-SA iNaturalist photos of the same species (name match, subspecies allowed), annotated Alive first, skipping any observation whose notes mention eating, prey, dead, killed, injured, held or captive; each viewed before import (`tools/import_photo_batch.py`).
+- Photos taken out on purpose are listed in `NOSHOW` (app and species pages), so the runtime photo finder for snakes without a built-in photo never brings them back.
+
+### Replaced (19)
+
+| species | reason | new photo | licence |
+|---|---|---|---|
+| `lampropeltis-triangulum` | eating another snake (observation field Eating) | Matt Felperin (iNat obs. [256890354](https://www.inaturalist.org/observations/256890354), [photo](https://www.inaturalist.org/photos/460696073)) | CC BY |
+| `rhabdophis-nigrocinctus` | eating a frog | Gerard Chartier ([photo](https://www.inaturalist.org/photos/102031724)) | CC BY |
+| `boaedon-capensis` | constricting a gecko | Andrew Deacon ([photo](https://www.inaturalist.org/photos/66358954)) | CC0 |
+| `hierophis-viridiflavus`, `coluber-viridiflavus` | notes: eating a frog (the 30 Nov replacement) | J Mark Earlam ([photo](https://www.inaturalist.org/photos/67465312)) | CC0 |
+| `coniophanes-schmidti` | holding prey (field Eating) | Jan Ebr & Ivana Ebrová ([photo](https://www.inaturalist.org/photos/581610676)) | CC BY |
+| `conophis-lineatus` | eating a lizard | Sebastián de Jesús Herrera Buenfil ([photo](https://www.inaturalist.org/photos/121633284)) | CC BY |
+| `leptophis-depressirostris` | eating a frog | John G. Phillips ([photo](https://www.inaturalist.org/photos/26169318)) | CC BY |
+| `micrurus-distans` | eating another snake | Francisco Farriols Sarabia ([photo](https://www.inaturalist.org/photos/495377)) | CC BY |
+| `pseudalsophis-occidentalis` | eating a lizard (field Eating) | Charlotte Kirchner ([photo](https://www.inaturalist.org/photos/556252592)) | CC BY |
+| `pseudalsophis-thomasi` | holding a lizard (field Eating) | miked2000 ([photo](https://www.inaturalist.org/photos/464706659)) | CC0 |
+| `sibon-argus` | eating a snail | Ewout Knoester ([photo](https://www.inaturalist.org/photos/463944819)) | CC BY-SA |
+| `helicops-angulatus` | being eaten by another snake (the observation is of the prey) | Ferhat Gundogdu ([photo](https://www.inaturalist.org/photos/90863860)) | CC0 |
+| `thamnophis-scalaris` | eating a lizard | Isaac Krone ([photo](https://www.inaturalist.org/photos/740722569)) | CC BY |
+| `tropidonophis-dendrophiops` | eating a frog | Wouter Beukema ([photo](https://www.inaturalist.org/photos/410634731)) | CC BY |
+| `lampropeltis-calligaster` | notes: injured juvenile | Paul O'Donnell ([photo](https://www.inaturalist.org/photos/103382713)) | CC BY |
+| `leptodeira-rhombifera` | held between fingers | Kai Squires ([photo](https://www.inaturalist.org/photos/255344568)) | CC BY |
+| `pareas-formosensis` | held in a hand | angryphyco ([photo](https://www.inaturalist.org/photos/513886114)) | CC BY |
+| `xenoxybelis-argenteus` | held on a gloved hand | Christopher Borges ([photo](https://www.inaturalist.org/photos/250507388)) | CC BY-SA |
+
+### Removed: eating or dead, and no open photo without it (6)
+
+`hebius-petersii` (eating a frog), `psammophis-sibilans` (holding a lizard), `chironius-diamantina` (frog in its mouth), `homalophis-gyii` (eating a fish), `lygophis-vanzolinii` (eating a tadpole), `tantilla-alticola` (notes: found dead in a pool). Their permission requests were taken out of `data/photo-permissions.json`.
+
+### Looked at and kept (no better open photo)
+
+- Held in a hand (about 80, mostly blind snakes and other small burrowers photographed in the hand by the researchers who found them): no CC0 / CC BY / CC BY-SA photo without a hand exists for 77 of them (list in the session notes: `afrotyphlops-elegans`, `amerotyphlops-*`, `anilios-*`, `atractus-*`, `tantilla-*`, `typhlops-*` ...). They stay until a better photo appears.
+- In a container or on crates: `hydrophis-semperi`, `philodryas-arnaldoi`, `atractus-indistinctus`, `dipsas-latifrontalis`, `pseudechis-papuanus`; open-mouth gape: `gomesophis-brasiliensis`, `leptophis-cupreus`; `protobothrops-xiangcheng` (in a bare hand) - no alternative.
+- Notes mention a problem the photo does not show: `rhamnophis-aethiopissa` (notes: killed by a bush-clearing team; the snake in the photo is coiled and alert - the only alternative is a distant, unclear photo), `oligodon-brevicauda` (notes: injured by a jeep; no injury visible), `hypsirhynchus-callilaemus` (caught by a cat), `lycodryas-granuliceps` and `lycophidion-laterale` (field Eating, no prey visible), `hydrophis-spiralis` (sea snake on a beach, alive).
