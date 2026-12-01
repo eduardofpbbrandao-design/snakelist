@@ -558,10 +558,29 @@
     bub.innerHTML = '<i class="xm-pt-arrow" aria-hidden="true"></i>' + (opt.title ? "<b>" + esc(opt.title) + "</b>" : "") + "<p>" + esc(text) + '</p><button type="button" class="xm-pt-ok">Got it</button>';
     D.body.appendChild(ring); D.body.appendChild(bub);
     var cur = { el: el, ring: ring, bub: bub, raf: 0 };
+    // v6.51 (Eduardo): a hint never sits on top of a 3D view or an open panel - it only shows while what it points
+    // at can actually be seen (on screen and not under anything); otherwise it waits, hidden, until it can
+    function seen(r) {
+      var DE = D.documentElement;
+      if (!r.width || !r.height || r.bottom < 0 || r.right < 0 || r.top > innerHeight || r.left > innerWidth) return false;
+      if ((DE.classList.contains("sl3d-lock") || D.querySelector(".sl3d-bd")) && !el.closest(".sl3d-bd, .sl3d")) return false;
+      if (!D.elementsFromPoint) return true;
+      var pts = [[.5, .5], [.25, .3], [.75, .3], [.25, .7], [.75, .7]];
+      for (var i = 0; i < pts.length; i++) {
+        var x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width * pts[i][0])), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height * pts[i][1]));
+        var hs = D.elementsFromPoint(x, y), top = null;
+        for (var j = 0; j < hs.length; j++) if (hs[j] !== ring && hs[j] !== bub && !bub.contains(hs[j])) { top = hs[j]; break; }
+        // (the thing itself, a part of it, or - for a drawing that takes no taps - what it sits in, so nothing covers it)
+        if (top && (top === el || el.contains(top) || top.contains(el))) return true;
+      }
+      return false;
+    }
     function place() {
       if (pt !== cur) return;
       if (!el.isConnected) { XM.unpoint(); return; }
-      var r = el.getBoundingClientRect(), pad = 6;
+      var r = el.getBoundingClientRect(), pad = 6, vis = seen(r);
+      ring.style.visibility = bub.style.visibility = vis ? "" : "hidden";
+      if (!vis) { cur.raf = requestAnimationFrame(place); return; }
       ring.style.left = (r.left - pad) + "px"; ring.style.top = (r.top - pad) + "px"; ring.style.width = (r.width + pad * 2) + "px"; ring.style.height = (r.height + pad * 2) + "px";
       var bw = bub.offsetWidth, bh = bub.offsetHeight, vw = innerWidth, vh = innerHeight;
       var below = r.bottom + 14 + bh < vh - 8 || r.top - 14 - bh < 8;
@@ -855,55 +874,9 @@
   }
   if (!XM.live && D.title && D.title.indexOf("Christmas preview") < 0) D.title += " · Christmas preview";
 
-  /* ================= the festive hover: a colour that rises up a button =================
-     On a computer, the button under the mouse fills from the bottom with a festive colour (a gold edge on top of it),
-     under its label, which keeps its own colour - so a button with a dark label fills with warm cream and gold, one
-     with a light label with Christmas red. It is moved by the mouse, not by a timer: leaving the button sends the
-     colour back down from wherever it got to, and crossing the button again carries on from there - it never jumps
-     back to the start. Only plain-coloured buttons get it (a button with a picture or gradient of its own keeps it,
-     and so do the ones that have their own hover, .sl-own-hov). Reduced motion: no rising, the colour just shows. */
-  function festiveHover() {
-    if (!window.matchMedia || !matchMedia("(hover: hover)").matches || !(window.CSS && CSS.registerProperty) || !Element.prototype.animate) return;
-    try { CSS.registerProperty({ name: "--xm-rise", syntax: "<percentage>", inherits: false, initialValue: "0%" }); } catch (e) {}
-    var SEL = 'button, [role="button"], a.btn, a[class*="btn"], .chip';
-    var EXCL = ".sl-own-hov, .xm-nohov, .sl-ev-door, #xm-welcome .xm-px, .xm-pill, svg, canvas, .sl3d-panel button, .leaflet-container button";
-    function lum(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ""); if (!m) return 1; var v = m[1].split(",").map(parseFloat); return (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255; }
-    function eligible(b) {
-      if (!b || b.disabled || b.getAttribute("aria-disabled") === "true" || b.closest(EXCL)) return false;
-      var r = b.getBoundingClientRect(); if (r.width < 24 || r.height < 20 || r.width > 520 || r.height > 120) return false;
-      var cs = getComputedStyle(b); if (cs.backgroundImage !== "none" && !b.classList.contains("xm-rise")) return false;
-      var m = /rgba?\(([^)]+)\)/.exec(cs.backgroundColor), a = m ? (m[1].split(",")[3] === undefined ? 1 : parseFloat(m[1].split(",")[3])) : 0;
-      return a > 0.04 || parseFloat(cs.borderTopWidth) > 0;
-    }
-    function go(b, up) {
-      var cur = parseFloat(getComputedStyle(b).getPropertyValue("--xm-rise")) || 0, to = up ? 100 : 0;
-      if (b.__xmA) { b.__xmA.cancel(); b.__xmA = null; }
-      if (up) { if (!b.classList.contains("xm-rise")) b.classList.toggle("xm-rise-dark", lum(getComputedStyle(b).color) > 0.55); b.classList.add("xm-rise"); }
-      if (RM.matches) { b.style.setProperty("--xm-rise", to + "%"); if (!up) b.classList.remove("xm-rise"); return; }
-      var ms = Math.max(120, Math.abs(to - cur) * (up ? 4.2 : 3.2));
-      var an = b.animate([{ "--xm-rise": cur + "%" }, { "--xm-rise": to + "%" }], { duration: ms, easing: up ? "cubic-bezier(.3,.7,.3,1)" : "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
-      b.__xmA = an;
-      an.onfinish = function () {
-        if (b.__xmA !== an) return;
-        b.style.setProperty("--xm-rise", to + "%"); an.cancel(); b.__xmA = null;
-        if (!up) { b.classList.remove("xm-rise", "xm-rise-dark"); b.style.removeProperty("--xm-rise"); }
-      };
-    }
-    var on = null; XM.hoverEligible = eligible;
-    D.addEventListener("pointerover", function (e) {
-      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-      var b = e.target.closest && e.target.closest(SEL); if (b && !eligible(b)) b = null;
-      if (b === on) return;
-      if (on) go(on, false);
-      on = b; if (b) go(b, true);
-    }, true);
-    D.addEventListener("pointerleave", function () { if (on) { go(on, false); on = null; } });
-    D.addEventListener("pointerout", function (e) { if (on && !e.relatedTarget) { go(on, false); on = null; } }, true);
-  }
-
   function start() {
     dressCover(); logo(); photoHat();
-    accents(); pill(); spIcons(); welcome(); festiveHover();
+    accents(); pill(); spIcons(); welcome(); // (v6.51: no festiveHover() - Eduardo asked for no rising colour on hover)
     if (XM.kind === "xm-app") { var n = 0; (function m() { if (!musicBtn() && n++ < 40) setTimeout(m, 250); })(); settingsHook(); }
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();

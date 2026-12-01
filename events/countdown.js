@@ -446,6 +446,34 @@
     if (FX) fxOff();
   }
 
+  /* ---------------- the last ten seconds of ANY countdown: SnakeList flashes (v6.51, Eduardo) ----------------
+     Whatever the banner counts to (the opening, Christmas Day, New Year...), in its final ten seconds: a big 10 ... 1 in
+     the middle of the screen (the New Year preview's design, in the event's colours; it never takes clicks and is read
+     out politely), the countdown box glows in time with it and the screen's edges flash softly once a second.
+     Reduce motion (or SnakeList's calm setting): no flashing or glowing at all - just the numbers.
+     Stands aside for the New Year preview's own 10 ... 1 and for the finale preview's big panel. */
+  var TEN = null, tenN = -1, EDGE = null;
+  function finalTen(st) {
+    var H = D.documentElement, left = st ? st.left : 0, n = Math.floor(left / SEC), ny = !!D.querySelector(".sl-ny-ten");
+    var other = ny || !!(FX && FX.isConnected && !FX.classList.contains("out"));
+    var show = !!st && left > 0 && n <= 10 && !D.hidden, on = show || ny;
+    H.classList.toggle("sl-ev-final10", on);
+    H.classList.toggle("sl-ev-final10-calm", EV.reducedMotion());
+    if (on && !EDGE) { EDGE = D.createElement("div"); EDGE.className = "sl-ev-edge"; EDGE.setAttribute("aria-hidden", "true"); D.body.appendChild(EDGE); }
+    else if (!on && EDGE) { EDGE.remove(); EDGE = null; }
+    // (whole seconds, as the box shows them: 10 ... 1 with its digits; in the last part-second only the flash goes on)
+    if (!show || other || n < 1) { if (TEN) { TEN.remove(); TEN = null; tenN = -1; } return; }
+    if (!TEN) {
+      TEN = D.createElement("div"); TEN.setAttribute("role", "status"); TEN.setAttribute("aria-live", "polite"); TEN.setAttribute("aria-atomic", "true");
+      TEN.innerHTML = '<span class="sl-ev-ten-k"></span><b></b>'; D.body.appendChild(TEN);
+    }
+    TEN.className = "sl-ev-ten sl-ev-t-" + st.ev.theme + (n <= 3 ? " last" : "");
+    var k = TEN.firstChild, lab = String(st.label || "").replace(/\s+in$/i, "");
+    if (k.textContent !== lab) k.textContent = lab;
+    if (n !== tenN) { tenN = n; var b = TEN.lastChild; b.textContent = n; b.classList.remove("tick"); void b.offsetWidth; b.classList.add("tick"); }
+  }
+  EV.finalTenEl = function () { return TEN; };
+
   /* ---------------- ticking ---------------- */
   function tick() {
     if (D.hidden) return;
@@ -454,6 +482,7 @@
     // the start is about 70 seconds away - see EV.finalePreview in core.js)
     if (EV.finalePreview) try { st = EV.countdownState(); finaleTick(st); } catch (e) { console.error(e); }
     try { banner(); panelTick(); } catch (e) { console.error(e); }
+    try { finalTen(st || EV.countdownState()); } catch (e) { console.error(e); }
   }
   setInterval(tick, 250);
   EV.on("tz", function () { lastKey = ""; pKey = "~"; tick(); });

@@ -416,7 +416,7 @@ details.sl-ev-more summary { cursor: pointer; font-weight: 600; }
 .sl-ev-rbox .sl-abar, .sl-ev-rbar { display: block; height: 6px; border-radius: 99px; background: var(--xr-tr) !important; overflow: hidden; }
 .sl-ev-rbox .sl-abar i, .sl-ev-rbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4FA866, var(--xr-fill)) !important; transition: width .8s var(--xr-ease); }
 .sl-ev-rbox.is-done .sl-abar i { background: linear-gradient(90deg, #6FC387, #9BE0A8) !important; }
-@media (hover: hover) { .sl-ev-rbox:hover { transform: translateY(-2px) scale(1.012); border-color: #6FA582 !important; box-shadow: inset 0 1px 0 rgba(245,245,234,.1), 0 8px 18px rgba(6,24,15,.28); } }
+@media (hover: hover) { .sl-ev-rbox:hover { border-color: #6FA582 !important; box-shadow: inset 0 1px 0 rgba(245,245,234,.1), 0 8px 18px rgba(6,24,15,.28); } }
 .sl-ev-rbox:active { transform: scale(.985); transition-duration: .12s; }
 /* achievement rows inside the Achievements panel */
 .sl-abadge.sl-ev-rbox .sl-aic { background: rgba(101,185,122,.16); color: #9BE0A8; position: relative; }
@@ -570,9 +570,9 @@ details.sl-ev-more summary { cursor: pointer; font-weight: 600; }
 .sl-ev-door { transition: transform .35s var(--xr-spring), filter .3s; }
 .sl-ev-door .leaf { transition: transform .6s cubic-bezier(.3,.9,.3,1), box-shadow .3s var(--xr-ease); }
 @media (hover: hover) {
-  .sl-ev-door:not(.is-locked):not(.is-closed):hover { transform: translateY(-3px) scale(1.07); z-index: 3; }
+  .sl-ev-door:not(.is-locked):not(.is-closed):hover { z-index: 3; }
   .sl-ev-door:not(.is-locked):not(.is-closed):hover .leaf { box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 8px 16px rgba(0,0,0,.4), 0 0 16px rgba(240,204,122,.45); }
-  .sl-ev-door.is-locked:hover { transform: scale(1.02); }
+  .sl-ev-door.is-locked:hover {}
 }
 .sl-ev-door:not(.is-locked):not(.is-closed):active { transform: translateY(-1px) scale(1.04); transition-duration: .12s; }
 /* buttons: lift on hover, press on click */
@@ -1092,10 +1092,10 @@ html.sl-calm .sl-ny-top b, html.sl-calm .sl-ny-cel h2, html.sl-calm .sl-ny-spk i
 .sl-ev-doors > .sl-ev-door.is-recovered .tag { display: none; }
 /* hover / press: the door comes forward a little and its leaf eases open a crack (doors you can use) */
 @media (hover: hover) {
-  .sl-ev-doors > .sl-ev-door:not(.is-locked):not(.is-closed):hover, .sl-ev-doors > .sl-ev-door.can-reserve:hover { transform: translateY(-3px) scale(1.035); z-index: 3; }
-  .sl-ev-doors > .sl-ev-door:is(.is-open, .is-missed, .is-ready, .can-reserve):hover .leaf { transform: rotateY(-14deg); box-shadow: inset 0 0 0 1px rgba(241,221,168,.5), 0 12px 20px rgba(0,0,0,.4), 0 0 16px rgba(240,204,122,.35); }
-  .sl-ev-doors > .sl-ev-door.is-locked:not(.can-reserve):hover { transform: translateY(-1px); }
-  .sl-ev-doors > .sl-ev-door.is-claimed:hover .leaf { transform: rotateY(-88deg); }
+  .sl-ev-doors > .sl-ev-door:not(.is-locked):not(.is-closed):hover, .sl-ev-doors > .sl-ev-door.can-reserve:hover { z-index: 3; }
+  .sl-ev-doors > .sl-ev-door:is(.is-open, .is-missed, .is-ready, .can-reserve):hover .leaf { box-shadow: inset 0 0 0 1px rgba(241,221,168,.5), 0 12px 20px rgba(0,0,0,.4), 0 0 16px rgba(240,204,122,.35); }
+  .sl-ev-doors > .sl-ev-door.is-locked:not(.can-reserve):hover {}
+  .sl-ev-doors > .sl-ev-door.is-claimed:hover .leaf {}
 }
 .sl-ev-doors > .sl-ev-door:not(.is-locked):not(.is-closed):active { transform: translateY(-1px) scale(1.01); transition-duration: .12s; }
 @media (max-width: 640px) {
@@ -1132,7 +1132,7 @@ html.sl-calm .sl-ny-top b, html.sl-calm .sl-ny-cel h2, html.sl-calm .sl-ny-spk i
 
 /* ---------- gentle, consistent hover lifts (no overshoot) ---------- */
 .sl-ev-xpanel .sl-ev-btn, .sl-ev-reveal .sl-ev-btn, .sl-ev-cta, .sl-ev-rbox { transition-timing-function: var(--x5-ease) !important; }
-@media (hover: hover) { .sl-ev-rbox:hover { transform: translateY(-2px); } }
+@media (hover: hover) { .sl-ev-rbox:hover {} }
 
 @media (prefers-reduced-motion: reduce) {
   .sl-ev-tile, .sl-ev-tile > svg:last-child, .sl-ev-doors > .sl-ev-door, .sl-ev-doors > .sl-ev-door .leaf { transition: none !important; }
@@ -1266,7 +1266,7 @@ body.sl-lounge-on .tabs .tab-btn.active:not(.nl-tab) .tab-n { color: inherit !im
 .nl-btn svg { flex: none; color: #E6CF97; }
 .nl-btn span { display: flex; flex-direction: column; min-width: 0; font: 600 14px/1.2 Inter, sans-serif; }
 .nl-btn small { font: 500 11.5px/1.25 Inter, sans-serif; color: rgba(205,213,225,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nl-btn:hover { border-color: rgba(230,207,151,.6); background: linear-gradient(180deg, rgba(230,207,151,.16), rgba(230,207,151,.05)); }
+.nl-btn:hover { border-color: rgba(230,207,151,.6); background-color: rgba(230,207,151,.1); } /* (v6.51: a colour, not a new gradient) */
 .nl-btn:focus-visible { outline: 3px solid #FBF8F1; outline-offset: 2px; }
 .nl-btn[aria-pressed="false"] { opacity: .7; } .nl-btn[aria-pressed="false"] svg { color: #8E9BAE; }
 @media (max-width: 860px) { .nl-ctrl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-ctrl .nl-btn:last-child { grid-column: 1 / -1; } }
@@ -1306,3 +1306,34 @@ html.sl-calm .nl-pin { animation: none; }
 .nl-rwl { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .nl-rwl .sl-ny-rwt small { white-space: normal; }
 .nl-gets { color: #F1DDA8 !important; }
+
+/* v6.51 (Eduardo: "make SnakeList flash in the last 10 seconds"): the final ten seconds of any countdown (events/countdown.js
+   finalTen) - a big 10 ... 1 in the middle (the New Year preview's design, here in the event's own colours; never takes
+   clicks), the countdown box glowing in time with it and a soft flash round the screen's edges once a second.
+   Reduce motion / calm: no flashing, no glow, no number pop - only the numbers. */
+.sl-ev-ten { position: fixed; left: 50%; top: 50%; z-index: 2590; transform: translate(-50%, -50%); pointer-events: none; display: grid; justify-items: center; gap: 4px;
+  width: min(62vw, 260px); aspect-ratio: 1; place-content: center; border-radius: 50%; color: #FFF8ED; text-align: center;
+  background: radial-gradient(circle, rgba(33,107,69,.95) 0%, rgba(18,61,42,.93) 62%, rgba(18,61,42,0) 72%);
+  filter: drop-shadow(0 10px 30px rgba(10,30,20,.45)); }
+.sl-ev-ten::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 2px solid rgba(216,183,106,.75); box-shadow: 0 0 24px rgba(216,183,106,.4), inset 0 0 24px rgba(169,46,62,.35); }
+.sl-ev-ten-k { position: relative; max-width: 80%; font: 700 11px/1.2 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #E9DFC6; }
+.sl-ev-ten b { position: relative; font: 800 clamp(64px, 20vw, 104px)/1 "SL Outfit", Inter, sans-serif; font-variant-numeric: tabular-nums; color: #F3DFA6; text-shadow: 0 0 22px rgba(216,183,106,.6); }
+.sl-ev-ten b.tick { animation: sl-ny-tick .9s cubic-bezier(.2,.7,.2,1); }
+.sl-ev-ten.last b { color: #FFF8ED; text-shadow: 0 0 28px rgba(169,46,62,.95), 0 0 10px rgba(243,223,166,.85); }
+.sl-ev-ten.sl-ev-t-newyear { background: radial-gradient(circle, rgba(27,37,89,.94) 0%, rgba(10,18,48,.92) 62%, rgba(10,18,48,0) 72%); }
+.sl-ev-ten.sl-ev-t-newyear::before { border-color: rgba(230,207,151,.65); box-shadow: 0 0 24px rgba(230,207,151,.35), inset 0 0 24px rgba(142,124,214,.3); }
+/* the screen's edges: a soft glow, once a second (only while a 10 ... 1 is showing) */
+.sl-ev-edge { position: fixed; inset: 0; z-index: 2589; pointer-events: none;
+  box-shadow: inset 0 0 70px 14px rgba(216,183,106,.55), inset 0 0 150px 30px rgba(169,46,62,.28); opacity: 0; animation: sl-ev-edge 1s ease-in-out infinite; }
+html.sl-ny .sl-ev-edge { box-shadow: inset 0 0 70px 14px rgba(230,207,151,.5), inset 0 0 150px 30px rgba(142,124,214,.3); }
+@keyframes sl-ev-edge { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+/* the countdown box (and the New Year card) glow in time */
+html.sl-ev-final10 #sl-ev-banner, html.sl-ev-final10 .sl-ny-card { animation: sl-ev-boxglow 1s ease-in-out infinite; }
+@keyframes sl-ev-boxglow { 0%, 100% { box-shadow: 0 0 0 0 rgba(216,183,106,0); } 45% { box-shadow: 0 0 0 3px rgba(216,183,106,.9), 0 0 28px 6px rgba(216,183,106,.55); } }
+@media (prefers-reduced-motion: reduce) {
+  .sl-ev-edge { display: none; }
+  html.sl-ev-final10 #sl-ev-banner, html.sl-ev-final10 .sl-ny-card, .sl-ev-ten b.tick { animation: none; }
+}
+html.sl-ev-final10-calm .sl-ev-edge, html.sl-calm .sl-ev-edge { display: none; }
+html.sl-ev-final10-calm #sl-ev-banner, html.sl-ev-final10-calm .sl-ny-card, html.sl-ev-final10-calm .sl-ev-ten b.tick,
+html.sl-calm.sl-ev-final10 #sl-ev-banner, html.sl-calm.sl-ev-final10 .sl-ny-card, html.sl-calm .sl-ev-ten b.tick { animation: none; }

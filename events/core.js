@@ -186,14 +186,27 @@
   D.addEventListener("sl-tz-changed", function () { WC = {}; EV.emit("tz", EV.tzName()); });
 
   /* ---------------- account (Firebase, through the app's own SL_FB) ---------------- */
-  var A = { uid: null, db: null, unsubSub: null };
+  var A = { uid: null, db: null, unsubSub: null, app: "" };
   EV.user = function () { var u = window.SL_FB && window.SL_FB.user && window.SL_FB.user(); return u || null; };
+  // v6.51: the person the header shows as signed in (Google or email), even while their Firebase account isn't connected -
+  // event UI uses this so it never says "Sign in" to someone who is. { name, kind, link: ""|"linking"|"linked"|"failed" }
+  EV.appUser = function () {
+    var F = window.SL_FB, a = F && F.appUser && F.appUser(); if (!a) return null;
+    return { name: a.name, kind: a.kind, link: (F.linkState && F.linkState()) || "" };
+  };
+  // the line shown instead of a Sign in button when the header is signed in but progress can't reach the account (yet)
+  EV.deviceOnlyNote = function (what) {
+    var a = EV.appUser(); if (!a) return "";
+    return a.link === "linking"
+      ? "Signed in as " + a.name + " - connecting your " + what + " to your account…"
+      : "Signed in as " + a.name + " - your " + what + " progress is saved on this device; syncing to your account is being switched on.";
+  };
   EV.db = function () { return window.SL_FB && window.SL_FB.load ? window.SL_FB.load() : Promise.reject(new Error("no accounts here")); };
   EV.serverTimestamp = function () { return window.firebase && firebase.firestore && firebase.firestore.FieldValue.serverTimestamp(); };
   function authTick() {
-    var u = EV.user(), id = u ? u.uid : null;
-    if (id === A.uid) return;
-    A.uid = id; S.real = false; S.realEnd = null;
+    var u = EV.user(), id = u ? u.uid : null, ap = EV.appUser(), ak = ap ? ap.name + "|" + ap.link : "";
+    if (id === A.uid) { if (ak !== A.app) { A.app = ak; EV.emit("app-user", ap); } return; }
+    A.uid = id; A.app = ak; S.real = false; S.realEnd = null;
     if (A.unsubSub) { try { A.unsubSub(); } catch (e) {} A.unsubSub = null; }
     // public mode: a subscription is only looked up once the Christmas event is live for everyone (EV.live) - and
     // then only the server-written customers/{uid}/subscriptions, never the preview's TEST switch
@@ -201,6 +214,7 @@
     EV.emit("auth", u); EV.emit("sub", EV.isSubscriber());
   }
   setInterval(authTick, 1500); setTimeout(authTick, 0);
+  D.addEventListener("sl-account-changed", function () { authTick(); });
 
   /* ---------------- subscription status ---------------- */
   var S = { real: false, realEnd: null };

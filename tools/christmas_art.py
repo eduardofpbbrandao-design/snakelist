@@ -283,8 +283,8 @@ LOGO_HAT = dict(cx=-6.5, cy=-16.0, width=37, angle=-15)
 # Northlight): a soft red velvet boot - a straight leg, a rounded heel that bulges out at the back, a foot that
 # widens a little towards a round, slightly turned-up toe - topped by a deep, fluffy white fur cuff that is wider than
 # the leg (about a quarter of the height), hung from a little loop at the back corner of the cuff, with a candy cane
-# and a small present peeking out of the top and a sprig of holly on the cuff. (ui-pass: white knit stripes round the leg and a white heel and toe,
-# as Eduardo asked.)
+# and a small present peeking out of the top and a sprig of holly on the cuff. (v6.51: plus white knit stripes round the leg,
+# inside its outline - nothing else changed, as Eduardo asked.)
 # Round 4 (Eduardo, 2026-11-26): "The stocking should be the check" - back to the stocking that IS the tick
 # (the round-3 stocking hanging beside the green tick is gone); the tick's own drawing is hidden while it is there.
 # It still sits where the tick goes and keeps the tick's silhouette: the long arm is the leg (cuff at its top end), the
@@ -345,15 +345,12 @@ def stocking_tick(outline=None, p="xms", tick=None):
             # velvet sheen down the leg and along the top of the foot
             '<path d="M-1.2-20.5L-1.1-7.5" stroke="#ff9aa6" stroke-width="1.1" opacity=".35"/>'
             '<path d="M-6.5-2.1C-9.5-2.3-12.2-3-14.4-2.6" stroke="#ff9aa6" stroke-width=".8" opacity=".3"/>'
-            # ui-pass (Eduardo, 2026-11-30: "the normal stripes of a stocking"): classic knit bands round the leg - white with a
-            # thin green line - and a white heel and toe cap (all inside the boot's outline; nothing else of the stocking changed)
+            # v6.51 (Eduardo: only ADD stripes, keep the v6.48 stocking): white knit bands with a thin green line round the leg,
+            # clipped inside the boot's own outline - the outline, colours, cuff, heel and toe are exactly as in v6.48
             '<g stroke="none">'
             '<rect x="-4" y="-19.4" width="8" height="1.5" fill="#fbf6ee" opacity=".95"/><rect x="-4" y="-17.6" width="8" height=".45" fill="#2f8a5a"/>'
             '<rect x="-4" y="-14.6" width="8" height="1.5" fill="#fbf6ee" opacity=".95"/><rect x="-4" y="-12.8" width="8" height=".45" fill="#2f8a5a"/>'
             '<rect x="-4" y="-9.8" width="8" height="1.5" fill="#fbf6ee" opacity=".95"/>'
-            '<path d="M2.2-3.6C3.9-3.2 5.3-2 5.3-.6C5.3 1.6 3.6 3.1 1.2 3.5L1.1-.4C1.6-1.6 2-2.6 2.2-3.6Z" fill="#fbf6ee" opacity=".93"/>'
-            '<path d="M-14.6-4.4C-17.3-3.9-18.4-.4-16.9 1.6C-16 2.8-14.2 3.3-12 3.4C-12.6 1.2-12.7-1.6-11.6-4.4C-12.6-4.6-13.6-4.6-14.6-4.4Z" fill="#fbf6ee" opacity=".93"/>'
-            '<path d="M-11.6-4.4C-12.7-1.6-12.6 1.2-12 3.4M1.1-.4C1.6-1.6 2-2.6 2.2-3.6" fill="none" stroke="#2f8a5a" stroke-width=".4"/>'
             '</g>'
             # soft folds where the velvet bends at the ankle, and the rounded heel and toe in shade
             '<path d="M-2.4-4.4C-.8-3.2 1.2-3.3 2.6-4.6M-2.2-6.6C-.9-5.6.8-5.6 2.4-6.6" stroke="#5c0a16" stroke-width=".55" opacity=".45"/>'

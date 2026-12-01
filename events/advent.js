@@ -51,8 +51,17 @@
       var s = res[0].exists ? res[0].data() : {}, doors = {};
       res[1].forEach(function (d) { var x = d.data(); doors[x.day] = { at: tsMs(x.at), via: x.via, run: x.run, ahead: x.ahead, bonus: x.bonus }; });
       ST.state = L.norm({ doors: doors, earned: s.earned, earnedUsed: s.earnedUsed, subUsed: s.subUsed });
-      ST.loaded = true; changed(); return ST.state;
+      ST.loaded = true; changed(); setTimeout(carryToday, 0); return ST.state;
     }).catch(function (e) { ST.err = "Couldn't load your Advent Calendar from your account (" + (e.code || e.message) + ")."; ST.loaded = true; changed(); return ST.state; });
+  }
+  // v6.51: today's door opened on this device before the account was connected is opened on the account too (it is
+  // still its own day, so the server accepts it with no skip). The device copy is never changed or removed.
+  function carryToday() {
+    if (ST.kind !== "account" || ST.busy) return;
+    var now = EV.time.now(); if (now == null) return;
+    var t = L.today(E, now), loc = L.norm(EV.ls.get(lsKey("local"), null)), c = loc.doors && loc.doors[t];
+    if (!c || c.via !== "day" || L.status(E, ST.state, t, now) !== "open") return;
+    claim(t, "day").catch(function () {});
   }
   function reasonText(r) {
     return {
@@ -115,6 +124,8 @@
   function modeNote() {
     if (ST.kind === "test") return EV.testBadge() + '<p class="sl-ev-muted">Test progress is kept apart from your real calendar, in this browser only.</p>';
     // the notice in big letters, the Sign in button next to it (not inside)
+    // v6.51: signed in (the header shows the account) but the account service isn't connected for it (yet): never "Sign in"
+    if (ST.kind === "local" && EV.appUser()) return '<div class="sl-ev-note sl-ev-signed-device" data-signed="device">' + ic("check", 13) + " " + esc(EV.deviceOnlyNote("Advent Calendar")) + "</div>";
     if (ST.kind === "local") return '<div class="sl-ev-signin"><div class="sl-ev-note warn sl-ev-signin-note"><b>Sign in to save your Advent Calendar.</b>' +
       "<span>Until then, the doors you open are kept on this device only.</span></div>" +
       '<button type="button" class="sl-ev-btn pri sl-ev-signin-btn" data-act="signin">Sign in</button></div>';
@@ -510,6 +521,7 @@
   /* ---------------- keeping in step ---------------- */
   function changed() { render(); paintCabin(); if (IP && IP.isConnected) IP.querySelector(".sl-ev-body").innerHTML = invHtml(); EV.emit("advent", ST.state); }
   EV.on("auth", function () { load(); });
+  EV.on("app-user", function () { render(); paintCabin(); });
   EV.on("mode", function () { load(); });
   EV.on("sub", function () { render(); paintCabin(); });
   EV.on("time", function () { render(); });
