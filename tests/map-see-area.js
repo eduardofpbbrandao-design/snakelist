@@ -128,7 +128,8 @@ async function run(theme, phone) {
   ok(!(await has(-69.2, 45.3)) && !(await has(-81.2, 27.5)) && !(await has(-100, 40)), 'not in Maine, the Florida peninsula or the Great Plains (the range, not whole states)');
   await shotMap('2-pennsylvania-timber-rattlesnake');
   await p.click('#ak-close'); await p.waitForTimeout(400);
-  ok(await p.evaluate(() => document.getElementById('map-legend').hidden && /Pennsylvania/.test(document.getElementById('cp-title').textContent)), 'after Close, Pennsylvania is still picked (one state: no fewer/more key - v5.78)');
+  // (F7, 1 Dec: with one state picked the other states keep their shades, so the fewer/more key stays - it was hidden since v5.78)
+  ok(await p.evaluate(() => !document.getElementById('map-legend').hidden && /Pennsylvania/.test(document.getElementById('cp-title').textContent)), 'after Close, Pennsylvania is still picked (the other states keep their shades and their key - F7)');
   await shotMap('2b-after-close-states-back');
 
   // ---- 3. Florida -> Burmese python (brought by people)

@@ -1104,6 +1104,12 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
   .map-legend[hidden] { display: none; }
   .legend-row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend-row[hidden] { display: none; } /* (a row the key doesn't need - "Fewer" with every place alike - showed anyway) */
+  /* F22: a small map (a phone, a narrow window) gets a small key - short words in one line, so it never covers the map */
+  .map-legend.lg-compact { flex-direction: row; flex-wrap: wrap; gap: 2px 9px; padding: 4px 8px; font-size: 9.5px; border-radius: 8px;
+    max-width: calc(100% - 20px); box-sizing: border-box; }
+  .map-legend.lg-compact .legend-row { gap: 4px; }
+  .map-legend.lg-compact .legend-dot { width: 8px; height: 8px; }
   .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto;
     border: 1px solid rgba(255,255,255,0.5); }
   .globe-busy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -13223,7 +13229,9 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     // world cities, biggest first; each carries its state/province where this checklist has one
     CITY_COUNTRY.forEach((r) => push(r[0], r[1], r[4] || "C:" + r[1]));
     Object.keys(STATE_CITIES).forEach((code) => STATE_CITIES[code].forEach((c) => push(c[0], "United States", "US:" + code)));
-    CITY_LIST = out;
+    // F1 (Eduardo): the city list in A-Z order (accents and case ignored); cities with the same name keep the bigger first
+    const coll = new Intl.Collator(undefined, { sensitivity: "base", ignorePunctuation: true }); // (‘Ajlūn goes with the A's)
+    CITY_LIST = out.map((o, i) => [o, i]).sort((a, b) => coll.compare(a[0].name, b[0].name) || a[1] - b[1]).map((x) => x[0]);
     return CITY_LIST;
   }
   function makePicker(inputId, menuId, chipsId, opts) {
@@ -15212,14 +15220,35 @@ window.SL_GEO_READY = new Promise(function (res) {
       : "More recorded species" + (mx ? " (" + mx + ")" : "");
     document.getElementById("legend-dot-off").parentNode.lastChild.textContent = "No living species recorded (not the same as absent)";
     document.getElementById("legend-dot-off").parentNode.hidden = false;
-    // (v5.78: not with one state tapped - only that state is coloured then, so there is no scale to explain)
-    var onePicked = statesMode && pickedProvince && !(window.SL_HEAT_IS_ON && window.SL_HEAT_IS_ON()) && !(typeof multiOn === "function" && multiOn());
-    document.getElementById("map-legend").hidden = (onePicked && !citiesShown) || !(statesMode || citiesShown || (typeof multiOn === "function" && multiOn()));
+    // (F7: with one state tapped the others keep their shades too, so the key stays)
+    document.getElementById("map-legend").hidden = !(statesMode || citiesShown || (typeof multiOn === "function" && multiOn()));
+    legendFit();
     var hint = document.querySelector(".globe-hint");
     var touchy = window.matchMedia && matchMedia("(pointer: coarse)").matches;
     if (hint) hint.innerHTML = (touchy ? "Drag to explore &middot; pinch to zoom &middot; " : "Drag to explore &middot; scroll to zoom &middot; ") +
       (statesMode ? (touchy ? "tap a " : "click any ") + subdivWord(statesMode, true, true) + " to see its species" : (touchy ? "tap a country" : "click any country"));
   }
+  // F22 (Eduardo: the colour key covered the map when the map is small): on a small map the key goes compact -
+  // short words, small type, one line - and back to the full key on a big one. Each row keeps its full words.
+  function legendShort(t) {
+    return t.replace(/^No living species recorded.*$/, "None recorded").replace(/^(Fewer|More) (recorded |living )?species/, "$1")
+      .replace(/^(Fewer|More) iNaturalist sightings/, "$1 sightings").replace(/^Recorded here \((\d+) species in each\)/, "Recorded ($1 each)");
+  }
+  function legendFit() {
+    var lg = document.getElementById("map-legend"), st = document.getElementById("globe-stage");
+    if (!lg || !st) return;
+    var r = st.getBoundingClientRect(), small = r.width < 620 || r.height < 380;
+    lg.classList.toggle("lg-compact", small);
+    [].slice.call(lg.querySelectorAll(".legend-row")).forEach(function (row) {
+      var tn = row.lastChild; if (!tn || tn.nodeType !== 3) return;
+      if (tn.textContent !== row._shown) row._full = tn.textContent; // (new words written since)
+      var want = small ? legendShort(row._full) : row._full;
+      if (tn.textContent !== want) tn.textContent = want;
+      row._shown = want;
+      if (small && want !== row._full) row.title = row._full; else row.removeAttribute("title");
+    });
+  }
+  if (window.ResizeObserver && document.getElementById("globe-stage")) new ResizeObserver(function () { legendFit(); }).observe(document.getElementById("globe-stage"));
   var lon0 = 10, lat0 = 18, selected = null, ready = false;
   // real admin-1 boundaries for the handful of non-US countries this checklist has actual
   // state/province-level species data for (see data-provinces on the cards) - sourced from
@@ -16293,7 +16322,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   };
   // what is under a point (the country's code and, with its states shown, the state)
   window.SL_MAP_PLACE_AT = function (lon, lat) {
-    var cc = POLY ? pick(lon, lat) : null, st = cc ? provinceAt(cc, lon, lat) : null;
+    var cc = POLY ? pick(lon, lat) : null, st = cc ? provinceNear(cc, lon, lat) : null;
     return cc ? { cc: cc, name: NAME[cc] || TITLE[cc] || cc.toUpperCase(), ids: ((BYCODE && BYCODE[cc]) || []).map(function (sp) { return sp.id; }), st: st ? (cc === "us" && window.STATE_NAME && window.STATE_NAME[st.code]) || st.name : null, stKey: st ? st.code || st.name : null } : null;
   };
   // v5.78: in the full screen map the species panel across the bottom covered the 3D button and the colour key
@@ -16478,7 +16507,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       // squeezed across it: it goes beside its main landmass, where it covers nothing
       if (!big.dot) {
         var ba = to(big.w, big.no), bb = to(big.e, big.s);
-        var onSel = function (lo, la) { var c = pick(lo, la); return c === selected || ENCLAVE[c] === selected; };
+        var onSel = function (lo, la) { return pick(lo, la) === selected; }; // (not on Lesotho inside South Africa: F14)
         // its middle is too narrow for the name (Greece, Morocco, Chile...): look across the
         // country for the spot nearest the middle where the whole name lies on its land, before
         // ever putting it beside the country (where it used to land on a neighbour) - v4.50
@@ -16780,7 +16809,15 @@ window.SL_GEO_READY = new Promise(function (res) {
       fillDots(to, wantHI, 2.2);
     }
     if (selected && !heatNow && !areaShow) {
-      var wantSel = function (r) { return r.code === selected || ENCLAVE[r.code] === selected; };
+      // F14 (Eduardo): the country only - a country inside it (Lesotho in South Africa, San Marino and the Vatican
+      // in Italy) is not coloured with it; its border with it still gets the picked country's line below
+      var wantSel = function (r) { return r.code === selected; };
+      // (the outline of the country around them runs round them too: they are cut out of its fill)
+      var encl = Object.keys(ENCLAVE).filter(function (c) { return ENCLAVE[c] === selected; }), holed = false;
+      if (encl.length && window.Path2D) {
+        shapePath(to, function (r) { return encl.indexOf(r.code) >= 0; }, stride);
+        if (LASTP) { var cutP = new Path2D(); cutP.rect(-50, -50, sizeW + 100, sizeH + 100); cutP.addPath(LASTP); ctx.save(); ctx.clip(cutP, "evenodd"); holed = true; }
+      }
       shapePath(to, wantSel, stride);
       // fully opaque, so this is the exact same solid color as the "See countries" modal's
       // fill - any transparency here would blend with the land underneath and look different
@@ -16788,6 +16825,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       ctx.fillStyle = onColor;
       if (!(islandsOn && islScope === selected)) FILL();
       fillDots(to, wantSel, 2.6);
+      if (holed) ctx.restore();
     }
     // every border, once, on top of the colours - one colour, one line per edge
     // (close up with Sightings on, OpenStreetMap's own coasts and borders are drawn in this same
@@ -16885,7 +16923,9 @@ window.SL_GEO_READY = new Promise(function (res) {
   // (close up it stays at full detail while dragging too: a coarser coast there jumped visibly)
   // v4.67: more detail sooner - the coarsest outlines made coasts lumpy and spiky even at the
   // world view, so the world view uses the middle level and the full 1:10m outlines from zoom 3.5
-  function detailLevel() { var l = fz < 3.5 ? 1 : 2; return dragging && fz < 20 ? Math.max(0, l - 1) : l; }
+  // F11 (Eduardo: holding the map down hid islands): no coarser level while dragging any more - the small islands
+  // (data/islands.js) only exist from a level up, so a drag or a held finger made them blink out until it let go
+  function detailLevel() { return fz < 3.5 ? 1 : 2; }
   // Natural Earth outlines: each country's shape is built once per detail level as a Path2D
   // in plain lon/lat units, then painted at any zoom with a single scale + shift - instead
   // of re-projecting a quarter of a million points in script on every frame
@@ -17556,8 +17596,6 @@ window.SL_GEO_READY = new Promise(function (res) {
     var maxN = 0;
     tally.forEach(function (n) { if (n > maxN) maxN = n; });
     var css = getComputedStyle(document.documentElement);
-    var offColor = css.getPropertyValue("--map-off").trim() || "#c9ccbb";
-    var seaColor = css.getPropertyValue("--map-sea").trim() || "#dbe4ea";
     var heatOn = window.SL_HEAT_IS_ON && window.SL_HEAT_IS_ON();
     var pp = provPaths(cc), M = pp ? viewMatrix() : null, v = viewLL(), lvl = detailLevel();
     var fade = pickedProvince && list.indexOf(pickedProvince) >= 0;
@@ -17573,23 +17611,14 @@ window.SL_GEO_READY = new Promise(function (res) {
       // no sourced species for this state yet - reads as plain unhighlighted land rather than
       // stretching the gradient down to a misleadingly "some, but very few" light green
       ctx.fillStyle = n > 0 ? (heatOn ? window.SL_HEAT_COLOR(0.06 + 0.94 * Math.log(1 + n) / Math.log(1 + Math.max(1, maxN))) : stateShadeColor(maxN ? n / maxN : 0)) : NO_SPECIES_COLOR; // "No species recorded": one solid grey, never white or see-through
-      // v5.78: one state tapped - only it is coloured (the picked green); the others are plain land with their
-      // lines, still there to tap (Undo brings the shading by number of species back)
-      if (fade && !heatOn) ctx.fillStyle = s === pickedProvince ? mapOnColor() : offColor;
+      // one state tapped: it takes the picked green (F7, Eduardo: the others keep their own colours - they used to
+      // turn plain grey land, or go under a grey wash with the heatmap on)
+      if (fade && !heatOn && s === pickedProvince) ctx.fillStyle = mapOnColor();
       if (path) ctx.fill(path); else ctx.fill();
-      // with a state tapped, every other state steps back under a wash of the map's own sea
-      // colour (pale in day mode, deep green at night) so the tapped one is easy to find -
-      // plain transparency would let the selected country's solid green show through instead
-      if (fade && heatOn && s !== pickedProvince) {
-        ctx.globalAlpha = 0.6;
-        ctx.fillStyle = seaColor;
-        if (path) ctx.fill(path); else ctx.fill();
-        ctx.globalAlpha = 1;
-      }
       if (it && lines) lines.addPath(stateOnScreen(it, lvl, M, true));
-      else { ctx.strokeStyle = STATE_LINE(fade && !heatOn); ctx.lineWidth = lineW(1); if (it) ctx.stroke(stateOnScreen(it, lvl, M, true)); else ctx.stroke(); }
+      else { ctx.strokeStyle = STATE_LINE(false); ctx.lineWidth = lineW(1); if (it) ctx.stroke(stateOnScreen(it, lvl, M, true)); else ctx.stroke(); }
     });
-    if (lines) lineStroke(1, lines, clip, STATE_LINE(fade && !heatOn));
+    if (lines) lineStroke(1, lines, clip, STATE_LINE(false));
     // the clicked state gets a thin line in the bright green the Seen styling lifts to -
     // light enough to read on dark-green states too. Drawn last so no neighbour paints over it.
     if (fade) {
@@ -17634,6 +17663,34 @@ window.SL_GEO_READY = new Promise(function (res) {
     }
     return best;
   }
+  // F8 (Eduardo: with the regions shown, some spots named only the country): the state shapes are fitted to the
+  // country's outline but leave thin gaps along some coasts and borders, and the small islands the country's outline
+  // has - and the pointer counts as on the picked country a few pixels out over its thick outline (atSeen). A point
+  // there is the country's but in none of its states, so the tip said just "France" and a tap there even switched the
+  // states off. Such a point now goes to the nearest state (sure: the caller already knows it is on this country).
+  var _pnear = { k: "", v: null };
+  function provinceNear(cc, lon, lat, sure) {
+    var hit = provinceAt(cc, lon, lat);
+    if (hit || (!sure && pick(lon, lat) !== cc)) return hit;
+    var key = cc + "|" + lon.toFixed(3) + "|" + lat.toFixed(3);
+    if (_pnear.k === key) return _pnear.v;
+    var list = cc === "us" ? US_STATES : (getCountryProvinces()[cc] || []), kx = Math.cos(lat * Math.PI / 180), best = null, bestD = 4; // (within 2 degrees)
+    for (var i = 0; i < list.length; i++) {
+      var rings = list[i].rings || [];
+      for (var j = 0; j < rings.length; j++) {
+        var ring = rings[j];
+        for (var a = 0, b = ring.length - 1; a < ring.length; b = a++) {
+          // distance to the edge a-b (lon squeezed by the latitude, so it's a fair distance)
+          var ax = (ring[b][0] - lon) * kx, ay = ring[b][1] - lat, bx = (ring[a][0] - lon) * kx, by = ring[a][1] - lat;
+          var dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0;
+          var ex = ax + t * dx, ey = ay + t * dy, d = ex * ex + ey * ey;
+          if (d < bestD) { bestD = d; best = list[i]; }
+        }
+      }
+    }
+    _pnear = { k: key, v: best };
+    return best;
+  }
 
   // pans/zooms so the given lon/lat box fills the view (with a little padding), using the
   // exact same math flatBox()/toFlat() use to go the other way. Animated by default - an
@@ -17670,6 +17727,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     return url;
   };
   window.SL_MAP_REDRAW = function () { invalidate(); };
+  // (for the map tests: which layers are on - the city dots on the map, the states shown, the islands)
+  window.SL_MAP_LAYERS = function () { return { cities: PINS.filter(function (p) { return p.cityPick || p.cityDot; }).length, states: statesMode || (multiOn() ? "search" : false), islands: islandsOn ? (islScope || "world") : false }; };
   // zoom in round a point on the map (screen x/y) - a cluster of sightings opens up this way
   window.SL_MAP_ZOOM_AT = function (k, x, y) { zoomAt(k, x, y); };
   // can the map zoom in any closer? (a cluster that can't split any more lists its records)
@@ -17777,7 +17836,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   window.SL_MAP_STATE_AT = function (sx, sy) {
     if (!statesMode || !POLY) return null;
     var b = flatBox(), lon = (sx - b[0]) / b[2] * 360 - 180, lat = 90 - (sy - b[1]) / b[3] * 180;
-    var s = provinceAt(statesMode, lon, lat);
+    var s = provinceNear(statesMode, lon, lat);
     if (!s) return null;
     var list = statesMode === "us" ? US_STATES : (getCountryProvinces()[statesMode] || []), i = list.indexOf(s), tally = provinceTally(statesMode);
     return { cc: statesMode, name: statesMode === "us" ? ((window.STATE_NAME && window.STATE_NAME[s.code]) || s.code) : s.name,
@@ -18182,7 +18241,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
 
   function drawPins() {
-    var b = flatBox(), placed = [];               // names already written, so none land on top of another
+    var b = flatBox(), placed = [], cityN = [];   // names already written, so none land on top of another
     var toScreen = function (p) { return [b[0] + (p.lon + 180) / 360 * b[2], b[1] + (90 - p.lat) / 180 * b[3]]; };
     for (var i = 0; i < PINS.length; i++) {
       if (PINS[i].fromSearch && markMuted(PINS[i])) { PINS[i].screen = null; continue; } // see searchMuted
@@ -18205,6 +18264,7 @@ window.SL_GEO_READY = new Promise(function (res) {
         ctx.beginPath(); ctx.arc(s[0], s[1], 3.6, 0, TAU);
         ctx.fillStyle = PINS[i].color || mapOnColor(); ctx.fill();
       }
+      if (isCity) { cityN.push(PINS[i]); placed.push([s[0] - 5, s[1] - 5, s[0] + 5, s[1] + 5]); } // (names keep off the other dots)
       if (isCity ? PINS[i] === labelPin : fz > 1.6) {
         ctx.font = labelFont(600);
         var lh = labelPx(), lw = ctx.measureText(PINS[i].area).width, box = [s[0] + 8, s[1] - lh * 0.75, s[0] + 12 + lw, s[1] + lh * 0.7];
@@ -18226,6 +18286,41 @@ window.SL_GEO_READY = new Promise(function (res) {
         ctx.fillText(PINS[i].area, tx, s[1] + 4);
       }
     }
+    // F9: every city dot's name beside it, in smaller type - right of the dot, else left, above or below - wherever
+    // it covers no other name, dot or the map's own names; the cities with the most snakes come first, so when names
+    // have to give way it's the smaller ones'. The tapped city keeps its big name (above).
+    if (!cityN.length || OVB) return;
+    var cpx = Math.max(10.5, Math.min(sizeW < 520 ? 12 : 14, labelPx() - 3)), chh = cpx * 0.62;
+    ctx.save();
+    ctx.font = "600 " + cpx + "px Inter, sans-serif"; ctx.textAlign = "left"; ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(2.6, cpx / 3.6); ctx.strokeStyle = "rgba(0,0,0,0.6)"; ctx.fillStyle = "#ffffff";
+    // (and never under the map's own buttons, panels or key)
+    var sr0 = stage.getBoundingClientRect();
+    [].slice.call(stage.querySelectorAll(".hm-panel, .map-tools, .layers-wrap, .globe-zoom, .country-panel, .heat-search, .globe-btns, .sg-pop, .sp-info-wrap, .globe-hint, .map-legend, .sg-note, .sg-key, .td-toggle, #td-toggle")).forEach(function (el) {
+      if (el.hidden || el.classList.contains("docked") || el.offsetParent === null) return;
+      var r = el.getBoundingClientRect(); if (r.width && r.height) placed.push([r.left - sr0.left - 3, r.top - sr0.top - 3, r.right - sr0.left + 3, r.bottom - sr0.top + 3]);
+    });
+    var free = function (bx) {
+      if (bx[0] < 2 || bx[2] > sizeW - 2 || bx[1] < 2 || bx[3] > sizeH - 2) return false;
+      for (var q = 0; q < placed.length; q++) { var o = placed[q]; if (bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1]) return false; }
+      return lblFree(bx);
+    };
+    for (var ci = 0; ci < cityN.length; ci++) {
+      var cp = cityN[ci], cs = cp.screen;
+      if (cp === labelPin || !cs || cs[0] < -40 || cs[0] > sizeW + 40 || cs[1] < -20 || cs[1] > sizeH + 20) continue;
+      var cw = cp._tw && cp._tf === cpx ? cp._tw : (cp._tw = ctx.measureText(cp.area).width, cp._tf = cpx, cp._tw);
+      // (clear of the dot's own 7 px booking in LBL - lblReservePins)
+      var opts = [[cs[0] + 9, cs[1]], [cs[0] - 9 - cw, cs[1]], [cs[0] - cw / 2, cs[1] - chh - 8.5], [cs[0] - cw / 2, cs[1] + chh + 8.5]];
+      for (var oi = 0; oi < opts.length; oi++) {
+        var ox = opts[oi][0], oy = opts[oi][1], ob = [ox - 2, oy - chh - 1, ox + cw + 2, oy + chh + 1];
+        if (!free(ob)) continue;
+        placed.push(ob); LBL.push(ob);
+        ctx.strokeText(cp.area, ox, oy + cpx * 0.36);
+        ctx.fillText(cp.area, ox, oy + cpx * 0.36);
+        break;
+      }
+    }
+    ctx.restore();
   }
 
   // ---- clicking ----------------------------------------------------------------------------------
@@ -19728,7 +19823,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       // with "See states" on (for the country or for a search), the state under the pointer and its count
       var msPer = !(statesMode && code === statesMode) && multiOn() ? multiCounts().per[code] : null;
       if ((statesMode && code === statesMode) || msPer) {
-        var bx = flatBox(), st = provinceAt(code, (x - bx[0]) / bx[2] * 360 - 180, 90 - (y - bx[1]) / bx[3] * 180);
+        var bx = flatBox(), st = provinceNear(code, (x - bx[0]) / bx[2] * 360 - 180, 90 - (y - bx[1]) / bx[3] * 180, true);
         if (st) {
           txt = (code === "us" ? ((window.STATE_NAME && window.STATE_NAME[st.code]) || st.code) : st.name) + ", " + txt;
           var stList = msPer ? ((provPaths(code) || {}).list || []) : code === "us" ? US_STATES : (getCountryProvinces()[code] || []), si = stList.indexOf(st);
@@ -19828,13 +19923,13 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (areaShow) { var onPlace = pin || atSeen(mx, my); areaClear(); if (!onPlace) return; }
       var bx = flatBox();
       var picked = statesMode && !pin
-        ? provinceAt(statesMode, (mx - bx[0]) / bx[2] * 360 - 180, 90 - (my - bx[1]) / bx[3] * 180)
+        ? provinceNear(statesMode, (mx - bx[0]) / bx[2] * 360 - 180, 90 - (my - bx[1]) / bx[3] * 180, atSeen(mx, my) === statesMode)
         : null;
       // "See states" on for a search: a state in any of its lit-up countries can be tapped too
       var multiPick = null;
       if (!pin && !picked && multiOn()) {
         var tlon = (mx - bx[0]) / bx[2] * 360 - 180, tlat = 90 - (my - bx[1]) / bx[3] * 180, tcc = pick(tlon, tlat);
-        if (tcc && tcc !== statesMode && multiCounts().per[tcc]) { var tst = provinceAt(tcc, tlon, tlat); if (tst) multiPick = [tcc, tst]; }
+        if (tcc && tcc !== statesMode && multiCounts().per[tcc]) { var tst = provinceNear(tcc, tlon, tlat); if (tst) multiPick = [tcc, tst]; }
       }
       var cityOn = PINS.some(function (p) { return p.cityPick || p.cityDot; });
       if (pin && (pin.cityPick || pin.cityDot)) {
@@ -19983,7 +20078,15 @@ window.SL_GEO_READY = new Promise(function (res) {
     else if (statesMode && pickedProvince && panelKind !== "prov") fillProvince(statesMode, pickedProvince);
     document.getElementById("country-panel").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  // F10 (Eduardo: See states -> See cities -> Hide states -> See states still showed the cities): each of the layer
+  // buttons (states, cities, islands) puts away the layers that went with what was shown before, so nothing is left
+  // over from it - which ones: see each button
+  function cityLayerOn() { return PINS.some(function (p) { return p.cityPick || p.cityDot; }); }
+  function islandsOff() { if (islandsOn) { setIslands(false); islScope = null; islProv = null; } }
   document.getElementById("see-provinces").addEventListener("click", function () {
+    // showing or hiding the states: the cities and islands shown with the old view go
+    if (cityLayerOn()) clearCities();
+    islandsOff();
     showProvinces();
     var btn = document.getElementById("see-provinces");
     // real state/province boundaries only exist for the US and a handful of other countries
@@ -20057,12 +20160,18 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (TOPP) {
       var nm = nmOf(TOPP);
       // a tie is said as a tie: no single place is "the one with the most"
-      top.textContent = TOPP.allSame > 1 ? "All " + TOPP.allSame + " with species have " + TOPP.n + " each" : TOPP.ties > 0 ? "Most species (" + TOPP.n + "): " + nm + " and " + TOPP.ties + " more tied" : "Most species: " + nm + " (" + TOPP.n + ")";
-      top.title = TOPP.ties > 0 ? (TOPP.ties + 1) + " places are tied with " + TOPP.n + " living species each - tap to choose one" : "Go to " + nm + ", the " + subdivWord(TOPP.cc, true) + " with the most living species";
+      // F23 (Eduardo): the buttons just say "Most species" and "Fewest species", side by side - which place (and any
+      // tie) is in their tooltip and spoken label, and shows once tapped
+      var topFull = TOPP.allSame > 1 ? "All " + TOPP.allSame + " with species have " + TOPP.n + " each" : TOPP.ties > 0 ? "Most species (" + TOPP.n + "): " + nm + " and " + TOPP.ties + " more tied" : "Most species: " + nm + " (" + TOPP.n + ")";
+      top.textContent = "Most species";
+      top.title = TOPP.ties > 0 || TOPP.allSame > 1 ? topFull + " - tap to choose one" : "Go to " + nm + ", the " + subdivWord(TOPP.cc, true) + " with the most living species (" + TOPP.n + ")";
+      top.setAttribute("aria-label", topFull);
       if (TOPP.low) {
         var ln = nmOf(TOPP.low);
-        low.textContent = TOPP.low.ties > 0 ? "Fewest species (" + TOPP.low.n + "): " + ln + " and " + TOPP.low.ties + " more tied" : "Fewest species: " + ln + " (" + TOPP.low.n + ")";
-        low.title = TOPP.low.ties > 0 ? (TOPP.low.ties + 1) + " places are tied with " + TOPP.low.n + " living species each (places with none are left out) - tap to choose one" : "Go to " + ln + ", the " + subdivWord(TOPP.low.cc, true) + " with the fewest living species (places with none are left out)";
+        var lowFull = TOPP.low.ties > 0 ? "Fewest species (" + TOPP.low.n + "): " + ln + " and " + TOPP.low.ties + " more tied" : "Fewest species: " + ln + " (" + TOPP.low.n + ")";
+        low.textContent = "Fewest species";
+        low.title = TOPP.low.ties > 0 ? lowFull + " (places with none are left out) - tap to choose one" : "Go to " + ln + ", the " + subdivWord(TOPP.low.cc, true) + " with the fewest living species (" + TOPP.low.n + "; places with none are left out)";
+        low.setAttribute("aria-label", lowFull);
       }
     }
   }
@@ -20090,8 +20199,11 @@ window.SL_GEO_READY = new Promise(function (res) {
   document.getElementById("see-islands").addEventListener("click", function () {
     if (islandsOn) {
       setIslands(false);
-      if (panelKind === "islands") hidePanel();
+      // (F10: back to what was shown under the islands - the states, or the picked country with its buttons; it used
+      // to close the panel and take See states / See cities away with it)
+      if (panelKind === "islands") { if (statesMode && statesMode === lastCountryCode) showProvinces(); else if (selected) fillPanel(selected); else hidePanel(); }
     } else {
+      if (cityLayerOn()) clearCities(); // (F10: the islands replace the cities shown before)
       setIslands(true);
       // a country clicked: just its islands; a state or island of it picked (Sicily, Sumatra...):
       // that one and the small islands round it; nothing clicked: the whole world's
@@ -20178,6 +20290,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     return (sp.states || []).map(function (c) { return "US:" + c; }).concat(sp.provinces || []);
   }
   document.getElementById("see-search-states").addEventListener("click", function () {
+    // (F10: showing or hiding the search's states, the cities and islands from before go - as with a country's states)
+    if (!undoing) { if (cityLayerOn()) clearCities(); islandsOff(); }
     // a second tap hides them again (the button reads "Hide states" while they're on)
     if (searchStatesQ !== null && searchStatesQ === shownQ) {
       searchStatesQ = null;
@@ -20355,6 +20469,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   var cityShown = 20, cityMore = false;
   document.getElementById("see-search-cities").addEventListener("click", function () {
     if (!cityMore) cityShown = 20; cityMore = false;
+    // (F10: the cities replace the islands shown before; the states stay - the cities can be kept to a picked state)
+    if (!undoing) islandsOff();
     panelKind = "cities";
     stopCityFactObserver();
     var panelCountry = selected ? (NAME[selected] || TITLE[selected]) : null;
@@ -20391,12 +20507,16 @@ window.SL_GEO_READY = new Promise(function (res) {
     // the list grows with "Show more cities" instead of stopping at a fixed number
     out.sort(function (x, y) { return rankN(y) - rankN(x) || y.species.length - x.species.length || (CAP_OF[y.r[1]] === y.r[0]) - (CAP_OF[x.r[1]] === x.r[0]); });
     var cityAll = out; out = out.slice(0, cityShown);
+    // F9 (Eduardo: "show many more cities, with each city's name"): the map shows far more cities than the list's first
+    // 20 - the 150 with the most snakes (40 for one species: each of those is looked up on iNaturalist for its
+    // sightings), each named beside its dot wherever the name has room (drawPins)
+    var onMap = cityAll.slice(0, Math.max(cityShown, pool.length === 1 ? 40 : 150));
     PINS = PINS.filter(function (p) { return !p.cityPick; });
     labelPin = null; citiesProv = prov;
     // darker green = more species live around that city (from the checklist's own ranges)
-    var spMax = Math.max.apply(null, out.map(rankN).concat(1));
-    var spMin = Math.min.apply(null, out.map(rankN).concat(spMax));
-    out.forEach(function (c) {
+    var spMax = Math.max.apply(null, onMap.map(rankN).concat(1));
+    var spMin = Math.min.apply(null, onMap.map(rankN).concat(spMax));
+    onMap.forEach(function (c) {
       var phi = c.r[2] * RAD, lam = c.r[3] * RAD, cp = Math.cos(phi);
       var t = spMax > spMin ? (rankN(c) - spMin) / (spMax - spMin) : 0.1; // all alike: one light shade
       PINS.push({ area: c.r[0], lon: c.r[3], lat: c.r[2], species: c.species, loose: c.loose || [], cityPick: true, areaKey: cityArea(c.r), cc: ISO[c.r[1]], country: c.r[1], where: cityArea(c.r) ? provLabel(cityArea(c.r)) + ", " + c.r[1] : c.r[1],
@@ -20413,7 +20533,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     labelPin = capPin;
     cityPickLegend(spMax > spMin ? "species" : null);
     // one species: shade by how often it's actually been seen near each city (iNaturalist, 25 km)
-    if (pool.length === 1 && out.length) shadeCitiesBySightings(out, pool[0]);
+    if (pool.length === 1 && out.length) shadeCitiesBySightings(onMap, pool[0]); // (the list's cities are its first ones)
     var cpTitle = document.getElementById("cp-title");
     cpTitle.classList.add("cp-title-place");
     cpTitle.textContent = provPlace ? "Big cities in " + provPlace : panelCountry ? "Big cities in " + panelCountry : cont ? "Big cities in " + cont : "Big cities in its range";
@@ -20454,6 +20574,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     // the city dots carry no "no species" shade: that row would mix two scales (v4.62)
     document.getElementById("legend-dot-off").parentNode.hidden = true;
     document.getElementById("map-legend").hidden = false;
+    legendFit();
   }
   function shadeCitiesBySightings(out, sp) {
     var my = ++cityShadeToken, k = 0;
@@ -22393,7 +22514,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     tileCount++; tileFlight++;
     t.img.crossOrigin = "anonymous"; // drawn on the map's canvas, which must stay readable
     t.img.decoding = "async";
-    t.img.onload = function () { tileFlight--; t.ok = true; tileFails = 0; window.SL_MAP_REDRAW && window.SL_MAP_REDRAW(); };
+    t.img.onload = function () { tileFlight--; t.ok = true; t.at = performance.now(); tileFails = 0; window.SL_MAP_REDRAW && window.SL_MAP_REDRAW(); };
     t.img.onerror = function () { tileFlight--; t.bad = true; tileFails++; tileFailAt = Date.now();
       // the satellite pictures can't be reached (offline, or blocked): say so once, on the map
       if (tileFails === 8 && !tpl && typeof sgNoteSet === "function") sgNoteSet("Satellite pictures can't load right now (no connection?) - the SnakeList map underneath still works. Switch to SnakeList map in the map styles.");
@@ -22414,7 +22535,9 @@ window.SL_GEO_READY = new Promise(function (res) {
     return t;
   }
   // one tile (z,x,y) on screen, from img holding it at zoom za (itself, or a parent)
-  function drawSatTile(ctx, b, img, z, x, y, za, gap) {
+  // (clip: each strip is cut exactly to its place on screen and drawn from a source a pixel bigger all round - an
+  // enlarged stand-in tile drawn in pieces showed every piece's edge as a hard line: the "cubes" while zooming, F13)
+  function drawSatTile(ctx, b, img, z, x, y, za, gap, clip) {
     var n = 1 << z, s = 1 << (z - za), xa = x >> (z - za), ya = y >> (z - za);
     var sw = 256 / s, sx = (x - xa * s) * sw, sy0 = (y - ya * s) * sw;
     var dx0 = b[0] + x / n * b[2], dw = b[2] / n;
@@ -22423,18 +22546,29 @@ window.SL_GEO_READY = new Promise(function (res) {
     for (var i = 0; i < k; i++) {
       var la0 = merc2lat((y + i / k) / n), la1 = merc2lat((y + (i + 1) / k) / n);
       var dy0 = b[1] + (90 - la0) / 180 * b[3], dy1 = b[1] + (90 - la1) / 180 * b[3];
-      ctx.drawImage(img, sx, sy0 + i / k * sw, sw, sw / k, dx0, dy0, dw + gap, dy1 - dy0 + gap);
+      var syA = sy0 + i / k * sw, sh = sw / k;
+      if (!clip) { ctx.drawImage(img, sx, syA, sw, sh, dx0, dy0, dw + gap, dy1 - dy0 + gap); continue; }
+      var ex = Math.min(1, sx), ex2 = Math.min(1, 256 - sx - sw), ey = Math.min(1, syA), ey2 = Math.min(1, 256 - syA - sh);
+      var kx = dw / sw, ky = (dy1 - dy0) / sh;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(dx0, dy0, dw + gap, dy1 - dy0 + gap); ctx.clip();
+      ctx.drawImage(img, sx - ex, syA - ey, sw + ex + ex2, sh + ey + ey2, dx0 - ex * kx, dy0 - ey * ky, dw + (ex + ex2) * kx + gap, dy1 - dy0 + (ey + ey2) * ky + gap);
+      ctx.restore();
     }
   }
+  // F13 (Eduardo: "the whole map should look as sharp as when zoomed in"): the imagery tiles are used at every zoom -
+  // the whole-world view too, where only the bundled Blue Marble photo showed before - at the tile level that gives at
+  // least one tile pixel per screen pixel (device pixels, so a phone's sharper screen gets a sharper level). The Blue
+  // Marble stays underneath only until the tiles are in. While new tiles load, what was already there stands in for
+  // them (the four sharper tiles of the next level after a zoom out, or the nearest coarser tile, drawn whole and cut to
+  // shape so it shows no block edges), and each new tile fades in over it instead of popping in square by square.
+  var SAT_ZMIN = 2, TILE_FADE = 220, satFadeRaf = 0;
   window.SL_MAP_SAT_TILES = function (ctx, b, w, h) {
     var bm = window.SL_MAP_SAT;
     if (!bm || (window.claude && window.claude.use)) return; // claude.ai's copy blocks outside sites
     var dpr = ctx.getTransform ? ctx.getTransform().a : Math.min(2, window.devicePixelRatio || 1);
     var need = b[2] * dpr; // device pixels across the whole world at this zoom
-    if (need <= bm.naturalWidth * 1.1) { window.SL_SAT_TILE_Z = 0; return; } // the photo is sharp enough
-    // one tile pixel (or a little more) per device pixel: sharp on a high-density screen too
-    var z = Math.min(SAT_MAX, Math.max(1, Math.ceil(Math.log(need / 256) / Math.LN2 - 0.1))), n = 1 << z;
-    var zFloor = Math.ceil(Math.log(bm.naturalWidth / 256) / Math.LN2) + 1; // parents coarser than the photo don't help
+    var z = Math.min(SAT_MAX, Math.max(SAT_ZMIN, Math.ceil(Math.log(need / 256) / Math.LN2 - 0.05))), n = 1 << z;
     var lonA = Math.max(-180, -b[0] / b[2] * 360 - 180), lonB = Math.min(180, (w - b[0]) / b[2] * 360 - 180);
     var latA = Math.min(85.05, 90 + b[1] / b[3] * 180), latB = Math.max(-85.05, 90 - (h - b[1]) / b[3] * 180);
     if (lonA >= lonB || latA <= latB) return;
@@ -22442,21 +22576,19 @@ window.SL_GEO_READY = new Promise(function (res) {
     for (;;) { // a very big screen: one level coarser rather than more tiles than the cache holds
       x0 = Math.max(0, Math.floor((lonA + 180) / 360 * n)); x1 = Math.min(n - 1, Math.floor((lonB + 180) / 360 * n));
       y0 = Math.max(0, Math.floor(mercY(latA) * n)); y1 = Math.min(n - 1, Math.floor(mercY(latB) * n));
-      if ((x1 - x0 + 1) * (y1 - y0 + 1) <= TILE_VIEW || z <= zFloor) break;
+      if ((x1 - x0 + 1) * (y1 - y0 + 1) <= TILE_VIEW || z <= SAT_ZMIN) break;
       z--; n = 1 << z;
     }
-    if (z < zFloor) { window.SL_SAT_TILE_Z = 0; return; }
     window.SL_SAT_TILE_Z = z; // (for checking: the zoom level in use)
-    var gap = 0.6 / dpr, drawn = 0;
+    var gap = 0.6 / dpr, drawn = 0, now = performance.now(), fading = false;
     ctx.save();
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
     // middle tiles first, so the part being looked at arrives first
     var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, list = [];
     for (var ty = y0; ty <= y1; ty++) for (var tx = x0; tx <= x1; tx++) list.push([tx, ty]);
     list.sort(function (p, q) { return Math.abs(p[0] - cx) + Math.abs(p[1] - cy) - Math.abs(q[0] - cx) - Math.abs(q[1] - cy); });
-    // progressive: a few coarse tiles three levels up cover the whole view almost at once, so
-    // a fast zoom shows real imagery straight away and sharpens as the close-up tiles arrive
-    var zc = Math.max(zFloor, z - 3);
+    // a few coarser tiles (two levels up) cover the whole view almost at once: stand-ins for a fast zoom
+    var zc = Math.max(SAT_ZMIN, z - 2);
     if (zc < z) {
       var asked = {};
       list.forEach(function (p) {
@@ -22465,15 +22597,54 @@ window.SL_GEO_READY = new Promise(function (res) {
         satTile(zc, kx, ky, true);
       });
     }
+    var own = [], kidsUnder = [], anc = {}, ancKeys = [];
     list.forEach(function (p) {
-      var t = satTile(z, p[0], p[1], true);
-      if (t && t.ok) { drawSatTile(ctx, b, t.img, z, p[0], p[1], z, gap); drawn++; return; }
-      for (var za = z - 1; za >= zFloor; za--) { // a parent tile, scaled up, until this one arrives
-        var d = z - za, pt = satTile(za, p[0] >> d, p[1] >> d, false);
-        if (pt && pt.ok) { drawSatTile(ctx, b, pt.img, z, p[0], p[1], za, gap); drawn++; return; }
+      var t = satTile(z, p[0], p[1], true), a = t && t.ok ? (t.at ? Math.min(1, (now - t.at) / TILE_FADE) : 1) : 0;
+      if (a > 0) { own.push([t, p, a]); drawn++; }
+      if (a >= 1) return;
+      if (a > 0) fading = true;
+      // a stand-in underneath: the next level's four tiles (all there: just zoomed out), else the nearest coarser one
+      if (z < SAT_MAX) {
+        var kids = [];
+        for (var q = 0; q < 4; q++) {
+          var kxx = p[0] * 2 + (q & 1), kyy = p[1] * 2 + (q >> 1), kt = satTile(z + 1, kxx, kyy, false);
+          if (!kt || !kt.ok) { kids = null; break; }
+          kids.push([kt, kxx, kyy]);
+        }
+        if (kids) { kidsUnder.push(kids); if (!a) drawn++; return; }
+      }
+      for (var za = z - 1; za >= SAT_ZMIN; za--) {
+        var d = z - za, ax = p[0] >> d, ay = p[1] >> d, pt = satTile(za, ax, ay, false);
+        if (pt && pt.ok) {
+          var ak = za + "/" + ax + "/" + ay;
+          if (!anc[ak]) { anc[ak] = { t: pt, za: za, x: ax, y: ay, cells: [] }; ancKeys.push(ak); }
+          anc[ak].cells.push(p); if (!a) drawn++;
+          return;
+        }
       }
     });
+    // the coarser stand-ins: each drawn once, whole, cut to the places still waiting for their own tile
+    ancKeys.sort(function (k1, k2) { return anc[k1].za - anc[k2].za; }).forEach(function (ak) {
+      var A = anc[ak];
+      ctx.save();
+      ctx.beginPath();
+      A.cells.forEach(function (p) {
+        var X0 = b[0] + p[0] / n * b[2], Y0 = b[1] + (90 - merc2lat(p[1] / n)) / 180 * b[3], Y1 = b[1] + (90 - merc2lat((p[1] + 1) / n)) / 180 * b[3];
+        ctx.rect(X0, Y0, b[2] / n + gap, Y1 - Y0 + gap);
+      });
+      ctx.clip();
+      drawSatTile(ctx, b, A.t.img, A.za, A.x, A.y, A.za, gap, A.za < z);
+      ctx.restore();
+    });
+    kidsUnder.forEach(function (kids) { kids.forEach(function (k) { drawSatTile(ctx, b, k[0].img, z + 1, k[1], k[2], z + 1, gap); }); });
+    own.forEach(function (o) {
+      ctx.globalAlpha = o[2];
+      drawSatTile(ctx, b, o[0].img, z, o[1][0], o[1][1], z, gap);
+    });
+    ctx.globalAlpha = 1;
     ctx.restore();
+    // a tile still fading in: one more frame
+    if (fading && !satFadeRaf) satFadeRaf = requestAnimationFrame(function () { satFadeRaf = 0; if (window.SL_MAP_REDRAW) window.SL_MAP_REDRAW(); });
     if (drawn) { // the imagery's credit, small, in the corner like the real-map layers had it
       ctx.save();
       ctx.font = "9.5px Inter, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
@@ -29589,6 +29760,22 @@ div.cp-rank > .cp-rank-pick { margin: 0 !important; padding: 0 !important; borde
 div.cp-rank > .cp-rank-pick b { margin: 0; }
 div.cp-rank > .cp-rank-pick i { margin: 0; }
 .cp-top.cp-low { margin-left: 6px; }
+/* F23: on a narrow panel (a phone, or the full-screen map's panel) "Most species" and "Fewest species" sit side by side
+   on their own line under the title - squeezed next to Clear and Close they were stacked one above the other */
+@media (max-width: 640px) {
+  .cp-head:has(#cp-top:not([hidden])) { display: grid; grid-template-columns: max-content 1fr max-content; align-items: start; gap: 8px 6px; }
+  .cp-head:has(#cp-top:not([hidden])) > .cp-titlewrap { display: contents; }
+  .cp-head:has(#cp-top:not([hidden])) #cp-title { grid-column: 1 / 3; grid-row: 1; }
+  .cp-head:has(#cp-top:not([hidden])) > :not(.cp-titlewrap) { grid-column: 3; grid-row: 1; }
+  .cp-head:has(#cp-top:not([hidden])) .cp-top { grid-row: 2; grid-column: 1; margin: 0; }
+  .cp-head:has(#cp-top:not([hidden])) .cp-top.cp-low { grid-column: 2 / 4; justify-self: start; }
+}
+.globe-stage.full .cp-head:has(#cp-top:not([hidden])) { display: grid; grid-template-columns: max-content 1fr max-content; align-items: start; gap: 8px 6px; }
+.globe-stage.full .cp-head:has(#cp-top:not([hidden])) > .cp-titlewrap { display: contents; }
+.globe-stage.full .cp-head:has(#cp-top:not([hidden])) #cp-title { grid-column: 1 / 3; grid-row: 1; }
+.globe-stage.full .cp-head:has(#cp-top:not([hidden])) > :not(.cp-titlewrap) { grid-column: 3; grid-row: 1; }
+.globe-stage.full .cp-head:has(#cp-top:not([hidden])) .cp-top { grid-row: 2; grid-column: 1; margin: 0; }
+.globe-stage.full .cp-head:has(#cp-top:not([hidden])) .cp-top.cp-low { grid-column: 2 / 4; justify-self: start; }
 .cp-close.cp-clear { margin-right: 6px; }
 .cp-head-btns { display: inline-flex; align-items: center; gap: 0; flex: none; margin-left: auto; }
 /* v4.80: the map's species list as checklist-style cards (the grid button next to Clear) */
