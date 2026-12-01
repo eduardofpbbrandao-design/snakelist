@@ -941,3 +941,26 @@ real eye is dark.
 | oxyuranus-scutellatus (Coastal Taipan) | Near-black iris | Light coppery-brown iris (as in close-up photos); pale face kept |
 | daboia-russelii (Russell's Viper) | Spots read black | Spot centres chocolate brown inside the black ring, ochre-tan ground |
 | echis-carinatus (Saw-scaled Viper, recheck) | Pure white saddles and zigzag on chocolate (v6.45 overshot) | Sandier brown ground, buff-cream saddles and wavy line, thinner dark edges |
+| bitis-arietans (Puff Adder) | Pale chevrons read as flat rings round the body | The deep-V chevron shape that the realism preview already had now applies for everyone (vk 14 / 6.5, 22 marks), grey-brown ground. From above the V's now point back; from the side they still read partly as bands |
+| bitis-gabonica (Gaboon Viper) | - | Checked, no change: pale dorsal oblongs, dark hourglasses, buff head with the thin midline and dark cheek triangles match |
+| bitis-nasicornis (Rhinoceros Viper) | Plain grey with black chevron bands (a generated guess) | Rebuilt: blue-grey oblong dorsal blotches edged yellow-green, black hourglasses between, dark triangles with crimson centres on the flanks, black arrowhead on the crown, olive-green ground (colours toned down from the first try so they are not cartoon-bright) |
+| lachesis-muta (Bushmaster) | Pale sand ground, gold eye | Warmer orange-tan ground, dark brown eye. Black rhomboids kept |
+| bothrops-asper (Fer-de-lance) | Rufous brown | Olive grey-brown ground with near-black, pale-edged triangles |
+| bothriechis-schlegelii (Eyelash Viper) | Big round black spots, orange-red eye | Finely speckled yellowish olive-green with faint darker saddles, golden-green iris (green-olive morph; the yellow morph is not shown) |
+| corallus-caninus (Emerald Tree Boa) | Big white blocks and long white flank lines | Narrower, broken white bars across the back and a broken white line down the spine on emerald green. Bars still a little bold on the flanks |
+| morelia-viridis (Green Tree Python) | Scattered big white spots | Yellower lime green, a broken line of white scales down the spine, only a few white flank scales |
+| python-regius (Ball Python, recheck) | No pale head stripe | The pale stripe from the snout over the eye to the back of the head added |
+| boa-constrictor | Cold cream-grey | Warmer grey-tan ground; saddles and red tail saddles kept |
+| malayopython-reticulatus | - | Checked, no change since v6.45 |
+| python-bivittatus (Burmese Python, recheck) | Blotches still rendered chestnut-red | Dark olive-brown blotches (#40362a) |
+| natrix-natrix (Grass Snake, recheck) | Brown ground, pale gold eye ring | Olive-grey ground; dark iris (irisDark) with a dull gold inner ring. Yellow and black collar kept |
+| vipera-berus (Adder) | Brown with a thin zigzag | Grey-brown with a broader black zigzag; red-copper eye kept |
+| zamenis-longissimus (Aesculapian Snake) | Mid brown, plain lips | Olive-brown with the white flecks, pale yellowish lips, a faint yellowish patch behind the jaw |
+| malpolon-monspessulanus (Montpellier Snake) | - | Checked, no change: olive with the darker forebody, big eye under a brow ridge |
+
+Totals for pass 2: 47 species checked against 8 research-grade iNaturalist photos each (the corn snake 16, plus Eduardo's
+own comparison) and SnakeList's sourced account: 43 changed, 4 checked with no change (red-bellied black snake, Gaboon viper,
+reticulated python, Montpellier snake). Every changed species was rendered before and after from the same three cameras and the after renders were looked at
+beside the photos; the corn snake went through four render rounds, the rhinoceros viper, emerald tree boa, Burmese python, milk snake,
+cottonmouth, brown snake and green mamba two. Still to do: puff adder chevrons from the side, the king cobra's pale bands, the
+prairie rattlesnake's face stripes, the next species in fame order.

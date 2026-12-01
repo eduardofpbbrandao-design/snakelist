@@ -3766,7 +3766,7 @@ const SPECIES_LOOK = {
     P.push({ type: 'line', p0: [0.3, 0.1], p1: [1.1, 0.12], wid: 0.025, color: '#2a1a12', mirror: true }); } },
   // v6.45: the Burmese python is golden tan between its dark brown, black-edged blotches - it read as cream with brick-red
   // blotches
-  'python-bivittatus': { h: {}, colors: { dorsal: '#b09662', lateral: '#ac9260', sat: 0.92 }, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#6b4b30' || l.color === '#6e5034') l.color = '#5a3f26'; if (l.inner) l.inner.color = '#b49c68'; } } },
+  'python-bivittatus': { h: {}, colors: { dorsal: '#b09662', lateral: '#ac9260', sat: 0.92 }, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#6b4b30' || l.color === '#6e5034') l.color = '#40362a'; /* (pass 2: was #5a3f26 - still rendered reddish-chestnut; photos show dark olive-brown) */ if (l.inner) l.inner.color = '#b49c68'; } } },
   // (v6.45: dark eyes, as in every photo; pass 2: irisDark - the dark iris was still lifted to a pale ring) eastern milk snake:
   // the saddles a deeper red-brown (they were bright tomato red) with a thinner black edge, the ground a warmer grey-tan, a dark
   // blotch on the nape round the pale V, a dark line behind the eye
@@ -3846,6 +3846,14 @@ const SPECIES_LOOK = {
     patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'chevron') Object.assign(l, l.edgeColor ? { vk: 14, wid: 0.4, len: 0.085, color: '#e2d4a2', count: 22 } : { vk: 6.5, wid: 0.42, len: 0.24, color: '#3b2f22', count: 22 }); } },
   // bushmaster: a warmer orange-tan ground (it was pale sand) between the black rhomboids; a dark brown eye
   'lachesis-muta': { h: { iris: '#5a4630', irisInner: '#76603e', irisDark: 1 }, colors: { dorsal: '#c08a56', lateral: '#c4905c' } },
+  // boa constrictor: a warmer grey-tan ground (it read cold cream-grey) between the dark saddles
+  'boa-constrictor': { h: {}, colors: { dorsal: '#9a876a', lateral: '#968468' } },
+  // adder: most photos are grey to grey-brown (males) with a bold black zigzag, broader than it was; the dark X/V on the crown
+  'vipera-berus': { h: {}, colors: { dorsal: '#7a7264', lateral: '#766e60' }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'zigzag') Object.assign(l, { wid: 0.13, amp: 0.17 }); } },
+  // Aesculapian snake: olive-brown (it was mid brown) with the fine white flecks; pale yellowish lips and a faint yellowish
+  // patch behind the jaw angle
+  'zamenis-longissimus': { h: { lips: 'pale', lipColor: '#d8cc88', lipFull: 0.08 }, colors: { dorsal: '#6e6442', lateral: '#746a46' },
+    patch: (q) => { q.pattern.push({ type: 'spot', p: [1.15, 0.5], r: [0.2, 0.08], color: '#c8b464', mirror: true, alpha: 0.35 }); } },
   'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#8e6c40'; if (l.color === '#9c7b4a') l.color = '#86663e'; }
     q.pattern.push({ type: 'line', p0: [0.12, 0.3], p1: [1.05, 0.33], wid: 0.035, color: '#b49a68', mirror: true }); } }, // (pass 2: the pale stripe from the snout over the eye to the back of the head, in every photo)
   // fer-de-lance: an olive grey-brown (it was a warm rufous brown) under the pale-edged dark triangles
@@ -3893,7 +3901,7 @@ const AUTO_FIX = {
     { type: 'blotch', t: [0.04, 0.97], count: 40, a: 0.54, mirror: true, wid: 0.09, len: 0.75, shape: 'round', color: '#15130e', inner: { r: 0.55, color: '#c8903a' }, warp: 0.4, jit: 0.3, sj: 0.3 }] },
   // grass snake: white-cream lip scales with black sutures; common garter snake and grass snake: dark irises with a gold
   // ring, not bright yellow eyes
-  'natrix-natrix': { h: { lipColor: '#ece6ca', iris: '#4e3e24', irisInner: '#b8903e' } },
+  'natrix-natrix': { d: '#6a6a50', lat: '#707052', h: { lipColor: '#ece6ca', iris: '#3a3020', irisInner: '#8e7034', irisDark: 1 } }, // (pass 2: olive-grey, not brown; irisDark - the dark iris was still lifted to a pale gold ring)
   'thamnophis-sirtalis': { h: { iris: '#3a3024', irisInner: '#6e5834', irisDark: 1, lipColor: '#d8d29a' } }, // (pass 2: the dark iris was still lifted to a pale ring; irisDark keeps it dark, a thin brassy inner ring)
   // yellow anaconda: olive-yellow, crowded with black blotches and saddles, round black flank spots (were tall slots), black
   // stripes on the head (through the eye and down the crown)
@@ -3961,8 +3969,8 @@ const AUTO_FIX = {
   'bitis-nasicornis': { d: '#3e4c48', lat: '#46564c', b: '#5a6a5a', t: 'uniform', cx: { mottle: 0.12, sat: 1.0 },
     h: { iris: '#8c8a4a', irisInner: '#a8a45a' },
     pat: [{ type: 'blotch', t: [0.08, 0.92], count: 16, phase: 0.5, a: 0, wid: 0.42, len: 0.5, shape: 'hourglass', color: '#141414', warp: 0.25, jit: 0.04 },
-      { type: 'blotch', t: [0.08, 0.92], count: 16, a: 0, wid: 0.2, len: 0.72, shape: 'rect', color: '#4e86a0', inner: { r: 0.5, color: '#6a9eb2' }, edgeColor: '#c4c046', edge: 0.16, edgeOut: true, warp: 0.25, jit: 0.04 },
-      { type: 'blotch', t: [0.08, 0.92], count: 16, phase: 0.5, a: 0.58, mirror: true, wid: 0.2, len: 0.85, shape: 'diamond', color: '#8e2c22', edgeColor: '#141212', edge: 0.22, edgeOut: true, warp: 0.25, jit: 0.04 },
+      { type: 'blotch', t: [0.08, 0.92], count: 16, a: 0, wid: 0.2, len: 0.72, shape: 'rect', color: '#4a7a8c', inner: { r: 0.5, color: '#5a8a98' }, edgeColor: '#a8a84a', edge: 0.16, edgeOut: true, warp: 0.25, jit: 0.04 },
+      { type: 'blotch', t: [0.08, 0.92], count: 16, phase: 0.5, a: 0.58, mirror: true, wid: 0.2, len: 0.85, shape: 'diamond', color: '#7a2a22', edgeColor: '#141212', edge: 0.22, edgeOut: true, warp: 0.25, jit: 0.04 },
       { type: 'poly', mirror: true, pts: [[0.12, 0], [0.5, 0.2], [1.05, 0.28], [1.05, 0.14], [0.55, 0.08], [0.3, 0]], color: '#121212' }] },
   // eyelash viper (green-olive morph, the commonest in photos): finely speckled and mottled yellowish olive-green (it had big
   // round black spots), faint darker crossbands; a golden-green iris (it was orange-red)
@@ -3972,7 +3980,7 @@ const AUTO_FIX = {
   // emerald tree boa: the white marks were big blocks; in life they are narrow, broken white bars across the back, joined by a
   // broken white line down the spine, on a deeper emerald green
   'corallus-caninus': { d: '#1f8a38', lat: '#28923c', t: 'uniform',
-    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 30, a: 0, wid: 0.36, len: 0.2, shape: 'rect', color: '#f0f0e8', warp: 0.7, jit: 0.25, sj: 0.3, skip: 0.1 },
+    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 30, a: 0, wid: 0.26, len: 0.11, shape: 'rect', color: '#f0f0e8', warp: 0.9, jit: 0.25, sj: 0.35, skip: 0.15 },
       { type: 'blotch', t: [0.06, 0.95], count: 90, a: 0, wid: 0.03, len: 0.7, shape: 'rect', color: '#f0f0e8', jit: 0.1, skip: 0.35 }] },
   // green tree python: a yellower lime green (it was a deep saturated green) with a broken line of white scales down the
   // spine and only a few white scales on the flanks (they were scattered big spots)
