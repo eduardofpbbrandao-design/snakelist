@@ -632,6 +632,7 @@ CLAUDE_CHECKS = [
     ("a", ') { formSay("Email accounts work on snakelist.com', True),
     ("b", 'user.kind === "email" && FIREBASE_CONFIG && !(', True),
     ("b", "function switchTo(targetId) {\n    if (", True),
+    ("b", "function startAdd() {\n    if (", True),             # adding an account: snakelist.com only
     ("b", "acctBox.innerHTML = ", True),
     ("a", ') { say("Sign in with Google works on snakelist.com', True),
     ("a", " ? ' target=\"_blank\" rel=\"noopener\"' : \"\") + \">Open full species page", True),
