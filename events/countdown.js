@@ -134,6 +134,29 @@
     });
     return '<g' + (flip ? ' transform="translate(1000 0) scale(-1 1)"' : "") + ">" + g + lights + "</g>";
   }
+  /* small wrapped presents standing along a bottom edge (Eduardo, 1 Dec 2026: "presents along the bottom of the
+     countdown"). Each list item: [x, width, height, box colour, ribbon colour] in a viewBox `w` wide and 40 high whose
+     bottom is the edge they stand on. Pure decoration: aria-hidden, no clicks, never over the numbers or the button. */
+  var GIFTC = [["#A92E3E", "#E4C57A"], ["#216B45", "#E4C57A"], ["#D8B76A", "#A92E3E"], ["#F3E2B6", "#A92E3E"], ["#2E5E8C", "#F3E2B6"], ["#7A2E5C", "#E4C57A"]];
+  function gifts(cls, w, list) {
+    return '<svg class="' + cls + '" viewBox="0 0 ' + w + ' 40" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">' + list.map(function (g, i) {
+      var x = g[0], bw = g[1], bh = g[2], c = GIFTC[g[3] % GIFTC.length], y = 40 - bh, lid = Math.max(3, bh * .2);
+      return '<g><ellipse cx="' + (x + bw / 2) + '" cy="39.4" rx="' + (bw * .55) + '" ry="1.6" fill="#000" opacity=".22"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="' + c[0] + '"/>' +
+        '<rect x="' + (x - 1) + '" y="' + (y - 1) + '" width="' + (bw + 2) + '" height="' + lid + '" rx="1.2" fill="' + c[0] + '" stroke="rgba(0,0,0,.18)" stroke-width=".6"/>' +
+        '<rect x="' + (x + bw / 2 - 1.3) + '" y="' + (y - 1) + '" width="2.6" height="' + (bh + 1) + '" fill="' + c[1] + '"/>' +
+        '<path d="M' + (x + bw / 2) + " " + (y - 1) + "c-3-4.5-7.5-1.5-2.4 .7zM" + (x + bw / 2) + " " + (y - 1) + 'c3-4.5 7.5-1.5 2.4 .7z" fill="none" stroke="' + c[1] + '" stroke-width="1.3"/>' +
+        '<rect x="' + (x + bw * .62) + '" y="' + y + '" width="' + (bw * .38) + '" height="' + bh + '" fill="#000" opacity=".16"/></g>';
+    }).join("") + "</svg>";
+  }
+  var heroGifts = null, boxGifts = null;
+  function heroGiftsSvg() {
+    return heroGifts || (heroGifts = gifts("sl-ev-gifts", 600, [[8, 26, 20, 0], [37, 18, 14, 2], [58, 22, 26, 1], [84, 16, 12, 3], [118, 20, 16, 4], [160, 15, 11, 5],
+      [425, 15, 11, 3], [462, 20, 15, 1], [486, 16, 12, 0], [506, 24, 24, 2], [534, 18, 14, 4], [556, 30, 21, 1]]) +
+      // (narrow screens: fewer, in a narrower row, so they keep their size)
+      gifts("sl-ev-gifts sl-ev-gifts-n", 320, [[6, 22, 17, 0], [31, 16, 12, 2], [50, 19, 22, 1], [72, 14, 10, 3], [232, 14, 10, 4], [249, 20, 15, 1], [272, 16, 21, 2], [291, 24, 16, 0]]));
+  }
+  function boxGiftsSvg() { return boxGifts || (boxGifts = gifts("sl-ev-b-gifts", 110, [[3, 18, 14, 3], [24, 20, 22, 0], [47, 15, 12, 4], [65, 17, 27, 1], [85, 22, 15, 2]])); }
   function frame() {
     if (!frameSvg) frameSvg = [false, true].map(function (f) {
       return '<svg class="sl-ev-pine' + (f ? " r" : "") + '" viewBox="0 0 160 52" aria-hidden="true">' + (f ? "" : '<defs><radialGradient id="sl-ev-glow">' +
@@ -164,7 +187,7 @@
       '<span class="sl-ev-b-right"><span class="sl-ev-b-lab">' + esc(st.label) + "</span>" + clockHtml(st.left, "sl-ev-mini") +
       '<span class="sl-ev-b-when">' + esc(whenShort(st.target)) + "</span>" +
       '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>" +
-      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>";  // (v6.55) no red dot in the corner - Eduardo asked to delete it
+      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (ev.theme === "xmas" ? boxGiftsSvg() : "");  // (v6.55) no red dot in the corner - Eduardo asked to delete it
   }
   // v6.50 (Eduardo: "the filter buttons are in the sky"): the box goes into the page only once events.css has arrived. The
   // scripts can run before it, and the box was then put in unstyled for a moment and grew to its real size afterwards - the
@@ -273,7 +296,7 @@
       (tz ? '<span class="sl-ev-tz">Your time zone: ' + esc(EV.finalePreview ? tz.replace(/_/g, " ") + (EV.tzChosen() ? " (chosen in Settings)" : " (automatic)") : tz) + "</span>" : "") +
       '<span class="sl-ev-utc">' + (ev.local ? "It starts at midnight in your own time zone (Settings &gt; Time zone)" : "Same moment everywhere: " + esc(new Date(opens).toUTCString().replace(" GMT", " UTC"))) + "</span></p>" +
       (el && !(sub && st.open) ? '<p class="sl-ev-early">' + ic("crown", 14) + esc(el) + "</p>" : "") +
-      '<p class="sl-ev-desc">' + esc(PUB && ev.publicDescription && !st.go ? ev.publicDescription : ev.description) + "</p></div></div>";
+      '<p class="sl-ev-desc">' + esc(PUB && ev.publicDescription && !st.go ? ev.publicDescription : ev.description) + "</p></div>" + (ev.theme === "xmas" ? heroGiftsSvg() : "") + "</div>";
   }
   /* what the event holds, in the order people use it: the Advent Calendar, the Cabin, the grand prize, the
      achievements (the preview only; read-only - the numbers come from the Advent Calendar's own state) */

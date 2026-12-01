@@ -129,7 +129,8 @@ html.xm .xm-music-btn.on::after { content: ""; position: absolute; inset: -3px; 
 #xm-toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 2450; display: flex; align-items: center; gap: 10px;
   width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 8px 8px 8px 14px; border-radius: 14px;
   background: var(--surface, #fbfdf8); color: var(--text, #24321f); border: 1px solid var(--border, #c8d6bc); box-shadow: 0 14px 36px rgba(20,35,20,.28);
-  font: 600 14px/1.35 Inter, system-ui, sans-serif; animation: xm-fade .25s ease both; transition: opacity .35s; }
+  font: 600 14px/1.35 Inter, system-ui, sans-serif; animation: xm-toast-in .45s cubic-bezier(.16,1,.3,1) both; transition: opacity .35s; }
+@keyframes xm-toast-in { from { opacity: 0; transform: translate(-50%, 12px) scale(.97); } to { opacity: 1; transform: translateX(-50%); } }
 #xm-toast.xm-t-out { opacity: 0; }
 #xm-toast .xm-t-msg { display: inline-flex; align-items: center; gap: 8px; }
 #xm-toast .xm-t-msg svg { width: 24px; height: 24px; flex: none; }
@@ -140,11 +141,13 @@ html.xm .xm-music-btn.on::after { content: ""; position: absolute; inset: -3px; 
 .xm-panel-wrap { position: fixed; inset: 0; z-index: 2200; display: flex; align-items: center; justify-content: center; }
 .xm-panel-wrap[hidden] { display: none; }
 .xm-panel-wrap.xm-out { opacity: 0; transition: opacity .18s ease; }
-.xm-panel-bg { position: absolute; inset: 0; background: rgba(12,28,18,.45); animation: xm-fade .2s ease-out; }
+.xm-panel-bg { position: absolute; inset: 0; background: rgba(12,28,18,.45); animation: xm-fade .3s ease-out; }
 .xm-panel { position: relative; box-sizing: border-box; width: min(780px, calc(100vw - 48px)); height: min(90vh, 960px); overflow: auto; overscroll-behavior: contain;
   background: var(--surface, #fbfdf8); color: var(--text, #24321f); border: 1px solid var(--border, #c8d6bc); border-radius: 16px; box-shadow: var(--menu-shadow, 0 12px 28px rgba(36,50,31,.16));
-  padding: 20px 26px 26px; font: 15px/1.5 Inter, system-ui, sans-serif; animation: xm-panel-in .22s cubic-bezier(.2,.9,.3,1); }
-@keyframes xm-panel-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+  padding: 20px 26px 26px; font: 15px/1.5 Inter, system-ui, sans-serif; animation: xm-panel-in .42s cubic-bezier(.16,1,.3,1) both; }
+/* (1 Dec 2026, Eduardo: a better pop-up) a short rise with a smooth ease-out and a soft, deeper shadow - no bounce */
+@keyframes xm-panel-in { from { opacity: 0; transform: translateY(14px) scale(.965); } to { opacity: 1; transform: none; } }
+.xm-panel { box-shadow: 0 2px 8px rgba(20,35,20,.12), 0 26px 60px rgba(20,35,20,.3); }
 /* a thin festive ribbon along the top edge */
 .xm-panel::before { content: ""; position: sticky; display: block; top: -20px; height: 3px; margin: -20px -26px 17px; border-radius: 16px 16px 0 0;
   background: repeating-linear-gradient(90deg, #A92E3E 0 22px, #D8B76A 22px 30px, #216B45 30px 52px, #D8B76A 52px 60px); z-index: 2; }
@@ -159,7 +162,7 @@ html.xm .xm-music-btn.on::after { content: ""; position: absolute; inset: -3px; 
   .xm-panel::before { top: -10px; margin: -10px -16px 10px; border-radius: 18px 18px 0 0; }
   .xm-ph h2, .xm-ph h3 { font-size: 21px; }
 }
-@keyframes xm-panel-up { from { transform: translateY(40px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes xm-panel-up { from { transform: translateY(36px); opacity: .4; } to { transform: none; opacity: 1; } }
 
 /* ============ "Merry Christmas from SnakeList!" ============ */
 .xm-wl-card { display: flex; flex-direction: column; }
@@ -204,7 +207,7 @@ html.sl3d-lock .xm-pill, html.sl-modal-on .xm-pill, html.xm-welcome-open .xm-pil
 
 /* ============ still versions for reduced motion ============ */
 @media (prefers-reduced-motion: reduce) {
-  html.xm .xm-bulb, .xm-pt-ring, .xm-music-btn.on::after, .xm-panel, .xm-panel-bg, .xm-snowcap { animation: none !important; }
+  html.xm .xm-bulb, .xm-pt-ring, .xm-music-btn.on::after, .xm-panel, .xm-panel-bg, .xm-snowcap, #xm-toast { animation: none !important; }
   html.xm .xm-bulb { opacity: .85; }
 }
 
