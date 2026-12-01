@@ -26342,13 +26342,23 @@ window.SL_GEO_READY = new Promise(function (res) {
     fbP = one("app").then(function () { return Promise.all([one("auth"), one("firestore")]); }).then(function () {
       if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       db = firebase.firestore();
-      firebase.auth().onAuthStateChanged(function (u) {
+      firebase.auth().onAuthStateChanged(onFb);
+    }, function (e) { fbP = null; throw e; });
+    return fbP;
+  }
+  function onFb(u) {
+        // "Add another account" is open: only the account already in use is taken here - a different account that has
+        // just signed in is taken by the sign-in itself (finishAdd), after this account's things are put away
+        if (adding && !(u && user && lowEmail(u.email) === adding.email)) return;
         // signed into Firebase with Google only: kept just for the Google account the header shows (another
         // account's leftover session is signed out); the app's own Google user (name, picture, Drive sync) stays
         if (u && !fbHasPassword(u) && (u.providerData || []).some(function (p) { return p && p.providerId === "google.com"; })) {
           if (!isGoogleUser() || lowEmail(user.email) !== lowEmail(u.email)) { fbUser = null; firebase.auth().signOut().catch(function () {}); if (isGoogleUser() && token) fbLink(token); return; }
           fbUser = u; setLink("linked"); paintUser(); return;
         }
+        // a Firebase session of a different account than the one this device's list is (left behind when switching
+        // accounts): signed out, never taken - its list would be mixed with this one
+        if (u && user && lowEmail(user.email) !== lowEmail(u.email)) { fbUser = null; firebase.auth().signOut().catch(function () {}); return; }
         fbUser = u || null;
         if (u && isGoogleUser() && lowEmail(user.email) === lowEmail(u.email)) { setLink("linked"); paintUser(); return; } // an email account with Google added
         if (!u && isGoogleUser()) { if (linkState === "linked") setLink(""); if (token && linkState !== "linking" && linkState !== "failed") fbLink(token); return; }
@@ -26356,9 +26366,6 @@ window.SL_GEO_READY = new Promise(function (res) {
           user = { name: u.displayName || String(u.email || "").split("@")[0], email: u.email, kind: "email", verified: !!u.emailVerified };
           put("sl-google", user); markAlive(); paintUser(); syncNow();
         } else if (user && user.kind === "email") { user = null; put("sl-google", null); put("sl-sync-base", null); paintUser(); }
-      });
-    }, function (e) { fbP = null; throw e; });
-    return fbP;
   }
   function formSay(t, kind) { var m = document.getElementById("signin-msg"); m.textContent = t || ""; m.className = "signin-msg" + (kind ? " " + kind : ""); m.hidden = !t; }
   function fbError(e) {
@@ -26390,8 +26397,11 @@ window.SL_GEO_READY = new Promise(function (res) {
           var w = [];
           if (name.trim()) w.push(r.user.updateProfile({ displayName: name.trim() }));
           w.push(r.user.sendEmailVerification().catch(function () {}));
+          if (adding) w = w.map(function (q) { return q.catch(function () {}); }); // the new account exists: it is taken even if its name wasn't saved
           return Promise.all(w).then(function () {
-            user = { name: name.trim() || email.split("@")[0], email: email, kind: "email", verified: false }; put("sl-google", user); paintUser();
+            var nu = { name: name.trim() || email.split("@")[0], email: email, kind: "email", verified: false };
+            if (addDone(nu)) return;
+            user = nu; put("sl-google", user); paintUser();
             if (window.SL_welcome) window.SL_welcome(user, false); backHome();
           });
         });
@@ -26405,8 +26415,9 @@ window.SL_GEO_READY = new Promise(function (res) {
             return A.createUserWithEmailAndPassword(email, pw).then(function (r) { return old.name ? r.user.updateProfile({ displayName: old.name }).then(function () { return r; }, function () { return r; }) : r; });
           });
         }).then(function (r) {
-          var u = r.user; user = { name: u.displayName || email.split("@")[0], email: u.email, kind: "email", verified: !!u.emailVerified };
-          put("sl-google", user); paintUser(); if (window.SL_welcome) window.SL_welcome(user, true); backHome();
+          var u = r.user, nu = { name: u.displayName || email.split("@")[0], email: u.email, kind: "email", verified: !!u.emailVerified };
+          if (addDone(nu)) return;
+          user = nu; put("sl-google", user); paintUser(); if (window.SL_welcome) window.SL_welcome(user, true); backHome();
         });
       });
     }).then(function () { sub.disabled = false; document.getElementById("signin-password").value = ""; },
@@ -26432,7 +26443,9 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (pw.length < 6) { formSay("Pick a password with at least 6 characters."); return; }
       var salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
       pwHash(pw, salt).then(function (h) {
-        user = { name: name || email.split("@")[0], email: email, kind: "local" };
+        var nu = { name: name || email.split("@")[0], email: email, kind: "local" };
+        if (adding) { document.getElementById("signin-password").value = ""; formSay(""); addDone(nu, null, { salt: salt, hash: h }); return; }
+        user = nu;
         put("sl-google", user); markAlive();
         var a = accounts(), id = curAcct(), e = a.find(function (x) { return x.id === id; });
         var info = { id: id, name: user.name, email: email, picture: "", kind: "local", salt: salt, hash: h };
@@ -26447,8 +26460,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     pwHash(pw, found.salt).then(function (h) {
       if (h !== found.hash) { formSay("That password isn't right - try again."); return; }
       document.getElementById("signin-password").value = "";
-      if (found.id === curAcct()) { user = { name: found.name, email: found.email, kind: "local" }; put("sl-google", user); paintUser(); backHome(); }
-      else switchTo(found.id);
+      if (found.id === curAcct()) { if (adding) endAdd(); user = { name: found.name, email: found.email, kind: "local" }; put("sl-google", user); paintUser(); backHome(); }
+      else { if (adding) adding.busy = true; switchTo(found.id); }
     });
   }
   // signed in with an email account on an earlier visit: reconnect quietly
@@ -26481,16 +26494,26 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (e) Object.assign(e, info); else a.push(info);
     put("sl-accounts", a);
   }
-  // put this account's things away and bring another's back (or none: a fresh start to add an account)
-  function switchTo(targetId) {
-    if (window.claude && window.claude.use) return;
-    window.SL_SWITCHING = true;
+  // this account's things, put away in IndexedDB under its id (they come back when it is switched to); answers the keys put away
+  function stashCur() {
     var snap = {}, keys = [];
     for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && isAcctKey(k)) keys.push(k); }
     keys.forEach(function (k) { snap[k] = localStorage.getItem(k); });
     var cur = curAcct();
-    return idbStore("readwrite", function (st) { return st.put(snap, cur); })
-      .then(function () { return targetId ? idbStore("readonly", function (st) { return st.get(targetId); }) : null; })
+    return idbStore("readwrite", function (st) { return st.put(snap, cur); }).then(function () { return keys; });
+  }
+  // the reload after a switch opens straight on SnakeList, without the opening (SL_QUICK_REOPEN, as after a sync or Restart)
+  function reloadQuiet() {
+    try { sessionStorage.removeItem("sl-sync-reloaded"); sessionStorage.setItem("sl-opening-at", String(Date.now())); } catch (e) {}
+    location.reload();
+  }
+  // put this account's things away and bring another's back (or none: a fresh start to add an account)
+  function switchTo(targetId) {
+    if (window.claude && window.claude.use) return;
+    window.SL_SWITCHING = true;
+    var keys = [];
+    return stashCur()
+      .then(function (k) { keys = k; return targetId ? idbStore("readonly", function (st) { return st.get(targetId); }) : null; })
       .then(function (t) {
         keys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
         if (t) Object.keys(t).forEach(function (k) { try { localStorage.setItem(k, t[k]); } catch (e) {} });
@@ -26498,7 +26521,54 @@ window.SL_GEO_READY = new Promise(function (res) {
         try { sessionStorage.removeItem("sl-sync-reloaded"); if (!targetId) sessionStorage.setItem("sl-open-signin", "1"); } catch (e) {}
         if (targetId) return idbStore("readwrite", function (st) { return st.delete(targetId); });
       })
-      .then(function () { location.reload(); }, function () { window.SL_SWITCHING = false; say("Couldn't switch account on this device - please try again."); });
+      .then(reloadQuiet, function () { window.SL_SWITCHING = false; if (adding) adding.busy = false; say("Couldn't switch account on this device - please try again."); });
+  }
+  // ---- Eduardo: "when clicking add another account it shouldn't reload snakelist, it should go straight away to adding
+  // another account": "+ Add another account" opens the sign-in at once; the account in use stays exactly as it is until a
+  // DIFFERENT account has finished signing in (Google or email). Only then is this account's list put away (IndexedDB, as when
+  // switching), the new account starts with a clean slate and SnakeList reopens for it - straight on the photo, no opening.
+  // Cancel (or Back to the list) leaves everything as it was. The same account signing in again just closes the sign-in.
+  var adding = null; // { email, name, busy } while adding
+  function startAdd() {
+    if ((window.claude && window.claude.use) || !user || window.SL_SWITCHING) return;
+    adding = { email: lowEmail(user.email), name: user.name || user.email || "", busy: false };
+    var pg = document.getElementById("signin-page");
+    if (pg && pg.hidden) { var o = document.querySelector('[data-auth="open"]'); if (o) o.click(); }
+    say(""); formSay(""); paintUser();
+    var em = document.getElementById("signin-email"); if (em) em.value = "";
+    try { btn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function endAdd(cancel) {
+    var was = adding; adding = null;
+    if (cancel) { say(""); formSay(""); }
+    if (was) paintUser();
+    // a sign-in of the other account that got half way (Firebase signed in, then something failed): signed out again
+    if (was && cancel && fbP) fbP.then(function () { var A = firebase.auth(), cu = A.currentUser; if (cu && lowEmail(cu.email) !== was.email) A.signOut().catch(function () {}); else onFb(cu); }).catch(function () {});
+  }
+  // an account has just finished signing in: true when it is a different one and "Add another account" takes it over
+  function addDone(nu, extra, acctExtra) {
+    if (!adding) return false;
+    if (lowEmail(nu.email) === adding.email) { endAdd(); return false; } // the same account again: carries on as before
+    finishAdd(nu, extra, acctExtra); return true;
+  }
+  function idle() { return new Promise(function (res) { var n = 0; (function w() { if (!syncing || ++n > 150) res(); else setTimeout(w, 100); })(); }); }
+  function finishAdd(nu, extra, acctExtra) {
+    adding.busy = true; window.SL_SWITCHING = true;
+    var keepTok = token, keepFb = fbUser;
+    token = null; fbUser = null; clearTimeout(pushT); // nothing syncs this list into the new account (or back) from here on
+    say("Adding " + (nu.name || nu.email) + "\u2026");
+    return idle().then(stashCur).then(function (keys) {
+      keys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      put("sl-acct-cur", "a" + Date.now().toString(36));
+      user = nu; put("sl-google", nu); markAlive();
+      if (extra) Object.keys(extra).forEach(function (k) { put(k, extra[k]); });
+      noteAccount();
+      if (acctExtra) { var a = accounts(), e = a.find(function (x) { return x.id === curAcct(); }); if (e) { Object.assign(e, acctExtra); put("sl-accounts", a); } }
+      reloadQuiet();
+    }, function () {
+      token = keepTok; fbUser = keepFb; window.SL_SWITCHING = false; adding.busy = false;
+      say("Couldn't add the account on this device - please try again.");
+    });
   }
   function otherAccounts() { var id = curAcct(); return accounts().filter(function (a) { return a.id !== id; }); }
   // v6.11 Settings: "Account to open with" lists these and switches to the one picked
@@ -26511,25 +26581,32 @@ window.SL_GEO_READY = new Promise(function (res) {
         "<span><b>" + esc(a.name) + "</b><small>" + esc(a.email) + "</small></span></button>";
     }).join("") : "") + (user ? '<button type="button" class="g-add" id="g-add">+ Add another account</button>' : "");
   }
+  function addRows() {
+    return '<p class="g-accts-h">Add another account</p><button type="button" class="g-add" id="g-cancel-add">Cancel - back to ' + esc(adding.name) + "</button>";
+  }
   var acctBox = document.createElement("div"); acctBox.className = "g-accts"; wrap.insertBefore(acctBox, me.nextSibling);
   acctBox.addEventListener("click", function (e) {
     var a = e.target.closest("[data-acct]"); if (a) { switchTo(a.getAttribute("data-acct")); return; }
-    if (e.target.closest("#g-add")) switchTo(null);
+    if (e.target.closest("#g-add")) startAdd();
+    if (e.target.closest("#g-cancel-add") && adding && !adding.busy) endAdd(true);
   });
+  // leaving the sign-in page (Back to the list, Escape) while adding: nothing changes
+  (function () { var pg = document.getElementById("signin-page"); if (pg) new MutationObserver(function () { if (pg.hidden && adding && !adding.busy) endAdd(true); }).observe(pg, { attributes: true, attributeFilter: ["hidden"] }); })();
   // a fresh start for a new account opens straight onto the sign-in page
   try { if (sessionStorage.getItem("sl-open-signin")) { sessionStorage.removeItem("sl-open-signin"); setTimeout(function () { var o = document.querySelector('[data-auth="open"]'); if (o) o.click(); }, 300); } } catch (e) {}
   function paintUser() {
     noteAccount();
     setTimeout(function () { try { document.dispatchEvent(new CustomEvent("sl-account-changed")); } catch (e) {} }, 0); // v6.51: the events follow the header
     var subEl = document.getElementById("signin-sub");
-    if (subEl) { if (user) subEl.textContent = "You're signed in."; else if (subEl.textContent === "You're signed in.") subEl.textContent = "Sign in to keep your sightings safe and in sync."; }
-    acctBox.innerHTML = window.claude && window.claude.use ? "" : acctRows();
+    var ADDSUB = "Sign in with the account you want to add.";
+    if (subEl) { if (adding) subEl.textContent = ADDSUB; else if (user) subEl.textContent = "You're signed in."; else if (subEl.textContent === "You're signed in." || subEl.textContent === ADDSUB) subEl.textContent = "Sign in to keep your sightings safe and in sync."; }
+    acctBox.innerHTML = window.claude && window.claude.use ? "" : adding ? addRows() : acctRows();
     acctBox.hidden = !acctBox.innerHTML;
     var hb = document.querySelector('.auth-btn[data-auth="open"]');
     var cb = document.getElementById("creator-bar");
     var isCreator = !!(user && String(user.email || "").toLowerCase() === "eduardo.fpb.brandao@gmail.com" && user.kind !== "local" && (user.kind !== "email" || user.verified));
     if (window.SL_setCreator) window.SL_setCreator(isCreator); else if (cb) cb.hidden = !isCreator;
-    if (user) {
+    if (user && !adding) {
       me.hidden = false; btn.hidden = true; remember.hidden = true; form.hidden = true; orLine.hidden = true; if (links) links.hidden = true;
       me.innerHTML = (user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="g-init">' + esc((user.name || "?")[0]) + "</span>") +
         "<div><b>" + esc(user.name) + "</b><small>" + esc(user.email) + " · " + (user.kind === "local" ? "saved on this device" : token || (fbUser && user.kind === "email") ? (syncing ? "syncing…" : get("sl-last-sync") ? "synced " + ago(get("sl-last-sync")) : "your list syncs by itself") : user.kind === "email" ? "connecting…" : "syncs again on your next tap") + "</small></div>" +
@@ -26537,7 +26614,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (hb) hb.innerHTML = '<span class="g-dot">' + (user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : esc((user.name || "?")[0])) + "</span>" + esc((user.name || "").split(" ")[0]);
     } else {
       me.hidden = true; btn.hidden = false; remember.hidden = false; form.hidden = false; orLine.hidden = false; if (links) links.hidden = false;
-      if (hb) hb.textContent = "Sign in";
+      if (hb && !user) hb.textContent = "Sign in";
     }
   }
   me.addEventListener("click", function (e) {
@@ -26729,6 +26806,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     }).then(function () { syncing = false; if (again) { again = false; schedule(); } });
   }
   function syncNow() {
+    if (window.SL_SWITCHING) return Promise.resolve(); // switching account: this list has just been put away
     if (fbUser && db && user && user.kind === "email") return syncFire();
     if (!token) return Promise.resolve();
     if (syncing) { again = true; return Promise.resolve(); }
@@ -26920,6 +26998,18 @@ window.SL_GEO_READY = new Promise(function (res) {
         client_id: GOOGLE_CLIENT_ID, scope: SCOPE, prompt: again && user ? "" : "select_account", login_hint: again && user ? user.email : undefined,
         callback: function (r) {
           if (!r || !r.access_token) { if (!quiet) say("Sign-in was cancelled."); return; }
+          if (adding) { // the account in use keeps its own key until the new one is known
+            var nt = r.access_token, nexp = Date.now() + ((+r.expires_in || 3600) - 120) * 1000;
+            fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + nt } }).then(function (x) { return x.json(); })
+              .then(function (u) {
+                if (!u || !u.email) throw new Error("no account");
+                var nu = { name: u.name || u.email, email: u.email, picture: u.picture };
+                if (addDone(nu, { "sl-gtoken": { t: nt, exp: nexp } })) return;
+                if (isGoogleUser()) { token = nt; tokExp = nexp; put("sl-gtoken", { t: token, exp: tokExp }); paintUser(); syncNow(); }
+                backHome();
+              }).catch(function () { say("Couldn't finish signing in - please try again."); });
+            return;
+          }
           token = r.access_token; tokExp = Date.now() + ((+r.expires_in || 3600) - 120) * 1000; put("sl-gtoken", { t: token, exp: tokExp });
           fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + token } }).then(function (x) { return x.json(); })
             .then(function (u) { user = { name: u.name || u.email, email: u.email, picture: u.picture }; put("sl-google", user); markAlive(); paintUser(); syncNow(); fbLink(token); if (quiet) return; if (window.SL_welcome) window.SL_welcome(user, false); backHome(); },
