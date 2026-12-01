@@ -26,7 +26,7 @@ Last updated: 1 Dec 2026, v6.55.
 | E1 | Countdown | Delete the red dot on the top-left of the countdown box | — | FUNCTIONALLY TESTED | v6.55: badge gone (checked on the page + screenshot) |
 | E2 | Header | Delete the Wi-Fi mark | — | FUNCTIONALLY TESTED | v6.55: element gone (checked on the page + screenshot) |
 | E3 | Share card | "My snake sightings" share picture shows plain text "SnakeList": must show the Christmas logo during Christmas and the normal logo (S snake + tick) the rest of the year | P1 | IMPLEMENTING | Eduardo's screenshot 1 Dec |
-| E4 | Fossils | EVERY fossil must be in the Fossil filter and have the button underneath saying when it died | P1 | IMPLEMENTING | |
+| E4 | Fossils | EVERY fossil must be in the Fossil filter and have the button underneath saying when it died | P1 | FUNCTIONALLY TESTED (v6.56) | All 169 fossils were already in the Extinct filter; 2 (Paleryx cayluxi, Plesiotortrix edwardsi) had no tag because no dated fossil exists → now "Fossil · age not known". Page check: 175/175 cards in the filter have the tag |
 
 ## Big brief of 1 Dec 2026 ("Complete product-wide quality transformation") — backlog
 Ordered by the brief's priorities. Each row gets evidence before it is marked done.
