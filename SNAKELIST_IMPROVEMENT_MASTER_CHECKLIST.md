@@ -27,7 +27,7 @@ Last updated: 1 Dec 2026, v6.55.
 | F2 | Search bars | All search bars (location etc.) look like the homepage search bar: white placeholder words, solid box (no lines/gaps), same shape | P1 | NOT STARTED | |
 | F3 | Photos | Milk snake photo still shows it eating a snake — replace; re-scan ALL photos for eating/hurt/inappropriate | P0 | NOT STARTED | |
 | F4 | Photo viewer | Clicking a photo: no name/text on the image; open in high quality | P1 | NOT STARTED | |
-| F5 | Opening | Can't scroll before the photo; scrolling during the photo works and is smooth (not laggy); no reload look at end | P0 | NOT STARTED | |
+| F5 | Opening | Can't scroll before the photo; scrolling during the photo works and is smooth (not laggy); no reload look at end | P0 | FUNCTIONALLY TESTED (branch, not on main, not yet seen by Eduardo) | Helper branch (1 Dec): a scroll during the opening does nothing (not kept; a scroll still coasting when the photo comes is held until it stops); on the photo a scroll glides in once the list itself is read (not the whole page). Glide = browser smooth scroll on the graphics chip (page background moved from background-attachment:fixed to a fixed layer - pixel-identical, checked). Probe (CPU 4x): scroll during opening ignored on desktop + iPhone; glide frames max 41-91 ms (before up to 300 ms gaps / 1 s main-thread frames), CLS 0 on iPhone, 1 page load. Slow 4G with gzip: in the list 1.2-1.8 s after the scroll; without compression ~19 s (list not read yet). Tests: opening-final 64/64, scroll-order 16/16 |
 | F6 | Species pages | Mark Seen button (and all buttons/colours) on species & other pages identical to the app's checklist cards | P1 | NOT STARTED | |
 | F7 | Map | See regions/states etc.: don't grey out everything else; show regions only; when picking a region inside a country, other areas keep their normal colour (not grey) | P1 | NOT STARTED | |
 | F8 | Map | Hover tooltip after See regions: some spots show only the country — always show region + country | P1 | NOT STARTED | |
@@ -83,7 +83,7 @@ Last updated: 1 Dec 2026, v6.55.
 Ordered by the brief's priorities. Each row gets evidence before it is marked done.
 | # | Area | Problem / request | Pri | Status | Evidence / notes |
 |---|---|---|---|---|---|
-| T1 | Opening | Scroll lag during opening; apparent refresh at end; keep scroll/auth/filters/data; no flash; strong homepage photos | P0 | INVESTIGATING | helper measuring reloads, long tasks, frame times (desktop, phone, slow CPU/4G) |
+| T1 | Opening | Scroll lag during opening; apparent refresh at end; keep scroll/auth/filters/data; no flash; strong homepage photos | P0 | IMPLEMENTED (branch) | merged opening fixes (no mid-glide photo cut) + F5 behaviour; 1 document load in every probe run; still: on a 4x slower CPU a scroll right after the photo appears can wait 1.5-2.5 s for the page's own parsing (input needs the main thread) |
 | T2 | Accounts/data | Never lose lists, sightings, rewards, Plus, settings across UI changes | P0 | ongoing | data-safety + add-account tests run on each merge |
 | T3 | Mobile | Phone/tablet layout audit at 320–1920 px, portrait + landscape; compact navigation; no overflow/clipping | P0 | NOT STARTED | will produce `SNAKELIST_UI_AUDIT.md` with screenshots first |
 | T4 | Christmas | Critical Christmas bugs (Advent 24 days, claims, streaks, skips, countdown Lisbon dates, no negative times) | P0 | partly (see A) | full 24-day door test still to do |
@@ -157,7 +157,7 @@ Ordered by the brief's priorities. Each row gets evidence before it is marked do
 | 35 | Opening photo = the species' card photo | FUNCTIONALLY TESTED | 9 species switched, 11 already matched |
 | 36 | Pampas Lancehead big photo ≠ card photo | IMPLEMENTING | Cause: old saved photos on the device; v6.49 clears them when photos change — needs Eduardo's check |
 | 37 | iPad bugs | IMPLEMENTING | No errors found in iPad emulation; real iPad not checked |
-| 38 | Memory: Eduardo measured 700 MB (1 Dec); target ~100 MB | IMPLEMENTING | v6.49 trims weren't enough. Now: only the cards on screen kept in the page, big data moved out of the page, map/images freed when hidden. Before/after numbers will be reported honestly |
+| 38 | Memory: Eduardo measured 700 MB (1 Dec); target ~100 MB | IMPLEMENTING | v6.49 trims weren't enough. Now: only the cards on screen kept in the page, big data moved out of the page, map/images freed when hidden. Merged with F5 (1 Dec): renderer private memory after load + 300 cards + map open/close: desktop 336 -> 279 MB, iPad 345 -> 268 MB (Chromium probe, median of 2). Still far from 100 MB |
 | 39 | Install page redesign, better colours site-wide | IMPLEMENTING | Install page done with screenshots; colour audit only partly done |
 | 40 | App looks like a real app | IMPLEMENTING | Installed-app look done; Google Play is Eduardo's |
 | 41 | Huge QA/mobile briefs (bottom navigation, click-every-button audit) | NOT STARTED | Not started |
