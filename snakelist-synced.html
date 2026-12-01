@@ -28860,7 +28860,7 @@ window.SL_welcome = function (u, back) {
   #cp-list.cpc-on > .cp-row.cp-sp { height: var(--cpc-h); padding: 0; display: block; box-sizing: border-box; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
   #cp-list.cpc-on > .cp-row.cp-sp.cpc-has { background: none; border: 0; }
   #cp-list.cpc-on > .cp-row.cp-sp > :not(.cpc-card) { display: none !important; }
-  #cp-list .card.cpc-card { height: 100%; box-sizing: border-box; content-visibility: visible; contain-intrinsic-size: none; overflow: hidden; cursor: pointer; transition: background-color .15s ease; }
+  #cp-list .card.cpc-card { height: auto; min-height: 100%; box-sizing: border-box; content-visibility: visible; contain-intrinsic-size: none; overflow: hidden; cursor: pointer; transition: background-color .15s ease; }
   #cp-list .cpc-card .card-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   #cp-list .cpc-card .cpc-extra { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
   #cp-list .cpc-card .cpc-extra > * { display: flex; flex-wrap: nowrap; gap: 4px; margin: 0; padding: 0; white-space: nowrap; }

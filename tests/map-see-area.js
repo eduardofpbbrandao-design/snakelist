@@ -18,7 +18,7 @@ async function open(opts) {
   p.on('pageerror', e => errs.push(String(e)));
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort()); // (iNaturalist and the rest aren't needed)
   await p.addInitScript(([th, extra]) => {
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off'].forEach(k => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (th) localStorage.setItem('sl-theme', th);
     Object.keys(extra || {}).forEach(k => localStorage.setItem(k, extra[k]));
