@@ -278,6 +278,140 @@ def hat_at(cx, cy, width, angle=0.0, flip=False, defs=True, prefix="xmh", detail
 LOGO_HAT = dict(cx=-6.5, cy=-16.0, width=37, angle=-15)
 
 # ---------------------------------------------------------------------------------------------------------------
+# The Christmas logo, art-directed (2026-12, Eduardo: "a beautifully art-directed holiday branding design, not a
+# generic Christmas text effect"). Only the Christmas dressing changes - the S, the letters and the normal logo are
+# SnakeList's own and stay as they are. Palette: evergreen, cranberry, snow white and a restrained champagne gold.
+#   - the hat (logo_hat): a classic velvet Santa hat that fits the head - a soft crown, its tip folding back over the
+#     neck to a round pompom that hangs clear of the body, a plush fur brim, a small sprig of holly on the brim
+#   - the snake (snake_dress): the flat S gets a rounded body (light along its back, shade along its belly edge), a
+#     faint scale texture, and a face - a brow scale over the eye, an iris with a champagne ring and two catchlights,
+#     a nostril and a gentle closed mouth. All in transparent light/shade, so it follows the S's own colours.
+XPAL = dict(pine="#1d5a3b", pine2="#2c7a50", cran="#a3253a", cran2="#c8364a", snow="#fbfaf6", gold="#cdb37a")
+LOGO_HAT2 = dict(cx=-5.5, cy=-15.4, width=38, angle=-14)
+
+HAT2_CROWN = "M-42-1C-41-20-34-37-19-49C-8-57 8-60 21-54C32-49 38-38 41-24C42.5-16 43.5-8 43-1Z"
+def logo_hat_defs(p):
+    return ('<clipPath id="%(p)s-c"><path d="' + HAT2_CROWN + '"/></clipPath>'
+            '<linearGradient id="%(p)s-r" x1="0" y1=".1" x2="1" y2=".35"><stop offset="0" stop-color="#d4404f"/><stop offset=".4" stop-color="#b52539"/><stop offset=".82" stop-color="#871628"/><stop offset="1" stop-color="#690f1e"/></linearGradient>'
+            '<linearGradient id="%(p)s-d" x1=".2" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#cf3a4b"/><stop offset=".55" stop-color="#a6223a"/><stop offset="1" stop-color="#7a1324"/></linearGradient>'
+            '<radialGradient id="%(p)s-s" cx=".3" cy=".34" r=".5"><stop offset="0" stop-color="#ff9fab" stop-opacity=".38"/><stop offset="1" stop-color="#ff9fab" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="%(p)s-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f5f1e9"/><stop offset="1" stop-color="#cfc4b1"/></linearGradient>'
+            '<linearGradient id="%(p)s-e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d705c" stop-opacity=".45"/><stop offset=".2" stop-color="#7d705c" stop-opacity="0"/><stop offset=".78" stop-color="#7d705c" stop-opacity="0"/><stop offset="1" stop-color="#6a5d4a" stop-opacity=".5"/></linearGradient>'
+            '<radialGradient id="%(p)s-p" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f3eee5"/><stop offset="1" stop-color="#beb19c"/></radialGradient>'
+            '<radialGradient id="%(p)s-b" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#e2475a"/><stop offset=".6" stop-color="#a51d33"/><stop offset="1" stop-color="#6e0d1d"/></radialGradient>'
+            # fur: fluffy edges and a soft pile texture; soft shadows
+            '<filter id="%(p)s-z" x="-12%%" y="-35%%" width="124%%" height="170%%" color-interpolation-filters="sRGB">'
+            '<feTurbulence type="fractalNoise" baseFrequency=".26" numOctaves="2" seed="7" result="n"/>'
+            '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="g"/>'
+            '<feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="1" seed="3"/><feGaussianBlur stdDeviation=".7" result="t"/>'
+            '<feColorMatrix in="t" type="matrix" values="0 0 0 0 .5  0 0 0 0 .46  0 0 0 0 .4  1.1 0 0 0 -.6" result="k"/>'
+            '<feComposite in="k" in2="g" operator="in" result="k2"/>'
+            '<feMerge><feMergeNode in="g"/><feMergeNode in="k2"/></feMerge></filter>'
+            '<filter id="%(p)s-o" x="-30%%" y="-60%%" width="160%%" height="220%%"><feGaussianBlur stdDeviation="2.4"/></filter>'
+            '<filter id="%(p)s-v" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="1.5"/></filter>') % {"p": p}
+
+# holly: one leaf (pointing right from its stem at 0,0, 18 long) and the sprig (two leaves, three berries)
+HOLLY_LEAF = ("M0 0C2.2-2.6 4.6-2.2 6-4.4C6.9-2.6 8.9-2.4 10.8-3.8C11.4-1.9 13.4-1.2 15.8-1.9C15.1-.4 15.6 1 17.6 1.6"
+              "C15.4 2.4 13.6 2.8 12.6 4.6C11 3 9 3.3 7.6 5C6.6 3.2 4.6 3 3.6 3.6C3.2 2 1.6 1.2 0 0Z")
+def holly_sprig(s=1.0):
+    def leaf(a, fill, vein):
+        return ('<g transform="rotate(%s) scale(%s)"><path d="%s" fill="%s"/><path d="M1 .3C6 .2 11 .3 16.4 .9" stroke="%s" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".75"/>'
+                '<path d="M2 -.4C6-2 10-2.2 14.6-1.6" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".14"/></g>') % (_f1(a), _f1(s), HOLLY_LEAF, fill, vein)
+    berry = lambda x, y, r: ('<circle cx="%s" cy="%s" r="%s" fill="url(#BERRY)"/><circle cx="%s" cy="%s" r="%s" fill="#fff" opacity=".7"/>'
+                             % (_f1(x * s), _f1(y * s), _f1(r * s), _f1((x - r * .35) * s), _f1((y - r * .4) * s), _f1(r * .28 * s)))
+    return (leaf(-158, XPAL["pine"], "#0f3a25") + leaf(-24, XPAL["pine2"], "#174d33")
+            + berry(-1.6, -.6, 3.1) + berry(2.4, -1.4, 2.9) + berry(.6, 2.2, 2.7))
+
+def _logo_hat(p, detail=True):
+    z = ' filter="url(#%s-z)"' % p if detail else ""
+    o = ' filter="url(#%s-o)"' % p if detail else ""
+    v = ' filter="url(#%s-v)"' % p if detail else ""
+    crown = HAT2_CROWN
+    tip = "M21-54C11-68-12-71-31-62C-46-55-57-43-62-30L-53-26C-49-34-42-40-33-43C-18-48 2-50 14-48Z"
+    brim = "M-51-7C-32 3 32 3 51-7C58-8 60 5 51 9C32 19-32 19-51 9C-59 5-58-8-51-7Z"
+    s = ['<g class="xm-hat">',
+         # the brim's soft shadow on the head
+         '<path d="M-47 6C-30 18 30 18 47 6L46 14C30 27-30 27-46 14Z" fill="#06140c" opacity="%s"%s/>' % (".4" if detail else ".2", o),
+         # the velvet crown: lit side, shade side, a sheen, the shade where it sits into the fur
+         '<path d="%s" fill="url(#%s-r)"/>' % (crown, p),
+         '<path d="%s" fill="url(#%s-s)"/>' % (crown, p),
+         '<g clip-path="url(#%s-c)">' % p,
+         '<path d="M33-40C38-29 40.5-16 41.5-3" stroke="#4a0712" stroke-width="7" fill="none" stroke-linecap="round" opacity=".38"%s/>' % v,
+         '<path d="M-29-10C-26-23-18-33-7-41" stroke="#ffb0b8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".28"%s/>' % v,
+         # under the fold-over, the crown is in its shade
+         '<path d="M-33-35C-19-43-2-46 14-44" stroke="#3a0510" stroke-width="6" fill="none" stroke-linecap="round" opacity=".42"%s/>' % v,
+         '</g>',
+         # the tip folded back over the neck: its lit top, the crease along its underside
+         '<path d="%s" fill="url(#%s-d)"/>' % (tip, p),
+         '<path d="M16-58C6-65-10-66-26-60C-39-54-49-45-56-35" stroke="#f58a96" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"%s/>' % v,
+         '<path d="M-52-28C-47-36-40-41-32-44C-17-49 2-50 13-48" stroke="#3a0510" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"%s/>' % v,
+         # the crown's foot, in the fur's shade
+         '<path d="M-42-3C-20 1 20 1 43-3L43-11C20-6-20-6-42-11Z" fill="#3a0510" opacity=".34"%s/>' % v,
+         # the pompom (its own little shadow on the hat, then the fluff, then a soft light)
+         '<circle cx="-56" cy="-18" r="10" fill="#2a0309" opacity=".3"%s/>' % o,
+         '<g%s><circle cx="-58.5" cy="-21.5" r="11" fill="url(#%s-p)"/></g>' % (z, p),
+         '<circle cx="-61.5" cy="-25" r="3.8" fill="#fff" opacity=".75"%s/>' % v,
+         # the plush brim (front half, wrapping round the head), lit on top, shaded underneath
+         '<g%s><path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/></g>' % (z, brim, p, brim, p),
+         '<path d="M-45-2C-25 6 25 6 45-2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"%s/>' % v,
+         '<path d="M-47 8C-27 16 27 16 47 8" stroke="#94877a" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"%s/>' % v]
+    if detail:
+        # a small sprig of holly pinned on the brim, at the front
+        s.append('<g transform="translate(30 1) rotate(-6)">%s</g>' % holly_sprig(.62).replace("url(#BERRY)", "url(#%s-b)" % p))
+    s.append('</g>')
+    return "".join(s)
+
+def logo_hat_at(cx, cy, width, angle=0.0, defs=True, prefix="xmh", detail=True):
+    k = width / 100.0
+    return ('<g transform="translate(%s %s) rotate(%s) scale(%.4f %.4f)">%s%s</g>'
+            % (_f1(cx), _f1(cy), _f1(angle), k, k, ("<defs>" + logo_hat_defs(prefix) + "</defs>") if defs else "", _logo_hat(prefix, detail)))
+
+def logo_hat(prefix="xmh", defs=False):
+    h = LOGO_HAT2
+    return logo_hat_at(h["cx"], h["cy"], h["width"], h["angle"], defs=defs, prefix=prefix)
+
+def snake_defs(p="xmk"):
+    """the snake's dressing: a rounded body (soft light along the upper edges, soft shade along the lower ones - a
+    filter that draws only the light and shade, never the shape itself) and a faint scale texture"""
+    return ('<filter id="%(p)s-t" x="-5%%" y="-5%%" width="110%%" height="110%%" color-interpolation-filters="sRGB">'
+            '<feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>'
+            '<feOffset in="b" dx="-1" dy="2.6" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="top"/>'
+            '<feFlood flood-color="#f4ffe6" flood-opacity=".42"/><feComposite in2="top" operator="in" result="hi"/>'
+            '<feOffset in="b" dx="1.2" dy="-3" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="bot"/>'
+            '<feFlood flood-color="#06200f" flood-opacity=".42"/><feComposite in2="bot" operator="in" result="sh"/>'
+            '<feMerge><feMergeNode in="sh"/><feMergeNode in="hi"/></feMerge></filter>'
+            '<pattern id="%(p)s-sc" width="4.4" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">'
+            '<path d="M0 3.6A2.2 2.2 0 0 1 4.4 3.6M-2.2 1.8A2.2 2.2 0 0 1 2.2 1.8M2.2 1.8A2.2 2.2 0 0 1 6.6 1.8" fill="none" stroke="#062a14" stroke-width=".42"/>'
+            '</pattern>') % {"p": p}
+
+HEAD_D = ("M-30 -8.0 C-24 -14.2, -14 -16.6, -4 -16.5 C4.5 -16.3, 12.6 -12.6, 18.2 -8.6 C21.4 -6.4, 23.6 -4.5, 24.6 -3.0 "
+          "C25.6 -1.5, 25.6 1.5, 24.6 3.0 C23.6 4.5, 21.4 6.4, 18.2 8.6 C12.6 12.6, 4.5 16.3, -4 16.5 C-14 16.6, -24 14.2, -30 8.0 "
+          "C-33.5 5.4, -33.5 -5.4, -30 -8.0 Z")
+
+def snake_body_dress(body_d, p="xmk"):
+    """over the S's body and markings (inside the body's own clip): the rounded light and shade, the scale texture"""
+    return ('<path d="%s" fill="url(#%s-sc)" opacity=".2"/><path d="%s" fill="#000" filter="url(#%s-t)"/>' % (body_d, p, body_d, p))
+
+def snake_head_shade(p="xmk"):
+    """the head's rounded light and shade (drawn under the eye)"""
+    return '<path d="%s" fill="#000" filter="url(#%s-t)"/>' % (HEAD_D, p)
+
+def snake_face():
+    """the face, over the eye (in the head group's coordinates: eye at 9.8,-6.4 r 5.05, snout at x 25.6)"""
+    return (
+        # the brow scale over the eye: a soft ridge that gives the face its calm, friendly look
+        '<path d="M11.4-12.2C13.6-12.1 15.3-11 16.2-9.4" stroke="#062a14" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".28"/>'
+        # the iris: a thin champagne ring, a darker pupil, two catchlights
+        '<circle cx="9.8" cy="-6.4" r="4.4" fill="none" stroke="%s" stroke-width=".6" opacity=".42"/>' % XPAL["gold"] +
+        '<circle cx="9.8" cy="-6.4" r="3" fill="#03130a" opacity=".55"/>'
+        '<circle cx="11.6" cy="-8.2" r="1.35" fill="#fff" opacity=".95"/>'
+        '<circle cx="8" cy="-4.5" r=".55" fill="#fff" opacity=".6"/>'
+        # the nostril and a gentle closed mouth along the jaw
+        '<ellipse cx="20.6" cy="-3.1" rx=".85" ry=".6" fill="#062a14" opacity=".5" transform="rotate(-20 20.6 -3.1)"/>'
+        '<path d="M24.2 2.3C20 4.4 14.6 5.5 9.4 5.2" stroke="#062a14" stroke-width=".85" fill="none" stroke-linecap="round" opacity=".42"/>'
+        '<path d="M9.6 5.2C8.6 5 8 4.6 7.6 4" stroke="#062a14" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".3"/>')
+
+# ---------------------------------------------------------------------------------------------------------------
 # The tick, dressed as a Christmas stocking - the classic red one hung by the fireplace. Based on the traditional
 # stocking (e.g. the red velveteen stockings with a plush white faux-fur cuff sold by Macy's / Christmas Central /
 # Northlight): a soft red velvet boot - a straight leg, a rounded heel that bulges out at the back, a foot that
@@ -453,6 +587,10 @@ def snow_on_polygon(pts, T=3.2, res=8, skip=None):
 def logo_snow(body_d):
     """the snow on the logo's S (its body path, in the mark's coordinates); the head end, under the hat, left out"""
     return snow_on_polygon(_parse_poly(body_d), T=4.2, skip=lambda x, y: x > 80)
+
+def logo_snow2(body_d):
+    """the S's snow for the art-directed logo: it stops short of the neck, so the hat's pompom hangs clear of it"""
+    return snow_on_polygon(_parse_poly(body_d), T=3.8, skip=lambda x, y: x > 50)
 
 # ---------------------------------------------------------------------------------------------------------------
 def icon(favicon_svg, hat, snow):

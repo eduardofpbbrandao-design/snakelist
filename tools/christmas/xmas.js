@@ -44,8 +44,20 @@
       ds.setAttribute("style", "position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none");
       ds.innerHTML = "<defs>" + ART.hatDefs + "</defs>"; D.body.appendChild(ds);
     }
-    var t = D.createElementNS(NS, "g"); t.setAttribute("style", "opacity:var(--xm-hat-o,1)"); t.innerHTML = ART.hat; e.parentNode.appendChild(t);
-    if (ART.ssnow) { var s = D.createElementNS(NS, "path"); s.setAttribute("d", ART.ssnow); s.setAttribute("class", "xm-ssnow"); s.setAttribute("fill", "#fff"); s.setAttribute("style", "opacity:var(--xm-hat-o,1)"); g.appendChild(s); }
+    // the snake's Christmas dressing (2026-12): a rounded body with a faint scale texture (over its markings, inside
+    // the body's own clip), the head's light and shade (under the eye) and its face (over the eye) - all hidden with
+    // the hat wherever the hat is (--xm-hat-o: the small S in buttons, the New Year snake)
+    var head = e.parentNode, op = "opacity:var(--xm-hat-o,1)";
+    function add(html, before, parent, clip) {
+      if (!html) return; var n = D.createElementNS(NS, "g"); n.setAttribute("class", "xm-snk"); n.setAttribute("style", op);
+      if (clip) n.setAttribute("clip-path", clip); n.innerHTML = html; (parent || before.parentNode).insertBefore(n, before || null);
+    }
+    var prev = head.previousElementSibling, cp = prev && prev.getAttribute("clip-path");
+    add(ART.snakeBody, cp ? prev : head, null, cp || null);
+    add(ART.snakeShade, e);
+    var cl = e.nextElementSibling; add(ART.snakeFace, cl && cl.tagName.toLowerCase() === "circle" ? cl.nextSibling : e.nextSibling, head);
+    var t = D.createElementNS(NS, "g"); t.setAttribute("style", op); t.innerHTML = ART.hat; head.appendChild(t);
+    if (ART.ssnow) { var s = D.createElementNS(NS, "path"); s.setAttribute("d", ART.ssnow); s.setAttribute("class", "xm-ssnow"); s.setAttribute("fill", "#fbfaf6"); s.setAttribute("style", op); g.appendChild(s); }
     return true;
   };
   /* the tick, dressed as a Christmas stocking: still the tick's own shape, in red knit with a fur cuff and a candy cane
@@ -96,7 +108,7 @@
       var a = Math.max(0, c - 3), b = Math.min(n - 1, c + 3);
       while (tops[a] == null) a++; while (tops[b] == null) b--;
       // snow only holds where the edge is nearly level: none past a slope of about 30 degrees
-      var slope = (tops[b] - tops[a]) / Math.max(1e-6, (b - a) * step), f = Math.pow(Math.max(0, 1 - Math.abs(slope) / 1.7), .9), x = x0 + c * step;
+      var slope = (tops[b] - tops[a]) / Math.max(1e-6, (b - a) * step), f = Math.pow(Math.max(0, 1 - Math.abs(slope) / 1.6), .9), x = x0 + c * step;
       // lumpy, like real snow: soft clumps on top of the slow swell
       th[c] = T * f * (.9 + .08 * Math.sin(x / (T * 2.3) + ph0) + .04 * Math.sin(x / (T * .9) + ph1)); // (ui-pass: an even, soft cap - no lumps that read as blobs)
     }
@@ -107,20 +119,25 @@
       var e = c;
       while (e + 1 < n && tops[e + 1] != null && sm[e + 1] >= T * .3 && Math.abs(tops[e + 1] - tops[e]) < T * .6) e++;
       var L = e - c + 1, len = L * step;
-      if (len >= T * 1.1) {
+      if (len >= T * 1.4) {
         // a long flat top holds more snow in its middle; a short one only a thin cap
         var full = Math.min(1, len / (T * 7)), up = [], dn = [];
         var drip = len > T * 7 && ((rnd * 7 + c) % 1) < .3 ? (((rnd * 13 + e) % 1) < .5 ? .18 + .1 * rnd : .72 + .1 * rnd) : -1;
+        // (2026-12: soft rounded pillows - a flat-topped profile with rounded ends, and the top line smoothed so a
+        //  serif or a small bump under the snow no longer pushes up a sharp peak)
+        var rw = Math.max(1, Math.round(T * 1.4 / step)), sy = [];
+        for (var j0 = 0; j0 < L; j0++) { var a0 = 0, q0 = 0; for (var k0 = Math.max(0, j0 - rw); k0 <= Math.min(L - 1, j0 + rw); k0++) { a0 += tops[c + k0]; q0++; } sy.push(a0 / q0); }
         for (var j = 0; j < L; j++) {
-          var kk = c + j, u = (j + .5) / L, tp = Math.pow(Math.sin(Math.PI * u), .7), xx = x0 + kk * step;
-          var dr = drip < 0 ? 0 : T * .45 * Math.exp(-Math.pow((u - drip) * len / (T * .45), 2));
-          up.push([xx, tops[kk] - sm[kk] * tp * (.7 + .3 * full)]); dn.push([xx, tops[kk] + T * .2 * tp + dr]);
+          var kk = c + j, u = (j + .5) / L, tp = Math.pow(Math.sin(Math.PI * u), .5), xx = x0 + kk * step;
+          var dr = drip < 0 ? 0 : T * .4 * Math.exp(-Math.pow((u - drip) * len / (T * .5), 2));
+          up.push([xx, Math.min(sy[j] - sm[kk] * tp * (.72 + .28 * full), tops[kk] - T * .3 * tp)]); dn.push([xx, tops[kk] + T * .16 * tp + dr]);
         }
         // the sunlit upper part (brighter than the shaded body below it) and one or two glints on the top
         var mid = up.map(function (p, ii) { return [p[0], p[1] + (dn[ii][1] - p[1]) * .42]; });
         out.hi.push(up.concat(mid.reverse()));
         var gs = T * .16;
-        [.3, .68].forEach(function (g, gi) { if (len < T * (3 + gi * 3)) return; var q = up[Math.min(L - 1, Math.floor(L * g))]; out.gl.push([[q[0], q[1] + gs * .6], [q[0] + gs, q[1] + gs * 1.6], [q[0], q[1] + gs * 2.6], [q[0] - gs, q[1] + gs * 1.6]]); });
+        // (2026-12: no glints - the little diamonds read as sharp points on the snow)
+        if (false) [.3, .68].forEach(function (g, gi) { if (len < T * (3 + gi * 3)) return; var q = up[Math.min(L - 1, Math.floor(L * g))]; out.gl.push([[q[0], q[1] + gs * .6], [q[0] + gs, q[1] + gs * 1.6], [q[0], q[1] + gs * 2.6], [q[0] - gs, q[1] + gs * 1.6]]); });
         out.push(up.concat(dn.reverse()));
       }
       c = e + 1;
@@ -131,7 +148,7 @@
   /* where snow lies: [selector, depth of the snow as a part of the font size, the least depth in px] - the logos get a
      proper layer, the small words of the cover a light dusting */
   var SNOW_SPOTS = [
-    [".sl-header .sl-titletext, .intro-title, .hero-title .intro-title, .hero-mark, .signin-title .sl-titletext, .sl-brand, .site-logo", .155, 3] // (ui-pass, Eduardo: "more snow on the letters")
+    [".sl-header .sl-titletext, .intro-title, .hero-title .intro-title, .hero-mark, .signin-title .sl-titletext, .sl-brand, .site-logo", .13, 3] // (ui-pass, Eduardo: "more snow on the letters")
     // (the cover's small words no longer get a dusting: on small letters it read like accent marks)
   ];
   var PILLS = "#sl-hero .hero-sp";           // a button: the snow lies along its rounded top

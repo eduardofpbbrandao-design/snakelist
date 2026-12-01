@@ -29,13 +29,17 @@ html.xm .intro-box svg.xm-has-stk .xm-stk { transform-box: view-box; transform-o
    its own shade, a brighter sunlit top, a few glints, lying a little lumpy, with a soft shadow on the letter below */
 html.xm :is(.sl-header .sl-titletext, .intro-title, .hero-mark, .signin-title .sl-titletext, .sl-brand, .site-logo, .hero-sub, .hero-cue > span) { position: relative; }
 html.xm .xm-snowcap { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 1;
-  animation: xm-fade .8s ease both; filter: drop-shadow(0 .8px .7px rgba(16,44,30,.38)); }
+  animation: xm-settle 1s .15s cubic-bezier(.2,.7,.2,1) both; filter: drop-shadow(0 .8px .7px rgba(16,44,30,.38)); }
 html.xm .xm-snowcap path { fill: #fff; -webkit-text-fill-color: initial; }
-html.xm .xm-snowcap path.s { fill: #d5e3ee; }
-html.xm .xm-snowcap path.h { fill: #fbfdff; }
+html.xm .xm-snowcap path.s { fill: #dfe7ec; }
+html.xm .xm-snowcap path.h { fill: #fbfaf6; }
 html.xm .xm-snowcap path.g { fill: #fff; opacity: .95; }
 html.xm .xm-ssnow { filter: drop-shadow(0 .6px .6px rgba(20,50,35,.3)); }
 @keyframes xm-fade { from { opacity: 0; } to { opacity: 1; } }
+/* the entrance (2026-12): the snow settles softly onto the letters - opacity and a 2px drop only, both drawn by the
+   compositor, so it costs nothing while the page opens. The hat and the snake's dressing arrive with the logo itself
+   (fading them would repaint their fur and velvet every frame). */
+@keyframes xm-settle { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
 
 /* ============ the opening cover: pine corners, fairy lights and snow (never take clicks) ============ */
 html.xm .xm-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }

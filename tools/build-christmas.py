@@ -102,11 +102,15 @@ def write_art():
         "bulbs": bulbs,
         # the logo's hat goes into #mark-snake (drawn through <use> copies); its gradients and filters go into the
         # page's top-level <defs> (hatDefs) - inside the copied group they did not resolve until late in the opening
-        "hat": art.hat_at(h["cx"], h["cy"], h["width"], h["angle"], defs=False),
-        "hatDefs": art._hat_defs("xmh"),
+        # (2026-12: the art-directed Christmas logo - its own hat, and the snake's rounded body, scales and face)
+        "hat": art.logo_hat(),
+        "hatDefs": art.logo_hat_defs("xmh") + art.snake_defs(),
+        "snakeBody": art.snake_body_dress(mark_body) if mark_body else "",
+        "snakeShade": art.snake_head_shade(),
+        "snakeFace": art.snake_face(),
         # the photo hat: its own ids (never the same as the logo hat's)
         "hatSvg": art.hat_at(0, 0, 100, 0, prefix="xmp"),
-        "ssnow": art.logo_snow(mark_body) if mark_body else "",
+        "ssnow": art.logo_snow2(mark_body) if mark_body else "",
         "stocking": art.STOCKING,
         "hatMini": art.hat_at(0, 0, 100, 0, prefix="xmi", detail=False),
         "photoHats": {k: v for k, v in json.load(open(os.path.join(SRC_THEME, "photo-hats.json"), encoding="utf-8")).items() if not k.startswith("_")},
