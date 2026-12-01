@@ -1,0 +1,668 @@
+{
+ "_about": "Check, once, which \"snakes recorded in <country>\" searches on The Reptile Database give a sensible list, and save the\nones that do in data/rdb-country-search.json (the country pages link to those, as a place to check SnakeList's list).",
+ "_checked": "2026-12-01",
+ "Afghanistan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Afghanistan&submit=Search",
+  "found": 37
+ },
+ "Albania": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Albania&submit=Search",
+  "found": 17
+ },
+ "Algeria": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Algeria&submit=Search",
+  "found": 31
+ },
+ "Andorra": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Andorra&submit=Search",
+  "found": 2
+ },
+ "Angola": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Angola&submit=Search",
+  "found": 148
+ },
+ "Antigua and Barbuda": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Antigua+and+Barbuda&submit=Search",
+  "found": 3
+ },
+ "Argentina": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Argentina&submit=Search",
+  "found": 144
+ },
+ "Armenia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Armenia&submit=Search",
+  "found": 23
+ },
+ "Australia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Australia&submit=Search",
+  "found": 229
+ },
+ "Austria": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Austria&submit=Search",
+  "found": 9
+ },
+ "Azerbaijan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Azerbaijan&submit=Search",
+  "found": 30
+ },
+ "Bahamas": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Bahamas&submit=Search",
+  "found": 15
+ },
+ "Bangladesh": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Bangladesh&submit=Search",
+  "found": 88
+ },
+ "Belarus": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Belarus&submit=Search",
+  "found": 3
+ },
+ "Belgium": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Belgium&submit=Search",
+  "found": 5
+ },
+ "Belize": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Belize&submit=Search",
+  "found": 72
+ },
+ "Benin": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Benin&submit=Search",
+  "found": 78
+ },
+ "Bhutan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Bhutan&submit=Search",
+  "found": 90
+ },
+ "Bolivia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Bolivia&submit=Search",
+  "found": 188
+ },
+ "Bosnia and Herzegovina": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Bosnia+and+Herzegovina&submit=Search",
+  "found": 3
+ },
+ "Botswana": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Botswana&submit=Search",
+  "found": 71
+ },
+ "Brazil": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Brazil&submit=Search",
+  "found": 449
+ },
+ "British Virgin Islands": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=British+Virgin+Islands&submit=Search",
+  "found": 5
+ },
+ "Bulgaria": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Bulgaria&submit=Search",
+  "found": 18
+ },
+ "Burkina Faso": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Burkina+Faso&submit=Search",
+  "found": 55
+ },
+ "Burundi": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Burundi&submit=Search",
+  "found": 46
+ },
+ "Cambodia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Cambodia&submit=Search",
+  "found": 103
+ },
+ "Cameroon": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Cameroon&submit=Search",
+  "found": 162
+ },
+ "Canada": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Canada&submit=Search",
+  "found": 26
+ },
+ "Cayman Islands": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Cayman+Islands&submit=Search",
+  "found": 10
+ },
+ "Central African Republic": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Central+African+Republic&submit=Search",
+  "found": 132
+ },
+ "Chad": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Chad&submit=Search",
+  "found": 77
+ },
+ "Chile": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Chile&submit=Search",
+  "found": 8
+ },
+ "China": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=China&submit=Search",
+  "found": 379
+ },
+ "Colombia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Colombia&submit=Search",
+  "found": 336
+ },
+ "Costa Rica": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Costa+Rica&submit=Search",
+  "found": 147
+ },
+ "Croatia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Croatia&submit=Search",
+  "found": 16
+ },
+ "Cuba": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Cuba&submit=Search",
+  "found": 49
+ },
+ "Curaçao": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Cura%C3%A7ao&submit=Search",
+  "found": 3
+ },
+ "Cyprus": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Cyprus&submit=Search",
+  "found": 15
+ },
+ "Democratic Republic of the Congo": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Democratic+Republic+of+the+Congo&submit=Search",
+  "found": 181
+ },
+ "Denmark": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Denmark&submit=Search",
+  "found": 2
+ },
+ "Djibouti": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Djibouti&submit=Search",
+  "found": 10
+ },
+ "Dominican Republic": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Dominican+Republic&submit=Search",
+  "found": 28
+ },
+ "Ecuador": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Ecuador&submit=Search",
+  "found": 261
+ },
+ "Egypt": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Egypt&submit=Search",
+  "found": 40
+ },
+ "El Salvador": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=El+Salvador&submit=Search",
+  "found": 78
+ },
+ "Equatorial Guinea": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Equatorial+Guinea&submit=Search",
+  "found": 63
+ },
+ "Eritrea": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Eritrea&submit=Search",
+  "found": 40
+ },
+ "Estonia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Estonia&submit=Search",
+  "found": 3
+ },
+ "Eswatini": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Swaziland&submit=Search",
+  "found": 60
+ },
+ "Ethiopia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Ethiopia&submit=Search",
+  "found": 111
+ },
+ "Fiji": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Fiji&submit=Search",
+  "found": 9
+ },
+ "Finland": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Finland&submit=Search",
+  "found": 3
+ },
+ "France": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=France&submit=Search",
+  "found": 18
+ },
+ "French Guiana": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=French+Guiana&submit=Search",
+  "found": 97
+ },
+ "Gabon": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Gabon&submit=Search",
+  "found": 80
+ },
+ "Gambia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Gambia&submit=Search",
+  "found": 50
+ },
+ "Germany": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Germany&submit=Search",
+  "found": 7
+ },
+ "Ghana": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Ghana&submit=Search",
+  "found": 112
+ },
+ "Gibraltar": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Gibraltar&submit=Search",
+  "found": 6
+ },
+ "Greece": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Greece&submit=Search",
+  "found": 25
+ },
+ "Guam": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Guam&submit=Search",
+  "found": 3
+ },
+ "Guatemala": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Guatemala&submit=Search",
+  "found": 148
+ },
+ "Guinea-Bissau": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Guinea-Bissau&submit=Search",
+  "found": 39
+ },
+ "Guyana": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Guyana&submit=Search",
+  "found": 93
+ },
+ "Haiti": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Haiti&submit=Search",
+  "found": 28
+ },
+ "Honduras": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Honduras&submit=Search",
+  "found": 155
+ },
+ "Hungary": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Hungary&submit=Search",
+  "found": 7
+ },
+ "India": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=India&submit=Search",
+  "found": 430
+ },
+ "Indonesia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Indonesia&submit=Search",
+  "found": 375
+ },
+ "Iran": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Iran&submit=Search",
+  "found": 129
+ },
+ "Iraq": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Iraq&submit=Search",
+  "found": 48
+ },
+ "Israel": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Israel&submit=Search",
+  "found": 41
+ },
+ "Italy": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Italy&submit=Search",
+  "found": 22
+ },
+ "Ivory Coast": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Ivory+Coast&submit=Search",
+  "found": 103
+ },
+ "Jamaica": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Jamaica&submit=Search",
+  "found": 9
+ },
+ "Japan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Japan&submit=Search",
+  "found": 44
+ },
+ "Jordan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Jordan&submit=Search",
+  "found": 43
+ },
+ "Kazakhstan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Kazakhstan&submit=Search",
+  "found": 21
+ },
+ "Kenya": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Kenya&submit=Search",
+  "found": 137
+ },
+ "Kyrgyzstan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Kyrgyzstan&submit=Search",
+  "found": 16
+ },
+ "Laos": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Laos&submit=Search",
+  "found": 135
+ },
+ "Latvia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Latvia&submit=Search",
+  "found": 3
+ },
+ "Lebanon": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Lebanon&submit=Search",
+  "found": 25
+ },
+ "Lesotho": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Lesotho&submit=Search",
+  "found": 26
+ },
+ "Liberia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Liberia&submit=Search",
+  "found": 65
+ },
+ "Libya": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Libya&submit=Search",
+  "found": 22
+ },
+ "Liechtenstein": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Liechtenstein&submit=Search",
+  "found": 3
+ },
+ "Lithuania": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Lithuania&submit=Search",
+  "found": 3
+ },
+ "Luxembourg": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Luxembourg&submit=Search",
+  "found": 3
+ },
+ "Madagascar": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Madagascar&submit=Search",
+  "found": 99
+ },
+ "Malawi": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Malawi&submit=Search",
+  "found": 122
+ },
+ "Malaysia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Malaysia&submit=Search",
+  "found": 223
+ },
+ "Maldives": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Maldives&submit=Search",
+  "found": 2
+ },
+ "Malta": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Malta&submit=Search",
+  "found": 4
+ },
+ "Mauritania": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Mauritania&submit=Search",
+  "found": 36
+ },
+ "Mauritius": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Mauritius&submit=Search",
+  "found": 5
+ },
+ "Mexico": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Mexico&submit=Search",
+  "found": 456
+ },
+ "Mongolia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Mongolia&submit=Search",
+  "found": 13
+ },
+ "Montenegro": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Montenegro&submit=Search",
+  "found": 16
+ },
+ "Morocco": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Morocco&submit=Search",
+  "found": 28
+ },
+ "Mozambique": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Mozambique&submit=Search",
+  "found": 97
+ },
+ "Myanmar": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Myanmar&submit=Search",
+  "found": 206
+ },
+ "Namibia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Namibia&submit=Search",
+  "found": 85
+ },
+ "Nepal": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Nepal&submit=Search",
+  "found": 84
+ },
+ "Netherlands": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Netherlands&submit=Search",
+  "found": 7
+ },
+ "New Caledonia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=New+Caledonia&submit=Search",
+  "found": 19
+ },
+ "Nicaragua": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Nicaragua&submit=Search",
+  "found": 109
+ },
+ "Nigeria": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Nigeria&submit=Search",
+  "found": 129
+ },
+ "North Macedonia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Macedonia&submit=Search",
+  "found": 15
+ },
+ "Norway": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Norway&submit=Search",
+  "found": 4
+ },
+ "Pakistan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Pakistan&submit=Search",
+  "found": 83
+ },
+ "Panama": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Panama&submit=Search",
+  "found": 157
+ },
+ "Papua New Guinea": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Papua+New+Guinea&submit=Search",
+  "found": 146
+ },
+ "Paraguay": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Paraguay&submit=Search",
+  "found": 122
+ },
+ "Peru": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Peru&submit=Search",
+  "found": 238
+ },
+ "Philippines": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Philippines&submit=Search",
+  "found": 142
+ },
+ "Poland": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Poland&submit=Search",
+  "found": 4
+ },
+ "Portugal": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Portugal&submit=Search",
+  "found": 11
+ },
+ "Puerto Rico": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Puerto+Rico&submit=Search",
+  "found": 18
+ },
+ "Romania": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Romania&submit=Search",
+  "found": 11
+ },
+ "Russia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Russia&submit=Search",
+  "found": 46
+ },
+ "Rwanda": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Rwanda&submit=Search",
+  "found": 54
+ },
+ "Samoa": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Samoa&submit=Search",
+  "found": 3
+ },
+ "Sao Tome and Principe": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Sao+Tome+and+Principe&submit=Search",
+  "found": 6
+ },
+ "Saudi Arabia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Saudi+Arabia&submit=Search",
+  "found": 37
+ },
+ "Senegal": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Senegal&submit=Search",
+  "found": 71
+ },
+ "Serbia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Serbia&submit=Search",
+  "found": 15
+ },
+ "Seychelles": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Seychelles&submit=Search",
+  "found": 4
+ },
+ "Sierra Leone": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Sierra+Leone&submit=Search",
+  "found": 65
+ },
+ "Singapore": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Singapore&submit=Search",
+  "found": 77
+ },
+ "Slovenia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Slovenia&submit=Search",
+  "found": 13
+ },
+ "Solomon Islands": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Solomon+Islands&submit=Search",
+  "found": 22
+ },
+ "Somalia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Somalia&submit=Search",
+  "found": 106
+ },
+ "South Africa": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=South+Africa&submit=Search",
+  "found": 196
+ },
+ "South Sudan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=South+Sudan&submit=Search",
+  "found": 137
+ },
+ "Spain": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Spain&submit=Search",
+  "found": 16
+ },
+ "Sri Lanka": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Sri+Lanka&submit=Search",
+  "found": 117
+ },
+ "Suriname": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Suriname&submit=Search",
+  "found": 80
+ },
+ "Sweden": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Sweden&submit=Search",
+  "found": 3
+ },
+ "Switzerland": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Switzerland&submit=Search",
+  "found": 9
+ },
+ "Syria": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Syria&submit=Search",
+  "found": 42
+ },
+ "Taiwan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Taiwan&submit=Search",
+  "found": 67
+ },
+ "Tajikistan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Tajikistan&submit=Search",
+  "found": 20
+ },
+ "Tanzania": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Tanzania&submit=Search",
+  "found": 165
+ },
+ "Thailand": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Thailand&submit=Search",
+  "found": 252
+ },
+ "Timor-Leste": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Timor-Leste&submit=Search",
+  "found": 16
+ },
+ "Togo": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Togo&submit=Search",
+  "found": 98
+ },
+ "Tunisia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Tunisia&submit=Search",
+  "found": 21
+ },
+ "Turkey": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Turkey&submit=Search",
+  "found": 58
+ },
+ "Turkmenistan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Turkmenistan&submit=Search",
+  "found": 31
+ },
+ "Turks and Caicos Islands": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Turks+and+Caicos+Islands&submit=Search",
+  "found": 2
+ },
+ "US Virgin Islands": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=US+Virgin+Islands&submit=Search",
+  "found": 7
+ },
+ "Uganda": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Uganda&submit=Search",
+  "found": 116
+ },
+ "Ukraine": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Ukraine&submit=Search",
+  "found": 11
+ },
+ "United Arab Emirates": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=United+Arab+Emirates&submit=Search",
+  "found": 23
+ },
+ "United States": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=USA&submit=Search",
+  "found": 234
+ },
+ "Uruguay": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Uruguay&submit=Search",
+  "found": 46
+ },
+ "Uzbekistan": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Uzbekistan&submit=Search",
+  "found": 20
+ },
+ "Vanuatu": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Vanuatu&submit=Search",
+  "found": 7
+ },
+ "Venezuela": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Venezuela&submit=Search",
+  "found": 206
+ },
+ "Vietnam": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Vietnam&submit=Search",
+  "found": 284
+ },
+ "Yemen": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Yemen&submit=Search",
+  "found": 32
+ },
+ "Zambia": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Zambia&submit=Search",
+  "found": 102
+ },
+ "Zimbabwe": {
+  "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&location=Zimbabwe&submit=Search",
+  "found": 86
+ }
+}

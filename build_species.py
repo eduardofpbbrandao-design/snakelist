@@ -174,6 +174,7 @@ def hab_kind(h):
     return "Forests & woodlands"
 APP = [""]
 MODELS = {}       # "Explore in 3D": each species' model profile (species/3d/models.json), for its JSON-LD
+THIN_PAGES = set()  # species pages kept out of search (see "thin" in pages())
 PAGE_LASTMOD = {} # species page URL -> the day its content last changed (data/page-dates.json), for sitemap.xml
 CITIES = {}
 NONSOV = set()
@@ -276,9 +277,9 @@ def checklist_facts(c, rel="../", has_hab=False):
     hs = [HAB_SECS[h] for h in hab_secs(c) if HAB_SECS[h] not in GEO_HAB_SECS]
     if not c["fossil"]:  # nothing about living snakes applies to a fossil (the same rule as its filter tags)
         hm = harm_of(c); cons = constriction_of(c)
-        rows += ([] if hm in ("harmful", "harmless") else [("Dangerous to people", '<span class="sp-unk">No serious bites in SnakeList&rsquo;s records</span> <small>(mildly venomous)</small>')]) + [
-                 ("Constrictor", a("Yes", "f=chip-constrictor") if cons == "yes" else a("No", "f=chip-nonconstrictor") if cons == "no" else
-                  '<span class="sp-unk">%s</span>' % NO_SRC),
+        rows += ([] if hm in ("harmful", "harmless") else [("Dangerous to people", '<span class="sp-unk">No serious bites in SnakeList&rsquo;s records</span> <small>(mildly venomous)</small>')]) + (
+                 # (AdSense review: an unknown answer is left out instead of a "no verified source" row)
+                 [("Constrictor", a("Yes", "f=chip-constrictor") if cons == "yes" else a("No", "f=chip-nonconstrictor"))] if cons in ("yes", "no") else []) + [
                  ("Snake eater", yn("e", "Yes", "No")),
                  ("Popular", a("Yes", "f=chip-popular") if c["popular"] else a("No", "f=chip-uncommon") + " <small>(Uncommon)</small>"),
                  ("Exotic", yn("x", "Yes", "No") + " <small>(%s)</small>" % ("not native to North America" if FLAG["x"][2](c) else "native to North America")),
@@ -1134,6 +1135,11 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             kf.append(("Estimated length", fact("length") or UNK))
             kf.append(("Diet", fact("diet") or UNK))
             kf.append(("First described", esc(("%s et al., %d" % (re.split(r",|&| and ", am[1])[0].strip(), am[2])) if am[1].count(",") >= 2 else "%s, %d" % (am[1], am[2])) if am else UNK))
+            miss = [k for k, v in kf if v == UNK]
+            if len(miss) >= 2:  # the same one line as a living species' page, instead of the same sentence three times
+                kf = [x for x in kf if x[1] != UNK]
+                nm_m = [m.lower() if i else m for i, m in enumerate(miss)]
+                kf.append((", ".join(nm_m[:-1]) + " and " + nm_m[-1], '<span class="sp-unk">%s</span>' % NO_SRC.replace("for this yet", "for these yet")))
         else:
             if F.get("venom"): vt = fact("venom")
             else: vt = venom_text(c, hm)
@@ -1302,7 +1308,11 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             who = '<p class="sp-who-s">First described by <b>%s</b> in <b>%d</b><span class="sp-ago" data-y="%d"></span>.%s</p>' % (
                 esc(am[1]), am[2], am[2], (" The brackets around the authority, %s, mean it was first described in a different genus." % esc(am[0])) if am[3] else "")
         else:
-            who = '<p class="sp-who-s sp-muted">Author details not available.</p>'
+            # (AdSense review: a pointer to where the authority is listed, not a bare "not available"; wd.js may still fill it in)
+            g9, _, s9 = sci.partition(" ")
+            who = ('<p class="sp-who-s sp-muted">SnakeList hasn&rsquo;t checked who first described it yet.%s</p>' % (
+                "" if c["fossil"] else ' <a href="https://reptile-database.reptarium.cz/species?genus=%s&amp;species=%s" rel="noopener">The Reptile Database</a> '
+                'gives its scientific authority (the author and year of its name).' % (quote(g9), quote(s9.split(" ")[0]))))
         tx += '<div class="sp-who" id="sp-who" data-sci="%s" data-auth="%s"%s><h3>Who described it</h3>%s<div class="sp-who-p"></div></div>' % (
             esc(sci), esc(auth), (' data-y="%d"' % am[2]) if am else "", who)
         # where the names come from: the genus (sourced, or its plain Greek/Latin roots), the second
@@ -1546,7 +1556,14 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             actnote = ('<span class="ds-o">&ldquo;Mark seen&rdquo; and &ldquo;Want to see&rdquo; open this snake in the SnakeList app, where your lists are kept on your device &ndash; '
                        'tap the highlighted button on its card.</span><span class="ds-n">&ldquo;Mark seen&rdquo; and &ldquo;Want to see&rdquo; open SnakeList and save this snake to that list straight away (on this device, '
                        'or in your account if you are signed in) &ndash; with Undo if it was a slip.</span> &ldquo;View on map&rdquo; opens SnakeList&rsquo;s map on it.')
+        # AdSense review (Dec 2026): a living species page with no reviewed account AND no photo (or a fossil with no account and
+        # no fossil-record source) is only SnakeList's checklist data in a template. It stays a page (the app and the lists link
+        # to it) but is kept out of search results and the sitemap ("noindex,follow"), and tools/add_adsense.py shows no ads on it.
+        # It becomes indexable by itself once it gets a photo or a reviewed account.
+        thin = not info and (not photo if not c["fossil"] else not (PB or FI.get("sources")))
+        if thin: THIN_PAGES.add(page_name(c)); HAB_STATS["noindex_thin_pages"] += 1
         page = PAGE.format(
+            robots="noindex,follow" if thin else "index,follow,max-image-preview:large,max-snippet:-1",
             title=esc(title), desc=esc(mdesc), url=url, img=esc(img), img_alt=esc(img_alt), info_json=info_json, ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
             h1=esc(nm), sub=('<i>%s</i>%s' % (esc(sci), (' <span class="sp-auth">%s</span>' % esc(auth_short)) if auth else "")) if not c["is_sci"] else (esc(auth_short) if auth else ""),
             fossil_flag=('<p class="sp-fossil-flag">Extinct &middot; fossil snake%s</p>' % (" &middot; " + esc(c["died"][0]) if c["died"] else "")) if c["fossil"] else
@@ -1657,7 +1674,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         site_head=site_header("../", "species"), site_foot=site_footer("../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it.")))
     credits_page(cards, esc)
     reg_urls = build_regions.build(cards, by_id, INFO, invasive, iso, harm)
-    out = [SITE + "species/"] + [SITE + "species/" + page_name(c) for c in links] + hubs(cards, esc, img_of, invasive) + reg_urls + [SITE + "species/photo-credits.html"]
+    out = [SITE + "species/"] + [SITE + "species/" + page_name(c) for c in links if page_name(c) not in THIN_PAGES] + hubs(cards, esc, img_of, invasive) + reg_urls + [SITE + "species/photo-credits.html"]
     # v6.20 content audit: what this build changed or found, for tools/species-content-audit.md
     with open("data/content-audit.json", "w", encoding="utf-8") as fh: json.dump(dict(sorted(HAB_STATS.items())), fh, indent=1)
     return out
@@ -1888,7 +1905,7 @@ PAGE = """<!doctype html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta name="author" content="{author}">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="robots" content="{robots}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="SnakeList by {author}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:alt" content="{img_alt}">
@@ -2545,6 +2562,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
     else: facts_extra = ""
     overview = ('<section class="cy-sec" aria-labelledby="cy-ov-h"><h2 id="cy-ov-h">%s</h2><ul class="cy-facts">%s</ul></section>' % (ov_h, "".join(facts))) if facts else ""
     overview += facts_extra
+    overview += sources_section(kind, name, L, esc)
     if kind == "country": crumbs = [("Countries", SITE + "species/#by-country", "../#by-country")]
     elif kind == "family": crumbs = [("Families", SITE + "species/#by-family", "../#by-family")]
     else: crumbs = [("Families", SITE + "species/#by-family", "../#by-family")] + ([(family, SITE + "species/family/" + slugify(family), "../family/" + slugify(family))] if family else [])
@@ -2578,6 +2596,8 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
             R = Refs({"sources": {"g": {"title": "Meaning of the name %s" % name, **GI["source"]}}}, {}, page_name, "../"); R.who = name
             bits.append('<p><b>What the name means:</b> <i>%s</i> &ndash; %s.%s</p>' % (esc(name), R.rich(GI["meaning"]), R.cite(["g"])))
             bits.append('<details><summary>Source</summary>%s<p class="sp-note">Information last reviewed %s.</p></details>' % (R.list_html(), fmt_date(GI["reviewed"])))
+        elif ETY.genus(name):  # (AdSense review) no reviewed meaning: its plain Greek / Latin roots, labelled as worked out
+            bits.append('<p><b>What the name means:</b> <i>%s</i> &ndash; %s. <small>(worked out from the Greek and Latin roots, not from a source)</small></p>' % (esc(name), ETY.genus(name)))
         fi = FAMILY_INFO.get(family)
         if fi and fi.get("common"):
             bits.insert(0, '<p>A genus of the family <a href="../family/%s">%s</a> (%s).</p>' % (slugify(family), esc(family), esc(fi["common"])))
@@ -2605,6 +2625,43 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
                           author=AUTHOR, big=" cy-big" if big else "", total=n,
                           site_head=site_header("../../", "species"), site_foot=site_footer("../../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it."),
                           robots="index,follow,max-image-preview:large" if n or G else "noindex,follow")
+
+
+RDB_COUNTRY = load_json("data/rdb-country-search.json") if os.path.exists("data/rdb-country-search.json") else {}
+
+
+def sources_section(kind, name, L, esc):
+    """(AdSense review, Dec 2026) a Sources section for the country, family and genus pages: where the list comes from,
+    how many of its species have a reviewed, referenced account, and outside databases to check it against.
+    Only links that were checked: a country search on The Reptile Database is linked only when it gave a sensible
+    list (tools/rdb_country_search.py -> data/rdb-country-search.json)."""
+    from urllib.parse import quote
+    if not L: return ""
+    acc = sum(1 for x in L if x["id"] in INFO_ALL[0])
+    n = len(L)
+    if kind == "country":
+        what = ("Each species is listed because SnakeList&rsquo;s checklist records it in %s. The checklist records the countries "
+                "(and for many species the states, provinces and islands) where each snake is known; it is not a field survey, so a species "
+                "may live in only part of the country." % esc(the_place(name)))
+    else:
+        what = ("The species and their countries come from SnakeList&rsquo;s checklist (names, family, venom and the countries, states and "
+                "provinces where each snake is recorded).")
+    accs = ("%s of the %s living species here %s a reviewed account on its own page, with numbered references to published sources." % (
+        "{:,}".format(acc), "{:,}".format(n), "has" if acc == 1 else "have") if acc else
+            "None of the species here has a reviewed account on SnakeList yet; their pages say which facts come from the checklist.")
+    links = []
+    if kind == "country" and RDB_COUNTRY.get(name):
+        links.append('<a href="%s" rel="noopener">The Reptile Database: snakes recorded from %s</a>' % (esc(RDB_COUNTRY[name]["url"]), esc(name)))
+    elif kind == "genus":
+        links.append('<a href="https://reptile-database.reptarium.cz/advanced_search?genus=%s&amp;submit=Search" rel="noopener">The Reptile Database: the genus <i>%s</i></a>' % (quote(name), esc(name)))
+    elif kind == "family":
+        links.append('<a href="https://reptile-database.reptarium.cz/advanced_search?taxon=%s&amp;submit=Search" rel="noopener">The Reptile Database: the family %s</a>' % (quote(name), esc(name)))
+    if kind != "country":
+        links.append('<a href="https://www.gbif.org/species/search?q=%s" rel="noopener">GBIF</a>' % quote(name))
+        links.append('<a href="https://www.inaturalist.org/taxa/search?q=%s" rel="noopener">iNaturalist</a>' % quote(name))
+    links.append('<a href="../../about-snakelist.html#how">How SnakeList is made: all its data sources</a>')
+    return ('<section class="cy-sec" aria-labelledby="cy-src-h"><h2 id="cy-src-h">Sources</h2><p class="cy-note">%s %s</p>'
+            '<ul class="cy-facts">%s</ul></section>') % (what, accs, "".join("<li>%s</li>" % x for x in links))
 
 
 def the_place(name):

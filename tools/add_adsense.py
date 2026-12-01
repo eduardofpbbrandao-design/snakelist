@@ -6,6 +6,8 @@ only after the visitor has answered the cookie question) - so pages must NOT car
 an old plain tag is replaced. Skipped: pages that only redirect (no content), the internal design tools.
 The ?v= tag changes with the script's contents, so browsers fetch a new copy when it changes.
 
+A page that says noindex (kept out of search because it has little content of its own) also gets data-noads.
+
 A page that shows a photo still waiting for its photographer's permission (a non-commercial licence; see
 data/photo-permissions.json and docs/PHOTO-PERMISSIONS.md) gets the tag with data-noads: sl-consent.js then never
 loads any ads there (only the cookie question about analytics), so a CC BY-NC photo is never shown on a page with ads.
@@ -50,7 +52,7 @@ def pages():
                 yield os.path.join(root, f)
 
 changed = 0
-noads = {"species": 0, "other": 0}
+noads = {"species": 0, "other": 0, "noindex": 0}
 for p in pages():
     with open(p, encoding="utf-8") as fh:
         s = fh.read()
@@ -59,6 +61,8 @@ for p in pages():
     rel = "../" * p.count(os.sep)
     na = any(r in PENDING for r in set(REF.findall(s)))
     if na: noads["species" if p.count(os.sep) == 1 else "other"] += 1
+    # a page kept out of search ("noindex": a thin species page, a region with too few species) shows no ads either
+    elif re.search(r'<meta name="robots" content="noindex', s[:6000]): na = True; noads["noindex"] += 1
     tag = '<script src="%ssl-consent.js?v=%s" data-root="%s"%s defer></script>\n' % (rel, VER, rel, " data-noads" if na else "")
     t = OLD.sub("", s)
     t = NEW.sub("", t)
@@ -67,5 +71,5 @@ for p in pages():
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(t)
         changed += 1
-print("consent/ads script: updated on %d page(s); ad-free because they show a photo waiting for permission: %d species page(s), %d other page(s)"
-      % (changed, noads["species"], noads["other"]))
+print("consent/ads script: updated on %d page(s); ad-free because they show a photo waiting for permission: %d species page(s), %d other page(s); ad-free because noindex: %d"
+      % (changed, noads["species"], noads["other"], noads["noindex"]))

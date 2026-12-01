@@ -14,7 +14,7 @@ Last updated: 1 Dec 2026, v6.55.
 | Work | Priority | Status |
 |---|---|---|
 | Opening: scroll lag while it plays + looks like a reload at the end | P0 | INVESTIGATING (helper) |
-| AdSense "Low value content": audit public pages, fix thin/duplicate pages, sources, navigation; ad-free = planned Plus benefit; Install page "no purchases" wording | P1 | INVESTIGATING (helper) |
+| AdSense "Low value content": audit public pages, fix thin/duplicate pages, sources, navigation; ad-free = planned Plus benefit; Install page "no purchases" wording | P1 | IMPLEMENTED v6.57 — see docs/ADSENSE_AUDIT.md (numbers before/after). Left: ~2,800 species pages with photo but no write-up; 2,134 region/city pages without Sources; some country lists look incomplete (e.g. Slovakia 2 vs 5) |
 | Christmas logo: professional art-directed holiday logo (lettering, festive snake + hat, holly/snow, colours, entrance, responsive) — normal logo unchanged | P1 | IMPLEMENTING (helper) → needs Eduardo's approval |
 | 3D colours/heads round 2: corn snake + ~40 famous species | P1 | IMPLEMENTING (helper) |
 | Memory toward ~100 MB (Eduardo measured 700 MB) | P0 | IMPLEMENTING (helper) |

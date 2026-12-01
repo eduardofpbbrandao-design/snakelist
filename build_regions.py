@@ -887,13 +887,12 @@ function link(h,t){var a=el('a','',t);a.href=h;a.rel='noopener';return a}
 function img(u,w){return String(u).replace(/^http:/,'https:').replace(/\?.*$/,'')+'?width='+w}
 [].forEach.call(document.querySelectorAll('.sp-ago[data-y]'),function(s){var a=ago(+s.dataset.y);if(a)s.textContent=' ('+a+')'});
 window.SLWD={lookup:lookup,parse:parse,resolve:resolve,parseAuth:parseAuth,ago:ago};
-var NA='Author details not available.';
 // the species page
 var box=document.getElementById('sp-who');
 if(box){var sci=box.dataset.sci,auth=box.dataset.auth||'',st=box.querySelector('.sp-who-s'),pp=box.querySelector('.sp-who-p'),prov=document.getElementById('sp-wdprov');
 function pv(nodes){if(!prov)return;prov.textContent='';nodes.forEach(function(n){prov.appendChild(typeof n==='string'?document.createTextNode(n):n)})}
 lookup([sci]).then(function(R){var r=resolve(R[sci],auth);
-if(!r){if(!auth){st.textContent=NA;st.className='sp-who-s sp-muted'}
+if(!r){
 pv(['Who described it: ',auth?'the authority '+auth+' (checked by SnakeList). Wikidata had no matching person, so no biography is shown.':'Wikidata gave no answer that passed the checks (matching year and authors), so none is shown.']);return}
 var y=r.year,ppl=r.people;
 if(!auth){st.textContent='';st.className='sp-who-s';st.appendChild(document.createTextNode('First described by '));
@@ -907,8 +906,7 @@ if(b.length)t.appendChild(el('p','sp-person-m',b.join(' · ')));
 if(y&&p.born&&y>p.born&&(!p.died||y<=p.died+60))t.appendChild(el('p','sp-person-m',p.died&&y>p.died?'The name was published in '+y+', after the author\'s death.':'About '+(y-p.born)+' years old when describing it.'));
 c.appendChild(t);pp.appendChild(c)});
 pv(['Who described it: ',auth?'the authority '+auth+'; the '+(ppl.length>1?'people':'person')+' from ':'author and year from ',link('https://www.wikidata.org/wiki/'+r.item,'Wikidata item '+r.item),
-' (taxon author and year of the taxon name, CC0)'+(auth?', shown because the surname and year match the authority':', shown because the year and lifetimes agree')+(ppl.some(function(p){return p.img})?'; portraits from Wikimedia Commons.':'.')])}).catch(function(){
-if(!auth){st.textContent=NA;st.className='sp-who-s sp-muted'}})}
+' (taxon author and year of the taxon name, CC0)'+(auth?', shown because the surname and year match the authority':', shown because the year and lifetimes agree')+(ppl.some(function(p){return p.img})?'; portraits from Wikimedia Commons.':'.')])}).catch(function(){})}
 // region and city pages: the most recorded snakes' describers (when no checked authority is on file)
 [].forEach.call(document.querySelectorAll('.rg-who[data-wd]'),function(ul){var lis=[].filter.call(ul.children,function(li){var s=li.querySelector('.rg-by');return s&&!s.dataset.done});
 if(!lis.length)return;
