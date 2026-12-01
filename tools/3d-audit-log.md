@@ -894,3 +894,30 @@ longer has a bright rim; a whole-lip pale colour (lipFull) stops just under the 
 
 So far 30 species really checked this way (19 changed); each change was rendered again and compared. The other ~4,200 have not been checked against several
 references yet; the next ones are the rest of the 150 most-viewed (list in fame order), then whole genera.
+
+## Pass 2 (Eduardo: "the colours are still incorrect, including colours in eyes, bodies, patterns and shapes of heads")
+
+Method: for each species, 8 research-grade iNaturalist observations found by exact taxon id (most-voted first; for the
+corn snake also 8 of the newest, plus Eduardo's own comparison photo) looked at on one sheet, with SnakeList's sourced
+species account (identification / recognise text; Wikipedia's API refused the build machine with HTTP 429 after one
+article, and the Reptile Database no longer shows its descriptions). The model was rendered before and after each fix
+(Playwright + Chromium SwiftShader, Balanced quality) from the same three cameras: the default view in its habitat, a
+side close-up of the head and a view from above the head and neck (habitat hidden), and the renders were compared with
+the photos by eye. Fixes are in `species/3d/viewer.js` (`SPECIES_LOOK` for hand-made profiles, `AUTO_FIX` for generated
+ones). A note on irises: `brightIris()` lifts any iris darker than 34% lightness, so a dark iris given without
+`irisDark` came out as a pale cream or gold ring (garter snake, milk snake, rat snakes) - pass 2 sets `irisDark` where the
+real eye is dark.
+
+| Species | Before (rendered) | Fix |
+|---|---|---|
+| pantherophis-guttatus (Corn Snake) | Pale pinkish-tan with cherry-red saddles in thick black rings, a solid red bar down the head, a bright orange eye, a narrow head no wider than the neck | Orange to orange-brown ground (#b4703a / flanks #bf7c42, saturation boost off); rusty red-brown saddles (#8f3a1c), larger (34, 0.64 of the spacing) with a thin black edge (0.09, was 0.22); smaller alternating flank blotches with thin edges; the spear-point drawn as one (point forward between the eyes, opening into two dark-edged stripes down the neck to the first saddle); a dark-edged bar across the snout in front of the eyes; a dark-edged stripe from the eye to the jaw angle; checkerboard belly kept; dark coppery red-brown iris (#743624, irisDark); head broader (length/width 1.45, head/neck 1.4) with a rounder, deeper snout |
+| pantherophis-alleghaniensis (Eastern Rat Snake) | Black with black lips and a bright yellow-gold eye; head no wider than the neck | Black with faint traces of the juvenile saddles and flank blotches; white lips, chin and throat (lipFull); grey-chequered belly; dark grey-brown iris; head length/width 1.45, head/neck 1.42 |
+| pantherophis-obsoletus (Western Rat Snake, dark form) | Pale cream eye ring, black lips | Same fixes as the eastern rat snake: dark eye, white lips, faint saddles |
+| ophiophagus-hannah (King Cobra, recheck) | Pale yellow eye ring; broad cream bands | Dark bronze-brown iris; the pale chevrons narrower and fainter (len 0.2, alpha 0.6). The bands still read a little broad from above |
+| crotalus-atrox (Western Diamondback) | Diamonds edged in bold pure-white zigzags | Off-white edge, thinner (0.12, was 0.2); diamonds dusty brown with a paler centre; ground #8c7e6c |
+| crotalus-horridus (Timber Rattlesnake) | Chevrons were broad black bands meeting on the flanks | Narrower jagged chevrons (len 0.3, was 0.42, more warp), thinner pale edge; yellowish-tan ground |
+| crotalus-viridis (Prairie Rattlesnake) | Warm sand ground, blotches in bold white rings | Olive-tan ground (#8e8462), blotches #523e2a with a thin cream edge; duller iris. The white face stripes still read a little heavy |
+| heterodon-platirhinos (Eastern Hognose) | Cold grey-tan, gold eye | Warm yellowish-brown ground (#9c7d4e), brown iris; head length/width 1.3 |
+| heterodon-nasicus (Western Hognose) | Maroon blotches on pale greenish cream, bright orange eye | Sandy tan (#a48c68) with olive-brown blotches in three rows, dark crown and eye bands, brown iris |
+| thamnophis-sirtalis (Common Garter Snake) | The v6.45 dark iris was still lifted to a pale ring | Dark iris with a thin brassy inner ring (irisDark); pale yellowish lips |
+| lampropeltis-triangulum (Eastern Milk Snake) | Tomato-red saddles, pale eye ring, plain grey head | Saddles a deeper red-brown (#6c3424) with a thinner black edge; dark eye (irisDark); a red-brown blotch on the nape round the pale V; a thin dark line behind the eye; warmer grey-tan ground |

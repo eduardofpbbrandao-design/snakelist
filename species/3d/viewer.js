@@ -3765,11 +3765,72 @@ const SPECIES_LOOK = {
   // v6.45: the Burmese python is golden tan between its dark brown, black-edged blotches - it read as cream with brick-red
   // blotches
   'python-bivittatus': { h: {}, colors: { dorsal: '#b09662', lateral: '#ac9260', sat: 0.92 }, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#6b4b30' || l.color === '#6e5034') l.color = '#5a3f26'; if (l.inner) l.inner.color = '#b49c68'; } } },
-  'lampropeltis-triangulum': { h: { iris: '#2e2620', irisInner: '#4a3c30' } }, // (v6.45: dark eyes, as in every photo)
+  // (v6.45: dark eyes, as in every photo; pass 2: irisDark - the dark iris was still lifted to a pale ring) eastern milk snake:
+  // the saddles a deeper red-brown (they were bright tomato red) with a thinner black edge, the ground a warmer grey-tan, a dark
+  // blotch on the nape round the pale V, a dark line behind the eye
+  'lampropeltis-triangulum': { h: { iris: '#2e2620', irisInner: '#40342a', irisDark: 1 }, colors: { dorsal: '#a49a88', lateral: '#9a907e' },
+    patch: (q) => { const P = q.pattern || [];
+      for (const l of P) if (l.type === 'blotch' && !l.belly) Object.assign(l, { color: '#6c3424', edge: l.a ? 0.22 : 0.14 });
+      const iV = P.findIndex((l) => l.type === 'poly');
+      P.splice(iV < 0 ? P.length : iV, 0, { type: 'spot', p: [1.15, 0], r: [0.5, 0.26], color: '#5e3024', aa: 0.2 });
+      P.push({ type: 'line', p0: [0.4, 0.38], p1: [0.95, 0.55], wid: 0.026, color: '#4a2a20', mirror: true }); } },
   // v6.45: the saw-scaled viper's pattern was too faint to see: a warmer brown, pale dark-edged saddles, a bright wavy
   // white line low on each flank
   'echis-carinatus': { h: {}, colors: { dorsal: '#8e6e50', lateral: '#8a6c50' }, patch: (q) => { const P = q.pattern || [];
     if (P[0]) Object.assign(P[0], { color: '#e4d4b2', edgeColor: '#4a3626', edge: 0.2, wid: 0.16 }); if (P[1]) P[1].color = '#5a4432'; if (P[2]) Object.assign(P[2], { color: '#f0e6d0', wid: 0.045 }); } },
+  // v6.52 pass 2 (Eduardo, beside a wild corn snake: "a cartoon" - pale pinkish tan with cherry-red saddles in thick black
+  // rings, a red bar down the head, an orange eye). Against 16 research-grade iNaturalist photos and the published accounts:
+  // orange to orange-brown ground; big rusty red-brown saddles, wider than long, reaching a third of the way down each side,
+  // edged in a THIN black line; smaller alternating blotches low on the flanks; the spear-point on the crown (its point
+  // forward between the eyes, splitting into two stripes down the neck to the first saddle), a bar across the snout in front
+  // of the eyes and a stripe from the eye to the angle of the jaw, all dark-edged; a black-and-white chequered belly; a dark
+  // coppery red-brown iris with a round pupil; a moderately broad head a little wider than the neck, the snout rounded
+  'pantherophis-guttatus': { h: { iris: '#743624', irisInner: '#8c4a2c', irisDark: 1, lw: 1.45, snout: 0.64, snoutH: 0.72 }, body: { hn: 1.4 },
+    colors: { dorsal: '#b4703a', lateral: '#bf7c42', belly: '#e6dcc6', sat: 1.0, deepen: 0.95 },
+    patch: (q) => { const R = '#8f3a1c', K = '#1f1410';
+      q.pattern = [
+        { type: 'blotch', t: [0.07, 0.95], count: 34, a: 0, wid: 0.36, len: 0.64, shape: 'saddle', color: R, edgeColor: K, edge: 0.09, warp: 0.25, edgeOut: true, jit: 0.08, sj: 0.12 },
+        { type: 'blotch', t: [0.07, 0.95], count: 34, phase: 0.5, a: 0.6, mirror: true, alt: true, wid: 0.09, len: 0.36, shape: 'round', color: '#8a3a1e', edgeColor: K, edge: 0.12, edgeOut: true, jit: 0.2, sj: 0.2 },
+        { type: 'blotch', t: [0.07, 0.97], count: 70, a: 0.9, mirror: true, alt: true, belly: true, wid: 0.06, len: 0.5, shape: 'rect', color: '#1a1512' },
+        { type: 'checker', belly: true, color: '#141210', alpha: 0.9, skip: 0.1 },
+        // the spear-point: a dark outline, then the red-brown mark inside it
+        { type: 'poly', mirror: true, pts: [[0.36, 0], [0.47, 0.085], [0.85, 0.16], [2.15, 0.2], [2.15, 0.06], [1.0, 0.05], [0.66, 0]], color: K },
+        { type: 'poly', mirror: true, pts: [[0.4, 0], [0.49, 0.07], [0.85, 0.14], [2.15, 0.18], [2.15, 0.08], [1.0, 0.07], [0.62, 0]], color: R },
+        // the bar across the snout in front of the eyes, and the stripe from the eye to the angle of the jaw
+        { type: 'line', p0: [0.22, 0], p1: [0.27, 0.28], wid: 0.055, color: K, mirror: true },
+        { type: 'line', p0: [0.22, 0], p1: [0.27, 0.28], wid: 0.035, color: R, mirror: true },
+        { type: 'line', p0: [0.38, 0.38], p1: [0.98, 0.58], wid: 0.05, color: K, mirror: true },
+        { type: 'line', p0: [0.38, 0.38], p1: [0.98, 0.58], wid: 0.032, color: R, mirror: true }]; } },
+  // western rat snake (dark form, as shown): the eye was a pale cream ring and the lips black - in photos the eye is dark
+  // grey-brown and the lips, chin and throat white; traces of the dark blotches show on the black back; a broad loaf-shaped head
+  'pantherophis-obsoletus': { h: { iris: '#3a332c', irisInner: '#4e463c', irisDark: 1, lips: 'pale', lipColor: '#e4e0d2', lipFull: 0.1, lw: 1.45 }, body: { hn: 1.42 },
+    colors: { dorsal: '#252423', lateral: '#282624' },
+    patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'blotch') Object.assign(l, { color: '#131312', alpha: 0.8, shape: 'saddle', warp: 0.5 }); } } },
+  // king cobra (recheck): the pale crossbands were broad cream rings - in photos of adults they are narrow, yellowish,
+  // forward-pointing chevrons, faint on the forebody; the eye a dark bronze-brown, not a pale yellow ring
+  'ophiophagus-hannah': { h: { iris: '#3e3020', irisInner: '#5a4630', irisDark: 1 },
+    patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'chevronF') Object.assign(l, { len: 0.2, alpha: 0.6, color: '#c2b278', vk: 1.4 }); } },
+  // western diamondback: the diamonds' borders were bold pure-white zigzags; in photos they are a thinner off-white to cream
+  // row of scales round a dusty brown diamond with a paler centre, on a speckled grey-brown ground
+  'crotalus-atrox': { h: {}, colors: { dorsal: '#8c7e6c', lateral: '#958877' },
+    patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'diamond') Object.assign(l, { color: '#5e4b3e', edgeColor: '#ddd4c0', edge: 0.12, inner: { r: 0.5, color: '#7a6a5a' }, warp: 0.3 }); } },
+  // timber rattlesnake: the black chevrons were broad bands that met on the flanks; in photos they are narrower, jagged,
+  // V-shaped crossbands on a yellowish-tan to grey ground, with the rusty stripe down the spine between them
+  'crotalus-horridus': { h: {}, colors: { dorsal: '#9a8762', lateral: '#958360' },
+    patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'chevron') Object.assign(l, { len: 0.3, warp: 0.7, color: '#231b14', edge: 0.08 }); } },
+  // eastern hognose: the commonest wild colour is a warm yellowish to orange-brown (it was a cold grey-tan), with the black
+  // blotches and the two big dark neck blotches; a brown eye, not a gold one; a broad head on a short neck
+  'heterodon-platirhinos': { h: { iris: '#5e4630', irisInner: '#7c5e3e', irisDark: 1, lw: 1.3 }, body: { hn: 1.25 }, colors: { dorsal: '#9c7d4e', lateral: '#a08250', belly: '#a8a094' } },
+  // California and eastern kingsnakes: the lips were black - in photos the lip scales are white to cream with black
+  // sutures between them (barred lips), the chin white
+  'lampropeltis-californiae': { h: { lips: 'barred', lipColor: '#ebe7da', barColor: '#141210' } },
+  'lampropeltis-getula': { h: { lips: 'barred', lipColor: '#e9e4d2', barColor: '#141210' } },
+  // cottonmouth: the body read as wet grey plastic with the crossbands hardly showing; in photos adults are olive-brown with
+  // dark, broad hourglass crossbands still visible (paler-centred on the flanks), a dull skin, and a dark cheek stripe from the
+  // eye to the jaw bordered by pale lines
+  'agkistrodon-piscivorus': { h: {}, colors: { dorsal: '#4f4737', lateral: '#544b3a', belly: '#776a54' }, scales: { gloss: 0.3 },
+    patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'blotch') Object.assign(l, { color: '#26211a', count: 13, alpha: 0.95 }); if (l.type === 'line' && l.color === '#8a8068') Object.assign(l, { color: '#b0a07c', wid: 0.035 }); }
+      q.pattern.push({ type: 'line', p0: [0.32, 0.36], p1: [1.0, 0.52], wid: 0.025, color: '#b0a07c', mirror: true }); } },
   'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#8e6c40'; if (l.color === '#9c7b4a') l.color = '#86663e'; } } }, // (v6.45: wild ball pythons' blotches a duller olive-brown, not bright tan)
   // the inland taipan against its SnakeList photo (will-hunt) and the Australian Museum account: a deep, rounded "coffin" head
   // (deeper than the body's own depth, the snout high and rounded), glossy smooth scales, and a warmer olive-brown
@@ -3815,13 +3876,63 @@ const AUTO_FIX = {
   // grass snake: white-cream lip scales with black sutures; common garter snake and grass snake: dark irises with a gold
   // ring, not bright yellow eyes
   'natrix-natrix': { h: { lipColor: '#ece6ca', iris: '#4e3e24', irisInner: '#b8903e' } },
-  'thamnophis-sirtalis': { h: { iris: '#4a3e2c', irisInner: '#9a7c44' } },
+  'thamnophis-sirtalis': { h: { iris: '#3a3024', irisInner: '#6e5834', irisDark: 1, lipColor: '#d8d29a' } }, // (pass 2: the dark iris was still lifted to a pale ring; irisDark keeps it dark, a thin brassy inner ring)
   // yellow anaconda: olive-yellow, crowded with black blotches and saddles, round black flank spots (were tall slots), black
   // stripes on the head (through the eye and down the crown)
   'eunectes-notaeus': { d: '#a08c46', lat: '#9c8844', t: 'uniform', pat: [
     { type: 'line', p0: [0.3, 0.3], p1: [1.5, 0.42], wid: 0.03, color: '#17130c', mirror: true }, { type: 'line', p0: [0.25, 0.06], p1: [1.4, 0.1], wid: 0.03, color: '#17130c', mirror: true },
     { type: 'blotch', t: [0.04, 0.97], count: 44, a: 0.12, mirror: true, alt: true, wid: 0.18, len: 0.6, shape: 'round', color: '#17130c', warp: 0.5, jit: 0.25, sj: 0.3 },
     { type: 'blotch', t: [0.04, 0.97], count: 44, a: 0.5, mirror: true, wid: 0.1, len: 0.7, shape: 'round', color: '#17130c', warp: 0.5, jit: 0.3, sj: 0.3 }] },
+  // ---- v6.52 pass 2 (Eduardo: "colours in eyes, bodies, patterns and shapes of heads still incorrect"): each against 8+
+  // research-grade iNaturalist photos and SnakeList's sourced account; listed in tools/3d-audit-log.md (pass 2) ----
+  // eastern rat snake (northern black form): glossy black with faint traces of the juvenile blotches, white lips, chin and
+  // throat, a white belly that clouds to grey-chequered further back, a dark grey-brown eye (it was bright yellow-gold with
+  // black lips); a broad loaf-shaped head clearly wider than the neck
+  'pantherophis-alleghaniensis': { d: '#252524', lat: '#282826', b: '#e2ded0', t: 'uniform', ck: 0,
+    pat: [{ type: 'blotch', t: [0.07, 0.95], count: 34, a: 0, wid: 0.34, len: 0.6, shape: 'saddle', color: '#151515', alpha: 0.75, warp: 0.5, jit: 0.1 },
+      { type: 'blotch', t: [0.07, 0.95], count: 34, phase: 0.5, a: 0.55, mirror: true, alt: true, wid: 0.1, len: 0.4, shape: 'round', color: '#151515', alpha: 0.7, warp: 0.5, jit: 0.2 },
+      { type: 'checker', belly: true, color: '#55524c', alpha: 0.7, skip: 0.2 }],
+    h: { iris: '#3a332c', irisInner: '#4e463c', irisDark: 1, lips: 'pale', lipColor: '#e6e2d4', lipFull: 0.1, lw: 1.45 }, bx: { hn: 1.42 } },
+  // prairie rattlesnake: an olive-tan to greenish-brown ground (it was warm sand), brown blotches with a thin cream edge (they
+  // had bold white rings), the pale face stripes kept
+  'crotalus-viridis': { d: '#8e8462', lat: '#8a8060', c: '#523e2a', pe: '#e4dac2', h: { iris: '#9a8858', irisInner: '#b4a274' } },
+  // western hognose: buff to sandy tan with olive-brown blotches in three rows (they were maroon on pale greenish cream),
+  // dark bands across the crown between the eyes and from the eye to the jaw, a brown eye (was bright orange)
+  'heterodon-nasicus': { d: '#a48c68', lat: '#a08a66', c: '#4a3c2c', cx: { bellyA: 0.75, mottle: 0.08, sat: 0.95 },
+    h: { iris: '#5a4430', irisInner: '#7a5e40', irisDark: 1, lw: 1.3 }, bx: { hn: 1.25 },
+    pat: [{ type: 'blotch', t: [0.07, 0.9], count: 44, a: 0, wid: 0.26, len: 0.6, shape: 'rect', color: '#4a3c2c', edgeColor: '#2e241a', edge: 0.12, warp: 0.3, jit: 0.08, sj: 0.15, aj: 0.02 },
+      { type: 'blotch', t: [0.07, 0.9], count: 44, phase: 0.5, a: 0.36, mirror: true, wid: 0.12, len: 0.5, shape: 'rect', color: '#4a3c2c', warp: 0.3, jit: 0.12, sj: 0.2 },
+      { type: 'blotch', t: [0.08, 0.9], count: 44, a: 0.62, mirror: true, wid: 0.08, len: 0.45, shape: 'round', color: '#4e4030', alpha: 0.85, jit: 0.2, sj: 0.25 },
+      { type: 'line', p0: [0.2, 0.0], p1: [0.27, 0.32], wid: 0.045, color: '#3a2c1e', mirror: true, aa: 0.35 },
+      { type: 'line', p0: [0.36, 0.37], p1: [0.82, 0.56], wid: 0.045, color: '#3a2c1e', mirror: true, aa: 0.35 },
+      { type: 'spot', p: [1.32, 0.2], r: [0.32, 0.1], color: '#3a2c1e', mirror: true, aa: 0.25 }] },
+  // gopher / bull snake: the blotches were broad purple-brown bands reaching down the flanks; in photos they are squarish
+  // dark brown to black-brown saddles on straw-yellow to tan, with smaller blotches on the flanks, a dark bar across the
+  // head in front of the eyes and a stripe from the eye to the jaw; a brown eye (it was bright gold)
+  'pituophis-catenifer': { d: '#b89c62', lat: '#b39860', c: '#3e2a1a', h: { iris: '#6a4c2c', irisInner: '#8a6a40', irisDark: 1 },
+    pat: [{ type: 'line', p0: [0.3, 0.0], p1: [0.32, 0.36], wid: 0.045, color: '#3a2a1a', mirror: true },
+      { type: 'blotch', t: [0.06, 0.95], count: 46, a: 0, wid: 0.26, len: 0.62, shape: 'rect', color: '#3e2a1a', edgeColor: '#2a1c12', edge: 0.1, warp: 0.35, jit: 0.08, sj: 0.12 },
+      { type: 'blotch', t: [0.06, 0.95], count: 46, phase: 0.5, a: 0.52, mirror: true, alt: true, wid: 0.1, len: 0.45, shape: 'round', color: '#4a3220', warp: 0.3, jit: 0.15 },
+      { type: 'blotch', t: [0.06, 0.95], count: 46, a: 0.72, mirror: true, wid: 0.06, len: 0.35, shape: 'round', color: '#4a3220', alpha: 0.8, warp: 0.3, jit: 0.2 }], t: 'uniform' },
+  // northern water snake: the iris was bright orange (it is brown to grey-brown); a little greyer ground
+  'nerodia-sipedon': { d: '#64523f', lat: '#685642', h: { iris: '#4a3a2a', irisInner: '#64503a', irisDark: 1 } },
+  // racer: the iris was bright gold; in photos of black racers it is brown to dull orange-brown; satin blue-black above
+  'coluber-constrictor': { d: '#25272c', lat: '#2a2d33', h: { iris: '#5e3c24', irisInner: '#7a5232', irisDark: 1 } },
+  // coachwhip: dark forebody fading to tan kept; a brown iris with a coppery ring, not bright gold
+  'masticophis-flagellum': { h: { iris: '#5a3e26', irisInner: '#8a5c32', irisDark: 1 } },
+  // rough green snake: a less neon grass green, as in daylight photos
+  'opheodrys-aestivus': { d: '#68a23a', lat: '#76ac44' },
+  // ringneck snake: dark slate grey above (it was jet black), the yellow-orange ring, a yellow-orange belly with small black
+  // spots, yellowish lips and chin, a dark eye
+  'diadophis-punctatus': { d: '#3a3e44', lat: '#3e4248', b: '#eca232', cx: { bellyA: 0.7 }, h: { iris: '#262420', irisInner: '#3a3630', irisDark: 1, lips: 'pale', lipColor: '#e2b048', lipFull: 0.08 },
+    pat: [{ type: 'band', t: [0.036, 0.05], count: 1, len: 0.95, color: '#e8a030', warp: 0.1, jit: 0 },
+      { type: 'blotch', t: [0.06, 0.95], count: 60, a: 0.86, mirror: true, alt: true, belly: true, wid: 0.04, len: 0.3, shape: 'round', color: '#1e1c1a', jit: 0.3, sj: 0.3, skip: 0.2 }] },
+  // DeKay's brown snake: the pale stripe down the back edged by two rows of small black spots, more spots on the flanks, a dark
+  // mark down the side of the head behind the eye (it was plain brown); a dark eye
+  'storeria-dekayi': { d: '#7a6650', lat: '#776350', vs: ['#a08c70', 0.07], h: { iris: '#3a2e24', irisInner: '#56463a', irisDark: 1 },
+    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 60, a: 0.13, mirror: true, wid: 0.035, len: 0.3, shape: 'round', color: '#2a2018', jit: 0.15, sj: 0.2 },
+      { type: 'blotch', t: [0.06, 0.95], count: 60, phase: 0.5, a: 0.42, mirror: true, wid: 0.03, len: 0.25, shape: 'round', color: '#3a2e22', alpha: 0.8, jit: 0.25, sj: 0.25 },
+      { type: 'line', p0: [0.55, 0.42], p1: [1.15, 0.62], wid: 0.06, color: '#3a2c20', mirror: true, aa: 0.3 }] },
   'naja-haje': { d: '#3a2e24', lat: '#3e3226', h: { iris: '#2a221c', irisInner: '#4a3a2c' } }, // Egyptian cobra: dark brown to near-black, dark eyes
 };
 function fixAuto(p, id) {
