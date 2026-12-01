@@ -50,7 +50,7 @@ Status: ⬜ Not started · 🟡 In progress · ✅ Verified complete · ⛔ Can'
 | 35 | Opening photo = the species' card photo | ✅ | 9 species switched, 11 already matched |
 | 36 | Pampas Lancehead big photo ≠ card photo | 🟡 | Cause: old saved photos on the device; v6.49 clears them when photos change — needs Eduardo's check |
 | 37 | iPad bugs | 🟡 | No errors found in iPad emulation; real iPad not checked |
-| 38 | Memory (half a gigabyte) | 🟡 | Cards/map/snow lighter (−5k to −12k elements, −37 MB map, −17 MB snow); total NOT halved — needs a big card rebuild |
+| 38 | Memory: Eduardo measured 700 MB (1 Dec); target ~100 MB | 🟡 | v6.49 trims weren't enough. Now: only the cards on screen kept in the page, big data moved out of the page, map/images freed when hidden. Before/after numbers will be reported honestly |
 | 39 | Install page redesign, better colours site-wide | 🟡 | Install page done with screenshots; colour audit only partly done |
 | 40 | App looks like a real app | 🟡 | Installed-app look done; Google Play is Eduardo's |
 | 41 | Huge QA/mobile briefs (bottom navigation, click-every-button audit) | ⬜ | Not started |
