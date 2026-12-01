@@ -2946,6 +2946,10 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
         if (hr && !hr.hidden && !window.__heroEntered) { document.addEventListener("sl-hero-entered", function () { mv(); setTimeout(offWhenStill, 400); }, { once: true }); setTimeout(function () { if (!window.__heroEntered && hr.hidden) offWhenStill(); }, 9000); }
         else requestAnimationFrame(function () { requestAnimationFrame(off); }); };
       var unhideLater = function () {
+        // 1 Dec 2026: never while the page is still being read in (on a slow phone the opening is over long before the last of the list
+        // has arrived): drawn then, every later piece of the page made the browser lay out the whole list again - seconds of a
+        // frozen photo screen and a scroll that did nothing. It is drawn once, as soon as the page has been read.
+        if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", unhideLater, { once: true }); return; }
         if (!document.querySelector("#sl-hero:not([hidden])")) { unhide(); return; }
         var rest = (window.__heroRevealT || 0) + ((T && T.settle) || 3200) + 100 - performance.now(); // the photo's slow settle is over
         setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(unhide, { timeout: 700 }); else unhide(); }, Math.max(0, rest));
@@ -3473,7 +3477,13 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     // v4.81: one way only - once you're in SnakeList the photo is gone (you can't scroll back up to it)
     var entered = false;
     function enter() {
-      if (entered || hero.hidden) return; entered = true; gliding = true;
+      if (entered || hero.hidden) return;
+      // 1 Dec 2026 (Eduardo: "scrolling while the opening is running causes lag"): not while the page is still being read in. Drawing
+      // SnakeList now made the browser lay out the whole list again for every piece of the page that arrived after it - on a phone
+      // the glide crawled for ten seconds or more and nothing answered. The scroll is kept: the glide starts once the page is read
+      // (goIn below - the same way as a scroll made during the opening itself), smooth and whole.
+      if (document.readyState === "loading") { window.__introWantsIn = true; if (!enter.q) { enter.q = true; goIn(); } return; }
+      entered = true; gliding = true;
       // v5.73: SnakeList under the photo is drawn now, if it wasn't yet - and all of it before the glide starts (laid out here,
       // at once), so the glide's frames never have to wait for it (half-way through the glide it looked as if SnakeList reloaded)
       var drawNow = !!(window.__introUnhide && document.querySelector(".sl-root.intro-on"));
@@ -3690,6 +3700,11 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     function wire() {
       var tg = document.getElementById("tab-guide"); if (!tg) return;
       var sync = function () {
+        // 1 Dec 2026 (Eduardo, Christmas opening: "at the end, the website appears to refresh"): never while the glide down into SnakeList is
+        // under way - enter() hides the photo itself when the glide ends (done). Hiding it mid-glide (any class change on this tab,
+        // e.g. SnakeList's tabs being drawn just then) cut the photo away at once, the glide carried on over the list (mid-list
+        // cards) and then jumped back to the top - it looked as if the page had reloaded.
+        if (entered && !window.__heroEntered) return;
         var on = tg.classList.contains("active") && !entered; if (on === !hero.hidden) return;
         // keep the tab row exactly where it was on screen while the hero comes or goes above it
         var tabs = document.querySelector(".tabs"), y0 = tabs ? tabs.getBoundingClientRect().top : 0;
