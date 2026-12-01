@@ -2,7 +2,7 @@
 // Needs Playwright with Chromium. Wikidata is mocked (it cannot be reached from the build machine), so it runs offline.
 // REGRESSION: the Montpellier Snake was credited to "Jean-Herman Faber, 1912"; the authority is (Hermann, 1804).
 // wd.js must only show a describer whose surname and year match the taxon's authority, and say
-// "Author details not available" when nothing checks out.
+// that it hasn't checked the describer (with a pointer to The Reptile Database) when nothing checks out.
 const {chromium}=require('/opt/node22/lib/node_modules/playwright');
 const PORT=process.argv[2]||8917, BASE='http://localhost:'+PORT+'/species/';
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
@@ -38,7 +38,7 @@ async function run(b,page,mock,check){
   await run(b,'montpellier-snake-malpolon-monspessulanus.html','missing',async p=>{const w=await who(p);ok(/Hermann/.test(w.s),'missing: authority still shown');ok(!/Wikidata/.test(w.s),'no implementation message in the main text');});
   // a species without any authority on file
   const NOAUTH='abor-hills-kukri-snake-oligodon-melanozonatus.html';
-  await run(b,NOAUTH,'missing',async p=>{const w=await who(p);ok(/Author details not available/.test(w.s),'no authority + nothing found: "Author details not available"');ok(!/not found on Wikidata/i.test(w.main),'no "not found on Wikidata" in the content');});
+  await run(b,NOAUTH,'missing',async p=>{const w=await who(p);ok(/hasn.t checked who first described it/.test(w.s)&&/Reptile Database/.test(w.s),'no authority + nothing found: the pointer to The Reptile Database stays');ok(!/not found on Wikidata/i.test(w.main),'no "not found on Wikidata" in the content');});
   await run(b,NOAUTH,'wrong',async p=>{const w=await who(p);ok(/Faber/.test(w.s)&&/1912/.test(w.s),'no authority: a consistent single answer is shown ('+w.s.trim()+')');ok(/Wikidata item Q1/.test(w.prov),'...with its provenance in Sources');});
   // pure checks of the resolver
   const p=await b.newPage();await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());await p.goto(BASE+NOAUTH);await p.waitForTimeout(300);

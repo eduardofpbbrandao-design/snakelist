@@ -87,8 +87,13 @@ const sm = [...rd('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[
 ok(sm.length === new Set(sm).size, 'sitemap.xml has no duplicate URLs (' + sm.length + ')');
 const stubUrls = new Set(stubs.map(([f]) => SITE + 'species/' + f.replace(/\.html$/, '')));
 ok(!sm.some((u) => stubUrls.has(u)), 'sitemap.xml lists no redirect stub');
-const smSet = new Set(sm), missing = pages.filter(([f]) => !smSet.has(SITE + 'species/' + f.replace(/\.html$/, '')));
-ok(!missing.length, 'every species page is in sitemap.xml ' + missing.slice(0, 5).map(([f]) => f).join(' '));
+// (AdSense review) a thin species page (no reviewed account and no photo) says noindex and is left out of the sitemap;
+// every other species page is in it
+const isNoindex = (f) => /<meta name="robots" content="noindex/.test(rd('species/' + f).slice(0, 6000));
+const smSet = new Set(sm), inSm = (f) => smSet.has(SITE + 'species/' + f.replace(/\.html$/, ''));
+const missing = pages.filter(([f]) => !inSm(f) && !isNoindex(f)), noidx = pages.filter(([f]) => inSm(f) && isNoindex(f));
+ok(!missing.length, 'every indexable species page is in sitemap.xml ' + missing.slice(0, 5).map(([f]) => f).join(' '));
+ok(!noidx.length, 'no noindex species page is in sitemap.xml ' + noidx.slice(0, 5).map(([f]) => f).join(' '));
 ok(sm.every((u) => !/\.html$/.test(u) || /\/(install|about-snakelist|about|privacy|terms|photo-credits)\.html$/.test(u)), 'sitemap species URLs are the extension-less canonical form');
 ok(/Sitemap: https:\/\/snakelist\.com\/sitemap\.xml/.test(rd('robots.txt')) && /User-agent: \*\nAllow: \//.test(rd('robots.txt')), 'robots.txt allows crawling and names the sitemap');
 
