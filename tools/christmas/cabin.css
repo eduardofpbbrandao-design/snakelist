@@ -301,3 +301,83 @@ html.sl-calm .xc-warm, html.sl-calm .xc-present, html.sl-calm .xc-firelight { an
 @media (hover: hover) { .xc-room .xc-btn:not(:disabled):hover { border-color: rgba(241,221,168,.42); } } /* (ui-pass: no lift - a plain border change only) */
 @media (prefers-reduced-motion: reduce) { .xc-tpool { animation: none; } .xc-present > *, .xc-room .xc-btn { transition: none !important; transform: none !important; } }
 html.sl-calm .xc-tpool { animation: none; }
+
+/* ============ 1 Dec 2026 (Eduardo): presents on the floor, red stockings that hold presents, mistletoe, a calmer
+   touch highlight, and presents that open only when you press "Open present" ============ */
+:root { --xm-ease-out: cubic-bezier(.16, 1, .3, 1); --xm-ease-io: cubic-bezier(.65, 0, .35, 1); }
+/* presents: standing still on the floor (no bobbing, no glow under them), each in its own colour; a soft contact shadow */
+.xc-present, .xc-present .xc-pglow { animation: none !important; }
+.xc-present { transition: filter .25s var(--xm-ease-out); }
+.xc-present.xc-locked .xc-pbody { filter: saturate(.7) brightness(.82); }
+.xc-present .xc-lock { pointer-events: none; }
+@media (hover: hover) { .xc-present:hover, .xc-present.xc-locked:hover { filter: brightness(1.08); } }
+.xc-present:focus-visible { filter: brightness(1.08) drop-shadow(0 0 1.5px #D8B76A); outline: none; }
+.xc-present:active { filter: brightness(.96); }
+/* the stockings: buttons; a full one has a little present peeking out of its cuff */
+.xc-stock { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: filter .25s var(--xm-ease-out); }
+@media (hover: hover) { .xc-stock:hover { filter: brightness(1.1); } }
+.xc-stock:focus-visible { filter: brightness(1.1) drop-shadow(0 0 1.5px #D8B76A) drop-shadow(0 0 1.5px #D8B76A); }
+.xc-stock:active { filter: brightness(.95); }
+.xc-stock .xc-peek { pointer-events: none; }
+/* mistletoe: a very slow sway from where it hangs */
+.xc-mistle { pointer-events: none; transform-box: view-box; transform-origin: 512px 49px; animation: xc-sway 7s ease-in-out infinite; }
+@keyframes xc-sway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+/* the touchable parts of the room (tree, fire, log basket): no dashed outline, no box - a soft warm light on the thing
+   itself, and its name fading in quietly in place. Pressing on a phone shows the same light. */
+.xc-hotsheen { fill: #FFE2A0; opacity: 0; transition: opacity .35s var(--xm-ease-out); pointer-events: none; mix-blend-mode: screen; }
+.xc-hot .xc-hotline { stroke-dasharray: none !important; stroke: #D8B76A; stroke-width: 2; fill: none !important; opacity: 0 !important; }
+.xc-hot:focus-visible .xc-hotline { opacity: .9 !important; }
+@media (hover: hover) { .xc-hot:hover .xc-hotsheen { opacity: .11; } }
+.xc-hot:active .xc-hotsheen, .xc-hot:focus-visible .xc-hotsheen { opacity: .11; }
+.xc-hotlab { transition: opacity .3s var(--xm-ease-out) .12s; }
+.xc-hotlab rect { fill: rgba(14,10,6,.62); stroke: none; }
+.xc-hotlab text { font: 500 12.5px Inter, sans-serif; fill: rgba(255,248,237,.95); }
+@media (hover: hover) { .xc-hot:hover .xc-hotlab { opacity: .95; } }
+.xc-hot:active .xc-hotlab { opacity: .95; }
+
+/* the task list: a finished task says so; opened ones move to "Done" */
+.xc-fin { color: #A92E3E !important; font-weight: 700; }
+[data-sl-theme="dark"] .xc-fin { color: #F0A3AE !important; }
+.xc-st-go { display: inline-flex; align-items: center; gap: 6px; }
+.xc-st-go svg { width: 18px; height: 18px; }
+.xc-alldone { margin: 0 0 10px; font-weight: 600; color: var(--gold); }
+.xc-donelist { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+.xc-donelist summary { cursor: pointer; font: 700 14px Inter, sans-serif; padding: 6px 2px; }
+.xc-donelist summary span { font-weight: 500; color: var(--text-muted); margin-left: 6px; }
+.xc-donelist .xc-tlist { margin-top: 8px; }
+
+/* opening a present: it comes up wrapped and waits; "Open present" -> a short shake -> the lid lifts -> the rewards rise */
+.xc-gift { --g1: #A92E3E; --g2: #E4C57A; transition: transform .55s var(--xm-ease-out), opacity .35s var(--xm-ease-out); }
+.xc-o1 .xc-gift { animation: none; }
+.xc-box, .xc-paper.l, .xc-paper.r { background: var(--g1); }
+.xc-lid { background: var(--g1); box-shadow: inset 0 3px 0 rgba(255,255,255,.18), 0 3px 6px rgba(0,0,0,.25); }
+.xc-rib { background: var(--g2); }
+.xc-bow::before, .xc-bow::after { border-color: var(--g2); }
+.xc-gift-wrap-gold .xc-box, .xc-gift-wrap-gold .xc-paper, .xc-gift-wrap-gold .xc-lid { background: repeating-linear-gradient(35deg, #D8B76A 0 10px, var(--g1) 0 20px); }
+.xc-gift-wrap-gold .xc-rib { background: var(--g2); }
+.xc-gift-wrap-gold .xc-bow::before, .xc-gift-wrap-gold .xc-bow::after { border-color: var(--g2); }
+.xc-gift-wrap-tartan .xc-box, .xc-gift-wrap-tartan .xc-paper, .xc-gift-wrap-tartan .xc-lid { background: linear-gradient(90deg, transparent 45%, rgba(18,61,42,.75) 45% 50%, transparent 50%), linear-gradient(0deg, transparent 45%, rgba(228,197,122,.85) 45% 50%, transparent 50%), var(--g1); background-size: 22px 22px; }
+.xc-gift::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: -8px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); z-index: -1; }
+.xc-shake .xc-gift { animation: xc-shake .72s var(--xm-ease-io) both; transform-origin: 50% 100%; }
+@keyframes xc-shake { 0%, 100% { transform: none; } 15% { transform: rotate(-4deg); } 32% { transform: rotate(3.5deg); } 49% { transform: rotate(-2.5deg); } 66% { transform: rotate(1.6deg); } 83% { transform: rotate(-.6deg); } }
+.xc-lid { transition: transform .7s var(--xm-ease-out), opacity .5s var(--xm-ease-out) .25s; }
+.xc-rib { transition: transform .4s var(--xm-ease-out), opacity .3s; }
+.xc-bow { transition: transform .55s var(--xm-ease-out), opacity .4s; }
+.xc-paper { transition: transform .75s var(--xm-ease-out) .1s, opacity .5s var(--xm-ease-out) .35s; }
+.xc-o2 .xc-lid { transform: translate(26px, -90px) rotate(16deg); }
+.xc-o2 .xc-bow { transform: translateY(-46px) rotate(-14deg); }
+.xc-o2 .xc-paper.l { transform: translateX(-54px) rotate(-10deg); } .xc-o2 .xc-paper.r { transform: translateX(54px) rotate(10deg); }
+.xc-o2 .xc-box { box-shadow: 0 -24px 50px 6px rgba(255,231,168,.38); transition: box-shadow .6s var(--xm-ease-out); }
+.xc-owait { position: absolute; left: 0; right: 0; bottom: 70px; margin: 0; text-align: center; font: 500 13.5px Inter, sans-serif; color: rgba(255,248,237,.8); }
+.xc-owait[hidden], .xc-go[hidden] { display: none; }
+.xc-go { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(241,221,168,.75); background: #A92E3E; color: #FFF8ED; font: 700 15px Inter, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.3); white-space: nowrap; }
+.xc-go svg { width: 22px; height: 22px; }
+.xc-go:focus-visible { outline: 3px solid #D8B76A; outline-offset: 3px; }
+@media (hover: hover) { .xc-go:hover { background: #B5384A; } }
+.xc-reveal { animation: xm-pop-in .5s var(--xm-ease-out) both; }
+.xc-ritem { animation: xm-pop-in .55s var(--xm-ease-out) both; animation-delay: calc(.08s + var(--k, 0) * .07s); }
+.xc-cmsg { animation: xm-pop-in .5s var(--xm-ease-out) both; }
+@keyframes xm-pop-in { from { opacity: 0; transform: translateY(10px) scale(.965); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .xc-mistle, .xc-shake .xc-gift, .xc-reveal, .xc-ritem, .xc-cmsg { animation: none !important; } }
+html.sl-calm .xc-mistle, html.sl-calm .xc-shake .xc-gift, html.sl-calm .xc-reveal, html.sl-calm .xc-ritem, html.sl-calm .xc-cmsg { animation: none !important; }

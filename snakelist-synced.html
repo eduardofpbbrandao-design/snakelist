@@ -26668,6 +26668,21 @@ window.SL_GEO_READY = new Promise(function (res) {
   // "sl-app-installs" ({ "<account>:<device>": last seen ISO }, the installed app's heartbeat):
   // both sides' devices are kept, each with its latest time; anything not seen for 90 days drops out
   var STAMPKV = { "sl-app-installs": 1 };
+  // the Christmas Cabin (christmas/xmas.js, tools/christmas/cabin.js): finished tasks, opened presents and the rewards
+  // follow the account - both sides joined, so a finished task stays "Finished - open your present" on every device and a
+  // present opened anywhere is opened everywhere (never twice). The room's own choices (decorations, logs) stay this device's.
+  var CABINKV = { "sl-xmas-cabin-state": 1 };
+  KV.push("sl-xmas-cabin-state");
+  function mergeCabin(l, r) {
+    var a = null, b = null; try { a = JSON.parse(l || "null"); } catch (e) {} try { b = JSON.parse(r || "null"); } catch (e) {}
+    if (!a || typeof a !== "object") return b ? JSON.stringify(b) : null;
+    if (!b || typeof b !== "object") return JSON.stringify(a);
+    ["done", "opened", "unlocked"].forEach(function (k) { var x = a[k] = a[k] && typeof a[k] === "object" ? a[k] : {}, y = b[k] || {}; Object.keys(y).forEach(function (id) { if (y[id] && !x[id]) x[id] = y[id]; }); });
+    a.species = Array.isArray(a.species) ? a.species : []; (Array.isArray(b.species) ? b.species : []).forEach(function (v) { if (a.species.indexOf(v) < 0) a.species.push(v); });
+    ["cmp", "v3d"].forEach(function (k) { if (b[k] && !a[k]) a[k] = b[k]; });
+    if ((+b.want || 0) > (+a.want || 0)) a.want = +b.want;
+    return JSON.stringify(a);
+  }
   function mergeStamps(l, r) {
     var a = {}, b = {}, o = {}, old = Date.now() - 90 * 864e5;
     try { a = JSON.parse(l || "{}") || {}; } catch (e) {} try { b = JSON.parse(r || "{}") || {}; } catch (e) {}
@@ -26736,6 +26751,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       var v;
       if (MAXKV[k]) v = String(Math.max(+lk[k] || 0, +rk[k] || 0));
       else if (STAMPKV[k]) v = mergeStamps(lk[k], rk[k]);
+      else if (CABINKV[k]) v = mergeCabin(lk[k], rk[k]);
       else if (SETKV[k]) v = JSON.stringify(mergeSet(parseArr(lk[k]), rk[k] != null ? parseArr(rk[k]) : null, hb && bk[k] != null ? parseArr(bk[k]) : (hb ? [] : null)));
       else v = pickVal(lk[k], rk[k], bk[k], hb);
       if (v != null && v !== "0" && v !== "[]") M.kv[k] = v; else if (v === "0" || v === "[]") { if (lk[k] != null || rk[k] != null) M.kv[k] = v; }
@@ -26767,7 +26783,10 @@ window.SL_GEO_READY = new Promise(function (res) {
     KV.forEach(function (k) {
       var cur = null; try { cur = localStorage.getItem(k); } catch (e) {}
       var want = M.kv[k] != null ? M.kv[k] : null;
-      if (cur !== want) { if (!STAMPKV[k]) reload = true; try { if (want == null) localStorage.removeItem(k); else localStorage.setItem(k, want); } catch (e) {} }
+      if (cur !== want) {
+        if (!STAMPKV[k] && !CABINKV[k]) reload = true; try { if (want == null) localStorage.removeItem(k); else localStorage.setItem(k, want); } catch (e) {}
+        if (CABINKV[k]) try { window.dispatchEvent(new Event("sl-xmas-cabin-synced")); } catch (e) {}
+      }
     });
     applying = false;
     return reload;

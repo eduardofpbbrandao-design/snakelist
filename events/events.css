@@ -1337,3 +1337,47 @@ html.sl-ev-final10 #sl-ev-banner, html.sl-ev-final10 .sl-ny-card { animation: sl
 html.sl-ev-final10-calm .sl-ev-edge, html.sl-calm .sl-ev-edge { display: none; }
 html.sl-ev-final10-calm #sl-ev-banner, html.sl-ev-final10-calm .sl-ny-card, html.sl-ev-final10-calm .sl-ev-ten b.tick,
 html.sl-calm.sl-ev-final10 #sl-ev-banner, html.sl-calm.sl-ev-final10 .sl-ny-card, html.sl-calm .sl-ev-ten b.tick { animation: none; }
+
+/* ============ 1 Dec 2026 (Eduardo) ============
+   1. The homepage countdown box lines up exactly with the page above it: the same width and left edge as the header
+      ("About creator") and the tabs - 900px wide below 960px, 1280px from 960px, both centred in the page's padding. */
+.sl-ev-pubwrap, .sl-body > .sl-ev-banner { width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; }
+@media (min-width: 960px) { .sl-ev-pubwrap, .sl-body > .sl-ev-banner { max-width: 1280px; } }
+.sl-ev-pubwrap .sl-ev-banner { width: 100%; max-width: none; margin: 0; }
+
+/* 2. Small wrapped presents along the bottom: in the countdown box's bottom-right corner (under the arrow, clear of the
+      numbers) and along the bottom edge of the big countdown panel, under its text. Never take a click. */
+.sl-ev-b-gifts { position: absolute; right: 14px; bottom: 0; width: 132px; height: 48px; pointer-events: none; z-index: 0; opacity: .95; }
+.sl-ev-banner.sl-ev-dense .sl-ev-b-gifts { display: none; }
+@media (max-width: 760px) { .sl-ev-b-gifts { right: 10px; width: 96px; height: 35px; } }
+.sl-ev-hero .sl-ev-gifts { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 40px; pointer-events: none; z-index: 1; }
+.sl-ev-hero:has(.sl-ev-gifts) .sl-ev-hx-in { padding-bottom: 50px; }
+.sl-ev-hero .sl-ev-gifts-n { display: none; }
+@media (max-width: 560px) { .sl-ev-hero .sl-ev-gifts { display: none; } .sl-ev-hero .sl-ev-gifts-n { display: block; height: 38px; } .sl-ev-hero:has(.sl-ev-gifts) .sl-ev-hx-in { padding-bottom: 44px; } }
+
+/* 3. One calm pop-up for the Christmas things (panels, door rewards, presents, achievement messages): a short rise with a
+      smooth ease-out and a soft shadow - no overshoot, no bouncing, no spin, no flashing glow. */
+:root { --xr-spring: cubic-bezier(.16, 1, .3, 1); --xm-pop: cubic-bezier(.16, 1, .3, 1); }
+@keyframes sl-ev-pop { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes xr-card { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes xr-reward { from { opacity: 0; transform: translateY(12px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes xr-toast { from { opacity: 0; transform: translate(-50%, 12px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes xr-pop { 0%, 100% { transform: none; } 45% { transform: scale(1.03); } }
+@keyframes xr-legend { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
+.sl-ev-rv-card { animation: xr-card .5s var(--xm-pop) both; }
+.sl-ev-dlg .sl-achbox { animation: sl-ev-pop .42s var(--xm-pop) both; box-shadow: 0 2px 8px rgba(8,24,15,.12), 0 24px 56px rgba(8,24,15,.3); }
+.sl-ev-legend .sl-ev-rv-card { animation: xr-legend .7s var(--xm-pop) both; }
+.sl-ev-act { animation: xr-rise .38s var(--xm-pop) both; }
+.sl-ev-toast { animation: xr-toast .45s var(--xm-pop) both; }
+@media (max-width: 640px) { .sl-ev-dlg .sl-achbox { animation: xm-sheet-up .42s var(--xm-pop) both; } }
+@keyframes xm-sheet-up { from { opacity: .4; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+
+/* 4. Advent doors: no glowing halo on hover - a slightly brighter edge and a soft shadow only */
+@media (hover: hover) {
+  .sl-ev-door:not(.is-locked):not(.is-closed):hover .leaf { box-shadow: inset 0 0 0 1px rgba(241,221,168,.45), 0 6px 14px rgba(0,0,0,.32); }
+  .sl-ev-doors > .sl-ev-door:is(.is-open, .is-missed, .is-ready, .can-reserve):hover .leaf { box-shadow: inset 0 0 0 1px rgba(241,221,168,.55), 0 8px 16px rgba(0,0,0,.34); }
+}
+.sl-ev-door:not(.is-locked):not(.is-closed):active, .sl-ev-doors > .sl-ev-door:not(.is-locked):not(.is-closed):active { transform: scale(.99); }
+
+@media (prefers-reduced-motion: reduce) { .sl-ev-dlg .sl-achbox, .sl-ev-toast, .sl-ev-rv-card, .sl-ev-act { animation: none !important; } }
+html.sl-calm .sl-ev-dlg .sl-achbox, html.sl-calm .xm-panel, html.sl-calm #xm-toast, html.sl-calm .sl-ev-toast, html.sl-calm .sl-ev-rv-card, html.sl-calm .sl-ev-act { animation: none !important; }

@@ -34,21 +34,21 @@ Last updated: 1 Dec 2026, v6.55.
 | F9 | Map | See cities: many more cities, with the city name next to each dot | P1 | NOT STARTED | |
 | F10 | Map | See states → See cities → Hide states → See states: cities must be hidden (each button resets the other layers) | P1 | NOT STARTED | |
 | F11 | Map | Holding down (press/drag) on the map must not hide islands | P1 | NOT STARTED | |
-| F12 | Countdown | Christmas countdown box left edge aligned with the left edge of 'About creator' | P1 | NOT STARTED | |
+| F12 | Countdown | Christmas countdown box left edge aligned with the left edge of 'About creator' | P1 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | events.css: the box has the header's width (900px / 1280px from 960px). Measured left edge box = About creator = 20px at 1280, 820 and 390 wide (was 36 / 36 / 32) |
 | F13 | Map | Satellite: whole map at the sharp zoomed-in quality without zooming; no blocky 'cubes' while tiles load | P1 | NOT STARTED | |
 | F14 | Map | Clicking a country with an enclave inside: the enclave must not be coloured | P1 | NOT STARTED | |
 | F15 | Map | Regions with no recorded species get a different colour — Eduardo will choose the colour | BLOCKED | BLOCKED | |
 | F16 | Updates | Never show recent updates again after 'stop showing' (remembered on the device, signed in or not); brief: remove the automatic Updates popup completely, keep All Updates in Settings | P0 | NOT STARTED | |
-| F17 | Christmas | Countdown panel: presents along the bottom | P2 | NOT STARTED | |
-| F18 | Cabin | Stockings red; clicking a stocking gives presents | P1 | NOT STARTED | |
-| F19 | Cabin | Mistletoe on/above the Christmas tree | P2 | NOT STARTED | |
-| F20 | Christmas | After finishing a task and clicking Open present, the task is hidden | P1 | NOT STARTED | |
-| F21 | Christmas | Pop-up effect better and used on more Christmas things | P1 | NOT STARTED | |
+| F17 | Christmas | Countdown panel: presents along the bottom | P2 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | countdown.js gifts(): a small row along the bottom of the big countdown panel (narrower row on phones) + a little cluster in the homepage box's bottom-right corner; aria-hidden, no clicks, clear of numbers and buttons (screenshots desktop/tablet/phone) |
+| F18 | Cabin | Stockings red; clicking a stocking gives presents | P1 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | All stocking kinds red. Each stocking is a button: it holds the present of a finished task (a gift peeks out of the cuff) and opens that same present (once); an empty one says how to fill it. No new/free rewards. Playwright: 2 finished tasks -> 2 full stockings, open -> exactly that task opened, empty -> message |
+| F19 | Cabin | Mistletoe on/above the Christmas tree | P2 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | cabin.js mistletoe(): hangs from the garland just above/right of the tree top (beside the topper), very slow sway, off with reduce motion |
+| F20 | Christmas | After finishing a task and clicking Open present, the task is hidden | P1 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | Task list: finished ones first with "Open present"; opened ones leave the list for a closed "Done" section. Playwright desktop + phone |
+| F21 | Christmas | Pop-up effect better and used on more Christmas things | P1 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | One calm pop-in (short rise, ease-out, soft shadow, no overshoot/spin): Christmas panels, Events panel, door reward card, legendary card, toasts, present reveal + reward items, celebration. --xr-spring no longer overshoots |
 | F22 | Map | Colour legend after See regions smaller when the map panel is small (don't block the map) | P1 | NOT STARTED | |
 | F23 | Map | See districts etc.: buttons only say 'Most species' / 'Fewest species', side by side | P1 | NOT STARTED | |
-| F24 | Christmas | A finished task stays 'finished — open your present' after leaving and coming back | P0 | NOT STARTED | |
-| F25 | Cabin | Opening a present: never by itself — click the button, present shakes, then opens | P1 | NOT STARTED | |
-| F26 | Cabin | Presents in different colours, always on the cabin floor (never floating), locked until their task is done | P1 | NOT STARTED | |
+| F24 | Christmas | A finished task stays 'finished — open your present' after leaving and coming back | P0 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | Row says "Finished - open your present" (kept in sl-xmas-cabin-state). Signed in: the state now follows the account (app sync, join-merge: finished/opened/rewards never lost or doubled). Playwright: finish -> reload -> still finished; merge unit check 8/8 |
+| F25 | Cabin | Opening a present: never by itself — click the button, present shakes, then opens | P1 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | The present waits wrapped with "Open present"; nothing is opened until that press (was: opened on its own after 1.7 s); then shake 0.7 s -> lid off -> rewards. Playwright: 2.6 s wait = still wrapped, click -> xc-shake -> opened |
+| F26 | Cabin | Presents in different colours, always on the cabin floor (never floating), locked until their task is done | P1 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) | One present per unopened task, 8 colours, bottom edge on the floor line with a contact shadow, no bobbing; locked ones dimmer with a padlock and only explain the task. Playwright: all bottoms 545-570 of 600, animation none, locked click opens nothing |
 
 ## "Complete premium experience rebuild" brief (1 Dec night) — big items
 | # | Area | Request | Pri | Status |
@@ -56,7 +56,7 @@ Last updated: 1 Dec 2026, v6.55.
 | G1 | Map | Full map redesign: grouped toolbar (Explore/Layers/Filters/My wildlife/Tools), clean panels, markers + clustering + compact popups, range legend native/introduced/sightings, country chooser + "Explore snakes in <country>" suggestion, Near me with manual location, phone drawers, performance, keep state | P1 | NOT STARTED |
 | G2 | Map | Independent deep audit of EVERY map feature and combinations; feature inventory in this file | P1 | NOT STARTED |
 | G3 | Cabin | Rebuild: entrance sequence (snowy forest → cabin → door opens → inside, skippable), beautiful exterior, interior (tree, fireplace, stockings, presents, furniture, windows), look-around camera, subtle hover, ambience with volume, performance; fallback if 3D too slow | P1 | NOT STARTED |
-| G4 | Christmas | Hover effects + popups replaced with refined ones (no big scaling/glow/jumps) | P1 | NOT STARTED |
+| G4 | Christmas | Hover effects + popups replaced with refined ones (no big scaling/glow/jumps) | P1 | FUNCTIONALLY TESTED (helper branch, not on main - visual, waits for Eduardo's OK) - Cabin tree/fire/basket: soft warm light instead of dashed outline, quiet name label (fire's now under the fire); presents/stockings brighten only; door hover halo removed; tap equivalents kept; tests/no-hover-motion.js 10/10 |
 | G5 | Christmas | Tasks redesigned: varied, fun, short (snake ID, map clue, cabin find, photo challenge, quiz, decoration) — no grinding, persistent progress | P1 | NOT STARTED |
 | G6 | Advent | Clear states (today/claimed/missed-recoverable/future/skip/Plus bonus), skips & streak rules explained, server validation, multi-tab/account safe | P1 | NOT STARTED |
 | G7 | Plus | Permanent Plus page + nav/account link, Free vs Plus, €4.99/yr auto-renew wording, status + Manage subscription; ad-free = planned | P1 | NOT STARTED |
