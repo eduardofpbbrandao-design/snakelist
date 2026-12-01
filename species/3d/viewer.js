@@ -3753,9 +3753,11 @@ const SPECIES_LOOK = {
     scales: { cavity: 0.22, gloss: 0.78, relief: 0.55 }, colors: { edgeK: 0.25, belly: '#efeee2', bellyA: 0.68 } },
   // v6.45 (beside six research-grade iNaturalist photos each): the copperhead's crossbands chestnut, not brick red, on a
   // pinkish tan that is not near-white; the reticulated python's head olive-gold, not yellow, its eye line thin
-  'agkistrodon-contortrix': { h: {}, colors: { dorsal: '#b28866', lateral: '#ae8664', sat: 0.95 }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch') Object.assign(l, { color: '#7a4a2e', edgeColor: '#4e2c1a' }); else if (l.type === 'cap') l.color = '#a8784e'; } },
+  'agkistrodon-contortrix': { h: {}, colors: { dorsal: '#b28866', lateral: '#ae8664', sat: 0.95 }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch') Object.assign(l, { color: '#7a4a2e', edgeColor: '#4e2c1a', h0: 0.07, h1: 1.9, len: 0.95, edge: 0.1 }); else if (l.type === 'cap') l.color = '#a8784e'; } }, // (pass 2: the hourglass pinched to a narrow waist over the spine, broad on the flanks)
   'malayopython-reticulatus': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'cap') l.color = '#8e7446'; if (l.type === 'line' && l.color === '#120c06') l.wid = Math.min(l.wid, 0.016); } } },
-  'dendroaspis-polylepis': { h: { iris: '#2c2a24', irisInner: '#4c4838' } }, // (v6.45: a black mamba's eye is dark, not pale-ringed)
+  'dendroaspis-polylepis': { h: { iris: '#2c2a24', irisInner: '#3e3a30', irisDark: 1 } }, // (v6.45: a black mamba's eye is dark, not pale-ringed; pass 2: irisDark - it was still lifted to a pale ring)
+  // eastern green mamba: a slightly yellower leaf green (it was emerald) and an olive-green iris, not a yellow ring
+  'dendroaspis-angusticeps': { h: { iris: '#55642a', irisInner: '#76863a', irisDark: 1 }, colors: { dorsal: '#4ca23a', lateral: '#58aa40', belly: '#a8c85c' } },
   // v6.45: the Brazilian rainbow boa's back is a chain of big black rings (they were small dots on a plain orange body), its
   // flanks dark spots with a pale crescent above, its crown three dark lines
   'epicrates-cenchria': { h: {}, colors: { dorsal: '#b0602c', lateral: '#ae6430' }, patch: (q) => { const P = q.pattern || [];
@@ -3828,16 +3830,16 @@ const SPECIES_LOOK = {
   // cottonmouth: the body read as wet grey plastic with the crossbands hardly showing; in photos adults are olive-brown with
   // dark, broad hourglass crossbands still visible (paler-centred on the flanks), a dull skin, and a dark cheek stripe from the
   // eye to the jaw bordered by pale lines
-  'agkistrodon-piscivorus': { h: {}, colors: { dorsal: '#4f4737', lateral: '#544b3a', belly: '#776a54' }, scales: { gloss: 0.3 },
-    patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'blotch') Object.assign(l, { color: '#26211a', count: 13, alpha: 0.95 }); if (l.type === 'line' && l.color === '#8a8068') Object.assign(l, { color: '#b0a07c', wid: 0.035 }); }
-      q.pattern.push({ type: 'line', p0: [0.32, 0.36], p1: [1.0, 0.52], wid: 0.025, color: '#b0a07c', mirror: true }); } },
+  'agkistrodon-piscivorus': { h: {}, colors: { dorsal: '#4f4737', lateral: '#544b3a', belly: '#776a54' }, scales: { gloss: 0.2 },
+    patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'blotch') Object.assign(l, { color: '#26211a', count: 13, alpha: 0.95 }); if (l.type === 'line' && l.color === '#8a8068') Object.assign(l, { color: '#9a8c6c', wid: 0.022 }); }
+      q.pattern.push({ type: 'line', p0: [0.34, 0.37], p1: [1.0, 0.53], wid: 0.014, color: '#8e8266', mirror: true }); } },
   'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#8e6c40'; if (l.color === '#9c7b4a') l.color = '#86663e'; } } }, // (v6.45: wild ball pythons' blotches a duller olive-brown, not bright tan)
   // the inland taipan against its SnakeList photo (will-hunt) and the Australian Museum account: a deep, rounded "coffin" head
   // (deeper than the body's own depth, the snout high and rounded), glossy smooth scales, and a warmer olive-brown
   // (v5.93: against research-grade iNaturalist photos of adults: a longer, less bulbous head - deep, but the snout tapering to a
   // rounded point, not a high round dome - and an olive grey-brown body, not golden; the head and neck darker and glossy)
   'oxyuranus-microlepidotus': { h: { h: 0.74, hFixed: 1, snoutH: 0.74, snout: 0.5, len: 0.04, groove: 0.22, headRelief: 0.24, taper: 0.16, bulge: 0.04, brow: 0.05, eyeL: 0.18 },
-    scales: { cavity: 0.3 }, colors: { dorsal: '#6b5a3c', lateral: '#73603f' },
+    scales: { cavity: 0.3 }, colors: { dorsal: '#6b5a3c', lateral: '#73603f', scaleEdge: { color: '#3a2e1e', k: 0.55 } }, // (pass 2: each scale darker-edged, as in photos - the body read plain)
     // v6.20: the dark head grades into the neck over a few scale rows, further back along the crown than on the lips (it
     // ended in a ruler-straight ring right behind the head)
     patch: (q) => { for (const l of q.pattern || []) if (l.type === 'cap') Object.assign(l, { x1: 1.15, soft: 0.28, vee: 0.25 }); } },
@@ -3929,10 +3931,12 @@ const AUTO_FIX = {
       { type: 'blotch', t: [0.06, 0.95], count: 60, a: 0.86, mirror: true, alt: true, belly: true, wid: 0.04, len: 0.3, shape: 'round', color: '#1e1c1a', jit: 0.3, sj: 0.3, skip: 0.2 }] },
   // DeKay's brown snake: the pale stripe down the back edged by two rows of small black spots, more spots on the flanks, a dark
   // mark down the side of the head behind the eye (it was plain brown); a dark eye
-  'storeria-dekayi': { d: '#7a6650', lat: '#776350', vs: ['#a08c70', 0.07], h: { iris: '#3a2e24', irisInner: '#56463a', irisDark: 1 },
-    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 60, a: 0.13, mirror: true, wid: 0.035, len: 0.3, shape: 'round', color: '#2a2018', jit: 0.15, sj: 0.2 },
+  'storeria-dekayi': { d: '#7a6650', lat: '#776350', vs: ['#a89676', 0.09], h: { iris: '#3a2e24', irisInner: '#56463a', irisDark: 1 },
+    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 80, a: 0.12, mirror: true, wid: 0.024, len: 0.22, shape: 'round', color: '#3a2c20', jit: 0.15, sj: 0.2 },
       { type: 'blotch', t: [0.06, 0.95], count: 60, phase: 0.5, a: 0.42, mirror: true, wid: 0.03, len: 0.25, shape: 'round', color: '#3a2e22', alpha: 0.8, jit: 0.25, sj: 0.25 },
       { type: 'line', p0: [0.55, 0.42], p1: [1.15, 0.62], wid: 0.06, color: '#3a2c20', mirror: true, aa: 0.3 }] },
+  // eastern brown snake: tan to mid-brown with a yellowish-olive cast (it was a pinkish mauve-brown)
+  'pseudonaja-textilis': { d: '#86683f', lat: '#8c6e44' },
   'naja-haje': { d: '#3a2e24', lat: '#3e3226', h: { iris: '#2a221c', irisInner: '#4a3a2c' } }, // Egyptian cobra: dark brown to near-black, dark eyes
 };
 function fixAuto(p, id) {

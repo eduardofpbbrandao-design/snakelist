@@ -921,3 +921,13 @@ real eye is dark.
 | heterodon-nasicus (Western Hognose) | Maroon blotches on pale greenish cream, bright orange eye | Sandy tan (#a48c68) with olive-brown blotches in three rows, dark crown and eye bands, brown iris |
 | thamnophis-sirtalis (Common Garter Snake) | The v6.45 dark iris was still lifted to a pale ring | Dark iris with a thin brassy inner ring (irisDark); pale yellowish lips |
 | lampropeltis-triangulum (Eastern Milk Snake) | Tomato-red saddles, pale eye ring, plain grey head | Saddles a deeper red-brown (#6c3424) with a thinner black edge; dark eye (irisDark); a red-brown blotch on the nape round the pale V; a thin dark line behind the eye; warmer grey-tan ground |
+| lampropeltis-californiae (California Kingsnake) | Lips black | Lip scales white with black sutures (barred lips). Bands and dark eye were already right |
+| lampropeltis-getula (Eastern Kingsnake) | Lips black | Lip scales cream-white with black bars; chain pattern kept |
+| pituophis-catenifer (Gopher / Bull Snake) | Purple-brown blotches as broad bands down the flanks, bright gold eye | Squarish dark brown saddles (#3e2a1a) on straw-tan, two rows of smaller flank blotches, the head bar and eye stripe kept; brown iris |
+| nerodia-sipedon (Northern Water Snake) | Bright orange eye | Brown iris (irisDark); slightly greyer brown ground. Bands and blotches kept |
+| coluber-constrictor (North American Racer) | Bright gold eye | Brown to dull orange-brown iris; satin blue-black |
+| masticophis-flagellum (Coachwhip) | Bright gold eye | Brown iris with a coppery inner ring. Dark forebody fading to tan kept |
+| opheodrys-aestivus (Rough Green Snake) | Slightly neon green | A little less saturated grass green (#68a23a). Eye left as set in v4.81 |
+| diadophis-punctatus (Ring-necked Snake) | Jet black, black lips, gold eye | Dark slate grey, yellow-orange lips and chin, yellow-orange belly with small black spots, dark eye. The back still reads nearly black from a distance |
+| storeria-dekayi (DeKay's Brown Snake) | Plain brown, gold eye | Paler stripe down the back bordered by two rows of small dark spots, small spots on the flanks, a dark mark on the side of the head behind the eye, dark eye |
+| agkistrodon-piscivorus (Cottonmouth) | Wet grey plastic look, crossbands barely visible, cheek stripe invisible | Olive-brown (#4f4737), broad dark crossbands visible, duller skin (gloss 0.2), dark cheek stripe with thin pale borders |
