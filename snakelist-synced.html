@@ -545,7 +545,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   .filter-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 7px; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
   #habitat-chips .chip.hab-chip { position: relative; color: #fff !important; border-color: var(--gold) !important; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-    background-image: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25)), url("species-photos/habitats.jpg"); background-repeat: no-repeat; padding: 7px 13px; }
+    background-image: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25)), var(--hab, url("species-photos/hab/0.jpg")); background-repeat: no-repeat; padding: 7px 13px; }
   #habitat-chips { display: flex; flex-direction: column; gap: 12px; }
   .hab-sec { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .hab-h { margin: 0; font: 600 12px 'Inter', sans-serif; color: var(--text); }
@@ -8401,7 +8401,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   var light = new WeakMap(); // light card -> [shape, tags]: how to put its parts back
   var shapes = new Map(), tagSets = new Map(); // most cards share the same shape and tags strings
   var tpl = document.createElement("template"), tpl2 = document.createElement("template");
-  var stats = { light: 0, woken: 0, last: "", ms: 0, steps: 0 };
+  var stats = { light: 0, stub: 0, names: 0, woken: 0, last: "", ms: 0, steps: 0 };
   var byId = null;
   function cardById(id) {
     if (!byId || !byId[id]) { byId = {}; [].forEach.call(qsa.call(grid, ".card"), function (c) { byId[c.getAttribute("data-id")] = c; }); }
@@ -8421,9 +8421,72 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     if (at < 0 || html.indexOf(o, at + 1) >= 0) return null;
     return html.slice(0, at) + '<i data-sl-keep="' + i + '"></i>' + html.slice(at + o.length);
   }
+  // v6.52 (Eduardo: "snakelist uses 700 megabytes ... make it like 100"): a light card goes one step further and keeps
+  // no elements at all - just the card itself (its Seen / Want to see / Following classes and data-* never move). Its
+  // names, and its sighting button and photo while they hold nothing of yours, are kept as markup (d[2]) and put back
+  // the moment anything asks for them; a sighting button with your dates and places, or a photo of yours, always stays
+  // in the card (the very same element). 4,243 cards x 6 elements (~25,000 elements and their words) -> 4,243.
+  var keptMarks = new Map(), tagCache = new Map();
+  function stubbed(c) { var d = light.get(c); return !!(d && d[2]); }
+  function plainNote(el) { var a = el.attributes; for (var i = 0; i < a.length; i++) if (/^(data-|style$)/.test(a[i].name)) return false; return !el.firstChild; }
+  function plainPhoto(el) {
+    if (el.className !== "photo-btn" || el.hasAttribute("style")) return false;
+    var a = el.attributes; for (var i = 0; i < a.length; i++) if (/^data-/.test(a[i].name)) return false;
+    return el.children.length === 1 && el.firstElementChild.className === "photo-btn-clear";
+  }
+  function stub(c) {
+    var d = light.get(c);
+    if (!d || d[2] || c.hasAttribute("data-flash-lock") || !allowed()) return false;
+    var a = document.activeElement; if (a && a !== document.body && c.contains(a)) return false;
+    var kids = c.children, kept = [null, null, null, null], out = [null, null, null, null], i, k, any = false;
+    for (k = 0; k < 4; k++) for (i = 0; i < kids.length; i++) if (kids[i].classList.contains(KEEP[k])) { kept[k] = kids[i]; break; }
+    if (!kept[0] || !kept[1]) return false;
+    for (k = 0; k < 4; k++) {
+      var el = kept[k]; if (!el) continue;
+      if (k === 2 && !plainNote(el)) continue;
+      if (k === 3 && !plainPhoto(el)) continue;
+      out[k] = k < 2 ? el.outerHTML : intern(keptMarks, el.outerHTML); any = true;
+    }
+    if (!any) return false;
+    for (k = 0; k < 4; k++) if (out[k] != null) c.removeChild(kept[k]);
+    d[2] = out; stats.stub++;
+    return true;
+  }
+  // the stub's parts back as elements (a light card again): same places, same markup
+  function unstub(c) {
+    var d = light.get(c); if (!d || !d[2]) return;
+    if (window.SL_LIGHT_DEBUG) (window.SL_LIGHT_UNSTUB = window.SL_LIGHT_UNSTUB || []).push((new Error().stack || "").split("\n").slice(2, 6).join(" < "));
+    var out = d[2], ref = c.firstChild, k, el;
+    d[2] = null; stats.stub--;
+    for (k = 0; k < 4; k++) {
+      if (out[k] == null) { el = null; for (var i = 0; i < c.children.length; i++) if (c.children[i].classList.contains(KEEP[k])) { el = c.children[i]; break; } if (el) ref = el.nextSibling; continue; }
+      tpl2.innerHTML = out[k]; el = tpl2.content.firstChild;
+      if (!el) continue;
+      if (k === 1 && window.SL_SCI_NOTRANSLATE) { el.setAttribute("translate", "no"); el.classList.add("notranslate"); }
+      c.insertBefore(el, ref);
+    }
+  }
+  // a stub asked only for its names: a copy of them to read, without building anything in the card
+  var NS = /^\.(card-name|card-sci)(?![\w-])(?:[.#:[][^\s>+~]*)?$/, nsSel = {};
+  function namesOnly(s) {
+    s = String(s);
+    var v = nsSel[s];
+    if (v === undefined) v = nsSel[s] = s.split(",").every(function (p) { return NS.test(p.trim()); });
+    return v;
+  }
+  var tpl3 = document.createElement("template");
+  function namesFrag(c) { stats.names++; var o = light.get(c)[2]; tpl3.innerHTML = (o[0] || "") + (o[1] || ""); return tpl3.content; }
+  function unent(t) { return t.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, function (m, e) { return { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: "\u00a0" }[e]; }); }
+  // a card's name or scientific name as text, without asking the card for an element (k: 0 name, 1 scientific name)
+  function nameText(c, k) {
+    var d = light.get(c);
+    if (d && d[2] && d[2][k] != null) { var m = /^<[^>]*>([\s\S]*)<\/[a-z]+>$/.exec(d[2][k]); if (m) return unent(m[1].replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, "")); }
+    var el = qs.call(c, "." + KEEP[k]); return el ? el.textContent : "";
+  }
   // make one (hidden) card light. Anything unexpected about it and it is simply left whole.
   function lighten(c) {
     if (light.has(c) || c.hasAttribute("data-flash-lock")) return false;
+    if (window.SL_LIGHT_DEBUG) (window.SL_LIGHT_LIT = window.SL_LIGHT_LIT || []).push((new Error().stack || "").split("\n").slice(2, 5).join(" < "));
     var ch = c.childNodes, n = ch.length, i, k;
     if (n < 4) return false;
     for (i = 0; i < n; i++) if (ch[i].nodeType !== 1 || !ch[i].classList.contains(i < 4 ? PARTS[i] : EXTRA)) return false;
@@ -8449,11 +8512,22 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     for (k = 0; k < 4; k++) c.insertBefore(keep[k], top);
     c.removeChild(top); c.removeChild(tags); c.removeChild(wish); c.removeChild(bottom);
     light.set(c, d); stats.light++;
+    photoOff(c);
+    stub(c);
     return true;
+  }
+  // v6.52 (Eduardo: "snakelist uses 700 megabytes"): a light card is never drawn, so it lets go of its photo too (the
+  // photo's file and its decoded picture can then be dropped by the browser); it gets it back as it is made whole (SL_CARD_HOOKS)
+  function photoOff(c) {
+    var st = c.style;
+    if (!st || !st.getPropertyValue("--slp")) return;
+    st.removeProperty("--slp"); st.removeProperty("--slp-y");
+    if (!st.length) c.removeAttribute("style");
   }
   // put a light card's parts back, exactly as they were, with its kept parts back in their places
   function full(c) {
     var d = light.get(c); if (!d) return;
+    if (d[2]) unstub(c);
     light.delete(c); stats.light--;
     tpl.innerHTML = expand(c, d);
     var frag = tpl.content, kept = [], kids = c.children, i, k;
@@ -8466,6 +8540,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     // what the page adds to every whole card (its 3D button, the buttons' tooltips) - added again
     var h = window.SL_CARD_HOOKS;
     if (h) for (i = 0; i < h.length; i++) try { h[i](c); } catch (e) {}
+    if (lazyIds) outWatch(c);
   }
   // A light card still answers questions about the parts it kept (its names, sighting, photo).
   // Asked for anything else (a button, its tags), it is made whole first - so nothing anywhere
@@ -8483,19 +8558,31 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     full(c);
     soon(5000); // light again once it is off screen and nothing has asked for a while
   }
-  EP.querySelector = function (s) { if (light.has(this) && !answers(s)) wake(this, s); return qs.apply(this, arguments); };
-  EP.querySelectorAll = function (s) { if (light.has(this) && !answers(s)) wake(this, s); return qsa.apply(this, arguments); };
+  function ask(c, s) { // -> a stub's copy of its names to look in, or null (then the card itself, made light or whole if needed)
+    if (!answers(s)) { wake(c, s); return null; }
+    var d = light.get(c);
+    if (!d[2]) return null;
+    if (namesOnly(s)) return namesFrag(c);
+    unstub(c); soon(5000); // (light again - a stub - once nothing has asked for a while)
+    return null;
+  }
+  EP.querySelector = function (s) { if (light.has(this)) { var f = ask(this, s); if (f) return f.querySelector(s); } return qs.apply(this, arguments); };
+  EP.querySelectorAll = function (s) { if (light.has(this)) { var f = ask(this, s); if (f) return f.querySelectorAll(s); } return qsa.apply(this, arguments); };
   // the cards about to be shown: whole again (refresh() calls this as it shows them; #page-style too, just in case)
   // v5.83: a long list (Show all, or many pages of Show more) - only the cards on or near the screen are made whole as it
   // is shown; the others stay light (far off they are never drawn, and content-visibility gives each its place, so nothing
   // moves) and are made whole a couple of screens before they come into view: while scrolling, in the scroll event itself
   // (before the next frame is drawn), and also whenever one comes within a few screens (farWatch). Show all used to make
   // all 4,247 cards whole at once first (~800 MB on a computer) and only lighten the far ones afterwards.
-  var LAZY_MIN = 150, lazyIds = null;
+  // v6.52: every list is lazy (not only from 150 cards on): a page of 60 cards kept all 60 whole, and scrolling through
+  // 300 cards made all 300 whole at once (~90 MB on a computer). Now only the cards within a few screens are whole; the
+  // first screens of a newly shown list are made whole straight away (so the scroll down from the opening photo never
+  // builds anything), the rest a couple of screens before they come into view, and those left far behind are light again.
+  var LAZY_MIN = 0, lazyIds = null, firstPage = new Set();
   function lazyOK() { return !!window.IntersectionObserver && "contentVisibility" in document.documentElement.style && allowed(); }
-  function nearFull(ids) {
+  function nearFull(ids, ahead) {
     if (!ids || !stats.light) return;
-    var vh = window.innerHeight || 800, lo = -1.5 * vh, hi = 2.5 * vh, n = ids.length, a = 0, z = n, m, c, r, i, todo = [];
+    var vh = window.innerHeight || 800, lo = -1.5 * vh, hi = (ahead || 2.5) * vh, n = ids.length, a = 0, z = n, m, c, r, i, todo = [];
     // the first card (in the order shown, which is the order on screen) that ends below lo
     while (a < z) { m = (a + z) >> 1; c = cardById(ids[m]); r = c && c.getBoundingClientRect(); if (r && r.bottom < lo) a = m + 1; else z = m; }
     for (i = Math.max(0, a - 4); i < n; i++) {
@@ -8510,7 +8597,11 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     var i, c;
     if (ids.length < LAZY_MIN || !lazyOK()) { lazyIds = null; for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) full(c); } return; }
     lazyIds = ids;
-    nearFull(ids);
+    // the first page (60 cards) is whole straight away, as before: scrolling down from the opening photo into the list never
+    // builds or takes apart anything; only longer lists (Show more, Show all) are built as they come near the screen
+    firstPage = new Set(ids.slice(0, 60));
+    for (i = 0; i < Math.min(ids.length, 60); i++) { c = cardById(ids[i]); if (c && light.has(c)) full(c); }
+    nearFull(ids, 5);
     for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) farWatch(c); }
   }
   // (v6.28: once per frame at most - a finger scroll on an iPad sends several scroll events per frame, each measuring cards)
@@ -8526,6 +8617,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
       var e = PC[c.getAttribute("data-id")];
       if (!e || light.has(c) || qs.call(c, ".card-top, .card-bottom")) return;
       light.set(c, [intern(shapes, PS[e[0]]), intern(tagSets, PT[e[1]])]); stats.light++;
+      stub(c);
     });
     pre.parentNode.removeChild(pre);
   }
@@ -8558,7 +8650,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     if (!allowed()) return;
     if (scrolling()) { soon(1000); return; }
     var shownList = window.SL_SHOWN_IDS, on = new Set(shownList || []);
-    var list = [].filter.call(qsa.call(grid, ".card"), function (c) { return !light.has(c) && !on.has(c.getAttribute("data-id")); });
+    var list = [].filter.call(qsa.call(grid, ".card"), function (c) { return (!light.has(c) || !stubbed(c)) && !on.has(c.getAttribute("data-id")); });
     if (!list.length) return;
     list = list.filter(function (c) { return !c.getClientRects().length; }); // nothing that is laid out
     var i = 0; sweeping = true;
@@ -8567,7 +8659,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
       if (window.SL_SHOWN_IDS !== shownList) { sweeping = false; soon(300); return; }
       if (scrolling()) { sweeping = false; soon(1000); return; } // (the rest once the scrolling stops)
       var t0 = Date.now(), ms = Math.min(16, Math.max(8, dl && dl.timeRemaining ? dl.timeRemaining() : 12));
-      while (i < list.length && Date.now() - t0 < ms) lighten(list[i++]);
+      while (i < list.length && Date.now() - t0 < ms) { var lc = list[i++]; if (!lighten(lc) && light.has(lc)) stub(lc); }
       stats.ms += Date.now() - t0; stats.steps++;
       if (i < list.length) idle(step); else sweeping = false;
     })();
@@ -8578,7 +8670,29 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   // moves; anything that asks a light card for one of its parts makes it whole first, as always.
   // v6.50 (Eduardo: "SnakeList uses half a gigabyte"): from 100 cards on (two pages of Show more), not 400 - a list of 300
   // cards scrolled through kept all 300 whole (~130 MB on a computer); now only the few screens around you are whole
-  var FAR_MIN = 100, farIO = null, farT = 0;
+  var FAR_MIN = 0, farIO = null, farT = 0;
+  // v6.52: a whole card left far behind (4 screens above, or 5.5 below) is made light again a few at a time between
+  // frames, also while the scrolling goes on - so a long scroll never holds hundreds of whole cards at once
+  var outIO = null, outQ = [], outBusy = false;
+  function outWatch(c) {
+    if (!window.IntersectionObserver || !lazyIds) return;
+    if (!outIO) outIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting && !light.has(e.target)) outQ.push(e.target); });
+      if (outQ.length && !outBusy) { outBusy = true; idle(outStep); }
+    }, { rootMargin: "400% 0px 550% 0px" });
+    outIO.observe(c);
+  }
+  function outStep(dl) {
+    var t0 = Date.now(), ms = Math.min(6, Math.max(3, dl && dl.timeRemaining ? dl.timeRemaining() : 4));
+    while (outQ.length && Date.now() - t0 < ms) {
+      var c = outQ.shift(), r;
+      if (light.has(c) || !allowed() || firstPage.has(c.getAttribute("data-id"))) { outIO.unobserve(c); continue; } // (the first page stays whole, as before)
+      r = c.getBoundingClientRect(); var vh = window.innerHeight || 800;
+      if (!r.height || (r.bottom > -4 * vh && r.top < 5.5 * vh)) continue; // back near the screen, or not laid out at all (the list hidden under the opening photo or another tab): stays whole (still watched)
+      if (lighten(c)) { outIO.unobserve(c); farWatch(c); }
+    }
+    if (outQ.length) idle(outStep); else outBusy = false;
+  }
   function farWatch(c) {
     if (!window.IntersectionObserver) return;
     if (!farIO) farIO = new IntersectionObserver(function (es) {
@@ -8593,7 +8707,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     var shown = window.SL_SHOWN_IDS; if (!shown || shown.length < FAR_MIN) return;
     var vh = window.innerHeight || 800, lo = -4 * vh, hi = 5 * vh, list = [];
     for (var i = 0; i < shown.length; i++) {
-      var c = cardById(shown[i]); if (!c || light.has(c)) continue;
+      var c = cardById(shown[i]); if (!c || light.has(c) || i < 60) continue; // (v6.52: the first page stays whole)
       var r = c.getBoundingClientRect(); if (!r.height || (r.bottom > lo && r.top < hi)) continue;
       if (getComputedStyle(c).contentVisibility !== "auto") continue;
       list.push(c);
@@ -8614,15 +8728,20 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     show: show,
     sweep: function () { soon(1); },
     isLight: function (c) { return light.has(c); },
+    nameText: nameText,
+    // is the card's big name its scientific name (no common name)?
+    nameIsSci: function (c) { var d = light.get(c); if (d && d[2] && d[2][0] != null) return /^<[^>]*class="card-name[^"]*\bis-sci\b/.test(d[2][0]); var n = qs.call(c, ".card-name"); return !!(n && n.classList.contains("is-sci")); },
     // a card's tag elements (read only) without making the card whole
+    // (v6.52: read once per kind of tag row - most cards share theirs - instead of building it again for every card)
     tagEls: function (c) {
       var d = light.get(c);
       if (!d) return [].slice.call(qsa.call(c, ".card-tags .tag"));
-      tpl2.innerHTML = d[1];
-      return [].slice.call(tpl2.content.querySelectorAll(".tag"));
+      var t = tagCache.get(d[1]);
+      if (!t) { var tp = document.createElement("template"); tp.innerHTML = d[1]; t = [].slice.call(tp.content.querySelectorAll(".tag")); tagCache.set(d[1], t); }
+      return t.slice();
     },
     wakeAll: function () { [].forEach.call(qsa.call(grid, ".card"), full); },
-    stats: function () { return { light: stats.light, whole: qsa.call(grid, ".card").length - stats.light, woken: stats.woken, last: stats.last, ms: stats.ms, steps: stats.steps, shapes: shapes.size, tagSets: tagSets.size }; },
+    stats: function () { return { light: stats.light, stub: stats.stub, names: stats.names, whole: qsa.call(grid, ".card").length - stats.light, woken: stats.woken, last: stats.last, ms: stats.ms, steps: stats.steps, shapes: shapes.size, tagSets: tagSets.size }; },
   };
 })();
 </script>
@@ -9969,6 +10088,8 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   // so it sits outside the region and hides cards with data-local-* attributes.
   const grid = document.getElementById("grid");
   const cards = Array.from(grid.querySelectorAll(".card"));
+  // (v6.52: a light card's names are read from what it keeps, without building anything - see "light cards")
+  const nameText = (c, k) => window.SL_LIGHT ? window.SL_LIGHT.nameText(c, k) : (c.querySelector(k ? ".card-sci" : ".card-name") || {}).textContent || "";
   // data-search used to be baked into every card, which cost ~0.4MB of markup.
   // Building it once at load is far cheaper than shipping it.
   cards.forEach((c) => {
@@ -9977,8 +10098,8 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     c._continents = c.dataset.continents.split("|");
     c._countries = c.dataset.countries.split("|");
     c._q = (
-      c.querySelector(".card-name").textContent + " " +
-      c.querySelector(".card-sci").textContent + " " +
+      nameText(c, 0) + " " +
+      nameText(c, 1) + " " +
       c.dataset.type + " " + (c.dataset.family || "") + " " + c._continents.join(" ") + " " +
       c._countries.join(" ")
     ).toLowerCase();
@@ -10064,7 +10185,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   let SORT = "default";
   // a refresh starts the app fresh: the sort is back to its default every time
   try { localStorage.removeItem("sl-sort"); } catch (err) {}
-  const sciOf = (c) => { const nm = c.querySelector(".card-name"); return ((nm && nm.classList.contains("is-sci") ? nm : c.querySelector(".card-sci")) || {}).textContent || ""; };
+  const sciOf = (c) => { if (window.SL_LIGHT) return nameText(c, window.SL_LIGHT.nameIsSci(c) ? 0 : 1); const nm = c.querySelector(".card-name"); return ((nm && nm.classList.contains("is-sci") ? nm : c.querySelector(".card-sci")) || {}).textContent || ""; };
   const byName = (a, b) => (a.dataset.name || "").localeCompare(b.dataset.name || "");
   const SORTERS = {
     "name-az": byName,
@@ -12300,7 +12421,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
       FUZ = [];
       const fold = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
       cards.forEach((c) => {
-        const n = fold(c.dataset.name), s = (c.querySelector(".card-sci").textContent || "").toLowerCase().trim();
+        const n = fold(c.dataset.name), s = (nameText(c, 1) || "").toLowerCase().trim();
         [n, s].forEach((t) => { if (t) FUZ.push(t); });
         // places too, so a misspelt country, state or family ("portgual", "queensand") still finds it
         (c.dataset.countries || "").split("|").forEach((t) => { if (t) FUZ.push(fold(t)); });
@@ -13055,8 +13176,9 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     const row = document.getElementById("habitat-chips");
     if (!row || !HAB.sections.length) return;
     const STEP = 6, rowsN = Math.ceil(HAB_BITS.length / HAB.cols);
-    const bg = (t) => t < 0 ? "" : ' style="background-size:100% 100%,' + (HAB.cols * 100) + "% " + (rowsN * 100) + "%;background-position:0 0," +
-      ((t % HAB.cols) / (HAB.cols - 1) * 100).toFixed(3) + "% " + (Math.floor(t / HAB.cols) / Math.max(1, rowsN - 1) * 100).toFixed(3) + '%"';
+    // v6.52 (memory): each button has its own small photo (species-photos/hab/<n>.jpg, cut from the habitats sheet by
+    // build-site.py) - showing one button used to decode the whole 3840 x 1440 sheet (~21 MB)
+    const bg = (t) => t < 0 ? "" : ' style="--hab:url(species-photos/hab/' + t + '.jpg);background-size:100% 100%,100% 100%;background-position:0 0,0 0"';
     const chip = (id, name, t, title, extra) => {
       const cnt = countTotal({ habitats: [id] });
       return cnt ? '<span class="chip hab-chip"' + extra + ' role="button" tabindex="0" data-habitat="' + id + '" aria-description="' + title + '"' + bg(t) + ">" + name + ' <b class="chip-n">' + cnt.toLocaleString() + "</b></span>" : "";
@@ -14132,6 +14254,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   }
   function ensureQuizMap() {
     if (quizMapSvg || !window.SL_WORLD) return quizMapSvg;
+    if (window.SL_WORLD.fill && !window.SL_WORLD.fill()) return null; // (v6.52: the outlines are read when first needed)
     quizMapSvg = window.SL_WORLD.svg.cloneNode(true);
     quizMapSvg.setAttribute("viewBox", "0 0 2754 1398"); // in case the sheet was zoomed on a pill
     // the copy keeps its country codes as data-code instead of ids, so it never clashes with
@@ -14525,18 +14648,32 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
 // v4.48: only fetched when something needs it (the Map, the Quiz, a place filter) - or, on a good
 // connection, quietly a few seconds after SnakeList has opened. Never up front on a slow or
 // data-saving connection: an 8 MB download there is what made opening take so long.
+// v6.52 (memory): on the website the outlines come as data (data/geo.json, made by build-site.py from data/geo.js) and are
+// read with JSON.parse - a 7 MB script stayed in memory as its own text (~15 MB) for as long as the page was open; data
+// read this way is let go of once it has been read. Anything wrong with it (an older copy of the site, the claude.ai copy):
+// the script, as before.
+window.SL_GEO_JSON = "data/geo.json";
 window.SL_GEO_READY = new Promise(function (res) {
   var started = false;
   window.SL_LOAD_GEO = function () {
     if (started) return window.SL_GEO_READY; started = true;
-    var sc = document.createElement("script"); sc.src = "data/geo.js"; sc.async = true;
-    sc.onload = function () { res(window.SL_GEO || null); document.dispatchEvent(new Event("sl-geo"));
+    var got = false;
+    var asScript = function () {
+      if (got) return;
+      var sc = document.createElement("script"); sc.src = "data/geo.js"; sc.async = true;
+      sc.onload = function () { sc.remove(); done(); };
+      sc.onerror = function () { started = false; res(null); };
+      document.head.appendChild(sc);
+    };
+    if (window.fetch && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && window.SL_GEO_JSON) {
+      fetch(window.SL_GEO_JSON).then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function (g) { if (!g || !g.prebuilt) throw 0; window.SL_GEO = g; done(); }).catch(asScript);
+    } else asScript();
+    function done() { got = true; res(window.SL_GEO || null); document.dispatchEvent(new Event("sl-geo"));
       // and ~4,000 more towns for "See cities" (GeoNames) - small, and only once the map is wanted
       var sc = document.createElement("script"); sc.src = "data/cities-more.js"; sc.async = true; var cm = sc;
       cm.onload = function () { var L = window.SL_CITIES, M = window.SL_CITIES_MORE || []; if (L && M.length) { M.forEach(function (r) { L.push(r); }); window.SL_CITIES_MORE = null; } };
-      document.head.appendChild(cm); };
-    sc.onerror = function () { started = false; res(null); };
-    document.head.appendChild(sc);
+      document.head.appendChild(cm); }
     return window.SL_GEO_READY;
   };
 });
@@ -14548,7 +14685,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   // to a page iOS already watches closely). On iPads and iPhones it comes only when something needs it, as on slow connections.
   var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
   if (ios) slow = true;
-  function later() { if (window.requestIdleCallback) requestIdleCallback(function () { window.SL_LOAD_GEO(); }, { timeout: 2500 }); else window.SL_LOAD_GEO(); }
+  // v6.52: the quiet early download only puts the file in the browser's cache (and the offline copy); it is read - ~15-30 MB
+  // of map shapes in memory - only when the map, the quiz or a place filter needs it
+  function warm() { var u = window.SL_GEO_JSON; if (window.fetch && u && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use)) fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function () {}, function () {}); else window.SL_LOAD_GEO(); }
+  function later() { if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2500 }); else warm(); }
   // v6.11: ...and never while the opening plays or hands over to the photo (running it then held the motion up): only once you
   // are in SnakeList, or after a good while on the photo
   if (!slow) window.addEventListener("load", function () {
@@ -14562,6 +14702,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("#tab-map, #tab-quiz, #tab-cam, details, .chip, .map-btn, #note-map, #note-gps, [data-chip]");
     if (t) window.SL_LOAD_GEO();
+    if (t && t.id === "tab-quiz" && window.SL_WORLD && window.SL_WORLD.prefetch) window.SL_WORLD.prefetch();
   }, true);
   document.addEventListener("pointerover", function (e) { if (e.target.closest && e.target.closest("#tab-map, #tab-quiz")) window.SL_LOAD_GEO(); }, { passive: true });
 })();
@@ -14622,6 +14763,34 @@ window.SL_GEO_READY = new Promise(function (res) {
   window.STATE_NAME = STATE_NAME; // the quiz (a separate script block) needs this too
   window.SL_COUNTRY_ISO = ISO; // (and the "See snakes from" panel: a country code from your internet connection to SnakeList's own country name)
   window.SL_WORLD = { svg: svg, iso: ISO }; // and the quiz's own "tap where it lives" map
+  // v6.52 (memory): on the website this map's outlines (1.5 MB) are not in the page: data/world-map.svg is read the first time
+  // the map is wanted, and the outlines are let go of again a minute after it is closed (data-sl-lazy, build-site.py)
+  var worldSrc = svg.getAttribute("data-sl-lazy"), worldText = null, worldFreeT = 0;
+  function worldInner(t) { var a = t.indexOf(">", t.indexOf("<svg")) + 1, z = t.lastIndexOf("</svg>"); return a > 0 && z > a ? t.slice(a, z) : ""; }
+  function worldFilled() { return !worldSrc || !!svg.firstElementChild; }
+  function worldPut() { if (!worldFilled() && worldText) svg.innerHTML = worldText; return worldFilled(); }
+  // the outlines now: from what was read before, or read straight away (sync - only if nothing read them before)
+  function worldNow() {
+    clearTimeout(worldFreeT);
+    if (worldPut()) return true;
+    try { var x = new XMLHttpRequest(); x.open("GET", worldSrc, false); x.send(); if (x.status === 200) worldText = worldInner(x.responseText); } catch (e) {}
+    return worldPut();
+  }
+  var worldP = null;
+  function worldLoad() {
+    clearTimeout(worldFreeT);
+    if (worldFilled() || worldText) { worldPut(); return Promise.resolve(); }
+    if (!worldP) worldP = fetch(worldSrc).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { worldText = worldInner(t) || null; worldP = null; }, function () { worldP = null; });
+    return worldP.then(worldPut);
+  }
+  function worldFree() {
+    clearTimeout(worldFreeT);
+    if (!worldSrc) return;
+    worldFreeT = setTimeout(function () { if (!sheet.classList.contains("open") && svg.firstElementChild) { svg.textContent = ""; worldText = null; } }, 60000);
+  }
+  window.SL_WORLD.fill = function () { return worldSrc ? worldNow() : true; };
+  // (the quiz: its text read ahead, so its own copy of the map is made without waiting)
+  window.SL_WORLD.prefetch = function () { if (worldSrc && !worldText && !worldFilled() && !worldP) worldP = fetch(worldSrc).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { worldText = worldInner(t) || null; worldP = null; }, function () { worldP = null; }); };
   // Established invasive populations - places a snake was brought to and now breeds in the
   // wild, outside its native range (the range data on the cards is native only). Shown in
   // orange on the "where it lives" map; the quiz counts them as places it lives too.
@@ -14647,6 +14816,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   window.SL_INVASIVE = INVASIVE;
 
   function show(card) {
+    if (!worldFilled()) { if (worldText) worldPut(); else { worldLoad().then(function () { if (worldFilled()) show(card); }); return; } }
+    clearTimeout(worldFreeT);
     var names = (card.getAttribute("data-countries") || "").split("|").filter(Boolean);
     var stateCodes = (card.getAttribute("data-states") || "").split("|").filter(Boolean);
     var provinces = (card.getAttribute("data-provinces") || "").split("|").filter(Boolean);
@@ -15019,7 +15190,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   document.getElementById("sheet-cities").addEventListener("click", function () {
     sheetMode(this.getAttribute("aria-pressed") === "true" ? null : "cities");
   });
-  function hide() { sheet.classList.remove("open"); clearOverlay(); if (worldViewBox) { svg.setAttribute("viewBox", worldViewBox); homeViewBox = worldViewBox; zoomedTo = null; svg.style.aspectRatio = ""; } }
+  function hide() { if (sheet.classList.contains("open")) worldFree(); sheet.classList.remove("open"); clearOverlay(); if (worldViewBox) { svg.setAttribute("viewBox", worldViewBox); homeViewBox = worldViewBox; zoomedTo = null; svg.style.aspectRatio = ""; } }
   // the quiz (a separate script block) reveals the answer by opening this exact same
   // "where this snake lives" sheet, rather than duplicating the map
   window.showMapSheet = show;
@@ -15638,8 +15809,8 @@ window.SL_GEO_READY = new Promise(function (res) {
       var tags = (window.SL_LIGHT ? window.SL_LIGHT.tagEls(c) : [].slice.call(c.querySelectorAll(".card-tags .tag"))) // without waking light cards
         .filter(function (t) { return !t.querySelector('use[href="#i-pin"]'); })
         .map(function (t) { return t.textContent; });
-      var name = c.querySelector(".card-name").textContent;
-      var sci = c.querySelector(".card-sci").textContent;
+      var name = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent;
+      var sci = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent;
       var countries = (c.getAttribute("data-countries") || "").split("|").filter(Boolean);
       return {
         id: c.getAttribute("data-id"), name: name, sci: sci,
@@ -16690,6 +16861,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   // the same edge they no longer add up into a brighter, thicker line, and a state line along a coast
   // is taken out under the coast's line - one line per edge, one colour per level.
   var LYR = [{}, {}], lyrOn = false;
+  // v6.52 (memory): the map's own canvas goes too while another tab is open - it is made
+  // again at its size, and drawn, the moment the map is back (SL_MAP_WAKE, below)
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (document.body.classList.contains("tab-map") || (window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on())) return; if (cv.width > 1) { cv.width = cv.height = 1; dirty = true; } });
+  (window.SL_MAP_WAKE = window.SL_MAP_WAKE || []).push(function () { if (cv.width <= 1) { dirty = true; invalidate(); } });
   // v6.50: the drawing layers (each as big as the map's canvas) are let go while the map is off screen (SL_MAP_IDLE, below);
   // lyrBegin makes them again at the next drawing
   (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (lyrOn) return; LYR.forEach(function (L) { if (L.cv) { L.cv.width = L.cv.height = 0; L.used = false; } }); });
@@ -21024,7 +21199,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   if (web && grid0) {
     window.SL_CARD_PHOTO = cardPhoto; // (for copies of a card made elsewhere, e.g. the map's species boxes)
-    [].forEach.call(grid0.getElementsByClassName("card"), function (c) { cardPhoto(c); });
+    // v6.52: only the whole cards carry their photo; a light one (off screen, never drawn) gets it as it is made whole
+    var isL = window.SL_LIGHT ? window.SL_LIGHT.isLight : function () { return false; };
+    [].forEach.call(grid0.getElementsByClassName("card"), function (c) { if (!isL(c)) cardPhoto(c); });
+    (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(function (c) { cardPhoto(c); });
     st.textContent = '.card[style*="--slp:"]::before{content:"";cursor:zoom-in;background-image:var(--slp);background-size:100% auto;background-position:50% var(--slp-y)}';
   } else st.textContent = css.join("");
   document.head.appendChild(st);
@@ -22304,7 +22482,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   var habCache = {}, SCI2ID = null;
   function sciToId(sci) {
-    if (!SCI2ID) { SCI2ID = {}; [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) { var e = c.querySelector(".card-sci"); if (e) SCI2ID[e.textContent.trim().toLowerCase()] = c.dataset.id; }); }
+    if (!SCI2ID) { SCI2ID = {}; [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) { var e = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : (c.querySelector(".card-sci") || {}).textContent; if (e) SCI2ID[e.trim().toLowerCase()] = c.dataset.id; }); }
     return SCI2ID[sci] || "";
   }
   function habSet() { // id -> 1 for the picked habitat's snakes, or null
@@ -22322,8 +22500,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   // species names to pick from, straight from the checklist
   var names = [], bySearch = {};
   [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) {
-    var nm = c.querySelector(".card-name").textContent.trim(), sci = c.querySelector(".card-sci").textContent.trim();
-    var isSci = c.querySelector(".card-name").classList.contains("is-sci");
+    var nm = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent).trim(), sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent).trim();
+    var isSci = window.SL_LIGHT ? window.SL_LIGHT.nameIsSci(c) : c.querySelector(".card-name").classList.contains("is-sci");
     var real = isSci ? nm : sci;
     var label = isSci ? nm : nm + " (" + sci + ")";
     names.push(label); bySearch[label.toLowerCase()] = real; bySearch[nm.toLowerCase()] = real; bySearch[real.toLowerCase()] = real;
@@ -22396,6 +22574,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   // for as those arrive (each one redraws the map), middle of the view first.
   var TILES = {}, tileCount = 0, tileUse = 0, tileFails = 0, tileFailAt = 0, tileFlight = 0;
   var TILE_CAP = 170, TILE_KEEP = 125, TILE_FLIGHT = 10, TILE_VIEW = 96;
+  // v6.52 (memory): the satellite tiles (up to ~44 MB of pictures) go while the map is off screen; asked for again when drawn
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (tileFlight) return; Object.keys(TILES).forEach(function (k) { var t = TILES[k]; if (t && t.img) { t.img.onload = t.img.onerror = null; t.img.src = ""; } }); TILES = {}; tileCount = 0; });
   function mercY(lat) { var s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
   function satTile(z, x, y, fetchIt, tpl) {
     var k = (tpl ? tpl.slice(8, 40) + "|" : "") + z + "/" + x + "/" + y, t = TILES[k];
@@ -22790,6 +22970,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     window.SL_MAP_IDLE_IO = new IntersectionObserver(function (es) {
       clearInterval(iv); iv = 0;
       if (!es[es.length - 1].isIntersecting) iv = setInterval(free, 8000); // (again now and then: a tile arriving meanwhile may draw it once more)
+      else (window.SL_MAP_WAKE || []).forEach(function (f) { try { f(); } catch (e) {} }); // v6.52: back on screen - what was let go is made again
     });
     window.SL_MAP_IDLE_IO.observe(st);
   })();
@@ -24084,6 +24265,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // with the map in the same frame, so the dots stay glued to their places and dragging costs
   // almost nothing however many there are. Zooming redraws it (each dot a little ready-made picture).
   var sgLay = { cv: null, key: "", b0: 0, b1: 0, pad: 0 }, sgSprites = {};
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (sgLay.cv) { sgLay.cv.width = sgLay.cv.height = 0; sgLay.key = ""; } sgSprites = {}; }); // v6.52 (made again when drawn)
   function sgSprite(R, dpr) {
     var k = R + "|" + dpr; if (sgSprites[k]) return sgSprites[k];
     var S = Math.ceil((R + 2.6) * dpr) * 2 + 2, c = document.createElement("canvas"); c.width = c.height = S;
@@ -25317,7 +25499,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // checklist data for suggestions
   var SPECIES = [], PER_COUNTRY = {};
   [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) {
-    var nm = c.querySelector(".card-name").textContent.trim(), sci = c.querySelector(".card-sci").textContent.trim();
+    var nm = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent).trim(), sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent).trim();
     SPECIES.push({ name: nm, sci: sci, k: fold(nm), ks: fold(sci), pop: c.hasAttribute("data-popular") });
     (c.getAttribute("data-countries") || "").split("|").forEach(function (n) { if (n) PER_COUNTRY[n] = (PER_COUNTRY[n] || 0) + 1; });
   });
@@ -28060,7 +28242,7 @@ window.SL_welcome = function (u, back) {
   var grid = document.getElementById("grid"), list = document.getElementById("ed-list"), q = document.getElementById("ed-search");
   var byId = {}, all = [];
   [].slice.call(grid.querySelectorAll(".card")).forEach(function (c) {
-    var sci = c.querySelector(".card-sci"), sp = { id: c.dataset.id, name: c.dataset.name, sci: sci ? sci.textContent : "" };
+    var sp = { id: c.dataset.id, name: c.dataset.name, sci: window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : ((c.querySelector(".card-sci") || {}).textContent || "") };
     sp.f = (sp.name + " " + sp.sci).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/-/g, "");
     byId[sp.id] = sp; all.push(sp);
   });
@@ -29230,6 +29412,7 @@ window.SL_welcome = function (u, back) {
   lsSet("sl-lang", cur === "en" ? null : cur);
   // never translated: scientific names, the SnakeList name and logo
   function keep() {
+    window.SL_SCI_NOTRANSLATE = true; // (and the light cards' scientific names, as they are put back)
     document.querySelectorAll(".card-sci, .sl-title, .sl-titletext, .signin-title, .intro-title, .sp-info-sci, [data-sci], .eyebrow .sl-ver").forEach(function (el) { el.setAttribute("translate", "no"); el.classList.add("notranslate"); });
   }
   function setCookie(v) {
@@ -29355,7 +29538,7 @@ window.SL_welcome = function (u, back) {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   function info(id) {
     var c = byId[id]; if (!c) return null;
-    var d = c.dataset, sci = (c.querySelector(".card-sci") || {}).textContent || "";
+    var d = c.dataset, sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : (c.querySelector(".card-sci") || {}).textContent) || "";
     var X = window.SL_FACTS && window.SL_FACTS.EXTINCT || {};
     return { id: id, name: d.name || sci, sci: sci.trim(), genus: sci.trim().split(" ")[0], family: d.family || "", type: d.type || "",
       venom: d.venomous === "1", countries: (d.countries || "").split("|").filter(Boolean), continents: (d.continents || "").split("|").filter(Boolean),
@@ -35236,7 +35419,7 @@ html.sl-on-map .ck-bar:not(.nm-bar) { bottom: auto; top: 12px; }
   if (grid) {
     var cards = grid.querySelectorAll(".card");
     // names first (cheap: one element each), the rest as each card is made whole (SL_CARD_HOOKS) or shown
-    for (var i = 0; i < cards.length; i++) { linkName(cards[i]); if (!isLight(cards[i])) relabel(cards[i]); }
+    for (var i = 0; i < cards.length; i++) if (!isLight(cards[i])) { linkName(cards[i]); relabel(cards[i]); } // (v6.52: a light card's name is linked as it is made whole)
     (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(function (c) { linkName(c); decorate(c); });
     new MutationObserver(function (ms) {
       ms.forEach(function (m) {
