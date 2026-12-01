@@ -122,6 +122,43 @@ export function plugin(V, ui = {}) {
     scene.onBeforeRender = before; scene.onAfterRender = after;
     place();
     if (goal > 0.5) { aimMoon(); ensureNight(); }
+    warmSoon(scene);
+  }
+
+  // 3d-speed (Eduardo: "Night takes too long"): the first Night press used to make the stars, the moon and the night sky's
+  // light (a PMREM render) inside the click and then compile a dozen shaders on its first frame - many seconds on a slow
+  // graphics chip. Now they are made while the view sits idle after it is shown, and their shaders (and the night light's
+  // version of the snake's and the ground's) compiled, so the press only starts the fade.
+  let warmT = 0;
+  function warmSoon(sc) {
+    if (warmT) { clearTimeout(warmT); warmT = 0; }
+    const ctx = V.ctx; if (!ctx) return;
+    const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 400));
+    // (small steps, each in an idle moment of its own, so none holds up a frame or a click for long)
+    const steps = [warmPieces, () => warmCompile(false), () => warmCompile(true), firstUse];
+    let i = 0;
+    const run = () => { warmT = 0; if (scene !== sc || goal > 0.5 || t > 0 || i >= steps.length) return; let more = false; try { more = steps[i]() === 'more'; } catch (e) { /* a warm-up never breaks the view */ } if (!more) i++; warmT = setTimeout(() => { warmT = 0; idle(run); }, more ? 0 : 200); };
+    Promise.resolve(ctx.envReady).catch(() => {}).then(() => { if (scene === sc) warmT = setTimeout(() => { warmT = 0; idle(run); }, 2500); });
+  }
+  function warmPieces() { // the stars, the moon and the night light, made and put away again until night is asked for
+    goal = 1; try { ensureNight(); } finally { goal = 0; }
+    if (stars && stars.parent) stars.parent.remove(stars); if (moon && moon.parent) moon.parent.remove(moon);
+  }
+  function warmCompile(nightLight) { // their shaders, and (nightLight) the snake's and the ground's under the night sky's light
+    const ctx = V.ctx, r = ctx && ctx.renderer, cam = V.cam, sc = ctx && ctx.scene; if (!sc || !r || !cam || !stars || !moon) return;
+    if (nightLight && !nightEnv) return;
+    const env = sc.environment, had = new Set(r.info.programs || []); sc.add(stars); sc.add(moon);
+    try { if (nightLight) sc.environment = nightEnv.texture; r.compile(sc, cam); }
+    finally { sc.environment = env; if (goal < 0.5 && t === 0) { sc.remove(stars); sc.remove(moon); } }
+    for (const p of r.info.programs || []) if (!had.has(p)) useQ.push(p);
+  }
+  // (each new shader's first use, a few per idle moment: some graphics drivers only finish linking a shader then, which
+  // would otherwise hold up the first night frame)
+  const useQ = [];
+  function firstUse() {
+    const t0 = performance.now();
+    while (useQ.length && performance.now() - t0 < 8) { const p = useQ.shift(); try { if (p.getUniforms) p.getUniforms(); } catch (e) { /* (a broken shader shows its error when drawn) */ } }
+    return useQ.length ? 'more' : '';
   }
 
   // the camera has just been placed: the torch is held a little to the side, pointing where you look
@@ -190,6 +227,7 @@ export function plugin(V, ui = {}) {
   }
 
   function dispose() {
+    if (warmT) { clearTimeout(warmT); warmT = 0; } scene = null;
     if (stars) { stars.geometry.dispose(); stars.material.dispose(); stars = null; }
     if (moon) { moon.material.map.dispose(); moon.material.dispose(); moon = null; }
     if (nightEnv) { nightEnv.dispose(); nightEnv = null; }

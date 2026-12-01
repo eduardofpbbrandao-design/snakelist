@@ -27819,6 +27819,11 @@ window.SL_welcome = function (u, back) {
     var nm = c.querySelector(".card-name.is-sci") ? "" : (c.dataset.name || "");
     window.SL_3D.panel(key || c.dataset.id, b, nm && nm.toLowerCase() !== sci.toLowerCase() ? nm : "");
   });
+  // 3d-speed: the 3D viewer (and its models list) start downloading as soon as the pointer or the keyboard reaches a card's
+  // 3D button, so the press itself opens much sooner (once only; nothing is fetched while nobody reaches for 3D)
+  var tdWarmed = false;
+  var tdWarm = function (e) { if (tdWarmed) return; var b = e.target && e.target.closest && e.target.closest(".td-card-btn"); if (!b || !window.SL_3D || !window.SL_3D.warm) return; tdWarmed = true; window.SL_3D.warm(false); };
+  ["pointerover", "pointerdown", "focusin", "touchstart"].forEach(function (t) { grid.addEventListener(t, tdWarm, { passive: true }); });
   layer.addEventListener("click", function (e) {
     var pn = e.target.closest(".pin-btn");
     if (pn) { window.SL_TOGGLE_PIN(pn.getAttribute("data-pin")); return; }
@@ -30178,6 +30183,15 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   .sl3d-ov.sl3d-modal .sp3d-cap p { margin: 0; }
   html.sl3d-lock, html.sl3d-lock body { overflow: hidden !important; }
   html.sl3d-lock body { position: fixed; left: 0; right: 0; width: 100%; }
+  /* 3d-speed (Eduardo: "glitches still happen with 3d" - card tags showing through the 3D view, the name highlighted blue):
+     the panel is its own opaque layer, the floating card extras (tags, favourite and pin buttons) are not drawn at all while
+     it is open, and nothing in it can be text-selected (a drag or double-click on the model selected the name and buttons) */
+  .sl3d-bd { isolation: isolate; contain: layout paint; }
+  .sl3d-ov { isolation: isolate; }
+  .sl3d-ov, .sl3d-ov * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .sl3d-ov input, .sl3d-ov textarea, .sl3d-ov [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+  .sl3d-ov ::selection { background: transparent; }
+  html.sl3d-lock #fav-layer, html.sl3d-lock #td-layer, body.sl3d-on #fav-layer, body.sl3d-on #td-layer { visibility: hidden !important; }
 </style>
 <script>
 /* 3D on the map. The bottom-right "3D" button switches the 3D map on and off (v6.09: the map itself goes 3D - the
@@ -30211,7 +30225,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     if (document.getElementById("sl3d-css")) return;
     var l = document.createElement("link"); l.id = "sl3d-css"; l.rel = "stylesheet"; l.href = abs("viewer.css"); document.head.appendChild(l);
   }
-  function gl() { try { var c = document.createElement("canvas"), g = window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"));
+  var glOk = null; // 3d-speed: asked once - each ask made and threw away a whole WebGL context
+  function gl() { if (glOk) return true; return (glOk = gl0()); }
+  function gl0() { try { var c = document.createElement("canvas"), g = window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"));
     // (the test context is let go at once: Safari keeps only a few WebGL contexts and each holds GPU memory)
     var x = g && g.getExtension && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return !!g; } catch (e) { return false; } }
 
@@ -30311,7 +30327,10 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     var cardEl = document.querySelector('#grid .card[data-id="' + id + '"]'), cardNm = cardEl && cardEl.getAttribute("data-name");
     var nm = typeof modal === "string" && modal ? modal : cardNm ? cardNm : p && p.name && p.name.toLowerCase() !== sci.toLowerCase() ? p.name : sci;
     var pageUrl = ((window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id)) || "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html"));
+    try { var sel0 = window.getSelection && window.getSelection(); if (sel0 && sel0.rangeCount) sel0.removeAllRanges(); } catch (e) {} // 3d-speed: no leftover blue selection
     ov = document.createElement("div"); ov.className = "sl3d-ov"; ov.setAttribute("role", "region");
+    ov.addEventListener("selectstart", function (e) { var t = e.target && e.target.closest ? e.target : e.target && e.target.parentElement; if (!t || !t.closest("input, textarea, [contenteditable=true]")) e.preventDefault(); });
+    ov.addEventListener("mousedown", function (e) { if (e.detail > 1 && !(e.target.closest && e.target.closest("input, textarea"))) e.preventDefault(); }); // (a double-click never selects a word)
     ov.setAttribute("aria-label", nm + " in 3D"); ov.setAttribute("data-sp-id", id); // v5.93: (the Chinese-name Translate button finds it by this)
     // v5.50: in the panel over the app, Close is just an X in the top-right corner
     var xBtn = '<button type="button" class="sl3d-back sl3d-x" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>';
@@ -30404,6 +30423,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   function start(id, spot) {
     var my = ov; say(spot ? "Loading the 3D model and the real place…" : "Loading the 3D model…");
     if (spot) curSpot = spot;
+    getViewer().catch(function () {}); // 3d-speed: the viewer downloads while models.json does, not after it
     getModels().then(function (m) {
       var p = m[id];
       if (!p || p.noModel) { fossilNote(id, "model"); return; }

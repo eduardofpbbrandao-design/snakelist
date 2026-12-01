@@ -9,7 +9,7 @@ let THREE = null;
 // v4.80: the realistic scenery (trees, 3D leaf litter, rocks, sky) lives in nature.js
 import * as NATURE from './nature.js?r=630'; // (a new name whenever these change, so no browser keeps an old copy)
 import * as EXTRA from './extras.js?r=645'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
-import * as DAYNIGHT from './daynight.js?r=635'; // v6.14: Day / Night (and the plugin hooks "See the spot", spot.js, uses)
+import * as DAYNIGHT from './daynight.js?r=652'; // v6.14: Day / Night (and the plugin hooks "See the spot", spot.js, uses)
 export function useThree(t) { THREE = t; }
 // v6.13: Array .at() for iPads on iPadOS 15.0-15.3 (it came in 15.4); the species pages load this without SnakeList's own copy
 if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value(i) { const n = this.length >>> 0; i = Math.trunc(i) || 0; if (i < 0) i += n; return i < 0 || i >= n ? undefined : this[i]; }, writable: true, configurable: true });
@@ -3869,7 +3869,10 @@ function gpuName() {
 export function mount(host, opts) {
   { const pr = opts.profile || {}; if (!opts.allowFossil && /f/.test((pr.auto && pr.auto.x) || '')) return noReconstruction(host, opts); }
   let cur = null;
-  const start = (o) => { cur = mountOne(host, Object.assign({}, o, { requality: (q) => { const c = cur; cur = null; if (c) c.dispose(); start(Object.assign({}, opts, { quality: q })); } })); };
+  // (3d-speed: the old view hands its canvas, WebGL context and compiled shaders to the new one, and its scene is let go
+  // only after the new one's first picture - a new context compiled every shader again, and the old view was torn down
+  // inside the click)
+  const start = (o) => { cur = mountOne(host, Object.assign({}, o, { requality: (q) => { const c = cur; cur = null; const keep = c ? c.dispose(true) : null; start(Object.assign({}, opts, { quality: q, reuse: keep })); } })); };
   start(opts);
   return { get canvas() { return cur ? cur.canvas : null; }, leaveModes: () => cur && cur.leaveModes(), dispose() { const c = cur; cur = null; if (c) c.dispose(); } };
 }
@@ -3919,7 +3922,8 @@ function mountOne(host, opts) {
   const touchUI = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches); // v6.35: a touch screen gets touch instructions (not W A S D), at any width
   const hint = el('p', 'sp3d-hint', (window.innerWidth < 520 || touchUI ? 'Drag to go round it · two fingers to move · pinch or double-tap to zoom' : 'Drag to go round the snake · W A S D or right-drag to move around it · scroll or double-click to zoom'));
   status.setAttribute('role', 'status'); status.hidden = true;
-  const canvas = document.createElement('canvas'); canvas.className = 'sp3d-canvas'; canvas.tabIndex = 0;
+  const reuse = opts.reuse || null; // 3d-speed (Quality): the previous view's canvas, renderer and its old scene's clean-up
+  const canvas = reuse ? reuse.canvas : document.createElement('canvas'); canvas.className = 'sp3d-canvas'; canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', '3D model of ' + opts.name + '. Arrow keys rotate, plus and minus zoom, R resets the view.');
   stage.append(canvas, labels, hint, status);
   // v5.43: one loading cover over the whole 3D view while the snake and its surroundings are being built - it
@@ -3934,6 +3938,8 @@ function mountOne(host, opts) {
   stage.appendChild(busy);
   let busyFor = null;
   const busyShow = () => { busy.hidden = false; busy.classList.remove('out'); };
+  // 3d-speed: run f once the browser has painted (the pressed button and the loading cover show before a long rebuild)
+  const afterPaint = (f) => requestAnimationFrame(() => setTimeout(f, 0));
   const busyHide = (pr) => { if (pr !== busyFor) return; requestAnimationFrame(() => requestAnimationFrame(() => { if (pr !== busyFor) return; busy.classList.add('out'); setTimeout(() => { if (pr === busyFor) busy.hidden = true; }, 320); })); };
   const bar = el('div', 'sp3d-bar'); bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', '3D view controls');
   // (v5.74: no title - SnakeList shows no text when you rest the pointer on a button; every button says what it does)
@@ -3976,10 +3982,13 @@ function mountOne(host, opts) {
   vg2.className = 'sp3d-grp sp3d-cam'; vg2.setAttribute('aria-label', 'Camera'); bar.appendChild(vg2);
   // v6.45: Quality behind Show more - Performance (smoothest on slow devices), Balanced, High (sharpest); the device's own
   // to start with, remembered once chosen. Choosing another builds the view again at that quality.
+  let qBusy = false;
   const gQ = el('span', 'sp3d-grp sp3d-seg sp3d-qgrp'); gQ.setAttribute('role', 'group'); gQ.setAttribute('aria-label', 'Quality');
   for (const [q, t] of [['low', 'Performance'], ['medium', 'Balanced'], ['high', 'High']]) {
     const b = el('button', 'sp3d-b', t); b.type = 'button'; b.setAttribute('aria-pressed', String(q === quality)); gQ.appendChild(b);
-    on(b, 'click', () => { if (q === quality || !opts.requality) return; try { localStorage.setItem('sl-3d-tier', q); } catch (e) { /* private mode */ } opts.requality(q); });
+    on(b, 'click', () => { if (q === quality || !opts.requality || qBusy) return; try { localStorage.setItem('sl-3d-tier', q); } catch (e) { /* private mode */ }
+      qBusy = true; for (const x of gQ.children) x.setAttribute('aria-pressed', String(x === b)); busyFor = b; busyShow(); // (3d-speed: at once, before the rebuild holds the page)
+      afterPaint(() => { if (alive) opts.requality(q); }); });
   }
   bar.appendChild(gQ);
   // v5.93: Habitats (only for a snake that lives in more than one): Habitats opens the list of its habitats beside it, the
@@ -3992,7 +4001,8 @@ function mountOne(host, opts) {
   const habUI = () => {
     const bHab = el('button', 'sp3d-b sp3d-habbtn', 'Habitats'); bHab.type = 'button'; bHab.setAttribute('aria-expanded', 'false'); gReset.insertBefore(bHab, bReset); gReset.setAttribute('aria-label', 'Habitats and Reset');
     habList.forEach((o, i) => { const b = el('button', 'sp3d-b sp3d-habopt', o.l); b.type = 'button'; b.hidden = true; b.setAttribute('aria-pressed', String(i === habI)); gHab.appendChild(b); habBtns.push(b);
-      on(b, 'click', () => { if (i === habI) return; habI = i; habBtns.forEach((q, j) => q.setAttribute('aria-pressed', String(j === i))); try { localStorage.setItem('sl-3d-hab:' + opts.id, o.k); } catch (e) { /* private mode */ } P.scene = lookOf(o); rebuild(); }); });
+      on(b, 'click', () => { if (i === habI) return; habI = i; habBtns.forEach((q, j) => q.setAttribute('aria-pressed', String(j === i))); try { localStorage.setItem('sl-3d-hab:' + opts.id, o.k); } catch (e) { /* private mode */ } P.scene = lookOf(o);
+        const tok = busyFor = {}; busyShow(); afterPaint(() => { if (alive && busyFor === tok) rebuild(); }); }); }); // (3d-speed: green and the loading cover at once; the rebuild after they are on screen)
     on(bHab, 'click', () => { const open = bHab.getAttribute('aria-expanded') !== 'true'; bHab.setAttribute('aria-expanded', String(open)); gHab.hidden = !open; habBtns.forEach((b) => { b.hidden = !open; }); });
   };
   if (habList) habUI();
@@ -4068,7 +4078,17 @@ function mountOne(host, opts) {
   try {
     // v5.78: multisampling only where pixels are big (at a pixel ratio of 1.75 or more the 4x samples cost about 100 MB of
     // graphics memory and much fill rate for little gain)
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: Math.min(window.devicePixelRatio || 1, { high: 2, medium: 1.5, low: 1 }[quality] || 1.5) < 1.75, powerPreference: quality === 'high' ? 'high-performance' : 'default', preserveDrawingBuffer: !!opts.testing });
+    const aa = Math.min(window.devicePixelRatio || 1, { high: 2, medium: 1.5, low: 1 }[quality] || 1.5) < 1.75;
+    if (reuse && reuse.aa === aa) renderer = reuse.renderer; // (the same multisampling: the context and its shaders carry over)
+    else {
+      if (reuse) { reuse.free(); reuse.renderer.dispose(); if (reuse.renderer.forceContextLoss) reuse.renderer.forceContextLoss(); }
+      // 3d-speed (Eduardo: page text showing through the 3D view): the context is made OPAQUE here - three.js always asks for
+      // an alpha channel, so a frame not yet drawn, or a transparent leaf or decal writing alpha below 1, let whatever is
+      // behind the canvas show through it on some graphics chips and compositors
+      const ga = { alpha: false, depth: true, stencil: true, antialias: aa, premultipliedAlpha: true, preserveDrawingBuffer: !!opts.testing, powerPreference: quality === 'high' ? 'high-performance' : 'default' };
+      let glc = null; try { glc = canvas.getContext('webgl2', ga) || canvas.getContext('webgl', ga); } catch (e) { glc = null; }
+      renderer = new THREE.WebGLRenderer(Object.assign({ canvas, antialias: aa, powerPreference: ga.powerPreference, preserveDrawingBuffer: ga.preserveDrawingBuffer }, glc ? { context: glc } : {}));
+    }
   } catch (err) { host.innerHTML = ''; throw new Error('webgl'); }
   // v5.78: the pixel ratio has a cap per tier, and drops a little by itself while the view moves if frames come too slowly
   // (dynamic resolution, see frame()); it goes back to full sharpness as soon as the view is still
@@ -4307,7 +4327,10 @@ float slScale(vec2 m) {
     ctx.envReady = Promise.all([ctx.envReady, ctx.natureReady, ctx.patternReady]).then((r) => {
       const go = () => { if (ctx.scene === sceneB) { holdRender = false; kick(); } return r[0]; };
       if (!renderer.compileAsync || !cam || ctx.scene !== sceneB || !renderer.extensions.has('KHR_parallel_shader_compile')) return go();
-      return Promise.race([renderer.compileAsync(ctx.scene, cam).catch(() => {}), new Promise((res) => setTimeout(res, 5000))]).then(go);
+      // (3d-speed: the snake's hidden parts too - the inside of the mouth, the tongue - so Open mouth needs no new shader)
+      const hid = []; if (snakeGroup) snakeGroup.traverse((o) => { if (!o.visible) { hid.push(o); o.visible = true; } });
+      let cp; try { cp = renderer.compileAsync(ctx.scene, cam).catch(() => {}); } catch (e) { cp = null; } finally { for (const o of hid) o.visible = false; }
+      return Promise.race([cp, new Promise((res) => setTimeout(res, 5000))]).then(go);
     }).catch(() => { if (ctx.scene === sceneB) { holdRender = false; kick(); } return false; }); // (tests wait for everything)
     { const pr = ctx.envReady; busyFor = pr; busyShow(); pr.finally(() => busyHide(pr)); }
 
@@ -4485,6 +4508,7 @@ float slScale(vec2 m) {
     { ambOnly = false; const shUp = shadowDirty || (scMove && (!camActive || shadowAge++ >= 2)) || (!viaAmb && !camActive && !sceneMoving) || (!camActive && shadowAge++ > (quality === 'high' ? 4 : 12)); if (shUp) shadowAge = 0; shadowDirty = false; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = shUp; }
     dynRes(tF0, moving || camActive, amb); // (v6.20: a still frame inside a turn no longer snaps the resolution back up - that reallocated the picture every other frame)
     renderer.render(ctx.scene, cam);
+    if (graveyard.length) setTimeout(freeGraveyard, 0); // (3d-speed: the old scene, now its shaders are in use again)
     sizeAfter(); // v5.74: the magnified inset of a small snake
     updateMarkers();
     fx.after();
@@ -4538,7 +4562,7 @@ float slScale(vec2 m) {
     if (k !== dynK) { dynK = k; const w = stage.clientWidth || 300, h = stage.clientHeight || 200; renderer.setPixelRatio(basePR() * dynK); renderer.setSize(w, h, false); }
   }
   const IDLE_STOP = window.SL_3D_IDLE_STOP || 120000;
-  for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) on(stage, ev, () => { const was = performance.now() - lastUser >= IDLE_STOP; lastUser = performance.now(); if (was && !raf) kick(); }, { passive: true }); // (v6.45: a touch wakes a view that had stopped)
+  for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart', 'click', 'focusin']) on(stage, ev, () => { const was = performance.now() - lastUser >= IDLE_STOP; lastUser = performance.now(); if (was && !raf) kick(); }, { passive: true }); // (v6.45: a touch wakes a view that had stopped)
   const zeroM = new THREE.Matrix4().makeScale(0, 0, 0), ov = new THREE.Vector3(), od = new THREE.Vector3();
   // v5.93: during See it eat a tree snake's own tree fades (to a quarter) while any of it stands between the camera and the
   // head and prey, and comes back when it no longer does (it is one mesh: tested against its triangles every 6th frame)
@@ -4881,7 +4905,7 @@ float slScale(vec2 m) {
     }
     kick();
   }
-  on(bMouth, 'click', () => { if (fx.defer && fx.defer(() => bMouth.click())) return; if (!mouthGoal) fx.exclusive('mouth'); toggleMouth(); }); // v5.09: one thing at a time (Open mouth goes with Anatomy)
+  on(bMouth, 'click', () => { if (fx.defer && fx.defer(() => bMouth.click(), bMouth)) return; if (!mouthGoal) fx.exclusive('mouth'); toggleMouth(); }); // v5.09: one thing at a time (Open mouth goes with Anatomy)
   // v4.81: Anatomy moved to extras.js (see-through anatomy you can tap)
   // v5.74: the camera buttons glide there (eased, about a second); leaving Size vs person first if it is on
   const camGo = (b, g) => { fx.exclusive('view'); V.scaleBack(true); setCamBtn(b); controls.tween(g, 1000); };
@@ -4889,7 +4913,7 @@ float slScale(vec2 m) {
   on(bVHead, 'click', () => camGo(bVHead, { az: viewAz('front') + 0.9, el: (20 * Math.PI) / 180, d: Math.max(info.dMin * 1.3, info.F.Hl * 4.5), px: 0, pz: 0 }));
   on(bVTop, 'click', () => camGo(bVTop, { az: controls.st.az, el: (80 * Math.PI) / 180, d: (info.Rb * 1.12) / Math.tan(Math.min(info.vf, info.hf)) + info.hMax, px: 0, pz: 0 }));
   on(bFull, 'click', toggleFull); on(bDet, 'click', toggleDetails);
-  on(bScale, 'click', () => { if (fx.defer && fx.defer(() => bScale.click())) return; if (bScale.getAttribute('aria-pressed') !== 'true') { fx.exclusive('scale'); toggleScale(true); } else toggleScale(false); });
+  on(bScale, 'click', () => { if (fx.defer && fx.defer(() => bScale.click(), bScale)) return; if (bScale.getAttribute('aria-pressed') !== 'true') { fx.exclusive('scale'); toggleScale(true); } else toggleScale(false); });
   on(bSet, 'click', () => { panel.hidden = !panel.hidden; bSet.setAttribute('aria-expanded', String(!panel.hidden)); });
   on(cScene, 'change', () => setSceneVisible(cScene.checked));
   on(document, 'fullscreenchange', syncFull); on(document, 'webkitfullscreenchange', syncFull);
@@ -4900,10 +4924,16 @@ float slScale(vec2 m) {
   on(canvas, 'pointerdown', () => { hint.classList.add('sp3d-hint-off'); }, { once: true });
   const ro = window.ResizeObserver ? new ResizeObserver(() => resize()) : null; if (ro) { ro.observe(stage); cleanups.push(() => ro.disconnect()); } else on(window, 'resize', resize);
 
-  function disposeScene() {
+  // 3d-speed: freeing the old scene's materials before the new scene was drawn threw away every compiled shader (a shader
+  // lives while a material uses it), so a new habitat compiled them all again; now the old one goes after the new picture
+  const graveyard = []; if (reuse) graveyard.push(reuse.free);
+  const freeGraveyard = () => { for (const f of graveyard.splice(0)) { try { f(); } catch (e) { /* already gone */ } } };
+  function disposeScene(later) {
     if (!ctx.scene) return;
+    const sc = ctx.scene, dsp = [...disposables]; disposables.clear();
+    const free = () => {
     const seen = new Set();
-    ctx.scene.traverse((o) => {
+    sc.traverse((o) => {
       if (o.geometry && !seen.has(o.geometry)) { seen.add(o.geometry); o.geometry.dispose(); }
       const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
       for (const m of ms) { if (seen.has(m)) continue; seen.add(m); for (const k in m) { const v = m[k]; if (v && v.isTexture && !seen.has(v)) { seen.add(v); v.dispose(); } } m.dispose(); }
@@ -4911,13 +4941,16 @@ float slScale(vec2 m) {
       if (o.dispose && o.isInstancedMesh) o.dispose();
       if (o.shadow && o.shadow.map) o.shadow.map.dispose();
     });
-    for (const d of disposables) d.dispose && d.dispose(); disposables.clear();
-    ctx.scene.clear(); ctx.scene = null; scaleObj = null; sizeSt.shSave = null; sizeSt.on = sizeSt.leaving = false; sizeSt.lay = sizeSt.pts = null; sizeSt.undo = null; sizeSt.k = 1; sizeSt.sk.v = sizeSt.sk.from = sizeSt.sk.to = 0; sizeSt.sk.dur = 0;
+    for (const d of dsp) d.dispose && d.dispose();
+    sc.clear();
+    };
+    if (later) graveyard.push(free); else free();
+    ctx.scene = null; scaleObj = null; sizeSt.shSave = null; sizeSt.on = sizeSt.leaving = false; sizeSt.lay = sizeSt.pts = null; sizeSt.undo = null; sizeSt.k = 1; sizeSt.sk.v = sizeSt.sk.from = sizeSt.sk.to = 0; sizeSt.sk.dur = 0;
     bScale.setAttribute('aria-pressed', 'false'); bScale.textContent = 'Size vs person'; sizeOverlays(false);
     markers.forEach((m) => m.el.remove()); markers = [];
   }
   // (v6.20, S12: a new habitat keeps the view you had - the zoom and the point you moved to as well, not only the angle)
-  function rebuild() { const st = controls ? { az: controls.st.az, el: controls.st.el, d: controls.st.d, px: controls.st.px, pz: controls.st.pz } : null; if (sizeBusy()) toggleScale(false, { instant: true }); fx.reset(); disposeScene(); build(); fx.onBuild(); resize(); if (st) controls.setGoal({ az: st.az, el: st.el, d: clamp(st.d, info.dMin, info.dMax), px: st.px, pz: st.pz }, true); kick(); }
+  function rebuild() { const st = controls ? { az: controls.st.az, el: controls.st.el, d: controls.st.d, px: controls.st.px, pz: controls.st.pz } : null; if (sizeBusy()) toggleScale(false, { instant: true }); fx.reset(); disposeScene(true); build(); fx.onBuild(); resize(); if (st) controls.setGoal({ az: st.az, el: st.el, d: clamp(st.d, info.dMin, info.dMax), px: st.px, pz: st.pz }, true); kick(); }
 
   build(); fx.onBuild(); resize();
   if (opts.testing) window.__sp3d = { THREE, renderer, get P() { return P; }, get ctx() { return ctx; }, bodyClearance: () => bodyClearance(cam.position), get envReady() { return ctx.envReady; }, extras: () => extras, setScene: (v) => { cScene.checked = v; setSceneVisible(v); }, get scene() { return ctx.scene; }, get cam() { return cam; }, controls, info: () => info, setView, resetView, toggleScale, toggleDetails, toggleAnatomy: () => bAnat.click(), fx, size: () => ({ on: sizeSt.on, leaving: sizeSt.leaving, k: sizeSt.k, arc: sizeSt.arc, len: sizeSt.len, small: sizeSt.small, N: sizeSt.N, person: !!scaleObj, saved: sizeSt.saved }), get group() { return snakeGroup; }, get show() { return fx.test.show; }, get mouthGoal() { return mouthGoal; }, frame: () => { controls.update(); fx.step(); placeCamera(); fx.camera(); if (window.__sp3dCam) { const o = window.__sp3dCam; cam.position.copy(o.pos); cam.near = o.near || cam.near; cam.updateProjectionMatrix(); cam.lookAt(o.tgt); } updateOccluders(); renderer.shadowMap.needsUpdate = true; renderer.render(ctx.scene, cam); updateMarkers(); fx.after(); } };
@@ -4925,8 +4958,16 @@ float slScale(vec2 m) {
   return {
     canvas,
     leaveModes: () => fx.leaveModes(), // v5.68: a click on the panel's empty background leaves Anatomy, See it eat and the rest
-    dispose() {
+    dispose(keep) {
       alive = false; if (raf) cancelAnimationFrame(raf); raf = 0; clearTimeout(ambT);
+      if (keep && !lost) { // 3d-speed (Quality): everything but the canvas, the context and the scene (freed after the next view's first picture)
+        if (document.fullscreenElement === wrap) { try { document.exitFullscreen(); } catch (e) {} }
+        controls && controls.dispose(); fx.dispose(); cleanups.forEach((f) => f()); cleanups.length = 0;
+        plugRun('dispose'); disposeScene(true); const olds = graveyard.splice(0); canvas.remove(); host.innerHTML = '';
+        if (window.__sp3d && window.__sp3d.renderer === renderer) delete window.__sp3d;
+        return { canvas, renderer, aa: renderer.getContext().getContextAttributes().antialias, free: () => { for (const f of olds) { try { f(); } catch (e) { /* gone */ } } } };
+      }
+      freeGraveyard();
       if (document.fullscreenElement === wrap) { try { document.exitFullscreen(); } catch (e) {} }
       controls && controls.dispose(); fx.dispose(); cleanups.forEach((f) => f()); cleanups.length = 0;
       plugRun('dispose'); disposeScene(); renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss();
