@@ -1995,7 +1995,9 @@ export function create(V) {
     slither = null; flick(0); if (rig) { rig.bul.fill(1); rig.release(); } tip.hidden = true; if (fx.zoomOut > 1) fx.zoomOut = 1; fx.reach = 0; if (S.undo) S.undo(); if (S.cam0 && !S.keepCam) V.controls.setGoal(S.cam0);
   }
   // something else wants the body while it slithers: it slithers home first (quickly), then that happens
-  function deferSlither(fn) { if (!slither || V.reduce()) return false; stopSlither(true, fn); return true; }
+  // (3d-speed: the pressed button lights up at once - sp3d-wait - while the snake slithers home, not only when its turn comes)
+  const clearWait = () => { for (const q of stage.querySelectorAll('.sp3d-wait')) q.classList.remove('sp3d-wait'); };
+  function deferSlither(fn, btn) { if (!slither || V.reduce()) return false; clearWait(); if (btn) btn.classList.add('sp3d-wait'); stopSlither(true, () => { clearWait(); fn(); }); return true; }
   function slitherHome(keepCam) { if (!slither) return false; if (keepCam) slither.keepCam = true; stopSlither(true); return true; }
   function unzoom() { if (fx.zoomOut > 1) { fx.zoomOut = 1; V.controls.setGoal({ d: Math.min(V.controls.st.goal ? V.controls.st.goal.d : V.controls.st.d, V.info.dMax), el: (V.info.portrait ? 40 : 30) * Math.PI / 180 }); } }
 
@@ -2739,10 +2741,10 @@ export function create(V) {
   // v6.13: the button answers at once (green, "Stop eating"); the hunt itself (the prey, the paths) is planned just after that
   // is on screen, so the click never waits for it
   const eatSoon = () => { const s0 = show; requestAnimationFrame(() => setTimeout(() => { if (!alive || show !== s0 || !show || show.step) return; eat(); if (show === s0) { if (!show.step) stopShow(); else show.t0 = show.lastF = now(); } V.kick(); }, 0)); };
-  on(bEat, 'click', () => { if (deferSlither(() => bEat.click())) return; if (show && show.name === 'eat') { stopShow(); return; } startShow({ name: 'eat', btn: bEat }); eatSoon(); });
+  on(bEat, 'click', () => { if (deferSlither(() => bEat.click(), bEat)) return; if (show && show.name === 'eat') { stopShow(); return; } startShow({ name: 'eat', btn: bEat }); eatSoon(); });
   // v6.02: pressed while it slithers home, it sets off again as soon as it is back
-  on(bSlither, 'click', () => { if (slither && !slither.ret) stopSlither(true); else if (slither) { slither.then = () => { exclusive('slither'); startSlither(); }; bSlither.setAttribute('aria-pressed', 'true'); } else { exclusive('slither'); startSlither(); } });
-  on(bAnat, 'click', () => { if (deferSlither(() => bAnat.click())) return; if (!anat) return; if (!anat.on) exclusive('anatomy'); anat.toggle(); });
+  on(bSlither, 'click', () => { clearWait(); if (slither && !slither.ret) stopSlither(true); else if (slither) { slither.then = () => { exclusive('slither'); startSlither(); }; bSlither.setAttribute('aria-pressed', 'true'); } else { exclusive('slither'); startSlither(); } });
+  on(bAnat, 'click', () => { if (deferSlither(() => bAnat.click(), bAnat)) return; if (!anat) return; if (!anat.on) exclusive('anatomy'); anat.toggle(); });
   // v5.09: starting one thing turns off whatever else is on - except the ones that go together (Anatomy and Open mouth)
   function exclusive(kind) {
     if (show) stopShow(true);
@@ -2969,7 +2971,7 @@ export function create(V) {
     groundY: (list, below) => groundYAt(list, below),
     clearProps: (pts, rad, opt) => clearProps(pts, rad, opt),
     exclusive: (k) => exclusive(k),
-    defer: (f) => deferSlither(f), slitherHome: (keepCam) => slitherHome(keepCam), // v6.02: other buttons let it slither home first
+    defer: (f, btn) => deferSlither(f, btn), slitherHome: (keepCam) => slitherHome(keepCam), // v6.02: other buttons let it slither home first
     after() { if (anat) anat.after(); },
     get locked() { return false; }, // (v5.78: you can turn and zoom during See it eat too)
     // v5.05: zooming in goes towards the part picked in Anatomy (or the head where it now is), and the camera keeps
