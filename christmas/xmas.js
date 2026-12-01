@@ -487,7 +487,9 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   function spSym(code) {
     var id = "xsi-" + code.replace(/[^a-z0-9]/gi, "");
     if (symDone[id]) return id;
-    if (!sprite) { sprite = D.createElementNS(NS, "svg"); sprite.setAttribute("aria-hidden", "true"); sprite.setAttribute("class", "xm-sprite"); D.body.appendChild(sprite); }
+    // v6.52 (memory): each look in its own small hidden <svg> - adding a look to one shared sprite made every icon already
+    // on the page (and the hat inside each) be built again, hundreds of times while scrolling a long list
+    sprite = D.createElementNS(NS, "svg"); sprite.setAttribute("aria-hidden", "true"); sprite.setAttribute("class", "xm-sprite"); D.body.appendChild(sprite);
     var T = tube(), d = "#" + code.slice(0, 3), c = "#" + code.slice(3, 6), b = "#" + code.slice(6, 9), t = code.charAt(9) || "p", h = HEADS[code.charAt(10)] || HEADS.c;
     var pat = (PAT[t] || "").replace(/#M/g, T.mid).replace(/#L/g, T.lit).replace(/#C/g, c).replace(/#B/g, b);
     var defs = "";
@@ -530,8 +532,11 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   XM.spIcon = function (el, id) { spData().then(function () { addIcon(el, id); }); };
   function spIcons() {
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var c = e.target; addIcon(c.querySelector(".card-name"), c.getAttribute("data-id")); });
+      es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var c = e.target; if (lightCard(c)) return; addIcon(c.querySelector(".card-name"), c.getAttribute("data-id")); });
     }, { rootMargin: "400px 0px" }) : null;
+    // v6.52: a card kept "light" off screen (SnakeList's memory saving) gets its icon the moment it is made whole
+    function lightCard(c) { return !!(window.SL_LIGHT && window.SL_LIGHT.isLight && window.SL_LIGHT.isLight(c)); }
+    (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(function (c) { if (SP) addIcon(c.querySelector(".card-name"), c.getAttribute("data-id")); });
     var seenCards = new WeakSet();
     function scan(root) {
       root = root || D;

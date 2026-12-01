@@ -1040,7 +1040,7 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   .filter-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 7px; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
   #habitat-chips .chip.hab-chip { position: relative; color: #fff !important; border-color: var(--gold) !important; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-    background-image: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25)), url("species-photos/habitats.jpg"); background-repeat: no-repeat; padding: 7px 13px; }
+    background-image: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25)), var(--hab, url("species-photos/hab/0.jpg")); background-repeat: no-repeat; padding: 7px 13px; }
   #habitat-chips { display: flex; flex-direction: column; gap: 12px; }
   .hab-sec { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .hab-h { margin: 0; font: 600 12px 'Inter', sans-serif; color: var(--text); }
@@ -10954,7 +10954,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   var light = new WeakMap(); // light card -> [shape, tags]: how to put its parts back
   var shapes = new Map(), tagSets = new Map(); // most cards share the same shape and tags strings
   var tpl = document.createElement("template"), tpl2 = document.createElement("template");
-  var stats = { light: 0, stub: 0, woken: 0, last: "", ms: 0, steps: 0 };
+  var stats = { light: 0, stub: 0, names: 0, woken: 0, last: "", ms: 0, steps: 0 };
   var byId = null;
   function cardById(id) {
     if (!byId || !byId[id]) { byId = {}; [].forEach.call(qsa.call(grid, ".card"), function (c) { byId[c.getAttribute("data-id")] = c; }); }
@@ -10979,7 +10979,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   // names, and its sighting button and photo while they hold nothing of yours, are kept as markup (d[2]) and put back
   // the moment anything asks for them; a sighting button with your dates and places, or a photo of yours, always stays
   // in the card (the very same element). 4,243 cards x 6 elements (~25,000 elements and their words) -> 4,243.
-  var keptMarks = new Map();
+  var keptMarks = new Map(), tagCache = new Map();
   function stubbed(c) { var d = light.get(c); return !!(d && d[2]); }
   function plainNote(el) { var a = el.attributes; for (var i = 0; i < a.length; i++) if (/^(data-|style$)/.test(a[i].name)) return false; return !el.firstChild; }
   function plainPhoto(el) {
@@ -11027,12 +11027,12 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     return v;
   }
   var tpl3 = document.createElement("template");
-  function namesFrag(c) { var o = light.get(c)[2]; tpl3.innerHTML = (o[0] || "") + (o[1] || ""); return tpl3.content; }
+  function namesFrag(c) { stats.names++; var o = light.get(c)[2]; tpl3.innerHTML = (o[0] || "") + (o[1] || ""); return tpl3.content; }
   function unent(t) { return t.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, function (m, e) { return { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: "\u00a0" }[e]; }); }
   // a card's name or scientific name as text, without asking the card for an element (k: 0 name, 1 scientific name)
   function nameText(c, k) {
     var d = light.get(c);
-    if (d && d[2] && d[2][k] != null) { var m = /^<[^>]*>([^<]*)<\/[a-z]+>$/.exec(d[2][k]); if (m) return unent(m[1]); }
+    if (d && d[2] && d[2][k] != null) { var m = /^<[^>]*>([\s\S]*)<\/[a-z]+>$/.exec(d[2][k]); if (m) return unent(m[1].replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, "")); }
     var el = qs.call(c, "." + KEEP[k]); return el ? el.textContent : "";
   }
   // make one (hidden) card light. Anything unexpected about it and it is simply left whole.
@@ -11276,15 +11276,19 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     sweep: function () { soon(1); },
     isLight: function (c) { return light.has(c); },
     nameText: nameText,
+    // is the card's big name its scientific name (no common name)?
+    nameIsSci: function (c) { var d = light.get(c); if (d && d[2] && d[2][0] != null) return /^<[^>]*class="card-name[^"]*\bis-sci\b/.test(d[2][0]); var n = qs.call(c, ".card-name"); return !!(n && n.classList.contains("is-sci")); },
     // a card's tag elements (read only) without making the card whole
+    // (v6.52: read once per kind of tag row - most cards share theirs - instead of building it again for every card)
     tagEls: function (c) {
       var d = light.get(c);
       if (!d) return [].slice.call(qsa.call(c, ".card-tags .tag"));
-      tpl2.innerHTML = d[1];
-      return [].slice.call(tpl2.content.querySelectorAll(".tag"));
+      var t = tagCache.get(d[1]);
+      if (!t) { var tp = document.createElement("template"); tp.innerHTML = d[1]; t = [].slice.call(tp.content.querySelectorAll(".tag")); tagCache.set(d[1], t); }
+      return t.slice();
     },
     wakeAll: function () { [].forEach.call(qsa.call(grid, ".card"), full); },
-    stats: function () { return { light: stats.light, stub: stats.stub, whole: qsa.call(grid, ".card").length - stats.light, woken: stats.woken, last: stats.last, ms: stats.ms, steps: stats.steps, shapes: shapes.size, tagSets: tagSets.size }; },
+    stats: function () { return { light: stats.light, stub: stats.stub, names: stats.names, whole: qsa.call(grid, ".card").length - stats.light, woken: stats.woken, last: stats.last, ms: stats.ms, steps: stats.steps, shapes: shapes.size, tagSets: tagSets.size }; },
   };
 })();
 </script>
@@ -12017,7 +12021,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   let SORT = "default";
   // a refresh starts the app fresh: the sort is back to its default every time
   try { localStorage.removeItem("sl-sort"); } catch (err) {}
-  const sciOf = (c) => { const nm = c.querySelector(".card-name"); return ((nm && nm.classList.contains("is-sci") ? nm : c.querySelector(".card-sci")) || {}).textContent || ""; };
+  const sciOf = (c) => { if (window.SL_LIGHT) return nameText(c, window.SL_LIGHT.nameIsSci(c) ? 0 : 1); const nm = c.querySelector(".card-name"); return ((nm && nm.classList.contains("is-sci") ? nm : c.querySelector(".card-sci")) || {}).textContent || ""; };
   const byName = (a, b) => (a.dataset.name || "").localeCompare(b.dataset.name || "");
   const SORTERS = {
     "name-az": byName,
@@ -15007,8 +15011,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     const row = document.getElementById("habitat-chips");
     if (!row || !HAB.sections.length) return;
     const STEP = 6, rowsN = Math.ceil(HAB_BITS.length / HAB.cols);
-    const bg = (t) => t < 0 ? "" : ' style="background-size:100% 100%,' + (HAB.cols * 100) + "% " + (rowsN * 100) + "%;background-position:0 0," +
-      ((t % HAB.cols) / (HAB.cols - 1) * 100).toFixed(3) + "% " + (Math.floor(t / HAB.cols) / Math.max(1, rowsN - 1) * 100).toFixed(3) + '%"';
+    // v6.52 (memory): each button has its own small photo (species-photos/hab/<n>.jpg, cut from the habitats sheet by
+    // build-site.py) - showing one button used to decode the whole 3840 x 1440 sheet (~21 MB)
+    const bg = (t) => t < 0 ? "" : ' style="--hab:url(species-photos/hab/' + t + '.jpg);background-size:100% 100%,100% 100%;background-position:0 0,0 0"';
     const chip = (id, name, t, title, extra) => {
       const cnt = countTotal({ habitats: [id] });
       return cnt ? '<span class="chip hab-chip"' + extra + ' role="button" tabindex="0" data-habitat="' + id + '" aria-description="' + title + '"' + bg(t) + ">" + name + ' <b class="chip-n">' + cnt.toLocaleString() + "</b></span>" : "";
@@ -17639,8 +17644,8 @@ window.SL_GEO_READY = new Promise(function (res) {
       var tags = (window.SL_LIGHT ? window.SL_LIGHT.tagEls(c) : [].slice.call(c.querySelectorAll(".card-tags .tag"))) // without waking light cards
         .filter(function (t) { return !t.querySelector('use[href="#i-pin"]'); })
         .map(function (t) { return t.textContent; });
-      var name = c.querySelector(".card-name").textContent;
-      var sci = c.querySelector(".card-sci").textContent;
+      var name = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent;
+      var sci = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent;
       var countries = (c.getAttribute("data-countries") || "").split("|").filter(Boolean);
       return {
         id: c.getAttribute("data-id"), name: name, sci: sci,
@@ -18691,6 +18696,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   // the same edge they no longer add up into a brighter, thicker line, and a state line along a coast
   // is taken out under the coast's line - one line per edge, one colour per level.
   var LYR = [{}, {}], lyrOn = false;
+  // v6.52 (memory): the map's own canvas goes too while another tab is open - it is made
+  // again at its size, and drawn, the moment the map is back (SL_MAP_WAKE, below)
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (document.body.classList.contains("tab-map") || (window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on())) return; if (cv.width > 1) { cv.width = cv.height = 1; dirty = true; } });
+  (window.SL_MAP_WAKE = window.SL_MAP_WAKE || []).push(function () { if (cv.width <= 1) { dirty = true; invalidate(); } });
   // v6.50: the drawing layers (each as big as the map's canvas) are let go while the map is off screen (SL_MAP_IDLE, below);
   // lyrBegin makes them again at the next drawing
   (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (lyrOn) return; LYR.forEach(function (L) { if (L.cv) { L.cv.width = L.cv.height = 0; L.used = false; } }); });
@@ -23918,7 +23927,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   var habCache = {}, SCI2ID = null;
   function sciToId(sci) {
-    if (!SCI2ID) { SCI2ID = {}; [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) { var e = c.querySelector(".card-sci"); if (e) SCI2ID[e.textContent.trim().toLowerCase()] = c.dataset.id; }); }
+    if (!SCI2ID) { SCI2ID = {}; [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) { var e = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : (c.querySelector(".card-sci") || {}).textContent; if (e) SCI2ID[e.trim().toLowerCase()] = c.dataset.id; }); }
     return SCI2ID[sci] || "";
   }
   function habSet() { // id -> 1 for the picked habitat's snakes, or null
@@ -23936,8 +23945,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   // species names to pick from, straight from the checklist
   var names = [], bySearch = {};
   [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) {
-    var nm = c.querySelector(".card-name").textContent.trim(), sci = c.querySelector(".card-sci").textContent.trim();
-    var isSci = c.querySelector(".card-name").classList.contains("is-sci");
+    var nm = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent).trim(), sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent).trim();
+    var isSci = window.SL_LIGHT ? window.SL_LIGHT.nameIsSci(c) : c.querySelector(".card-name").classList.contains("is-sci");
     var real = isSci ? nm : sci;
     var label = isSci ? nm : nm + " (" + sci + ")";
     names.push(label); bySearch[label.toLowerCase()] = real; bySearch[nm.toLowerCase()] = real; bySearch[real.toLowerCase()] = real;
@@ -24010,6 +24019,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   // for as those arrive (each one redraws the map), middle of the view first.
   var TILES = {}, tileCount = 0, tileUse = 0, tileFails = 0, tileFailAt = 0, tileFlight = 0;
   var TILE_CAP = 170, TILE_KEEP = 125, TILE_FLIGHT = 10, TILE_VIEW = 96;
+  // v6.52 (memory): the satellite tiles (up to ~44 MB of pictures) go while the map is off screen; asked for again when drawn
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (tileFlight) return; Object.keys(TILES).forEach(function (k) { var t = TILES[k]; if (t && t.img) { t.img.onload = t.img.onerror = null; t.img.src = ""; } }); TILES = {}; tileCount = 0; });
   function mercY(lat) { var s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
   function satTile(z, x, y, fetchIt, tpl) {
     var k = (tpl ? tpl.slice(8, 40) + "|" : "") + z + "/" + x + "/" + y, t = TILES[k];
@@ -24404,6 +24415,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     window.SL_MAP_IDLE_IO = new IntersectionObserver(function (es) {
       clearInterval(iv); iv = 0;
       if (!es[es.length - 1].isIntersecting) iv = setInterval(free, 8000); // (again now and then: a tile arriving meanwhile may draw it once more)
+      else (window.SL_MAP_WAKE || []).forEach(function (f) { try { f(); } catch (e) {} }); // v6.52: back on screen - what was let go is made again
     });
     window.SL_MAP_IDLE_IO.observe(st);
   })();
@@ -25698,6 +25710,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // with the map in the same frame, so the dots stay glued to their places and dragging costs
   // almost nothing however many there are. Zooming redraws it (each dot a little ready-made picture).
   var sgLay = { cv: null, key: "", b0: 0, b1: 0, pad: 0 }, sgSprites = {};
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (sgLay.cv) { sgLay.cv.width = sgLay.cv.height = 0; sgLay.key = ""; } sgSprites = {}; }); // v6.52 (made again when drawn)
   function sgSprite(R, dpr) {
     var k = R + "|" + dpr; if (sgSprites[k]) return sgSprites[k];
     var S = Math.ceil((R + 2.6) * dpr) * 2 + 2, c = document.createElement("canvas"); c.width = c.height = S;
@@ -26911,7 +26924,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // checklist data for suggestions
   var SPECIES = [], PER_COUNTRY = {};
   [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) {
-    var nm = c.querySelector(".card-name").textContent.trim(), sci = c.querySelector(".card-sci").textContent.trim();
+    var nm = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 0) : c.querySelector(".card-name").textContent).trim(), sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : c.querySelector(".card-sci").textContent).trim();
     SPECIES.push({ name: nm, sci: sci, k: fold(nm), ks: fold(sci), pop: c.hasAttribute("data-popular") });
     (c.getAttribute("data-countries") || "").split("|").forEach(function (n) { if (n) PER_COUNTRY[n] = (PER_COUNTRY[n] || 0) + 1; });
   });
@@ -29175,7 +29188,7 @@ window.SL_welcome = function (u, back) {
   var grid = document.getElementById("grid"), list = document.getElementById("ed-list"), q = document.getElementById("ed-search");
   var byId = {}, all = [];
   [].slice.call(grid.querySelectorAll(".card")).forEach(function (c) {
-    var sci = c.querySelector(".card-sci"), sp = { id: c.dataset.id, name: c.dataset.name, sci: sci ? sci.textContent : "" };
+    var sp = { id: c.dataset.id, name: c.dataset.name, sci: window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : ((c.querySelector(".card-sci") || {}).textContent || "") };
     sp.f = (sp.name + " " + sp.sci).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/-/g, "");
     byId[sp.id] = sp; all.push(sp);
   });
@@ -30023,7 +30036,7 @@ window.SL_welcome = function (u, back) {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   function info(id) {
     var c = byId[id]; if (!c) return null;
-    var d = c.dataset, sci = (c.querySelector(".card-sci") || {}).textContent || "";
+    var d = c.dataset, sci = (window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : (c.querySelector(".card-sci") || {}).textContent) || "";
     var X = window.SL_FACTS && window.SL_FACTS.EXTINCT || {};
     return { id: id, name: d.name || sci, sci: sci.trim(), genus: sci.trim().split(" ")[0], family: d.family || "", type: d.type || "",
       venom: d.venomous === "1", countries: (d.countries || "").split("|").filter(Boolean), continents: (d.continents || "").split("|").filter(Boolean),

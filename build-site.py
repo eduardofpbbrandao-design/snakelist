@@ -244,6 +244,27 @@ def _lazy_world(html):
     v = hashlib.sha1(doc.encode("utf-8")).hexdigest()[:10]
     return html[:m.start()] + m.group(1) + m.group(2)[:-1] + ' data-sl-lazy="data/world-map.svg?v=%s"></svg>' % v + m.group(5) + html[m.end():]
 site_app = _lazy_world(site_app)
+# v6.52 (memory): the habitat buttons' photos, one small file each (species-photos/hab/<n>.jpg, cut from the 3840 x 1440 sheet
+# species-photos/habitats.jpg): a button decodes its own 240 x 80 picture, not the whole sheet (~21 MB once decoded). Cut again
+# whenever the sheet changes (needs Pillow; without it the files already there are kept).
+def _hab_tiles():
+    src, out = "species-photos/habitats.jpg", "species-photos/hab"
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    if not os.path.exists(src): return
+    tag = hashlib.sha1(open(src, "rb").read()).hexdigest()[:12]
+    stamp = os.path.join(out, "sheet.txt")
+    if os.path.exists(stamp) and open(stamp).read().strip() == tag: return
+    os.makedirs(out, exist_ok=True)
+    im = Image.open(src).convert("RGB")
+    W, H, C = 240, 80, 16
+    for t in range((im.width // W) * (im.height // H)):
+        x, y = (t % C) * W, (t // C) * H
+        im.crop((x, y, x + W, y + H)).save(os.path.join(out, "%d.jpg" % t), quality=90, optimize=True, progressive=False)
+    open(stamp, "w").write(tag + "\n")
+_hab_tiles()
 body_at = re.search(r"<(?!/?(?:title|style|script|link|meta|!--)\b)[a-zA-Z]", site_app).start()
 # every stylesheet goes up into the head, in the same order: the page is megabytes long, and a
 # style block near its end used to arrive seconds after the parts it styles - the Install
