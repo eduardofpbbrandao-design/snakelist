@@ -67,7 +67,7 @@ const state = (p) => p.evaluate(() => {
       if (SHOTS && tz === 'Europe/Lisbon') await p.screenshot({ path: path.join(SHOTS, '3-after.png') });
       const seen = new Set([s.n]);
       for (let i = 0; i < 9; i++) { await p.clock.runFor(1000); await sleep(120); const x = await state(p); if (x.ten) seen.add(x.n); }
-      ok([...seen].includes(1) && [...seen].includes(5), 'it counts down to 1 (' + [...seen].join(' ') + ')');
+      const sq = [...seen]; ok(sq.includes(1) && sq.length >= 7 && sq.every((v, i) => i === 0 || v < sq[i - 1]), 'it counts down to 1, always going down (' + sq.join(' ') + ') - the test clock runs on during its own waits, so a second can pass between two looks');
       await p.clock.runFor(2500); await sleep(400); s = await state(p);
       ok(!s.ten && !s.flash && !s.edge, 'midnight: the 10 ... 1 and the flashing are gone (' + s.banner + ')');
       ok(!p.errs.length, 'no page errors' + (p.errs.length ? ': ' + p.errs.slice(0, 2).join(' | ') : ''));
