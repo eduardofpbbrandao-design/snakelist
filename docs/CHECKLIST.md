@@ -55,7 +55,7 @@ Status: ⬜ Not started · 🟡 In progress · ✅ Verified complete · ⛔ Can'
 | 40 | App looks like a real app | 🟡 | Installed-app look done; Google Play is Eduardo's |
 | 41 | Huge QA/mobile briefs (bottom navigation, click-every-button audit) | ⬜ | Not started |
 
-| 41b | "Add another account" opens sign-in straight away, no reload | 🟡 | Being fixed (1 Dec); your current account's data stays safe and separate |
+| 41b | "Add another account" opens sign-in straight away, no reload | 🟡 | v6.53 live: sign-in opens in ~10 ms with no reload (test 34/34). One quick reopen remains AFTER the new account signs in, so the list loads for that account. Waiting for Eduardo to try it |
 
 ## C. 3D
 | # | Request | Status | How it was checked / what's left |
