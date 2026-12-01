@@ -10,7 +10,7 @@ Status: ⬜ Not started · 🟡 In progress · ✅ Verified complete · ⛔ Can'
 | # | Request | Status | How it was checked / what's left |
 |---|---|---|---|
 | 1 | Advent says "Sign in" while Eduardo is signed in | 🟡 | v6.51: no Sign in button when signed in (test 16/16 + screenshot). Full syncing to the account needs Google sign-in enabled in Firebase (Authentication → Sign-in method → Google) |
-| 2 | Delete hover effects where buttons move or colours slide (Christmas + all buttons) | ✅ | v6.51: test hovers every button on the page, Christmas tab, Cabin, Advent and welcome panel (10/10) + before/after screenshot |
+| 2 | Delete hover effects where buttons move or colours slide (Christmas + all buttons) | ✅ | Live in v6.51 (1 Dec). Eduardo saw the wash on v6.50 before it went live. test hovers every button on the page, Christmas tab, Cabin, Advent and welcome panel (10/10) + before/after screenshot |
 | 3 | Stocking tick: only add Christmas stripes, keep the same shape | 🟡 | v6.51: v6.48 shape restored, stripes on the leg only (side-by-side picture checked). Waiting for Eduardo's OK |
 | 4 | SnakeList flashes in the last 10 seconds of a countdown | ✅ | v6.51: test at 24 Dec 23:59:50 in Lisbon and New York (18/18) + screenshot |
 | 5 | "View a snake in 3D / Tap your present" hint box covers the 3D view | ✅ | v6.51: before/after screenshots |
@@ -59,9 +59,10 @@ Status: ⬜ Not started · 🟡 In progress · ✅ Verified complete · ⛔ Can'
 | # | Request | Status | How it was checked / what's left |
 |---|---|---|---|
 | 42 | Slither smoothly, no stop-and-reset | 🟡 | Head spin fixed (147° bend → 5°); a small blip remains |
-| 43 | Correct head shapes, colours, patterns for every species (check online) | 🟡 | 30 of ~4,243 checked against 6 photos each, 19 fixed (incl. Sanzinia). Copperhead hourglass, puff adder chevrons, rattlesnake diamonds still wrong |
+| 43 | Correct head shapes, colours, patterns, eye colours for every species (check online) | 🟡 | Eduardo (1 Dec): still wrong, e.g. corn snake. Round 2 running: corn snake + 40 famous species. Before that: 30 of ~4,243 checked against 6 photos each, 19 fixed (incl. Sanzinia). Copperhead hourglass, puff adder chevrons, rattlesnake diamonds still wrong |
 | 44 | Smooth Green Snake: white belly, smaller eyes | 🟡 | Rendered side by side with photo; not seen on a real graphics card |
-| 45 | 3D too laggy | 🟡 | Lighter default + idle stop + Quality setting; no real-GPU frame rates measured |
+| 45 | 3D too laggy; slow to respond to every button (open, mouth, slither, habitats, quality…) | 🟡 | Eduardo (1 Dec): less laggy but buttons slow. Being measured + fixed per action |
+| 45b | 3D glitches: card labels show through the 3D view; title text highlighted blue | 🟡 | Being fixed (Smooth Green Snake screenshot, 1 Dec) |
 
 ## D. Plus, ads, photos
 | # | Request | Status | How it was checked / what's left |
