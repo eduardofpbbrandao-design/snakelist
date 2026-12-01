@@ -166,8 +166,14 @@
   };
   // the time zone every event and door time is shown in: the one chosen in Settings (window.SL_TZ in the app,
   // localStorage sl-tz), else "Automatic" = this device's own. Said in words next to a time ("your local time, Europe/Lisbon")
-  function tzOk(z) { if (!z || typeof z !== "string") return false; try { new Intl.DateTimeFormat("en", { timeZone: z }); return true; } catch (e) { return false; } }
-  EV.tzDevice = function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } };
+  // (1 Dec 2026: both answers are kept for a few seconds - asking the browser builds a whole date formatter each time, and the
+  // countdown and the Christmas checks ask many times a second; during the opening that added up to seconds on a slow phone)
+  var TZOK = {}, TZD = { z: "", at: -1e9 };
+  function tzOk(z) { if (!z || typeof z !== "string") return false; if (TZOK[z] != null) return TZOK[z]; try { new Intl.DateTimeFormat("en", { timeZone: z }); TZOK[z] = true; } catch (e) { TZOK[z] = false; } return TZOK[z]; }
+  EV.tzDevice = function () {
+    var n = performance.now(); if (n - TZD.at < 5000) return TZD.z;
+    try { TZD.z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { TZD.z = ""; } TZD.at = n; return TZD.z;
+  };
   EV.tzChosen = function () {
     if (window.SL_TZ && window.SL_TZ.chosen) return window.SL_TZ.chosen();
     var z = ""; try { z = localStorage.getItem("sl-tz") || ""; } catch (e) {}

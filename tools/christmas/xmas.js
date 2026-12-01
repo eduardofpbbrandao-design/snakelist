@@ -179,10 +179,20 @@
     function dd(l) { return (l || []).map(function (p) { return polyD(p, fx, fy); }).join(""); }
     setCap(host, [dd(cap), dd(cap.hi), dd(cap.gl)]);
   }
-  var snowT = 0;
+  var snowT = 0, moveAt = 0;
+  // (1 Dec 2026, Eduardo: "scrolling while the opening is running causes lag"): laying the snow measures every letter, which makes
+  // the browser lay out the whole page first. Done in the middle of the glide down into SnakeList (thousands of cards just drawn)
+  // or of a scroll, that froze it for a third of a second on a computer and over a second on a phone. It waits for those to end.
+  ["wheel", "touchmove", "scroll"].forEach(function (n) { window.addEventListener(n, function () { moveAt = performance.now(); }, { passive: true, capture: true }); });
+  function busy() {
+    var h = D.getElementById("sl-hero");
+    if (h && !h.hidden && h.classList.contains("hero-leaving") && !window.__heroEntered) return true; // gliding into SnakeList
+    return performance.now() - moveAt < 250;
+  }
   function snowAll() {
     clearTimeout(snowT);
     snowT = setTimeout(function () {
+      if (busy()) { snowAll(); return; }
       SNOW_SPOTS.forEach(function (s) { [].forEach.call(D.querySelectorAll(s[0]), function (h) { snowText(h, s[1], s[2]); }); });
       [].forEach.call(D.querySelectorAll(PILLS), snowPill);
     }, 60);
@@ -194,7 +204,8 @@
     var hh = D.getElementById("sl-hero");
     if (hh && "MutationObserver" in window) new MutationObserver(function () { stockings(); }).observe(hh, { childList: true, subtree: true });
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(snowAll);
-    if ("ResizeObserver" in window) { var ro = new ResizeObserver(snowAll); [].forEach.call(D.querySelectorAll(SNOW_HOSTS), function (h) { ro.observe(h); }); }
+    // (only a real change of a logo's size lays the snow again - the observer's sizes cost nothing to read)
+    if ("ResizeObserver" in window) { var ro = new ResizeObserver(function (es) { var ch = false; es.forEach(function (e) { var r = e.contentRect, k = Math.round(r.width) + "x" + Math.round(r.height); if (e.target.__xmSz !== k) { e.target.__xmSz = k; ch = true; } }); if (ch) snowAll(); }); [].forEach.call(D.querySelectorAll(SNOW_HOSTS), function (h) { ro.observe(h); }); }
     window.addEventListener("resize", snowAll);
     D.addEventListener("sl-intro-done", function () { stockings(); snowAll(); setTimeout(snowAll, 1400); setTimeout(snowAll, 3200); });
     [800, 2500, 5000].forEach(function (t) { setTimeout(function () { stockings(); snowAll(); }, t); });
@@ -397,7 +408,10 @@
   function decorate(host, withSnow) {
     if (!host || host.querySelector(":scope > .xm-deco")) return;
     var d = D.createElement("div"); d.className = "xm-deco"; d.setAttribute("aria-hidden", "true");
-    host.insertBefore(d, host.querySelector(":scope > .intro-content, :scope > .hero-copy") || host.firstChild.nextSibling || null);
+    // (1 Dec 2026: on a slow phone the cover can be seen while its own opening tag is all that has been read - nothing to place it by
+    // yet: it is dressed on the next look, instead of an error)
+    var at = host.querySelector(":scope > .intro-content, :scope > .hero-copy"); if (!at && !host.firstChild) return;
+    host.insertBefore(d, at || host.firstChild.nextSibling || null);
     if (withSnow) makeSnow(d);
     d.appendChild(corner("l")); d.appendChild(corner("r"));
   }
@@ -529,12 +543,26 @@
   XM.spIcon = function (el, id) { spData().then(function () { addIcon(el, id); }); };
   function spIcons() {
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var c = e.target; addIcon(c.querySelector(".card-name"), c.getAttribute("data-id")); });
+      es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var c = e.target; iconed.add(c); addIcon(c.querySelector(".card-name"), c.getAttribute("data-id")); });
     }, { rootMargin: "400px 0px" }) : null;
-    var seenCards = new WeakSet();
+    var seenCards = new WeakSet(), iconed = new WeakSet();
+    // (1 Dec 2026, "scrolling ... causes lag"): the cards skip being drawn while far off screen (content-visibility: auto), and the
+    // browser says when one starts being drawn - only those are watched. Watching all 4,000+ cards made the browser check every one
+    // of them in every frame of a scroll (the glide into SnakeList stuttered). Browsers without that signal watch them all, as before.
+    var cvEv = io && "ContentVisibilityAutoStateChangeEvent" in window;
+    if (cvEv) D.addEventListener("contentvisibilityautostatechange", function (e) {
+      // (nothing inside the card is looked at here: a card far off screen is kept "light" - asking it for a part rebuilds it)
+      var c = e.target; if (iconed.has(c) || !c.matches || !c.matches("#grid .card[data-id]")) return;
+      if (e.skipped) io.unobserve(c); else io.observe(c);
+    }, true);
     function scan(root) {
       root = root || D;
-      if (io) [].forEach.call(root.querySelectorAll ? root.querySelectorAll("#grid .card[data-id]") : [], function (c) { if (!seenCards.has(c)) { seenCards.add(c); io.observe(c); } });
+      if (io) [].forEach.call(root.querySelectorAll ? root.querySelectorAll("#grid .card[data-id]") : [], function (c) {
+        if (seenCards.has(c)) return; seenCards.add(c);
+        // (a card already on screen when this first looks has sent its signal before anyone listened: it is watched now)
+        if (!cvEv) { io.observe(c); return; }
+        var r = c.getBoundingClientRect(); if (r.bottom > -800 && r.top < innerHeight + 800 && r.height) io.observe(c);
+      });
       [].forEach.call(D.querySelectorAll(".cp-row[data-sp] > b:first-of-type"), function (b) { addIcon(b, b.parentNode.getAttribute("data-sp")); });
       [].forEach.call(D.querySelectorAll(".sl3d-name"), function (a) { var i = a.querySelector("i"); addIcon(a, slug(i ? i.textContent : a.textContent)); });
       var sp = D.querySelector(".sp-main[data-id]"); if (sp) addIcon(sp.querySelector("h1"), sp.getAttribute("data-id"));
@@ -865,7 +893,7 @@
     var hat = XM.hat();
     if (XM.kind === "xm-app") { decorate(D.getElementById("intro"), true); decorate(D.getElementById("sl-hero"), true); kick(); stockings(); photoHat(); }
     icons();
-    return hat && (XM.kind !== "xm-app" || D.getElementById("sl-hero"));
+    return hat && (XM.kind !== "xm-app" || D.querySelector("#sl-hero > .xm-deco"));
   }
   if (D.readyState === "loading" && "MutationObserver" in window) {
     var mo = new MutationObserver(function () { if (dressCover()) mo.disconnect(); });
