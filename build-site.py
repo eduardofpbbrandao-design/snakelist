@@ -177,6 +177,22 @@ for _f in ("data/geo.js", "data/places.js", "data/islands.js", "data/cities-more
     if os.path.exists(_f):
         _v = hashlib.sha1(open(_f, "rb").read()).hexdigest()[:10]
         site_app = site_app.replace('sc.src = "%s"' % _f, 'sc.src = "%s?v=%s"' % (_f, _v))
+# v6.52 (memory): the map's outlines also as plain data (data/geo.json), which the page reads with JSON.parse - a 7 MB script
+# stays in memory as its own text for as long as the page is open. Made again whenever data/geo.js changes.
+def _geo_json():
+    src, dst = "data/geo.js", "data/geo.json"
+    if not os.path.exists(src): return None
+    t = open(src, encoding="utf-8").read()
+    body = t[t.index("window.SL_GEO=") + len("window.SL_GEO="):].strip().rstrip(";")
+    body = re.sub(r'([{,])(prebuilt|us|cp|wp|isle):', r'\1"\2":', body)
+    body = re.sub(r"[^\x00-\x7f]", lambda m: "\\u%04x" % ord(m.group(0)), body)
+    import json as _j
+    if not isinstance(_j.loads(body), dict): return None  # (anything unexpected: the page keeps using the script)
+    if not os.path.exists(dst) or open(dst, encoding="ascii").read() != body: open(dst, "w", encoding="ascii").write(body)
+    return hashlib.sha1(body.encode("ascii")).hexdigest()[:10]
+_gj = _geo_json()
+if _gj: site_app = site_app.replace('window.SL_GEO_JSON = "data/geo.json";', 'window.SL_GEO_JSON = "data/geo.json?v=%s";' % _gj)
+else: site_app = site_app.replace('window.SL_GEO_JSON = "data/geo.json";', 'window.SL_GEO_JSON = "";')
 # "light cards" (see that script in snakelist-synced.html). On the website every card arrives
 # light: just the card, its names, its sighting button and its photo button - the elements that hold
 # what people save. The rest of each card (top row, tags, Want to see, bottom row) is listed once in
@@ -216,6 +232,18 @@ def _light_cards(html):
     if out.count(mark) != 1: return html  # the script that builds them again isn't there: keep every card whole
     return out.replace(mark, '<script type="application/json" id="sl-card-parts">' + data + "</script>\n" + mark)
 site_app = _light_cards(site_app)
+# v6.52 (memory): the "where it lives" world map (1.5 MB of outlines, inline in the app) becomes data/world-map.svg, read only
+# when that map is opened (and let go of again a while after it is closed). The page keeps the empty <svg> with its own
+# attributes; data-sl-lazy says where its insides are. A page that finds no data-sl-lazy (the claude.ai copy) keeps it inline.
+def _lazy_world(html):
+    m = re.search(r'(<div class="map-wrap" id="map-wrap">)(<svg[^>]*>)(.*?)(</svg>)(</div>)', html, re.S)
+    if not m or "<svg" in m.group(3) or len(m.group(3)) < 100000: return html
+    doc = m.group(2) + m.group(3) + m.group(4) + "\n"
+    if not os.path.exists("data/world-map.svg") or open("data/world-map.svg", encoding="utf-8").read() != doc:
+        open("data/world-map.svg", "w", encoding="utf-8").write(doc)
+    v = hashlib.sha1(doc.encode("utf-8")).hexdigest()[:10]
+    return html[:m.start()] + m.group(1) + m.group(2)[:-1] + ' data-sl-lazy="data/world-map.svg?v=%s"></svg>' % v + m.group(5) + html[m.end():]
+site_app = _lazy_world(site_app)
 body_at = re.search(r"<(?!/?(?:title|style|script|link|meta|!--)\b)[a-zA-Z]", site_app).start()
 # every stylesheet goes up into the head, in the same order: the page is megabytes long, and a
 # style block near its end used to arrive seconds after the parts it styles - the Install
