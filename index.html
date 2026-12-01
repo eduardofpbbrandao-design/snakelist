@@ -11008,6 +11008,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   // the stub's parts back as elements (a light card again): same places, same markup
   function unstub(c) {
     var d = light.get(c); if (!d || !d[2]) return;
+    if (window.SL_LIGHT_DEBUG) (window.SL_LIGHT_UNSTUB = window.SL_LIGHT_UNSTUB || []).push((new Error().stack || "").split("\n").slice(2, 6).join(" < "));
     var out = d[2], ref = c.firstChild, k, el;
     d[2] = null; stats.stub--;
     for (k = 0; k < 4; k++) {
@@ -11038,6 +11039,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   // make one (hidden) card light. Anything unexpected about it and it is simply left whole.
   function lighten(c) {
     if (light.has(c) || c.hasAttribute("data-flash-lock")) return false;
+    if (window.SL_LIGHT_DEBUG) (window.SL_LIGHT_LIT = window.SL_LIGHT_LIT || []).push((new Error().stack || "").split("\n").slice(2, 5).join(" < "));
     var ch = c.childNodes, n = ch.length, i, k;
     if (n < 4) return false;
     for (i = 0; i < n; i++) if (ch[i].nodeType !== 1 || !ch[i].classList.contains(i < 4 ? PARTS[i] : EXTRA)) return false;
@@ -11129,7 +11131,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   // 300 cards made all 300 whole at once (~90 MB on a computer). Now only the cards within a few screens are whole; the
   // first screens of a newly shown list are made whole straight away (so the scroll down from the opening photo never
   // builds anything), the rest a couple of screens before they come into view, and those left far behind are light again.
-  var LAZY_MIN = 0, lazyIds = null;
+  var LAZY_MIN = 0, lazyIds = null, firstPage = new Set();
   function lazyOK() { return !!window.IntersectionObserver && "contentVisibility" in document.documentElement.style && allowed(); }
   function nearFull(ids, ahead) {
     if (!ids || !stats.light) return;
@@ -11148,6 +11150,10 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     var i, c;
     if (ids.length < LAZY_MIN || !lazyOK()) { lazyIds = null; for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) full(c); } return; }
     lazyIds = ids;
+    // the first page (60 cards) is whole straight away, as before: scrolling down from the opening photo into the list never
+    // builds or takes apart anything; only longer lists (Show more, Show all) are built as they come near the screen
+    firstPage = new Set(ids.slice(0, 60));
+    for (i = 0; i < Math.min(ids.length, 60); i++) { c = cardById(ids[i]); if (c && light.has(c)) full(c); }
     nearFull(ids, 5);
     for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) farWatch(c); }
   }
@@ -11233,9 +11239,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     var t0 = Date.now(), ms = Math.min(6, Math.max(3, dl && dl.timeRemaining ? dl.timeRemaining() : 4));
     while (outQ.length && Date.now() - t0 < ms) {
       var c = outQ.shift(), r;
-      if (light.has(c) || !allowed()) { outIO.unobserve(c); continue; }
+      if (light.has(c) || !allowed() || firstPage.has(c.getAttribute("data-id"))) { outIO.unobserve(c); continue; } // (the first page stays whole, as before)
       r = c.getBoundingClientRect(); var vh = window.innerHeight || 800;
-      if (r.height && r.bottom > -4 * vh && r.top < 5.5 * vh) continue; // back near the screen: stays whole (still watched)
+      if (!r.height || (r.bottom > -4 * vh && r.top < 5.5 * vh)) continue; // back near the screen, or not laid out at all (the list hidden under the opening photo or another tab): stays whole (still watched)
       if (lighten(c)) { outIO.unobserve(c); farWatch(c); }
     }
     if (outQ.length) idle(outStep); else outBusy = false;
@@ -11254,7 +11260,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     var shown = window.SL_SHOWN_IDS; if (!shown || shown.length < FAR_MIN) return;
     var vh = window.innerHeight || 800, lo = -4 * vh, hi = 5 * vh, list = [];
     for (var i = 0; i < shown.length; i++) {
-      var c = cardById(shown[i]); if (!c || light.has(c)) continue;
+      var c = cardById(shown[i]); if (!c || light.has(c) || i < 60) continue; // (v6.52: the first page stays whole)
       var r = c.getBoundingClientRect(); if (!r.height || (r.bottom > lo && r.top < hi)) continue;
       if (getComputedStyle(c).contentVisibility !== "auto") continue;
       list.push(c);
