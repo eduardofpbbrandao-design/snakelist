@@ -8,7 +8,7 @@ Only "VISUALLY VERIFIED" / "FUNCTIONALLY TESTED" count as done, and only with ev
 Evidence (screenshots, metrics) lives in `docs/evidence/` when committed, or is linked from the row.
 Visual changes go live only after Eduardo says "approved".
 
-Last updated: 1 Dec 2026, v6.55.
+Last updated: 2 Dec 2026, v6.59 live.
 
 ## 0. Now running / next (keep short)
 | Work | Priority | Status |
@@ -96,6 +96,9 @@ Last updated: 1 Dec 2026, v6.55.
 | G16 | Features | New features only if useful: compare, habitat explorer, species of the day, sighting stats, collections | P3 | NOT STARTED |
 | F27 | Share card | Share picture logo must be IDENTICAL to the opening logo (letters + snake S + tick; Christmas version during Christmas) — Eduardo: "wrong letters, wrong S" | P1 | IMPLEMENTING |
 | F28 | Share | Share my sightings: more places to share (TikTok, Instagram, WhatsApp, etc.) | P1 | IMPLEMENTING |
+| F29 | Christmas logo | Better physics for the snow on the SnakeList letters (sits, piles and drapes naturally on each letter's top) | P1 | IMPLEMENTING |
+| F30 | Countdown | Presents on the countdown look better | P1 | IMPLEMENTING |
+| F31 | Christmas logo | Stocking tick: back to how it looked before the 1 Dec logo redesign, only adding the white lines (stripes) | P1 | IMPLEMENTING |
 | G17 | Christmas logo | New art-directed Christmas logo + real logo on share card | P1 | BUILT — waiting for Eduardo's OK (screenshots sent) |
 
 ## Small requests of 1 Dec 2026 (evening)
