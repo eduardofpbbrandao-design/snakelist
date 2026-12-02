@@ -96,9 +96,9 @@ Last updated: 2 Dec 2026, v6.59 live.
 | G16 | Features | New features only if useful: compare, habitat explorer, species of the day, sighting stats, collections | P3 | NOT STARTED |
 | F27 | Share card | Share picture logo must be IDENTICAL to the opening logo (letters + snake S + tick; Christmas version during Christmas) — Eduardo: "wrong letters, wrong S" | P1 | IMPLEMENTING |
 | F28 | Share | Share my sightings: more places to share (TikTok, Instagram, WhatsApp, etc.) | P1 | IMPLEMENTING |
-| F29 | Christmas logo | Better physics for the snow on the SnakeList letters (sits, piles and drapes naturally on each letter's top) | P1 | IMPLEMENTING |
-| F30 | Countdown | Presents on the countdown look better | P1 | IMPLEMENTING |
-| F31 | Christmas logo | Stocking tick: back to how it looked before the 1 Dec logo redesign, only adding the white lines (stripes) | P1 | IMPLEMENTING |
+| F29 | Christmas logo | Better physics for the snow on the SnakeList letters (sits, piles and drapes naturally on each letter's top) | P1 | BUILT — waiting for Eduardo's OK (2 Dec: snow computed from the font's own glyph outlines - only on sky-facing tops, thins to nothing by 45°, angle-of-repose limit, small overhangs/drips at sharp edges, deterministic; same rule on the S; header, opening and share picture checked desktop/phone, light/dark; christmas-r4 78/78, final-ten 18/18, launch-dec1 105/105) |
+| F30 | Countdown | Presents on the countdown look better | P1 | BUILT — waiting for Eduardo's OK (2 Dec: 3D boxes with lid/side shading, ribbons crossing on the lid, bows; small piles in cranberry/evergreen/gold/snow white; box pile left of the arrow (corner on phones); no overlap with numbers/arrow/text checked at 360-1280px) |
+| F31 | Christmas logo | Stocking tick: back to how it looked before the 1 Dec logo redesign, only adding the white lines (stripes) | P1 | BUILT — waiting for Eduardo's OK (2 Dec: the v6.58 and v6.59 stockings were the same SVG; new = that stocking with only the white lines - the two thin green lines under them removed; SVG diff = just those two rects) |
 | G17 | Christmas logo | New art-directed Christmas logo + real logo on share card | P1 | BUILT — waiting for Eduardo's OK (screenshots sent) |
 
 ## Small requests of 1 Dec 2026 (evening)

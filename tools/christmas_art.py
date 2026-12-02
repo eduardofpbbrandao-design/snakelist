@@ -479,11 +479,13 @@ def stocking_tick(outline=None, p="xms", tick=None):
             # velvet sheen down the leg and along the top of the foot
             '<path d="M-1.2-20.5L-1.1-7.5" stroke="#ff9aa6" stroke-width="1.1" opacity=".35"/>'
             '<path d="M-6.5-2.1C-9.5-2.3-12.2-3-14.4-2.6" stroke="#ff9aa6" stroke-width=".8" opacity=".3"/>'
-            # v6.51 (Eduardo: only ADD stripes, keep the v6.48 stocking): white knit bands with a thin green line round the leg,
-            # clipped inside the boot's own outline - the outline, colours, cuff, heel and toe are exactly as in v6.48
+            # v6.51 (Eduardo: only ADD stripes, keep the v6.48 stocking): white knit bands round the leg, clipped inside the
+            # boot's own outline - the outline, colours, cuff, heel and toe are exactly as in v6.48.
+            # F31 (2 Dec 2026, Eduardo: "how it looked before ... but just with the white lines"): only the white lines - the
+            # thin green lines that ran under two of them are gone; nothing else of the stocking changed
             '<g stroke="none">'
-            '<rect x="-4" y="-19.4" width="8" height="1.5" fill="#fbf6ee" opacity=".95"/><rect x="-4" y="-17.6" width="8" height=".45" fill="#2f8a5a"/>'
-            '<rect x="-4" y="-14.6" width="8" height="1.5" fill="#fbf6ee" opacity=".95"/><rect x="-4" y="-12.8" width="8" height=".45" fill="#2f8a5a"/>'
+            '<rect x="-4" y="-19.4" width="8" height="1.5" fill="#fbf6ee" opacity=".95"/>'
+            '<rect x="-4" y="-14.6" width="8" height="1.5" fill="#fbf6ee" opacity=".95"/>'
             '<rect x="-4" y="-9.8" width="8" height="1.5" fill="#fbf6ee" opacity=".95"/>'
             '</g>'
             # soft folds where the velvet bends at the ankle, and the rounded heel and toe in shade
@@ -591,6 +593,112 @@ def logo_snow(body_d):
 def logo_snow2(body_d):
     """the S's snow for the art-directed logo: it stops short of the neck, so the hat's pompom hangs clear of it"""
     return snow_on_polygon(_parse_poly(body_d), T=3.8, skip=lambda x, y: x > 50)
+
+# F29 (2 Dec 2026, Eduardo: "better physics for the snow"): settled snow - the same rule as xmas.js settle() for the
+# letters. In each thin column the shape's topmost edge (the only part the falling snow can reach) and its slope:
+# as deep as the surface is level, thinning to nothing past ~45 degrees; the top smoothed (fills dips, thins over
+# bumps); never steeper than its angle of repose; a narrow top holds only a low cap; a level top ending at a sharp
+# edge rounds over it into a small overhang (now and then a drip). Deterministic: the same snow on every build.
+def top_edge(polys, dx):
+    segs, x0, x1 = [], 1e9, -1e9
+    for p in polys:
+        for (ax, ay), (bx, by) in zip(p, p[1:] + p[:1]):
+            if ax == bx: continue
+            segs.append((ax, ay, bx, by)); x0 = min(x0, ax, bx); x1 = max(x1, ax, bx)
+    n = max(0, int(math.ceil((x1 - x0) / dx))); ys, sl = [], []
+    for c in range(n):
+        x = x0 + (c + 0.5) * dx; best = None; bs = 0.0
+        for ax, ay, bx, by in segs:
+            if not (min(ax, bx) <= x < max(ax, bx)): continue
+            m = (by - ay) / (bx - ax); y = ay + (x - ax) * m
+            if best is None or y < best: best, bs = y, m
+        ys.append(best); sl.append(bs)
+    return x0 + 0.5 * dx, ys, sl
+
+def settle_snow(x0, dx, ys, sl, T, seed=1):
+    """-> {"b": snow bodies, "h": sunlit tops, "s": shadows on the shape}, each a list of polygons [(x, y)...]"""
+    n = len(ys); cap = []; out = {"b": [], "h": [], "s": []}
+    for i in range(n):
+        if ys[i] is None: cap.append(0.0); continue
+        a = q = 0.0
+        for k in range(max(0, i - 2), min(n - 1, i + 2) + 1):
+            if ys[k] is not None and abs(ys[k] - ys[i]) < T * 0.5: a += sl[k]; q += 1
+        deg = math.degrees(math.atan(abs(a / q))); x = x0 + i * dx
+        g = 1.0 if deg <= 10 else 0.0 if deg >= 45 else 0.5 + 0.5 * math.cos(math.pi * (deg - 10) / 35)
+        cap.append(T * g * (1 + 0.09 * math.sin(x / (T * 1.7) + seed * 1.37) + 0.05 * math.sin(x / (T * 0.61) + seed * 2.71)))
+    X = lambda k: x0 + k * dx
+
+    def run(r0, r1, a, b, c):
+        W = (r1 - r0 + 1) * dx; f = min(1.0, (W / (T * 2.6)) ** 0.6)
+        for i in range(r0, r1 + 1): c[i] *= f
+        if W < T * 0.7 or max(c[i] for i in range(r0, r1 + 1)) < T * 0.2: return
+        w = max(1, int(round(T * 0.35 / dx))); yt = {}
+        for i in range(r0, r1 + 1):
+            vals = [ys[j] - c[j] for j in range(max(r0, i - w), min(r1, i + w) + 1)]
+            yt[i] = min(sum(vals) / len(vals), ys[i] - c[i] * 0.35)
+        eL = r0 == a and c[r0] > T * 0.15 and cap[r0] > T * 0.4
+        eR = r1 == b and c[r1] > T * 0.15 and cap[r1] > T * 0.4
+
+        def corner(k, d):
+            xe = X(k) + d * dx * 0.5; ye = ys[k]; ce = c[k]; nb = k + d; rr = min(ce * 0.55, W * 0.3)
+            ov = ce * 0.2 + T * 0.03; dr = ce * 0.2
+            if 0 <= nb < n and ys[nb] is not None: dr = min(dr, max(0.0, ys[nb] - ye) * 0.5)
+            kk = k
+            while kk != (r0 if d > 0 else r1) and abs(X(kk) - xe) < rr: kk -= d
+            top = yt[kk]; xs = X(kk); yc = top + (ye + dr - top) * 0.55; N = 7
+            up = [(xs + d * abs(xe + d * ov - xs) * math.sin(math.pi / 2 * m / N), yc - (yc - top) * math.cos(math.pi / 2 * m / N)) for m in range(N + 1)]
+            h = abs(math.sin(seed * 12.9898 + xe * 78.233) * 43758.5453) % 1; drip = ce > T * 0.45 and h < 0.45
+            lo = []
+            for m in range(1, N + 1):
+                p2 = math.pi / 2 * m / N; lx = xe + d * ov * math.cos(p2); ly = yc + (ye + dr - yc) * math.sin(p2)
+                if drip: ly += ce * 0.42 * math.exp(-((lx - (xe + d * ov * 0.45)) / (ov * 0.3)) ** 2)
+                lo.append((lx, ly))
+            lo.append((xe, ye))
+            return kk, up, lo
+
+        cl = corner(r0, -1) if eL else None; cr = corner(r1, 1) if eR else None
+        k0 = cl[0] if cl else r0; k1 = cr[0] if cr else r1
+        U = [(X(i), yt[i]) for i in range(k0, k1 + 1)]
+        B = [(X(i), ys[i] + min(T * 0.05, c[i] * 0.5)) for i in range(r0, r1 + 1)]
+        Lup = cl[1][::-1] if cl else [(X(r0) - dx * 0.5, ys[r0])]; Llo = cl[2][::-1] if cl else []
+        Rup = cr[1] if cr else [(X(r1) + dx * 0.5, ys[r1])]; Rlo = cr[2] if cr else []
+        out["b"].append(Llo + Lup + U + Rup + Rlo + B[::-1])
+        top = Lup + U + Rup
+        def sy(px):
+            k = int(round((px - x0) / dx)); return ys[r0] if k < r0 else ys[r1] if k > r1 else ys[k]
+        out["h"].append(top + [(px, py + max(0.0, sy(px) - py) * 0.45) for px, py in top][::-1])
+        out["s"].append(B + [(px, ys[r0 + ii] - c[r0 + ii] * 0.22) for ii, (px, py) in enumerate(B)][::-1])
+
+    s0 = 0
+    while s0 < n:
+        if ys[s0] is None: s0 += 1; continue
+        s1 = s0
+        while s1 + 1 < n and ys[s1 + 1] is not None and abs(ys[s1 + 1] - ys[s1]) < T * 0.5: s1 += 1
+        a, b = s0, s1; c = {}; w = max(1, int(round(T * 0.45 / dx))); K = math.tan(math.radians(35)) * dx; eps = T * 0.04
+        for i in range(a, b + 1):
+            vals = [cap[j] for j in range(max(a, i - w), min(b, i + w) + 1)]; c[i] = sum(vals) / len(vals)
+        L = float("inf")
+        for i in range(a, b + 1): L = 0.0 if c[i] <= eps else L + K; c[i] = min(c[i], L)
+        L = float("inf")
+        for i in range(b, a - 1, -1): L = 0.0 if c[i] <= eps else L + K; c[i] = min(c[i], L)
+        i = a
+        while i <= b:
+            if c[i] <= eps: i += 1; continue
+            r0 = i
+            while i + 1 <= b and c[i + 1] > eps: i += 1
+            run(r0, i, a, b, c); i += 1
+        s0 = s1 + 1
+    return out
+
+def logo_snow3(body_d, skip_x=50.0, T=4.6):
+    """the S's settled snow (F29): (body, sunlit top, shadow) path data in the mark's own coordinates; it stops short
+    of the neck (x > skip_x), so the hat's pompom hangs clear of it"""
+    dx = T / 12
+    x0, ys, sl = top_edge([_parse_poly(body_d)], dx)
+    ys = [None if (y is not None and x0 + i * dx > skip_x) else y for i, y in enumerate(ys)]
+    out = settle_snow(x0, dx, ys, sl, T, seed=19)
+    d = lambda polys: "".join("M" + "L".join("%s %s" % (_n(px), _n(py)) for px, py in p) + "Z" for p in polys)
+    return d(out["b"]), d(out["h"]), d(out["s"])
 
 # ---------------------------------------------------------------------------------------------------------------
 def icon(favicon_svg, hat, snow):

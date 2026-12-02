@@ -134,29 +134,74 @@
     });
     return '<g' + (flip ? ' transform="translate(1000 0) scale(-1 1)"' : "") + ">" + g + lights + "</g>";
   }
-  /* small wrapped presents standing along a bottom edge (Eduardo, 1 Dec 2026: "presents along the bottom of the
-     countdown"). Each list item: [x, width, height, box colour, ribbon colour] in a viewBox `w` wide and 40 high whose
-     bottom is the edge they stand on. Pure decoration: aria-hidden, no clicks, never over the numbers or the button. */
-  var GIFTC = [["#A92E3E", "#E4C57A"], ["#216B45", "#E4C57A"], ["#D8B76A", "#A92E3E"], ["#F3E2B6", "#A92E3E"], ["#2E5E8C", "#F3E2B6"], ["#7A2E5C", "#E4C57A"]];
+  /* small wrapped presents resting on a bottom edge (Eduardo, 1 Dec 2026: "presents along the bottom of the countdown";
+     F30, 2 Dec 2026: "make the presents on the countdown look better"). Each present is a little box seen a touch from
+     above and the right: its front, its lighter lid and its shaded side, a ribbon that runs round it both ways (down
+     the front and the side, crossing on the lid) and a bow with two loops, a knot and two tails. They sit in small
+     natural piles - a smaller present resting on a bigger one's lid - in the Christmas colours (cranberry, evergreen,
+     champagne gold, snow white). Each list item: [x, width, height, depth, colour, on] in a viewBox `w` wide and 40
+     high whose bottom is the edge they stand on; `on` is the index of the present it rests on (or none). Drawn once;
+     pure decoration: aria-hidden, no clicks, never over the numbers or the button. */
+  var GIFTC = { r: ["#A92E3E", "#E9CF8A"], g: ["#216B45", "#E9CF8A"], o: ["#D8B76A", "#A92E3E"], w: ["#F4EFE4", "#A92E3E"], R: ["#A92E3E", "#F4EFE4"], G: ["#216B45", "#F4EFE4"] };
+  function mix(hex, to, k) {   // a colour moved part of the way (k) towards black (to 0) or white (to 255)
+    var n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(function (v) { return Math.round(v + (to - v) * k); });
+    return "#" + ((1 << 24) + (c[0] << 16) + (c[1] << 8) + c[2]).toString(16).slice(1);
+  }
   function gifts(cls, w, list) {
-    return '<svg class="' + cls + '" viewBox="0 0 ' + w + ' 40" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">' + list.map(function (g, i) {
-      var x = g[0], bw = g[1], bh = g[2], c = GIFTC[g[3] % GIFTC.length], y = 40 - bh, lid = Math.max(3, bh * .2);
-      return '<g><ellipse cx="' + (x + bw / 2) + '" cy="39.4" rx="' + (bw * .55) + '" ry="1.6" fill="#000" opacity=".22"/>' +
-        '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="' + c[0] + '"/>' +
-        '<rect x="' + (x - 1) + '" y="' + (y - 1) + '" width="' + (bw + 2) + '" height="' + lid + '" rx="1.2" fill="' + c[0] + '" stroke="rgba(0,0,0,.18)" stroke-width=".6"/>' +
-        '<rect x="' + (x + bw / 2 - 1.3) + '" y="' + (y - 1) + '" width="2.6" height="' + (bh + 1) + '" fill="' + c[1] + '"/>' +
-        '<path d="M' + (x + bw / 2) + " " + (y - 1) + "c-3-4.5-7.5-1.5-2.4 .7zM" + (x + bw / 2) + " " + (y - 1) + 'c3-4.5 7.5-1.5 2.4 .7z" fill="none" stroke="' + c[1] + '" stroke-width="1.3"/>' +
-        '<rect x="' + (x + bw * .62) + '" y="' + y + '" width="' + (bw * .38) + '" height="' + bh + '" fill="#000" opacity=".16"/></g>';
-    }).join("") + "</svg>";
+    var f = function (v) { return Math.round(v * 100) / 100; }, P = function (pts) { return pts.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" "); };
+    var at = [], svg = "";
+    list.forEach(function (g, i) {
+      var x = g[0], bw = g[1], bh = g[2], d = g[3], c = GIFTC[g[4]] || GIFTC.r, on = g[5], base = 40;
+      // a present resting on another sits on the middle of that one's lid
+      if (on != null && at[on]) { var L = at[on]; base = L.top + L.dy * .5; x += L.dx * .5; }
+      var dx = d * .56, dy = -d * .52, y0 = base - bh;
+      at[i] = { top: y0, dx: dx, dy: dy };
+      var box = c[0], rib = c[1], lid = mix(box, 255, .2), side = mix(box, 0, .28), edge = mix(box, 0, .45);
+      var rw = Math.max(1.6, Math.min(bw, bh) * .16), cx = x + bw / 2, sx = dx / 2, sy = dy / 2, sw = Math.min(rw * .3, dx * .17);
+      var s = "<g>";
+      // its soft shadow on the edge (or on the lid below it)
+      s += '<ellipse cx="' + f(x + bw / 2 + dx * .4) + '" cy="' + f(base + dy * .25 + .2) + '" rx="' + f(bw * .62 + dx * .3) + '" ry="' + f(Math.max(1, d * .22)) + '" fill="#000" opacity=".2"/>';
+      // front, side, lid
+      s += '<path d="M' + P([[x, y0], [x + bw, y0], [x + bw, base], [x, base]]) + 'Z" fill="' + box + '"/>';
+      s += '<path d="M' + P([[x + bw, y0], [x + bw + dx, y0 + dy], [x + bw + dx, base + dy], [x + bw, base]]) + 'Z" fill="' + side + '"/>';
+      s += '<path d="M' + P([[x, y0], [x + dx, y0 + dy], [x + bw + dx, y0 + dy], [x + bw, y0]]) + 'Z" fill="' + lid + '"/>';
+      // a soft light down the front's left and shade towards its foot
+      s += '<path d="M' + P([[x, y0], [x + bw * .3, y0], [x + bw * .3, base], [x, base]]) + 'Z" fill="#fff" opacity=".1"/>';
+      s += '<path d="M' + P([[x, base - bh * .28], [x + bw, base - bh * .28], [x + bw, base], [x, base]]) + 'Z" fill="#000" opacity=".08"/>';
+      // the ribbon: down the front, down the side, and crossing on the lid
+      s += '<path d="M' + P([[cx - rw / 2, y0], [cx + rw / 2, y0], [cx + rw / 2, base], [cx - rw / 2, base]]) + 'Z" fill="' + rib + '"/>';
+      s += '<path d="M' + P([[x + bw + sx - sw, y0 + sy - sw * dy / dx], [x + bw + sx + sw, y0 + sy + sw * dy / dx], [x + bw + sx + sw, base + sy + sw * dy / dx], [x + bw + sx - sw, base + sy - sw * dy / dx]]) + 'Z" fill="' + mix(rib, 0, .25) + '"/>';
+      s += '<path d="M' + P([[cx - rw / 2, y0], [cx + rw / 2, y0], [cx + rw / 2 + dx, y0 + dy], [cx - rw / 2 + dx, y0 + dy]]) + 'Z" fill="' + mix(rib, 255, .2) + '"/>';
+      s += '<path d="M' + P([[x + sx - sw, y0 + sy - sw * dy / dx], [x + bw + sx - sw, y0 + sy - sw * dy / dx], [x + bw + sx + sw, y0 + sy + sw * dy / dx], [x + sx + sw, y0 + sy + sw * dy / dx]]) + 'Z" fill="' + mix(rib, 255, .2) + '"/>';
+      // crisp edges: the lid's front edge catches the light, the corners a fine dark line
+      s += '<path d="M' + P([[x, y0], [x + bw, y0]]) + '" stroke="#fff" stroke-opacity=".45" stroke-width=".5" fill="none"/>';
+      s += '<path d="M' + P([[x, y0], [x + dx, y0 + dy], [x + bw + dx, y0 + dy], [x + bw + dx, base + dy], [x + bw, base], [x, base]]) + 'Z" stroke="' + edge + '" stroke-opacity=".55" stroke-width=".5" fill="none" stroke-linejoin="round"/>';
+      // the bow on the lid's middle (left out where another present rests on this one)
+      if (!g[6]) {
+        var bx = cx + sx, by = y0 + sy, k = Math.max(3.4, Math.min(bw, 26) * .25), rd = mix(rib, 0, .3);
+        s += '<path d="M' + f(bx) + " " + f(by) + "q" + f(-k * .35) + " " + f(k * .25) + " " + f(-k * .75) + " " + f(k * .55) + "M" + f(bx) + " " + f(by) + "q" + f(k * .35) + " " + f(k * .2) + " " + f(k * .8) + " " + f(k * .5) + '" stroke="' + rd + '" stroke-width="' + f(Math.max(.7, rw * .38)) + '" stroke-linecap="butt" fill="none"/>';
+        s += '<path d="M' + f(bx) + " " + f(by) + "C" + f(bx - k * .5) + " " + f(by - k * 1.05) + " " + f(bx - k * 1.45) + " " + f(by - k * .55) + " " + f(bx - k * .95) + " " + f(by - k * .05) + "C" + f(bx - k * .7) + " " + f(by + k * .2) + " " + f(bx - k * .3) + " " + f(by + k * .1) + " " + f(bx) + " " + f(by) + "Z" +
+          "M" + f(bx) + " " + f(by) + "C" + f(bx + k * .5) + " " + f(by - k * 1.05) + " " + f(bx + k * 1.45) + " " + f(by - k * .55) + " " + f(bx + k * .95) + " " + f(by - k * .05) + "C" + f(bx + k * .7) + " " + f(by + k * .2) + " " + f(bx + k * .3) + " " + f(by + k * .1) + " " + f(bx) + " " + f(by) + 'Z" fill="' + rib + '" stroke="' + rd + '" stroke-width=".45" stroke-linejoin="round"/>';
+        s += '<path d="M' + f(bx - k * .35) + " " + f(by - k * .45) + "q" + f(-k * .25) + " " + f(-k * .2) + " " + f(-k * .55) + " " + f(-k * .05) + "M" + f(bx + k * .35) + " " + f(by - k * .45) + "q" + f(k * .25) + " " + f(-k * .2) + " " + f(k * .55) + " " + f(-k * .05) + '" stroke="#fff" stroke-opacity=".45" stroke-width=".45" stroke-linecap="round" fill="none"/>';
+        s += '<ellipse cx="' + f(bx) + '" cy="' + f(by - k * .05) + '" rx="' + f(k * .3) + '" ry="' + f(k * .26) + '" fill="' + mix(rib, 0, .12) + '" stroke="' + rd + '" stroke-width=".4"/>';
+      }
+      svg += s + "</g>";
+    });
+    return '<svg class="' + cls + '" viewBox="0 0 ' + w + ' 40" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">' + svg + "</svg>";
   }
   var heroGifts = null, boxGifts = null;
+  // [x, width, height, depth, colour, rests on, no bow (something rests on it)]
   function heroGiftsSvg() {
-    return heroGifts || (heroGifts = gifts("sl-ev-gifts", 600, [[8, 26, 20, 0], [37, 18, 14, 2], [58, 22, 26, 1], [84, 16, 12, 3], [118, 20, 16, 4], [160, 15, 11, 5],
-      [425, 15, 11, 3], [462, 20, 15, 1], [486, 16, 12, 0], [506, 24, 24, 2], [534, 18, 14, 4], [556, 30, 21, 1]]) +
-      // (narrow screens: fewer, in a narrower row, so they keep their size)
-      gifts("sl-ev-gifts sl-ev-gifts-n", 320, [[6, 22, 17, 0], [31, 16, 12, 2], [50, 19, 22, 1], [72, 14, 10, 3], [232, 14, 10, 4], [249, 20, 15, 1], [272, 16, 21, 2], [291, 24, 16, 0]]));
+    return heroGifts || (heroGifts = gifts("sl-ev-gifts", 600, [
+      // the left pile
+      [10, 30, 20, 8, "r", null, 1], [12, 18, 12, 6, "o", 0], [44, 18, 13, 6, "w"], [64, 22, 25, 7, "G"], [90, 14, 10, 5, "o"],
+      // the right pile
+      [488, 14, 10, 5, "w"], [505, 24, 17, 7, "o", null, 1], [507, 15, 11, 5, "R", 6], [533, 30, 22, 8, "g"], [567, 18, 14, 6, "R"]]) +
+      // (narrow screens: smaller piles in a narrower row, so they keep their size)
+      gifts("sl-ev-gifts sl-ev-gifts-n", 320, [[6, 26, 17, 7, "r", null, 1], [8, 16, 11, 5, "o", 0], [36, 16, 12, 5, "w"], [56, 18, 22, 6, "G"],
+        [242, 14, 10, 5, "w"], [259, 26, 19, 7, "o", null, 1], [262, 15, 11, 5, "R", 5], [290, 20, 14, 6, "g"]]));
   }
-  function boxGiftsSvg() { return boxGifts || (boxGifts = gifts("sl-ev-b-gifts", 110, [[3, 18, 14, 3], [24, 20, 22, 0], [47, 15, 12, 4], [65, 17, 27, 1], [85, 22, 15, 2]])); }
+  function boxGiftsSvg() { return boxGifts || (boxGifts = gifts("sl-ev-b-gifts", 110, [[4, 26, 18, 7, "r", null, 1], [7, 15, 11, 5, "o", 0], [36, 16, 13, 5, "w"], [56, 20, 26, 7, "G"], [82, 16, 10, 5, "o"]])); }
   function frame() {
     if (!frameSvg) frameSvg = [false, true].map(function (f) {
       return '<svg class="sl-ev-pine' + (f ? " r" : "") + '" viewBox="0 0 160 52" aria-hidden="true">' + (f ? "" : '<defs><radialGradient id="sl-ev-glow">' +

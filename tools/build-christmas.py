@@ -110,7 +110,8 @@ def write_art():
         "snakeFace": art.snake_face(),
         # the photo hat: its own ids (never the same as the logo hat's)
         "hatSvg": art.hat_at(0, 0, 100, 0, prefix="xmp"),
-        "ssnow": art.logo_snow2(mark_body) if mark_body else "",
+        # (F29, 2 Dec 2026: the S's snow settles like the letters' - its body, sunlit top and the shadow under it)
+        "ssnow": list(art.logo_snow3(mark_body)) if mark_body else "",
         "stocking": art.STOCKING,
         "hatMini": art.hat_at(0, 0, 100, 0, prefix="xmi", detail=False),
         "photoHats": {k: v for k, v in json.load(open(os.path.join(SRC_THEME, "photo-hats.json"), encoding="utf-8")).items() if not k.startswith("_")},

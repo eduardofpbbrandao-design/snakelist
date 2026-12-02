@@ -57,7 +57,13 @@
     add(ART.snakeShade, e);
     var cl = e.nextElementSibling; add(ART.snakeFace, cl && cl.tagName.toLowerCase() === "circle" ? cl.nextSibling : e.nextSibling, head);
     var t = D.createElementNS(NS, "g"); t.setAttribute("style", op); t.innerHTML = ART.hat; head.appendChild(t);
-    if (ART.ssnow) { var s = D.createElementNS(NS, "path"); s.setAttribute("d", ART.ssnow); s.setAttribute("class", "xm-ssnow"); s.setAttribute("fill", "#fbfaf6"); s.setAttribute("style", op); g.appendChild(s); }
+    // the snow settled on the S (F29): its body in a faint cool shade, the sunlit top, the soft shadow where it lies
+    if (ART.ssnow) {
+      var sn = D.createElementNS(NS, "g"); sn.setAttribute("class", "xm-ssnow"); sn.setAttribute("style", op);
+      var sv = typeof ART.ssnow === "string" ? [ART.ssnow] : ART.ssnow;
+      ["#e3eaf0", "#fdfdfb", "#c4d2dd"].forEach(function (f, i) { if (!sv[i]) return; var s = D.createElementNS(NS, "path"); s.setAttribute("d", sv[i]); s.setAttribute("fill", f); if (i === 2) s.setAttribute("opacity", ".55"); sn.appendChild(s); });
+      g.appendChild(sn);
+    }
     return true;
   };
   /* the tick, dressed as a Christmas stocking: still the tick's own shape, in red knit with a fur cuff and a candy cane
@@ -81,23 +87,170 @@
     });
   }
 
-  /* snow on top of the letters: each letter's real outline is measured from the font itself (drawn once on a
-     canvas, upper-case where the page shows it upper-case), then snow is laid only where that outline faces up and
-     is flat enough to hold it - thickest in the middle of a flat top, thinning out towards its ends, none on the
-     curves and slopes, with now and then a small drip over the edge. The same rule as the logo S's snow
-     (christmas_art.snow_cap). Also on the cover's other words and on the top of the snake's name button. */
-  var gCache = {}, cv = null;
-  function glyph(ch, font, T) {
-    var k = font + "|" + ch + "|" + T; if (gCache[k]) return gCache[k];
+  /* snow on top of the letters (F29, 2 Dec 2026, Eduardo: "better physics for the snow on the words"): snow settles
+     the way real snow does. Each letter's real outline (the logo font's own glyph outlines, window.SL_MARK_GLYPHS from
+     tools/share_logo_glyphs.py; any other font is measured by drawing it once on a canvas) is cut into thin columns,
+     and in each column the topmost edge - the only part of the letter the falling snow can reach - is found with its
+     slope. Snow lies only there: as deep as the surface is level, thinning to nothing as it steepens past about 45
+     degrees, never inside a letter's hollows or on its faces. Then it behaves like a soft pile: its top is smoothed
+     (it fills small dips and thins over bumps), it cannot stand steeper than its angle of repose, a narrow top only
+     holds a low cap, and where a flat top ends at a sharp edge the snow rounds over it into a small overhang that
+     hangs past the edge (now and then with a drip). The depth varies a little along the top - always the same for a
+     given letter, never random per visit. Three layers: the snow body (a faint cool shade), its sunlit top (white),
+     and a soft shadow where it meets the letter. Worked out once per letter and size (cached); nothing runs per frame.
+     The same rule lays the snow on the logo's snake S (christmas_art.settle_snow, at build time). */
+  var gCache = {}, cv = null, vCache = {};
+  // a glyph outline (SVG path data: M L H V Q C Z, font units, y up) -> closed polylines in em units, y down
+  function outline(d, upm) {
+    var t = d.match(/[MLHVQCZ]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [], i = 0, cmd = "", x = 0, y = 0, out = [], cur = null;
+    function num() { return +t[i++]; }
+    function to(px, py) { if (!cur) { cur = [[x / upm, -y / upm]]; out.push(cur); } cur.push([px / upm, -py / upm]); x = px; y = py; }
+    while (i < t.length) {
+      if (/^[A-Z]$/.test(t[i])) { cmd = t[i++]; if (cmd === "Z") { if (cur && cur.length) cur.push(cur[0].slice()); cur = null; } continue; }
+      if (cmd === "M") { x = num(); y = num(); cur = null; cmd = "L"; }
+      else if (cmd === "L") to(num(), num());
+      else if (cmd === "H") to(num(), y);
+      else if (cmd === "V") to(x, num());
+      else if (cmd === "Q" || cmd === "C") {
+        var p = [x, y], q = [num(), num()], r = cmd === "C" ? [num(), num()] : null, e = [num(), num()], k;
+        for (k = 1; k <= 8; k++) {
+          var s = k / 8, m = 1 - s, px, py;
+          if (r) { px = m * m * m * p[0] + 3 * m * m * s * q[0] + 3 * m * s * s * r[0] + s * s * s * e[0]; py = m * m * m * p[1] + 3 * m * m * s * q[1] + 3 * m * s * s * r[1] + s * s * s * e[1]; }
+          else { px = m * m * p[0] + 2 * m * s * q[0] + s * s * e[0]; py = m * m * p[1] + 2 * m * s * q[1] + s * s * e[1]; }
+          to(px, py);
+        }
+      } else i++;
+    }
+    return out;
+  }
+  // closed polylines -> the topmost edge per column (null where the column misses the shape) and its slope there
+  function topEdge(polys, dx) {
+    var x0 = 1e9, x1 = -1e9, segs = [];
+    polys.forEach(function (p) { for (var k = 1; k < p.length; k++) { var a = p[k - 1], b = p[k]; if (a[0] === b[0]) continue; segs.push([a[0], a[1], b[0], b[1]]); x0 = Math.min(x0, a[0], b[0]); x1 = Math.max(x1, a[0], b[0]); } });
+    var n = Math.max(0, Math.ceil((x1 - x0) / dx)), ys = [], sl = [];
+    for (var c = 0; c < n; c++) {
+      var x = x0 + (c + .5) * dx, best = null, bs = 0;
+      for (var j = 0; j < segs.length; j++) {
+        var s = segs[j], lo = Math.min(s[0], s[2]), hi = Math.max(s[0], s[2]); if (x < lo || x >= hi) continue;
+        var m = (s[3] - s[1]) / (s[2] - s[0]), y = s[1] + (x - s[0]) * m;
+        if (best == null || y < best) { best = y; bs = m; }
+      }
+      ys.push(best); sl.push(bs);
+    }
+    return { x0: x0 + .5 * dx, ys: ys, sl: sl };
+  }
+  /* the snow itself. x0, dx: the columns; ys: the top edge per column (y down, null where empty); sl: its slope; T: the
+     deepest snow; seed: the letter (its own steady unevenness). Returns { b: bodies, h: sunlit tops, s: shadows } -
+     polygons [[x, y]...] in the same units. A port of this is christmas_art.settle_snow (the logo's S). */
+  function settle(x0, dx, ys, sl, T, seed) {
+    var n = ys.length, cap = [], out = { b: [], h: [], s: [] }, i;
+    // how much snow the surface can hold: all of it where level (up to ~10 degrees), none from 45 degrees, a smooth fall between
+    for (i = 0; i < n; i++) {
+      if (ys[i] == null) { cap.push(0); continue; }
+      var a = 0, q = 0;   // the slope, smoothed a little (the outline is made of short straight pieces)
+      for (var k = Math.max(0, i - 2); k <= Math.min(n - 1, i + 2); k++) if (ys[k] != null && Math.abs(ys[k] - ys[i]) < T * .5) { a += sl[k]; q++; }
+      var deg = Math.atan(Math.abs(a / q)) * 57.2958, x = x0 + i * dx;
+      var g = deg <= 10 ? 1 : deg >= 45 ? 0 : .5 + .5 * Math.cos(Math.PI * (deg - 10) / 35);
+      cap.push(T * g * (1 + .09 * Math.sin(x / (T * 1.7) + seed * 1.37) + .05 * Math.sin(x / (T * .61) + seed * 2.71)));
+    }
+    // each unbroken stretch of surface (it breaks where the edge ends or drops away - a wall, a gap between strokes)
+    var s0 = 0;
+    while (s0 < n) {
+      if (ys[s0] == null) { s0++; continue; }
+      var s1 = s0; while (s1 + 1 < n && ys[s1 + 1] != null && Math.abs(ys[s1 + 1] - ys[s1]) < T * .5) s1++;
+      stretch(s0, s1); s0 = s1 + 1;
+    }
+    return out;
+
+    function stretch(a, b) {
+      var c = [], w = Math.max(1, Math.round(T * .45 / dx)), K = Math.tan(35 / 57.2958) * dx, eps = T * .04, i, j;
+      for (i = a; i <= b; i++) { var s = 0, q = 0; for (j = Math.max(a, i - w); j <= Math.min(b, i + w); j++) { s += cap[j]; q++; } c[i] = s / q; }
+      // the angle of repose: snow cannot pile up steeper than ~35 degrees from where it thins out to nothing
+      var L = Infinity; for (i = a; i <= b; i++) { L = c[i] <= eps ? 0 : L + K; c[i] = Math.min(c[i], L); }
+      L = Infinity; for (i = b; i >= a; i--) { L = c[i] <= eps ? 0 : L + K; c[i] = Math.min(c[i], L); }
+      i = a;
+      while (i <= b) {
+        if (c[i] <= eps) { i++; continue; }
+        var r0 = i; while (i + 1 <= b && c[i + 1] > eps) i++; var r1 = i; i++;
+        run(r0, r1, a, b, c);
+      }
+    }
+    function run(r0, r1, a, b, c) {
+      var W = (r1 - r0 + 1) * dx, mx = 0, i, j;
+      // a narrow top only holds a low cap
+      var f = Math.min(1, Math.pow(W / (T * 2.6), .6));
+      for (i = r0; i <= r1; i++) { c[i] *= f; mx = Math.max(mx, c[i]); }
+      if (W < T * .7 || mx < T * .2) return;
+      // the snow's top: smoothed, so it fills small dips and thins over bumps, but never below a skin on the letter
+      var yt = [], w = Math.max(1, Math.round(T * .35 / dx));
+      for (i = r0; i <= r1; i++) { var s = 0, q = 0; for (j = Math.max(r0, i - w); j <= Math.min(r1, i + w); j++) { s += ys[j] - c[j]; q++; } yt[i] = Math.min(s / q, ys[i] - c[i] * .35); }
+      var X = function (k) { return x0 + k * dx; };
+      // (only a level top ends in a sharp edge - a rounded top, like the dot of the i, just thins away over its curve)
+      var eL = r0 === a && c[r0] > T * .15 && cap[r0] > T * .4, eR = r1 === b && c[r1] > T * .15 && cap[r1] > T * .4;
+      // a sharp edge: the snow rounds over it and hangs a little past it (and now and then drips)
+      function corner(k, dir) {
+        var xe = X(k) + dir * dx * .5, ye = ys[k], ce = c[k], nb = k + dir, rr = Math.min(ce * .55, W * .3);
+        var ov = ce * .2 + T * .03, dr = ce * .2;
+        if (nb >= 0 && nb < n && ys[nb] != null) dr = Math.min(dr, Math.max(0, ys[nb] - ye) * .5);
+        // where the rounding starts (the top line is left there)
+        var kk = k; while (kk !== (dir > 0 ? r0 : r1) && Math.abs(X(kk) - xe) < rr) kk -= dir;
+        var top = yt[kk], xs = X(kk), yc = top + (ye + dr - top) * .55, up = [], lo = [], N = 7, m;
+        for (m = 0; m <= N; m++) { var ph = Math.PI / 2 * m / N; up.push([xs + dir * (Math.abs(xe + dir * ov - xs)) * Math.sin(ph), yc - (yc - top) * Math.cos(ph)]); }
+        var h = Math.abs(Math.sin(seed * 12.9898 + xe * 78.233) * 43758.5453) % 1, drip = ce > T * .45 && h < .45;
+        for (m = 1; m <= N; m++) {
+          var p2 = Math.PI / 2 * m / N, lx = xe + dir * ov * Math.cos(p2), ly = yc + (ye + dr - yc) * Math.sin(p2);
+          if (drip) ly += ce * .42 * Math.exp(-Math.pow((lx - (xe + dir * ov * .45)) / (ov * .3), 2));
+          lo.push([lx, ly]);
+        }
+        lo.push([xe, ye]);
+        return { k: kk, up: up, lo: lo, xe: xe, ye: ye };
+      }
+      var cl = eL ? corner(r0, -1) : null, cr = eR ? corner(r1, 1) : null;
+      var k0 = cl ? cl.k : r0, k1 = cr ? cr.k : r1, U = [], B = [], body, hi, sh;
+      for (i = k0; i <= k1; i++) U.push([X(i), yt[i], ys[i] - yt[i]]);
+      for (i = r0; i <= r1; i++) B.push([X(i), ys[i] + Math.min(T * .05, c[i] * .5)]);
+      // the ends: rounded over an edge, or thinning out onto the surface
+      var Lup = cl ? cl.up.slice().reverse() : [[X(r0) - dx * .5, ys[r0]]], Llo = cl ? cl.lo.slice().reverse() : [];
+      var Rup = cr ? cr.up : [[X(r1) + dx * .5, ys[r1]]], Rlo = cr ? cr.lo : [];
+      body = Llo.concat(Lup, U.map(function (p) { return [p[0], p[1]]; }), Rup, Rlo, B.slice().reverse());
+      // the sunlit top: the upper ~45% of the snow
+      var top = Lup.concat(U.map(function (p) { return [p[0], p[1]]; }), Rup);
+      var low = top.map(function (p) { var k = Math.round((p[0] - x0) / dx), sy = k < r0 ? ys[r0] : k > r1 ? ys[r1] : ys[k]; return [p[0], p[1] + Math.max(0, sy - p[1]) * .45]; });
+      hi = top.concat(low.reverse());
+      // a soft cool shadow where the snow presses on the letter
+      sh = B.map(function (p, ii) { return [p[0], p[1]]; }).concat(B.map(function (p, ii) { var k = r0 + ii; return [p[0], ys[k] - c[k] * .22]; }).reverse());
+      out.b.push(body); out.h.push(hi); out.s.push(sh);
+    }
+  }
+  // one letter's snow, in em units from its origin on the baseline (cached per letter, font and depth)
+  function glyph(ch, font, T, wt, vec) {
+    var k = font + "|" + ch + "|" + T + (vec ? "|v" : ""); if (gCache[k]) return gCache[k];
     var R = 120, W = R * 2, H = R * 2;
     if (!cv) { cv = D.createElement("canvas"); cv.width = W; cv.height = H; }
     var g = cv.getContext("2d", { willReadFrequently: true });
-    g.clearRect(0, 0, W, H); g.font = font.replace("@", R + "px"); g.textBaseline = "alphabetic"; g.fillStyle = "#000";
-    var ox = R * .3, oy = R * 1.4; g.fillText(ch, ox, oy);
-    var m = g.measureText(ch), asc = (m.fontBoundingBoxAscent || R * .9) / R;
-    var d = g.getImageData(0, 0, W, H).data, tops = [], step = 2;
-    for (var x = 0; x < W; x += step) { var t = null; for (var y = 0; y < H; y++) if (d[(y * W + x) * 4 + 3] > 140) { t = (y - oy) / R; break; } tops.push(t); }
-    return (gCache[k] = { asc: asc, p: snowCap(tops, -ox / R, step / R, T, ch.charCodeAt(0)) });
+    g.font = font.replace("@", R + "px");
+    var m = g.measureText(ch), asc = (m.fontBoundingBoxAscent || R * .9) / R, e;
+    if (vec) {
+      e = topEdge(vec.c, T / 12);
+    } else {
+      g.clearRect(0, 0, W, H); g.textBaseline = "alphabetic"; g.fillStyle = "#000";
+      var ox = R * .3, oy = R * 1.4; g.fillText(ch, ox, oy);
+      var d = g.getImageData(0, 0, W, H).data, ys = [], sl = [], step = 2;
+      for (var x = 0; x < W; x += step) { var t = null; for (var y = 0; y < H; y++) if (d[(y * W + x) * 4 + 3] > 140) { t = (y - oy) / R; break; } ys.push(t); }
+      for (var c = 0; c < ys.length; c++) { var a0 = Math.max(0, c - 2), b0 = Math.min(ys.length - 1, c + 2); while (ys[a0] == null && a0 < c) a0++; while (ys[b0] == null && b0 > c) b0--; sl.push(ys[c] == null || b0 === a0 ? 0 : (ys[b0] - ys[a0]) / ((b0 - a0) * step / R)); }
+      e = { x0: -ox / R, dx: step / R, ys: ys, sl: sl };
+    }
+    return (gCache[k] = { asc: asc, p: settle(e.x0, e.dx || T / 12, e.ys, e.sl, T, ch.charCodeAt(0)) });
+  }
+  // the logo font's own outline of a letter, if the page really draws the letter in that font at about that width
+  function vecGlyph(ch, cs, fs, wpx) {
+    var G = window.SL_MARK_GLYPHS; if (!G || !G.w || !/SL Mark|EB Garamond/i.test(cs.fontFamily)) return null;
+    var wt = parseFloat(cs.fontWeight) || 400, best = null;
+    Object.keys(G.w).forEach(function (w) { if (G.w[w][ch] && (best == null || Math.abs(w - wt) < Math.abs(best - wt))) best = w; });
+    if (best == null || Math.abs(best - wt) > 60) return null;
+    var gl = G.w[best][ch], ls = parseFloat(cs.letterSpacing) || 0, want = gl[0] / (G.upm || 1000) * fs + ls;
+    if (Math.abs(wpx - want) > Math.max(1.5, want * .08)) return null;   // another font is standing in: measure that one
+    var k = best + ch; return vCache[k] || (vCache[k] = { c: outline(gl[1], G.upm || 1000) });
   }
   /* tops: the top edge's y per column (null where empty) -> polygons [[x, y]...] (a port of christmas_art.snow_cap) */
   function snowCap(tops, x0, step, T, seed) {
@@ -158,7 +311,8 @@
     if (!o) { o = D.createElementNS(NS, "svg"); o.setAttribute("class", "xm-snowcap"); o.setAttribute("aria-hidden", "true"); o.innerHTML = '<path class="s"/><path class="h"/><path class="g"/>'; host.appendChild(o); }
     return o;
   }
-  // the snow's three layers: the shaded body, its sunlit top, the glints
+  // the snow's three layers: the body in its faint cool shade, its sunlit top, the soft shadow where it meets the letter
+  // (the snake's name button keeps its own older cap, snowCap: body, top and - unused there - glints)
   function setCap(host, d) {
     var ps = capHost(host).querySelectorAll("path");
     for (var i = 0; i < 3; i++) if (ps[i]) ps[i].setAttribute("d", d[i] || "");
@@ -179,11 +333,11 @@
         if (cs.textTransform === "uppercase") ch = ch.toUpperCase();
         rg.setStart(n, i); rg.setEnd(n, i + 1);
         var r = rg.getBoundingClientRect(); if (!r.width) continue;
-        var G = glyph(ch, font, T), ox = (r.left - hr.left) / sc, base = (r.top - hr.top) / sc + G.asc * fs;
+        var G = glyph(ch, font, T, 0, vecGlyph(ch, cs, fs, r.width / sc)), ox = (r.left - hr.left) / sc, base = (r.top - hr.top) / sc + G.asc * fs;
         var fx = function (x) { return ox + x * fs; }, fy = function (y) { return base + y * fs; };
-        G.p.forEach(function (poly) { parts.push(polyD(poly, fx, fy)); });
-        (G.p.hi || []).forEach(function (poly) { his.push(polyD(poly, fx, fy)); });
-        (G.p.gl || []).forEach(function (poly) { gls.push(polyD(poly, fx, fy)); });
+        G.p.b.forEach(function (poly) { parts.push(polyD(poly, fx, fy)); });
+        G.p.h.forEach(function (poly) { his.push(polyD(poly, fx, fy)); });
+        G.p.s.forEach(function (poly) { gls.push(polyD(poly, fx, fy)); });
       }
     }
     setCap(host, [parts.join(""), his.join(""), gls.join("")]);

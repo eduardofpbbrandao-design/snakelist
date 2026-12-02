@@ -1347,9 +1347,12 @@ html.sl-calm.sl-ev-final10 #sl-ev-banner, html.sl-calm.sl-ev-final10 .sl-ny-card
 
 /* 2. Small wrapped presents along the bottom: in the countdown box's bottom-right corner (under the arrow, clear of the
       numbers) and along the bottom edge of the big countdown panel, under its text. Never take a click. */
-.sl-ev-b-gifts { position: absolute; right: 14px; bottom: 0; width: 132px; height: 48px; pointer-events: none; z-index: 0; opacity: .95; }
+/* (F30, 2 Dec 2026: better-drawn presents, in a small pile resting on the box's bottom edge, just left of the arrow) */
+.sl-ev-b-gifts { position: absolute; right: 66px; bottom: 1px; width: 118px; height: 43px; pointer-events: none; z-index: 0; }
 .sl-ev-banner.sl-ev-dense .sl-ev-b-gifts { display: none; }
-@media (max-width: 760px) { .sl-ev-b-gifts { right: 10px; width: 96px; height: 35px; } }
+/* (phones: the arrow sits up in the corner, so the pile goes right into the corner, clear of the seconds) */
+@media (max-width: 760px) { .sl-ev-b-gifts { right: 8px; width: 76px; height: 28px; } }
+@media (min-width: 761px) and (max-width: 900px) { .sl-ev-b-gifts { right: 56px; width: 78px; height: 29px; } }
 .sl-ev-hero .sl-ev-gifts { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 40px; pointer-events: none; z-index: 1; }
 .sl-ev-hero:has(.sl-ev-gifts) .sl-ev-hx-in { padding-bottom: 50px; }
 .sl-ev-hero .sl-ev-gifts-n { display: none; }
