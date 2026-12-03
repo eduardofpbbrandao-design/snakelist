@@ -46,10 +46,13 @@ var DEFS=[
  {key:"3d",label:"3D snake realism",about:"Reshaped 3D snakes: heads, necks, bodies and tails by body plan, eyes in sockets, less plastic skin",
   live:function(){return true}},
  // snakelist-synced.html (sl-mobile-css + the map's size): read from the class on <html>, so it starts with the next page load
+ // snakelist-synced.html script#sl-sightings2 (v6.63, F64/F67): read from the class on <html>, so it starts with the next page load
+ {key:"sightings2",label:"Sightings: other photos and posting",about:"Mark seen gets See other photos (iNaturalist and SnakeList, labelled) and Post sighting; a Sightings button on the home screen shows sightings as cards, with filters",
+  live:function(){return false}},
  {key:"mobile",label:"Phones and tablets",about:"A shorter header on phones and on a phone held sideways (the tabs and the search on the first screen), the Map tab bringing the whole map onto the screen, and a taller map on an upright iPad",
   live:function(){return false}}
 ];
-var ALL=["opening","design","tutorial","finale","country","spot","sightings","3d","mobile"],MENU=PRE+"menu";
+var ALL=["opening","design","tutorial","finale","country","spot","sightings","3d","mobile","sightings2"],MENU=PRE+"menu";
 function def(k){for(var i=0;i<DEFS.length;i++)if(DEFS[i].key===k)return DEFS[i];return null}
 function on(k){try{return S.getItem(PRE+k)==="1"}catch(e){return false}}
 function emit(){try{document.dispatchEvent(new CustomEvent("sl-previews-changed"))}catch(e){}}

@@ -9,6 +9,9 @@ rules_version = '2';
 //   eventProgress/{uid}/...    Advent Calendar claims and seasonal achievements (events preview)
 //   promoClaims/{uid}/...      once-per-account promotions (the Anniversary free period)
 //   prefs/{uid}                small settings saved to the account (cursor customization)
+//   photoSubmissions/{id}      "Send to creator": a photo someone sends in (create-only; nobody but admins reads it)
+//   sightings/{id}             "Post sighting" (sightings preview): public posts, read by everyone unless hidden after a report
+//   sightingReports/{id}       reports of a posted sighting (create-only; admins read them and decide)
 //   customers/{uid}/...        SnakeList Plus: written ONLY by our Cloud Functions (firebase/functions, Admin SDK)
 //   stripeEvents/{id}          webhook events already handled (server only, nobody can read or write it)
 //
@@ -146,6 +149,80 @@ service cloud.firestore {
       allow read: if isUser(uid);
       allow write: if isUser(uid) && request.resource.data.keys().hasOnly(['cursor', 'updated'])
                    && (!('cursor' in request.resource.data) || (request.resource.data.cursor is map && request.resource.data.cursor.size() <= 4));
+    }
+
+    // ---------------------------------------------------------------- photos sent to the creator (v6.63, F62)
+    // Signed in only, create-only, the sender's own uid, "I took this photo and SnakeList may use it" ticked, a JPEG data URL
+    // under ~900 KB (the app makes it smaller first). Nobody can read, change or delete them except an admin
+    // (tools/check_photo_submissions.py reads them with an admin login, which ignores these rules).
+    // a photo: "" (none, only where `empty`) or a JPEG data URL of at most `max` characters
+    function validJpeg(p, max, empty) {
+      return p is string && p.size() <= max && ((empty && p.size() == 0) || (p.size() > 100 && p[0:23] == 'data:image/jpeg;base64,'));
+    }
+    match /photoSubmissions/{id} {
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['uid', 'species', 'sci', 'common', 'photo', 'consent', 'takenOn', 'at', 'ver'])
+                    && request.resource.data.keys().hasAll(['uid', 'species', 'photo', 'consent', 'at'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.consent == true
+                    && request.resource.data.at == request.time
+                    && request.resource.data.species is string && request.resource.data.species.size() > 0 && request.resource.data.species.size() <= 80
+                    && (!('sci' in request.resource.data) || (request.resource.data.sci is string && request.resource.data.sci.size() <= 100))
+                    && (!('common' in request.resource.data) || (request.resource.data.common is string && request.resource.data.common.size() <= 100))
+                    && (!('takenOn' in request.resource.data) || (request.resource.data.takenOn is string && request.resource.data.takenOn.size() <= 10))
+                    && (!('ver' in request.resource.data) || (request.resource.data.ver is string && request.resource.data.ver.size() <= 12))
+                    && validJpeg(request.resource.data.photo, 900000, false);
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // ---------------------------------------------------------------- posted sightings (v6.63 sightings preview, F64)
+    // a coordinate rounded to 2 decimals at most (~1 km) - the app rounds venomous snakes' places to 1 decimal (~10 km)
+    function rounded(x) { return x is number && math.abs(x * 100 - math.round(x * 100)) < 0.000001; }
+    function validSighting(d) {
+      return d.keys().hasOnly(['uid', 'name', 'species', 'sci', 'common', 'when', 'place', 'cond', 'photo', 'lat', 'lng', 'at', 'hidden', 'reports'])
+        && d.keys().hasAll(['uid', 'name', 'species', 'when', 'place', 'cond', 'photo', 'at', 'hidden', 'reports'])
+        // the nickname the person chose: letters, numbers, spaces, _ . - (never an email: no @)
+        && d.name is string && d.name.matches('^[A-Za-z0-9 _.-]{2,24}$')
+        && d.species is string && d.species.size() > 0 && d.species.size() <= 80
+        && (!('sci' in d) || (d.sci is string && d.sci.size() <= 100))
+        && (!('common' in d) || (d.common is string && d.common.size() <= 100))
+        // the date: "" (I don't know), a year, a month or a day
+        && d.when is string && (d.when == '' || d.when.matches('^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$'))
+        // the place: "" (I don't know) or its name
+        && d.place is string && d.place.size() <= 120
+        && d.cond in ['alive', 'dead']
+        && validJpeg(d.photo, 650000, true)
+        && (!('lat' in d) || d.lat == null || (rounded(d.lat) && d.lat >= -90 && d.lat <= 90))
+        && (!('lng' in d) || d.lng == null || (rounded(d.lng) && d.lng >= -180 && d.lng <= 180))
+        && d.hidden is bool && d.reports is int;
+    }
+    function reportPath(post) { return /databases/$(database)/documents/sightingReports/$(post + '_' + request.auth.uid); }
+    match /sightings/{id} {
+      // everyone (signed in or not) sees the visible ones; a hidden one (reported) only its owner and the admins
+      allow read: if resource.data.hidden == false || isUser(resource.data.uid) || isAdmin();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.at == request.time
+                    && request.resource.data.hidden == false && request.resource.data.reports == 0 && validSighting(request.resource.data);
+      allow update: if
+        // the owner may correct the description (not who, which snake, when it was posted, or its report state)
+        (isUser(resource.data.uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'when', 'place', 'cond', 'lat', 'lng'])
+           && validSighting(request.resource.data))
+        // anyone else signed in may report it once: it is hidden until an admin checks it (written together with its report)
+        || (signedIn() && !isUser(resource.data.uid)
+           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden', 'reports'])
+           && request.resource.data.hidden == true && request.resource.data.reports == resource.data.reports + 1
+           && !exists(reportPath(id)) && existsAfter(reportPath(id)))
+        // an admin decides: shown again (hidden false) or kept hidden
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden', 'reports']));
+      allow delete: if isUser(resource.data.uid) || isAdmin();
+    }
+    match /sightingReports/{rid} {
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['post', 'uid', 'at'])
+                    && request.resource.data.uid == request.auth.uid && request.resource.data.at == request.time
+                    && request.resource.data.post is string && rid == request.resource.data.post + '_' + request.auth.uid
+                    && exists(/databases/$(database)/documents/sightings/$(request.resource.data.post));
+      allow read, delete: if isAdmin();
+      allow update: if false;
     }
 
     // ---------------------------------------------------------------- payments (Cloud Functions + Stripe)

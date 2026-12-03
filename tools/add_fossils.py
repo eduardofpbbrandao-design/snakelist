@@ -67,7 +67,7 @@ def card_html(sp):
         '<div class="card-tags">' + tags + '</div>'
         '<div class="wish-row"><button class="wish-btn" type="button" aria-label="Want to see this snake">'
         '<span class="wish-off">&#9734; Want to see</span><span class="wish-on">&#9733; Want to see</span></button></div>'
-        '<div class="card-bottom"><button class="note-btn" type="button" aria-label="Log the date and place you saw this"></button>'
+        '<div class="card-bottom"><button class="note-btn" type="button" aria-label="Description: log the date and place you saw this"></button>'
         '<span class="photo-btn" role="button" tabindex="0" aria-label="Add your own photo">'
         '<button type="button" class="photo-btn-clear" aria-label="Remove photo">&times;</button></span>'
         '<button class="map-btn" type="button">See more info</button>'

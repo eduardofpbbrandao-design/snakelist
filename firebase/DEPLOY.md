@@ -27,6 +27,16 @@ Firestore -> **Start collection** `admins` -> Document ID = Eduardo's **User UID
 copy the UID of his account) -> one field, e.g. `role` = `creator`. Nobody can create or change `admins`
 from the app.
 
+## 3b. Send to creator + posted sightings (v6.63) - deploy the rules again
+
+`firestore.rules` now also has `photoSubmissions` (Send to creator: signed-in, create-only, "I took this photo"
+ticked, JPEG under ~900 KB, nobody but admins reads them), `sightings` (Post sighting - the sightings preview:
+public read of visible posts, nickname only, owner edits/deletes, places rounded) and `sightingReports`.
+Until these rules are deployed, Send to creator and Post sighting answer "permission denied". Same command as in 2:
+`cd firebase && firebase deploy --only firestore:rules`. The queries need no extra indexes.
+To see whether anyone sent a photo: `python3 tools/check_photo_submissions.py` (after `gcloud auth login` with the
+project owner's account), or Firebase console -> Firestore Database -> Data -> `photoSubmissions`.
+
 ## 4. Optional: run the rules tests first (needs Java 11+)
 
 ```bash

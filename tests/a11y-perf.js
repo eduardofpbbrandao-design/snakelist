@@ -45,7 +45,7 @@ const AE = () => { const a = document.activeElement; return a ? a.tagName.toLowe
 async function axCount(p, cdp) {
   const ax = await cdp.send('Accessibility.getFullAXTree');
   const nodes = ax.nodes.filter((n) => !n.ignored);
-  const drawnWords = nodes.filter((n) => n.role && n.role.value === 'StaticText' && /^\+ (date & place|photo)$/.test((n.name && n.name.value) || '')).length;
+  const drawnWords = nodes.filter((n) => n.role && n.role.value === 'StaticText' && /^\+ (date & place|Description|photo)$/.test((n.name && n.name.value) || '')).length;
   return { n: nodes.length, drawnWords };
 }
 
