@@ -12,8 +12,8 @@
   var XM = window.XM || (window.XM = { forced: !!window.SL_XMAS_FORCE });
   var ART = window.XM_ART || {};
   /* F38 (3 Dec 2026, Eduardo: "don't make all the santa hats on the snakes the same"): a family of hats (XM_ART.hatSvgs for
-     the photos, hatMinis for the little species snakes - tilt, droop, colour, fur trim, pompom, sometimes holly, a bell or a
-     snowflake). Each snake always gets the same one, picked from its id (a photo-hats.json entry may name one with "v"). */
+     the photos, hatMinis for the little species snakes - F65: always a classic red Santa hat - only its size, tilt, droop, pompom and
+     fur-trim thickness change). Each snake always gets the same one, picked from its id (a photo-hats.json entry may name one with "v"). */
   function hatIx(id, n) { var h = 2166136261; id = String(id || ""); for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return n ? (h >>> 0) % n : 0; }
   ART.hatFor = function (id, P) {
     var L = ART.hatSvgs; if (!L || !L.length) return ART.hatSvg || "";
@@ -67,7 +67,7 @@
     var t = D.createElementNS(NS, "g"); t.setAttribute("style", op); t.innerHTML = ART.hat; head.appendChild(t);
     // the snow settled on the S (F29): its body in a faint cool shade, the sunlit top, the soft shadow where it lies
     if (ART.ssnow) {
-      var sn = D.createElementNS(NS, "g"); sn.setAttribute("class", "xm-ssnow"); sn.setAttribute("style", op);
+      var sn = D.createElementNS(NS, "g"); sn.setAttribute("class", "xm-ssnow"); sn.setAttribute("style", "opacity:calc(var(--xm-hat-o,1) * var(--xm-ssnow-o,1))"); // (F68: a logo whose snow is falling for real hides this still copy)
       var sv = typeof ART.ssnow === "string" ? [ART.ssnow] : ART.ssnow;
       ["#e3eaf0", "#fdfdfb", "#c4d2dd"].forEach(function (f, i) { if (!sv[i]) return; var s = D.createElementNS(NS, "path"); s.setAttribute("d", sv[i]); s.setAttribute("fill", f); if (i === 2) s.setAttribute("opacity", ".55"); sn.appendChild(s); });
       g.appendChild(sn);
@@ -389,9 +389,323 @@
       if (busy()) { snowAll(); return; }
       SNOW_SPOTS.forEach(function (s) { [].forEach.call(D.querySelectorAll(s[0]), function (h) { snowText(h, s[1], s[2]); }); });
       [].forEach.call(D.querySelectorAll(PILLS), snowPill);
+      simAll(); // F68: the snowfall that builds the caps (from the caps just laid)
     }, 60);
   }
   XM.snowLetters = snowAll;
+  /* ================= F68: real snow physics on the logos =================
+     (3 Dec 2026, Eduardo: "improve the snow physics. 20th time I tell you.") The snow on the logo is no longer a cap that
+     is simply there: snowflakes fall around the logo and the cap is BUILT by them. One small canvas over each logo (the
+     header's and the cover's wordmark, with the snake S) holds:
+       - the snowfall near the logo: flakes at different depths (far ones small, slow and faint and they pass behind; near
+         ones bigger and faster), drifting on the same gusting breeze as the cover's snow, each with its own flutter;
+       - the pile: every top that can hold snow (the very shape the static cap was worked out for - xmas.js settle() and
+         christmas_art.settle_snow - so the finished pile IS that cap) is a row of columns with a depth. A near flake that
+         reaches the snow's surface lands and adds a little to the depth there (spread over its neighbours), and fine powder
+         too small to see settles all the time - so the logo starts with a light dusting and is fully capped after ~15 s;
+       - the angle of repose: where the pile would stand steeper than snow can, it slumps down onto the lower side; a top
+         that is full sheds what lands on it - the extra slides along the snow to the edge and drops off as a little crumb
+         (on a slope the cap thins out, so flakes landing there slide straight off);
+       - soft settling: what is drawn eases towards the pile's real depth, so nothing ever pops;
+       - the pointer (or a finger): it pushes the falling flakes aside, and brushing over a letter knocks a puff of snow off
+         it (the crumbs fall away), and then the snow there slowly builds up again.
+     Cheap: per logo one canvas for the pile (redrawn only while it changes) and one for the flakes; requestAnimationFrame
+     only while a logo is on screen and the tab is visible; nothing on the page is measured per frame. With reduce motion
+     (or SnakeList's calm mode) none of this runs - the finished cap is shown, still. */
+  var SIM_HOSTS = ".sl-header .sl-titletext, .intro-title, .hero-mark";
+  var SIMS = [], simRaf = 0, simLast = 0, PTR = { x: -1e4, y: -1e4, vx: 0, vy: 0, t: 0 };
+  var SIM_FILL_S = 15;   // the seconds a bare logo takes to be fully capped
+  function simColor(el, fb) { try { var c = getComputedStyle(el).fill; return c && c !== "none" ? c : fb; } catch (e) { return fb; } }
+  function simBuild(host) {
+    var old = null; for (var i = 0; i < SIMS.length; i++) if (SIMS[i].host === host) { old = SIMS[i]; break; }
+    if (still() || !host.isConnected || !host.offsetWidth) { if (old) simKill(old); return; }
+    var capSvg = host.querySelector(":scope > .xm-snowcap"); if (!capSvg) return;
+    var hr = host.getBoundingClientRect(), sc = hr.width / host.offsetWidth || 1;
+    var ow = host.offsetWidth, oh = host.offsetHeight, PAD = 26, TOP = Math.round(Math.max(44, Math.min(120, oh * .95))), BOT = 18;
+    var W = ow + PAD * 2, H = oh + TOP + BOT, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // what can hold snow: the cap's own shapes (the letters' snow, and the snow on the snake S), drawn once
+    var layers = [], lp = capSvg.querySelectorAll("path");
+    [["s", "#ebf1f6", 1], ["h", "#fdfdfb", 1], ["g", "#c4d2dd", .4], ["k", "#ffffff", 1]].forEach(function (L, ix) {
+      var p = lp[ix]; if (!p || !p.getAttribute("d")) return;
+      var op = 1; try { op = +getComputedStyle(p).opacity; } catch (e) {}
+      layers.push({ d: p.getAttribute("d"), m: null, fill: simColor(p, L[1]), op: isFinite(op) ? op : L[2], body: ix === 0 });
+    });
+    var sSvg = host.querySelector("svg.snake-s"), ss = D.querySelector("#mark-snake .xm-ssnow");
+    if (sSvg && ss && sSvg.getScreenCTM) {
+      var M = sSvg.getScreenCTM(), g = D.getElementById("mark-snake");
+      if (M && g) {
+        var gt = g.transform && g.transform.baseVal && g.transform.baseVal.consolidate(); if (gt) M = M.multiply(gt.matrix);
+        // screen -> the host's own (unscaled) coordinates
+        var Lm = new DOMMatrix().scale(1 / sc, 1 / sc).translate(-hr.left, -hr.top).multiply(M);
+        [].forEach.call(ss.querySelectorAll("path"), function (p, ix) {
+          layers.push({ d: p.getAttribute("d"), m: Lm, fill: p.getAttribute("fill") || "#fff", op: +(p.getAttribute("opacity") || 1), body: ix === 0 });
+        });
+      }
+    }
+    if (!layers.some(function (l) { return l.body; })) { if (old) simKill(old); return; }
+    function put(g2, l, k) { // a layer onto a canvas whose own units are the host's, k pixels per unit
+      var m = l.m || new DOMMatrix();
+      m = new DOMMatrix().scale(k, k).translate(PAD, TOP).multiply(m);
+      g2.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
+    }
+    // 1. the cells: each column's unbroken stretch(es) of cap - its top, its bottom (where it lies) and so its depth
+    var VS = 4, rc = D.createElement("canvas"); rc.width = W; rc.height = H * VS;
+    var rg = rc.getContext("2d", { willReadFrequently: true });
+    layers.forEach(function (l) {
+      if (!l.body) return; var m = (l.m || new DOMMatrix());
+      m = new DOMMatrix().scale(1, VS).translate(PAD, TOP).multiply(m);
+      rg.setTransform(m.a, m.b, m.c, m.d, m.e, m.f); rg.fillStyle = "#000"; rg.fill(new Path2D(l.d));
+    });
+    var px = rg.getImageData(0, 0, W, H * VS).data, cells = [], byCol = [];
+    for (var x = 0; x < W; x++) {
+      var list = [], inRun = false, top = 0;
+      for (var y = 0; y <= H * VS; y++) {
+        var on = y < H * VS && px[(y * W + x) * 4 + 3] > 96;
+        if (on && !inRun) { inRun = true; top = y; }
+        else if (!on && inRun) { inRun = false; var t = top / VS, b = y / VS; if (b - t >= .5) { var c = { x: x, top: t, bot: b, cap: b - t, h: 0, hd: 0, L: -1, R: -1 }; c.i = cells.length; cells.push(c); list.push(c.i); } }
+      }
+      byCol.push(list);
+    }
+    if (!cells.length) { if (old) simKill(old); return; }
+    // the neighbours: the stretch next door that lies at about the same height (none: an edge - snow falls off there)
+    function link(a, colB, side) {
+      var best = -1, bd = 1e9;
+      (byCol[colB] || []).forEach(function (j) { var c = cells[j], d = Math.abs(c.bot - a.bot) + Math.abs(c.top - a.top) * .3; if (c.bot >= a.top - 1 && c.top <= a.bot + 1 && d < bd) { bd = d; best = j; } });
+      a[side] = best;
+    }
+    cells.forEach(function (c) { link(c, c.x - 1, "L"); link(c, c.x + 1, "R"); });
+    // 2. the finished cap's look (its body, sunlit top, shadow, glints), from which the pile is drawn column by column
+    var art = D.createElement("canvas"); art.width = Math.ceil(W * dpr); art.height = Math.ceil(H * dpr);
+    var ag = art.getContext("2d");
+    layers.forEach(function (l) {
+      put(ag, l, dpr); ag.globalAlpha = l.op; ag.fillStyle = l.fill;
+      if (l.body) { ag.shadowColor = "rgba(16,44,30,.38)"; ag.shadowOffsetY = .8 * dpr * sc; ag.shadowBlur = 1.2 * dpr; }
+      ag.fill(new Path2D(l.d)); ag.shadowColor = "transparent"; ag.shadowBlur = 0; ag.shadowOffsetY = 0;
+    });
+    ag.globalAlpha = 1;
+    var S = old || { host: host, flakes: [], crumbs: [], sliders: [], on: true, t: 0, fill0: 0, spawnAcc: 0 };
+    var keep = old ? simFill(old) : .05;   // (a new logo starts with a light dusting)
+    S.W = W; S.H = H; S.PAD = PAD; S.TOP = TOP; S.dpr = dpr; S.sc = sc; S.cells = cells; S.byCol = byCol; S.art = art; S.dirty = true;
+    S.V = cells.reduce(function (a, c) { return a + c.cap; }, 0);
+    cells.forEach(function (c) { c.h = c.hd = c.cap * keep; });
+    if (!old) {
+      host.classList.add("xm-simon");
+      var wrap = D.createElement("div"); wrap.className = "xm-sim"; wrap.setAttribute("aria-hidden", "true");
+      S.pc = D.createElement("canvas"); S.pc.className = "xm-sim-pile"; S.fc = D.createElement("canvas"); S.fc.className = "xm-sim-fl";
+      wrap.appendChild(S.pc); wrap.appendChild(S.fc); host.appendChild(wrap); S.wrap = wrap;
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { S.on = es[es.length - 1].isIntersecting; simKick(); }, { rootMargin: "40px" }).observe(host);
+      SIMS.push(S);
+    }
+    S.wrap.style.cssText = "left:" + (-PAD) + "px;top:" + (-TOP) + "px;width:" + W + "px;height:" + H + "px";
+    [S.pc, S.fc].forEach(function (c) { c.width = Math.ceil(W * dpr); c.height = Math.ceil(H * dpr); });
+    S.pg = S.pc.getContext("2d"); S.fg = S.fc.getContext("2d");
+    S.flakes = S.flakes.filter(function (f) { return f.x < W && f.y < H; });
+    simKick();
+  }
+  function simKill(S) {
+    var i = SIMS.indexOf(S); if (i >= 0) SIMS.splice(i, 1);
+    if (S.wrap) S.wrap.remove(); S.host.classList.remove("xm-simon");
+  }
+  function simFill(S) { var a = 0; S.cells.forEach(function (c) { a += Math.min(c.h, c.cap); }); return S.V ? a / S.V : 0; }
+  // snow arriving at cell c: it lies there (spread a little to the sides); what it cannot hold goes on down the pile
+  function simAdd(S, c, v, spread) {
+    var C = S.cells, w = spread ? [1, .55, .2] : [1], tot = 0, k, j, parts = [];
+    parts.push([c, w[0]]); tot += w[0];
+    for (k = 1; k < w.length; k++) {
+      j = c; for (var s = 0; s < k && j && j.L >= 0; s++) j = C[j.L]; if (j && j !== c && s === k) { parts.push([j, w[k]]); tot += w[k]; }
+      j = c; for (s = 0; s < k && j && j.R >= 0; s++) j = C[j.R]; if (j && j !== c && s === k) { parts.push([j, w[k]]); tot += w[k]; }
+    }
+    parts.forEach(function (p) { p[0].h += v * p[1] / tot; });
+  }
+  // the pile, one step: too steep - it slumps to the lower side; too full - the extra slides off towards an edge
+  function simRelax(S) {
+    var C = S.cells, K = 1.35;
+    for (var it = 0; it < 2; it++) for (var i = 0; i < C.length; i++) {
+      var a = C[i];
+      if (a.h > a.cap + .02) {
+        var ex = a.h - a.cap; a.h = a.cap;
+        var nl = a.L >= 0 ? C[a.L] : null, nr = a.R >= 0 ? C[a.R] : null;
+        var sl = nl ? nl.bot - nl.h : -1e9, sr = nr ? nr.bot - nr.h : -1e9;   // the lower surface (bigger y) is downhill
+        var to = (nl && nl.h < nl.cap - .02 && (!nr || nr.h >= nr.cap - .02 || sl >= sr)) ? nl : (nr && nr.h < nr.cap - .02) ? nr : null;
+        if (to) { to.h += ex; continue; }
+        // all full round here: it slides along the snow to the nearer edge and falls off there
+        S.sliders.push({ c: a, dir: (!nl ? -1 : !nr ? 1 : (simEdgeDist(S, a, -1) < simEdgeDist(S, a, 1) ? -1 : 1)), x: a.x, v: 14 + Math.random() * 18, m: ex });
+        continue;
+      }
+      if (a.R >= 0 && a.h > .05) {
+        var b = C[a.R], d = (b.bot - b.h) - (a.bot - a.h);
+        if (d > K && b.h < b.cap) { var m = Math.min(a.h, (d - K) / 2, b.cap - b.h); a.h -= m; b.h += m; S.dirty = true; }
+      }
+      if (a.L >= 0 && a.h > .05) {
+        var b2 = C[a.L], d2 = (b2.bot - b2.h) - (a.bot - a.h);
+        if (d2 > K && b2.h < b2.cap) { var m2 = Math.min(a.h, (d2 - K) / 2, b2.cap - b2.h); a.h -= m2; b2.h += m2; S.dirty = true; }
+      }
+    }
+  }
+  function simEdgeDist(S, c, dir) { var n = 0; while (c && n < 400) { var j = dir < 0 ? c.L : c.R; if (j < 0) return n; c = S.cells[j]; n++; } return n; }
+  function simStep(S, dt, t, rdt) {
+    var W = S.W, H = S.H, C = S.cells, wind = breeze(t), i, f;
+    // fine powder, too small to see, settles everywhere all the time (most of the cap's growth; it also mends a brushed spot)
+    var fine = (rdt || dt) / SIM_FILL_S * .85;   // (real time, so a slow device still caps in ~15 s)
+    for (i = 0; i < C.length; i++) { var c = C[i]; if (c.h < c.cap) c.h = Math.min(c.cap, c.h + c.cap * fine); }
+    // new flakes at the top of the snowfall
+    // once the cap is whole and nobody has touched it for a while, the snowfall thins to a light flurry (less work for the page)
+    if (!S.fullChk || t - S.fullChk > .5) { S.fullChk = t; S.full = simFill(S) > .99; }
+    var calm = S.full && performance.now() - (S.actAt || 0) > 8000;
+    S.spawnAcc += dt * Math.max(10, W * .09) * (calm ? .3 : 1);
+    while (S.spawnAcc >= 1) {
+      S.spawnAcc -= 1;
+      var z = Math.pow(Math.random(), .9), near = z > .42;
+      S.flakes.push({ x: Math.random() * (W + 60) - 30, y: -6 - Math.random() * 10, z: z, near: near,
+        si: Math.min(FSTEP.length - 1, Math.floor((near ? 2.5 : 0) + z * 5 + Math.random() * 1.4)),
+        v: 10 + z * 34 + Math.random() * 8, a: .35 + z * .55, ph: Math.random() * 6.28, sw: .7 + Math.random() * 1.3, amp: 1 + z * 4,
+        wd: .35 + z * .8, vx: 0, vy: 0, py: -20 });
+    }
+    // the flakes: falling, drifting, fluttering, pushed aside by the pointer; a near one that reaches the snow lands on it
+    var P = PTR, pon = performance.now() - P.t < 1200, ploc = pon ? simLocal(S, P.x, P.y) : null;
+    var keepF = [];
+    for (i = 0; i < S.flakes.length; i++) {
+      f = S.flakes[i];
+      var ux = wind * f.wd, uy = f.v;
+      if (ploc) {
+        var dx = f.x - ploc.x, dy = f.y - ploc.y, d = Math.sqrt(dx * dx + dy * dy), R = 48;
+        if (d < R && d > .01) { var k = (1 - d / R) * (1 - d / R); f.vx += dx / d * k * 1400 * dt; f.vy += dy / d * k * 700 * dt; }
+      }
+      var damp = Math.exp(-2.6 * dt); f.vx *= damp; f.vy *= damp;
+      f.py = f.y; f.x += (ux + f.vx) * dt; f.y += (uy + f.vy) * dt;
+      var fx = f.x + Math.sin(t * f.sw + f.ph) * f.amp;
+      if (f.near && f.y > 0) {
+        var col = S.byCol[Math.round(fx)], landed = false;
+        if (col) for (var j = 0; j < col.length; j++) {
+          var cc = C[col[j]], surf = cc.bot - cc.h;
+          if (f.py <= surf + .5 && f.y >= surf - .5) { landed = true; simAdd(S, cc, (.25 + f.z * .6) * (1 + cc.cap * .12), true); break; }
+        }
+        if (landed) continue;
+      }
+      if (f.y > H + 8 || f.x < -40 || f.x > W + 40) continue;
+      keepF.push(f);
+    }
+    S.flakes = keepF;
+    simRelax(S);
+    // what slides off: along the snow to the edge, then a crumb that drops
+    var keepS = [];
+    for (i = 0; i < S.sliders.length; i++) {
+      var s = S.sliders[i]; s.x += s.dir * s.v * dt;
+      while (s.c && Math.abs(s.x - s.c.x) >= 1) {
+        var nj = s.dir < 0 ? s.c.L : s.c.R;
+        if (nj < 0) { S.crumbs.push({ x: s.c.x + s.dir * .8, y: s.c.bot - s.c.h - .6, vx: s.dir * s.v * 1.2, vy: 4, r: Math.min(1.6, .55 + s.m * .5), a: .95 }); s.c = null; break; }
+        var nc = C[nj]; if (nc.h < nc.cap - .05) { nc.h += s.m; S.dirty = true; s.c = null; break; }
+        s.c = nc;
+      }
+      if (s.c) { s.y = s.c.bot - s.c.h - .6; keepS.push(s); }
+    }
+    S.sliders = keepS.slice(-60);
+    // crumbs: falling with gravity, fading as they go
+    var keepC = [];
+    for (i = 0; i < S.crumbs.length; i++) {
+      var q = S.crumbs[i]; q.vy += 520 * dt; q.vx *= Math.exp(-1.2 * dt); q.x += q.vx * dt; q.y += q.vy * dt; q.a -= dt * .5;
+      if (q.y < H + 6 && q.a > 0) keepC.push(q);
+    }
+    S.crumbs = keepC.slice(-160);
+    // soft settling: the drawn depth eases towards the real one
+    var e = 1 - Math.exp(-dt * 5), mv = false;
+    for (i = 0; i < C.length; i++) { var c2 = C[i], tg = Math.min(c2.h, c2.cap); if (Math.abs(tg - c2.hd) > .01) { c2.hd += (tg - c2.hd) * e; mv = true; } }
+    if (mv) S.dirty = true;
+  }
+  // a page point -> this logo's canvas units
+  function simLocal(S, cx, cy) {
+    if (!S.rect || performance.now() - S.rectAt > 120) { S.rect = S.host.getBoundingClientRect(); S.rectAt = performance.now(); }
+    return { x: (cx - S.rect.left) / S.sc + S.PAD, y: (cy - S.rect.top) / S.sc + S.TOP };
+  }
+  // the pointer brushing over a letter knocks a puff of its snow off
+  function simBrush(S, x0, y0, x1, y1, sp) {
+    var C = S.cells, n = Math.max(1, Math.ceil(Math.abs(x1 - x0) / 2)), hit = 0;
+    for (var s = 0; s <= n; s++) {
+      var x = x0 + (x1 - x0) * s / n, y = y0 + (y1 - y0) * s / n;
+      for (var cx = Math.round(x - 7); cx <= Math.round(x + 7); cx++) {
+        var col = S.byCol[cx]; if (!col) continue;
+        for (var j = 0; j < col.length; j++) {
+          var c = C[col[j]]; if (c.h < .3 || c.brushT > performance.now() - 250) continue;
+          var surf = c.bot - c.h; if (y < surf - 12 || y > c.bot + 8) continue;
+          var w = Math.exp(-Math.pow((cx - x) / 4.2, 2)), m = c.h * Math.min(.9, .45 + sp / 1200) * w; if (m < .15) continue;
+          c.h -= m; c.brushT = performance.now(); hit += m; S.dirty = true; S.actAt = c.brushT; S.full = false;
+          var nc = Math.min(4, Math.ceil(m / .9));
+          for (var k = 0; k < nc; k++) S.crumbs.push({ x: cx + Math.random() - .5, y: surf + Math.random() * m, vx: PTR.vx / S.sc * .22 + (Math.random() - .5) * 40, vy: -30 - Math.random() * 50, r: .6 + Math.random() * 1.1, a: 1 });
+        }
+      }
+    }
+    return hit;
+  }
+  function simDraw(S) {
+    var dpr = S.dpr, C = S.cells;
+    var nowD = performance.now();
+    if (S.dirty && !(nowD - (S.pileAt || 0) < 50)) {
+      S.dirty = false; S.pileAt = nowD;
+      var g = S.pg; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S.pc.width, S.pc.height);
+      // the pile: each column shows the top of the finished cap's look, as deep as the snow lying there now
+      for (var i = 0; i < C.length; i++) {
+        var c = C[i], fr = c.cap ? c.hd / c.cap : 0, wsum = 1, nb, side, step;
+        // the depth drawn is smoothed with the neighbours' (as a share of each one's full depth), so the pile's edge is soft, not spiky
+        for (side = 0; side < 2; side++) { nb = c; for (step = 1; step <= 2; step++) { var nj2 = side ? nb.R : nb.L; if (nj2 < 0) break; nb = C[nj2]; var wt = step === 1 ? .6 : .25; fr += (nb.cap ? nb.hd / nb.cap : 0) * wt; wsum += wt; } }
+        fr = Math.min(1, fr / wsum); var hd = fr * c.cap; if (hd < .12) continue;
+        // a column of the finished cap's top, as deep as the snow here (with its soft anti-aliased rims: 1.5 above, 1 below)
+        var sy = c.top - 1.5, dy = c.bot - hd - 1.5, sh = (hd + 3.5) * dpr;   // (and its shadow, 2 below)
+        g.drawImage(S.art, c.x * dpr, sy * dpr, dpr, sh, c.x * dpr, dy * dpr, dpr, sh);
+        // at a pile's end, the column beyond carries the cap's soft rim too
+        if (c.L < 0) g.drawImage(S.art, (c.x - 1) * dpr, sy * dpr, dpr, sh, (c.x - 1) * dpr, dy * dpr, dpr, sh);
+        if (c.R < 0) g.drawImage(S.art, (c.x + 1) * dpr, sy * dpr, dpr, sh, (c.x + 1) * dpr, dy * dpr, dpr, sh);
+      }
+    }
+    var f = S.fg, sp = flakeSprites(), t = performance.now() / 1000;
+    f.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, S.fc.width, S.fc.height); f.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (var k = 0; k < S.flakes.length; k++) {
+      var q = S.flakes[k], im = sp.sharp[q.si], x = q.x + Math.sin(t * q.sw + q.ph) * q.amp;
+      // flakes come out of the air softly at the top of the snowfall and go softly at its foot
+      var fade = Math.min(1, (q.y + 8) / 34) * Math.min(1, (S.H - q.y) / 22);
+      if (fade <= 0) continue; f.globalAlpha = q.a * fade; f.drawImage(im.c, x - im.s, q.y - im.s);
+    }
+    f.globalAlpha = 1; f.fillStyle = "#fff";
+    S.sliders.forEach(function (s) { f.globalAlpha = .9; f.beginPath(); f.arc(s.x, s.y, .9, 0, 6.283); f.fill(); });
+    S.crumbs.forEach(function (q) { f.globalAlpha = Math.max(0, Math.min(1, q.a)); f.beginPath(); f.arc(q.x, q.y, q.r, 0, 6.283); f.fill(); });
+    f.globalAlpha = 1;
+  }
+  function simFrame(now) {
+    simRaf = 0;
+    var rdt = simLast ? Math.min(.25, (now - simLast) / 1000) : 0, dt = Math.min(.05, rdt); simLast = now;
+    if (D.hidden || still() || D.documentElement.classList.contains("sl3d-lock")) { simLast = 0; return; }
+    if (busy()) { simLast = 0; simRaf = requestAnimationFrame(simFrame); return; }
+    var any = false;
+    for (var i = 0; i < SIMS.length; i++) {
+      var S = SIMS[i];
+      if (!S.on || !S.host.isConnected || S.host.offsetParent === null) continue;
+      any = true; if (dt) simStep(S, dt, now / 1000, rdt); simDraw(S);
+    }
+    if (any) simRaf = requestAnimationFrame(simFrame); else simLast = 0;
+  }
+  function simKick() {
+    if (still()) { SIMS.slice().forEach(simKill); return; }
+    if (!simRaf && !D.hidden && SIMS.length) { simLast = 0; simRaf = requestAnimationFrame(simFrame); }
+  }
+  function simAll() { [].forEach.call(D.querySelectorAll(SIM_HOSTS), function (h) { if (h.querySelector(":scope > .xm-snowcap")) simBuild(h); }); }
+  D.addEventListener("visibilitychange", simKick);
+  if (RM.addEventListener) RM.addEventListener("change", function () { if (still()) simKick(); else simAll(); });
+  window.addEventListener("pointermove", function (e) {
+    if (!SIMS.length) return;
+    var now = performance.now(), dtp = Math.max(8, now - (PTR.t || now - 16)) / 1000;
+    var ox = PTR.x, oy = PTR.y, fresh = now - PTR.t > 300;
+    PTR.vx = fresh ? 0 : (e.clientX - ox) / dtp; PTR.vy = fresh ? 0 : (e.clientY - oy) / dtp; PTR.x = e.clientX; PTR.y = e.clientY; PTR.t = now;
+    if (fresh) return;
+    var sp = Math.sqrt(PTR.vx * PTR.vx + PTR.vy * PTR.vy); if (sp < 60) return;
+    for (var i = 0; i < SIMS.length; i++) {
+      var S = SIMS[i]; if (!S.on) continue;
+      var a = simLocal(S, ox, oy), b = simLocal(S, e.clientX, e.clientY);
+      if (Math.max(a.y, b.y) < 0 || Math.min(a.y, b.y) > S.H || Math.max(a.x, b.x) < 0 || Math.min(a.x, b.x) > S.W) continue;
+      simBrush(S, a.x, a.y, b.x, b.y, sp);
+    }
+  }, { passive: true });
+  XM.snowSim = { list: function () { return SIMS.map(function (S) { return { host: S.host.className, fill: simFill(S), flakes: S.flakes.length, crumbs: S.crumbs.length, cells: S.cells.length, on: S.on }; }); },
+    stop: function () { SIMS.slice().forEach(simKill); }, brush: function (i, x0, y0, x1, y1) { var S = SIMS[i]; return S ? simBrush(S, x0, y0, x1, y1, 900) : 0; }, rebuild: simAll,
+    cells: function (i) { var S = SIMS[i]; return S ? S.cells.map(function (c) { return [c.x - S.PAD, +(c.top - S.TOP).toFixed(1), +(c.bot - S.TOP).toFixed(1), +c.h.toFixed(2)]; }) : []; } };
   function logo() {
     XM.hat(); stockings(); snowAll();
     // the cover's wordmark is (re)written as a copy of another logo: dress its tick the moment it arrives

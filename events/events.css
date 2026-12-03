@@ -1083,7 +1083,7 @@ html.sl-calm .sl-ny-top b, html.sl-calm .sl-ny-cel h2, html.sl-calm .sl-ny-spk i
 .sl-ev-doors > .sl-ev-door .bow { background: linear-gradient(90deg, transparent 45%, #C9A24F 45%, #F1DDA8 50%, #C9A24F 55%, transparent 55%), linear-gradient(0deg, transparent 45%, #C9A24F 45%, #F1DDA8 50%, #C9A24F 55%, transparent 55%); opacity: .95; }
 .sl-ev-doors > .sl-ev-door .bow::after { width: 20px; height: 12px; margin: -6px 0 0 -10px; border-color: #F1DDA8; }
 /* opened: the door stands ajar on its hinge, the reward lit inside */
-.sl-ev-doors > .sl-ev-door.is-claimed .leaf { transform: rotateY(-82deg); filter: brightness(.75); box-shadow: inset -2px 0 0 rgba(0,0,0,.3); }
+.sl-ev-doors > .sl-ev-door.is-claimed .leaf { display: none; } /* F45: an opened door shows only its reward */
 .sl-ev-doors > .sl-ev-door .inside { background: radial-gradient(75% 65% at 55% 45%, rgba(255,226,160,.38), transparent 70%), radial-gradient(circle at 50% 40%, #245E40, #0E2E1E 85%);
   box-shadow: inset 0 0 0 1px rgba(241,221,168,.35), inset 0 6px 14px rgba(0,0,0,.45); }
 .sl-ev-doors > .sl-ev-door .inside svg { width: 70%; height: 70%; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
@@ -1384,3 +1384,6 @@ html.sl-calm.sl-ev-final10 #sl-ev-banner, html.sl-calm.sl-ev-final10 .sl-ny-card
 
 @media (prefers-reduced-motion: reduce) { .sl-ev-dlg .sl-achbox, .sl-ev-toast, .sl-ev-rv-card, .sl-ev-act { animation: none !important; } }
 html.sl-calm .sl-ev-dlg .sl-achbox, html.sl-calm .xm-panel, html.sl-calm #xm-toast, html.sl-calm .sl-ev-toast, html.sl-calm .sl-ev-rv-card, html.sl-calm .sl-ev-act { animation: none !important; }
+/* F45: no door swings open over the reward any more - so the reward does not wait a second for it: it comes in at once */
+.sl-ev-rv-card.is-opening .sl-ev-rv-art { animation: xr-reward .6s .1s cubic-bezier(.2,.9,.3,1.1) both, sl-ev-float 3s .7s ease-in-out infinite; }
+.sl-ev-rv-card.is-opening h3, .sl-ev-rv-card.is-opening .k, .sl-ev-rv-card.is-opening .sl-ev-rv-who, .sl-ev-rv-card.is-opening p, .sl-ev-rv-card.is-opening .sl-ev-rv-bonus, .sl-ev-rv-card.is-opening .sl-ev-rv-extra { animation-delay: .3s; }

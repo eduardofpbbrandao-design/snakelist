@@ -282,7 +282,7 @@ LOGO_HAT = dict(cx=-6.5, cy=-16.0, width=37, angle=-15)
 # generic Christmas text effect"). Only the Christmas dressing changes - the S, the letters and the normal logo are
 # SnakeList's own and stay as they are. Palette: evergreen, cranberry, snow white and a restrained champagne gold.
 #   - the hat (logo_hat): a classic velvet Santa hat that fits the head - a soft crown, its tip folding back over the
-#     neck to a round pompom that hangs clear of the body, a plush fur brim, a small sprig of holly on the brim
+#     neck to a round pompom that hangs clear of the body, a plush fur brim (nothing pinned on it - F66)
 #   - the snake (snake_dress): the flat S gets a rounded body (light along its back, shade along its belly edge), a
 #     faint scale texture, and a face - a brow scale over the eye, an iris with a champagne ring and two catchlights,
 #     a nostril (no mouth - F36). All in transparent light/shade, so it follows the S's own colours.
@@ -355,9 +355,8 @@ def _logo_hat(p, detail=True):
          '<g%s><path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/></g>' % (z, brim, p, brim, p),
          '<path d="M-45-2C-25 6 25 6 45-2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"%s/>' % v,
          '<path d="M-47 8C-27 16 27 16 47 8" stroke="#94877a" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"%s/>' % v]
-    if detail:
-        # a small sprig of holly pinned on the brim, at the front
-        s.append('<g transform="translate(30 1) rotate(-6)">%s</g>' % holly_sprig(.62).replace("url(#BERRY)", "url(#%s-b)" % p))
+    # (F66, 3 Dec 2026, Eduardo: "delete the jingle bell on the S for SnakeList on the Santa hat": the little sprig on the
+    # front of the brim - three red berries on the white fur, which read as a bell - is gone; a plain Santa hat)
     s.append('</g>')
     return "".join(s)
 
@@ -431,20 +430,22 @@ TICK_OUTLINE = ("M6.1 26.0L10.6 30.5L13.2 32.8L15.6 34.4L17.4 35.3L18.7 35.7L20.
 
 # the boot, in its own frame: leg x -2.8..2.8 from the cuff (y -22) down; heel bulging out at the back (right) below
 # the ankle; the foot running left to a round toe that turns up a little
-STK_BOOT = ("M-2.8-22.5L-2.8-5.2C-3.1-3.7-4.6-3.3-6.8-3.5C-9.6-3.8-12.2-4.6-14.4-4.3C-17.3-3.9-18.4-.4-16.9 1.6"
-            "C-15.6 3.3-12.3 3.5-8.4 3.3L-1.6 3.5C2.4 3.9 5.4 2.4 5.3-1.2C5.2-3.9 3.1-5.1 2.8-8L2.8-22.5Z")
+# (F66, 3 Dec 2026, Eduardo: "make the stocking less thin at the right part going up": the leg is a third wider - 7.6
+# instead of 5.6 - widening a little towards the cuff, with a fuller heel; the cuff grew with it)
+STK_BOOT = ("M-3.6-22.5L-3.7-5.6C-4-3.9-5.3-3.4-7.3-3.5C-10-3.8-12.4-4.6-14.5-4.3C-17.4-3.9-18.5-.4-17 1.6"
+            "C-15.7 3.4-12.4 3.6-8.4 3.4L-1.6 3.7C2.8 4.1 6.1 2.4 6-1.3C5.9-4.1 4.2-5.4 3.9-8.4L4-22.5Z")
 
 def stocking_tick(outline=None, p="xms", tick=None):
     # (outline, tick: kept for callers that pass them; the stocking IS the tick now, so the tick itself is not drawn)
     fur = "".join('<circle cx="%s" cy="%s" r="%s"/>' % (_f1(x), _f1(y), _f1(r)) for x, y, r in (
         # the top edge of the cuff, fluffy
-        (-3.7, -29.4, 1.25), (-2.3, -29.9, 1.35), (-.8, -30.1, 1.3), (.7, -30.0, 1.35), (2.2, -29.8, 1.3), (3.6, -29.3, 1.2),
+        (-4.4, -29.4, 1.25), (-2.74, -29.9, 1.35), (-0.95, -30.1, 1.3), (0.83, -30.0, 1.35), (2.62, -29.8, 1.3), (4.29, -29.3, 1.2),
         # its bottom edge
-        (-3.8, -22.3, 1.15), (-2.4, -21.9, 1.25), (-.8, -21.7, 1.2), (.8, -21.7, 1.25), (2.4, -21.9, 1.2), (3.8, -22.3, 1.1),
+        (-4.52, -22.3, 1.15), (-2.86, -21.9, 1.25), (-0.95, -21.7, 1.2), (0.95, -21.7, 1.25), (2.86, -21.9, 1.2), (4.52, -22.3, 1.1),
         # its sides
-        (-4.4, -25.9, 1.3), (4.4, -25.9, 1.3)))
+        (-5.24, -25.9, 1.3), (5.24, -25.9, 1.3)))
     tufts = "".join('<circle cx="%s" cy="%s" r=".4"/>' % (_f1(x), _f1(y)) for x, y in (
-        (-2.6, -27.6), (-.6, -28.3), (1.6, -27.9), (3.1, -26.2), (-3.2, -24.6), (-1.2, -25.5), (.9, -24.9), (2.6, -23.6), (-1.9, -23.1), (.2, -22.9)))
+        (-3.1, -27.6), (-0.71, -28.3), (1.9, -27.9), (3.69, -26.2), (-3.81, -24.6), (-1.43, -25.5), (1.07, -24.9), (3.1, -23.6), (-2.26, -23.1), (0.24, -22.9)))
     return ('<g class="xm-stk"><defs>'
             # red velvet: a soft light down the middle of the leg, deep red at the edges
             '<radialGradient id="%(p)s-r" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#e4485a"/><stop offset=".45" stop-color="#c42537"/><stop offset=".8" stop-color="#981627"/><stop offset="1" stop-color="#6e0d1b"/></radialGradient>'
@@ -469,28 +470,28 @@ def stocking_tick(outline=None, p="xms", tick=None):
             '<path d="M-3.6-28V-35.4C-3.6-37.6-1-37.6-1-35.7" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>'
             '<path d="M-3.6-28V-35.4C-3.6-37.6-1-37.6-1-35.7" fill="none" stroke="#cf2f42" stroke-width="1.2" stroke-linecap="butt" stroke-dasharray=".8 .8"/>'
             # the hanging loop, at the back corner of the cuff
-            '<path d="M3.2-29.2C3.9-32.6 7.2-32.4 6.5-29.4C6.2-28.2 5.2-27.7 4.4-27.9" fill="none" stroke="#8f1424" stroke-width="1" stroke-linecap="round"/>'
+            '<path d="M4-29.2C4.7-32.6 8-32.4 7.3-29.4C7-28.2 6-27.7 5.2-27.9" fill="none" stroke="#8f1424" stroke-width="1" stroke-linecap="round"/>'
             # the stocking: a dark velvet rim, then the velvet itself
             '<path d="' + STK_BOOT + '" fill="#5c0a16" stroke="#5c0a16" stroke-width="1" stroke-linejoin="round"/>'
             '<path d="' + STK_BOOT + '" fill="url(#%(p)s-r)"/>'
             '<g clip-path="url(#%(p)s-c)" fill="none" stroke-linecap="round">'
             # velvet sheen down the leg and along the top of the foot
-            '<path d="M-1.2-20.5L-1.1-7.5" stroke="#ff9aa6" stroke-width="1.1" opacity=".35"/>'
+            '<path d="M-1.6-20.5L-1.5-7.8" stroke="#ff9aa6" stroke-width="1.4" opacity=".35"/>'
             '<path d="M-6.5-2.1C-9.5-2.3-12.2-3-14.4-2.6" stroke="#ff9aa6" stroke-width=".8" opacity=".3"/>'
             # F37 (3 Dec 2026, Eduardo: "make the stocking like it was way before Christmas was launched"): the stocking is
             # exactly the pre-launch one of 26 Nov (v6.42) again - plain red velvet, no knit stripes (the v6.48 ui-pass
             # stripes and the v6.51/F31 white-only stripes are gone); nothing else of the logo changed
             # soft folds where the velvet bends at the ankle, and the rounded heel and toe in shade
-            '<path d="M-2.4-4.4C-.8-3.2 1.2-3.3 2.6-4.6M-2.2-6.6C-.9-5.6.8-5.6 2.4-6.6" stroke="#5c0a16" stroke-width=".55" opacity=".45"/>'
-            '<path d="M1.6 3.1C4.4 2.6 5.3.4 4.8-2" stroke="#5c0a16" stroke-width="1.2" opacity=".45"/>'
+            '<path d="M-3.2-4.6C-1.1-3.3 1.6-3.4 3.5-4.9M-3-6.9C-1.2-5.8 1.1-5.8 3.3-6.9" stroke="#5c0a16" stroke-width=".55" opacity=".45"/>'
+            '<path d="M1.8 3.3C5 2.8 6 .4 5.5-2.1" stroke="#5c0a16" stroke-width="1.2" opacity=".45"/>'
             '<path d="M-16.6 1.2C-15.4 2.8-12.6 3.1-9.6 2.9" stroke="#5c0a16" stroke-width="1.1" opacity=".4"/>'
             # the shade under the cuff
-            '<path d="M-3-20.9H3" stroke="#3e0610" stroke-width="1.4" opacity=".4"/>'
+            '<path d="M-3.8-20.9H3.9" stroke="#3e0610" stroke-width="1.4" opacity=".4"/>'
             '</g>'
             # the thick white fur cuff, wider than the leg, fluffy all round
-            '<g fill="url(#%(p)s-w)"><rect x="-4.2" y="-29.6" width="8.4" height="7.6" rx="2.2"/>' + fur + '</g>'
+            '<g fill="url(#%(p)s-w)"><rect x="-5" y="-29.6" width="10" height="7.6" rx="2.4"/>' + fur + '</g>'
             '<g fill="#d8cdbb" opacity=".35">' + tufts + '</g>'
-            '<path d="M-3.9-23.4Q0-22 3.9-23.4" stroke="#cbbfa9" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".8"/>'
+            '<path d="M-4.7-23.4Q0-21.9 4.7-23.4" stroke="#cbbfa9" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".8"/>'
             # a sprig of holly on the cuff
             '<path d="M-.4-25.6C-1.4-27.4-3.2-27.1-3.6-25.9C-2.8-26.2-2.4-25.4-1.6-25.6C-1.9-24.9-1.2-24.6-.4-25.6Z" fill="#1f6b45"/>'
             '<path d="M.4-25.6C1.4-27.4 3.2-27.1 3.6-25.9C2.8-26.2 2.4-25.4 1.6-25.6C1.9-24.9 1.2-24.6.4-25.6Z" fill="#257a50"/>'
@@ -524,22 +525,26 @@ HAT_TIPS = {
     "curl":    ((16, -60), (26, -92), (-2, -108), (-20, -86)),
     "forward": ((2, -58), (18, -94), (50, -84), (50, -48)),
 }
-#            palette      tip        trim       pompom  accessory    tilt
+# F65 (3 Dec 2026, Eduardo: "the santa hats on the snakes should all be santa hats not stripes hats ... I just wanted to
+# change the type of santa hat sometimes, make them bigger or smaller"): every variant is a classic Santa hat - red crown,
+# white fur trim, white pompom - and only its size, tilt, the way the tip falls (long, short, curled, flopped forward),
+# the pompom's size and the trim's thickness change. No stripes, no other colours, no bells, holly or snowflakes.
+#            palette   tip        trim      pompom  accessory  tilt   size
 HAT_VARIANTS = [
     # (tilt: only ever back - the front of the brim lifts and the back drops onto the neck - so the brim never comes down
     # over the eye, which sits just under its front)
-    ("red",       "classic", "plain",   10.2, None,        0),
-    ("cranberry", "long",    "fluffy",  11.5, "holly",    -6),
-    ("burgundy",  "short",   "striped",  8.6, None,       -2),
-    ("scarlet",   "forward", "plain",    9.0, "bell",     -3),
-    ("evergreen", "classic", "striped", 10.0, "snowflake", -1),
-    ("red",       "curl",    "fluffy",   8.2, None,       -4),
-    ("cranberry", "classic", "striped", 12.5, "bell",     -8),
-    ("blue",      "long",    "plain",    9.6, "snowflake", -5),
-    ("burgundy",  "forward", "fluffy",  11.0, "holly",    -2.5),
-    ("red",       "short",   "plain",   12.0, "holly",    -7),
-    ("cranberry", "long",    "striped",  8.0, None,       -1.5),
-    ("scarlet",   "curl",    "fluffy",  10.6, "snowflake", -3.5),
+    ("red",     "classic", "plain",  10.2, None,  0,    1.00),
+    ("red",     "long",    "fluffy", 11.5, None, -6,    1.10),
+    ("scarlet", "short",   "thick",   8.6, None, -2,    0.90),
+    ("red",     "forward", "plain",   9.0, None, -3,    1.04),
+    ("scarlet", "classic", "slim",   10.0, None, -1,    0.94),
+    ("red",     "curl",    "fluffy",  8.2, None, -4,    0.88),
+    ("red",     "classic", "thick",  12.5, None, -8,    1.14),
+    ("scarlet", "long",    "plain",   9.6, None, -5,    0.97),
+    ("red",     "forward", "fluffy", 11.0, None, -2.5,  1.08),
+    ("scarlet", "short",   "plain",  12.0, None, -7,    0.92),
+    ("red",     "long",    "slim",    8.0, None, -1.5,  1.02),
+    ("red",     "curl",    "thick",  10.6, None, -3.5,  1.12),
 ]
 
 def _bz(p0, p1, p2, p3, t):
@@ -567,7 +572,7 @@ def _hat_v_defs(p, pal, detail):
     return d + '<clipPath id="%s-bc"><path d="%s"/></clipPath>' % (p, BRIM)
 
 def _hat_v(p, var, detail=True, shadow=True):
-    palname, tipname, trim, pr, acc, tilt = var
+    palname, tipname, trim, pr, acc, tilt = var[:6]
     pal = HAT_PALS[palname]; tip = HAT_TIPS[tipname]
     z = ' filter="url(#%s-z)"' % p if detail else ""
     b = ' filter="url(#%s-b)"' % p if detail else ""
@@ -613,8 +618,11 @@ def _hat_v(p, var, detail=True, shadow=True):
                                                          for a in [k * math.pi / 4 for k in range(8)])))
     s.append('<g%s><circle cx="%s" cy="%s" r="%s" fill="url(#%s-p)"/></g>' % (z, _f1(E[0]), _f1(E[1]), _f1(pr), p))
     s.append('<circle cx="%s" cy="%s" r="%s" fill="#fff" opacity=".8"%s/>' % (_f1(E[0] - pr * .25), _f1(E[1] - pr * .34), _f1(pr * .35), v))
-    # the fur brim: plain, fluffy (a scalloped, fuller edge) or striped (candy bands of the crown's colour)
+    # the fur brim: plain, fluffy (a scalloped, fuller edge), thick or slim (always plain white fur)
     brim = '<path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/>' % (BRIM, p, BRIM, p)
+    if trim in ("thick", "slim"):
+        k = 1.32 if trim == "thick" else .78
+        brim = '<g transform="translate(0 2) scale(1 %s) translate(0 -2)">%s</g>' % (k, brim)
     if trim == "fluffy":
         bumps = []
         for i in range(9):
@@ -624,9 +632,6 @@ def _hat_v(p, var, detail=True, shadow=True):
             bumps.append('<circle cx="%s" cy="%s" r="5.2"/><circle cx="%s" cy="%s" r="4.4"/>' % (_f1(x1), _f1(y1 - .5), _f1(x2), _f1(y2 - 2.2)))
         brim = '<g fill="url(#%s-f)">%s</g>' % (p, "".join(bumps)) + brim
     s.append('<g%s>%s</g>' % (z, brim))
-    if trim == "striped":
-        s.append('<g clip-path="url(#%s-bc)" stroke="%s" stroke-width="4.2" opacity=".82">%s</g>'
-                 % (p, pal[1], "".join('<path d="M%d -14L%d 22"/>' % (x, x + 10) for x in range(-62, 60, 13))))
     s += ['<path d="M-44-3C-25 5 25 5 44-3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"%s/>' % v,
           '<path d="M-46 7C-26 15 26 15 46 7" stroke="#9d907c" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"%s/>' % v]
     if acc == "holly":
@@ -641,7 +646,9 @@ def _hat_v(p, var, detail=True, shadow=True):
 def hat_variant(i, prefix, detail=True, shadow=True):
     """variant i of the hat family (brim centred on (0, 0), 100 wide, as hat_at(0, 0, 100)), with its own ids"""
     var = HAT_VARIANTS[i % len(HAT_VARIANTS)]
-    return ('<g transform="rotate(%s)"><defs>%s</defs>%s</g>' % (var[5], _hat_v_defs(prefix, HAT_PALS[var[0]], detail), _hat_v(prefix, var, detail, shadow)))
+    sc = var[6] if len(var) > 6 else 1.0
+    # (bigger or smaller about the brim's middle, so it still sits on the same head)
+    return ('<g transform="rotate(%s) scale(%s)"><defs>%s</defs>%s</g>' % (var[5], sc, _hat_v_defs(prefix, HAT_PALS[var[0]], detail), _hat_v(prefix, var, detail, shadow)))
 
 # ---------------------------------------------------------------------------------------------------------------
 # Snow lying on top of a shape: wherever the shape's top edge is flat enough to hold it, a soft white cap,
