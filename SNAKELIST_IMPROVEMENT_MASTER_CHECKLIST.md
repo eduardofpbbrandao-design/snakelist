@@ -101,6 +101,11 @@ Last updated: 2 Dec 2026, v6.59 live.
 | F31 | Christmas logo | Stocking tick: back to how it looked before the 1 Dec logo redesign, only adding the white lines (stripes) | P1 | BUILT — waiting for Eduardo's OK (2 Dec: the v6.58 and v6.59 stockings were the same SVG; new = that stocking with only the white lines - the two thin green lines under them removed; SVG diff = just those two rects) |
 | G17 | Christmas logo | New art-directed Christmas logo + real logo on share card | P1 | BUILT — waiting for Eduardo's OK (screenshots sent) |
 
+## Requests of 3 Dec 2026
+| # | Area | Request | Pri | Status | Evidence |
+|---|---|---|---|---|---|
+| G1 | Map | Under the map: "Countries with the most snake species" (top 10, like it used to say); hidden as soon as you type or click something on the map, back on the plain world map | P1 | FUNCTIONALLY TESTED (not deployed - visual, needs Eduardo's OK) | Playwright 60+ checks: each of the 10 counts = the number the country's own panel says (Mexico 437, Brazil 427, India 365...); typing, a country tap, Heatmap/Sightings/Habitats/Filters/Map style/See islands/3D, full screen hide it; Clear, Close, Undo, emptying the search, turning the layer off bring it back; dragging/zooming/Reset view leave it; desktop 2 columns, phone 1 column, light + dark. map-see-area / map-place-species / map-borders pass before and after |
+
 ## Small requests of 1 Dec 2026 (evening)
 | # | Area | Request | Pri | Status | Evidence |
 |---|---|---|---|---|---|
