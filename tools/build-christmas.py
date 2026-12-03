@@ -113,7 +113,10 @@ def write_art():
         # (F29, 2 Dec 2026: the S's snow settles like the letters' - its body, sunlit top and the shadow under it)
         "ssnow": list(art.logo_snow3(mark_body)) if mark_body else "",
         "stocking": art.STOCKING,
-        "hatMini": art.hat_at(0, 0, 100, 0, prefix="xmi", detail=False),
+        # F38 (3 Dec 2026): not one identical hat on every snake - a family of hats (xmas.js picks one per species /
+        # photo from its id): the photo hats (with fur filters) and the species icons' light versions
+        "hatSvgs": [art.hat_variant(i, "xmp%d" % i) for i in range(len(art.HAT_VARIANTS))],
+        "hatMinis": [art.hat_variant(i, "xmi%d" % i, detail=False) for i in range(len(art.HAT_VARIANTS))],
         "photoHats": {k: v for k, v in json.load(open(os.path.join(SRC_THEME, "photo-hats.json"), encoding="utf-8")).items() if not k.startswith("_")},
         "cabin": art.cabin_data(),
     }

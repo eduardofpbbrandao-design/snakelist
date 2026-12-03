@@ -5290,7 +5290,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
           // Christmas preview: the photo's Santa hat, exactly where it sits on that photo (a photo without one gets none)
           var hp = XA && XA.photoHats && XA.hatSvg && XA.photoHats[el.__ph[0]];
           if (hp) {
-            var hl = el.__hat; if (!hl) { hl = el.__hat = document.createElement("div"); hl.className = "slc-hat"; hl.setAttribute("aria-hidden", "true"); hl.innerHTML = '<svg viewBox="-72 -84 144 116" preserveAspectRatio="xMidYMid meet">' + XA.hatSvg + "</svg>"; el.appendChild(hl); }
+            var hl = el.__hat; if (!hl) { hl = el.__hat = document.createElement("div"); hl.className = "slc-hat"; hl.setAttribute("aria-hidden", "true"); hl.innerHTML = '<svg viewBox="-72 -84 144 116" preserveAspectRatio="xMidYMid meet">' + (XA.hatFor ? XA.hatFor(el.__ph[0], hp) : XA.hatSvg) + "</svg>"; el.appendChild(hl); }
             var hw = hp.w * cw, sv = hl.firstChild;
             sv.style.width = (hw * 1.44) + "px"; sv.style.height = (hw * 1.16) + "px";
             sv.style.left = (ox + hp.x * cw - hw * 0.72) + "px"; sv.style.top = (oy + hp.y * ch - hw * 0.84) + "px";
@@ -6330,20 +6330,31 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     // Checked again on every resize and whenever the name or Scroll to continue change size (late fonts, a new name).
     function placeCredit() {
       var sp = document.getElementById("hero-sp"), cue = document.getElementById("hero-cue"); if (!sp || !cue || hero.hidden) return;
-      sp.classList.remove("hero-sp-mid"); sp.style.left = ""; sp.style.bottom = "";
+      sp.classList.remove("hero-sp-mid"); sp.style.left = ""; sp.style.bottom = ""; sp.style.whiteSpace = ""; sp.style.maxWidth = "";
       var hr = hero.getBoundingClientRect(), vh = window.innerHeight || hr.height, g = 16;
+      // F39: a name and credit wider than a very narrow screen (320 px) wrap onto two lines instead of running off it
+      if (sp.getBoundingClientRect().width > hr.width - 16) { sp.style.whiteSpace = "normal"; sp.style.maxWidth = Math.round(hr.width - 16) + "px"; }
       var lift = Math.max(0, Math.round(hr.height - vh));
       if (lift) sp.style.bottom = Math.round((parseFloat(getComputedStyle(sp).bottom) || 14) + lift) + "px";
       var a = sp.getBoundingClientRect(), b = cue.getBoundingClientRect();
       if (!a.width || !b.width) return;
-      // v5.90 (Eduardo): it stays on the left unless its right edge reaches the middle of Scroll to continue; then it is
-      // centred on Scroll to continue, just above it. Placed in pixels (no transform), kept fully on the screen.
-      var mid = b.left + b.width / 2;
-      if (a.right < mid) return;
+      // v5.90 (Eduardo): it stays on the left unless it would reach Scroll to continue; then it is centred on Scroll to
+      // continue, just above it. Placed in pixels (no transform), kept fully on the screen.
+      // F39 (3 Dec 2026, Eduardo: "don't make the snake's name in the opening photo be on top of scroll to continue"): the
+      // v5.90 test only moved it once its right edge passed the MIDDLE of Scroll to continue, so a name ending over the
+      // words' left half stayed on top of them. Now it moves whenever the two boxes would touch (with a small gap), and
+      // after placing it is measured again and lifted further if anything still touches (a very narrow or short screen).
+      var mid = b.left + b.width / 2, gx = 10, gy = 6;
+      // (the name scrolls with the photo, Scroll to continue is fixed: both compared as with the photo at the top)
+      var hits = function (q) { var t = q.top - hr.top, u = q.bottom - hr.top; return q.right + gx > b.left && q.left - gx < b.right && u + gy > b.top && t - gy < b.bottom; };
+      if (!hits(a)) return;
       sp.classList.add("hero-sp-mid");
       var L = mid - a.width / 2 - hr.left; L = Math.max(8, Math.min(L, hr.width - a.width - 8));
       sp.style.left = Math.round(L) + "px";
-      sp.style.bottom = Math.max(14, Math.round(hr.height - b.top + 6)) + "px"; // b.top: from the top of the screen, as with the photo at the top
+      var bot = Math.max(14, Math.round(hr.height - b.top + gy)); // b.top: from the top of the screen, as with the photo at the top
+      sp.style.bottom = bot + "px";
+      var a2 = sp.getBoundingClientRect();
+      if (hits(a2)) sp.style.bottom = (bot + Math.ceil(a2.bottom - hr.top - b.top + gy)) + "px";
     }
     if (window.ResizeObserver) { var crRO = null; try { crRO = new ResizeObserver(function () { placeCredit(); });
       ["hero-sp", "hero-cue"].forEach(function (id) { var el = document.getElementById(id); if (el) crRO.observe(el); }); } catch (e) {} }
