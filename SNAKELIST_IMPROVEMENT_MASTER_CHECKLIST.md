@@ -109,7 +109,7 @@ Last updated: 2 Dec 2026, v6.59 live.
 | F43 | Photos | Clicking photos opens them right away | P1 | DONE v6.62 - click->open 3-8 ms; the card's already-loaded photo shows at once under the big sheet (screenshot 60 ms after click on a slow 1.5 Mbit connection shows the photo); sheet preloads on hover/touch |
 | F44 | Process | Publish without waiting for approval | - | DONE - CLAUDE.md design rule updated (3 Dec) |
 | F45 | Advent | Delete the 'door opened' message/panel shown when a door is opened | P1 | IN PROGRESS |
-| F46 | Sign-in | Continue with Google doesn't work - fix | P0 | IN PROGRESS |
+| F46 | Sign-in | Continue with Google doesn't work - fix | P0 | CLOSED (no bug): 3 Dec Eduardo said it failed only on a preview copy; works on snakelist.com |
 | F47 | Location | Clicking Allow location makes SnakeList hide the location - fix | P1 | IN PROGRESS |
 | F48 | Accounts | Switching accounts: take you back to the home screen instead of reloading SnakeList | P1 | IN PROGRESS |
 | F49 | 3D | Colours and patterns still wrong - recheck EVERY snake against many photos | P1 | IN PROGRESS |
