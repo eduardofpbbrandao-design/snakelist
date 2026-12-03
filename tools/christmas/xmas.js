@@ -11,6 +11,14 @@
   "use strict";
   var XM = window.XM || (window.XM = { forced: !!window.SL_XMAS_FORCE });
   var ART = window.XM_ART || {};
+  /* F38 (3 Dec 2026, Eduardo: "don't make all the santa hats on the snakes the same"): a family of hats (XM_ART.hatSvgs for
+     the photos, hatMinis for the little species snakes - tilt, droop, colour, fur trim, pompom, sometimes holly, a bell or a
+     snowflake). Each snake always gets the same one, picked from its id (a photo-hats.json entry may name one with "v"). */
+  function hatIx(id, n) { var h = 2166136261; id = String(id || ""); for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return n ? (h >>> 0) % n : 0; }
+  ART.hatFor = function (id, P) {
+    var L = ART.hatSvgs; if (!L || !L.length) return ART.hatSvg || "";
+    return L[(P && P.v != null ? +P.v : hatIx(id, L.length)) % L.length];
+  };
   var D = document, me = D.currentScript && D.currentScript.src;
   if (!XM.root) XM.root = me ? new URL("./", me).href : new URL("christmas/", location.href).href;
   if (!XM.kind) XM.kind = D.querySelector(".sp-main, .sl-top") ? "xm-sp" : "xm-app";
@@ -434,7 +442,9 @@
     var L = hero.querySelector(".xm-phat");
     var P = (ART.photoHats || {})[photoId(im)];
     if (!P || !im.naturalWidth) { if (L) L.hidden = true; return; }
-    if (!L) { L = D.createElement("div"); L.className = "xm-phat"; L.setAttribute("aria-hidden", "true"); L.innerHTML = '<svg viewBox="-72 -84 144 116" preserveAspectRatio="xMidYMid meet">' + ART.hatSvg + "</svg>"; im.parentNode.insertBefore(L, im.nextSibling); }
+    var pid = photoId(im);
+    if (!L) { L = D.createElement("div"); L.className = "xm-phat"; L.setAttribute("aria-hidden", "true"); im.parentNode.insertBefore(L, im.nextSibling); }
+    if (L.__hid !== pid) { L.__hid = pid; L.innerHTML = '<svg viewBox="-72 -84 144 116" preserveAspectRatio="xMidYMid meet">' + ART.hatFor(pid, P) + "</svg>"; }
     L.hidden = false;
     var bw = im.offsetWidth, bh = im.offsetHeight, nw = im.naturalWidth, nh = im.naturalHeight, cs = getComputedStyle(im);
     var k = cs.objectFit === "cover" ? Math.max(bw / nw, bh / nh) : Math.min(bw / nw, bh / nh), cw = nw * k, ch = nh * k;
@@ -461,7 +471,9 @@
       var m = /data\/ui\/([^.")]+)\./.exec(ph.style.backgroundImage || ""), P = m && (ART.photoHats || {})["ui/" + m[1]];
       if (!P) return;
       var L = ph.querySelector(".xm-what");
-      if (!L) { L = D.createElement("div"); L.className = "xm-what"; L.setAttribute("aria-hidden", "true"); L.innerHTML = '<svg viewBox="-72 -84 144 116" preserveAspectRatio="xMidYMid meet">' + ART.hatSvg.replace(/xmp-/g, "xmw-") + "</svg>"; ph.appendChild(L); }
+      var wid = "ui/" + m[1];
+      if (!L) { L = D.createElement("div"); L.className = "xm-what"; L.setAttribute("aria-hidden", "true"); ph.appendChild(L); }
+      if (L.__hid !== wid) { L.__hid = wid; L.innerHTML = '<svg viewBox="-72 -84 144 116" preserveAspectRatio="xMidYMid meet">' + ART.hatFor(wid, P).replace(/xmp(\d*)-/g, "xmw$1-") + "</svg>"; }
       var bw = ph.offsetWidth, bh = ph.offsetHeight; if (!bw || !bh) return;
       var k = Math.max(bw / P.nw, bh / P.nh), cw = P.nw * k, ch = P.nh * k, ox = (bw - cw) / 2, oy = (bh - ch) / 2;
       var w = P.w * cw, sv = L.firstChild;
@@ -696,8 +708,7 @@
       // shared once: the body's clip, its round shading and the small Santa hat (a light version, no filters)
       defs = '<defs><clipPath id="xsi-clip"><path d="' + T.body + '"/></clipPath>' +
         '<linearGradient id="xsi-sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>' +
-        '<radialGradient id="xsi-hd" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>' +
-        '<g id="xsi-hat">' + (ART.hatMini || "") + "</g></defs>";
+        '<radialGradient id="xsi-hd" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>';
       symDone.base = 1;
     }
     sprite.insertAdjacentHTML("beforeend", defs + '<symbol id="' + id + '" viewBox="0 0 24 24">' +
@@ -714,10 +725,21 @@
         '<path d="M.4 1.3C2 1.9 4 1.7 5.2.9" stroke="' + b + '" stroke-width=".55" fill="none" opacity=".75"/>' +
         '<circle cx="' + h[1] + '" cy="' + h[2] + '" r="' + h[3] + '" fill="' + (h[4] ? "#c9a24a" : "#111") + '"/>' +
         (h[4] ? '<ellipse cx="' + h[1] + '" cy="' + h[2] + '" rx="' + (h[3] * .28).toFixed(2) + '" ry="' + (h[3] * .85).toFixed(2) + '" fill="#111"/>' : "") +
-        '<circle cx="' + (h[1] + h[3] * .35).toFixed(2) + '" cy="' + (h[2] - h[3] * .4).toFixed(2) + '" r="' + (h[3] * .3).toFixed(2) + '" fill="#fff" opacity=".85"/>' +
-        '<use href="#xsi-hat" transform="translate(1.6 -1.55) rotate(-6) scale(.058)"/></g>' +
+        '<circle cx="' + (h[1] + h[3] * .35).toFixed(2) + '" cy="' + (h[2] - h[3] * .4).toFixed(2) + '" r="' + (h[3] * .3).toFixed(2) + '" fill="#fff" opacity=".85"/></g>' +
       "</symbol>");
     symDone[id] = 1; return id;
+  }
+  // F38: the Santa hat is no longer inside the look's symbol: each species wears one of a few hats (one small hidden
+  // <svg> per hat, made once), placed on the head exactly where the single hat was
+  var hatDone = {}, HAT_AT = "translate(13.7 8.3) rotate(-14) scale(1.22) translate(1.6 -1.55) rotate(-6) scale(.058)";
+  function hatSym(n) {
+    var id = "xsi-hat" + n;
+    if (!hatDone[id]) {
+      var sv = D.createElementNS(NS, "svg"); sv.setAttribute("aria-hidden", "true"); sv.setAttribute("class", "xm-sprite"); D.body.appendChild(sv);
+      sv.innerHTML = '<defs><g id="' + id + '">' + ((ART.hatMinis || [])[n] || "") + "</g></defs>";
+      hatDone[id] = 1;
+    }
+    return id;
   }
   var DEF_CODE = "6b5142edboc";   // SnakeList's own green S when a species has no colours yet
   function slug(s) { return String(s || "").trim().toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-+|-+$/g, ""); }
@@ -725,7 +747,8 @@
     if (!el || el.querySelector(":scope > .xm-spi")) return;
     var code = (SP && SP[id]) || DEF_CODE;
     var s = D.createElementNS(NS, "svg"); s.setAttribute("class", "xm-spi"); s.setAttribute("aria-hidden", "true"); s.setAttribute("viewBox", "0 0 24 24");
-    s.innerHTML = '<use href="#' + spSym(code) + '"/>';
+    var hn = (ART.hatMinis || []).length;
+    s.innerHTML = '<use href="#' + spSym(code) + '"/>' + (hn ? '<use href="#' + hatSym(hatIx(id, hn)) + '" transform="' + HAT_AT + '"/>' : "");
     el.insertBefore(s, el.firstChild);
   }
   XM.spIcon = function (el, id) { spData().then(function () { addIcon(el, id); }); };

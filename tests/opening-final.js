@@ -57,7 +57,7 @@ async function open(b, o) {
   if (!o.keep) await p.addInitScript(([seen]) => {
     if (sessionStorage.getItem('of-seeded')) return; sessionStorage.setItem('of-seeded', '1');
     localStorage.clear();
-    ['sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (seen) localStorage.setItem('sl-intro-seen', '1');
   }, [!!o.seen]);
