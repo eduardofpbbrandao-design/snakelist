@@ -1059,7 +1059,11 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       var de = D.documentElement, intro = D.getElementById("intro");
       if (!window.__introDone || de.classList.contains("sl-intro-lock")) return false;
       if (intro && !intro.hidden && !intro.classList.contains("intro-gone")) return false;
-      return !D.querySelector(".sl-root.intro-on");
+      if (D.querySelector(".sl-root.intro-on")) return false;
+      // (3 Dec 2026, Eduardo: panels "only appear after the opening, right away after scrolling down") - never over
+      // the cover photo: it waits until you have scrolled down into SnakeList, then opens straight away
+      var h = D.getElementById("sl-hero");
+      return !h || h.hidden || !!window.__heroEntered;
     }
     (function wait() {
       if (introOver() && !othersOpen()) { if (++tries >= 2) return show(); } else tries = 0;
