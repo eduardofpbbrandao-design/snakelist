@@ -1013,11 +1013,18 @@
     }
     var orig = window.SL_canPrompt;
     if (orig && !orig.__xm) { window.SL_canPrompt = function (ex) { return !wOpen && orig(ex); }; window.SL_canPrompt.__xm = 1; }
+    // (3 Dec 2026, Eduardo: it should appear faster when you enter SnakeList) - as soon as the opening animation has
+    // finished, on the photo, instead of waiting until you have scrolled down into the list
     var tries = 0;
+    function introOver() {
+      var de = D.documentElement, intro = D.getElementById("intro");
+      if (!window.__introDone || de.classList.contains("sl-intro-lock")) return false;
+      if (intro && !intro.hidden && !intro.classList.contains("intro-gone")) return false;
+      return !D.querySelector(".sl-root.intro-on");
+    }
     (function wait() {
-      var ready = orig ? (window.SL_promptsReady ? window.SL_promptsReady() : true) && orig() : !!window.__introDone;
-      if (ready && !othersOpen()) { if (++tries >= 3) return show(); } else tries = 0;
-      setTimeout(wait, 400);
+      if (introOver() && !othersOpen()) { if (++tries >= 2) return show(); } else tries = 0;
+      setTimeout(wait, 250);
     })();
   }
   function firstCard() { var cs = D.querySelectorAll("#grid .card[data-id]"); for (var i = 0; i < cs.length; i++) if (cs[i].offsetParent) return cs[i]; return null; }
