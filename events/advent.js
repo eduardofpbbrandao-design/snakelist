@@ -208,7 +208,9 @@
         (isToday ? '<span class="today" aria-hidden="true">Today</span>' : "") +
         (word ? '<span class="st" aria-hidden="true">' + word + "</span>" : "") +
         (showInside ? '<span class="inside">' + EV.art.item(r) + "</span>" : "") +
-        '<span class="leaf"><b>' + d + "</b>" + (st === "locked" ? '<span class="ic">' + ic("lock", 12) + "</span>" : "") + "</span>" +
+        // F45 (3 Dec 2026, Eduardo: "delete the door opened when opened a door"): an opened door shows only its reward -
+        // no swung-open door leaf left standing at its side
+        (showInside ? "" : '<span class="leaf"><b>' + d + "</b>" + (st === "locked" ? '<span class="ic">' + ic("lock", 12) + "</span>" : "") + "</span>") +
         (rsv || rdy ? '<span class="bow" aria-hidden="true"></span>' : "") +
         (showInside ? '<span class="tag">' + d + "</span>" : "") + "</button>";
     }).join("") + "</div></div>";
@@ -328,7 +330,7 @@
   function sparkles() {
     if (EV.reducedMotion()) return "";
     var h = '<div class="sl-ev-rv-sparks" aria-hidden="true">';
-    for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2 + Math.random() * .3, r = 70 + Math.random() * 70; h += '<i style="--x:' + Math.round(Math.cos(a) * r) + "px;--y:" + Math.round(Math.sin(a) * r) + "px;animation-delay:" + (1.05 + Math.random() * .35).toFixed(2) + 's"></i>'; }
+    for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2 + Math.random() * .3, r = 70 + Math.random() * 70; h += '<i style="--x:' + Math.round(Math.cos(a) * r) + "px;--y:" + Math.round(Math.sin(a) * r) + "px;animation-delay:" + (.15 + Math.random() * .35).toFixed(2) + 's"></i>'; }
     return h + "</div>";
   }
   // the door's subscriber bonus rewards, shown apart from the regular one
@@ -347,7 +349,9 @@
     if (o.earnedSkip) extra += '<div class="sl-ev-rv-extra">' + ic("flame", 28) + "<span><b>" + E.advent.streakForSkip + " in a row!</b><br>You earned a free skip.</span></div>";
     var how = c ? (c.via === "day" ? "Claimed on its day" : L.wasReserved(E, ST.state, d) ? (c.via === "skip" ? "Reserved with a free skip" : "Reserved with a subscriber skip") : (c.via === "skip" ? "Recovered with a free skip" : "Recovered with a subscriber skip")) +
       (c.at ? " · " + new Date(c.at).toLocaleDateString(undefined, { day: "numeric", month: "long" }) : "") : "";
-    ov.innerHTML = '<div class="sl-ev-rv-card' + (anim ? " is-opening" : "") + '">' + (anim ? '<div class="sl-ev-rv-door" aria-hidden="true"><span class="l"><b>' + d + '</b></span><span class="r"></span></div>' : "") + '<div class="sl-ev-rv-rays"></div>' + (anim ? sparkles() : "") +
+    // F45 (3 Dec 2026, Eduardo: "delete the door opened when opened a door"): no big door swinging open over the reward any
+    // more - the reward itself comes in (rays, sparkle) straight away
+    ov.innerHTML = '<div class="sl-ev-rv-card' + (anim ? " is-opening" : "") + '">' +'<div class="sl-ev-rv-rays"></div>' + (anim ? sparkles() : "") +
       (anim ? '<button type="button" class="sl-ev-rv-skipanim" data-skipanim>Skip animation</button>' : "") +
       '<p class="k">Door ' + d + " · " + esc(r.kind) + (o.unwrap ? " · unwrapped" : "") + '</p><div class="sl-ev-rv-art' + (r.glow ? " glow" : "") + '">' + EV.art.item(r, true) + "</div>" +
       '<p class="sl-ev-rv-who">' + ic("gift", 12) + "Your reward &middot; everyone gets this one</p><h3>" + esc(r.name) + "</h3><p>" + esc(r.desc) + "</p>" +
@@ -363,7 +367,7 @@
       if (sk) sk.remove();
       try { btn.focus({ preventScroll: true }); } catch (e) {}
     }
-    if (sk) { sk.addEventListener("click", settle); endT = setTimeout(settle, 1900); try { sk.focus({ preventScroll: true }); } catch (e) {} }
+    if (sk) { sk.addEventListener("click", settle); endT = setTimeout(settle, 1200); try { sk.focus({ preventScroll: true }); } catch (e) {} }
     else try { btn.focus({ preventScroll: true }); } catch (e) {}
     function close() {
       clearTimeout(endT);

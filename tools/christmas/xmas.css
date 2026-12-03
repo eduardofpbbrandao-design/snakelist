@@ -39,6 +39,12 @@ html.xm .xm-snowcap path.g { fill: #c4d2dd; opacity: .4; }
 html.xm .xm-snowcap path.k { fill: #fff; filter: drop-shadow(0 0 1.2px rgba(255,255,255,.95)); animation: xm-glint 3.6s ease-in-out infinite; }
 @keyframes xm-glint { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 html.xm .xm-ssnow { filter: drop-shadow(0 .6px .6px rgba(20,50,35,.3)); }
+/* F68: a logo with real falling snow (xmas.js simBuild): its still cap is hidden - the canvas builds it from the snowfall */
+html.xm .xm-simon > .xm-snowcap { visibility: hidden; }
+html.xm .xm-simon { --xm-ssnow-o: 0; }
+html.xm .xm-sim { position: absolute; pointer-events: none; z-index: 2; }
+html.xm .xm-sim > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+/* (the pile canvas draws its own soft shadow - xmas.js simBuild) */
 @keyframes xm-fade { from { opacity: 0; } to { opacity: 1; } }
 /* the entrance (2026-12): the snow settles softly onto the letters - opacity and a 2px drop only, both drawn by the
    compositor, so it costs nothing while the page opens. The hat and the snake's dressing arrive with the logo itself

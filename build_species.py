@@ -965,8 +965,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         if c["eater"]: extra.append("It was known to eat other snakes." if gone else "It is known to eat other snakes.")
         IST = intro_status(c) if (c["invasive"] or c["intro"]) else []
         for x in IST:
-            extra.append(("It is invasive in %s, where people introduced it." if x["status"] == "invasive" else
-                          "People introduced it to %s" + ((" " + x["when"]) if x.get("when") else "") + ".") % x["area"])
+            extra.append(("It is invasive in %s" + ((", brought there " + x["when"]) if x.get("when") else "") + ".") % x["area"])
         rt = rarity_txt(c)
         about = lead + " " + " ".join(extra)
         # the title names the snake both ways and the 3D viewer, kept short enough for search results
@@ -1024,7 +1023,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         for x in inv:
             cc = x["code"] or iso.get(x["name"], "")
             # the same word as the summary and key facts: "Invasive" only where a cited source says so
-            lab = "Invasive" if any(y["status"] == "invasive" and y["area"] == (x.get("note") or x["name"]) for y in IST) else "Introduced"
+            lab = "Invasive" if any(y["status"] == "invasive" and y["area"] == (x.get("note") or x["name"]) for y in IST) else "Invasive"
             rows.append("<li><b>" + lab + ":</b> %s%s</li>" % (esc(x["note"]) + " (" + place(x["name"]) + ")" if x.get("note") else place(x["name"]),
                         "" if x.get("note") or not x["name"] in NONSOV else ' <small class="sp-terr">territory</small>'))
             rg = region(cc, x.get("states") or []) if cc and x.get("states") else None
@@ -1055,7 +1054,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                 st_data.append([cc, cls, hit, [prov_count(cc, {nm} | shapes[nm]["also"]) for nm in hit]] + ([[region.us_names.get(nm, nm) for nm in hit]] if cc == "us" else [])); prov_used.add(cc); st_whole.add(cc)
                 st_boxes += [(0,) + shapes[nm]["box"] for nm in hit]
             cname = next((n for n in c["countries"] if iso.get(n) == cc), None) or code_name.get(cc, cc.upper())
-            st_rows.append(st_row(cc, cname, names, " (islands)" if cc == "id" else " (introduced)" if cls == "in" else ""))
+            st_rows.append(st_row(cc, cname, names, " (islands)" if cc == "id" else " (invasive)" if cls == "in" else ""))
         # invasive provinces/islands outside the US (the Canary Islands, the Balearics): orange, only
         # with "See precise area" on - the whole country stays orange otherwise
         for x in inv:
@@ -1066,11 +1065,11 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if not hit: continue
             st_data.append([cc, "in", hit, [prov_count(cc, {nm} | shapes[nm]["also"]) for nm in hit]]); prov_used.add(cc); st_whole.add(cc)
             st_boxes += [(0,) + shapes[nm]["box"] for nm in hit]
-            st_rows.append(st_row(cc, x["name"], x["areas"], " (introduced)"))
+            st_rows.append(st_row(cc, x["name"], x["areas"], " (invasive)"))
         for x in inv:  # the states it was brought to (already drawn in orange, see ishapes)
             cc = x["code"] or iso.get(x["name"], "")
             if x.get("states") and cc not in provs:
-                st_rows.append("<li><b>%s (introduced):</b> %s</li>" % (esc(x["name"]), esc(", ".join(region.us_names.get(n, n) if cc == "us" else n for n in x["states"]))))
+                st_rows.append("<li><b>%s (invasive):</b> %s</li>" % (esc(x["name"]), esc(", ".join(region.us_names.get(n, n) if cc == "us" else n for n in x["states"]))))
         ns = []
         for cc in codes:
             if cc in st_whole or cc in provs or cc not in boxes: continue
@@ -1106,7 +1105,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         elif cons == "no": tags.append(("Non-constrictor", "f=chip-nonconstrictor"))
         if c["invasive"]:  # the app's filter groups every introduced population; the label says which they are
             inv_areas = [x["area"] for x in IST if x["status"] == "invasive"]
-            tags.append((("Invasive in " + plist(inv_areas, 2)) if inv_areas else ("Introduced to " + plist([x["area"] for x in IST], 2)), "f=chip-invasive"))
+            tags.append((("Invasive in " + plist(inv_areas, 2)) if inv_areas else ("Invasive in " + plist([x["area"] for x in IST], 2)), "f=chip-invasive"))
         if c["eater"]: tags.append(("Snake eater", "f=chip-snakeeater"))
         if c["extinct"] or c["fossil"]: tags.append(("Fossil" if c["fossil"] else c["extinct"].split(" - ")[0].split(" since")[0], "f=chip-extinct"))
         if c["type"] and c["type"] != "Other": tags.append((c["type"], "type=" + quote(c["type"])))
@@ -1190,7 +1189,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                 dist += '<small class="sp-kintro">Its published range also includes %s, where SnakeList has no records of it yet</small>' % esc(plist([the_country(x) for x in pub_missing], 4))
             if IST:
                 dist += "<small class=\"sp-kintro\">%s</small>" % "; ".join(
-                    esc(("Invasive in %s" if x["status"] == "invasive" else "Introduced to %s") % x["area"]) for x in IST)
+                    esc("Invasive in %s" % x["area"]) for x in IST)
             kf.append(("Distribution", dist))
             kf.append(("Diet", fact("diet") or UNK))
             kf.append(("Reproduction", fact("reproduction") or UNK))
@@ -1280,8 +1279,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         secs.append(("range", "Where its fossils were found" if c["fossil"] else "Distribution", None))  # filled in by the template (the map)
         pub_html = paras("distribution", "Published distribution")
         if IST and not S.get("distribution"):
-            pub_html += "<h3>Introduced populations</h3>" + "".join(
-                "<p><b>%s:</b> %s%s%s</p>" % (esc(x["area"]), "Invasive. " if x["status"] == "invasive" else "Introduced by people%s. " % ((" " + x["when"]) if x.get("when") else ""),
+            pub_html += "<h3>Invasive populations</h3>" + "".join(
+                "<p><b>%s:</b> %s%s%s</p>" % (esc(x["area"]), "Invasive. " if x["status"] == "invasive" else "Invasive%s. " % ((" " + x["when"]) if x.get("when") else ""),
                                             esc(x.get("text", "")), R.cite(["intro-%s" % slugify(x["area"])]) if x.get("src") else "") for x in IST)
         if not c["fossil"]:
             eco = paras("habitat", "Habitat") or ('<h3>Habitat <small>no species-specific source yet</small></h3>' + hab_html(c, gone))
@@ -1475,7 +1474,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if dn: wh = plain(dn[0]["text"]).rstrip(".")
             elif c["countries"]: wh = plist(c["countries"], 4) + (" (%s)" % ", ".join(c["continents"]) if c["continents"] and len(c["countries"]) <= 5 else "")
             else: wh = ""
-            for x in IST: wh += ("; " if wh else "") + ("invasive in %s" if x["status"] == "invasive" else "introduced by people to %s") % x["area"]
+            for x in IST: wh += ("; " if wh else "") + "invasive in %s" % x["area"]
             if wh: quick.append(["where", "Where it lived" if gone else "Where it lives", wh[0].upper() + wh[1:]] + ([wsrc] if wsrc else []))
         diet_ps = list(S.get("diet") or [])
         if F.get("diet"):
@@ -1608,7 +1607,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             ishapes="".join('<path class="in" d="%s"/>' % d for d in ishapes),
             dots=esc(" ".join("%.1f,%.1f,%s,%.2g" % ((lo + 180) * 4, (90 - la) * 4, k, sz) for lo, la, k, sz in dots)),
             legend=('<p class="sp-legend"><span><i class="on"></i>%s</span>%s</p>' % ("Fossil find (by country)" if c["fossil"] else "Former range (countries with records)" if gone else "Native (countries with records)",
-                '<span><i class="in"></i>Introduced by people</span>' if icodes or ishapes or any(d[2] == "in" for d in dots) else "")) if codes or icodes or ishapes or dots else "", view=esc(view or "0 0 1440 720"), sci_attr=esc(sci), id=c["id"],
+                '<span><i class="in"></i>Invasive</span>' if icodes or ishapes or any(d[2] == "in" for d in dots) else "")) if codes or icodes or ishapes or dots else "", view=esc(view or "0 0 1440 720"), sci_attr=esc(sci), id=c["id"],
             sci_q=esc(quote(sci)),
             nplaces_txt=places_txt(c["countries"]) if c["countries"] else "the places", lives="lived" if gone else "lives", safe_hidden=" hidden" if gone else "",
             site_head=site_header("../", "species"), site_foot=site_footer("../"),
@@ -2427,7 +2426,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
         badges = '<span class="cy-b %s">%s</span>' % (("v", "Venomous") if x["venom"] else ("nv", "Non-venomous"))
         if x["fossil"]: badges += '<span class="cy-b x">Fossil</span>'
         elif x["extinct"]: badges += '<span class="cy-b x">Extinct</span>'
-        if intro: badges += '<span class="cy-b i">Introduced</span>'
+        if intro: badges += '<span class="cy-b i">Invasive</span>'
         title_html = ('<strong class="cy-name"><i>%s</i></strong>' % esc(nm)) if x["is_sci"] else (
             '<strong class="cy-name">%s</strong><i class="cy-sci">%s</i>' % (esc(x["name"]), esc(x["sci"])))
         xa = (' data-h="%s" data-t="%s" data-k="%s" data-hb="%s"' % (danger_of(x), esc(type_group(x)), flags_of(x), " ".join(map(str, hab_secs(x))))) if kind == "country" and not intro else ""
@@ -2512,7 +2511,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
              '<ul class="cy-stats">%s</ul>' % "".join([
                  flag_chip("p", "The app's Popular filter: well-known snakes", "popular"), flag_chip("u", "The app's Uncommon filter: less well-known snakes", "uncommon"),
                  flag_chip("x", "The app's Exotic filter: not native to North America", "exotic"),
-                 flag_chip("i", "The app's Invasive filter: introduced and established in the wild somewhere outside its native range (not necessarily here)", "invasive"),
+                 flag_chip("i", "The app's Invasive filter: established in the wild somewhere outside its native range (not necessarily here)", "invasive"),
                  flag_chip("m", "The app's Common filter: recorded in %d+ places on iNaturalist" % COMMON_AT, "common"),
                  flag_chip("r", "The app's Rare filter: recorded in %d places or fewer on iNaturalist" % RARE_UPTO, "rare"),
                  flag_chip("o", "The app's No photos filter: nobody has a photo of it on SnakeList yet", "no photos"),
@@ -2551,7 +2550,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
             '<p><a href="../#by-country">All countries</a> &middot; <a href="../">All species</a></p></div>' % esc(the_place(name)))
     intro_sec = ""
     if intro_here:
-        intro_sec = ('<section class="cy-sec" aria-labelledby="cy-intro-h"><h2 id="cy-intro-h">Introduced to %s</h2><p class="cy-note">Not native here: SnakeList records %s brought to %s by people.</p>'
+        intro_sec = ('<section class="cy-sec" aria-labelledby="cy-intro-h"><h2 id="cy-intro-h">Invasive in %s</h2><p class="cy-note">Not native here: SnakeList records %s invasive in %s.</p>'
                      '<ul class="cy-grid cy-grid-intro">%s</ul></section>') % (esc(name), "this snake as" if len(intro_here) == 1 else "these snakes as", esc(name), "".join(card(x, True) for x in intro_here))
     # fossil and extinct taxa: their own labelled sections (with geological age), never in the living counts
     GS = build_regions.gone_sections(G, the_place(dn), "../", local=(kind == "country"))
@@ -2632,7 +2631,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
         if land == "territory": bits.append("%s is a territory, not a sovereign country; SnakeList lists it as a place of its own." % esc(the_place(dn)[:1].upper() + the_place(dn)[1:]))
         bits.append("These totals count the unique living snake species SnakeList records in %s%s." % (esc(the_place(dn)), (
             "; the %s found here %s listed separately and not counted" % (esc(gone_txt), "is" if len(G) == 1 else "are")) if G else ""))
-        if intro_here: bits.append("The %s brought here by people (introduced, not native) %s listed separately below and %s not in the total." % (
+        if intro_here: bits.append("The %s invasive here (not native) %s listed separately below and %s not in the total." % (
             nplural(len(intro_here), "species", "species"), "is" if len(intro_here) == 1 else "are", "is" if len(intro_here) == 1 else "are"))
         TERR = {"United States": ["Puerto Rico", "Guam", "American Samoa", "US Virgin Islands", "Northern Mariana Islands"],
                 "France": ["French Guiana", "New Caledonia", "Martinique", "Guadeloupe", "Mayotte", "Réunion", "Saint Barthélemy", "Saint Martin"],

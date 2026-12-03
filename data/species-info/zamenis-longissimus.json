@@ -22,7 +22,7 @@
     ],
     "distribution": [
       {"label": "Native", "text": "From eastern France across central and southern Europe to the Balkans and the Black Sea region, and south into northern Italy. A closely related Italian form has been raised to a separate species, the Italian Aesculapian Snake (*Zamenis lineatus*).", "src": ["wiki", "wiki-lin"]},
-      {"label": "Introduced", "text": "Small introduced populations exist in Britain.", "src": ["nnss", "wlo"]}
+      {"label": "Invasive", "text": "Small introduced populations exist in Britain.", "src": ["nnss", "wlo"]}
     ],
     "habitat": [
       {"text": "Warm, moderately humid, hilly or rocky forested places; it avoids open plains and intensively farmed land.", "src": ["wiki"]}

@@ -131,12 +131,17 @@ const diffKeys = (a, b) => Object.keys(Object.assign({}, a, b)).filter((k) => (a
       else if (performance.now() - t0 > 3000) res(-1); else requestAnimationFrame(f);
     })();
   }));
+  // F48 (3 Dec 2026, Eduardo: switching accounts should take you back to the home screen, not reload SnakeList): a switch
+  // now happens in place - the other account's things are loaded into the open page, which goes to the top of Discover.
+  // (The old reload stays only as the fallback if that fails, so a page load here is a failure.)
   const reloadFrom = async (act) => {
-    const n0 = loads;
-    await Promise.all([p.waitForEvent('domcontentloaded', { timeout: 30000 }), act()]);
-    await p.waitForLoadState('domcontentloaded');
-    const q = await quiet();
-    await p.waitForLoadState('load'); await ready();
+    const n0 = loads, nv0 = navs;
+    await p.evaluate(() => { window.__sw0 = 1; });
+    await act();
+    await p.waitForFunction(() => window.__sw0 === 1 && window.SL_SWITCHING === false && document.getElementById('signin-page').hidden, null, { timeout: 30000 });
+    await sleep(1500);
+    const q = await p.evaluate(() => ({ quick: window.__sw0 === 1, lock: document.documentElement.classList.contains('sl-intro-lock'), top: window.scrollY < 5,
+      tab: !!document.querySelector('#tab-guide.active, #tab-guide[aria-selected="true"]') }));
     return { q, n: loads - n0 };
   };
 
@@ -173,8 +178,8 @@ const diffKeys = (a, b) => Object.keys(Object.assign({}, a, b)).filter((k) => (a
     await clickAdd();
     await p.evaluate(() => { window.__nextTok = 'tokB'; });
     const r1 = await reloadFrom(() => p.click('#g-btn'));
-    ok(r1.n >= 1, 'SnakeList reopened for B only after B had signed in');
-    ok(r1.q.quick && !r1.q.lock, 'it reopened without the opening (quick reopen: ' + JSON.stringify(r1.q) + ')');
+    ok(r1.n === 0, 'SnakeList switched to B in place once B had signed in (no page load)');
+    ok(r1.q.quick && !r1.q.lock && r1.q.top, 'no opening, the same page, at the top of Discover (' + JSON.stringify(r1.q) + ')');
     const sB = await snap(p), stA = await stash(p, 'aA');
     ok(same(stA, snapA), 'A\'s things are stashed exactly' + (same(stA, snapA) ? '' : ' (differs: ' + diffKeys(stA, snapA).join(', ') + ')'));
     ok(JSON.parse(sB['sl-google']).email === PEOPLE.tokB.email, 'B is the account in use');
@@ -191,7 +196,7 @@ const diffKeys = (a, b) => Object.keys(Object.assign({}, a, b)).filter((k) => (a
     console.log('--- switching back to A restores A exactly');
     await openSignin();
     const r2 = await reloadFrom(() => p.click('[data-acct="aA"]'));
-    ok(r2.q.quick && !r2.q.lock, 'switching to an existing account reopens without the opening too');
+    ok(r2.n === 0 && r2.q.quick && !r2.q.lock && r2.q.top, 'switching to an existing account happens in place too (no page load, no opening, at the top)');
     const sA2 = await snap(p);
     ok(same(sA2, snapA), 'A\'s things are back exactly' + (same(sA2, snapA) ? '' : ' (differs: ' + diffKeys(sA2, snapA).join(', ') + ')'));
     v = await ui();
@@ -203,7 +208,7 @@ const diffKeys = (a, b) => Object.keys(Object.assign({}, a, b)).filter((k) => (a
     await openSignin(); await clickAdd();
     await p.fill('#signin-email', 'carol.test@example.invalid'); await p.fill('#signin-password', 'secret-pw');
     const r3 = await reloadFrom(() => p.click('#signin-submit'));
-    ok(r3.q.quick && !r3.q.lock, 'reopened for C without the opening');
+    ok(r3.n === 0 && r3.q.quick && !r3.q.lock, 'switched to C in place, without the opening');
     await sleep(2500);
     const sC = await snap(p), stA3 = await stash(p, 'aA');
     ok(same(stA3, snapA), 'A\'s things are stashed exactly again');
@@ -226,10 +231,12 @@ const diffKeys = (a, b) => Object.keys(Object.assign({}, a, b)).filter((k) => (a
     const n1 = loads; const w0 = sA3['sl-web-state'];
     await openSignin(); await clickAdd();
     await p.evaluate(() => { window.__nextTok = 'tokA'; });
-    await p.click('#g-btn'); await sleep(2500);
+    await p.click('#g-btn'); await sleep(1500);
+    // (Google's answer and the page closing take a moment longer on a busy machine: up to 8 s)
+    await p.waitForFunction(() => document.getElementById('signin-page').hidden, null, { timeout: 8000 }).catch(() => {}); await sleep(500);
     v = await ui();
     ok(loads === n1, 'no page load');
-    ok(!v.page && /Alice$/.test(v.header), 'the sign-in page closed; A is still signed in');
+    ok(!v.page && /Alice$/.test(v.header), 'the sign-in page closed; A is still signed in' + (v.page ? ' (' + JSON.stringify(v) + ')' : ''));
     ok((await p.evaluate(() => localStorage.getItem('sl-web-state'))) === w0 && v.seen === '3', 'A\'s list is unchanged');
 
     ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
