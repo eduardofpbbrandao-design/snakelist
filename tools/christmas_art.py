@@ -636,18 +636,23 @@ def settle_snow(x0, dx, ys, sl, T, seed=1):
         for i in range(r0, r1 + 1):
             vals = [ys[j] - c[j] for j in range(max(r0, i - w), min(r1, i + w) + 1)]
             yt[i] = min(sum(vals) / len(vals), ys[i] - c[i] * 0.35)
+        # (3 Dec 2026, "improve the snow on the logo") soft and pillowy: a gently domed top with rolling lumps
+        for i in range(r0, r1 + 1):
+            tt = (i - r0 + 0.5) / (r1 - r0 + 1); xx = X(i); dep = ys[i] - yt[i]
+            lump = 0.17 * math.sin(xx / (T * 1.05) + seed * 3.1) + 0.08 * math.sin(xx / (T * 0.47) + seed * 5.3)
+            yt[i] = ys[i] - dep * (0.84 + 0.2 * math.sin(math.pi * tt)) * (1 + lump)
         eL = r0 == a and c[r0] > T * 0.15 and cap[r0] > T * 0.4
         eR = r1 == b and c[r1] > T * 0.15 and cap[r1] > T * 0.4
 
         def corner(k, d):
-            xe = X(k) + d * dx * 0.5; ye = ys[k]; ce = c[k]; nb = k + d; rr = min(ce * 0.55, W * 0.3)
-            ov = ce * 0.2 + T * 0.03; dr = ce * 0.2
+            xe = X(k) + d * dx * 0.5; ye = ys[k]; ce = c[k]; nb = k + d; rr = min(ce * 0.8, W * 0.34)
+            ov = ce * 0.16 + T * 0.03; dr = ce * 0.16
             if 0 <= nb < n and ys[nb] is not None: dr = min(dr, max(0.0, ys[nb] - ye) * 0.5)
             kk = k
             while kk != (r0 if d > 0 else r1) and abs(X(kk) - xe) < rr: kk -= d
             top = yt[kk]; xs = X(kk); yc = top + (ye + dr - top) * 0.55; N = 7
             up = [(xs + d * abs(xe + d * ov - xs) * math.sin(math.pi / 2 * m / N), yc - (yc - top) * math.cos(math.pi / 2 * m / N)) for m in range(N + 1)]
-            h = abs(math.sin(seed * 12.9898 + xe * 78.233) * 43758.5453) % 1; drip = ce > T * 0.45 and h < 0.45
+            h = abs(math.sin(seed * 12.9898 + xe * 78.233) * 43758.5453) % 1; drip = ce > T * 0.45 and h < 0.25
             lo = []
             for m in range(1, N + 1):
                 p2 = math.pi / 2 * m / N; lx = xe + d * ov * math.cos(p2); ly = yc + (ye + dr - yc) * math.sin(p2)

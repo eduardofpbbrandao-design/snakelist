@@ -31,10 +31,13 @@ html.xm :is(.sl-header .sl-titletext, .intro-title, .hero-mark, .signin-title .s
 html.xm .xm-snowcap { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 1;
   animation: xm-settle 1s .15s cubic-bezier(.2,.7,.2,1) both; filter: drop-shadow(0 .8px .7px rgba(16,44,30,.38)); }
 html.xm .xm-snowcap path { fill: #fff; -webkit-text-fill-color: initial; }
-html.xm .xm-snowcap path.s { fill: #e3eaf0; }
+html.xm .xm-snowcap path.s { fill: #ebf1f6; }
 html.xm .xm-snowcap path.h { fill: #fdfdfb; }
 /* (F29, 2 Dec 2026: settled snow) the third layer is the soft cool shadow where the snow presses on the letter */
-html.xm .xm-snowcap path.g { fill: #c4d2dd; opacity: .55; }
+html.xm .xm-snowcap path.g { fill: #c4d2dd; opacity: .4; }
+/* (3 Dec 2026) glints on the snow's sunlit top - they twinkle slowly, still under reduced motion */
+html.xm .xm-snowcap path.k { fill: #fff; filter: drop-shadow(0 0 1.2px rgba(255,255,255,.95)); animation: xm-glint 3.6s ease-in-out infinite; }
+@keyframes xm-glint { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 html.xm .xm-ssnow { filter: drop-shadow(0 .6px .6px rgba(20,50,35,.3)); }
 @keyframes xm-fade { from { opacity: 0; } to { opacity: 1; } }
 /* the entrance (2026-12): the snow settles softly onto the letters - opacity and a 2px drop only, both drawn by the
@@ -208,7 +211,7 @@ html.sl3d-lock .xm-pill, html.sl-modal-on .xm-pill, html.xm-welcome-open .xm-pil
 
 /* ============ still versions for reduced motion ============ */
 @media (prefers-reduced-motion: reduce) {
-  html.xm .xm-bulb, .xm-pt-ring, .xm-music-btn.on::after, .xm-panel, .xm-panel-bg, .xm-snowcap, #xm-toast { animation: none !important; }
+  html.xm .xm-bulb, .xm-pt-ring, .xm-music-btn.on::after, .xm-panel, .xm-panel-bg, .xm-snowcap, html.xm .xm-snowcap path.k, #xm-toast { animation: none !important; }
   html.xm .xm-bulb { opacity: .85; }
 }
 

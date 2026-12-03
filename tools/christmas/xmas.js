@@ -143,7 +143,7 @@
      deepest snow; seed: the letter (its own steady unevenness). Returns { b: bodies, h: sunlit tops, s: shadows } -
      polygons [[x, y]...] in the same units. A port of this is christmas_art.settle_snow (the logo's S). */
   function settle(x0, dx, ys, sl, T, seed) {
-    var n = ys.length, cap = [], out = { b: [], h: [], s: [] }, i;
+    var n = ys.length, cap = [], out = { b: [], h: [], s: [], k: [] }, i;
     // how much snow the surface can hold: all of it where level (up to ~10 degrees), none from 45 degrees, a smooth fall between
     for (i = 0; i < n; i++) {
       if (ys[i] == null) { cap.push(0); continue; }
@@ -185,18 +185,25 @@
       var yt = [], w = Math.max(1, Math.round(T * .35 / dx));
       for (i = r0; i <= r1; i++) { var s = 0, q = 0; for (j = Math.max(r0, i - w); j <= Math.min(r1, i + w); j++) { s += ys[j] - c[j]; q++; } yt[i] = Math.min(s / q, ys[i] - c[i] * .35); }
       var X = function (k) { return x0 + k * dx; };
+      // (3 Dec 2026, Eduardo: "improve the snow on the logo") real fallen snow is soft and pillowy, not a flat slab:
+      // a gently domed top (a little higher in the middle of a run than at its ends) with soft rolling lumps
+      for (i = r0; i <= r1; i++) {
+        var tt = (i - r0 + .5) / (r1 - r0 + 1), xx = X(i), dep = ys[i] - yt[i];
+        var lump = .17 * Math.sin(xx / (T * 1.05) + seed * 3.1) + .08 * Math.sin(xx / (T * .47) + seed * 5.3);
+        yt[i] = ys[i] - dep * (.84 + .2 * Math.sin(Math.PI * tt)) * (1 + lump);
+      }
       // (only a level top ends in a sharp edge - a rounded top, like the dot of the i, just thins away over its curve)
       var eL = r0 === a && c[r0] > T * .15 && cap[r0] > T * .4, eR = r1 === b && c[r1] > T * .15 && cap[r1] > T * .4;
       // a sharp edge: the snow rounds over it and hangs a little past it (and now and then drips)
       function corner(k, dir) {
-        var xe = X(k) + dir * dx * .5, ye = ys[k], ce = c[k], nb = k + dir, rr = Math.min(ce * .55, W * .3);
-        var ov = ce * .2 + T * .03, dr = ce * .2;
+        var xe = X(k) + dir * dx * .5, ye = ys[k], ce = c[k], nb = k + dir, rr = Math.min(ce * .8, W * .34);
+        var ov = ce * .16 + T * .03, dr = ce * .16;
         if (nb >= 0 && nb < n && ys[nb] != null) dr = Math.min(dr, Math.max(0, ys[nb] - ye) * .5);
         // where the rounding starts (the top line is left there)
         var kk = k; while (kk !== (dir > 0 ? r0 : r1) && Math.abs(X(kk) - xe) < rr) kk -= dir;
         var top = yt[kk], xs = X(kk), yc = top + (ye + dr - top) * .55, up = [], lo = [], N = 7, m;
         for (m = 0; m <= N; m++) { var ph = Math.PI / 2 * m / N; up.push([xs + dir * (Math.abs(xe + dir * ov - xs)) * Math.sin(ph), yc - (yc - top) * Math.cos(ph)]); }
-        var h = Math.abs(Math.sin(seed * 12.9898 + xe * 78.233) * 43758.5453) % 1, drip = ce > T * .45 && h < .45;
+        var h = Math.abs(Math.sin(seed * 12.9898 + xe * 78.233) * 43758.5453) % 1, drip = ce > T * .45 && h < .25;
         for (m = 1; m <= N; m++) {
           var p2 = Math.PI / 2 * m / N, lx = xe + dir * ov * Math.cos(p2), ly = yc + (ye + dr - yc) * Math.sin(p2);
           if (drip) ly += ce * .42 * Math.exp(-Math.pow((lx - (xe + dir * ov * .45)) / (ov * .3), 2));
@@ -220,6 +227,13 @@
       // a soft cool shadow where the snow presses on the letter
       sh = B.map(function (p, ii) { return [p[0], p[1]]; }).concat(B.map(function (p, ii) { var k = r0 + ii; return [p[0], ys[k] - c[k] * .22]; }).reverse());
       out.b.push(body); out.h.push(hi); out.s.push(sh);
+      // a few glints where the light catches the crystals on the sunlit top (the same ones every time)
+      var gs = T * .15;
+      for (i = k0 + 2; i <= k1 - 2; i += Math.max(1, Math.round(T * .9 / dx))) {
+        var hh = Math.abs(Math.sin(seed * 7.13 + X(i) * 91.7) * 43758.5453) % 1; if (hh > .5) continue;
+        var gx = X(i), gy = yt[i] + (ys[i] - yt[i]) * (.12 + .18 * hh), r2 = gs * (.7 + .6 * hh);
+        out.k.push([[gx, gy - r2], [gx + r2 * .28, gy - r2 * .28], [gx + r2, gy], [gx + r2 * .28, gy + r2 * .28], [gx, gy + r2], [gx - r2 * .28, gy + r2 * .28], [gx - r2, gy], [gx - r2 * .28, gy - r2 * .28]]);
+      }
     }
   }
   // one letter's snow, in em units from its origin on the baseline (cached per letter, font and depth)
@@ -308,19 +322,19 @@
   var SNOW_HOSTS = SNOW_SPOTS.map(function (s) { return s[0]; }).join(", ") + ", " + PILLS;
   function capHost(host) {
     var o = host.querySelector(":scope > .xm-snowcap");
-    if (!o) { o = D.createElementNS(NS, "svg"); o.setAttribute("class", "xm-snowcap"); o.setAttribute("aria-hidden", "true"); o.innerHTML = '<path class="s"/><path class="h"/><path class="g"/>'; host.appendChild(o); }
+    if (!o) { o = D.createElementNS(NS, "svg"); o.setAttribute("class", "xm-snowcap"); o.setAttribute("aria-hidden", "true"); o.innerHTML = '<path class="s"/><path class="h"/><path class="g"/><path class="k"/>'; host.appendChild(o); }
     return o;
   }
   // the snow's three layers: the body in its faint cool shade, its sunlit top, the soft shadow where it meets the letter
   // (the snake's name button keeps its own older cap, snowCap: body, top and - unused there - glints)
   function setCap(host, d) {
     var ps = capHost(host).querySelectorAll("path");
-    for (var i = 0; i < 3; i++) if (ps[i]) ps[i].setAttribute("d", d[i] || "");
+    for (var i = 0; i < 4; i++) if (ps[i]) ps[i].setAttribute("d", d[i] || "");
   }
   function snowText(host, Tem, Tpx) {
     if (!host || !host.isConnected) return;
     var hr = host.getBoundingClientRect(); if (!hr.width || !host.offsetWidth) return;
-    var sc = hr.width / host.offsetWidth || 1, parts = [], his = [], gls = [];
+    var sc = hr.width / host.offsetWidth || 1, parts = [], his = [], gls = [], kls = [];
     var w = D.createTreeWalker(host, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest("svg, .sr-only, .xm-snowcap, .hw-dot") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
     var rg = D.createRange(), n;
     while ((n = w.nextNode())) {
@@ -338,9 +352,10 @@
         G.p.b.forEach(function (poly) { parts.push(polyD(poly, fx, fy)); });
         G.p.h.forEach(function (poly) { his.push(polyD(poly, fx, fy)); });
         G.p.s.forEach(function (poly) { gls.push(polyD(poly, fx, fy)); });
+        (G.p.k || []).forEach(function (poly) { kls.push(polyD(poly, fx, fy)); });
       }
     }
-    setCap(host, [parts.join(""), his.join(""), gls.join("")]);
+    setCap(host, [parts.join(""), his.join(""), gls.join(""), kls.join("")]);
   }
   function snowPill(host) {
     if (!host || !host.isConnected || !host.offsetWidth) return;

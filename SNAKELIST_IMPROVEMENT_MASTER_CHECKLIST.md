@@ -107,6 +107,7 @@ Last updated: 2 Dec 2026, v6.59 live.
 | F37 | Christmas logo | Stocking like it was well before Christmas launched (pre-1 Dec preview stocking) | P1 | IMPLEMENTING |
 | F38 | Christmas | Santa hats on the snakes not all identical (vary per snake) | P2 | IMPLEMENTING |
 | F39 | Opening | The snake's name on the opening photo must not overlap "Scroll to continue" | P1 | IMPLEMENTING |
+| F40 | Christmas logo | Improve the snow on the logo: soft domed pillows with rolling lumps instead of flat slabs, rounder edges, fewer drips, lighter body shade, small twinkling glints (still under reduced motion); same on the snake S | P1 | DONE (preview v6.61) - before/after screenshots at 1400px light+dark, checked by eye |
 | G17 | Christmas logo | New art-directed Christmas logo + real logo on share card | P1 | BUILT — waiting for Eduardo's OK (screenshots sent) |
 
 ## Requests of 3 Dec 2026
