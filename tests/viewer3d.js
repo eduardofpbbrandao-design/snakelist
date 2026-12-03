@@ -162,10 +162,10 @@ const waitViewer = (pg) => pg.waitForFunction(() => window.__sp3d && document.qu
       const s = window.__sp3d, fx = s.fx, click = (t) => [...document.querySelectorAll('.sp3d-bar button')].find((b) => b.textContent === t).click(), out = {};
       // (some steps finish a moment later on purpose - see below - so each one is waited for, drawing frames meanwhile)
       const until = async (f, n) => { for (let k = 0; k < (n || 100) && !f(); k++) { s.frame(); await new Promise((r) => setTimeout(r, 100)); } return f(); };
-      // the hunt's timing follows the snake's diet (v5.78; ~24 s for this rattlesnake, the strike a few seconds in), so the
+      // the hunt's timing follows the snake's diet (v5.78) and its captions' reading time (F58: ~75 s, the strike ~20 s in), so the
       // show is frozen step by step until the mouth opens; since v5.78 you can still turn and zoom during it (never locked)
       click('See it eat'); let mouthMax = 0;
-      for (let t = 0.5; t <= 12 && mouthMax <= 0.3; t += 0.5) { fx.test.freeze(t); s.frame(); mouthMax = Math.max(mouthMax, s.mouthGoal); }
+      for (let t = 0.5; t <= 40 && mouthMax <= 0.3; t += 0.5) { fx.test.freeze(t); s.frame(); mouthMax = Math.max(mouthMax, s.mouthGoal); }
       out.eating = { show: fx.test.show && fx.test.show.name, locked: fx.locked, mouth: mouthMax, rig: fx.test.rig.active };
       click('Stop eating'); s.frame(); out.after = { show: fx.test.show, locked: fx.locked, mouth: s.mouthGoal, rig: fx.test.rig.active };
       click('Slither'); await new Promise((r) => setTimeout(r, 400)); s.frame(); out.slither = fx.test.slither && fx.test.rig.active;

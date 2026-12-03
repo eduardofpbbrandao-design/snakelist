@@ -79,3 +79,22 @@ New sources:
 - Moon 2000, "The mechanics of swallowing and the muscular control of diverse behaviours in gopher snakes", J. Exp. Biol. ([PubMed](https://pubmed.ncbi.nlm.nih.gov/10934002/)). Swallowing begins with lateral bending of the head and neck as the jaws advance one side at a time.
 - Kley 2001, prey transport mechanisms in snakes ([PDF](https://medicine.stonybrookmedicine.edu/sites/default/files/anatomy/kleylab/Kley(2001).pdf)).
 - The post-meal yawn as jaw realignment: [Australian Geographic, "Why do snakes yawn?"](https://australiangeographic.com.au/?p=219421) and [A-Z Animals on anacondas stretching their jaws after eating](https://a-z-animals.com/articles/why-anacondas-stretch-their-jaws-after-eating-massive-prey/). These are popular sources; no peer-reviewed paper on the yawn was found here *(not confirmed)*.
+
+## 5. Third check (December 2026: F55, F56, F58)
+
+Eduardo: "the See it eat should be absolutely accurate, so go to videos to see how snakes eat or how a typical snake eats";
+"after curling around, the snake shouldn't go back to place, instead it should show it going back to place how a snake
+would"; "don't make the words saying what happens go so quick so people could read".
+
+| Step | Real behaviour | Before | Now |
+|---|---|---|---|
+| Elapids and mammals | Cobras, kraits, coral snakes and most other elapids **bite and hold** a rodent until the venom works (Kardong, section 2). Strike-and-release is the vipers' way; mambas also often release a rodent. | Every venomous snake except sea snakes let go of a mouse, rat or bird. | Only vipers, pit vipers and mambas (*Dendroaspis*) let go; other elapids hold on through the venom step. |
+| Strike, then coils | A constrictor's coils are thrown the moment its jaws land (section 1). | The strike had its own caption; the caption rule would have held the snake still between bite and coils. | Strike, coils thrown and the squeeze share one caption; the strike and the throw of the coils keep their real speed. |
+| After swallowing | Swallowing begins in the coils; they loosen as the jaws walk over the prey (Moon 2000). When the meal is in, the snake **crawls forward out of its loose loops**: the body slides along its own path, the loops unwinding from the front. | The body was morphed (interpolated) out of the coils into a stretched-out pose, then crawled home. | It lies in its loosened coils while the meal is pushed down and it yawns, then crawls out of them head first, every part of the body following the head's path, onto the way home and into its resting place. |
+| Pace of the captions | (Reading time.) | A caption could last 0.6 s. | Each caption stays at least 2.5 s + 60 ms a letter: the slower movements under it are drawn out (at most 3x), then the snake holds its pose a moment (breathing, tongue flicking, the prey struggling). |
+
+Checked again for the order of the steps (all already in the animation): tongue flicks and approach; strike pose; strike
+with the mouth wide; constrictors coil at once and squeeze with each breath out; they ease the bite, find the head with
+the tongue and swallow head first with the left and right jaws walking in turn (Jackson, Kley & Brainerd 2004 for
+kingsnakes: pterygoid walk plus concertina-like neck compression); the bulge moves down; the post-meal yawn. Background:
+[Live Science, "How do snakes swallow large animals?"](https://www.livescience.com/32096-how-do-snakes-swallow-large-animals.html).
