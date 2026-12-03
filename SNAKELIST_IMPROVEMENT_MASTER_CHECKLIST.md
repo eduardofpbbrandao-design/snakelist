@@ -102,6 +102,11 @@ Last updated: 2 Dec 2026, v6.59 live.
 | F32 | Christmas | Snow in the "Merry Christmas from SnakeList" panel white (snowflakes were gold) | P2 | IMPLEMENTED (work branch) — screenshot sent |
 | F33 | Map | Under the map: countries with the most species; hidden when typing/clicking in the map | P1 | IMPLEMENTING (helper) |
 | F34 | Christmas | "Merry Christmas from SnakeList" appears faster on entering (right after the opening, not after scrolling) | P1 | IMPLEMENTED (work branch): before = never appeared without scrolling into the list; after = 1.2–1.8 s after the opening ends |
+| F35 | Map | Top-countries list: rank numbers (1, 2, 3…) centred vertically on the left, not top-left | P2 | IMPLEMENTING |
+| F36 | Christmas logo | Delete the mouth on the logo's snake | P1 | IMPLEMENTING |
+| F37 | Christmas logo | Stocking like it was well before Christmas launched (pre-1 Dec preview stocking) | P1 | IMPLEMENTING |
+| F38 | Christmas | Santa hats on the snakes not all identical (vary per snake) | P2 | IMPLEMENTING |
+| F39 | Opening | The snake's name on the opening photo must not overlap "Scroll to continue" | P1 | IMPLEMENTING |
 | G17 | Christmas logo | New art-directed Christmas logo + real logo on share card | P1 | BUILT — waiting for Eduardo's OK (screenshots sent) |
 
 ## Requests of 3 Dec 2026
