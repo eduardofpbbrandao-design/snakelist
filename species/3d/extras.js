@@ -1005,14 +1005,23 @@ export function create(V) {
     const hM = new THREE.Matrix4(), tM = new THREE.Matrix4(), q3 = new THREE.Vector3(), fTol = Math.max(F.w0 * 1.5, L * 0.004);
     function frames() {
       for (let i = ih - 1; i < N; i++) {
-        const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1);
-        let Tx = nc[b * 3] - nc[a * 3], Ty = nc[b * 3 + 1] - nc[a * 3 + 1], Tz = nc[b * 3 + 2] - nc[a * 3 + 2]; const l = Math.hypot(Tx, Ty, Tz) || 1; Tx /= l; Ty /= l; Tz /= l;
+        let a = Math.max(0, i - 2), b = Math.min(N - 1, i + 2); // (F50: over 4 samples, not 2 - a millimetre of unevenness in a pose no longer tips the head, which is turned by the frame here)
+        let Tx = nc[b * 3] - nc[a * 3], Ty = nc[b * 3 + 1] - nc[a * 3 + 1], Tz = nc[b * 3 + 2] - nc[a * 3 + 2], l = Math.hypot(Tx, Ty, Tz);
+        // F50: where a pose bunches a few samples up on one spot (a path followed with its heights smoothed, where the body
+        // stood raised), the direction from them is noise - it tipped the head straight down and up for a few frames. Then
+        // it is taken over a wider stretch, until the samples are far enough apart to show the way the body runs.
+        for (let k = 4; l < (S3[b] - S3[a]) * 0.4 && k <= 24; k += 4) { a = Math.max(0, i - k); b = Math.min(N - 1, i + k); Tx = nc[b * 3] - nc[a * 3]; Ty = nc[b * 3 + 1] - nc[a * 3 + 1]; Tz = nc[b * 3 + 2] - nc[a * 3 + 2]; l = Math.hypot(Tx, Ty, Tz); }
+        l = l || 1; Tx /= l; Ty /= l; Tz /= l;
         let Ux = -Tx * Ty, Uy = 1 - Ty * Ty, Uz = -Tz * Ty; let lu = Math.hypot(Ux, Uy, Uz) || 1; Ux /= lu; Uy /= lu; Uz /= lu;
         // v6.02: where the body is (nearly) back in its resting place it takes its resting frame again, so leaving and
         // coming back to the rest pose never makes the body twist or jump (a draped python's loops are rolled round the branch)
         const dd = Math.hypot(nc[i * 3] - rc[i * 3], nc[i * 3 + 1] - rc[i * 3 + 1], nc[i * 3 + 2] - rc[i * 3 + 2]);
-        if (dd < fTol) {
-          const w = 1 - sstep(0, fTol, dd);
+        // F50: ...and only where it lies the way it rests there too - a body crawling across the place where, at rest, it lay
+        // another way (its head over the spot its neck rested on, high on its coils) used to take that frame for a moment,
+        // which tipped the head steeply and lifted it for a few frames
+        const al = dd < fTol ? Tx * rT[i * 3] + Ty * rT[i * 3 + 1] + Tz * rT[i * 3 + 2] : 0;
+        if (dd < fTol && al > 0.8) {
+          const w = (1 - sstep(0, fTol, dd)) * sstep(0.8, 0.97, al);
           Tx = lerp(Tx, rT[i * 3], w); Ty = lerp(Ty, rT[i * 3 + 1], w); Tz = lerp(Tz, rT[i * 3 + 2], w); const lt = Math.hypot(Tx, Ty, Tz) || 1; Tx /= lt; Ty /= lt; Tz /= lt;
           Ux = lerp(Ux, rU[i * 3], w); Uy = lerp(Uy, rU[i * 3 + 1], w); Uz = lerp(Uz, rU[i * 3 + 2], w); const dt = Ux * Tx + Uy * Ty + Uz * Tz; Ux -= Tx * dt; Uy -= Ty * dt; Uz -= Tz * dt;
           lu = Math.hypot(Ux, Uy, Uz) || 1; Ux /= lu; Uy /= lu; Uz /= lu;
@@ -1022,8 +1031,10 @@ export function create(V) {
       }
       rigidAt(ih, hM);
       for (let i = 0; i < ih; i++) {
-        q3.set(rc[i * 3], rc[i * 3 + 1], rc[i * 3 + 2]).applyMatrix4(hM); nc.set([q3.x, q3.y, q3.z], i * 3);
-        for (const [r, n] of [[rT, nT], [rU, nU], [rS, nS]]) { q3.set(r[i * 3], r[i * 3 + 1], r[i * 3 + 2]).transformDirection(hM); n.set([q3.x, q3.y, q3.z], i * 3); }
+        const i3 = i * 3; q3.set(rc[i3], rc[i3 + 1], rc[i3 + 2]).applyMatrix4(hM); nc[i3] = q3.x; nc[i3 + 1] = q3.y; nc[i3 + 2] = q3.z;
+        q3.set(rT[i3], rT[i3 + 1], rT[i3 + 2]).transformDirection(hM); nT[i3] = q3.x; nT[i3 + 1] = q3.y; nT[i3 + 2] = q3.z;
+        q3.set(rU[i3], rU[i3 + 1], rU[i3 + 2]).transformDirection(hM); nU[i3] = q3.x; nU[i3 + 1] = q3.y; nU[i3 + 2] = q3.z;
+        q3.set(rS[i3], rS[i3 + 1], rS[i3 + 2]).transformDirection(hM); nS[i3] = q3.x; nS[i3 + 1] = q3.y; nS[i3 + 2] = q3.z;
       }
       rigidAt(it, tM);
     }
@@ -1295,7 +1306,9 @@ export function create(V) {
     const envenom = venomous && kind !== 'egg';
     // vipers, cobras, mambas and kraits let go of prey that could bite back (mammals, birds) and follow it when the venom
     // has worked; frogs, lizards and fish are held until they stop moving (a cottonmouth holds its fish), as in sea snakes
-    const letGo = envenom && plan !== 'sea' && (kind === 'mouse' || kind === 'rat' || kind === 'bird');
+    // F55: only vipers and pit vipers (and mambas) strike and let go of a mammal or bird; cobras, kraits, coral snakes and the
+    // other elapids bite and hold on until the venom works (Kardong; tools/eating-behaviour.md)
+    const letGo = envenom && (plan === 'viper' || plan === 'pitviper' || /^dendroaspis/.test(String(V.opts.id || ''))) && (kind === 'mouse' || kind === 'rat' || kind === 'bird');
     const strikes = kind !== 'egg' && kind !== 'worm' && kind !== 'slug' && kind !== 'caterpillar'; // (slow prey is just seized)
     const xp0 = Hl * 0.22;
 
@@ -1330,7 +1343,7 @@ export function create(V) {
 
     // ---- 1. it notices: the head turns towards the prey (tongue flicking)
     const aimAt = (base, from, to, liftK, len) => { const d = to.clone().sub(from).setY(0); if (d.lengthSq() < 1e-12) d.copy(hd); d.normalize(); const s2 = { phi: Math.atan2(d.z, d.x), len }; return aim(s2, liftK, base); };
-    let N1 = R.rest(), B = R.REST, path = null, sh0 = 0, sh1 = 0, shEnd = 0, Lt = R.S3[N - 1], fol = null;
+    let N1 = R.rest(), B = R.REST, path = null, sh0 = 0, sh1 = 0, shEnd = 0, Lt = R.S3[N - 1], fol = null, crawlRet = null;
     if (travel) {
       const lenN = clamp(L * 0.2, Hl * 3.5, L * 0.35);
       N1 = R.fore({ len: lenN, phi: aimAt(R.REST, head0, Q, Hl * 0.12, lenN), lift: Hl * 0.12, coil: 0.12 });
@@ -1367,18 +1380,20 @@ export function create(V) {
       ext.forEach((p, k) => { pts.push([p.x, p.z]); gs.push(support(ge[k])); });
       ret.forEach((p, k) => { pts.push([p.x, p.z]); gs.push(support(gr[k])); });
       const nRest = pts.length;
+      crawlRet = { pts: ret.map((p) => [p.x, p.z]), gs: gr.map((g) => support(g)) }; // (F56: the way it crawls back, from wherever it ends up)
       for (let i = N - 2; i >= 0; i--) { pts.push([R.rc[i * 3], R.rc[i * 3 + 2]]); gs.push(R.restY[i] - by0(i)); } // (back into its resting place, head last)
       // arc length along the path (the body's own parts keep their exact step lengths, so it ends exactly at rest)
       const n = pts.length, cum = new Float32Array(n);
       for (let k = 1; k < n; k++) cum[k] = cum[k - 1] + (k < N ? R.s3[N - 1 - k] : k >= nRest ? R.s3[N - 2 - (k - nRest)] : Math.max(1e-9, Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1], gs[k] - gs[k - 1])));
       sh0 = cum[N - 1]; sh1 = cum[N - 1 + ext.length]; shEnd = cum[n - 1];
       path = { pts, gs, cum, n };
+      const gsS = smooth1(gs, Math.max(2, Math.round((Hl * 0.5) / R.dx))); let wEx = 1; // (F50: see slither - no ramp under the snout to tip the neck)
       const at = (s, o) => { // [x, ground, z] at arc length s (straight on beyond the ends)
         let lo = 0, hi = n - 1; if (s <= 0) lo = 0, hi = 1; else if (s >= cum[n - 1]) lo = n - 2, hi = n - 1; else while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] < s) lo = m; else hi = m; }
-        const w = (s - cum[lo]) / Math.max(1e-9, cum[hi] - cum[lo]); o[0] = lerp(pts[lo][0], pts[hi][0], w); o[1] = lerp(gs[lo], gs[hi], w); o[2] = lerp(pts[lo][1], pts[hi][1], w); return o;
+        const w = (s - cum[lo]) / Math.max(1e-9, cum[hi] - cum[lo]); o[0] = lerp(pts[lo][0], pts[hi][0], w); o[1] = lerp(lerp(gsS[lo], gsS[hi], w), lerp(gs[lo], gs[hi], w), wEx); o[2] = lerp(pts[lo][1], pts[hi][1], w); return o;
       };
       const tmp = [0, 0, 0];
-      fol = (sh) => { // the pose with the head at arc length sh along the path; the head is held up a little while it travels
+      fol = (sh) => { wEx = Math.max(1 - sstep(0, Hl * 0.6, sh - sh0), 1 - sstep(0, Hl * 0.6, shEnd - sh)); // the pose with the head at arc length sh along the path; the head is held up a little while it travels
         const out = new Float32Array(N * 3), kl = sstep(sh0, sh0 + L * 0.08, sh) * (1 - sstep(shEnd - L * 0.25, shEnd, sh)), up = F.Hh(Hl * 0.6) * (wet ? 0.9 : 0.45) * kl;
         for (let i = 0; i < N; i++) { at(sh - R.S3[i], tmp); const x = i * R.dx; out[i * 3] = tmp[0]; out[i * 3 + 1] = tmp[1] + by0(i) + up * (1 - sstep(Hl * 1.2, Hl * 3.5, x)); out[i * 3 + 2] = tmp[2]; }
         return out;
@@ -1566,6 +1581,26 @@ export function create(V) {
     const preyPt = () => prey.position.clone();
     // (v6.20: framed close enough that the prey - a mouse is 2-3 cm - is plainly seen beside the head, not a speck in a
     // wide view of the whole floor)
+    // F57 (Eduardo: "the snake's mouth is invisible during the See it eat"): measured on the frames, while it held, found the
+    // head and swallowed, the camera stood on the side away from the body - for a constrictor, right behind its own coils,
+    // which hid the head, the open jaws and the prey going in. Now, for every step where the mouth matters, the camera looks
+    // at the mouth from in front and to the side (where the gape and the prey between the jaws are seen), choosing - of a
+    // few such places - one with nothing of the body between it and the mouth, and keeping that side while it can.
+    let mcSide = 0;
+    const mouthCam = (zoom = 1) => {
+      const f = R.frameAtX(Hl * 0.5), fw = f.T.clone().negate().setY(0), sd = f.S.clone().setY(0); if (fw.lengthSq() < 1e-10) fw.copy(st.D); fw.normalize(); if (sd.lengthSq() < 1e-10) sd.copy(st.perp); sd.normalize();
+      const tg = R.point(Hl * 0.2).lerp(held ? R.point(Math.max(0, xp - Lp * 0.5)) : preyPt(), 0.35), d = fitD(Hl * 2.3 + Lp * 0.9) * zoom;
+      const bs = []; for (let i = Math.round((Hl * 1.4) / R.dx); i < N; i += 6) { const x = i * R.dx; bs.push(R.point(x), rB(x) * Math.max(1, R.bul[i]) * 1.15); }
+      let best = null;
+      for (const sg of [1, -1]) for (const a of [0.75, 1.05, 1.35]) for (const el of [0.4, 0.65, 0.95]) {
+        const dir = fw.clone().multiplyScalar(Math.cos(a)).addScaledVector(sd, sg * Math.sin(a)).multiplyScalar(Math.cos(el)).add(V3(0, Math.sin(el), 0)), pos = tg.clone().addScaledVector(dir, d);
+        let clr = d; const ab = pos.clone().sub(tg), ll = ab.lengthSq();
+        for (let q = 0; q < bs.length; q += 2) { const c = bs[q], t = clamp(c.clone().sub(tg).dot(ab) / ll, 0, 1); if (t < 0.04) continue; clr = Math.min(clr, c.distanceTo(tg.clone().addScaledVector(ab, t)) - bs[q + 1]); }
+        const score = Math.min(clr, d * 0.25) - Math.abs(a - 1.05) * d * 0.05 - Math.abs(el - 0.65) * d * 0.05 + (sg === mcSide ? d * 0.12 : 0);
+        if (!best || score > best.score) best = { score, pos, sg };
+      }
+      mcSide = best.sg; return { tgt: tg, pos: best.pos };
+    };
     const near2 = (a, b) => fitD(Math.max(a.distanceTo(b) * 1.35, Lp * 6, Hl * 7));
     let camKey = camSide(prey.position.clone().lerp(V.info.headPos, 0.45), near2(prey.position, V.info.headPos), 0.72, 0.05);
     const nm = prey.userData.name;
@@ -1573,8 +1608,10 @@ export function create(V) {
       intro: { egg: 'Egg-eaters find <b>birds\' eggs</b> by smell.', fish: 'It hunts <b>' + nm + '</b>.', frog: 'It hunts <b>' + nm + '</b>, found by smell with its tongue.', snake: 'It hunts <b>' + nm + '</b> - some snakes eat other snakes!', lizard: 'It hunts <b>' + nm + '</b>.', bird: 'It hunts <b>' + nm + '</b>.', centipede: 'It hunts <b>' + nm + '</b> - small snakes like this one eat centipedes, scorpions and spiders.', worm: 'It finds <b>' + nm + '</b> by smell in damp soil.', slug: 'It finds <b>' + nm + '</b> by following its slime trail.', caterpillar: 'It hunts <b>' + nm + '</b> and other insects in the leaves.', mouse: 'It hunts <b>' + nm + '</b>, tracked by smell with its flicking tongue.', rat: 'It hunts <b>' + nm + '</b>, tracked by smell with its flicking tongue.' }[kind],
       stalk: inWater ? (sea ? 'It <b>swims</b> up to it:' : 'It slides into the water and <b>swims</b> towards it:') + ' waves run down its body and push against the water.' : 'It <b>creeps up</b> slowly, flicking its tongue to keep track of the scent.',
       aim: 'The <b>strike pose</b>: the neck pulled back into an S, the head level and aimed.',
-      strike: 'Strike! Faster than you can blink, the mouth opening wide as it lands.',
-      inject: '<b>Venom</b> flows through the fangs into the prey.',
+      strike: '<b>Strike!</b> Faster than a blink, the jaws grab the prey and hold on.',
+      strikeCoil: '<b>Strike!</b> As its jaws grab the prey, it throws <b>coils</b> round it at once and squeezes a little tighter each time the prey breathes out.',
+      strikeRelease: '<b>Strike!</b> The fangs stab venom in and it <b>lets go</b> at once, so the prey cannot bite back. It waits for the venom to work.',
+      inject: '<b>Strike!</b> It bites and <b>holds on</b> while venom flows through its fangs into the prey.',
       release: (plan === 'viper' || plan === 'pitviper' ? 'Vipers' : 'It') + ' <b>let' + (plan === 'viper' || plan === 'pitviper' ? '' : 's') + ' go</b> straight away, so the prey cannot bite back, and wait' + (plan === 'viper' || plan === 'pitviper' ? '' : 's') + ' for the venom to work.',
       track: 'Then it follows the scent trail with its tongue and finds the prey.',
       coil: '<b>Constricting:</b> it throws coils round the prey and squeezes a little tighter each time the prey breathes out, until its heart stops.',
@@ -1582,7 +1619,7 @@ export function create(V) {
       loosen: 'It loosens its coils and checks with its tongue for the prey\'s <b>head</b>, to swallow it head first.',
       swallow: kind === 'egg' ? 'Its jaws stretch round an egg much wider than its head - it has almost no teeth.' : '<b>Jaw walking:</b> the left and right jaws move forward in turn, pulling the prey in head-first. The windpipe pokes out so it can still breathe.',
       down: kind === 'egg' ? 'Spikes on its backbone crack the shell inside its throat; it swallows the egg and spits out the shell.' : 'Muscles push the meal down to the <b>stomach</b>. The skin between the scales stretches - you can see the bulge.',
-      digest: 'Digesting a big meal can take days to weeks. Then it is hungry again.',
+      digest: 'Its meal a lump in its body, it crawls off. Digesting takes days to weeks.',
       yawn: 'It <b>"yawns"</b>: a wide gape, the lower jaws shifting side to side, settles its stretched jaws back in place.',
       grip: 'It works its jaws along until it holds the prey by the <b>head</b>, tongue flicking to check, then starts to swallow.',
       seize: 'It <b>seizes</b> it - slow prey like this needs no strike.',
@@ -1595,9 +1632,41 @@ export function create(V) {
       const x = ripI % 3 === 0 ? L * (0.25 + 0.2 * ((ripI / 3) % 3)) : Hl * 0.6, p = R.point(x), g = yAt([[p.x, p.z]])[0];
       if (sea || g < waterY - F.Hh(x) * 0.3) NAT.ripple(p.x, p.z, ripI % 3 === 0 ? 0.7 : 1, Math.max(F.w0 * 1.6, 0.01));
     };
-    const phases = [];
+    // F56: a path for the body to crawl along from the pose P0: its own centre line (tail to head), then from its head - the
+    // way it faces, never turning tighter than a fifth of its length across - onto the way home, and its resting line
+    function crawlOut(P0) {
+      const pts = [], g = [];
+      for (let i = N - 1; i >= 0; i--) { pts.push([P0[i * 3], P0[i * 3 + 2]]); g.push(P0[i * 3 + 1] - by0(i)); }
+      const ihh = Math.min(N - 1, R.ih), H = V3(P0[0], 0, P0[2]), hdir = V3(P0[0] - P0[ihh * 3], 0, P0[2] - P0[ihh * 3 + 2]);
+      if (hdir.lengthSq() < 1e-12) hdir.copy(st.D); hdir.normalize();
+      const rp = crawlRet.pts, rg = crawlRet.gs; let k0 = 0, acc = 0;
+      while (k0 < rp.length - 3 && acc < L * 0.2) { acc += Math.hypot(rp[k0 + 1][0] - rp[k0][0], rp[k0 + 1][1] - rp[k0][1]); k0++; }
+      const J = V3(rp[k0][0], 0, rp[k0][1]), tJ = V3(rp[k0 + 1][0] - rp[k0][0], 0, rp[k0 + 1][1] - rp[k0][1]).normalize(), dJ = H.distanceTo(J);
+      const link = steerHome(H, hdir, J, tJ, L * 1.3) || smoothHermite(H, hdir, J, tJ, Math.max(dJ, L * 0.2), Math.max(12, Math.ceil(dJ * 1.6 / (L / 300))));
+      const gl = yAt(link.map((p) => [p.x, p.z])), nl = link.length - 1, gH = g[N - 1];
+      for (let k = 1; k < nl; k++) { pts.push([link[k].x, link[k].z]); g.push(lerp(gH, support(gl[k]), sstep(0, 0.5, k / nl))); }
+      for (let k = k0; k < rp.length; k++) { pts.push(rp[k]); g.push(rg[k]); }
+      const nRest = pts.length;
+      for (let i = N - 2; i >= 0; i--) { pts.push([R.rc[i * 3], R.rc[i * 3 + 2]]); g.push(R.restY[i] - by0(i)); }
+      const n = pts.length, cum = new Float32Array(n);
+      for (let k = 1; k < n; k++) cum[k] = cum[k - 1] + (k < N ? R.s3[N - 1 - k] : k >= nRest ? R.s3[N - 2 - (k - nRest)] : Math.max(1e-9, Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1], g[k] - g[k - 1])));
+      const gS = smooth1(g, Math.max(2, Math.round((Hl * 0.5) / R.dx))), s0 = cum[N - 1], sEnd = cum[n - 1], o = [0, 0, 0]; let wE = 1;
+      const at = (sv) => {
+        let lo = 0, hi = n - 1; if (sv <= 0) lo = 0, hi = 1; else if (sv >= cum[n - 1]) lo = n - 2, hi = n - 1; else while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] < sv) lo = m; else hi = m; }
+        const w = (sv - cum[lo]) / Math.max(1e-9, cum[hi] - cum[lo]); o[0] = lerp(pts[lo][0], pts[hi][0], w); o[1] = lerp(lerp(gS[lo], gS[hi], w), lerp(g[lo], g[hi], w), wE); o[2] = lerp(pts[lo][1], pts[hi][1], w); return o;
+      };
+      { const cl = []; for (let k = N; k < nRest; k += 3) cl.push(pts[k]); show.undo = (show.undo || []).concat([clearProps(cl, Math.max(W0 * 2.5, prR * 2))]); }
+      return { s0, sEnd, fol(sh) {
+        wE = Math.max(1 - sstep(0, Hl * 0.6, sh - s0), 1 - sstep(0, Hl * 0.6, sEnd - sh)); // (exact where it starts, in its coils, and where it ends, at rest)
+        const out = new Float32Array(N * 3), kl = sstep(s0, s0 + L * 0.1, sh) * (1 - sstep(sEnd - L * 0.25, sEnd, sh)), up = F.Hh(Hl * 0.6) * (wet ? 0.9 : 0.45) * kl;
+        for (let i = 0; i < N; i++) { at(sh - R.S3[i]); const x = i * R.dx; out[i * 3] = o[0]; out[i * 3 + 1] = o[1] + by0(i) + up * (1 - sstep(Hl * 1.2, Hl * 3.5, x)); out[i * 3 + 2] = o[2]; }
+        return out;
+      } };
+    }
+    const phases = []; // [seconds, step(u, s), caption key (T), true: a quick movement never slowed down for the caption]
+    const strikeKey = constrict ? 'strikeCoil' : letGo ? 'strikeRelease' : envenom ? 'inject' : 'strike';
     // 1. notice
-    phases.push([1.6, (u, s) => { fadeTree(prey, ease(u * 1.6)); alivePrey(s, 1); R.setPose(R.blend(rest, N1, ease(u))); R.apply(); say(T.intro); flick(flicks(s, 0.8, 2)); }]);
+    phases.push([1.6, (u, s) => { fadeTree(prey, ease(u * 1.6)); alivePrey(s, 1); R.setPose(R.blend(rest, N1, ease(u))); R.apply(); flick(flicks(s, 0.8, 2)); }, 'intro']);
     // 2. approach (stalk, or swim)
     if (travel) {
       const dist = sh1 - sh0, spd = (inWater ? 0.24 : 0.13) * L, dA = clamp(dist / spd, 1.6, inWater ? 5 : 4.2);
@@ -1605,44 +1674,44 @@ export function create(V) {
         const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, sh = lerp(sh0, sh1, lerp(u, e, 0.6)); // (a smooth start, then a steady glide)
         const fp = fol(sh), c = strikes ? sstep(0.62, 1, u) : 0; let pose = fp;
         if (c > 0) { const Bt = R.baseOf(fp, B.fl), cp = R.fore({ len: st.len, phi, lift: lift * 0.7, coil: 1, base: Bt }); pose = R.blend(fp, cp, ease(c)); }
-        R.setPose(pose); R.apply(); alivePrey(s, 1 - sstep(0.5, 1, u)); say(T.stalk); flick(flicks(s, 1.3, 2)); wake(s);
+        R.setPose(pose); R.apply(); alivePrey(s, 1 - sstep(0.5, 1, u)); flick(flicks(s, 1.3, 2)); wake(s);
         const h = R.point(Hl * 0.5); camKey = camSide(h.clone().lerp(preyPt(), 0.5), near2(h, preyPt()), 0.72, 0.05);
-      }]);
+      }, 'stalk']);
     }
-    if (!travel) { N1 = R.blend(rest, strikes ? coil : ext, 0.35); if (strikes) phases.push([0.9, (u, s) => { R.setPose(R.blend(N1, coil, ease(u))); R.apply(); flick(flicks(s, 0.9, 1)); say(T.aim); alivePrey(s, 1 - u); }]); }
+    if (!travel) { N1 = R.blend(rest, strikes ? coil : ext, 0.35); if (strikes) phases.push([0.9, (u, s) => { R.setPose(R.blend(N1, coil, ease(u))); R.apply(); flick(flicks(s, 0.9, 1)); alivePrey(s, 1 - u); }, 'aim']); }
     if (strikes) {
       // 3. the S-coil strike pose (a slight tremor of tension)
-      phases.push([0.75, (u, s) => { R.setPose(R.fore({ len: st.len, phi, lift: lift * 0.7, coil: 1 + 0.04 * Math.sin(s * 11), base: B })); R.apply(); alivePrey(s, 0); say(T.aim); flick(u < 0.55 ? flicks(u * 0.55, 0.55, 1) : 0); camKey = camSide(headPt().lerp(preyPt(), 0.5), fitD(Math.max(headPt().distanceTo(preyPt()) * 1.6, Lp * 4, Hl * 5)), 0.6, 0.05); }]);
+      phases.push([0.75, (u, s) => { R.setPose(R.fore({ len: st.len, phi, lift: lift * 0.7, coil: 1 + 0.04 * Math.sin(s * 11), base: B })); R.apply(); alivePrey(s, 0); flick(u < 0.55 ? flicks(u * 0.55, 0.55, 1) : 0); camKey = camSide(headPt().lerp(preyPt(), 0.5), fitD(Math.max(headPt().distanceTo(preyPt()) * 1.6, Lp * 4, Hl * 5)), 0.6, 0.05); }, 'aim']);
       // 4. strike: ~0.16 s, the mouth opening as it lands
-      phases.push([0.16, (u) => { const e = u * u * (3 - 2 * u); R.setPose(R.blend(coil, ext, e)); R.apply(); setMouth(Math.max(0.75, tHold) * sstep(0.25, 0.85, u)); say(T.strike); if (u >= 0.98) held = true; }]);
+      phases.push([0.16, (u) => { const e = u * u * (3 - 2 * u); R.setPose(R.blend(coil, ext, e)); R.apply(); setMouth(Math.max(0.75, tHold) * sstep(0.25, 0.85, u)); if (u >= 0.98) held = true; }, strikeKey, true]);
       phases.push([0.45, (u, s) => {
-        held = true; R.setPose(ext); R.apply(); setMouth(tHold); say(T.strike);
+        held = true; R.setPose(ext); R.apply(); setMouth(tHold);
         if (u < 0.05 && inWater && NAT.ripple && !phases.splashed) { phases.splashed = true; NAT.ripple(prey.position.x, prey.position.z, 1.6, Math.max(prR * 1.5, 0.012)); NAT.ripple(R.point(Hl).x, R.point(Hl).z, 1.2, Math.max(prR, 0.01)); }
-        camKey = camSide(headPt().lerp(preyPt(), 0.35), fitD(Hl * 2.4 + Lp * 1.3), 0.62); void s; // (v6.20: from higher - low down, fallen leaves near the lens filled half the view)
-      }]);
-      if (envenom && !letGo) phases.push([1.0, (u, s) => { R.setPose(ext); R.apply(); setMouth(tHold + 0.04 * Math.sin(s * 14)); say(T.inject); }]);
+        camKey = mouthCam(1.15); void s; // (v6.20: from higher - low down, fallen leaves near the lens filled half the view)
+      }, strikeKey, constrict || letGo]); // (a constrictor throws its coils at once; a viper lets go at once)
+      if (envenom && !letGo) phases.push([1.0, (u, s) => { R.setPose(ext); R.apply(); setMouth(tHold + 0.04 * Math.sin(s * 14)); camKey = mouthCam(1.1); }, 'inject']);
       if (letGo) {
-        phases.push([0.5, (u, s) => { R.setPose(ext); R.apply(); setMouth(tHold + 0.04 * Math.sin(s * 14)); say(T.inject); }]);
-        phases.push([0.6, (u) => { held = false; R.setPose(R.blend(ext, coil, ease(u))); R.apply(); setMouth(tHold * (1 - ease(u))); say(T.release); if (u > 0.5) camKey = camSide(preyPt().lerp(headPt(), 0.5), wideD); }]);
-        phases.push([1.6, (u, s) => { R.setPose(coil); R.apply(); rolled(ease(u)); flick(flicks(s, 1.2, 1)); say(T.release); }]);
-        phases.push([1.5, (u, s) => { R.setPose(R.blend(coil, ext, ease(u))); R.apply(); setMouth(tHold * ease(u)); say(T.track); rolled(1 - sstep(0.5, 0.97, u)); if (u > 0.97) held = true; const f2 = u / 0.7; flick(f2 < 1 ? f2 : 0); }]); // (picked up smoothly, no jump; flicking its tongue along the trail)
+        phases.push([0.5, (u, s) => { R.setPose(ext); R.apply(); setMouth(tHold + 0.04 * Math.sin(s * 14)); }, strikeKey, true]);
+        phases.push([0.6, (u) => { held = false; R.setPose(R.blend(ext, coil, ease(u))); R.apply(); setMouth(tHold * (1 - ease(u))); if (u > 0.5) camKey = camSide(preyPt().lerp(headPt(), 0.5), wideD); }, strikeKey]);
+        phases.push([1.6, (u, s) => { R.setPose(coil); R.apply(); rolled(ease(u)); flick(flicks(s, 1.2, 1)); }, strikeKey]);
+        phases.push([1.5, (u, s) => { R.setPose(R.blend(coil, ext, ease(u))); R.apply(); setMouth(tHold * ease(u)); rolled(1 - sstep(0.5, 0.97, u)); if (u > 0.97) held = true; const f2 = u / 0.7; flick(f2 < 1 ? f2 : 0); }, 'track']); // (picked up smoothly, no jump; flicking its tongue along the trail)
       }
       if (constrict) {
         const camC = () => camSide(preyPt().lerp(headPt(), 0.35), fitD(Math.max(rOut * 7, Wc * 12, Lp * 1.7)), 0.82, 0.1);
         // v6.13 (tools/eating-behaviour.md): 5. the coils are thrown round the prey right as the jaws land - one fast movement
         // (about three quarters of a second), not a slow wrap
-        phases.push([0.75, (u, s) => { held = true; const e = sstep(0, 1, u); const pz = R.blend3(ext, Aext, wrapP, Awrap, e, R.ih, e * e); R.setPose(pz); R.apply(); placeHeld(); R.setPose(clearOfPrey(pz)); R.apply(); setMouth(tHold); say(T.coil); camKey = camC(); if (inWater) wake(s); squeezeK = sstep(0.7, 1, u) * 0.35; }]);
+        phases.push([0.75, (u, s) => { held = true; const e = sstep(0, 1, u); const pz = R.blend3(ext, Aext, wrapP, Awrap, e, R.ih, e * e); R.setPose(pz); R.apply(); placeHeld(); R.setPose(clearOfPrey(pz)); R.apply(); setMouth(tHold); camKey = camC(); if (inWater) wake(s); squeezeK = sstep(0.7, 1, u) * 0.35; }, strikeKey, true]);
         // the squeeze: each time the prey breathes out (about every 0.8 s) the coils take up the slack - a pulse of the muscles,
         // and the grip (the dent in the prey) a step tighter that stays
-        phases.push([3.2, (u, s) => { R.setPose(wrapP); const br = u * 4, n = Math.min(3, Math.floor(br)), ph = br - n, pulse = sstep(0, 0.25, ph) * (1 - sstep(0.4, 0.8, ph)); sq(0.35 + 0.65 * pulse); R.apply(); camKey = camC(); say(T.coil); squeezeK = Math.min(1, 0.35 + 0.165 * (n + sstep(0, 0.3, ph))); void s; }]);
-        phases.push([0.7, () => { R.setPose(wrapP); sq(0.35); R.apply(); flick(0); say(T.coil); squeezeK = 1; }]); // ...and holds still: its heart has stopped
+        phases.push([3.2, (u, s) => { R.setPose(wrapP); const br = u * 4, n = Math.min(3, Math.floor(br)), ph = br - n, pulse = sstep(0, 0.25, ph) * (1 - sstep(0.4, 0.8, ph)); sq(0.35 + 0.65 * pulse); R.apply(); camKey = camC(); squeezeK = Math.min(1, 0.35 + 0.165 * (n + sstep(0, 0.3, ph))); void s; }, strikeKey]);
+        phases.push([0.7, () => { R.setPose(wrapP); sq(0.35); R.apply(); flick(0); squeezeK = 1; }, strikeKey]); // ...and holds still: its heart has stopped
         // still in its coils, it eases its bite, finds the prey's head with its tongue and takes it head first
-        phases.push([1.3, (u, s) => { R.setPose(wrapP); sq(0.3); R.apply(); setMouth(tHold * (1 - 0.3 * Math.sin(Math.PI * u)) + (tNeed - tHold) * sstep(0.6, 1, u) * 0.4); flick(u < 0.75 ? flicks(s, 0.7, 1) : 0); say(T.findHead); squeezeK = 1 - 0.15 * u; camKey = camSide(headPt().lerp(preyPt(), 0.4), fitD(Math.max(rOut * 6, Hl * 3 + Lp * 1.2)), 0.6, 0.1); }]);
+        phases.push([1.3, (u, s) => { R.setPose(wrapP); sq(0.3); R.apply(); setMouth(tHold * (1 - 0.3 * Math.sin(Math.PI * u)) + (tNeed - tHold) * sstep(0.6, 1, u) * 0.4); flick(u < 0.75 ? flicks(s, 0.7, 1) : 0); squeezeK = 1 - 0.15 * u; camKey = mouthCam(1.1); }, 'findHead']);
       }
       // v6.20: a snake that holds its prey (not a constrictor, and not one that let go and tracked it) still has to find
       // the head before it swallows: it eases its grip and works its jaws along, flicking its tongue
-      if (!constrict && !letGo && kind !== 'egg') phases.push([1.2, (u, s) => { held = true; R.setPose(R.fore({ len: st.len, phi, lift, coil: 0, yaw: 0.06 * Math.sin(u * TAU * 2), base: B })); R.apply(); setMouth(tHold * (1 - 0.35 * Math.sin(Math.PI * u)), { walk: Math.sin(u * TAU * 2) * 0.6 * Math.sin(Math.PI * u) }); flick(flicks(s, 0.6, 1)); say(T.grip); camKey = camSide(headPt().lerp(preyPt(), 0.4), fitD(Hl * 2.6 + Lp * 1.3), 0.45); }]);
-    } else phases.push([1.2, (u) => { R.setPose(R.blend(travel ? Bc : R.blend(rest, ext, 0.3), ext, ease(u))); R.apply(); say(T.seize); setMouth(ease(u) * tNeed, { spread: spreadNeed * ease(u) }); if (u > 0.95) held = true; }]);
+      if (!constrict && !letGo && kind !== 'egg') phases.push([1.2, (u, s) => { held = true; R.setPose(R.fore({ len: st.len, phi, lift, coil: 0, yaw: 0.06 * Math.sin(u * TAU * 2), base: B })); R.apply(); setMouth(tHold * (1 - 0.35 * Math.sin(Math.PI * u)), { walk: Math.sin(u * TAU * 2) * 0.6 * Math.sin(Math.PI * u) }); flick(flicks(s, 0.6, 1)); camKey = mouthCam(); }, 'grip']);
+    } else phases.push([1.2, (u) => { R.setPose(R.blend(travel ? Bc : R.blend(rest, ext, 0.3), ext, ease(u))); R.apply(); setMouth(ease(u) * tNeed, { spread: spreadNeed * ease(u) }); if (u > 0.95) held = true; }, 'seize']);
     phases.push([4.6, (u, s) => {
       // jaw walking: the prey goes in in small pulls, one side of the jaw then the other (the head turns a little each way)
       const e = ease(u), pull = e - Math.sin(e * TAU * 6) / (TAU * 6);
@@ -1652,11 +1721,11 @@ export function create(V) {
       if (constrict) R.setPose(wrapAt(sstep(0, 0.5, u))); else R.setPose(R.fore({ len: st.len, phi, lift, coil: 0, yaw, base: B }));
       bulgeAt(xp, 1); R.apply();
       const inside = sstep(0, 0.15, u) * (1 - sstep(0.82, 1, u)); // the jaws spread round the prey and walk over it, one side then the other (the "pterygoid walk")
-      setMouth(lerp(tHold, tNeed, Math.sin(Math.min(1, u * 1.2) * Math.PI)), { spread: spreadNeed * inside, walk: Math.sin(e * TAU * 3) * inside * (spreadNeed > 0.05 ? 1 : 0.6) }); say(T.swallow);
-      camKey = camSide(headPt().lerp(R.point(xp - Lp * 0.5), 0.3), fitD(Hl * 1.8 + Lp * 1.0), 0.36);
+      setMouth(lerp(tHold, tNeed, Math.sin(Math.min(1, u * 1.2) * Math.PI)), { spread: spreadNeed * inside, walk: Math.sin(e * TAU * 3) * inside * (spreadNeed > 0.05 ? 1 : 0.6) });
+      camKey = mouthCam(0.95);
       preyHide = xp - Lp > xClip; // (all of it past the cut)
       if (inWater && s % 1.3 < 0.05) wake(s);
-    }]);
+    }, 'swallow']);
     // v6.18: while the coils are thrown, no loop may swing through the prey on its way: any part of the body (past the
     // neck) that would come inside the coils' own radius round the prey's long axis is pushed back out onto it
     const clearOfPrey = (pose) => {
@@ -1684,32 +1753,39 @@ export function create(V) {
     };
     let downPose = null;
     phases.push([3.4, (u, s) => {
-      xp = lerp(xIn, xEnd, ease(u)); const e1 = constrict ? sstep(0, 0.5, u) : 1, base = constrict ? R.blend3(wrapL, AwrapL, extHi, AextHi, e1, R.ih, e1) : ext; downPose = R.blend(base, settled, ease(constrict ? sstep(0.35, 1, u) : u) * (travel ? 1 : 0.6));
-      R.setPose(neckWave(downPose, xp - Lp / 2, Math.max(F.w0 * 1.6, prR * 1.2) * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (0.7 + 0.3 * Math.sin(s * 5)))); bulgeAt(xp, 1); R.apply(); setMouth(lerp(tHold, 0, ease(u * 2))); say(T.down);
+      xp = lerp(xIn, xEnd, ease(u));
+      if (constrict && travel) downPose = wrapL; // F56: it stays in its loosened coils while the meal goes down, and crawls out of them afterwards
+      else { const e1 = constrict ? sstep(0, 0.5, u) : 1, base = constrict ? R.blend3(wrapL, AwrapL, extHi, AextHi, e1, R.ih, e1) : ext; downPose = R.blend(base, settled, ease(constrict ? sstep(0.35, 1, u) : u) * (travel ? 1 : 0.6)); }
+      R.setPose(neckWave(downPose, xp - Lp / 2, Math.max(F.w0 * 1.6, prR * 1.2) * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (0.7 + 0.3 * Math.sin(s * 5)))); bulgeAt(xp, 1); R.apply(); setMouth(lerp(tHold, 0, ease(u * 2)));
       preyHide = true; flick(0);
       camKey = camSide(R.point(xp - Lp / 2), fitD(Math.max(L * 0.22, Lp * 3.2)), 0.55);
-    }]);
+    }, 'down']);
     // v6.20: then the "yawn": the mouth opens wide once or twice, the two halves of the lower jaw shifting from side to side,
     // to settle the jaws and their stretched ligaments back in place (and clear the windpipe) - then a few tongue flicks
     if (kind !== 'worm' && kind !== 'slug' && kind !== 'centipede' && kind !== 'caterpillar') phases.push([2.4, (u, s) => {
-      if (downPose) R.setPose(downPose); bulgeAt(xEnd, 1); R.apply(); say(T.yawn);
+      if (downPose) R.setPose(downPose); bulgeAt(xEnd, 1); R.apply();
       const y1 = sstep(0.02, 0.16, u) * (1 - sstep(0.44, 0.56, u)), y2 = 0.75 * sstep(0.6, 0.7, u) * (1 - sstep(0.8, 0.92, u)), y = Math.max(y1, y2); // (two gapes, each held a moment)
       setMouth(Math.min(1.05, Math.max(tNeed, 0.85)) * y, { spread: 0.25 * y, walk: Math.sin(u * TAU * 2.5) * y * 0.8 });
       flick(u > 0.88 ? (u - 0.88) / 0.12 : 0); void s;
       { const f = R.frameAtX(Hl * 0.5), side = f.S.clone().setY(0), fw = f.T.clone().setY(0).negate(); if (side.lengthSq() < 1e-10) side.copy(st.perp); side.normalize(); if (fw.lengthSq() > 1e-10) fw.normalize(); if (side.dot(st.perp) < 0) side.negate(); const dir = side.addScaledVector(fw, 0.8).normalize(), d = fitD(Hl * 3.6), tg = headPt(); camKey = { tgt: tg, pos: tg.clone().addScaledVector(dir, d * Math.cos(0.45)).add(V3(0, d * Math.sin(0.45), 0)) }; } // (from the side and a little in front: the gape is seen)
-    }]);
+    }, 'yawn']);
     if (travel) { // 6. it crawls (or swims) on, round and back into its resting place, the meal a lump in its body
-      const dR = shEnd - sh1, dRet = clamp(dR / (0.38 * L), 3, 6.5);
+      // F56 (Eduardo: "after curling around, the snake shouldn't go back to place, instead it should show it going back to
+      // place how a snake would"): it used to be morphed out of its coils into a stretched-out pose. Now it crawls out of
+      // them: the head leads off the way it faces and every part of the body follows the path of the head - through the
+      // loosened loops, which unwind from the front as the body slides along them - onto the way home and into its resting
+      // place, as a real snake leaves its coils.
+      const cr = crawlOut(constrict ? wrapL : Bc), dRet = clamp((cr.sEnd - cr.s0) / (0.26 * L), 3.2, 12); // (F56: an unhurried crawl - at the old speed the head whipped round the tight inner curl of its resting coil)
       phases.push([dRet, (u, s) => {
-        const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, sh = lerp(sh1, shEnd, lerp(u, e, 0.7));
-        R.setPose(fol(sh)); bulgeAt(xp, 1 - 0.4 * ease(u)); R.apply(); setMouth(0); say(T.digest); flick(flicks(s, 1.8, 2)); wake(s);
+        const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, sh = lerp(cr.s0, cr.sEnd, lerp(u, e, 0.7));
+        R.setPose(cr.fol(sh)); bulgeAt(xp, 1 - 0.4 * ease(u)); R.apply(); setMouth(0); flick(flicks(s, 1.8, 2)); wake(s);
         let cx = 0, cz = 0; for (let i = 0; i < N; i += 24) { const p = R.point(i * R.dx); cx += p.x; cz += p.z; } const nn = Math.ceil(N / 24), c = V3(cx / nn, info.center.y, cz / nn);
         camKey = camSide(c.lerp(info.center, ease(u)), fitD(Math.max(L * 0.5, V.info.Rb * 1.5)), lerp(0.55, 0.6, u));
-      }]);
-      phases.push([0.8, (u) => { R.setPose(rest); bulgeAt(xp, 0.6 * (1 - ease(u))); R.apply(); say(T.digest); }]);
+      }, 'digest']);
+      phases.push([0.8, (u) => { R.setPose(rest); bulgeAt(xp, 0.6 * (1 - ease(u))); R.apply(); }, 'digest']);
     } else {
-      phases.push([1.8, (u) => { const b = R.blend(extHi || ext, rest, 0.6 + 0.4 * ease(u)); R.setPose(b); bulgeAt(xp, 1 - ease(u) * 0.5); R.apply(); setMouth(0); say(T.digest); camKey = camSide(V.info.center.clone(), fitD(V.info.Rb * 2.2), 0.6); }]);
-      phases.push([0.8, (u) => { R.setPose(rest); bulgeAt(xp, 0.5 * (1 - ease(u))); R.apply(); say(T.digest); }]);
+      phases.push([1.8, (u) => { const b = R.blend(extHi || ext, rest, 0.6 + 0.4 * ease(u)); R.setPose(b); bulgeAt(xp, 1 - ease(u) * 0.5); R.apply(); setMouth(0); camKey = camSide(V.info.center.clone(), fitD(V.info.Rb * 2.2), 0.6); }, 'digest']);
+      phases.push([0.8, (u) => { R.setPose(rest); bulgeAt(xp, 0.5 * (1 - ease(u))); R.apply(); }, 'digest']);
     }
     // v5.78: once caught it struggles, less and less (longer in the coils of a constrictor, briefly after a venomous bite)
     const struggle = constrict ? 3.6 : envenom ? 1.4 : 2.2;
@@ -1721,10 +1797,27 @@ export function create(V) {
       if (constrict && (squeezeK > 0 || dented)) { if (!held || preyHide) squeezeK = 0; dentPrey(); }
       if (!held && prey.matrixAutoUpdate === false) prey.matrixAutoUpdate = true;
     };
+    // F58 (Eduardo: "don't make the words saying what happens go so quick so people could read"): each caption stays up at
+    // least 2.5 s plus 60 ms a letter. Where its part of the hunt is shorter, the slower movements in it are drawn out (at
+    // most three times) and then it holds its last pose a moment (still breathing, flicking its tongue, the prey struggling);
+    // the quick ones - the strike, the coils thrown, a viper's stab - keep their real speed.
+    { const plain = (k) => String(T[k] || '').replace(/<[^>]+>/g, ''), out = [];
+      for (let i = 0; i < phases.length;) {
+        let j = i; while (j < phases.length && phases[j][2] === phases[i][2]) j++;
+        const grp = phases.slice(i, j).map((q) => q.slice()), k = grp[0][2], want = k ? 2.5 + 0.06 * plain(k).length : 0; let tot = total(grp);
+        if (tot < want) {
+          const slow = grp.filter((q) => !q[3]), sd = total(slow);
+          if (sd > 0) { const f = Math.min(3, (sd + want - tot) / sd); for (const q of slow) q[0] *= f; tot = total(grp); }
+          if (tot < want - 1e-3) { const fn = grp[grp.length - 1][1]; grp.push([want - tot, (u, s2) => fn(1, s2), k, false]); }
+        }
+        out.push(...grp); i = j;
+      }
+      phases.length = 0; phases.push(...out); }
+    const capN = []; { let g = -1; phases.forEach((q, i) => { if (!i || q[2] !== phases[i - 1][2]) g++; capN.push(g); }); }
     show.dur = total(phases);
     let shown = false;
     let lastI = -1;
-    show.step = (s) => { const i0 = lastI; const i = runPhases(phases, s); if (i !== i0) { if (i0 >= 0) flick(0); lastI = i; } /* (a slow frame may skip the end of a flick) */ if (i > 0 && !shown) { shown = true; fadeTree(prey, 1); } stepPrey(s); void lastS; /* fully faded in even if a slow frame skipped the end of the first step */ stepTag.hidden = false; stepTag.textContent = (i + 1) + ' / ' + phases.length; return i; };
+    show.step = (s) => { const i0 = lastI; const i = runPhases(phases, s); if (i !== i0) { if (i0 >= 0) flick(0); lastI = i; } /* (a slow frame may skip the end of a flick) */ if (i > 0 && !shown) { shown = true; fadeTree(prey, 1); } stepPrey(s); void lastS; /* fully faded in even if a slow frame skipped the end of the first step */ if (phases[i]) say(T[phases[i][2]] || ''); stepTag.hidden = false; stepTag.textContent = (capN[i] + 1) + ' / ' + (capN[capN.length - 1] + 1); return i; };
     show.cam = () => camKey;
     show.clrR = Math.max(prR * 3, Hl * 1.3, W0 * 3); // (v6.20: the grass between the camera and the action bows down)
     show.diet = kind;
@@ -1742,21 +1835,23 @@ export function create(V) {
   // up to where its tail lay, heading the way its tail pointed, and crawls on along its own resting line, so it settles
   // into exactly its resting pose - no jump, no snap.
   function slitherTrail() {
-    const S = [], X = [], Y = [], Z = [], UX = [], UY = [], UZ = [], all = [S, X, Y, Z, UX, UY, UZ];
+    const S = [], X = [], Y = [], Z = [], UX = [], UY = [], UZ = [], DY = [], all = [S, X, Y, Z, UX, UY, UZ, DY];
     let lo = 0;
     const tr = {
-      push(s, x, y, z, ux = 0, uy = 1, uz = 0) { S.push(s); X.push(x); Y.push(y); Z.push(z); UX.push(ux); UY.push(uy); UZ.push(uz); },
+      // (F50: dy - how much higher the exact resting line is than the smoothed one the body travels on, used only as it leaves and arrives)
+      push(s, x, y, z, ux = 0, uy = 1, uz = 0, dy = 0) { S.push(s); X.push(x); Y.push(y); Z.push(z); UX.push(ux); UY.push(uy); UZ.push(uz); DY.push(dy); },
       add(x, y, z) { const n = S.length - 1, d = Math.hypot(x - X[n], y - Y[n], z - Z[n]); if (d > 1e-7) tr.push(S[n] + d, x, y, z); },
       get end() { return S[S.length - 1]; },
       idx(s) { let a = lo, b = S.length - 1; if (s <= S[a]) return a; if (s >= S[b]) return Math.max(lo, b - 1); while (b - a > 1) { const m = (a + b) >> 1; if (S[m] <= s) a = m; else b = m; } return a; },
       at(s, o) {
         const i = tr.idx(s), j = Math.min(S.length - 1, i + 1), w = j > i ? clamp((s - S[i]) / Math.max(1e-12, S[j] - S[i]), 0, 1) : 0;
         o[0] = lerp(X[i], X[j], w); o[1] = lerp(Y[i], Y[j], w); o[2] = lerp(Z[i], Z[j], w); o[3] = lerp(UX[i], UX[j], w); o[4] = lerp(UY[i], UY[j], w); o[5] = lerp(UZ[i], UZ[j], w);
+        if (o.length > 6) o[6] = lerp(DY[i], DY[j], w);
         return o;
       },
       dir(s, h, flat) { const a = tr.at(s, [0, 0, 0, 0, 0, 0]), b = tr.at(s - h, [0, 0, 0, 0, 0, 0]), d = V3(a[0] - b[0], flat ? 0 : a[1] - b[1], a[2] - b[2]); return d.lengthSq() > 1e-14 ? d.normalize() : V3(1, 0, 0); },
       trim(s) { while (lo < S.length - 2 && S[lo + 1] < s) lo++; if (lo > 6000) { for (const a of all) a.splice(0, lo); lo = 0; } },
-      cut(s) { const o = tr.at(s, [0, 0, 0, 0, 0, 0]), i = tr.idx(s); for (const a of all) a.length = i + 1; if (s - S[i] > 1e-9) tr.push(s, ...o); },
+      cut(s) { const o = tr.at(s, [0, 0, 0, 0, 0, 0, 0]), i = tr.idx(s); for (const a of all) a.length = i + 1; if (s - S[i] > 1e-9) tr.push(s, ...o); },
     };
     return tr;
   }
@@ -1791,6 +1886,46 @@ export function create(V) {
   }
   const polyLen = (pts) => { let s = 0; for (let k = 1; k < pts.length; k++) s += pts[k].distanceTo(pts[k - 1]); return s; };
   const angBetween = (a, b) => Math.acos(clamp(a.dot(b) / Math.max(1e-12, a.length() * b.length()), -1, 1));
+  // F50: a line's heights smoothed along it (three passes of a running mean, w samples each side: nearly a gaussian)
+  function smoothLineY(line, n, w) {
+    const out = line.slice(), tmp = new Float32Array(n);
+    for (let pass = 0; pass < 3; pass++) {
+      let sum = 0, cnt = 0; const y = (i) => out[i * 3 + 1];
+      for (let i = 0; i < Math.min(n, w); i++) { sum += y(i); cnt++; }
+      for (let i = 0; i < n; i++) {
+        if (i + w < n) { sum += y(i + w); cnt++; } if (i - w - 1 >= 0) { sum -= y(i - w - 1); cnt--; }
+        tmp[i] = sum / cnt;
+      }
+      for (let i = 0; i < n; i++) out[i * 3 + 1] = tmp[i];
+    }
+    return out;
+  }
+  function smooth1(arr, w) { const n = arr.length, line = new Float32Array(n * 3); for (let i = 0; i < n; i++) line[i * 3 + 1] = arr[i]; const o = smoothLineY(line, n, w), r = new Float32Array(n); for (let i = 0; i < n; i++) r[i] = o[i * 3 + 1]; return r; }
+  // on the ground (or in water): a long oval round its resting place, turned to face the camera; the head (at H, heading hd)
+  // joins it smoothly (F54: also from wherever it lay still after Stop slithering). Returns how far the oval reaches.
+  function slitherOval(S, H, hd, minJoin) {
+    const info = V.info, L = info.F.L, w0 = info.F.w0;
+    const floorAt = (list) => groundYAt(list).map((y) => (S.wY != null ? Math.max(y, S.wY) : y)); // (in water it swims at the surface)
+    const Pm = Math.max(L * 2.35, info.Rb * 4.2), eb = Pm / 9.69, ea = eb * 2;
+    const az = V.controls.st.az, rx = Math.cos(az), rz = -Math.sin(az), fx0 = Math.sin(az), fz0 = Math.cos(az), cx = info.center.x, cz = info.center.z, M = 1200;
+    const ov = []; for (let k = 0; k < M; k++) { const a = (k / M) * TAU, u = ea * Math.cos(a), v = eb * Math.sin(a); ov.push([cx + rx * u + fx0 * v, cz + rz * u + fz0 * v]); }
+    const gy = floorAt(ov.filter((_, k) => k % 3 === 0)), track = ov.map((p, k) => { const g = k / 3, g0 = Math.floor(g) % gy.length, g1 = (g0 + 1) % gy.length; return V3(p[0], lerp(gy[g0], gy[g1], g - Math.floor(g)), p[1]); });
+    // where to join it: ahead of the head, the way it is facing, turning as little as possible
+    let best = null;
+    for (let k = 0; k < M; k += 6) for (const sg of [1, -1]) {
+      const E = track[k], tE = track[(k + sg + M) % M].clone().sub(E).setY(0).normalize(), dE = E.clone().sub(H).setY(0), dist = dE.length(); if (dist < Math.max(L * 0.12, minJoin || 0)) continue;
+      const cost = dist / L * 0.5 + angBetween(hd, dE) * 0.9 + angBetween(dE, tE) * 0.7; if (!best || cost < best.cost) best = { cost, k, sg, dist, tE };
+    }
+    const { k: kE, sg, dist, tE } = best, m = Math.max(dist, L * 0.35) * 1.1;
+    const lead = steerHome(H, hd, track[kE], tE, L) || smoothHermite(H, hd, track[kE], tE, m, Math.max(12, Math.ceil(dist * 1.6 / (L / 300)))); // (v6.45: steered, no tight hook as it sets off)
+    const lg = floorAt(lead.map((p) => [p.x, p.z])), nl = lead.length - 1;
+    lead.forEach((p, k) => { p.y = lerp(H.y, lg[k], sstep(0, 0.45, k / nl)); });
+    S.leadLen = polyLen(lead); S.lap = polyLen(track.concat([track[0]]));
+    S.gen = (function* () { for (let k = 1; k <= nl; k++) yield [lead[k].x, lead[k].y, lead[k].z, sstep(0.05, 0.7, k / nl), 0]; for (let k = kE + sg; ; k += sg) { const q = track[((k % M) + M) % M]; yield [q.x, q.y, q.z, 1, 0]; } })();
+    const pts = ov.filter((_, k) => k % 6 === 0).concat(lead.filter((_, k) => k % 3 === 0).map((p) => [p.x, p.z]));
+    const u = clearProps(pts, w0 * 2.5 + S.amp * 1.2), u0 = S.undo; S.undo = u0 ? () => { u(); u0(); } : u;
+    return Math.max(ea, eb);
+  }
   function startSlither() {
     const p0 = rig && rig.active && !show && !(anat && anat.on) ? rig.cur() : null; // (whatever it was doing - a turn of the head - it eases out of)
     idleStop(); if (show) stopShow(); if (anat && anat.on) anat.set(false, true); ensureRig(); if (!rig) return;
@@ -1802,12 +1937,17 @@ export function create(V) {
     for (let i = 0; i < N; i++) { const x = i * dx; off[i] = F.Hh(x) * F.bf; lift[i] = circ ? 0 : F.Hh(Hl * 0.6) * 0.55 * (1 - sstep(Hl * 1.5, Hl * 4, x)); }
     // the resting line (what the belly lies on), tail to head, at the body's own spacing: the trail starts as this
     const rf = new Float32Array(N * 3); for (let i = 0; i < N; i++) for (let c = 0; c < 3; c++) rf[i * 3 + c] = R.rc[i * 3 + c] - R.rU[i * 3 + c] * off[i];
+    // F50 (Eduardo: "when the snake is moving it is very glitchy"): measured frame by frame, the head tipped up and down by up
+    // to 70 degrees in one frame (a 14 cm jolt of the snout in a ball python) just after it set off. Under the head the
+    // resting line rises steeply - the snout is thinner than the neck, so what its chin rests on is centimetres higher over a
+    // few millimetres - and the neck, following that line, was tipped up a ramp and down again. The line the body travels on
+    // is now smoothed over about half a head length (heights only); the exact one (dy) is used just as it leaves and arrives.
+    const rfs = circ ? rf.slice() : smoothLineY(rf, N, Math.max(2, Math.round((Hl * 0.5) / dx))); // (round a branch the line stays exact: its loops hug the wood)
     const tr = slitherTrail();
-    for (let i = N - 1; i >= 0; i--) tr.push(Lr - S3[i], rf[i * 3], rf[i * 3 + 1], rf[i * 3 + 2], R.rU[i * 3], R.rU[i * 3 + 1], R.rU[i * 3 + 2]);
-    const H = V3(rf[0], rf[1], rf[2]), kh = Math.min(N - 1, Math.round(R.ih * 1.5)), hd = V3(R.rc[0] - R.rc[kh * 3], circ ? R.rc[1] - R.rc[kh * 3 + 1] : 0, R.rc[2] - R.rc[kh * 3 + 2]).normalize();
+    for (let i = N - 1; i >= 0; i--) tr.push(Lr - S3[i], rfs[i * 3], rfs[i * 3 + 1], rfs[i * 3 + 2], R.rU[i * 3], R.rU[i * 3 + 1], R.rU[i * 3 + 2], rf[i * 3 + 1] - rfs[i * 3 + 1]);
+    const H = V3(rfs[0], rfs[1], rfs[2]), kh = Math.min(N - 1, Math.round(R.ih * 1.5)), hd = V3(R.rc[0] - R.rc[kh * 3], circ ? R.rc[1] - R.rc[kh * 3 + 1] : 0, R.rc[2] - R.rc[kh * 3 + 2]).normalize();
     const wMesh = V.scene.children.find((o) => o.isMesh && o.renderOrder === 2 && o.material && o.material.transparent), wY = wMesh ? wMesh.position.y : null;
-    const floorAt = (list) => groundYAt(list).map((y) => (wY != null ? Math.max(y, wY) : y)); // (in water it swims at the surface)
-    const S = { tr, off, lift, rf, circ, stout, sea, wY, span: 0, h: Lr, h0: Lr, vel: 0, v: (stout ? 0.07 : 0.22) * L * reduceK(), ret: false, t0: now(), tl: now(), pose: new Float32Array(N * 3), o: [0, 0, 0, 0, 0, 0] };
+    const S = { tr, off, lift, rf, rfs, circ, stout, sea, wY, span: 0, h: Lr, h0: Lr, vel: 0, v: (stout ? 0.07 : 0.22) * L * reduceK(), ret: false, t0: now(), tl: now(), pose: new Float32Array(N * 3), o: [0, 0, 0, 0, 0, 0, 0] };
     S.vr = S.v * 2; S.amp = stout || circ ? 0 : L * (sea ? 0.08 : 0.065); S.lam = L * (sea ? 0.6 : 0.52); S.bArc = 0; S.bPrev = null;
     let span = 0; const cpts = [];
     if (circ) {
@@ -1824,27 +1964,7 @@ export function create(V) {
       S.gen = (function* () { for (let k = 1; k < lead.length; k++) yield [lead[k].x, lead[k].y, lead[k].z, 0, 0]; for (let k = e + 1; k < line.length; k++) yield [line[k].x, line[k].y, line[k].z, 0, 0]; })();
       slFeed(S, 1e18, 100000); S.hK = tr.end - L * 0.01; S.ph = 'out'; S.wait = 0; // (the whole way along the branch, from the start)
       for (const p of line) cpts.push(p);
-    } else {
-      // on the ground (or in water): a long oval round its resting place, turned to face the camera
-      const Pm = Math.max(L * 2.35, info.Rb * 4.2), eb = Pm / 9.69, ea = eb * 2;
-      const az = V.controls.st.az, rx = Math.cos(az), rz = -Math.sin(az), fx0 = Math.sin(az), fz0 = Math.cos(az), cx = info.center.x, cz = info.center.z, M = 1200;
-      const ov = []; for (let k = 0; k < M; k++) { const a = (k / M) * TAU, u = ea * Math.cos(a), v = eb * Math.sin(a); ov.push([cx + rx * u + fx0 * v, cz + rz * u + fz0 * v]); }
-      const gy = floorAt(ov.filter((_, k) => k % 3 === 0)), track = ov.map((p, k) => { const g = k / 3, g0 = Math.floor(g) % gy.length, g1 = (g0 + 1) % gy.length; return V3(p[0], lerp(gy[g0], gy[g1], g - Math.floor(g)), p[1]); });
-      // where to join it: ahead of the head, the way it is facing, turning as little as possible
-      let best = null;
-      for (let k = 0; k < M; k += 6) for (const sg of [1, -1]) {
-        const E = track[k], tE = track[(k + sg + M) % M].clone().sub(E).setY(0).normalize(), dE = E.clone().sub(H).setY(0), dist = dE.length(); if (dist < L * 0.12) continue;
-        const cost = dist / L * 0.5 + angBetween(hd, dE) * 0.9 + angBetween(dE, tE) * 0.7; if (!best || cost < best.cost) best = { cost, k, sg, dist, tE };
-      }
-      const { k: kE, sg, dist, tE } = best, m = Math.max(dist, L * 0.35) * 1.1;
-      const lead = steerHome(H, hd, track[kE], tE, L) || smoothHermite(H, hd, track[kE], tE, m, Math.max(12, Math.ceil(dist * 1.6 / (L / 300)))); // (v6.45: steered, no tight hook as it sets off)
-      const lg = floorAt(lead.map((p) => [p.x, p.z])), nl = lead.length - 1;
-      lead.forEach((p, k) => { p.y = lerp(H.y, lg[k], sstep(0, 0.45, k / nl)); });
-      S.leadLen = polyLen(lead); S.lap = polyLen(track.concat([track[0]])); span = Math.max(ea, eb);
-      S.gen = (function* () { for (let k = 1; k <= nl; k++) yield [lead[k].x, lead[k].y, lead[k].z, sstep(0.05, 0.7, k / nl), 0]; for (let k = kE + sg; ; k += sg) { const q = track[((k % M) + M) % M]; yield [q.x, q.y, q.z, 1, 0]; } })();
-      const pts = ov.filter((_, k) => k % 6 === 0).concat(lead.filter((_, k) => k % 3 === 0).map((p) => [p.x, p.z]));
-      S.undo = clearProps(pts, F.w0 * 2.5 + S.amp * 1.2);
-    }
+    } else span = slitherOval(S, H, hd, 0);
     // the camera: far enough back to see the whole snake stretched out, gliding along after it as it goes (stepSlither),
     // and afterwards back to the view you had
     { const st = V.controls.st, g = st.goal || st; S.cam0 = { az: g.az, el: g.el, d: g.d, px: g.px, pz: g.pz };
@@ -1880,8 +2000,9 @@ export function create(V) {
     const ax = pose[ih * 3] - pose[(ih + m) * 3], az = pose[ih * 3 + 2] - pose[(ih + m) * 3 + 2];
     if (Math.hypot(ax, az) < 1e-9) return pose;
     const want = Math.atan2(az, ax);
-    if (st.a == null || !(dt > 0)) st.a = want;
-    else { const d = Math.atan2(Math.sin(want - st.a), Math.cos(want - st.a)), k = 1 - Math.exp(-dt * 6), mx = 6 * dt; st.a += clamp(d * k, -mx, mx); }
+    // (F50: a frame with no time gone by leaves the heading where it was - it used to snap the head straight)
+    if (st.a == null) st.a = want;
+    else if (dt > 0) { const d = Math.atan2(Math.sin(want - st.a), Math.cos(want - st.a)), k = 1 - Math.exp(-dt * 6), mx = 6 * dt; st.a += clamp(d * k, -mx, mx); }
     if (!(w > 0)) return pose;
     // (the head is laid along that heading from a point a little way down the neck, the neck easing into it - the rig turns the
     // whole head by the direction at its back, so that is where it must be smooth)
@@ -1908,7 +2029,7 @@ export function create(V) {
     // (v6.45: the way its tail tip points, measured over its last 1% - over its last 4%, a curled tail's chord, the way home
     // met the resting line at an angle of up to 50 degrees, and the head, passing that corner, swung round in two frames: the
     // "jump back" Eduardo saw near the end of every slither home)
-    const Pt = V3(rf[(N - 1) * 3], rf[(N - 1) * 3 + 1], rf[(N - 1) * 3 + 2]), j = Math.max(0, N - 1 - Math.max(2, Math.round(N * 0.01)));
+    const Pt = V3(S.rfs[(N - 1) * 3], S.rfs[(N - 1) * 3 + 1], S.rfs[(N - 1) * 3 + 2]), j = Math.max(0, N - 1 - Math.max(2, Math.round(N * 0.01)));
     const tt = V3(rf[j * 3] - Pt.x, 0, rf[j * 3 + 2] - Pt.z).normalize(); // (the way its tail pointed)
     slFeed(S, S.h + S.lap * 1.05 + L, 40000);
     let best = null;
@@ -1938,8 +2059,64 @@ export function create(V) {
     slFeed(S, 1e18, 100000);
     { const u = clearProps(con.filter((_, k) => k % 3 === 0).map((p) => [p.x, p.z]), F.w0 * 2.5 + S.amp * 1.2), u0 = S.undo; S.undo = () => { u(); if (u0) u0(); }; }
     // its resting line again, at exactly its own spacing: arriving, it lies exactly as it lay
-    const Se = tr.end; for (let i = N - 2; i >= 0; i--) tr.push(Se + (Lr - S3[i]), rf[i * 3], rf[i * 3 + 1], rf[i * 3 + 2], R.rU[i * 3], R.rU[i * 3 + 1], R.rU[i * 3 + 2]);
+    const rfs = S.rfs, Se = tr.end; for (let i = N - 2; i >= 0; i--) tr.push(Se + (Lr - S3[i]), rfs[i * 3], rfs[i * 3 + 1], rfs[i * 3 + 2], R.rU[i * 3], R.rU[i * 3 + 1], R.rU[i * 3 + 2], rf[i * 3 + 1] - rfs[i * 3 + 1]);
     S.target = Se + Lr; S.ret = true; S.retT = now();
+  }
+  // F54 (Eduardo: "when you click stop slithering the snake could slither into any position where you could look well but it
+  // has to slither to that position well and fast"): Stop slithering no longer sends it all the way home. It carries on,
+  // quicker, along a short steered curve (never turning tighter than a fifth of its length across) and comes to rest in
+  // about 1.1-1.5 s: its head turned three-quarters towards you, the body behind lying in the S-bends of the path it has
+  // just slithered, all of it near the middle of the view. Every part still follows the head's path, so it never slides
+  // sideways or jumps; its speed eases smoothly from what it had to nothing. Slither again sets off from there; Reset,
+  // See it eat and the other buttons let it slither home first, as before.
+  function parkSlither() {
+    const S = slither; if (!S || S.circ || S.ret || S.park || S.parked || V.reduce() || !rig) return false;
+    const R = rig, F = V.info.F, L = F.L, N = R.N, Lr = R.S3[N - 1], tr = S.tr, up = V3(0, 1, 0), c = V.info.center;
+    const o = tr.at(S.h, [0, 0, 0, 0, 0, 0, 0]), H = V3(o[0], o[1], o[2]), hd = tr.dir(S.h, L * 0.02, true);
+    const az = V.controls.st.az, toCam = V3(Math.sin(az), 0, Math.cos(az));
+    const floorAt = (list) => groundYAt(list).map((y) => (S.wY != null ? Math.max(y, S.wY) : y));
+    const tgt = V3(c.x + (V.controls.st.px || 0), 0, c.z + (V.controls.st.pz || 0)); // (the middle of the view)
+    let best = null;
+    for (const sg of [1, -1]) {
+      const hf = toCam.clone().applyAxisAngle(up, sg * 0.7); // the head three-quarters towards the camera (about 40 degrees off)
+      for (const D of [0.28, 0.38, 0.5, 0.62]) for (const a of [-1.3, -0.9, -0.45, 0, 0.45, 0.9, 1.3]) {
+        const P1 = H.clone().addScaledVector(hd.clone().applyAxisAngle(up, a), D * L); P1.y = H.y;
+        const path = steerHome(H, hd, P1, hf, L * 2); if (!path) continue; // (turning circle a fifth of its length across)
+        const len = polyLen(path); if (len > L * 0.85 || len < L * 0.2) continue;
+        // where the body will lie: this path, and behind it the path it has just slithered
+        let cx = 0, cz = 0, n = 0;
+        for (let k = 0; k < path.length; k += 4) { cx += path[k].x; cz += path[k].z; n++; }
+        for (let d = 0; d < Lr - len; d += L * 0.04) { tr.at(S.h - d, o); cx += o[0]; cz += o[2]; n++; }
+        cx /= n; cz /= n; const far = Math.hypot(cx - tgt.x, cz - tgt.z);
+        const cost = len / L * 1.2 + far / L * 2 + bendOf(path) * L * 0.004 - Math.min(angBetween(hd, hf), 2.4) * 0.35; // (a turn makes the body lie in a relaxed curve, not a straight line)
+        if (!best || cost < best.cost) best = { cost, path, len };
+      }
+    }
+    if (!best) return false;
+    // the path ahead is replaced by this curve (the waves of the path behind are left as they were)
+    tr.cut(S.h + 1e-6); S.gen = null; S.bPrev = null;
+    const path = best.path, g = floorAt(path.map((p) => [p.x, p.z])), np = path.length - 1;
+    path.forEach((p, k) => { p.y = lerp(H.y, g[k], sstep(0, 0.4, k / np)); });
+    for (let k = 1; k <= np; k++) tr.add(path[k].x, path[k].y, path[k].z);
+    { const u = clearProps(path.filter((_, k) => k % 3 === 0).map((p) => [p.x, p.z]), F.w0 * 2.5 + S.amp * 1.2), u0 = S.undo; S.undo = u0 ? () => { u(); u0(); } : u; }
+    const len = tr.end - S.h, v0 = Math.max(0, S.vel), T = clamp(len / (S.v * 2.2), 1.1, 1.5);
+    S.park = { t0: now(), h0: S.h, len, v0: Math.min(v0, (len * 2.5) / T), T };
+    bSlither.setAttribute('aria-pressed', 'false'); bSlither.textContent = 'Slither';
+    V.kick(); return true;
+  }
+  // from where it lay still (or is coming to rest), back onto its oval: the rest of the trail is laid from its head
+  function unpark(S) {
+    const R = rig, L = R.L; S.park = null; S.parked = false;
+    const tr = S.tr; tr.cut(S.h + 1e-6); S.gen = null; S.bPrev = null; S.bArc = 0;
+    const o = tr.at(S.h, [0, 0, 0, 0, 0, 0, 0]), H = V3(o[0], o[1], o[2]), hd = tr.dir(S.h, L * 0.02, true);
+    slitherOval(S, H, hd, L * 0.3); slFeed(S, S.h + L * 0.6);
+    S.t0 = S.tl = now(); // (the camera and the tongue keep their own pace)
+  }
+  function resumeSlither() {
+    const S = slither; if (!S || !S.parked) return;
+    idleStop(); unpark(S); S.vel = 0;
+    bSlither.setAttribute('aria-pressed', 'true'); bSlither.textContent = 'Stop slithering'; tip.hidden = false;
+    V.kick();
   }
   function stepSlither() {
     const S = slither, R = rig, N = R.N, L = R.L, S3 = R.S3, tn = now(), t = (tn - S.t0) / 1000, dt = clamp((tn - S.tl) / 1000, 0, 0.5); S.tl = tn; // (a long hitch moves it on along its path, never off it)
@@ -1951,6 +2128,10 @@ export function create(V) {
         const stepH = Math.min(rem, S.vel * dt); S.h += S.ph === 'out' ? stepH : -stepH;
         if (rem - stepH < 1e-7) { S.h = goal; S.vel = 0; if (S.ph === 'back' && S.ret) { S.h = S.h0; } else { S.wait = S.ret ? 0.25 : S.ph === 'out' ? 1.0 : 0.6; S.ph = 'wait'; } }
       }
+    } else if (S.park) { // F54: on to its place to be looked at - velocity eased from what it had down to nothing (no snap)
+      const K = S.park, tau = clamp((tn - K.t0) / 1000 / K.T, 0, 1), t2 = tau * tau, t3 = t2 * tau;
+      S.h = K.h0 + K.v0 * K.T * (t3 - 2 * t2 + tau) + K.len * (3 * t2 - 2 * t3); S.vel = (K.v0 * K.T * (3 * t2 - 4 * tau + 1) + K.len * (6 * tau - 6 * t2)) / K.T;
+      if (tau >= 1) { S.h = K.h0 + K.len; S.vel = 0; S.park = null; S.parked = true; }
     } else if (S.ret) {
       const rem = S.target - S.h, dec = (S.vr * S.vr) / (2 * L * 0.32);
       S.vel = Math.min(S.vel + S.vr * dt / 0.6, S.vr, Math.sqrt(2 * dec * Math.max(0, rem)) + S.vr * 0.04);
@@ -1963,7 +2144,14 @@ export function create(V) {
     // the head held up a little and steadier than the body while it travels - none at all as it leaves and arrives
     const kW = S.circ ? sstep(0, L * 0.2, S.h - S.h0) : Math.min(sstep(0, L * 0.3, S.h - S.h0), S.ret ? sstep(0, L * 0.4, S.target - S.h) : 1);
     const pose = S.pose, o = S.o;
-    for (let j = 0; j < N; j++) { S.tr.at(S.h - S3[j], o); const k = S.off[j] + S.lift[j] * kW; pose[j * 3] = o[0] + o[3] * k; pose[j * 3 + 1] = o[1] + o[4] * k; pose[j * 3 + 2] = o[2] + o[5] * k; }
+    const Hl = V.info.F.Hl, wdy = S.circ ? 0 : Math.max(1 - sstep(0, Hl * 0.6, S.h - S.h0), S.ret ? 1 - sstep(0, Hl * 0.6, S.target - S.h) : 0); // (F50: the exact resting heights only as it leaves and arrives)
+    const by = S.by || (S.by = new Float32Array(N)), uy = S.uy || (S.uy = new Float32Array(N));
+    for (let j = 0; j < N; j++) { S.tr.at(S.h - S3[j], o); const k = S.off[j] + S.lift[j] * kW; pose[j * 3] = o[0] + o[3] * k; by[j] = o[1] + o[6] * wdy; uy[j] = o[4] * k; pose[j * 3 + 2] = o[2] + o[5] * k; }
+    // F50: the head is held level with the neck behind it - never tipped down a slope it is crawling over (off its own coils, or
+    // down a bank), where it used to pitch nose-down for a moment, the snout dipping into the ground; on the way up it follows
+    { const ihh = Math.min(N - 3, R.ih), jb = Math.min(N - 1, Math.round(ihh * 2.2)), wl = 1 - wdy;
+      for (let j = 0; j < jb; j++) { const d = by[jb] - by[j]; if (d > 0 && wl > 0) by[j] += d * wl * (j <= ihh ? 1 : sstep(jb, ihh, j)); } }
+    for (let j = 0; j < N; j++) pose[j * 3 + 1] = by[j] + uy[j];
     if (kW > 0 && !S.circ) steadyHead(pose, R, kW);
     if (!S.circ) smoothHead(pose, R, Math.min(1, kW * 3), S.sh || (S.sh = {}), dt);
     if (S.p0) { const e = ease(t / 0.6); if (e >= 1) S.p0 = null; else for (let i = 0; i < pose.length; i++) pose[i] = lerp(S.p0[i], pose[i], e); }
@@ -1976,6 +2164,14 @@ export function create(V) {
     if (S.stout) { for (let i = 0; i < N; i++) R.bul[i] = 1 + 0.03 * kW * Math.sin(TAU * (i * R.dx / (R.L * 0.1) - t * 1.4)) * sstep(R.ih, R.ih + 30, i); }
     if (S.ret && (S.circ ? S.ph === 'back' && Math.abs(S.h - S.h0) < 1e-7 : S.target - S.h < 1e-7)) { endSlither(S); return false; } // home: exactly its resting pose
     R.setPose(pose); R.apply();
+    if (S.parked) { // F54: it has stopped where it can be seen well
+      bSlither.setAttribute('aria-pressed', 'false'); bSlither.textContent = 'Slither'; tip.hidden = true; flick(0);
+      let mx = 0, mz = 0, n = 0; for (let j = 0; j < N; j += 24) { mx += pose[j * 3]; mz += pose[j * 3 + 2]; n++; }
+      const st = V.controls.st, c = V.info.center, info = V.info; mx /= n; mz /= n; let rr = 0; for (let j = 0; j < N; j += 12) rr = Math.max(rr, Math.hypot(pose[j * 3] - mx, pose[j * 3 + 2] - mz));
+      // (the view glides in so the whole snake fills it, a little from above)
+      if (!st.dragging) V.controls.setGoal({ px: mx - c.x, pz: mz - c.z, d: Math.max(info.dMin, (rr + info.F.w0 * 3) * 1.08 / Math.tan(info.portrait ? info.hf : info.hf * 0.9)), el: clamp(st.el, 0.5, 0.8) });
+      V.kick(); return false;
+    }
     // swimming leaves rings on the water behind its head
     if (S.wY != null && V.NATURE && V.NATURE.ripple && t - (S.ripT || 0) > 0.3 && kW > 0.2) { const h = R.point(R.ih * R.dx * 0.6); if (h.y < S.wY + V.info.F.w0 * 3) { S.ripT = t; V.NATURE.ripple(h.x, h.z, 0.9, Math.max(V.info.F.w0 * 1.6, 0.01)); } }
     return true;
@@ -1991,7 +2187,7 @@ export function create(V) {
   function stopSlither(soft, then) {
     if (!slither) return;
     const S = slither; bSlither.setAttribute('aria-pressed', 'false'); bSlither.textContent = 'Slither';
-    if (soft && !V.reduce()) { if (!S.ret) { if (S.circ) { S.ret = true; if (S.ph === 'out') S.hK = Math.min(S.hK, S.h + S.vel * 0.45); else if (S.ph === 'wait') S.wait = Math.min(S.wait, 0.25); } else slitherHomeRoute(S); } if (then) { S.then = then; S.vr = Math.max(S.vr, S.v * 3.2); } V.kick(); return; }
+    if (soft && !V.reduce()) { if (!S.ret) { if (!S.circ && (S.park || S.parked)) unpark(S); if (S.circ) { S.ret = true; if (S.ph === 'out') S.hK = Math.min(S.hK, S.h + S.vel * 0.45); else if (S.ph === 'wait') S.wait = Math.min(S.wait, 0.25); } else slitherHomeRoute(S); } if (then) { S.then = then; S.vr = Math.max(S.vr, S.v * 3.2); } V.kick(); return; }
     slither = null; flick(0); if (rig) { rig.bul.fill(1); rig.release(); } tip.hidden = true; if (fx.zoomOut > 1) fx.zoomOut = 1; fx.reach = 0; if (S.undo) S.undo(); if (S.cam0 && !S.keepCam) V.controls.setGoal(S.cam0);
   }
   // something else wants the body while it slithers: it slithers home first (quickly), then that happens
@@ -2743,7 +2939,7 @@ export function create(V) {
   const eatSoon = () => { const s0 = show; requestAnimationFrame(() => setTimeout(() => { if (!alive || show !== s0 || !show || show.step) return; eat(); if (show === s0) { if (!show.step) stopShow(); else show.t0 = show.lastF = now(); } V.kick(); }, 0)); };
   on(bEat, 'click', () => { if (deferSlither(() => bEat.click(), bEat)) return; if (show && show.name === 'eat') { stopShow(); return; } startShow({ name: 'eat', btn: bEat }); eatSoon(); });
   // v6.02: pressed while it slithers home, it sets off again as soon as it is back
-  on(bSlither, 'click', () => { clearWait(); if (slither && !slither.ret) stopSlither(true); else if (slither) { slither.then = () => { exclusive('slither'); startSlither(); }; bSlither.setAttribute('aria-pressed', 'true'); } else { exclusive('slither'); startSlither(); } });
+  on(bSlither, 'click', () => { clearWait(); if (slither && slither.parked) resumeSlither(); else if (slither && !slither.ret) { if (!parkSlither()) stopSlither(true); } else if (slither) { slither.then = () => { exclusive('slither'); startSlither(); }; bSlither.setAttribute('aria-pressed', 'true'); } else { exclusive('slither'); startSlither(); } });
   on(bAnat, 'click', () => { if (deferSlither(() => bAnat.click(), bAnat)) return; if (!anat) return; if (!anat.on) exclusive('anatomy'); anat.toggle(); });
   // v5.09: starting one thing turns off whatever else is on - except the ones that go together (Anatomy and Open mouth)
   function exclusive(kind) {
@@ -2819,7 +3015,7 @@ export function create(V) {
     m.userData.slBreath = true; m.needsUpdate = true; idle.mat = m;
   }
   function idleStep() {
-    const t = now(), busy = !!show || !!slither || !!(anat && anat.on) || V.mouthGoal > 0.01 || V.reduce();
+    const t = now(), parked = !!(slither && slither.parked), busy = !!show || (!!slither && !parked) || !!(anat && anat.on) || V.mouthGoal > 0.01 || V.reduce(); // (F54: lying still after Stop slithering it breathes and flicks its tongue)
     // breathing: in for about 1.6 s, out for 2.2 s, then a pause (a snake at rest breathes only a few times a minute)
     // (v6.26: no two breaths alike - each a little longer or shorter and deeper or shallower, with a pause of 1.5-5 s between;
     // a fixed 6.5 s cycle read as a machine. It starts breathed in, so the body first settles as the view opens.)
@@ -2840,7 +3036,7 @@ export function create(V) {
         idle.flickAt = t + (again ? 250 + Math.random() * 400 : 3500 + Math.random() * 7000); }
     }
     // a slight lift and turn of the head, now and then (High detail only)
-    if (V.quality === 'low' || !V.info || V.info.tree) return;
+    if (V.quality === 'low' || !V.info || V.info.tree || parked) return;
     // (v6.20: no new turn of the head while you are turning the view)
     if (!idle.head && t > idle.next && !(V.controls && V.controls.st.dragging)) { ensureRig(); if (rig) idle.head = { t0: t, yaw: (Math.random() < 0.5 ? -1 : 1) * (0.08 + Math.random() * 0.1), dur: 2600 }; }
     if (idle.head) {
@@ -2951,7 +3147,7 @@ export function create(V) {
         const tPrev = show.time; show.time = show.freeze != null ? show.freeze : show.paused ? show.time : (now() - show.t0) / 1000;
         if (!show.paused || show.time !== tPrev || !show.stepped) { show.step(show.time); show.stepped = true; } moving = !show.paused;
         if (show.freeze == null && show.time >= show.dur) stopShow();
-      } else if (slither) moving = stepSlither() || !!slither;
+      } else if (slither) moving = slither.parked ? false : stepSlither() || !!slither; // (F54: lying still where it stopped: nothing to draw)
       if (camBlend) moving = true;
       const mv0 = moving; idleStep(); if (idle.flicking || idle.head) moving = true; // (v5.93: a flick or a turn of the head is drawn at the full frame rate)
       lightOnly = !mv0 && idle.flicking && !idle.head; // (v6.20: only the tongue moves - viewer.js keeps the shadows)
@@ -3003,7 +3199,7 @@ export function create(V) {
     },
     dispose() { alive = false; personWait.delete(V.kick); fx.reset(); if (hdb) hdb.remove(); closeSide(); },
     // for tests: freeze a show at s seconds
-    test: { get P() { return P; }, get rig() { return rig; }, get slitherS() { return slither; }, freeze(s) { if (show && !show.step && show.name === 'eat') eat(); if (show) show.freeze = s; V.kick(); }, /* (v6.13: a hunt still being planned is planned now) */ get show() { return show && { name: show.name, time: show.time, dur: show.dur, diet: show.diet }; }, get slither() { return !!slither; }, get slitherState() { return slither && { h: slither.h, h0: slither.h0, ret: slither.ret, target: slither.target, tree: !!slither.circ, hK: slither.hK, ph: slither.ph }; }, get showInfo() { return show && show.info; }, get anat() { return anat; }, get rig() { return rig; }, get lastTap() { return lastTap; }, dietOf: () => dietOf(P, V.opts.id), side: (k) => toggleSide(k) },
+    test: { get P() { return P; }, get rig() { return rig; }, get slitherS() { return slither; }, freeze(s) { if (show && !show.step && show.name === 'eat') eat(); if (show) show.freeze = s; V.kick(); }, /* (v6.13: a hunt still being planned is planned now) */ get show() { return show && { name: show.name, time: show.time, dur: show.dur, diet: show.diet }; }, get slither() { return !!slither && !slither.parked; }, get parked() { return !!(slither && slither.parked); }, get slitherState() { return slither && { h: slither.h, h0: slither.h0, ret: slither.ret, target: slither.target, tree: !!slither.circ, hK: slither.hK, ph: slither.ph }; }, get showInfo() { return show && show.info; }, get anat() { return anat; }, get rig() { return rig; }, get lastTap() { return lastTap; }, dietOf: () => dietOf(P, V.opts.id), side: (k) => toggleSide(k) },
   };
   return fx;
 }

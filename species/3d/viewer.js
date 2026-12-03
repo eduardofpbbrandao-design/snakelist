@@ -4401,7 +4401,9 @@ float slScale(vec2 m) {
         },
         upload(nc, nT, nU, nS, bul) {
           if (!data) return;
-          for (let i = 0; i < N; i++) { const i3 = i * 3; for (const [r, a] of [[4, nc], [5, nT], [6, nU], [7, nS]]) { const o = (r * N + i) * 4; data[o] = a[i3]; data[o + 1] = a[i3 + 1]; data[o + 2] = a[i3 + 2]; } data[(4 * N + i) * 4 + 3] = bul ? bul[i] : 1; }
+          // (F50: no little arrays made for every sample of every frame - 2,900 a frame fed the garbage collector, whose pauses were hitches in the slither)
+          const put = (r, a) => { for (let i = 0, o = r * N * 4; i < N; i++, o += 4) { const i3 = i * 3; data[o] = a[i3]; data[o + 1] = a[i3 + 1]; data[o + 2] = a[i3 + 2]; } };
+          put(4, nc); put(5, nT); put(6, nU); put(7, nS); for (let i = 0; i < N; i++) data[(4 * N + i) * 4 + 3] = bul ? bul[i] : 1;
           tex.needsUpdate = true; hsU.uRigOn.value = 1; mesh.frustumCulled = false; live = nc;
         },
         off() { hsU.uRigOn.value = 0; mesh.frustumCulled = true; live = null; },
@@ -4670,7 +4672,9 @@ float slScale(vec2 m) {
     if (camMoving) lastCamT = tF0;
     const camActive = camMoving || controls.st.dragging || tF0 - lastCamT < 250;
     if (camActive && !camMoving) { clearTimeout(camSettleT); camSettleT = setTimeout(() => { shadowDirty = true; kick(); }, 300); } // (once it is still: the shadows catch up)
-    { ambOnly = false; const shUp = shadowDirty || (scMove && (!camActive || shadowAge++ >= 2)) || (!viaAmb && !camActive && !sceneMoving) || (!camActive && shadowAge++ > (quality === 'high' ? 4 : 12)); if (shUp) shadowAge = 0; shadowDirty = false; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = shUp; }
+    // (F50: while the snake moves on a device that can't keep up - frames over 24 ms - its shadow is redrawn every other frame: the
+    // shadow pass draws the whole scene again, plants and all, and halving it is what lets the body itself move smoothly)
+    { ambOnly = false; const shUp = shadowDirty || (scMove && shadowAge++ >= (camActive ? 2 : dyn.ema > 24 ? 1 : 0)) || (!viaAmb && !camActive && !sceneMoving) || (!camActive && shadowAge++ > (quality === 'high' ? 4 : 12)); if (shUp) shadowAge = 0; shadowDirty = false; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = shUp; }
     dynRes(tF0, moving || camActive, amb); // (v6.20: a still frame inside a turn no longer snaps the resolution back up - that reallocated the picture every other frame)
     renderer.render(ctx.scene, cam);
     if (graveyard.length) setTimeout(freeGraveyard, 0); // (3d-speed: the old scene, now its shaders are in use again)
