@@ -1029,6 +1029,8 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         # the New Year 2026-27 preview (events/newyear.js, the same files): off at first - switch it on in Previews
         if os.path.isfile(os.path.join(ROOT, "events", "newyear.js")):
             previews.append({"key": "newyear", "label": "New Year preview", "about": "New Year theme, countdown to midnight in your time zone, fireworks, the midnight moment", "on": False})
+    # v6.63 the sightings preview (snakelist-synced.html script#sl-sightings2): See other photos, Post sighting, the Sightings feed
+    previews.append({"key": "sightings2", "label": "Sightings preview", "about": "Mark seen: See other photos (iNaturalist + SnakeList) and Post sighting; a Sightings button on the home screen with filters", "on": False})
     inject += "<script>" + PREVIEWS_HEAD_JS.replace("__PREVIEWS__", compact(previews)) + "</script>\n"
     if any(p["key"] == "xmas" for p in previews):
         loader = open(os.path.join(ROOT, "tools", "xmas_loader.js"), encoding="utf-8").read().split("*/", 1)[1].strip()
