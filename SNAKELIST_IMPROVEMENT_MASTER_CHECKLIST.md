@@ -108,6 +108,29 @@ Last updated: 2 Dec 2026, v6.59 live.
 | F42 | App | "Synced to your account" and other panels only after the opening, right away after scrolling down | P1 | DONE v6.62 - sync message and Christmas welcome wait for entering SnakeList; scan of fixed overlays during the opening/photo: none (first visit + returning); welcome shows 570 ms after entering |
 | F43 | Photos | Clicking photos opens them right away | P1 | DONE v6.62 - click->open 3-8 ms; the card's already-loaded photo shows at once under the big sheet (screenshot 60 ms after click on a slow 1.5 Mbit connection shows the photo); sheet preloads on hover/touch |
 | F44 | Process | Publish without waiting for approval | - | DONE - CLAUDE.md design rule updated (3 Dec) |
+| F45 | Advent | Delete the 'door opened' message/panel shown when a door is opened | P1 | IN PROGRESS |
+| F46 | Sign-in | Continue with Google doesn't work - fix | P0 | IN PROGRESS |
+| F47 | Location | Clicking Allow location makes SnakeList hide the location - fix | P1 | IN PROGRESS |
+| F48 | Accounts | Switching accounts: take you back to the home screen instead of reloading SnakeList | P1 | IN PROGRESS |
+| F49 | 3D | Colours and patterns still wrong - recheck EVERY snake against many photos | P1 | IN PROGRESS |
+| F50 | 3D | Movement very glitchy/laggy - fix | P0 | IN PROGRESS |
+| F51 | 3D | Scales really 3D; nostrils and every detail accurately carved | P1 | IN PROGRESS |
+| F52 | Speed | Switching habitats (and anything else) opens fast, never ~20 s | P0 | IN PROGRESS |
+| F53 | Wording | 'Introduced by people' -> 'Invasive' | P2 | IN PROGRESS |
+| F54 | 3D | Stop slithering: snake slithers well and fast into a good viewing position | P1 | IN PROGRESS |
+| F55 | 3D | See it eat absolutely accurate (based on real feeding videos) | P1 | IN PROGRESS |
+| F56 | 3D | After coiling, show the snake moving back into place the way a snake would (no snapping) | P1 | IN PROGRESS |
+| F57 | 3D | Mouth invisible during See it eat - fix (+ any other problems) | P0 | IN PROGRESS |
+| F58 | 3D | Caption words stay long enough to read | P2 | IN PROGRESS |
+| F59 | 3D | 3D takes too long to load - faster everywhere | P0 | IN PROGRESS |
+| F60 | Photos | Photos always centred on the eyes/head everywhere | P1 | IN PROGRESS |
+| F61 | Seen | Choose photo button inside your images of the snake; choosing closes the panel and shows it as the snake's photo | P1 | IN PROGRESS |
+| F62 | Seen | Send to creator button under the chosen photo (Claude reports any submissions) | P2 | IN PROGRESS |
+| F63 | Seen | 'Date and place' -> 'Description' in Mark seen | P2 | IN PROGRESS |
+| F64 | Sightings | See other photos (everyone's posts); Post sighting button (description required, date/place may be 'I don't know'); shows your posted sighting; iNaturalist + SnakeList sightings labelled by source - PREVIEW FIRST | P1 | IN PROGRESS |
+| F65 | Christmas | Santa hats all real Santa hats - vary size/shape/type only, no striped or other-colour hats | P1 | IN PROGRESS |
+| F66 | Christmas logo | Stocking less thin on the right side going up; remove the jingle bell from the S's Santa hat | P1 | IN PROGRESS |
+| F67 | Sightings | Filters in the iNaturalist feature; also a home-screen button showing sightings as cards like the normal ones - PREVIEW FIRST | P1 | IN PROGRESS |
 | F36 | Christmas logo | "Delete the mouth on the snake in the logo" (3 Dec) | P1 | BUILT — waiting for Eduardo's OK (3 Dec: the closed-mouth line and its corner stroke removed from snake_face() in tools/christmas_art.py; brow, eye and nostril kept; header/opening/share logo all use it; other pages' saved logos never had a face. Before/after zoom in the 3 Dec sheet) |
 | F37 | Christmas logo | "Make the stocking like it was way before Christmas was launched" (3 Dec) | P1 | BUILT — waiting for Eduardo's OK (3 Dec: git shows the stocking art of 26 Nov v6.42 (206e6089) and 30 Nov v6.47 (b859dfcb) is byte-identical - plain red velvet, no stripes; the stripes came in the 30 Nov evening ui-pass and F31. New STOCKING = the 26 Nov one exactly (same SVG string); rest of the logo unchanged) |
 | F38 | Christmas | "Don't make all the santa hats on the snakes the same" (3 Dec) | P1 | BUILT — waiting for Eduardo's OK (3 Dec: 12 hat variants - tilt (back only, so the brim never drops on the eye), tip long/short/curled/forward, red/cranberry/burgundy/scarlet + one evergreen + one deep blue, plain/fluffy/striped fur, pompom size, sometimes holly/bell/snowflake; picked per species / photo id (FNV hash); icons reuse 12 hat symbols (one <use> per icon); photo-hats.json positions unchanged ("v" can force a variant); opening wall, cover photo and photo collage all use them) |
