@@ -611,7 +611,8 @@ CLAUDE_CHECKS = [
     ("a", ') return "https://snakelist.com/species/" + id;', True),     # species pages open on snakelist.com
     ("a", " ? ' target=\"_blank\" rel=\"noopener\"' : \"\") + \">View full species page", True),
     ("a", ') window.open(url, "_blank", "noopener");', True),
-    ("a", ') { IUCN_STATE = "off";', True),                             # IUCN list per country: live only
+    ("a", ') { IUCN_STATE = "off";', True),
+    ("a", ') { CONS_STATE = "off"; refresh(); return; }', True),         # checklist Conservation status: live only, like the map                             # IUCN list per country: live only
     ("b", "placeCounts.loading ||", False),                             # species/place-counts.js is included
     ("b", "!CLEANED[it[0] + \"-\" + it[1]] && !(", True),                # full-size photo from iNaturalist: no
     ("a", ') { window.open("https://snakelist.com/species/" + id', True),
