@@ -16805,8 +16805,11 @@ window.SL_GEO_READY = new Promise(function (res) {
   function mapDrew() {
     if (typeof mapTip !== "undefined" && mapTip && !mapTip.hidden && tipEv && !tipRaf) tipRaf = requestAnimationFrame(tipAt);
     if (window.SL_MAP_DREW) try { window.SL_MAP_DREW(); } catch (e) {}
-    mapTopSync(); // (the "most species" list under the map: only while the map is plain)
+    // (the "most species" list under the map: only while nothing shows below it. Looked at once the drawing settles,
+    // not on every frame - it measures the page, and doing that 60 times a second slowed zooming down)
+    if (!mapTopT) mapTopT = setTimeout(function () { mapTopT = 0; mapTopSync(); }, 200);
   }
+  var mapTopT = 0;
 
   function resize() {
     var w = stage.clientWidth;
@@ -16933,6 +16936,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     drawIslands(toFlat);
     if (statesMode && !areaShow) drawCountryProvinces(toFlat, statesMode);
     lyrEnd();
+    drawPickRing(toFlat);
     if (areaShow) placeAreaKey();
     drawContinentShow(toFlat);
     // the close-up's town names and its credit - and with land coloured in (heatmap, habitats, a range, a picked
@@ -16976,6 +16980,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       drawIslands(to);
       if (statesMode && !areaShow) drawCountryProvinces(to, statesMode);
       lyrEnd();
+      drawPickRing(to);
       drawContinentShow(to);
       ctx.restore();
       drawPins();
@@ -18289,28 +18294,18 @@ window.SL_GEO_READY = new Promise(function (res) {
       // no sourced species for this state yet - reads as plain unhighlighted land rather than
       // stretching the gradient down to a misleadingly "some, but very few" light green
       ctx.fillStyle = n > 0 ? (heatOn ? window.SL_HEAT_COLOR(0.06 + 0.94 * Math.log(1 + n) / Math.log(1 + Math.max(1, maxN))) : stateShadeColor(maxN ? n / maxN : 0)) : NO_SPECIES_COLOR; // "No species recorded": one solid grey, never white or see-through
-      // one state tapped: it takes the picked green (F7, Eduardo: the others keep their own colours - they used to
-      // turn plain grey land, or go under a grey wash with the heatmap on)
-      if (fade && !heatOn && s === pickedProvince) ctx.fillStyle = mapOnColor();
+      // one state tapped: G21 (Eduardo, 5 Dec 2026: "do not stop showing the colours of the states") - it keeps its own
+      // shade like every other state (F7: the others keep theirs too); drawPickRing() gives it a bright border instead
       if (path) ctx.fill(path); else ctx.fill();
       if (it && lines) lines.addPath(stateOnScreen(it, lvl, M, true));
       else { ctx.strokeStyle = STATE_LINE(false); ctx.lineWidth = lineW(1); if (it) ctx.stroke(stateOnScreen(it, lvl, M, true)); else ctx.stroke(); }
     });
     if (lines) lineStroke(1, lines, clip, STATE_LINE(false));
-    // the clicked state gets a thin line in the bright green the Seen styling lifts to -
-    // light enough to read on dark-green states too. Drawn last so no neighbour paints over it.
+    // (the clicked state: no wash over its colour any more - its bright border is drawn by drawPickRing(), on top of
+    // everything, G21; the state lines under that border are taken out so they don't show through it)
     if (fade) {
-      var lift = css.getPropertyValue("--chip-lift").trim() || "#7fc266";
-      var pit = pp && pp.items[list.indexOf(pickedProvince)], pk = pit ? stateOnScreen(pit, lvl, M, false) : null;
-      if (!pk) { ctx.beginPath(); traceStateRings(to, pickedProvince); }
-      // a bright green wash over its own colour, then the thin line on top
-      ctx.globalAlpha = 0.3;
-      ctx.fillStyle = lift;
-      if (pk) ctx.fill(pk); else ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.strokeStyle = lift;
-      ctx.lineWidth = 2;
-      if (pk) { var pkl = stateOnScreen(pit, lvl, M, 2); ctx.stroke(pkl); lyrErase(1, pkl, 2, clip); } else ctx.stroke();
+      var pit = pp && pp.items[list.indexOf(pickedProvince)];
+      if (pit) lyrErase(1, stateOnScreen(pit, lvl, M, 2), 2, clip);
     }
     ctx.restore();
     // the coast once more, on top: clipped to it, the states end in a clean, even edge - round
@@ -18318,6 +18313,38 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (clip) { var ccs = {}; [cc].concat(CLIP_ALSO[cc] || []).forEach(function (c) { ccs[c] = 1; });
       if (!strokeBigRings(function (r) { return !!ccs[r.code]; }, 12, clip)) lineStroke(0, countryClip(cc, M, true), clip); }
   }
+
+  // G21 (Eduardo, 5 Dec 2026: "when clicking a region ... keep the colours and change the clicked region's border to a
+  // more vibrant colour so you know you clicked it - same for a clicked country"): the place clicked most recently - the
+  // tapped state, or else the picked country - gets one bright gold border (a dark edge under it so it reads on pale and
+  // dark greens, on the heatmap and on the satellite photo), drawn last so nothing covers it. Its colour is left alone.
+  // (not while a snake's range shows: only that range is marked then, as before)
+  var PICK_RING = "#ffc81e";
+  var _prBox = { c: null, b: null };
+  function drawPickRing(to) {
+    if (areaShow || !POLY || !POLY.length) return;
+    var P = null, traced = false;
+    if (statesMode && pickedProvince && pickedProvince.rings) {
+      var plist = statesMode === "us" ? US_STATES : (getCountryProvinces()[statesMode] || []), pp = provPaths(statesMode);
+      var it = pp && pp.items[plist.indexOf(pickedProvince)];
+      if (it) P = stateOnScreen(it, detailLevel(), viewMatrix(), 2);
+      else { ctx.beginPath(); traceStateRings(to, pickedProvince); traced = true; }
+    } else if (selected) {
+      var vb = flatBox(), bx = _prBox.c === selected ? _prBox.b : (_prBox = { c: selected, b: countryBox(selected) }).b, tiny = !bx || (bx[1] - bx[0]) / 360 * vb[2] < 24;
+      shapePath(to, function (r) { return (r.code === selected || ENCLAVE[r.code] === selected) && (tiny || (r.e - r.w) / 360 * vb[2] > 8); }, Math.max(1, Math.round((dragging ? 8 : 3) / fz)), true);
+      P = LASTP; traced = !P;
+    } else return;
+    if (!P && !traced) return;
+    var w = lineW(0);
+    ctx.save();
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(18,40,20,0.62)"; ctx.lineWidth = w + 3.4;
+    if (P) ctx.stroke(P); else ctx.stroke();
+    ctx.strokeStyle = PICK_RING; ctx.lineWidth = w + 1.5;
+    if (P) ctx.stroke(P); else ctx.stroke();
+    ctx.restore();
+  }
+  window.SL_MAP_PICK_RING = PICK_RING; // (the map tests look for this colour)
 
   // which of the shown states/provinces holds this lon/lat (even-odd, so holes such as
   // Brasilia's district inside Goias go to the right state)
@@ -18842,6 +18869,9 @@ window.SL_GEO_READY = new Promise(function (res) {
       var A = areaFor(id, D);
       if (!A) { areaSync(); return; }
       contShow = null;
+      // G20/G36: the snake's colours replace the Species heatmap / Habitats colours (they are never drawn together) - so
+      // that layer is switched off too, instead of its button and key still saying "on" over a map that doesn't show it
+      ["hm-toggle", "hab-toggle"].forEach(function (t) { var tb = document.getElementById(t); if (tb && !tb.hidden && tb.getAttribute("aria-pressed") === "true") tb.click(); });
       areaShow = A;
       areaSync();
       // the map in view first (below it, the list may be what's on screen), then fitted to the range
@@ -20675,8 +20705,10 @@ window.SL_GEO_READY = new Promise(function (res) {
           paint();
           hidePanel();
         }
-        // the country "See islands" is on for, clicked again: back to how it looks when first clicked
-        if (tapped && islandsOn && islScope === tapped) { setIslands(false); islScope = null; islProv = null; }
+        // the country "See islands" is on for, clicked again: back to how it looks when first clicked - and G20 (Eduardo,
+        // 5 Dec 2026: "what you clicked before must be hidden, only show what you clicked most recently"): any other
+        // country tapped while islands show (the whole world's, or another country's) puts the islands away too
+        if (tapped && islandsOn) { setIslands(false); islScope = null; islProv = null; }
         updateLegend();
         selected = tapped;
         if (selected) fillPanel(selected);
@@ -20773,7 +20805,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   function cityLayerOn() { return PINS.some(function (p) { return p.cityPick || p.cityDot; }); }
   function islandsOff() { if (islandsOn) { setIslands(false); islScope = null; islProv = null; } }
   document.getElementById("see-provinces").addEventListener("click", function () {
-    // showing or hiding the states: the cities and islands shown with the old view go
+    // showing or hiding the states: the cities and islands shown with the old view go (G20: and a snake's colours)
+    areaClear();
     if (cityLayerOn()) clearCities();
     islandsOff();
     showProvinces();
@@ -20886,6 +20919,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   document.getElementById("cp-top").addEventListener("click", function () { rankGo(TOPP); });
   document.getElementById("see-islands").addEventListener("click", function () {
+    areaClear(); // (G20: a snake's colours from before go - only what was clicked last shows)
     if (islandsOn) {
       setIslands(false);
       // (F10: back to what was shown under the islands - the states, or the picked country with its buttons; it used
@@ -20980,7 +21014,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   document.getElementById("see-search-states").addEventListener("click", function () {
     // (F10: showing or hiding the search's states, the cities and islands from before go - as with a country's states)
-    if (!undoing) { if (cityLayerOn()) clearCities(); islandsOff(); }
+    if (!undoing) { if (cityLayerOn()) clearCities(); islandsOff(); areaClear(); }
     // a second tap hides them again (the button reads "Hide states" while they're on)
     if (searchStatesQ !== null && searchStatesQ === shownQ) {
       searchStatesQ = null;
@@ -21159,7 +21193,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   document.getElementById("see-search-cities").addEventListener("click", function () {
     if (!cityMore) cityShown = 20; cityMore = false;
     // (F10: the cities replace the islands shown before; the states stay - the cities can be kept to a picked state)
-    if (!undoing) islandsOff();
+    if (!undoing) { islandsOff(); areaClear(); }
     panelKind = "cities";
     stopCityFactObserver();
     var panelCountry = selected ? (NAME[selected] || TITLE[selected]) : null;
@@ -21607,11 +21641,91 @@ window.SL_GEO_READY = new Promise(function (res) {
     var bx = countryBox(code); if (bx) flyToLonLatBox(bx[0], bx[1], bx[2], bx[3], true);
     invalidate(); return true;
   };
+  // G22 (Eduardo, 5 Dec 2026): bookmarks - "save where you are on the map". What one keeps: the spot in the middle of the map
+  // and how much of the world is in view (lon/lat, so it opens the same on a phone and a computer), and what was picked -
+  // the search, the country, its states and the state tapped, the islands, the panel. City dots, a city's label and a
+  // snake's colours are not kept (they are fetched or shown for the moment). The bookmarks list itself: "Map bookmarks"
+  // script (SL_BOOKMARKS), which also keeps the map style and the Heatmap / Sightings layers.
+  var BM_PANELS = ["country", "provlist", "countries", "searchstates", "islands", "prov"];
+  function bmCentre() {
+    var vb = flatBox(), W = cv.clientWidth || sizeW, H = cv.clientHeight || sizeH;
+    return { lon: (W / 2 - vb[0]) / vb[2] * 360 - 180, lat: 90 - (H / 2 - vb[1]) / vb[3] * 180, span: W / vb[2] * 360, W: W };
+  }
+  function bmPickInView() {
+    var v = window.SL_MAP_VIEW(), inView = function (b) { return !b || !(b[1] < v.w || b[0] > v.e || b[3] < v.s || b[2] > v.n); };
+    return statesMode && pickedProvince ? inView(ringBox(pickedProvince.rings, statesMode === "us")) : selected ? inView(countryBox(selected)) : statesMode ? inView(countryBox(statesMode)) : true;
+  }
+  function bmPlaceName() {
+    var nm = function (cc) { var n = NAME[cc] || TITLE[cc]; return n ? (window.SL_DISPLAY_NAME ? window.SL_DISPLAY_NAME(n) : n) : ""; };
+    // named after what was picked only while that is on screen (picked, then the map moved far away: named after the view)
+    if (!bmPickInView()) {
+      var c0 = bmCentre(), cc0 = c0.span < 300 && pick(c0.lon, c0.lat);
+      if (cc0 && nm(cc0)) return "Near " + nm(cc0);
+    }
+    if (statesMode && pickedProvince) {
+      var pn = statesMode === "us" ? ((window.STATE_NAME && window.STATE_NAME[pickedProvince.code]) || pickedProvince.code) : String(pickedProvince.name || "").replace(/^of /, "");
+      return pn + (nm(statesMode) ? ", " + nm(statesMode) : "");
+    }
+    if (islandsOn) return islScope ? "Islands of " + nm(islScope) : "Islands of the world";
+    if (statesMode) return "States of " + nm(statesMode);
+    if (selected) return nm(selected);
+    var q = hsearch ? hsearch.value.trim() : "";
+    if (q) return q.charAt(0).toUpperCase() + q.slice(1);
+    var c = bmCentre();
+    if (c.span >= 300) return "Whole world";
+    var cc = pick(c.lon, c.lat);
+    return cc && nm(cc) ? "Near " + nm(cc) : "Map at " + Math.abs(c.lat).toFixed(1) + "\u00b0" + (c.lat >= 0 ? "N" : "S") + " " + Math.abs(c.lon).toFixed(1) + "\u00b0" + (c.lon >= 0 ? "E" : "W");
+  }
+  // a small picture of what the map shows right now (the map's own canvas - or the 3D map's - cut to 16:10)
+  function bmThumb(W, H) {
+    W = W || 192; H = H || 120;
+    var src = cv;
+    if (window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on()) { var c3 = stage.querySelector("canvas:not(#globe):not([hidden])"); if (c3 && c3.width > 1) src = c3; }
+    if (!src || src.width < 2 || src.height < 2) return null;
+    var k = Math.min(src.width / W, src.height / H), sw = W * k, sh = H * k;
+    try {
+      var t = mkCanvas(W, H), g = t.getContext("2d");
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+      g.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, W, H);
+      var url = t.toDataURL("image/jpeg", 0.72); t.width = t.height = 0;
+      return /^data:image\/jpeg/.test(url) ? url : null;
+    } catch (e) { return null; } // (a picture from another site on the map - none then)
+  }
+  window.SL_MAP_BM = {
+    ready: function () { return !!ready; },
+    take: function () {
+      if (!ready) return null;
+      var s = snap(), c = bmCentre();
+      // (a place picked but moved far off screen is not part of the bookmark - the spot on the map is)
+      if (!bmPickInView()) { s.sel = null; s.st = false; s.pk = null; s.panel = null; if (s.isl && s.isl !== true) s.isl = false; }
+      return {
+        name: bmPlaceName(), thumb: bmThumb(),
+        view: { lon: +c.lon.toFixed(4), lat: +c.lat.toFixed(4), span: +Math.min(360, c.span).toPrecision(5) },
+        sel: { q: s.q || "", sel: s.sel || null, st: s.st || false, pk: s.pk || null, isl: s.isl || false, ss: !!s.ss,
+               panel: BM_PANELS.indexOf(s.panel) >= 0 ? s.panel : (s.sel ? "country" : null), fv: s.fv || null }
+      };
+    },
+    // the map back to a bookmark: one Undo step, what was picked, then a glide to the spot
+    go: function (b, ms) {
+      if (!ready || !b || !b.view) return false;
+      var S = b.sel || {}, now = snap();
+      beforeChange();
+      areaClear();
+      if (typeof spClose === "function" && spWrap && !spWrap.hidden) spClose();
+      panelKind = null;
+      restore({ q: S.q || "", sel: S.sel || null, st: S.st || false, pk: S.pk || null, cities: false, cprov: null, label: null, spCities: false,
+                ss: !!S.ss, isl: S.isl || false, panel: BM_PANELS.indexOf(S.panel) >= 0 ? S.panel : null, view: now.view, fv: S.fv || null });
+      var c = bmCentre(), bs = baseSize(cv.clientWidth || sizeW, cv.clientHeight || sizeH);
+      var z = c.W * 360 / (Math.max(0.0005, +b.view.span || 360) * bs[0]);
+      window.SL_MAP_CAM.centre(+b.view.lon || 0, +b.view.lat || 0, z, ms == null ? 700 : ms);
+      setTimeout(mapTopSync, 0);
+      return true;
+    }
+  };
   // Eduardo (3 Dec 2026): under the map, the countries with the most snake species, like it used to say. Each count
   // is the one that country's own panel gives ("N living species recorded here": countryLiving, no filters), and a
-  // row picks the country like a tap on it. Only on the plain world map: mapTopSync() looks at the map's own state
-  // (search, pick, panel, states/cities/islands, layers, style, full screen) after every change and folds the list
-  // away - or back once the map is plain again. Moving or zooming the map changes none of that, so it stays.
+  // row picks the country like a tap on it. mapTopSync() looks again after every change and folds the list away while
+  // another panel is under the map (G19 below - it used to go for any search, layer or style too, leaving an empty space).
   var topEl = document.getElementById("map-top"), topList = document.getElementById("map-top-list"), topBuilt = false;
   function mapTopBuild() {
     if (!INDEX) buildIndex();
@@ -21628,21 +21742,24 @@ window.SL_GEO_READY = new Promise(function (res) {
     }).join("");
     return true;
   }
-  function mapIsPlain() {
-    if (!ready || full || hsearch.value.trim()) return false;
-    if (statesMode || islandsOn || fossilView || MFSET || searchSelected || shownPlace || labelPin) return false;
-    if (PINS.some(function (p) { return p.cityPick || p.cityDot; })) return false;
-    if (!document.getElementById("country-panel").hidden) return false;
-    if (stage.matches(".hm-on, .m3d-on, .m3d-panel-on, .real-map, .sat-map, .heat-only, .full")) return false;
-    // a layer or its panel switched on (Species Heatmap, Sightings, Habitats, Filters, See islands, 3D, Map style, a snake's area)
-    return !document.querySelector('#heat-panel .map-tools [aria-pressed="true"], #globe-btns [aria-pressed="true"], #heat-panel .td-toggle[aria-pressed="true"], #layers-btn[aria-expanded="true"], ' +
-      "#heat-panel .hm-panel:not([hidden]), #layers-pop:not([hidden]), #sg-note:not([hidden]), #area-key:not([hidden]), #map-legend:not([hidden]), " +
-      "#heat-panel .td-toggle.on, #heat-panel .mf-toggle.on");
+  // G19 (Eduardo, 5 Dec 2026: "when you change map mode or click a button and no panel appears below the map, it should
+  // still show the countries with most species - never an empty area"): the list is the default panel under the map. It
+  // folds away only while another panel sits there (a place's panel, or - on a phone - the heatmap/habitats/filters panel
+  // docked under the map), and in full screen (there is no "under the map" there).
+  function mapTopWanted() {
+    if (!ready || full || stage.classList.contains("full") || document.body.classList.contains("map-full")) return false;
+    var row = document.getElementById("globe-row"); if (!row) return true;
+    for (var i = 0; i < row.children.length; i++) {
+      var el = row.children[i];
+      if (el === stage || el.hidden) continue;
+      if (el.offsetParent !== null && el.getBoundingClientRect().height > 4) return false;
+    }
+    return true;
   }
   function mapTopSync() {
     if (!topEl || !ready) return;
     if (!topBuilt) { topBuilt = mapTopBuild(); if (!topBuilt) return; topEl.hidden = false; }
-    var on = mapIsPlain();
+    var on = mapTopWanted();
     if (on === !topEl.classList.contains("mt-off")) return;
     topEl.classList.toggle("mt-off", !on);
     topEl.setAttribute("aria-hidden", on ? "false" : "true");
@@ -26479,7 +26596,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   var VER = ((document.querySelector(".sl-ver") || {}).textContent || "").trim();
   // newest first - keep a few versions so someone who skipped some still sees what changed
   var NEWS = [
-    { v: "v6.65", d: "5 Dec 2026", items: ["A SnakeList Plus button at the top and a card on the home page, so you can find Plus easily", "A brand-new SnakeList Plus page: price, everything you get, your status, renewal date, Manage subscription and questions answered", "Plus honestly says it is still being tested (no real money yet) instead of a locked Coming soon button", "Subscribe shows you which boxes to tick, and checkout never gets stuck on Opening", "Plus badge on the account switcher, and Plus members can pick ANY snake as their cursor (with a Santa hat at Christmas)", "The first photo you add in Mark seen is chosen automatically", "On the Map, a green arrow takes you straight down to the panel below the map", "Christmas Cabin: a Recommended button for your tree, much nicer shiny baubles, real-looking pine cones and snake decorations like the SnakeList snake, never on top of each other", "Every Advent door you open now gives 3 new tasks (one is a bonus: change your decoration colours), each with its own present", "Cabin: no more hanging thing on top, day or night outside by your clock, better mistletoe, presents all around, look around by dragging, and full screen that really works (exit button in the same place)", "Plus members get a decoration where they choose any snake", "Some upcoming Advent rewards are better now, and panels no longer glitch when you scroll", "New Year 2026-2027 preview redesigned: navy and gold, a party-hat snake, a Lisbon-midnight countdown, the Midnight Lounge, fireworks and 9 New Year achievements", "3D snakes move much more smoothly when you turn them, and See more has Size by age buttons (Hatchling or Newborn, Juvenile, Adult) using real measured sizes", "Snow on the SnakeList logo now looks like real soft snow (no more lines), and snow also falls on the empty sides of the page on big screens", "The stocking on the SnakeList tick is now the same stocking as in the Christmas Cabin, the S has clean skin again, and the Santa hat stays on the snake during the opening", "No more down-arrow on top of the Explore - Identify - Discover words", "Card photos are centred on the snake's head, photos open instantly in good quality, and the card pop-up effect is back", "Filter buttons have colours that match what they mean, Exact day is centred in Mark seen, and Settings stays the same size on every tab", "Empty Following, Want to see and Sightings lists have a Show me button that shows you where to tap", "Only one welcome window at a time, with a short intro instead of the long tour, and every total says 4,273", "The quiz level chooser has a better picture for I know a lot about snakes"] },
+    { v: "v6.65", d: "5 Dec 2026", items: ["A SnakeList Plus button at the top and a card on the home page, so you can find Plus easily", "A brand-new SnakeList Plus page: price, everything you get, your status, renewal date, Manage subscription and questions answered", "Plus honestly says it is still being tested (no real money yet) instead of a locked Coming soon button", "Subscribe shows you which boxes to tick, and checkout never gets stuck on Opening", "Plus badge on the account switcher, and Plus members can pick ANY snake as their cursor (with a Santa hat at Christmas)", "The first photo you add in Mark seen is chosen automatically", "On the Map, a green arrow takes you straight down to the panel below the map", "Christmas Cabin: a Recommended button for your tree, much nicer shiny baubles, real-looking pine cones and snake decorations like the SnakeList snake, never on top of each other", "Every Advent door you open now gives 3 new tasks (one is a bonus: change your decoration colours), each with its own present", "Cabin: no more hanging thing on top, day or night outside by your clock, better mistletoe, presents all around, look around by dragging, and full screen that really works (exit button in the same place)", "Plus members get a decoration where they choose any snake", "Some upcoming Advent rewards are better now, and panels no longer glitch when you scroll", "New Year 2026-2027 preview redesigned: navy and gold, a party-hat snake, a Lisbon-midnight countdown, the Midnight Lounge, fireworks and 9 New Year achievements", "3D snakes move much more smoothly when you turn them, and See more has Size by age buttons (Hatchling or Newborn, Juvenile, Adult) using real measured sizes", "Snow on the SnakeList logo now looks like real soft snow (no more lines), and snow also falls on the empty sides of the page on big screens", "The stocking on the SnakeList tick is now the same stocking as in the Christmas Cabin, the S has clean skin again, and the Santa hat stays on the snake during the opening", "No more down-arrow on top of the Explore - Identify - Discover words", "Card photos are centred on the snake's head, photos open instantly in good quality, and the card pop-up effect is back", "Filter buttons have colours that match what they mean, Exact day is centred in Mark seen, and Settings stays the same size on every tab", "Empty Following, Want to see and Sightings lists have a Show me button that shows you where to tap", "Only one welcome window at a time, with a short intro instead of the long tour, and every total says 4,273", "The quiz level chooser has a better picture for I know a lot about snakes", "Map: Bookmarks! Save any place on the map with a little picture, open them again, and delete the ones you choose - also from the home screen", "Map: the countries with most species list always shows when nothing else is below the map, a new pick hides the old one (like islands), and a clicked state or country keeps its colours with a bright gold border"] },
     { v: "v6.64", d: "4 Dec 2026", items: ["30 brand-new snake species, scientifically described in the last 12 months, added to SnakeList - each checked against its original paper and The Reptile Database", "A blue New species badge on their cards (it goes away by itself 12 months after the species was described)", "Species pages say Scientifically described in [year] with a link to the original paper, plus where it lives and how to recognise it", "New filters: New species, Has photo, Conservation status, Native / Introduced (after you pick a country), Not seen, and Adult length (cm, m or ft + in)", "Sort by Recently described - the newest species first"] },
     { v: "v6.63", d: "4 Dec 2026", items: ["Snow on the SnakeList logo now has real physics: flakes fall, drift in the wind, land on the letters and slowly build up; snow slides off the edges, and brushing a letter with your mouse or finger knocks snow off, then it builds back", "Every Santa hat is a real red Santa hat now - they only change size, tilt and tip", "Christmas logo: the stocking is wider and the berries on the S's hat are gone", "Advent calendar: opening a door shows your reward straight away, without a big door swinging open", "SnakeList says 'Invasive' instead of 'introduced by people'", "Allow location now shows where you are instead of losing it", "Switching accounts takes you back to the top of SnakeList without reloading", "Habitats open much faster", "Card photos are centred on the snake's head - all 3,037 checked by eye", "Mark seen: 'Description' instead of 'date & place'", "Your photos: a Choose photo button makes that photo the snake's photo on its card", "3D: much smoother slithering, Stop slithering glides into a nice pose, and See it eat follows how real snakes hunt (pythons coil, vipers strike and let go, cobras hold on), with the mouth in view and captions you can read", "3D: real raised scales that cast little shadows, fixed coral snake and milk snake bands, better gaboon viper, green mamba and king cobra colours, and 3D opens much faster"] },
     { v: "v6.62", d: "3 Dec 2026", items: ["How well do you know snakes?: new pictures for each choice, and the Santa hat on the snake is no longer cut off", "Messages and panels (like Synced to your account and Merry Christmas) wait until you scroll down into SnakeList, then appear straight away - never over the opening photo", "Photos open instantly when you click them"] },
@@ -27503,7 +27620,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // quiz score, badges and photos. The account in use lives in localStorage as always; the
   // others are put away in IndexedDB and swapped back in (then a reload) when you switch.
   var ACCT_KEYS = ["sl-photo-chosen", "sl-photo-sent", "sl-sx-name", /* (v6.63: the chosen card photos, photos sent, the posting nickname) */ "sl-web-state", "sl-favs", "sl-follow-meta", "sl-pinned", "sl-quiz-correct", "sl-quiz-wrong", "sl-badges", "sl-interests", "sl-ach-dates", "sl-ach-seen", "sl-ach-acts", "sl-ach-show",
-    "sl-google", "sl-gtoken", "sl-sync-base", "sl-sync-photos", "sl-last-sync", "sl-nearme" /* See near me: kept per account, never synced */], ACCT_PRE = ["sl-sighting-photos:", "sl-sighting-photo:", "sl-quiz-"];
+    "sl-google", "sl-gtoken", "sl-sync-base", "sl-sync-photos", "sl-last-sync", "sl-nearme" /* See near me: kept per account, never synced */, "sl-map-bookmarks" /* G22: map bookmarks */], ACCT_PRE = ["sl-sighting-photos:", "sl-sighting-photo:", "sl-quiz-"];
   function isAcctKey(k) { return ACCT_KEYS.indexOf(k) >= 0 || ACCT_PRE.some(function (p) { return k.indexOf(p) === 0; }); }
   function idbStore(mode, fn) {
     return new Promise(function (res, rej) {
@@ -27721,6 +27838,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // present opened anywhere is opened everywhere (never twice). The room's own choices (decorations, logs) stay this device's.
   var CABINKV = { "sl-xmas-cabin-state": 1 };
   KV.push("sl-xmas-cabin-state");
+  KV.push("sl-map-bookmarks"); // G22: the map bookmarks follow the account (the whole list, like the pins)
   function mergeCabin(l, r) {
     var a = null, b = null; try { a = JSON.parse(l || "null"); } catch (e) {} try { b = JSON.parse(r || "null"); } catch (e) {}
     if (!a || typeof a !== "object") return b ? JSON.stringify(b) : null;
@@ -30223,6 +30341,298 @@ window.SL_welcome = function (u, back) {
   });
 })();
 </script>
+<style id="sl-bm-css">
+  /* ==== Map bookmarks (G22, Eduardo 5 Dec 2026) - the panel, the map's button, the home screen's two buttons ==== */
+  .bm-sheet { position: fixed; inset: 0; z-index: 96; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(6,20,12,0.55); }
+  .bm-sheet.open { display: flex; animation: bmFade .18s ease-out; }
+  @keyframes bmFade { from { opacity: 0; } to { opacity: 1; } }
+  .bm-card { width: min(620px, 100%); max-height: min(86vh, 720px); display: flex; flex-direction: column; box-sizing: border-box; padding: 18px 18px 16px;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.32); font-family: 'Inter', sans-serif; }
+  .bm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bm-head h2 { margin: 0; font-family: 'Fraunces', serif; font-size: 22px; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+  .bm-head h2 svg { width: 20px; height: 20px; flex: none; }
+  .bm-x { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
+  .bm-x:hover { background: var(--surface-hover); }
+  .bm-sub { margin: 6px 0 12px; font-size: 13px; color: var(--text-muted); }
+  .bm-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .bm-acts button, .bm-delbar button, .bm-note button { font: 600 13.5px 'Inter', sans-serif; padding: 9px 14px; border-radius: 999px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .bm-acts button:hover, .bm-delbar button:hover, .bm-note button:hover { background: var(--surface-hover); }
+  .bm-acts .bm-add { background: var(--gold-fill); border-color: var(--gold-fill); color: var(--on-fill); display: inline-flex; align-items: center; gap: 6px; }
+  .bm-acts .bm-add:hover { background: #4ea347; }
+  .bm-acts .bm-add[disabled] { opacity: .55; cursor: default; }
+  .bm-acts .bm-pick[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+  .bm-acts .bm-pick[hidden] { display: none; }
+  .bm-note { min-height: 18px; margin: 10px 0 2px; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+  .bm-note button { margin-left: 8px; padding: 3px 12px; font-size: 12.5px; }
+  .bm-list { list-style: none; margin: 6px 0 0; padding: 2px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .bm-item { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; text-align: left; cursor: pointer; overflow: hidden; position: relative;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-family: 'Inter', sans-serif; }
+  .bm-item:hover { border-color: var(--gold-soft); background: var(--surface-hover); }
+  .bm-item img, .bm-item .bm-noimg { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--map-sea); }
+  .bm-item .bm-noimg { display: flex; align-items: center; justify-content: center; color: var(--gold); }
+  .bm-item .bm-name { display: block; padding: 7px 9px 0; font-weight: 600; font-size: 13.5px; line-height: 1.25; overflow-wrap: anywhere; }
+  .bm-item .bm-when { display: block; padding: 2px 9px 8px; font: 11px 'JetBrains Mono', monospace; color: var(--text-muted); }
+  .bm-item .bm-tick { position: absolute; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 999px; border: 2px solid #fff; background: rgba(0,0,0,0.35); display: none; align-items: center; justify-content: center; color: #fff; }
+  .bm-list.picking .bm-item .bm-tick { display: flex; }
+  .bm-list.picking .bm-item[aria-pressed="true"] { border-color: #c2462f; box-shadow: 0 0 0 2px #c2462f; }
+  .bm-list.picking .bm-item[aria-pressed="true"] .bm-tick { background: #c2462f; }
+  .bm-list.picking .bm-item:not([aria-pressed="true"]) .bm-tick svg { visibility: hidden; }
+  .bm-empty { grid-column: 1 / -1; margin: 4px 0; padding: 18px 14px; border: 1px dashed var(--border); border-radius: 12px; font-size: 13.5px; color: var(--text-muted); text-align: center; }
+  .bm-delbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .bm-delbar[hidden] { display: none; }
+  .bm-delbar span { margin-right: auto; font-size: 13px; color: var(--text-muted); }
+  .bm-delbar .bm-danger { background: #b6412c; border-color: #b6412c; color: #fff; }
+  .bm-delbar .bm-danger:hover { background: #9e3523; }
+  .bm-delbar .bm-danger[disabled] { opacity: .5; cursor: default; }
+  .bm-sheet :is(button):focus-visible { outline: 3px solid var(--focus-ring, #58b351); outline-offset: 2px; }
+  [data-sl-theme="dark"] .bm-card { box-shadow: 0 18px 50px rgba(0,0,0,0.55); }
+  @media (max-width: 560px) {
+    .bm-sheet { align-items: flex-end; padding: 0; }
+    .bm-card { width: 100%; max-height: 88vh; border-radius: 18px 18px 0 0; padding: 16px 14px calc(14px + env(safe-area-inset-bottom)); }
+    .bm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bm-sheet.open { animation: none; } }
+  /* the map's button: one more in the column of zoom / reset / near me / full screen buttons */
+  .globe-zoom #globe-bm svg { width: 15px; height: 15px; }
+  .globe-zoom #globe-bm.bm-flash { animation: bmFlash 1.1s ease-in-out 3; }
+  @keyframes bmFlash { 50% { box-shadow: 0 0 0 4px rgba(255,200,30,0.85); } }
+  /* the home screen: a "Bookmarks" button where the home starts, and a small one in the top-right corner once that has scrolled away */
+  .sl-me .bm-home { margin-left: 12px; vertical-align: middle; display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px 'Inter', sans-serif; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--gold); cursor: pointer; }
+  .sl-me .bm-home:hover { border-color: var(--gold-soft); background: var(--surface-hover); }
+  .sl-me .bm-home svg { width: 13px; height: 13px; }
+  #bm-corner { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); z-index: 41; width: 42px; height: 42px; padding: 0; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--surface); color: var(--gold); cursor: pointer; box-shadow: 0 6px 18px rgba(20,40,20,0.22); }
+  #bm-corner svg { width: 18px; height: 18px; }
+  #bm-corner:hover { background: var(--surface-hover); }
+  #bm-corner[hidden], html.sl-modal-on #bm-corner, html.sl-lock #bm-corner { display: none; }
+  .sl-me .bm-home:focus-visible, #bm-corner:focus-visible { outline: 3px solid var(--focus-ring, #58b351); outline-offset: 2px; }
+  .bm-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 97; max-width: min(460px, calc(100% - 32px)); box-sizing: border-box;
+    padding: 10px 14px; border-radius: 12px; background: #1f3d27; color: #f0f8ec; font: 500 13.5px 'Inter', sans-serif; box-shadow: 0 10px 28px rgba(0,0,0,0.3); }
+  .bm-toast[hidden] { display: none; }
+  /* G36: an active layer's button (Species Heatmap, Sightings, Habitats, Filters) also gets a light ring, so which layers are
+     on reads at a glance - Habitats and Filters "on" were a green only a little lighter than their dark "off" */
+  .map-tools .hm-toggle.on, .map-tools .hm-toggle[aria-pressed="true"] { box-shadow: 0 0 0 2px rgba(255,255,255,0.92), 0 2px 10px rgba(0,0,0,0.22); }
+</style>
+<script>
+// ==== Map bookmarks (G22) ====
+// Eduardo (5 Dec 2026): "a Bookmarks button in the map. Clicking it lets you save where you are on the map, and opens a panel
+// listing saved bookmarks, each with the place name and a small image of the map there; a button to add another bookmark and
+// choose which to delete. Also on the home screen: at the start and a compact one in the top-right corner."
+// Kept per account like the other lists: "sl-map-bookmarks" in this browser (put away with the account when you switch -
+// ACCT_KEYS) and synced with the account like favourites (KV). At most MAX, each with a small JPEG picture (~5-9 kB).
+// What one holds and how the map goes back to it: SL_MAP_BM (in the map script). Here: the list, the panel and the buttons.
+(function () {
+  var KEY = "sl-map-bookmarks", MAX = 12, D = document;
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 0 1 1-1z"></path></svg>';
+  var TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>';
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function load() {
+    var a = []; try { a = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+    return Array.isArray(a) ? a.filter(function (b) { return b && b.id && b.view && typeof b.view.lon === "number"; }).slice(0, MAX) : [];
+  }
+  function store(a) { try { if (a.length) localStorage.setItem(KEY, JSON.stringify(a)); else localStorage.removeItem(KEY); return true; } catch (e) { return false; } }
+  function when(t) { try { return new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } }
+  function onMap() { return D.body.classList.contains("tab-map"); }
+  function mapReady() { return !!(window.SL_MAP_BM && window.SL_MAP_BM.ready()); }
+  function pressed(id) { var b = D.getElementById(id); return !!(b && b.getAttribute("aria-pressed") === "true"); }
+  function styleNow() { var b = D.querySelector("#layers-pop button.on[data-style]"); return b ? b.getAttribute("data-style") : null; }
+
+  // ---- the panel ----
+  var sheet = D.createElement("div");
+  sheet.className = "bm-sheet"; sheet.id = "bm-sheet";
+  sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-labelledby", "bm-h");
+  sheet.innerHTML = '<div class="bm-card">' +
+    '<div class="bm-head"><h2 id="bm-h">' + ICON + 'Bookmarks</h2><button type="button" class="bm-x" id="bm-close" aria-label="Close bookmarks">&times;</button></div>' +
+    '<p class="bm-sub" id="bm-sub"></p>' +
+    '<div class="bm-acts"><button type="button" class="bm-add" id="bm-add"></button><button type="button" class="bm-pick" id="bm-pick" aria-pressed="false">Choose to delete</button></div>' +
+    '<p class="bm-note" id="bm-note" role="status" aria-live="polite"></p>' +
+    '<ul class="bm-list" id="bm-list" aria-label="Saved bookmarks"></ul>' +
+    '<div class="bm-delbar" id="bm-delbar" hidden><span id="bm-delcount"></span><button type="button" id="bm-del-cancel">Cancel</button><button type="button" class="bm-danger" id="bm-del" disabled>Delete</button></div>' +
+    '</div>';
+  D.body.appendChild(sheet);
+  var toast = D.createElement("div"); toast.className = "bm-toast"; toast.id = "bm-toast"; toast.hidden = true; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
+  D.body.appendChild(toast);
+  var $ = function (id) { return D.getElementById(id); };
+  var list = $("bm-list"), note = $("bm-note"), addB = $("bm-add"), pickB = $("bm-pick"), delbar = $("bm-delbar"), delB = $("bm-del");
+  var picking = false, chosen = {}, lastDeleted = null, noteT = 0, opener = null;
+
+  function say(html, ms) {
+    clearTimeout(noteT); note.innerHTML = html || "";
+    if (ms) noteT = setTimeout(function () { note.innerHTML = ""; lastDeleted = null; }, ms);
+  }
+  function paint() {
+    var a = load(), full = a.length >= MAX;
+    $("bm-sub").textContent = onMap()
+      ? "Save the spot the map is showing - with what you picked on it - and come back to it any time."
+      : "Places on the map you saved. Tap one to go there.";
+    addB.innerHTML = onMap() ? '<span aria-hidden="true">+</span> Bookmark this view' : "Open the map to add one";
+    addB.disabled = onMap() && full;
+    pickB.hidden = !a.length;
+    if (!a.length && picking) setPicking(false);
+    list.classList.toggle("picking", picking);
+    list.innerHTML = a.length ? a.map(function (b) {
+      var on = !!chosen[b.id];
+      return '<li><button type="button" class="bm-item" data-id="' + esc(b.id) + '"' + (picking ? ' aria-pressed="' + on + '"' : "") +
+        ' aria-label="' + esc((picking ? (on ? "Chosen to delete: " : "Choose to delete: ") : "Go to ") + b.name + ", saved " + when(b.t)) + '">' +
+        (b.thumb ? '<img src="' + esc(b.thumb) + '" alt="" width="192" height="120" loading="lazy">' : '<span class="bm-noimg">' + ICON + "</span>") +
+        '<span class="bm-name">' + esc(b.name) + '</span><span class="bm-when">' + esc(when(b.t)) + '</span><span class="bm-tick" aria-hidden="true">' + TICK + "</span></button></li>";
+    }).join("") : '<li class="bm-empty">No bookmarks yet. ' + (onMap() ? "Move the map to a place you like and press <b>Bookmark this view</b>." : "Open the map, go to a place you like and save it.") + "</li>";
+    if (onMap() && full && !lastDeleted) say(MAX + " bookmarks is the most - choose one to delete to save another.");
+    var n = Object.keys(chosen).length;
+    delbar.hidden = !picking;
+    $("bm-delcount").textContent = n ? n + " chosen" : "Tap the bookmarks to delete";
+    delB.disabled = !n; delB.textContent = n ? "Delete " + n : "Delete";
+    syncButtons();
+  }
+  function setPicking(on) { picking = !!on; chosen = {}; pickB.setAttribute("aria-pressed", String(picking)); pickB.textContent = picking ? "Done choosing" : "Choose to delete"; }
+  function focusables() { return [].slice.call(sheet.querySelectorAll("button:not([disabled]):not([hidden])")).filter(function (b) { return b.offsetParent !== null; }); }
+  function open(from) {
+    opener = from || D.activeElement;
+    setPicking(false); lastDeleted = null; say("");
+    paint();
+    sheet.classList.add("open");
+    var f = focusables(); (f[1] || f[0] || sheet).focus();
+  }
+  function close() {
+    sheet.classList.remove("open"); setPicking(false); say("");
+    if (opener && opener.isConnected && opener.offsetParent !== null) try { opener.focus({ preventScroll: true }); } catch (e) {}
+    opener = null;
+  }
+  $("bm-close").addEventListener("click", close);
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
+  sheet.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (picking) { setPicking(false); paint(); pickB.focus(); } else close(); return; }
+    if (e.key !== "Tab") return;
+    var f = focusables(); if (!f.length) return;
+    var i = f.indexOf(D.activeElement);
+    if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+
+  // ---- saving ----
+  function showToast(t, ms) { toast.textContent = t; toast.hidden = false; clearTimeout(showToast.t); showToast.t = setTimeout(function () { toast.hidden = true; }, ms || 4500); }
+  function goMap(then) {
+    if (!onMap()) { var tm = $("tab-map"); if (tm) tm.click(); }
+    var t0 = Date.now(), st0 = $("globe-stage");
+    // (the map only starts once it is on screen - after a fresh page load it has not started yet - so it is brought into view first)
+    if (!mapReady()) { showToast("Opening the map...", 2500); if (st0) st0.scrollIntoView({ block: "center", behavior: "auto" }); }
+    (function wait() {
+      if (mapReady()) { var st = $("globe-stage"); if (st && !D.body.classList.contains("map-full")) st.scrollIntoView({ block: "center", behavior: "auto" }); if (then) setTimeout(then, 60); return; }
+      if (Date.now() - t0 < 60000) setTimeout(wait, 150);
+    })();
+  }
+  addB.addEventListener("click", function () {
+    if (!onMap()) {
+      // (from the home screen: saving goes through the map - you move it to the place, then save)
+      close();
+      goMap(function () {
+        var b = $("globe-bm"); if (b) { b.classList.remove("bm-flash"); void b.offsetWidth; b.classList.add("bm-flash"); setTimeout(function () { b.classList.remove("bm-flash"); }, 3400); }
+        showToast("Move the map to a place you like, then press the bookmark button on the map to save it.");
+      });
+      return;
+    }
+    if (!mapReady()) { say("The map is still loading - try again in a moment."); return; }
+    var a = load();
+    if (a.length >= MAX) { say(MAX + " bookmarks is the most - choose one to delete to save another."); return; }
+    var b = window.SL_MAP_BM.take(); if (!b) { say("Couldn't read the map - try again in a moment."); return; }
+    b.id = "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); b.t = Date.now();
+    b.style = styleNow(); b.heat = pressed("hm-toggle"); b.sight = pressed("sg-toggle");
+    a.unshift(b);
+    if (!store(a)) { b.thumb = null; if (!store(a)) { say("Couldn't save - this device's storage is full."); return; } }
+    lastDeleted = null;
+    paint();
+    say("Saved <b>" + esc(b.name) + "</b>." + (a.length >= MAX ? " " + MAX + " bookmarks is the most - choose one to delete to save another." : ""), a.length >= MAX ? 0 : 5000);
+    var first = list.querySelector(".bm-item"); if (first) first.animate && first.animate([{ transform: "scale(0.94)", opacity: 0.3 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "ease-out" });
+  });
+
+  // ---- going to one ----
+  function go(b) {
+    close();
+    goMap(function () {
+      var s = styleNow(), lp = D.getElementById("layers-pop");
+      if (b.style && s && b.style !== s) { var sb = D.querySelector('#layers-pop button[data-style="' + b.style + '"]'); if (sb) { sb.click(); if (lp) lp.hidden = true; var lb = $("layers-btn"); if (lb) lb.setAttribute("aria-expanded", "false"); } }
+      if (typeof b.heat === "boolean" && b.heat !== pressed("hm-toggle")) { var h = $("hm-toggle"); if (h) h.click(); }
+      if (typeof b.sight === "boolean" && b.sight !== pressed("sg-toggle")) { var g = $("sg-toggle"); if (g) g.click(); }
+      setTimeout(function () { window.SL_MAP_BM.go(b); }, 30);
+    });
+  }
+
+  // ---- choosing which to delete ----
+  pickB.addEventListener("click", function () { setPicking(!picking); lastDeleted = null; say(""); paint(); var f = list.querySelector(".bm-item"); if (picking && f) f.focus(); });
+  list.addEventListener("click", function (e) {
+    var it = e.target.closest(".bm-item"); if (!it) return;
+    var id = it.getAttribute("data-id"), b = load().filter(function (x) { return x.id === id; })[0]; if (!b) { paint(); return; }
+    if (picking) {
+      if (chosen[id]) delete chosen[id]; else chosen[id] = 1;
+      paint();
+      var again = list.querySelector('.bm-item[data-id="' + id + '"]'); if (again) again.focus();
+      return;
+    }
+    go(b);
+  });
+  $("bm-del-cancel").addEventListener("click", function () { setPicking(false); paint(); pickB.focus(); });
+  delB.addEventListener("click", function () {
+    var a = load(), gone = [], keep = [];
+    a.forEach(function (b, i) { if (chosen[b.id]) gone.push([i, b]); else keep.push(b); });
+    if (!gone.length) return;
+    store(keep); lastDeleted = gone; setPicking(false); paint();
+    say("Deleted " + (gone.length === 1 ? "<b>" + esc(gone[0][1].name) + "</b>" : gone.length + " bookmarks") + '. <button type="button" id="bm-undo">Undo</button>', 10000);
+    var u = $("bm-undo"); if (u) u.focus();
+  });
+  note.addEventListener("click", function (e) {
+    if (!e.target.closest("#bm-undo") || !lastDeleted) return;
+    var a = load(), back = lastDeleted; lastDeleted = null;
+    back.forEach(function (p) { if (!a.some(function (b) { return b.id === p[1].id; })) a.splice(Math.min(p[0], a.length), 0, p[1]); });
+    store(a.slice(0, MAX)); paint(); say("Put back.", 3000); addB.focus();
+  });
+
+  // ---- the buttons: on the map, at the start of the home screen, and in the top-right corner ----
+  function mapBtn() {
+    var col = D.querySelector("#globe-stage .globe-zoom"); if (!col || $("globe-bm")) return;
+    var b = D.createElement("button"); b.type = "button"; b.id = "globe-bm"; b.innerHTML = ICON;
+    b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-label", "Bookmarks: save this place on the map, or go to a saved one");
+    b.addEventListener("click", function () { open(b); });
+    col.appendChild(b);
+  }
+  function homeBtns() {
+    var me = D.querySelector(".sl-header .sl-me");
+    if (me && !$("bm-home")) {
+      var h = D.createElement("button"); h.type = "button"; h.className = "bm-home"; h.id = "bm-home"; h.innerHTML = ICON + "Bookmarks";
+      h.setAttribute("aria-haspopup", "dialog"); h.setAttribute("aria-label", "Bookmarks: your saved places on the map");
+      h.addEventListener("click", function () { open(h); });
+      me.appendChild(h);
+    }
+    if (!$("bm-corner")) {
+      var c = D.createElement("button"); c.type = "button"; c.id = "bm-corner"; c.hidden = true; c.innerHTML = ICON;
+      c.setAttribute("aria-haspopup", "dialog"); c.setAttribute("aria-label", "Bookmarks: your saved places on the map");
+      c.addEventListener("click", function () { open(c); });
+      D.body.appendChild(c);
+    }
+  }
+  // the corner one: on the home screen (Species Checklist), once the home's own Bookmarks button has scrolled up out of view
+  function syncButtons() {
+    var c = $("bm-corner"), h = $("bm-home"); if (!c) return;
+    var guide = $("tab-guide"), home = !!(guide && guide.classList.contains("active")) && !onMap();
+    if (!home || sheet.classList.contains("open")) { if (!c.hidden) c.hidden = true; return; } // (nothing measured off the home screen)
+    var hero = $("sl-hero"), heroOn = hero && !hero.hidden && hero.getBoundingClientRect().bottom > 40; // (the photo at the top still on screen)
+    var gone = h && h.getBoundingClientRect().bottom < 0;
+    var want = home && !heroOn && !!gone && !D.querySelector(".sl-root.intro-on") && !sheet.classList.contains("open");
+    if (c.hidden === want) c.hidden = !want;
+  }
+  var sRaf = 0; function soon() { if (sRaf) return; sRaf = requestAnimationFrame(function () { sRaf = 0; syncButtons(); }); }
+  window.addEventListener("scroll", soon, { passive: true }); window.addEventListener("resize", soon); window.addEventListener("sl-refreshed", soon);
+  if (window.MutationObserver) new MutationObserver(soon).observe(D.body, { attributes: true, attributeFilter: ["class"] });
+  // another device's bookmarks arrived (the account's sync), or another account was switched to: the list is read again
+  function reread() { if (sheet.classList.contains("open")) paint(); }
+  window.addEventListener("sl-kv-synced", reread); D.addEventListener("sl-account-switch", function () { setTimeout(reread, 0); });
+  window.addEventListener("storage", function (e) { if (e.key === KEY) reread(); });
+  function init() { mapBtn(); homeBtns(); syncButtons(); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
+  setTimeout(init, 1500); // (the map's column is filled by other scripts too)
+  window.SL_BOOKMARKS = { open: open, close: close, list: load, KEY: KEY, MAX: MAX };
+})();
+</script>
 <script>
 // ==== "Enjoying SnakeList? Install the app" - and no Install button for an account that already has it ====
 // Inside the installed app, each device writes a heartbeat into "sl-app-installs"
@@ -30590,7 +31000,7 @@ html { scrollbar-gutter: stable; } /* the page doesn't jump sideways when its sc
 // here - the CSS :has() versions made the browser re-check all 200,000+ elements on every change,
 // which was most of SnakeList's slow start on phones
 (function () {
-  var PANELS = ".lang-menu, .note-sheet, .cmp-sheet, .ps-sheet, .qp-sheet, .ed-sheet, .ins-sheet, .map-sheet, .pic-sheet, .report-sheet, .wn-sheet, .photo-lightbox, .sp-info-wrap";
+  var PANELS = ".lang-menu, .note-sheet, .cmp-sheet, .ps-sheet, .qp-sheet, .ed-sheet, .ins-sheet, .map-sheet, .pic-sheet, .report-sheet, .wn-sheet, .photo-lightbox, .sp-info-wrap, .bm-sheet";
   var seen = new WeakSet(), list = [], raf = 0;
   function isOpen(el) { return el.classList.contains("lang-menu") || el.classList.contains("sp-info-wrap") ? !el.hidden : el.classList.contains("open"); }
   function check() {
@@ -33647,7 +34057,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   if (window.__slStack) return; window.__slStack = 1;
   var FLOAT = ".sl-offline, .sl-top, .sl-undo, .ff-toast, #sl-sync-toast, #ach-toast-region, .sl-welcome, .ed-bar, .ck-bar, .keep-nudge, .sl-nudge, [data-sl-float]";
   var WAIT = ".ck-bar, .keep-nudge, .sl-nudge";
-  var MODAL = ".photo-lightbox, .cmp-sheet, .pic-sheet, .map-sheet, .report-sheet, .note-sheet, .wn-sheet, .ed-sheet, .ins-sheet, .qp-sheet, .cam-sheet, .ps-sheet, .sl-achdlg, .sl3d-bd, .signin-page, #tour-layer";
+  var MODAL = ".photo-lightbox, .cmp-sheet, .pic-sheet, .map-sheet, .report-sheet, .note-sheet, .wn-sheet, .ed-sheet, .ins-sheet, .qp-sheet, .cam-sheet, .ps-sheet, .sl-achdlg, .sl3d-bd, .signin-page, #tour-layer, .bm-sheet.open";
   var GAP = 8, seen = new WeakMap(), order = 0;
   var st = document.createElement("style");
   st.textContent = "html.sl-modal-on .ck-bar, html.sl-modal-on .keep-nudge, html.sl-modal-on .sl-nudge{visibility:hidden!important;pointer-events:none!important}";
