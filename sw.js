@@ -1,5 +1,5 @@
 const CACHE = 'snakelist-v8';
-const PHOTO_STAMP = '10364a7d59';
+const PHOTO_STAMP = 'c3802ddd61';
 // December: the installed app's Christmas icon (build-site.py XMAS_ICONS; [start, end] ms = events/config.js xmas2026).
 // Inside the window the app manifest's address is answered with the Christmas icons, outside it with the normal ones,
 // so Chrome / Edge refresh the installed app's icon when they next check the manifest - nothing is deployed for it.

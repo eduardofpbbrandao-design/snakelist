@@ -404,7 +404,10 @@ def authority(info, c):
     if not _AUTH:
         try: _AUTH.append(json.load(open("data/authorities.json", encoding="utf-8")))
         except (OSError, ValueError): _AUTH.append({})
-    a = (info.get(c["id"]) or {}).get("authority", "") or _AUTH[0].get(c["id"], "")
+    if len(_AUTH) == 1:  # a recently described species' authority (data/new-species.json) where nothing else gives one
+        try: _AUTH.append({x["id"]: x["authority"] for x in json.load(open("data/new-species.json", encoding="utf-8")).get("species") or [] if x.get("id") and x.get("authority")})
+        except (OSError, ValueError, KeyError, TypeError): _AUTH.append({})
+    a = (info.get(c["id"]) or {}).get("authority", "") or _AUTH[0].get(c["id"], "") or _AUTH[1].get(c["id"], "")
     m = re.match(r"^\(?(.*?),?\s*(\d{4})\)?$", a.strip())
     return (a, m.group(1).strip(), int(m.group(2)), a.strip().startswith("(")) if m else None
 

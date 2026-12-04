@@ -2,7 +2,7 @@
 world map they colour in (species/world.svg) and their style/script - all generated from the app
 file, so the pages always match the checklist. Called by build-site.py.
 """
-import json, re, html as H, os, base64, unicodedata
+import json, re, html as H, os, base64, unicodedata, datetime
 import sys as _sys_e; _sys_e.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools")); import etymology as ETY  # where the names come from
 
 SITE = "https://snakelist.com/"
@@ -829,7 +829,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         return (", ".join(L[:-1]) + " and " + L[-1]) if len(L) <= n + 1 else ", ".join(L[:n]) + " and %d more" % (len(L) - n)
     # photos that came with the photographer's name printed on them: SnakeList keeps a cleaned
     # copy (the name cropped off; the credit is shown under the photo), used instead of the original
-    CLEANED = set(['0-9', '1-17', '10-19', '100-1', '100-24', '100-3', '102-12', '103-2', '107-16', '109-0', '11-19', '110-22', '114-4', '121-21', '121-22', '122-10', '122-11', '123-10', '123-11', '123-12', '123-13', '123-2', '123-3', '123-4', '123-5', '123-6', '123-7', '123-8', '123-9', '16-2', '18-6', '2-13', '24-10', '28-13', '3-10', '3-2', '31-10', '31-9', '32-3', '32-6', '33-4', '34-11', '38-11', '4-6', '40-7', '43-1', '43-24', '5-3', '50-13', '51-16', '52-15', '52-23', '53-19', '54-15', '54-16', '59-4', '60-18', '61-10', '61-2', '65-5', '68-7', '69-4', '7-15', '7-21', '7-9', '71-9', '72-1', '75-9', '76-13', '80-16', '80-3', '81-7', '82-23', '87-15', '87-17', '89-20', '89-22', '9-2', '9-5', '93-9', '97-2', '97-7', '98-5'])
+    CLEANED = set(['0-9', '1-0', '1-17', '10-19', '100-1', '100-24', '100-3', '102-12', '103-2', '107-16', '109-0', '11-19', '110-22', '114-4', '121-21', '121-22', '122-10', '122-11', '123-10', '123-11', '123-12', '123-13', '123-2', '123-3', '123-4', '123-5', '123-6', '123-7', '123-8', '123-9', '13-22', '16-2', '18-14', '18-17', '18-6', '19-14', '19-19', '19-2', '19-7', '2-13', '23-12', '23-5', '24-10', '25-7', '28-13', '3-10', '3-2', '31-10', '31-15', '31-9', '32-3', '32-6', '33-4', '34-11', '38-11', '4-6', '40-7', '43-1', '43-24', '5-3', '50-13', '51-16', '52-15', '52-23', '53-19', '54-15', '54-16', '59-4', '6-14', '60-18', '61-10', '61-2', '65-5', '68-7', '69-4', '7-15', '7-21', '7-9', '71-9', '72-1', '75-9', '76-13', '80-16', '80-3', '81-7', '82-23', '87-15', '87-17', '89-20', '89-22', '9-2', '9-5', '93-9', '97-2', '97-7', '98-5'])
     def img_of(c, size="medium"):
         p = c["photo"]
         if not p or len(p) < 5 or "Illustration" in p[2]: return None
@@ -1138,6 +1138,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             intro_html += ('<p class="sp-limited"><b>Little is known about this species.</b> Only a few published studies describe it, so this page gives just '
                            'what they record; anything they don&rsquo;t cover is marked &ldquo;SnakeList doesn&rsquo;t have a verified source for this yet&rdquo;.</p>')
         if not info and not c["fossil"]: intro_html += '<div id="sp-wiki"></div>'
+        intro_html += new_species_html(c["id"], esc)
 
         # ---- key facts: the same six labels on every living species' page (fossils get their own) ----
         # v6.20: "Not known" read as if science doesn't know; what it means is that SnakeList has no checked source yet
@@ -1749,6 +1750,73 @@ q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){va
     open(OUT + "/photo-credits.html", "w", encoding="utf-8").write(html)
 
 
+# ---- recently described species (data/new-species.json, see tools/new_species.py) -----------------------------------
+NEWSP_FILE = "data/new-species.json"
+_NEWSP = []
+NEWSP_LIC = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/", "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+             "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-NC 4.0": "https://creativecommons.org/licenses/by-nc/4.0/"}
+
+
+def new_species():
+    """{id: entry} from data/new-species.json (only entries with a real YYYY-MM-DD "described" date)"""
+    if not _NEWSP:
+        try: d = json.load(open(NEWSP_FILE, encoding="utf-8"))
+        except (OSError, ValueError): d = {}
+        ok = {}
+        for x in d.get("species") or []:
+            dd = x.get("described")
+            if isinstance(dd, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", dd):
+                try: datetime.date.fromisoformat(dd); ok[x.get("id")] = x
+                except ValueError: pass
+        _NEWSP.append(ok)
+    return _NEWSP[0]
+
+
+def new_species_html(sid, esc):
+    """a species page's "Scientifically described in <year>" box: the year and a link to the original publication, the
+    distribution and identification the description gives, and its photo with credit and licence - each only when
+    data/new-species.json has it (nothing is filled in). The "New species" tag hides itself 12 months after the date."""
+    x = new_species().get(sid)
+    if not x: return ""
+    d = datetime.date.fromisoformat(x["described"])
+    try: until = d.replace(year=d.year + 1)
+    except ValueError: until = d.replace(year=d.year + 1, day=28)  # (29 February)
+    pub = x.get("publication") or {}
+    doi = (pub.get("doi") or "").strip()
+    link = ("https://doi.org/" + doi) if doi else (pub.get("url") or "")
+    who = (" by %s" % esc(re.sub(r",?\s*\d{4}\s*\)?$", "", x["authority"]).strip("( "))) if x.get("authority") else ""
+    cite = ", ".join(esc(t) for t in [pub.get("title"), pub.get("journal")] if t)
+    h = ('<section class="sp-newsp" aria-labelledby="sp-newsp-h" data-until="%s"><p class="sp-newsp-tag">New species</p>'
+         '<h2 id="sp-newsp-h">Scientifically described in %d</h2><p>First described%s on %s%s.</p>') % (
+        until.isoformat(), d.year, who, esc(fmt_date(x["described"])), (" in <cite>%s</cite>" % cite) if cite else "")
+    if link:
+        h += '<p><a class="sp-newsp-link" href="%s" rel="noopener">Read the original description%s</a></p>' % (esc(link), (" (doi:%s)" % esc(doi)) if doi else "")
+    tx = x.get("taxonomy") or {}
+    if tx.get("source"):
+        h += '<p class="sp-newsp-src">Taxonomy checked with %s.</p>' % (('<a href="%s" rel="noopener">%s</a>' % (esc(tx["url"]), esc(tx["source"]))) if tx.get("url") else esc(tx["source"]))
+    al = x.get("alsoListedAs") or {}
+    if al.get("name"):
+        h += '<p>Also listed as <i>%s</i>%s.</p>' % (esc(al["name"]), (" by " + esc(al["source"])) if al.get("source") else "")
+    for k, lab in (("distribution", "Where it lives"), ("habitat", "Habitat"), ("typeLocality", "Where it was first found"),
+                   ("identification", "How to recognise it")):
+        if x.get(k): h += '<h3>%s</h3><p>%s</p>' % (lab, esc(x[k]))
+    ph = x.get("photo") or {}
+    src = ph.get("file") or ph.get("url")  # SnakeList's own copy of the figure (species-photos/new-species/)
+    if src and ph.get("credit") and ph.get("licence"):
+        if ph.get("file"): src = "../" + ph["file"]
+        lu = ph.get("licence_url") or NEWSP_LIC.get(ph["licence"])
+        lic = ('<a href="%s" rel="noopener license">%s</a>' % (esc(lu), esc(ph["licence"]))) if lu else esc(ph["licence"])
+        what = "Type specimen (preserved)" if ph.get("typeSpecimen") else ("In life" if ph.get("alive") is True else "Photo")
+        page = ph.get("pageUrl") or ph.get("source")
+        h += ('<figure class="sp-newsp-fig"><img src="%s" alt="%s: %s, from the original description" loading="lazy" decoding="async">'
+              '<figcaption><b>%s</b>, from the original description. Credit: %s &middot; %s%s</figcaption></figure>' % (
+            esc(src), esc(x.get("sci") or ""), esc(what.lower()), esc(what), esc(ph["credit"]), lic,
+            (' &middot; <a href="%s" rel="noopener">source</a>' % esc(page)) if page else ""))
+    h += ("<script>(function(){var s=document.currentScript.parentNode,u=s.getAttribute('data-until');"
+          "if(u&&new Date().toISOString().slice(0,10)>=u)s.querySelector('.sp-newsp-tag').hidden=true})()</script></section>")
+    return h
+
+
 def size_class(c, info):
     """v4.81: Small / Medium / Large-sized, from a typical adult length (under 50 cm, up to 1.5 m, over 1.5 m):
     the reviewed account's adult length, a hand-made 3D model's length, a fossil's estimate, or else the
@@ -2075,6 +2143,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sp-sec{scroll-margin-top:60px}.sp-sec h3{font:700 17px Georgia,serif;margin:16px 0 4px}.sp-sec h2+h3{margin-top:4px}.sp-sec h3 small{font:500 12.5px Inter,sans-serif;color:var(--muted)}
 .sp-sec p{margin:0 0 10px}.sp-ref{font-size:11px;line-height:0;margin-left:2px;white-space:nowrap}.sp-ref a{text-decoration:none}
 .sp-limited{background:var(--tag);border:1px solid var(--tagline);border-radius:12px;padding:10px 14px}
+.sp-newsp{background:var(--tag);border:1px solid var(--tagline);border-radius:12px;padding:12px 16px;margin:12px 0}.sp-newsp h2{margin:2px 0 6px;font-size:18px}.sp-newsp h3{margin:10px 0 4px;font-size:15px}.sp-newsp p{margin:4px 0}
+.sp-newsp-tag{display:inline-block;margin:0!important;font:800 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#2563eb,#4f46e5);padding:3px 8px;border-radius:999px}.sp-newsp-tag[hidden]{display:none}
+.sp-newsp-src{font-size:13px;color:var(--muted)}.sp-newsp-fig{margin:10px 0 0}.sp-newsp-fig img{max-width:100%;height:auto;border-radius:10px;display:block}.sp-newsp-fig figcaption{font-size:12px;color:var(--muted);margin-top:4px}
 .sp-fun{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--tag);border:1px solid var(--tagline)}.sp-fun h3{margin:0 0 4px}.sp-fun ul{margin:0;padding-left:20px}.sp-fun li{margin:4px 0}
 .sp-tagh{font-size:13px;color:var(--muted);margin:14px 0 4px!important}.sp-sec .sp-tags{margin:0}
 .sp-sim{padding-left:18px;margin:0}.sp-sim li{margin:0 0 8px}.sp-sim i{color:var(--muted)}
