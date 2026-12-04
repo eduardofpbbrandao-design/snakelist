@@ -29,8 +29,6 @@ var DEFS=[
   live:function(){return true}},
  {key:"design",label:"New design",about:"The design overhaul: clearer colours and contrast, fonts, cards, dialogs, bigger touch targets, phone tabs, wording - and your own photo with \"Taken on\" in My sightings",
   live:function(){return false}},
- {key:"tutorial",label:"New tutorial",about:"Quick Tour, Full Tutorial and short guides, with Back and a progress bar (the ? button opens it)",
-  live:function(){return false}},
  {key:"cinematic",label:"Cinematic opening",about:"A new opening: the logo assembles in a tropical night, a warm light opens onto a curated snake photo (Skip, sound, Replay in Settings)",
   live:function(){return true}},
  {key:"country",label:"Country card",about:"\"Explore snakes in <your country>\" just under the opening photo, with a country picker",
@@ -52,7 +50,7 @@ var DEFS=[
  {key:"mobile",label:"Phones and tablets",about:"A shorter header on phones and on a phone held sideways (the tabs and the search on the first screen), the Map tab bringing the whole map onto the screen, and a taller map on an upright iPad",
   live:function(){return false}}
 ];
-var ALL=["opening","design","tutorial","finale","country","spot","sightings","3d","mobile","sightings2"],MENU=PRE+"menu";
+var ALL=["opening","design","finale","country","spot","sightings","3d","mobile","sightings2"],MENU=PRE+"menu";
 function def(k){for(var i=0;i<DEFS.length;i++)if(DEFS[i].key===k)return DEFS[i];return null}
 function on(k){try{return S.getItem(PRE+k)==="1"}catch(e){return false}}
 function emit(){try{document.dispatchEvent(new CustomEvent("sl-previews-changed"))}catch(e){}}

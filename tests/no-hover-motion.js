@@ -75,6 +75,10 @@ const snap = (p, i) => p.evaluate(([i, props]) => {
   }
   o.label = (el.id ? '#' + el.id : '') + (el.className && el.className.baseVal === undefined ? '.' + String(el.className).trim().split(/\s+/).slice(0, 2).join('.') : '') + ' "' + (el.textContent || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 24) + '"';
   o.at = [r.left + r.width / 2, r.top + r.height / 2];
+  // G25 (4 Dec 2026, Eduardo: "the card pop-up effect sucks now - make it how it used to be"): a checklist card under the
+  // mouse lifts 3 px and grows to 1.035 again, and the buttons / tags on it (inside it, or laid over it in #fav-layer /
+  // #td-layer) move with it - that one movement is allowed (checked below: only their box changes, by the card's growth)
+  o.inCard = !!el.closest('#grid .card, #fav-layer, #td-layer');
   return o;
 }, [i, PROPS]);
 
@@ -89,7 +93,8 @@ async function probe(p, name, scope, max) {
     await p.mouse.move(a.at[0], a.at[1]); await sleep(320);
     const h = await snap(p, i); if (!h) continue;
     tried++;
-    const diff = Object.keys(a).filter((k) => k !== 'at' && k !== 'label' && a[k] !== h[k]);
+    let diff = Object.keys(a).filter((k) => k !== 'at' && k !== 'label' && k !== 'inCard' && a[k] !== h[k]);
+    if (a.inCard && diff.length === 1 && diff[0] === 'box') { const w0 = +a.box.split(',')[2], w1 = +h.box.split(',')[2]; if (w0 > 0 && Math.abs(w1 / w0 - 1.035) < 0.03) diff = []; }
     if (diff.length) bad.push(a.label + ': ' + diff.map((k) => k + ' [' + String(a[k]).slice(0, 60) + ' -> ' + String(h[k]).slice(0, 60) + ']').join('; '));
     await p.mouse.move(1278, 898); await sleep(60);
   }
