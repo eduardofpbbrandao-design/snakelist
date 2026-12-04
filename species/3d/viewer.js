@@ -16,8 +16,14 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value(i)
 // v5.93: the habitats each snake can be shown in (tools/habitat_looks.py: the first is shown first; snakes with only one are
 // not listed). Loaded with this module - it waits for it up to 3 s, so the first scene is already the right one (if it comes
 // later, the Habitats button is added then)
-const HAB_P = typeof fetch === 'function' ? fetch(new URL('habitats.json?r=587', import.meta.url).href).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);
-let HAB_LOOKS = await Promise.race([HAB_P, new Promise((res) => setTimeout(() => res(null), 3000))]);
+// F59 (Eduardo: "the 3D takes too long to load"): the pattern worker (this same module, below) keeps any message that
+// comes while it is still loading. Its handler used to be set only after the wait for habitats.json just here, so the
+// message sent at once was lost: every view waited the worker's full 30 s timeout, then painted the pattern on the main
+// thread. The worker needs no habitats either.
+const W_IN = typeof window === 'undefined' && typeof self !== 'undefined' && typeof self.postMessage === 'function';
+const W_Q = []; if (W_IN) self.onmessage = (e) => { W_Q.push(e); };
+const HAB_P = !W_IN && typeof fetch === 'function' ? fetch(new URL('habitats.json?r=587', import.meta.url).href).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);
+let HAB_LOOKS = W_IN ? null : await Promise.race([HAB_P, new Promise((res) => setTimeout(() => res(null), 3000))]);
 HAB_P.then((d) => { HAB_LOOKS = d; });
 const habPick = (d, id) => { const l = d && d.sp && d.sp[id]; return Array.isArray(l) && l.length > 1 ? l : null; };
 export function habitatsOf(id) { return habPick(HAB_LOOKS, id); }
@@ -527,7 +533,7 @@ export function autoProfile(p) {
   if (!p || !p.auto) return p;
   const a = p.auto, x = a.x || '', d = a.d, c = a.c, b = a.b, n = a.n || 36, fossil = x.includes('f');
   const pale = lumOf(c) > lumOf(d) ? c : shade(d, 1.45), dark = lumOf(c) < lumOf(d) ? c : shade(d, 0.45);
-  const pat = [];
+  const pat = []; let tri = null;
   const T = (o) => pat.push(Object.assign({ t: [0.06, 0.97], warp: 0.55, jit: 0.14, sj: 0.2, aj: 0.04 }, o));
   switch (a.t) {
     case 'blotch':
@@ -588,7 +594,9 @@ export function autoProfile(p) {
     case 'band': T({ type: 'band', count: Math.round(n * 0.7), len: a.bl || 0.36, color: c, warp: 0.3, jit: 0.06, aMax: a.rg ? undefined : 0.72 }); break; // (v5.62: only true rings - kraits, bandy-bandies, sea kraits - go round the belly)
     case 'coral':
       T({ type: 'band', count: Math.round(n * 0.55), len: 0.42, color: '#141110', edgeColor: '#e9c94e', edge: 0.32, edgeOut: true, warp: 0.15, jit: 0.04 });
-      pat.push({ type: 'cap', x0: 0, x1: 0.62, wid: 1, color: '#141110' }); break;
+      pat.push({ type: 'cap', x0: 0, x1: 0.62, wid: 1, color: '#141110' });
+      if (a.ch) pat.push({ type: 'cap', x0: 0.6, x1: 1.02, wid: 1.2, color: a.ch === 1 ? '#e9c94e' : a.ch }, { type: 'cap', x0: 1.0, x1: 1.75, wid: 1.2, color: '#141110' }); // F49
+      break;
     case 'stripe':
       T({ type: 'stripe', t: [0.04, 1], a: 0, wid: 0.05, color: pale, aa: 0.3 });
       T({ type: 'stripe', t: [0.04, 1], a: 0.42, mirror: true, wid: 0.045, color: pale, aa: 0.3, alpha: 0.85 });
@@ -605,12 +613,25 @@ export function autoProfile(p) {
     case 'crossbar': // pale bars across the back from a pale vertebral line, not reaching the belly (emerald tree boa)
       T({ type: 'blotch', count: Math.round(n * 0.8), a: 0, wid: 0.34, len: 0.17, shape: 'chevron', color: c, warp: 0.6, jit: 0.3, sj: 0.45, aj: 0.05, skip: 0.08 });
       T({ type: 'stripe', a: 0, wid: 0.022, color: c, aa: 0.3, alpha: 0.9 }); break;
-    case 'tricolor': // red, black and yellow (or white) rings, the red bordered by black (milk and scarlet kingsnakes)
-      T({ type: 'band', count: Math.round(n * 0.55), len: 0.5, color: '#121010', warp: 0.15, jit: 0.03 });
-      T({ type: 'band', count: Math.round(n * 0.55), len: 0.2, color: c, warp: 0.15, jit: 0.03 }); break;
+    case 'tricolor': { // red, black and yellow (or white) rings, the red bordered by black (milk and scarlet kingsnakes)
+      // F49 (checked against the photos of all 20): the red band is the widest, then a narrow black ring each side and a
+      // narrow pale (white or yellow) ring between two blacks - it was half pale ground with a thin red. Snakes with a grey
+      // ground and red saddles (grey-banded and Mexican kingsnakes) keep the old look.
+      const redK = (h) => { const v = hex(h); return v[0] - Math.max(v[1], v[2]); };
+      const red = redK(c) >= redK(d) ? c : d, pl = red === c ? d : c;
+      const triPale = lumOf(pl) > 0.62 || lumOf(pl) < 0.15;
+      if (triPale && redK(red) > 60) {
+        tri = { red, pale: lumOf(pl) < 0.15 ? '#ece9df' : pl };
+        T({ type: 'band', count: Math.round(n * 0.55), len: 0.44, color: '#121010', warp: 0.15, jit: 0.03, sj: 0.08 });
+        T({ type: 'band', count: Math.round(n * 0.55), len: 0.2, color: tri.pale, warp: 0.15, jit: 0.03, sj: 0.08 });
+      } else {
+        T({ type: 'band', count: Math.round(n * 0.55), len: 0.5, color: '#121010', warp: 0.15, jit: 0.03 });
+        T({ type: 'band', count: Math.round(n * 0.55), len: 0.2, color: c, warp: 0.15, jit: 0.03 });
+      }
+      break; }
     case 'collar2': // a pale collar with a black one behind it (grass snake), small dark bars down the flanks
-      T({ type: 'blotch', t: [0.045, 0.075], count: 1, a: 0.42, mirror: true, wid: 0.2, len: 0.9, shape: 'round', color: c, warp: 0.15, jit: 0 });
-      T({ type: 'blotch', t: [0.07, 0.1], count: 1, a: 0.4, mirror: true, wid: 0.24, len: 0.9, shape: 'round', color: '#141210', warp: 0.15, jit: 0 });
+      // (F49: the collar sits right behind the head - it was a head length further back, a yellow and a dark spot on the neck)
+      pat.push({ type: 'cap', x0: 1.0, x1: 1.42, wid: 0.86, soft: 0.08, color: c }, { type: 'cap', x0: 1.38, x1: 1.9, wid: 0.84, soft: 0.08, color: '#17130e' });
       T({ type: 'blotch', t: [0.1, 0.95], count: Math.round(n * 1.3), a: 0.5, mirror: true, alt: true, wid: 0.06, len: 0.3, shape: 'rect', color: shade(d, 0.35), alpha: 0.8 }); break;
     // ---- v5.62 (model accuracy): patterns the audit found missing ----
     case 'carpet': // carpet and jungle pythons: pale-centred blotches with heavy dark rims, linked into bands, a dark band low on the flanks
@@ -659,6 +680,7 @@ export function autoProfile(p) {
   if (a.pat) for (const l of a.pat) pat.push(Object.assign({}, l));
   if (a.ck) pat.push({ type: 'checker', belly: true, color: a.ck === 1 ? '#161412' : a.ck, alpha: 0.85, skip: 0.15 }); // v5.19: chequered belly
   const colors = { dorsal: d, lateral: hexOf(mixc(hex(d), hex(b), 0.18)), belly: b, mottle: 0.08, var: 0.05 };
+  if (tri) { colors.dorsal = colors.lateral = tri.red; } // (F49: the red is the ground the rings lie on)
   if (a.t === 'speckle') { colors.speckle = { p: 0.16, color: c, k: 0.6 }; colors.mottle = 0.14; }
   if (a.t === 'coral') colors.lateral = d;
   const o = { name: p.name, plan: a.p, length: a.L, colors, pattern: pat, scene: { kind: a.s }, generated: x, details: [] };
@@ -1670,7 +1692,7 @@ function scaleTextures(P, lat) {
     const hv = H(x, y), cav = sstep(0.0, 0.3, hv);
     cData[k] = (0.35 + 0.65 * cav) * lerp(0.8, 1, sstep(0.0, 0.55, tb[y * Wt + x])) * (1 - seamK * seam[y * Wt + x]) * 255; // cavity (darkens the skin between scales; v5.88: and the base of each scale, tucked under the free edge of the one in front - the overlap reads up close)
     cData[k + 1] = (lerp(1.0, 0.82, cav) + keel * 0.08) * 230; // roughness
-    cData[k + 2] = ed ? ed[y * Wt + x] * 255 : 0; cData[k + 3] = 255; // (blue: the dark scale edge, see S.edge)
+    cData[k + 2] = ed ? ed[y * Wt + x] * 255 : 0; cData[k + 3] = clamp(hv, 0, 1) * 255; // (blue: the dark scale edge, see S.edge; F51: alpha, the height - the skin's parallax relief)
   }
   const mk = (d) => { const t = new THREE.DataTexture(d, Wt, Ht, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
   return { normal: mk(nData), cavity: mk(cData) };
@@ -1912,6 +1934,13 @@ function patternTex(d) {
 }
 // v4.81: the full-detail pattern is painted in a background worker (this same module) while the model is already
 // on screen with a quick, coarser one; on its own the full one took 1-2 s before anything could be shown
+// F59: the last few full-detail patterns (and head textures) are kept, so opening the same snake again, or changing its
+// habitat, shows the sharp pattern at once - no quick pattern, no worker
+const PAT_CACHE = new Map();
+function patKey(P, quality, seed, hsq) {
+  try { return quality + '|' + seed + '|' + (hsq ? hsq.xCut.toFixed(6) + ',' + hsq.M + ',' + hsq.hi : '-') + '|' + strSeed(JSON.stringify(P, (k, v) => (k === 'scene' ? undefined : v))); } catch (e) { return null; }
+}
+function patCachePut(k, d) { if (!k) return; PAT_CACHE.delete(k); PAT_CACHE.set(k, d); while (PAT_CACHE.size > 3) PAT_CACHE.delete(PAT_CACHE.keys().next().value); }
 function patternInWorker(P, quality, seed, hsq, onW) {
   return new Promise((res, rej) => {
     let w; try { w = new Worker(import.meta.url, { type: 'module' }); } catch (e) { rej(e); return; }
@@ -1922,8 +1951,8 @@ function patternInWorker(P, quality, seed, hsq, onW) {
     w.postMessage({ slPattern: 1, P, quality, seed, hsq });
   });
 }
-if (typeof window === 'undefined' && typeof self !== 'undefined' && typeof self.postMessage === 'function') {
-  self.onmessage = (e) => {
+if (W_IN) {
+  const job = (e) => {
     const m = e.data; if (!m || !m.slPattern) return;
     try {
       const F = makeBodyFns(m.P, m.quality), g = girthOf(F), lat = scaleLattice(m.P, g.gTotal), d = patternData(m.P, F, g, lat, m.quality, m.seed);
@@ -1932,6 +1961,8 @@ if (typeof window === 'undefined' && typeof self !== 'undefined' && typeof self.
       self.postMessage(d, [d.data.buffer, d.head.relief.buffer, d.head.color.buffer].concat(d.headH ? [d.headH.buffer] : []));
     } catch (err) { self.postMessage({ error: String(err) }); }
   };
+  self.onmessage = job;
+  setTimeout(() => { for (const e of W_Q.splice(0)) job(e); }, 0); // (the ones that came while loading, once the whole module has run)
 }
 function patternData(P, F, body, lat, quality, seed) {
   const Wp = quality === 'low' ? 192 : quality === 'preview' ? 160 : 512; // v4.72: twice as sharp on good devices
@@ -3757,7 +3788,11 @@ const SPECIES_LOOK = {
   'malayopython-reticulatus': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'cap') l.color = '#8e7446'; if (l.type === 'line' && l.color === '#120c06') l.wid = Math.min(l.wid, 0.016); } } },
   'dendroaspis-polylepis': { h: { iris: '#2c2a24', irisInner: '#3e3a30', irisDark: 1 } }, // (v6.45: a black mamba's eye is dark, not pale-ringed; pass 2: irisDark - it was still lifted to a pale ring)
   // eastern green mamba: a slightly yellower leaf green (it was emerald) and an olive-green iris, not a yellow ring
-  'dendroaspis-angusticeps': { h: { iris: '#55642a', irisInner: '#76863a', irisDark: 1 }, colors: { dorsal: '#64aa34', lateral: '#70b23a', belly: '#b4cc5e', sat: 0.95 } },
+  // F49: the gaboon viper's pale back rectangles are buff to pinkish-tan in its photos, not near-white (they glared cream-white)
+  'bitis-gabonica': { h: {}, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'rect' && l.color === '#dccca4') { l.color = '#c6ad86'; if (l.inner) l.inner.color = '#ae9370'; } } },
+  // F49: the eastern coral snake's first ring behind the yellow head band is black (red ran straight on from the yellow)
+  'micrurus-fulvius': { h: {}, patch: (q) => { (q.pattern = q.pattern || []).push({ type: 'cap', x0: 0.98, x1: 1.7, wid: 1.2, color: '#141210' }); } },
+  'dendroaspis-angusticeps': { h: { iris: '#55642a', irisInner: '#76863a', irisDark: 1 }, colors: { dorsal: '#6cbc2a', lateral: '#7cc830', belly: '#c4dc66', sat: 1.0 } }, // (F49: the bright yellowish leaf green of the photos - it was a darker bottle green)
   // v6.45: the Brazilian rainbow boa's back is a chain of big black rings (they were small dots on a plain orange body), its
   // flanks dark spots with a pale crescent above, its crown three dark lines
   'epicrates-cenchria': { h: {}, colors: { dorsal: '#b0602c', lateral: '#ae6430' }, patch: (q) => { const P = q.pattern || [];
@@ -3772,7 +3807,7 @@ const SPECIES_LOOK = {
   // blotch on the nape round the pale V, a dark line behind the eye
   'lampropeltis-triangulum': { h: { iris: '#2e2620', irisInner: '#40342a', irisDark: 1 }, colors: { dorsal: '#a49a88', lateral: '#9a907e' },
     patch: (q) => { const P = q.pattern || [];
-      for (const l of P) if (l.type === 'blotch' && !l.belly) Object.assign(l, { color: '#6c3424', edge: l.a ? 0.22 : 0.14 });
+      for (const l of P) if (l.type === 'blotch' && !l.belly) Object.assign(l, { color: '#6c3424', edge: l.a ? 0.3 : 0.26, edgeColor: '#0e0c0b' }); // (F49: the black borders bolder - in the photo they frame every saddle)
       const iV = P.findIndex((l) => l.type === 'poly');
       P.splice(iV < 0 ? P.length : iV, 0, { type: 'spot', p: [1.15, 0], r: [0.5, 0.26], color: '#5e3024', aa: 0.2 });
       P.push({ type: 'line', p0: [0.4, 0.38], p1: [0.95, 0.55], wid: 0.026, color: '#4a2a20', mirror: true }); } },
@@ -3812,8 +3847,8 @@ const SPECIES_LOOK = {
     patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'blotch') Object.assign(l, { color: '#131312', alpha: 0.8, shape: 'saddle', warp: 0.5 }); } } },
   // king cobra (recheck): the pale crossbands were broad cream rings - in photos of adults they are narrow, yellowish,
   // forward-pointing chevrons, faint on the forebody; the eye a dark bronze-brown, not a pale yellow ring
-  'ophiophagus-hannah': { h: { iris: '#3e3020', irisInner: '#5a4630', irisDark: 1 },
-    patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'chevronF') Object.assign(l, { len: 0.2, alpha: 0.6, color: '#c2b278', vk: 1.4 }); } },
+  'ophiophagus-hannah': { h: { iris: '#3e3020', irisInner: '#5a4630', irisDark: 1 }, colors: { dorsal: '#3f3d2a', lateral: '#45422e' }, // (F49: a darker olive-black ground, the pale chevrons clearer - they had faded into an even olive)
+    patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'chevronF') Object.assign(l, { len: 0.22, alpha: 0.82, color: '#d2c48a', vk: 1.4 }); } },
   // western diamondback: the diamonds' borders were bold pure-white zigzags; in photos they are a thinner off-white to cream
   // row of scales round a dusty brown diamond with a paler centre, on a speckled grey-brown ground
   'crotalus-atrox': { h: {}, colors: { dorsal: '#8c7e6c', lateral: '#958877' },
@@ -3996,8 +4031,15 @@ function fixAuto(p, id) {
   if (a.x) { a.x = a.x.replace('g', ''); if (!a.x) delete a.x; }
   return q;
 }
+// F49: single-ringed (monad) coral snakes whose head is a black snout, then a yellow band, then a black ring on the neck
+// (checked on their SnakeList photos and field guides); the triad and two-coloured coral snakes are not in the list
+const CORAL_HEAD = new Set(['micrurus-tener', 'micrurus-diastema', 'micrurus-browni', 'micrurus-nigrocinctus', 'micrurus-distans', 'micrurus-alleni',
+  'micrurus-elegans', 'micrurus-laticollaris', 'micrurus-limbatus', 'micrurus-latifasciatus', 'micrurus-ephippifer', 'micrurus-bernadi',
+  'micrurus-proximans', 'micrurus-tamaulipensis', 'micrurus-stewarti', 'micrurus-stuarti', 'micrurus-clarki', 'micrurus-mosquitensis',
+  'micrurus-ruatanus', 'micrurus-pachecogili', 'micrurus-latifasciatus', 'micruroides-euryxanthus']);
 function withLook(p, id) {
   p = fixAuto(p, id);
+  if (p && p.auto && p.auto.t === 'coral' && CORAL_HEAD.has(id) && !p.auto.ch) { p = JSON.parse(JSON.stringify(p)); p.auto.ch = id === 'micruroides-euryxanthus' ? '#efeee6' : 1; }
   const L = SPECIES_LOOK[id]; if (!L || !p) return p;
   const q = JSON.parse(JSON.stringify(p)), tgt = q.auto ? (q.auto.h = q.auto.h || {}) : (q.head = q.head || {});
   for (const k in L.h) { if (L.h[k] == null) delete tgt[k]; else tgt[k] = L.h[k]; }
@@ -4283,9 +4325,13 @@ function mountOne(host, opts) {
     const headSkin = quality !== 'low' ? buildHeadSkin(P, F, body, gq) : null; if (headSkin) { body.headSkin = headSkin; body.geo.setDrawRange(headSkin.drawFrom, Infinity); } perfT('headSkin', t0); t0 = performance.now();
     const lat = scaleLattice(P, body.gTotal), tiles = scaleTextures(P, lat); perfT('scaleTex', t0); t0 = performance.now();
     // v4.81: on good devices a quick pattern first, the full-detail one painted in a worker and swapped in when ready
-    const hiPat = quality !== 'low', pat = patternTexture(P, F, body, lat, hiPat ? 'preview' : 'low', seed); perfT('patternTex', t0);
+    const hiPat = quality !== 'low', hsq = headSkin ? { xCut: headSkin.grid.xCut, M: body.M, hi: gq === 'high' } : null;
+    const pKey = hiPat ? patKey(P, quality, seed, hsq) : null, pHit = pKey ? PAT_CACHE.get(pKey) : null; // (F59: made before? then the sharp one at once)
+    if (pHit) patCachePut(pKey, pHit);
+    const pat = pHit ? patternTex(pHit) : patternTexture(P, F, body, lat, hiPat ? 'preview' : 'low', seed); perfT('patternTex', t0);
     // v5.53: the scales of the head (on good devices a quick version first; the sharp one comes from the worker with the pattern)
-    t0 = performance.now(); let headT = headTex(headData(P, F, hiPat ? 'low' : quality)); perfT('headTex', t0);
+    t0 = performance.now(); let headT = headTex(pHit && pHit.head ? pHit.head : headData(P, F, hiPat ? 'low' : quality)); perfT('headTex', t0);
+    if (pHit && pHit.headH && headSkin) headSkin.setHeights(pHit.headH);
     const headAniso = (h) => { for (const t of [h.relief, h.color]) { t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); track(t); } };
     headAniso(headT);
     const rep = body.gTotal / lat.Pt;
@@ -4307,7 +4353,8 @@ function mountOne(host, opts) {
     const qS = (TAU * F.w0 * 0.92) / Math.max(12, S.rows) * (P.head.scaleK || (P.plan === 'python' ? 0.9 : 0.62));
     // v5.30: the scale rows' edges around the body (for the per-scale variation in the shader)
     const rbArr = new Float32Array(96); lat.RB.forEach((v, i) => { if (i < 96) rbArr[i] = v; });
-    const hsU = { uRB: { value: rbArr }, uRows: { value: Math.min(95, lat.R) }, uAV: { value: lat.aV }, uTip: { value: F.Hl * 0.32 }, uHS: { value: new THREE.Vector2(1 / qS, 1 / (qS * 0.82)) }, uKeel: { value: Math.min(1, S.keel || 0) }, uCavH: { value: S.cavity != null ? S.cavity : 0.45 }, uEdgeC: { value: new THREE.Color(S.edge && S.edge.color || '#000000') }, uEdgeK: { value: S.edge ? (S.edge.k != null ? S.edge.k : 0.8) : 0 }, uHeadN: { value: headT.relief }, uHeadC: { value: headT.color }, uHX: { value: headT.Xh }, uRigTex: { value: null }, uRigOn: { value: 0 }, uRigN: { value: 2 }, uRigDx: { value: 1 }, uFill: { value: new THREE.Color(0.3, 0.3, 0.3) }, uBounce: { value: new THREE.Color(0.2, 0.18, 0.15) }, uShLift: { value: 0.2 } /* (v5.90: was 0.4 - cast shadows on the body were washed out; real ones in sun are deep) */, uWrap: { value: 0.35 }, uSSS: { value: new THREE.Color(0.32, 0.12, 0.07) }, uGroundAO: { value: P.scene.kind === 'sea' ? 0 : 1 }, uGloss: { value: new THREE.Vector2(gl, mat.clearcoat) } };
+    const pomK = quality === 'low' ? 0 : (S.pom != null ? S.pom : (S.kind === 'juxta' || S.kind === 'granular' ? 0.14 : (S.keel || 0) > 0.3 ? 0.3 : 0.24)) * (mat.displacementMap ? 0.6 : 1);
+    const hsU = { uPom: { value: pomK }, uPomRep: { value: rep }, uRB: { value: rbArr }, uRows: { value: Math.min(95, lat.R) }, uAV: { value: lat.aV }, uTip: { value: F.Hl * 0.32 }, uHS: { value: new THREE.Vector2(1 / qS, 1 / (qS * 0.82)) }, uKeel: { value: Math.min(1, S.keel || 0) }, uCavH: { value: S.cavity != null ? S.cavity : 0.45 }, uEdgeC: { value: new THREE.Color(S.edge && S.edge.color || '#000000') }, uEdgeK: { value: S.edge ? (S.edge.k != null ? S.edge.k : 0.8) : 0 }, uHeadN: { value: headT.relief }, uHeadC: { value: headT.color }, uHX: { value: headT.Xh }, uRigTex: { value: null }, uRigOn: { value: 0 }, uRigN: { value: 2 }, uRigDx: { value: 1 }, uFill: { value: new THREE.Color(0.3, 0.3, 0.3) }, uBounce: { value: new THREE.Color(0.2, 0.18, 0.15) }, uShLift: { value: 0.2 } /* (v5.90: was 0.4 - cast shadows on the body were washed out; real ones in sun are deep) */, uWrap: { value: 0.35 }, uSSS: { value: new THREE.Color(0.32, 0.12, 0.07) }, uGroundAO: { value: P.scene.kind === 'sea' ? 0 : 1 }, uGloss: { value: new THREE.Vector2(gl, mat.clearcoat) } };
     ctx.skinLight = hsU;
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, hsU);
@@ -4316,7 +4363,7 @@ function mountOne(host, opts) {
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
 varying float vHead; varying vec3 vMet; varying vec2 vSlOcc; varying float vSlY; uniform float uGroundAO; uniform vec2 uGloss; uniform vec2 uHS; uniform float uKeel; uniform float uCavH; uniform float uTip; uniform vec3 uEdgeC; uniform float uEdgeK;
 uniform vec3 uFill; uniform vec3 uBounce; uniform float uShLift; uniform float uWrap; uniform vec3 uSSS;
-uniform float uRB[96]; uniform int uRows; uniform float uAV; uniform sampler2D uHeadN; uniform sampler2D uHeadC; uniform float uHX;
+uniform float uRB[96]; uniform int uRows; uniform float uAV; uniform sampler2D uHeadN; uniform sampler2D uHeadC; uniform float uHX; uniform float uPom; uniform float uPomRep;
 float slHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float slScale(vec2 m) {
   float row = floor(m.y), off = mod(row, 2.0) * 0.5;
@@ -4325,22 +4372,71 @@ float slScale(vec2 m) {
   float h = d < 1.0 ? sqrt(1.0 - d) * 0.55 + 0.45 * t : 0.0;
   return h + (d < 1.0 ? uKeel * 0.32 * exp(-pow(l.x / 0.09, 2.0)) * smoothstep(-0.45, 0.25, l.y) : 0.0);
 }`)
-        .replace('#include <map_fragment>', `#include <map_fragment>
+        .replace('#include <map_fragment>', `#ifdef USE_AOMAP
+ /* F51 (Eduardo: "the scales should be 3D to be real"): parallax occlusion - the view ray is marched into the scale tile's
+    height map (cavity alpha), so each scale stands up from the skin with real depth: its free edge hides the skin behind
+    it and the rows shift against each other as the view turns. The frame comes from screen derivatives (no tangents);
+    the depth is a share of one scale's length; it fades out where a scale is only a few pixels across. */
+ vec2 slNUv = vNormalMapUv, slPOff = vec2(0.0); float slPShade = 1.0;
+ { vec3 slP = -vViewPosition, slD1 = dFdx(slP), slD2 = dFdy(slP); vec2 slU1 = dFdx(vNormalMapUv), slU2 = dFdy(vNormalMapUv);
+   vec3 slN = normalize(vNormal); vec3 slD2p = cross(slD2, slN), slD1p = cross(slN, slD1); float slA = dot(slD1, slD2p);
+   float slFp = max(max(abs(slU1.x), abs(slU2.x)) * float(uRows) * 1.6, max(abs(slU1.y), abs(slU2.y)));
+   float slK = uPom * (1.0 - vHead) * (1.0 - vMet.z) * smoothstep(uTip * 0.45, uTip, vMet.y) * (1.0 - smoothstep(0.12, 0.35, slFp));
+   if (slK > 0.002 && abs(slA) > 1e-12) {
+     vec3 slGu = (slD2p * slU1.x + slD1p * slU2.x) / slA, slGv = (slD2p * slU1.y + slD1p * slU2.y) / slA;
+     vec3 slV = normalize(vViewPosition); float slVn = max(dot(slV, slN), 0.25), slLv = max(length(slGv), 1e-6);
+     vec2 slDir = -vec2(dot(slV, slGu), dot(slV, slGv)) / (slVn * slLv) * slK;
+     float slSt = 1.0 / 12.0, slDp = 0.0, slHp = 1.0, slDpP = 0.0, slHpP = 1.0; vec2 slQ = vNormalMapUv;
+     for (int q = 0; q < 12; q++) {
+#if __VERSION__ >= 300
+       slHp = textureGrad(aoMap, slQ, slU1, slU2).a;
+#else
+       slHp = texture2D(aoMap, slQ).a;
+#endif
+       if (1.0 - slHp <= slDp) break;
+       slDpP = slDp; slHpP = slHp; slDp += slSt; slQ = vNormalMapUv + slDir * slDp;
+     }
+     /* (between the last two steps: where the ray met the surface) */
+     float slA0 = (1.0 - slHpP) - slDpP, slA1 = slDp - (1.0 - slHp), slT = slA0 / max(slA0 + slA1, 1e-5);
+     float slHit = mix(slDpP, slDp, clamp(slT, 0.0, 1.0)); slPOff = slDir * slHit; slNUv = vNormalMapUv + slPOff;
+#if NUM_DIR_LIGHTS > 0
+     /* the free edge of each scale casts its own small shadow on the skin behind it in a low sun: from where the view ray
+        met the scales, a few steps towards the sun - any scale standing higher than that ray shades the point */
+     { vec3 slL = normalize(directionalLights[0].direction); float slLn = dot(slL, slN);
+       if (slLn > 0.02) {
+         vec2 slLd = vec2(dot(slL, slGu), dot(slL, slGv)) / (max(slLn, 0.12) * slLv) * slK; float slH0 = 1.0 - slHit, slSh = 0.0;
+         for (int q = 1; q <= 6; q++) { float f = float(q) / 6.0 * (1.0 - slH0);
+#if __VERSION__ >= 300
+           float hq = textureGrad(aoMap, slNUv + slLd * f, slU1, slU2).a;
+#else
+           float hq = texture2D(aoMap, slNUv + slLd * f).a;
+#endif
+           slSh = max(slSh, (hq - (slH0 + f)) * (1.0 - float(q - 1) / 6.0)); }
+         slPShade = 1.0 - 0.55 * smoothstep(0.0, 0.18, slSh) * slK / max(uPom, 1e-3); } }
+#endif
+   }
+ }
+${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0, 1.0 / uPomRep))')}
+ diffuseColor.rgb *= slPShade;
+#else
+ vec2 slNUv = vNormalMapUv; float slPShade = 1.0;
+ #include <map_fragment>
+#endif
  float slTip = smoothstep(uTip * 0.45, uTip, vMet.y); /* v5.12: the rounded snout tip (the rostral scale) is smooth skin */
  /* v5.30: no two scales alike - find this point's scale (row around the body, step along it) and give the scale its own
     small shift and size of the relief (an irregular outline), its own relief strength, tilt and shine */
- vec2 slUv = vNormalMapUv; float slStr = 1.0, slRough = 1.0; vec2 slTilt = vec2(0.0);
+ vec2 slUv = slNUv; float slStr = 1.0, slRough = 1.0; vec2 slTilt = vec2(0.0);
  float slSpecV = 1.0, slCoatV = 1.0, slBelly = 0.0, slCavV = 1.0; /* v6.26: each scale's own shine (see lights_physical_fragment) */
- { float sa = vNormalMapUv.x * 2.0 - 1.0;
+ { float sa = slNUv.x * 2.0 - 1.0;
    if (abs(sa) < uAV) {
      int si = 0; float r0 = -uAV, r1 = -uAV;
      for (int q = 0; q < 95; q++) { if (q >= uRows) break; r0 = uRB[q]; r1 = uRB[q + 1]; si = q; if (sa < r1) break; }
-     float off = mod(float(si), 2.0) * 0.5, sj = floor(vNormalMapUv.y - off);
+     float off = mod(float(si), 2.0) * 0.5, sj = floor(slNUv.y - off);
      vec2 cid = vec2(float(si), sj); float h1 = slHash(cid), h2 = slHash(cid + 17.3), h3 = slHash(cid + 41.7), h4 = slHash(cid + 73.1);
      vec2 cen = vec2((r0 + r1) * 0.25 + 0.5, sj + off + 0.5), wid = vec2((r1 - r0) * 0.5, 1.0);
      /* v5.58: the variation fades out towards the edges of the scale's cell, so neighbouring cells meet without a step (it
         used to cut each scale's relief along straight lines: a patchwork of light and dark squares) */
-     vec2 l0 = (vNormalMapUv - cen) / wid; float slE = (1.0 - smoothstep(0.24, 0.5, abs(l0.x))) * (1.0 - smoothstep(0.24, 0.5, abs(l0.y)));
+     vec2 l0 = (slNUv - cen) / wid; float slE = (1.0 - smoothstep(0.24, 0.5, abs(l0.x))) * (1.0 - smoothstep(0.24, 0.5, abs(l0.y)));
      vec2 l = l0 * (1.0 + (h3 - 0.5) * 0.12 * slE) + vec2((h1 - 0.5) * 0.08, (h2 - 0.5) * 0.07) * slE;
      slUv = cen + l * wid;
      slStr = mix(1.0, 0.78 + 0.44 * h4, slE); slRough = mix(1.0, 0.8 + 0.4 * h1, slE);
@@ -4349,7 +4445,7 @@ float slScale(vec2 m) {
         shine, and its own thin coat of gloss (stronger on some, almost none on others: never uniformly wet) */
      slTilt = (vec2(h2, h3) - 0.5) * (0.2 - 0.08 * uKeel) * slE;
      float h5 = slHash(cid + 91.3); slSpecV = mix(1.0, 0.55 + 0.9 * h4 * h4 + 0.2 * h5, slE); slCoatV = mix(1.0, 0.3 + 1.1 * h5, slE);
-   } else { float h = slHash(vec2(sign(sa), floor(vNormalMapUv.y))); slStr = 0.85 + 0.3 * h; slRough = 0.78 + 0.2 * h; slBelly = 1.0; slSpecV = 0.9 + 0.25 * h; slCoatV = 0.85 + 0.3 * h; /* the belly's wide plates: smoother, each with its own sheen */
+   } else { float h = slHash(vec2(sign(sa), floor(slNUv.y))); slStr = 0.85 + 0.3 * h; slRough = 0.78 + 0.2 * h; slBelly = 1.0; slSpecV = 0.9 + 0.25 * h; slCoatV = 0.85 + 0.3 * h; /* the belly's wide plates: smoother, each with its own sheen */
      slTilt = vec2(0.0, (h - 0.5) * 0.12); }
  }
  vec2 slM = vMet.xy * uHS; float slFade = vMet.z * slTip * (1.0 - smoothstep(0.3, 0.75, length(fwidth(slM))));
@@ -4371,7 +4467,7 @@ float slScale(vec2 m) {
  }`)
         .replace('#include <aomap_fragment>', THREE.ShaderChunk.aomap_fragment.replace('aoMapIntensity + 1.0', 'aoMapIntensity * slTip * (1.0 - slHW) + 1.0'))
         .replace('#include <roughnessmap_fragment>', THREE.ShaderChunk.roughnessmap_fragment.replace('vRoughnessMapUv', 'slUv') + '\n roughnessFactor *= mix(1.0, slRough, (1.0 - vMet.z) * slTip);\n roughnessFactor = mix(roughnessFactor, roughness * (0.9 + 0.25 * slH), vMet.z); roughnessFactor = mix(roughness, roughnessFactor, slTip);\n roughnessFactor = mix(roughnessFactor, max(roughness * 0.85, 0.3) * (0.6 + 0.8 * slHN.a), slHW);')
-        .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace(/vNormalMapUv/g, 'slUv').replace('mapN.xy *= normalScale;', 'mapN.xy = mapN.xy * mix(1.0, slStr, 1.0 - vMet.z) + slTilt * (1.0 - vMet.z) * slTip;\n mapN.xy *= normalScale * (1.0 - vHead * 0.88) * slTip;\n { vec2 mp = vec2(vNormalMapUv.x * float(uRows) * 6.0, vNormalMapUv.y * 7.0); float mf = (1.0 - smoothstep(0.2, 0.5, length(fwidth(mp)))) * (1.0 - vHead) * (1.0 - vMet.z) * slTip; /* v6.26: the fine micro-relief on each scale, seen only up close (it breaks a highlight into a glint) */\n   mapN.xy += mf * 0.07 * vec2(sin(mp.x * 6.2832 + 3.0 * sin(mp.y * 2.1)), sin(mp.y * 6.2832 + 2.0 * sin(mp.x * 1.7))); }\n mapN = normalize(mix(mapN, normalize(vec3(-slDa * 0.55, -slDx * 0.55, 1.0)), vMet.z));\n mapN = normalize(mix(vec3(0.0, 0.0, 1.0), mapN, smoothstep(uTip * 0.5, uTip * 1.6, vMet.y))); /* v5.17: the scale relief fans out into a star on the rounded nose: none there */').replace('normal = normalize( tbn * mapN );', 'normal = normalize( tbn * mapN );\n if (slHW > 0.0) { vec2 hn = slHN.xy * 2.0 - 1.0; vec3 hT = tbn[0], hB = tbn[1]; float lT = length(hT), lB = length(hB);\n   if (lT > 1e-6 && lB > 1e-6) { vec3 nH = normalize(hT / lT * hn.x + hB / lB * hn.y + nonPerturbedNormal * sqrt(max(0.0, 1.0 - dot(hn, hn)))); normal = normalize(mix(normal, nH, slHW)); } }'))
+        .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace(/vNormalMapUv/g, 'slUv').replace('mapN.xy *= normalScale;', 'mapN.xy = mapN.xy * mix(1.0, slStr, 1.0 - vMet.z) + slTilt * (1.0 - vMet.z) * slTip;\n mapN.xy *= normalScale * (1.0 - vHead * 0.88) * slTip;\n { vec2 mp = vec2(vNormalMapUv.x * float(uRows) * 6.0, vNormalMapUv.y * 7.0); float mf = (1.0 - smoothstep(0.2, 0.5, length(fwidth(mp)))) * (1.0 - vHead) * (1.0 - vMet.z) * slTip; /* v6.26: the fine micro-relief on each scale, seen only up close (it breaks a highlight into a glint) */\n   mapN.xy += mf * 0.025 * vec2(sin(mp.x * 6.2832 + 3.0 * sin(mp.y * 2.1)), sin(mp.y * 6.2832 + 2.0 * sin(mp.x * 1.7))); /* (F51: fainter - it read as corduroy lines across every scale) */ }\n mapN = normalize(mix(mapN, normalize(vec3(-slDa * 0.55, -slDx * 0.55, 1.0)), vMet.z));\n mapN = normalize(mix(vec3(0.0, 0.0, 1.0), mapN, smoothstep(uTip * 0.5, uTip * 1.6, vMet.y))); /* v5.17: the scale relief fans out into a star on the rounded nose: none there */').replace('normal = normalize( tbn * mapN );', 'normal = normalize( tbn * mapN );\n if (slHW > 0.0) { vec2 hn = slHN.xy * 2.0 - 1.0; vec3 hT = tbn[0], hB = tbn[1]; float lT = length(hT), lB = length(hB);\n   if (lT > 1e-6 && lB > 1e-6) { vec3 nH = normalize(hT / lT * hn.x + hB / lB * hn.y + nonPerturbedNormal * sqrt(max(0.0, 1.0 - dot(hn, hn)))); normal = normalize(mix(normal, nH, slHW)); } }'))
         .replace('#include <clearcoat_normal_fragment_begin>', '#ifdef USE_CLEARCOAT\n vec3 clearcoatNormal = normalize(mix(nonPerturbedNormal, normal, max(0.75 * slHW, 0.85 * slTip * (1.0 - vHead) * (1.0 - vMet.z)))); /* v5.99: the gloss breaks up scale by scale (each overlapping scale its own little mirror), not one smooth streak down the body */\n#endif')
         .replace('#include <lights_fragment_end>', SKIN_LIGHT_GLSL + SKIN_OCC_GLSL).replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n material.clearcoat *= 1.0 - 0.2 * slHW; material.clearcoatRoughness = mix(material.clearcoatRoughness, max(material.clearcoatRoughness, 0.16), slHW);\n#endif\n' + SKIN_SHINE_GLSL);
     };
@@ -4408,12 +4504,12 @@ float slScale(vec2 m) {
         get on() { return !!live; },
       };
     }
-    if (hiPat) {
-      const sceneNow = ctx.scene, swap = (d) => { if (!alive || ctx.scene !== sceneNow) return; const t = patternTex(d); t.anisotropy = pat.anisotropy; mat.map = t; pat.dispose(); track(t);
+    if (hiPat && pHit) ctx.patternReady = Promise.resolve();
+    else if (hiPat) {
+      const sceneNow = ctx.scene, swap = (d) => { patCachePut(pKey, d); if (!alive || ctx.scene !== sceneNow) return; const t = patternTex(d); t.anisotropy = pat.anisotropy; mat.map = t; pat.dispose(); track(t);
         if (d.head) { const h = headTex(d.head); headAniso(h); hsU.uHeadN.value = h.relief; hsU.uHeadC.value = h.color; headT.relief.dispose(); headT.color.dispose(); headT = h; }
         if (d.headH && headSkin) headSkin.setHeights(d.headH);
         dirty = true; kick(); };
-      const hsq = headSkin ? { xCut: headSkin.grid.xCut, M: body.M, hi: gq === 'high' } : null;
       ctx.patternReady = patternInWorker(P, quality, seed, hsq, (w) => cleanups.push(() => w.terminate())).then(swap).catch(() => new Promise((r) => setTimeout(() => { if (alive && ctx.scene === sceneNow) { const d = patternData(P, F, body, lat, quality, seed); d.head = headData(P, F, quality); if (headSkin) d.headH = headSkinHeights(P, F, headSkin.grid); swap(d); } r(); }, 60)));
     } else ctx.patternReady = Promise.resolve();
     snakeGroup = new THREE.Group(); snakeGroup.add(mesh);
@@ -4488,16 +4584,20 @@ float slScale(vec2 m) {
     // v5.78: nothing is drawn behind the loading cover (each hidden frame used to cost a full render with shadows while the
     // pattern, the plants and the sky were still being made); once all is ready the shaders are compiled in the background
     // (compileAsync: the browser compiles them off the main thread where it can), then the first picture is drawn
+    // F59: the first picture no longer waits for the full-detail pattern from the worker - the quick pattern made with the
+    // body is shown (the sharp one is swapped in when it comes, usually within a second), so the snake is on screen sooner
     holdRender = true; const sceneB = scene;
-    ctx.envReady = Promise.all([ctx.envReady, ctx.natureReady, ctx.patternReady]).then((r) => {
+    const patSoon = Promise.race([ctx.patternReady, new Promise((res) => setTimeout(res, 700))]); // (a fast device still opens with the sharp one)
+    const shown = Promise.all([ctx.envReady, ctx.natureReady, patSoon]).then((r) => {
       const go = () => { if (ctx.scene === sceneB) { holdRender = false; kick(); } return r[0]; };
       if (!renderer.compileAsync || !cam || ctx.scene !== sceneB || !renderer.extensions.has('KHR_parallel_shader_compile')) return go();
       // (3d-speed: the snake's hidden parts too - the inside of the mouth, the tongue - so Open mouth needs no new shader)
       const hid = []; if (snakeGroup) snakeGroup.traverse((o) => { if (!o.visible) { hid.push(o); o.visible = true; } });
       let cp; try { cp = renderer.compileAsync(ctx.scene, cam).catch(() => {}); } catch (e) { cp = null; } finally { for (const o of hid) o.visible = false; }
       return Promise.race([cp, new Promise((res) => setTimeout(res, 5000))]).then(go);
-    }).catch(() => { if (ctx.scene === sceneB) { holdRender = false; kick(); } return false; }); // (tests wait for everything)
-    { const pr = ctx.envReady; busyFor = pr; busyShow(); pr.finally(() => busyHide(pr)); }
+    }).catch(() => { if (ctx.scene === sceneB) { holdRender = false; kick(); } return false; });
+    ctx.envReady = Promise.all([shown, ctx.patternReady]).then((r) => r[0], () => shown); // (tests and Day / Night wait for everything)
+    { const pr = shown; busyFor = pr; busyShow(); pr.finally(() => busyHide(pr)); }
 
     const headPos = body.surf(F.Hl * 0.45, 0).p;
     const headDir = body.frameAt(F.Hl * 0.5).T.clone().negate(); // pointing out of the snout

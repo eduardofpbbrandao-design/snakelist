@@ -112,9 +112,9 @@ Last updated: 2 Dec 2026, v6.59 live.
 | F46 | Sign-in | Continue with Google doesn't work - fix | P0 | IN PROGRESS |
 | F47 | Location | Clicking Allow location makes SnakeList hide the location - fix | P1 | IN PROGRESS |
 | F48 | Accounts | Switching accounts: take you back to the home screen instead of reloading SnakeList | P1 | IN PROGRESS |
-| F49 | 3D | Colours and patterns still wrong - recheck EVERY snake against many photos | P1 | IN PROGRESS |
+| F49 | 3D | Colours and patterns still wrong - recheck EVERY snake against many photos | P1 | IN PROGRESS (work branch, 3 Dec): 44 best-known species checked side + head close-up against their photos before/after, the 150 most popular swept whole-snake beside photos; 48 changed incl. rules for 20 tricolor milk/king snakes, 21 coral-snake heads and all collar2 snakes - log tools/3d-colour-check-log.csv, notes tools/3d-audit-log.md "F49 / F51 / F59". Rest of the ~4000 species still to sweep |
 | F50 | 3D | Movement very glitchy/laggy - fix | P0 | IN PROGRESS |
-| F51 | 3D | Scales really 3D; nostrils and every detail accurately carved | P1 | IN PROGRESS |
+| F51 | 3D | Scales really 3D; nostrils and every detail accurately carved | P1 | BUILT (work branch, 3 Dec): parallax-occlusion scales from a real height map with self-shadowing (overlapping keeled/smooth plates visible under raking light), corduroy micro-relief toned down; head shields, nostrils, pits already carved geometry - before/after raking close-ups taken. Waiting for Eduardo's look |
 | F52 | Speed | Switching habitats (and anything else) opens fast, never ~20 s | P0 | IN PROGRESS |
 | F53 | Wording | 'Introduced by people' -> 'Invasive' | P2 | IN PROGRESS |
 | F54 | 3D | Stop slithering: snake slithers well and fast into a good viewing position | P1 | IN PROGRESS |
@@ -122,7 +122,7 @@ Last updated: 2 Dec 2026, v6.59 live.
 | F56 | 3D | After coiling, show the snake moving back into place the way a snake would (no snapping) | P1 | IN PROGRESS |
 | F57 | 3D | Mouth invisible during See it eat - fix (+ any other problems) | P0 | IN PROGRESS |
 | F58 | 3D | Caption words stay long enough to read | P2 | IN PROGRESS |
-| F59 | 3D | 3D takes too long to load - faster everywhere | P0 | IN PROGRESS |
+| F59 | 3D | 3D takes too long to load - faster everywhere | P0 | IMPROVED (work branch, 3 Dec): pattern-worker race fixed (every open sat at a 30 s timeout), first picture no longer waits for the full-detail pattern, last 3 species cached. Software-GPU test machine: full detail 33-36 s -> 7-10 s, reopen pattern 0 ms. Still to check on a real mid-range laptop against the 1 s / 2.5 s targets |
 | F60 | Photos | Photos always centred on the eyes/head everywhere | P1 | IN PROGRESS |
 | F61 | Seen | Choose photo button inside your images of the snake; choosing closes the panel and shows it as the snake's photo | P1 | IN PROGRESS |
 | F62 | Seen | Send to creator button under the chosen photo (Claude reports any submissions) | P2 | IN PROGRESS |
