@@ -1,0 +1,7 @@
+[
+ {"id": "craspedocephalus-gramineus", "name": "Common Bamboo Viper", "sci": "Craspedocephalus gramineus", "author": "Tejas M", "licence": "CC BY", "source": "iNaturalist", "url": "https://www.inaturalist.org/photos/403947456", "focal": [0.55, 0.27]},
+ {"id": "gonyosoma-oxycephalum", "name": "Red-tailed Racer", "sci": "Gonyosoma oxycephalum", "author": "Bernard DUPONT", "licence": "CC BY", "source": "iNaturalist", "url": "https://www.inaturalist.org/photos/140167081", "focal": [0.71, 0.42]},
+ {"id": "trimeresurus-insularis", "name": "White-lipped Island Pitviper", "sci": "Trimeresurus insularis", "author": "James Hunt", "licence": "CC BY 4.0", "source": "iNaturalist", "url": "https://www.inaturalist.org/observations/167155675", "focal": [0.505, 0.25]},
+ {"id": "corallus-caninus", "name": "Emerald Tree Boa", "sci": "Corallus caninus", "author": "eloise kerroux", "licence": "CC BY 4.0", "source": "iNaturalist", "url": "https://www.inaturalist.org/observations/138380737", "focal": [0.418, 0.428]},
+ {"id": "dendroaspis-angusticeps", "name": "Green Mamba", "sci": "Dendroaspis angusticeps", "author": "Holger Krisp", "licence": "CC BY 3.0", "source": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Mamba_Dendroaspis_angusticeps.jpg", "focal": [0.355, 0.335], "pos": "22% 40%"}
+]
