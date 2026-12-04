@@ -484,11 +484,16 @@
     });
     ag.globalAlpha = 1;
     var S = old || { host: host, flakes: [], crumbs: [], sliders: [], on: true, t: 0, fill0: 0, spawnAcc: 0 };
-    var keep = old ? simFill(old) : .05;   // (a new logo starts with a light dusting)
-    S.W = W; S.H = H; S.PAD = PAD; S.TOP = TOP; S.dpr = dpr; S.sc = sc; S.cells = cells; S.byCol = byCol; S.art = art; S.dirty = true;
+    // (a new logo starts with a light dusting - unless another logo already has snow: the cover's logo is a copy of the
+    // opening's, made as the opening hands over to it, and it must not lose the snow that has built up meanwhile - 4 Dec 2026,
+    // the hand-over looked like the page reloading when the snow on the letters vanished and started again)
+    var keep = old ? simFill(old) : SIMS.reduce(function (a, o) { return o.cells ? Math.max(a, simFill(o)) : a; }, .05);
+    S.W = W; S.H = H; S.PAD = PAD; S.TOP = TOP; S.dpr = dpr; S.sc = sc; S.cells = cells; S.byCol = byCol; S.art = art; S.dirty = true; S.sf = null;
     S.V = cells.reduce(function (a, c) { return a + c.cap; }, 0);
     cells.forEach(function (c) { c.h = c.hd = c.cap * keep; });
     if (!old) {
+      // (a copy of another logo can carry that logo's snowfall canvases, copied blank: only its own are kept)
+      [].forEach.call(host.querySelectorAll(":scope > .xm-sim"), function (w) { w.remove(); });
       host.classList.add("xm-simon");
       var wrap = D.createElement("div"); wrap.className = "xm-sim"; wrap.setAttribute("aria-hidden", "true");
       S.pc = D.createElement("canvas"); S.pc.className = "xm-sim-pile"; S.fc = D.createElement("canvas"); S.fc.className = "xm-sim-fl";
@@ -642,18 +647,42 @@
     if (S.dirty && !(nowD - (S.pileAt || 0) < 50)) {
       S.dirty = false; S.pileAt = nowD;
       var g = S.pg; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S.pc.width, S.pc.height);
-      // the pile: each column shows the top of the finished cap's look, as deep as the snow lying there now
-      for (var i = 0; i < C.length; i++) {
-        var c = C[i], fr = c.cap ? c.hd / c.cap : 0, wsum = 1, nb, side, step;
-        // the depth drawn is smoothed with the neighbours' (as a share of each one's full depth), so the pile's edge is soft, not spiky
-        for (side = 0; side < 2; side++) { nb = c; for (step = 1; step <= 2; step++) { var nj2 = side ? nb.R : nb.L; if (nj2 < 0) break; nb = C[nj2]; var wt = step === 1 ? .6 : .25; fr += (nb.cap ? nb.hd / nb.cap : 0) * wt; wsum += wt; } }
-        fr = Math.min(1, fr / wsum); var hd = fr * c.cap; if (hd < .12) continue;
-        // a column of the finished cap's top, as deep as the snow here (with its soft anti-aliased rims: 1.5 above, 1 below)
-        var sy = c.top - 1.5, dy = c.bot - hd - 1.5, sh = (hd + 3.5) * dpr;   // (and its shadow, 2 below)
-        g.drawImage(S.art, c.x * dpr, sy * dpr, dpr, sh, c.x * dpr, dy * dpr, dpr, sh);
-        // at a pile's end, the column beyond carries the cap's soft rim too
-        if (c.L < 0) g.drawImage(S.art, (c.x - 1) * dpr, sy * dpr, dpr, sh, (c.x - 1) * dpr, dy * dpr, dpr, sh);
-        if (c.R < 0) g.drawImage(S.art, (c.x + 1) * dpr, sy * dpr, dpr, sh, (c.x + 1) * dpr, dy * dpr, dpr, sh);
+      // the pile (4 Dec 2026, Eduardo: "the snow looks like lines"): it used to be drawn as 1-pixel columns of the finished
+      // cap, each one shifted to its own depth - which showed as thin vertical stripes and comb-like edges. Now the snow
+      // lying there is ONE smooth shape - a soft surface line over all the columns (each column's depth smoothed with its
+      // neighbours', joined by curves), rounded off at the ends - filled in one go (so no seams between columns) and
+      // the finished cap's look (its body, sunlit top, shadow) shown through it. Full snow = exactly the finished cap.
+      var sf = S.sf || (S.sf = new Float32Array(C.length)), i, c;
+      for (i = 0; i < C.length; i++) {
+        c = C[i]; var fr = c.cap ? c.hd / c.cap : 0, wsum = 1, nb, side, step;
+        for (side = 0; side < 2; side++) { nb = c; for (step = 1; step <= 3; step++) { var nj2 = side ? nb.R : nb.L; if (nj2 < 0) break; nb = C[nj2]; var wt = step === 1 ? .6 : step === 2 ? .3 : .12; fr += (nb.cap ? nb.hd / nb.cap : 0) * wt; wsum += wt; } }
+        fr = Math.min(1, fr / wsum);
+        // the surface's height above where the snow lies (a full cap reaches its soft rim, 1.5 above its top)
+        sf[i] = fr < .02 ? 0 : fr * c.cap + 1.5 * Math.min(1, fr * 2.5);
+      }
+      var path = new Path2D(), top = new Path2D(), any = false;
+      for (i = 0; i < C.length; i++) {
+        c = C[i]; if (sf[i] <= 0 && (c.L < 0 || sf[c.L] <= 0) && (c.R < 0 || sf[c.R] <= 0)) continue;
+        // a cell is a quad from its left edge to its right one; each edge's surface is the mean of the two cells meeting there
+        // (one path, filled once: neighbouring quads share their edges exactly, so nothing shows between them)
+        var hl = c.L >= 0 ? (sf[i] + sf[c.L]) / 2 : 0, hr = c.R >= 0 ? (sf[i] + sf[c.R]) / 2 : 0, hm = sf[i];
+        var bl = c.L >= 0 ? (c.bot + C[c.L].bot) / 2 : c.bot, br = c.R >= 0 ? (c.bot + C[c.R].bot) / 2 : c.bot;
+        var ext = 1 + Math.min(2.2, hm * 1.2);   // (the cap's soft shadow under it, only where there is snow)
+        var x0 = c.x, x1 = c.x + 1;
+        if (c.L < 0) { x0 -= Math.min(1.6, hm * .6); }   // a rounded end: it tapers past the last column
+        if (c.R < 0) { x1 += Math.min(1.6, hm * .6); }
+        path.moveTo(x0, bl - hl); path.quadraticCurveTo(c.x + .5, 2 * (c.bot - hm) - (bl - hl + br - hr) / 2, x1, br - hr);
+        path.lineTo(x1, br + ext); path.lineTo(x0, bl + ext); path.closePath();
+        if (hm > .3) { top.moveTo(x0, bl - hl + .7); top.quadraticCurveTo(c.x + .5, 2 * (c.bot - hm) - (bl - hl + br - hr) / 2 + .7, x1, br - hr + .7); }
+        any = true;
+      }
+      if (any) {
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = "#000"; g.fill(path);
+        g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-in"; g.drawImage(S.art, 0, 0);
+        // the snow's surface catches the light (a soft bright top, as on the finished cap), only on the snow itself
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = "source-atop";
+        g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 1.5; g.strokeStyle = "rgba(255,255,253,.92)"; g.stroke(top);
+        g.globalCompositeOperation = "source-over";
       }
     }
     var f = S.fg, sp = flakeSprites(), t = performance.now() / 1000;
@@ -677,7 +706,7 @@
     var any = false;
     for (var i = 0; i < SIMS.length; i++) {
       var S = SIMS[i];
-      if (!S.on || !S.host.isConnected || S.host.offsetParent === null) continue;
+      if (!S.on || !S.host.isConnected) continue;   // (hidden or off screen: its IntersectionObserver says so - nothing is measured per frame)
       any = true; if (dt) simStep(S, dt, now / 1000, rdt); simDraw(S);
     }
     if (any) simRaf = requestAnimationFrame(simFrame); else simLast = 0;
@@ -704,7 +733,7 @@
     }
   }, { passive: true });
   XM.snowSim = { list: function () { return SIMS.map(function (S) { return { host: S.host.className, fill: simFill(S), flakes: S.flakes.length, crumbs: S.crumbs.length, cells: S.cells.length, on: S.on }; }); },
-    stop: function () { SIMS.slice().forEach(simKill); }, brush: function (i, x0, y0, x1, y1) { var S = SIMS[i]; return S ? simBrush(S, x0, y0, x1, y1, 900) : 0; }, rebuild: simAll,
+    stop: function () { SIMS.slice().forEach(simKill); }, fillTo: function (i, f) { var S = SIMS[i]; if (S) { S.cells.forEach(function (c) { c.h = c.hd = c.cap * f; }); S.dirty = true; S.pileAt = 0; } }, brush: function (i, x0, y0, x1, y1) { var S = SIMS[i]; return S ? simBrush(S, x0, y0, x1, y1, 900) : 0; }, rebuild: simAll,
     cells: function (i) { var S = SIMS[i]; return S ? S.cells.map(function (c) { return [c.x - S.PAD, +(c.top - S.TOP).toFixed(1), +(c.bot - S.TOP).toFixed(1), +c.h.toFixed(2)]; }) : []; } };
   function logo() {
     XM.hat(); stockings(); snowAll();
@@ -749,7 +778,12 @@
     return u.replace(/\.(webp|jpe?g|png|avif)$/i, "").replace(/-\d+w?$/, "");
   }
   // the photo's own load, caught however early it comes (load does not bubble: listened for on the way down)
-  D.addEventListener("load", function (e) { var t = e.target; if (t && t.tagName === "IMG" && t.closest && t.closest("#sl-hero .hero-media")) placePhotoHat(); }, true);
+  D.addEventListener("load", function (e) { var t = e.target; if (t && t.tagName === "IMG" && t.closest && t.closest("#sl-hero .hero-media")) phLater(); }, true);
+  // (4 Dec 2026) placed when the browser has laid the page out anyway: the photo's ResizeObserver is asked to report again, and
+  // the hat is placed in its report - measuring at once (on the photo's load, while the opening plays and the page is still
+  // being read in) made the browser lay out the whole page there and then
+  var phRO = null;
+  function phLater() { var im = phIm; if (phRO && im) { phRO.unobserve(im); phRO.observe(im); } else placePhotoHat(); }
   function placePhotoHat() {
     var hero = D.getElementById("sl-hero"); if (!hero || !ART.hatSvg) return;
     var im = hero.querySelector(".hero-media img:not(.hero-fill)"); if (!im) return;
@@ -800,18 +834,20 @@
   var wallRO = null;
   function wallHatsOn() {
     var wall = D.querySelector("#intro .photo-wall"); if (!wall) return;
-    wallHats();
-    if (!wallRO && "ResizeObserver" in window) { wallRO = new ResizeObserver(wallHats); wallRO.observe(wall); }
+    // (4 Dec 2026: placed from the wall's ResizeObserver - it reports as soon as the wall has its size, when the page's layout is
+    // already done - instead of measuring the tiles at once, which laid out the page while it was still being read in)
+    if (!("ResizeObserver" in window)) { wallHats(); return; }
+    if (!wallRO) { wallRO = new ResizeObserver(wallHats); wallRO.observe(wall); }
   }
   function photoHat() {
     wallHatsOn();
     var hero = D.getElementById("sl-hero"); if (!hero) return;
     var im = hero.querySelector(".hero-media img:not(.hero-fill)"); if (!im || phIm === im) return;
     phIm = im;
-    im.addEventListener("load", placePhotoHat);
-    new MutationObserver(placePhotoHat).observe(im, { attributes: true, attributeFilter: ["src", "srcset", "style", "class", "data-photo-id"] });
-    if ("ResizeObserver" in window) new ResizeObserver(placePhotoHat).observe(im);
-    placePhotoHat(); setTimeout(placePhotoHat, 1200);
+    im.addEventListener("load", phLater);
+    new MutationObserver(phLater).observe(im, { attributes: true, attributeFilter: ["src", "srcset", "style", "class", "data-photo-id"] });
+    // (its first placing comes from the ResizeObserver's first report - no measuring at once, while the page loads)
+    if ("ResizeObserver" in window) { phRO = new ResizeObserver(placePhotoHat); phRO.observe(im); } else { placePhotoHat(); setTimeout(placePhotoHat, 1200); }
   }
 
   /* ================= snow: real falling snow, drawn on one canvas per cover =================
@@ -840,7 +876,8 @@
   function makeSnow(host, opt) {
     var c = D.createElement("canvas"); c.className = "xm-snow"; c.setAttribute("aria-hidden", "true");
     host.appendChild(c);
-    var S = { host: host, cv: c, g: c.getContext("2d"), w: 0, h: 0, dpr: 1, fl: [], on: true, dens: (opt && opt.dens) || 1 };
+    var S = { host: host, cv: c, g: c.getContext("2d"), w: 0, h: 0, dpr: 1, fl: [], on: true, dens: (opt && opt.dens) || 1, fixed: !!(opt && opt.fixed), off: !!(opt && opt.off) };
+    if ("ResizeObserver" in window) new ResizeObserver(function (es) { var r = es[es.length - 1].contentRect; S.rw = r.width; S.rh = r.height; if (S.w) size(S); }).observe(host);
     size(S); snows.push(S);
     // v6.50 (memory): a snow canvas off screen (or under a hidden cover) for a couple of seconds lets its picture go;
     // it is made again, the same size, as soon as it is back on screen
@@ -855,7 +892,9 @@
   XM.makeSnow = makeSnow;
   function release(S) { if (!S.w) return; S.cv.width = S.cv.height = 1; S.w = S.h = 0; S.fl = []; }
   function size(S) {
-    var r = S.host.getBoundingClientRect();
+    // (4 Dec 2026: the size comes from the host's ResizeObserver - measuring it here, while the opening plays and the page is
+    // still being read in, made the browser lay out the whole page there and then; before the first report, the screen's size)
+    var r = S.rw != null ? { width: S.rw, height: S.rh } : "ResizeObserver" in window ? { width: window.innerWidth, height: window.innerHeight } : S.host.getBoundingClientRect();
     var w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
     // v6.50 (memory, iPad): a screen-sized snow canvas is drawn at 1 pixel per CSS pixel - the flakes are soft dots, and at the
     // screen's own 2x each cover's snow took ~4x the memory (two covers: ~75 MB on a Retina iPad). Small ones keep up to 1.5x.
@@ -897,7 +936,9 @@
     var any = false;
     if (D.documentElement.classList.contains("sl3d-lock")) { last = 0; setTimeout(kick, 800); return; }
     for (var i = 0; i < snows.length; i++) { var S = snows[i]; if (!S.on || S.off) continue;
-      if (!S.host.isConnected || S.host.offsetParent === null && getComputedStyle(S.host).position !== "fixed") { release(S); continue; } // (v6.50: its cover is gone)
+      // (v6.50: its cover is gone. 4 Dec 2026: no layout is read here any more - offsetParent made the browser lay out the page,
+      // still arriving, on every frame of the opening; a cover that is hidden is reported off screen by its IntersectionObserver)
+      if (!S.host.isConnected) { release(S); continue; }
       if (!S.w) size(S); any = true; draw(S, dt); }
     if (any && !D.hidden && !still()) raf = requestAnimationFrame(frame); else last = 0;
   }
@@ -927,6 +968,40 @@
     if (withSnow) makeSnow(d);
     d.appendChild(corner("l")); d.appendChild(corner("r"));
   }
+
+  /* ================= snow beside the page on wide screens =================
+     (4 Dec 2026, Eduardo: snow should also fall on the empty spaces left and right of SnakeList's page.) Two fixed
+     canvases, one in each empty side, behind everything (z-index -1: under the page's content, over its plain
+     background). They use the cover's snow (same flakes, same breeze, same loop): it stops with the tab hidden, is drawn
+     still with reduce motion, and costs nothing per frame in layout - the sides are measured only on a resize. Not shown
+     when the sides are too narrow (phones, tablets, laptops with a full-width page), nor while the cover fills the
+     screen (it has its own snow), nor in the 3D viewer. */
+  var sideH = null, sideHero = false, sideG = null;
+  // the empty sides' widths: read once the page is idle (after the opening) and on a resize - never while it loads or scrolls
+  function sideMeasure() {
+    if (XM.kind !== "xm-app" || !D.body) return;
+    var col = D.querySelector(".sl-header") || D.getElementById("grid"); if (!col) return;
+    var r = col.getBoundingClientRect(), vw = D.documentElement.clientWidth, gl = Math.floor(r.left), gr = Math.floor(vw - r.right);
+    sideG = { l: gl, r: gr, on: r.width > 0 && Math.min(gl, gr) >= 56 };
+    sideApply();
+  }
+  function sideApply() {
+    if (!sideG) return;
+    if (!sideH) {
+      if (!sideG.on) return;
+      sideH = ["l", "r"].map(function (k) {
+        var h = D.createElement("div"); h.className = "xm-side xm-side-" + k; h.setAttribute("aria-hidden", "true"); h.hidden = true; D.body.appendChild(h);
+        h.__S = makeSnow(h, { dens: .42, fixed: true, off: true }); return h;
+      });
+      var hero = D.getElementById("sl-hero");
+      if (hero && "IntersectionObserver" in window) new IntersectionObserver(function (es) { var e = es[es.length - 1]; sideHero = e.isIntersecting && e.intersectionRatio > .9; sideApply(); }, { threshold: [0, .9, 1] }).observe(hero);
+    }
+    sideH[0].style.width = sideG.l + "px"; sideH[1].style.width = sideG.r + "px";
+    sideH.forEach(function (h) { var o = !sideG.on || sideHero; if (h.hidden !== o) h.hidden = o; h.__S.off = o; });
+    kick();
+  }
+  function sideSoon() { var f = function () { (window.requestIdleCallback || setTimeout)(sideMeasure, { timeout: 1500 }); }; if (window.__introDone) f(); else D.addEventListener("sl-intro-done", function () { setTimeout(f, 600); }, { once: true }); }
+  var sideT = 0; window.addEventListener("resize", function () { clearTimeout(sideT); sideT = setTimeout(sideMeasure, 250); });
 
   /* ================= the "Christmas preview" pill ================= */
   function exitUrl() { var u = new URL(location.href); u.searchParams.set("christmas", "off"); return u.pathname + u.search + u.hash; }
@@ -1462,7 +1537,7 @@
 
   function start() {
     dressCover(); logo(); photoHat();
-    accents(); pill(); spIcons(); welcome(); // (v6.51: no festiveHover() - Eduardo asked for no rising colour on hover)
+    accents(); pill(); spIcons(); welcome(); sideSoon(); // (v6.51: no festiveHover() - Eduardo asked for no rising colour on hover)
     if (XM.kind === "xm-app") { var n = 0; (function m() { if (!musicBtn() && n++ < 40) setTimeout(m, 250); })(); settingsHook(); }
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
