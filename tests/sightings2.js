@@ -122,7 +122,9 @@ const search = async (p, q) => { await p.evaluate((q) => { const s = document.ge
       const before = await p.evaluate(() => JSON.parse(localStorage.getItem('sl-sighting-photos:natrix-natrix')));
       for (let t = 0; t < 4 && !(await p.evaluate(() => document.getElementById('ps-sheet').classList.contains('open'))); t++) { await card.locator('.photo-btn-open').click(); await p.waitForTimeout(700); }
       const nChoose = await p.locator('#ps-sheet .ps-choose').count();
-      ok(nChoose === 3, label + ': Your photos: a Choose photo button in each photo (' + nChoose + ')');
+      // (4 Dec 2026: the first photo is chosen automatically - it says "Your snake's photo", the others have Choose photo)
+      const nChosen = await p.locator('#ps-sheet .ps-ph:first-child .ps-chosen').count();
+      ok(nChoose === 2 && nChosen === 1, label + ': Your photos: the first is the snake\'s photo (chosen automatically), a Choose photo button in each of the others (' + nChoose + ')');
       await shot(p, label + '-pub-1-yourphotos');
       await p.locator('#ps-sheet .ps-choose[data-choose="2"]').click(); await p.waitForTimeout(1500);
       const after = await p.evaluate(() => JSON.parse(localStorage.getItem('sl-sighting-photos:natrix-natrix')));
