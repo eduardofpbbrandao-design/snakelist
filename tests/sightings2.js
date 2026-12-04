@@ -132,10 +132,7 @@ const search = async (p, q) => { await p.evaluate((q) => { const s = document.ge
       ok(/blob:|data:image/.test(top.bg) && top.inView, label + ': the card (on the screen) shows the chosen photo at the top ' + JSON.stringify(top).slice(0, 80));
       ok(await card.evaluate((c) => { const b = c.querySelector('.send-photo-btn'); return !b || !b.offsetParent; }), label + ': Send to creator stays hidden until the database rules are live');
       // switch Send to creator on (as it will be once the rules are deployed) and come back to the card
-      await p.evaluate(() => localStorage.setItem('sl-send-live', '1'));
-      await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.__introDone && document.getElementById('grid'), null, { timeout: 90000 }); await p.waitForTimeout(1500);
-      await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.remove(); const h = document.getElementById('sl-hero'); if (h) h.hidden = true; window.__heroEntered = true; });
-      card = p.locator('#grid .card[data-id="natrix-natrix"]'); await card.scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
+      await p.evaluate(() => { localStorage.setItem('sl-send-live', '1'); window.dispatchEvent(new Event('sl-refreshed')); }); await p.waitForTimeout(500);
       ok(await card.evaluate((c) => { const b = c.querySelector('.send-photo-btn'); return !!b && !!b.offsetParent && b.textContent === 'Send to creator'; }), label + ': with it switched on: a Send to creator button under the chosen photo');
       await shot(p, label + '-pub-2-chosen-card', card);
       await shot(p, label + '-pub-2b-chosen-screen');
