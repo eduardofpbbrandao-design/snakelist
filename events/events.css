@@ -1168,3 +1168,17 @@ html.sl-calm .sl-ev-dlg .sl-achbox, html.sl-calm .xm-panel, html.sl-calm #xm-toa
 /* F45: no door swings open over the reward any more - so the reward does not wait a second for it: it comes in at once */
 .sl-ev-rv-card.is-opening .sl-ev-rv-art { animation: xr-reward .6s .1s cubic-bezier(.2,.9,.3,1.1) both, sl-ev-float 3s .7s ease-in-out infinite; }
 .sl-ev-rv-card.is-opening h3, .sl-ev-rv-card.is-opening .k, .sl-ev-rv-card.is-opening .sl-ev-rv-who, .sl-ev-rv-card.is-opening p, .sl-ev-rv-card.is-opening .sl-ev-rv-bonus, .sl-ev-rv-card.is-opening .sl-ev-rv-extra { animation-delay: .3s; }
+
+/* 4 Dec 2026 (Eduardo: "make the Advent rewards look better"): the reward stands in a soft golden light on a glowing
+   pedestal; a door covered with the subscriber bonus wears a small gold crown in its corner */
+.sl-ev-rv-art { position: relative; background: radial-gradient(closest-side, rgba(255,226,150,.34), rgba(255,226,150,.12) 55%, transparent 72%); border-radius: 50%; }
+.sl-ev-rv-art + .sl-ev-rv-who { position: relative; }
+.sl-ev-rv-art + .sl-ev-rv-who::before { content: ""; position: absolute; left: 50%; top: -20px; width: 150px; height: 18px; translate: -50% 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,231,168,.55), rgba(255,200,110,.18) 60%, transparent); }
+.sl-ev-door .plusb { position: absolute; right: 4px; bottom: 3px; z-index: 2; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+  background: linear-gradient(160deg, #F3DC97, #B8913F); color: #3a2a08; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.sl-ev-door .plusb svg { width: 11px; height: 11px; }
+.sl-ev-keyplus { display: flex; align-items: center; gap: 7px; margin: -4px 0 12px; font-size: 13px; color: var(--text-muted, #556); }
+.sl-ev-keyplus .plusb { position: static; width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; background: linear-gradient(160deg, #F3DC97, #B8913F); color: #3a2a08; }
+.sl-ev-keyplus .plusb svg { width: 11px; height: 11px; }
+.sl-ev-keyplus b { color: var(--text, inherit); }
