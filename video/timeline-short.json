@@ -1,0 +1,14 @@
+{
+  "about": "The vertical social cut (short.py). photos = full-bleed snake photos; framed = captured frames in a square window (start = seconds into the capture, focus = what the window looks at, zoom = [start, end]); card = the vertical end card. `as` tells music.py where the groove starts.",
+  "fps": 30,
+  "xfade": 0.4,
+  "scenes": [
+    { "id": "wild", "kind": "photos", "dur": 4.6, "photos": ["craspedocephalus-gramineus", "corallus-caninus", "dendroaspis-angusticeps"] },
+    { "id": "opening", "kind": "framed", "dur": 4.6, "src": "s01-opening", "start": 0.4, "focus": [0.5, 0.5], "zoom": [1.0, 1.08] },
+    { "id": "map", "as": "tagline", "kind": "framed", "dur": 3.6, "src": "s04b-map3d", "start": 0.8, "focus": [0.5, 0.56], "zoom": [1.3, 1.38] },
+    { "id": "viewer3d", "kind": "framed", "dur": 3.6, "src": "s09b-3d", "start": 0.3, "focus": [0.5, 0.6], "zoom": [1.3, 1.38] },
+    { "id": "camera", "kind": "framed", "dur": 3.0, "src": "s08b-camera", "start": 0.2, "focus": [0.43, 0.42], "zoom": [1.45, 1.55] },
+    { "id": "christmas", "kind": "framed", "dur": 3.6, "src": "s12-christmas", "start": 2.6, "focus": [0.4, 0.5], "zoom": [1.15, 1.25] },
+    { "id": "end", "kind": "card", "dur": 4.2 }
+  ]
+}
