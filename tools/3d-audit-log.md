@@ -964,3 +964,43 @@ reticulated python, Montpellier snake). Every changed species was rendered befor
 beside the photos; the corn snake went through four render rounds, the rhinoceros viper, emerald tree boa, Burmese python, milk snake,
 cottonmouth, brown snake and green mamba two. Still to do: puff adder chevrons from the side, the king cobra's pale bands, the
 prairie rattlesnake's face stripes, the next species in fame order.
+
+## F49 / F51 / F59 (3 Dec 2026: colours against photos, really 3D scales, load time)
+
+**F49 – colours and patterns.** The 40 best-known species plus 4 milk/king/coral look-alikes were rendered from the side and
+as a head close-up (medium quality) and put next to their SnakeList photos, before and after. The 150 most popular species were
+swept as whole-snake views beside their photos (0 failures to load). Every row is in `tools/3d-colour-check-log.csv`
+(192 species: 48 changed, the rest checked with no change). Rule fixes (they reach every species of that kind):
+
+| Rule / species | Before | After |
+| --- | --- | --- |
+| tricolor (20 red-black-pale ringed milk/king snakes and look-alikes) | half pale ground, thin red | red is the ground and the widest band, a narrow black ring each side, a narrow white/yellow ring between the blacks. The grey-ground kingsnakes with red saddles (grey-banded, Mexican, ...) keep the old look |
+| coral, single-ringed Micrurus + Sonoran coral snake (21) | red ran straight on from the black snout | black snout, yellow (white for the Sonoran) band across the back of the head, black ring on the neck |
+| collar2 (pale-then-black collar) | collar a head length too far back | collar right behind the head |
+| micrurus-fulvius | yellow head band ran straight into red | black ring behind the yellow head band |
+| bitis-gabonica | pale back rectangles near white | buff / pinkish tan |
+| dendroaspis-angusticeps | dark bottle green | bright yellowish leaf green, paler yellow-green belly |
+| ophiophagus-hannah | even olive, chevrons faded | darker olive-black ground, clearer pale chevrons |
+| lampropeltis-triangulum | thin saddle borders lost at viewing distance | bolder black borders |
+
+**F51 – scales.** The skin shader now does parallax occlusion mapping from a real height field (stored in the cavity map's
+alpha): 12 steps with refinement, so each scale's free edge stands over the next, and the scale edges throw small shadows of their own
+toward the sun (6 steps). The colour pattern is looked up at the same shifted spot, so markings stay on their scales. Depth by
+scale kind: keeled 0.30, smooth 0.24, granular/juxtaposed 0.14 (60% of that where there is also a displacement map). Off on
+the low tier (weak devices). The fine micro-relief was cut from 0.07 to 0.025 because up close it read as corduroy lines.
+Head shields, nostrils, heat pits and labial pits were already carved geometry and were left as they are.
+
+**F59 – load time.** Measured from mount to first picture and to full detail (cold = first open, warm = the same species again).
+Measured on software WebGL (SwiftShader) on a machine at load ~15-20, so the absolute numbers are several times slower than a real laptop:
+
+| | before | after |
+| --- | --- | --- |
+| full detail, cold | 33-36 s (most species) | 7-10 s |
+| first picture of the snake, cold | waited for full detail | 4-7 s (1.2-2.6 s of it = shader compile on the software GPU) |
+| reopen (warm) | same as cold | pattern and head textures 0 ms (cache), built 0.5-0.8 s |
+
+Causes found and fixed: (1) the pattern worker's message arrived before its handler existed (the module awaits the habitats
+file first), so every open sat at the 30 s worker timeout and then drew the pattern on the main thread – messages are now
+queued until the handler is ready; (2) the first picture waited for the full-detail pattern – it now waits at most 700 ms and
+then shows the quick preview, swapping in the sharp pattern when the worker is done; (3) the last 3 species' pattern and head
+textures are cached, so reopening skips the worker. What is left on the test machine is software-GPU shader compiling and frames.

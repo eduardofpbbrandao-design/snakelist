@@ -75,7 +75,7 @@ async function route(r) {
     const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, hasTouch: phone, isMobile: phone });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     await p.route(/^https?:\/\/(?!localhost)/, route);
-    await p.addInitScript(() => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); window.SL_3D_TEST = true; });
+    await p.addInitScript(() => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); window.SL_3D_TEST = true; });
     await p.goto(BASE + 'index.html?tab=map', { waitUntil: 'load' });
     await p.waitForFunction(() => window.SL_MAP_GEO_DONE, null, { timeout: 90000 });
     ok(await p.evaluate(() => ![].some.call(document.scripts, (s) => /spot\.js|daynight\.js/.test(s.src)) && !performance.getEntriesByType('resource').some((e) => /spot\.js|daynight\.js|arcgisonline|terrarium|overpass/.test(e.name))), `${label}: nothing of See the spot is loaded with the page`);

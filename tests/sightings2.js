@@ -113,7 +113,7 @@ const search = async (p, q) => { await p.evaluate((q) => { const s = document.ge
       const nb = await p.evaluate(() => { const b = document.querySelector('#grid .card[data-id="vipera-berus"] .note-btn'); return b ? getComputedStyle(b, '::before').content : ''; });
       ok(/\+ Description/.test(nb), label + ': a seen snake with nothing logged says "+ Description" (' + nb + ')');
       await search(p, 'Natrix natrix');
-      const card = p.locator('#grid .card[data-id="natrix-natrix"]'); await card.scrollIntoViewIfNeeded();
+      let card = p.locator('#grid .card[data-id="natrix-natrix"]'); await card.scrollIntoViewIfNeeded();
       await card.locator('.note-btn').click(); await p.waitForTimeout(500);
       ok(await p.evaluate(() => { const h = document.getElementById('note-desc-h'); return !!h && h.textContent === 'Description' && !!h.offsetParent; }), label + ': Mark seen panel: the Description heading, over the date and place fields');
       ok(await p.evaluate(() => !!document.getElementById('note-date').closest('.note-card') && !!document.getElementById('note-where')), label + ': the date and the place are still there');
@@ -130,7 +130,13 @@ const search = async (p, q) => { await p.evaluate((q) => { const s = document.ge
       ok(after.length === 3 && after[0] === before[2] && after[1] === before[0] && after[2] === before[1], label + ': the chosen photo is now first, none lost');
       const top = await card.evaluate((c) => { const r = c.getBoundingClientRect(); return { bg: getComputedStyle(c, '::before').backgroundImage, inView: r.top >= -5 && r.bottom <= innerHeight + 5 }; });
       ok(/blob:|data:image/.test(top.bg) && top.inView, label + ': the card (on the screen) shows the chosen photo at the top ' + JSON.stringify(top).slice(0, 80));
-      ok(await card.evaluate((c) => { const b = c.querySelector('.send-photo-btn'); return !!b && !!b.offsetParent && b.textContent === 'Send to creator'; }), label + ': a Send to creator button under it');
+      ok(await card.evaluate((c) => { const b = c.querySelector('.send-photo-btn'); return !b || !b.offsetParent; }), label + ': Send to creator stays hidden until the database rules are live');
+      // switch Send to creator on (as it will be once the rules are deployed) and come back to the card
+      await p.evaluate(() => localStorage.setItem('sl-send-live', '1'));
+      await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.__introDone && document.getElementById('grid'), null, { timeout: 90000 }); await p.waitForTimeout(1500);
+      await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.remove(); const h = document.getElementById('sl-hero'); if (h) h.hidden = true; window.__heroEntered = true; });
+      card = p.locator('#grid .card[data-id="natrix-natrix"]'); await card.scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
+      ok(await card.evaluate((c) => { const b = c.querySelector('.send-photo-btn'); return !!b && !!b.offsetParent && b.textContent === 'Send to creator'; }), label + ': with it switched on: a Send to creator button under the chosen photo');
       await shot(p, label + '-pub-2-chosen-card', card);
       await shot(p, label + '-pub-2b-chosen-screen');
       // Send to creator - not signed in, then signed in

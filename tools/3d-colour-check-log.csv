@@ -1,0 +1,193 @@
+species,name,"how checked (F49, 3 Dec 2026)",result,what changed
+micrurus-fulvius,Eastern Coral Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",changed,head: black ring added behind the yellow head band (red ran on from the yellow)
+micrurus-tener,Texas Coral Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+lampropeltis-triangulum,Eastern Milksnake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",changed,saddle borders bolder and black (edge 0.22/0.14 -> 0.30/0.26)
+lampropeltis-elapsoides,Scarlet Kingsnake,"photo vs side + head close-up, medium quality, before/after",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+pantherophis-guttatus,Corn Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+python-regius,Ball Python,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+ophiophagus-hannah,King Cobra,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",changed,"darker olive-black ground, pale chevrons clearer (alpha 0.6 -> 0.82)"
+dendroaspis-polylepis,Black Mamba,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+dendroaspis-angusticeps,Eastern Green Mamba,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",changed,"brighter yellowish leaf green (#64aa34 -> #6cbc2a), paler yellow-green belly"
+crotalus-adamanteus,Eastern Diamondback Rattlesnake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+agkistrodon-contortrix,Copperhead,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+bitis-gabonica,Gaboon Viper,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",changed,pale back rectangles buff/pinkish-tan instead of near-white
+oxyuranus-microlepidotus,Inland Taipan,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+opheodrys-vernalis,Smooth Green Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+boa-constrictor,Boa Constrictor,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+malayopython-reticulatus,Reticulated Python,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+thamnophis-sirtalis,Common Gartersnake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+pantherophis-obsoletus,Western Rat Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+pantherophis-alleghaniensis,Eastern Rat Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+heterodon-nasicus,Western Hognose Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+heterodon-platirhinos,Eastern Hognose Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+bitis-nasicornis,Rhinoceros Viper (nasicornis),"photo vs side + head close-up, medium quality, before/after",checked - looks right / no change,
+corallus-caninus,Emerald Tree Boa,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+morelia-viridis,Green Tree Python,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+ahaetulla-prasina,Asian Vine Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+oxybelis-aeneus,Brown Vinesnake,"photo vs side + head close-up, medium quality, before/after",checked - looks right / no change,
+hydrophis-platurus,Yellow-bellied Sea Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+laticauda-colubrina,Yellow-lipped Sea Krait,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+bungarus-fasciatus,Banded Krait,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+bungarus-caeruleus,Common Krait,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+natrix-natrix,Grass Snake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",changed,"collar right behind the head (pale, then black); it was a head length too far back"
+bitis-arietans,Puff Adder,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+naja-naja,Indian Cobra,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+agkistrodon-piscivorus,Cottonmouth,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+crotalus-atrox,Western Diamond-backed Rattlesnake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+crotalus-horridus,Timber Rattlesnake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+crotalus-cerastes,Sidewinder,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+echis-carinatus,Saw-scaled Viper,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+morelia-spilota,Carpet Python,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+python-bivittatus,Burmese Python,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+epicrates-cenchria,Brazilian Rainbow Boa,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+eunectes-murinus,Green Anaconda,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+dispholidus-typus,Boomslang,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+lampropeltis-californiae,California Kingsnake,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+vipera-berus,Common European Adder,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+daboia-russelii,Russell's Viper,"photo vs side + head close-up, medium quality, before/after; photo vs whole-snake view (sweep of the 150 most popular)",checked - looks right / no change,
+lampropeltis-polyzona,Atlantic Central American Milksnake,"photo vs side + head close-up, medium quality, before/after",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+lampropeltis-pyromelana,Sonoran Mountain Kingsnake,"photo vs side + head close-up, medium quality, before/after",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+micruroides-euryxanthus,Sonoran Coralsnake,"photo vs side + head close-up, medium quality, before/after",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+lampropeltis-zonata,California Mountain Kingsnake,"photo vs side + head close-up, medium quality, before/after",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+crotalus-viridis,Prairie Rattlesnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+crotalus-scutulatus,Mojave Rattlesnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+eunectes-notaeus,Yellow Anaconda,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+naja-haje,Egyptian Cobra,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+lachesis-muta,South American Bushmaster,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+naja-nigricollis,Black-necked Spitting Cobra,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+naja-kaouthia,Monocled Cobra,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+lampropeltis-holbrooki,Speckled Kingsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+oxyuranus-scutellatus,Coastal Taipan,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+sistrurus-catenatus,Massasauga,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+lichanura-trivirgata,Rosy Boa,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+nerodia-rhombifer,Diamondback Water Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+python-brongersmai,Blood Python,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+thelotornis-capensis,Twig Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+bitis-rhinoceros,Rhinoceros Viper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+coronella-austriaca,Smooth Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+eryx-colubrinus,Kenyan Sand Boa,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+coluber-constrictor,Racer,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+natrix-tessellata,Dice Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+python-molurus,Indian Rock Python,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+vipera-aspis,Asp Viper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+zamenis-longissimus,Aesculapian Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+diadophis-punctatus,Ringneck Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+hierophis-viridiflavus,Western Whip Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+natrix-maura,Viperine Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+malpolon-monspessulanus,Montpellier Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+notechis-scutatus,Mainland Tiger Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+ptyas-mucosa,Oriental Ratsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+bothrops-asper,Fer-de-lance,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+nerodia-sipedon,Common Watersnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+vipera-ammodytes,Nose-horned Viper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+bungarus-multicinctus,Many-banded Krait,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+charina-bottae,Northern Rubber Boa,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+naja-nivea,Cape Cobra,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+pseudonaja-textilis,Eastern Brown Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+storeria-dekayi,Brown Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+lampropeltis-getula,Common Kingsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+opheodrys-aestivus,Rough Greensnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+amphiesma-stolatum,Buff Striped Keelback,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+boiga-irregularis,Brown Tree Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+crotalus-durissus,Cascabel Rattlesnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+bothrops-atrox,Fer-de-Lance,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+chrysopelea-ornata,Golden Flying Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+dolichophis-caspius,Large Whip Snake (caspius),photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+pituophis-catenifer,Bullsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+aspidites-melanocephalus,Black-headed Python,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+elaphe-quatuorlineata,Four-lined Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+hemorrhois-hippocrepis,Horseshoe Whip Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+indotyphlops-braminus,Brahminy Blind Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+masticophis-flagellum,Coachwhip,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+naja-atra,Chinese Cobra,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+pseudechis-porphyriacus,Australian Black Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+thamnophis-elegans,Western Terrestrial Garter Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+xenopeltis-unicolor,Sunbeam Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+bothrops-jararaca,Jararaca,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+natrix-helvetica,Grass Snake (helvetica),photo vs whole-snake view (sweep of the 150 most popular),changed,"collar right behind the head (pale, then black); it was a head length too far back"
+thamnophis-proximus,Western Ribbonsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+trimeresurus-albolabris,White-lipped Pitviper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+dasypeltis-scabra,Common Egg Eater,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+nerodia-fasciata,Southern Water Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+antaresia-childreni,Children's Python,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+elaphe-dione,Dione Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+pseudechis-australis,Mulga Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+vipera-latastei,Lataste's Viper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+oxybelis-fulgidus,Green Vine Snake (fulgidus),photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+python-sebae,African Rock Python,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+spilotes-pullatus,Chicken Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+vipera-seoanei,Seoane's Viper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+bothrops-alternatus,Urutu,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+crotalus-molossus,Black-tailed Rattlesnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+lycodon-aulicus,Common Wolf Snake (aulicus),photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+rhabdophis-tigrinus,Tiger Keelback,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+crotalus-oreganus,Western Rattlesnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+dendroaspis-viridis,Western Green Mamba,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+thamnophis-marcianus,Checkered Garter Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+thamnophis-radix,Plains Garter Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+arizona-elegans,Glossy Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+crotalus-ruber,Red Diamond Rattlesnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+elaphe-climacophora,Japanese Ratsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+imantodes-cenchoa,Fiddle-string Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+trimeresurus-stejnegeri,Chinese Green Tree Viper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+corallus-hortulana,Amazon Tree Boa,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+malpolon-insignitus,Eastern Montpellier Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+philothamnus-semivariegatus,Spotted Bush Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+rhinocheilus-lecontei,Longnose Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+dendrelaphis-pictus,Painted Bronzeback,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+dendrelaphis-punctulatus,Green Tree Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+pantherophis-emoryi,Great Plains Rat Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+thamnophis-cyrtopsis,Blackneck Garter Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+protobothrops-mucrosquamatus,Brown Spotted Pitviper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+python-natalensis,Lesser African Python,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+telescopus-fallax,Cat Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+thamnophis-ordinoides,Northwestern Garter Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+crotaphopeltis-hotamboeia,Red-lipped Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+elaphe-carinata,Taiwan Stink Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+lampropeltis-calligaster,Prairie Kingsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+nerodia-erythrogaster,Plainbelly Water Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+zamenis-situla,Leopard Snake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+boa-imperator,Colombian Boa,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+carphophis-amoenus,Common Wormsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+cerastes-cerastes,Desert Horned Viper,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+eryx-jaculus,Sand Boa (jaculus),photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+hemachatus-haemachatus,Ringhals,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+lampropeltis-nigra,Black Kingsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+lampropeltis-splendida,Desert Kingsnake,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+vermicella-annulata,Bandy Bandy,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+acanthophis-antarcticus,Common Death Adder,photo vs whole-snake view (sweep of the 150 most popular),checked - looks right / no change,
+rhinobothryum-lentiginosum,Amazon Banded Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+sonora-michoacanensis,Michoacán Ground Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+lampropeltis-knoblochi,Madrean Mountain Kingsnake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+lampropeltis-ruthveni,Ruthvens Kingsnake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+lampropeltis-annulata,Mexican Milksnake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+lampropeltis-micropholis,Black Milksnake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+xenodon-matogrossensis,Mato Grosso Hognose Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+xenodon-pulcher,Banded Hognose Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+lampropeltis-abnorma,Honduran Milk Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+lampropeltis-gentilis,Central Plains Milksnake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"tricolor rule: red is now the widest band (ground), narrow black rings, narrow pale ring between (was 50% pale ground, thin red)"
+micrurus-diastema,Variable Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-browni,Brown's Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-nigrocinctus,Central American Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-distans,West Mexican Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-alleni,Allen's Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-elegans,Elegant Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-laticollaris,Balsas Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-limbatus,Tuxtlan Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-latifasciatus,Broad-ringed Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-ephippifer,Oaxacan Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-bernadi,Saddled Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-proximans,Nayarit Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-stewarti,Panamanian Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-stuarti,Stuart's Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-clarki,Clark's Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-mosquitensis,Costa Rican Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-ruatanus,Roatan Coral Snake,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+micrurus-pachecogili,Micrurus pachecogili,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"coral head rule: black snout, pale band across the back of the head, black ring on the neck"
+natrix-longivertebrata,Natrix longivertebrata,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"collar right behind the head (pale, then black); it was a head length too far back"
+natrix-parva,Natrix parva,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"collar right behind the head (pale, then black); it was a head length too far back"
+micronatrix-juliescottae,Micronatrix juliescottae,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"collar right behind the head (pale, then black); it was a head length too far back"
+natrix-merkurensis,Natrix merkurensis,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"collar right behind the head (pale, then black); it was a head length too far back"
+natrix-mlynarskii,Natrix mlynarskii,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"collar right behind the head (pale, then black); it was a head length too far back"
+tropidonotus-atavus,Tropidonotus atavus,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"collar right behind the head (pale, then black); it was a head length too far back"
+natrix-hillmani,Natrix hillmani,"rule change, spot-checked on its photo sheet (ph-tricolor / ph-coral)",changed,"collar right behind the head (pale, then black); it was a head length too far back"

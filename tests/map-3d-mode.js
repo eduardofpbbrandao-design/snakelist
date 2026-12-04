@@ -47,7 +47,7 @@ const SAT = png(70, 110, 60), DEM = png(128, 40, 0) /* terrarium: 40 m */, PHOTO
       if (/wikimedia\.org\//.test(u)) return r.fulfill({ status: 200, contentType: 'image/png', body: PHOTO });
       return r.abort();
     });
-    await p.addInitScript(() => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); });
+    await p.addInitScript(() => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); });
     await p.goto(BASE + 'index.html?map=Spain', { waitUntil: 'load' });
     await p.waitForFunction(() => window.SL_MAP_GEO_DONE, null, { timeout: 90000 });
     await p.waitForTimeout(2500);
