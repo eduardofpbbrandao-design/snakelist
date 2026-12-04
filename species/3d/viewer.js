@@ -27,6 +27,10 @@ let HAB_LOOKS = W_IN ? null : await Promise.race([HAB_P, new Promise((res) => se
 HAB_P.then((d) => { HAB_LOOKS = d; });
 const habPick = (d, id) => { const l = d && d.sp && d.sp[id]; return Array.isArray(l) && l.length > 1 ? l : null; };
 export function habitatsOf(id) { return habPick(HAB_LOOKS, id); }
+// G31: sourced lengths at hatching / birth and as a juvenile, and how each species reproduces (tools/build_growth_sizes.py
+// writes growth.json; small - asked for when a view opens, never before)
+let GROWTH_P = null;
+const growthData = () => GROWTH_P || (GROWTH_P = typeof fetch === 'function' ? fetch(new URL('growth.json?r=1', import.meta.url).href).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null));
 
 const TAU = Math.PI * 2;
 // v6.35: a touch-first device (phone, tablet - also a big iPad, which got the keyboard-and-mouse instructions): the
@@ -3556,7 +3560,14 @@ function contactShadow(poseInfo, F, Rb) {
 // ---------- camera control: bounded orbit, limited zoom, no panning ----------
 function Controls(dom, cam, opt) {
   // v4.72: px/pz = how far you have flown from the snake (sideways, along the ground), never further than panMax
-  const st = { az: 0, el: 0.5, d: 1, vaz: 0, vel: 0, px: 0, pz: 0, vpx: 0, vpz: 0, goal: null, dragging: false };
+  const st = { az: 0, el: 0.5, d: 1, vaz: 0, vel: 0, px: 0, pz: 0, vpx: 0, vpz: 0, goal: null, dragging: false, taz: null, tel: 0, fz: [0, 0] };
+  // G30 (Eduardo: "the 3D is too shaky and laggy when moving around"): a drag no longer turns the camera inside the pointer
+  // handler. Mice report 60-1000 times a second and fingers 60-120, never in step with the screen, so each frame got 0, 1, 2 or
+  // 3 movements' worth of turn - an uneven, shaky orbit (measured: the turn per frame varied by about 80% during a steady
+  // drag). The pointer now moves a target (taz/tel) and the camera follows it on the clock with a very short glide (45 ms):
+  // the same steady turn every frame, still under the finger. The fling's speed is the pointer's average over its last
+  // 100 ms, not its last single step (one late event used to throw the camera)
+  const FOLLOW = 0.045, hist = [];
   // v5.74: an eased glide (ease-in-out, about a second) for the big camera moves (Size vs person and back, the camera
   // buttons, Reset); any drag, pinch, wheel or key takes over at once
   let tw = null;
@@ -3574,17 +3585,20 @@ function Controls(dom, cam, opt) {
   }
   const reduce = opt.reduce;
   const limitEl = (el, d) => clamp(el, opt.minEl(d), opt.maxEl);
-  function setGoal(g, instant) { tw = null; if (g.az != null) g = Object.assign({}, g, { az: st.az + Math.atan2(Math.sin(g.az - st.az), Math.cos(g.az - st.az)) }); // always the short way round
+  function setGoal(g, instant) { tw = null; st.taz = null; if (g.az != null) g = Object.assign({}, g, { az: st.az + Math.atan2(Math.sin(g.az - st.az), Math.cos(g.az - st.az)) }); // always the short way round
     st.goal = { az: g.az != null ? g.az : st.az, el: g.el != null ? g.el : st.el, d: g.d != null ? clamp(g.d, opt.dMin(), opt.dMax()) : st.d, px: g.px != null ? g.px : st.px, pz: g.pz != null ? g.pz : st.pz }; if (instant || reduce()) { st.az = st.goal.az; st.d = st.goal.d; st.el = limitEl(st.goal.el, st.d); st.px = st.goal.px; st.pz = st.goal.pz; st.goal = null; } opt.kick(); }
-  function rot(dx, dy) { st.az -= dx; st.el = limitEl(st.el + dy, st.d); st.goal = null; }
+  function rot(dx, dy) { if (st.taz == null) { st.taz = st.az; st.tel = st.el; st.fz[0] = st.az; st.fz[1] = st.el; } st.taz -= dx; st.tel = limitEl(st.tel + dy, st.d); st.goal = null; tw = null; }
   function zoom(f) { const d = clamp((st.goal ? st.goal.d : st.d) * f, opt.dMin(), opt.dMax()); setGoal({ d, az: st.goal ? st.goal.az : st.az, el: st.goal ? st.goal.el : st.el }); }
-  const onDown = (e) => { if (e.button === 1 || e.button > 2 || locked()) return; user(); panBtn = e.button === 2 || e.shiftKey || e.ctrlKey; try { dom.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or already released pointer */ } ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); d0 = st.d; mid0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } st.dragging = true; st.vaz = st.vel = st.vpx = st.vpz = 0; last = performance.now(); st.goal = null; };
+  const onDown = (e) => { if (e.button === 1 || e.button > 2 || locked()) return; user(); panBtn = e.button === 2 || e.shiftKey || e.ctrlKey; try { dom.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or already released pointer */ } ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); d0 = st.d; mid0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } st.dragging = true; st.vaz = st.vel = st.vpx = st.vpz = 0; last = performance.now(); st.goal = null; hist.length = 0; };
   const onCtx = (e) => e.preventDefault();
   const onMove = (e) => {
     if (!ptrs.has(e.pointerId)) return; const p = ptrs.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1]; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
     const now = performance.now(), dt = Math.max(8, now - last);
     if (ptrs.size === 1 && panBtn) { const m = pan(dx, dy); last = now; st.vpx = m[0] / dt * 16; st.vpz = m[1] / dt * 16; opt.kick(); }
-    else if (ptrs.size === 1) { const k = (2.6 * Math.PI) / Math.max(400, dom.clientWidth * 1.6); rot(dx * k * 1.5, dy * k * 0.6); last = now; st.vaz = (-dx * k * 1.5) / dt * 16; st.vel = (dy * k * 0.6) / dt * 16; opt.kick(); }
+    else if (ptrs.size === 1) { const k = (2.6 * Math.PI) / Math.max(400, dom.clientWidth * 1.6); rot(dx * k * 1.5, dy * k * 0.6); last = now;
+      hist.push([now, -dx * k * 1.5, dy * k * 0.6]); while (hist.length > 2 && now - hist[0][0] > 100) hist.shift();
+      { let a = 0, b = 0; for (let i = 1; i < hist.length; i++) { a += hist[i][1]; b += hist[i][2]; } const span = hist.length > 1 ? Math.max(8, now - hist[0][0]) : dt; if (hist.length < 2) { a = hist[0][1]; b = hist[0][2]; } st.vaz = a / span * 16; st.vel = b / span * 16; }
+      opt.kick(); }
     else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], pd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0 > 0) { const nd = clamp(d0 * (pinch0 / pd), opt.dMin(), opt.dMax()), f = nd / Math.max(1e-9, st.d); if (!(opt.pointZoom && opt.pointZoom((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, f, true))) st.d = nd; st.el = limitEl(st.el, st.d); }
       // two fingers moving together fly you along the ground
       const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (mid0) { const m = pan(mid[0] - mid0[0], mid[1] - mid0[1]); last = now; st.vpx = m[0] / dt * 16; st.vpz = m[1] / dt * 16; } mid0 = mid; opt.kick(); }
@@ -3616,7 +3630,7 @@ function Controls(dom, cam, opt) {
   // returns true while still moving
   function update() {
     let moving = false;
-    const tnow = performance.now(), dt = lastU && tnow - lastU < 120 ? clamp((tnow - lastU) / 1000, 1 / 250, 0.12) : 1 / 60; lastU = tnow; // (after a pause the first step is a normal one, not a jump)
+    const tnow = performance.now(), dt = lastU && tnow - lastU < 120 ? clamp((tnow - lastU) / 1000, 1 / 250, 0.12) : 1 / 60, dtF = lastU ? clamp((tnow - lastU) / 1000, 1 / 250, 0.25) : 1 / 60; lastU = tnow; // (after a pause the first step is a normal one, not a jump)
     if (held.size && locked()) held.clear();
     if (held.size || kv[0] || kv[1]) {
       const f = (held.has('w') ? 1 : 0) - (held.has('s') ? 1 : 0), r = (held.has('d') ? 1 : 0) - (held.has('a') ? 1 : 0), n = Math.hypot(f, r) || 1;
@@ -3629,8 +3643,13 @@ function Controls(dom, cam, opt) {
     // a fling keeps gliding a little longer (smoother than it was)
     // (v5.78: every glide below is timed by the clock, not by frames: the same smooth motion at 30, 60 or 120 frames a second)
     const f60 = dt * 60;
-    if (!st.dragging && (st.vaz || st.vel)) { st.az += st.vaz * f60; st.el = limitEl(st.el + st.vel * f60, st.d); const dk = Math.pow(0.92, f60); st.vaz *= dk; st.vel *= dk; if (Math.abs(st.vaz) < 1e-4 && Math.abs(st.vel) < 1e-4) st.vaz = st.vel = 0; else moving = true; }
+    if (st.taz != null && (st.az !== st.fz[0] || st.el !== st.fz[1])) st.taz = null; // (something else moved the camera: it no longer follows the drag)
+    if (!st.dragging && (st.vaz || st.vel)) { if (st.taz != null) { st.taz += st.vaz * f60; st.tel = limitEl(st.tel + st.vel * f60, st.d); } else { st.az += st.vaz * f60; st.el = limitEl(st.el + st.vel * f60, st.d); } const dk = Math.pow(0.92, f60); st.vaz *= dk; st.vel *= dk; if (Math.abs(st.vaz) < 1e-4 && Math.abs(st.vel) < 1e-4) st.vaz = st.vel = 0; else moving = true; }
     if (!st.dragging && (st.vpx || st.vpz)) { st.px += st.vpx * f60; st.pz += st.vpz * f60; clampPan(); const dk = Math.pow(0.9, f60); st.vpx *= dk; st.vpz *= dk; if (Math.hypot(st.vpx, st.vpz) < st.d * 1e-5) st.vpx = st.vpz = 0; else moving = true; }
+    if (st.taz != null) { // the drag's own short glide (see FOLLOW)
+      const k = reduce() ? 1 : 1 - Math.exp(-dtF / FOLLOW); /* (by the real time since the last frame: on a slow device the camera stays under the finger) */ st.az += (st.taz - st.az) * k; st.el = limitEl(st.el + (st.tel - st.el) * k, st.d);
+      if (!st.dragging && !st.vaz && !st.vel && Math.abs(st.taz - st.az) < 1e-4 && Math.abs(st.tel - st.el) < 1e-4) { st.az = st.taz; st.el = st.tel; st.taz = null; } else moving = true;
+    }
     if (tw) { // the eased glide: every channel together, the short way round
       const u = clamp((tnow - tw.t0) / tw.dur, 0, 1), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       for (const q of ['az', 'el', 'd', 'px', 'pz']) st[q] = tw.from[q] + (tw.to[q] - tw.from[q]) * e;
@@ -3640,7 +3659,7 @@ function Controls(dom, cam, opt) {
       const k = 1 - Math.exp(-dt * 12); st.az += (st.goal.az - st.az) * k; st.d *= Math.pow(st.goal.d / st.d, k); /* (v5.78: zoom glides in proportion - the same feel close up and far away) */ st.el = limitEl(st.el + (st.goal.el - st.el) * k, st.d); st.px += (st.goal.px - st.px) * k; st.pz += (st.goal.pz - st.pz) * k;
       if (Math.abs(st.goal.az - st.az) < 1e-4 && Math.abs(st.goal.d - st.d) / st.d < 1e-4 && Math.abs(st.goal.el - st.el) < 1e-4 && Math.hypot(st.goal.px - st.px, st.goal.pz - st.pz) < st.d * 1e-4) { st.az = st.goal.az; st.d = st.goal.d; st.px = st.goal.px; st.pz = st.goal.pz; st.goal = null; } else moving = true;
     }
-    st.el = limitEl(st.el, st.d);
+    st.el = limitEl(st.el, st.d); if (st.taz != null) { st.fz[0] = st.az; st.fz[1] = st.el; }
     // v6.20 (Eduardo: "too laggy when going around"): a drag turns the camera in the pointer handler, not here - so this
     // said "not moving" all through a drag, and every frame of it redrew the whole shadow map (and the dynamic resolution
     // never stepped in). Any change since the last frame counts as camera movement.
@@ -3653,7 +3672,7 @@ function Controls(dom, cam, opt) {
     const from = { az: st.az, el: st.el, d: st.d, px: st.px, pz: st.pz }, to = Object.assign({}, from);
     for (const q in to) if (g[q] != null) to[q] = g[q];
     to.az = st.az + Math.atan2(Math.sin(to.az - st.az), Math.cos(to.az - st.az)); to.d = clamp(to.d, opt.dMin(), opt.dMax());
-    st.goal = null; st.vaz = st.vel = st.vpx = st.vpz = 0;
+    st.goal = null; st.taz = null; st.vaz = st.vel = st.vpx = st.vpz = 0;
     if (reduce() || dur <= 0) { Object.assign(st, to); tw = null; } else tw = { from, to, t0: performance.now(), dur };
     opt.kick();
   }
@@ -3756,6 +3775,18 @@ const UI_CSS = `
 .sp3d-vmi[aria-checked=true]{background:#4fa64a}
 .sp3d-vmi:focus-visible{outline:3px solid #9be07c;outline-offset:-2px}
 .sp3d-vmk{flex:none;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center}
+.sp3d-vmenu{overflow-y:auto;overscroll-behavior:contain}
+.sp3d-vrow{display:flex;gap:3px;padding:2px 2px 2px}
+.sp3d-vrow>.sp3d-vmi{flex:1 1 0;min-width:76px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 8px;text-align:center;min-height:44px}
+.sp3d-vrow>.sp3d-vmi>.sp3d-vnote{margin:0;padding:0;font-size:11px;white-space:normal;line-height:1.15}
+.sp3d-vsep{margin:4px 6px 0;padding:6px 8px 2px;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.72);font:600 11.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em}
+.sp3d-vnote{margin-left:auto;padding-left:12px;color:rgba(255,255,255,.7);font-weight:500;font-size:12px}
+.sp3d-vmi[aria-checked=true] .sp3d-vnote{color:#fff}
+.sp3d-vmi:disabled,.sp3d-stage .sp3d-b.sp3d-na{cursor:default;opacity:.55}
+.sp3d-vmi:disabled:hover{background:transparent}
+.sp3d-stage .sp3d-b .sp3d-bnote{margin-left:6px;font-weight:500;font-size:11px;opacity:.85}
+.sp3d-stage .sp3d-b .sp3d-bnote:empty{display:none}
+.sp3d-stage.sp3d-narrow>.sp3d-bar>.sp3d-stagegrp{display:none}
 .sp3d-vmi[aria-checked=true] .sp3d-vmk::before{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 /* phones and tablets: every button at least 44 px tall, with room between them */
 @media (max-width:820px),(pointer:coarse){
@@ -4176,7 +4207,7 @@ function mountOne(host, opts) {
     kick: () => kick(), toggleFull: () => toggleFull(), scaleOn: () => sizeSt.on,
     get occ() { return ctx.occ; }, get ctx() { return ctx; }, get quality() { return quality; }, get skinGPU() { return skinGPU; }, get sceneOn() { return cScene.checked; }, NATURE, scaleOff: () => { if (bScale.getAttribute('aria-pressed') === 'true') toggleScale(false, { instant: true }); }, // (at once: something else takes over the snake and the camera)
     scaleBack: (keepCam) => { if (bScale.getAttribute('aria-pressed') === 'true') { toggleScale(false, { keepCam }); return true; } return false; }, /* (gliding back to the view you had) */ closeMouth: () => { if (mouthGoal) toggleMouth(false); }, get mouthGoal() { return mouthGoal; }, set mouthGoal(v) { mouthGoal = v; bMouth.setAttribute('aria-pressed', String(v > 0.01)); bMouth.textContent = v > 0.01 ? 'Close mouth' : 'Open mouth'; },
-    resetView: () => resetView(), rebuild: () => rebuild(), /* v6.35: See the spot's Retry */ focus: (p, d, elv) => focusOn(p, d, elv), view: (g) => controls.setGoal(Object.assign({ az: controls.st.az, d: info.dFit, px: 0, pz: 0 }, g)) };
+    resetView: () => resetView(), rebuild: () => rebuild(), userBusy: () => { try { return !!(controls && (controls.st.dragging || controls.st.taz != null || performance.now() - lastUser < 1500)); } catch (e) { return false; } }, /* G30: the warm-up waits while the view is being moved */ /* v6.35: See the spot's Retry */ focus: (p, d, elv) => focusOn(p, d, elv), view: (g) => controls.setGoal(Object.assign({ az: controls.st.az, d: info.dFit, px: 0, pz: 0 }, g)) };
   const fx = EXTRA.create(V);
   uiCSSInject();
   // v5.74: the buttons in groups - View (Normal / Anatomy / Size vs person, one at a time), Actions (Open mouth / See it
@@ -4241,11 +4272,13 @@ function mountOne(host, opts) {
     on(m, 'click', () => { vClose(true); if (b.getAttribute('aria-pressed') !== 'true') b.click(); });
     return [m, b];
   });
-  const vShown = () => vItems.map((x) => x[0]).filter((m) => !m.hidden);
+  const vShown = () => [...vMenu.querySelectorAll('.sp3d-vmi')].filter((m) => !m.hidden && !m.disabled);
   on(bVMore, 'click', () => {
     if (!vMenu.hidden) { vClose(); return; }
     for (const [m, b] of vItems) { m.hidden = b.hidden; m.setAttribute('aria-checked', String(b.getAttribute('aria-pressed') === 'true')); }
+    stageRefresh();
     vMenu.hidden = false; bVMore.setAttribute('aria-expanded', 'true');
+    { const sr = stage.getBoundingClientRect(), mr = vMenu.getBoundingClientRect(); vMenu.style.maxHeight = Math.max(120, sr.bottom - mr.top - 8) + 'px'; } // (G31: never cut off by the bottom of the view - it scrolls)
     const sh = vShown(); (sh.find((m) => m.getAttribute('aria-checked') === 'true') || sh[0]).focus({ preventScroll: true });
   });
   on(vMenu, 'keydown', (e) => {
@@ -4257,6 +4290,57 @@ function mountOne(host, opts) {
   on(document, 'pointerdown', (e) => { if (!vMenu.hidden && !gVM.contains(e.target)) vClose(); }, true);
   // Escape closes only the menu (caught on the window first, before the app's panel or the page's dialog closes on it)
   on(window, 'keydown', (e) => { if (e.key === 'Escape' && !vMenu.hidden) { e.preventDefault(); e.stopImmediatePropagation(); vClose(gVM.contains(document.activeElement)); } }, true);
+  // G31 (Eduardo: size buttons for growth stages in See more): Hatchling - Newborn for a snake that gives birth to live young -
+  // Juvenile and Adult. Each shows the snake at that stage's real, sourced length beside the 1.70 m person (the Size vs person
+  // view, same caption and source link). A stage with no sourced size for this species stays greyed out: "size not recorded".
+  // The same three buttons sit behind Show more when the view is wide (See more only appears on a very narrow view).
+  const stageItems = []; let growth = null;
+  const vSep = el('div', 'sp3d-vsep', 'Size by age'); vSep.setAttribute('role', 'presentation'); vMenu.appendChild(vSep);
+  const vRow = el('div', 'sp3d-vrow'); vRow.setAttribute('role', 'presentation'); vMenu.appendChild(vRow);
+  const gStage = el('span', 'sp3d-grp sp3d-seg sp3d-stagegrp'); gStage.setAttribute('role', 'group'); gStage.setAttribute('aria-label', 'Size by age');
+  for (const k of ['h', 'j', 'a']) {
+    const m = el('button', 'sp3d-vmi sp3d-stagei'); m.type = 'button'; m.setAttribute('role', 'menuitemradio'); m.dataset.stage = k;
+    const lab = el('span', '', k === 'a' ? 'Adult' : k === 'j' ? 'Juvenile' : 'Hatchling'), note = el('span', 'sp3d-vnote', ''); m.append(lab, note); vRow.appendChild(m);
+    const b = el('button', 'sp3d-b sp3d-stageb', ''); b.type = 'button'; b.dataset.stage = k; b.setAttribute('aria-pressed', 'false'); const bl = el('span', '', lab.textContent), bn = el('span', 'sp3d-bnote', ''); b.append(bl, bn); gStage.appendChild(b);
+    on(m, 'click', () => { vClose(true); sizeStageGo(k); }); on(b, 'click', () => sizeStageGo(k));
+    stageItems.push({ k, m, lab, note, b, bl, bn });
+  }
+  vg2.after(gStage); gStage.classList.add('sp3d-more');
+  const stageMode = () => { const g = growth && growth.sp && growth.sp[opts.id]; return (g && g.r) || (growth && growth.g && growth.g[String(opts.id || '').split('-')[0]]) || ''; };
+  // the length shown for a stage: Adult is the species' own sourced typical length (the Information tab's - never a genus
+  // estimate); Hatchling / Newborn and Juvenile come from growth.json, the middle of the sourced range
+  function stageLen(k) {
+    if (k === 'a') { const A = adultLength(opts.profile, pageLen, opts.id); return A.how === 'genus' || A.how === 'fossil' ? null : Object.assign({}, A, { tag: 'Adult' }); }
+    const g = growth && growth.sp && growth.sp[opts.id], q = g && g[k]; if (!q) return null;
+    const lo = +q[0], hi = +q[1], m = (lo + hi) / 200, nm = k === 'h' ? stageNames().h : 'Juvenile';
+    const rng = lo === hi ? 'about ' + fmtAdult(lo / 100) : fmtAdult(lo / 100).replace(/ cm$/, '') + '\u2013' + fmtAdult(hi / 100);
+    const when = k === 'h' ? (stageMode() === 'l' ? ' at birth' : stageMode() === 'e' ? ' at hatching' : ' when born') : (q[4] ? ' ' + q[4] : '');
+    const line = nm + ': ' + rng + ' long' + when + ' \u00b7 shown with adult body proportions';
+    return { m, how: 'stage', note: '', src: q[2] ? [q[2], q[3] || ''] : null, text: fmtAdult(m), line, tag: nm };
+  }
+  function stageNames() { const md = stageMode(); return { h: md === 'l' ? 'Newborn' : md === 'e' ? 'Hatchling' : 'Baby', j: 'Juvenile', a: 'Adult' }; }
+  function stageRefresh() {
+    const nm = stageNames();
+    for (const it of stageItems) {
+      const L = stageLen(it.k), ok = !!L, t = nm[it.k];
+      it.lab.textContent = t; it.bl.textContent = t; it.note.textContent = ok ? fmtAdult(L.m) : 'size not recorded'; it.bn.textContent = ok ? '' : 'size not recorded';
+      it.m.disabled = !ok; it.b.disabled = !ok; it.m.classList.toggle('sp3d-na', !ok); it.b.classList.toggle('sp3d-na', !ok);
+      it.b.setAttribute('aria-label', t + (ok ? ', ' + fmtAdult(L.m) : ', size not recorded'));
+    }
+    stageSync();
+  }
+  function stageSync() {
+    let cur = null; try { cur = sizeSt.on ? sizeSt.stage || 'a' : null; } catch (e) { /* (not set up yet) */ }
+    for (const it of stageItems) { const p = String(cur === it.k && !it.b.disabled); it.b.setAttribute('aria-pressed', p); it.m.setAttribute('aria-checked', p); }
+  }
+  function sizeStageGo(k) {
+    if (!stageLen(k)) return;
+    if (fx.defer && fx.defer(() => sizeStageGo(k), bScale)) return;
+    if (sizeSt.on && (sizeSt.stage || 'a') === k) return;
+    if (sizeSt.on) { const sv = sizeSt.saved; toggleScale(false, { instant: true }); sizeSt.stage = k; toggleScale(true); if (sv) sizeSt.saved = sv; }
+    else { sizeSt.stage = k; fx.exclusive('scale'); toggleScale(true); }
+    stageSync();
+  }
   const hdbEl = stage.querySelector(':scope>.sp3d-hdb');
   const barFit = () => {
     const w = stage.clientWidth; if (!w) return;
@@ -4817,18 +4901,21 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
   // v5.78: dynamic resolution - while the view moves, if frames take too long (under ~40 per second) the picture is drawn with
   // fewer pixels (down to 60% of the full pixel ratio), and as soon as it is still again it is drawn once more at full
   // sharpness. The change is gradual and has a dead band, so the resolution never flickers up and down.
-  const dyn = { ema: 16, n: 0, still: 0, lastT: 0, frames: 0 };
+  const dyn = { ema: 16, n: 0, still: 0, lastT: 0, frames: 0, chT: -1e9, resizes: 0 };
   function dynRes(t, moving, amb) {
     const dt = dyn.lastT ? t - dyn.lastT : 16; dyn.lastT = t;
     if (moving && dt < 250) { dyn.ema += (dt - dyn.ema) * 0.15; dyn.frames++; dyn.still = 0; }
     else if (!moving) dyn.still++;
     let k = dynK;
-    if (moving && dyn.frames > 8) {
-      if (dyn.ema > 26 && k > 0.6) { k = Math.max(0.6, k * 0.85); dyn.frames = 0; }
-      else if (dyn.ema < 15 && k < 1) { k = Math.min(1, k / 0.9); dyn.frames = 0; }
+    // (G30: each change of resolution re-allocates the picture - a frame that costs more than the ones it saves - and it used
+    // to change every 8 frames down and then in four steps back up, so a turn on a slow device had a hitch every few frames.
+    // Now at most one step down every 0.5 s and up every 1 s while moving, and once still, straight back in one step)
+    if (moving && dyn.frames > 8 && t - dyn.chT > 500) {
+      if (dyn.ema > 26 && k > 0.6) { k = Math.max(0.6, k * 0.8); dyn.frames = 0; }
+      else if (dyn.ema < 15 && k < 1 && t - dyn.chT > 1000) { k = Math.min(1, k / 0.85); dyn.frames = 0; }
     }
-    if (!moving && dyn.still >= 1 && k !== pace.kIdle) { k = amb ? (k < pace.kIdle ? Math.min(pace.kIdle, k + 0.1) : pace.kIdle) : pace.kIdle; dyn.frames = 0; dyn.ema = 16; } // still: full sharpness (v5.93: in a few small steps, not one jump)
-    if (k !== dynK) { dynK = k; const w = stage.clientWidth || 300, h = stage.clientHeight || 200; renderer.setPixelRatio(basePR() * dynK); renderer.setSize(w, h, false); }
+    if (!moving && dyn.still >= 1 && k !== pace.kIdle) { k = pace.kIdle; dyn.frames = 0; dyn.ema = 16; } // still: full sharpness (v5.93: in a few small steps, not one jump)
+    if (k !== dynK) { dynK = k; dyn.chT = t; dyn.resizes++; const w = stage.clientWidth || 300, h = stage.clientHeight || 200; renderer.setPixelRatio(basePR() * dynK); renderer.setSize(w, h, false); }
   }
   const IDLE_STOP = window.SL_3D_IDLE_STOP || 120000;
   for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart', 'click', 'focusin']) on(stage, ev, () => { const was = performance.now() - lastUser >= IDLE_STOP; lastUser = performance.now(); if (was && !raf) kick(); }, { passive: true }); // (v6.45: a touch wakes a view that had stopped)
@@ -4874,11 +4961,11 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
   // line, not its bounding box). The camera glides (eased, ~1 s) to a slightly raised three-quarter view with both fully
   // in view; a small snake gets a ring and a magnified inset. Back to model (the same button) or the Back chip glides
   // back to exactly the angle and zoom you had.
-  const sizeSt = { on: false, leaving: false, saved: null, len: null, lay: null, k: 1, piv: new THREE.Vector3(), tgt: new THREE.Vector3(), sk: { v: 0, from: 0, to: 0, t0: 0, dur: 0 }, undo: null, ready: false, pts: null, mid: new THREE.Vector3(), headTop: new THREE.Vector3(), small: false, N: 1 };
+  const sizeSt = { stage: null, on: false, leaving: false, saved: null, len: null, lay: null, k: 1, piv: new THREE.Vector3(), tgt: new THREE.Vector3(), sk: { v: 0, from: 0, to: 0, t0: 0, dur: 0 }, undo: null, ready: false, pts: null, mid: new THREE.Vector3(), headTop: new THREE.Vector3(), small: false, N: 1 };
   let pageLen = null; // the species page's own length (the Information tab's): given by the page, or read from it once
   if (opts.len && +opts.len.hi > 0) pageLen = opts.len;
   else if (typeof opts.pageLen === 'function') { try { Promise.resolve(opts.pageLen()).then((v) => { if (v && +v.hi > 0) pageLen = v; }, () => {}); } catch (e) { /* no page: the profile's own length */ } }
-  const lenInfo = () => adultLength(opts.profile, pageLen, opts.id);
+  const lenInfo = () => (sizeSt.stage && sizeSt.stage !== 'a' && stageLen(sizeSt.stage)) || adultLength(opts.profile, pageLen, opts.id); // (G31: a growth stage's own length)
   const sizeBusy = () => sizeSt.on || sizeSt.leaving;
   const easeIO = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
   function skNow() { const a = sizeSt.sk, u = a.dur > 0 ? clamp((performance.now() - a.t0) / a.dur, 0, 1) : 1; a.v = a.from + (a.to - a.from) * easeIO(u); return a.v; }
@@ -4935,7 +5022,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     man.position.copy(pp); man.rotation.y = az + 0.25; scaleObj.add(man); scaleObj.userData.man = man; ctx.scene.add(scaleObj); personFade(0);
     scaleObj.userData.labels = [
       { p: sizeSt.headTop.clone(), t: 'Person 1.70 m' },
-      { p: sizeSt.mid.clone().add(new THREE.Vector3(0, info.F.w0 * 2 * k, 0)), t: 'Snake ' + fmtAdult(L.m) + ' (along its body)', snake: true },
+      { p: sizeSt.mid.clone().add(new THREE.Vector3(0, info.F.w0 * 2 * k, 0)), t: (L.how === 'stage' ? L.tag : 'Snake') + ' ' + fmtAdult(L.m) + ' (along its body)', snake: true },
     ];
     scaleObj.userData.ends = pts.filter((_, i) => i % 6 === 0);
     sizeCaption(L);
@@ -5017,7 +5104,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
       if (!info || !controls) return;
       const wasLeaving = sizeSt.leaving; if (wasLeaving) sizeFinish(); // (pressed again while gliding back: keep the view saved before)
       if (!wasLeaving || !sizeSt.saved) sizeSt.saved = controls.aim;
-      sizeSt.on = true; sizeSt.ready = false; bScale.setAttribute('aria-pressed', 'true'); bScale.textContent = 'Back to model'; setCamBtn(null);
+      sizeSt.on = true; sizeSt.ready = false; bScale.setAttribute('aria-pressed', 'true'); bScale.textContent = 'Back to model'; setCamBtn(null); stageSync();
       sizeLayout(); sizeOverlays(true);
       if (fx.sizeLay && sizeSt.lay) fx.sizeLay.go(1, 1000);
       const g = sizeGoal(); skGo(1, 1000); controls.tween(g, 1000);
@@ -5031,7 +5118,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
         const u1 = sizeSt.undo, u2 = fx.clearProps(null, 0, { test: (x, z, r) => { const dx = x - pv.x, dz = z - pv.z, sR = dx * B.R.x + dz * B.R.z, tC = dx * C.x + dz * C.z; return sR > B.s0 - 0.25 - r && sR < B.s1 + 0.25 + r && tC > B.f0 - 0.3 - r && tC < g.d; } });
         sizeSt.undo = () => { u2(); u1(); }; }
     } else {
-      sizeSt.on = false; bScale.setAttribute('aria-pressed', 'false'); bScale.textContent = 'Size vs person'; sizeOverlays(false); sizeSt.ready = false;
+      sizeSt.on = false; bScale.setAttribute('aria-pressed', 'false'); bScale.textContent = 'Size vs person'; sizeOverlays(false); sizeSt.ready = false; stageSync();
       markers.filter((m) => m.scale).forEach((m) => m.el.remove()); markers = markers.filter((m) => !m.scale);
       if (o.instant) { sizeFinish(); return; }
       sizeSt.leaving = true;
@@ -5042,7 +5129,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     kick();
   }
   function sizeFinish() { // everything back as it was: the pose, the scale, no person, the props back where they stood
-    sizeSt.leaving = false; sizeSt.ready = false;
+    sizeSt.leaving = false; sizeSt.ready = false; if (!sizeSt.on) sizeSt.stage = null;
     if (fx.sizeLay) fx.sizeLay.end(true);
     sizeSt.k = 1; if (snakeGroup) { snakeGroup.scale.setScalar(1); snakeGroup.position.set(0, 0, 0); }
     const a = sizeSt.sk; a.v = a.from = a.to = 0; a.dur = 0;
@@ -5074,7 +5161,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     sizeSt.small = small; sizeRing.hidden = !small; sizeInset.hidden = !small;
     for (const m of markers) if (m.sizeSnake) m.el.classList.toggle('sp3d-off', small);
     if (!small) return;
-    ringLab.textContent = 'Snake ' + fmtAdult(sizeSt.len.m);
+    ringLab.textContent = (sizeSt.len.how === 'stage' ? sizeSt.len.tag : 'Snake') + ' ' + fmtAdult(sizeSt.len.m);
     const r = Math.max(30, span / 2 + 16); sizeRing.style.width = sizeRing.style.height = r * 2 + 'px';
     sizeRing.style.transform = 'translate(' + ((x0 + x1) / 2 - r).toFixed(1) + 'px,' + ((y0 + y1) / 2 - r).toFixed(1) + 'px)';
     // the inset: the same snake close up, in a box on the right, saying how much it is magnified
@@ -5188,7 +5275,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
   on(bVHead, 'click', () => camGo(bVHead, { az: viewAz('front') + 0.9, el: (20 * Math.PI) / 180, d: Math.max(info.dMin * 1.3, info.F.Hl * 4.5), px: 0, pz: 0 }));
   on(bVTop, 'click', () => camGo(bVTop, { az: controls.st.az, el: (80 * Math.PI) / 180, d: (info.Rb * 1.12) / Math.tan(Math.min(info.vf, info.hf)) + info.hMax, px: 0, pz: 0 }));
   on(bFull, 'click', toggleFull); on(bDet, 'click', toggleDetails);
-  on(bScale, 'click', () => { if (fx.defer && fx.defer(() => bScale.click(), bScale)) return; if (bScale.getAttribute('aria-pressed') !== 'true') { fx.exclusive('scale'); toggleScale(true); } else toggleScale(false); });
+  on(bScale, 'click', () => { if (fx.defer && fx.defer(() => bScale.click(), bScale)) return; if (bScale.getAttribute('aria-pressed') !== 'true') { sizeSt.stage = null; fx.exclusive('scale'); toggleScale(true); } else toggleScale(false); });
   on(bSet, 'click', () => { panel.hidden = !panel.hidden; bSet.setAttribute('aria-expanded', String(!panel.hidden)); });
   on(cScene, 'change', () => setSceneVisible(cScene.checked));
   on(document, 'fullscreenchange', syncFull); on(document, 'webkitfullscreenchange', syncFull);
@@ -5228,6 +5315,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
   function rebuild() { const st = controls ? { az: controls.st.az, el: controls.st.el, d: controls.st.d, px: controls.st.px, pz: controls.st.pz } : null; if (sizeBusy()) toggleScale(false, { instant: true }); fx.reset(); disposeScene(true); build(); fx.onBuild(); resize(); if (st) controls.setGoal({ az: st.az, el: st.el, d: clamp(st.d, info.dMin, info.dMax), px: st.px, pz: st.pz }, true); kick(); }
 
   build(); fx.onBuild(); resize();
+  growthData().then((d) => { if (!alive) return; growth = d; stageRefresh(); }); // (G31)
   if (opts.testing) window.__sp3d = { THREE, renderer, get P() { return P; }, get ctx() { return ctx; }, bodyClearance: () => bodyClearance(cam.position), get envReady() { return ctx.envReady; }, extras: () => extras, setScene: (v) => { cScene.checked = v; setSceneVisible(v); }, get scene() { return ctx.scene; }, get cam() { return cam; }, controls, info: () => info, setView, resetView, toggleScale, toggleDetails, toggleAnatomy: () => bAnat.click(), fx, size: () => ({ on: sizeSt.on, leaving: sizeSt.leaving, k: sizeSt.k, arc: sizeSt.arc, len: sizeSt.len, small: sizeSt.small, N: sizeSt.N, person: !!scaleObj, saved: sizeSt.saved }), get group() { return snakeGroup; }, get show() { return fx.test.show; }, get mouthGoal() { return mouthGoal; }, frame: () => { controls.update(); fx.step(); placeCamera(); fx.camera(); if (window.__sp3dCam) { const o = window.__sp3dCam; cam.position.copy(o.pos); cam.near = o.near || cam.near; cam.updateProjectionMatrix(); cam.lookAt(o.tgt); } updateOccluders(); renderer.shadowMap.needsUpdate = true; renderer.render(ctx.scene, cam); updateMarkers(); fx.after(); } };
 
   return {

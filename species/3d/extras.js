@@ -3121,6 +3121,9 @@ export function create(V) {
     const run = () => {
       warmT = 0; if (!alive || !warmOn || V.scene !== scene0) return; if (i >= steps.length) { fx.warmed = true; return; }
       if (show || slither || (anat && anat.on)) { warmT = setTimeout(() => { warmT = idleCall(run); }, 1000); return; } // (busy: later)
+      // G30: nor while you turn or zoom the view - one warm-up step can hold the page for a moment (compiling a shader), which
+      // showed as a jolt in the middle of a turn; it carries on once the view has been still for a moment
+      if (V.userBusy && V.userBusy()) { warmT = setTimeout(() => { warmT = idleCall(run); }, 700); return; }
       let r = ''; try { r = steps[i](); } catch (e) { /* a warm-up never breaks the view */ }
       if (r === 'wait') { warmT = setTimeout(() => { warmT = idleCall(run); }, 400); return; } // (still downloading)
       if (r === 'more') { warmT = idleCall(run); return; } // (the same step again, at the next idle moment)
