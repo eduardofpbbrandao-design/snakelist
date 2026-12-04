@@ -1,0 +1,187 @@
+// Run: python3 build-site.py, serve the repo (python3 -m http.server $PORT), then
+//   PORT=<port> node tests/map-g19-g21.js [screenshot-dir]
+// Eduardo, 5 Dec 2026 (checklist G19-G21):
+//  G19 - when a map mode or button leaves no panel under the map, the "Countries with the most snake species" list shows
+//        there (it is the default panel) - never an empty space; it folds away only while another panel is under the map.
+//  G20 - clicking something new hides what was clicked before: islands shown, then a country tapped -> the islands go;
+//        a snake's colours (Show colours), then See states / See islands -> the colours go; Show colours with the Species
+//        heatmap or Habitats on -> that layer is switched off (they are never drawn together, so its button can't stay "on").
+//  G21 - a tapped state keeps its species-count shade (it used to turn the picked green) and gets a bright gold border;
+//        a picked country gets the same border, over its colour (the heatmap's shade is kept too).
+// Desktop light, then a phone in dark mode. Outside sites are blocked (none are needed).
+const { chromium, devices } = require('/opt/node22/lib/node_modules/playwright');
+const PORT = process.env.PORT || 8766, BASE = 'http://localhost:' + PORT + '/';
+const SHOTS = process.argv[2] || null;
+let fails = 0;
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) { fails++; process.exitCode = 1; } };
+async function open(phone, theme) {
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const ctx = await browser.newContext(phone ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 900 } });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(String(e)));
+  await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());
+  await p.addInitScript(th => {
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1'));
+    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-theme', th);
+  }, theme);
+  await p.goto(BASE + 'index.html?tab=map', { waitUntil: 'load', timeout: 120000 });
+  await p.waitForFunction(() => window.SL_MAP_GEO_DONE, null, { timeout: 90000 });
+  await p.evaluate(th => document.documentElement.setAttribute('data-sl-theme', th), theme);
+  await p.waitForTimeout(1000);
+  return { browser, p, errs };
+}
+const xyOf = (p, lon, lat) => p.evaluate(([lon, lat]) => {
+  const c = document.getElementById('globe'), r = c.getBoundingClientRect(), b = window.SL_MAP_BOX();
+  return [r.left + b[0] + (lon + 180) / 360 * b[2], r.top + b[1] + (90 - lat) / 180 * b[3]];
+}, [lon, lat]);
+async function tapLL(p, lon, lat) { const xy = await xyOf(p, lon, lat); await p.mouse.click(xy[0], xy[1]); await p.waitForTimeout(1500); }
+// the colour the map shows at a lon/lat (read from the map's own canvas)
+const px = (p, lon, lat) => p.evaluate(([lon, lat]) => {
+  const c = document.getElementById('globe'), b = window.SL_MAP_BOX(), k = c.width / c.clientWidth;
+  const x = Math.round((b[0] + (lon + 180) / 360 * b[2]) * k), y = Math.round((b[1] + (90 - lat) / 180 * b[3]) * k);
+  return Array.from(c.getContext('2d').getImageData(x, y, 1, 1).data.slice(0, 3));
+}, [lon, lat]);
+// how many pixels of the bright gold border are inside a lon/lat box
+const gold = (p, w, e, s, n) => p.evaluate(([w, e, s, n]) => {
+  const c = document.getElementById('globe'), b = window.SL_MAP_BOX(), k = c.width / c.clientWidth;
+  const X = l => Math.round((b[0] + (l + 180) / 360 * b[2]) * k), Y = l => Math.round((b[1] + (90 - l) / 180 * b[3]) * k);
+  const x0 = Math.max(0, X(w)), x1 = Math.min(c.width, X(e)), y0 = Math.max(0, Y(n)), y1 = Math.min(c.height, Y(s));
+  if (x1 <= x0 || y1 <= y0) return 0;
+  const d = c.getContext('2d').getImageData(x0, y0, x1 - x0, y1 - y0).data; let g = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i] > 225 && d[i + 1] > 170 && d[i + 1] < 225 && d[i + 2] < 90) g++;
+  return g;
+}, [w, e, s, n]);
+const close = (a, b, t) => a.every((v, i) => Math.abs(v - b[i]) <= (t || 6));
+// what is under the map: the top-countries list showing, or another panel there
+const under = p => p.evaluate(() => {
+  const top = document.getElementById('map-top'), stage = document.getElementById('globe-stage'), sb = stage.getBoundingClientRect().bottom;
+  const list = !top.hidden && !top.classList.contains('mt-off') && top.getBoundingClientRect().height > 100;
+  const other = [...document.getElementById('globe-row').children].filter(el => el !== stage && !el.hidden && el.offsetParent !== null && el.getBoundingClientRect().height > 30 && el.getBoundingClientRect().top >= sb - 4).map(el => el.id || el.className);
+  return { list, other, empty: !list && !other.length };
+});
+const layers = p => p.evaluate(() => window.SL_MAP_LAYERS());
+const title = p => p.evaluate(() => document.getElementById('country-panel').hidden ? null : document.getElementById('cp-title').textContent);
+const pressed = (p, id) => p.evaluate(id => document.getElementById(id).getAttribute('aria-pressed') === 'true', id);
+
+async function run(phone, theme) {
+  const tag = (phone ? 'phone-' : 'desktop-') + theme;
+  console.log('--- ' + tag);
+  const { browser, p, errs } = await open(phone, theme);
+  const shot = async n => { if (!SHOTS) return; await p.evaluate(() => document.getElementById('globe-stage').scrollIntoView()); await p.waitForTimeout(500); await p.screenshot({ path: SHOTS + '/' + n + '-' + tag + '.png' }); };
+  await p.evaluate(() => document.getElementById('globe-stage').scrollIntoView());
+
+  // ---- G19: never an empty space under the map
+  let u = await under(p);
+  ok(u.list, 'plain map: the most-species list is under the map');
+  for (const id of ['hm-toggle', 'sg-toggle', 'hab-toggle', 'mf-toggle']) {
+    await p.click('#' + id); await p.waitForTimeout(1500);
+    u = await under(p);
+    ok(!u.empty, id + ' on: something under the map (' + (u.list ? 'the list' : u.other.join(',')) + ')');
+    if (!phone) ok(u.list, id + ' on (desktop, its panel is on the map): the list stays under the map');
+    if (id === 'hm-toggle') await shot('g19-heatmap');
+    const mfDone = id === 'mf-toggle' && await p.evaluate(() => { const b = document.querySelector('.mf-panel:not([hidden]) .mf-done, #mf-done'); if (b && b.offsetParent) { b.click(); return true; } return false; });
+    if (!mfDone || await pressed(p, id)) { if (await pressed(p, id)) { await p.click('#' + id); } }
+    await p.waitForTimeout(1200);
+    ok((await under(p)).list, id + ' off: the list is back');
+  }
+  await p.click('#layers-btn'); await p.waitForTimeout(600);
+  ok((await under(p)).list, 'Map style menu open: the list stays');
+  await p.click('#layers-btn'); await p.waitForTimeout(400);
+  await p.fill('#heat-search', 'python'); await p.waitForTimeout(1500);
+  u = await under(p);
+  ok(!u.empty, 'a typed search: something under the map (' + (u.list ? 'the list' : u.other.join(',')) + ')');
+  await p.fill('#heat-search', ''); await p.waitForTimeout(1200);
+  await p.evaluate(() => window.SL_FLY_BOX(-75, -30, -35, 6)); await p.waitForTimeout(1200);
+  await tapLL(p, -50, -10);
+  u = await under(p);
+  ok(await title(p) === 'Brazil' && !u.list && u.other.includes('country-panel'), 'a country tapped: its panel is under the map and the list steps aside');
+  await p.click('#cp-close'); await p.waitForTimeout(900);
+  ok((await under(p)).list, 'its panel closed: the list is back (no empty space)');
+
+  // ---- G20: what was clicked before goes
+  await p.evaluate(() => window.SL_FLY_BOX(-180, 180, -60, 80)); await p.waitForTimeout(1000);
+  await tapLL(p, -40, -30); // (the sea: nothing picked)
+  await p.click('#see-islands'); await p.waitForTimeout(1500);
+  ok((await layers(p)).islands === 'world' && await title(p) === 'Islands', 'See islands: the world\'s islands');
+  await shot('g20-islands');
+  await tapLL(p, -50, -10);
+  let L = await layers(p);
+  ok(await title(p) === 'Brazil' && !L.islands, 'then Brazil tapped: Brazil shows and the islands are put away (layers ' + JSON.stringify(L) + ')');
+  ok(await p.evaluate(() => document.getElementById('see-islands').textContent === 'See islands' && document.getElementById('see-islands').getAttribute('aria-pressed') !== 'true'), 'the button says See islands again');
+  await shot('g20-then-brazil');
+  await p.click('#see-islands'); await p.waitForTimeout(1500);
+  ok((await layers(p)).islands === 'br', 'Brazil\'s own islands');
+  await p.evaluate(() => window.SL_FLY_BOX(-90, -30, -30, 10)); await p.waitForTimeout(1000);
+  await tapLL(p, -75, -10);
+  ok(await title(p) === 'Peru' && !(await layers(p)).islands, 'then Peru tapped: Peru, and Brazil\'s islands go');
+  // a snake's colours, then See states
+  await p.evaluate(() => window.SL_FLY_BOX(-12, 2, 35, 45)); await p.waitForTimeout(1200);
+  await tapLL(p, -8, 39.5);
+  const row = '#cp-list .cp-row[data-sp="malpolon-monspessulanus"]';
+  const showColours = async () => { await p.evaluate(r => document.querySelector(r).scrollIntoView({ block: 'nearest' }), row); await p.waitForTimeout(600); await p.click(row + ' .cpc-card .area-btn'); await p.waitForTimeout(1800); };
+  ok(await title(p) === 'Portugal', 'Portugal picked');
+  await showColours();
+  ok(!!(await p.evaluate(() => window.SL_MAP_AREA_INFO())), 'Show colours: the Montpellier snake\'s range shows');
+  await p.click('#see-provinces'); await p.waitForTimeout(1500);
+  ok(!(await p.evaluate(() => window.SL_MAP_AREA_INFO())) && await p.evaluate(() => document.getElementById('area-key').hidden) && (await layers(p)).states === 'pt',
+    'then See states: Portugal\'s states show and the snake\'s colours (and their key) go');
+  await p.click('#see-provinces'); await p.waitForTimeout(1000);
+  // heatmap on, then Show colours: the heatmap is switched off, not left "on" over a map that doesn't show it
+  await p.click('#cp-close'); await p.waitForTimeout(500);
+  await tapLL(p, -20, 40);
+  await p.click('#hm-toggle'); await p.waitForTimeout(1500);
+  await tapLL(p, -8, 39.5);
+  if (phone) await p.evaluate(() => { const c = document.querySelector('.hm-panel .hm-collapse, #hm-collapse'); if (c && c.getAttribute('aria-expanded') !== 'false') c.click(); });
+  await showColours();
+  ok(!!(await p.evaluate(() => window.SL_MAP_AREA_INFO())) && !(await pressed(p, 'hm-toggle')), 'Species heatmap on, then Show colours: the range shows and the heatmap button is off (they are never drawn together)');
+  await shot('g20-colours-heat-off');
+  await p.click('#ak-close'); await p.waitForTimeout(600);
+  await p.click('#cp-close'); await p.waitForTimeout(500);
+  await tapLL(p, -20, 40);
+
+  // ---- G21: the tapped state keeps its colour and gets the gold border
+  await p.evaluate(() => window.SL_FLY_BOX(-75, -30, -35, 6)); await p.waitForTimeout(1200);
+  await tapLL(p, -50, -10);
+  await p.click('#see-provinces'); await p.waitForTimeout(2200);
+  const SP = [-48.6, -22.4], MG = [-44.6, -18.4];
+  const sp0 = await px(p, ...SP), mg0 = await px(p, ...MG);
+  // (inland box on São Paulo's borders with Minas Gerais / Mato Grosso do Sul - Brazil itself is still picked, so its coast is gold)
+  const SPIN = [-53.2, -47, -22.6, -19.4];
+  ok(await gold(p, ...SPIN) < 15, 'Brazil\'s states, none tapped: no gold border round São Paulo yet');
+  await tapLL(p, ...SP);
+  ok(await title(p) === 'São Paulo', 'São Paulo tapped');
+  const sp1 = await px(p, ...SP), mg1 = await px(p, ...MG), on = await p.evaluate(() => document.documentElement.getAttribute('data-sl-theme') === 'dark' ? [189, 238, 165] : [116, 179, 102]);
+  ok(close(sp0, sp1, 8), 'São Paulo keeps its own shade (before ' + sp0 + ', after ' + sp1 + ')');
+  ok(!close(sp1, on, 10) || close(sp0, on, 10), 'it is not painted the picked green');
+  ok(close(mg0, mg1, 8), 'Minas Gerais next to it keeps its shade too');
+  const g1 = await gold(p, ...SPIN);
+  ok(g1 > 40, 'São Paulo has the bright gold border (' + g1 + ' gold pixels)');
+  ok(await gold(p, -70, -58, -8, -2) < 10, 'no gold anywhere else (Amazonas, not tapped)');
+  await shot('g21-sao-paulo');
+  ok((await p.evaluate(() => window.SL_MAP_PICK_RING)) === '#ffc81e', 'one border colour for a picked place (#ffc81e)');
+  await p.click('#see-provinces'); await p.waitForTimeout(1200);
+  // a picked country, heatmap on: its heatmap shade stays and it gets the border
+  await p.click('#cp-close'); await p.waitForTimeout(500);
+  await tapLL(p, -20, -40);
+  await p.click('#hm-toggle'); await p.waitForTimeout(1600);
+  if (phone) await p.evaluate(() => { const c = document.querySelector('#hm-collapse'); if (c && c.getAttribute('aria-expanded') !== 'false') c.click(); });
+  await p.waitForTimeout(500);
+  const br0 = await px(p, -55, -12);
+  await tapLL(p, -55, -12);
+  const br1 = await px(p, -55, -12);
+  ok(await title(p) === 'Brazil', 'heatmap on: Brazil tapped');
+  ok(close(br0, br1, 8), 'Brazil keeps its heatmap shade (before ' + br0 + ', after ' + br1 + ')');
+  const gb = await gold(p, -75, -33, -35, 6);
+  ok(gb > 150, 'and gets the gold border (' + gb + ' gold pixels)');
+  await shot('g21-brazil-heatmap');
+  await p.click('#hm-toggle'); await p.waitForTimeout(1200);
+  ok(await gold(p, -75, -33, -35, 6) > 150, 'heatmap off: the picked country still has its gold border');
+
+  ok(errs.length === 0, tag + ': no page errors ' + errs.join(' | '));
+  await browser.close();
+}
+(async () => {
+  await run(false, 'light');
+  await run(true, 'dark');
+  console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
+})().catch(e => { console.error(e); process.exit(1); });
