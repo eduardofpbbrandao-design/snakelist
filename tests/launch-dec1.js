@@ -157,7 +157,8 @@ function logic2() {
       await p.click('#sl-ev-banner'); await p.waitForSelector('#sl-ev-cd .sl-ev-cta');
       await p.click('#sl-ev-cd .sl-ev-cta'); await p.waitForSelector('#sl-ev-adv .sl-ev-door');
       ok(await p.evaluate(() => document.querySelector('#sl-ev-adv .sl-ev-door[data-day="1"]').classList.contains('is-claimed') && document.querySelector('#sl-ev-adv .sl-ev-door[data-day="2"]').classList.contains('is-locked')), 'the countdown\'s button opens the Advent Calendar: door 1 opened, door 2 locked');
-      ok(!/Preview test switch/.test(await p.evaluate(() => { SL_EVENTS.subscribe.open(); return document.body.textContent; })), 'the public subscriber page has no preview TEST switch');
+      // (v6.65: the Plus page is the app's own #sl-plus-page now - its script is part of the page, so the page itself is read, not the whole body's text)
+      ok(!/Preview test switch/.test(await p.evaluate(() => { SL_EVENTS.subscribe.open(); const pg = document.getElementById('sl-plus-page'); return pg && !pg.hidden ? pg.textContent : 'NO PLUS PAGE Preview test switch'; })), 'the public subscriber page has no preview TEST switch');
       await shot(p, 'dec1-0000-live');
       ok(p.errs.length === 0, 'no page errors ' + p.errs.join(' | '));
       await ctx.close();

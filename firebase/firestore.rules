@@ -110,6 +110,29 @@ service cloud.firestore {
         && (door.via != 'sub' || (isSubscriber() && n.subUsed <= 10));
     }
 
+    // ---------------------------------------------------------------- seasonal events: their dates (v6.65)
+    // The same dates as events/config.js events[] (start, end) - change both together. Local events (Christmas) start at
+    // midnight in each visitor's own time zone, so every window gets the time-zone margins (zoneEarly / zoneLate).
+    function eventStart(ev) {
+      return ev == 'xmas2026' ? timestamp.date(2026, 12, 1) : ev == 'newyear2027' ? timestamp.date(2026, 12, 31)
+        : ev == 'snakeday2027' ? timestamp.date(2027, 7, 16) : ev == 'anniversary2027' ? timestamp.date(2027, 8, 21)
+        : ev == 'halloween2027' ? timestamp.date(2027, 10, 24) : timestamp.date(2100, 1, 1);
+    }
+    function eventEnd(ev) {
+      return ev == 'xmas2026' ? timestamp.date(2027, 1, 1) : ev == 'newyear2027' ? timestamp.date(2027, 1, 8)
+        : ev == 'snakeday2027' ? timestamp.date(2027, 7, 17) : ev == 'anniversary2027' ? timestamp.date(2027, 8, 28)
+        : ev == 'halloween2027' ? timestamp.date(2027, 11, 1) : timestamp.date(2000, 1, 1);
+    }
+    // an unknown event is never open (its start is in 2100 and its end in 2000)
+    function eventOpen(ev) { return request.time >= eventStart(ev) - zoneEarly() && request.time < eventEnd(ev) + zoneLate(); }
+    // which event an achievement belongs to, from its id (events/config.js achievements: x-, c-, f- Christmas 2026;
+    // n- New Year; a- Anniversary; h- Halloween; s- World Snake Day) - so one can't be filed under another event
+    function achievementEvent(id) {
+      return id.matches('^[xcf]-[a-z0-9-]+$') ? 'xmas2026' : id.matches('^n-[a-z0-9-]+$') ? 'newyear2027'
+        : id.matches('^a-[a-z0-9-]+$') ? 'anniversary2027' : id.matches('^h-[a-z0-9-]+$') ? 'halloween2027'
+        : id.matches('^s-[a-z0-9-]+$') ? 'snakeday2027' : '';
+    }
+
     match /eventProgress/{uid} {
       allow read: if isUser(uid);
       allow write: if false;
@@ -123,12 +146,16 @@ service cloud.firestore {
           allow update, delete: if false;
         }
       }
-      // seasonal achievements: kept for good (create-only, server time)
+      // seasonal achievements: kept for good (create-only, server time) - and (v6.65) only while their own event is on,
+      // so a limited-time reward that wasn't earned during its event can never be claimed afterwards (also not by
+      // SnakeList Plus members revisiting an archived event). Free events (New Year...) need no subscription here.
       match /achievements/{id} {
         allow read: if isUser(uid);
         allow create: if isUser(uid) && request.resource.data.keys().hasOnly(['id', 'event', 'at'])
                       && request.resource.data.id == id && request.resource.data.event is string
-                      && request.resource.data.at == request.time;
+                      && request.resource.data.at == request.time
+                      && achievementEvent(id) == request.resource.data.event
+                      && eventOpen(request.resource.data.event);
         allow update, delete: if false;
       }
     }

@@ -27577,9 +27577,15 @@ window.SL_GEO_READY = new Promise(function (res) {
     var o = otherAccounts();
     return (o.length ? '<p class="g-accts-h">Switch account</p>' + o.map(function (a) {
       return '<button type="button" class="g-acct" data-acct="' + esc(a.id) + '">' + (a.picture ? '<img src="' + esc(a.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="g-init">' + esc((a.name || "?")[0]) + "</span>") +
-        "<span><b>" + esc(a.name) + "</b><small>" + esc(a.email) + "</small></span></button>";
+        "<span><b>" + esc(a.name) + plusBadge(a.id) + "</b><small>" + esc(a.email) + "</small></span></button>";
     }).join("") : "") + (user ? '<button type="button" class="g-add" id="g-add">+ Add another account</button>' : "");
   }
+  // v6.65 SnakeList Plus: which account has Plus (SL_PLUS - the account in use from the server, the others as last seen here)
+  function plusBadge(id) {
+    var P = window.SL_PLUS, on = P && (id === curAcct() ? P.active() : P.knownFor(id));
+    return on ? ' <span class="g-plus" aria-label="has SnakeList Plus"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>Plus</span>' : "";
+  }
+  document.addEventListener("sl-plus-changed", function () { if (!adding && !window.SL_SWITCHING) paintUser(); });
   function addRows() {
     return '<p class="g-accts-h">Add another account</p><button type="button" class="g-add" id="g-cancel-add">Cancel - back to ' + esc(adding.name) + "</button>";
   }
@@ -27608,7 +27614,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (user && !adding) {
       me.hidden = false; btn.hidden = true; remember.hidden = true; form.hidden = true; orLine.hidden = true; if (links) links.hidden = true;
       me.innerHTML = (user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="g-init">' + esc((user.name || "?")[0]) + "</span>") +
-        "<div><b>" + esc(user.name) + "</b><small>" + esc(user.email) + " · " + (user.kind === "local" ? "saved on this device" : token || (fbUser && user.kind === "email") ? (syncing ? "syncing…" : get("sl-last-sync") ? "synced " + ago(get("sl-last-sync")) : "your list syncs by itself") : user.kind === "email" ? "connecting…" : "syncs again on your next tap") + "</small></div>" +
+        "<div><b>" + esc(user.name) + plusBadge(curAcct()) + "</b><small>" + esc(user.email) + " · " + (user.kind === "local" ? "saved on this device" : token || (fbUser && user.kind === "email") ? (syncing ? "syncing…" : get("sl-last-sync") ? "synced " + ago(get("sl-last-sync")) : "your list syncs by itself") : user.kind === "email" ? "connecting…" : "syncs again on your next tap") + "</small></div>" +
         '<button type="button" class="g-out" id="g-out">Sign out</button>';
       if (hb) hb.innerHTML = '<span class="g-dot">' + (user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : esc((user.name || "?")[0])) + "</span>" + esc((user.name || "").split(" ")[0]);
     } else {
@@ -37491,5 +37497,593 @@ html[data-sl-theme="dark"] .sl-tag.newsp { background: linear-gradient(135deg, #
     row.insertBefore(hb, after ? after.nextSibling : null);
     hb.addEventListener("click", function () { explore({}); });
   }
+})();
+</script>
+<style id="sl-plus-css">
+/* SnakeList Plus (SL_PLUS, script below): the header button, the home card, the account badges and the Plus page.
+   Uses the app's own colours (--surface, --border, --text, --gold...) in both themes; the only extra colour is the Plus gold. */
+:root { --slp-gold: #b7860b; --slp-gold-bg: #fbf1d3; --slp-gold-line: #e5c56a; --slp-ink: #5a4100; }
+[data-sl-theme="dark"] { --slp-gold: #f2c94c; --slp-gold-bg: rgba(242,201,76,.14); --slp-gold-line: rgba(242,201,76,.55); --slp-ink: #fbe7a6; }
+.slp-chip { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px 'Inter', sans-serif; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--slp-gold-line); background: var(--slp-gold-bg); color: var(--slp-ink); cursor: pointer; white-space: nowrap; }
+.slp-chip:hover { border-color: var(--slp-gold); }
+.slp-chip:focus-visible, .slp-card button:focus-visible, #sl-plus-page button:focus-visible, #sl-plus-page summary:focus-visible, #sl-plus-page a:focus-visible { outline: 2px solid var(--slp-gold); outline-offset: 2px; }
+.slp-chip svg { color: var(--slp-gold); flex: none; }
+.slp-chip .slp-s { display: none; }
+@media (max-width: 640px) { .slp-chip .slp-l { display: none; } .slp-chip .slp-s { display: inline; } .slp-chip { padding: 7px 10px; } }
+.slp-card { display: flex; align-items: center; gap: 14px; margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--slp-gold-line); background: linear-gradient(100deg, var(--slp-gold-bg), var(--surface) 70%); color: var(--text); max-width: 760px; box-sizing: border-box; }
+.slp-card[hidden] { display: none; }
+.slp-card .slp-cic { flex: none; width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--slp-gold-bg); border: 1px solid var(--slp-gold-line); color: var(--slp-gold); }
+.slp-card .slp-ctx { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.4; }
+.slp-card .slp-ctx b { font-size: 14px; }
+.slp-card .slp-ctx small { display: block; color: var(--text-muted); font-size: 12.5px; }
+.slp-card .slp-cbtns { display: flex; gap: 6px; flex: none; align-items: center; }
+.slp-btn { font: 600 13px 'Inter', sans-serif; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none; box-sizing: border-box; }
+.slp-btn:hover { border-color: var(--gold-soft); }
+.slp-btn.pri { background: var(--gold-fill); border-color: var(--gold-fill); color: var(--on-fill); }
+.slp-btn.gold { background: var(--slp-gold); border-color: var(--slp-gold); color: #fff; }
+[data-sl-theme="dark"] .slp-btn.gold { color: #2a1f00; }
+.slp-btn[aria-disabled="true"] { opacity: .65; cursor: default; }
+.slp-x { background: none; border: 0; color: var(--text-muted); cursor: pointer; padding: 6px; border-radius: 8px; font: 500 12.5px 'Inter', sans-serif; }
+.slp-x:hover { color: var(--text); }
+@media (max-width: 560px) { .slp-card { flex-wrap: wrap; } .slp-card .slp-cic { display: none; } .slp-card .slp-cbtns { width: 100%; justify-content: flex-end; } }
+/* small phones: the header row has no room for words - the gold crown alone (its name is in aria-label), the home card says the rest */
+@media (max-width: 480px) { .slp-chip { width: 30px; height: 30px; padding: 0; justify-content: center; } .slp-chip .slp-s, .slp-chip .slp-l { display: none; } }
+.g-plus { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font: 700 10.5px/1.6 'Inter', sans-serif; letter-spacing: .02em; color: var(--slp-ink); background: var(--slp-gold-bg); border: 1px solid var(--slp-gold-line); vertical-align: 1px; white-space: nowrap; }
+.g-plus svg { color: var(--slp-gold); }
+.g-acct span.g-plus, .g-me span.g-plus { display: inline-flex; flex-direction: row; align-items: center; flex: none; min-width: 0; width: auto; }
+/* the page */
+#sl-plus-page { position: fixed; inset: 0; z-index: 9000; background: var(--bg-grad, var(--bg)); background-color: var(--page-under); color: var(--text); display: flex; flex-direction: column; font-family: 'Inter', sans-serif; }
+#sl-plus-page[hidden] { display: none; }
+html.slp-on { overflow: hidden; }
+.slp-top { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.slp-top h2 { margin: 0; font: 600 17px 'Fraunces', serif; flex: 1; display: flex; align-items: center; gap: 8px; }
+.slp-top h2 svg { color: var(--slp-gold); }
+.slp-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.slp-in { max-width: 920px; margin: 0 auto; padding: 22px 16px 48px; box-sizing: border-box; }
+.slp-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: stretch; }
+@media (max-width: 760px) { .slp-hero { grid-template-columns: 1fr; } }
+.slp-panel { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 18px; box-sizing: border-box; }
+.slp-intro { background: linear-gradient(135deg, var(--slp-gold-bg), var(--surface) 65%); border-color: var(--slp-gold-line); }
+.slp-k { margin: 0 0 6px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--slp-gold); }
+.slp-intro h1 { margin: 0 0 8px; font: 600 30px/1.15 'Fraunces', serif; }
+.slp-intro p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; }
+.slp-price { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 2px; }
+.slp-price b { font: 700 34px/1 'Inter', sans-serif; letter-spacing: -.01em; }
+.slp-muted { color: var(--text-muted); font-size: 13px; line-height: 1.45; margin: 0; }
+.slp-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 600 12px 'Inter', sans-serif; border: 1px solid var(--border); background: var(--surface); }
+.slp-pill.test { border-color: #d9a400; background: #fff5d1; color: #5a4100; }
+[data-sl-theme="dark"] .slp-pill.test { background: rgba(255,214,90,.16); color: #fde8a6; border-color: rgba(255,214,90,.6); }
+.slp-pill.live { border-color: var(--gold-soft); }
+.slp-pill.on { border-color: var(--slp-gold-line); background: var(--slp-gold-bg); color: var(--slp-ink); }
+.slp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.slp-status h3, .slp-sec h3 { margin: 0 0 10px; font: 600 18px 'Fraunces', serif; }
+.slp-rows { margin: 0 0 12px; display: grid; gap: 6px; }
+.slp-rows div { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; border-bottom: 1px dashed var(--border); padding-bottom: 6px; }
+.slp-rows dt { color: var(--text-muted); margin: 0; }
+.slp-rows dd { margin: 0; font-weight: 600; text-align: right; }
+.slp-note { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.45; margin: 10px 0; background: var(--surface); }
+.slp-note.warn { border-color: #d9a400; background: #fff8de; color: #4a3700; }
+[data-sl-theme="dark"] .slp-note.warn { background: rgba(255,214,90,.12); color: #fde8a6; border-color: rgba(255,214,90,.5); }
+.slp-sec { margin-top: 26px; }
+.slp-ben { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.slp-b { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.slp-b .slp-bi { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--slp-gold-bg); color: var(--slp-gold); border: 1px solid var(--slp-gold-line); }
+.slp-b b { font-size: 14.5px; }
+.slp-b p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-muted); flex: 1; }
+.slp-tag { align-self: flex-start; font: 600 11px 'Inter', sans-serif; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); }
+.slp-tag.now { border-color: var(--gold-soft); color: var(--gold); }
+.slp-tag.soon { border-style: dashed; }
+.slp-tag.inc { border-color: var(--slp-gold-line); color: var(--slp-ink); background: var(--slp-gold-bg); }
+.slp-free { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; margin-top: 12px; }
+.slp-free svg { color: var(--gold); flex: none; margin-top: 2px; }
+.slp-arch { display: grid; gap: 8px; }
+.slp-ev { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+.slp-ev div { flex: 1; min-width: 0; font-size: 13.5px; }
+.slp-ev small { display: block; color: var(--text-muted); font-size: 12.5px; }
+.slp-buy { border-color: var(--slp-gold-line); }
+.slp-soon { border: 1px solid var(--slp-gold-line); background: var(--slp-gold-bg); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+.slp-soon-h { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.slp-soon-h svg { color: var(--slp-gold); flex: none; }
+.slp-soon .slp-rows { margin: 6px 0 8px; }
+.slp-consents { margin-top: 12px; }
+.slp-ctitle { font-weight: 700; font-size: 13px; margin: 0 0 2px; }
+.slp-check.slp-need { outline: 2px solid #d64545; outline-offset: 3px; border-radius: 8px; background: rgba(214,69,69,.08); }
+.slp-msg { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #b42318; }
+[data-sl-theme="dark"] .slp-msg { color: #ff9b8f; }
+.slp-check { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; line-height: 1.45; margin: 8px 0; cursor: pointer; }
+.slp-check input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: var(--gold-fill); }
+.slp-legal { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; padding-left: 18px; margin: 6px 0 10px; }
+.slp-legal li { margin: 3px 0; }
+.slp-faq details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin: 0 0 8px; }
+.slp-faq summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 14px; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+.slp-faq summary::-webkit-details-marker { display: none; }
+.slp-faq summary::after { content: "+"; color: var(--text-muted); font-weight: 500; }
+.slp-faq details[open] summary::after { content: "\2212"; }
+.slp-faq details p { margin: 0; padding: 0 14px 12px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.slp-deco { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.slp-deco > div { border: 1px solid var(--slp-gold-line); border-radius: 12px; padding: 10px; text-align: center; font-size: 12.5px; background: var(--surface); }
+.slp-deco svg { max-width: 64px; height: auto; display: block; margin: 0 auto 4px; }
+.slp-deco small { display: block; color: var(--text-muted); }
+.slp-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9300; max-width: min(520px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 14px; background: #256846; color: #fff; font: 500 14px/1.4 Inter, system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+@media (max-width: 560px) { .slp-intro h1 { font-size: 26px; } .slp-in { padding: 16px 16px 40px; } .slp-rows div { flex-direction: column; gap: 2px; } .slp-rows dd { text-align: left; } }
+</style>
+<script id="sl-plus-js">
+/* SnakeList Plus - window.SL_PLUS (v6.65, Eduardo: "make Plus easier to see", a permanent Plus page, Plus per account).
+   Works all year, with or without the seasonal events (events/): the header "SnakeList Plus" button, a small home card
+   (closable; never a popup), the Plus page (#plus: price, benefits with what is live and what isn't, status, renewal date,
+   Manage subscription, event archive, FAQ) and the Plus badge in the account switcher.
+   WHO HAS PLUS: only the server says so - customers/{uid}/subscriptions (written by our stripeWebhook Cloud Function,
+   firebase/functions; nobody else may write there, firebase/firestore.rules) of the Firebase account signed in right now.
+   The state is cleared the moment the account changes (sl-account-switch / a new uid), so Plus never carries over to
+   another account. The account switcher's badge for accounts NOT in use is only a remembered label (sl-plus-known,
+   on this device) - it never unlocks anything.
+   API (for the Cabin, the cursor and others):
+     SL_PLUS.active()        true while the account in use has Plus (or the events preview's labelled TEST switch is on)
+     SL_PLUS.info()          { active, real, test, signedIn, checked, status, periodEnd, cancelAtPeriodEnd, sandbox }
+     SL_PLUS.on(fn)          fn(info) on every change (also the document event "sl-plus-changed")
+     SL_PLUS.open()          the Plus page;  SL_PLUS.knownFor(accountId)  the remembered label for another account
+   Payments: Subscribe calls the createCheckoutSession function, Manage subscription createPortalSession (Stripe's customer
+   portal). While events/config.js subscription.stripe.mode is "test" everything says TEST MODE (Stripe sandbox, no real money). */
+(function () {
+  "use strict";
+  if (window.SL_PLUS) return;
+  var D = document, W = window;
+  // used only until events/config.js (the one place for the price and Stripe ids) has loaded
+  var DEF = { name: "SnakeList Plus", currency: "EUR", price: 4.99, interval: "year", intervalCount: 1, priceAnnounced: true,
+    customersCollection: "customers", activeStatuses: ["active", "trialing"], stripe: { priceId: "", mode: "test", backend: "functions", region: "europe-west1" } };
+  function cfg() { var c = W.SL_EVENTS_CONFIG; return (W.SL_EVENTS && W.SL_EVENTS.cfg && W.SL_EVENTS.cfg.subscription) || (c && c.subscription) || DEF; }
+  function evCfg() { return (W.SL_EVENTS && W.SL_EVENTS.cfg) || W.SL_EVENTS_CONFIG || null; }
+  var cfgP = null;
+  function loadCfg() {
+    if (W.SL_EVENTS_CONFIG) return Promise.resolve();
+    if (cfgP) return cfgP;
+    cfgP = new Promise(function (res) {
+      var t = 0, w = setInterval(function () { if (W.SL_EVENTS_CONFIG || ++t > 6) { clearInterval(w); if (W.SL_EVENTS_CONFIG) return res(); var s = D.createElement("script"); s.src = new URL("events/config.js", location.href).href; s.onload = s.onerror = function () { res(); }; D.head.appendChild(s); } }, 250);
+    });
+    return cfgP;
+  }
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var IC = {
+    crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    cursor: '<path d="M5 3l14 7-6 2-2 6z"/>', gift: '<rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S12 8 12 8zm0 0c2-4 6-4 6-1.5S12 8 12 8z"/>',
+    door: '<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14 12h.01"/>', skip: '<path d="M5 5v14l9-7zM16 5v14"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    archive: '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>', ad: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 5l18 14"/>',
+    snake: '<path d="M5 19c-2-3 1-6 5-5s7-1 6-4-5-3-6-1"/><path d="M10 9c-1-2 1-4 3-4s3 2 2 3"/>', back: '<path d="M15 6l-6 6 6 6"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
+  };
+  function ic(n, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 16) + '" height="' + (s || 16) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || IC.crown) + "</svg>"; }
+  function money(v) { var c = cfg(); try { return new Intl.NumberFormat(undefined, { style: "currency", currency: c.currency || "EUR" }).format(v); } catch (e) { return "€" + Number(v).toFixed(2); } }
+  function per() { var c = cfg(); return (c.intervalCount > 1 ? c.intervalCount + " " : "") + (c.interval || "year") + (c.intervalCount > 1 ? "s" : ""); }
+  function day(t) { try { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return new Date(t).toDateString(); } }
+  function now() { var E = W.SL_EVENTS, t = E && E.time && E.time.now ? E.time.now() : null; return t == null ? Date.now() : t; }
+  function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function inArtifact() { return !!(W.claude && W.claude.use); }
+
+  /* ---------------- whose Plus: the Firebase account in use, read from the server ---------------- */
+  var S = { uid: null, acct: null, real: false, status: "", end: null, cancel: false, live: null, checked: false, unsub: null };
+  function fbUser() { var F = W.SL_FB; try { return F && F.user ? F.user() : null; } catch (e) { return null; } }
+  function curAcct() { try { var a = W.SL_ACCOUNTS && W.SL_ACCOUNTS(); return a ? a.cur : null; } catch (e) { return null; } }
+  function tms(t) { return t && t.toMillis ? t.toMillis() : typeof t === "number" ? t : t && t.seconds ? t.seconds * 1000 : null; }
+  function reset(uid) {
+    if (S.unsub) { try { S.unsub(); } catch (e) {} }
+    S.unsub = null; S.uid = uid; S.acct = curAcct(); S.real = false; S.status = ""; S.end = null; S.cancel = false; S.live = null; S.checked = !uid;
+  }
+  function watch(uid) {
+    var F = W.SL_FB; if (!F || !F.load) return;
+    F.load().then(function (db) {
+      if (S.uid !== uid) return;
+      var c = cfg(), q = db.collection(c.customersCollection || "customers").doc(uid).collection("subscriptions").where("status", "in", c.activeStatuses || ["active", "trialing"]);
+      var off = q.onSnapshot(function (snap) {
+        if (S.uid !== uid) return;
+        var t = now(), best = null;
+        snap.forEach(function (d) {
+          var x = (d.data && d.data()) || {}, pe = tms(x.current_period_end);
+          if (pe != null && pe <= t) return;   // a period that is over (the webhook updates it - this is only a safety net)
+          if (!best || (pe || Infinity) > (best.pe || 0)) best = { pe: pe, st: x.status || "active", cancel: !!x.cancel_at_period_end, live: x.livemode == null ? null : !!x.livemode };
+        });
+        S.real = !!best; S.end = best ? best.pe : null; S.status = best ? best.st : ""; S.cancel = best ? best.cancel : false; S.live = best ? best.live : null; S.checked = true;
+        remember();
+        changed();
+      }, function () { if (S.uid !== uid) return; S.real = false; S.checked = true; changed(); });
+      if (S.uid === uid) S.unsub = off; else try { off(); } catch (e) {}
+    }).catch(function () {});
+  }
+  // the label shown on this account in the account switcher (only for the account it was read for, on this device)
+  function remember() {
+    var id = S.acct; if (!id || id !== curAcct()) return;
+    var k = ls("sl-plus-known") || {};
+    if (S.real) k[id] = { plus: true, until: S.end, at: Date.now() }; else delete k[id];
+    ls("sl-plus-known", Object.keys(k).length ? k : null);   // (tools/events_loader.js: any key here keeps the events' files loading)
+  }
+  function knownFor(id) {
+    if (!id) return null;
+    if (id === curAcct() && S.uid) return mine() ? { plus: true, until: S.end } : null;
+    var r = (ls("sl-plus-known") || {})[id];
+    return r && r.plus && (r.until == null || r.until > Date.now()) ? r : null;
+  }
+  function testMode() { var E = W.SL_EVENTS; try { return !!(E && E.testMode && E.testMode()); } catch (e) { return false; } }
+  function sandbox() { var s = cfg().stripe; return !s || s.mode !== "live"; }
+  // the subscription counts only for the account it was read for, while it is still the one in use (checked on every
+  // call, so even the moment between a switch and the next look-up never shows the old account's Plus)
+  function mine() { var u = fbUser(); return S.real && !!u && u.uid === S.uid && S.acct === curAcct(); }
+  function info() {
+    var r = mine();
+    return { active: r || testMode(), real: r, test: testMode(), signedIn: !!S.uid, checked: S.checked, status: r ? S.status : "", periodEnd: r ? S.end : null,
+      cancelAtPeriodEnd: r && S.cancel, sandbox: sandbox() || S.live === false, uid: S.uid };
+  }
+  var fns = [], last = "";
+  function changed(force) {
+    var i = info(), k = JSON.stringify(i);
+    if (k === last && !force) return; last = k;
+    fns.slice().forEach(function (f) { try { f(i); } catch (e) { console.error(e); } });
+    try { D.dispatchEvent(new CustomEvent("sl-plus-changed", { detail: i })); } catch (e) {}
+    paintChip(); paintCard(); render();
+  }
+  function tick() { var u = fbUser(), id = u ? u.uid : null; if (id !== S.uid) { reset(id); if (id) watch(id); changed(); } else if (S.acct !== curAcct() && id) { reset(id); watch(id); changed(); } }
+  // switching accounts: everything of the old account is dropped at once (before the new one has even loaded)
+  D.addEventListener("sl-account-switch", function () { reset(null); changed(); setTimeout(tick, 0); });
+  D.addEventListener("sl-account-changed", function () { setTimeout(tick, 0); });
+  setInterval(tick, 1500); setTimeout(tick, 0);
+  setInterval(function () { changed(); }, 5000);   // the TEST switch (events preview) and a period running out
+
+  /* ---------------- the header button and the home card ---------------- */
+  function paintChip() {
+    var row = D.querySelector(".sl-header .hdr-actions"); if (!row) return;
+    var b = D.getElementById("slp-chip");
+    if (!b) {
+      b = D.createElement("button"); b.type = "button"; b.id = "slp-chip"; b.className = "slp-chip";
+      b.addEventListener("click", function () { open(); });
+      var auth = row.querySelector(".auth-btn"); row.insertBefore(b, auth || row.firstChild);
+    }
+    var a = info().active, h = ic("crown", 15) + (a ? '<span class="slp-l">You have Plus</span><span class="slp-s">Plus</span>' : '<span class="slp-l">SnakeList Plus</span><span class="slp-s">Plus</span>');
+    if (b.innerHTML !== h) b.innerHTML = h;
+    b.setAttribute("aria-label", a ? "SnakeList Plus - you have Plus. See your benefits and renewal date" : "SnakeList Plus - see what it adds");
+    b.classList.toggle("is-member", a);
+  }
+  var CARD_OFF = "sl-plus-card-off";
+  function paintCard() {
+    var sub = D.querySelector(".sl-header .sl-sub"); if (!sub) return;
+    var c = D.getElementById("slp-card");
+    if (!c) {
+      c = D.createElement("div"); c.id = "slp-card"; c.className = "slp-card"; c.setAttribute("role", "region"); c.setAttribute("aria-label", "SnakeList Plus");
+      c.addEventListener("click", function (e) {
+        var t = e.target.closest("[data-slp]"); if (!t) return;
+        if (t.getAttribute("data-slp") === "open") open();
+        if (t.getAttribute("data-slp") === "hide") { ls(CARD_OFF, { at: Date.now(), m: info().active ? 1 : 0 }); c.hidden = true; }
+      });
+      sub.parentNode.appendChild(c);
+    }
+    var i = info(), off = ls(CARD_OFF);
+    // "Not now" keeps it closed for 60 days (members: until their status changes)
+    c.hidden = !!(off && ((off.m ? 1 : 0) === (i.active ? 1 : 0)) && Date.now() - off.at < 60 * 864e5);
+    var h = i.active
+      ? '<span class="slp-cic">' + ic("crown", 20) + '</span><div class="slp-ctx"><b>You have SnakeList Plus</b>' + (i.test && !i.real ? " (test switch)" : "") + "<small>" +
+        (i.real && i.periodEnd ? (i.cancelAtPeriodEnd ? "Ends on " : "Renews on ") + esc(day(i.periodEnd)) + ". " : "") + "Thank you for supporting SnakeList!</small></div>" +
+        '<div class="slp-cbtns"><button type="button" class="slp-btn" data-slp="open">Your benefits</button><button type="button" class="slp-x" data-slp="hide" aria-label="Hide this card">Hide</button></div>'
+      : '<span class="slp-cic">' + ic("crown", 20) + '</span><div class="slp-ctx"><b>SnakeList Plus</b> &middot; ' + esc(money(cfg().price)) + " a " + esc(per()) +
+        "<small>Any snake as your cursor, seasonal extras and early access to events &mdash; and you help keep SnakeList going. Everything else stays free.</small></div>" +
+        '<div class="slp-cbtns"><button type="button" class="slp-btn gold" data-slp="open">See Plus</button><button type="button" class="slp-x" data-slp="hide">Not now</button></div>';
+    if (c.innerHTML !== h) c.innerHTML = h;
+  }
+
+  /* ---------------- the Plus page ---------------- */
+  // what Plus gives - with what is live NOW said honestly (Eduardo: never advertise something unfinished as available)
+  function benefits() {
+    var E = evCfg(), t = now(), ev = function (id) { return E && (E.events || []).filter(function (e) { return e.id === id; })[0]; };
+    var x = ev("xmas2026"), xOn = x && t < Date.parse(x.end) + 864e5, nextEarly = null;
+    // the cursor menu comes with the seasonal events' files (events/cursor.js): "available now" only where it is here
+    var curTag = W.SL_EVENTS && W.SL_EVENTS.cursor ? ["now", "Available now · computers with a mouse"] : ["", "With seasonal events · computers with a mouse"];
+    (E && E.events || []).forEach(function (e) { if (e.earlyAccess && Date.parse(e.earlyAccess) > t && (!nextEarly || Date.parse(e.earlyAccess) < Date.parse(nextEarly.earlyAccess))) nextEarly = e; });
+    return [
+      ["snake", "Any snake as your cursor", "Pick any of SnakeList’s 4,000+ species as your mouse pointer — it wears a Santa hat at Christmas and a party hat at New Year.", curTag],
+      ["cursor", "The full cursor studio", "Every pointer style, colour, trail, click and hover effect, saved to your account. Cursors earned with achievements stay free for everyone.", curTag],
+      ["gift", "Exclusive seasonal decorations", "Premium Cabin decorations, like the Diamond Snake Ornament and the Aurora Borealis background.", xOn ? ["now", "Available now · Christmas 2026"] : ["soon", "Next seasonal event"]],
+      ["door", "Extra Advent rewards + 10 skips", "A bonus reward behind every Advent door (three on special days) and up to 10 extra skips to recover or reserve days.", xOn ? ["now", "Christmas 2026 only"] : ["soon", "Next Advent Calendar"]],
+      ["clock", "Early access to events", "Seasonal events open for you before everyone else (Advent doors still follow the calendar).", nextEarly ? ["", "Next: " + nextEarly.short + ", from " + day(Date.parse(nextEarly.earlyAccess))] : ["soon", "With the next event"]],
+      ["archive", "Revisit past events", "Look back at seasonal events after they end. Rewards you didn’t earn during an event can’t be claimed later — with or without Plus.", ["soon", x && t < Date.parse(x.end) ? "From 1 January 2027 (Christmas 2026)" : "Available"]],
+      ["ad", "Ad-free SnakeList", "Planned. SnakeList doesn’t show ads to anyone yet, so there is nothing to remove today.", ["soon", "Planned · not available yet"]]
+    ];
+  }
+  function pub() { var E = W.SL_EVENTS; return E ? !!E.pub : !(W.SL_EV && W.SL_EV.on); }
+  var ADM = { uid: null, ok: false, asked: false };
+  function isTester() {
+    var u = fbUser(); if (!u) return false;
+    if (ADM.uid !== u.uid) { ADM.uid = u.uid; ADM.ok = false; ADM.asked = false; }
+    if (!ADM.asked) { ADM.asked = true; W.SL_FB.load().then(function (db) { return db.collection("admins").doc(u.uid).get(); }).then(function (d) { if (ADM.uid === u.uid && d && d.exists && !ADM.ok) { ADM.ok = true; render(); } }, function () {}); }
+    return ADM.ok || !!(W.SL_FB && W.SL_FB.isCreator && W.SL_FB.isCreator());
+  }
+  // "ok" = checkout opens; "testing" = sandbox on the public site, only test (admin) accounts may buy;
+  // "off" = no backend / price configured; "artifact" = a copy outside snakelist.com
+  function payState() {
+    var s = cfg().stripe;
+    if (inArtifact()) return "artifact";
+    if (!(s && s.backend === "functions" && /^price_\w+$/.test(s.priceId || ""))) return "off";
+    return s.mode === "live" || !pub() || isTester() ? "ok" : "testing";
+  }
+  function canBuy() { var s = cfg().stripe; return !!(s && s.backend === "functions" && /^price_\w+$/.test(s.priceId || "")) && !inArtifact() && (s.mode === "live" || !pub() || isTester()); }
+  function modeHtml() {
+    return sandbox() ? '<span class="slp-pill test">' + ic("lock", 13) + " Test mode &middot; Stripe sandbox &middot; no real money</span>"
+      : '<span class="slp-pill live">' + ic("lock", 13) + " Secure payment by Stripe</span>";
+  }
+  function statusHtml(i) {
+    var who = W.SL_FB && W.SL_FB.appUser ? W.SL_FB.appUser() : null, name = who && who.name ? who.name : "";
+    if (i.real) {
+      var st = i.status === "trialing" ? "Trial" : i.cancelAtPeriodEnd ? "Cancelled — active until it ends" : "Active";
+      return '<div class="slp-panel slp-status"><h3>' + ic("crown", 18) + " You have Plus</h3><dl class=\"slp-rows\">" +
+        (name ? "<div><dt>Account</dt><dd>" + esc(name) + "</dd></div>" : "") +
+        "<div><dt>Status</dt><dd>" + esc(st) + "</dd></div>" +
+        (i.periodEnd ? "<div><dt>" + (i.cancelAtPeriodEnd ? "Plus ends on" : "Renews on") + "</dt><dd>" + esc(day(i.periodEnd)) + "</dd></div>" : "") +
+        "<div><dt>Plan</dt><dd>" + esc(money(cfg().price)) + " / " + esc(per()) + "</dd></div></dl>" +
+        (i.sandbox ? '<div class="slp-note warn"><b>Sandbox subscription.</b> This is a Stripe test subscription &mdash; no real money was charged.</div>' : "") +
+        '<button type="button" class="slp-btn pri" data-act="portal" style="width:100%">Manage subscription</button>' +
+        '<p class="slp-muted" style="margin-top:8px">Opens Stripe’s secure page to cancel, change your card or see receipts. ' + (i.cancelAtPeriodEnd ? "You keep Plus until the date above; nothing more is charged." : "It renews by itself on the date above unless you cancel.") + "</p></div>";
+    }
+    if (i.test) return '<div class="slp-panel slp-status"><h3>' + ic("crown", 18) + ' TEST MODE</h3><p class="slp-muted">The events preview’s test switch is on: Plus extras are unlocked in this browser only. <b>This is not a real subscription</b> and nothing was paid.</p></div>';
+    if (!i.signedIn) return '<div class="slp-panel slp-status"><h3>Your Plus status</h3><p class="slp-muted" style="margin-bottom:12px">' + (name ? "Signed in as " + esc(name) + " &mdash; connecting to your account… Your Plus status shows here in a moment." : "Plus belongs to a SnakeList account. Sign in to subscribe or to see your status and renewal date.") + "</p>" +
+      (name ? "" : '<button type="button" class="slp-btn pri" data-act="signin" style="width:100%">Sign in</button>') + "</div>";
+    return '<div class="slp-panel slp-status"><h3>Your Plus status</h3><p class="slp-muted">' + (i.checked ? (name ? esc(name) + " doesn’t" : "This account doesn’t") + " have Plus yet." : "Checking…") +
+      "</p><p class=\"slp-muted\" style=\"margin-top:8px\">Plus is linked to one account: other accounts on this device don’t get it.</p></div>";
+  }
+  function archiveHtml(i) {
+    var E = evCfg(), t = now(), list = E ? (E.events || []).filter(function (e) { return !e.meta && Date.parse(e.end) <= t; }) : [];
+    var x = E && (E.events || []).filter(function (e) { return e.id === "xmas2026"; })[0];
+    var h = '<div class="slp-sec"><h3>' + ic("archive", 18) + " Event archive</h3>";
+    h += '<p class="slp-muted" style="margin-bottom:10px">Plus members can revisit seasonal events after they end and see everything they collected. <b>Rewards that weren’t earned during an event stay locked</b> &mdash; nobody can claim them afterwards, with or without Plus. Free event rewards (like New Year’s) stay free for everyone during their event.</p>';
+    if (!list.length) return h + '<div class="slp-ev">' + ic("clock", 18) + "<div><b>Nothing archived yet</b><small>" + (x ? "Christmas 2026 joins the archive when it ends on " + esc(day(Date.parse(x.end))) + "." : "Events join the archive when they end.") + "</small></div></div></div>";
+    return h + '<div class="slp-arch">' + list.map(function (e) {
+      return '<div class="slp-ev">' + ic("archive", 18) + "<div><b>" + esc(e.name) + "</b><small>Ended " + esc(day(Date.parse(e.end) - 1)) + " &middot; view only</small></div>" +
+        (!i.active ? '<span class="slp-tag">' + ic("lock", 11) + " Plus</span>" : canRevisit(e.id) ? '<button type="button" class="slp-btn" data-act="revisit" data-ev="' + esc(e.id) + '">Revisit</button>'
+          : '<span class="slp-tag soon">Not ready yet</span>') + "</div>";
+    }).join("") + "</div></div>";
+  }
+  function decoHtml(i) {
+    var E = W.SL_EVENTS, C = evCfg(); if (!E || !E.art || !E.art.item || !C || !C.premium) return "";
+    return '<div class="slp-sec"><h3>Premium decorations</h3><div class="slp-deco">' + C.premium.map(function (p) {
+      return "<div>" + E.art.item(p) + "<b>" + esc(p.name) + "</b><small>" + (i.active ? "Unlocked" : ic("lock", 10) + " Plus") + "</small></div>";
+    }).join("") + "</div></div>";
+  }
+  function buyHtml(i) {
+    var c = cfg(), r = c.refund || {}, full = 'style="width:100%;margin-top:6px"', st = payState();
+    var h = '<div class="slp-sec"><div class="slp-panel slp-buy"><h3>' + ic("crown", 18) + " Get SnakeList Plus</h3>" +
+      '<p class="slp-muted">' + esc(money(c.price)) + " / " + esc(per()) + ", billed once a " + esc(per()) + ". " + esc(c.renewal || "Renews automatically until you cancel.") + " Any VAT is shown at checkout before you pay.</p>";
+    if (st !== "ok") {
+      // an honest status instead of a dead "coming soon" button
+      var rows = st === "artifact"
+        ? [["Where", "Only on snakelist.com"], ["Here", "This copy of SnakeList can’t take payments"]]
+        : st === "testing"
+        ? [["Status", "Being tested (Stripe test mode)"], ["Who can buy now", "Nobody yet &mdash; only test accounts, with test money"], ["Opens to everyone", "When real payments are switched on"]]
+        : [["Status", "Payments not switched on yet"], ["Opens to everyone", "When real payments are switched on"]];
+      return h + (r.lines ? '<ul class="slp-legal">' + r.lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
+        '<div class="slp-soon" role="status"><div class="slp-soon-h">' + ic("clock", 16) +
+        (st === "artifact" ? " Payments work on snakelist.com" : " Plus isn’t on sale yet &mdash; it’s being tested") + "</div>" +
+        '<dl class="slp-rows">' + rows.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("") + "</dl>" +
+        '<p class="slp-muted">' + (st === "artifact" ? "Open <b>snakelist.com</b> to see Plus there. "
+          : "Nothing can be bought or charged until then. ") + "Everything else in SnakeList stays free for everyone.</p></div></div></div>";
+    }
+    h += (sandbox() ? '<div class="slp-note warn"><b>Test mode.</b> Payments use Stripe’s sandbox: no real money is charged. Test card: 4242 4242 4242 4242, any future date, any CVC.</div>' : "") +
+      (r.lines ? '<ul class="slp-legal">' + r.lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "");
+    if (!S.uid) return h + '<button type="button" class="slp-btn gold" data-act="signin" ' + full + ">Sign in to subscribe</button><p class=\"slp-muted\" style=\"margin-top:6px\">Plus is linked to your SnakeList account, so you need to be signed in.</p></div></div>";
+    h += '<div class="slp-consents"><p class="slp-ctitle">Before you subscribe, tick both boxes:</p>' +
+      '<label class="slp-check"><input type="checkbox" data-consent="start"> <span>' + esc(r.consentStart || "I want my subscription to start immediately, before the 14-day withdrawal period ends.") + "</span></label>" +
+      '<label class="slp-check"><input type="checkbox" data-consent="lose"> <span>' + esc(r.consentLose || "I understand that, because it starts immediately, I lose my right of withdrawal once the digital content has been supplied.") + "</span></label></div>";
+    h += '<button type="button" class="slp-btn gold" data-act="buy" ' + (busy ? 'aria-disabled="true" ' : "") + full + ">" + ic("crown") + (busy ? "Opening secure checkout…" : "Subscribe for " + esc(money(c.price)) + " / " + esc(per())) + "</button>" +
+      '<p class="slp-msg" role="status" aria-live="polite"' + (buyMsg ? "" : " hidden") + ">" + esc(buyMsg) + "</p>" +
+      '<p class="slp-muted" style="margin-top:6px">You pay on Stripe’s secure page. You’ll see the final price and any tax before paying and get a confirmation email.</p>';
+    return h + "</div></div>";
+  }
+  function faqHtml() {
+    var c = cfg();
+    var q = [
+      ["How much is it?", money(c.price) + " a " + per() + ", paid once a " + per() + ". It renews automatically until you cancel. There are no other plans or hidden costs."],
+      ["How do I cancel?", c.cancellation || "Cancel any time from Manage subscription. You keep your benefits until the end of the period you already paid for; nothing more is charged."],
+      ["What happens when Plus ends?", c.afterExpiry || "Everything you earned stays yours. Plus extras switch off and your choices are kept."],
+      ["Can I claim rewards from an event I missed?", "No. Plus lets you revisit past events, but limited-time rewards can only be earned while their event is on. This keeps them fair for everyone."],
+      ["Does Plus work on all my accounts?", "No - Plus belongs to the account that subscribed. If you switch accounts in SnakeList, only the account with Plus has it (the account list shows a Plus badge next to it)."],
+      ["Is this a real payment right now?", sandbox() ? "Not yet. SnakeList Plus is in TEST MODE (Stripe’s sandbox): no real money can be charged, and only test accounts can try it. Real payments start once a parent has finished setting them up." : "Yes. Payments are taken by Stripe; SnakeList never sees your card."],
+      ["Is everything else still free?", c.alwaysFree || "Yes. Every snake, photo, map, sighting, quiz and achievement in SnakeList stays free."]
+    ];
+    return '<div class="slp-sec slp-faq"><h3>Questions</h3>' + q.map(function (x) { return "<details><summary>" + esc(x[0]) + "</summary><p>" + esc(x[1]) + "</p></details>"; }).join("") + "</div>";
+  }
+  function promoHtml() {
+    var E = W.SL_EVENTS; if (!E || !E.event) return "";
+    var ev = E.event("anniversary2027"); if (!ev || !ev.promo) return "";
+    var pm = ev.promo, t = E.time.now(), inWin = t != null && t >= E.ms(ev.start) && t < E.ms(ev.end), before = t == null || t < E.ms(ev.start);
+    var claimed = ls("sl-ev-promo:" + pm.id + ":" + (S.uid || "-"));
+    var btn = !S.uid ? '<button type="button" class="slp-btn" aria-disabled="true">Sign in to claim (once per account)</button>'
+      : claimed ? '<button type="button" class="slp-btn" aria-disabled="true">' + ic("check") + "Claimed</button>"
+      : inWin ? '<button type="button" class="slp-btn pri" data-act="promo">Claim ' + esc(pm.label) + "</button>"
+      : '<button type="button" class="slp-btn" aria-disabled="true">' + (before ? "Opens " + esc(day(E.ms(ev.start))) : "This promotion has ended") + "</button>";
+    return '<div class="slp-sec"><h3>' + esc(ev.name) + '</h3><div class="slp-note"><b>' + esc(pm.label) + "</b><br>" + esc(pm.disclosure) + '<div style="margin-top:8px">' + btn + "</div></div></div>";
+  }
+  function testHtml(i) {
+    if (pub() || !W.SL_EVENTS || !W.SL_EVENTS.setTestMode) return "";
+    return '<div class="slp-sec"><div class="slp-note warn"><b>Preview test switch</b> &mdash; pretend to be a subscriber. TEST MODE, not a real subscription: only in this preview and this browser; it never changes your account. ' +
+      '<button type="button" class="slp-btn" data-act="test" aria-pressed="' + i.test + '" style="margin-top:6px">' + (i.test ? "On" : "Off") + "</button></div></div>";
+  }
+  function html() {
+    var i = info(), c = cfg();
+    var tag = function (t) { return i.active && t[0] !== "soon" ? '<span class="slp-tag inc">' + ic("check", 11) + " Included &middot; " + esc(t[1]) + "</span>" : '<span class="slp-tag ' + t[0] + '">' + esc(t[1]) + "</span>"; };
+    return '<div class="slp-hero"><div class="slp-panel slp-intro"><p class="slp-k">SnakeList Plus</p><h1>' + (i.active ? "Thanks for being a Plus member" : "More SnakeList, and a way to support it") + "</h1>" +
+      "<p>Plus adds extras for snake fans &mdash; your favourite snake as a cursor, seasonal decorations, more Advent rewards and early access to events. Every snake, photo, map and quiz stays free for everyone.</p>" +
+      '<div class="slp-price"><b>' + esc(money(c.price)) + '</b><span class="slp-muted">/ ' + esc(per()) + "</span></div>" +
+      '<p class="slp-muted">One yearly payment &middot; renews automatically &middot; cancel any time</p>' +
+      '<div class="slp-pills">' + modeHtml() + (i.active ? '<span class="slp-pill on">' + ic("check", 13) + (i.real ? " Plus is active on this account" : " TEST MODE &mdash; not a real subscription") + "</span>" : "") + "</div></div>" +
+      statusHtml(i) + "</div>" +
+      '<div class="slp-sec"><h3>What you get</h3><div class="slp-ben">' + benefits().map(function (b) {
+        return '<div class="slp-b"><span class="slp-bi">' + ic(b[0], 18) + "</span><b>" + esc(b[1]) + "</b><p>" + esc(b[2]) + "</p>" + tag(b[3]) + "</div>";
+      }).join("") + '</div><p class="slp-free">' + ic("heart", 16) + "<span>" + esc(c.alwaysFree || "Every snake, photo, map, sighting, quiz and achievement in SnakeList stays free. A subscription only adds extras.") + "</span></p></div>" +
+      decoHtml(i) + archiveHtml(i) + (i.real ? "" : buyHtml(i)) + promoHtml() + faqHtml() + testHtml(i);
+  }
+  var P = null, scrollY0 = 0;
+  function build() {
+    P = D.createElement("div"); P.id = "sl-plus-page"; P.hidden = true; P.setAttribute("role", "dialog"); P.setAttribute("aria-modal", "true"); P.setAttribute("aria-labelledby", "slp-title");
+    P.innerHTML = '<div class="slp-top"><button type="button" class="slp-btn" data-act="close">' + ic("back") + 'Back</button><h2 id="slp-title">' + ic("crown", 18) + 'SnakeList Plus</h2></div><div class="slp-scroll"><div class="slp-in"></div></div>';
+    D.body.appendChild(P);
+    P.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-act]"); if (!a) return;
+      var w = a.getAttribute("data-act");
+      if (w === "close") close();
+      if (w === "buy") {
+        var miss = P.querySelector("[data-consent]:not(:checked)");
+        if (!canBuy()) toast("Plus isn’t on sale yet - nothing was charged.");
+        else if (miss) needConsent(miss);
+        else checkout(a);
+      }
+      if (w === "signin") { close(); setTimeout(function () { var o = D.querySelector('.auth-btn[data-auth="open"]'); if (o) o.click(); }, 50); }
+      if (w === "portal") portal(a);
+      if (w === "test" && W.SL_EVENTS) { W.SL_EVENTS.setTestMode(!W.SL_EVENTS.testMode()); changed(true); }
+      if (w === "promo") claimPromo();
+      if (w === "revisit") revisit(a.getAttribute("data-ev"));
+    });
+    P.addEventListener("change", function (e) {
+      var c = e.target.closest && e.target.closest("[data-consent]"); if (!c) return;
+      if (c.checked) c.closest(".slp-check").classList.remove("slp-need");
+      if (!P.querySelector("[data-consent]:not(:checked)")) setMsg("");
+    });
+    P.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(); } });
+  }
+  function render() {
+    if (!P || P.hidden) return;
+    var box = P.querySelector(".slp-in"), sc = P.querySelector(".slp-scroll"), y = sc.scrollTop;
+    var keep = {}; P.querySelectorAll("[data-consent]").forEach(function (c) { keep[c.getAttribute("data-consent")] = c.checked; });
+    box.innerHTML = html(); sc.scrollTop = y;
+    P.querySelectorAll("[data-consent]").forEach(function (c) { if (keep[c.getAttribute("data-consent")]) c.checked = true; });
+  }
+  var lastFocus = null;
+  function open() {
+    if (!P) build();
+    if (W.SL_EVENTS && W.SL_EVENTS.closePanels) try { W.SL_EVENTS.closePanels(); } catch (e) {}
+    D.querySelectorAll(".sl-ev-dlg").forEach(function (d) { if (d.close) try { d.close(); } catch (e) {} });
+    var was = !P.hidden; lastFocus = D.activeElement;
+    P.hidden = false; D.documentElement.classList.add("slp-on"); render();
+    if (!was) {
+      P.querySelector(".slp-scroll").scrollTop = 0;
+      try { if (location.hash !== "#plus") history.pushState({ slPlus: 1 }, "", location.pathname + location.search + "#plus"); } catch (e) {}
+      try { P.querySelector('[data-act="close"]').focus({ preventScroll: true }); } catch (e) {}
+    }
+    loadCfg().then(function () { render(); paintCard(); });
+    return P;
+  }
+  function close(fromHistory) {
+    if (!P || P.hidden) return;
+    P.hidden = true; D.documentElement.classList.remove("slp-on");
+    if (!fromHistory) { try { if (history.state && history.state.slPlus) history.back(); else if (location.hash === "#plus") history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} }
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  W.addEventListener("popstate", function () { if (location.hash !== "#plus") close(true); else if (!P || P.hidden) open(); });
+  // only Christmas 2026 has something to look back at so far: its Advent Calendar, read-only once it has closed
+  function canRevisit(id) { var E = W.SL_EVENTS; return id === "xmas2026" && !!(E && E.advent && E.advent.open); }
+  function revisit(id) {
+    var E = W.SL_EVENTS, i = info();
+    if (!i.active) return toast("Revisiting past events is a Plus benefit.");
+    if (id === "xmas2026" && E && E.advent && E.advent.open) { close(); setTimeout(function () { E.advent.open(); }, 80); return; }
+    toast("This event’s archive isn’t ready yet.");
+  }
+  function toast(m) {
+    var E = W.SL_EVENTS; if (E && E.toast) return E.toast(esc(m));
+    var t = D.createElement("div"); t.className = "slp-toast"; t.setAttribute("role", "status"); t.textContent = m; D.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 4500);
+  }
+
+  /* ---------------- payments (our Cloud Functions; never a fake activation) ---------------- */
+  var busy = false, buyMsg = "", payRun = 0, OFF = "Payments aren’t switched on yet - nothing was charged.", fnP = null;
+  function setMsg(m) {
+    buyMsg = m || "";
+    var el = P && P.querySelector(".slp-msg"); if (el) { el.textContent = buyMsg; el.hidden = !buyMsg; }
+  }
+  // the two consent ticks are easy to miss: point at the first missing one instead of only a toast
+  function needConsent(miss) {
+    P.querySelectorAll("[data-consent]").forEach(function (c) { c.closest(".slp-check").classList.toggle("slp-need", !c.checked); });
+    setMsg("Tick both boxes above first. The law needs them because Plus starts straight away.");
+    try { miss.closest(".slp-check").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { miss.scrollIntoView(); }
+    try { miss.focus({ preventScroll: true }); } catch (e) { miss.focus(); }
+  }
+  function fnsReady() {
+    if (fnP) return fnP;
+    fnP = W.SL_FB.load().then(function () {
+      if (firebase.functions) return;
+      return new Promise(function (res, rej) {
+        var sc = D.createElement("script"); sc.src = "https://www.gstatic.com/firebasejs/" + (firebase.SDK_VERSION || "10.12.5") + "/firebase-functions-compat.js";
+        var t = setTimeout(function () { rej({ code: "functions/deadline-exceeded" }); }, 20000);
+        sc.onload = function () { clearTimeout(t); if (firebase.functions) res(); else rej({ code: "functions/unavailable" }); };
+        sc.onerror = function () { clearTimeout(t); rej({ code: "functions/network" }); }; D.head.appendChild(sc);
+      });
+    }).then(function () { return firebase.app().functions((cfg().stripe || {}).region || "europe-west1"); });
+    fnP.catch(function () { fnP = null; });
+    return fnP;
+  }
+  function callFn(name, data) { return fnsReady().then(function (f) { return f.httpsCallable(name, { timeout: 30000 })(data); }).then(function (r) { return (r && r.data) || {}; }); }
+  // a function that isn't deployed yet shows up as not-found, or (no CORS headers on Google's 404) as a bare "internal"
+  function why(e, what) {
+    var c = String((e && e.code) || "").replace(/^functions\//, ""), m = (e && e.message) || "";
+    if (!c || c === "not-found" || c === "unavailable" || c === "unimplemented" || (c === "internal" && /^internal$/i.test(m))) return OFF;
+    if (c === "already-exists") return "You already have SnakeList Plus on this account - nothing was charged.";
+    if (c === "unauthenticated") return "Please sign in again, then try once more. Nothing was charged.";
+    if (c === "deadline-exceeded") return what + " took too long to open - please try again. Nothing was charged.";
+    if (c === "network") return what + " couldn't load - check your internet connection and try again. Nothing was charged.";
+    if (c === "invalid-argument" && m) return m.replace(/\.?$/, ".") + " Nothing was charged.";
+    if (c === "permission-denied" || c === "failed-precondition") return (m || OFF).replace(/\.?$/, ".").replace(/ - nothing was charged\.$/, ".") + " Nothing was charged.";
+    return what + " couldn't start" + (m && !/^internal$/i.test(m) ? ": " + m.replace(/\.$/, "") : "") + ". Nothing was charged.";
+  }
+  function rid() {
+    var a = new Uint8Array(12), s = "";
+    try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < a.length; i++) a[i] = Math.random() * 256; }
+    for (var j = 0; j < a.length; j++) s += ("0" + a[j].toString(16)).slice(-2);
+    return "req_" + s;
+  }
+  function here() { return location.href.split("#")[0].split("?")[0]; }
+  function checkout(btn) {
+    if (!S.uid || busy) return;
+    var run = ++payRun, dog = 0;
+    busy = true; setMsg(""); btn.setAttribute("aria-disabled", "true"); btn.textContent = "Opening secure checkout…";
+    // never stay stuck on "Opening secure checkout…": give up after 45 s, or 20 s after a redirect that didn't happen
+    var done = function (msg) { if (run !== payRun) return; payRun++; clearTimeout(dog); busy = false; buyMsg = msg || ""; render(); if (msg) toast(msg); };
+    dog = setTimeout(function () { done("Checkout took too long to open - please try again. Nothing was charged."); }, 45000);
+    callFn("createCheckoutSession", { priceId: cfg().stripe.priceId, successUrl: here() + "?plus=success", cancelUrl: here() + "?plus=cancel", requestId: rid(), consents: { start: true, lose: true } })
+      .then(function (d) {
+        if (run !== payRun) return;
+        if (d.url && /^https:\/\/checkout\.stripe\.com\//.test(d.url)) {
+          clearTimeout(dog); dog = setTimeout(function () { done("Stripe’s page didn’t open - please try again. Nothing was charged."); }, 20000);
+          location.assign(d.url);
+        } else done("Checkout couldn't start - please try again. Nothing was charged.");
+      }, function (e) { done(why(e, "Checkout")); });
+  }
+  // back on this page with the browser's Back button (from Stripe): no stuck button
+  W.addEventListener("pageshow", function (e) { if (e.persisted && busy) { payRun++; busy = false; render(); } });
+  function portal(btn) {
+    if (!S.uid || busy) return;
+    busy = true; btn.setAttribute("aria-disabled", "true"); btn.textContent = "Opening…";
+    var done = function (msg) { busy = false; render(); if (msg) toast(msg); };
+    callFn("createPortalSession", { returnUrl: here() }).then(function (d) {
+      if (d.url && /^https:\/\/billing\.stripe\.com\//.test(d.url)) location.assign(d.url);
+      else done("Couldn't open your subscription settings - please try again.");
+    }, function (e) { done(why(e, "Subscription settings").replace(/ Nothing was charged\.$/, "").replace(/ - nothing was charged\.$/, ".")); });
+  }
+  function claimPromo() {
+    var E = W.SL_EVENTS, ev = E && E.event("anniversary2027"), pm = ev && ev.promo, uid = S.uid; if (!uid || !pm) return;
+    W.SL_FB.load().then(function (db) {
+      return db.collection("promoClaims").doc(uid).collection("promos").doc(pm.id).set({ promo: pm.id, at: firebase.firestore.FieldValue.serverTimestamp(), paidAfter: false });
+    }).then(function () { ls("sl-ev-promo:" + pm.id + ":" + uid, 1); render(); toast("Claimed! (The free period itself is applied by the payment system, which isn't set up yet.)"); },
+      function (e) { toast(e && e.code === "permission-denied" ? "This promotion can only be claimed once per account, during the anniversary week." : "Couldn't claim it - please try again."); });
+  }
+  // back from Stripe: refresh the account's token (stripeRole) and say what happened; Plus itself switches on when the
+  // stripeWebhook function has written the subscription (watched above)
+  (function back() {
+    var m = /[?&]plus=(success|cancel)/.exec(location.search); if (!m) return;
+    try { var u = new URL(location.href); u.searchParams.delete("plus"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    if (m[1] === "cancel") { setTimeout(function () { toast("Checkout cancelled - nothing was charged."); }, 1200); return; }
+    var tries = 0, t = setInterval(go, 1500);
+    function go() {
+      var fu = W.firebase && firebase.auth && firebase.auth().currentUser;
+      if (fu && fu.getIdToken) fu.getIdToken(true).catch(function () {});
+      if (mine()) { clearInterval(t); toast("Welcome to SnakeList Plus! Your benefits are unlocked."); }
+      else if (++tries > 40) { clearInterval(t); toast("Payment received - Plus can take a minute to switch on. Reload if it hasn't."); }
+    }
+    setTimeout(go, 300);
+  })();
+  // a link to snakelist.com/#plus opens the page
+  if (location.hash === "#plus") { var w0 = 0, wt = setInterval(function () { if (W.__introDone || ++w0 > 120) { clearInterval(wt); try { history.replaceState({ slPlus: 1 }, "", location.href); } catch (e) {} open(); } }, 250); }
+  W.SL_PLUS = { active: function () { return info().active; }, info: info, on: function (f) { fns.push(f); return function () { fns = fns.filter(function (x) { return x !== f; }); }; },
+    open: open, close: close, knownFor: knownFor, refresh: function () { changed(); } };
+  changed(true);
 })();
 </script>

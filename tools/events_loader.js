@@ -28,8 +28,10 @@ function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css
 ["config","advent-logic","core","art","countdown","advent","achievements","subscribe","cursor","newyear"].forEach(function(n){js(n)})}
 window.SL_EV_PREVIEW_LOAD=function(){if(window.SL_EV)return!!window.SL_EV.on;full();return true};
 if(on){full();return}
-// someone who took part in the Christmas event (progress kept in this browser): its modules keep loading after it ends
-function had(){try{for(var i=0;i<S.length;i++)if(/^sl-ev-(advent|ach|cur)/.test(S.key(i)))return true}catch(e){}return false}
+// someone who took part in the Christmas event (progress kept in this browser): its modules keep loading after it ends -
+// and (v6.65) a SnakeList Plus account on this device (sl-plus-known, written by the app's SL_PLUS), so Plus members keep
+// the cursor menu and can revisit the archived event (which only shows what was earned; nothing expired can be claimed)
+function had(){try{for(var i=0;i<S.length;i++)if(/^sl-ev-(advent|ach|cur)|^sl-plus-known$/.test(S.key(i)))return true}catch(e){}return false}
 var ran=0;function start(){if(ran)return;ran=1;
 (function(){if(window.SL_EV)return;js("config",function(){var C=window.SL_EVENTS_CONFIG,t=Date.now(),M=2*864e5,x;
 try{t+=+S.getItem("sl-ev-skew")||0}catch(e){}

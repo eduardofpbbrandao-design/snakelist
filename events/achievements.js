@@ -82,6 +82,10 @@
         // nothing is earned from a time we can't trust, or before the event starts
         if (s.now == null) return;
         if (ev && s.now < EV.evMs(ev, "start")) return;
+        // ... or after it has ended (v6.65): a limited-time reward can only be earned while its event is on - revisiting
+        // an archived event (a SnakeList Plus benefit) never earns what wasn't earned then. firebase/firestore.rules
+        // refuses the same on the server (eventProgress/{uid}/achievements: only inside the event's dates).
+        if (ev && s.now >= EV.evMs(ev, "end")) return;
         earned[a.id] = new Date(s.now).toISOString(); fresh.push(a);
       });
     }

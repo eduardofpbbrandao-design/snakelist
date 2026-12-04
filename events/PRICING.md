@@ -12,3 +12,14 @@
 - There are no December/New Year discounts in checkout: a discount would need a Stripe coupon, and the page must
   never show a price Stripe doesn't charge.
 - Stripe's minimum charge in EUR is 0.50, so EUR 4.99 / year is fine.
+
+## Where Plus shows in the app (v6.65)
+
+- The Plus page, the header "SnakeList Plus" button, the home card and the account switcher's Plus badge are
+  `window.SL_PLUS` in `snakelist-synced.html` (the `sl-plus-js` block) - they work all year, not only while the
+  seasonal events are loaded. `SL_EVENTS.subscribe.open()` (events/subscribe.js) just opens that page.
+- The page reads the price, Stripe ids, renewal/cancellation/refund wording and legal consents from
+  `events/config.js` `subscription` (fetched if the events aren't loaded); nothing about the price lives in the page.
+- `SL_PLUS.active()` / `SL_PLUS.info()` / `SL_PLUS.on(fn)` are for other features (the Cabin, the cursor): Plus is
+  read only from `customers/{uid}/subscriptions` of the account in use, and cleared the moment the account changes.
+- Link straight to the page: `https://snakelist.com/#plus`.

@@ -266,13 +266,15 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await p.evaluate(() => SL_EVENTS.setTestMode(false));
     ok(await p.evaluate(() => SL_EVENTS.earlyNoteHtml('xmas2026') === ''), '... never shown without early access');
     await p.evaluate(() => SL_EVENTS.setTestMode(true));
-    await p.evaluate(() => SL_EVENTS.subscribe.open()); await p.waitForSelector('#sl-ev-sub');
-    ok(/TEST MODE/.test(await p.textContent('#sl-ev-sub')), 'subscription page shows the TEST MODE label');
-    ok(/coming soon/i.test(await p.textContent('#sl-ev-sub [data-act="buy"]')), 'Subscribe button only says subscriptions are coming soon');
-    await p.click('#sl-ev-sub [data-act="buy"]', { force: true });
-    ok(await p.evaluate(() => SL_EVENTS.subscription().real === false), 'pressing it activates nothing');
-    ok(/14 days/.test(await p.textContent('#sl-ev-sub')) && /non-refundable where legally permitted/.test(await p.textContent('#sl-ev-sub')), 'refund + 14-day withdrawal statement shown');
-    ok(await p.$$eval('#sl-ev-sub [data-consent]', (l) => l.length) === 2, 'the two express-consent boxes are there');
+    await p.evaluate(() => SL_EVENTS.subscribe.open()); await p.waitForSelector('#sl-plus-page');
+    ok(/TEST MODE/.test(await p.textContent('#sl-plus-page')), 'subscription page shows the TEST MODE label');
+    // (v6.65: the old dead "coming soon" button became an honest "not on sale yet" status - Eduardo asked for it)
+    //  signed out here, so the buy box asks to sign in (or, where nothing can be bought, says so) - never a dead button
+    const buyBox = await p.evaluate(() => ({ t: document.querySelector('#sl-plus-page .slp-buy').innerText, buy: !!document.querySelector('#sl-plus-page [data-act="buy"]'), signin: !!document.querySelector('#sl-plus-page [data-act="signin"]') }));
+    ok(!buyBox.buy && (buyBox.signin || /isn.t on sale yet/i.test(buyBox.t)) && !/coming soon/i.test(buyBox.t), 'signed out: "Sign in to subscribe" or an honest status, no dead Subscribe button', buyBox.t.slice(-200));
+    ok(await p.evaluate(() => SL_EVENTS.subscription().real === false), 'the test switch activates nothing real');
+    ok(/14 days/.test(await p.textContent('#sl-plus-page')) && /non-refundable where legally permitted/.test(await p.textContent('#sl-plus-page')), 'refund + 14-day withdrawal statement shown');
+    ok(await p.$$eval('#sl-plus-page [data-consent]', (l) => l.length) === 0, 'no consent boxes until the account can actually subscribe');
     await shot(p, 'subscription-page');
     await ctx.close();
   }

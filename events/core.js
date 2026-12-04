@@ -214,8 +214,8 @@
     if (id === A.uid) { if (ak !== A.app) { A.app = ak; EV.emit("app-user", ap); } return; }
     A.uid = id; A.app = ak; S.real = false; S.realEnd = null;
     if (A.unsubSub) { try { A.unsubSub(); } catch (e) {} A.unsubSub = null; }
-    // public mode: a subscription is only looked up once the Christmas event is live for everyone (EV.live) - and
-    // then only the server-written customers/{uid}/subscriptions, never the preview's TEST switch
+    // public mode: the events only count a subscription once the Christmas event is live for everyone (EV.live) - and
+    // then only the server-written customers/{uid}/subscriptions (read by the app's SL_PLUS), never the preview's TEST switch
     if (id && (!PUB || EV.live)) watchSubscription(id);
     EV.emit("auth", u); EV.emit("sub", EV.isSubscriber());
   }
@@ -225,6 +225,7 @@
   /* ---------------- subscription status ---------------- */
   var S = { real: false, realEnd: null };
   function watchSubscription(uid) {
+    if (window.SL_PLUS) return;   // v6.65: the app's SL_PLUS already watches the account in use (all year) - it is used below
     EV.db().then(function (db) {
       if (A.uid !== uid) return;
       var sc = CFG.subscription;
@@ -242,8 +243,16 @@
   // the preview-only TEST switch: local to this browser, labelled everywhere, never written to the account
   EV.testMode = function () { return !!(window.SL_EV && window.SL_EV.on) && EV.ls.get("sl-ev-test-sub", 0) === 1; };
   EV.setTestMode = function (on) { if (on) EV.ls.set("sl-ev-test-sub", 1); else EV.ls.del("sl-ev-test-sub"); EV.emit("sub", EV.isSubscriber()); EV.emit("mode"); };
-  EV.isSubscriber = function () { return (!PUB || EV.live) && (S.real || EV.testMode()); };
-  EV.subscription = function () { return { active: EV.isSubscriber(), real: S.real, test: EV.testMode(), periodEnd: S.realEnd }; };
+  // v6.65: SnakeList Plus (window.SL_PLUS in the app) is the one place that reads the subscription - of the Firebase
+  // account in use only, cleared the moment the account changes - and the events follow it
+  function plusNow() {
+    var P = window.SL_PLUS; if (!P) return { real: S.real, end: S.realEnd };
+    var i = P.info(), mine = i.real && !!A.uid && i.uid === A.uid;
+    return { real: mine, end: mine ? i.periodEnd : null };
+  }
+  D.addEventListener("sl-plus-changed", function () { EV.emit("sub", EV.isSubscriber()); });
+  EV.isSubscriber = function () { return (!PUB || EV.live) && (plusNow().real || EV.testMode()); };
+  EV.subscription = function () { var p = plusNow(); return { active: EV.isSubscriber(), real: p.real, test: EV.testMode(), periodEnd: p.end }; };
 
   /* ---------------- panels (the same size and look as the Achievements panel) ---------------- */
   var open = [];

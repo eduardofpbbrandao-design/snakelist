@@ -348,7 +348,7 @@
           '<path d="M-2.4-2.4C-4.4-2.1-6.2-1.8-7.6-1.5V1.5C-6.2 1.8-4.4 2.1-2.4 2.4z" fill="#047857" stroke="#052e1c" stroke-width="' + (1 / EK).toFixed(2) + '"/>' +
           headSvg("url(#esg)", "#052e1c", P.halo, EK, { brow: "#f5c542", iris: "#facc15" }, [8.2, 8.9, .55]) +
           '<path d="M5.6-.9 6.4 0 5.6.9M4.3-1.5V1.5M1.6-1.4 2.6 0 1.6 1.4M-.6-2-1.8 0-.6 2" stroke="#f5c542" stroke-width="' + (.42 / EK).toFixed(2) + '" fill="none" stroke-linejoin="round" opacity=".9"/></g>', x: 5, y: 5 };
-      case "snake": var lk = snakeLook(p.snake || "oxyuranus-microlepidotus"); return snakeBody(lk[0], lk[1], lk[2], P);
+      case "snake": var lk = snakeLook(p.snake || "oxyuranus-microlepidotus"); return snakeBody(lk[0], lk[1], lk[2], P, hatSvg(hatNow(), P.halo));
       case "gserpent": return withDefs(snakeBody("url(#gold)", "#fff3b0", "scale", { line: "#5a4100", halo: P.halo }), GOLD);
       case "gsnake": return withDefs(snakeBody("url(#gold)", "#a87a10", "band", { line: "#5a4100", halo: P.halo }), GOLD);
       case "winter": return snakeBody("#bae6fd", "#ffffff", "spot", { line: "#0c4a6e", halo: P.halo });
@@ -360,6 +360,22 @@
   }
   var GOLD = '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#e3b341"/><stop offset=".75" stop-color="#a87a10"/><stop offset="1" stop-color="#f5d76e"/></linearGradient>';
   function withDefs(s, d) { s.defs = (s.defs || "") + d; return s; }
+  // v6.65 (Eduardo): "My Snake" wears the season's hat - a Santa hat at Christmas, a party hat at New Year - the same
+  // seasons as the SnakeList logo (window.SL_MARK: "xmas" | "newyear" | ""). Drawn on the back of the head, seen from
+  // above, in the head's own frame (it points along +x), so the tongue - the hotspot - stays exactly where it was.
+  function hatNow() { var M = window.SL_MARK; try { var s = M && M.season ? M.season() : ""; return s === "xmas" ? "santa" : s === "newyear" ? "party" : ""; } catch (e) { return ""; } }
+  function hatSvg(kind, halo) {
+    if (!kind) return "";
+    var parts = kind === "santa"
+      ? [["M-.4-3.7C-3.3-3.5-5.8-1.6-7.3 1.7-6.5 2.5-5.6 2.3-4.9 1.6-3.6 2.5-2 3.3-.4 3.7Z", "#d7262b", "#6b0f12"], ["M-1.6-3.9h2.4v7.8h-2.4z", "#fbfaf6", "#9aa3a8"], ["M-7.3 1.9m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0", "#fbfaf6", "#9aa3a8"]]
+      : [["M-.6-3.4L-7.6 0-.6 3.4Z", "#f2c230", "#7a5200"], ["M-2.6-2.5L-3.8 2M-4.8-1.3L-5.6 1.1", "none", "#7c3aed"], ["M-8 0m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0", "#fbfaf6", "#7a5200"]];
+    var under = "", over = "";
+    parts.forEach(function (q) {
+      if (q[1] !== "none") under += '<path d="' + q[0] + '" fill="' + halo + '" stroke="' + halo + '" stroke-width="1.8" stroke-linejoin="round"/>';
+      over += '<path d="' + q[0] + '" fill="' + q[1] + '" stroke="' + q[2] + '" stroke-width="' + (q[1] === "none" ? .9 : .45) + '" stroke-linejoin="round"/>';
+    });
+    return '<g transform="translate(9.6 9.6) rotate(225)" class="sl-ev-hat sl-ev-hat-' + kind + '">' + under + over + "</g>";
+  }
   // sizes in CSS pixels. Browsers refuse cursors bigger than 32 px near the edge of the window (and some refuse them
   // altogether), so nothing is ever larger than 32 x 32
   var PX = { small: 22, normal: 27, large: 32 };
@@ -686,8 +702,12 @@
         return '<span class="sl-ev-preset"><button type="button" class="sl-ev-sw" data-preset="' + i + '"><span class="sl-ev-swic">' + iconSvg(norm(ps.p), 24) + "</span><span>" + esc(ps.name) + '</span></button><button type="button" class="sl-ev-pdel" data-pdel="' + i + '" aria-label="Delete ' + esc(ps.name) + '">' + '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>';
       }).join("") + "</div>";
       h += '<h3 class="sl-ev-h3">Style</h3><div class="sl-ev-stylegrid" role="group" aria-label="Cursor style">' + std(STYLES).map(function (s) { return styleSw(s, v.style); }).join("") + "</div>";
-      h += '<div class="sl-ev-snakepick"><h3 class="sl-ev-h3">My Snake <small>' + (pref.snake ? "Chosen: " + esc(snakeName(pref.snake)) : "Choose which snake your pointer becomes") + "</small></h3>" +
-        '<input type="search" class="sl-ev-snakeq" placeholder="Find a snake, e.g. inland taipan" aria-label="Find a snake for your cursor" value="' + esc(this.q) + '"><div class="sl-ev-snakelist" role="group" aria-label="Snakes">' + this.snakes() + "</div></div>";
+      var plus = EV.isSubscriber(), hat = hatNow(), nAll = nameIndex().n;
+      h += '<div class="sl-ev-snakepick' + (plus ? " is-plus" : " is-locked") + '"><h3 class="sl-ev-h3"><span>My Snake <span class="sl-ev-plustag">' + ic(plus ? "check" : "crown", 11) + (plus ? " Plus" : " Plus perk") + "</span></span><small>" + (pref.snake ? "Chosen: " + esc(snakeName(pref.snake)) : "Choose which snake your pointer becomes") + "</small></h3>" +
+        '<p class="sl-ev-muted sl-ev-snakewhy">' + (plus ? "Any of the " + (nAll ? nAll.toLocaleString() + " " : "") + "species in SnakeList can be your pointer." : "Any of the " + (nAll ? nAll.toLocaleString() + " " : "") + "species in SnakeList can be your pointer with <b>SnakeList Plus</b>. Try any of them in the preview above; with Plus it shows all over SnakeList. " +
+          '<button type="button" class="sl-ev-btn" data-act="sub" style="min-height:28px;padding:3px 10px">See SnakeList Plus</button>') +
+        (hat ? " " + (hat === "santa" ? "It wears a Santa hat for Christmas." : "It wears a party hat for New Year.") : "") + "</p>" +
+        '<input type="search" class="sl-ev-snakeq" placeholder="Find any snake, e.g. corn snake or Naja" aria-label="Find a snake for your cursor" value="' + esc(this.q) + '"><div class="sl-ev-snakelist" role="group" aria-label="Snakes">' + this.snakes() + "</div></div>";
       h += '<h3 class="sl-ev-h3">Size</h3><div class="sl-ev-swatches" role="group" aria-label="Cursor size">' + [["small", "Small"], ["normal", "Normal"], ["large", "Large"]].map(function (s) { return '<button type="button" class="sl-ev-sw" data-size="' + s[0] + '" aria-pressed="' + (pref.size === s[0]) + '">' + s[1] + "</button>"; }).join("") + "</div>";
     } else if (t === "colours") {
       h += '<h3 class="sl-ev-h3">Colour</h3><div class="sl-ev-swatches" role="group" aria-label="Cursor colour">' + std(COLOURS).map(function (c) { return colourSw(c, v.colour); }).join("") +
@@ -727,12 +747,32 @@
   UI.prototype.sliders = function (keys) {
     return '<div class="sl-ev-sliders">' + keys.map(function (k) { var s = SL[k]; return '<label class="sl-ev-slider"><span>' + s[0] + '</span><input type="range" min="' + s[1] + '" max="' + s[2] + '" step="5" value="' + pref[k] + '" data-range="' + k + '"></label>'; }).join("") + "</div>";
   };
+  // v6.65: ANY of the checklist's species (every card, not only the ones on screen), found the way the main search finds
+  // them - common or scientific name, any word, close spellings (the app's SL_SPECIES_SUGGEST) - best match first
+  var NIX = null;
+  function nameIndex() {
+    if (NIX) return NIX; NIX = { name: {}, id: {}, n: 0 };
+    D.querySelectorAll("#grid .card[data-id]").forEach(function (c) { var id = c.getAttribute("data-id"); NIX.id[id] = 1; NIX.n++; var n = (c.getAttribute("data-name") || "").toLowerCase(); if (n && !NIX.name[n]) NIX.name[n] = id; });
+    return NIX;
+  }
+  function findSnakes(q, max) {
+    var ix = nameIndex(), out = [], seen = {};
+    function add(id, n) { if (id && !seen[id] && ix.id[id]) { seen[id] = 1; out.push([id, n || snakeName(id)]); } }
+    if (window.SL_SPECIES_SUGGEST) try {
+      window.SL_SPECIES_SUGGEST(q, max).forEach(function (s) { var sl = String(s.sci || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-"); add(ix.id[sl] ? sl : ix.name[String(s.name || "").toLowerCase()], s.name); });
+    } catch (e) {}
+    if (!out.length) {
+      var lq = q.toLowerCase(), cs = D.querySelectorAll("#grid .card");
+      for (var i = 0; i < cs.length && out.length < max; i++) { var n = cs[i].getAttribute("data-name") || "", id = cs[i].getAttribute("data-id") || ""; if (n.toLowerCase().indexOf(lq) >= 0 || id.replace(/-/g, " ").indexOf(lq) >= 0) add(id, n); }
+    }
+    return out;
+  }
   UI.prototype.snakes = function () {
-    var q = this.q.trim().toLowerCase(), out = [];
+    var q = this.q.trim(), out = [], LIM = 24, more = 0;
     if (!q) out = SNAKE_SUGGEST.filter(function (id) { return card(id); }).map(function (id) { return [id, snakeName(id)]; });
-    else { var cs = D.querySelectorAll("#grid .card"); for (var i = 0; i < cs.length && out.length < 8; i++) { var n = cs[i].getAttribute("data-name") || "", id = cs[i].getAttribute("data-id") || ""; if (n.toLowerCase().indexOf(q) >= 0 || id.replace(/-/g, " ").indexOf(q) >= 0) out.push([id, n]); } }
+    else { out = findSnakes(q, 60); if (out.length > LIM) { more = out.length - LIM; out = out.slice(0, LIM); } }
     if (!out.length) return '<p class="sl-ev-muted">No snake found.</p>';
-    return out.map(function (s) {
+    return (q ? '<p class="sl-ev-muted sl-ev-snakecount" style="grid-column:1/-1;margin:0">' + (more ? "Best " + LIM + " matches - type more to narrow it down" : out.length + (out.length === 1 ? " snake" : " snakes")) + "</p>" : "") + out.map(function (s) {
       var p = norm(Object.assign({}, pref, { style: "snake", snake: s[0] }));
       return '<button type="button" class="sl-ev-sw sl-ev-stsw" data-snake="' + esc(s[0]) + '" aria-pressed="' + (pref.style === "snake" && pref.snake === s[0]) + '"><span class="sl-ev-swic">' + iconSvg(p, 26) + "</span><span>" + esc(s[1]) + "</span></button>";
     }).join("");
@@ -742,7 +782,7 @@
     var lkItem = this.prev ? find(this.prev.kind, this.prev.id) : null, lk = lkItem && lkItem.lock && !unlocked(this.prev.kind, lkItem);
     return (EV.testMode() ? EV.testBadge() : "") +
       (!sup ? '<div class="sl-ev-note">Cursor customization works on computers with a mouse or trackpad. This device uses touch, so the normal pointer stays.</div>' : "") +
-      (sup && !sub ? '<div class="sl-ev-note">' + ic("crown", 14) + ' <b>A subscriber benefit.</b> You can try every style, colour and effect in the preview below; they show across SnakeList once you subscribe. Cursors you <b>earn</b> with achievements work for everyone. <button type="button" class="sl-ev-btn" data-act="sub" style="min-height:28px;padding:3px 10px;margin-top:6px">See subscription</button></div>' : "") +
+      (sup && !sub ? '<div class="sl-ev-note">' + ic("crown", 14) + ' <b>A SnakeList Plus subscriber benefit.</b> You can try every style, colour and effect - and any snake as your pointer - in the preview below; they show across SnakeList with Plus. Cursors you <b>earn</b> with achievements work for everyone. <button type="button" class="sl-ev-btn" data-act="sub" style="min-height:28px;padding:3px 10px;margin-top:6px">See SnakeList Plus</button></div>' : "") +
       '<div class="sl-ev-ctabs" role="tablist" aria-label="Cursor settings">' + TABS.map(function (t) { return '<button type="button" role="tab" data-ctab="' + t[0] + '" aria-selected="' + (self.tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
       '<label class="sl-ev-ctabsel"><span class="sr-only">Cursor settings section</span><select data-ctabsel aria-label="Cursor settings section">' + TABS.map(function (t) { return '<option value="' + t[0] + '"' + (self.tab === t[0] ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select></label>" +
       (this.prev ? '<div class="sl-ev-note sl-ev-prevnote">' + ic(lk ? "lock" : "spark", 14) + " Previewing <b>" + esc(lkItem ? lkItem.name : "") + "</b>" + (lk ? " - locked. " + esc(lockText(lkItem.lock)) + "." : ".") +
