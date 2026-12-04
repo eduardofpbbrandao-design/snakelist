@@ -1,0 +1,1969 @@
+{
+ "_about": "Snake (Serpentes) species described as new (sp. nov.) with first public availability between 2025-12-04 and 2026-12-04. Candidates were gathered from The Reptile Database advanced search (snakes, years 2025 and 2026), the Species New to Science (novataxa) blog feed Nov 2025-Dec 2026, Crossref keyword searches, and a Crossref sweep of all articles since 2025-11-01 in ~80 herpetological/zoological journals (Zootaxa, ZooKeys, ZSE, Herpetozoa, Vertebrate Zoology, Evolutionary Systematics, Taprobanica, Russ. J. Herpetol., Asian Herpetol. Res., ZRDC, Zool. Res., J. Nat. Hist., Syst. Biodiv., PeerJ, Ecol. Evol., Diversity, Animals, Taxonomy, ZJLS, MPE, ODE, Contrib. Zool., Herpetologica, J. Herpetol., Ichthyol. Herpetol., SAJH, Zoologia, Zool. Scripta, BDJ, EJT, JoTT, Amphibia-Reptilia, JVP, Hist. Biol., Pap. Palaeontol., etc.). Each date was read from the publisher's article page or article XML/PDF (Pensoft epub date, Magnolia Press dc.date.issued, PLOS 'Published', Taprobanica 'Published date', RJH dc.date.issued, ZRDC PDF 'Online'); where the publisher page could not be read by script (SciEngine, Springer, Brill, MDPI, T&F) the publisher's own Crossref deposit date was used and flagged. 'described' = online/first availability date. Taxonomy checked against The Reptile Database species pages; species not yet there are flagged. SnakeList check: grep of data-id values in snakelist-synced.html plus species/ file names (none of these species present). Photos are only CC-licensed figures from the original papers. Only species confirmed by BOTH the original publication and The Reptile Database are in \"species\"; the rest wait in \"pending\" until the Reptile Database lists them.",
+ "_pipeline": "Only the entries under \"species\" become SnakeList cards and species pages (\"pending\", \"fossil\", \"unverified\" and \"excluded\" are information only). A species counts as new while today is before 'described' + 12 months (worked out at run time). Cards show the scientific name when 'name' is null (commonName is not used on cards). type/venomous/continents left out are taken from SnakeList's own cards of the same genus (else family); provinces SnakeList does not know are dropped. photo.file is SnakeList's own resized copy of the figure (shown on the species page with credit + licence; typeSpecimen true labels it 'Type specimen'); photo.cardCrop [x0,y0,x1,y1] (fractions of the figure) marks a live-animal photo that is also the card photo. After editing run: python3 tools/new_species.py && python3 build-site.py",
+ "checked": "2026-12-04",
+ "window": {
+  "from": "2025-12-04",
+  "to": "2026-12-04"
+ },
+ "counts": {
+  "species": 40,
+  "fossil": 2,
+  "unverified": 2,
+  "excluded": 18
+ },
+ "species": [
+  {
+   "id": "indotyphlops-gyirongensis",
+   "sci": "Indotyphlops gyirongensis",
+   "authority": "Lyu, Tan, Zhao, Wallach, Liu & Guo, 2026",
+   "commonName": "Gyirong blind snake",
+   "family": "Typhlopidae",
+   "described": "2026-09-17",
+   "describedOnline": "2026-09-17",
+   "describedIssue": "ZooKeys 1292: 261-273",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-09-17",
+   "publication": {
+    "title": "A new species of blind snake, Indotyphlops (Serpentes, Typhlopidae), from the Qinghai-Xizang Plateau, China",
+    "authors": "B. Lyu, S. Tan, Z. Zhao, V. Wallach, Q. Liu, P. Guo",
+    "journal": "ZooKeys",
+    "volumePages": "1292: 261-273",
+    "doi": "10.3897/zookeys.1292.197322",
+    "url": "https://doi.org/10.3897/zookeys.1292.197322",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=gyirongensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/10D817CB-1397-4D2A-B929-2DC30F1B3E88",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Tibet"
+   ],
+   "typeLocality": "Gyirong Town, Gyirong County, Xizang (Tibet), China, 2262 m.",
+   "distribution": "Known only from Gyirong, Xizang (Tibet), China, near the Nepal border; probably also in Nepal.",
+   "identification": "A large blind snake (26.5 cm long) that looks like a shiny worm with 18 rows of smooth scales. It has a light cream-coloured head cap, tiny dark eye spots and no spine at the tip of its tail.",
+   "adultLength": "holotype (adult female) 265 mm TL",
+   "venomous": false,
+   "habitat": "Under a stone at the edge of evergreen broad-leaved forest with deep humus soil and leaf litter.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1776840",
+    "pageUrl": "https://doi.org/10.3897/zookeys.1292.197322.figure3",
+    "figure": "Figure 3 (holotype in life)",
+    "credit": "Lyu et al. 2026, ZooKeys, Fig. 3 (photo Peng Guo)",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/indotyphlops-gyirongensis.webp",
+    "cardCrop": [
+     0.04,
+     0.0,
+     0.88,
+     0.75
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "lycodon-trifasciatus",
+   "sci": "Lycodon trifasciatus",
+   "authority": "Amarasinghe, Aththanagoda, Ranasinghe, Vogel & Karunarathna, 2026",
+   "commonName": "Three-banded wolf snake",
+   "family": "Colubridae",
+   "described": "2026-09-13",
+   "describedOnline": "2026-09-13",
+   "describedIssue": "Taprobanica 15(2): 275-297",
+   "dateSource": "Taprobanica article page: 'Accepted date: 23 August 2026 Published date: 13 September 2026'",
+   "publication": {
+    "title": "Neotype designation for Lycodon aulicus (Linnaeus, 1758) (Squamata: Colubridae) and description of a new species from Sri Lanka",
+    "authors": "A.A.T. Amarasinghe, P.D. Campbell, S.S. Seneviratne, S. Weerakkody, J. Mata, S.R. Kennedy-Gold, A. Aththanagoda, B. Ranasinghe, G. Vogel, S. Karunarathna",
+    "journal": "Taprobanica",
+    "volumePages": "15(2): 275-297",
+    "doi": "10.47605/tapro.v15i2.422",
+    "url": "https://doi.org/10.47605/tapro.v15i2.422",
+    "openAccess": true,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=trifasciatus",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "Sri Lanka"
+   ],
+   "provinces": [],
+   "typeLocality": "Anamaduwa, North Western Province, Sri Lanka, 51 m.",
+   "distribution": "Endemic to Sri Lanka.",
+   "identification": "A wolf snake with a reddish or dark olive-brown back (rarely black) crossed by groups of three (rarely four) thin white bands. Adults reach about 61 cm snout-vent.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Lycodon aulicus (Sri Lankan wolf snakes previously all called L. aulicus; SnakeList id lycodon-aulicus)",
+   "notes": "Authority per Reptile Database: 'Amarasinghe, Aththanagoda, Ranasinghe, Vogel & Karunarathna in Amarasinghe et al. 2026'. Same paper designates a neotype for L. aulicus (not a new species).",
+   "flags": []
+  },
+  {
+   "id": "dinodon-nuiongensis",
+   "sci": "Dinodon nuiongensis",
+   "authority": "Phan, Le, Hoang, Vo, Murphy, Che & Nguyen, 2026",
+   "commonName": "Nui Ong Wolf Snake",
+   "family": "Colubridae",
+   "described": "2026-09-04",
+   "describedOnline": "2026-09-04",
+   "describedIssue": "Zootaxa 5875(3): 201-224",
+   "dateSource": "Zootaxa article page: dc.date.issued 2026-09-04",
+   "publication": {
+    "title": "A new species of wolf snake (Squamata: Colubridae: Dinodon) from southern Vietnam",
+    "authors": "K.D. Phan, M.V. Le, H.D. Hoang, B.D. Vo, R.W. Murphy, J. Che, S.N. Nguyen",
+    "journal": "Zootaxa",
+    "volumePages": "5875(3): 201-224",
+    "doi": "10.11646/zootaxa.5875.3.1",
+    "url": "https://doi.org/10.11646/zootaxa.5875.3.1",
+    "openAccess": false,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Dinodon&species=nuiongensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "Vietnam"
+   ],
+   "provinces": [
+    "VN:Lâm Đồng"
+   ],
+   "typeLocality": "Nui Ong Nature Reserve, Lam Dong Province, Vietnam, 1100 m.",
+   "distribution": "Known from Lam Dong Province, southern Vietnam.",
+   "identification": "A medium-sized wolf snake (up to 63 cm long) with 19-23 light cross-bands on the body and 11-14 on the tail. Its back scales are keeled and there is one loreal scale touching the eye.",
+   "adultLength": "up to 630 mm TL (paper)",
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": "Described in Dinodon (treated as a genus separate from Lycodon by the authors and Reptile Database). SnakeList has no Dinodon genus (uses Lycodon), so SnakeList may want lycodon-nuiongensis as a synonym id.",
+   "flags": []
+  },
+  {
+   "id": "dasypeltis-albigularis",
+   "sci": "Dasypeltis albigularis",
+   "authority": "Tiutenko, Heller & Bates, 2026",
+   "commonName": "White-throated Egg-eater",
+   "family": "Colubridae",
+   "described": "2026-08-27",
+   "describedOnline": "2026-08-27",
+   "describedIssue": "Herpetozoa 39: 343-366",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-08-27",
+   "publication": {
+    "title": "A new species of 'black' egg-eating snake of the genus Dasypeltis Wagler (Squamata, Colubridae, Colubrinae, Boigini)",
+    "authors": "A. Tiutenko, T.L. Heller, M.F. Bates",
+    "journal": "Herpetozoa",
+    "volumePages": "39: 343-366",
+    "doi": "10.3897/herpetozoa.39.e205043",
+    "url": "https://doi.org/10.3897/herpetozoa.39.e205043",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Dasypeltis&species=albigularis",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/732539B6-49DD-4CF1-A11F-DF034671D43B",
+   "countries": [
+    "Ethiopia"
+   ],
+   "provinces": [],
+   "typeLocality": "About 2 km south of Welmel River bridge, south of Hawo village, Harenna Forest, Ethiopia, 1659 m.",
+   "distribution": "Known only from the Harenna Forest on the southern Somalian Plateau of Ethiopia, at 1,500-1,700 m.",
+   "identification": "An egg-eating snake that is usually all black or dark grey on top (sometimes reddish-brown or light brown with a pattern). Its throat, chin and the front part of the belly are white, which gives it its name. Like other egg-eaters it swallows bird eggs whole and has no real teeth for biting.",
+   "adultLength": "females up to about 92 cm TL, males up to about 58 cm TL (paper)",
+   "venomous": false,
+   "habitat": "Dense submontane forest with wild coffee undergrowth; climbs trees and eats bird eggs.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1758624",
+    "pageUrl": "https://doi.org/10.3897/herpetozoa.39.e205043.figure8",
+    "figure": "Figure 8 (holotype ZSM 629/2025)",
+    "credit": "Tiutenko, Heller & Bates 2026, Herpetozoa, Fig. 8",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": "unknown",
+    "file": "species-photos/new-species/dasypeltis-albigularis.webp",
+    "typeSpecimen": true
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "ovophis-langbianus",
+   "sci": "Ovophis langbianus",
+   "authority": "Poyarkov, Idiiatullina, Ustinova, Bragin, Le, Pawangkhanant, Pham, Suwannapoom, David, Vogel & Nguyen, 2026",
+   "commonName": "Langbian Mountain Pitviper",
+   "family": "Viperidae",
+   "described": "2026-08-25",
+   "describedOnline": "2026-08-25",
+   "describedIssue": "Herpetozoa 39: 325-342",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-08-25",
+   "publication": {
+    "title": "A new species of the Ovophis tonkinensis species complex (Serpentes, Viperidae) from the Langbian Plateau, southern Vietnam",
+    "authors": "N.A. Poyarkov, S.S. Idiiatullina, D.A. Ustinova, A.M. Bragin, S.X. Le, P. Pawangkhanant, H.M. Pham, C. Suwannapoom, P. David, G. Vogel, T.V. Nguyen",
+    "journal": "Herpetozoa",
+    "volumePages": "39: 325-342",
+    "doi": "10.3897/herpetozoa.39.e206094",
+    "url": "https://doi.org/10.3897/herpetozoa.39.e206094",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Ovophis&species=langbianus",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/93FFADB6-7243-4CF7-ACAC-AE0A5131999C",
+   "countries": [
+    "Vietnam"
+   ],
+   "provinces": [
+    "VN:Lâm Đồng",
+    "VN:Đắk Lắk",
+    "VN:Khánh Hòa"
+   ],
+   "typeLocality": "Bidoup-Nui Ba National Park, Lac Duong Commune, Lam Dong Province, Vietnam, 1510 m.",
+   "distribution": "Langbian Plateau, southern Vietnam: Bidoup-Nui Ba NP, Di Linh and D'Ran (Lam Dong), Chu Yang Sin NP (Dak Lak) and Hon Ba NR (Khanh Hoa), at 800-2,230 m.",
+   "identification": "A small mountain pit viper (up to about 41 cm snout-vent) with a plain dark-brown head top and cream-and-orange mottled head sides. Its yellowish-brown to brown back has dark butterfly-shaped or square blotches, and there are two pale stripes on the neck.",
+   "adultLength": null,
+   "venomous": true,
+   "habitat": "Montane evergreen, pine and elfin forests.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1754164",
+    "pageUrl": "https://doi.org/10.3897/herpetozoa.39.e206094.figure5",
+    "figure": "Figure 5 (holotype in life)",
+    "credit": "Poyarkov et al. 2026, Herpetozoa, Fig. 5 (photos A.M. Bragin)",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/ovophis-langbianus.webp",
+    "cardCrop": [
+     0.08,
+     0.0,
+     0.49,
+     0.22
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Ovophis tonkinensis species complex (sister to O. tonkinensis; SnakeList id ovophis-tonkinensis)",
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "lielaphis-slashi",
+   "sci": "Lielaphis slashi",
+   "authority": "Huang, Austin, Bernstein, Iova, Roberts, Frederick & Ruane, 2026",
+   "commonName": "Slash's groundsnake",
+   "family": "Colubridae",
+   "described": "2026-08-11",
+   "describedOnline": "2026-08-11",
+   "describedIssue": "Zootaxa 5866(2): 305-319",
+   "dateSource": "Zootaxa article page: dc.date.issued 2026-08-11",
+   "publication": {
+    "title": "A new species of Papuan groundsnake (Squamata: Colubridae: Lielaphis) from New Guinea",
+    "authors": "T. Huang, C.C. Austin, J.M. Bernstein, B. Iova, J.R. Roberts, J.H. Frederick, S. Ruane",
+    "journal": "Zootaxa",
+    "volumePages": "5866(2): 305-319",
+    "doi": "10.11646/zootaxa.5866.2.6",
+    "url": "https://doi.org/10.11646/zootaxa.5866.2.6",
+    "openAccess": false,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Lielaphis&species=slashi",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "Papua New Guinea"
+   ],
+   "provinces": [
+    "PG:Sandaun",
+    "PG:Madang"
+   ],
+   "typeLocality": "Utai Village, Sandaun Province, Papua New Guinea, 208 m.",
+   "distribution": "Northeastern lowlands of mainland New Guinea (Papua New Guinea): Utai (Sandaun) and Kalibobo Point (Madang).",
+   "identification": "A ground snake with a plain reddish-brown back and an unmarked white or cream belly. It has 17 rows of smooth scales at mid-body and cream to light tan lip scales. Named after the guitarist Slash.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Specimens previously identified as Stegonotus parvus (Ruane et al. 2017); SnakeList has stegonotus-parvus and no Lielaphis genus yet",
+   "notes": "Genus Lielaphis (resurrected for part of Stegonotus) is not used in SnakeList.",
+   "flags": []
+  },
+  {
+   "id": "hebius-yangi",
+   "sci": "Hebius yangi",
+   "authority": "Liu, Wang, Hou, Deng, Zhang, Wang & Rao, 2026",
+   "commonName": "Yang's Keelback",
+   "family": "Colubridae",
+   "described": "2026-08-11",
+   "describedOnline": "2026-08-11",
+   "describedIssue": "ZooKeys 1289: 141-157",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-08-11",
+   "publication": {
+    "title": "A new species of the Hebius atemporalis complex (Squamata, Natricidae) from southeastern Yunnan, China",
+    "authors": "S. Liu, J. Wang, M. Hou, T. Deng, C. Zhang, M. Wang, D. Rao",
+    "journal": "ZooKeys",
+    "volumePages": "1289: 141-157",
+    "doi": "10.3897/zookeys.1289.189681",
+    "url": "https://doi.org/10.3897/zookeys.1289.189681",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=yangi",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/359C306B-4246-45CF-A35A-D534919D0412",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Yunnan"
+   ],
+   "typeLocality": "Xiajinchang Township, Malipo County, Wenshan Prefecture, Yunnan, China, 1450 m.",
+   "distribution": "Known only from Malipo County, Wenshan Prefecture, Yunnan, China.",
+   "identification": "A small keelback (24-31 cm snout-vent) that is greyish-brown to blackish-brown with a neat row of small orange spots along each side. It has a broken light-orange neck collar, black-and-white barred lips and brownish-grey eyes.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1742138",
+    "pageUrl": "https://doi.org/10.3897/zookeys.1289.189681.figure2",
+    "figure": "Figure 2 (holotype in life)",
+    "credit": "Liu et al. 2026, ZooKeys, Fig. 2",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/hebius-yangi.webp",
+    "cardCrop": [
+     0.05,
+     0.05,
+     1.0,
+     0.48
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Hebius atemporalis complex (SnakeList id hebius-atemporalis)",
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "nanlingophis-nvwa",
+   "sci": "Nanlingophis nvwa",
+   "authority": "Chen, Zhang, Liu, Liu, Kwok, Vogel, Wang, Wu & Chen, 2026",
+   "commonName": "Nvwa slender snake",
+   "family": "Colubridae",
+   "described": "2026-07-13",
+   "describedOnline": "2026-07-13",
+   "describedIssue": "Zootaxa 5849(2): 213-226",
+   "dateSource": "Zootaxa article page: dc.date.issued 2026-07-13",
+   "publication": {
+    "title": "A new genus and species of Dipsadidae (Reptilia: Squamata: Serpentes) from Guangdong and Hunan Provinces in Southern China",
+    "authors": "H.-L. Chen, L. Zhang, G.-X. Liu, Z.-F. Liu, C.-T. Kwok, G. Vogel, J.-Y. Wang, Z.-J. Wu, Z.-N. Chen",
+    "journal": "Zootaxa",
+    "volumePages": "5849(2): 213-226",
+    "doi": "10.11646/zootaxa.5849.2.5",
+    "url": "https://doi.org/10.11646/zootaxa.5849.2.5",
+    "openAccess": false,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Nanlingophis&species=nvwa",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Guangdong",
+    "CN:Hunan"
+   ],
+   "typeLocality": "Tianjingshan National Forest Park, Shaoguan, northern Guangdong, China, 599 m.",
+   "distribution": "Nanling Mountains of southern China: Tianjingshan (northern Guangdong) and Mangshan (southern Hunan).",
+   "identification": "A slender snake with a long tail (about a third of its length) and smooth scales in 13 rows. It is yellowish-brown, and each scale is edged in dark brown, making a net-like pattern. It belongs to a brand-new genus.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": "New genus (Nanlingophis) and species; family per paper Dipsadidae (Reptile Database: Colubridae, Dipsadinae).",
+   "flags": []
+  },
+  {
+   "id": "gloydius-nepalensis",
+   "sci": "Gloydius nepalensis",
+   "authority": "Jablonski, Tillack, Mahlow-Tillack, Petzold, Wilzo, Das, Idrees, Baniya, Masroor & Hofmann, 2026",
+   "commonName": "Nepali Pitviper",
+   "family": "Viperidae",
+   "described": "2026-05-21",
+   "describedOnline": "2026-05-21",
+   "describedIssue": "ZooKeys 1280: 83-153",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-05-21",
+   "publication": {
+    "title": "Integrative taxonomy reveals previously undescribed diversity within the Gloydius himalayanus complex (Squamata, Viperidae, Crotalinae) from the Himalaya and Hindu Kush",
+    "authors": "D. Jablonski, F. Tillack, K. Mahlow-Tillack, A. Petzold, M. Wilzo, A. Das, M. Idrees, C.B. Baniya, R. Masroor, S. Hofmann",
+    "journal": "ZooKeys",
+    "volumePages": "1280: 83-153",
+    "doi": "10.3897/zookeys.1280.182768",
+    "url": "https://doi.org/10.3897/zookeys.1280.182768",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=nepalensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/1F673071-866E-4ECA-A46D-ED6546BCA7AE",
+   "countries": [
+    "Nepal"
+   ],
+   "provinces": [
+    "NP:Karnali Province",
+    "NP:Gandaki Province"
+   ],
+   "typeLocality": "Kalopani village, Mustang District, Gandaki Province, Nepal, 2500 m.",
+   "distribution": "Western and west-central Nepal: Humla, Jumla and Dolpa (Karnali Province) and Mustang, Baglung, Myagdi and Manang (Gandaki Province).",
+   "identification": "A small, stout mountain pit viper of the Himalayan pitviper group. It is not strictly nocturnal and eats frogs, small lizards and rodents.",
+   "adultLength": null,
+   "venomous": true,
+   "habitat": "Dry open rocky slopes with bushes near conifer forest, subalpine shrubland and alpine meadows at 1,640-3,220 m.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1652574",
+    "pageUrl": "https://doi.org/10.3897/zookeys.1280.182768.figure23",
+    "figure": "Figure 23 (A-B holotype; C-E paratype)",
+    "credit": "Jablonski et al. 2026, ZooKeys, Fig. 23",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": "unknown",
+    "file": "species-photos/new-species/gloydius-nepalensis.webp",
+    "cardCrop": [
+     0.04,
+     0.0,
+     0.33,
+     0.27
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Gloydius himalayanus (SnakeList id gloydius-himalayanus) - populations in Pakistan and Nepal formerly under G. himalayanus now belong to these new species, so its SnakeList range is likely too wide.",
+   "notes": "Provinces given as in the paper (current Nepali provinces); SnakeList uses old zone names (e.g. 'NP:Karnali Zone', 'NP:Dhaulagiri Zone'), so mapping is needed.",
+   "flags": []
+  },
+  {
+   "id": "gloydius-hindukushensis",
+   "sci": "Gloydius hindukushensis",
+   "authority": "Jablonski, Tillack, Mahlow-Tillack, Petzold, Wilzo, Das, Idrees, Baniya, Masroor & Hofmann, 2026",
+   "commonName": "Hindu Kush Pitviper",
+   "family": "Viperidae",
+   "described": "2026-05-21",
+   "describedOnline": "2026-05-21",
+   "describedIssue": "ZooKeys 1280: 83-153",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-05-21",
+   "publication": {
+    "title": "Integrative taxonomy reveals previously undescribed diversity within the Gloydius himalayanus complex (Squamata, Viperidae, Crotalinae) from the Himalaya and Hindu Kush",
+    "authors": "D. Jablonski, F. Tillack, K. Mahlow-Tillack, A. Petzold, M. Wilzo, A. Das, M. Idrees, C.B. Baniya, R. Masroor, S. Hofmann",
+    "journal": "ZooKeys",
+    "volumePages": "1280: 83-153",
+    "doi": "10.3897/zookeys.1280.182768",
+    "url": "https://doi.org/10.3897/zookeys.1280.182768",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=hindukushensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/FD61634B-A2C3-4548-B1E2-DA3A0F39DB0C",
+   "countries": [
+    "Pakistan"
+   ],
+   "provinces": [
+    "PK:Khyber Pakhtunkhwa",
+    "PK:Gilgit-Baltistan"
+   ],
+   "typeLocality": "Kumrat Valley, Upper Dir District, Khyber Pakhtunkhwa, Pakistan, 2360 m.",
+   "distribution": "Known from the south-eastern and eastern Hindu Kush in Pakistan (Chitral, Swat, Upper and Lower Dir, Gilgit and Diamer districts), between the Afghan border and the Indus River.",
+   "identification": "A small, thick-bodied mountain pit viper of the Himalayan pitviper group. It is told apart from its relatives by scale and colour-pattern details and by DNA.",
+   "adultLength": null,
+   "venomous": true,
+   "habitat": "Rocky, lightly wooded slopes and conifer forest at about 1,660-2,890 m.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1652568",
+    "pageUrl": "https://doi.org/10.3897/zookeys.1280.182768.figure17",
+    "figure": "Figure 17 (A freshly killed holotype; B-C paratype)",
+    "credit": "Jablonski et al. 2026, ZooKeys, Fig. 17",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": "unknown",
+    "file": "species-photos/new-species/gloydius-hindukushensis.webp",
+    "cardCrop": [
+     0.04,
+     0.5,
+     0.33,
+     0.7
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Gloydius himalayanus (SnakeList id gloydius-himalayanus) - populations in Pakistan and Nepal formerly under G. himalayanus now belong to these new species, so its SnakeList range is likely too wide.",
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "gloydius-hazarensis",
+   "sci": "Gloydius hazarensis",
+   "authority": "Jablonski, Tillack, Mahlow-Tillack, Petzold, Wilzo, Das, Idrees, Baniya, Masroor & Hofmann, 2026",
+   "commonName": "Hazara Pitviper",
+   "family": "Viperidae",
+   "described": "2026-05-21",
+   "describedOnline": "2026-05-21",
+   "describedIssue": "ZooKeys 1280: 83-153",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-05-21",
+   "publication": {
+    "title": "Integrative taxonomy reveals previously undescribed diversity within the Gloydius himalayanus complex (Squamata, Viperidae, Crotalinae) from the Himalaya and Hindu Kush",
+    "authors": "D. Jablonski, F. Tillack, K. Mahlow-Tillack, A. Petzold, M. Wilzo, A. Das, M. Idrees, C.B. Baniya, R. Masroor, S. Hofmann",
+    "journal": "ZooKeys",
+    "volumePages": "1280: 83-153",
+    "doi": "10.3897/zookeys.1280.182768",
+    "url": "https://doi.org/10.3897/zookeys.1280.182768",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=hazarensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/07A9C4B5-6D4A-4D89-AE12-3298D4D0CFDA",
+   "countries": [
+    "Pakistan"
+   ],
+   "provinces": [
+    "PK:Khyber Pakhtunkhwa",
+    "PK:Punjab",
+    "PK:Azad Kashmir"
+   ],
+   "typeLocality": "Naran town, Mansehra District, Khyber Pakhtunkhwa, Pakistan, 2375 m.",
+   "distribution": "Northern Pakistan: Kolai Palas, Mansehra and Abbottabad (Khyber Pakhtunkhwa), Murree and Rawalpindi (Punjab) and Neelam, Poonch and Bagh (Azad Kashmir).",
+   "identification": "A small, stout mountain pit viper of the Himalayan pitviper group, separated from its relatives by DNA, scale counts and pattern.",
+   "adultLength": null,
+   "venomous": true,
+   "habitat": "Montane to subalpine zones at about 1,630-2,900 m, on rocky slopes with forest patches.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1652569",
+    "pageUrl": "https://doi.org/10.3897/zookeys.1280.182768.figure18",
+    "figure": "Figure 18 (preserved holotype UF 70652)",
+    "credit": "Jablonski et al. 2026, ZooKeys, Fig. 18",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": false,
+    "file": "species-photos/new-species/gloydius-hazarensis.webp",
+    "typeSpecimen": true
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Gloydius himalayanus (SnakeList id gloydius-himalayanus) - populations in Pakistan and Nepal formerly under G. himalayanus now belong to these new species, so its SnakeList range is likely too wide.",
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "trachischium-lalremsangai",
+   "sci": "Trachischium lalremsangai",
+   "authority": "Bhardwaj, Bal, Tluanga & Mirza, 2026",
+   "commonName": null,
+   "family": "Colubridae",
+   "described": "2026-05-19",
+   "describedOnline": "2026-05-19",
+   "describedIssue": "Herpetozoa 39: 203-215",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-05-19",
+   "publication": {
+    "title": "A new species of fossorial snake of the genus Trachischium Günther, 1858, from the Indo-Burma biodiversity hotspot",
+    "authors": "V.K. Bhardwaj, A.K. Bal, C.L. Tluanga, Z.A. Mirza",
+    "journal": "Herpetozoa",
+    "volumePages": "39: 203-215",
+    "doi": "10.3897/herpetozoa.39.e187919",
+    "url": "https://doi.org/10.3897/herpetozoa.39.e187919",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Trachischium&species=lalremsangai",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/F44F9C74-086A-4D31-A78B-E58058FE09D0",
+   "countries": [
+    "India",
+    "Myanmar"
+   ],
+   "provinces": [
+    "IN:Mizoram",
+    "MM:Chin State"
+   ],
+   "typeLocality": "Murlen National Park, Champhai District, Mizoram, India, 1517 m.",
+   "distribution": "Known from Murlen National Park, Mizoram (India) and Haka Township, Chin State (Myanmar).",
+   "identification": "A fairly large slender burrowing snake (35-43 cm snout-vent) with smooth, shiny (iridescent) scales in 13 rows. It is brown above; the front quarter of the belly is creamy white and the rest brown with small white specks.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": "Tropical semi-evergreen and montane forest; found on a muddy road at night after rain.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1650542",
+    "pageUrl": "https://doi.org/10.3897/herpetozoa.39.e187919.figure7",
+    "figure": "Figure 7 (holotype in situ)",
+    "credit": "Bhardwaj et al. 2026, Herpetozoa, Fig. 7",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/trachischium-lalremsangai.webp",
+    "cardCrop": [
+     0.02,
+     0.05,
+     0.98,
+     0.98
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "calamaria-hunanensis",
+   "sci": "Calamaria hunanensis",
+   "authority": "Zhang, Zhu, Guo & Shi, 2026",
+   "commonName": "Hunan Reed Snake",
+   "family": "Colubridae",
+   "described": "2026-05-12",
+   "describedOnline": "2026-05-12",
+   "describedIssue": "Zool. Res. Divers. Conserv. 3(1): 13-24",
+   "dateSource": "PDF header 'Received 25 Dec 2025; Accepted 23 Apr 2026; Online 12 May 2026'; article page meta also has citation_online_date 2026-04-24 (both inside window)",
+   "publication": {
+    "title": "A new species of Calamaria Boie, 1827 (Squamata: Calamariidae) from Hunan Province, South Central China",
+    "authors": "Mengfei Zhang, Wenbo Zhu, Yifu Wei, Fu Shu, Qi Li, Gernot Vogel, Yandong Niu, Li Ding, Zening Chen, Keji Guo, Shengchao Shi",
+    "journal": "Zoological Research: Diversity and Conservation",
+    "volumePages": "3(1): 13-24",
+    "doi": "10.24272/j.issn.2097-3772.2025.041",
+    "url": "https://doi.org/10.24272/j.issn.2097-3772.2025.041",
+    "openAccess": true,
+    "licence": "CC BY-NC 4.0 (stated in PDF; page metadata says CC BY 3.0)"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=hunanensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Hunan"
+   ],
+   "typeLocality": "Forest path in Baiyanchong, Zengjiaqiao Village, Baiyu Town, Suining County, Shaoyang City, Hunan, China, 690 m.",
+   "distribution": "Known only from the type locality in Suining County, Hunan, China.",
+   "identification": "A small brown reed snake with nine thin, faint dark-brown stripes, a light collar on the neck and a yellow belly. Its tail ends in a sharp point.",
+   "adultLength": "holotype (adult or subadult male) 264 mm TL",
+   "venomous": null,
+   "habitat": "Path in a planted pine/bamboo forest on a mountain.",
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": "ZooBank LSID printed in PDF but only partly readable (begins 9F07FA8D-91D9-44B4-AEE4-B537). Single specimen known. Reptile Database gives the authority as 'Zhang, Zhu, Guo & Shi in Zhang et al. 2026'. Reptile Database cites pages 1-12; publisher gives 13-24.",
+   "flags": [
+    "two online dates on publisher site (2026-04-24 meta vs 2026-05-12 PDF)"
+   ]
+  },
+  {
+   "id": "ovophis-medogensis",
+   "sci": "Ovophis medogensis",
+   "authority": "Liao, Shi, Luo, Huang, Lin, Giri & Wang, 2026",
+   "commonName": null,
+   "family": "Viperidae",
+   "described": "2026-05-09",
+   "describedOnline": "2026-05-09",
+   "describedIssue": "Asian Herpetol. Res. 17(2): 122-133 (issue dated 2026-06-01)",
+   "dateSource": "Publisher Crossref deposit (published-online 2026-05-09); SciEngine article page is JavaScript-only and could not be read",
+   "publication": {
+    "title": "A New Species of the Genus Ovophis Burger in Hoge & Romano-Hoge, 1981 (Serpentes, Viperidae) from Xizang, China",
+    "authors": "Linghong Liao, Shengchao Shi, Zhonghao Luo, Yun Huang, Yiheng Lin, Rohit Giri, Bin Wang",
+    "journal": "Asian Herpetological Research",
+    "volumePages": "17(2): 122-133",
+    "doi": "10.3724/ahr.2095-0357.2025.0067",
+    "url": "https://doi.org/10.3724/ahr.2095-0357.2025.0067",
+    "openAccess": null,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Ovophis&species=medogensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Tibet"
+   ],
+   "typeLocality": "Gelin Village, Medog County, Xizang (Tibet), China, 1747 m.",
+   "distribution": "Known from Medog County, southeastern Xizang (Tibet), China.",
+   "identification": "A medium-sized mountain pit viper with strongly keeled scales. The top of the head has no clear markings, there is orange-red colour from behind the eye to the neck, and two roughly parallel stripes on the neck.",
+   "adultLength": null,
+   "venomous": true,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": null,
+   "flags": [
+    "date verified via publisher Crossref deposit, not readable publisher page"
+   ]
+  },
+  {
+   "id": "plagiopholis-yangi",
+   "sci": "Plagiopholis yangi",
+   "authority": "Liu, Hou & Rao, 2026",
+   "commonName": "Yang's Mountain Snake",
+   "family": "Colubridae",
+   "described": "2026-04-28",
+   "describedOnline": "2026-04-28",
+   "describedIssue": "Evol. Syst. 10: 85-92",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-04-28",
+   "publication": {
+    "title": "A new species of Plagiopholis Boulenger, 1893 (Serpentes, Pseudoxenodontinae) from southeastern Yunnan, China",
+    "authors": "Shuo Liu, Mian Hou, Dingqi Rao",
+    "journal": "Evolutionary Systematics",
+    "volumePages": "10: 85-92",
+    "doi": "10.3897/evolsyst.10.188735",
+    "url": "https://doi.org/10.3897/evolsyst.10.188735",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Plagiopholis&species=yangi",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/F5BFE7CC-A570-463A-AADD-17E8282A0B93",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Yunnan"
+   ],
+   "typeLocality": "Xiajinchang Township, Malipo County, Wenshan Prefecture, Yunnan, China, 1450 m.",
+   "distribution": "Known only from Malipo County, Wenshan Prefecture, Yunnan, China; may also occur in nearby Ha Giang Province, Vietnam.",
+   "identification": "A short, stubby, yellowish-brown snake with a large black upside-down 'V' mark on the neck. Its lips are white with black vertical bars, and its pale belly has many small dark spots.",
+   "adultLength": "holotype (adult male) 369 mm TL",
+   "venomous": null,
+   "habitat": null,
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1612139",
+    "pageUrl": "https://doi.org/10.3897/evolsyst.10.188735.figure4",
+    "figure": "Figure 4 (holotype when just discovered)",
+    "credit": "Liu, Hou & Rao 2026, Evol. Syst., Fig. 4",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": "unknown",
+    "file": "species-photos/new-species/plagiopholis-yangi.webp"
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": "Known from a single specimen. Family per paper: Pseudoxenodontinae (SnakeList files Plagiopholis under Colubridae).",
+   "flags": []
+  },
+  {
+   "id": "calamaria-incredibilis",
+   "sci": "Calamaria incredibilis",
+   "authority": "Qi, Nguyen, Wang, Zeng, Shi, Xu, Song, Huang, Mo, Poyarkov & Wang, 2026",
+   "commonName": "Guangxi Reed Snake",
+   "family": "Colubridae",
+   "described": "2026-04-27",
+   "describedOnline": "2026-04-27",
+   "describedIssue": "Zoosyst. Evol. 102(2): 701-718",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-04-27",
+   "publication": {
+    "title": "An unexpected discovery of hidden diversity: a new species of the genus Calamaria H. Boie in F. Boie, 1827 (Squamata, Calamariidae) from Guangxi, China",
+    "authors": "S. Qi, T.V. Nguyen, J. Wang, Z.-C. Zeng, J.-S. Shi, Y.-H. Xu, H.-M. Song, Z. Huang, Y.-M. Mo, N.A. Poyarkov, Y.-Y. Wang",
+    "journal": "Zoosystematics and Evolution",
+    "volumePages": "102(2): 701-718",
+    "doi": "10.3897/zse.102.188045",
+    "url": "https://doi.org/10.3897/zse.102.188045",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=incredibilis",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/8B9E730D-5AF6-44A4-A074-B75C25025D93",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Guangxi"
+   ],
+   "typeLocality": "Nazhi Village, Aidian Town, Ningming County, Chongzuo City, Guangxi, China, 1060 m.",
+   "distribution": "Known from Ningming County (Chongzuo) and Lingui District (Guilin) in Guangxi, China; may also occur in nearby Vietnam.",
+   "identification": "A small, smooth-scaled reed snake with 13 scale rows, four upper-lip scales and a short tail. It has nine enlarged teeth in the upper jaw and 170-182 belly scales in males.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": "Semi-fossorial; both specimens found on roads during the day.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1610877",
+    "pageUrl": "https://doi.org/10.3897/zse.102.188045.figure5",
+    "figure": "Figure 5 (paratype GEP r093 in life)",
+    "credit": "Qi et al. 2026, Zoosyst. Evol., Fig. 5 (photo J. Wang)",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/calamaria-incredibilis.webp",
+    "cardCrop": [
+     0.0,
+     0.05,
+     1.0,
+     0.95
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": "Member of the C. pavimentata species complex.",
+   "flags": []
+  },
+  {
+   "id": "fordonia-hoani",
+   "sci": "Fordonia hoani",
+   "authority": "Chau, Nguyen, Dang, Nguyen, Lam, Tran, Cao, Phan, Orlov & Nguyen, 2026",
+   "commonName": "Hoan's Crab-eating Snake",
+   "family": "Homalopsidae",
+   "described": "2026-04-20",
+   "describedOnline": "2026-04-20",
+   "describedIssue": "Russ. J. Herpetol. 33(1): 1-12",
+   "dateSource": "Russian Journal of Herpetology article page: dc.date.issued 2026-04-20",
+   "publication": {
+    "title": "Integrative Taxonomy and DNA Barcoding Reveal a New Species of Crab-Eating Snake, Fordonia Gray (Squamata, Homalopsidae) from Vietnam",
+    "authors": "P.H. Chau, V.D.H. Nguyen, K.D. Dang, T.M.N. Nguyen, N.Q. Lam, T.G. Tran, B.H. Cao, T.V. Phan, N.L. Orlov, T.T.P. Nguyen",
+    "journal": "Russian Journal of Herpetology",
+    "volumePages": "33(1): 1-12",
+    "doi": "10.30906/1026-2296-2026-33-1-1-12",
+    "url": "https://doi.org/10.30906/1026-2296-2026-33-1-1-12",
+    "openAccess": null,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Fordonia&species=hoani",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "Vietnam"
+   ],
+   "provinces": [],
+   "typeLocality": "CGMBR (10°24'36.4\"N 106°58'22.4\"E), coastal southern Vietnam (as given by Reptile Database).",
+   "distribution": "Coastal southern Vietnam (Reptile Database: Ca Mau and Vinh Long provinces).",
+   "identification": "A medium-sized, smooth-scaled crab-eating snake of coastal mangroves. It is olive to grey-brown with dark spots, or plain dark brown, with a flat head and a short tail. It differs from its only relative, Fordonia leucobalia, in scale counts and head scales.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Fordonia leucobalia (SnakeList id fordonia-leucobalia; Vietnamese coastal populations now F. hoani, so that species' Vietnam range may need review)",
+   "notes": "Provinces not taken from the paper text (only abstract accessible); RJH access status shown as 'Open Access Subscription or Fee Access'.",
+   "flags": []
+  },
+  {
+   "id": "calamaria-similis",
+   "sci": "Calamaria similis",
+   "authority": "Qi, Nguyen, Yang, Xu, David, Shi, Liu, Rong, Korolev, Poyarkov & Wang, 2026",
+   "commonName": "Similar Reed Snake",
+   "family": "Colubridae",
+   "described": "2026-04-17",
+   "describedOnline": "2026-04-17",
+   "describedIssue": "ZooKeys 1277: 245-280",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-04-17",
+   "publication": {
+    "title": "A new species of Calamaria (Squamata, Calamariidae) from southern China, previously confused with Calamaria pavimentata Duméril, Bibron & Duméril, 1854",
+    "authors": "S. Qi, T.V. Nguyen, J.-H. Yang, Y.-H. Xu, P. David, J.-S. Shi, J.-J. Liu, C.-Z. Rong, A.M. Korolev, N.A. Poyarkov, Y.-Y. Wang",
+    "journal": "ZooKeys",
+    "volumePages": "1277: 245-280",
+    "doi": "10.3897/zookeys.1277.187107",
+    "url": "https://doi.org/10.3897/zookeys.1277.187107",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=similis",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/059CB9F9-4DF6-4FC4-966F-2408B508C12E",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Guangdong",
+    "CN:Guangxi"
+   ],
+   "typeLocality": "Qifendong (now Dahe) Village, Shuangjiao Town, Yangchun City, Yangjiang City, Guangdong, China, 44 m.",
+   "distribution": "Confirmed from Yangchun (Guangdong) and Longzhou County (Guangxi), southern China.",
+   "identification": "A small, smooth-scaled reed snake, dark brown to blackish brown with long stripes along the body. It has only four upper-lip scales and a short, thick, almost cylindrical tail. It looks so much like Calamaria pavimentata that it was mistaken for it for years.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": "Thick leaf litter in hilly landscape and roadsides in limestone karst forest; semi-fossorial.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1598322",
+    "pageUrl": "https://doi.org/10.3897/zookeys.1277.187107.figure5",
+    "figure": "Figure 5 (A-C holotype in life)",
+    "credit": "Qi et al. 2026, ZooKeys, Fig. 5",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/calamaria-similis.webp",
+    "cardCrop": [
+     0.56,
+     0.27,
+     1.0,
+     0.49
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Calamaria pavimentata (southern Chinese records formerly referred to C. pavimentata)",
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "calamaria-garoensis",
+   "sci": "Calamaria garoensis",
+   "authority": "Bharali, Sangma, Amarasinghe, Bohra, Swargiary, Marak, Hazarika, Das, Asem, Lyngdoh, Lalremsanga & Purkayastha, 2026",
+   "commonName": "Garo Hills Reed Snake",
+   "family": "Colubridae",
+   "described": "2026-04-14",
+   "describedOnline": "2026-04-14",
+   "describedIssue": "Taprobanica 15(1): 12-25",
+   "dateSource": "Taprobanica article page: 'Accepted date: 31 December 2025 Published date: 14 April 2026'",
+   "publication": {
+    "title": "A new fossorial reed snake (Squamata: Calamariidae: Calamaria) from Northeast India, with a nomenclatural synopsis of the Calamaria pavimentata complex",
+    "authors": "M. Bharali, C.M. Sangma, A.A.T. Amarasinghe, S.C. Bohra, P. Swargiary, G.C. Marak, A.K. Hazarika, M. Das, B.M. Asem, J. Lyngdoh, H.T. Lalremsanga, J. Purkayastha",
+    "journal": "Taprobanica",
+    "volumePages": "15(1): 12-25",
+    "doi": "10.47605/tapro.v15i1.397",
+    "url": "https://doi.org/10.47605/tapro.v15i1.397",
+    "openAccess": true,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=garoensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "India"
+   ],
+   "provinces": [
+    "IN:Meghalaya"
+   ],
+   "typeLocality": "Oragitok, Rongram Block, West Garo Hills, Meghalaya, India, 783 m.",
+   "distribution": "Known from the Garo Hills of Meghalaya, Northeast India.",
+   "identification": "A small, shiny, burrowing reed snake, dark brown to blackish with narrow stripes. Its short tail is not gradually tapered and ends in a blunt tip, and there is a broad black stripe under the tail. Its closest relative is C. mizoramensis.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Calamaria pavimentata (Garo Hills specimens formerly referred to the 'C. pavimentata' concept used for the region)",
+   "notes": "Licence of Taprobanica article not stated on the landing page.",
+   "flags": []
+  },
+  {
+   "id": "opisthotropis-hanseli",
+   "sci": "Opisthotropis hanseli",
+   "authority": "Stuart, Seateun, Chuaynkern, Ren, Bernstein & Phimmachak, 2026",
+   "commonName": "Hansel's Mountain Stream Keelback",
+   "family": "Colubridae",
+   "described": "2026-03-31",
+   "describedOnline": "2026-03-31",
+   "describedIssue": "Zootaxa 5785(3): 508-526",
+   "dateSource": "Zootaxa article page: dc.date.issued 2026-03-31",
+   "publication": {
+    "title": "A new Opisthotropis Günther, 1872 (Colubridae: Natricinae) from northern Laos allied to the enigmatic Opisthotropis maculosa Stuart & Chuaynkern, 2007",
+    "authors": "B.L. Stuart, S. Seateun, Y. Chuaynkern, J.-L. Ren, J.M. Bernstein, S. Phimmachak",
+    "journal": "Zootaxa",
+    "volumePages": "5785(3): 508-526",
+    "doi": "10.11646/zootaxa.5785.3.5",
+    "url": "https://doi.org/10.11646/zootaxa.5785.3.5",
+    "openAccess": false,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=hanseli",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "Laos"
+   ],
+   "provinces": [
+    "LA:Xaysomboun"
+   ],
+   "typeLocality": "Ban Nam Thouay, Phou Katha sandstone plateau, Hom District, Xaysomboun Province, Laos, 1443 m.",
+   "distribution": "Known from the Phou Katha Plateau in Hom District, Xaysomboun Province, northern Laos (three specimens).",
+   "identification": "A mountain-stream snake with a dark back where every scale has a light spot, giving a speckled look. Its scales are smooth and it has only one internasal scale on the snout. Its closest relative is O. maculosa from Thailand.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": "Same paper transfers Opisthotropis typica to Hydrablabes (H. typicus comb. nov.) - a genus change, not a new species.",
+   "flags": []
+  },
+  {
+   "id": "chironius-xaraes",
+   "sci": "Chironius xaraes",
+   "authority": "Sudré, Ceríaco, Torres-Carvajal, Strüssmann, Curcio, Colli & Passos, 2026",
+   "commonName": null,
+   "family": "Colubridae",
+   "described": "2026-03-27",
+   "describedOnline": "2026-03-27",
+   "describedIssue": "Org. Divers. Evol. 26(1-2): 197-228 (issue 2026-06)",
+   "dateSource": "Publisher Crossref deposit (Springer): published-online 2026-03-27; Springer page blocked automated access",
+   "publication": {
+    "title": "Systematics of Chironius laurenti Dixon, Wiest and Cei 1993 (Serpentes: Colubridae) reveals unexpected taxonomic insights",
+    "authors": "V. Sudré, L.M.P. Ceríaco, O. Torres-Carvajal, C. Strüssmann, F.F. Curcio, G.R. Colli, P. Passos",
+    "journal": "Organisms Diversity & Evolution",
+    "volumePages": "26: 197-228",
+    "doi": "10.1007/s13127-026-00698-1",
+    "url": "https://doi.org/10.1007/s13127-026-00698-1",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Chironius&species=xaraes",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "Brazil"
+   ],
+   "provinces": [
+    "BR:Mato Grosso",
+    "BR:Mato Grosso do Sul"
+   ],
+   "typeLocality": "Road to Nobres (BR-364), municipality of Rosário Oeste, Mato Grosso, Brazil, ~250 m.",
+   "distribution": "Endemic to the Upper Paraguay River Basin (Pantanal and nearby Cerrado transition areas) in Mato Grosso and Mato Grosso do Sul, Brazil.",
+   "identification": "A slender, long-tailed sipo (whip) snake with only 12 rows of scales at mid-body. It has a divided cloacal plate, a very long tail with 130-147 pairs of scales under it, and some keeled back scales.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": "Pantanal wetlands and Cerrado transition; forages on riverbanks.",
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Chironius laurenti (Pantanal/Cerrado records formerly attributed to C. laurenti; SnakeList id chironius-laurenti, whose range may now be too broad)",
+   "notes": "Abstract cites a ZooBank publication LSID but it is truncated in Crossref (begins D1DC); not recorded.",
+   "flags": [
+    "date from publisher Crossref deposit (page blocked)"
+   ]
+  },
+  {
+   "id": "achalinus-mirabilis",
+   "sci": "Achalinus mirabilis",
+   "authority": "Xu, Hu, Qi, Zhang, Zhou, Xu, Wang & Peng, 2026",
+   "commonName": "Kuocang Mountain odd-scaled snake",
+   "family": "Xenodermidae",
+   "described": "2026-03-02",
+   "describedOnline": "2026-03-02",
+   "describedIssue": "Zoosyst. Evol. 102(2): 387-409",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-03-02",
+   "publication": {
+    "title": "Taxonomic reassessment of Achalinus jinggangensis (Zong & Ma, 1983) (Serpentes, Xenodermidae), with description of a new species from Zhejiang Province, China",
+    "authors": "Y. Xu, J. Hu, S. Qi, S. Ma, H. Chen, T. Zhang, Y. Zhang, F. Sun, J. Zhou, J. Xu, Y. Wang, L. Peng",
+    "journal": "Zoosystematics and Evolution",
+    "volumePages": "102(2): 387-409",
+    "doi": "10.3897/zse.102.183453",
+    "url": "https://doi.org/10.3897/zse.102.183453",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=mirabilis",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/B1AF4ECB-529D-4CF1-BCFE-FDA66BC0DA5D",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Zhejiang"
+   ],
+   "typeLocality": "Kuocang Mountain, Youxi Town, Linhai City, Taizhou City, Zhejiang Province, China, 202 m.",
+   "distribution": "Known only from Youxi and Kuocang towns (Linhai City) in the Kuocang Mountain range, Zhejiang, China, at 163-879 m.",
+   "identification": "A medium-sized odd-scaled snake (up to about 33 cm snout-vent) with strongly ridged back scales in 23 rows; the lowest row is also ridged and much larger. It has no loreal scale and a fairly short tail.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": "Mountain roads near villages, bamboo forest and well-preserved subtropical broad-leaved forest; found at night.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1552213",
+    "pageUrl": "https://doi.org/10.3897/zse.102.183453.figure11",
+    "figure": "Figure 11 (holotype in life)",
+    "credit": "Xu et al. 2026, Zoosyst. Evol., Fig. 11 (photos J.H. Hu)",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/achalinus-mirabilis.webp",
+    "cardCrop": [
+     0.42,
+     0.45,
+     1.0,
+     0.95
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": "Reptile Database lists the 12 paper authors as authority; the paper's heading gives 8 names (used here).",
+   "flags": []
+  },
+  {
+   "id": "herpetoreas-yadongensis",
+   "sci": "Herpetoreas yadongensis",
+   "authority": "Tan, Li, Zhao, Zhang, Guo & Lyu, 2026",
+   "commonName": "Yadong Keelback Snake",
+   "family": "Colubridae",
+   "described": "2026-02-15",
+   "describedOnline": "2026-02-15",
+   "describedIssue": "Asian Herpetol. Res. 17(1): 34-44 (issue dated 2026-03-01)",
+   "dateSource": "Publisher Crossref deposit (published-online 2026-02-15, print 2026-03-01); SciEngine article page is JavaScript-only and could not be read",
+   "publication": {
+    "title": "A New Species of Herpetoreas from Southern Xizang, China, with Comments on the Systematic Position of H. sieboldii (Serpentes: Natricidae)",
+    "authors": "Songwen Tan, Ke Li, Zhichao Zhao, He Zhang, Peng Guo, Bing Lyu",
+    "journal": "Asian Herpetological Research",
+    "volumePages": "17(1): 34-44",
+    "doi": "10.3724/ahr.2095-0357.2025.0054",
+    "url": "https://doi.org/10.3724/ahr.2095-0357.2025.0054",
+    "openAccess": null,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Herpetoreas&species=yadongensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Tibet"
+   ],
+   "typeLocality": "Yadong County, Xizang (Tibet) Autonomous Region, China, 1873 m.",
+   "distribution": "Known from Yadong County in southern Xizang (Tibet), China.",
+   "identification": "A keelback with a brick-brown back and ridged scales in 19 rows. A wide dark stripe runs from behind the eye to the corner of the mouth.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": null,
+   "flags": [
+    "date verified via publisher Crossref deposit, not readable publisher page"
+   ]
+  },
+  {
+   "id": "philodryas-pseudomamba",
+   "sci": "Philodryas pseudomamba",
+   "authority": "Di Pietro, Sánchez, Poljak & Alcalde, 2026",
+   "commonName": "South American dotted racer",
+   "family": "Colubridae",
+   "described": "2026-02-10",
+   "describedOnline": "2026-02-10",
+   "describedIssue": "Vertebr. Zool. 76: 93-119",
+   "dateSource": "Pensoft (Vertebrate Zoology) article page and JATS XML: epub 2026-02-10",
+   "publication": {
+    "title": "Morphological and molecular variation reveal cryptic diversity in the racer Philodryas patagoniensis (Girard, 1858) (Squamata: Colubridae)",
+    "authors": "D.O. Di Pietro, J. Sánchez, S. Poljak, L. Alcalde",
+    "journal": "Vertebrate Zoology",
+    "volumePages": "76: 93-119",
+    "doi": "10.3897/vz.76.e169219",
+    "url": "https://doi.org/10.3897/vz.76.e169219",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Pseudablabes&species=pseudomamba",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/2B06036E-8122-4542-8179-EBBE27576145",
+   "countries": [
+    "Argentina",
+    "Bolivia",
+    "Brazil",
+    "Paraguay",
+    "Uruguay"
+   ],
+   "provinces": [
+    "AR:Buenos Aires",
+    "AR:Chaco",
+    "AR:Córdoba",
+    "AR:Corrientes",
+    "AR:Entre Ríos",
+    "AR:Formosa",
+    "AR:Misiones",
+    "AR:San Luis",
+    "AR:Santa Fe",
+    "AR:Santiago del Estero",
+    "AR:Tucumán",
+    "AR:Jujuy",
+    "UY:Artigas",
+    "UY:Cerro Largo",
+    "UY:Paysandú",
+    "UY:Río Negro",
+    "UY:Rivera",
+    "UY:Salto",
+    "UY:Tacuarembó"
+   ],
+   "typeLocality": "Colonia Carlos Pellegrini, San Martín Department, Corrientes Province, Argentina, 67 m.",
+   "distribution": "Widespread in Argentina (12 provinces), Uruguay, Paraguay, southern Brazil and Bolivia, in Chaco, Pampa, Espinal, Paranaense and Yungas forest regions.",
+   "identification": "A large, fast racer that is olive on the back with tiny black dots (not big blotches), and an ochre-to-orange head and neck. Its head scales are plain olive with thin black edges. It was named 'false mamba' because it looks and behaves a bit like the black mamba (it is not related).",
+   "adultLength": "adult males 618-1207 mm TL, adult females 672-1552 mm TL (paper's measured series)",
+   "venomous": null,
+   "habitat": null,
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1534102",
+    "pageUrl": "https://doi.org/10.3897/vz.76.e169219.figure11",
+    "figure": "Figure 11C",
+    "credit": "Di Pietro et al. 2026, Vertebrate Zoology, Fig. 11C",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": false,
+    "alive": true,
+    "file": "species-photos/new-species/philodryas-pseudomamba.webp",
+    "cardCrop": [
+     0.06,
+     0.72,
+     1.0,
+     1.0
+    ],
+    "pageCrop": [
+     0.0,
+     0.69,
+     1.0,
+     1.0
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Philodryas patagoniensis (SnakeList id philodryas-patagoniensis) - the northern/eastern 'A-morphotype' populations are now P. pseudomamba, so the SnakeList range of P. patagoniensis likely needs trimming.",
+   "notes": "Described as Philodryas pseudomamba; The Reptile Database now lists it as Pseudablabes pseudomamba (new combination, same species). id here follows the original combination and SnakeList's use of Philodryas.",
+   "flags": [],
+   "alsoListedAs": {
+    "name": "Pseudablabes pseudomamba",
+    "source": "The Reptile Database"
+   }
+  },
+  {
+   "id": "trimeresurus-liqibini",
+   "sci": "Trimeresurus liqibini",
+   "authority": "Liang, Ding, Wu, Yang & Chen, 2026",
+   "commonName": "Li Qibin's Green Pit Viper",
+   "family": "Viperidae",
+   "described": "2026-02-09",
+   "describedOnline": "2026-02-09",
+   "describedIssue": "Zoosyst. Evol. 102(1): 303-314",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-02-09",
+   "publication": {
+    "title": "Description of a new species from Yunnan, China, within the genus Trimeresurus (Reptilia, Squamata, Viperidae) by integrating morphological and genetic evidence",
+    "authors": "Y.-T. Liang, L. Ding, Z.-J. Wu, R.-G. Yang, Z.-N. Chen",
+    "journal": "Zoosystematics and Evolution",
+    "volumePages": "102(1): 303-314",
+    "doi": "10.3897/zse.102.173390",
+    "url": "https://doi.org/10.3897/zse.102.173390",
+    "openAccess": true,
+    "licence": "CC0 1.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=liqibini",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/BBCD925B-0B44-4C0B-9BAB-E9FE5E2BCFB0",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Yunnan"
+   ],
+   "typeLocality": "Qinglong Gorge, Kunming City, Yunnan Province, China, 1831 m.",
+   "distribution": "Known only from the type locality and nearby areas on the central Yunnan Plateau around Kunming, at about 1,800 m.",
+   "identification": "A grass-green pit viper with a yellowish-green belly and a white stripe low along each side. Females have golden-yellow eyes and no stripe behind the eye. The tail is mostly reddish-brown.",
+   "adultLength": "holotype (adult female) 633 mm TL",
+   "venomous": true,
+   "habitat": "Subtropical evergreen broad-leaved and mixed forest among karst hills; perches on branches waiting for prey.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1536082",
+    "pageUrl": "https://doi.org/10.3897/zse.102.173390.figure2",
+    "figure": "Figure 2 (holotype in life)",
+    "credit": "Liang et al. 2026, Zoosyst. Evol., Fig. 2",
+    "licence": "CC0 1.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/trimeresurus-liqibini.webp",
+    "cardCrop": [
+     0.0,
+     0.15,
+     0.85,
+     0.78
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": null,
+   "flags": []
+  },
+  {
+   "id": "trimeresurus-lii",
+   "sci": "Trimeresurus lii",
+   "authority": "Cai, Liu, Liang, Wang & Ding, 2026",
+   "commonName": null,
+   "family": "Viperidae",
+   "described": "2026-01-30",
+   "describedOnline": "2026-01-30",
+   "describedIssue": "Zoosyst. Evol. 102(1): 285-302",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-01-30",
+   "publication": {
+    "title": "A new species of the genus Trimeresurus Lacépède, 1804 (Squamata, Viperidae) from western Sichuan Province, China",
+    "authors": "B. Cai, Y. Gou, G. Wang, F. Liu, D. Liang, X. Gu, H. Gu, H. Fang, Y. Liu, Q. Li, L. Ding",
+    "journal": "Zoosystematics and Evolution",
+    "volumePages": "102(1): 285-302",
+    "doi": "10.3897/zse.102.178601",
+    "url": "https://doi.org/10.3897/zse.102.178601",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=lii",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/60B2A6C5-8ADB-4561-8AF7-0B439EA575E7",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Sichuan"
+   ],
+   "typeLocality": "Xiling Town, Giant Panda National Park, Chengdu area, Sichuan Province, China, 1167 m.",
+   "distribution": "Western Sichuan, China, including the Xiling Snow Mountain area of Giant Panda National Park and Emei Mountain.",
+   "identification": "A plain grass-green pit viper with no bands or markings and black-to-dark-grey skin between the scales. Males have amber eyes and a red-and-white stripe behind the eye; females have orange-yellow eyes and a yellow or faint stripe.",
+   "adultLength": "holotype (adult male) 567 mm TL",
+   "venomous": true,
+   "habitat": null,
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1523267",
+    "pageUrl": "https://doi.org/10.3897/zse.102.178601.figure5",
+    "figure": "Figure 5 (paratypes and allotype in life)",
+    "credit": "Cai et al. 2026, Zoosyst. Evol., Fig. 5 (photos Bo Cai)",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/trimeresurus-lii.webp",
+    "cardCrop": [
+     0.06,
+     0.36,
+     0.6,
+     0.66
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Western Sichuan populations previously treated as Trimeresurus stejnegeri (stejnegeri) (Zhao 2003, cited in the paper's synonymy)",
+   "notes": "Reptile Database lists the 11 paper authors as authority; the paper's heading gives 'Cai, Liu, Liang, Wang & Ding'.",
+   "flags": []
+  },
+  {
+   "id": "hebius-malnatei",
+   "sci": "Hebius malnatei",
+   "authority": "Li, Nguyen, Huang, Poyarkov, David, Li & Ren, 2026",
+   "commonName": "Malnate's Keelback",
+   "family": "Colubridae",
+   "described": "2026-01-29",
+   "describedOnline": "2026-01-29",
+   "describedIssue": "Zoosyst. Evol. 102(1): 235-251",
+   "dateSource": "Pensoft article page and JATS XML: epub 2026-01-29",
+   "publication": {
+    "title": "Taxonomic reassessment of Hebius atemporalis (Bourret, 1934) (Squamata, Natricidae), with the description of a new species from China",
+    "authors": "M.L. Li, T.V. Nguyen, J.J. Huang, S.S. Idiiatullina, S.X. Le, N.A. Poyarkov, P. David, B.Y. Han, W. Wu, J.T. Li, J.L. Ren",
+    "journal": "Zoosystematics and Evolution",
+    "volumePages": "102(1): 235-251",
+    "doi": "10.3897/zse.102.176342",
+    "url": "https://doi.org/10.3897/zse.102.176342",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=malnatei",
+    "inReptileDatabase": true
+   },
+   "zoobank": "https://zoobank.org/F80B5CA2-AF77-4BBD-BE1A-EA627ED48745",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Guizhou",
+    "CN:Yunnan"
+   ],
+   "typeLocality": "Pugu Village, Panzhou County, Liupanshui City, Guizhou Province, China, 1750 m.",
+   "distribution": "Likely endemic to China, known from the Yunnan-Guizhou Plateau at 1,750-1,950 m.",
+   "identification": "A small keelback (largest known about 42 cm from snout to vent) with a small, narrow head. Its back scales are weakly ridged in 17 rows. When picked up it does not bite but releases a bad-smelling liquid.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": "Forests, shrubland and meadows near ponds and streams; eats earthworms.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1521486",
+    "pageUrl": "https://doi.org/10.3897/zse.102.176342.figure7",
+    "figure": "Figure 7 (A = holotype CIB 122551 in life)",
+    "credit": "Li et al. 2026, Zoosyst. Evol., Fig. 7 (photos J.J. Huang and others)",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/hebius-malnatei.webp",
+    "cardCrop": [
+     0.35,
+     0.03,
+     1.0,
+     0.4
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Hebius atemporalis (Chinese populations previously referred to H. atemporalis)",
+   "notes": "Reptile Database lists the full 11-author list as authority; the paper's nomenclatural heading gives 'Li, Nguyen, Huang, Poyarkov, David, Li & Ren'.",
+   "flags": []
+  },
+  {
+   "id": "hebius-ngoclinhensis",
+   "sci": "Hebius ngoclinhensis",
+   "authority": "Le, Phan, Nguyen, Murphy, Lam, Nguyen & Che, 2026",
+   "commonName": "Ngoc Linh Keelback Snake",
+   "family": "Colubridae",
+   "described": "2026-01-15",
+   "describedOnline": "2026-01-15",
+   "describedIssue": "Zootaxa 5748(4): 480-498",
+   "dateSource": "Zootaxa article page: dc.date.issued 2026-01-15",
+   "publication": {
+    "title": "A new snake of the genus Hebius (Serpentes: Natricidae) from the Ngoc Linh Mountain Range, Vietnam",
+    "authors": "M.V. Le, K.D. Phan, T.L. Nguyen, R.W. Murphy, N.Q. Lam, S.N. Nguyen, J. Che",
+    "journal": "Zootaxa",
+    "volumePages": "5748(4): 480-498",
+    "doi": "10.11646/zootaxa.5748.4.2",
+    "url": "https://doi.org/10.11646/zootaxa.5748.4.2",
+    "openAccess": false,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=ngoclinhensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "Vietnam"
+   ],
+   "provinces": [
+    "VN:Kon Tum"
+   ],
+   "typeLocality": "Ngoc Linh Mountain Range, Dak Glei District, Kon Tum Province, Vietnam, 1746 m.",
+   "distribution": "Known from the Ngoc Linh Mountain Range in the Central Highlands of Vietnam.",
+   "identification": "A keelback (a snake with ridged scales) that is dark brown on top with many small dark-yellow spots. A reddish-brown stripe runs along each side of the back. The belly is reddish-orange to orange with dark brown edges.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Specimens previously identified as Hebius khasiensis (Guo et al. 2014; Takeuchi et al. 2018 per Reptile Database)",
+   "notes": "Family as used in paper: Natricidae.",
+   "flags": []
+  },
+  {
+   "id": "calamaria-mizoramensis",
+   "sci": "Calamaria mizoramensis",
+   "authority": "Lalremsanga, Malsawmdawngliana, Bal, Vabeiryureilai, Hruaia, Korolev, Vogel, Poyarkov & Nguyen, 2026",
+   "commonName": null,
+   "family": "Colubridae",
+   "described": "2026-01-05",
+   "describedOnline": "2026-01-05",
+   "describedIssue": "Zootaxa 5741(1): 49-86",
+   "dateSource": "Zootaxa (Magnolia Press) article page: dc.date.issued 2026-01-05",
+   "publication": {
+    "title": "A new species of the genus Calamaria H. Boie in F. Boie, 1827 (Squamata: Calamariidae) from Mizoram State, India",
+    "authors": "H.T. Lalremsanga, F. Malsawmdawngliana, A.K. Bal, M. Vabeiryureilai, V. Hruaia, A.M. Korolev, G. Vogel, N.A. Poyarkov, T.V. Nguyen",
+    "journal": "Zootaxa",
+    "volumePages": "5741(1): 49-86",
+    "doi": "10.11646/zootaxa.5741.1.2",
+    "url": "https://doi.org/10.11646/zootaxa.5741.1.2",
+    "openAccess": false,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=mizoramensis",
+    "inReptileDatabase": true
+   },
+   "zoobank": null,
+   "countries": [
+    "India"
+   ],
+   "provinces": [
+    "IN:Mizoram"
+   ],
+   "typeLocality": "Reiek Community Reserve Forest, Reiek Village, Mamit District, Mizoram, India, 1252 m.",
+   "distribution": "Known from Mizoram State, Northeast India.",
+   "identification": "A small, smooth, shiny reed snake that lives under soil and leaf litter. It is dark brown to blackish-brown with faint pale stripes and a faint pale ring on the neck. The belly is yellow, and the underside of the short, blunt tail has a broad black stripe down the middle.",
+   "adultLength": null,
+   "venomous": null,
+   "habitat": null,
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": "Calamaria pavimentata (Indian records previously referred to C. pavimentata, e.g. Lalremsanga et al. 2011)",
+   "notes": "Family as used in paper: Calamariidae (SnakeList/Reptile Database: Colubridae, Calamariinae).",
+   "flags": []
+  },
+  {
+   "id": "yakacoatl-tlalli",
+   "sci": "Yakacoatl tlalli",
+   "authority": "Cisneros-Bernal, Palacios-Aguilar, Hernández-Jiménez, Smith, Flores-Villela, Hernández-Morales, Olivares Loyola & Campillo-García, 2025",
+   "commonName": null,
+   "family": "Colubridae",
+   "described": "2025-12-10",
+   "describedOnline": "2025-12-10",
+   "describedIssue": "PLoS ONE 20(12): e0337187",
+   "dateSource": "PLOS ONE article page: 'Published: December 10, 2025' (online-only journal; ZooBank registered)",
+   "publication": {
+    "title": "Sticking our nose into the Sonorini tribe: A new genus and species of snake (Squamata: Colubridae: Sonorini) from the Balsas Basin of Mexico",
+    "authors": "A.Y. Cisneros-Bernal, R. Palacios-Aguilar, C. Hernández-Jiménez, E.N. Smith, O. Flores-Villela, C. Hernández-Morales, O. Olivares Loyola, G. Campillo-García",
+    "journal": "PLOS ONE",
+    "volumePages": "20(12): e0337187",
+    "doi": "10.1371/journal.pone.0337187",
+    "url": "https://doi.org/10.1371/journal.pone.0337187",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "The Reptile Database",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Yakacoatl&species=tlalli",
+    "inReptileDatabase": true
+   },
+   "zoobank": "urn:lsid:zoobank.org:pub:C639D697-067A-4007-B891-BFC8F402FBBD",
+   "countries": [
+    "Mexico"
+   ],
+   "provinces": [
+    "MX:Puebla"
+   ],
+   "typeLocality": "San Jerónimo Xayacatlán, Santo Domingo Tonahuixtla Municipality, Puebla, Mexico, 1335 m.",
+   "distribution": "Known only from around San Jerónimo Xayacatlán in the Balsas Basin of Puebla, Mexico (two specimens).",
+   "identification": "A small, probably burrowing snake and the only member of a brand-new genus. Its snout scale (rostral) is turned up like a pointed nose, which gives the genus its name ('nose snake' in Nahuatl). It has smooth scales in 17 rows and a fairly short tail with 35-36 pairs of scales under it.",
+   "adultLength": "holotype (adult male) 381 mm TL",
+   "venomous": null,
+   "habitat": "Tropical deciduous forest area now heavily fragmented by farming; both specimens found dead at a rural house.",
+   "photo": {
+    "imageUrl": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0337187.g002",
+    "pageUrl": "https://doi.org/10.1371/journal.pone.0337187.g002",
+    "figure": "Fig 2",
+    "credit": "Cisneros-Bernal et al. 2025, PLOS ONE, Fig 2",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": false,
+    "file": "species-photos/new-species/yakacoatl-tlalli.webp",
+    "typeSpecimen": true
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "splitFrom": null,
+   "notes": "New genus (Yakacoatl) and species. Preserved holotype only; no live photo in the paper.",
+   "flags": []
+  }
+ ],
+ "fossil": [
+  {
+   "id": "tametara-mirim",
+   "sci": "Tametara mirim",
+   "authority": null,
+   "family": null,
+   "described": "2026-07-22",
+   "describedOnline": "2026-07-22",
+   "describedIssue": null,
+   "dateSource": "Publisher Crossref deposit (Nature): published-online 2026-07-22; NHM press page dated 22 July 2026",
+   "publication": {
+    "title": "Exceptional brain and ecological diversity in the earliest snakes",
+    "authors": "T.R. Simões, G. Sobral, S. Macrì, R. Ebel, T.S. Fachini, A.G. Martinelli, W.R. Nava, B. Paixão, L.M. Chiappe, N. Di-Poï, A.S. Hsiou",
+    "journal": "Nature",
+    "volumePages": null,
+    "doi": "10.1038/s41586-026-10809-9",
+    "url": "https://doi.org/10.1038/s41586-026-10809-9",
+    "openAccess": true,
+    "licence": "CC BY-NC-ND 4.0"
+   },
+   "taxonomy": {
+    "source": "Not in The Reptile Database (fossil)",
+    "url": null,
+    "inReptileDatabase": false
+   },
+   "countries": [
+    "Brazil"
+   ],
+   "provinces": [
+    "BR:São Paulo"
+   ],
+   "typeLocality": "Quarry at Presidente Prudente, São Paulo State, Brazil (Adamantina Formation; per press coverage)",
+   "distribution": "Late Cretaceous (about 85-75 million years ago) of southeastern Brazil.",
+   "identification": "An early fossil snake known from an articulated skeleton with a well-preserved skull; CT scans let scientists rebuild its brain, which suggests it was a burrower.",
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "notes": "New genus and species per press coverage; authority wording and given names of co-authors not verified from the paper (initials from Crossref family names only partially checked).",
+   "flags": [
+    "authority not verified",
+    "details from press releases + Crossref"
+   ]
+  },
+  {
+   "id": "parapalaeophis-jeffshawi",
+   "sci": "Parapalaeophis jeffshawi",
+   "authority": "Natarajan & Klompmaker, 2026",
+   "family": null,
+   "described": "2026-05-22",
+   "describedOnline": "2026-05-22",
+   "describedIssue": "J. Vertebr. Paleontol. 46(2): e2663998 (issue cover date 2026-03-04)",
+   "dateSource": "Publisher Crossref deposit (Taylor & Francis): published-online 2026-05-22; T&F abstract page lists 'Published online: 22 May 2026'",
+   "publication": {
+    "title": "A new genus and species of aquatic snake (Squamata: Alethinophidia) from the Paleocene (upper Danian) Porters Creek Formation of Alabama, U.S.A.",
+    "authors": "Abhishek Natarajan, Adiël A. Klompmaker",
+    "journal": "Journal of Vertebrate Paleontology",
+    "volumePages": "46(2): e2663998",
+    "doi": "10.1080/02724634.2026.2663998",
+    "url": "https://doi.org/10.1080/02724634.2026.2663998",
+    "openAccess": false,
+    "licence": null
+   },
+   "taxonomy": {
+    "source": "Not in The Reptile Database (fossil)",
+    "url": null,
+    "inReptileDatabase": false
+   },
+   "countries": [
+    "United States"
+   ],
+   "provinces": [
+    "US:Alabama"
+   ],
+   "typeLocality": "Porters Creek Formation (upper Danian, Paleocene), Sumter County, Alabama, USA (per search snippet)",
+   "distribution": "Paleocene (Danian) of Alabama, USA.",
+   "identification": "An aquatic fossil snake known from seven vertebrae; it mixes features of the extinct sea-snake families Palaeophiidae and Nigerophiidae.",
+   "photo": null,
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null
+   },
+   "notes": "Species name and holotype (UAMRC:Paleo:21813) taken from web search summaries of the T&F page and University of Alabama Museums news; verify on the paper.",
+   "flags": [
+    "name from secondary summary of publisher page"
+   ]
+  }
+ ],
+ "unverified": [
+  {
+   "sci": "Hebius vogeli Nguyen, Li, Huang, Han, Nguyen, Poyarkov, David & Ren, 2025",
+   "why": "Borderline date. Publisher's Crossref deposit gives published-online 2025-12-05 (inside window) but the print issue (Asian Herpetol. Res. 16(4): 377-391) is dated December 2025 / 2025-12-01 (outside window). The SciEngine article page is JavaScript-only, so the exact availability date could not be confirmed on the publisher page. In The Reptile Database; not in SnakeList; split from Hebius optatus (SnakeList id hebius-optatus).",
+   "sources": [
+    "https://doi.org/10.3724/ahr.2095-0357.2025.0026",
+    "https://reptile-database.reptarium.cz/species?genus=Hebius&species=vogeli",
+    "https://api.crossref.org/works/10.3724/ahr.2095-0357.2025.0026"
+   ]
+  },
+  {
+   "sci": "Dipsas sp. nov. (name not captured) - Venegas, García-Ayachi, Lujan, Landauro, Catenazzi, Shrestha & Smith, 2026",
+   "why": "Paper confirmed (Zootaxa 5897(5): 451-474, published 2026-11-04, new Dipsas from the inter-Andean Mantaro River valley, southern Peru), but the species name is not in the abstract/landing page and could not be found elsewhere; not in Reptile Database yet.",
+   "sources": [
+    "https://doi.org/10.11646/zootaxa.5897.5.1"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "sci": "Telescopus crocheti, T. forskali(i), T. geniezi, T. insularis, T. mazuchi, T. reussi, T. salvadori, T. smidi, T. urii, T. wangariae (Ribeiro-Júnior et al. 2025)",
+   "reason": "Described before window: Zool. J. Linn. Soc. 205(3) zlaf117 published online 2025-11-06 (issue 2025-11-03). Same paper revalidates T. guentheri (revalidation, not new).",
+   "source": "https://doi.org/10.1093/zoolinnean/zlaf117"
+  },
+  {
+   "sci": "Lycodon irwini Naveen et al., 2025",
+   "reason": "Described before window (Evol. Syst. 9: 221-228, online 2025-11-07); 2026 papers only describe its male / comment.",
+   "source": "https://doi.org/10.3897/evolsyst.9.170645"
+  },
+  {
+   "sci": "Plagiopholis maculosa Qi et al., 2025",
+   "reason": "Described before window (Zoosyst. Evol. 101(4), online 2025-11-17).",
+   "source": "https://doi.org/10.3897/zse.101.172706"
+  },
+  {
+   "sci": "Trimeresurus loong Xu et al., 2025",
+   "reason": "Described before window (Zoosyst. Evol. 101(4), online 2025-11-18).",
+   "source": "https://doi.org/10.3897/zse.101.175879"
+  },
+  {
+   "sci": "Pareas melanops Liu, Li, Yang & Rao, 2025",
+   "reason": "Described before window (Zoologia 42: e24068, published 2025-06-27 per SciELO).",
+   "source": "https://doi.org/10.1590/S1984-4689.v42.e24068"
+  },
+  {
+   "sci": "Other 2025 Reptile Database snake names (e.g. Trimeresurus nujiang, T. pretiosus, Calamaria synergis, Dinodon calcarophilus, Gonyosoma iadinum, Rhinophis siruvaniensis, Atractus nemosophis, A. xaxi, Smithophis leptofasciatus, Hebius shantianfangi, Pareas dabieshanensis, P. orientalis, Plagiopholis acuta, P. pluvialis, Rhabdophis shuichengensis, Xylophis chenkaruppan)",
+   "reason": "All published online between Jan and Oct 2025 (Crossref/publisher dates checked), before 2025-12-04.",
+   "source": "https://reptile-database.reptarium.cz/advanced_search?taxon=snakes&year=2025&submit=Search"
+  },
+  {
+   "sci": "Paradoxophidion richardoweni (fossil)",
+   "reason": "Described before window (posted Nov 2025; Eocene of Hordle Cliff, England).",
+   "source": "https://novataxa.blogspot.com/ (Paleontology 2025)"
+  },
+  {
+   "sci": "Acrochordus sp. (Middle Miocene, Kutch, India)",
+   "reason": "Not named (authors say 'likely a new species') and published 2025-12-02, before window.",
+   "source": "https://doi.org/10.1002/spp2.70049"
+  },
+  {
+   "sci": "Calamaria annamensis Bourret, 1937",
+   "reason": "Revalidation/rediscovery of an old name (Zootaxa 5752, 2026-01-26), not a new species.",
+   "source": "https://doi.org/10.11646/zootaxa.5752.1.5"
+  },
+  {
+   "sci": "Hydrablabes typicus (Mocquard, 1890) comb. nov.",
+   "reason": "Genus transfer of Opisthotropis typica (new combination) in Stuart et al. 2026.",
+   "source": "https://doi.org/10.11646/zootaxa.5785.3.5"
+  },
+  {
+   "sci": "Oligodon lungshenensis Zheng & Huang, 1978 / O. ornatus / O. bivirgatus",
+   "reason": "Redescription and re-diagnosis of existing species (ZSE 102, 2026-02-11); no new species.",
+   "source": "https://doi.org/10.3897/zse.102.183157"
+  },
+  {
+   "sci": "Lytorhynchus gaddi and L. kennedyi",
+   "reason": "Old names recognised as distinct (revalidated from synonymy of L. diadema, provisionally) - not new species (Zool. Scripta 2026-07-23).",
+   "source": "https://doi.org/10.1111/zsc.70079"
+  },
+  {
+   "sci": "Trimeresurus albolabris - two new subspecies from Yunnan",
+   "reason": "Subspecies, not species (Russ. J. Herpetol. 33(3): 217-228, 2026-10-05).",
+   "source": "https://doi.org/10.30906/1026-2296-2026-33-3-217-228"
+  },
+  {
+   "sci": "Pseudablabes pseudomamba (combination)",
+   "reason": "Not a separate taxon: Reptile Database's current combination for Philodryas pseudomamba (included above under its original name).",
+   "source": "https://reptile-database.reptarium.cz/species?genus=Pseudablabes&species=pseudomamba"
+  },
+  {
+   "sci": "Dinodon calcarophilus, D. duytan, D. latifasciatus, D. poyarkovi",
+   "reason": "New combinations (moved from Lycodon to Dinodon) by Phan et al. 2026; species described earlier in 2025.",
+   "source": "https://doi.org/10.11646/zootaxa.5875.3.1"
+  },
+  {
+   "sci": "Calamaria andersoni (female), Achalinus vanhoensis (female), Lycodon irwini (male), Trachischium nyalamense (redescription)",
+   "reason": "First descriptions of the other sex / redescriptions of existing species.",
+   "source": "https://doi.org/10.3897/bdj.13.e165597 ; https://doi.org/10.3897/herpetozoa.39.e213275 ; https://doi.org/10.11646/zootaxa.5750.4.2 ; https://doi.org/10.3897/zse.102.207395"
+  },
+  {
+   "sci": "Hebius gilhodesi, Herpetoreas davidi (India)",
+   "reason": "New country records only.",
+   "source": "https://doi.org/10.11609/jott.10309.18.3.28479-28494"
+  },
+  {
+   "sci": "Hydrophis curtus / H. schistosus / H. caerulescens / H. cyanocinctus east-west lineages",
+   "reason": "Cryptic lineages suggested, no new species named.",
+   "source": "https://doi.org/10.1093/zoolinnean/zlag128"
+  }
+ ],
+ "pending": [
+  {
+   "sci": "Gloydius shambhala",
+   "described": "2026-12-03",
+   "doi": "10.3390/ani16233870",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Gloydius alticola",
+   "described": "2026-12-03",
+   "doi": "10.3897/zse.102.216575",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Achalinus fani",
+   "described": "2026-12-02",
+   "doi": "10.11646/zootaxa.5911.2.3",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Trimeresurus anantambanii",
+   "described": "2026-11-25",
+   "doi": "10.3897/zookeys.1298.210643",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Dendrelaphis beddomei",
+   "described": "2026-11-12",
+   "doi": "10.47605/tapro.v15i2.436",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Ovophis orlovi",
+   "described": "2026-10-05",
+   "doi": "10.30906/1026-2296-2026-33-3-178-196",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Indotyphlops orlovi",
+   "described": "2026-10-05",
+   "doi": "10.30906/1026-2296-2026-33-3-239-248",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Dinodon orlovi",
+   "described": "2026-09-25",
+   "doi": "10.11646/zootaxa.5884.1.5",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Calamaria flavicollaris",
+   "described": "2026-09-22",
+   "doi": "10.1163/18759866-bja10102",
+   "why": "Not yet in The Reptile Database (second taxonomic source)"
+  },
+  {
+   "sci": "Trimeresurus hongheensis",
+   "described": "2025-12-05",
+   "doi": "10.24272/j.issn.2097-3772.2025.022",
+   "why": "Reptile Database lists its status as unclear (ZooBank registration question)"
+  }
+ ]
+}

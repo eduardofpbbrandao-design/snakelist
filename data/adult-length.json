@@ -1,0 +1,1327 @@
+{
+ "_about": "Typical adult total length (not record size) for the checklist's Adult length filter, read by hand from SnakeList's sourced species accounts (data/species-info) by tools/build_adult_length.py. min_cm/max_cm: the usual adult range the account gives (equal when it gives one average); text: the account's own words; src: its sources. Species not listed have no sourced typical length and count as unknown.",
+ "species": {
+  "agkistrodon-contortrix": {
+   "min_cm": 61,
+   "max_cm": 91,
+   "text": "Usually about 61 to 91 cm (24 to 36 in) long; northern adults are often 66 to 86 cm.",
+   "src": [
+    {
+     "title": "Natural History Series: Copperhead",
+     "publisher": "University of Georgia Cooperative Extension",
+     "url": "https://fieldreport.caes.uga.edu/publications/C866-1/natural-history-series-copperhead/"
+    },
+    {
+     "title": "Copperhead fact sheet",
+     "publisher": "Purdue University Fort Wayne herpetology",
+     "url": "https://sites.pfw.edu/herpetology-dev/outreach/Accounts/Viperidae/Agkistrodon/Copperhead%20(Agkistrodon%20contortrix)/CopperheadFactSheet.pdf"
+    }
+   ]
+  },
+  "agkistrodon-piscivorus": {
+   "min_cm": 60,
+   "max_cm": 120,
+   "text": "Most adults are roughly 60 cm to 1.2 m (2-4 ft) long. The largest recorded specimen was about 188 cm (74 in).",
+   "src": [
+    {
+     "title": "Cottonmouth, Agkistrodon piscivorus",
+     "publisher": "Tennessee Wildlife Resources Agency",
+     "url": "https://www.tn.gov/twra/wildlife/reptiles/snakes/cottonmouth.html"
+    },
+    {
+     "title": "Agkistrodon piscivorus (Cottonmouth)",
+     "publisher": "Animal Diversity Web, University of Michigan",
+     "url": "https://animaldiversity.org/accounts/Agkistrodon_piscivorus/"
+    }
+   ]
+  },
+  "amphiesma-stolatum": {
+   "min_cm": 50,
+   "max_cm": 80,
+   "text": "Usually 50 to 80 cm; females are longer than males.",
+   "src": [
+    {
+     "title": "Amphiesma stolatum",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Amphiesma_stolatum"
+    }
+   ]
+  },
+  "antaresia-childreni": {
+   "min_cm": 100,
+   "max_cm": 150,
+   "text": "About 1 to 1.5 m long.",
+   "src": [
+    {
+     "title": "Children's python",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Children's_python"
+    }
+   ]
+  },
+  "aspidites-melanocephalus": {
+   "min_cm": 150,
+   "max_cm": 200,
+   "text": "Usually 1.5 to 2 m long, up to 3.5 m.",
+   "src": [
+    {
+     "title": "Black-headed python",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black-headed_python"
+    }
+   ]
+  },
+  "austrelaps-superbus": {
+   "min_cm": 100,
+   "max_cm": 150,
+   "text": "Usually 1 to 1.5 m long.",
+   "src": [
+    {
+     "title": "Austrelaps superbus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Austrelaps_superbus"
+    }
+   ]
+  },
+  "bitis-arietans": {
+   "min_cm": 100,
+   "max_cm": 100,
+   "text": "Usually about 1 m in total length.",
+   "src": [
+    {
+     "title": "Puff adder",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Puff_adder"
+    }
+   ]
+  },
+  "bitis-gabonica": {
+   "min_cm": 125,
+   "max_cm": 155,
+   "text": "Adults usually measure 125 to 155 cm in total length.",
+   "src": [
+    {
+     "title": "Gaboon viper",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gaboon_viper"
+    }
+   ]
+  },
+  "boa-constrictor": {
+   "min_cm": 200,
+   "max_cm": 300,
+   "text": "Most adults are 2-3 m long, and the longest reported was slightly over 4 m. The Smithsonian's National Zoo gives a maximum of about 3.9 m (13 ft). Females are generally larger than males.",
+   "src": [
+    {
+     "title": "Boa constrictor",
+     "publisher": "Animal Diversity Web, University of Michigan",
+     "url": "https://animaldiversity.org/accounts/Boa_constrictor/"
+    },
+    {
+     "title": "Boa constrictor",
+     "publisher": "Smithsonian's National Zoo & Conservation Biology Institute",
+     "url": "https://nationalzoo.si.edu/animals/boa-constrictor"
+    }
+   ]
+  },
+  "boa-imperator": {
+   "min_cm": 130,
+   "max_cm": 250,
+   "text": "Usually about 1.3 to 2.5 m long and around 6 kg, but up to 3.7 m; females are much larger than males.",
+   "src": [
+    {
+     "title": "Boa imperator",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Boa_imperator"
+    }
+   ]
+  },
+  "bothrops-alternatus": {
+   "min_cm": 80,
+   "max_cm": 120,
+   "text": "Large and stout: usually 0.8 to 1.2 m; the longest verified was 1.69 m. Females are bigger.",
+   "src": [
+    {
+     "title": "Bothrops alternatus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bothrops_alternatus"
+    }
+   ]
+  },
+  "bothrops-asper": {
+   "min_cm": 120,
+   "max_cm": 180,
+   "text": "Adults are commonly about 1.2-1.8 m long. Sources disagree on the maximum: some give about 2.5 m, others occasional reports up to 3 m.",
+   "src": [
+    {
+     "title": "Bothrops asper",
+     "publisher": "Animal Diversity Web, University of Michigan",
+     "url": "https://animaldiversity.org/accounts/Bothrops_asper/"
+    },
+    {
+     "title": "Bothrops asper",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bothrops_asper"
+    }
+   ]
+  },
+  "bothrops-atrox": {
+   "min_cm": 75,
+   "max_cm": 125,
+   "text": "Usually 75 to 125 cm long and fairly heavy-bodied.",
+   "src": [
+    {
+     "title": "Bothrops atrox",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bothrops_atrox"
+    }
+   ]
+  },
+  "bungarus-caeruleus": {
+   "min_cm": 90,
+   "max_cm": 90,
+   "text": "Average length is about 0.9 m, and it can grow to about 1.75 m. Some local guides give larger figures that are not well supported.",
+   "src": [
+    {
+     "title": "Common krait",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Common_krait"
+    },
+    {
+     "title": "Bungarus caeruleus (Schneider, 1801)",
+     "publisher": "Madhya Pradesh State Biodiversity Board / Forest Department",
+     "url": "https://www.mpforest.gov.in/mpsbb/snakes/91.html"
+    }
+   ]
+  },
+  "bungarus-multicinctus": {
+   "min_cm": 100,
+   "max_cm": 150,
+   "text": "About 1 to 1.5 m long, up to 1.85 m.",
+   "src": [
+    {
+     "title": "Many-banded krait",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Many-banded_krait"
+    }
+   ]
+  },
+  "cemophora-coccinea": {
+   "min_cm": 36,
+   "max_cm": 66,
+   "text": "About 36 to 66 cm long.",
+   "src": [
+    {
+     "title": "Scarlet snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Scarlet_snake"
+    }
+   ]
+  },
+  "charina-bottae": {
+   "min_cm": 38,
+   "max_cm": 84,
+   "text": "38 to 84 cm long; newborns are 19 to 23 cm.",
+   "src": [
+    {
+     "title": "Rubber boa",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rubber_boa"
+    }
+   ]
+  },
+  "coluber-constrictor": {
+   "min_cm": 50,
+   "max_cm": 152,
+   "text": "Usually 50 to 152 cm depending on the subspecies; the record is 185.4 cm.",
+   "src": [
+    {
+     "title": "Eastern racer",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_racer"
+    }
+   ]
+  },
+  "contia-tenuis": {
+   "min_cm": 30,
+   "max_cm": 46,
+   "text": "About 12 to 18 in (30 to 46 cm) long.",
+   "src": [
+    {
+     "title": "Sharp-tailed snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sharp-tailed_snake"
+    }
+   ]
+  },
+  "corallus-hortulana": {
+   "min_cm": 150,
+   "max_cm": 200,
+   "text": "Usually about 1.5 to 2 m long.",
+   "src": [
+    {
+     "title": "Corallus hortulana",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Corallus_hortulana"
+    }
+   ]
+  },
+  "coronella-austriaca": {
+   "min_cm": 60,
+   "max_cm": 75,
+   "text": "Both sexes average about 60 to 75 cm.",
+   "src": [
+    {
+     "title": "Smooth snake",
+     "publisher": "A-Z Animals",
+     "url": "https://a-z-animals.com/animals/smooth-snake/"
+    }
+   ]
+  },
+  "crotalus-adamanteus": {
+   "min_cm": 110,
+   "max_cm": 180,
+   "text": "Most adults measure about 110-180 cm in total length, and specimens over about 1.8 m (6 ft) are rarely found.",
+   "src": [
+    {
+     "title": "Eastern Diamond-backed Rattlesnake",
+     "publisher": "The Orianne Society",
+     "url": "https://www.oriannesociety.org/priority-species/eastern-diamondbacked-rattlesnake/"
+    },
+    {
+     "title": "Eastern diamondback rattlesnake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_diamondback_rattlesnake"
+    }
+   ]
+  },
+  "crotalus-atrox": {
+   "min_cm": 120,
+   "max_cm": 120,
+   "text": "Adults commonly reach about 120 cm; snakes over 150 cm are uncommon.",
+   "src": [
+    {
+     "title": "Western diamondback rattlesnake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Western_diamondback_rattlesnake"
+    }
+   ]
+  },
+  "crotalus-cerastes": {
+   "min_cm": 43,
+   "max_cm": 80,
+   "text": "About 43 to 80 cm long, depending on the source.",
+   "src": [
+    {
+     "title": "Crotalus cerastes",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Crotalus_cerastes"
+    },
+    {
+     "title": "Sidewinder",
+     "publisher": "A-Z Animals",
+     "url": "https://a-z-animals.com/animals/sidewinder/"
+    }
+   ]
+  },
+  "crotalus-durissus": {
+   "min_cm": 150,
+   "max_cm": 150,
+   "text": "About 1.5 m long, rarely up to 1.9 m.",
+   "src": [
+    {
+     "title": "Crotalus durissus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Crotalus_durissus"
+    }
+   ]
+  },
+  "crotalus-horridus": {
+   "min_cm": 76,
+   "max_cm": 152,
+   "text": "Roughly 76 to 152 cm (2.5 to 5 ft); Maine gives about 91 to 132 cm.",
+   "src": [
+    {
+     "title": "Timber Rattlesnake",
+     "publisher": "Virginia Zoo",
+     "url": "https://virginiazoo.org/animal/timber-rattlesnake/"
+    },
+    {
+     "title": "Timber rattlesnake",
+     "publisher": "Maine Department of Inland Fisheries and Wildlife",
+     "url": "https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/timber-rattlesnake.html"
+    }
+   ]
+  },
+  "crotalus-molossus": {
+   "min_cm": 76,
+   "max_cm": 107,
+   "text": "Usually 76 to 107 cm; the largest recorded about 125 to 130 cm. Females tend to be larger.",
+   "src": [
+    {
+     "title": "Crotalus molossus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Crotalus_molossus"
+    }
+   ]
+  },
+  "crotalus-pyrrhus": {
+   "min_cm": 90,
+   "max_cm": 90,
+   "text": "About 3 ft (90 cm) on average, sometimes over 4 ft.",
+   "src": [
+    {
+     "title": "Crotalus pyrrhus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Crotalus_pyrrhus"
+    }
+   ]
+  },
+  "crotaphopeltis-hotamboeia": {
+   "min_cm": 70,
+   "max_cm": 70,
+   "text": "About 70 cm long on average, up to 1 m.",
+   "src": [
+    {
+     "title": "Crotaphopeltis hotamboeia",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Crotaphopeltis_hotamboeia"
+    }
+   ]
+  },
+  "daboia-russelii": {
+   "min_cm": 120,
+   "max_cm": 120,
+   "text": "Mainland adults average about 120 cm and reach a maximum of about 166 cm; island populations stay smaller. Some sources give a maximum of about 160 cm.",
+   "src": [
+    {
+     "title": "Russell's viper",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russell%27s_viper"
+    },
+    {
+     "title": "Russell's Viper Daboia russelii",
+     "publisher": "Rajagiri College of Social Sciences (campus fauna)",
+     "url": "https://www.rajagiricollege.edu.in/fauna-posts/russells-viper-daboia-russelii/"
+    }
+   ]
+  },
+  "demansia-psammophis": {
+   "min_cm": 80,
+   "max_cm": 80,
+   "text": "About 80 cm on average, up to 1 m.",
+   "src": [
+    {
+     "title": "Demansia psammophis",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Demansia_psammophis"
+    }
+   ]
+  },
+  "dendroaspis-angusticeps": {
+   "min_cm": 180,
+   "max_cm": 200,
+   "text": "Males average about 1.8 m and females about 2 m in total length, and individuals over 2.5 m are rare. Some popular sources quote much larger maximums of up to 3.7 m, which are not well documented.",
+   "src": [
+    {
+     "title": "Eastern green mamba",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_green_mamba"
+    },
+    {
+     "title": "Green Mamba",
+     "publisher": "Reptiles Magazine",
+     "url": "https://reptilesmagazine.com/Snake-Species/Green-Mamba/"
+    }
+   ]
+  },
+  "dendroaspis-polylepis": {
+   "min_cm": 200,
+   "max_cm": 250,
+   "text": "Adults usually measure 2.0-2.5 m.",
+   "src": [
+    {
+     "title": "Black mamba (Animal of the week)",
+     "publisher": "South African National Biodiversity Institute (SANBI)",
+     "url": "https://www.sanbi.org/animal-of-the-week/black-mamba/"
+    }
+   ]
+  },
+  "dendroaspis-viridis": {
+   "min_cm": 140,
+   "max_cm": 210,
+   "text": "Most adults are between about 1.4 and 2.1 m long, and large individuals approach 2.4 m. The African Snakebite Institute gives an average of about 1.8 m and a maximum near 2.3 m; some websites claim over 3 m, which is not well supported.",
+   "src": [
+    {
+     "title": "Western green mamba",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Western_green_mamba"
+    },
+    {
+     "title": "West African Green Mamba",
+     "publisher": "African Snakebite Institute",
+     "url": "https://africansnakebiteinstitute.com/?p=12664"
+    }
+   ]
+  },
+  "dolichophis-caspius": {
+   "min_cm": 140,
+   "max_cm": 160,
+   "text": "Usually 140 to 160 cm long; a few exceed 2 m, and the record was about 2.5 m.",
+   "src": [
+    {
+     "title": "Caspian whipsnake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Caspian_whipsnake"
+    }
+   ]
+  },
+  "drymarchon-melanurus": {
+   "min_cm": 180,
+   "max_cm": 240,
+   "text": "From about 1.8 m to over 2.4 m long.",
+   "src": [
+    {
+     "title": "Drymarchon melanurus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Drymarchon_melanurus"
+    }
+   ]
+  },
+  "drymobius-margaritiferus": {
+   "min_cm": 76,
+   "max_cm": 102,
+   "text": "About 76 to 102 cm (30 to 40 in) long.",
+   "src": [
+    {
+     "title": "Drymobius margaritiferus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Drymobius_margaritiferus"
+    }
+   ]
+  },
+  "echis-carinatus": {
+   "min_cm": 38,
+   "max_cm": 80,
+   "text": "Between about 38 and 80 cm in total length, and usually less than 60 cm. Some popular sources give larger figures, up to about 90 cm.",
+   "src": [
+    {
+     "title": "Echis carinatus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Echis_carinatus"
+    },
+    {
+     "title": "Saw-scaled viper",
+     "publisher": "BBC Wildlife (Discover Wildlife)",
+     "url": "https://www.discoverwildlife.com/animal-facts/reptiles/saw-scaled-viper"
+    }
+   ]
+  },
+  "elaphe-climacophora": {
+   "min_cm": 100,
+   "max_cm": 200,
+   "text": "About 1 to 2 m long.",
+   "src": [
+    {
+     "title": "Japanese rat snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Japanese_rat_snake"
+    }
+   ]
+  },
+  "elaphe-quadrivirgata": {
+   "min_cm": 100,
+   "max_cm": 150,
+   "text": "About 1 to 1.5 m long.",
+   "src": [
+    {
+     "title": "Elaphe quadrivirgata",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Elaphe_quadrivirgata"
+    }
+   ]
+  },
+  "elaphe-taeniura": {
+   "min_cm": 120,
+   "max_cm": 180,
+   "text": "About 4 to 6 ft (1.2 to 1.8 m) long; it can live 15 to 25 years.",
+   "src": [
+    {
+     "title": "Elaphe taeniura",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Elaphe_taeniura"
+    }
+   ]
+  },
+  "epicrates-cenchria": {
+   "min_cm": 150,
+   "max_cm": 200,
+   "text": "Adults are commonly reported at about 1.5-2 m, with females usually larger than males. They become mature at around 1.5 m.",
+   "src": [
+    {
+     "title": "Epicrates cenchria (Rainbow Boa)",
+     "publisher": "Animal Diversity Web, University of Michigan",
+     "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+    },
+    {
+     "title": "Brazilian Rainbow Boa",
+     "publisher": "Lincoln Children's Zoo",
+     "url": "https://www.lincolnzoo.org/animals/reptiles-and-amphibians/brazilian-rainbow-boa.html"
+    }
+   ]
+  },
+  "eryx-colubrinus": {
+   "min_cm": 30,
+   "max_cm": 60,
+   "text": "Females are much larger than males: adult females are rarely more than about 91 cm in total length, and most adults are about 30-60 cm.",
+   "src": [
+    {
+     "title": "Eryx colubrinus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eryx_colubrinus"
+    },
+    {
+     "title": "Kenyan Sand Boa",
+     "publisher": "Bowling Green State University Herpetarium",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/kenyan-sand-boa"
+    }
+   ]
+  },
+  "gloydius-ussuriensis": {
+   "min_cm": 41,
+   "max_cm": 65,
+   "text": "About 41 to 65 cm long.",
+   "src": [
+    {
+     "title": "Gloydius ussuriensis",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gloydius_ussuriensis"
+    }
+   ]
+  },
+  "heterodon-platirhinos": {
+   "min_cm": 71,
+   "max_cm": 71,
+   "text": "Adults average about 71 cm (28 in) in total length, with females larger than males. Published ranges for total length run from about 30 to 116 cm.",
+   "src": [
+    {
+     "title": "Eastern hognose snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_hognose_snake"
+    }
+   ]
+  },
+  "hypsiglena-chlorophaea": {
+   "min_cm": 30,
+   "max_cm": 66,
+   "text": "About 30 to 66 cm long; females are bigger.",
+   "src": [
+    {
+     "title": "Hypsiglena chlorophaea",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hypsiglena_chlorophaea"
+    }
+   ]
+  },
+  "hypsiglena-jani": {
+   "min_cm": 25,
+   "max_cm": 40,
+   "text": "About 10 to 16 in (25 to 40 cm); the record is 20 in.",
+   "src": [
+    {
+     "title": "Hypsiglena jani",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hypsiglena_jani"
+    }
+   ]
+  },
+  "imantodes-cenchoa": {
+   "min_cm": 80,
+   "max_cm": 80,
+   "text": "About 80 cm long on average, up to about 1.5 m.",
+   "src": [
+    {
+     "title": "Imantodes cenchoa",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Imantodes_cenchoa"
+    }
+   ]
+  },
+  "indotyphlops-braminus": {
+   "min_cm": 5,
+   "max_cm": 10,
+   "text": "Usually about 5 to 10 cm (2 to 4 in) long, rarely up to about 15 cm.",
+   "src": [
+    {
+     "title": "Indotyphlops braminus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Indotyphlops_braminus"
+    }
+   ]
+  },
+  "lampropeltis-californiae": {
+   "min_cm": 76,
+   "max_cm": 122,
+   "text": "Mean adult length is about 76-122 cm, with a maximum of about 200 cm.",
+   "src": [
+    {
+     "title": "Lampropeltis californiae (Blainville 1835) (taxonomic treatment)",
+     "publisher": "Plazi TreatmentBank",
+     "url": "https://tb.plazi.org/GgServer/html/03F2AA3FFFE1401323E0F920A19FFCFC"
+    }
+   ]
+  },
+  "lampropeltis-calligaster": {
+   "min_cm": 76,
+   "max_cm": 110,
+   "text": "About 76 to 110 cm; males are longer and heavier on average.",
+   "src": [
+    {
+     "title": "Lampropeltis calligaster",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lampropeltis_calligaster"
+    }
+   ]
+  },
+  "lampropeltis-getula": {
+   "min_cm": 90,
+   "max_cm": 122,
+   "text": "About 90-122 cm (36-48 in) in total length.",
+   "src": [
+    {
+     "title": "Eastern Kingsnake (Florida Snake ID Guide)",
+     "publisher": "Florida Museum of Natural History",
+     "url": "https://www.floridamuseum.ufl.edu/florida-snake-id/snake/eastern-kingsnake/"
+    }
+   ]
+  },
+  "lampropeltis-nigra": {
+   "min_cm": 90,
+   "max_cm": 122,
+   "text": "Usually about 90 to 122 cm long; some reach 147 to 183 cm.",
+   "src": [
+    {
+     "title": "Lampropeltis nigra",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lampropeltis_nigra"
+    }
+   ]
+  },
+  "lampropeltis-splendida": {
+   "min_cm": 90,
+   "max_cm": 120,
+   "text": "Usually 3 to 4 ft (0.9 to 1.2 m), but up to about 6.8 ft.",
+   "src": [
+    {
+     "title": "Desert kingsnake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Desert_kingsnake"
+    }
+   ]
+  },
+  "lampropeltis-triangulum": {
+   "min_cm": 60,
+   "max_cm": 90,
+   "text": "Medium-sized: Maine's wildlife agency gives about 60-90 cm (24-36 in). Most are under a metre, though individuals over 130 cm are known.",
+   "src": [
+    {
+     "title": "Eastern Milksnake",
+     "publisher": "Maine Department of Inland Fisheries and Wildlife",
+     "url": "https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/eastern-milksnake.html"
+    },
+    {
+     "title": "Eastern Milksnake",
+     "publisher": "The Canadian Encyclopedia",
+     "url": "https://thecanadianencyclopedia.ca/en/article/eastern-milksnake"
+    }
+   ]
+  },
+  "lycodon-rufozonatus": {
+   "min_cm": 70,
+   "max_cm": 70,
+   "text": "Usually about 70 cm long, rarely up to 130 cm.",
+   "src": [
+    {
+     "title": "Lycodon rufozonatus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lycodon_rufozonatus"
+    }
+   ]
+  },
+  "malayopython-reticulatus": {
+   "min_cm": 300,
+   "max_cm": 600,
+   "text": "Most adults measure a few metres; zoo sources give a range of about 1.5 to 6.5 m, with 3 to 6 m common.",
+   "src": [
+    {
+     "title": "Reticulated python",
+     "publisher": "Columbus Zoo and Aquarium",
+     "url": "https://columbuszoo.org/animals/reticulated-python"
+    },
+    {
+     "title": "Reticulated python facts",
+     "publisher": "Active Wild",
+     "url": "https://www.activewild.com/reticulated-python-facts/"
+    }
+   ]
+  },
+  "micrurus-tener": {
+   "min_cm": 60,
+   "max_cm": 60,
+   "text": "Most are around 60 cm (24 in); the largest reach 122 cm. Males are usually smaller.",
+   "src": [
+    {
+     "title": "Micrurus tener",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Micrurus_tener"
+    }
+   ]
+  },
+  "morelia-spilota": {
+   "min_cm": 200,
+   "max_cm": 200,
+   "text": "Usually about 2 m long, but up to about 4 m; females are often bigger and heavier than males.",
+   "src": [
+    {
+     "title": "Carpet python",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Carpet_python"
+    }
+   ]
+  },
+  "morelia-viridis": {
+   "min_cm": 150,
+   "max_cm": 150,
+   "text": "Averages about 1.5 m in length; the largest recorded specimen was about 2.2 m. The Australian Reptile Park says it rarely exceeds 1.5-1.8 m.",
+   "src": [
+    {
+     "title": "Morelia viridis (Green Tree Python)",
+     "publisher": "Animal Diversity Web, University of Michigan",
+     "url": "https://animaldiversity.org/accounts/Morelia_viridis/"
+    },
+    {
+     "title": "Green Tree Python",
+     "publisher": "Australian Reptile Park",
+     "url": "https://www.reptilepark.com.au/about/meet-our-animals/green-tree-python"
+    }
+   ]
+  },
+  "naja-atra": {
+   "min_cm": 120,
+   "max_cm": 150,
+   "text": "Usually 1.2 to 1.5 m, rarely up to 2 m.",
+   "src": [
+    {
+     "title": "Chinese cobra",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chinese_cobra"
+    }
+   ]
+  },
+  "naja-haje": {
+   "min_cm": 140,
+   "max_cm": 140,
+   "text": "About 1.4 m long on average; the longest one recorded was 2.59 m.",
+   "src": [
+    {
+     "title": "Egyptian cobra",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Egyptian_cobra"
+    }
+   ]
+  },
+  "naja-nigricollis": {
+   "min_cm": 120,
+   "max_cm": 220,
+   "text": "Usually about 1.2 to 2.2 m long.",
+   "src": [
+    {
+     "title": "Black-necked spitting cobra",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black-necked_spitting_cobra"
+    }
+   ]
+  },
+  "naja-nivea": {
+   "min_cm": 120,
+   "max_cm": 140,
+   "text": "Usually about 1.2 to 1.4 m, up to 1.6 m; the record is 1.88 m. Males are slightly bigger.",
+   "src": [
+    {
+     "title": "Cape cobra",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cape_cobra"
+    }
+   ]
+  },
+  "natrix-astreptophora": {
+   "min_cm": 55,
+   "max_cm": 120,
+   "text": "Females grow much larger than males: about 90-120 cm, against about 55-85 cm for males.",
+   "src": [
+    {
+     "title": "Natrix astreptophora",
+     "publisher": "Fishipedia",
+     "url": "https://fishi-pedia.com/reptiles/natrix-astreptophora"
+    }
+   ]
+  },
+  "natrix-tessellata": {
+   "min_cm": 100,
+   "max_cm": 130,
+   "text": "Usually about 1.0 to 1.3 m long.",
+   "src": [
+    {
+     "title": "Dice snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dice_snake"
+    }
+   ]
+  },
+  "nerodia-fasciata": {
+   "min_cm": 56,
+   "max_cm": 107,
+   "text": "Usually 56 to 107 cm long; the record, a Florida snake, was about 159 cm (62.5 in).",
+   "src": [
+    {
+     "title": "Nerodia fasciata",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nerodia_fasciata"
+    }
+   ]
+  },
+  "nerodia-floridana": {
+   "min_cm": 76,
+   "max_cm": 140,
+   "text": "Usually 76 to 140 cm long; the record is 188 cm.",
+   "src": [
+    {
+     "title": "Nerodia floridana",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nerodia_floridana"
+    }
+   ]
+  },
+  "nerodia-sipedon": {
+   "min_cm": 70,
+   "max_cm": 81,
+   "text": "Up to 135 cm. In one study females averaged 81.4 cm and males 69.6 cm; females are heavier too.",
+   "src": [
+    {
+     "title": "Common watersnake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Common_watersnake"
+    }
+   ]
+  },
+  "notechis-scutatus": {
+   "min_cm": 120,
+   "max_cm": 120,
+   "text": "Mainland tiger snakes average about 1.2 m and may reach about 2.1 m.",
+   "src": [
+    {
+     "title": "Tiger snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tiger_snake"
+    }
+   ]
+  },
+  "opheodrys-aestivus": {
+   "min_cm": 35,
+   "max_cm": 82,
+   "text": "Most adults are about 35-82 cm (14-33 in) in total length; the record is 116 cm. Some sources give ranges up to about 114 cm (45 in) for large adults.",
+   "src": [
+    {
+     "title": "Northern Rough Greensnake",
+     "publisher": "Missouri Department of Conservation",
+     "url": "https://mdc.mo.gov/discover-nature/field-guide/rough-greensnake"
+    },
+    {
+     "title": "Rough Greensnake (Florida Snake ID Guide)",
+     "publisher": "Florida Museum of Natural History",
+     "url": "https://www.floridamuseum.ufl.edu/florida-snake-id/snake/rough-greensnake/"
+    }
+   ]
+  },
+  "ophiophagus-hannah": {
+   "min_cm": 300,
+   "max_cm": 400,
+   "text": "Adults typically measure 3-4 m, and individuals rarely exceed about 4.25 m.",
+   "src": [
+    {
+     "title": "Ophiophagus hannah",
+     "publisher": "Animal Diversity Web, University of Michigan",
+     "url": "https://animaldiversity.org/accounts/Ophiophagus_hannah/"
+    },
+    {
+     "title": "King cobra factsheet",
+     "publisher": "Young People's Trust for the Environment",
+     "url": "https://ypte.org.uk/factsheets/cobra-king/overview"
+    }
+   ]
+  },
+  "oxyuranus-microlepidotus": {
+   "min_cm": 180,
+   "max_cm": 250,
+   "text": "Sources give lengths of around 1.8 to 2.5 m, with about 2 m typical.",
+   "src": [
+    {
+     "title": "Inland Taipan",
+     "publisher": "Taronga Conservation Society Australia",
+     "url": "https://cdn.taronga.org.au/animals/inland-taipan"
+    },
+    {
+     "title": "Inland Taipan",
+     "publisher": "Billabong Sanctuary",
+     "url": "https://www.billabongsanctuary.com.au/?p=2602"
+    }
+   ]
+  },
+  "oxyuranus-scutellatus": {
+   "min_cm": 200,
+   "max_cm": 200,
+   "text": "Averages about 2 m and 3 kg; the longest reach about 2.9 m.",
+   "src": [
+    {
+     "title": "Coastal taipan",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Coastal_taipan"
+    }
+   ]
+  },
+  "pantherophis-alleghaniensis": {
+   "min_cm": 99,
+   "max_cm": 183,
+   "text": "Usually about 99-183 cm (3¼-6 ft) in total length; the record is 213.9 cm.",
+   "src": [
+    {
+     "title": "Pantherophis alleghaniensis",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pantherophis_alleghaniensis"
+    }
+   ]
+  },
+  "pantherophis-guttatus": {
+   "min_cm": 61,
+   "max_cm": 182,
+   "text": "Adults are usually about 61 to 182 cm (2 to 6 ft) long.",
+   "src": [
+    {
+     "title": "Corn Snake",
+     "publisher": "A-Z Animals",
+     "url": "https://a-z-animals.com/animals/corn-snake/"
+    }
+   ]
+  },
+  "pantherophis-obsoletus": {
+   "min_cm": 107,
+   "max_cm": 183,
+   "text": "Missouri's Department of Conservation gives 107-183 cm (3½-6 ft) for adults, occasionally to 218 cm (86 in).",
+   "src": [
+    {
+     "title": "Western Ratsnake",
+     "publisher": "Missouri Department of Conservation",
+     "url": "https://mdc.mo.gov/discover-nature/field-guide/western-ratsnake"
+    }
+   ]
+  },
+  "pantherophis-vulpinus": {
+   "min_cm": 90,
+   "max_cm": 180,
+   "text": "About 3 to 6 ft (0.9 to 1.8 m) long.",
+   "src": [
+    {
+     "title": "Pantherophis vulpinus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pantherophis_vulpinus"
+    }
+   ]
+  },
+  "philodryas-chamissonis": {
+   "min_cm": 140,
+   "max_cm": 140,
+   "text": "Usually about 1.4 m long; the tail is about a quarter of that.",
+   "src": [
+    {
+     "title": "Philodryas chamissonis",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Philodryas_chamissonis"
+    }
+   ]
+  },
+  "pituophis-catenifer": {
+   "min_cm": 91,
+   "max_cm": 213,
+   "text": "Usually about 91 to 213 cm (3 to 7 ft) long.",
+   "src": [
+    {
+     "title": "Pituophis catenifer",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pituophis_catenifer"
+    }
+   ]
+  },
+  "pseudechis-porphyriacus": {
+   "min_cm": 125,
+   "max_cm": 125,
+   "text": "About 1.25 m long on average.",
+   "src": [
+    {
+     "title": "Red-bellied black snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Red-bellied_black_snake"
+    }
+   ]
+  },
+  "ptyas-major": {
+   "min_cm": 75,
+   "max_cm": 90,
+   "text": "About 75 to 90 cm, sometimes up to 120 cm.",
+   "src": [
+    {
+     "title": "Chinese green snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chinese_green_snake"
+    }
+   ]
+  },
+  "ptyas-mucosa": {
+   "min_cm": 150,
+   "max_cm": 195,
+   "text": "Usually about 1.5 to 1.95 m and fairly slender; some are over 2 m, and the record is 3.7 m.",
+   "src": [
+    {
+     "title": "Oriental rat snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Oriental_rat_snake"
+    }
+   ]
+  },
+  "python-bivittatus": {
+   "min_cm": 370,
+   "max_cm": 370,
+   "text": "Wild Burmese Pythons average about 3.7 m (12 ft) long.",
+   "src": [
+    {
+     "title": "Burmese python",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Burmese_python"
+    }
+   ]
+  },
+  "python-brongersmai": {
+   "min_cm": 90,
+   "max_cm": 180,
+   "text": "Males are usually about 0.9 to 1.5 m long and females about 1.2 to 1.8 m; a few have reached about 2.4 m. They look heavy for their length.",
+   "src": [
+    {
+     "title": "Python brongersmai",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Python_brongersmai"
+    }
+   ]
+  },
+  "python-natalensis": {
+   "min_cm": 280,
+   "max_cm": 400,
+   "text": "Usually 2.8 to 4 m; over 4.6 m is rare. Females are much bigger than males.",
+   "src": [
+    {
+     "title": "Southern African rock python",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Southern_African_rock_python"
+    }
+   ]
+  },
+  "python-regius": {
+   "min_cm": 90,
+   "max_cm": 150,
+   "text": "Adults are usually about 0.9 to 1.5 m long; the maximum is about 1.8 m (72 in).",
+   "src": [
+    {
+     "title": "Ball python",
+     "publisher": "WorldAtlas",
+     "url": "https://animals.worldatlas.com/animals/ball-python.html"
+    },
+    {
+     "title": "Ball python",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ball_python"
+    }
+   ]
+  },
+  "regina-grahamii": {
+   "min_cm": 46,
+   "max_cm": 71,
+   "text": "Usually 18 to 28 in (46 to 71 cm); the record is 47 in (119 cm).",
+   "src": [
+    {
+     "title": "Regina grahamii",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Regina_grahamii"
+    }
+   ]
+  },
+  "salvadora-hexalepis": {
+   "min_cm": 51,
+   "max_cm": 117,
+   "text": "Usually 51 to 117 cm (20 to 46 in); the record is 58 in.",
+   "src": [
+    {
+     "title": "Salvadora hexalepis",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Salvadora_hexalepis"
+    }
+   ]
+  },
+  "sistrurus-catenatus": {
+   "min_cm": 60,
+   "max_cm": 75,
+   "text": "About 60 to 75 cm long.",
+   "src": [
+    {
+     "title": "Eastern massasauga",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_massasauga"
+    }
+   ]
+  },
+  "sistrurus-tergeminus": {
+   "min_cm": 46,
+   "max_cm": 66,
+   "text": "Usually 46 to 66 cm, up to 88.3 cm.",
+   "src": [
+    {
+     "title": "Sistrurus tergeminus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sistrurus_tergeminus"
+    }
+   ]
+  },
+  "sonora-semiannulata": {
+   "min_cm": 20,
+   "max_cm": 48,
+   "text": "About 8 to 19 in (20 to 48 cm) long.",
+   "src": [
+    {
+     "title": "Sonora semiannulata",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sonora_semiannulata"
+    }
+   ]
+  },
+  "spilotes-pullatus": {
+   "min_cm": 150,
+   "max_cm": 200,
+   "text": "Usually 1.5 to 2 m long, up to about 2.7 m.",
+   "src": [
+    {
+     "title": "Spilotes pullatus",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spilotes_pullatus"
+    }
+   ]
+  },
+  "storeria-occipitomaculata": {
+   "min_cm": 10,
+   "max_cm": 25,
+   "text": "Usually only 10 to 25 cm long.",
+   "src": [
+    {
+     "title": "Redbelly snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Redbelly_snake"
+    }
+   ]
+  },
+  "tantilla-gracilis": {
+   "min_cm": 18,
+   "max_cm": 20,
+   "text": "Only about 18 to 20 cm long.",
+   "src": [
+    {
+     "title": "Tantilla gracilis",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tantilla_gracilis"
+    }
+   ]
+  },
+  "thamnophis-hammondii": {
+   "min_cm": 46,
+   "max_cm": 76,
+   "text": "About 18 to 30 in (46 to 76 cm) long.",
+   "src": [
+    {
+     "title": "Two-striped garter snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Two-striped_garter_snake"
+    }
+   ]
+  },
+  "thamnophis-marcianus": {
+   "min_cm": 46,
+   "max_cm": 61,
+   "text": "Usually 46 to 61 cm (18 to 24 in), but up to 107 cm.",
+   "src": [
+    {
+     "title": "Checkered garter snake",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Checkered_garter_snake"
+    }
+   ]
+  },
+  "thamnophis-saurita": {
+   "min_cm": 40,
+   "max_cm": 90,
+   "text": "About 40 to 90 cm (16 to 35 in) long; females are usually thicker than males.",
+   "src": [
+    {
+     "title": "Thamnophis saurita",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Thamnophis_saurita"
+    }
+   ]
+  },
+  "thamnophis-sirtalis": {
+   "min_cm": 46,
+   "max_cm": 76,
+   "text": "In South Dakota adults measure about 46 to 76 cm (18 to 30 in). Few grow longer than about 1.2 m; the maximum given is about 137 cm.",
+   "src": [
+    {
+     "title": "Common Gartersnake (Thamnophis sirtalis)",
+     "publisher": "South Dakota Amphibians and Reptiles",
+     "url": "https://www.sdherps.org/species/thamnophis_sirtalis"
+    },
+    {
+     "title": "Common Gartersnake",
+     "publisher": "Illinois Natural History Survey",
+     "url": "https://herpetology.inhs.illinois.edu/resources/species-lists/ilspecies/common-gartersnake/"
+    }
+   ]
+  },
+  "vipera-aspis": {
+   "min_cm": 60,
+   "max_cm": 65,
+   "text": "About 60 to 65 cm on average; males reach up to 85 cm, females rarely more than 75 cm.",
+   "src": [
+    {
+     "title": "Vipera aspis",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Vipera_aspis"
+    }
+   ]
+  },
+  "xenopeltis-unicolor": {
+   "min_cm": 100,
+   "max_cm": 100,
+   "text": "About 1 m long on average.",
+   "src": [
+    {
+     "title": "Xenopeltis unicolor",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Xenopeltis_unicolor"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "_about": "TEST FIXTURE for tests/new-filters.js - made-up publication details on real SnakeList species ids (plus one id that is not a card, for tools/new_species.py). The test rewrites each 'described' date relative to today from offset_days. Never shipped.",
+ "checked": "2026-12-04",
+ "species": [
+  {"id": "natrix-natrix", "sci": "Natrix natrix", "name": "Grass Snake", "authority": "Test & Fixture, 2026", "offset_days": -61,
+   "publication": {"title": "Test publication A", "journal": "Test Journal", "doi": "10.0000/test.a", "url": null}, "taxonomy": {"source": "The Reptile Database", "url": null}},
+  {"id": "vipera-berus", "sci": "Vipera berus", "name": "Common European Adder", "authority": "Test & Fixture, 2025", "offset_days": -400,
+   "publication": {"title": "Test publication B", "journal": "Test Journal", "doi": "10.0000/test.b", "url": null}, "taxonomy": null},
+  {"id": "coronella-austriaca", "sci": "Coronella austriaca", "name": "Smooth Snake", "authority": "Test & Fixture, 2026", "offset_days": -20,
+   "publication": {"title": "Test publication C", "journal": "Test Journal", "doi": "10.0000/test.c", "url": null}, "taxonomy": null},
+  {"id": "python-regius", "sci": "Python regius", "name": "Ball Python", "authority": "Test & Fixture, 2026", "offset_days": -150,
+   "publication": {"title": "Test publication D", "journal": "Test Journal", "doi": "10.0000/test.d", "url": null}, "taxonomy": null},
+  {"id": "naja-naja", "sci": "Naja naja", "name": "Indian Cobra", "authority": null, "described": "not-a-date",
+   "publication": null, "taxonomy": null},
+  {"id": "testophis-fixturae", "sci": "Testophis fixturae", "name": "Fixture Test Snake", "authority": "Test & Fixture, 2026", "offset_days": -30,
+   "publication": {"title": "Test publication E", "journal": "Test Journal", "doi": "10.0000/test.e", "url": null}, "taxonomy": {"source": "The Reptile Database", "url": null},
+   "family": "Colubridae", "type": "Colubrid", "venomous": false, "continents": ["Europe"], "countries": ["Portugal"], "provinces": [],
+   "distribution": "Known only from the test fixture.", "identification": null, "photo": null}
+ ]
+}
