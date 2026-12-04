@@ -149,6 +149,10 @@ async function claim(f, uid, day, via, over) {
   await ok(assertFails(A.doc('prefs/alice').set({ cursor: {}, subscriber: true })), 'prefs cannot carry anything else');
   await ok(assertSucceeds(A.doc('eventProgress/alice/achievements/x-first').set({ id: 'x-first', event: EV, at: ST() })), 'seasonal achievement kept');
   await ok(assertFails(A.doc('eventProgress/alice/achievements/x-first').set({ id: 'x-first', event: EV, at: ST() })), '... once (no duplicates, no changes)');
+  // v6.65: only while its own event is on (the dates above are real - this assumes the test runs during Christmas 2026)
+  await ok(assertFails(A.doc('eventProgress/alice/achievements/x-perfect').set({ id: 'x-perfect', event: 'newyear2027', at: ST() })), 'an achievement cannot be filed under another event');
+  await ok(assertFails(A.doc('eventProgress/alice/achievements/zz-made-up').set({ id: 'zz-made-up', event: 'made-up', at: ST() })), 'an unknown event\'s achievement is refused');
+  await ok(assertFails(A.doc('eventProgress/alice/achievements/h-spooky').set({ id: 'h-spooky', event: 'halloween2027', at: ST() })), 'an achievement of an event that is not on is refused');
   await ok(assertSucceeds(A.doc('lists/alice').set({ s: 1 })), 'saved list still works (lists/{uid})');
   await ok(assertFails(db('mallory').doc('lists/alice').get()), 'saved lists stay private');
   await ok(assertSucceeds(A.collection('cams').add({ uid: 'alice', status: 'pending' })), 'a trail camera can be added (pending)');

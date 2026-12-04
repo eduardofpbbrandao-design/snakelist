@@ -37,6 +37,19 @@ Until these rules are deployed, Send to creator and Post sighting answer "permis
 To see whether anyone sent a photo: `python3 tools/check_photo_submissions.py` (after `gcloud auth login` with the
 project owner's account), or Firebase console -> Firestore Database -> Data -> `photoSubmissions`.
 
+## 3c. Event rewards only during their event (v6.65) - deploy the rules again
+
+SnakeList Plus members can revisit past (archived) events, but a limited-time reward that wasn't earned while its
+event was on must never be claimable afterwards. The app already refuses it (events/achievements.js, and the Advent
+doors close with the calendar); `firestore.rules` now refuses it on the server too: a seasonal achievement
+(`eventProgress/{uid}/achievements/{id}`) can only be saved between its event's start and end (the dates of
+`events/config.js`, with the same time-zone margins as the Advent doors), and only under its own event
+(`x-`/`c-`/`f-` Christmas 2026, `n-` New Year, `a-` Anniversary, `h-` Halloween, `s-` World Snake Day).
+New Year rewards stay free - the rule doesn't look at subscriptions at all.
+**Until this is deployed, only the app enforces it.** Same command as in 2:
+`cd firebase && firebase deploy --only firestore:rules`. When a new event is added to `events/config.js`, add its
+dates to `eventStart` / `eventEnd` in `firestore.rules` too (otherwise its achievements are refused).
+
 ## 4. Optional: run the rules tests first (needs Java 11+)
 
 ```bash
@@ -128,6 +141,9 @@ terminal when it asks for them. Never paste them in a chat, an email, a file or 
         secret in step 6 is wrong.
 
 ### B. Live (real money) - only after test mode works and a grown-up has said yes
+
+Until the last two steps below are done, everyone except test accounts (`admins/{uid}`) sees "Plus isn't on sale
+yet - it's being tested" on the Plus page (v6.65); test accounts see the Subscribe button with the 4242 test card.
 
 - [ ] Stripe account activated (business details, bank account; VAT / OSS as the accountant advises).
 - [ ] In **live** mode: create the product SnakeList Plus with its EUR 4.99 yearly price again (live prices are
