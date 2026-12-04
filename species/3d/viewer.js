@@ -8,7 +8,7 @@
 let THREE = null;
 // v4.80: the realistic scenery (trees, 3D leaf litter, rocks, sky) lives in nature.js
 import * as NATURE from './nature.js?r=630'; // (a new name whenever these change, so no browser keeps an old copy)
-import * as EXTRA from './extras.js?r=645'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
+import * as EXTRA from './extras.js?r=667'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
 import * as DAYNIGHT from './daynight.js?r=652'; // v6.14: Day / Night (and the plugin hooks "See the spot", spot.js, uses)
 export function useThree(t) { THREE = t; }
 // v6.13: Array .at() for iPads on iPadOS 15.0-15.3 (it came in 15.4); the species pages load this without SnakeList's own copy
@@ -3920,7 +3920,8 @@ const SPECIES_LOOK = {
   // patch behind the jaw angle
   'zamenis-longissimus': { h: { lips: 'pale', lipColor: '#d8cc88', lipFull: 0.08 }, colors: { dorsal: '#6e6442', lateral: '#746a46' },
     patch: (q) => { q.pattern.push({ type: 'spot', p: [1.15, 0.5], r: [0.2, 0.08], color: '#c8b464', mirror: true, alpha: 0.35 }); } },
-  'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#8e6c40'; if (l.color === '#9c7b4a') l.color = '#86663e'; }
+  // (G35, beside six wild iNaturalist photos: the blotches still came out orange-tan - a wild ball python's are khaki to olive-brown)
+  'python-regius': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.color === '#a8844f') l.color = '#84704a'; if (l.color === '#9c7b4a') l.color = '#7b6846'; }
     q.pattern.push({ type: 'line', p0: [0.12, 0.3], p1: [1.05, 0.33], wid: 0.035, color: '#b49a68', mirror: true }); } }, // (pass 2: the pale stripe from the snout over the eye to the back of the head, in every photo)
   // fer-de-lance: an olive grey-brown (it was a warm rufous brown) under the pale-edged dark triangles
   'bothrops-asper': { h: {}, colors: { dorsal: '#76684e', lateral: '#726450' }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch') l.color = '#2e261c'; } }, // (v6.45: wild ball pythons' blotches a duller olive-brown, not bright tan)
@@ -3933,6 +3934,10 @@ const SPECIES_LOOK = {
     // v6.20: the dark head grades into the neck over a few scale rows, further back along the crown than on the lips (it
     // ended in a ruler-straight ring right behind the head)
     patch: (q) => { for (const l of q.pattern || []) if (l.type === 'cap') Object.assign(l, { x1: 1.15, soft: 0.28, vee: 0.25 }); } },
+  // G35 (beside six iNaturalist photos): the brahminy blind snake was a warm reddish brown; in life it is a glossy near-black
+  // charcoal with a faint purple-brown cast, only the snout and the tail tip paler
+  'indotyphlops-braminus': { h: {}, colors: { dorsal: '#25201f', lateral: '#2a2423', belly: '#3b3432' }, patch: (q) => { for (const l of q.pattern || []) if (l.color === '#8a6a58') l.color = '#80695f'; } },
+  'hydrophis-platurus': { h: {}, colors: { belly: '#e9a522', bellyA: 0.42 } },
 };
 // v6.45 (Eduardo: "mostly all species have wrong head shapes, patterns, colours - look online, not just one photo"): species
 // re-checked against several research-grade iNaturalist photos each (and their published descriptions where reachable);
@@ -4009,6 +4014,13 @@ const AUTO_FIX = {
   // northern water snake: the iris was bright orange (it is brown to grey-brown); a little greyer ground
   'nerodia-sipedon': { d: '#64523f', lat: '#685642', h: { iris: '#4a3a2a', irisInner: '#64503a', irisDark: 1 } },
   // racer: the iris was bright gold; in photos of black racers it is brown to dull orange-brown; satin blue-black above
+  // G35 (beside four research-grade iNaturalist photos): the yellow of the lower sides read pale cream-green under the water and
+  // covered only the lowest third - in life it is a deep golden yellow reaching about halfway up the flank, sharply against the black
+  // G35 (beside six research-grade iNaturalist photos of Naja naja from India, Sri Lanka and Pakistan): the body was a pinkish
+  // red-brown - wild Indian cobras are olive- to grey-brown; the front of the hood had no marks - it has a dark spot on each
+  // side low on the hood and a dark band across the throat below it (the spectacle on the back is unchanged)
+  'naja-naja': { d: '#6c5a45', lat: '#74624d', pat: [{ type: 'ring', p: [3.15, 0.17], r: [0.46, 0.12], w: 0.36, color: '#1e1610', fill: '#ead8a8', falpha: 0.9, mirror: true, xMax: 4.0, aa: 0.25, warp: 0.15 }, { type: 'line', p0: [2.7, 0.0], p1: [2.8, 0.12], wid: 0.06, color: '#1e1610', mirror: true, xMax: 4.0 }, { type: 'hband', x0: 1.0, x1: 2.2, aMin: 0.45, belly: true, color: '#ecdcb4', xMax: 2.7, alpha: 0.85, warp: 0.2 },
+    { type: 'spot', p: [3.0, 0.74], r: [0.32, 0.09], color: '#241a12', mirror: true, xMax: 4.0, alpha: 0.9 }, { type: 'hband', x0: 4.1, x1: 4.9, aMin: 0.55, belly: true, color: '#3a2b1e', xMax: 5.2, alpha: 0.8, warp: 0.2 }] },
   'coluber-constrictor': { d: '#25272c', lat: '#2a2d33', h: { iris: '#5e3c24', irisInner: '#7a5232', irisDark: 1 } },
   // coachwhip: dark forebody fading to tan kept; a brown iris with a coppery ring, not bright gold
   'masticophis-flagellum': { h: { iris: '#5a3e26', irisInner: '#8a5c32', irisDark: 1 } },
