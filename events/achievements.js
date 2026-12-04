@@ -32,6 +32,9 @@
     s.nyVisit = vis.newyear2027 ? 1 : 0; s.nyEve = vis.nyEve || vis.nyMidnight ? 1 : 0;
     s.nyDays = Object.keys(vis.nyDays || {}).length; s.annDays = Object.keys(vis.annDays || {}).length;
     s.cabinVisit = vis.cabin ? 1 : 0;
+    // New Year 2026-2027 (G32): the Lounge / live midnight celebration, the telescope quiz, the featured species and a
+    // window decoration - each noted by noteNY() below, only from the trusted time inside the event's dates
+    s.nyLounge = vis.nyLounge ? 1 : 0; s.nyQuiz = vis.nyQuiz ? 1 : 0; s.nySpecies = vis.nySpecies ? 1 : 0; s.nyDeco = vis.nyDeco ? 1 : 0;
     // achievements of the app itself dated inside an event's window (New Year: Fresh Start; anniversary: Collector)
     var dates = EV.ls.get("sl-ach-dates", {}) || {};
     function achIn(id) { var ev = EV.event(id); if (!ev) return 0; var n0 = EV.evMs(ev, "start"), n1 = EV.evMs(ev, "end"); return Object.keys(dates).filter(function (k) { var t = Date.parse(dates[k]); return isFinite(t) && t >= n0 && t < n1; }).length; }
@@ -46,7 +49,7 @@
     // completionists: every other achievement of the same event (and category)
     function others(evId, cat) { return CFG.achievements.filter(function (x) { return x.event === evId && (x.cat || "seasonal") === cat && !/All$/.test(x.stat); }); }
     s.xmasAll = others("xmas2026", "seasonal").filter(function (x) { return earned[x.id] != null; }).length;
-    s.nyAll = others("newyear2027", "seasonal").filter(function (x) { return earned[x.id] != null; }).length;
+    s.nyAll = others("newyear2027", "newyear").filter(function (x) { return earned[x.id] != null; }).length;
     s.annAll = others("anniversary2027", "anniv").filter(function (x) { return earned[x.id] != null; }).length;
     s.now = now;
     return s;
@@ -91,7 +94,7 @@
         var it = item(a, stats());
         if (window.SL_ACH && window.SL_ACH.celebrate && ["rare", "epic", "legendary", "mythic"].indexOf(it.rar) >= 0) window.SL_ACH.celebrate(it);
         // the others pop in as a toast (a golden pop for the Legendary Christmas Serpent)
-        else setTimeout(function () { var t = EV.toast(ic(a.icon || "star", 15) + " Seasonal achievement unlocked: <b>" + esc(a.name) + "</b>"); t.classList.add("sl-ev-toast-ach"); if (a.legendary) t.classList.add("is-legend"); }, i * 900);
+        else setTimeout(function () { var t = EV.toast(ic(a.icon || "star", 15) + (a.cat === "newyear" ? " New Year achievement unlocked: <b>" : " Seasonal achievement unlocked: <b>") + esc(a.name) + "</b>"); t.classList.add("sl-ev-toast-ach"); if (a.legendary) t.classList.add("is-legend"); }, i * 900);
       });
       saveToAccount(fresh);
       EV.emit("seasonal-achievement", fresh.map(function (a) { return a.id; }));
@@ -128,7 +131,7 @@
     var ev = EV.event(a.event), now = s.now, got = earned[a.id] != null;
     var ended = now != null && now >= EV.evMs(ev, "end"), before = now == null || now < EV.evMs(ev, "start"), have = Math.min(value(a, s), a.goal);
     var cat = a.cat || "seasonal";
-    if (ended && cat === "seasonal") cat = "legacy";
+    if (ended && (cat === "seasonal" || cat === "newyear")) cat = "legacy";
     return { id: a.id, cat: cat, sub: (SUB[a.event] || ev.short) + (cat === "legacy" ? " · Limited edition" : ""), event: a.event, eventStart: ev.start,
       dates: (got || ended ? "Could be earned " : "Can be earned ") + dateRange(ev), name: a.name, note: a.desc, rar: a.rar || "common", ic: a.icon,
       goal: a.goal, have: have, got: got ? earned[a.id] : null, limited: true,
@@ -168,6 +171,16 @@
     return defs().slice().sort(function (x, y) { return ORDER.indexOf(x.event) - ORDER.indexOf(y.event); }).map(function (a) { return item(a, s); });
   }
   window.SL_ACH_EXTRA = items;
+  /* New Year (G32): a New Year activity done for real - noted only with the trusted (server) time inside the New Year
+     event's dates, never from a preview before the event or a replayed celebration. Returns true when it counted. */
+  var NY_KEYS = { lounge: "nyLounge", quiz: "nyQuiz", species: "nySpecies", deco: "nyDeco" };
+  function nyLive() { var ev = EV.event("newyear2027"), now = EV.time.now(); return !!ev && inWindow(ev, now); }
+  function noteNY(what) {
+    var k = NY_KEYS[what]; if (!k || !nyLive()) return false;
+    var vis = EV.ls.get(VIS, {}) || {};
+    if (!vis[k]) { vis[k] = new Date(EV.time.now()).toISOString(); EV.ls.set(VIS, vis); setTimeout(evaluate, 200); }
+    return true;
+  }
   var lastSig = "";
   function paint() {
     var sig = JSON.stringify(earned) + "|" + (EV.time.now() == null ? 0 : 1);
@@ -182,6 +195,6 @@
   EV.on("time", function (t) { lastSig = ""; if (t != null) evaluate(); });
   EV.on("auth", loadFromAccount);
   D.addEventListener("sl-ach-earned", function () { setTimeout(evaluate, 300); });
-  EV.seasonal = { evaluate: evaluate, earned: function () { return JSON.parse(JSON.stringify(earned)); }, stats: stats, paint: paint, items: items,
+  EV.seasonal = { evaluate: evaluate, noteNY: noteNY, nyLive: nyLive, nyNoted: function (what) { var v = EV.ls.get(VIS, {}) || {}; return !!v[NY_KEYS[what]]; }, earned: function () { return JSON.parse(JSON.stringify(earned)); }, stats: stats, paint: paint, items: items,
                   reset: function () { earned = {}; EV.ls.del(KEY()); EV.ls.del(VIS); paint(); } };
 })();

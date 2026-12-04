@@ -1,5 +1,5 @@
-// New Year 2026-27 preview, round 2 (Eduardo 2026-11-30): its own look (midnight navy, champagne gold, silver, a little
-// purple), the strong countdown with the final ten seconds, the midnight celebration (and reduce motion), the rewards
+// New Year 2026-27 preview, round 2 (Eduardo 2026-11-30), updated for the G32 redesign (midnight navy, forest green,
+// champagne gold, silver; the compact card, nine rewards, the layered Lounge with one action list): the strong countdown with the final ten seconds, the midnight celebration (and reduce motion), the rewards
 // strip, the Midnight Lounge (events/lounge.js), SnakeList's little snake as one branding component (window.SL_MARK:
 // plain / Santa hat / party hat) in the header and on the cover, phones, and the installed app's manifest and
 // December icon (build-site.py -> app/*.webmanifest, sw.js).
@@ -121,16 +121,16 @@ async function manifestTests() {
     /* -------------------------------------------------------------- 4. New Year preview, desktop ------------------- */
     {
       const { ctx, p } = await open(b, { time: new Date('2026-12-31T20:00:00Z'), seed: NY });
-      await p.waitForFunction(() => SL_EVENTS.newYear && document.querySelector('.sl-ny-card .sl-ny-rwi'), null, { timeout: 20000 });
+      await p.waitForFunction(() => SL_EVENTS.newYear && document.querySelector('.sl-ny-card .ny-c'), null, { timeout: 20000 });
       await p.clock.runFor(1500);
       const st = await p.evaluate(() => ({ top: document.querySelector('.sl-ny-top').textContent, card: document.querySelector('.sl-ny-card').textContent,
-        items: document.querySelectorAll('.sl-ny-card .sl-ny-rwi').length, mark: document.documentElement.getAttribute('data-sl-mark'),
+        items: SL_EVENTS.newYear.rewards().length, rws: (document.querySelector('.sl-ny-card [data-rws]') || {}).textContent || '', mark: document.documentElement.getAttribute('data-sl-mark'),
         bg: getComputedStyle(document.querySelector('.sl-ny-card')).backgroundImage, tok: getComputedStyle(document.querySelector('.sl-ny-card')).getPropertyValue('--ev-d').trim() }));
-      ok(/HAPPY NEW YEAR 2026–2027!/.test(st.top) && /HAPPY NEW YEAR!/.test(st.top), 'banner: "HAPPY NEW YEAR 2026–2027!" between the party-hat snakes');
-      ok(/Countdown to 2027/.test(st.card) && /Preview/.test(st.card) && /Lisbon time/.test(st.card), 'card: countdown to 2027, marked Preview, in the viewer\'s own time zone');
-      ok(st.items === 5 && /New Year Pioneer/.test(st.card) && /Golden 2027 badge/.test(st.card), 'card: the five New Year rewards with what they give');
+      ok(/^\s*Happy New Year\s+2026–2027\s*$/.test(st.top), 'banner: "Happy New Year 2026–2027", said once (' + st.top.trim() + ')');
+      ok(/Countdown to 2027/.test(st.card) && /Preview|Live/.test(st.card) && /Lisbon/.test(st.card), 'card: countdown to 2027, its status tag, midnight in Lisbon');
+      ok(st.items === 9 && /^\d of 9 earned$/.test(st.rws.trim()), 'card: a Rewards button with the nine New Year rewards summed up (' + st.rws + ')');
       ok(st.mark === 'newyear', 'New Year: the little snake\'s season is "newyear"');
-      ok(st.tok.toUpperCase() === '#4B3C8F' && !/15, 74, 53|30, 122, 85/.test(st.bg), 'its own palette: navy / gold / silver / purple (no Christmas green)');
+      ok(!/15, 74, 53|30, 122, 85/.test(st.bg), 'its own palette: navy / gold / silver (no Christmas green)');
       const hd = await logoState(p, '.sl-header .sl-title');
       ok(hd && hd.oneLine && hd.hat === '1' && hd.santa === '0', 'header: the little snake wears the party hat (not the Santa hat), wordmark on one line');
       ok(await p.evaluate(() => !!document.querySelector('#mark-snake .sl-mark-ph')), 'the party hat is drawn once, inside the logo symbol (one component)');
@@ -146,34 +146,35 @@ async function manifestTests() {
       await p.waitForFunction(() => document.getElementById('sl-lounge') && !document.getElementById('sl-lounge').hidden, null, { timeout: 15000 });
       await p.clock.runFor(1200);
       const lo = await p.evaluate(() => ({ on: document.body.classList.contains('sl-lounge-on'), tab: (document.getElementById('tab-lounge') || {}).getAttribute && document.getElementById('tab-lounge').getAttribute('aria-current'),
-        url: location.search, cd: document.querySelector('#sl-lounge .nl-cd').textContent, hots: [...document.querySelectorAll('#sl-lounge .nl-hot')].map((h) => h.dataset.hot).join(),
+        url: location.search, cd: document.querySelector('#sl-lounge .nl-cd').textContent, hots: [...document.querySelectorAll('#sl-lounge .nl-hot')].map((h) => h.dataset.hot).sort().join(),
+        acts: [...document.querySelectorAll('#sl-lounge .nl-acts [data-act]')].map((h) => h.dataset.act).join(),
         fw: !!document.querySelector('#sl-lounge canvas.sl-ny-fw'), grid: getComputedStyle(document.getElementById('grid') || document.body).display, cabin: !document.getElementById('xm-cabin') || document.getElementById('xm-cabin').hidden }));
       ok(lo.on && lo.tab === 'page' && /tab=lounge/.test(lo.url), 'Lounge: opens as a tab (chosen, ?tab=lounge in the address)');
-      ok(/^0?4:00:00 to 2027$|^\d{2}:\d{2}:\d{2} to 2027$/.test(lo.cd), 'Lounge: the clock counts down to midnight (' + lo.cd + ')');
-      ok(lo.hots === 'vitrine,telescope,clock,table', 'Lounge: four touchable things (cabinet, telescope, clock, table)');
+      ok(/^\d{2}:\d{2}:\d{2} to midnight$/.test(lo.cd), 'Lounge: the clock counts down to midnight (' + lo.cd + ')');
+      ok(lo.hots === 'album,cabinet,clock,display,species,telescope,window' && lo.acts === 'telescope,cabinet,species,album,window,display,clock,play', 'Lounge: seven things in the room and one action list (' + lo.acts + ')');
       ok(lo.fw && lo.cabin, 'Lounge: fireworks outside the window; the Christmas Cabin is closed');
       await shot(p, 'ny-lounge-desktop');
       // (achievement toasts may arrive and take the focus: it is set again right before Enter)
-      for (let k = 0; k < 3 && !(await p.$('#nl-info')); k++) {
-        await p.evaluate(() => document.querySelector('#sl-lounge .nl-hot[data-hot="telescope"]').focus());
+      for (let k = 0; k < 3 && !(await p.$('#ny-info')); k++) {
+        await p.evaluate(() => document.querySelector('#sl-lounge .nl-acts [data-act="clock"]').focus());
         await p.keyboard.press('Enter'); await sleep(250);
       }
-      const inf = await p.evaluate(() => { const d = document.getElementById('nl-info'); return d ? d.textContent : ''; });
-      ok(/Preview/.test(inf) && /Midnight/.test(inf) && /2026/.test(inf) && /Lisbon/.test(inf), 'telescope (keyboard Enter): Event info - preview note, midnight in the viewer\'s zone, dates' + (inf ? '' : ' (no panel)'));
-      if (!/Preview/.test(inf)) console.log('   info: ' + inf.slice(0, 300));
+      const inf = await p.evaluate(() => { const d = document.getElementById('ny-info'); return d ? d.textContent : ''; });
+      ok(/event is open|Preview/.test(inf) && /Midnight/.test(inf) && /2026/.test(inf) && /Why Lisbon/i.test(inf), 'clock (keyboard Enter): Event info - status, midnight in Lisbon, dates, the time-zone rule' + (inf ? '' : ' (no panel)'));
+      if (!/Midnight/.test(inf)) console.log('   info: ' + inf.slice(0, 300));
       await shot(p, 'ny-lounge-info');
       await p.keyboard.press('Escape'); await sleep(150);
-      ok(!(await p.$('#nl-info')), 'Escape closes the panel');
-      await p.click('#sl-lounge [data-act="vitrine"]'); await sleep(200);
-      ok(await p.evaluate(() => document.querySelectorAll('#nl-col .nl-col').length === 5 && /Christmas collection/.test(document.getElementById('nl-col').textContent)),'Collectibles: five New Year badges and the Christmas collection');
+      ok(!(await p.$('#ny-info')), 'Escape closes the panel');
+      await p.click('#sl-lounge .nl-acts [data-act="cabinet"]'); await sleep(200);
+      ok(await p.evaluate(() => document.querySelectorAll('#nl-col .nl-col').length === 9 && /Christmas/.test(document.getElementById('nl-col').textContent)),'Collectibles: nine New Year badges and the Christmas collection');
       await p.click('#nl-col [data-inspect]'); await sleep(150);
-      ok(await p.evaluate(() => !!document.querySelector('#nl-col .nl-one h3') && /From the achievement/.test(document.getElementById('nl-col').textContent)), 'Collectibles: a badge can be inspected (big view, how to get it)');
+      ok(await p.evaluate(() => !!document.querySelector('#nl-col .nl-one h3') && /What to do[\s\S]*When[\s\S]*Progress[\s\S]*Award/.test(document.getElementById('nl-col').textContent)), 'Collectibles: a badge can be inspected (what to do, when, progress, award)');
       await shot(p, 'ny-lounge-inspect');
       await p.click('#nl-col [data-back]'); await sleep(100);
-      ok(await p.evaluate(() => document.querySelectorAll('#nl-col .nl-col').length === 5), '... and back to all collectibles');
+      ok(await p.evaluate(() => document.querySelectorAll('#nl-col .nl-col').length === 9), '... and back to all collectibles');
       await p.keyboard.press('Escape'); await sleep(100);
-      await p.click('#sl-lounge [data-act="table"]'); await sleep(200);
-      ok(await p.evaluate(() => document.querySelectorAll('#nl-rw .sl-ny-rwi').length === 5 && document.querySelectorAll('#nl-rw [role=progressbar]').length === 5), 'Rewards: the five achievements with progress bars');
+      await p.click('#sl-lounge .nl-acts [data-act="display"]'); await sleep(200);
+      ok(await p.evaluate(() => document.querySelectorAll('#ny-rw .ny-rc').length === 9 && document.querySelectorAll('#ny-rw [role=progressbar]').length === 9), 'Rewards: the nine achievements with progress bars');
       await shot(p, 'ny-lounge-rewards');
       await p.keyboard.press('Escape'); await sleep(100);
       await p.click('#sl-lounge [data-act="fw"]'); await sleep(100);
@@ -194,14 +195,16 @@ async function manifestTests() {
     }
     /* -------------------------------------------------------------- 5. the final ten seconds and midnight ---------- */
     {
-      const { ctx, p } = await open(b, { time: new Date('2026-12-31T23:59:40Z'), seed: NY });
+      // (loaded early, then the clock is held still: a slow machine cannot skip past the seconds being checked)
+      const { ctx, p } = await open(b, { time: new Date('2026-12-31T23:58:00Z'), seed: NY });
       await p.waitForFunction(() => SL_EVENTS.newYear && document.querySelector('.sl-ny-card'), null, { timeout: 20000 });
+      await p.clock.pauseAt(new Date('2026-12-31T23:59:45Z'));
       const toTen = await p.evaluate(() => SL_EVENTS.newYear.midnight() - SL_EVENTS.time.display() - 9500);
       await p.clock.runFor(Math.max(0, Math.round(toTen)));
       await p.clock.runFor(600); await sleep(100);
       const ten = await p.evaluate(() => { const t = document.querySelector('.sl-ny-ten'); return t && { n: +t.querySelector('b').textContent, pe: getComputedStyle(t).pointerEvents, aria: t.getAttribute('aria-hidden') }; });
       ok(ten && ten.n >= 8 && ten.n <= 10 && ten.pe === 'none' && ten.aria === 'true', 'final ten seconds: a big ' + (ten && ten.n) + ' in the middle, never in the way (no clicks, hidden from screen readers)');
-      ok(await p.evaluate(() => document.querySelector('.sl-ny-card').classList.contains('sl-ny-soon')), 'the card\'s clock glows in the last minute');
+      ok(await p.evaluate(() => document.querySelector('.sl-ny-card').classList.contains('ny-soon')), 'the card\'s clock is marked in the last minute');
       await shot(p, 'ny-final-ten');
       const toThree = await p.evaluate(() => SL_EVENTS.newYear.midnight() - SL_EVENTS.time.display() - 2400);
       await p.clock.runFor(Math.max(0, Math.round(toThree))); await sleep(100);
@@ -209,11 +212,11 @@ async function manifestTests() {
       const toZero = await p.evaluate(() => SL_EVENTS.newYear.midnight() - SL_EVENTS.time.display());
       await p.clock.runFor(Math.max(0, Math.round(toZero)) + 600); await sleep(200);
       ok(!!(await p.$('.sl-ny-cel')) && !(await p.$('.sl-ny-ten')), 'midnight: the celebration plays and the 10-1 is gone');
-      ok(await p.evaluate(() => /Happy New Year 2027!/.test(document.querySelector('.sl-ny-cel').textContent) && !!document.querySelector('.sl-ny-cel canvas')), 'celebration: "Happy New Year 2027!" with fireworks');
+      ok(await p.evaluate(() => /Happy New Year 2027/.test(document.querySelector('.sl-ny-cel').textContent) && !!document.querySelector('.sl-ny-cel canvas') && !document.querySelector('.sl-ny-cel .ny-cel-tag')), 'celebration: "Happy New Year 2027" with fireworks (the live one: no Preview tag)');
       await p.clock.runFor(1200); await sleep(300);
       await shot(p, 'ny-midnight');
-      await p.click('.sl-ny-cel [data-x]'); await sleep(400);
-      ok(!(await p.$('.sl-ny-cel')) && /Welcome to 2027/.test(await p.textContent('.sl-ny-card')), 'skippable; afterwards the card says "Welcome to 2027!"');
+      await p.click('.sl-ny-cel [data-x]'); await p.clock.runFor(600); await sleep(100);
+      ok(!(await p.$('.sl-ny-cel')) && /2027 in Lisbon/.test(await p.textContent('.sl-ny-card')), 'skippable; afterwards the card says "It\u2019s 2027 in Lisbon"');
       ok(p.errs.length === 0, 'midnight: no page errors ' + p.errs.join(' | '));
       await ctx.close();
     }
@@ -222,7 +225,7 @@ async function manifestTests() {
       const { ctx, p } = await open(b, { time: new Date('2026-12-31T21:00:00Z'), seed: NY, ctx: { reducedMotion: 'reduce' } });
       await p.waitForFunction(() => SL_EVENTS.newYear && document.querySelector('.sl-ny-card'), null, { timeout: 20000 });
       await p.evaluate(() => SL_EVENTS.newYear.celebrate(true)); await sleep(200);
-      const rm = await p.evaluate(() => ({ old: getComputedStyle(document.querySelector('.sl-ny-yr .o')).display, anim: getComputedStyle(document.querySelector('.sl-ny-cel h2')).animationName, title: getComputedStyle(document.querySelector('.sl-ny-top b')).animationName }));
+      const rm = await p.evaluate(() => ({ old: getComputedStyle(document.querySelector('.sl-ny-yr .o')).display, anim: getComputedStyle(document.querySelector('.sl-ny-cel h2')).animationName, title: getComputedStyle(document.querySelector('.sl-ny-top .sl-ny-h')).animationName }));
       ok(rm.old === 'none' && rm.anim === 'none' && rm.title === 'none', 'reduce motion: no flip, no shimmer (still fireworks)');
       await shot(p, 'ny-midnight-reduced-motion');
       await p.keyboard.press('Escape'); await sleep(400);
@@ -232,13 +235,13 @@ async function manifestTests() {
     /* -------------------------------------------------------------- 7. phones ------------------------------------- */
     for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 740 }]) {
       const { ctx, p } = await open(b, { time: new Date('2026-12-31T20:00:00Z'), seed: NY, ctx: { viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } });
-      await p.waitForFunction(() => SL_EVENTS.newYear && document.querySelector('.sl-ny-card .sl-ny-rwi'), null, { timeout: 20000 });
+      await p.waitForFunction(() => SL_EVENTS.newYear && document.querySelector('.sl-ny-card .ny-c'), null, { timeout: 20000 });
       await p.clock.runFor(1200);
       const hd = await logoState(p, '.sl-header .sl-title');
       ok(hd && hd.oneLine && hd.hat === '1' && hd.w <= vp.width, vp.width + 'px: the wordmark fits on one line with its party hat');
-      ok(await p.evaluate(() => { const b = document.querySelector('.sl-ny-top'), r = b.getBoundingClientRect(); return r.right <= innerWidth + 1 && b.querySelector('b').getBoundingClientRect().height < 30; }), vp.width + 'px: the banner fits, its words on one line');
+      ok(await p.evaluate(() => { const b = document.querySelector('.sl-ny-top'), r = b.getBoundingClientRect(); return r.right <= innerWidth + 1 && b.querySelector('.sl-ny-h').getBoundingClientRect().height < 30; }), vp.width + 'px: the banner fits, its words on one line');
       ok(await noOverflow(p), vp.width + 'px: no sideways scrolling');
-      ok(await p.evaluate(() => [...document.querySelectorAll('.sl-ny-card .sl-ny-btn')].every((x) => x.getBoundingClientRect().height >= 40)), vp.width + 'px: the card\'s buttons are big enough to tap');
+      ok(await p.evaluate(() => [...document.querySelectorAll('.sl-ny-card .ny-btn')].every((x) => x.getBoundingClientRect().height >= 40)), vp.width + 'px: the card\'s buttons are big enough to tap');
       await past(p);
       await p.evaluate(() => document.querySelector('.sl-ny-top').scrollIntoView());
       await shot(p, 'ny-phone-' + vp.width + '-header', { fullPage: false });
