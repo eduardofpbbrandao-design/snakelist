@@ -435,68 +435,64 @@ TICK_OUTLINE = ("M6.1 26.0L10.6 30.5L13.2 32.8L15.6 34.4L17.4 35.3L18.7 35.7L20.
 STK_BOOT = ("M-3.6-22.5L-3.7-5.6C-4-3.9-5.3-3.4-7.3-3.5C-10-3.8-12.4-4.6-14.5-4.3C-17.4-3.9-18.5-.4-17 1.6"
             "C-15.7 3.4-12.4 3.6-8.4 3.4L-1.6 3.7C2.8 4.1 6.1 2.4 6-1.3C5.9-4.1 4.2-5.4 3.9-8.4L4-22.5Z")
 
+def _js_num(v):
+    # a number written the way JavaScript's string concatenation writes it (so the copy below matches cabin.js's output)
+    return str(int(v)) if float(v).is_integer() else repr(float(v))
+
+def cabin_stocking_g(kind="stock-plain"):
+    """The Christmas Cabin's stocking - a character-for-character copy of stockingG() in tools/christmas/cabin.js
+    (the classic red one hung over the fire; keep the two the same). Its own
+    frame: the cuff at the top (y 0), the leg down from it, the heel bulging out on the left, the foot running right
+    to a round toe (sole at y 69)."""
+    c = "#A3202F" if kind == "stock-knit" else "#C2303F" if kind == "stock-flake" else "#B8293B"
+    dk = "#5C0A16"
+    deco = ('<path d="M-10 26h24M-10 34h24" stroke="#E4C57A" stroke-width="2" stroke-dasharray="3 3"/>' if kind == "stock-knit" else
+            '<g stroke="#FFF8ED" stroke-width="1.6" stroke-linecap="round"><path d="M2 24v14M-5 31h14M-3 26l10 10M7 26l-10 10"/></g>' if kind == "stock-flake" else "")
+    body = "M-10 8H14V40C14 45 17 47 23 48C31 49 36 55 34 61C32 67 27 69 21 69H-1C-11 69-17 63-16 55C-15 49-10 46-10 40Z"
+    fur = "".join('<circle cx="%s" cy="%s" r="3.4"/>' % (_js_num(x), _js_num(y)) for x, y in (
+        (-13, 0), (-8, -1.6), (-2, -2), (4, -2), (10, -1.6), (15, 0), (-13, 11), (-7, 12.4), (-1, 12.8), (5, 12.8), (11, 12.4), (16, 11), (-15, 5.5), (18, 5.5)))
+    return ('<path d="M14 2C16-6 24-5 22 2" fill="none" stroke="' + dk + '" stroke-width="2" stroke-linecap="round"/>'
+            '<path d="' + body + '" fill="' + c + '" stroke="' + dk + '" stroke-width="1.6" stroke-linejoin="round"/>' + deco +
+            '<path d="M-5 16V40M-11 58C-9 64-4 66 2 66" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".22"/>'
+            '<path d="M9 18V40C9 46 13 50 22 51" stroke="' + dk + '" stroke-width="2.4" fill="none" opacity=".35"/>'
+            '<g fill="#FFF8ED"><rect x="-15" y="-1" width="33" height="14" rx="6"/>' + fur + '</g>'
+            '<path d="M-13 9.5Q2 12.5 17 9.5" stroke="#d9cdb8" stroke-width="1.4" fill="none" stroke-linecap="round"/>')
+
+def cabin_present_peek(p):
+    """the present that peeks out of a full stocking in the Cabin (cabin.js renderStockings: present(0, 0, 16, 13) in
+    the classic wrap, at translate(6 -8) rotate(-9)), with its own clip and shade names"""
+    x, y, w, h, c0, c1 = 0, 0, 16, 13, "#A92E3E", "#E4C57A"
+    pat = "".join('<circle cx="%s" cy="%s" r="1.6" fill="#E4C57A" opacity=".8"/>' % (_js_num(x - w / 2 + 6 + (j * 13) % (w - 8)), _js_num(y - h / 2 + 7 + (j * 9) % (h - 8))) for j in range(5))
+    R = 'x="%s" y="%s" width="%s" height="%s" rx="3"' % (_js_num(x - w / 2), _js_num(y - h / 2), w, h)
+    top = _js_num(y - h / 2 - 8)
+    return ('<g transform="translate(6 -8) rotate(-9)">'
+            '<clipPath id="' + p + '-pc"><rect ' + R + '/></clipPath>'
+            '<rect ' + R + ' fill="' + c0 + '"/><g clip-path="url(#' + p + '-pc)">' + pat + '</g>'
+            '<rect ' + R + ' fill="url(#' + p + '-sh)"/>'
+            '<rect x="%s" y="%s" width="%s" height="10" rx="2" fill="%s" stroke="rgba(0,0,0,.25)"/>' % (_js_num(x - w / 2 - 3), top, w + 6, c0) +
+            '<rect x="%s" y="%s" width="6" height="%s" fill="%s"/>' % (_js_num(x - 3), top, _js_num(h + 8), c1) +
+            '<path d="M%s %sc-10-12-20-2-6 2zM%s %sc10-12 20-2 6 2z" fill="none" stroke="%s" stroke-width="3"/>' % (x, top, x, top, c1) +
+            '</g>')
+
 def stocking_tick(outline=None, p="xms", tick=None):
     # (outline, tick: kept for callers that pass them; the stocking IS the tick now, so the tick itself is not drawn)
-    fur = "".join('<circle cx="%s" cy="%s" r="%s"/>' % (_f1(x), _f1(y), _f1(r)) for x, y, r in (
-        # the top edge of the cuff, fluffy
-        (-4.4, -29.4, 1.25), (-2.74, -29.9, 1.35), (-0.95, -30.1, 1.3), (0.83, -30.0, 1.35), (2.62, -29.8, 1.3), (4.29, -29.3, 1.2),
-        # its bottom edge
-        (-4.52, -22.3, 1.15), (-2.86, -21.9, 1.25), (-0.95, -21.7, 1.2), (0.95, -21.7, 1.25), (2.86, -21.9, 1.2), (4.52, -22.3, 1.1),
-        # its sides
-        (-5.24, -25.9, 1.3), (5.24, -25.9, 1.3)))
-    tufts = "".join('<circle cx="%s" cy="%s" r=".4"/>' % (_f1(x), _f1(y)) for x, y in (
-        (-3.1, -27.6), (-0.71, -28.3), (1.9, -27.9), (3.69, -26.2), (-3.81, -24.6), (-1.43, -25.5), (1.07, -24.9), (3.1, -23.6), (-2.26, -23.1), (0.24, -22.9)))
+    # 4 Dec 2026 (Eduardo): "the stocking on the SnakeList tick must be EXACTLY the same stocking as the one in the
+    # Christmas cabin" - it is now the Cabin's own drawing (cabin_stocking_g, a copy of cabin.js stockingG: the classic
+    # red velvet boot with the fluffy white fur cuff and its little loop), full - with the present peeking out of it,
+    # as a filled stocking in the Cabin. It is still the tick: its leg runs up the tick's long arm and its foot along the
+    # short one, so it is shown mirrored (the Cabin's toe points right; the tick's short arm goes left) and turned onto
+    # the tick in the tick's viewBox (5.6 0.3 36.9 36.0): the arms meet near (20.6, 33), the long arm 32 degrees from
+    # upright. The Cabin's frame (cuff top y -5.4 .. sole y 69, leg centre x 2) is scaled by K so the sole sits on the
+    # tick's corner and the cuff where the long arm ends.
+    k = STK_K
     return ('<g class="xm-stk"><defs>'
-            # red velvet: a soft light down the middle of the leg, deep red at the edges
-            '<radialGradient id="%(p)s-r" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#e4485a"/><stop offset=".45" stop-color="#c42537"/><stop offset=".8" stop-color="#981627"/><stop offset="1" stop-color="#6e0d1b"/></radialGradient>'
-            '<linearGradient id="%(p)s-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6f1e8"/><stop offset="1" stop-color="#d9cfbf"/></linearGradient>'
-            '<clipPath id="%(p)s-c"><path d="' + STK_BOOT + '"/></clipPath></defs>'
+            '<linearGradient id="' + p + '-sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>'
+            '</defs>'
             '<g transform="translate(20.6 33) rotate(32)">'
-            # what peeks out of the top (behind the cuff): it is stuffed with presents - a green one with a gold
-            # ribbon tipped to the back, a gold one with a red ribbon tipped forward, a small red one in the middle -
-            # and a candy cane. Each present is a little box with a lit top and a shaded side, so they read as presents.
-            '<g transform="rotate(14 2.6 -31)">'
-            '<rect x=".4" y="-35.4" width="4.6" height="5.6" rx=".45" fill="#1f6b45"/><rect x=".4" y="-35.4" width="4.6" height="1.1" rx=".45" fill="#2f8a5a"/>'
-            '<rect x="3.6" y="-35.4" width="1.4" height="5.6" fill="#154d31" opacity=".8"/>'
-            '<path d="M2.7-35.4V-29.8M.4-32.6H5" stroke="#e3c46f" stroke-width=".8"/>'
-            '<path d="M2.7-35.5C1.7-37 .6-36.6 1.2-35.6M2.7-35.5C3.7-37 4.8-36.6 4.2-35.6" stroke="#f0d17a" stroke-width=".65" fill="none" stroke-linecap="round"/></g>'
-            '<g transform="rotate(-12 -2.4 -31)">'
-            '<rect x="-4.9" y="-34.6" width="4.8" height="4.9" rx=".45" fill="#e0b13b"/><rect x="-4.9" y="-34.6" width="4.8" height="1" rx=".45" fill="#f3d47a"/>'
-            '<rect x="-4.9" y="-34.6" width="1.2" height="4.9" fill="#b88a22" opacity=".7"/>'
-            '<path d="M-2.5-34.6V-29.7M-4.9-32.2H-.1" stroke="#c42537" stroke-width=".8"/>'
-            '<path d="M-2.5-34.7C-3.5-36.1-4.5-35.7-3.9-34.8M-2.5-34.7C-1.5-36.1-.5-35.7-1.1-34.8" stroke="#d8364a" stroke-width=".65" fill="none" stroke-linecap="round"/></g>'
-            '<rect x="-1.2" y="-33.2" width="3.2" height="3.4" rx=".35" fill="#c42537" transform="rotate(4 .4 -31.5)"/>'
-            '<path d="M.4-33.2V-29.8M-1.2-31.5H2" stroke="#fff3d0" stroke-width=".55" transform="rotate(4 .4 -31.5)"/>'
-            '<path d="M-3.6-28V-35.4C-3.6-37.6-1-37.6-1-35.7" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>'
-            '<path d="M-3.6-28V-35.4C-3.6-37.6-1-37.6-1-35.7" fill="none" stroke="#cf2f42" stroke-width="1.2" stroke-linecap="butt" stroke-dasharray=".8 .8"/>'
-            # the hanging loop, at the back corner of the cuff
-            '<path d="M4-29.2C4.7-32.6 8-32.4 7.3-29.4C7-28.2 6-27.7 5.2-27.9" fill="none" stroke="#8f1424" stroke-width="1" stroke-linecap="round"/>'
-            # the stocking: a dark velvet rim, then the velvet itself
-            '<path d="' + STK_BOOT + '" fill="#5c0a16" stroke="#5c0a16" stroke-width="1" stroke-linejoin="round"/>'
-            '<path d="' + STK_BOOT + '" fill="url(#%(p)s-r)"/>'
-            '<g clip-path="url(#%(p)s-c)" fill="none" stroke-linecap="round">'
-            # velvet sheen down the leg and along the top of the foot
-            '<path d="M-1.6-20.5L-1.5-7.8" stroke="#ff9aa6" stroke-width="1.4" opacity=".35"/>'
-            '<path d="M-6.5-2.1C-9.5-2.3-12.2-3-14.4-2.6" stroke="#ff9aa6" stroke-width=".8" opacity=".3"/>'
-            # F37 (3 Dec 2026, Eduardo: "make the stocking like it was way before Christmas was launched"): the stocking is
-            # exactly the pre-launch one of 26 Nov (v6.42) again - plain red velvet, no knit stripes (the v6.48 ui-pass
-            # stripes and the v6.51/F31 white-only stripes are gone); nothing else of the logo changed
-            # soft folds where the velvet bends at the ankle, and the rounded heel and toe in shade
-            '<path d="M-3.2-4.6C-1.1-3.3 1.6-3.4 3.5-4.9M-3-6.9C-1.2-5.8 1.1-5.8 3.3-6.9" stroke="#5c0a16" stroke-width=".55" opacity=".45"/>'
-            '<path d="M1.8 3.3C5 2.8 6 .4 5.5-2.1" stroke="#5c0a16" stroke-width="1.2" opacity=".45"/>'
-            '<path d="M-16.6 1.2C-15.4 2.8-12.6 3.1-9.6 2.9" stroke="#5c0a16" stroke-width="1.1" opacity=".4"/>'
-            # the shade under the cuff
-            '<path d="M-3.8-20.9H3.9" stroke="#3e0610" stroke-width="1.4" opacity=".4"/>'
-            '</g>'
-            # the thick white fur cuff, wider than the leg, fluffy all round
-            '<g fill="url(#%(p)s-w)"><rect x="-5" y="-29.6" width="10" height="7.6" rx="2.4"/>' + fur + '</g>'
-            '<g fill="#d8cdbb" opacity=".35">' + tufts + '</g>'
-            '<path d="M-4.7-23.4Q0-21.9 4.7-23.4" stroke="#cbbfa9" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".8"/>'
-            # a sprig of holly on the cuff
-            '<path d="M-.4-25.6C-1.4-27.4-3.2-27.1-3.6-25.9C-2.8-26.2-2.4-25.4-1.6-25.6C-1.9-24.9-1.2-24.6-.4-25.6Z" fill="#1f6b45"/>'
-            '<path d="M.4-25.6C1.4-27.4 3.2-27.1 3.6-25.9C2.8-26.2 2.4-25.4 1.6-25.6C1.9-24.9 1.2-24.6.4-25.6Z" fill="#257a50"/>'
-            '<circle cx="-.5" cy="-25" r=".75" fill="#c0283b"/><circle cx=".6" cy="-24.8" r=".7" fill="#a91f31"/><circle cx="-.7" cy="-25.25" r=".22" fill="#fff" opacity=".8"/>'
-            '</g></g>') % {"p": p}
+            '<g transform="translate(%s %s) scale(-%s %s)">' % (_f1(2 * k), "%.2f" % (3.9 - 69 * k), k, k) +
+            cabin_present_peek(p) + cabin_stocking_g("stock-plain") +
+            '</g></g></g>')
+STK_K = 0.455
 
 STOCKING = stocking_tick()
 

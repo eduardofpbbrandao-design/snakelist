@@ -2827,6 +2827,11 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   .sl-hero.hero-leaving .hero-cue { visibility: hidden; transition: none !important; pointer-events: none; }
   .hero-cue:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; opacity: 1; }
   .hero-cue svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8)); } /* v6.11 (Eduardo): steady - the arrow no longer bobs up and down */
+  /* 4 Dec 2026 (Eduardo: "when Scroll to continue is on top of the three words, no triangle on top of the words"): where it would
+     touch the words under the logo (placeCue), its arrow goes (its words drop into the arrow's place, under the three words); only if
+     they would still touch are its words left out too (on such a short screen the photo still scrolls on as before) */
+  .hero-cue.hero-cue-flat svg { display: none; }
+  .hero-cue.hero-cue-bare > span { visibility: hidden; }
   @keyframes hero-nudge { 0%, 55%, 100% { transform: translateY(0); } 70% { transform: translateY(5px); } 85% { transform: translateY(1px); } }
   /* phones held upright: the snake's head stays in view */
   @media (max-aspect-ratio: 1544/1000) { .hero-media img:not(.hero-fill) { -webkit-mask-image: none; mask-image: none; } }
@@ -5968,6 +5973,8 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         // the logo is gliding onto the photo right now - let that finish (it ends itself within a few seconds) rather than cut it
         if (intro.classList.contains("intro-glide") && !dog.waited) { dog.waited = true; setTimeout(dog, 4000); return; }
         done = true; handing = true;
+        // a glide still held back by a busy page: put the logo where it lands first, so the fade never shows it mid-way (or back at its start)
+        if (intro.classList.contains("intro-glide")) try { intro.getAnimations({ subtree: true }).forEach(function (an) { try { var ti = an.effect && an.effect.getComputedTiming(); if (ti && isFinite(ti.endTime)) an.finish(); } catch (e) {} }); } catch (e) {}
         try { var hw = document.getElementById("sl-hero"); if (hw) { hw.classList.add("hero-reveal"); hw.classList.add("hero-landed"); if (!window.__heroRevealT) window.__heroRevealT = performance.now(); } } catch (e) {}
         var fin = function () {
           if (window.__introDone) return; window.__introDone = true; mark("done");
@@ -6295,6 +6302,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       cp.classList.add("hero-placed");
       if (bl) { bl.style.top = Math.round(top + h + Math.max(6, fs * 0.12)) + "px"; bl.style.translate = ""; }
       fillAround(im, hr, ox, oy, dw, dh);
+      placeCue();
     }
     // v6.20 (Eduardo: "a very good gradient transition from the snake's photo to the background, not green with black"):
     // every opening photo gets the soft surround the Smooth Green Snake always had. The surround is the photo itself,
@@ -6360,7 +6368,23 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     // Scroll to continue (any screen, any zoom, any name), it goes centred on Scroll to continue, just above it.
     // When the opening is taller than the screen (short sideways phones), the name is lifted onto the screen.
     // Checked again on every resize and whenever the name or Scroll to continue change size (late fonts, a new name).
+    // 4 Dec 2026: Scroll to continue never sits with its arrow (or its words) on the words under the logo - checked against the
+    // words' own letters (not their full-width box), with the photo at the top (the cue is fixed to the screen, the words scroll)
+    function placeCue() {
+      var cue = document.getElementById("hero-cue"), sub = hero.querySelector(".hero-sub"); if (!cue || !sub || hero.hidden) return;
+      cue.classList.remove("hero-cue-flat", "hero-cue-bare");
+      var hr = hero.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(sub);
+      var ws = [].filter.call(rg.getClientRects(), function (q) { return q.width > 1 && q.height > 1; }); if (!ws.length) return;
+      var hits = function (el) { if (!el) return false; var q = el.getBoundingClientRect(); if (!q.width) return false;
+        return ws.some(function (w) { var t = w.top - hr.top, u = w.bottom - hr.top; return q.left < w.right + 6 && q.right > w.left - 6 && q.top < u + 4 && q.bottom > t - 4; }); };
+      var sv = cue.querySelector("svg"), sp = cue.querySelector("span");
+      if (!hits(sv) && !hits(sp)) return;
+      cue.classList.add("hero-cue-flat"); if (!hits(sp)) return;
+      cue.classList.add("hero-cue-bare");
+    }
+    hero.__placeCue = placeCue;
     function placeCredit() {
+      placeCue();
       var sp = document.getElementById("hero-sp"), cue = document.getElementById("hero-cue"); if (!sp || !cue || hero.hidden) return;
       sp.classList.remove("hero-sp-mid"); sp.style.left = ""; sp.style.bottom = ""; sp.style.whiteSpace = ""; sp.style.maxWidth = "";
       var hr = hero.getBoundingClientRect(), vh = window.innerHeight || hr.height, g = 16;

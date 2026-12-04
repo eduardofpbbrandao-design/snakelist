@@ -105,7 +105,9 @@ def write_art():
         # (2026-12: the art-directed Christmas logo - its own hat, and the snake's rounded body, scales and face)
         "hat": art.logo_hat(),
         "hatDefs": art.logo_hat_defs("xmh") + art.snake_defs(),
-        "snakeBody": art.snake_body_dress(mark_body) if mark_body else "",
+        # (4 Dec 2026, Eduardo: "the S must not have lines and little dots inside its skin - make it normal, like it was
+        # before"): no scale texture and no extra shading over the S's body any more - its own clean skin and markings
+        "snakeBody": "",
         "snakeShade": art.snake_head_shade(),
         "snakeFace": art.snake_face(),
         # the photo hat: its own ids (never the same as the logo hat's)
