@@ -27651,6 +27651,11 @@ window.SL_GEO_READY = new Promise(function (res) {
     a.species = Array.isArray(a.species) ? a.species : []; (Array.isArray(b.species) ? b.species : []).forEach(function (v) { if (a.species.indexOf(v) < 0) a.species.push(v); });
     ["cmp", "v3d"].forEach(function (k) { if (b[k] && !a[k]) a[k] = b[k]; });
     if ((+b.want || 0) > (+a.want || 0)) a.want = +b.want;
+    // the Advent doors' daily tasks (each door's start counts: the first device's are kept), the Cabin's counters (the
+    // higher count wins) and the Plus decoration given once
+    if (b.daily && typeof b.daily === "object") { a.daily = a.daily && typeof a.daily === "object" ? a.daily : {}; Object.keys(b.daily).forEach(function (d) { if (!a.daily[d]) a.daily[d] = b.daily[d]; }); }
+    if (b.cnt && typeof b.cnt === "object") { a.cnt = a.cnt && typeof a.cnt === "object" ? a.cnt : {}; Object.keys(b.cnt).forEach(function (k) { if ((+b.cnt[k] || 0) > (+a.cnt[k] || 0)) a.cnt[k] = +b.cnt[k]; }); }
+    if (b.plusGot && !a.plusGot) a.plusGot = b.plusGot;
     return JSON.stringify(a);
   }
   function mergeStamps(l, r) {

@@ -122,7 +122,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"ab5a149b46",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"926d6d2e45",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -29031,6 +29031,11 @@ window.SL_GEO_READY = new Promise(function (res) {
     a.species = Array.isArray(a.species) ? a.species : []; (Array.isArray(b.species) ? b.species : []).forEach(function (v) { if (a.species.indexOf(v) < 0) a.species.push(v); });
     ["cmp", "v3d"].forEach(function (k) { if (b[k] && !a[k]) a[k] = b[k]; });
     if ((+b.want || 0) > (+a.want || 0)) a.want = +b.want;
+    // the Advent doors' daily tasks (each door's start counts: the first device's are kept), the Cabin's counters (the
+    // higher count wins) and the Plus decoration given once
+    if (b.daily && typeof b.daily === "object") { a.daily = a.daily && typeof a.daily === "object" ? a.daily : {}; Object.keys(b.daily).forEach(function (d) { if (!a.daily[d]) a.daily[d] = b.daily[d]; }); }
+    if (b.cnt && typeof b.cnt === "object") { a.cnt = a.cnt && typeof a.cnt === "object" ? a.cnt : {}; Object.keys(b.cnt).forEach(function (k) { if ((+b.cnt[k] || 0) > (+a.cnt[k] || 0)) a.cnt[k] = +b.cnt[k]; }); }
+    if (b.plusGot && !a.plusGot) a.plusGot = b.plusGot;
     return JSON.stringify(a);
   }
   function mergeStamps(l, r) {

@@ -141,10 +141,10 @@
     if (now != null) for (var d = 1; d <= N; d++) if (L.status(E, ST.state, d, now) === "missed") miss++;
     var used = (ST.state.earnedUsed || 0);
     return '<div class="sl-ev-adv-stats">' +
-      '<div class="sl-ev-stat" title="Doors in a row, opened on their day or covered with a skip"><small>Streak</small><b data-stat="streak">' + str + " day" + (str === 1 ? "" : "s") + '</b><span class="dots" aria-hidden="true">' + dots + '</span><span class="sl-ev-stat-sub">' + (nx.need - nx.have) + " more to a free skip</span></div>" +
+      '<div class="sl-ev-stat" aria-label="Doors in a row, opened on their day or covered with a skip"><small>Streak</small><b data-stat="streak">' + str + " day" + (str === 1 ? "" : "s") + '</b><span class="dots" aria-hidden="true">' + dots + '</span><span class="sl-ev-stat-sub">' + (nx.need - nx.have) + " more to a free skip</span></div>" +
       '<div class="sl-ev-stat"><small>Free skips left</small><b data-stat="earned">' + sk.earned + '</b><span class="sl-ev-stat-sub">' + sk.earnedTotal + " earned · " + used + " used</span></div>" +
       '<div class="sl-ev-stat"><small>Subscriber skips left</small>' + (sub ? '<b data-stat="sub">' + sk.sub + " / " + sk.cap + '</b><span class="sl-ev-stat-sub">for this event</span>' : '<b class="sl-ev-stat-lock"><span class="sl-ev-lock">' + ic("lock", 11) + " Subscribers</span></b>") + "</div>" +
-      '<div class="sl-ev-stat is-missed' + (miss ? "" : " none") + '" title="Days that have passed without their door - a skip can still recover them"><small>Missed days</small><b data-stat="missed">' + miss + '</b><span class="sl-ev-stat-sub">' +
+      '<div class="sl-ev-stat is-missed' + (miss ? "" : " none") + '" aria-label="Days that have passed without their door - a skip can still recover them"><small>Missed days</small><b data-stat="missed">' + miss + '</b><span class="sl-ev-stat-sub">' +
       (miss ? "can still be recovered with a skip" : "none - every past day is covered") + "</span></div></div>";
   }
   function clockLine() {
@@ -165,7 +165,9 @@
       '<li class="k-done">' + ic("check", 13) + "<span><b>Opened</b> - or recovered</span></li>" +
       '<li class="k-recover">' + ic("skip", 13) + "<span><b>Missed</b> - recover with a skip</span></li>" +
       '<li class="k-reserve">' + ic("gift", 13) + "<span><b>Reserved</b> - unwraps on its day</span></li>" +
-      '<li class="k-locked">' + ic("lock", 13) + "<span><b>Coming</b>" + (E.advent.skipCanClaimFuture ? " - a skip can reserve it" : "") + "</span></li></ul>";
+      '<li class="k-locked">' + ic("lock", 13) + "<span><b>Coming</b>" + (E.advent.skipCanClaimFuture ? " - a skip can reserve it" : "") + "</span></li></ul>" +
+      // the gold crown on a door: it brought its subscriber bonus too (said only once someone has one)
+      (ST.state && Object.keys(ST.state.doors || {}).some(function (d) { return ST.state.doors[d] && ST.state.doors[d].bonus && BONUS[d]; }) ? '<p class="sl-ev-keyplus"><span class="plusb" aria-hidden="true">' + ic("crown", 10) + "</span><span><b>Gold crown</b> - the door's subscriber bonus is yours too</span></p>" : "");
   }
   // skips, explained once: unfolded the first time the calendar is seen, then folded away (remembered in this browser)
   var EXPLAINED = "sl-ev-adv-skips-explained", helpOpen = null;
@@ -204,7 +206,7 @@
         "opens " + EV.localTime(L.unlockAt(E, d), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }) + (tg === "reserve" ? " (or reserve it now with a skip)" : ""));
       var word = rsv ? ic("gift", 10) + "Reserved" : rdy ? ic("gift", 10) + "Unwrap!" : st === "open" ? ic("gift", 10) + "Claim" : st === "missed" ? ic("skip", 10) + "Missed" : rec ? ic("skip", 10) + "Recovered" : "";
       var showInside = st === "claimed" && !rsv && !rdy, isToday = now != null && d === L.today(E, now);
-      return '<button type="button" role="listitem" class="sl-ev-door ' + cls + (c ? " via-" + c.via : "") + (tg === "reserve" ? " can-reserve" : "") + (isToday ? " is-today" : "") + '" data-day="' + d + '" aria-label="' + esc((isToday ? "Today. " : "") + lab) + '" title="' + esc(lab) + '">' +
+      return '<button type="button" role="listitem" class="sl-ev-door ' + cls + (c ? " via-" + c.via : "") + (tg === "reserve" ? " can-reserve" : "") + (isToday ? " is-today" : "") + '" data-day="' + d + '" aria-label="' + esc((isToday ? "Today. " : "") + lab + (c && c.bonus && BONUS[d] ? " Subscriber bonus included." : "")) + '">' +
         (isToday ? '<span class="today" aria-hidden="true">Today</span>' : "") +
         (word ? '<span class="st" aria-hidden="true">' + word + "</span>" : "") +
         (showInside ? '<span class="inside">' + EV.art.item(r) + "</span>" : "") +
@@ -212,7 +214,9 @@
         // no swung-open door leaf left standing at its side
         (showInside ? "" : '<span class="leaf"><b>' + d + "</b>" + (st === "locked" ? '<span class="ic">' + ic("lock", 12) + "</span>" : "") + "</span>") +
         (rsv || rdy ? '<span class="bow" aria-hidden="true"></span>' : "") +
-        (showInside ? '<span class="tag">' + d + "</span>" : "") + "</button>";
+        (showInside ? '<span class="tag">' + d + "</span>" : "") +
+        // the Plus bonus this door gave (a little gold crown in its corner)
+        (showInside && c && c.bonus && BONUS[d] ? '<span class="plusb" aria-hidden="true">' + ic("crown", 10) + "</span>" : "") + "</button>";
     }).join("") + "</div></div>";
   }
   // the grand prize: the Legendary variant of the reward box (gold), with the LIMITED label - it can only ever be
@@ -221,7 +225,7 @@
     var s = stats(), n = s.covered, won = s.complete, stc = won ? "is-done" : n ? "is-progress" : "is-locked";
     return '<div class="sl-ev-rbox sl-ev-legendary sl-ev-grand ' + stc + (won ? " won" : "") + '">' +
       '<div class="sl-ev-rbox-art">' + EV.art.serpent(won ? "" : "dim", won ? "big" : "") + "</div>" +
-      '<div class="sl-ev-rbox-txt"><div class="sl-ev-rbox-t"><b>' + esc(CFG.grandPrize.name) + '</b><span class="sl-ev-limited" title="Once in a lifetime: it can only be earned during Christmas 2026">Limited</span></div>' +
+      '<div class="sl-ev-rbox-txt"><div class="sl-ev-rbox-t"><b>' + esc(CFG.grandPrize.name) + '</b><span class="sl-ev-limited" aria-label="Once in a lifetime: it can only be earned during Christmas 2026">Limited</span></div>' +
       "<p>" + (won ? "Unlocked! It's in your collection and can sit in your Cabin."
         : "Cover all 24 doors - doors recovered or reserved with a skip count too. Once in a lifetime: it can only be earned during Christmas 2026.") + "</p>" +
       '<span class="sl-ev-rbar" role="progressbar" aria-label="Doors covered" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + n + '"><i style="width:' + Math.round(n / N * 100) + '%"></i></span>' +
@@ -346,6 +350,8 @@
     var r = REWARD[d], c = ST.state.doors[d];
     var ov = overlay("", "Door " + d + ": " + r.name), anim = !o.again && !EV.reducedMotion();
     var extra = "";
+    // what the door brought to the Christmas Cabin (new tasks, a decoration) - from the Cabin itself
+    if (!o.again && EV.hooks && typeof EV.hooks.revealExtra === "function") { try { extra += EV.hooks.revealExtra(d) || ""; } catch (e) {} }
     if (o.earnedSkip) extra += '<div class="sl-ev-rv-extra">' + ic("flame", 28) + "<span><b>" + E.advent.streakForSkip + " in a row!</b><br>You earned a free skip.</span></div>";
     var how = c ? (c.via === "day" ? "Claimed on its day" : L.wasReserved(E, ST.state, d) ? (c.via === "skip" ? "Reserved with a free skip" : "Reserved with a subscriber skip") : (c.via === "skip" ? "Recovered with a free skip" : "Recovered with a subscriber skip")) +
       (c.at ? " · " + new Date(c.at).toLocaleDateString(undefined, { day: "numeric", month: "long" }) : "") : "";
