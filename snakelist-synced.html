@@ -11472,7 +11472,8 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
     if (dataUrl) {
       const L = getPhotos(id);
       if (L.length >= MAX_PHOTOS) L.pop();
-      L.unshift(dataUrl);
+      // the snake's chosen photo stays first (a new photo never takes its place - only Choose photo does)
+      if (L.length && window.SL_photoChosen && window.SL_photoChosen(id)) L.splice(1, 0, dataUrl); else L.unshift(dataUrl);
       try { setPhotos(id, L); } catch (err) { return "full"; }
       showPhotos(card);
     }
@@ -29757,6 +29758,16 @@ window.SL_welcome = function (u, back) {
   button.sl-top#sl-top svg { width: 22px; height: 22px; }
   button.sl-top#sl-top:focus-visible { outline: 3px solid var(--focus-ring, #58b351) !important; outline-offset: 3px; }
   body.sl-editing button.sl-top#sl-top { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* (Eduardo, 4 Dec 2026): on the Map, the same round green button pointing down while a panel that opened under the map
+     (a country's or state's snakes, the docked Heatmap / Habitats / Filters on a phone) is still below the screen - a tap takes you to its top */
+  button#sl-map-down { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40; width: 48px; height: 48px; margin: 0 0 0 -24px; padding: 0;
+    display: grid; place-items: center; border-radius: 50%; cursor: pointer; border: 1px solid rgba(255,255,255,0.4); background: #3a8f3c; color: #fff;
+    box-shadow: 0 4px 14px rgba(20,60,25,0.3), 0 1px 3px rgba(0,0,0,0.18); -webkit-tap-highlight-color: transparent; }
+  button#sl-map-down[hidden], html.sl-modal-on button#sl-map-down, body.map-full button#sl-map-down { display: none; }
+  button#sl-map-down:hover { background: #2f7d32; }
+  button#sl-map-down:active { background: #296e2c; }
+  button#sl-map-down svg { display: block; width: 22px; height: 22px; margin: 0; }
+  button#sl-map-down:focus-visible { outline: 3px solid var(--focus-ring, #58b351) !important; outline-offset: 3px; }
   /* 10. one green focus ring for keyboard users */
   :is(button, a, select, summary, [role="button"], [role="link"], [tabindex]):focus-visible { outline: 2px solid var(--focus-ring) !important; outline-offset: 2px; }
   .search-box:focus-within { border-color: var(--gold-soft); box-shadow: 0 0 0 1px var(--gold-soft); }
@@ -30074,6 +30085,50 @@ window.SL_welcome = function (u, back) {
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
     var s = document.getElementById("search"); if (s) setTimeout(function () { s.focus({ preventScroll: true }); }, calm ? 0 : 500);
+  });
+
+  // ---- (Eduardo, 4 Dec 2026: "make the green button of the arrow ... appear in map when a panel appears below the map, you click
+  // the arrow and it goes to the start of the panel"): back to top's button, pointing down, on the Map while a panel that opened
+  // under the map has its top still below the screen. A tap glides to the panel's top; the button goes once that top is in view,
+  // when the panel closes, in full screen (the panels sit on the map there) and under any big panel. No hover tooltip.
+  var down = document.createElement("button"); down.type = "button"; down.id = "sl-map-down"; down.hidden = true;
+  down.setAttribute("aria-label", "Go down to the panel below the map"); down.setAttribute("data-sl-float", "");
+  down.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15.5"></path><path d="m5 12.5 7 7 7-7"></path></svg>';
+  document.body.appendChild(down);
+  var BELOW = "#country-panel, #heat-panel .hm-panel.docked";
+  // the panel to go to: one under the map (not on it, not fixed to the screen) whose top is still below the screen
+  function downTarget() {
+    if (!B.contains("tab-map") || B.contains("map-full") || document.documentElement.classList.contains("sl-modal-on")) return null;
+    var stage = document.getElementById("globe-stage"); if (!stage || !stage.offsetParent) return null;
+    var sb = stage.getBoundingClientRect().bottom, best = null, bt = 0;
+    [].forEach.call(document.querySelectorAll(BELOW), function (el) {
+      if (el.hidden || !el.offsetParent || stage.contains(el) || getComputedStyle(el).position === "fixed") return;
+      var r = el.getBoundingClientRect();
+      if (r.height < 30 || r.top < sb - 16 || r.top <= innerHeight - 90) return; // (not under the map, or its top is already on screen)
+      if (!best || r.top < bt) { best = el; bt = r.top; }
+    });
+    return best;
+  }
+  function paintDown() {
+    var t = downTarget();
+    clearTimeout(paintDown.t);
+    if (!t) { if (!down.hidden) down.hidden = true; }
+    else if (down.hidden) paintDown.t = setTimeout(function () { if (downTarget()) down.hidden = false; }, 220); // (once the scrolling pauses, like back to top)
+  }
+  var dRaf = 0; function soonDown() { if (dRaf) return; dRaf = requestAnimationFrame(function () { dRaf = 0; paintDown(); }); }
+  window.addEventListener("scroll", soonDown, { passive: true }); window.addEventListener("resize", soonDown); window.addEventListener("sl-refreshed", soonDown);
+  if (window.MutationObserver) {
+    new MutationObserver(soonDown).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    var hp = document.getElementById("heat-panel");
+    if (hp) new MutationObserver(soonDown).observe(hp, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
+  }
+  down.addEventListener("click", function (e) {
+    var t = downTarget(); if (!t) { down.hidden = true; return; }
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, window.scrollY + t.getBoundingClientRect().top - 12), behavior: calm ? "auto" : "smooth" });
+    down.hidden = true;
+    // from the keyboard: on into the panel (its first button or link), so focus is not lost with the button
+    if (e.detail === 0) { var f = t.querySelector("button:not([hidden]):not([disabled]), a[href], input, [tabindex]:not([tabindex='-1'])"); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (x) {} }, calm ? 0 : 450); }
   });
 })();
 </script>
@@ -37019,9 +37074,23 @@ html[data-sl-theme="dark"] .sl-tag.newsp { background: linear-gradient(135deg, #
     try { var m = /^data:([^;,]+);base64,(.*)$/.exec(d); if (m) { var bin = atob(m[2]), n = bin.length, a = new Uint8Array(n); for (var i = 0; i < n; i++) a[i] = bin.charCodeAt(i); u = URL.createObjectURL(new Blob([a], { type: m[1] })); } } catch (e) { u = d; }
     urls[id] = [d, u]; return u;
   }
-  W.SL_photoChosen = function (id) { return !!lsGet(CH, {})[id] && photos(id).length > 0; };
+  // (Eduardo, 4 Dec 2026: "the first photo you add in mark seen to a snake should be automatically chosen unless you choose another")
+  // a snake you have photos of but never chose one for gets its first photo chosen, exactly as Choose photo does (the same
+  // sl-photo-chosen entry). Adding more photos puts them after it, so the choice stays; Choose photo still picks another;
+  // removing the chosen photo falls back to your next one, and to SnakeList's photo once none are left.
+  // (This also covers photos added before this change, photos from the Camera and photos synced from your account.)
+  function autoChoose(ch, id) {
+    var add = false;
+    try {
+      if (id != null) { if (!ch[id] && photos(id).length) { ch[id] = 1; add = true; } }
+      else for (var i = 0; i < localStorage.length; i++) { var m = /^sl-sighting-photos?:(.+)$/.exec(localStorage.key(i) || ""); if (m && !ch[m[1]] && photos(m[1]).length) { ch[m[1]] = 1; add = true; } }
+    } catch (e) {}
+    if (add) lsSet(CH, ch);
+    return ch;
+  }
+  W.SL_photoChosen = function (id) { return !!autoChoose(lsGet(CH, {}), id)[id] && photos(id).length > 0; };
   function paint() {
-    var ch = lsGet(CH, {}), sent = lsGet(SENT, {}), css = [];
+    var ch = autoChoose(lsGet(CH, {})), sent = lsGet(SENT, {}), css = [];
     Object.keys(ch).forEach(function (id) {
       var L = photos(id), c = cardOf(id);
       if (!L.length || !c || !c.classList.contains("done")) return;
