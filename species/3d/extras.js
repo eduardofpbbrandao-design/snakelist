@@ -1153,7 +1153,21 @@ export function create(V) {
   const cOrb = { pos: new THREE.Vector3(), tgt: new THREE.Vector3() };
   function orbitAt(tgt, az, el, d) { return tgt.clone().add(V3(d * Math.cos(el) * Math.sin(az), d * Math.sin(el), d * Math.cos(el) * Math.cos(az))); }
   const curTarget = () => { const c = V.cam, d = V.controls.st.d; return c.position.clone().add(c.getWorldDirection(new THREE.Vector3()).multiplyScalar(d)); };
+  // F57 follow-up: while See it eat frames the action, and while a snake slithers to a stop and lies there to be looked
+  // at, grass and other ground cover near the lens or anywhere along the way to the head bows down out of sight (the
+  // grass shader's clear corridor and its "near the lens" distance, nature.js), so no blade or twig fills the foreground.
+  // The near-lens reach is eased in and out (about half a second), so nothing pops.
+  let nearK = 0.55, nearT = 0;
   function camera() {
+    const r = camera0(), AMB = V.NATURE && V.NATURE.AMB, t = now(), dt = nearT ? Math.min(0.1, (t - nearT) / 1000) : 0; nearT = t;
+    const parkCl = !show && slither && (slither.park || slither.parked) && rig && rig.active;
+    const goal = (show && show.cam && show.cLast) || parkCl ? 0.88 : 0.55; nearK += (goal - nearK) * (1 - Math.exp(-dt / 0.35));
+    if (AMB && AMB.uNear && nearK > 0.552) { const d = show && show.cLast ? V.cam.position.distanceTo(show.cLast.tgt) : V.controls.st.d; AMB.uNear.value = clamp(d * nearK, 0.04, 1.4 + (nearK - 0.55) * 3.5); }
+    const U = AMB && AMB.uClr && AMB.uClr.value;
+    if (U && parkCl) { const h = rig.point(rig.L * 0.04); U.set(h.x, h.y, h.z, Math.max(V.info.F.w0 * 4, rig.L * 0.05)); }
+    return r;
+  }
+  function camera0() {
     const cam = V.cam; let want = null;
     if (show && show.cam) want = show.cam(show.time);
     { const U = V.NATURE && V.NATURE.AMB && V.NATURE.AMB.uClr && V.NATURE.AMB.uClr.value; if (U) { if (want && show.clrR && show.cLast) U.set(show.cLast.tgt.x, show.cLast.tgt.y, show.cLast.tgt.z, show.clrR); else U.w = 0; } }
