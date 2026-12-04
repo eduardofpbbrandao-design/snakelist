@@ -30322,7 +30322,23 @@ window.SL_welcome = function (u, back) {
     var t = downTarget();
     clearTimeout(paintDown.t);
     if (!t) { if (!down.hidden) down.hidden = true; }
-    else if (down.hidden) paintDown.t = setTimeout(function () { if (downTarget()) down.hidden = false; }, 220); // (once the scrolling pauses, like back to top)
+    else if (down.hidden) paintDown.t = setTimeout(function () { if (downTarget()) { down.hidden = false; placeDown(); } }, 220); // (once the scrolling pauses, like back to top)
+    else placeDown();
+  }
+  // never on top of another button (on phones the map's own buttons can sit at the bottom of the screen): lift it just above them
+  function placeDown() {
+    if (down.hidden) return;
+    down.style.bottom = "";
+    for (var i = 0; i < 4; i++) {
+      var a = down.getBoundingClientRect(), top = Infinity;
+      [].forEach.call(document.querySelectorAll("button, a[href], #sl-top"), function (el) {
+        if (el === down || !el.offsetParent) return; var r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+        if (r.left < a.right + 4 && r.right > a.left - 4 && r.top < a.bottom + 4 && r.bottom > a.top - 4) top = Math.min(top, r.top);
+      });
+      if (top === Infinity) return;
+      if (top < 70) { down.hidden = true; return; } // (no free room: the arrow would cover something, so it waits)
+      down.style.bottom = (innerHeight - top + 8) + "px";
+    }
   }
   var dRaf = 0; function soonDown() { if (dRaf) return; dRaf = requestAnimationFrame(function () { dRaf = 0; paintDown(); }); }
   window.addEventListener("scroll", soonDown, { passive: true }); window.addEventListener("resize", soonDown); window.addEventListener("sl-refreshed", soonDown);
