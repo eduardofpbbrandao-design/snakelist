@@ -616,6 +616,7 @@ CLAUDE_CHECKS = [
     ("b", "!CLEANED[it[0] + \"-\" + it[1]] && !(", True),                # full-size photo from iNaturalist: no
     ("a", ') { window.open("https://snakelist.com/species/" + id', True),
     ("a", ') return "Sightings only load on snakelist.com', False),
+    ("a", ")) loadFB().catch(function () {});", True),                  # account switch in place: no Firebase in the artifact
     ("a", ' ? "" : \'<button type="button" class="fp-retry">', False),
     ("b", "(function background() {", True),                            # look up photos online: no
     ("a", ")) return; // claude.ai's copy blocks outside sites", True),  # satellite tiles
