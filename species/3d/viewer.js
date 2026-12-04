@@ -4739,7 +4739,13 @@ float slScale(vec2 m) {
   function fadeTree() {
     const tr = info && info.tree, tgt = fx.camTarget && fx.camTarget();
     if (tr && tr.visible && tgt) {
-      if (treeOcc.n++ % 6 === 0) { const r = treeOcc.ray || (treeOcc.ray = new THREE.Raycaster()), d = tgt.clone().sub(cam.position), l = d.length(); r.set(cam.position, d.divideScalar(l || 1)); r.near = 0; r.far = l * 0.88; treeOcc.hit = r.intersectObject(tr, true).length > 0; }
+      // (F57 follow-up: not along one line only - a twig just beside it still crossed the mouth and the prey - but along a
+      // narrow cone of five lines round it, about a sixth of the way across the picture at the head)
+      if (treeOcc.n++ % 6 === 0) {
+        const r = treeOcc.ray || (treeOcc.ray = new THREE.Raycaster()), d0 = tgt.clone().sub(cam.position), l = d0.length() || 1, w = l * 0.09;
+        const rt = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1); treeOcc.hit = false;
+        for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const p = tgt.clone().addScaledVector(rt, a * w).addScaledVector(up, b * w), d = p.sub(cam.position), lp = d.length(); r.set(cam.position, d.divideScalar(lp || 1)); r.near = 0; r.far = lp * 0.88; if (r.intersectObject(tr, true).length) { treeOcc.hit = true; break; } }
+      }
     } else treeOcc.hit = false;
     const want = treeOcc.hit ? 0.25 : 1; if (!tr || Math.abs(treeOcc.k - want) < 0.005) return;
     treeOcc.k = Math.abs(want - treeOcc.k) < 0.02 ? want : treeOcc.k + (want - treeOcc.k) * 0.18; const k = treeOcc.k;

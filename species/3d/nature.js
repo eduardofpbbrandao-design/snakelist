@@ -783,7 +783,11 @@ vec3 slSc = vec3( slKeep );
 float slC = smoothstep( uSlNear * 0.35, uSlNear, distance( slO, cameraPosition ) );
 // v6.20: during See it eat, grass standing between the camera and the prey and head (uSlClr: the point looked at, and
 // the half-width of a clear corridor to it) bows down smoothly too, so no tuft hides the action from any side
-if ( uSlClr.w > 0.0 ) { vec3 slA = cameraPosition, slAB = uSlClr.xyz - slA; float slT = clamp( dot( slO - slA, slAB ) / max( 1e-6, dot( slAB, slAB ) ), 0.0, 1.0 ); vec3 slQ = slA + slAB * slT; float slDd = length( ( slO - slQ ).xz ), slRw = uSlClr.w + ( 1.0 - slT ) * length( slAB ) * 0.32; slC = min( slC, mix( 1.0, smoothstep( slRw * 0.55, slRw * 1.25, slDd ), 1.0 - smoothstep( 0.86, 1.0, slT ) ) ); } // (a cone, wider towards the lens: a blade near the camera covers much of the view even off to one side)
+if ( uSlClr.w > 0.0 ) { vec3 slA = cameraPosition, slAB = uSlClr.xyz - slA; float slT = clamp( dot( slO - slA, slAB ) / max( 1e-6, dot( slAB, slAB ) ), 0.0, 1.0 ); vec3 slQ = slA + slAB * slT; float slDd = length( ( slO - slQ ).xz ), slRw = uSlClr.w + ( 1.0 - slT ) * length( slAB ) * 0.32; slC = min( slC, mix( 1.0, smoothstep( slRw * 0.55, slRw * 1.25, slDd ), 1.0 - smoothstep( 0.86, 1.0, slT ) ) ); // (a cone, wider towards the lens: a blade near the camera covers much of the view even off to one side)
+  // F57 follow-up: and anything standing in the near part of the view (in front of the camera, less than about two thirds
+  // of the way to the head, anywhere across the picture; shrinking less and less up to the head's own distance) bows down too - a tall blade rooted off to one side used to lean
+  // across the lens and fill the foreground; the grass level with the head and beyond it stays as it is
+  float slTu = dot( slO - slA, slAB ) / max( 1e-6, dot( slAB, slAB ) ); if ( slTu > -0.35 && slDd < ( max( slTu, 0.0 ) * 1.1 + 0.35 ) * length( slAB ) ) slC = min( slC, smoothstep( 0.62, 1.0, slTu ) ); } // (also those rooted beside or just behind the lens, whose blades lean into the picture)
 slSc *= vec3( mix( 0.35, 1.0, slC ), slC, mix( 0.35, 1.0, slC ) ); slKeep *= slC;
 #endif
 if ( slKeep < 0.999 ) slW.xyz = slO + ( slW.xyz - slO ) * slSc;
