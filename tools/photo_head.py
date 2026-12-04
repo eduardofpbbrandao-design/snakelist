@@ -15,6 +15,14 @@ middle of the snake instead. Horizontal position is not stored: every crop of th
 
     python3 tools/photo_head.py           report: how many strips miss the head / would change
     python3 tools/photo_head.py --apply   centre the strip on the head in snakelist-synced.html (then build-site.py)
+    python3 tools/photo_head.py --auto    also list card photos with NO head position and an automatic guess for each
+
+--auto (4 Dec 2026, Eduardo: "automatically centre the snake"): a photo added later without a hand-read head position
+gets a guess from a simple saliency measure (sharp edges + colour that differs from the photo's border, weighted to the
+middle), blended half-and-half with 0.45. Measured on 1,013 hand-read photos it puts the head inside the strip about as
+often as a fixed 0.45 does (both ~90-95%), so it is a fallback only: --auto prints the guesses and adds them to
+data/photo-head.json, so LOOK at each new photo and correct its value by eye. (The 13 new-species
+card photos of v6.64 were read by eye on 4 Dec 2026; the guess was wrong for 6 of them.)
 
 A strip placed by hand earlier (any value but the default 0.2) is kept when the head already sits well inside it
 (at least 20% of the photo's height from the strip's top and bottom, so near its middle); otherwise it is moved so the head is in the
@@ -42,6 +50,23 @@ def offset_for(head):
     return round(max(0.0, min(0.4, head - BAND / 2 - SHIFT)), 3)
 
 
+def estimate(path):
+    """automatic guess of the head's height in a photo (0 top .. 1 bottom); needs Pillow + numpy"""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    im = Image.open(path).convert("RGB").resize((180, 120))
+    a = np.asarray(im, dtype=np.float32) / 255
+    blur = lambda x: np.asarray(Image.fromarray((np.clip(x, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), dtype=np.float32) / 255
+    e = blur(np.asarray(im.convert("L").filter(ImageFilter.FIND_EDGES), dtype=np.float32) / 255)
+    border = np.concatenate([a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3), a[:, :6].reshape(-1, 3), a[:, -6:].reshape(-1, 3)])
+    c = blur(np.sqrt(((a - border.mean(0)) ** 2).sum(2)))
+    s = ((e / (e.max() + 1e-6)) * 0.6 + (c / (c.max() + 1e-6)) * 0.4) ** 2
+    yy = np.linspace(0, 1, s.shape[0])
+    prof = s.sum(1) * (1 - 0.6 * (yy - 0.5) ** 2)
+    y = float((prof * yy).sum() / prof.sum())
+    return round(0.5 * min(0.85, max(0.15, y)) + 0.5 * 0.45, 3)
+
+
 def plan(D, heads):
     changes, missed_before, missed_after = {}, 0, 0
     for sid, it in D["items"].items():
@@ -66,6 +91,17 @@ def main():
     m = re.search(r'(<script type="application/json" id="photo-index">)(.*?)(</script>)', app, re.S)
     D = json.loads(m.group(2))
     heads = json.load(open(DATA, encoding="utf-8"))
+    if "--auto" in sys.argv:
+        added = {}
+        for sid, it in D["items"].items():
+            key = "%d-%d" % (it[0], it[1])
+            tile = os.path.join(ROOT, "species-photos", "t", key + ".webp")
+            if "Illustration" in it[2] or key in heads or key in added or not os.path.exists(tile): continue
+            added[key] = estimate(tile)
+            print("  %s (%s): automatic guess %.2f - check it by eye" % (key, sid, added[key]))
+        if added:
+            heads.update(added)
+            open(DATA, "w", encoding="utf-8").write(json.dumps(heads, separators=(",", ":")))
     changes, before, after = plan(D, heads)
     default = sum(1 for c in changes.values() if c[0] is None or abs(c[0] - 0.2) < 1e-9)
     print("%d photos with a head position; %d strips missed the head before, %d after" % (len(heads), before, after))

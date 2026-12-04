@@ -1350,10 +1350,23 @@
     if (visible(D.querySelector(".tour-callout")) || visible(D.querySelector("#sl-level.open")) || visible(D.querySelector("#wn-sheet.open"))) return true;
     var ds = D.querySelectorAll('[role="dialog"][aria-modal="true"]');
     for (var i = 0; i < ds.length; i++) if (ds[i].id !== "xm-welcome" && visible(ds[i])) return true;
-    return D.documentElement.classList.contains("sl3d-lock");
+    var c = D.documentElement.classList;
+    return c.contains("sl3d-lock") || c.contains("sl-achdlg-on") || c.contains("sl-level-lock") || (window.SL_LAYERS && window.SL_LAYERS().length > 0);
   }
+  // G33 (4 Dec 2026, one entry flow): the welcome is part of ENTERING SnakeList, never something that turns up later over
+  // what you are doing. It waits for the app's own pop-up turn (SL_canPrompt: the opening, the photo, "How well do you know
+  // snakes?" and the first-visit tutorial come first), and it is put off to the next visit (not marked seen) when:
+  //  * this is someone's very first visit (they get the level choice and the short tutorial; Christmas waits until next time),
+  //  * the decorations only arrived late (events/core.js switched them on mid-visit, or a preview was turned on), or
+  //  * by the time it could show, you have already started doing something (pressed a button, opened a panel or a tab).
+  // Once it has been shown it is marked seen straight away, so a reload or an open panel never brings it back.
+  var firstVisit = !lsGet("sl-tour-seen"), lateLoad = !!(window.__introDone && window.__heroEntered), acted = false, actT = 0;
+  function inList() { var h = D.getElementById("sl-hero"); return !!window.__introDone && (!h || h.hidden || !!window.__heroEntered); }
+  D.addEventListener("pointerdown", function (e) { if (e.isTrusted && inList() && e.target && e.target.closest && e.target.closest("button, a[href], [role=button], [role=tab], summary, input, select, .card") && !e.target.closest("#xm-welcome")) { acted = true; actT = Date.now(); } }, true);
+  D.addEventListener("keydown", function (e) { if (e.isTrusted && inList() && (e.key === "Enter" || e.key === " ") && D.activeElement && D.activeElement !== D.body && !D.activeElement.closest("#xm-welcome")) { acted = true; actT = Date.now(); } }, true);
   function welcome() {
     if (XM.kind !== "xm-app" || welcomeSeen()) return;
+    if (firstVisit || lateLoad) return;
     var html = D.documentElement; html.classList.add("xm-welcome-visit");
     var wn = D.getElementById("wn-sheet");
     if (wn) {
@@ -1364,7 +1377,7 @@
       if (auto()) wn.classList.remove("open");
     }
     var orig = window.SL_canPrompt;
-    if (orig && !orig.__xm) { window.SL_canPrompt = function (ex) { return !wOpen && orig(ex); }; window.SL_canPrompt.__xm = 1; }
+    if (orig && !orig.__xm) { window.SL_canPrompt = function (ex) { return !wOpen && orig.apply(this, arguments); }; window.SL_canPrompt.__xm = 1; }
     // (3 Dec 2026, Eduardo: it should appear faster when you enter SnakeList) - as soon as the opening animation has
     // finished, on the photo, instead of waiting until you have scrolled down into the list
     var tries = 0;
@@ -1379,7 +1392,12 @@
       return !h || h.hidden || !!window.__heroEntered;
     }
     (function wait() {
-      if (introOver() && !othersOpen()) { if (++tries >= 2) return show(); } else tries = 0;
+      // a panel of SnakeList's own (Settings, Achievements, Share, the 3D viewer...) opened after the opening = you are already
+      // using SnakeList, however it was opened - the welcome must not pop up the moment you close it
+      if (introOver() && /(^|\s)(sl-achdlg-on|sl3d-lock)(\s|$)/.test(html.className)) acted = true;
+      if (acted || welcomeSeen()) { html.classList.remove("xm-welcome-visit"); return; } // (you are already using SnakeList: next visit)
+      var turn = !window.SL_canPrompt || window.SL_canPrompt(null, true);
+      if (introOver() && turn && !othersOpen()) { if (++tries >= 2) return show(); } else tries = 0;
       setTimeout(wait, 250);
     })();
   }
@@ -1421,7 +1439,8 @@
     w.querySelector(".xm-panel-bg").onclick = close;
     w.addEventListener("click", function (e) { var b = e.target.closest("[data-news]"); if (!b) return; close(); var n = NEWS[+b.getAttribute("data-news")]; setTimeout(n[3], 260); });
     D.addEventListener("keydown", key, true);
-    D.body.appendChild(w); wOpen = true; D.documentElement.classList.add("xm-welcome-open");
+    D.body.appendChild(w); wOpen = true; lsSet(WKEY, "1"); // (G33: seen once shown - never again by itself, even after a reload)
+    D.documentElement.classList.add("xm-welcome-open");
     if (window.SL_promptShown) window.SL_promptShown();
     try { w.querySelector(".xm-wl-go").focus({ preventScroll: true }); } catch (e) {}
   }
