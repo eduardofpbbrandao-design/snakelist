@@ -334,6 +334,8 @@ html.sl-lounge-full, body.sl-lounge-full { overflow: hidden; }
   .ny-c-mark { width: 104px; margin: -4px 0 -6px -6px; }
 }
 @media (max-width: 380px) { .ny-c-mark { width: 88px; } }
+/* a tablet: the clock under the heading, so the words keep a comfortable width */
+@media (min-width: 761px) and (max-width: 1020px) { .ny-c { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark txt" "mark clock" "acts acts"; } .ny-c-clock { justify-self: start; } }
 
 /* the 3D stage */
 .nl-scene { position: absolute; inset: 0; }
