@@ -631,6 +631,9 @@ export function prepare(sp) {
       if (!mD) notes.push('Without the land height the land is drawn flat.');
       if (!osm) notes.push('Roads and water couldn\'t load just now, so any there are not shown.');
       if (notes.length) notes.unshift('This is not the full scene.');
+      // (H11: with nothing at all from the map data services - offline, or their servers unreachable - say so plainly once,
+      // with what to do, instead of three separate notes; the snake and the habitat's own ground are still shown)
+      if (!mN && !mF && !mD && !osm) notes.splice(0, notes.length, (typeof navigator !== 'undefined' && navigator.onLine === false ? 'You seem to be offline, so' : 'The map data services (satellite pictures, land height, OpenStreetMap) couldn\'t be reached just now, so') + ' the snake is shown on a typical ground for its habitat instead of the real place. Press Retry missing layers to try again.');
       status(notes.join(' '));
       layers({ sat: !!(mN || mF), dem: !!mD, osm: !!osm });
       built = { roads: roads.length, waters: waters.length, streams: streams.length, trees: trees.length, trees40: trees.filter((t) => Math.hypot(t.x, t.z) < 40).length, shrubs: shrubs.length, extent, onRoad, kind, why: S.pick && S.pick.why, zNear: mN ? mN.z : null, zFar: mF ? mF.z : null, dem: !!mD, osm: !!osm };

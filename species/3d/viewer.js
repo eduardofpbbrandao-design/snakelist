@@ -127,6 +127,11 @@ const HEAD_FORM = {
   python: { lw: 1.48, hb: [0.5, 0.85], hn: 1.45, len: [0.03, 0.055], hl: 0.42, cheek: 0.07, lor: 0.03, crown: 0.05, smile: 0.035 },
   boa: { lw: 1.55, hb: [0.5, 0.85], hn: 1.4, len: [0.03, 0.055], hl: 0.44, cheek: 0.07, lor: 0.028, crown: 0.05, smile: 0.025 },
   sandboa: { lw: 1.25, hb: [0.6, 0.95], hn: 1.05, len: [0.025, 0.04], hl: 0.48, cheek: 0.02, lor: 0, crown: 0.03, smile: 0.0 },
+  // H11: mud snakes (Homalopsidae, 50+ species, were plain colubrids): a flat, broad-snouted head a little wider than a thick
+  // neck, small eyes set high on it (they look up out of the water); file snakes (Acrochordus, were pythons): a small head
+  // hardly wider than the baggy neck, tiny eyes
+  mud: { lw: 1.42, hb: [0.65, 1.0], hn: 1.2, len: [0.028, 0.045], h: 0.64, hl: 0.38, cheek: 0.05, lor: 0.01, crown: 0.02, smile: 0.03, eyeL: 0.12 },
+  file: { lw: 1.4, hb: [0.42, 0.66], hn: 1.05, len: [0.025, 0.04], h: 0.7, hl: 0.4, cheek: 0.03, lor: 0, crown: 0.02, smile: 0.02, eyeL: 0.07 },
 };
 // v6.26 (heads, species by species): hand-set head shapes for the best-known species, from field-guide proportions; about 40
 // of them were rendered from the side, the front and above and checked against their SnakeList photos. Keys: hl head depth (crown to chin) over head length, as measured on the built
@@ -297,14 +302,16 @@ for (const [k, l] of Object.entries({
   bitis: 'bitis cerastes pseudocerastes eristicophis',
   colubrine: 'causus azemiops', // (narrow, colubrid-like viper heads)
   boa: 'boa acrantophis sanzinia candoia epicrates chilabothrus eunectes corallus',
-  sandboa: 'eryx gongylophis charina lichanura calabaria',
+  sandboa: 'eryx gongylophis charina lichanura calabaria xenopeltis loxocemus', // (H11: the burrowing sunbeam and Mexican pythons too - a head hardly wider than the neck, a short tail; they were heavy pythons)
+  mud: 'homalopsis cerberus enhydris hypsiscopus fordonia gerarda myron bitia cantoria homalophis raclitia phytolopsis ferania pseudoferania miralia myrrophis gyiophis djokoiskandarus kualatahan karnsophis subsessor sumatranus mintonophis heurnia dieurostus myanophis erpeton',
+  file: 'acrochordus',
 })) for (const g of l.split(' ')) HF_GENUS[g] = k;
 // v6.20: body builds by genus - arboreal (laterally compressed, sloping sides), krait (a raised vertebral ridge)
 const BUILD_GENUS = {};
 for (const [k, l] of Object.entries({
   arboreal: 'ahaetulla thelotornis oxybelis langaha uromacer imantodes dryophiops xenoxybelis boiga toxicodryas dipsadoboa dispholidus thrasops philothamnus hapsidophrys rhamnophis dendrelaphis chrysopelea leptophis chironius dendrophidion gonyosoma rhadinophis corallus sanzinia candoia trimeresurus bothriechis atheris tropidolaemus craspedocephalus popeia cryptelytrops parias',
   arborealHeavy: 'morelia corallus',
-  krait: 'bungarus',
+  krait: 'bungarus gonionotophis mehelya limaformosa gracililima', // (H11: the African file snakes are triangular in section, with a raised spine)
 })) for (const g of l.split(' ')) BUILD_GENUS[g] = { arboreal: { tri: 0.55, xs: 0.88 }, arborealHeavy: { tri: 0.4, xs: 0.95 }, krait: { tri: 0.75, xs: 1.0, ridge: 0.05 } }[k];
 BUILD_GENUS.morelia = { tri: 0.25, xs: 1.05 }; // (only the green tree python is arboreal; carpet pythons a little)
 function headForm(plan, id) {
@@ -317,10 +324,34 @@ function headForm(plan, id) {
 // round in the night adders (Causus), the one viper genus with them
 const PUPIL_GENUS = {};
 for (const [k, l] of Object.entries({
-  slit: 'boiga toxicodryas dipsadoboa telescopus crotaphopeltis leptodeira imantodes dipsas sibon sibynomorphus tropidodipsas hypsiglena trimorphodon pareas aplopeltura asthenodipsas dasypeltis lycodon lycophidion boaedon lamprophis psammodynastes leioheterodon madagascarophis ithycyphus acanthophis suta denisonia hoplocephalus cryptophis paroplocephalus azemiops',
+  slit: 'boiga toxicodryas dipsadoboa telescopus crotaphopeltis leptodeira imantodes dipsas sibon sibynomorphus tropidodipsas hypsiglena trimorphodon pareas aplopeltura asthenodipsas dasypeltis lycodon lycophidion boaedon lamprophis psammodynastes madagascarophis ithycyphus acanthophis suta denisonia hoplocephalus cryptophis paroplocephalus azemiops homalopsis cerberus',
   hslit: 'ahaetulla oxybelis thelotornis dryophiops xenoxybelis',
   round: 'causus',
 })) for (const g of l.split(' ')) PUPIL_GENUS[g] = k;
+// H11 (morphology by genus, catalog-wide): heat pits only in the genera that have them. Every 'python'-plan model took the
+// plan's labial pits, so Boa, the anacondas, sand and rubber boas, Candoia, Acrantophis, the dwarf boas (Tropidophiidae),
+// file snakes, sunbeam and Mexican burrowing pythons and the Round Island boas all had a row of pit holes in their lips
+// they don't have, and the Madagascar tree boa (Sanzinia, which has them) lacked them in its profile. Pythons have labial
+// pits except Aspidites (woma, black-headed python); among boas only Corallus, Epicrates, Chilabothrus and Sanzinia do.
+const LABIAL_PITS = new Set('python malayopython morelia simalia liasis australiasis leiopython apodora antaresia bothrochilus nyctophilopython corallus epicrates chilabothrus sanzinia'.split(' '));
+// H11: tree snakes that the generator left lying on the ground (about 250 species of these genera had no pose of their own):
+// colubrids along a branch, the arboreal pit vipers coiled over one, as their relatives with hand-set poses already were
+const TREE_POSE = {};
+for (const [k, l] of Object.entries({
+  branch: 'boiga toxicodryas dipsadoboa philothamnus hapsidophrys rhamnophis thrasops dispholidus chrysopelea leptophis gonyosoma rhadinophis',
+  drape: 'trimeresurus craspedocephalus popeia cryptelytrops parias viridovipera himalayophis peltopelor',
+})) for (const g of l.split(' ')) TREE_POSE[g] = k;
+const TREE_SPECIES = { 'bothrops-bilineatus': 'drape', 'bothrops-taeniatus': 'drape', 'bothrops-punctatus': 'drape', 'candoia-bibroni': 'drape' };
+TREE_POSE.acrochordus = 'stretch'; // (file snakes rest stretched out in the shallows, not piled up like a python)
+// H11: the rainbow sheen of smooth-scaled snakes (thin-film iridescence in the outer scale layer), by genus, where the
+// profile sets none: only 17 models had any, so a sunbeam snake's sister species, the rainbow boas, water and white-lipped
+// pythons and indigo snakes showed none of the sheen they are known for
+const IRID_GENUS = { xenopeltis: 1, loxocemus: 0.8, epicrates: 0.8, leiopython: 0.8, bothrochilus: 0.7, liasis: 0.6, simalia: 0.5, apodora: 0.4, morelia: 0.35, chilabothrus: 0.35, antaresia: 0.3, drymarchon: 0.45, cylindrophis: 0.4, anilius: 0.3, tropidophis: 0.25, eunectes: 0.15, acrantophis: 0.2, sanzinia: 0.25, calabaria: 0.2 };
+function treePose(id) {
+  const k = id in TREE_SPECIES ? TREE_SPECIES[id] : TREE_POSE[String(id || '').split('-')[0]];
+  if (k === 'stretch') return { kind: 'wave' };
+  return k === 'branch' ? { kind: 'branch', amp: 14, lift: 0.35, liftLen: 4, waves: 1.1 } : k === 'drape' ? { kind: 'drape', pitch: 1.6, branchK: 1.6 } : null;
+}
 // ---------- v6.35 (the "3d" preview): the shared realism pass ----------
 // Eduardo: the snakes "still look like worms with eyes". Rendered side by side with photos, group by group: the body was a
 // long cone from a thin neck to the middle of the body (a real snake is near its full girth a fifth to a quarter of the way
@@ -329,17 +360,20 @@ for (const [k, l] of Object.entries({
 // lacked their own silhouette (vine snakes' long pointed snouts, sea snakes' flattened bodies, burrowers' and blind snakes'
 // tiny eyes, the stout hognoses' shovel snouts). It only changes the profile (P) - the pattern worker gets P, so it builds the
 // same body - and only while the preview is on (tools/previews.js "3d"; window.SL_3D_REALISM true/false overrides it).
+// H11 (5 Dec, Eduardo: the 3D must change for real, for every snake): the realism pass is now on for everyone - side by side
+// with the old shapes and with photos it was better in every group (forebody filled out instead of a cone, real tails,
+// readable jawline and brows, less plastic skin). The preview's switch stays as a way out: switched OFF on purpose
+// ("sl-art-preview-3d" = "0", or SL_3D_REALISM = false) the old shapes come back.
 export function realismOn() {
   try {
-    if (typeof window === 'undefined') return false;
+    if (typeof window === 'undefined') return true;
     if (window.SL_3D_REALISM != null) return !!window.SL_3D_REALISM;
-    const S = window.SL_PREVIEWS; if (S && typeof S.on === 'function') return !!S.on('3d');
-    return window.localStorage.getItem('sl-art-preview-3d') === '1';
-  } catch (e) { return false; }
+    return window.localStorage.getItem('sl-art-preview-3d') !== '0';
+  } catch (e) { return true; }
 }
 // (tools/3d_inventory.py reads these three lists: keep their form)
 const RACER_GENERA = 'coluber masticophis drymarchon drymobius drymoluber ptyas dendrelaphis philothamnus hapsidophrys opheodrys leptophis chironius dendrophidion mastigodryas hierophis dolichophis platyceps psammophis malpolon salvadora spalerosophis orientocoluber thrasops rhamnophis gonyosoma rhadinophis cyclophiops eirenis bamanophis masticophis dispholidus chrysopelea';
-const HOG_GENERA = 'heterodon paleoheterodon xenodon lystrophis waglerophis';
+const HOG_GENERA = 'heterodon paleoheterodon xenodon lystrophis waglerophis leioheterodon';
 const LONGSNOUT_GENERA = 'ahaetulla oxybelis thelotornis langaha dryophiops xenoxybelis';
 const RACER_SET = new Set(RACER_GENERA.split(' ')), HOG_SET = new Set(HOG_GENERA.split(' ')), LONGSNOUT_SET = new Set(LONGSNOUT_GENERA.split(' '));
 // the group (tools/3d_inventory.py group_of mirrors this)
@@ -348,11 +382,11 @@ function realGroup(q, id) {
   if (q.plan === 'blind') return 'blind';
   if (q.plan === 'sea') return 'sea';
   if (q.plan === 'viper' || q.plan === 'pitviper') return g === 'crotalus' || g === 'sistrurus' ? 'rattlesnake' : HG === 'colubrine' ? 'colubrine' : q.plan;
-  if (q.plan === 'python') return HG === 'boa' || HG === 'sandboa' ? HG : 'python';
+  if (q.plan === 'python') return HG === 'boa' || HG === 'sandboa' || HG === 'file' ? HG : 'python';
   if (q.plan === 'elapid') return HG === 'cobra' || HG === 'mamba' || HG === 'deathadder' || HG === 'burrow' ? HG : 'elapid';
   if (HOG_SET.has(g)) return 'hognose';
   if (LONGSNOUT_SET.has(g) || HG === 'vine') return 'vine';
-  if (HG === 'broad' || HG === 'burrow' || HG === 'natricine') return HG;
+  if (HG === 'broad' || HG === 'burrow' || HG === 'natricine' || HG === 'mud') return HG;
   if (RACER_SET.has(g)) return 'racer';
   return hf === 'natricine' ? 'natricine' : 'colubrine';
 }
@@ -380,6 +414,8 @@ const REAL = {
   burrow: { fore: [0.1, 0.98], tail: 'blunt', eye: 0.75, lip: 1.1 },
   blind: { fore: [0.08, 1.0], eye: 0.6 },
   sea: { fore: [0.3, 0.86], xs: 0.9, lip: 1.3, sock: 1.1 },
+  mud: { fore: [0.18, 0.94], ld: 0.94, eye: 0.85, lip: 1.3, sock: 1.05, brow: 1.0 },
+  file: { fore: [0.14, 0.96], tail: 'prehensile', eye: 0.8, lip: 1.1, sock: 1.0 },
 };
 // species remodelled in the preview, against photos and field-guide accounts (applied to the raw profile, as SPECIES_LOOK is)
 const REAL_LOOK = {
@@ -454,6 +490,7 @@ function normProfile(p, id) {
   // v5.73: the head's length, width and neck from its group (HEAD_FORM): the length kept within the group's range, the
   // width set by the length-to-width ratio (never broader: a slender colubrid's head is long and narrow, not bulbous) and
   // kept within its range against the body; then the neck from the head-to-neck ratio (body.hn when the profile has one)
+  if (q.plan === 'python' && (id || p.id)) { const lp = LABIAL_PITS.has(String(id || p.id).split('-')[0]); if (lp !== (q.head.pits === 'labial')) q.head = Object.assign({}, q.head, { pits: lp ? 'labial' : null }); } // H11: heat pits by genus
   { const pu = PUPIL_GENUS[String(id || p.id || '').split('-')[0]]; if (pu && q.plan !== 'blind' && !(p.head && p.head.pupil)) q.head = Object.assign({}, q.head, { pupil: pu }); }
   const form = q.plan === 'blind' ? null : headForm(q.plan, id || p.id);
   if (form && !q.head.wFixed) {
@@ -469,7 +506,7 @@ function normProfile(p, id) {
     w = Math.min(w, Math.max(form.hb[1], clamp(0.85 + (q.body.ld - 40) * 0.012, 0.85, 1.15)));
     if (w < form.hb[0]) { w = form.hb[0]; len = Math.min(Math.max(len, (lwT * w * sx) / q.body.ld), form.len[1]); }
     // (a width-based eye was sized for the old head: a much narrower head takes its family's eye size instead)
-    const eyeL = q.head.eyeL == null && w < q.head.w * 0.92 && EYE_L[q.plan] ? EYE_L[q.plan] : q.head.eyeL;
+    const eyeL = q.head.eyeL == null && form.eyeL ? form.eyeL : q.head.eyeL == null && w < q.head.w * 0.92 && EYE_L[q.plan] ? EYE_L[q.plan] : q.head.eyeL; // (H11: groups with their own eye size)
     q.head = Object.assign({}, q.head, { len, w, eyeL, h: form.h && q.head.h < form.h && !q.head.hFixed ? form.h : q.head.h }); // (h: a narrow head is about three quarters as deep as wide)
     const hn = q.body.hn || form.hn;
     if (hn) q.body = Object.assign({}, q.body, { neck: clamp(w / hn, 0.25, 1.05) });
@@ -501,7 +538,9 @@ function normProfile(p, id) {
   // loaf or a narrow arch, not a round hose - they bridge gaps between branches on it); kraits have their raised, triangular
   // backbone ridge. Was set for one species only.
   { const g = String(id || p.id || '').split('-')[0], bu = BUILD_GENUS[g], pb = p.body || {};
-    if (bu && q.plan !== 'sea' && q.plan !== 'blind') q.body = Object.assign({}, q.body, { tri: pb.tri != null ? pb.tri : bu.tri, xs: pb.xs != null ? pb.xs : Math.min(q.body.xs, bu.xs), ridge: Math.max(q.body.ridge || 0, bu.ridge || 0) }); }
+    if (bu && q.plan !== 'sea' && q.plan !== 'blind') q.body = Object.assign({}, q.body, { tri: pb.tri != null ? pb.tri : bu.tri, xs: pb.xs != null ? pb.xs : Math.min(q.body.xs, bu.xs), ridge: Math.max(q.body.ridge || 0, bu.ridge || 0) });
+    const ir = IRID_GENUS[g]; if (ir && !(q.scales.iridescence > 0)) q.scales = Object.assign({}, q.scales, { iridescence: ir });
+    if (g === 'acrochordus' && pb.tailFlat == null) q.body = Object.assign({}, q.body, { tailFlat: 0.9 }); } // (H11: a file snake's tail is flattened side to side, for swimming)
   if (form || q.plan === 'blind') {
     const f = form || { hl: 0.5, cheek: 0, lor: 0, crown: 0.02 }, H = q.head, B = q.body;
     const w0 = (1 / B.ld) / 2 * Math.sqrt(B.xs), chin = H.chin != null ? H.chin : B.bf, hlT = H.hl != null ? H.hl : f.hl * 0.93; // (the estimate below reads a little shallow: measured on the built head the group targets land ~7% deeper)
@@ -758,7 +797,7 @@ function makeBodyFns(P, quality) {
   // head (body.hood {x0, xm, x1 in head lengths, w: widest width over the neck's, flat: its depth then}). It is spread in the
   // raised pose (pose.hood, default 0.85 of its full width), and only a little (hood.rest) when the cobra lies flat
   const hoodK = B.hood ? clamp((P.pose && P.pose.kind === 'raised' ? (P.pose.hood != null ? P.pose.hood : 0.85) : (B.hood.rest || 0)), 0, 1) : 0;
-  const hoodB = (x) => { const h = B.hood, xn = x / Hl, x0 = h.x0 || 1.4, xm = h.xm || 3.2, x1 = h.x1 || 7; return sstep(x0, xm, xn) * (1 - sstep(xm + (x1 - xm) * 0.2, x1, xn)); };
+  const hoodB = (x) => { const h = B.hood, xn = x / Hl, x0 = h.x0 || 1.4, xm = h.xm || 3.2, x1 = h.x1 || 7; return sstep(x0, xm, xn) * (1 - sstep(xm, x1, xn)); };
   const hoodW = (x) => 1 + ((B.hood.w || 2.4) - 1) * hoodK * hoodB(x);
   const hoodXS = (x) => hoodW(x) / lerp(1, B.hood.flat || 0.5, hoodK * hoodB(x)); // (wider and flatter)
   const W = (x) => {
@@ -797,7 +836,8 @@ function makeBodyFns(P, quality) {
   // blending into the body's belly depth along the neck
   const chin = Hd.chin != null ? Hd.chin : B.bf;
   const BF = (x) => lerp(chin * (shape === 'blunt' ? 1 : lerp(0.6, 1, sstep(0, Hl * 0.5, x))), B.bf, sstep(Hl * 0.8, Hl * (1 + neckLen), x)); // (the lower jaw thins towards the chin)
-  return { L, D, w0, Hl, W, Hh, XS, bf: B.bf, BF, xr };
+  // H11: the spread hood is cupped - its edges curve forward round the throat (a flat board read as a plank from the front)
+  return { L, D, w0, Hl, W, Hh, XS, bf: B.bf, BF, xr, hood: hoodK ? (x) => hoodK * hoodB(x) : null };
 }
 
 // ---------- pose: a 2D centre line on the ground (x from snout to tail) ----------
@@ -1291,6 +1331,7 @@ function buildBody(P, F, pose, quality) {
     const bl = []; for (const b of bumps) { const dx = (x - b.x) / b.xs; if (Math.abs(dx) > 3 || (noSock && b.sock)) continue; bl.push(b, b.amp * Math.exp(-dx * dx)); }
     const mouthK = x < F.Hl * Hd.jaw * 1.1 && x > F.Hl * 0.02 ? 0.03 * (Hd.lipK || 1) /* v5.53: a fine crease (a deep one read as a separate shell) */ * sstep(F.Hl * 0.1, F.Hl * 0.26, x) /* v5.12: the lip line fades out over the rounded snout tip */ * (1 - sstep(F.Hl * Hd.jaw * 0.85, F.Hl * Hd.jaw * 1.1, x)) : 0;
     const upF = upK && x < upL ? upK * upH * (1 - sstep(0, upL, x)) : 0;
+    const cupF = F.hood ? F.hood(x) * 0.45 * W : 0; // (H11: how far the hood's edges curve forward, towards the belly side)
     return (th) => {
       const st = Math.sin(th), ct = Math.cos(th), pw = ct >= 0 ? pUp : pDn;
       let sx = Math.sign(st) * Math.abs(st) ** pw, sy = Math.sign(ct) * Math.abs(ct) ** pw;
@@ -1313,7 +1354,7 @@ function buildBody(P, F, pose, quality) {
       // v5.43: an upturned rostral (hognose snakes): the front of the snout is lifted, its top more than its underside, so
       // the narrow snout tip points forward and up like a shovel, with the chin left low beneath it
       if (upF) return [W * sx * k, H * sy * k + upF * (ct >= 0 ? 1 : lerp(1, 0.3, -ct))];
-      return [W * sx * k, H * sy * k];
+      return [W * sx * k, H * sy * k - (cupF ? cupF * sx * sx : 0)];
     };
   };
   const section = (x, th, noSock) => ringAt(x, noSock)(th);
@@ -1625,7 +1666,9 @@ function scaleTextures(P, lat) {
     if (Math.abs(a) > aV) { // ventral scutes: wide plates
       // v5.99 (overlapping scales): each ventral scute is a plate tilted up towards its rear edge, which lies over the front
       // of the next one - a small step with a rounded lip (the seam pass below shades the step), not a groove
-      const yy = g / Pt; best = 0.4 + 0.36 * Math.pow(yy, 1.3) - 0.1 * Math.exp(-(((1 - yy) / 0.04) ** 2)) - 0.08 * Math.exp(-((yy / 0.05) ** 2));
+      // (H11: a gentler ramp - 0.2, was 0.36: under the light every scute was half bright, half dark, so a cobra's raised hood
+      // and the belly of any snake on a branch read as venetian blinds; real ventrals are smooth plates with a fine overlap)
+      const yy = g / Pt; best = 0.4 + 0.2 * Math.pow(yy, 1.3) - 0.1 * Math.exp(-(((1 - yy) / 0.04) ** 2)) - 0.08 * Math.exp(-((yy / 0.05) ** 2));
       best -= 0.4 * Math.exp(-(((Math.abs(a) - aV) / 0.01) ** 2));
       bT = 0.35 + 0.65 * yy; // (v5.88: each ventral plate's front edge lies under the free edge of the one in front)
     } else {
@@ -2287,6 +2330,8 @@ function eyeTexture(P) {
     // the highlight moves as you go round the head; a soft shadow inside the rim instead, where the socket's edge overhangs
     { const rs = x.createRadialGradient(C, C, RI * 0.7, C, C, RI); rs.addColorStop(0, 'rgba(0,0,0,0)'); rs.addColorStop(1, 'rgba(0,0,0,.28)'); x.fillStyle = rs; x.beginPath(); x.arc(C, C, RI, 0, TAU); x.fill(); }
     EYE_TEX.set(key, cv);
+    // H11: keep only the last few eyes (each a 512 px canvas, 1 MB) - browsing many species no longer piles them up
+    while (EYE_TEX.size > 4) EYE_TEX.delete(EYE_TEX.keys().next().value);
   }
   const t = new THREE.CanvasTexture(EYE_TEX.get(key)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
@@ -4082,6 +4127,7 @@ const CORAL_HEAD = new Set(['micrurus-tener', 'micrurus-diastema', 'micrurus-bro
   'micrurus-ruatanus', 'micrurus-pachecogili', 'micrurus-latifasciatus', 'micruroides-euryxanthus']);
 function withLook(p, id) {
   p = fixAuto(p, id);
+  if (p && p.auto && !p.auto.ps && !String(p.auto.x || '').includes('f')) { const tp = treePose(id); if (tp) p = Object.assign({}, p, { auto: Object.assign({}, p.auto, { ps: tp }) }); } // H11: tree snakes in a tree
   if (p && p.auto && p.auto.t === 'coral' && CORAL_HEAD.has(id) && !p.auto.ch) { p = JSON.parse(JSON.stringify(p)); p.auto.ch = id === 'micruroides-euryxanthus' ? '#efeee6' : 1; }
   const L = SPECIES_LOOK[id]; if (!L || !p) return p;
   const q = JSON.parse(JSON.stringify(p)), tgt = q.auto ? (q.auto.h = q.auto.h || {}) : (q.head = q.head || {});
@@ -5385,4 +5431,4 @@ export function adultLength(p, page, id) {
   return out(+p.length || 1, 'genus', '', null);
 }
 export function webglAvailable() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
-export const _internals = { realism, realLook, realGroup, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
+export const _internals = { realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
