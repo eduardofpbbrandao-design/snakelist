@@ -52,8 +52,10 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) { fails
     const p2 = await c2.newPage();
     await p2.goto(BASE + q, { waitUntil: 'commit', timeout: 120000 });
     await p2.waitForFunction(() => document.getElementById('intro'), null, { timeout: 60000 });
+    const lock0 = await p2.evaluate(() => document.documentElement.classList.contains('sl-intro-lock'));
+    await p2.waitForFunction(() => document.getElementById('intro').classList.contains('intro-gone'), null, { timeout: 8000 }).catch(() => {});
     const r = await p2.evaluate(() => ({ deep: !!window.SL_DEEP_LINK, lock: document.documentElement.classList.contains('sl-intro-lock'), gone: document.getElementById('intro').classList.contains('intro-gone') }));
-    ok(r.deep && !r.lock && r.gone, 'a link to ' + q + ' opens straight there, no opening (' + JSON.stringify(r) + ')');
+    ok(r.deep && !lock0 && !r.lock && r.gone, 'a link to ' + q + ' opens straight there, no opening (' + JSON.stringify(r) + ')');
     await c2.close();
   }
   await b.close();
