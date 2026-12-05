@@ -1,0 +1,641 @@
+{
+ "about": "v2 edit - SNAKELIST - THE FIRST OFFICIAL UPDATE FILM. Scenes overlap by `xfade` s (cross-dissolve; `trans` picks another xfade transition). kind: layers = typography card built from PNG layers in cards-v2.js (each layer: card, t = fade-in time, d = fade length, out = fade-out time, dy = rise in px, blur = start blur, z = [start, end] scale); photos = the licensed wildlife photos (wild.json) with a camera move; clip = captured frames: parts [{src, start s, dur s (last part fills the rest), zoom [z0, z1], focus [[x0,y0],[x1,y1]]}]. Frames captured at DSF=2 are 2880 px wide, so zooms up to 1.5 stay sharp; 1920-px captures are kept at <= 1.12. label/sub/badge = the lower third.",
+ "out": "snakelist-official-film-v2.mp4",
+ "fps": 30,
+ "xfade": 0.5,
+ "scenes": [
+  {
+   "id": "title",
+   "dur": 4.2,
+   "kind": "layers",
+   "bg": "bg",
+   "layers": [
+    {
+     "card": "title-a",
+     "t": 0.35,
+     "d": 1.3,
+     "blur": 14,
+     "z": [
+      1.04,
+      1.0
+     ]
+    },
+    {
+     "card": "title-rule",
+     "t": 1.2,
+     "d": 0.8
+    },
+    {
+     "card": "title-b",
+     "t": 1.55,
+     "d": 1.0,
+     "dy": 14
+    }
+   ],
+   "push": 0.03
+  },
+  {
+   "id": "wild",
+   "dur": 7.0,
+   "kind": "photos",
+   "trans": "fadeblack"
+  },
+  {
+   "id": "opening",
+   "dur": 4.6,
+   "kind": "clip",
+   "parts": [
+    {
+     "src": "s01-opening",
+     "start": 0.9,
+     "zoom": [
+      1.03,
+      1.1
+     ],
+     "focus": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.46
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "discover",
+   "dur": 4.0,
+   "kind": "layers",
+   "bg": "bg",
+   "layers": [
+    {
+     "card": "logo",
+     "t": 0.2,
+     "d": 1.0,
+     "blur": 10,
+     "z": [
+      1.06,
+      1.0
+     ]
+    },
+    {
+     "card": "word-0",
+     "t": 1.0,
+     "d": 0.5,
+     "dy": 12
+    },
+    {
+     "card": "word-1",
+     "t": 1.45,
+     "d": 0.5,
+     "dy": 12
+    },
+    {
+     "card": "word-2",
+     "t": 1.9,
+     "d": 0.5,
+     "dy": 12
+    }
+   ],
+   "push": 0.03
+  },
+  {
+   "id": "home",
+   "dur": 4.8,
+   "kind": "clip",
+   "label": "The home page",
+   "sub": "Dressed for December: snow, garlands and a Santa hat",
+   "parts": [
+    {
+     "src": "s00-home",
+     "start": 2.0,
+     "zoom": [
+      1.03,
+      1.08
+     ],
+     "focus": [
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "checklist",
+   "dur": 4.8,
+   "kind": "clip",
+   "label": "Every snake species on Earth",
+   "sub": "Search, filter, and see newly described species",
+   "parts": [
+    {
+     "src": "s02-checklist",
+     "start": 0.4,
+     "zoom": [
+      1.03,
+      1.08
+     ],
+     "focus": [
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.5,
+       0.52
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "species",
+   "dur": 4.2,
+   "kind": "clip",
+   "label": "A page for every species",
+   "sub": "Photos, facts, sources and range maps",
+   "parts": [
+    {
+     "src": "s03-species",
+     "start": 0.8,
+     "zoom": [
+      1.04,
+      1.1
+     ],
+     "focus": [
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "dur": 5.4,
+   "kind": "clip",
+   "label": "An interactive world map",
+   "sub": "Species heatmap and a 3D globe",
+   "parts": [
+    {
+     "src": "s04-map",
+     "start": 0.4,
+     "dur": 2.6,
+     "zoom": [
+      1.03,
+      1.08
+     ],
+     "focus": [
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.5,
+       0.45
+      ]
+     ]
+    },
+    {
+     "src": "s04b-map3d",
+     "start": 0.5,
+     "zoom": [
+      1.3,
+      1.42
+     ],
+     "focus": [
+      [
+       0.6,
+       0.55
+      ],
+      [
+       0.6,
+       0.53
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nearme",
+   "dur": 4.2,
+   "kind": "clip",
+   "label": "Snakes near you",
+   "sub": "Which ones are likely out right now",
+   "parts": [
+    {
+     "src": "s05-nearme",
+     "start": 1.1,
+     "zoom": [
+      1.03,
+      1.07
+     ],
+     "focus": [
+      [
+       0.6,
+       0.4
+      ],
+      [
+       0.5,
+       0.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sightings",
+   "dur": 3.8,
+   "kind": "clip",
+   "label": "Your own sightings",
+   "sub": "When, where, and how you found it",
+   "parts": [
+    {
+     "src": "s06-sightings",
+     "start": 1.0,
+     "zoom": [
+      1.28,
+      1.38
+     ],
+     "focus": [
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.5,
+       0.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "dur": 4.2,
+   "kind": "clip",
+   "label": "Quiz yourself",
+   "sub": "From Easy to Impossible",
+   "parts": [
+    {
+     "src": "s07-quiz",
+     "start": 2.0,
+     "zoom": [
+      1.3,
+      1.38
+     ],
+     "focus": [
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.5,
+       0.42
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "camera",
+   "dur": 4.4,
+   "kind": "clip",
+   "label": "Identify a snake from a photo",
+   "sub": "The recogniser runs on your device",
+   "parts": [
+    {
+     "src": "s08-camera",
+     "start": 1.0,
+     "dur": 2.0,
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      [
+       0.43,
+       0.4
+      ],
+      [
+       0.43,
+       0.45
+      ]
+     ]
+    },
+    {
+     "src": "s08b-camera",
+     "start": 0.3,
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      [
+       0.43,
+       0.45
+      ],
+      [
+       0.43,
+       0.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viewer3d",
+   "dur": 5.0,
+   "kind": "clip",
+   "label": "Realistic 3D snakes",
+   "sub": "Orbit, zoom, open the mouth",
+   "parts": [
+    {
+     "src": "s09-3d",
+     "start": 0.3,
+     "dur": 1.2,
+     "zoom": [
+      1.03,
+      1.08
+     ],
+     "focus": [
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.5,
+       0.45
+      ]
+     ]
+    },
+    {
+     "src": "s09b-3d",
+     "start": 0.3,
+     "zoom": [
+      1.04,
+      1.1
+     ],
+     "focus": [
+      [
+       0.5,
+       0.55
+      ],
+      [
+       0.5,
+       0.57
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spot",
+   "dur": 5.0,
+   "kind": "clip",
+   "label": "See the spot",
+   "sub": "A real sighting's place, rebuilt in 3D",
+   "parts": [
+    {
+     "src": "s10-spot",
+     "start": 1.5,
+     "dur": 2.0,
+     "zoom": [
+      1.03,
+      1.08
+     ],
+     "focus": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.55,
+       0.5
+      ]
+     ]
+    },
+    {
+     "src": "s10b-spot",
+     "start": 0.2,
+     "zoom": [
+      1.05,
+      1.12
+     ],
+     "focus": [
+      [
+       0.36,
+       0.5
+      ],
+      [
+       0.4,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "achievements",
+   "dur": 3.6,
+   "kind": "clip",
+   "label": "Achievements",
+   "sub": "153 badges to earn",
+   "parts": [
+    {
+     "src": "s11-achievements",
+     "start": 0.2,
+     "zoom": [
+      1.22,
+      1.3
+     ],
+     "focus": [
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.5,
+       0.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "christmas",
+   "dur": 9.4,
+   "kind": "clip",
+   "label": "Christmas 2026",
+   "sub": "The Christmas Cabin and the Advent Calendar",
+   "parts": [
+    {
+     "src": "s12-cabin",
+     "start": 0.3,
+     "dur": 4.0,
+     "zoom": [
+      1.24,
+      1.4
+     ],
+     "focus": [
+      [
+       0.47,
+       0.42
+      ],
+      [
+       0.55,
+       0.45
+      ]
+     ]
+    },
+    {
+     "src": "s12b-advent",
+     "start": 0.85,
+     "zoom": [
+      1.12,
+      1.3
+     ],
+     "focus": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "newyear",
+   "dur": 6.0,
+   "kind": "clip",
+   "label": "New Year 2026–2027",
+   "sub": "Countdown to midnight, and the midnight moment",
+   "badge": "PREVIEW",
+   "parts": [
+    {
+     "src": "s14-newyear",
+     "start": 0.3,
+     "dur": 2.6,
+     "zoom": [
+      1.07,
+      1.13
+     ],
+     "focus": [
+      [
+       0.5,
+       0.38
+      ],
+      [
+       0.5,
+       0.38
+      ]
+     ]
+    },
+    {
+     "src": "s14b-midnight",
+     "start": 0.3,
+     "zoom": [
+      1.14,
+      1.22
+     ],
+     "focus": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.48
+      ]
+     ]
+    }
+   ],
+   "lt_out": 2.3
+  },
+  {
+   "id": "plus",
+   "dur": 4.0,
+   "kind": "clip",
+   "label": "SnakeList Plus",
+   "sub": "Optional extras · €4.99/year",
+   "badge": "COMING SOON",
+   "parts": [
+    {
+     "src": "s13-plus",
+     "start": 1.2,
+     "zoom": [
+      1.26,
+      1.34
+     ],
+     "focus": [
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.5,
+       0.48
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "dur": 5.0,
+   "kind": "layers",
+   "bg": "bg",
+   "trans": "fadeblack",
+   "layers": [
+    {
+     "card": "logo",
+     "t": 0.3,
+     "d": 1.0,
+     "blur": 10,
+     "z": [
+      1.05,
+      1.0
+     ]
+    },
+    {
+     "card": "end-a",
+     "t": 1.1,
+     "d": 0.8,
+     "dy": 14
+    },
+    {
+     "card": "end-b",
+     "t": 1.8,
+     "d": 0.8,
+     "dy": 10
+    }
+   ],
+   "push": 0.025
+  },
+  {
+   "id": "credits",
+   "dur": 4.6,
+   "kind": "layers",
+   "bg": "credits",
+   "layers": [],
+   "push": 0.015
+  }
+ ]
+}

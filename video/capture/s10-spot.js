@@ -7,6 +7,10 @@ const LAT = +(process.env.LAT || 25.39), LON = +(process.env.LON || -80.6);
 (async () => {
   const b = await L.launch();
   const p = await L.openPage(b, { demo: true, clock: false });
+  // v2: overpass-api.de does not answer through this sandbox's proxy (it hangs until the app's 16 s timeout); the app's own
+  // second Overpass server (overpass.kumi.systems) does - so the first is refused at once and the app falls back to it.
+  await p.ctx.route(/overpass-api\.de/, (r) => r.abort());
+  p.on('requestfailed', (r) => { if (!/googlesyndication|doubleclick|google-analytics|googletagmanager|country\.is|overpass-api\.de/.test(r.url())) console.log('  [failed]', r.url().slice(0, 120)); });
   await L.go(p, 'index.html?tab=map', 'load');
   await p.waitForFunction(() => window.SL_MAP_GEO_DONE && window.__introDone, null, { timeout: 120000 });
   await p.evaluate(() => document.getElementById('globe-stage').scrollIntoView({ block: 'center' }));

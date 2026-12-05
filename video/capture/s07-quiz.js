@@ -22,7 +22,7 @@ const L = require('./lib');
     await L.clickOn(p, rec, '.quiz-answer-input', { move: 0.5, after: 0.1 });
     await L.typeIn(p, rec, '.quiz-answer-input', ans.list[0], 2);
     await rec.hold(p, 0.3);
-    await L.clickOn(p, rec, '.quiz-submit >> nth=0', { move: 0.5, after: 1.8 });
+    await L.clickOn(p, rec, '.quiz-submit >> nth=0', { move: 0.5, after: 1.8, hide: true });
   } else await rec.hold(p, 2);
   console.log('s07 frames', rec.n);
   await b.close();

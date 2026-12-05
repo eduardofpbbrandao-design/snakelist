@@ -1,0 +1,16 @@
+{
+  "about": "v2 vertical cut (short.py --tl video/timeline-short-v2.json). photos = full-bleed licensed photos; framed = captured frames in a window (aspect 'square' or 'wide' = 16:9 so wide app screens like the 3D viewer's buttons are never cut), start = s into the capture, focus, zoom = [start, end] (<= 1.12 on 1920-px captures, <= 1.5 on DSF=2 captures); title/eyebrow = the words above; card = the vertical end card. `as` tells the music where the build starts.",
+  "out": "snakelist-short-v2.mp4",
+  "fps": 30,
+  "xfade": 0.4,
+  "scenes": [
+    { "id": "wild", "kind": "photos", "dur": 4.4, "photos": ["craspedocephalus-gramineus", "corallus-caninus", "dendroaspis-angusticeps"] },
+    { "id": "opening", "kind": "framed", "aspect": "square", "dur": 3.6, "src": "s01-opening", "start": 1.6, "focus": [0.5, 0.5], "zoom": [1.0, 1.06], "title": "Meet SnakeList", "eyebrow": "SNAKE CHECKLIST" },
+    { "id": "map", "as": "home", "kind": "framed", "aspect": "square", "dur": 3.4, "src": "s04b-map3d", "start": 0.8, "focus": [0.55, 0.55], "zoom": [1.3, 1.4], "title": "A 3D world map", "eyebrow": "EXPLORE" },
+    { "id": "viewer3d", "kind": "framed", "aspect": "wide", "dur": 3.6, "src": "s09b-3d", "start": 3.4, "focus": [0.5, 0.5], "zoom": [1.0, 1.04], "title": "Realistic 3D snakes", "eyebrow": "NEW" },
+    { "id": "spot", "kind": "framed", "aspect": "wide", "dur": 3.2, "src": "s10b-spot", "start": 0.6, "focus": [0.5, 0.5], "zoom": [1.0, 1.05], "title": "See the spot in 3D", "eyebrow": "SIGHTINGS" },
+    { "id": "christmas", "as": "christmas", "kind": "framed", "aspect": "square", "dur": 3.4, "src": "s12-cabin", "start": 0.4, "focus": [0.5, 0.42], "zoom": [1.18, 1.26], "title": "The Christmas Cabin", "eyebrow": "CHRISTMAS 2026" },
+    { "id": "newyear", "kind": "framed", "aspect": "square", "dur": 3.2, "src": "s14b-midnight", "start": 0.8, "focus": [0.5, 0.45], "zoom": [1.0, 1.06], "title": "Countdown to 2027", "eyebrow": "NEW YEAR PREVIEW" },
+    { "id": "end", "kind": "card", "dur": 4.0 }
+  ]
+}

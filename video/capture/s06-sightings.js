@@ -13,7 +13,7 @@ const L = require('./lib');
   console.log('note button', ok);
   if (ok) {
     await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center' }), btn);
-    await L.clickOn(p, rec, btn, { move: 0.6, after: 2.2 });
+    await L.clickOn(p, rec, btn, { move: 0.6, after: 2.2, hide: true });
   } else await rec.hold(p, 2);
   console.log('s06 frames', rec.n);
   await b.close();

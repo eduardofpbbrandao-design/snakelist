@@ -5,12 +5,12 @@
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 
-const PORT = process.env.PORT || 8968;
+const PORT = process.env.PORT || 8968;  // v2 uses PORT=8979
 const BASE = 'http://127.0.0.1:' + PORT + '/';
 const FPS = 30, DT = 1000 / FPS;
 const OUT = process.env.FRAMES || '/tmp/claude-0/s/567477170536/scratchpad/video/frames';
 // 1440 x 810 CSS pixels at 4/3 device pixels each = sharp 1920 x 1080 frames with SnakeList's layout filling the screen.
-const VIEW = { width: 1440, height: 810 }, DSF = 4 / 3;
+const VIEW = { width: 1440, height: 810 }, DSF = +(process.env.DSF || 4 / 3);  // v2: DSF=2 -> 2880x1620 frames, for scenes the edit pushes in on (sharp up to 1.5x)
 // never in the footage: ads, analytics, and the IP-based "See snakes from: <your country>" guess
 const BLOCK = /googlesyndication|doubleclick|google-analytics|googletagmanager|adtrafficquality|adservice|api\.country\.is|ipapi|www\.google\.com/;
 const SKIP_ONBOARDING = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
@@ -151,6 +151,7 @@ async function clickOn(p, rec, sel, opts = {}) {
   await ripple(p);
   if (opts.js) await p.locator(sel).first().evaluate((e) => e.click());
   else await p.mouse.click(to.x, to.y);
+  if (opts.hide) { await rec.hold(p, 0.15); await hideCursor(p); }   // v2: the pointer leaves after a click that reveals something
   await rec.hold(p, opts.after == null ? 1 : opts.after);
 }
 async function hideCursor(p) { await cursorAt(p, -100, -100); }

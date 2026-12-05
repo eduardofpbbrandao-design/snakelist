@@ -48,3 +48,33 @@
   Florida), so the corn snake was removed from the demo profile.
 - The Plus page itself says "Subscriptions are coming soon. Payments aren't switched on yet" - shown as is.
 - The Christmas Advent reveal keeps the drawn pointer resting on the reward title for ~2 s (minor).
+
+---
+# v2 - "SNAKELIST - THE FIRST OFFICIAL UPDATE FILM" (5 Dec 2026)
+
+## What changed in the pipeline
+- `edit.py --tl video/timeline-v2.json` / `short.py --tl video/timeline-short-v2.json` (v1 timelines still build v1).
+- New scene kind `layers` (typography built from PNG layers in `cards-v2.js`: fade, rise, un-blur, slow push).
+- **Sharpness:** scenes the edit pushes into are captured at `DSF=2` (1440x810 CSS px -> 2880x1620 frames), so a 1.3-1.5x
+  push is a downscale, not an upscale; `kb()` now resamples with a filtered (LANCZOS) box when downscaling. 1920-px
+  captures are kept at <= 1.12x.
+- Pointer: hidden straight after each click that reveals something (Advent reward, New Year moment, Plus page).
+- No held frames: every part fits inside its capture (edit.py warns when a part runs short).
+- `music2.py`: new original score (numpy synthesis via music.py's instruments) with a real build (see the file's header).
+- `deliver.sh`: web copies (1080p ~10 MB/min two-pass, 720p fallback, poster), ffprobe, blackdetect, ebur128, contact sheets.
+- ffmpeg runs with `-threads 2` (shared 4-core machine).
+
+## Capture log (v2)
+| Clip | Script | DSF | Notes |
+|---|---|---|---|
+| s00-home | capture/s00-home.js | 4/3 | homepage hero (Christmas logo, snow, garlands) -> glide into header/tabs |
+| s01, s02, s03, s04-map, s05, s09/s09b | v1 frames (4 Dec), reused | 4/3 | unchanged features, within <= 1.12x |
+| s04b-map3d, s06, s07, s08/s08b, s11 | v1 scripts re-run with DSF=2 | 2 | were softened by 1.3-1.6x zooms in v1 |
+| s10-spot / s10b-spot | capture/s10-spot.js | 4/3 | **See the spot works now**: overpass-api.de is refused in the script (it hangs through this proxy) so the app's own second Overpass server (overpass.kumi.systems) answers. Florida Cottonmouth, iNaturalist obs 67633321, photo Court Harding CC BY (checked by the script with the iNaturalist API); the 3D place shows a "1 layer missing" chip (one data layer did not arrive) |
+| s12-cabin | capture/s12-cabin.js | 2 | Christmas Cabin in its own full-screen view: window with snow, tree, mistletoe, wreath, stockings, fire, presents |
+| s12b-advent | capture/s12b-advent.js | 2 | Advent Calendar, door 5 -> "Golden Snake Egg" reward reveal |
+| s14-newyear / s14b-midnight | capture/s14-newyear.js | 2 | New Year PREVIEW (sl-art-preview-newyear=1): countdown card, "Preview the midnight moment" (fireworks window) |
+| s13-plus | capture/s13-plus.js | 2 | the v6.65 Plus page (header button #slp-chip); it says "Test mode - Stripe sandbox"; the edit adds a COMING SOON badge + "EUR 4.99/year" in the lower third, the page is not altered |
+
+Not possible (yet): the Cabin **exterior and door opening** do not exist in the app at this commit (the Cabin is being
+rebuilt by another helper) - only the interior was recorded.
