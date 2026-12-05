@@ -603,6 +603,7 @@ PREVIEWS_CSS = """
 # behaviour (things that can't work in this sandbox), None = leave the check alone. ("b" = text just before
 # the check, "a" = text just after it.) A check that isn't listed stops the build, so a new one gets a decision.
 CLAUDE_CHECKS = [
+    ("a", ')) return null;\n    var cm = !it[4] && it[5]', True),  # photo viewer: no big outside copies inside claude.ai (the card photo is used)
     ("a", ')) R.classList.add("sl-web")', False),                       # website look (Sign in button etc.)
     ("a", ") return; // inside claude.ai: the viewer syncs it", False),  # the list is kept in this browser
     ("b", "says how many cards are light.", False),                     # light cards
