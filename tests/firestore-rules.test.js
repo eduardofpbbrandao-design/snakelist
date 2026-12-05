@@ -127,6 +127,15 @@ async function claim(f, uid, day, via, over) {
   console.log('--- after the event');
   await rulesFor(shifted(40));
   await ok(assertFails(claim(db('dave'), 'dave', 24, 'skip')), 'nothing can be claimed after the event ends');
+  // H18: SnakeList Plus members may REVISIT an archived event, but never claim what wasn't earned while it was on
+  const P = db('pat', { stripeRole: 'subscriber' });
+  await ok(assertFails(claim(P, 'pat', 24, 'sub', { bonus: true })), 'archived event: a Plus member cannot claim a door with a subscriber skip after the end');
+  await ok(assertFails(claim(P, 'pat', 24, 'day', { bonus: true })), '... nor as "opened on its day"');
+  await rulesFor(RULES.replace("return ev == 'xmas2026' ? timestamp.date(2026, 12, 1)", "return ev == 'xmas2026' ? timestamp.date(2026, 10, 1)")
+    .replace("return ev == 'xmas2026' ? timestamp.date(2027, 1, 1)", "return ev == 'xmas2026' ? timestamp.date(2026, 11, 1)"));
+  await ok(assertFails(P.doc('eventProgress/pat/achievements/x-first').set({ id: 'x-first', event: EV, at: ST() })), 'archived event: a Plus member cannot save a seasonal achievement after its event ended');
+  await ok(assertSucceeds(P.doc('eventProgress/pat/events/xmas2026').get()), '... but can still read (revisit) their own event progress');
+  await rulesFor(shifted(40));
 
   console.log('--- payments, promotions, settings, old collections');
   await ok(assertFails(A.doc('customers/alice/subscriptions/s1').set({ status: 'active' })), 'a user cannot give themselves a subscription');

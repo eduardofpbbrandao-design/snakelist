@@ -1182,3 +1182,67 @@ html.sl-calm .sl-ev-dlg .sl-achbox, html.sl-calm .xm-panel, html.sl-calm #xm-toa
 .sl-ev-keyplus .plusb { position: static; width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; background: linear-gradient(160deg, #F3DC97, #B8913F); color: #3a2a08; }
 .sl-ev-keyplus .plusb svg { width: 11px; height: 11px; }
 .sl-ev-keyplus b { color: var(--text, inherit); }
+
+/* ===================== H14 (5 Dec 2026): the Advent Calendar - clear at a glance =====================
+   Eduardo: it must be IMMEDIATELY clear what can be opened today, what's claimed, what's locked and WHY, and what the
+   next reward or action is. (events/advent.js nextHtml: one "what to do now" card on top; the doors next.) */
+.sl-ev-next { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; padding: 14px; border-radius: 16px; color: #FFF8ED;
+  background: radial-gradient(120% 90% at 0% 0%, #2B7049, #143D29 62%, #0E2E1F); box-shadow: inset 0 0 0 1px rgba(241,221,168,.28), 0 6px 16px rgba(9,28,18,.18); }
+.sl-ev-next.is-open { box-shadow: inset 0 0 0 1.5px rgba(241,221,168,.75), 0 0 0 3px rgba(217,182,111,.22), 0 8px 20px rgba(9,28,18,.22); }
+.sl-ev-next-main { display: flex; align-items: center; gap: 12px; }
+.sl-ev-next-art { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: rgba(241,221,168,.14); color: #F0CC7A; }
+.sl-ev-next.is-open .sl-ev-next-art { background: linear-gradient(160deg, #C8364A, #7E1526); color: #FFE7A8; box-shadow: inset 0 0 0 1px rgba(255,231,168,.45); }
+.sl-ev-next-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sl-ev-next-t small { font: 800 10.5px/1.3 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: rgba(241,221,168,.82); }
+.sl-ev-next-t > b { display: flex; align-items: center; gap: 6px; font: 700 19px/1.25 'Fraunces', Georgia, serif; color: #FFF8ED; }
+.sl-ev-next-t > b svg { color: #8fd3a6; }
+.sl-ev-next-t > span { font-size: 13.5px; line-height: 1.4; color: rgba(255,248,237,.84); }
+.sl-ev-next-t > span b, .sl-ev-next-bits b { display: inline; font: inherit; font-weight: 700; color: #FFF8ED; font-variant-numeric: tabular-nums; }
+.sl-ev-next .sl-ev-next-go { flex: none; min-height: 46px; padding: 0 18px; font-size: 15px; }
+.sl-ev-next-bits { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding-top: 8px; border-top: 1px solid rgba(241,221,168,.16); font-size: 12.5px; color: rgba(255,248,237,.8); }
+.sl-ev-next-bits span { display: inline-block; }
+.sl-ev-next-bits svg { color: #F0CC7A; vertical-align: -2px; margin-right: 5px; }
+.sl-ev-next-tasks { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 11px; background: rgba(241,221,168,.1); font-size: 13.5px; color: #FFF8ED; }
+.sl-ev-next-tasks span { flex: 1; } .sl-ev-next-tasks b { color: #F0CC7A; }
+.sl-ev-next-tasks:focus-visible { outline: 3px solid #F0CC7A; outline-offset: 2px; }
+@media (hover: hover) { .sl-ev-next-tasks:hover { background: rgba(241,221,168,.18); } }
+@media (max-width: 560px) {
+  .sl-ev-next-main { flex-wrap: wrap; }
+  .sl-ev-next .sl-ev-next-go { width: 100%; }
+  .sl-ev-next-t > b { font-size: 17px; }
+}
+.sl-ev-calhead:empty { display: none; }
+.sl-ev-calhead { justify-content: flex-end; }
+/* the calendar: no little white specks floating between the doors (they read as dirt, not stars) */
+.sl-ev-cal::before { display: none; }
+/* today's door: its own colour (cranberry with a gold ring) - never the same cream as some other doors */
+.sl-ev-doors > .sl-ev-door.is-open, .sl-ev-doors > .sl-ev-door.is-open:nth-child(n) { --da: #CF3A4E; --db: #7E1526; --dn: #FFE7A8; z-index: 2; }
+.sl-ev-doors > .sl-ev-door.is-open .leaf b { font-size: clamp(24px, 4vw, 32px); }
+.sl-ev-doors > .sl-ev-door.is-open .leaf::before { border-color: rgba(255,231,168,.75); }
+/* a coming door says WHEN (its date) under its number, so "locked" never needs guessing */
+.sl-ev-door .leaf { flex-direction: column; }
+.sl-ev-door .leaf .when { margin-top: 3px; font: 700 9.5px/1 'Inter', sans-serif; letter-spacing: .03em; color: var(--dn, #fff); opacity: .78; text-transform: uppercase; }
+@media (max-width: 400px) { .sl-ev-door .leaf .when { font-size: 8.5px; } }
+.sl-ev-doors > .sl-ev-door.is-locked:not(.can-reserve) { cursor: default; }
+.sl-ev-stat.is-plus .sl-ev-lock { color: #F0CC7A; }
+/* the reveal: the reward rises in once, smoothly (no overshoot), then rests */
+.sl-ev-rv-card.is-opening .sl-ev-rv-art { animation: sl-ev-rise .55s .08s cubic-bezier(.22,.8,.32,1) both !important; }
+@keyframes sl-ev-rise { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sl-ev-rv-card.is-opening .sl-ev-rv-art { animation: none !important; } }
+/* H12 (5 Dec 2026): the Christmas event's places, right under the Christmas box (events/countdown.js xnav) */
+.sl-ev-xnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.sl-ev-xn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 13px; border-radius: 999px;
+  font: 600 13px/1.2 'Inter', sans-serif; color: #17402A; background: rgba(255,251,240,.78); box-shadow: inset 0 0 0 1px rgba(23,64,42,.16); transition: background-color .15s, box-shadow .15s; }
+.sl-ev-xn svg { flex: none; color: #2E7A50; }
+.sl-ev-xn b { font-weight: 700; color: #A3263A; }
+.sl-ev-xn.is-hot { color: #FFF8ED; background: linear-gradient(160deg, #C8364A, #8E1C2E); box-shadow: inset 0 0 0 1px rgba(255,231,168,.5); }
+.sl-ev-xn.is-hot svg, .sl-ev-xn.is-hot b { color: #FFE7A8; }
+.sl-ev-xn:focus-visible { outline: 3px solid #2E7A50; outline-offset: 2px; }
+@media (hover: hover) { .sl-ev-xn:hover { background: #FFFBF0; box-shadow: inset 0 0 0 1px rgba(23,64,42,.3); } .sl-ev-xn.is-hot:hover { background: linear-gradient(160deg, #D23E52, #9A2034); } }
+:root[data-sl-theme="dark"] .sl-ev-xn{ color: #EAF3EC; background: rgba(20,46,32,.85); box-shadow: inset 0 0 0 1px rgba(241,221,168,.2); }
+:root[data-sl-theme="dark"] .sl-ev-xn svg{ color: #8fd3a6; }
+:root[data-sl-theme="dark"] .sl-ev-xn b{ color: #F0CC7A; }
+@media (max-width: 560px) { .sl-ev-xnav { gap: 6px; } .sl-ev-xn { font-size: 12.5px; padding: 6px 11px; } }
+:root[data-sl-theme="dark"] .sl-ev-xn.is-hot { color: #FFF8ED; background: linear-gradient(160deg, #C8364A, #8E1C2E); } :root[data-sl-theme="dark"] .sl-ev-xn.is-hot svg, :root[data-sl-theme="dark"] .sl-ev-xn.is-hot b { color: #FFE7A8; }
+.sl-ev-xn i { font-style: normal; } .sl-ev-xn .xn-s { display: none; }
+@media (max-width: 560px) { .sl-ev-xnav { flex-wrap: nowrap; } .sl-ev-xn { flex: 1 1 auto; justify-content: center; min-width: 0; padding: 6px 9px; gap: 5px; } .sl-ev-xn .xn-l { display: none; } .sl-ev-xn .xn-s { display: inline; } }

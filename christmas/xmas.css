@@ -22,7 +22,7 @@ html.xm svg.xm-has-stk { overflow: visible; }
    box - which cut off the stocking's cuff and the presents sticking out of it. With the stocking there is no line to
    draw, so the window is switched off and the stocking is hung in place instead (a small swing in) */
 html.xm .intro-box .tick-wipe, html.xm .intro-box .tick-unwipe { transform: none; animation: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-html.xm .intro-box svg.xm-has-stk .xm-stk { transform-box: view-box; transform-origin: 70% 8%; animation: xm-hang .7s .45s cubic-bezier(.34,1.42,.5,1) both; }
+html.xm .intro-box svg.xm-has-stk .xm-stk { transform-box: view-box; transform-origin: 70% 8%; animation: xm-hang .7s .45s cubic-bezier(.22,.8,.32,1) both; }
 @keyframes xm-hang { from { transform: rotate(-14deg) translateY(-6%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html.xm .intro-box svg.xm-has-stk .xm-stk { animation: none; } }
 /* snow on the letters (xmas.js measures each letter's top): real snow is not flat white - a soft blue-grey body in
@@ -860,6 +860,163 @@ html.sl-calm .xc-fx { animation: none !important; }
 .xc-entry-quick .xc-entry-skip { display: none; }
 @media (prefers-reduced-motion: reduce) { .xc-entry { display: none; } }
 html.sl-calm .xc-entry { display: none; }
+/* the treasure hunt's hidden things in the panorama: the same size in the room as before (3.1% of the old 1000-wide view) */
+.xc-cam .xc-hunt .xt-hid { width: 1.94%; }
+/* the stage never scrolls itself (focusing something at the room's edge used to slide the whole view and its buttons) */
+.xc-stage { overflow: clip; }
+
+/* SnakeList - Christmas Tasks panel and games (H15, 5 Dec 2026; tools/christmas/tasks.js). Built into christmas/xmas.css.
+   The festive palette of the Christmas pieces (pine, cranberry, gold, snow); calm motion only - a short fade and rise,
+   never a bounce - and nothing moves at all with reduced motion. */
+.xt-dlg { --xt-pine: #1d5a3b; --xt-pine2: #2c7a50; --xt-cran: #B8293B; --xt-gold: #D9B66F; --xt-gold2: #F0CC7A; --xt-snow: #FFF8ED;
+  --xt-line: color-mix(in srgb, currentColor 14%, transparent); --xt-soft: color-mix(in srgb, currentColor 5%, transparent); --xt-mute: color-mix(in srgb, currentColor 68%, transparent);
+  --xt-ease: cubic-bezier(.22, .8, .32, 1); }
+.xt-dlg .sl-ahead h2 { display: flex; align-items: center; gap: 8px; }
+.xt-dlg .sl-ahead h2 .xt-ic { color: var(--xt-cran); }
+.xt-root { display: flex; flex-direction: column; gap: 12px; }
+.xt-root .xt-ic { flex: none; }
+.xt-muted { margin: 0; color: var(--xt-mute); font-size: 13.5px; line-height: 1.45; }
+.xt-sub { margin-top: -6px; }
+.xt-hint { margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--xt-gold) 18%, transparent); font-size: 14px; }
+
+/* the summary at the top: what is waiting, in one line, with the whole event's progress */
+.xt-sum { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(160deg, #24603f, #143d29 75%); color: var(--xt-snow); box-shadow: inset 0 1px 0 rgba(241,221,168,.18); }
+.xt-sum-art { grid-row: span 2; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(241,221,168,.14); color: var(--xt-gold2); }
+.xt-sum-t b { display: block; font: 700 17px/1.3 'Fraunces', Georgia, serif; }
+.xt-sum-t small { display: block; color: rgba(255,248,237,.78); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+.xt-sum-bar { grid-column: 2; height: 6px; border-radius: 6px; background: rgba(255,248,237,.16); overflow: hidden; }
+.xt-sum-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #F4E2B4, var(--xt-gold)); transition: width .5s var(--xt-ease); }
+.xt-adv { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--xt-gold) 55%, transparent); background: color-mix(in srgb, var(--xt-gold) 12%, transparent); font-size: 14px; line-height: 1.4; }
+.xt-adv .xt-ic { color: var(--xt-cran); }
+.xt-adv span { flex: 1; }
+.xt-h { display: flex; align-items: center; gap: 7px; margin: 6px 0 0; font: 700 15px/1.3 'Fraunces', Georgia, serif; }
+.xt-h .xt-ic { color: var(--xt-pine2); }
+
+/* the game cards */
+.xt-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .xt-cards { grid-template-columns: 1fr; } }
+.xt-card { position: relative; display: flex; flex-direction: column; border-radius: 14px; border: 1px solid var(--xt-line); background: var(--xt-soft); overflow: hidden; transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.xt-cbtn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 12px 12px 12px; min-height: 76px; color: inherit; }
+.xt-cbtn:focus-visible { outline: 3px solid var(--xt-gold); outline-offset: -3px; border-radius: 14px; }
+@media (hover: hover) { .xt-card:hover { border-color: color-mix(in srgb, var(--xt-pine2) 55%, transparent); background: color-mix(in srgb, var(--xt-pine2) 8%, transparent); } }
+.xt-cic { grid-row: span 2; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(160deg, #2a7048, #174a31); color: var(--xt-gold2); box-shadow: inset 0 1px 0 rgba(241,221,168,.25); }
+.xt-ct b { display: block; font-weight: 700; font-size: 15px; line-height: 1.3; }
+.xt-ct small { display: block; color: var(--xt-mute); font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.xt-cst { align-self: start; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 99px; font: 700 11.5px/1.3 'Inter', sans-serif; white-space: nowrap; background: color-mix(in srgb, var(--xt-pine2) 14%, transparent); color: var(--xt-pine2); }
+[data-sl-theme=dark] .xt-cst { color: #8fd3a6; }
+.xt-cbar { grid-column: 2 / -1; height: 5px; border-radius: 5px; background: var(--xt-line); overflow: hidden; }
+.xt-cbar i { display: block; height: 100%; background: var(--xt-pine2); border-radius: inherit; }
+.xt-ready { border-color: color-mix(in srgb, var(--xt-gold) 70%, transparent); background: color-mix(in srgb, var(--xt-gold) 12%, transparent); }
+.xt-ready .xt-cst { background: var(--xt-cran); color: #fff; }
+.xt-opened { opacity: .78; }
+.xt-opened .xt-cic { background: color-mix(in srgb, currentColor 18%, transparent); color: inherit; box-shadow: none; }
+.xt-hi { box-shadow: 0 0 0 3px var(--xt-gold); }
+.xt-open { margin: 0 12px 12px; }
+.xt-open, .xt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 0 16px; border-radius: 11px; font: 700 14px/1 'Inter', sans-serif; cursor: pointer;
+  border: 1px solid var(--xt-line); background: var(--xt-soft); color: inherit; transition: background-color .2s, border-color .2s, filter .2s; }
+.xt-open, .xt-btn.pri { border-color: transparent; background: linear-gradient(180deg, #F4DFA6, var(--xt-gold)); color: #3a2a08; }
+@media (hover: hover) { .xt-btn:hover, .xt-open:hover { filter: brightness(1.05); border-color: color-mix(in srgb, currentColor 30%, transparent); } }
+.xt-btn:focus-visible, .xt-open:focus-visible, .xt-opt:focus-visible, .xt-chip:focus-visible, .xt-pick:focus-visible, .xt-back:focus-visible, .xt-safari:focus-visible { outline: 3px solid var(--xt-gold); outline-offset: 2px; }
+.xt-tlist { margin: 0; }
+.xt-done summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.xt-done summary span { font-weight: 500; color: var(--xt-mute); margin-left: 6px; }
+.xt-cards-done { margin-bottom: 8px; }
+
+/* a game */
+.xt-game { display: flex; flex-direction: column; gap: 12px; animation: xt-in .32s var(--xt-ease) both; }
+@keyframes xt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.xt-gh { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.xt-back { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font: 600 14px 'Inter', sans-serif; padding: 6px 8px 6px 2px; border-radius: 8px; }
+.xt-gk { display: inline-flex; align-items: center; gap: 6px; font: 800 11px/1.2 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--xt-mute); }
+.xt-gb { display: flex; flex-direction: column; gap: 12px; }
+.xt-q { margin: 0; font: 700 12px 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--xt-mute); }
+.xt-ask { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.xt-ask-big { font: 700 19px/1.35 'Fraunces', Georgia, serif; }
+.xt-phwrap { border-radius: 14px; overflow: hidden; background: #0d1a12; aspect-ratio: 16 / 9; max-height: 44vh; width: 100%; }
+.xt-ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xt-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.xt-opts-col { grid-template-columns: 1fr; }
+@media (max-width: 560px) { .xt-opts { grid-template-columns: 1fr; } }
+.xt-opt, .xt-chip { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 12px 12px; min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 11px; border: 1.5px solid var(--xt-line); background: var(--xt-soft); font: 600 14.5px/1.3 'Inter', sans-serif; transition: border-color .18s, background-color .18s; }
+@media (hover: hover) { .xt-opt:not(:disabled):hover, .xt-chip:hover { border-color: var(--xt-pine2); } }
+.xt-opt:disabled { cursor: default; opacity: .62; }
+.xt-opt.is-right { opacity: 1; border-color: #2c8a55; background: color-mix(in srgb, #2c8a55 16%, transparent); }
+.xt-opt.is-wrong { opacity: 1; border-color: var(--xt-cran); background: color-mix(in srgb, var(--xt-cran) 12%, transparent); }
+.xt-fb { margin: 0; display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 11px; font-size: 14.5px; line-height: 1.45; animation: xt-in .25s var(--xt-ease) both; }
+.xt-fb.ok { background: color-mix(in srgb, #2c8a55 14%, transparent); }
+.xt-fb.no { background: color-mix(in srgb, var(--xt-gold) 18%, transparent); }
+.xt-fb .xt-ic { color: #2c8a55; margin-top: 2px; }
+.xt-after { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.xt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.xt-clues { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.xt-clues li { padding: 10px 12px; border-radius: 11px; background: var(--xt-soft); border: 1px solid var(--xt-line); font-size: 15px; line-height: 1.45; animation: xt-in .3s var(--xt-ease) both; }
+.xt-cn { display: block; font: 800 10.5px 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--xt-cran); margin-bottom: 2px; }
+.xt-more { align-self: flex-start; }
+.xt-pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .xt-pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.xt-pick { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 12px; overflow: hidden; border: 2px solid var(--xt-line); background: var(--xt-soft); display: flex; flex-direction: column; transition: border-color .18s; }
+.xt-pick img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.xt-pick span { padding: 6px 8px 8px; font: 600 12.5px/1.25 'Inter', sans-serif; }
+@media (hover: hover) { .xt-pick:not(:disabled):hover { border-color: var(--xt-pine2); } }
+.xt-pick:disabled { opacity: .35; cursor: default; filter: grayscale(1); }
+.xt-hab { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.xt-hab li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; padding: 10px; border-radius: 13px; border: 1px solid var(--xt-line); background: var(--xt-soft); }
+.xt-hab li.is-home { border-color: color-mix(in srgb, #2c8a55 50%, transparent); }
+.xt-hph { width: 96px; height: 96px; border-radius: 10px; object-fit: cover; display: block; }
+.xt-hab b { display: block; font-size: 15px; } .xt-hab small { display: block; color: var(--xt-mute); font-size: 12.5px; margin-bottom: 8px; }
+.xt-habopts { display: flex; flex-wrap: wrap; gap: 6px; }
+.xt-chip { min-height: 38px; padding: 6px 11px; font-size: 13px; }
+.xt-home { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: #2c8a55; font-size: 13.5px; }
+.xt-safari { position: relative; border-radius: 14px; overflow: hidden; background: #0d1a12; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.xt-safari { align-self: center; max-width: min(100%, calc(52vh * 1.5)); }
+.xt-safari img { display: block; width: 100%; height: auto; pointer-events: none; }
+.xt-vf { position: absolute; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; transition: left .12s linear, top .12s linear;
+  box-shadow: 0 0 0 2000px rgba(6,12,8,.38); border-radius: 6px; }
+.xt-vf i { position: absolute; width: 22%; height: 22%; border: 3px solid #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.xt-vf i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; } .xt-vf i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.xt-vf i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; } .xt-vf i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.xt-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.xt-flash.on { animation: xt-flash .38s ease-out; }
+@keyframes xt-flash { 0% { opacity: .75; } 100% { opacity: 0; } }
+.xt-finds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.xt-finds li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--xt-line); background: var(--xt-soft); font-size: 15px; }
+.xt-finds li span { flex: 1; }
+.xt-finds li b { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--xt-mute); }
+.xt-finds li.is-got b { color: #2c8a55; }
+.xt-hidden-art { align-self: center; transform: scale(2.2); margin: 18px 0 10px; }
+.xt-win { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 10px 0 4px; }
+.xt-win h3 { margin: 4px 0 0; font: 700 22px/1.25 'Fraunces', Georgia, serif; }
+.xt-win p { margin: 0; max-width: 42ch; line-height: 1.5; }
+.xt-win .xt-row { justify-content: center; margin-top: 6px; }
+.xt-win-art { animation: xt-gift .7s var(--xt-ease) both; filter: drop-shadow(0 8px 14px rgba(0,0,0,.22)); }
+@keyframes xt-gift { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+
+/* the account page's "Christmas tasks" row */
+.xt-acct { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, #B8293B 30%, var(--border, #ccc)); background: color-mix(in srgb, #B8293B 6%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.xt-acct .xt-ic { color: #B8293B; }
+.xt-acct span { flex: 1; } .xt-acct b { display: block; font-size: 15px; } .xt-acct small { display: block; opacity: .75; font-size: 13px; }
+.xt-count { font-style: normal; min-width: 22px; height: 22px; border-radius: 11px; padding: 0 6px; display: inline-grid; place-items: center; background: #B8293B; color: #fff; font: 700 12px 'Inter', sans-serif; }
+
+/* the Cabin treasure hunt: the hidden things in the room (they sit in the room's camera layer, so they move with it) */
+.xt-hunt { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.xt-hid { position: absolute; width: 3.1%; min-width: 22px; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; opacity: .9; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.55)) saturate(.8) brightness(.92); }
+.xt-hid svg { width: 100%; height: 100%; display: block; }
+.xt-hid::after { content: ""; position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255,240,200,.55), rgba(255,240,200,0) 65%); opacity: 0; animation: xt-glint 7s ease-in-out infinite; animation-delay: var(--d, 0s); pointer-events: none; }
+.xt-hid:nth-child(2)::after { animation-delay: 2.3s; } .xt-hid:nth-child(3)::after { animation-delay: 4.6s; }
+@keyframes xt-glint { 0%, 86%, 100% { opacity: 0; } 92% { opacity: 1; } }
+.xt-hid:focus-visible { outline: 2px solid #F0CC7A; outline-offset: 3px; border-radius: 6px; }
+.xt-hid.is-found { animation: xt-found .42s var(--xt-ease, ease-out) forwards; }
+@keyframes xt-found { to { opacity: 0; transform: translate(-50%, -80%) scale(1.15); } }
+
+/* the hidden snake in the Advent Calendar: small, half tucked away, a quiet peek now and then */
+.sl-ev-cal { position: relative; }
+.xt-hs { position: absolute; z-index: 2; width: 30px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; transform: translate(-50%, -50%) rotate(-8deg); opacity: .92; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+.xt-hs svg { width: 100%; height: 100%; display: block; }
+.xt-hs.is-found { animation: xt-found .5s ease-out forwards; }
+.xt-hs:focus-visible { outline: 2px solid #F0CC7A; outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .xt-game, .xt-fb, .xt-clues li, .xt-win-art, .xt-hid::after, .xt-hid.is-found, .xt-hs.is-found, .xt-flash.on { animation: none !important; } .xt-vf { transition: none; } }
+html.sl-calm .xt-game, html.sl-calm .xt-hid::after { animation: none !important; }
 
 /* generated by tools/build-christmas.py: the sprig and snowflake used as small accents */
 html.xm, .xm-panel { --xm-sprig-url: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 26 18%22%3E%3Cpath d=%22M2 14Q12 10 23 3%22 stroke=%22%235b3d24%22 stroke-width=%221.3%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 13l-1.8 -4.7M4 13l3.9 2.9M7 11.5l-1.7 -4.4M7 11.5l3.7 2.7M10 10l-1.6 -4.2M10 10l3.5 2.6M13 8.5l-1.5 -4M13 8.5l3.3 2.4M16 7l-1.4 -3.7M16 7l3.1 2.3M19 5.5l-1.4 -3.5M19 5.5l2.9 2.1M22 4l-1.3 -3.2M22 4l2.7 2%22 stroke=%22%232B7A50%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Ccircle cx=%225.5%22 cy=%2215%22 r=%222.3%22 fill=%22%23B63848%22/%3E%3Ccircle cx=%229.2%22 cy=%2215.6%22 r=%222%22 fill=%22%23A92E3E%22/%3E%3Ccircle cx=%224.9%22 cy=%2214.3%22 r=%22.7%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3C/svg%3E"); --xm-flake-url: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-12 -12 24 24%22%3E%3Cg stroke-linecap=%22round%22 fill=%22none%22%3E%3Cg stroke=%22%236F8FAE%22 stroke-width=%223.5%22%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%280%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%2860%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%28120%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%28180%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%28240%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%28300%29%22/%3E%3C/g%3E%3Cg stroke=%22%23FFFFFF%22 stroke-width=%221.7%22%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%280%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%2860%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%28120%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%28180%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%28240%29%22/%3E%3Cpath d=%22M0 0V-10M0 -6.5L-2.6 -9M0 -6.5L2.6 -9%22 transform=%22rotate%28300%29%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }

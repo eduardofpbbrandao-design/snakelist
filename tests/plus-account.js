@@ -7,7 +7,7 @@
 //    shows the Plus badge on A, the events (SL_EVENTS.isSubscriber) follow
 //  - switching back to A: Plus is on again
 //  - the Plus page: price EUR 4.99 / year, TEST MODE (sandbox) said plainly, renewal date + Manage subscription for A,
-//    "doesn't have Plus yet" + the consent boxes for B; nothing unfinished is called available (ad-free = planned)
+//    for B (H17): COMING SOON - no consent boxes, no Subscribe; nothing unfinished is called available (ad-free = planned)
 //  - the cursor menu: "any snake" search finds species beyond the first cards and ranks the corn snake first; for B it is
 //    labelled a Plus perk and choosing a snake does NOT change the real pointer; for A it does, with a Santa hat at
 //    Christmas, a party hat at New Year and no hat otherwise
@@ -113,7 +113,7 @@ const closeSignin = (p) => p.evaluate(() => { const pg = document.getElementById
       ok(/You have Plus/.test(t) && /Renews on/.test(t) && /4 December 2027|December 4, 2027/.test(t), 'Plus page (A): status and the renewal date', t.slice(0, 300));
       ok(!!(await p.$('#sl-plus-page [data-act="portal"]')), 'Plus page (A): Manage subscription');
       ok(/Sandbox subscription/i.test(t) && /Test mode/i.test(t) && /no real money/i.test(t), 'Plus page: sandbox / test mode said plainly');
-      ok(/Ad-free SnakeList/.test(t) && /Planned/.test(t) && /not available yet/.test(t), 'Plus page: ad-free is marked planned, not available');
+      ok(/Ad-free browsing/.test(t) && /Planned/.test(t) && /shows no ads today/.test(t), 'Plus page: ad-free is marked planned, not available');
       ok(/can’t be claimed later|can't be claimed later|stay locked/.test(t), 'Plus page: expired event rewards are said to stay locked');
       ok(await p.evaluate(() => location.hash === '#plus'), 'Plus page has its own address (#plus)');
       await shot(p, 'plus-page-A');
@@ -138,7 +138,8 @@ const closeSignin = (p) => p.evaluate(() => { const pg = document.getElementById
       await closeSignin(p); await p.waitForTimeout(400);
       await p.evaluate(() => SL_PLUS.open()); await p.waitForTimeout(800);
       t = await p.textContent('#sl-plus-page');
-      ok(/doesn’t have Plus yet/.test(t) && (await p.$$('#sl-plus-page [data-consent]')).length === 2 && !(await p.$('#sl-plus-page [data-act="portal"]')), 'Plus page (B): no Plus yet, the two consent boxes, no Manage subscription');
+      // H17: B (no Plus) sees Coming soon - no consent boxes and no Subscribe while Plus isn't on sale (was: "doesn't have Plus yet" + 2 consent boxes)
+      ok(/Coming soon/i.test(t) && /isn’t on sale yet/.test(t) && (await p.$$('#sl-plus-page [data-consent]')).length === 0 && !(await p.$('#sl-plus-page [data-act="buy"]')) && !(await p.$('#sl-plus-page [data-act="portal"]')), 'Plus page (B): Coming soon, no consent boxes, no Subscribe, no Manage subscription');
       await p.evaluate(() => SL_PLUS.close()); await p.waitForTimeout(400);
       // and back to A
       await p.evaluate(() => SL_SWITCH_ACCOUNT('aA'));

@@ -104,6 +104,45 @@ micrurus-tener-{900,1400,1920}.webp
   Licence: https://creativecommons.org/publicdomain/zero/1.0/
   Source: https://www.inaturalist.org/observations/11392309
 
+Added to the opening rotation on 5 Dec 2026 (H8) - from the curated pool (data/hero-pool.json), each a sharp, well-lit
+photo of a living snake with a clear eye. Same 2560:1658 shape; they keep the licence of the original.
+
+craspedocephalus-gramineus-{900,1400,1920}.webp
+  Common Bamboo Viper (Craspedocephalus gramineus)
+  Photo: Tejas M, CC BY 4.0 (iNaturalist)
+  Licence: https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.inaturalist.org/photos/403947456
+
+elaphe-quatuorlineata-{900,1400,1920}.webp
+  Four-lined Snake (Elaphe quatuorlineata)
+  Photo: milan kořínek, CC BY 4.0 (iNaturalist)
+  Licence: https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.inaturalist.org/photos/579416696
+
+gonyosoma-oxycephalum-{900,1400,1920}.webp
+  Red-Tailed Racer (Gonyosoma oxycephalum)
+  Photo: Bernard DUPONT, CC BY 4.0 (iNaturalist)
+  Licence: https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.inaturalist.org/photos/140167081
+
+natrix-natrix-{900,1400,1920}.webp
+  Grass Snake (Natrix natrix)
+  Photo: Andreas Eichler, CC BY-SA 4.0 (iNaturalist)
+  Licence: https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://www.inaturalist.org/photos/349334990
+
+pseudechis-porphyriacus-{900,1400,1920}.webp
+  Australian Black Snake (Pseudechis porphyriacus)
+  Photo: Richard Fuller, CC0 1.0 (iNaturalist)
+  Licence: https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://www.inaturalist.org/photos/78061047
+
+vipera-berus-{900,1400,1920}.webp
+  European Adder (Vipera berus)
+  Photo: Johan Kjær Prehn, CC BY 4.0 (iNaturalist)
+  Licence: https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.inaturalist.org/photos/261912341
+
 thumb/<name>.webp
   360 px previews of each opening photograph above (made from the 1400 px copies) for the opening-photo choice in Settings (v6.28).
   Same photographs, same credits and licences as listed above.

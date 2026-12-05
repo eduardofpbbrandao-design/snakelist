@@ -10,9 +10,10 @@
 //     share one start time
 //   * the opening photo: never the same as last visit, stable for the whole visit (a reload keeps it), a photo chosen in Settings
 //     wins (even one that has since left the rotation), and the rotation only has photos with a recorded licence
-//   * F5 (1 Dec 2026, Eduardo: "if you scroll down during the opening SnakeList doesn't let you - only during the photo"): a scroll
-//     during the opening does nothing (the opening plays on at its own pace, nothing is kept for later); a new scroll on the photo then
-//     goes on down into SnakeList at once
+//   * F5 (1 Dec 2026) + H7 (5 Dec 2026, Eduardo: "scrolling during the opening creates lag"): a scroll during the opening answers at
+//     once - what is left of the opening plays faster - but it never carries on past the photo (nothing is kept for later); a new
+//     scroll on the photo then goes on down into SnakeList at once
+//   * H7 / G13: a real Skip button is on screen while the opening plays and is gone once it has ended
 //   * a returning visitor gets a shorter opening than a first visit
 //   * reduced motion: nothing glides - the opening fades into the photo
 //   * no page errors
@@ -151,8 +152,8 @@ async function measure(ctx, frames) {
       await ctx.close();
     }
 
-    // F5: a scroll during the opening does nothing - the opening is not hurried and nothing is kept for later; a new scroll on the photo
-    // then goes on down into SnakeList at once
+    // F5 + H7: a scroll during the opening hurries it (it answers) but is not kept for later; a new scroll on the photo then goes on down
+    // into SnakeList at once
     for (const size of ['computer', 'phone']) {
       const s = await open(b, { size });
       await s.p.goto(BASE, { waitUntil: 'commit', timeout: 120000 });
@@ -161,12 +162,15 @@ async function measure(ctx, frames) {
       const c = await s.ctx.newCDPSession(s.p);
       const scroll = async () => { if (size === 'phone') await c.send('Input.synthesizeScrollGesture', { x: 195, y: 600, yDistance: -300, speed: 1200 }).catch(() => {});
         else { await s.p.mouse.move(640, 400); await s.p.mouse.wheel(0, 300); } };
+      const sk = await s.p.evaluate(() => { const b = document.getElementById('intro-skip'); return !!(b && b.tagName === 'BUTTON' && b.getBoundingClientRect().width > 30); });
+      ok(sk, size + ': a Skip button is on screen while the opening plays');
       await scroll();
       const st = await s.p.evaluate(() => ({ skipped: !!window.__introSkipped, wants: !!window.__introWantsIn, y: scrollY }));
-      ok(!st.skipped && !st.wants && st.y === 0, size + ': a scroll during the opening does nothing - not hurried, not kept for later (' + JSON.stringify(st) + ')');
+      ok(st.skipped && !st.wants && st.y === 0, size + ': a scroll during the opening hurries it (it answers at once) but is not kept for later (' + JSON.stringify(st) + ')');
       await waitDone(s.p); await s.p.waitForTimeout(2500);
       const r0 = await s.p.evaluate(() => ({ entered: !!window.__heroEntered, y: scrollY, hero: !document.getElementById('sl-hero').hidden }));
       ok(!r0.entered && r0.y === 0 && r0.hero, size + ': ...the photo stays on screen afterwards (' + JSON.stringify(r0) + ')');
+      ok(!(await s.p.evaluate(() => !!document.getElementById('intro-skip'))), size + ': ...and the Skip button has gone with the opening');
       await scroll();
       const t0 = Date.now(), entered = await s.p.waitForFunction(() => window.__heroEntered, null, { timeout: 20000 }).then(() => true, () => false);
       const r = await tl(s.p);

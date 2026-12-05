@@ -99,7 +99,7 @@ terminal when it asks for them. Never paste them in a chat, an email, a file or 
       cd functions && npm install && npm test && cd ..
       firebase deploy --only functions,firestore:rules
       ```
-      `npm test` should say `pass 23`, `fail 0`. The deploy prints three functions; write down the address of
+      `npm test` should say `pass 25`, `fail 0`. The deploy prints three functions; write down the address of
       **stripeWebhook** - it looks like `https://europe-west1-snakelist-7f5b4.cloudfunctions.net/stripeWebhook`
       (or `https://stripewebhook-....run.app`). The settings in `functions/.env` (price, "admins only", live mode
       off) are not secret and are already filled in.
@@ -121,10 +121,15 @@ terminal when it asks for them. Never paste them in a chat, an email, a file or 
 - [ ] **7. The customer portal** (where people cancel). Stripe sandbox -> Settings -> Billing -> **Customer
       portal**: turn on "Cancel subscriptions" -> **At the end of the billing period**; turn **off** "Switch
       plans" / "Update quantities"; turn on "Update payment methods" and "Invoice history". Save.
-- [ ] **8. Who may test.** While `CHECKOUT_OPEN_TO=admins` (in `functions/.env`) only accounts that have a
-      document in Firestore `admins/{uid}` can open checkout - Eduardo's account already has one (section 3).
-- [ ] **9. Try it** (signed in as Eduardo, on snakelist.com with the events preview):
-      - Subscribe -> tick both boxes -> Stripe's page -> card `4242 4242 4242 4242`, any future date, any CVC
+- [ ] **8. Who may test.** While `PLUS_SALES_OPEN=false` (the default) or `CHECKOUT_OPEN_TO=admins` (in
+      `functions/.env`) only accounts that have a document in Firestore `admins/{uid}` can open checkout - Eduardo's
+      account already has one (section 3). Everyone else gets "SnakeList Plus isn't on sale yet" from the server.
+- [ ] **9. Try it** (signed in as Eduardo, on snakelist.com). Since v6.66 the Plus page shows **Coming soon** to
+      everyone - the owner included - until going live (B). To see the sandbox checkout, open
+      **https://snakelist.com/?plus-test=1** once (this browser remembers it; `?plus-test=0` turns it off). With an
+      account in `admins/{uid}` the Plus page then shows a **TEST MODE - tester only** box, the 4242 test card and
+      a **TEST: Subscribe** button. Nobody else sees any of it.
+      - TEST: Subscribe -> tick both boxes -> Stripe's page -> card `4242 4242 4242 4242`, any future date, any CVC
         -> back on SnakeList, after a few seconds Plus is on. Firestore now has
         `customers/<uid>/subscriptions/sub_...` with `status: active`.
       - **Manage subscription** -> Stripe's portal -> **Cancel** -> back on SnakeList you still have Plus (it says
@@ -140,21 +145,38 @@ terminal when it asks for them. Never paste them in a chat, an email, a file or 
       - In Stripe -> Webhooks -> your endpoint, every event should show **200**. If one shows 400, the signing
         secret in step 6 is wrong.
 
-### B. Live (real money) - only after test mode works and a grown-up has said yes
+### B. Going live (real money) - only after Stripe's live verification is complete and a grown-up has said yes
 
-Until the last two steps below are done, everyone except test accounts (`admins/{uid}`) sees "Plus isn't on sale
-yet - it's being tested" on the Plus page (v6.65); test accounts see the Subscribe button with the 4242 test card.
+**Until this is done, SnakeList Plus is "Coming soon" for everyone (v6.66, Eduardo, 5 Dec 2026).** The Plus page
+shows the price (EUR 4.99 / year, billed yearly), what Plus will hold and a "not on sale yet" status - no Subscribe
+button, no consent boxes, nothing that reaches Stripe. Two independent locks keep it closed:
 
-- [ ] Stripe account activated (business details, bank account; VAT / OSS as the accountant advises).
+| Lock | Where | Closed (now) | Open (live) |
+|---|---|---|---|
+| The app | `events/config.js` -> `subscription.stripe.mode` | `"test"` -> Coming soon for everyone; the sandbox checkout only for testers (`?plus-test=1` + `admins/{uid}`) | `"live"` (with the live `priceId`) -> Coming soon disappears by itself, Subscribe for everyone |
+| The server | `functions/.env` -> `PLUS_SALES_OPEN` | `false` (default): `createCheckoutSession` refuses everyone except admins, and refuses any live key | `true`, together with `CHECKOUT_OPEN_TO=everyone` and `ALLOW_LIVE_MODE=true` |
+
+Existing (sandbox) members keep seeing their membership and **Manage subscription** the whole time; the portal
+function is not locked.
+
+Steps, in this order (only the account holder can do them; Claude never deploys or handles keys):
+
+- [ ] Stripe account activated and **live verification complete** (business details, bank account; VAT / OSS as the accountant advises).
+- [ ] Go through `docs/PLUS-LIVE-CHECKLIST.md` - every sandbox row ticked.
 - [ ] In **live** mode: create the product SnakeList Plus with its EUR 4.99 yearly price again (live prices are
       new ids), set up the customer portal again (step 7), and create a live restricted key (step 2).
 - [ ] `firebase functions:secrets:set STRIPE_SECRET_KEY` (live key), add a live webhook endpoint (step 6) and
-      `firebase functions:secrets:set STRIPE_WEBHOOK_SECRET` (live signing secret).
-- [ ] `functions/.env`: `STRIPE_PRICE_ID=` the live price id, `CHECKOUT_OPEN_TO=everyone`,
-      `ALLOW_LIVE_MODE=true` (and `STRIPE_AUTOMATIC_TAX=true` if Stripe Tax is set up). `firebase deploy --only functions`.
-- [ ] `events/config.js` -> `subscription.stripe`: the live `priceId` and `mode: "live"`; rebuild the site
-      (`python3 build-site.py`) and publish.
+      `firebase functions:secrets:set STRIPE_WEBHOOK_SECRET` (live signing secret). Typed in your terminal only.
+- [ ] `functions/.env`: `STRIPE_PRICE_ID=` the live price id, `CHECKOUT_OPEN_TO=everyone`, `ALLOW_LIVE_MODE=true`,
+      **`PLUS_SALES_OPEN=true`** (and `STRIPE_AUTOMATIC_TAX=true` if Stripe Tax is set up). `firebase deploy --only functions`.
+      (Each of the three switches alone does nothing for the public: all three are needed, plus a live key.)
+- [ ] The ONE app change: `events/config.js` -> `subscription.stripe`: the live `priceId` and `mode: "live"`; rebuild
+      the site (`python3 build-site.py`) and publish. Coming soon disappears automatically - nothing else in the app
+      needs changing.
 - [ ] Buy it once yourself with a real card, check Plus switches on, then cancel and refund it in Stripe.
+
+**To close sales again** (something wrong): set `PLUS_SALES_OPEN=false` and deploy the functions (checkout stops at
+once, for everyone but admins), then put `mode: "test"` back in `events/config.js` (Coming soon returns).
 
 ### C. If the old Stripe *extension* was ever installed
 

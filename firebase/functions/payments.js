@@ -68,7 +68,7 @@ const idOf = (x) => (typeof x === "string" ? x : x && x.id ? x.id : null);
  *   auth                -> Firebase Auth (Admin SDK): getUser, setCustomUserClaims
  *   ts(seconds)         -> a Firestore Timestamp
  *   serverTime()        -> FieldValue.serverTimestamp()
- *   config()            -> { priceId, allowLocalhost, automaticTax, allowLive, checkoutOpenTo, secretKey, webhookSecret }
+ *   config()            -> { priceId, allowLocalhost, automaticTax, allowLive, salesOpen, checkoutOpenTo, secretKey, webhookSecret }
  *   log                 -> { info, warn, error }
  * }
  */
@@ -107,6 +107,11 @@ function makePayments(deps) {
     if (!/^price_\w+$/.test(cfg.priceId || "")) throw new PaymentError("failed-precondition", "Payments aren't switched on yet.");
     if (data.priceId && data.priceId !== cfg.priceId) throw new PaymentError("invalid-argument", "That price can't be bought here.");
     if (isLiveKey(cfg.secretKey) && !cfg.allowLive) throw new PaymentError("failed-precondition", "Payments aren't switched on yet.");
+    // H17: SnakeList Plus is "Coming soon" until the account holder has finished Stripe's live verification. Until
+    // PLUS_SALES_OPEN is explicitly true (default false - closed) checkout is the TESTER path only: never with a live
+    // key, and only for accounts in Firestore admins/{uid} (checked below whatever CHECKOUT_OPEN_TO says).
+    const salesOpen = cfg.salesOpen === true;
+    if (!salesOpen && isLiveKey(cfg.secretKey)) throw new PaymentError("failed-precondition", "SnakeList Plus isn't on sale yet.");
     if (!data.consents || data.consents.start !== true || data.consents.lose !== true) {
       throw new PaymentError("invalid-argument", "Please tick both boxes first.");
     }
@@ -114,10 +119,10 @@ function makePayments(deps) {
     if (!successUrl || !cancelUrl) throw new PaymentError("invalid-argument", "Checkout can only return to snakelist.com.");
     const requestId = String(data.requestId || "");
     if (!/^[A-Za-z0-9_-]{8,64}$/.test(requestId)) throw new PaymentError("invalid-argument", "Missing request id.");
-    // while testing (sandbox), only accounts listed in Firestore admins/{uid} may open checkout
-    if (cfg.checkoutOpenTo !== "everyone") {
+    // while testing (sandbox) - and always while sales are closed - only accounts listed in Firestore admins/{uid} may open checkout
+    if (!salesOpen || cfg.checkoutOpenTo !== "everyone") {
       const adm = await deps.db.collection("admins").doc(user.uid).get();
-      if (!adm.exists) throw new PaymentError("permission-denied", "Payments aren't switched on yet.");
+      if (!adm.exists) throw new PaymentError("permission-denied", salesOpen ? "Payments aren't switched on yet." : "SnakeList Plus isn't on sale yet.");
     }
     if (await hasActive(user.uid)) throw new PaymentError("already-exists", "You already have SnakeList Plus.");
 

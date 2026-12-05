@@ -14,12 +14,29 @@
   var RM = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var KEY = "sl-xmas-cabin-state", LOG_MAX = 8;   // LOG_MAX: how many logs the basket holds
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  var S = load();
-  S.species = S.species || []; S.done = S.done || {}; S.opened = S.opened || {}; S.unlocked = S.unlocked || {}; S.deco = S.deco || {}; S.opt = S.opt || {};
-  if (S.logs == null) S.logs = 3;
-  if (S.opt.lights == null) S.opt.lights = true;
-  if (S.opt.snow == null) S.opt.snow = true;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function base(S) {
+    S.species = S.species || []; S.done = S.done || {}; S.opened = S.opened || {}; S.unlocked = S.unlocked || {}; S.deco = S.deco || {}; S.opt = S.opt || {};
+    if (S.logs == null) S.logs = 3;
+    if (S.opt.lights == null) S.opt.lights = true;
+    if (S.opt.snow == null) S.opt.snow = true;
+    return S;
+  }
+  var S = base(load());
+  // H15 (5 Dec 2026): switching to another SnakeList account on this device (no reload) used to keep the previous
+  // account's Cabin in memory and write it into the new account's copy - its finished tasks and opened presents (and so
+  // its rewards) were copied over. Now the account in use is noted, and a different one reloads the Cabin first.
+  function acctNow() { try { return localStorage.getItem("sl-acct-cur") || ""; } catch (e) { return ""; } }
+  var ACCT = acctNow();
+  function acctCheck() {
+    var a = acctNow(); if (a === ACCT) return false;
+    // the first account noted on this device (the app names it a moment after the page starts) is not a switch
+    if (!ACCT) { ACCT = a; return false; }
+    ACCT = a; S = setup(base(load())); DCACHE = {}; ADV = null;
+    if (C.svg) { renderTree(); paint(); }
+    return true;
+  }
+  function save() { if (acctCheck()) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  D.addEventListener("sl-account-changed", function () { acctCheck(); });
   // signed in: this state follows the account with the rest of the list (the app's sync merges it - finished tasks,
   // opened presents and rewards are joined, never lost or doubled). When a sync (or another tab) brings a newer copy,
   // it is joined into what this page holds, so a finished task still says "Finished - open your present" everywhere.
@@ -94,12 +111,16 @@
   var CATS = [["ornament", "Ornaments", "Ornament"], ["topper", "Tree topper", "Tree topper"], ["lights", "Fairy lights", "Lights"], ["baubles", "Baubles", "Baubles"],
               ["ribbon", "Ribbons", "Ribbon"], ["colour", "Colours", "Colour"], ["stocking", "Stockings", "Stockings"], ["wrap", "Gift wrapping", "Gift wrap"]];
   var MAX_ORN = 6;
-  Object.keys(ITEMS).forEach(function (k) { if (ITEMS[k].free) S.unlocked[k] = 1; });
-  // earlier versions: one "snake ornament" choice -> the ornaments now hang together (up to six kinds)
-  if (!Array.isArray(S.orns)) { S.orns = ["orn-bell"]; var o0 = S.deco.ornament; if (o0 === "orn-snake" || o0 === "orn-glow") S.orns.push(o0); }
-  delete S.deco.ornament;
-  S.col = S.col || {}; S.cnt = S.cnt || {}; S.daily = S.daily || {};
-  CATS.forEach(function (c) { if (c[0] !== "ornament" && c[0] !== "colour" && !S.deco[c[0]]) S.deco[c[0]] = Object.keys(ITEMS).filter(function (k) { return ITEMS[k].cat === c[0] && ITEMS[k].free; })[0]; });
+  function setup(S) {
+    Object.keys(ITEMS).forEach(function (k) { if (ITEMS[k].free) S.unlocked[k] = 1; });
+    // earlier versions: one "snake ornament" choice -> the ornaments now hang together (up to six kinds)
+    if (!Array.isArray(S.orns)) { S.orns = ["orn-bell"]; var o0 = S.deco.ornament; if (o0 === "orn-snake" || o0 === "orn-glow") S.orns.push(o0); }
+    delete S.deco.ornament;
+    S.col = S.col || {}; S.cnt = S.cnt || {}; S.daily = S.daily || {};
+    CATS.forEach(function (c) { if (c[0] !== "ornament" && c[0] !== "colour" && !S.deco[c[0]]) S.deco[c[0]] = Object.keys(ITEMS).filter(function (k) { return ITEMS[k].cat === c[0] && ITEMS[k].free; })[0]; });
+    return S;
+  }
+  setup(S);
 
   /* ---------------- tasks ---------------- */
   var WS = 0;
@@ -152,8 +173,15 @@
     ]
   };
   var DCACHE = {};
+  // H15 (5 Dec 2026): doors covered from now on (S.daily[d].v === 2) bring two Christmas games instead (tools/christmas/
+  // tasks.js - new photos and questions each day, no counting logs or colour changes). Doors whose tasks had already
+  // arrived keep exactly the tasks they had, so nothing earned or half-done is lost.
   function dayTasks(d) {
     if (DCACHE[d]) return DCACHE[d];
+    if (S.daily[d] && S.daily[d].v === 2) {
+      var G = window.SL_XMAS_TASKS; if (!G) return [];
+      return (DCACHE[d] = G.door(d).map(function (t) { t.daily = true; return t; }));
+    }
     var pick = [["out", DPOOL.out[(d - 1) % DPOOL.out.length]], ["cabin", DPOOL.cabin[(d * 2 - 1) % DPOOL.cabin.length]], ["colour", DPOOL.colour[(d - 1) % DPOOL.colour.length]]];
     return (DCACHE[d] = pick.map(function (q, i) {
       var p = q[1];
@@ -171,19 +199,19 @@
     Object.keys(S.daily).map(Number).sort(function (a, b) { return a - b; }).forEach(function (d) { out = out.concat(dayTasks(d)); });
     return out;
   }
-  function allTasks() { return TASKS.concat(dailyTasks()); }
+  // (H15) the Christmas games everybody has from the start (tools/christmas/tasks.js), before the Advent doors' ones
+  function games() { var G = window.SL_XMAS_TASKS; return G ? G.starters() : []; }
+  function allTasks() { return TASKS.concat(games(), dailyTasks()); }
   // new doors -> their tasks arrive (the counts are noted now); the Advent rewards that are Cabin decorations come too
   var ADV = null;
   function syncAdvent(quiet) {
     var EV = window.SL_EVENTS, doors = adventDoors(), fresh = [], ch = false;
-    doors.forEach(function (d) { if (!S.daily[d]) { S.daily[d] = { at: Date.now(), b: snap() }; fresh.push(d); ch = true; } });
+    doors.forEach(function (d) { if (!S.daily[d]) { S.daily[d] = { at: Date.now(), b: snap(), v: 2 }; fresh.push(d); ch = true; } });
     var cfg = EV && EV.cfg && EV.cfg.advent;
     if (cfg) cfg.forEach(function (r) { if (r.cabin && ITEMS[r.cabin] && doors.indexOf(r.day) >= 0 && !S.unlocked[r.cabin]) { S.unlocked[r.cabin] = Date.now(); ch = true; } });
     if (ch) { DCACHE = {}; save(); if (C.root) { paint(); renderTree(); } }
-    if (fresh.length && !quiet && ADV !== null) {
-      var n = fresh.length * 3;
-      XM.toast('<span aria-hidden="true">' + giftIcon() + "</span><span><b>" + n + " new Christmas tasks</b> in your Cabin - finish them for more presents under your tree!</span>", "See tasks", function () { openCabin(true); setTimeout(function () { showDlg("tasks"); }, 350); }, 9000);
-    }
+    // (H15: no "N new Christmas tasks" pop-up any more - it came up behind the Advent door's own reward. The door's
+    // reveal says it, and the Tasks buttons show the count.)
     ADV = doors.length;
   }
   function hookAdvent() {
@@ -197,7 +225,7 @@
     EV.hooks = EV.hooks || {};
     EV.hooks.revealExtra = function (d) {
       var r = (EV.cfg && EV.cfg.advent || []).filter(function (x) { return x.day === d; })[0];
-      return '<div class="sl-ev-rv-cabin">' + giftIcon() + "<span><b>+3 Christmas tasks</b> in your Cabin - each one is a present for your tree" + (r && r.cabin && ITEMS[r.cabin] ? ", and <b>" + esc(ITEMS[r.cabin].name) + "</b> is now in My decorations" : "") + ".</span></div>";
+      return '<div class="sl-ev-rv-cabin">' + giftIcon() + "<span><b>+2 Christmas games</b> in your Christmas Tasks - each one is a present for your tree" + (r && r.cabin && ITEMS[r.cabin] ? ", and <b>" + esc(ITEMS[r.cabin].name) + "</b> is now in My decorations" : "") + ".</span></div>";
     };
     return true;
   }
@@ -269,6 +297,11 @@
 
   /* ---------------- "Congrats! You finished the ... task!" ---------------- */
   function congrats(t) {
+    // H15 (5 Dec 2026): never a pop-up out of nowhere. A task that finishes while you are somewhere else in SnakeList
+    // (a quiz, a species page) waits quietly: the Tasks buttons count it and the Cabin tab shows a present. The message
+    // shows only while the Cabin itself is on screen (and not over the Tasks panel, which says it by itself).
+    var G = window.SL_XMAS_TASKS;
+    if (!C.root || C.root.hidden || D.hidden || (G && G.isOpen && G.isOpen())) return;
     if (XM.unpoint) XM.unpoint();
     var inApp = XM.kind === "xm-app";
     XM.toast('<span aria-hidden="true">' + giftIcon() + "</span><span>Congrats! You finished the <b>" + esc(t.name) + "</b> task!</span>", "See present", function () {
@@ -709,7 +742,22 @@
     }).join("");
     var tp = A.top || [452, 62];
     C.svg.querySelector(".xc-topper").innerHTML = d.topper && d.topper !== "top-none" && have(d.topper) ? '<g transform="translate(' + tp[0] + " " + (tp[1] + 6) + ')">' + topperG(d.topper) + "</g>" : "";
-    renderStockings(); renderPresents(); renderLogs(); renderCollection(); lightsOpt();
+    renderStockings(); renderPresents(); renderLogs(); renderCollection(); renderHunt(); lightsOpt();
+  }
+  /* H13: the treasure hunt (tools/christmas/tasks.js) in the wider room. tasks.js gives each hidden thing a spot in the
+     old 1000 x 600 picture (still the middle of the panorama, so its spots stay right); a few of them move out into the
+     room's new corners - the top of the cabinet, the armchair, the coat hooks, the bench and the boots by the door - so
+     looking around is part of the hunt. The buttons keep tasks.js's own class (.xt-hid), so a tap counts as before. */
+  var HUNT = [], HUNT_MOVE = { "40,250": [-130, 62], "82,392": [-60, 505], "950,528": [1140, 590], "935,400": [1240, 392], "868,290": [1252, 262] };
+  window.SL_XMAS_CABIN_HUNT = function (items) { HUNT = items || []; renderHunt(); };
+  function renderHunt() {
+    if (!C.cam) return;
+    var lay = C.cam.querySelector(".xc-hunt");
+    if (!lay) { lay = D.createElement("div"); lay.className = "xt-hunt xc-hunt"; C.cam.appendChild(lay); }
+    lay.innerHTML = HUNT.map(function (o) {
+      var at = HUNT_MOVE[o.x + "," + o.y] || [o.x, o.y];
+      return '<button type="button" class="xt-hid" data-hid="' + esc(o.id) + '" style="left:' + px(at[0]) + "%;top:" + (at[1] / 6).toFixed(3) + '%" aria-label="Something hidden: ' + esc(o.name) + '">' + o.svg + "</button>";
+    }).join("");
   }
   /* H13: the collectibles cabinet - the decorations you have earned (not the ones everyone starts with) stand on its lit
      glass shelves, newest first, three to a shelf; an empty place keeps a little wooden stand for the next one. */
@@ -1062,9 +1110,14 @@
     });
     // a thing reached with Tab comes into view by itself
     st.addEventListener("focusin", function (e) {
+      // (the browser would scroll the stage itself to show a focused thing - the camera does that instead)
+      if (st.scrollLeft || st.scrollTop) { st.scrollLeft = 0; st.scrollTop = 0; }
+      var hb = e.target.closest && e.target.closest(".xc-hunt .xt-hid");
+      if (hb) { showPoint(ROOM[0] + parseFloat(hb.style.left) / 100 * RW, parseFloat(hb.style.top) / 100 * ROOM[3], 70); return; }
       var t = e.target.closest && e.target.closest(".xc-present, .xc-stock, .xc-hot"); if (!t || !t.getBBox) return;
       try { var b = t.getBBox(), mx = b.x + b.width / 2; if (t.classList.contains("xc-hot-tree")) mx = 452; showPoint(mx, b.y + b.height / 2, Math.min(140, b.width / 2 + 30)); } catch (x) {}
     });
+    st.addEventListener("scroll", function () { if (st.scrollLeft || st.scrollTop) { st.scrollLeft = 0; st.scrollTop = 0; } });
     var fit = function () { if (!C.root || C.root.hidden || !measure()) return; if (C.home !== false) { TGT.x = CAM.x = homeX(); } clampV(TGT); clampV(CAM); drawCam(); };
     var ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
     if (ro) ro.observe(st); else window.addEventListener("resize", fit);
@@ -1219,23 +1272,23 @@
   function paintNew() {
     var box = C.root && C.root.querySelector(".xc-new"); if (!box) return;
     var EV = window.SL_EVENTS, A = EV && EV.advent, h = "";
-    var dts = dailyTasks(), left = dts.filter(function (t) { return !S.done[t.id]; }), ready = dts.filter(function (t) { return S.done[t.id] && !S.opened[t.id]; });
+    var dts = games().concat(dailyTasks()), left = dts.filter(function (t) { return !S.done[t.id]; }), ready = dts.filter(function (t) { return S.done[t.id] && !S.opened[t.id]; });
     var sm = null; try { sm = A && A.summary ? A.summary() : null; } catch (e) {}
     var todayOpen = sm && sm.trusted && sm.today >= 1 && sm.today <= sm.total && !(A.state().doors || {})[sm.today];
     if (left.length) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>' + left.length + " new task" + (left.length > 1 ? "s" : "") + " for you!</b> Finish " + (left.length > 1 ? "them" : "it") + " and more presents appear in your Cabin.</span>" +
       '<button type="button" class="xc-new-go" data-new="tasks">See tasks</button>';
     else if (ready.length) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>' + ready.length + " present" + (ready.length > 1 ? "s" : "") + " to open!</b> Your tasks are done - unwrap " + (ready.length > 1 ? "them" : "it") + ".</span>" +
       '<button type="button" class="xc-new-go" data-new="tasks">Open</button>';
-    else if (todayOpen) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>3 new tasks are waiting!</b> Open today\'s Advent door - each task gives you a present.</span>' +
+    else if (todayOpen) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>2 new games are waiting!</b> Open today\'s Advent door - each one gives you a present.</span>' +
       '<button type="button" class="xc-new-go" data-new="advent">Open door ' + sm.today + "</button>";
-    else if (dts.length) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>All of today\'s tasks are done.</b> Open tomorrow\'s Advent door for 3 more presents.</span>';
+    else if (dts.length) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>All of today\'s tasks are done.</b> Open tomorrow\'s Advent door for 2 new games.</span>';
     box.hidden = !h; if (box.innerHTML !== h) box.innerHTML = h;
   }
   function taskRow(t, hi) {
     var done = !!S.done[t.id], op = !!S.opened[t.id], n = done ? t.goal : Math.min(t.now(), t.goal);
     var act = op ? '<span class="xc-st xc-st-op">Opened</span>' : done ? '<button type="button" class="xc-st xc-st-go" data-open-present="' + t.id + '">' + giftIcon() + "Open present</button>" :
       '<button type="button" class="xc-st xc-st-how" data-how="' + t.how + '" data-task="' + t.id + '">Show me</button>';
-    var gifts = t.daily ? '<i class="xc-rwi">' + giftIcon() + (S.opened[t.id] ? "Opened" : "A new decoration or colour + 2 logs") + "</i>" : t.gifts.map(function (g) { return '<i class="xc-rwi">' + thumb(g) + esc(ITEMS[g].name) + "</i>"; }).join("");
+    var gifts = t.daily || t.play ? '<i class="xc-rwi">' + giftIcon() + (S.opened[t.id] ? "Opened" : "A new decoration or colour + 2 logs") + "</i>" : t.gifts.map(function (g) { return '<i class="xc-rwi">' + thumb(g) + esc(ITEMS[g].name) + "</i>"; }).join("");
     return '<li class="' + (op ? "op" : done ? "ready" : "") + (t.bonus ? " xc-bonus" : "") + (hi && hi.task === t.id ? " xc-hi" : "") + '" data-tid="' + t.id + '"><div class="xc-tt"><b>' + (t.bonus ? '<span class="xc-bonustag">Bonus</span>' : "") + esc(t.name) + "</b>" +
       (done && !op ? '<small class="xc-fin">Finished - open your present</small>' : t.note && !op ? "<small>" + esc(t.note) + "</small>" : "") +
       '<span class="xc-rw">' + gifts + "</span>" +
@@ -1360,7 +1413,10 @@
     showDlg("tasks", hi);
   }
   function showDlg(n, hi) {
-    skipEntrance(); hideDlgs(); var d = C.root.querySelector(".xc-dlg-" + n); d.hidden = false; paused(); paint(); if (hi) paintTasks(hi);
+    // (H15) the tasks have one home: the Christmas Tasks panel (tools/christmas/tasks.js), the same from everywhere
+    skipEntrance();
+    if (n === "tasks" && window.SL_XMAS_TASKS) { hideDlgs(); window.SL_XMAS_TASKS.open(hi); return; }
+    hideDlgs(); var d = C.root.querySelector(".xc-dlg-" + n); d.hidden = false; paused(); paint(); if (hi) paintTasks(hi);
     var row = hi && d.querySelector(".xc-hi"); if (row) setTimeout(function () { row.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" }); }, 60);
     var x = d.querySelector(".xm-px"); try { x.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -1465,9 +1521,12 @@
     };
     // the one press that opens it: the rewards are given here, once
     var go = function () {
-      if (got || S.opened[id]) return;
+      // (H15) another tab or device may have opened it a moment ago: join their copy first, so it is never opened twice
+      // (a daily present would otherwise hand out a second, different decoration and two more logs)
+      if (!got) absorb();
+      if (got || S.opened[id]) { if (!got) { closeOpen(); XM.toast("<span>This present was already opened.</span>"); } return; }
       S.opened[id] = Date.now();
-      if (t.daily) { var nx = DAILY_GIFTS.filter(function (k) { return !S.unlocked[k]; })[0]; got = nx ? [nx] : []; logs = 2; addLogs(2); }
+      if (t.daily || t.play) { var nx = DAILY_GIFTS.filter(function (k) { return !S.unlocked[k]; })[0]; got = nx ? [nx] : []; logs = 2; addLogs(2); }
       else got = t.gifts.slice();
       got.forEach(function (g) { S.unlocked[g] = S.unlocked[g] || 1; });
       var o = opened();
@@ -1583,7 +1642,13 @@
   }
   XM.cabin = { open: openCabin, close: closeCabin, state: function () { return S; }, evaluate: evaluate, tasks: TASKS, items: ITEMS, allTasks: allTasks, layout: function () { return C.lastLayout || []; },
     showTasks: function () { build(); showDlg("tasks"); }, showDecos: function () { build(); showDlg("decos"); }, full: setFull, seePresent: seePresent, how: how,
-    recommend: recommend, plusPicker: plusPicker, setDay: function (d) { if (C.root) { C.root.classList.toggle("xc-daytime", !!d); C.root.classList.toggle("xc-night", !d); } }, cam: function () { return CAM; }, resetView: function () { resetCam(false); } };
+    recommend: recommend, plusPicker: plusPicker,
+    // (H15, for tools/christmas/tasks.js) the Cabin's counters (they only go up; joined with the account), a task's row,
+    // and opening a finished task's present (in the Cabin, under the tree - the one-press opening, given once)
+    cnt: cnt, mark: function (k, v) { absorb(); v = +v || 1; if (cnt(k) >= v) return false; S.cnt[k] = v; save(); setTimeout(function () { evaluate(true); }, 0); return cnt(k) >= v; },
+    taskRow: taskRow, giftIcon: giftIcon,
+    openPresent: function (id) { var t = task(id); if (!t) return; openCabin(true); setTimeout(function () { if (S.done[id] && !S.opened[id]) openPresent(id); else seePresent(id); }, 420); },
+    setDay: function (d) { if (C.root) { C.root.classList.toggle("xc-daytime", !!d); C.root.classList.toggle("xc-night", !d); } }, cam: function () { return CAM; }, resetView: function () { resetCam(false); } };
 
   function start() {
     hooks();

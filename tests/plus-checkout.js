@@ -4,6 +4,10 @@
 // ?plus=success, Plus switches on only when customers/{uid}/subscriptions of THAT account has an active
 // subscription (in real life written by the stripeWebhook function). The app never writes under customers/.
 // No real Stripe/Firebase is touched.
+// H17 (5 Dec 2026): while events/config.js stripe.mode is "test", Plus is COMING SOON for everyone. The sandbox checkout
+// is only for the owner's TESTER MODE: ?plus-test=1 AND an account in admins/{uid}. So the purchase scenarios below
+// (1-5, 8) open the page as a tester (open() default: '?preview=events&plus-test=1', admins [uid]); section 0 checks that
+// nothing a normal visitor can reach starts checkout, and the membership states.
 // Run: python3 build-site.py, then  node tests/plus-checkout.js
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
@@ -17,7 +21,10 @@ function fake(a) { const uid = a.uid, activeFor = a.activeFor, fn = a.fn || 'ok'
   // runs in the page before its scripts: a fake signed-in account + fake Firestore + fake Cloud Functions
   window.__fake = { writes: [], calls: [], uid: uid, toasts: [] };
   const U = { uid: uid, email: 'tester@example.test', emailVerified: true, getIdToken: () => { window.__fake.tokenRefresh = (window.__fake.tokenRefresh || 0) + 1; return Promise.resolve('t'); } };
-  const subsFor = (u) => (activeFor === u && sessionStorage.getItem('paid') === '1') ? [{ data: () => ({ status: 'active', current_period_end: { toMillis: () => Date.now() + 365 * 864e5 } }) }] : [];
+  const T = (ms) => ({ toMillis: () => ms });
+  // a.subs: subscription docs for the account (any status; times relative to now) - the app filters by status itself
+  const subsFor = (u) => a.subs ? a.subs.map((x) => ({ data: () => Object.assign({}, x, { current_period_end: x.current_period_end && T(Date.now() + x.current_period_end), ended_at: x.ended_at && T(Date.now() + x.ended_at) }) }))
+    : (activeFor === u && sessionStorage.getItem('paid') === '1') ? [{ data: () => ({ status: 'active', current_period_end: T(Date.now() + 365 * 864e5) }) }] : [];
   const coll = (p) => ({
     doc: (id) => ({ get: () => Promise.resolve({ exists: p === 'admins' && (a.admins || []).includes(id) }), collection: (n) => coll(p + '/' + id + '/' + n), set: (d) => { window.__fake.writes.push({ path: p + '/' + id, data: d }); return Promise.resolve(); } }),
     add: (data) => { window.__fake.writes.push({ path: p, data: data }); return Promise.resolve({ onSnapshot: () => () => {} }); },
@@ -44,7 +51,9 @@ function fake(a) { const uid = a.uid, activeFor = a.activeFor, fn = a.fn || 'ok'
   const t = setInterval(() => { if (window.SL_EVENTS && SL_EVENTS.toast && !SL_EVENTS.toast.__f) { const o = SL_EVENTS.toast; SL_EVENTS.toast = function (m) { window.__fake.toasts.push(String(m)); return o.apply(this, arguments); }; SL_EVENTS.toast.__f = 1; clearInterval(t); } }, 20);
 }
 
-async function open(b, uid, activeFor, query, fn, admins) {
+async function open(b, uid, activeFor, query, fn, admins, subs) {
+  if (query == null) query = '?preview=events&plus-test=1';   // tester mode (H17)
+  if (admins === undefined) admins = [uid];
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
@@ -59,8 +68,8 @@ async function open(b, uid, activeFor, query, fn, admins) {
     return r.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }, body: fs.readFileSync(f) });
   });
   await p.addInitScript(() => { ['sl-consent'].forEach((k) => localStorage.setItem(k, 'essential')); ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1')); });
-  await p.addInitScript(fake, { uid, admins, activeFor, fn });
-  await p.goto(HOST + 'index.html' + (query || '?preview=events'), { waitUntil: 'load', timeout: 120000 });
+  await p.addInitScript(fake, { uid, admins, activeFor, fn, subs });
+  await p.goto(HOST + 'index.html' + query, { waitUntil: 'load', timeout: 120000 });
   await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 });
   await p.waitForTimeout(2000); // authTick (every 1.5 s) picks up the account
   return { ctx, p, errs };
@@ -69,14 +78,68 @@ const tick = (p) => p.evaluate(() => { document.querySelectorAll('#sl-plus-page 
 
 (async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  // 0. H17 COMING SOON: no element a normal visitor can reach starts checkout - public site and the events preview,
+  //    a normal account, the admin account without the tester switch, signed out. Every button and question on the Plus
+  //    page is clicked (plus a forged Subscribe button), and the page is reached from each entry point.
+  let ctx, p, errs;
+  const soon0 = (p) => p.evaluate(() => ({ t: document.getElementById('sl-plus-page').innerText, buy: !!document.querySelector('#sl-plus-page [data-act="buy"]'), boxes: document.querySelectorAll('#sl-plus-page [data-consent]').length }));
+  for (const [who, uid, q, admins] of [['public, normal account', 'uidP', '', []], ['public, admin without tester switch', 'uidT', '', ['uidT']], ['events preview, normal account', 'uidQ', '?preview=events', []], ['public, signed out', null, '', []]]) {
+    ({ ctx, p, errs } = await open(b, uid, null, q, 'ok', admins));
+    const ent = {};
+    for (const [k, sel] of [['header', '#slp-chip'], ['homeCard', '#slp-card [data-slp="open"]']]) {
+      await p.evaluate(() => SL_PLUS.close()); await p.waitForTimeout(150);
+      await p.evaluate((sel) => { const e = document.querySelector(sel); if (e) e.click(); }, sel); await p.waitForTimeout(400);
+      ent[k] = await p.evaluate(() => !document.getElementById('sl-plus-page').hidden);
+    }
+    await p.evaluate(() => SL_PLUS.close()); await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('.auth-btn[data-auth="open"]').click()); await p.waitForTimeout(600);
+    ent.accountMenu = await p.evaluate(() => { const a = document.getElementById('slp-acct'); return !!a && a.offsetParent !== null && /SnakeList Plus/.test(a.textContent) && /Coming soon/.test(a.textContent); });
+    await p.evaluate(() => { const a = document.getElementById('slp-acct'); if (a) a.click(); }); await p.waitForFunction(() => !document.getElementById('sl-plus-page').hidden, null, { timeout: 5000 }).catch(() => {});
+    ent.accountMenuOpens = await p.evaluate(() => !document.getElementById('sl-plus-page').hidden);
+    await p.evaluate(() => SL_PLUS.close()); await p.waitForTimeout(150);
+    ent.settings = await p.evaluate(() => { const s = document.getElementById('slp-set'); return !!s && /Coming soon/.test(s.textContent) && /billed yearly/.test(s.textContent) && !!s.closest('#ssp-account'); });
+    ok(Object.values(ent).every(Boolean), who + ': Plus is reachable from the header, the home card, the account menu and Settings > Account', JSON.stringify(ent));
+    await p.evaluate(() => SL_PLUS.open()); await p.waitForTimeout(600);
+    const pg = await soon0(p);
+    ok(/Coming soon/i.test(pg.t) && /4[.,]99/.test(pg.t) && /billed yearly/.test(pg.t) && /being prepared/.test(pg.t), who + ': Coming soon, EUR 4.99 / year billed yearly, "being prepared"', pg.t.slice(0, 300));
+    ok(!pg.buy && !pg.boxes && !/Subscribe/.test(pg.t) && !/4242/.test(pg.t) && !/test mode/i.test(pg.t), who + ': no Subscribe button, no consent boxes, no test card, no TEST wording');
+    ok(/Available now/.test(pg.t) && /Planned/.test(pg.t) && /Expanded quiz features/.test(pg.t) && /Additional personal statistics/.test(pg.t) && /Ad-free browsing/.test(pg.t), who + ': benefits split into Available now and Planned');
+    await p.evaluate(async () => {
+      const all = [...document.querySelectorAll('#sl-plus-page button, #sl-plus-page summary, #sl-plus-page a')].filter((e) => e.getAttribute('data-act') !== 'close' && e.getAttribute('data-act') !== 'signin');
+      for (const e of all) { e.click(); await new Promise((r) => setTimeout(r, 30)); }
+      const f = document.createElement('button'); f.setAttribute('data-act', 'buy'); document.querySelector('#sl-plus-page .slp-in').appendChild(f); f.click();
+    });
+    await p.waitForTimeout(800);
+    const calls = await p.evaluate(() => window.__fake.calls.filter((c) => c.name === 'createCheckoutSession').length);
+    ok(calls === 0 && /snakelist\.test/.test(p.url()), who + ': nothing on the page (not even a forged Subscribe button) calls createCheckoutSession or leaves SnakeList', calls + ' ' + p.url());
+    ok(errs.length === 0, who + ': no page errors', errs.join(' | '));
+    await ctx.close();
+  }
+  // membership states (H17): active, cancelled-until-date, payment problem, expired - read from the account's subscriptions
+  const D = 864e5;
+  for (const [st, subs, want, portal] of [
+    ['active', [{ status: 'active', current_period_end: 200 * D }], /You have Plus[\s\S]*Renews on/, true],
+    ['cancelling', [{ status: 'active', cancel_at_period_end: true, current_period_end: 20 * D }], /Your Plus is cancelled[\s\S]*Plus ends on/, true],
+    ['pastdue', [{ status: 'past_due', current_period_end: -2 * D }], /Payment problem/, true],
+    ['expired', [{ status: 'canceled', ended_at: -10 * D, current_period_end: -10 * D }], /Your Plus has ended[\s\S]*Ended on/, false]]) {
+    ({ ctx, p, errs } = await open(b, 'uidS', null, '', 'ok', [], subs));
+    await p.waitForFunction((st) => SL_PLUS.info().state === st, st, { timeout: 8000 }).catch(() => {});
+    const i = await p.evaluate(() => SL_PLUS.info());
+    await p.evaluate(() => SL_PLUS.open()); await p.waitForTimeout(600);
+    const t = await p.textContent('#sl-plus-page');
+    ok(i.state === st && want.test(t) && !!(await p.$('#sl-plus-page [data-act="portal"]')) === portal && !(await p.$('#sl-plus-page [data-act="buy"]')), 'membership state "' + st + '": shown on the Plus page' + (portal ? ' with Manage subscription' : '') + ', still no Subscribe', i.state + ' ' + t.slice(0, 200));
+    ok(i.active === (st === 'active' || st === 'cancelling'), '... Plus extras ' + (i.active ? 'on' : 'off'));
+    ok(errs.length === 0, '... no page errors', errs.join(' | '));
+    await ctx.close();
+  }
   // 1. price shown, no 0.21, subscribe flow through createCheckoutSession
-  let { ctx, p, errs } = await open(b, 'uidA', 'uidA');
+  ({ ctx, p, errs } = await open(b, 'uidA', 'uidA'));
   await p.evaluate(() => SL_EVENTS.subscribe.open());
   const txt = await p.evaluate(() => document.getElementById('sl-plus-page').innerText);
   ok(/4[.,]99/.test(txt) && /year/i.test(txt), 'panel shows EUR 4.99 a year', txt.slice(0, 200));
   ok(!/0[.,]21/.test(txt) && !/% off today/.test(txt), 'no 0.21 and no December day discount');
   ok(/SnakeList Plus/i.test(txt), 'named SnakeList Plus');
-  ok(/Test mode/i.test(txt), 'says Test mode (sandbox)');
+  ok(/TEST MODE/.test(txt) && /tester only/i.test(txt) && /TEST: Subscribe/.test(txt), 'tester mode: says TEST MODE (tester only, sandbox) on the box and the button');
   ok(await p.evaluate(() => !SL_EVENTS.isSubscriber()), 'not Plus before paying');
   await p.click('#sl-plus-page [data-act="buy"]');
   await p.waitForTimeout(300);
@@ -104,9 +167,9 @@ const tick = (p) => p.evaluate(() => { document.querySelectorAll('#sl-plus-page 
   ok(/^https:\/\/checkout\.stripe\.com\/c\/pay\/cs_test_fake\?for=uidA$/.test(p.url()), 'goes to the Checkout url the function returns (made for THIS account)', p.url());
   ok(errs.length === 0, 'no page errors (subscribe)', errs.join(' | '));
   // 2. back from Stripe after a successful sandbox payment: the stripeWebhook function has written the subscription
-  await p.goto(HOST + 'index.html?preview=events', { waitUntil: 'load' });
+  await p.goto(HOST + 'index.html?preview=events', { waitUntil: 'load', timeout: 120000 });
   await p.evaluate(() => sessionStorage.setItem('paid', '1'));
-  await p.goto(HOST + 'index.html?preview=events&plus=success', { waitUntil: 'load' });
+  await p.goto(HOST + 'index.html?preview=events&plus=success', { waitUntil: 'load', timeout: 120000 });
   await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 });
   await p.waitForFunction(() => SL_EVENTS.isSubscriber(), null, { timeout: 15000 }).catch(() => {});
   ok(await p.evaluate(() => SL_EVENTS.isSubscriber() && SL_EVENTS.subscription().real && !SL_EVENTS.subscription().test), 'after payment: Plus is on, from the real (server-written) subscription');
@@ -123,7 +186,7 @@ const tick = (p) => p.evaluate(() => { document.querySelectorAll('#sl-plus-page 
   // 4. another account on the same device: the payment above does NOT unlock it
   ({ ctx, p, errs } = await open(b, 'uidB', 'uidA'));
   await p.evaluate(() => sessionStorage.setItem('paid', '1'));
-  await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }); await p.waitForTimeout(2500);
+  await p.reload({ waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }); await p.waitForTimeout(2500);
   ok(await p.evaluate(() => !SL_EVENTS.isSubscriber()), 'a different account is NOT unlocked by uidA\'s payment');
   ok(await p.evaluate(() => window.__fake.watched === 'customers/uidB/subscriptions'), '... it only reads its own customers/uidB/subscriptions');
   await ctx.close();
@@ -145,25 +208,40 @@ const tick = (p) => p.evaluate(() => { document.querySelectorAll('#sl-plus-page 
   ({ ctx, p, errs } = await open(b, 'uidE', null));
   await p.evaluate(() => { SL_EVENTS.cfg.subscription.stripe.backend = 'off'; SL_EVENTS.subscribe.open(); });
   let s6 = await soon(p);
-  ok(/isn.t on sale yet/i.test(s6.t) && /stays free/i.test(s6.t) && !/coming soon/i.test(s6.t) && !s6.buy && !s6.boxes && s6.calls === 0, 'backend switched off: "not on sale yet" status, no dead button, no function called', s6.t.slice(-300));
+  ok(/Coming soon/i.test(s6.t) && /isn.t on sale yet/i.test(s6.t) && /stays free/i.test(s6.t) && !s6.buy && !s6.boxes && s6.calls === 0, 'backend switched off (even for a tester): Coming soon, no Subscribe button, no function called', s6.t.slice(-300));
   await ctx.close();
   // 7. without a price id: checkout stays off
   ({ ctx, p, errs } = await open(b, 'uidC', null));
   await p.evaluate(() => { SL_EVENTS.cfg.subscription.stripe.priceId = ''; SL_EVENTS.subscribe.open(); });
   s6 = await soon(p);
-  ok(/isn.t on sale yet/i.test(s6.t) && !s6.buy, 'no price id: says it isn\'t on sale yet, nothing can be bought');
+  ok(/Coming soon/i.test(s6.t) && /isn.t on sale yet/i.test(s6.t) && !s6.buy, 'no price id: Coming soon, nothing can be bought');
   await ctx.close();
-  // public site (Christmas live), sandbox mode: a TEST account that is in admins/{uid} may open checkout; another account may not
+  // public site (Christmas live), sandbox mode: the admin test account WITH ?plus-test=1 gets the labelled sandbox checkout;
+  // the same admin WITHOUT the flag, and a non-admin WITH the flag, get Coming soon (section 0 covers normal visitors)
+  ({ ctx, p, errs } = await open(b, 'uidT', null, '?plus-test=1', 'ok', ['uidT']));
+  await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => { SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
+  ok(await p.evaluate(() => /TEST: Subscribe for/.test(document.getElementById('sl-plus-page').innerText) && /4242 4242 4242 4242/.test(document.getElementById('sl-plus-page').innerText) && /TEST MODE/.test(document.getElementById('sl-plus-page').innerText)), 'public site, sandbox: the admin test account in tester mode sees "TEST: Subscribe for ...", TEST MODE and the test card');
+  ok(await p.evaluate(() => !/plus-test/.test(location.href)), '... the ?plus-test=1 switch is taken out of the address (remembered in this browser)');
+  await ctx.close();
   ({ ctx, p, errs } = await open(b, 'uidT', null, '', 'ok', ['uidT']));
   await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
   await p.evaluate(() => { SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
-  ok(await p.evaluate(() => /Subscribe for/.test(document.getElementById('sl-plus-page').innerText) && /4242 4242 4242 4242/.test(document.getElementById('sl-plus-page').innerText)), 'public site, sandbox: an admin test account sees "Subscribe for ..." and the test card');
+  s6 = await soon(p);
+  ok(/Coming soon/.test(s6.t) && !s6.buy && !s6.boxes, 'public site: the admin account WITHOUT the tester switch sees Coming soon like everyone', s6.t.slice(-300));
   await ctx.close();
-  ({ ctx, p, errs } = await open(b, 'uidX', null, '', 'ok', ['uidT']));
+  ({ ctx, p, errs } = await open(b, 'uidX', null, '?plus-test=1', 'ok', ['uidT']));
   await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
   await p.evaluate(() => { SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
   s6 = await soon(p);
-  ok(/isn.t on sale yet/i.test(s6.t) && /Being tested/.test(s6.t) && /When real payments are switched on/.test(s6.t) && !s6.buy, 'public site, sandbox: an account that is not an admin sees an honest "being tested" status', s6.t.slice(-300));
+  ok(/Coming soon/i.test(s6.t) && /isn.t on the testers list/.test(s6.t) && !s6.buy && !s6.boxes, 'public site: a non-admin account with the tester switch still sees Coming soon (and a note that it is not a tester)', s6.t.slice(-300));
+  await ctx.close();
+  // going live is ONE config change: stripe.mode "live" -> Coming soon disappears for everyone, Subscribe appears (no TEST wording)
+  ({ ctx, p, errs } = await open(b, 'uidL', null, '', 'ok', []));
+  await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => { SL_EVENTS.cfg.subscription.stripe.mode = 'live'; SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
+  s6 = await soon(p);
+  ok(!/Coming soon/i.test(s6.t) && s6.buy && s6.boxes === 2 && !/TEST/.test(s6.t) && !/4242/.test(s6.t), 'mode "live": no Coming soon, a normal account sees Subscribe and the two consent boxes, no TEST wording', s6.t.slice(-200));
   await ctx.close();
   // 8. checkout never stays stuck on "Opening secure checkout…": the function doesn't answer -> back to normal after 45 s
   ({ ctx, p, errs } = await open(b, 'uidH', null, null, 'hang'));
