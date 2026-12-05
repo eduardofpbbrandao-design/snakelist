@@ -143,10 +143,10 @@ Last updated: 2 Dec 2026, v6.59 live.
 | F76 | Filters | My lists: Seen / Not seen (Not seen = opposite of My sightings, updates instantly), Want to see, Following - no duplicate controls | P1 | FUNCTIONALLY TESTED (v6.64) - My lists: Not seen added (opposite of My sightings, they switch each other off, updates instantly on mark/unmark); Following and Want to see already existed - no duplicates |
 | F77 | Filters | Characteristics: Adult length (sourced typical adult total length, not record max); min/max in cm/m with optional ft/in; overlap match; separate "Include species with unknown length"; clearly says adults | P2 | FUNCTIONALLY TESTED (v6.64) - Characteristics: Adult length (typical adult total length) min/max, cm / m / ft+in, overlap match, separate "Include species with unknown length"; data/adult-length.json from tools/build_adult_length.py = 101 species with a quoted sourced typical length (record/maximum-only figures left out) |
 | F78 | Filters | All new filters: combine correctly, accurate counts, Reset all filters, comfortable on phones; badges/filter/sort/mobile tested | P1 | FUNCTIONALLY TESTED (v6.64) - tests/new-filters.js 87 passed 0 failed (combos, counts, reset all, 360 px phone no overflow, light/dark, no page errors); final-ten, launch-dec1, sightings2 still pass |
-| F79 | Christmas logo | "The snow looks like lines" - snow on the logo must look like soft snow, not stripes/lines | P0 | IMPLEMENTING (helper C2; first attempt lost in a container restart) |
-| F80 | Hero | When "Scroll to continue" sits above the 3 words (Explore ...), no down-pointing triangle on top of the words | P1 | NOT STARTED |
-| F81 | Mark seen | The first photo you add to a snake is chosen automatically, unless you choose another | P1 | NOT STARTED |
-| F82 | Map | The green down-arrow button (the one that scrolls down) also on the Map: when a panel opens below the map, clicking it scrolls to the start of that panel | P1 | NOT STARTED |
+| F79 | Christmas logo | "The snow looks like lines" - snow on the logo must look like soft snow, not stripes/lines | P0 | FUNCTIONALLY TESTED v6.65 - pile is one smooth shape (was 1-px columns); before/after zoom shots scratchpad/c2/snow-before-after-*.jpg |
+| F80 | Hero | When "Scroll to continue" sits above the 3 words (Explore ...), no down-pointing triangle on top of the words | P1 | FUNCTIONALLY TESTED v6.65 - placeCue() hides the arrow when it touches the 3 words; sweep 26/379 sizes touching -> 1/379 |
+| F81 | Mark seen | The first photo you add to a snake is chosen automatically, unless you choose another | P1 | FUNCTIONALLY TESTED v6.65 - tests/first-photo-and-map-arrow.js 113/0 |
+| F82 | Map | The green down-arrow button (the one that scrolls down) also on the Map: when a panel opens below the map, clicking it scrolls to the start of that panel | P1 | FUNCTIONALLY TESTED v6.65 - tests/first-photo-and-map-arrow.js 113/0 (arrow lifts above map buttons on phones) |
 | F36 | Christmas logo | "Delete the mouth on the snake in the logo" (3 Dec) | P1 | BUILT — waiting for Eduardo's OK (3 Dec: the closed-mouth line and its corner stroke removed from snake_face() in tools/christmas_art.py; brow, eye and nostril kept; header/opening/share logo all use it; other pages' saved logos never had a face. Before/after zoom in the 3 Dec sheet) |
 | F37 | Christmas logo | "Make the stocking like it was way before Christmas was launched" (3 Dec) | P1 | BUILT — waiting for Eduardo's OK (3 Dec: git shows the stocking art of 26 Nov v6.42 (206e6089) and 30 Nov v6.47 (b859dfcb) is byte-identical - plain red velvet, no stripes; the stripes came in the 30 Nov evening ui-pass and F31. New STOCKING = the 26 Nov one exactly (same SVG string); rest of the logo unchanged) |
 | F38 | Christmas | "Don't make all the santa hats on the snakes the same" (3 Dec) | P1 | BUILT — waiting for Eduardo's OK (3 Dec: 12 hat variants - tilt (back only, so the brim never drops on the eye), tip long/short/curled/forward, red/cranberry/burgundy/scarlet + one evergreen + one deep blue, plain/fluffy/striped fur, pompom size, sometimes holly/bell/snowflake; picked per species / photo id (FNV hash); icons reuse 12 hat symbols (one <use> per icon); photo-hats.json positions unchanged ("v" can force a variant); opening wall, cover photo and photo collage all use them) |
@@ -282,41 +282,41 @@ Helpers: C1 Cabin/Advent/decorations, C2 logo/snow/opening, NY New Year, MAP map
 
 | ID | Area | Request | P | Status |
 |---|---|---|---|---|
-| G1 | Cabin | Recommended button in the decorations panel (picks the best decorations) | P1 | NOT STARTED (C1) |
-| G2 | Cabin | More tasks every day; opening an Advent day gives more tasks; cabin says to get more presents | P1 | NOT STARTED (C1) |
-| G3 | Cabin | Decorations look much better: snake topper, snake decorations like the header snake, shiny ornaments with no lines, real pinecones, good sizes, never on top of each other | P0 | NOT STARTED (C1) |
-| G4 | Advent | Reward boxes look better; change some upcoming rewards; clear today/claimed/missed/future/skips/Plus | P1 | NOT STARTED (C1) |
-| G5 | Panels | Decorations panel (and other panels) glitch when scrolling up/down | P0 | NOT STARTED (C1 cabin panels, APP others) |
-| G6 | Cabin | Delete the hanging thing on top of the cabin | P1 | NOT STARTED (C1) |
-| G7 | Cabin | Outside of the cabin is day or night by your local time | P2 | NOT STARTED (C1) |
-| G8 | Cabin | Presents everywhere in the cabin without hiding anything; look around the 3D cabin (+ on-screen hint) | P1 | NOT STARTED (C1) |
-| G9 | Cabin | Better, more Christmassy mistletoe | P2 | NOT STARTED (C1) |
-| G10 | Cabin | Full screen never loads (bug) / too slow; exit-fullscreen button in the same place | P0 | NOT STARTED (C1) |
-| G11 | Cabin | Bonus tasks to change decoration colours | P2 | NOT STARTED (C1) |
-| G12 | Cabin/Plus | Plus decoration given right after buying: choose any snake | P2 | NOT STARTED (C1 + PLUS) |
-| G13 | Logo | Stocking on the SnakeList tick = exactly the cabin's stocking | P1 | NOT STARTED (C2) |
-| G14 | Snow | Snow also falls on the empty spaces left and right of SnakeList | P2 | NOT STARTED (C2) |
-| G15 | Opening | Logo never jumps to the corner and back; Santa hat stays put; S has no dots/lines in its skin; opening lag when scrolling + ending looks like a refresh | P0 | NOT STARTED (C2) |
-| G16 | Mark seen | "Exact day" text centred in its button | P2 | NOT STARTED (APP) |
-| G17 | Cards | Automatically centre the snake's head in card photos | P1 | NOT STARTED (APP) |
-| G18 | Lists | Empty Following/Seen/Want to see: the "how to get one" button takes you home and shows the button | P2 | NOT STARTED (APP) |
-| G19 | Map | When no panel shows below the map, keep showing countries with most species | P1 | NOT STARTED (MAP) |
-| G20 | Map | Clicking something new hides what you clicked before (e.g. islands) | P1 | NOT STARTED (MAP) |
-| G21 | Map | Clicking a region keeps the species colours; selected place gets a vibrant border instead | P1 | NOT STARTED (MAP) |
-| G22 | Map/Home | Bookmarks: save map places with a picture, list panel, add, choose which to delete; also on the home screen (top-right + start of home) | P1 | NOT STARTED (MAP) |
-| G23 | Filters | All filter buttons get matching, good-looking colours | P2 | NOT STARTED (APP) |
-| G24 | Photos | Clicking a photo opens instantly in good quality (no reload) | P1 | NOT STARTED (APP) |
-| G25 | Cards | Pop-up (hover) effect back to how it used to be | P1 | NOT STARTED (APP) |
-| G26 | Quiz chooser | "?" dot = same colour as the "I don't know" snake's skin; better picture for "I know a lot" | P2 | NOT STARTED (APP) |
-| G27 | Settings | Settings panel always the same size across its tabs | P2 | NOT STARTED (APP) |
-| G28 | Plus | Plus easier to see on entry; shows end date + what you have; account switch shows which account has Plus; much better Plus page; permanent home outside Christmas | P1 | NOT STARTED (PLUS) |
-| G29 | Cursor/Plus | Plus: any snake as a cursor, with a Santa hat | P2 | NOT STARTED (PLUS) |
-| G30 | 3D | Too shaky and laggy when moving around | P0 | NOT STARTED (3D) |
-| G31 | 3D | See more: 3 size buttons (correct names, e.g. Hatchling / Juvenile / Adult) showing sourced sizes per growth stage | P1 | NOT STARTED (3D) |
-| G32 | New Year | Full redesign: midnight palette, heading, hat snake, Lisbon countdown from timestamp, before/at/after midnight, lounge depth + activities, rewards cards not truncated, achievements explain what/when/progress/award, preview never awards, Christmas/NY priority, less above the nav | P0 | NOT STARTED (NY) |
-| G33 | Entry flow | One coordinated entry flow: no competing dialogs, short intro instead of 51-step tour, remember dismissals, focus restore, totals from data (4,273 not 4,243) | P0 | NOT STARTED (APP) |
-| G34 | Cards | Off-screen cards expose "No photos found..." to screen readers; limit work | P2 | NOT STARTED (APP) |
-| G35 | 3D | Representative species realism improved and listed; resources released; inactive scenes stop | P1 | NOT STARTED (3D) |
-| G36 | Map | Layout grouping, active layers obvious, loading/empty/error states, Show/Hide colours consistent, mobile sheet; sightings stay individual dots (Eduardo asked for no clusters earlier) | P1 | NOT STARTED (MAP) |
-| G37 | Video | First official SnakeList video: real MP4 1920x1080, 60-90 s, real site footage, logo reveal, music (properly licensed/original), thumbnail, short social cut | P0 | NOT STARTED (VID) |
-| G38 | Pages | Consistency pass (typography, buttons, panels, Escape/focus, no overflow) across species pages, settings, install, quiz, achievements, Plus, events | P2 | NOT STARTED (APP, after the above) |
+| G1 | Cabin | Recommended button in the decorations panel (picks the best decorations) | P1 | FUNCTIONALLY TESTED v6.65 - Recommended + Undo; no overlaps; sbs-01-*.jpg |
+| G2 | Cabin | More tasks every day; opening an Advent day gives more tasks; cabin says to get more presents | P1 | FUNCTIONALLY TESTED v6.65 - each door +3 tasks (door 4: 8->11), cabin says tasks = presents |
+| G3 | Cabin | Decorations look much better: snake topper, snake decorations like the header snake, shiny ornaments with no lines, real pinecones, good sizes, never on top of each other | P0 | FUNCTIONALLY TESTED v6.65 - glossy baubles, scaled pine cones, logo-snake topper/ornaments, 28 items no overlap; sbs-03-*.jpg |
+| G4 | Advent | Reward boxes look better; change some upcoming rewards; clear today/claimed/missed/future/skips/Plus | P1 | FUNCTIONALLY TESTED v6.65 - days 7/17/20/22 changed (future only), reveal glow, Plus crown; sbs-04-*.jpg |
+| G5 | Panels | Decorations panel (and other panels) glitch when scrolling up/down | P0 | FUNCTIONALLY TESTED v6.65 - scene paused under panels: style recalc 302->20 ms/4 s; app sweep paused while panels open (3,757 -> 8 changes) |
+| G6 | Cabin | Delete the hanging thing on top of the cabin | P1 | FUNCTIONALLY TESTED v6.65 - beam garland removed |
+| G7 | Cabin | Outside of the cabin is day or night by your local time | P2 | FUNCTIONALLY TESTED v6.65 - day 7-17 by device clock, checked 11:00/20:00 |
+| G8 | Cabin | Presents everywhere in the cabin without hiding anything; look around the 3D cabin (+ on-screen hint) | P1 | FUNCTIONALLY TESTED v6.65 - 19 present spots, drag/pinch look-around, hint remembered |
+| G9 | Cabin | Better, more Christmassy mistletoe | P2 | FUNCTIONALLY TESTED v6.65 - new mistletoe sbs-09 |
+| G10 | Cabin | Full screen never loads (bug) / too slow; exit-fullscreen button in the same place | P0 | FUNCTIONALLY TESTED v6.65 - root cause 0-width stage at >=980px; exit button same corner |
+| G11 | Cabin | Bonus tasks to change decoration colours | P2 | FUNCTIONALLY TESTED v6.65 - 13 colours, bonus colour task completes |
+| G12 | Cabin/Plus | Plus decoration given right after buying: choose any snake | P2 | FUNCTIONALLY TESTED v6.65 - EV.isSubscriber gate, species picker, given once |
+| G13 | Logo | Stocking on the SnakeList tick = exactly the cabin's stocking | P1 | FUNCTIONALLY TESTED v6.65 - identical cabin stocking drawing (mirrored); waiting for Eduardo to say if it still reads as a tick |
+| G14 | Snow | Snow also falls on the empty spaces left and right of SnakeList | P2 | FUNCTIONALLY TESTED v6.65 - gutter snow at >=56 px gutters, Christmas only |
+| G15 | Opening | Logo never jumps to the corner and back; Santa hat stays put; S has no dots/lines in its skin; opening lag when scrolling + ending looks like a refresh | P0 | PARTLY - hat drift 1.05%->0, S texture removed, snow kept at hand-over; logo corner jump NOT reproduced (safety timer hardened) |
+| G16 | Mark seen | "Exact day" text centred in its button | P2 | FUNCTIONALLY TESTED v6.65 - both 39 px, same top |
+| G17 | Cards | Automatically centre the snake's head in card photos | P1 | FUNCTIONALLY TESTED v6.65 - photo-head.json covers all 3,050 photos (13 added by eye) |
+| G18 | Lists | Empty Following/Seen/Want to see: the "how to get one" button takes you home and shows the button | P2 | FUNCTIONALLY TESTED v6.65 - Show me button for all 3 tabs |
+| G19 | Map | When no panel shows below the map, keep showing countries with most species | P1 | FUNCTIONALLY TESTED v6.65 - tests/map-g19-g21.js 74/0 |
+| G20 | Map | Clicking something new hides what you clicked before (e.g. islands) | P1 | FUNCTIONALLY TESTED v6.65 - tests/map-g19-g21.js 74/0 |
+| G21 | Map | Clicking a region keeps the species colours; selected place gets a vibrant border instead | P1 | FUNCTIONALLY TESTED v6.65 - gold ring, shade kept (pixel tests) |
+| G22 | Map/Home | Bookmarks: save map places with a picture, list panel, add, choose which to delete; also on the home screen (top-right + start of home) | P1 | FUNCTIONALLY TESTED v6.65 - tests/map-bookmarks.js 86/0 |
+| G23 | Filters | All filter buttons get matching, good-looking colours | P2 | FUNCTIONALLY TESTED v6.65 - meaning colours light/dark (Red List chips shot offline only) |
+| G24 | Photos | Clicking a photo opens instantly in good quality (no reload) | P1 | FUNCTIONALLY TESTED v6.65 - opens on loaded card image in 11-60 ms, large copy fades in |
+| G25 | Cards | Pop-up (hover) effect back to how it used to be | P1 | FUNCTIONALLY TESTED v6.65 - v4.72 lift+1.035 back, overlay drift max 4.9 px |
+| G26 | Quiz chooser | "?" dot = same colour as the "I don't know" snake's skin; better picture for "I know a lot" | P2 | FUNCTIONALLY TESTED v6.65 - ? dot matches snake; graduation-cap snake |
+| G27 | Settings | Settings panel always the same size across its tabs | P2 | FUNCTIONALLY TESTED v6.65 - 774 px every tab desktop, 718 phone |
+| G28 | Plus | Plus easier to see on entry; shows end date + what you have; account switch shows which account has Plus; much better Plus page; permanent home outside Christmas | P1 | FUNCTIONALLY TESTED v6.65 - header button + home card + #plus page + switcher badge; tests/plus-account.js 53/0, plus-checkout 41/0; real sandbox purchase still untested (needs Eduardo signed in) |
+| G29 | Cursor/Plus | Plus: any snake as a cursor, with a Santa hat | P2 | FUNCTIONALLY TESTED v6.65 - species cursor picker with Santa/party hat; cursors.js 26/26 |
+| G30 | 3D | Too shaky and laggy when moving around | P0 | FUNCTIONALLY TESTED v6.65 - frame-clocked camera easing: step unevenness 0.28->0.075 (60 Hz touch), 0 frozen frames; software GPU only |
+| G31 | 3D | See more: 3 size buttons (correct names, e.g. Hatchling / Juvenile / Adult) showing sourced sizes per growth stage | P1 | FUNCTIONALLY TESTED v6.65 - Size by age buttons; 52 hatchling + 3 juvenile sourced of 218 reviewed; tests/viewer3d-stages.js 13/0 |
+| G32 | New Year | Full redesign: midnight palette, heading, hat snake, Lisbon countdown from timestamp, before/at/after midnight, lounge depth + activities, rewards cards not truncated, achievements explain what/when/progress/award, preview never awards, Christmas/NY priority, less above the nav | P0 | FUNCTIONALLY TESTED v6.65 (preview) - tests/newyear-g32.js 50/0, newyear.js 67/0 |
+| G33 | Entry flow | One coordinated entry flow: no competing dialogs, short intro instead of 51-step tour, remember dismissals, focus restore, totals from data (4,273 not 4,243) | P0 | FUNCTIONALLY TESTED v6.65 - short intro, one dialog at a time, 4,273 everywhere; tests/tutorial.js 42/0 |
+| G34 | Cards | Off-screen cards expose "No photos found..." to screen readers; limit work | P2 | FUNCTIONALLY TESTED v6.65 - placeholder text aria-hidden (50 -> 0 nodes) |
+| G35 | 3D | Representative species realism improved and listed; resources released; inactive scenes stop | P1 | PARTLY - 6 species checked vs photos (sea snake, blind snake, ball python, cobra, racer, diamondback); poses unchanged |
+| G36 | Map | Layout grouping, active layers obvious, loading/empty/error states, Show/Hide colours consistent, mobile sheet; sightings stay individual dots (Eduardo asked for no clusters earlier) | P1 | FUNCTIONALLY TESTED v6.65 - all map controls clicked; sightings clustering (sgClusters) still to remove |
+| G37 | Video | First official SnakeList video: real MP4 1920x1080, 60-90 s, real site footage, logo reveal, music (properly licensed/original), thumbnail, short social cut | P0 | DONE - snakelist-official-v1.mp4 84 s 1920x1080, short 25 s vertical, thumbnail; sent to Eduardo; See the spot not captured; Plus scene shows old page |
+| G38 | Pages | Consistency pass (typography, buttons, panels, Escape/focus, no overflow) across species pages, settings, install, quiz, achievements, Plus, events | P2 | CHECKED v6.65 - no clipping/overflow, focus visible, Escape works; title="Back to top" removed |
