@@ -378,8 +378,8 @@
     1400,
     1920
    ],
-   "credit": "Photo: Tejas M, CC BY (iNaturalist)",
-   "licence": "CC BY",
+   "credit": "Photo: Tejas M, CC BY 4.0 (iNaturalist)",
+   "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/photos/403947456",
    "author": "Tejas M",
    "commercialOK": true,
@@ -404,8 +404,19 @@
      1274
     ]
    },
-   "inLiveRotation": false,
-   "new": true
+   "inLiveRotation": true,
+   "new": true,
+   "addedToLive": "2026-12-05 (H8): looked at full size - sharp eye, good light, head clear of the logo band; licence as recorded by the photo pipeline (iNaturalist licence codes are the 4.0 licences)",
+   "logo": [
+    0.55,
+    0.85,
+    0.68
+   ],
+   "logoUpright": [
+    0.9,
+    1.2,
+    0.5
+   ]
   },
   {
    "id": "dispholidus-typus",
@@ -457,8 +468,8 @@
     1400,
     1920
    ],
-   "credit": "Photo: milan kořínek, CC BY (iNaturalist)",
-   "licence": "CC BY",
+   "credit": "Photo: milan kořínek, CC BY 4.0 (iNaturalist)",
+   "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/photos/579416696",
    "author": "milan kořínek",
    "commercialOK": true,
@@ -483,8 +494,19 @@
      1295
     ]
    },
-   "inLiveRotation": false,
-   "new": true
+   "inLiveRotation": true,
+   "new": true,
+   "addedToLive": "2026-12-05 (H8): looked at full size - sharp eye, good light, head clear of the logo band; licence as recorded by the photo pipeline (iNaturalist licence codes are the 4.0 licences)",
+   "logo": [
+    0.62,
+    0.92,
+    0.72
+   ],
+   "logoUpright": [
+    0.9,
+    1.2,
+    0.5
+   ]
   },
   {
    "id": "gonyosoma-oxycephalum",
@@ -497,8 +519,8 @@
     1400,
     1920
    ],
-   "credit": "Photo: Bernard DUPONT, CC BY (iNaturalist)",
-   "licence": "CC BY",
+   "credit": "Photo: Bernard DUPONT, CC BY 4.0 (iNaturalist)",
+   "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/photos/140167081",
    "author": "Bernard DUPONT",
    "commercialOK": true,
@@ -523,8 +545,14 @@
      1306
     ]
    },
-   "inLiveRotation": false,
-   "new": true
+   "inLiveRotation": true,
+   "new": true,
+   "addedToLive": "2026-12-05 (H8): looked at full size - sharp eye, good light, head clear of the logo band; licence as recorded by the photo pipeline (iNaturalist licence codes are the 4.0 licences)",
+   "logoUpright": [
+    0.9,
+    1.2,
+    0.5
+   ]
   },
   {
    "id": "natrix-natrix",
@@ -537,8 +565,8 @@
     1400,
     1920
    ],
-   "credit": "Photo: Andreas Eichler, CC BY-SA (iNaturalist)",
-   "licence": "CC BY-SA",
+   "credit": "Photo: Andreas Eichler, CC BY-SA 4.0 (iNaturalist)",
+   "licence": "CC BY-SA 4.0",
    "source": "https://www.inaturalist.org/photos/349334990",
    "author": "Andreas Eichler",
    "commercialOK": true,
@@ -563,8 +591,14 @@
      1326
     ]
    },
-   "inLiveRotation": false,
-   "new": true
+   "inLiveRotation": true,
+   "new": true,
+   "addedToLive": "2026-12-05 (H8): looked at full size - sharp eye, good light, head clear of the logo band; licence as recorded by the photo pipeline (iNaturalist licence codes are the 4.0 licences)",
+   "logoUpright": [
+    0.9,
+    1.2,
+    0.5
+   ]
   },
   {
    "id": "pseudechis-porphyriacus",
@@ -577,8 +611,8 @@
     1400,
     1920
    ],
-   "credit": "Photo: Richard Fuller, CC0 (iNaturalist)",
-   "licence": "CC0",
+   "credit": "Photo: Richard Fuller, CC0 1.0 (iNaturalist)",
+   "licence": "CC0 1.0",
    "source": "https://www.inaturalist.org/photos/78061047",
    "author": "Richard Fuller",
    "commercialOK": true,
@@ -603,8 +637,19 @@
      1326
     ]
    },
-   "inLiveRotation": false,
-   "new": true
+   "inLiveRotation": true,
+   "new": true,
+   "addedToLive": "2026-12-05 (H8): looked at full size - sharp eye, good light, head clear of the logo band; licence as recorded by the photo pipeline (iNaturalist licence codes are the 4.0 licences)",
+   "logo": [
+    0.72,
+    0.96,
+    0.5
+   ],
+   "logoUpright": [
+    0.9,
+    1.2,
+    0.5
+   ]
   },
   {
    "id": "tropidolaemus-wagleri",
@@ -657,8 +702,8 @@
     1400,
     1920
    ],
-   "credit": "Photo: Johan Kjær Prehn, CC BY (iNaturalist)",
-   "licence": "CC BY",
+   "credit": "Photo: Johan Kjær Prehn, CC BY 4.0 (iNaturalist)",
+   "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/photos/261912341",
    "author": "Johan Kjær Prehn",
    "commercialOK": true,
@@ -683,8 +728,19 @@
      1326
     ]
    },
-   "inLiveRotation": false,
-   "new": true
+   "inLiveRotation": true,
+   "new": true,
+   "addedToLive": "2026-12-05 (H8): looked at full size - sharp eye, good light, head clear of the logo band; licence as recorded by the photo pipeline (iNaturalist licence codes are the 4.0 licences)",
+   "logo": [
+    0.66,
+    0.94,
+    0.27
+   ],
+   "logoUpright": [
+    0.9,
+    1.2,
+    0.5
+   ]
   }
  ]
 }

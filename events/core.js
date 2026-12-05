@@ -276,10 +276,15 @@
   };
   EV.toast = function (html, ms) {
     var t = D.createElement("div"); t.className = "sl-ev-toast"; t.setAttribute("role", "status"); t.innerHTML = html;
-    // several at once stack upwards instead of covering each other
-    var up = 0; D.querySelectorAll(".sl-ev-toast:not(.out)").forEach(function (o) { up += o.offsetHeight + 8; });
-    t.style.bottom = (22 + up) + "px";
-    D.body.appendChild(t); setTimeout(function () { t.classList.add("out"); setTimeout(function () { t.remove(); }, 400); }, ms || 4200);
+    var show = function () {
+      // several at once stack upwards instead of covering each other
+      var up = 0; D.querySelectorAll(".sl-ev-toast:not(.out)").forEach(function (o) { up += o.offsetHeight + 8; });
+      t.style.bottom = (22 + up) + "px";
+      D.body.appendChild(t); setTimeout(function () { t.classList.add("out"); setTimeout(function () { t.remove(); }, 400); }, ms || 4200);
+    };
+    // H9 (OPEN, 5 Dec 2026): a toast that answers what you just did shows at once; one that comes by itself (an achievement earned
+    // in the background, a reward) is kept quietly and shown once the opening is over and you are not busy (the app's SL_whenQuiet)
+    if (window.SL_whenQuiet) window.SL_whenQuiet(show, true); else show();
     return t;
   };
   // the subscriber early-access welcome (config.js event.earlyNote) - with an apology that it came so late. Never in
