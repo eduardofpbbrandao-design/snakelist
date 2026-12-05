@@ -33,3 +33,20 @@ third-party music are used: **the music and sound effects are original**, made f
 ## Photos and fonts
 The wildlife intro uses SnakeList's own opening photos (CC BY family licences, listed in `wild.json` and credited on screen
 and on the end credits; see `data/photo-licences.json`). Typeface: Outfit, SIL Open Font License (`events/fonts/OFL.txt`).
+
+## v2 - "SNAKELIST - THE FIRST OFFICIAL UPDATE FILM"
+`W=/tmp/claude-0/s/567477170536/scratchpad/video2`
+1. Serve the worktree: `python3 -m http.server 8979 --bind 127.0.0.1`
+2. Capture (one browser at a time; `DSF=2` = 2880x1620 frames for scenes the edit pushes into):
+   `PORT=8979 FRAMES=$W/frames DSF=2 node video/capture/<script>.js` for s04-map, s06-sightings, s07-quiz, s08-camera,
+   s11-achievements, s12-cabin, s12b-advent, s13-plus, s14-newyear; `DSF=1.3333333` for s00-home and s10-spot;
+   s01/s02/s03/s04 flat/s05/s09 are v1 frames (copied from the v1 work folder) - re-run their scripts to refresh them.
+3. `node video/cards-v2.js $W/cards` - every title, lower third, credit card, the thumbnail and the short's cards.
+4. `python3 video/music2.py $W/audio video/timeline-v2.json` - the v2 score.
+5. `python3 video/edit.py $W --tl video/timeline-v2.json` (or `--only a,b` then `--join`) -> `$W/snakelist-official-film-v2.mp4`.
+6. `python3 video/short.py $W --tl video/timeline-short-v2.json` -> `$W/snakelist-short-v2.mp4`.
+7. `bash video/deliver.sh $W` - web copies (1080p, 720p, poster) in `$W/web/`, and the checks + contact sheets.
+
+Re-capturing a scene after an app change (e.g. the rebuilt Christmas Cabin): run its script, re-render that scene with
+`--only <scene>`, then `--join`, then `deliver.sh`. Christmas = s12-cabin.js + s12b-advent.js (scene "christmas"),
+New Year = s14-newyear.js ("newyear"), Plus = s13-plus.js ("plus"), homepage = s00-home.js ("home").
