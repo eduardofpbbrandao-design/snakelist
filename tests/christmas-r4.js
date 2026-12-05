@@ -196,7 +196,7 @@ function logicTests() {
       ok(m.groups.join('|') === 'In your Cabin|Fireplace|The room|Sound', vp + ': the controls are in labelled groups (' + m.groups.join(', ') + ')');
       ok(m.labels.join('|') === 'Christmas music|Fireplace', vp + ': the two volume sliders are labelled');
       ok(/^2 logs in the basket/.test(m.logs), vp + ': the log count is said in words (' + m.logs + ')');
-      ok(m.hot === 3, vp + ': the tree, the fire and the log basket can be focused and pressed');
+      ok(m.hot === 4, vp + ': the tree, the fire, the log basket and the collection cabinet can be focused and pressed (H13 added the cabinet)');
       if (vp === 'desktop') {
         for (const want of ['1 log', '0 logs']) { await p.focus('#xm-cabin .xc-hot-fire'); await p.keyboard.press('Enter'); await p.waitForFunction((w) => document.querySelector('#xm-cabin .xc-logs').textContent.trim().indexOf(w) === 0, want, { timeout: 5000 }).catch(() => {}); }
         const lt = await p.textContent('#xm-cabin .xc-logs');

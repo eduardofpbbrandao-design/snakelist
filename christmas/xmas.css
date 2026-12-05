@@ -784,6 +784,87 @@ html.sl-calm .xc-fx { animation: none !important; }
 .xc-new-go { grid-column: 1 / -1; justify-self: stretch; }
 @media (min-width: 641px) and (max-width: 979px) { .xc-new { grid-template-columns: auto 1fr auto; } .xc-new-go { grid-column: auto; } }
 
+/* ============ H13 (5 Dec 2026): the Cabin you walk into ============
+   The room is a wide panorama (1600 x 600) seen through the stage like a window: the stage has its own shape (square-ish
+   on a phone, wide on a tablet, filling the card on a computer, the whole screen in full screen) and the camera
+   (.xc-cam, moved by cabin.js with one transform) shows part of the room at a time - look left to the reading corner
+   and the cabinet, right to the front door. Nothing letterboxes: no empty bands above or below the room. */
+.xc-stage { aspect-ratio: 1 / 1; max-height: 72vh; max-height: 72svh; width: 100%; isolation: isolate; outline: none; }
+.xc-stage:focus-visible { box-shadow: inset 0 0 0 3px #F1DDA8; }
+@media (min-width: 560px) { .xc-stage { aspect-ratio: 16 / 10; } }
+@media (min-width: 980px) {
+  .xc-room .xc-stage { aspect-ratio: auto; align-self: stretch; max-height: none; min-height: clamp(440px, calc(100vh - 300px), 600px); }
+}
+.xc-view { position: absolute; inset: 0; transform-origin: 50% 55%; }
+.xc-cam { position: absolute; left: 0; top: 0; aspect-ratio: auto; transform-origin: 0 0; will-change: transform; }
+.xc.xc-full .xc-cam { width: auto; }
+.xc-camsmooth { transition: none; }
+.xc-fg { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.xc-fg img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+/* the corners of the view fall into shadow, like looking into a firelit room */
+.xc-vig { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 46%, transparent 58%, rgba(10,5,2,.42) 100%), linear-gradient(rgba(10,5,2,.25), transparent 14%); }
+/* the Advent rewards stand on the mantel (the panorama's percentages) */
+.xc-stage .sl-ev-shelf, .xc.xc-full .xc-stage .sl-ev-shelf { left: 57.25%; width: 20.625%; bottom: 50%; }
+.xc-fx-fire { background:
+  radial-gradient(12.5% 7.3% at 67.5% 80.7%, rgba(255,150,60,.38), transparent),
+  radial-gradient(9.4% 19.7% at 67.5% 62.7%, rgba(255,150,60,.3), transparent),
+  radial-gradient(9.4% 2.5% at 67.5% 56.3%, rgba(255,170,80,.34), transparent),
+  radial-gradient(9.4% 3.7% at 60% 90.3%, rgba(255,150,60,.24), transparent),
+  radial-gradient(26.25% 70% at 67.5% 71%, rgba(255,176,74,.26), rgba(255,140,42,.08) 30%, transparent 70%); }
+.xc-fx-tree { background: radial-gradient(14.4% 6.3% at 47% 88.7%, rgba(255,214,140,.26), transparent), radial-gradient(14.4% 43% at 47% 50%, rgba(255,214,140,.1), transparent 75%); }
+
+/* look left / right: quiet arrows at the room's sides (they fade at the room's ends) */
+.xc-look { position: absolute; top: 50%; z-index: 2; width: 40px; height: 64px; margin-top: -32px; padding: 0; border: 0; cursor: pointer; display: grid; place-items: center;
+  color: #FFF8ED; background: rgba(14,10,6,.38); border: 1px solid rgba(255,248,237,.16); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  transition: opacity .3s, background-color .2s; }
+.xc-look-l { left: 0; border-left: 0; border-radius: 0 12px 12px 0; }
+.xc-look-r { right: 0; border-right: 0; border-radius: 12px 0 0 12px; }
+.xc-look.xc-off { opacity: 0; pointer-events: none; }
+@media (hover: hover) { .xc-look:hover { background: rgba(14,10,6,.62); } }
+.xc-look:focus-visible { outline: 3px solid #F1DDA8; outline-offset: -3px; }
+.xc-entering .xc-look, .xc-entering .xc-lookhint { opacity: 0; pointer-events: none; }
+@media (max-width: 640px) { .xc-look { width: 32px; height: 52px; margin-top: -26px; } }
+
+/* the fire's roar when a log goes on: a lift of the flames, not a jump */
+@keyframes xc-roar { 0% { transform: scale(1); filter: none; } 22% { transform: scale(1.06, 1.14); filter: brightness(1.28) saturate(1.1); } 100% { transform: scale(1); filter: none; } }
+/* the collection complete: a slow fall of golden light, not confetti everywhere */
+.xc-celebrate { background: radial-gradient(circle at 50% 42%, rgba(255,226,160,.28), rgba(10,26,18,.55) 70%); }
+.xc-celebrate i, .xc-celebrate i:nth-child(3n), .xc-celebrate i:nth-child(3n+1) { width: 5px; height: 5px; border-radius: 50%; background: #F6E2A8; box-shadow: 0 0 8px 2px rgba(255,214,140,.55); opacity: .85; }
+
+/* ---- the entrance: outside in the snow, the door opens, in we go ---- */
+.xc-entry { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; background: #0b1420; contain: strict; }
+.xc-ext { position: absolute; will-change: transform; }
+.xc-ext-pic { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.xc-ext-door { position: absolute; transform-origin: 0 50%; backface-visibility: visible; }
+.xc-ext-door svg { display: block; width: 100%; height: 100%; filter: drop-shadow(4px 0 6px rgba(0,0,0,.5)); }
+.xc-ext-spill { position: absolute; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(50% 100% at 50% 0, rgba(255,196,116,.75), rgba(255,160,70,.25) 55%, transparent 100%); }
+.xc-ext-lamp { position: absolute; width: 9%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255,206,130,.55), rgba(255,170,80,.18) 45%, transparent); animation: xc-elamp 2.6s ease-in-out infinite; }
+.xc-ext-lamp + .xc-ext-lamp { animation-delay: -1.3s; }
+@keyframes xc-elamp { 0%, 100% { opacity: .85; } 40% { opacity: 1; } 70% { opacity: .75; } }
+.xc-ext-smoke { position: absolute; width: 6%; aspect-ratio: 1 / 3; translate: -50% -100%; }
+.xc-ext-smoke i { position: absolute; left: 30%; bottom: 0; width: 40%; aspect-ratio: 1; border-radius: 50%; background: rgba(220,226,236,.32); filter: blur(4px); animation: xc-esmoke 3.6s linear infinite; }
+.xc-ext-smoke i:nth-child(2) { animation-delay: -1.2s; } .xc-ext-smoke i:nth-child(3) { animation-delay: -2.4s; }
+@keyframes xc-esmoke { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(60%, -560%) scale(2.2); opacity: 0; } }
+.xc-ext-snow { position: absolute; inset: 0; }
+.xc-ext-snow i { position: absolute; top: -8px; width: calc(4px * var(--s)); height: calc(4px * var(--s)); border-radius: 50%; background: #fff; opacity: .85;
+  animation: xc-esnow var(--d) linear var(--o) infinite; }
+@keyframes xc-esnow { to { transform: translate(24px, calc(100cqh + 20px)); } }
+.xc-ext-snow { container-type: size; }
+.xc-entry-skip { pointer-events: auto; position: absolute; right: 12px; bottom: 12px; z-index: 2; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  font: 600 14px/1 Inter, sans-serif; color: #FFF8ED; background: rgba(14,10,6,.55); border: 1px solid rgba(255,248,237,.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@media (hover: hover) { .xc-entry-skip:hover { background: rgba(14,10,6,.8); } }
+.xc-entry-skip:focus-visible { outline: 3px solid #F1DDA8; outline-offset: 2px; }
+.xc-entry-quick .xc-entry-skip { display: none; }
+@media (prefers-reduced-motion: reduce) { .xc-entry { display: none; } }
+html.sl-calm .xc-entry { display: none; }
+/* the treasure hunt's hidden things in the panorama: the same size in the room as before (3.1% of the old 1000-wide view) */
+.xc-cam .xc-hunt .xt-hid { width: 1.94%; }
+/* the stage never scrolls itself (focusing something at the room's edge used to slide the whole view and its buttons) */
+.xc-stage { overflow: clip; }
+
 /* SnakeList - Christmas Tasks panel and games (H15, 5 Dec 2026; tools/christmas/tasks.js). Built into christmas/xmas.css.
    The festive palette of the Christmas pieces (pine, cranberry, gold, snow); calm motion only - a short fade and rise,
    never a bounce - and nothing moves at all with reduced motion. */

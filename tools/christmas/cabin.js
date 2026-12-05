@@ -4,9 +4,10 @@
    The task progress comes from things people really do in SnakeList: the app's own quiz counters (sl-quiz-rounds,
    sl-quiz-correct - the same numbers the Achievements use), the species pages and species boxes opened, the
    Compare panel, the 3D viewer and the Want to see / seen lists. Nothing here changes how SnakeList itself works.
-   The room itself is a picture painted at build time (xmas-cabin.webp, tools/christmas_art.py cabin_svg); the
-   living parts - fire, lights, snow outside, the tree's decorations, stockings, presents, logs - are drawn over it
-   at the places in XM_ART.cabin. */
+   The room itself is a picture painted at build time (xmas-cabin.webp, plus the nearest furniture in
+   xmas-cabin-fg.webp and the outside of the cabin for the entrance in xmas-cabin-out[-day].webp - all from
+   tools/christmas_cabin_art.py); the living parts - fire, lights, snow outside, the tree's decorations, stockings,
+   presents, logs, the collection cabinet - are drawn over it at the places in XM_ART.cabin. */
 (function () {
   "use strict";
   var XM = window.XM || {}, D = document, ART = (window.XM_ART || {}).cabin || {};
@@ -88,6 +89,11 @@
     "orn-mini":      { cat: "ornament", name: "Mini present", col: "red" },
     "orn-silver":    { cat: "ornament", name: "Silver serpent", advent: 17 },
     "orn-plus":      { cat: "ornament", name: "Your Plus snake", plus: true },
+    // H13 (5 Dec 2026): original SnakeList decorations - a golden snake egg for everyone, the others in the daily presents
+    "orn-egg":       { cat: "ornament", name: "Golden snake egg", free: true },
+    "orn-camera":    { cat: "ornament", name: "Wildlife camera" },
+    "orn-emerald":   { cat: "ornament", name: "Emerald serpent" },
+    "orn-scales":    { cat: "ornament", name: "Snake-scale bauble", col: "green" },
     "stock-plain":   { cat: "stocking", name: "Classic red stockings", free: true },
     "stock-knit":    { cat: "stocking", name: "Cranberry knit stockings" },
     "stock-flake":   { cat: "stocking", name: "Snowflake stockings" },
@@ -142,7 +148,7 @@
      moment the door's tasks arrive (S.daily[door].b, the counts then), so old quiz answers don't finish them at once.
      A daily present holds the next decoration or colour you don't have yet (DAILY_GIFTS), or, once you have them all,
      logs for the fire. Finished / opened are kept like every task's: joined with the account, never given twice. */
-  var DAILY_GIFTS = ["col-blue", "orn-star", "col-silver", "col-purple", "orn-pearl", "col-pink", "col-copper", "orn-mini", "col-teal", "col-ice", "col-white", "col-midnight"];
+  var DAILY_GIFTS = ["col-blue", "orn-star", "orn-camera", "col-silver", "orn-emerald", "col-purple", "orn-pearl", "orn-scales", "col-pink", "col-copper", "orn-mini", "col-teal", "col-ice", "col-white", "col-midnight"];
   function cnt(k) { return (S.cnt && S.cnt[k]) || 0; }
   function snap() { return { qr: num("sl-quiz-rounds"), qc: num("sl-quiz-correct"), sp: S.species.length, col: cnt("col"), bcol: cnt("bcol"), logs: cnt("logs"), rec: cnt("rec"), look: cnt("look"), op: openedAll(), want: S.want || 0 }; }
   function since(d, k, v) { var b = (S.daily[d] && S.daily[d].b) || {}; return Math.max(0, v - (b[k] || 0)); }
@@ -423,12 +429,32 @@
     "orn-star": function () { var c = colOf("orn-star"); return cap(-1, 4) + '<g transform="translate(0 15)">' + facetStar(11, 4.6, c) + "</g>"; },
     "orn-pearl": function () { var c = colOf("orn-pearl"), f = c === "white" ? "xcg-pearl" : "xcg-" + c; return cap(1, 4.6) + '<path d="M0 5.6C4.4 11 8 16.4 8 21.2a8 8 0 0 1-16 0C-8 16.4-4.4 11 0 5.6z" fill="url(#' + f + ')"/>' +
       '<path d="M0 5.6C4.4 11 8 16.4 8 21.2a8 8 0 0 1-16 0C-8 16.4-4.4 11 0 5.6z" fill="url(#xcg-rim)"/><ellipse cx="-3" cy="16" rx="2.2" ry="3.6" transform="rotate(20 -3 16)" fill="url(#xcg-spec)"/><circle cx="-3.4" cy="14.6" r=".8" fill="#fff"/>'; },
+    /* H13: the new SnakeList decorations */
+    // a golden snake egg (long and soft-shelled, like a real one), cracked at the top with a tiny gold snake peeking out
+    "orn-egg": function () { return cap(1, 4.6) + '<ellipse cy="18.5" rx="8.2" ry="12.6" fill="url(#xcm-gold)"/><ellipse cy="18.5" rx="8.2" ry="12.6" fill="url(#xcg-rim)"/>' +
+      '<path d="M-6.4 11.6l2.6 1.8 1.8-2.6 2.4 2.2 2-2.4 2.2 1.6" stroke="#7a5414" stroke-width=".9" fill="none" stroke-linejoin="round"/>' +
+      '<path d="M-1 11.2c-.6-3.4 1.6-5.6 4.2-5.2 2.4.4 3 2.6 1.6 3.6" stroke="#f3d27a" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="3.6" cy="6.6" r=".75" fill="#3a2404"/>' +
+      '<ellipse cx="-3" cy="15" rx="2" ry="4.2" transform="rotate(18 -3 15)" fill="url(#xcg-spec)"/><circle cx="-3.4" cy="13.2" r=".8" fill="#fff"/>'; },
+    // a little wildlife (trail) camera in bark camouflage: its glass lens catching the light, the red "recording" light
+    "orn-camera": function () { return cap(-1, 5) + '<rect x="-9.5" y="3" width="19" height="23" rx="3.6" fill="#4b5a35"/><path d="M-9 8c4-1 6 2 10 0s6-2 8.5 0M-9 17c3 1 5-2 9 0s6 1 9.5-1" stroke="#2f3a22" stroke-width="2.2" fill="none" opacity=".8"/>' +
+      '<path d="M-6 23c3-1 5 1 8 0" stroke="#6b5a34" stroke-width="2" fill="none"/><rect x="-9.5" y="3" width="19" height="23" rx="3.6" fill="url(#xcg-sshine)"/>' +
+      '<circle cy="14" r="5.6" fill="#1a1c1e"/><circle cy="14" r="4" fill="url(#xcg-blue)"/><circle cy="14" r="4" fill="url(#xcg-glass)"/><circle cx="-1.4" cy="12.6" r="1.1" fill="#fff"/>' +
+      '<circle cx="5.6" cy="6.6" r="1.2" fill="#ff4d4d"/><circle cx="5.6" cy="6.6" r="2.4" fill="#ff4d4d" opacity=".25"/><rect x="-5.4" y="5.4" width="6" height="2.4" rx=".8" fill="#2a3020"/>'; },
+    // the SnakeList snake as an emerald: deep green glass with a jewel's sparkle
+    "orn-emerald": function () { return snakeG("#2bc47e", "#0a5a34", .235, { eye: "#04170c", shine: 1 }) + '<path d="M9 4l1.1 2.6 2.6 1.1-2.6 1.1L9 11.4 7.9 8.8 5.3 7.7l2.6-1.1z" fill="#fff" opacity=".9"/>'; },
+    // a glass bauble in the pattern of a snake's skin: rows of overlapping scales over the colour
+    "orn-scales": function () {
+      var c = colOf("orn-scales"), r = 10.4, cy = 7 + r, sc = "", id = "xc-scl" + (++PID);
+      for (var row = -3; row <= 3; row++) for (var k = -3; k <= 3; k++) { var x = k * 5.2 + (row % 2 ? 2.6 : 0), y = cy + row * 3.6; sc += "M" + (x - 2.6).toFixed(1) + " " + y.toFixed(1) + "q2.6 3.6 5.2 0"; }
+      return ball(c, r, false, 3) + '<clipPath id="' + id + '"><circle cy="' + cy + '" r="' + (r - .4) + '"/></clipPath><path clip-path="url(#' + id + ')" d="' + sc + '" fill="none" stroke="' + dim(PAL[c][0], .5) + '" stroke-width=".9" opacity=".55"/>' +
+        '<ellipse cx="' + (-r * .34).toFixed(1) + '" cy="' + (cy - r * .38).toFixed(1) + '" rx="' + (r * .38).toFixed(1) + '" ry="' + (r * .24).toFixed(1) + '" transform="rotate(-38 ' + (-r * .34).toFixed(1) + " " + (cy - r * .38).toFixed(1) + ')" fill="url(#xcg-spec)"/>'; },
     "orn-mini": function () { var c = PAL[colOf("orn-mini")][0]; return '<path d="M0 0V6" stroke="#e2c77e" stroke-width=".7"/><rect x="-8" y="10" width="16" height="15" rx="1.6" fill="' + c + '"/><rect x="-9" y="7" width="18" height="5" rx="1.4" fill="' + lit(c, .12) + '"/>' +
       '<rect x="-8" y="10" width="16" height="15" rx="1.6" fill="url(#xcg-sshine)"/><rect x="-1.4" y="7" width="2.8" height="18" fill="url(#xcm-gold)"/><path d="M0 7c-3-4.6-7.4-2.4-4.6.4zM0 7c3-4.6 7.4-2.4 4.6.4z" fill="none" stroke="url(#xcm-gold)" stroke-width="1.6"/>'; }
   };
   // the room each ornament takes on the tree (w x h from where it hangs) - for spacing, so nothing overlaps
   var OBOX = { "orn-bell": [22, 27], "orn-candy": [35, 35], "orn-snake": [35, 35], "orn-ginger": [35, 35], "orn-glow": [42, 43], "orn-silver": [35, 35], "orn-plus": [42, 43], "orn-flake": [27, 29],
-    "orn-cone": [19, 32], "orn-icicle": [10, 33], "orn-globe": [22, 30], "orn-hat": [22, 27], "orn-star": [24, 27], "orn-pearl": [17, 30], "orn-mini": [19, 26] };
+    "orn-cone": [19, 32], "orn-icicle": [10, 33], "orn-globe": [22, 30], "orn-hat": [22, 27], "orn-star": [24, 27], "orn-pearl": [17, 30], "orn-mini": [19, 26],
+    "orn-egg": [17, 32], "orn-camera": [19, 27], "orn-emerald": [35, 35], "orn-scales": [21, 29] };
   // a faceted star: every point lit on one side and in shade on the other
   function facetStar(R, r, c) {
     var pts = [], s = "", light = c === "aurora" ? "url(#xcg-aurora)" : lit(PAL[c][0], .45), dark = c === "aurora" ? "#4a2fa0" : dim(PAL[c][0], .3), mid = c === "aurora" ? "#3cc7a8" : PAL[c][0];
@@ -510,6 +536,10 @@
      repaints. No SVG blur filters on anything that moves. All of it sits in one "camera" (.xc-cam) that you can move to
      look around the room. */
   var C = { root: null, svg: null, l1: null, cam: null };
+  /* H13 (5 Dec 2026): the room is a wide panorama - x from -300 to 1300 (the old 1000 x 600 view is its middle, so every
+     place things are drawn keeps its coordinates), y from 0 to 600. ROOM = [x, y, width, height]. */
+  var ROOM = ART.room || [0, 0, 1000, 600], RW = ROOM[2], CABR = ART.cab || null;
+  function px(x) { return ((x - ROOM[0]) / RW * 100).toFixed(4); }
   // the tip of a pine branch drawn over an ornament's hook, so every ornament hangs from a branch (not in the air)
   var TWIGS = {};
   function twig(y) {
@@ -583,13 +613,21 @@
       '<path d="M112 201H322M217 96V306" stroke="#4a2c15" stroke-width="9"/><path d="M104 88L116 100L116 302L104 314Z" fill="#2a1709" opacity=".85"/></g>';
     return s;
   }
+  // H13: the front door's little arched window by day (the painted room shows it by night)
+  function doorDay(w) {
+    var x0 = w[0], y0 = w[1], x1 = w[2], y1 = w[3], rx = (x1 - x0) / 2;
+    return '<g class="xc-daywin"><clipPath id="xc-dwclip"><path d="M' + x0 + " " + y1 + "V" + (y0 + 22) + "A" + rx + " 22 0 0 1 " + x1 + " " + (y0 + 22) + "V" + y1 + 'Z"/></clipPath>' +
+      '<g clip-path="url(#xc-dwclip)"><rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" fill="url(#xc-dsky)"/><path d="M' + x0 + " " + (y1 - 18) + "Q" + (x0 + rx) + " " + (y1 - 28) + " " + x1 + " " + (y1 - 16) + "V" + y1 + "H" + x0 + 'Z" fill="#fff"/>' +
+      '<path d="M' + (x0 + 10) + " " + (y1 - 18) + 'l8 -24 8 24z" fill="#2f6b4f"/><path d="M' + (x1 - 22) + " " + (y1 - 20) + 'l6 -18 6 18z" fill="#24583f"/></g>' +
+      '<path d="M' + (x0 + rx) + " " + y0 + "V" + y1 + "M" + x0 + " " + (y0 + 40) + "H" + x1 + '" stroke="#3b2210" stroke-width="3"/></g>';
+  }
   function isDay(d) { var h = (d || new Date()).getHours(); return h >= 7 && h < 17; }
   function scene() {
     var A = ART, W = A.win || [112, 96, 322, 306], f = A.fire || [780, 446], fx = f[0], fy = f[1], i, snow = "", bk = A.basket || [902, 470];
     for (i = 0; i < 46; i++) snow += '<circle class="xc-sn" style="--d:' + (5 + (i * 7) % 6) + "s;--o:-" + ((i * 1.37) % 7).toFixed(2) + "s;--dx:" + (((i * 13) % 9) - 4) + 'px" cx="' + (W[0] + (i * 37.3) % (W[2] - W[0])).toFixed(1) + '" cy="' + (W[1] - 10) + '" r="' + (0.9 + (i % 3) * .55) + '"/>';
     // the moving layer: the view outside and its snow, the fire, the tree's garland and fairy lights, the mistletoe
     // the moving things, each in its own small picture so a flicker repaints only its own corner of the room
-    var sv = function (cls, x, y, w, h, body) { return '<svg class="xc-l xc-l-' + cls + '" viewBox="' + [x, y, w, h].join(" ") + '" style="left:' + x / 10 + "%;top:" + y / 6 + "%;width:" + w / 10 + "%;height:" + h / 6 + '%" aria-hidden="true" focusable="false">' + body + "</svg>"; };
+    var sv = function (cls, x, y, w, h, body) { return '<svg class="xc-l xc-l-' + cls + '" viewBox="' + [x, y, w, h].join(" ") + '" style="left:' + px(x) + "%;top:" + y / 6 + "%;width:" + (w / RW * 100).toFixed(4) + "%;height:" + h / 6 + '%" aria-hidden="true" focusable="false">' + body + "</svg>"; };
     var l1 = '<svg class="xc-l xc-l-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
       '<clipPath id="xc-wclip"><rect x="' + W[0] + '" y="' + W[1] + '" width="' + (W[2] - W[0]) + '" height="' + (W[3] - W[1]) + '"/></clipPath>' +
       '<linearGradient id="xc-dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa8dc"/><stop offset=".6" stop-color="#a9d0f0"/><stop offset="1" stop-color="#e2f0fa"/></linearGradient>' +
@@ -609,9 +647,11 @@
       '<path class="xc-f2" d="M752 446Q748 420 764 404Q766 424 778 428Q778 402 794 392Q796 420 804 430Q810 440 800 446z" fill="url(#xc-flame2)"/>' +
       '<path class="xc-f3" d="M764 446Q762 432 772 424Q776 436 784 436Q788 426 796 422Q800 438 792 446z" fill="#fff3c4" opacity=".9"/></g>' +
       '<g class="xc-sparks"></g>') +
-      sv("tree", 236, 50, 432, 460, '<g class="xc-ribbon"></g><g class="xc-tlights"></g>') + sv("mist", MX - 70, 0, 140, 160, mistletoe());
+      sv("tree", 236, 50, 432, 460, '<g class="xc-ribbon"></g><g class="xc-tlights"></g>') + sv("mist", MX - 70, 0, 140, 160, mistletoe()) +
+      // H13: the little window in the front door shows the day too
+      (ART.doorwin ? sv("dwin", ART.doorwin[0], ART.doorwin[1], ART.doorwin[2] - ART.doorwin[0], ART.doorwin[3] - ART.doorwin[1], doorDay(ART.doorwin)) : "");
     // the touchable layer: decorations, presents, stockings, logs, and the tree / fire / basket
-    var l2 = '<svg class="xc-svg" viewBox="0 0 1000 600" role="img" aria-label="A log cabin with a Christmas tree, a stone fireplace and snow outside the window">' +
+    var l2 = '<svg class="xc-svg" viewBox="' + [ROOM[0], ROOM[1], ROOM[2], ROOM[3]].join(" ") + '" preserveAspectRatio="none" role="img" aria-label="A log cabin: a Christmas tree, a stone fireplace with stockings, a reading corner with an armchair and a cabinet of your decorations, the front door, and snow outside the window">' +
       '<defs><radialGradient id="xc-pshade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#140a04" stop-opacity=".62"/><stop offset=".6" stop-color="#140a04" stop-opacity=".3"/><stop offset="1" stop-color="#140a04" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="xc-sheen" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE2A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE2A0" stop-opacity=".25"/></radialGradient></defs>' +
       '<g class="xc-basket-logs" transform="translate(' + bk.join(" ") + ')"></g>' +
@@ -621,10 +661,16 @@
       hot("tree", "Decorate the tree", "M" + 452 + " 54L" + 640 + " 470H" + 262 + "Z", 452, 34) +
       hot("fire", "The fire: add a log", "M" + (fx - 86) + " " + (fy + 6) + "V" + (fy - 74) + "Q" + fx + " " + (fy - 130) + " " + (fx + 86) + " " + (fy - 74) + "V" + (fy + 6) + "Z", fx, fy + 36) +
       hot("basket", "The log basket", "M" + (bk[0] - 12) + " " + (bk[1] + 14) + "h112v76h-112Z", bk[0] + 44, bk[1] + 4) +
+      // H13: the collectibles cabinet in the reading corner shows what you have earned (pressing it opens My decorations)
+      (CABR ? '<g class="xc-collect" aria-hidden="true"></g>' + hot("cabinet", "Your collection: see all your decorations", "M" + CABR[0] + " " + (CABR[1] - 40) + "H" + CABR[2] + "V" + CABR[3] + "H" + CABR[0] + "Z", (CABR[0] + CABR[2]) / 2, CABR[1] - 54) : "") +
       '<g class="xc-stockings"></g><g class="xc-presents"></g>' +
       '</svg>';
-    return '<div class="xc-cam"><img class="xc-pic" src="' + XM.asset("xmas-cabin.webp") + '" alt="" width="1000" height="600" decoding="async" draggable="false">' + l1 +
-      '<div class="xc-fx xc-fx-fire" aria-hidden="true"></div><div class="xc-fx xc-fx-tree" aria-hidden="true"></div>' + l2 + "</div>";
+    // H13: the room (a wide picture), the moving things, the warm light, the nearest furniture (its own picture, which
+    // slides a little faster as you look around), then everything you can touch. .xc-view is what the entrance moves.
+    return '<div class="xc-view"><div class="xc-cam"><img class="xc-pic" src="' + XM.asset("xmas-cabin.webp") + '" alt="" width="1600" height="600" decoding="async" draggable="false">' + l1 +
+      '<div class="xc-fx xc-fx-fire" aria-hidden="true"></div><div class="xc-fx xc-fx-tree" aria-hidden="true"></div>' +
+      '<div class="xc-fg" aria-hidden="true"><img src="' + XM.asset("xmas-cabin-fg.webp") + '" alt="" width="1600" height="600" decoding="async" draggable="false"></div>' + l2 + "</div></div>" +
+      '<div class="xc-vig" aria-hidden="true"></div>';
   }
 
   /* ---------------- decorations on the tree ----------------
@@ -696,7 +742,42 @@
     }).join("");
     var tp = A.top || [452, 62];
     C.svg.querySelector(".xc-topper").innerHTML = d.topper && d.topper !== "top-none" && have(d.topper) ? '<g transform="translate(' + tp[0] + " " + (tp[1] + 6) + ')">' + topperG(d.topper) + "</g>" : "";
-    renderStockings(); renderPresents(); renderLogs(); lightsOpt();
+    renderStockings(); renderPresents(); renderLogs(); renderCollection(); renderHunt(); lightsOpt();
+  }
+  /* H13: the treasure hunt (tools/christmas/tasks.js) in the wider room. tasks.js gives each hidden thing a spot in the
+     old 1000 x 600 picture (still the middle of the panorama, so its spots stay right); a few of them move out into the
+     room's new corners - the top of the cabinet, the armchair, the coat hooks, the bench and the boots by the door - so
+     looking around is part of the hunt. The buttons keep tasks.js's own class (.xt-hid), so a tap counts as before. */
+  var HUNT = [], HUNT_MOVE = { "40,250": [-130, 62], "82,392": [-60, 505], "950,528": [1140, 590], "935,400": [1240, 392], "868,290": [1252, 262] };
+  window.SL_XMAS_CABIN_HUNT = function (items) { HUNT = items || []; renderHunt(); };
+  function renderHunt() {
+    if (!C.cam) return;
+    var lay = C.cam.querySelector(".xc-hunt");
+    if (!lay) { lay = D.createElement("div"); lay.className = "xt-hunt xc-hunt"; C.cam.appendChild(lay); }
+    lay.innerHTML = HUNT.map(function (o) {
+      var at = HUNT_MOVE[o.x + "," + o.y] || [o.x, o.y];
+      return '<button type="button" class="xt-hid" data-hid="' + esc(o.id) + '" style="left:' + px(at[0]) + "%;top:" + (at[1] / 6).toFixed(3) + '%" aria-label="Something hidden: ' + esc(o.name) + '">' + o.svg + "</button>";
+    }).join("");
+  }
+  /* H13: the collectibles cabinet - the decorations you have earned (not the ones everyone starts with) stand on its lit
+     glass shelves, newest first, three to a shelf; an empty place keeps a little wooden stand for the next one. */
+  function renderCollection() {
+    var g = C.svg && C.svg.querySelector(".xc-collect"); if (!g || !CABR) return;
+    var sh = ART.shelves || [170, 236, 302], x0 = CABR[0] + 12, x1 = CABR[2] - 12, n = 3, cw = (x1 - x0) / n, sz = Math.min(34, cw - 4);
+    var got = Object.keys(ITEMS).filter(function (k) { var it = ITEMS[k]; return !it.free && it.cat !== "colour" && have(k); })
+      .sort(function (a, b) { return (+S.unlocked[b] || 0) - (+S.unlocked[a] || 0); });
+    var out = "";
+    sh.forEach(function (y, row) {
+      for (var i = 0; i < n; i++) {
+        var k = got[row * n + i], cx = x0 + cw * (i + .5);
+        if (k) out += '<svg x="' + (cx - sz / 2).toFixed(1) + '" y="' + (y - sz - 1).toFixed(1) + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 40 40" overflow="visible">' + thumb(k).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + "</svg>";
+        else out += '<path d="M' + (cx - 7).toFixed(1) + " " + y + "l2-5h10l2 5z" + '" fill="#5a3418" opacity=".55"/>';
+      }
+    });
+    // the glass: a soft reflection over the shelves
+    out += '<path d="M' + (x0 - 2) + " " + (sh[0] - 62) + "l26 0-26 70zM" + (x0 + 34) + " " + (sh[0] - 62) + "l12 0-40 120v-30z" + '" fill="#fff" opacity=".06"/>';
+    g.innerHTML = out;
+    var hc = C.svg.querySelector(".xc-hot-cabinet"); if (hc) hc.setAttribute("aria-label", "Your collection: " + got.length + " earned decoration" + (got.length === 1 ? "" : "s") + " - see them all");
   }
   /* the stockings on the mantel: each one you can press. A stocking holds the present of a finished task (the same
      present that waits under the tree - opening it here or there is the same, once); a little wrapped gift peeks out of
@@ -723,9 +804,10 @@
      4 Dec 2026 (Eduardo: "presents everywhere in the cabin"): under the tree first, then round the room - by the window,
      in front of the hearth, by the log basket - and every spot no task present needs holds a wrapped present just for
      looks. None of the spots touches the tree, the fire, the stockings, the log basket or the buttons. */
+  // H13: the room is wider now - the presents also stand by the window seat, the hearth and the front door
   var PRESENT_PTS = [[372, 541, 54, 40], [522, 547, 58, 44], [318, 553, 42, 30], [596, 551, 44, 32], [432, 557, 44, 32], [652, 561, 40, 28], [270, 565, 40, 28], [480, 567, 38, 26],
-    [72, 590, 48, 36], [700, 522, 38, 28], [130, 597, 44, 32], [850, 530, 36, 26], [188, 590, 40, 30], [748, 598, 44, 30], [102, 541, 36, 26], [806, 597, 40, 28],
-    [160, 551, 34, 24], [214, 541, 32, 24], [870, 597, 36, 24]];
+    [150, 594, 48, 36], [700, 522, 38, 28], [1100, 522, 44, 32], [850, 530, 36, 26], [214, 588, 40, 30], [748, 598, 44, 30], [1040, 566, 40, 28], [806, 597, 40, 28],
+    [160, 546, 34, 24], [226, 538, 32, 24], [1276, 502, 30, 22], [-246, 540, 34, 24], [960, 592, 38, 26]];
   var PCOL = [["#A92E3E", "#E4C57A"], ["#216B45", "#E4C57A"], ["#D8B76A", "#A92E3E"], ["#2E5E8C", "#F3E2B6"], ["#F3E2B6", "#A92E3E"], ["#7A2E5C", "#E4C57A"], ["#C2512E", "#FFF8ED"], ["#1F4D3A", "#C9D7E4"]];
   function pcol(t) { var a = allTasks(), i = a.indexOf(t); return PCOL[(i < 0 ? 0 : i) % PCOL.length]; }
   function lockG(x, y) { return '<g class="xc-lock" transform="translate(' + x + " " + y + ')"><circle r="7.2" fill="rgba(18,12,6,.7)" stroke="rgba(255,248,237,.55)" stroke-width="1"/><rect x="-3.4" y="-.8" width="6.8" height="5.4" rx="1" fill="#FFF8ED"/><path d="M-2-.8v-1.7a2 2 0 0 1 4 0v1.7" stroke="#FFF8ED" stroke-width="1.3" fill="none"/></g>'; }
@@ -799,7 +881,9 @@
     // a compact control area in labelled groups - the Cabin's own things, the fire, the room, the sound
     r.innerHTML = '<div class="xc-head"><h2>' + treeIcon() + ' Christmas Cabin</h2></div>' +
       '<div class="xc-room">' +
-      '<div class="xc-stage">' + scene() +
+      '<div class="xc-stage" tabindex="0" role="group" aria-roledescription="room" aria-label="Your Christmas Cabin. Use the arrow keys or drag to look around the room.">' + scene() +
+      // H13: look left / right - quiet arrows at the sides of the room (gone at the room's ends)
+      '<button type="button" class="xc-look xc-look-l" aria-label="Look left"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="xc-look xc-look-r" aria-label="Look right"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
       '<div class="xc-tools"><button type="button" class="xc-fs" aria-label="Full screen" aria-pressed="false">' + FS_ON + '</button>' +
       '<button type="button" class="xc-zbtn xc-zin" aria-label="Zoom in">+</button><button type="button" class="xc-zbtn xc-zout" aria-label="Zoom out">−</button>' +
       '<button type="button" class="xc-zbtn xc-reset" aria-label="Reset the view" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div>' +
@@ -826,7 +910,7 @@
       panel("xc-dlg-decos", "My decorations", "Choose what goes on your tree. Locked ones come in presents - tap one to see how to get it.") +
       panel("xc-dlg-plus", "Your Plus snake", "A SnakeList Plus decoration: choose any snake species and it hangs on your tree in its own colours.") +
       '<div class="xm-panel-wrap xc-open" role="dialog" aria-modal="true" aria-label="Opening a present" hidden><div class="xm-panel-bg"></div><div class="xm-panel xc-ob"></div></div>';
-    C.root = r; C.svg = r.querySelector(".xc-svg"); C.l1 = r.querySelector(".xc-cam"); C.cam = r.querySelector(".xc-cam"); C.stage = r.querySelector(".xc-stage");
+    C.root = r; C.svg = r.querySelector(".xc-svg"); C.l1 = r.querySelector(".xc-cam"); C.cam = r.querySelector(".xc-cam"); C.stage = r.querySelector(".xc-stage"); C.view = r.querySelector(".xc-view");
     if (XM.audio) XM.audio.panel(r.querySelector(".xc-audio"), { dark: true });
     r.querySelector(".xc-tasks").onclick = function () { showDlg("tasks"); };
     r.querySelector(".xc-decos").onclick = function () { showDlg("decos"); };
@@ -866,81 +950,179 @@
     return r;   // (the room is drawn by openCabin, once)
   }
 
-  /* ---------------- looking round the room ----------------
-     Eduardo, 4 Dec 2026: "you can look around the cabin". Drag (or swipe sideways) to move round the room: the view
-     comes closer and turns a little as you go, never past the room's edges; + and - zoom, the round arrow (or a double
-     tap) puts the view back. The mouse wheel still scrolls the page (only a pinch or Ctrl + wheel zooms). On a phone at
-     the normal view an up-and-down swipe still scrolls the page; zoomed in, every swipe moves the view. */
-  var CAM = { z: 1, x: 0, y: 0 };
-  var ZMAX = 2.4, ZLOOK = 1.45;
-  function camBounds() { var st = C.stage.getBoundingClientRect(), w = st.width, h = st.height; return { mx: Math.max(0, (CAM.z - 1) * w / 2 - (CAM.z > 1 ? w * .02 : 0)), my: Math.max(0, (CAM.z - 1) * h / 2 - (CAM.z > 1 ? h * .02 : 0)), w: w, h: h }; }
-  function applyCam(smooth) {
-    if (!C.cam) return;
-    if (CAM.z <= 1.001) {   // the normal view: nothing to measure (no forced layout)
-      CAM.z = 1; CAM.x = CAM.y = 0; C.cam.classList.toggle("xc-camsmooth", !!smooth); C.cam.style.transform = "";
-      C.root.classList.remove("xc-zoomed"); C.root.querySelector(".xc-reset").hidden = true; C.root.querySelector(".xc-zout").disabled = true; C.root.querySelector(".xc-zin").disabled = false; return;
+  /* ================ H13 (5 Dec 2026): looking round the room ================
+     Eduardo: "the current Cabin is not what I wanted" - you can now really look round a wide room, not just zoom into
+     one picture. The room is a panorama (reading corner and cabinet on the left, the tree and fireplace in the middle,
+     the front door on the right); the view shows as much of it as the screen's shape allows, as tall as the stage.
+     - drag / swipe sideways (or the arrows at the sides, the arrow keys, Shift + wheel, a trackpad's sideways swipe)
+       looks left and right; + and - (pinch, Ctrl + wheel) come closer; the round arrow (or a double tap, 0, Home)
+       goes back to the first view. An up-and-down swipe on a phone still scrolls the page.
+     - the view never goes past the room's edges; it glides to a stop when you let go (a short, soft glide).
+     - the nearest furniture (armchair, lamp, boots) slides a little faster than the room (parallax), so the room
+       has depth.
+     - a decoration, present or stocking reached with the Tab key comes into view by itself.
+     The camera is one transform on .xc-cam (the pictures are never re-drawn at a new size while you move). */
+  var CAM = { z: 1, x: 0, y: 300 };        // x, y: the room point at the middle of the view; z: how close
+  var TGT = { z: 1, x: 0, y: 300 };        // where the view is going
+  var ZMAX = 2.4, VEL = 0, camRAF = 0, camLast = 0, camEase = 0, SZ = { w: 0, h: 0, s: 1 };
+  // the first view: on a wide screen the old view (the tree and the fire), on a narrow one between the tree and the fire
+  function homeX() { var w = SZ.w / SZ.s; return w >= 900 ? 500 : w >= 640 ? 560 : 600; }
+  function measure() {
+    if (!C.stage) return false;
+    var w = C.stage.clientWidth, h = C.stage.clientHeight;
+    if (!w || !h) return false;
+    var s = Math.max(h / ROOM[3], w / RW);
+    if (w !== SZ.w || h !== SZ.h || s !== SZ.s) {
+      var first = !SZ.w; SZ = { w: w, h: h, s: s };
+      C.cam.style.width = (RW * s).toFixed(1) + "px"; C.cam.style.height = (ROOM[3] * s).toFixed(1) + "px";
+      if (first) { CAM.x = TGT.x = homeX(); CAM.y = TGT.y = ROOM[3] / 2; }
     }
-    var b = camBounds();
-    CAM.x = Math.max(-b.mx, Math.min(b.mx, CAM.x)); CAM.y = Math.max(-b.my, Math.min(b.my, CAM.y));
-    // a small turn towards where you look (3D): at most 3.5 degrees, only while zoomed in (so no edge ever shows)
-    var ry = b.mx ? -CAM.x / b.mx * 3.5 : 0, rx = b.my ? CAM.y / b.my * 2.2 : 0;
-    C.cam.classList.toggle("xc-camsmooth", !!smooth);
-    C.cam.style.transform = CAM.z > 1.001 ? "perspective(1400px) translate3d(" + CAM.x.toFixed(1) + "px," + CAM.y.toFixed(1) + "px,0) rotateY(" + ry.toFixed(2) + "deg) rotateX(" + rx.toFixed(2) + "deg) scale(" + CAM.z.toFixed(3) + ")" : "";
-    var z = CAM.z > 1.001; C.root.classList.toggle("xc-zoomed", z);
-    C.root.querySelector(".xc-reset").hidden = !z;
-    C.root.querySelector(".xc-zout").disabled = !z; C.root.querySelector(".xc-zin").disabled = CAM.z >= ZMAX - .01;
+    return true;
   }
+  function clampV(v) {
+    var s = SZ.s * v.z, hw = SZ.w / 2 / s, hh = SZ.h / 2 / s;
+    v.z = Math.max(1, Math.min(ZMAX, v.z));
+    v.x = Math.max(ROOM[0] + hw, Math.min(ROOM[0] + RW - hw, v.x));
+    v.y = Math.max(hh, Math.min(ROOM[3] - hh, v.y));
+    return v;
+  }
+  function drawCam() {
+    var s = SZ.s * CAM.z, tx = SZ.w / 2 - (CAM.x - ROOM[0]) * s, ty = SZ.h / 2 - CAM.y * s;
+    C.cam.style.transform = "translate3d(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px,0) scale(" + CAM.z.toFixed(4) + ")";
+    // parallax: the nearest furniture moves 14% more than the room
+    var d = (CAM.x - homeX()) * s;
+    if (C.fg) C.fg.style.transform = "translate3d(" + (-d * .14 / CAM.z).toFixed(2) + "px,0,0)";
+    var b = clampV({ x: -1e9, y: 0, z: CAM.z }).x, e = clampV({ x: 1e9, y: 0, z: CAM.z }).x;
+    var atL = CAM.x <= b + 2, atR = CAM.x >= e - 2, home = Math.abs(CAM.x - homeX()) < 4 && CAM.z < 1.01;
+    if (atL !== C.atL) { C.atL = atL; C.lookL.classList.toggle("xc-off", atL); C.lookL.tabIndex = atL ? -1 : 0; }
+    if (atR !== C.atR) { C.atR = atR; C.lookR.classList.toggle("xc-off", atR); C.lookR.tabIndex = atR ? -1 : 0; }
+    if (home !== C.home) { C.home = home; C.resetB.hidden = home; }
+    var z = CAM.z > 1.01; if (z !== C.zoomed) { C.zoomed = z; C.root.classList.toggle("xc-zoomed", z); C.zout.disabled = !z; }
+    C.zin.disabled = CAM.z >= ZMAX - .01;
+  }
+  // the view glides to its target: an exponential ease (no bounce), about a quarter of a second
+  function camStep(t) {
+    camRAF = 0;
+    var dt = Math.min(64, camLast ? t - camLast : 16); camLast = t;
+    if (VEL && !C.dragging) { TGT.x += VEL * dt; VEL *= Math.pow(.9, dt / 16); if (Math.abs(VEL) < .005) VEL = 0; clampV(TGT); }
+    var k = 1 - Math.exp(-dt / (camEase || 85));
+    CAM.x += (TGT.x - CAM.x) * k; CAM.y += (TGT.y - CAM.y) * k; CAM.z += (TGT.z - CAM.z) * k;
+    var done = !VEL && Math.abs(TGT.x - CAM.x) < .05 && Math.abs(TGT.y - CAM.y) < .05 && Math.abs(TGT.z - CAM.z) < .0005;
+    if (done) { CAM.x = TGT.x; CAM.y = TGT.y; CAM.z = TGT.z; camLast = 0; C.root.classList.remove("xc-moving"); }
+    drawCam();
+    if (!done) camRAF = requestAnimationFrame(camStep);
+  }
+  function camGo(instant, ease) {
+    if (!measure()) return;
+    clampV(TGT); camEase = ease || 85;
+    if (instant || RM.matches) { if (camRAF) cancelAnimationFrame(camRAF); camRAF = 0; camLast = 0; VEL = 0; CAM.x = TGT.x; CAM.y = TGT.y; CAM.z = TGT.z; drawCam(); return; }
+    C.root.classList.add("xc-moving");
+    if (!camRAF) camRAF = requestAnimationFrame(camStep);
+  }
+  function applyCam(smooth) { camGo(!smooth); }
+  function panBy(dx) { TGT.x += dx; camGo(false, 130); looked(); }
   function zoomBy(f, cx, cy) {
-    var b = camBounds(), z0 = CAM.z, z1 = Math.max(1, Math.min(ZMAX, z0 * f));
-    // keep the point under the fingers / pointer where it is
-    if (cx != null) { var px = cx - b.w / 2, py = cy - b.h / 2; CAM.x = px - (px - CAM.x) * z1 / z0; CAM.y = py - (py - CAM.y) * z1 / z0; }
-    else { CAM.x = CAM.x * z1 / z0; CAM.y = CAM.y * z1 / z0; }
-    CAM.z = z1; if (z1 <= 1.001) { CAM.x = CAM.y = 0; }
-    applyCam(cx == null); if (z1 > 1.001) looked();
+    if (!measure()) return;
+    var z0 = TGT.z, z1 = Math.max(1, Math.min(ZMAX, z0 * f));
+    // keep the room point under the fingers / pointer where it is
+    if (cx != null) { var s0 = SZ.s * z0, s1 = SZ.s * z1, rx = TGT.x + (cx - SZ.w / 2) / s0, ry = TGT.y + (cy - SZ.h / 2) / s0; TGT.x = rx - (cx - SZ.w / 2) / s1; TGT.y = ry - (cy - SZ.h / 2) / s1; }
+    TGT.z = z1; if (z1 <= 1.001) TGT.y = ROOM[3] / 2;
+    camGo(cx != null && !!C.pinching, 120); if (z1 > 1.001) looked();
   }
-  function resetCam(smooth) { CAM.z = 1; CAM.x = CAM.y = 0; applyCam(smooth); }
+  function resetCam(smooth) { VEL = 0; TGT.x = homeX(); TGT.y = ROOM[3] / 2; TGT.z = 1; camGo(!smooth, 160); }
   var LOOKED = false;
   function looked() { lookHint(false, true); if (!LOOKED) { LOOKED = true; bump("look"); } }
+  // bring a room point (a present, a stocking...) into view, if it isn't
+  function showPoint(x, y, pad) {
+    if (!measure()) return;
+    var s = SZ.s * TGT.z, hw = SZ.w / 2 / s, m = (pad || 60);
+    if (x - m < TGT.x - hw) TGT.x = x - m + hw; else if (x + m > TGT.x + hw) TGT.x = x + m - hw; else return;
+    camGo(false, 150);
+  }
   function camera() {
-    var st = C.stage, ptrs = {}, start = null, pinch = null, lastTap = 0;
+    var st = C.stage, ptrs = {}, start = null, pinch = null, lastTap = 0, hist = [];
+    C.fg = st.querySelector(".xc-fg"); C.zin = C.root.querySelector(".xc-zin"); C.zout = C.root.querySelector(".xc-zout"); C.resetB = C.root.querySelector(".xc-reset");
+    C.lookL = st.querySelector(".xc-look-l"); C.lookR = st.querySelector(".xc-look-r");
+    C.lookL.onclick = function () { panBy(-SZ.w / SZ.s / CAM.z * .45); };
+    C.lookR.onclick = function () { panBy(SZ.w / SZ.s / CAM.z * .45); };
     st.addEventListener("pointerdown", function (e) {
-      if (e.target.closest(".xc-tools, .xc-lookhint, .xc-celebrate") || (e.pointerType === "mouse" && e.button !== 0)) return;
+      if (e.target.closest(".xc-tools, .xc-lookhint, .xc-celebrate, .xc-look, .xc-entry-skip") || (e.pointerType === "mouse" && e.button !== 0)) return;
       ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
       var ids = Object.keys(ptrs);
-      if (ids.length === 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]], r = st.getBoundingClientRect(); pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: CAM.z, cx: (a.x + b.x) / 2 - r.left, cy: (a.y + b.y) / 2 - r.top }; start = null; return; }
-      start = { x: e.clientX, y: e.clientY, cx: CAM.x, cy: CAM.y, id: e.pointerId, moved: false };
+      if (ids.length === 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]], r = st.getBoundingClientRect(); pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: TGT.z, cx: (a.x + b.x) / 2 - r.left, cy: (a.y + b.y) / 2 - r.top }; start = null; C.pinching = true; return; }
+      measure(); VEL = 0;
+      start = { x: e.clientX, y: e.clientY, cx: TGT.x, cy: TGT.y, id: e.pointerId, moved: false };
+      hist = [[e.timeStamp, e.clientX]];
     });
     st.addEventListener("pointermove", function (e) {
       if (!ptrs[e.pointerId]) return;
       ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
-      if (pinch) { var ids = Object.keys(ptrs); if (ids.length < 2) return; var a = ptrs[ids[0]], b = ptrs[ids[1]]; zoomBy(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(20, pinch.d) / CAM.z, pinch.cx, pinch.cy); return; }
+      if (pinch) { var ids = Object.keys(ptrs); if (ids.length < 2) return; var a = ptrs[ids[0]], b = ptrs[ids[1]]; TGT.z = pinch.z; zoomBy(Math.hypot(a.x - b.x, a.y - b.y) / Math.max(20, pinch.d), pinch.cx, pinch.cy); return; }
       if (!start || start.id !== e.pointerId) return;
       var dx = e.clientX - start.x, dy = e.clientY - start.y;
       if (!start.moved) {
         if (Math.abs(dx) + Math.abs(dy) < 7) return;
-        // at the normal view on a touch screen, an up-and-down swipe is the page scrolling (touch-action: pan-y)
-        start.moved = true; C.dragged = true;
+        // at the first view on a touch screen, an up-and-down swipe is the page scrolling (touch-action: pan-y)
+        start.moved = true; C.dragged = true; C.dragging = true;
         try { st.setPointerCapture(e.pointerId); } catch (x) {}
-        if (CAM.z < ZLOOK - .01) { var b0 = camBounds(); CAM.z = ZLOOK; applyCam(true); start.cx = CAM.x; start.cy = CAM.y; void b0; }
         C.root.classList.add("xc-grab"); looked();
       }
-      CAM.x = start.cx + dx; CAM.y = start.cy + dy; applyCam(false);
+      var s = SZ.s * TGT.z;
+      TGT.x = start.cx - dx / s; TGT.y = TGT.z > 1.01 ? start.cy - dy / s : TGT.y;
+      clampV(TGT); CAM.x = TGT.x; CAM.y = TGT.y; drawCam();     // the room follows the finger exactly
+      hist.push([e.timeStamp, e.clientX]); if (hist.length > 6) hist.shift();
     });
     var up = function (e) {
       delete ptrs[e.pointerId];
-      if (Object.keys(ptrs).length < 2) pinch = null;
+      if (Object.keys(ptrs).length < 2) { pinch = null; C.pinching = false; }
       if (start && start.id === e.pointerId) {
-        if (!start.moved && e.type === "pointerup") { var t = Date.now(); if (t - lastTap < 320 && CAM.z > 1.001 && !e.target.closest(".xc-present, .xc-stock, .xc-hot")) resetCam(true); lastTap = t; }
-        start = null; C.root.classList.remove("xc-grab");
+        if (!start.moved && e.type === "pointerup") { var t = Date.now(); if (t - lastTap < 320 && !e.target.closest(".xc-present, .xc-stock, .xc-hot")) resetCam(true); lastTap = t; }
+        // let go while moving: the view glides on a little and comes softly to rest
+        if (start.moved && hist.length > 1 && e.type === "pointerup") {
+          var h0 = hist[0], h1 = hist[hist.length - 1], dt = h1[0] - h0[0];
+          if (dt > 0 && dt < 160) { VEL = -(h1[1] - h0[1]) / dt / (SZ.s * TGT.z) * .9; VEL = Math.max(-3, Math.min(3, VEL)); camGo(false, 85); }
+        }
+        start = null; C.dragging = false; C.root.classList.remove("xc-grab");
         setTimeout(function () { C.dragged = false; }, 0);
       }
     };
     st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up); st.addEventListener("lostpointercapture", function (e) { if (start && start.id === e.pointerId) up(e); });
     // a drag is not a press: the present / stocking / tree under the pointer isn't opened when the view was moved
     st.addEventListener("click", function (e) { if (C.dragged) { e.stopPropagation(); e.preventDefault(); C.dragged = false; } }, true);
-    st.addEventListener("wheel", function (e) { if (!e.ctrlKey) return; e.preventDefault(); var r = st.getBoundingClientRect(); zoomBy(Math.exp(-e.deltaY * .01), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    window.addEventListener("resize", function () { if (CAM.z > 1.001) applyCam(false); });
-    applyCam(false);
+    st.addEventListener("wheel", function (e) {
+      var r = st.getBoundingClientRect();
+      if (e.ctrlKey) { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * .01), e.clientX - r.left, e.clientY - r.top); return; }
+      // sideways (a trackpad's sideways swipe, or Shift + wheel) looks round; up and down still scrolls the page
+      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (!dx) return;
+      e.preventDefault(); measure(); TGT.x += dx / (SZ.s * TGT.z); camGo(false, 70); looked();
+    }, { passive: false });
+    // the keyboard: on the room itself, the arrows look round, + / - come closer, 0 or Home goes back
+    st.addEventListener("keydown", function (e) {
+      if (e.target !== st) return;
+      var w = SZ.w / SZ.s / TGT.z;
+      if (e.key === "ArrowLeft") panBy(-w * .25); else if (e.key === "ArrowRight") panBy(w * .25);
+      else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && TGT.z > 1.01) { TGT.y += (e.key === "ArrowUp" ? -1 : 1) * w * .15; camGo(false, 130); }
+      else if (e.key === "+" || e.key === "=") zoomBy(1.25); else if (e.key === "-") zoomBy(1 / 1.25);
+      else if (e.key === "0" || e.key === "Home") resetCam(true);
+      else return;
+      e.preventDefault();
+    });
+    // a thing reached with Tab comes into view by itself
+    st.addEventListener("focusin", function (e) {
+      // (the browser would scroll the stage itself to show a focused thing - the camera does that instead)
+      if (st.scrollLeft || st.scrollTop) { st.scrollLeft = 0; st.scrollTop = 0; }
+      var hb = e.target.closest && e.target.closest(".xc-hunt .xt-hid");
+      if (hb) { showPoint(ROOM[0] + parseFloat(hb.style.left) / 100 * RW, parseFloat(hb.style.top) / 100 * ROOM[3], 70); return; }
+      var t = e.target.closest && e.target.closest(".xc-present, .xc-stock, .xc-hot"); if (!t || !t.getBBox) return;
+      try { var b = t.getBBox(), mx = b.x + b.width / 2; if (t.classList.contains("xc-hot-tree")) mx = 452; showPoint(mx, b.y + b.height / 2, Math.min(140, b.width / 2 + 30)); } catch (x) {}
+    });
+    st.addEventListener("scroll", function () { if (st.scrollLeft || st.scrollTop) { st.scrollLeft = 0; st.scrollTop = 0; } });
+    var fit = function () { if (!C.root || C.root.hidden || !measure()) return; if (C.home !== false) { TGT.x = CAM.x = homeX(); } clampV(TGT); clampV(CAM); drawCam(); };
+    var ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(st); else window.addEventListener("resize", fit);
+    C.atL = C.atR = C.home = C.zoomed = null;
+    if (measure()) { clampV(TGT); clampV(CAM); drawCam(); }
   }
   // the short hint when you come into the Cabin: "Drag to look around your 3D cabin" (until it's closed or you do it)
   var HINT_KEY = "sl-xmas-cabin-lookhint", hintT = 0;
@@ -960,12 +1142,110 @@
   var dayT = 0;
   function setDay() { if (!C.root) return; var d = isDay(); C.root.classList.toggle("xc-daytime", d); C.root.classList.toggle("xc-night", !d); }
 
+  /* ================ H13 (5 Dec 2026): the entrance - in through the cabin's front door ================
+     Opening the Cabin, you arrive outside in the snow (night or day by this device's clock): the cabin with its warm
+     windows, lanterns and snowy roof. The door swings open, the light spills out onto the snow and the view goes in
+     through the doorway; the room settles into place. The first time takes about 2.5 seconds; after that it is a
+     quick step in (about 1 second). "Skip" (or Escape, or a tap) goes straight in. With reduced motion (or SnakeList's
+     calm mode) there is no entrance at all. It never blocks anything: the room is ready underneath, the keyboard and
+     screen readers go straight to it, and if the picture of the outside is not ready in time the entrance is left out.
+     Only transform and opacity are animated (no repaints), with the Web Animations API. */
+  var ENTER_KEY = "sl-xmas-cabin-entered", ENT = null;
+  var DOOR_SVG = '<svg viewBox="0 0 116 212" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>' +
+    '<linearGradient id="xc-dg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3216"/><stop offset=".5" stop-color="#8a5428"/><stop offset="1" stop-color="#5a3216"/></linearGradient></defs>' +
+    '<rect width="116" height="212" fill="url(#xc-dg)"/><path d="M23 0V212M46 0V212M70 0V212M93 0V212" stroke="#2f190a" stroke-width="2.4" opacity=".7"/>' +
+    '<path d="M6 36H110M6 180H110M10 176L106 40" stroke="#6a3c1a" stroke-width="12"/><path d="M6 31H110M6 175H110" stroke="#a46a38" stroke-width="2" opacity=".5"/>' +
+    '<path d="M0 46h44M0 166h44" stroke="#1b1816" stroke-width="7" stroke-linecap="round"/><circle cx="14" cy="46" r="2" fill="#6a625a"/><circle cx="32" cy="166" r="2" fill="#6a625a"/>' +
+    '<circle cx="98" cy="118" r="5" fill="#2a2522"/><path d="M98 118v16" stroke="#2a2522" stroke-width="4" stroke-linecap="round"/>' +
+    // the wreath on the door: pine, berries, a velvet bow
+    '<g transform="translate(58 92)"><circle r="23" fill="none" stroke="#123d28" stroke-width="14"/><circle r="23" fill="none" stroke="#1f6b45" stroke-width="9" stroke-dasharray="3 4"/><circle r="26" fill="none" stroke="#2f8a58" stroke-width="3" stroke-dasharray="2 5"/>' +
+    '<circle cx="-14" cy="-17" r="2.6" fill="#c4202f"/><circle cx="18" cy="-13" r="2.6" fill="#c4202f"/><circle cx="21" cy="9" r="2.6" fill="#c4202f"/><circle cx="-22" cy="6" r="2.6" fill="#c4202f"/>' +
+    '<path d="M0 22c-10-9-19-2-11 4zM0 22c10-9 19-2 11 4z" fill="#b3283a"/><path d="M-2 25l-6 15 4-1 2 3 3-16zM2 25l6 15-4-1-2 3-3-16z" fill="#b3283a"/><circle cy="23" r="3.4" fill="#7c1424"/></g>' +
+    '<rect width="116" height="212" fill="none" stroke="#2a1608" stroke-width="3"/></svg>';
+  function entering() { return !!ENT; }
+  function entrance() {
+    var st = C.stage; if (!st || ENT) return;
+    var calm = RM.matches || D.documentElement.classList.contains("sl-calm");
+    var seen = false; try { seen = !!localStorage.getItem(ENTER_KEY); } catch (e) {}
+    if (calm) { try { localStorage.setItem(ENTER_KEY, "1"); } catch (e) {} return; }
+    if (!st.clientWidth || !st.clientHeight || !(C.view && C.view.animate)) return;
+    var quick = seen, day = isDay(), E = ART.ext || [1600, 1000], dr = ART.edoor || [742, 600, 858, 812];
+    var ov = D.createElement("div"); ov.className = "xc-entry" + (quick ? " xc-entry-quick" : "");
+    var dcx = (dr[0] + dr[2]) / 2, dcy = (dr[1] + dr[3]) / 2;
+    var flakes = ""; for (var i = 0; i < 36; i++) flakes += '<i style="left:' + ((i * 37.7) % 100).toFixed(1) + "%;--d:" + (4 + (i * 7) % 5) + "s;--o:-" + ((i * 1.3) % 6).toFixed(1) + "s;--s:" + (.5 + (i % 4) * .25) + '"></i>';
+    ov.innerHTML = '<div class="xc-ext"><img class="xc-ext-pic" alt="" decoding="async" draggable="false" src="' + XM.asset(day ? "xmas-cabin-out-day.webp" : "xmas-cabin-out.webp") + '">' +
+      '<div class="xc-ext-spill"></div><div class="xc-ext-door">' + DOOR_SVG + '</div>' +
+      '<div class="xc-ext-lamp" style="left:' + ((dr[0] - 46) / E[0] * 100).toFixed(2) + "%;top:" + ((dr[1] + 46) / E[1] * 100).toFixed(2) + '%"></div><div class="xc-ext-lamp" style="left:' + ((dr[2] + 46) / E[0] * 100).toFixed(2) + "%;top:" + ((dr[1] + 46) / E[1] * 100).toFixed(2) + '%"></div>' +
+      '<div class="xc-ext-smoke"><i></i><i></i><i></i></div></div><div class="xc-ext-snow" aria-hidden="true">' + flakes + "</div>" +
+      '<button type="button" class="xc-entry-skip">Skip <span aria-hidden="true">&rsaquo;</span></button>';
+    var ext = ov.firstChild, door = ext.querySelector(".xc-ext-door"), spill = ext.querySelector(".xc-ext-spill"), pic = ext.querySelector("img");
+    // the outside picture covers the stage, the doorway in the middle
+    var W = st.clientWidth, H = st.clientHeight, s = Math.max(W / E[0], H / E[1]);
+    var left = W / 2 - dcx * s, top = Math.max(H - E[1] * s, Math.min(0, H * .56 - dcy * s));
+    left = Math.max(W - E[0] * s, Math.min(0, left));
+    ext.style.cssText = "width:" + (E[0] * s).toFixed(1) + "px;height:" + (E[1] * s).toFixed(1) + "px;left:" + left.toFixed(1) + "px;top:" + top.toFixed(1) + "px;transform-origin:" + (dcx * s).toFixed(1) + "px " + (dcy * s).toFixed(1) + "px";
+    door.style.cssText = "left:" + (dr[0] / E[0] * 100) + "%;top:" + (dr[1] / E[1] * 100) + "%;width:" + ((dr[2] - dr[0]) / E[0] * 100) + "%;height:" + ((dr[3] - dr[1]) / E[1] * 100) + "%";
+    spill.style.cssText = "left:" + ((dr[0] - 90) / E[0] * 100) + "%;top:" + (dr[3] / E[1] * 100) + "%;width:" + ((dr[2] - dr[0] + 180) / E[0] * 100) + "%;height:" + (140 / E[1] * 100) + "%";
+    ext.querySelector(".xc-ext-smoke").style.cssText = "left:" + (1058 / E[0] * 100) + "%;top:" + (76 / E[1] * 100) + "%";
+    var anims = [], timer = 0, gone = false;
+    var finish = function (fast) {
+      if (gone) return; gone = true; clearTimeout(timer);
+      try { localStorage.setItem(ENTER_KEY, "1"); } catch (e) {}
+      var t = fast ? 220 : 520;
+      var vs = getComputedStyle(C.view), from = { transform: vs.transform, opacity: vs.opacity };
+      // skipped: everything outside stops where it is and fades; the room glides from wherever it was into place
+      if (fast) anims.forEach(function (a) { try { if (a.effect && a.effect.target === C.view) a.cancel(); else a.pause(); } catch (e) {} });
+      var f = ov.animate([{ opacity: getComputedStyle(ov).opacity }, { opacity: 0 }], { duration: t, easing: "ease-out", fill: "forwards" });
+      if (fast && (from.transform !== "none" || from.opacity !== "1")) C.view.animate([from, { transform: "none", opacity: 1 }], { duration: t, easing: "ease-out" });
+      f.onfinish = function () { ov.remove(); anims.forEach(function (a) { try { if (!(a.effect && a.effect.target === C.view)) a.cancel(); } catch (e) {} }); if (ENT === api) ENT = null; C.root.classList.remove("xc-entering"); };
+      if (ENT === api) ENT = null;
+    };
+    var api = { skip: function () { finish(true); } };
+    ov.querySelector(".xc-entry-skip").onclick = function (e) { e.stopPropagation(); finish(true); };
+    // a press anywhere during the entrance goes straight in (and is not a press on the room under it)
+    var press = function (e) { if (!ENT || ENT !== api) { st.removeEventListener("pointerdown", press, true); return; } if (e.target.closest(".xc-tools")) return; e.preventDefault(); e.stopPropagation(); finish(true); st.removeEventListener("pointerdown", press, true); };
+    st.addEventListener("pointerdown", press, true);
+    ENT = api; C.root.classList.add("xc-entering");
+    st.appendChild(ov);
+    var run = function () {
+      if (gone) return;
+      var EO = "cubic-bezier(.16,1,.3,1)", IO = "cubic-bezier(.65,0,.35,1)", IN = "cubic-bezier(.55,0,.75,.2)";
+      var t0 = quick ? 0 : 450, open = quick ? 0 : 1100, fly = quick ? 720 : 1050, flyAt = quick ? 80 : t0 + open - 250;
+      // the room waits just behind the doorway: a little closer and dim, then settles into place
+      anims.push(C.view.animate([{ transform: "scale(1.14)", opacity: .25 }, { transform: "scale(1.14)", opacity: .25, offset: .001 }, { transform: "none", opacity: 1 }],
+        { duration: quick ? 800 : 1100, delay: flyAt + fly * .55, easing: EO, fill: "backwards" }));
+      // outside: a slow step towards the door...
+      if (!quick) anims.push(ext.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }], { duration: t0 + open, easing: "ease-out", fill: "forwards" }));
+      // ...the door swings open into the cabin, its warm light spilling out over the snow...
+      anims.push(door.animate(quick ? [{ transform: "perspective(900px) rotateY(-72deg)" }, { transform: "perspective(900px) rotateY(-100deg)" }] : [{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(-100deg)" }],
+        { duration: quick ? 500 : open, delay: quick ? 0 : t0, easing: IO, fill: "both" }));
+      anims.push(spill.animate([{ opacity: quick ? .7 : 0 }, { opacity: 1 }], { duration: quick ? 300 : open * .8, delay: quick ? 0 : t0 + 150, easing: "ease-out", fill: "both" }));
+      // ...and in through the doorway
+      anims.push(ext.animate([{ transform: "scale(" + (quick ? 1 : 1.06) + ")" }, { transform: "scale(5.2)" }], { duration: fly, delay: flyAt, easing: IN, fill: "forwards" }));
+      anims.push(ov.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: fly + 80, delay: flyAt, easing: "linear", fill: "forwards" }));
+      timer = setTimeout(function () { finish(false); }, flyAt + fly + 120);
+    };
+    // the picture of the outside must be ready (fetched when the Cabin tab is pointed at); if not, no entrance
+    var ok = false, wait = setTimeout(function () { if (!ok) { gone = true; ov.remove(); ENT = null; C.root.classList.remove("xc-entering"); } }, quick ? 350 : 1200);
+    var go = function () { if (ok || gone) return; ok = true; clearTimeout(wait); run(); };
+    if (pic.complete && pic.naturalWidth) go();
+    else { (pic.decode ? pic.decode() : Promise.reject()).then(go, function () { pic.onload = go; }); }
+  }
+  function skipEntrance() { if (ENT) ENT.skip(); }
+  // fetch the Cabin's pictures as soon as someone points at the Cabin tab (so the entrance is ready when they click)
+  var PRE = false;
+  function preload() {
+    if (PRE) return; PRE = true;
+    [isDay() ? "xmas-cabin-out-day.webp" : "xmas-cabin-out.webp", "xmas-cabin.webp", "xmas-cabin-fg.webp"].forEach(function (f) { var i = new Image(); i.decoding = "async"; i.src = XM.asset(f); });
+  }
+  D.addEventListener("keydown", function (e) { if (ENT && e.key === "Escape") { e.stopPropagation(); skipEntrance(); } }, true);
+
   /* full screen: the room fills the screen (the browser's own full screen where it has one, so even the address bar
      goes), the exit button in the same corner as the one that opened it. The scene keeps its shape, as large as fits. */
   function fsEl() { return D.fullscreenElement || D.webkitFullscreenElement || null; }
   function setFull(on) {
     var r = C.root; if (!r) return;
-    on = !!on;
+    on = !!on; skipEntrance();
     if (r.classList.contains("xc-full") !== on) {
       r.classList.toggle("xc-full", on); D.body.classList.toggle("xm-cabin-full", on);
       var b = r.querySelector(".xc-fs"); b.innerHTML = on ? FS_OFF : FS_ON; b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); b.setAttribute("aria-pressed", String(on));
@@ -1094,8 +1374,8 @@
   /* "Recommended": the best topper and lights you have, classic red-and-gold glass baubles with a gold garland (bows
      crowd a tree that has baubles), and five ornament kinds chosen for variety - at least one snake, then a mix of
      metal, glass, natural and white things in different colours. The spacing (layout) keeps it balanced. Undo is offered. */
-  var ORN_ORDER = ["orn-plus", "orn-snake", "orn-bell", "orn-cone", "orn-flake", "orn-star", "orn-candy", "orn-pearl", "orn-glow", "orn-icicle", "orn-globe", "orn-hat", "orn-ginger", "orn-mini", "orn-silver"];
-  var ORN_HUE = { "orn-plus": "snake", "orn-snake": "snake", "orn-glow": "snake", "orn-silver": "snake", "orn-candy": "snake", "orn-ginger": "snake", "orn-bell": "gold", "orn-star": "gold", "orn-cone": "wood", "orn-flake": "white", "orn-pearl": "white", "orn-icicle": "ice", "orn-globe": "ice", "orn-hat": "red", "orn-mini": "red" };
+  var ORN_ORDER = ["orn-plus", "orn-emerald", "orn-snake", "orn-egg", "orn-bell", "orn-cone", "orn-flake", "orn-camera", "orn-star", "orn-candy", "orn-pearl", "orn-glow", "orn-scales", "orn-icicle", "orn-globe", "orn-hat", "orn-ginger", "orn-mini", "orn-silver"];
+  var ORN_HUE = { "orn-plus": "snake", "orn-snake": "snake", "orn-glow": "snake", "orn-silver": "snake", "orn-candy": "snake", "orn-ginger": "snake", "orn-bell": "gold", "orn-star": "gold", "orn-cone": "wood", "orn-flake": "white", "orn-pearl": "white", "orn-icicle": "ice", "orn-globe": "ice", "orn-hat": "red", "orn-mini": "red", "orn-egg": "gold", "orn-camera": "wood", "orn-emerald": "snake", "orn-scales": "glass" };
   function recommend() {
     var prev = JSON.stringify({ deco: S.deco, orns: S.orns, col: S.col });
     var first = function (l) { return l.filter(have)[0]; };
@@ -1134,6 +1414,7 @@
   }
   function showDlg(n, hi) {
     // (H15) the tasks have one home: the Christmas Tasks panel (tools/christmas/tasks.js), the same from everywhere
+    skipEntrance();
     if (n === "tasks" && window.SL_XMAS_TASKS) { hideDlgs(); window.SL_XMAS_TASKS.open(hi); return; }
     hideDlgs(); var d = C.root.querySelector(".xc-dlg-" + n); d.hidden = false; paused(); paint(); if (hi) paintTasks(hi);
     var row = hi && d.querySelector(".xc-hi"); if (row) setTimeout(function () { row.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" }); }, 60);
@@ -1176,7 +1457,7 @@
 
   /* ---------------- "See present": the panel closes and the cabin shows the present waiting under the tree ---------------- */
   function seePresent(id) {
-    hideDlgs();
+    skipEntrance(); hideDlgs();
     var go = function () {
       var p = C.svg && C.svg.querySelector('.xc-present[data-task="' + id + '"]');
       if (p && XM.point) XM.point(p, "Tap your present to open it!", { title: (task(id) || {}).name });
@@ -1284,7 +1565,7 @@
   }
   function celebrate() {
     var c = C.root.querySelector(".xc-celebrate"); c.hidden = false;
-    var sp = ""; for (var i = 0; i < (RM.matches ? 0 : 40); i++) sp += '<i style="--x:' + (Math.random() * 100).toFixed(1) + "%;--d:" + (1.6 + Math.random() * 1.6).toFixed(2) + "s;--w:" + (Math.random() * .8).toFixed(2) + 's"></i>';
+    var sp = ""; for (var i = 0; i < (RM.matches ? 0 : 16); i++) sp += '<i style="--x:' + (Math.random() * 100).toFixed(1) + "%;--d:" + (1.6 + Math.random() * 1.6).toFixed(2) + "s;--w:" + (Math.random() * .8).toFixed(2) + 's"></i>';
     c.innerHTML = sp + '<div class="xc-cmsg" role="status"><b>The Christmas collection is complete!</b><span>The gold snake topper is yours - it is on your tree now.</span><button type="button" class="xc-btn">Lovely</button></div>';
     S.deco.topper = "top-snake"; save(); renderTree();
     c.querySelector("button").onclick = function () { c.hidden = true; c.innerHTML = ""; };
@@ -1295,6 +1576,7 @@
     if (k === "tree") showDlg("decos");
     else if (k === "fire") addLog();
     else if (k === "basket") addLog();       // a log from the basket onto the fire (or, empty, how to get more)
+    else if (k === "cabinet") showDlg("decos");
   }
 
   /* ---------------- the fire ---------------- */
@@ -1319,6 +1601,7 @@
     b.innerHTML = treeIcon() + " Christmas Cabin";
     g.parentNode.insertBefore(b, g.nextSibling);
     b.addEventListener("click", function () { openCabin(false); });
+    b.addEventListener("pointerenter", preload); b.addEventListener("focus", preload); b.addEventListener("touchstart", preload, { passive: true });
     g.parentNode.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest(".tab-btn"); if (t && t.id !== "tab-cabin") closeCabin(); });
     window.addEventListener("popstate", function () { var q = new URLSearchParams(location.search).get("tab"); if (q === "cabin") openCabin(false); else closeCabin(); });
     return true;
@@ -1333,6 +1616,7 @@
     // SnakeList under the opening photo is drawn only a few seconds after the photo comes to rest (content-visibility:
     // hidden until then); a Cabin opened before that (?tab=cabin, the tutorial) could not be seen, focused or pressed
     var draw = function () { if (window.__introUnhide && D.querySelector(".sl-root.intro-on") && C.root && !C.root.hidden) try { window.__introUnhide(); } catch (e) {} };
+    var fresh = !C.root || C.root.hidden || !C.root.isConnected;
     var r = build();
     if (window.__introDone) setTimeout(draw, 0); else D.addEventListener("sl-intro-done", draw, { once: true });
     if (!r.isConnected) { var tabs = D.querySelector(".tabs"); tabs.parentNode.insertBefore(r, tabs.nextSibling); }
@@ -1344,7 +1628,8 @@
     if (hookAdvent()) syncAdvent(true);
     plusCheck(true); setDay(); clearInterval(dayT); dayT = setInterval(setDay, 60000);
     evaluate(true); renderTree(); paint();
-    setTimeout(function () { if (C.root && !C.root.hidden) lookHint(true); }, 700);
+    if (fresh) entrance();   // H13: in through the front door
+    setTimeout(function () { if (C.root && !C.root.hidden) lookHint(true); }, entering() ? 2900 : 700);
     var tabs2 = D.querySelector(".tabs"); if (tabs2 && push) tabs2.scrollIntoView({ block: "start", behavior: RM.matches ? "auto" : "smooth" });
   }
   // leaving the cabin: the fire keeps crackling, quieter, until it is turned off
