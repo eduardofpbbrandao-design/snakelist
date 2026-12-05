@@ -175,6 +175,8 @@
     return (p.style === "classic" || ok("style", p.style, "system")) && ok("trail", p.effect, "none") && ok("click", p.click, "none") && (p.hover === "classic" || p.hover === "match") &&
       (p.colour === "emerald" || ok("colour", p.colour, "emerald")) && p.mode === "solid";
   }
+  // H17: while SnakeList Plus isn't on sale yet the app's SL_PLUS says "soon" - the notes here say so too
+  function plusSoon() { try { return !!(window.SL_PLUS && window.SL_PLUS.info().soon); } catch (e) { return false; } }
   function entitled(p) { return EV.isSubscriber() || allEarned(p); }
   function active() { return supported() && entitled(pref) && !touchNow; }
   var touchNow = false;
@@ -704,7 +706,7 @@
       h += '<h3 class="sl-ev-h3">Style</h3><div class="sl-ev-stylegrid" role="group" aria-label="Cursor style">' + std(STYLES).map(function (s) { return styleSw(s, v.style); }).join("") + "</div>";
       var plus = EV.isSubscriber(), hat = hatNow(), nAll = nameIndex().n;
       h += '<div class="sl-ev-snakepick' + (plus ? " is-plus" : " is-locked") + '"><h3 class="sl-ev-h3"><span>My Snake <span class="sl-ev-plustag">' + ic(plus ? "check" : "crown", 11) + (plus ? " Plus" : " Plus perk") + "</span></span><small>" + (pref.snake ? "Chosen: " + esc(snakeName(pref.snake)) : "Choose which snake your pointer becomes") + "</small></h3>" +
-        '<p class="sl-ev-muted sl-ev-snakewhy">' + (plus ? "Any of the " + (nAll ? nAll.toLocaleString() + " " : "") + "species in SnakeList can be your pointer." : "Any of the " + (nAll ? nAll.toLocaleString() + " " : "") + "species in SnakeList can be your pointer with <b>SnakeList Plus</b>. Try any of them in the preview above; with Plus it shows all over SnakeList. " +
+        '<p class="sl-ev-muted sl-ev-snakewhy">' + (plus ? "Any of the " + (nAll ? nAll.toLocaleString() + " " : "") + "species in SnakeList can be your pointer." : "Any of the " + (nAll ? nAll.toLocaleString() + " " : "") + "species in SnakeList can be your pointer with <b>SnakeList Plus</b>" + (plusSoon() ? " (coming soon)" : "") + ". Try any of them in the preview above; with Plus it shows all over SnakeList. " +
           '<button type="button" class="sl-ev-btn" data-act="sub" style="min-height:28px;padding:3px 10px">See SnakeList Plus</button>') +
         (hat ? " " + (hat === "santa" ? "It wears a Santa hat for Christmas." : "It wears a party hat for New Year.") : "") + "</p>" +
         '<input type="search" class="sl-ev-snakeq" placeholder="Find any snake, e.g. corn snake or Naja" aria-label="Find a snake for your cursor" value="' + esc(this.q) + '"><div class="sl-ev-snakelist" role="group" aria-label="Snakes">' + this.snakes() + "</div></div>";
@@ -782,7 +784,7 @@
     var lkItem = this.prev ? find(this.prev.kind, this.prev.id) : null, lk = lkItem && lkItem.lock && !unlocked(this.prev.kind, lkItem);
     return (EV.testMode() ? EV.testBadge() : "") +
       (!sup ? '<div class="sl-ev-note">Cursor customization works on computers with a mouse or trackpad. This device uses touch, so the normal pointer stays.</div>' : "") +
-      (sup && !sub ? '<div class="sl-ev-note">' + ic("crown", 14) + ' <b>A SnakeList Plus subscriber benefit.</b> You can try every style, colour and effect - and any snake as your pointer - in the preview below; they show across SnakeList with Plus. Cursors you <b>earn</b> with achievements work for everyone. <button type="button" class="sl-ev-btn" data-act="sub" style="min-height:28px;padding:3px 10px;margin-top:6px">See SnakeList Plus</button></div>' : "") +
+      (sup && !sub ? '<div class="sl-ev-note">' + ic("crown", 14) + ' <b>A SnakeList Plus subscriber benefit' + (plusSoon() ? " (Plus is coming soon)" : "") + '.</b> You can try every style, colour and effect - and any snake as your pointer - in the preview below; they show across SnakeList with Plus. Cursors you <b>earn</b> with achievements work for everyone. <button type="button" class="sl-ev-btn" data-act="sub" style="min-height:28px;padding:3px 10px;margin-top:6px">See SnakeList Plus</button></div>' : "") +
       '<div class="sl-ev-ctabs" role="tablist" aria-label="Cursor settings">' + TABS.map(function (t) { return '<button type="button" role="tab" data-ctab="' + t[0] + '" aria-selected="' + (self.tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
       '<label class="sl-ev-ctabsel"><span class="sr-only">Cursor settings section</span><select data-ctabsel aria-label="Cursor settings section">' + TABS.map(function (t) { return '<option value="' + t[0] + '"' + (self.tab === t[0] ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select></label>" +
       (this.prev ? '<div class="sl-ev-note sl-ev-prevnote">' + ic(lk ? "lock" : "spark", 14) + " Previewing <b>" + esc(lkItem ? lkItem.name : "") + "</b>" + (lk ? " - locked. " + esc(lockText(lkItem.lock)) + "." : ".") +

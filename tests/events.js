@@ -268,10 +268,10 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await p.evaluate(() => SL_EVENTS.setTestMode(true));
     await p.evaluate(() => SL_EVENTS.subscribe.open()); await p.waitForSelector('#sl-plus-page');
     ok(/TEST MODE/.test(await p.textContent('#sl-plus-page')), 'subscription page shows the TEST MODE label');
-    // (v6.65: the old dead "coming soon" button became an honest "not on sale yet" status - Eduardo asked for it)
-    //  signed out here, so the buy box asks to sign in (or, where nothing can be bought, says so) - never a dead button
+    // H17 (5 Dec 2026, Eduardo): until Stripe live verification, Plus is COMING SOON for everyone (also in the preview):
+    //  no Subscribe button, no sign-in-to-subscribe, no consent boxes - only the price and a "not on sale yet" status
     const buyBox = await p.evaluate(() => ({ t: document.querySelector('#sl-plus-page .slp-buy').innerText, buy: !!document.querySelector('#sl-plus-page [data-act="buy"]'), signin: !!document.querySelector('#sl-plus-page [data-act="signin"]') }));
-    ok(!buyBox.buy && (buyBox.signin || /isn.t on sale yet/i.test(buyBox.t)) && !/coming soon/i.test(buyBox.t), 'signed out: "Sign in to subscribe" or an honest status, no dead Subscribe button', buyBox.t.slice(-200));
+    ok(!buyBox.buy && !buyBox.signin && /Coming soon/i.test(buyBox.t) && /isn.t on sale yet/i.test(buyBox.t), 'Coming soon: an honest "not on sale yet" status, no Subscribe or sign-in-to-subscribe button', buyBox.t.slice(-200));
     ok(await p.evaluate(() => SL_EVENTS.subscription().real === false), 'the test switch activates nothing real');
     ok(/14 days/.test(await p.textContent('#sl-plus-page')) && /non-refundable where legally permitted/.test(await p.textContent('#sl-plus-page')), 'refund + 14-day withdrawal statement shown');
     ok(await p.$$eval('#sl-plus-page [data-consent]', (l) => l.length) === 0, 'no consent boxes until the account can actually subscribe');

@@ -3,6 +3,7 @@
    lives in the app as window.SL_PLUS (snakelist-synced.html, "sl-plus-js"), so it works all year and not only while the
    seasonal events are loaded. Every "See subscription" button in events/ (Advent, countdown, cursor) calls
    SL_EVENTS.subscribe.open(), which opens that page.
+   H17: while config.js subscription.stripe.mode is "test" the page shows Plus as COMING SOON to everyone (no checkout).
    Checkout: Subscribe calls our Cloud Function createCheckoutSession (firebase/functions - it holds the Stripe secret
    key and only sells the one allowed price); Manage subscription calls createPortalSession. Plus is unlocked ONLY by
    customers/{uid}/subscriptions, which only the stripeWebhook function writes (firebase/firestore.rules). */
