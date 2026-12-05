@@ -78,3 +78,20 @@
 
 Not possible (yet): the Cabin **exterior and door opening** do not exist in the app at this commit (the Cabin is being
 rebuilt by another helper) - only the interior was recorded.
+
+## v2 result (5 Dec 2026, 22:55)
+Renders in /tmp/claude-0/s/567477170536/scratchpad/video2/ (not in git): snakelist-official-film-v2.mp4 (88.70 s, 1920x1080,
+81.7 MB), snakelist-short-v2.mp4 (26.0 s, 1080x1920, 17.3 MB), thumbnail.jpg, web/ (1080p 15.4 MB = 10.4 MB/min, 720p
+13.0 MB, poster), contact-sheet.jpg, contact-sheet-short.jpg. Loudness film -14.0 LUFS / TP -1.4 dBTP.
+Committed web opening clip for the site: video/web/opening-clip.mp4 + .webm (1280x720, 7 s, no audio), opening-clip-portrait.mp4
+(720x1280), opening-poster.jpg, opening-poster-portrait.jpg (built by video/opening_clip.py).
+
+Scene timings (start s, length s): title 0.0/4.2 - wild photos 3.7/7.0 - app opening 10.2/4.6 - DISCOVER. EXPLORE.
+REMEMBER. 14.3/4.0 - home 17.8/4.8 - checklist 22.1/4.8 - species 26.4/4.2 - map 30.1/5.4 - near me 35.0/4.2 - sightings
+38.7/3.8 - quiz 42.0/4.2 - camera 45.7/4.4 - 3D 49.6/5.0 - See the spot 54.1/5.0 - achievements 58.6/3.6 - Christmas
+61.7/9.4 - New Year 70.6/6.0 - Plus 76.1/4.0 - end card 79.6/5.0 - credits 84.1/4.6.
+
+Known limits: the app-footage scenes are recorded in a software-GPU browser (3D models/terrain lack GPU-quality
+anti-aliasing); s02/s03/s05/s09 and the app opening are v1 frames from 4 Dec (still the same features); the Spot shows the
+app's own "1 layer missing" chip; the New Year fireworks are the app's restrained ones (small in frame); the quiz
+autocomplete list shows while the answer is typed; Cabin exterior / door opening not filmed because they don't exist yet.
