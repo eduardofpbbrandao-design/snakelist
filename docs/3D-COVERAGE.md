@@ -736,5 +736,8 @@ Only these were looked at one by one in this pass (H11, 5 Dec 2026): the model r
 | pantherophis-guttatus | colubrine | head, round pupil, saddles, colour | shape matches well; the side view of the head is half hidden by a big leaf in the scenery (framing problem, not fixed) |
 | acrochordus-javanicus | file | head, eyes, skin, body shape, pose | was built as a generic python (big head, coiled, heat pits); now a small head hardly wider than the neck, tiny high-set eyes, no pits, grainy skin, flattened tail, lying stretched out |
 | homalopsis-buccata | mud | head shape, eye position, pupil | was a generic colubrid head with round pupils; now a broad, flat mud-snake head with small high-set eyes and vertical pupils. The model's head is too dark (photos show brown; colour pass) |
+| boiga-dendrophila | broad | resting place, head, pupil, yellow bands | lay on leaf litter; now rests along a branch, as in the photos. The branch is low and nearly straight and the whole-body view is far away (the photos show loops over branches; not fixed). Head, vertical pupil and yellow lips match |
+| trimeresurus-macrops | pitviper | pose, head, pit, eye, colour | good match before and after (draped on a branch, broad green head, face pit, red-brown tail tip); unchanged |
+| xenopeltis-unicolor | sandboa | head shape, heat pits, sheen, pose | had a python head with heat pits; now a flat, wedge-shaped head hardly wider than the neck, with no pits. Rainbow sheen present, as in the photos. The pale belly in the photos is hidden in the coil |
 
-7 species individually checked in this pass, out of 4104 living species. The other 4097 take their group's template and were not individually verified here.
+10 species individually checked in this pass, out of 4104 living species. The other 4094 take their group's template and were not individually verified here.
