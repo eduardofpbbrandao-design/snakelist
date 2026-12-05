@@ -1331,7 +1331,7 @@ function buildBody(P, F, pose, quality) {
     const bl = []; for (const b of bumps) { const dx = (x - b.x) / b.xs; if (Math.abs(dx) > 3 || (noSock && b.sock)) continue; bl.push(b, b.amp * Math.exp(-dx * dx)); }
     const mouthK = x < F.Hl * Hd.jaw * 1.1 && x > F.Hl * 0.02 ? 0.03 * (Hd.lipK || 1) /* v5.53: a fine crease (a deep one read as a separate shell) */ * sstep(F.Hl * 0.1, F.Hl * 0.26, x) /* v5.12: the lip line fades out over the rounded snout tip */ * (1 - sstep(F.Hl * Hd.jaw * 0.85, F.Hl * Hd.jaw * 1.1, x)) : 0;
     const upF = upK && x < upL ? upK * upH * (1 - sstep(0, upL, x)) : 0;
-    const cupF = F.hood ? F.hood(x) * 0.3 * W : 0; // (H11: how far the hood's edges curve forward, towards the belly side)
+    const cupF = F.hood ? F.hood(x) * 0.45 * W : 0; // (H11: how far the hood's edges curve forward, towards the belly side)
     return (th) => {
       const st = Math.sin(th), ct = Math.cos(th), pw = ct >= 0 ? pUp : pDn;
       let sx = Math.sign(st) * Math.abs(st) ** pw, sy = Math.sign(ct) * Math.abs(ct) ** pw;
