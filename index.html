@@ -24513,7 +24513,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   // the photo's middle strip at the card's full width - same tile the bigger view shows whole
   // the band is SL_PHOTO_AR:1 (2.2 since v3.78, 2.5 before); each photo's stored offset (it[3]) was
   // picked for a 2.5:1 band, so a taller band is centred on that same strip
-  var AR = window.SL_PHOTO_AR || (window.SL_PHOTO_AR = 2.2), OLD_BAND = 1 / 2.5;
+  // (H2, 5 Dec 2026: 1.5 - the card shows the whole 3:2 photo; see #sl-ds7-css)
+  var AR = window.SL_PHOTO_AR || (window.SL_PHOTO_AR = 1.5), OLD_BAND = 1 / 2.5;
   var tileH = D.h / D.w, band = 1 / AR, denom = R * tileH - band;
   var css = [], PH = {};
   Object.keys(D.items).forEach(function (id) {
@@ -30794,7 +30795,10 @@ window.SL_welcome = function (u, back) {
       // the others sit in the card's own tag row, right after its last tag (placed after a measure, below)
       var row = c.querySelector(".card-tags");
       if (asTags.length && row) {
-        var last = row.lastElementChild, rr = row.getBoundingClientRect(), lr = last ? last.getBoundingClientRect() : null;
+        // (H1, 5 Dec 2026: the last tag that is actually drawn - a hidden last tag has an empty box at 0,0, which put the extra
+        // tags, e.g. "Fossil - 66M years ago", in the top-left corner of the page instead of on the card)
+        var last = row.lastElementChild; while (last && !last.getClientRects().length) last = last.previousElementSibling;
+        var rr = row.getBoundingClientRect(), lr = last ? last.getBoundingClientRect() : null;
         html += '<div class="sl-tagrow" data-id="' + c.dataset.id + '" data-l="' + (rr.left + window.scrollX) + '" data-r="' + (rr.right + window.scrollX) + '" data-x="' + ((lr ? lr.right + 6 : rr.left) + window.scrollX) +
           '" data-y="' + ((lr ? lr.top : rr.top) + window.scrollY) + '" data-h="' + (lr ? lr.height : 20) + '">' + asTags.map(function (b) {
           return '<button type="button" class="tag sl-tag ' + b.k + '" data-chip="' + b.chip + '" aria-description="' + b.title.replace(/"/g, "&quot;") + '">' + b.t + "</button>";
@@ -39367,6 +39371,332 @@ html.slp-on { overflow: hidden; }
 </script>
 
 <!-- ==== app pass, 4 Dec 2026 (G18 empty lists show the button, G23 filter colours, G27 Settings size, G5 panels) ==== -->
+<style id="sl-ds7-css">
+/* ==== SL DESIGN SYSTEM v7 (5 Dec 2026, H1-H4) ==================================================================
+   ONE set of tokens + the shared components for the normal (non-seasonal) app. Other features build on these tokens:
+   --sl-font-*, --sl-fs-*, --sl-sp-*, --sl-r-*, --sl-sh-*, --sl-primary*, --sl-scrim, --sl-focus, --sl-tap.
+   Palette = SnakeList's ORIGINAL colours (git history): day = the field-guide light green page; night = the forest green
+   from before v6.58 (#256846 > #1F5A3A > #17472d > #0e2f1e, Eduardo preferred the original). Filled buttons use the
+   original forest ink #3f7d43 (SnakeList.jsx v1 --gold) so white words pass WCAG AA (5.1:1; #58b351 was 2.6:1).
+   Seasonal looks (html.xm = Christmas, html.sl-ny = New Year) keep their own files; nothing here names them.
+   Sections: 1 tokens - 2 base type - 3 buttons - 4 header - 5 nav tabs - 6 search + filters - 7 results + cards -
+   8 dialogs/panels - 9 toasts, back to top, footer - 10 phones/tablets - 11 reduced motion */
+
+/* ---- 1. tokens ---- */
+:root {
+  --sl-font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sl-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sl-font-sci: 'Fraunces', Georgia, serif;            /* scientific names: serif italic, never monospace */
+  --sl-fs-caption: 12px; --sl-fs-label: 13px; --sl-fs-ui: 14px; --sl-fs-body: 15px; --sl-fs-lead: 16.5px;
+  --sl-fs-h3: 18px; --sl-fs-h2: 22px; --sl-fs-h1: 28px;
+  --sl-sp-1: 4px; --sl-sp-2: 8px; --sl-sp-3: 12px; --sl-sp-4: 16px; --sl-sp-5: 20px; --sl-sp-6: 24px; --sl-sp-8: 32px; --sl-sp-10: 40px;
+  --sl-r-sm: 8px; --sl-r-md: 12px; --sl-r-lg: 16px; --sl-r-pill: 999px;
+  --sl-sh-1: 0 1px 2px rgba(24,48,28,.07);
+  --sl-sh-2: 0 2px 4px rgba(24,48,28,.05), 0 8px 20px rgba(24,48,28,.09);
+  --sl-sh-3: 0 24px 60px rgba(10,26,16,.28), 0 4px 14px rgba(10,26,16,.12);
+  --sl-primary: #3f7d43; --sl-primary-hover: #356b39; --sl-primary-press: #2c5a30; --sl-on-primary: #ffffff;
+  --sl-primary-tint: rgba(63,125,67,.10); --sl-primary-tint-hover: rgba(63,125,67,.17);
+  --sl-primary-ink: #2f6b33;                              /* green words on a tint (secondary buttons): AA on the tint */
+  --sl-danger: #a24b34; --sl-on-danger: #ffffff;
+  /* status tags on cards: one solid colour each (the colour of their filter), white words AA in both themes */
+  --sl-st-venom: #a24b34; --sl-st-common: #2e7d32; --sl-st-rare: #6f4596; --sl-st-eat: #a4491f; --sl-st-ext: #5f6366; --sl-st-new: #2563eb;
+  --sl-scrim: rgba(12,28,18,.48);
+  --sl-focus: #1f6f2a;
+  --sl-tap: 44px;
+  --sl-panel: var(--surface);
+  /* the older names follow the system: every filled green (Seen, counts, selected) gets AA words */
+  --gold-fill: var(--sl-primary); --on-fill: var(--sl-on-primary);
+  --cb-fill: var(--sl-primary); --cb-more: var(--sl-primary); --cb-more-hover: var(--sl-primary-hover);
+}
+[data-sl-theme="dark"] {
+  /* the original night palette (before v6.58) */
+  --bg: #1F5A3A;
+  --bg-grad: linear-gradient(180deg, #256846 0%, #1F5A3A 34%, #17472d 70%, #0e2f1e 100%);
+  --page-under: #0e2f1e;
+  --surface: #24684a; --surface-hover: #2c7a57; --border: #37855f;
+  --text-muted: #cfe3d5; --moss: #cfe3d5;              /* muted words 4.95:1 on the cards (#a8c9b4 was 3.7:1) */
+  --cb-line: #3f9168;
+  --sl-primary: #8fd46c; --sl-primary-hover: #a5e486; --sl-primary-press: #7cc35a; --sl-on-primary: #0e2f1e;
+  --sl-primary-tint: rgba(155,224,124,.14); --sl-primary-tint-hover: rgba(155,224,124,.22);
+  --sl-primary-ink: #dff7cf;
+  --sl-danger: #eda183; --sl-on-danger: #2a0e06;
+  --sl-scrim: rgba(3,12,7,.6);
+  --sl-focus: #b8f09f;
+  --sl-sh-1: 0 1px 2px rgba(0,0,0,.18);
+  --sl-sh-2: 0 2px 4px rgba(0,0,0,.14), 0 10px 24px rgba(0,0,0,.22);
+  --sl-sh-3: 0 24px 60px rgba(0,0,0,.5), 0 4px 14px rgba(0,0,0,.25);
+  --gold-fill: var(--sl-primary); --on-fill: var(--sl-on-primary);
+}
+
+/* ---- 2. base type + focus ---- */
+:root .sl-body { font-family: var(--sl-font-ui); }
+:where(.sl-root) :where(a, button, [role="button"], [role="tab"], summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--sl-focus); outline-offset: 2px; }
+button.sl-sort:focus-visible, .sl-root button.sl-sort:focus-visible { outline: 3px solid var(--sl-focus) !important; outline-offset: 2px; }
+.sl-root .eyebrow { font: 600 11.5px/1.4 var(--sl-font-ui); letter-spacing: .14em; color: var(--moss); }
+.sl-root .sl-ver { font: 600 11px/1.3 var(--sl-font-ui); letter-spacing: .04em; }
+.sl-root .sl-sub { font: 400 var(--sl-fs-lead)/1.55 var(--sl-font-ui); color: var(--text-muted); max-width: 52ch; margin-top: 12px; }
+.sl-root .sl-browse { font: 500 13px/1.7 var(--sl-font-ui); margin-top: 10px; }
+
+/* ---- 3. buttons: .sl7-btn (alias .sl-btn, used by older code) (+ .is-primary .is-secondary .is-ghost .is-danger) ---- */
+:is(.sl7-btn, .sl-btn) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 40px;
+  padding: 8px 16px; border-radius: var(--sl-r-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: 600 var(--sl-fs-ui)/1.2 var(--sl-font-ui); cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+:is(.sl7-btn, .sl-btn):hover { background: var(--surface-hover); }
+:is(.sl7-btn, .sl-btn):active { transform: translateY(1px); }
+:is(.sl7-btn, .sl-btn).is-primary { background: var(--sl-primary); border-color: var(--sl-primary); color: var(--sl-on-primary); }
+:is(.sl7-btn, .sl-btn).is-primary:hover { background: var(--sl-primary-hover); border-color: var(--sl-primary-hover); }
+:is(.sl7-btn, .sl-btn).is-primary:active { background: var(--sl-primary-press); }
+:is(.sl7-btn, .sl-btn).is-secondary { background: var(--sl-primary-tint); border-color: transparent; color: var(--sl-primary-ink); }
+:is(.sl7-btn, .sl-btn).is-secondary:hover { background: var(--sl-primary-tint-hover); }
+:is(.sl7-btn, .sl-btn).is-ghost { background: transparent; border-color: transparent; }
+:is(.sl7-btn, .sl-btn).is-ghost:hover { background: var(--surface-hover); }
+:is(.sl7-btn, .sl-btn).is-danger { background: var(--sl-danger); border-color: var(--sl-danger); color: var(--sl-on-danger); }
+:is(.sl7-btn, .sl-btn):disabled, :is(.sl7-btn, .sl-btn)[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
+:is(.sl7-btn, .sl-btn)[aria-busy="true"] { pointer-events: none; opacity: .85; }
+:is(.sl7-btn, .sl-btn)[aria-busy="true"]::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: sl7-spin .7s linear infinite; }
+@keyframes sl7-spin { to { transform: rotate(360deg); } }
+/* loading skeleton (any element): .sl7-skel */
+.sl7-skel { background: linear-gradient(90deg, var(--surface-hover) 0%, var(--surface) 50%, var(--surface-hover) 100%); background-size: 200% 100%;
+  animation: sl7-shimmer 1.4s ease-in-out infinite; border-radius: var(--sl-r-sm); color: transparent !important; }
+@keyframes sl7-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ---- 4. header: one calm row of actions; Install is no longer the loudest thing on the page ---- */
+.sl-root .sl-header { margin-bottom: 4px; }
+.sl-root .eyebrow-row { align-items: center; min-height: 40px; }
+.sl-root .hdr-actions { gap: 6px; }
+.sl-root .hdr-actions .theme-btn { width: 36px; height: 36px; padding: 0; border-radius: 50%; border-color: var(--border); background: var(--surface); color: var(--text);
+  box-shadow: var(--sl-sh-1); transition: background-color .15s ease, border-color .15s ease; }
+.sl-root .hdr-actions .theme-btn:hover { background: var(--surface-hover); border-color: var(--gold-soft); }
+.sl-root .hdr-actions .theme-btn svg { width: 17px; height: 17px; }
+html.sl-web .sl-root .hdr-actions .install-btn, .sl-root .hdr-actions .auth-btn {
+  min-height: 36px; padding: 0 14px; border-radius: var(--sl-r-pill); font: 600 13px/1 var(--sl-font-ui); box-shadow: var(--sl-sh-1); }
+html.sl-web .sl-root .hdr-actions .install-btn { background: var(--surface); border: 1px solid var(--border); color: var(--sl-primary); filter: none; }
+html.sl-web .sl-root .hdr-actions .install-btn:hover { background: var(--surface-hover); border-color: var(--gold-soft); filter: none; }
+.sl-root .hdr-actions .auth-btn { background: var(--sl-primary); border: 1px solid var(--sl-primary); color: var(--sl-on-primary); }
+.sl-root .hdr-actions .auth-btn:hover { background: var(--sl-primary-hover); border-color: var(--sl-primary-hover); }
+/* signed in: the account chip stays a quiet outlined pill */
+.sl-root .hdr-actions .auth-btn:has(.g-dot) { background: var(--surface); border-color: var(--border); color: var(--text); }
+.sl-root .sl-me { margin-top: 14px; }
+/* wide screens: the header is two columns - the wordmark, words and links on the left, the Plus note beside them on the
+   right - instead of everything stacked; the species list starts ~110px higher */
+@media (min-width: 1024px) {
+  .sl-root .sl-header:has(> .slp-card:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); column-gap: 40px; align-items: start; }
+  .sl-root .sl-header:has(> .slp-card:not([hidden])) > * { grid-column: 1; }
+  .sl-root .sl-header:has(> .slp-card:not([hidden])) > .eyebrow-row { grid-column: 1 / -1; }
+  .sl-root .sl-header > .slp-card:not([hidden]) { grid-column: 2; grid-row: 2 / span 8; align-self: center; flex-wrap: wrap; margin: 8px 0 0; padding: 16px 18px; }
+  .sl-root .sl-header > .slp-card .slp-ctx { flex: 1 1 220px; }
+  .sl-root .sl-header > .slp-card .slp-cbtns { width: 100%; justify-content: flex-end; }
+}
+
+/* ---- 5. nav tabs: a clear bar, active tab obvious, counts quiet ---- */
+.sl-root .tabs { margin-top: 26px; margin-bottom: 20px; gap: 2px; border-bottom: 1px solid var(--border); }
+.sl-root .tabs .tab-btn { min-height: 46px; padding: 10px 14px 10px; font: 500 14.5px/20px var(--sl-font-ui); color: var(--text-muted);
+  border-bottom: 3px solid transparent; border-radius: 10px 10px 0 0; transition: color .15s ease, background-color .15s ease; }
+.sl-root .tabs .tab-btn:first-child { padding-left: 14px; }
+.sl-root .tabs .tab-btn:hover { color: var(--text); background: var(--sl-primary-tint); }
+.sl-root .tabs .tab-btn.active { color: var(--text); font-weight: 600; border-bottom-color: var(--sl-primary); }
+.sl-root .tabs .tab-btn.active svg, .sl-root .tabs .tab-btn.active .ic, .sl-root .tabs .tab-btn.active .tab-star { color: var(--sl-primary); }
+.sl-root .tabs .tab-btn svg, .sl-root .tabs .tab-btn .ic { width: 17px; height: 17px; }
+.sl-root .tabs .tab-n { font: 600 11.5px/18px var(--sl-font-ui); }
+
+/* ---- 6. search + filters ---- */
+.sl-root .sl-achrow { margin-bottom: 14px; }
+.sl-root .sl-seen { font: 500 14.5px/1.3 var(--sl-font-ui); }
+.sl-root .sl-seen b { font: 700 20px/1 var(--sl-font-display); color: var(--sl-primary); margin: 0 2px; }
+.sl-root .sl-achrow button { border-radius: var(--sl-r-pill); min-height: 36px; font-family: var(--sl-font-ui); }
+.sl-root .search-box { min-height: 52px; padding: 0 16px; gap: 10px; border-radius: var(--sl-r-md); background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--sl-sh-1); transition: border-color .15s ease, box-shadow .15s ease; }
+.sl-root .search-box:focus-within { border-color: var(--sl-primary); box-shadow: 0 0 0 3px var(--sl-primary-tint-hover); }
+.sl-root .search-box { min-width: 0; }
+.sl-root .search-box input { font: 400 16px/1.3 var(--sl-font-ui); min-height: 50px; min-width: 0; width: 100%; }
+.sl-root .search-box input::placeholder { color: var(--text-muted); opacity: .9; }
+/* the filter sections: one compact row of filter buttons instead of seven big boxes in two columns; the open one
+   becomes a full-width panel under the row (its button moves to the panel's own header) */
+.sl-root .fsecs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 14px auto 6px; grid-template-columns: none; }
+.sl-root .fsec { flex: 0 0 auto; border: 1px solid var(--border); border-radius: var(--sl-r-pill); background: var(--surface); box-shadow: var(--sl-sh-1);
+  transition: border-color .15s ease, background-color .15s ease; }
+:root:not([data-sl-theme="dark"]) .sl-root .fsec { background: var(--surface); border-color: var(--border); box-shadow: var(--sl-sh-1); }
+.sl-root .fsec > summary { min-height: 40px; padding: 0 12px 0 16px; gap: 8px; font: 600 14px/1 var(--sl-font-ui); border-radius: inherit; }
+.sl-root .fsec:not([open]):hover { border-color: var(--gold-soft); background: var(--surface-hover); box-shadow: var(--sl-sh-1); transform: none; }
+.sl-root .fsec > summary:hover { background: transparent; }
+.sl-root .fsec-t { flex: 0 1 auto; }
+.sl-root .fsec-arrow { width: 16px; height: 16px; opacity: .65; }
+.sl-root .fsec-n { background: var(--sl-primary); color: var(--sl-on-primary); padding: 2px 8px; font: 700 11.5px/1.3 var(--sl-font-ui); }
+.sl-root .fsec:has(.fsec-n:not([hidden])) { border-color: var(--sl-primary); }
+.sl-root .fsec[open] { order: 10; flex: 1 1 100%; border-radius: var(--sl-r-lg); box-shadow: var(--sl-sh-2); border-color: var(--border); background: var(--surface); }
+.sl-root .fsec[open] > summary { min-height: 52px; padding: 0 16px 0 20px; font: 600 var(--sl-fs-h3)/1.2 var(--sl-font-display); border-bottom: 1px solid var(--border); border-radius: var(--sl-r-lg) var(--sl-r-lg) 0 0; }
+.sl-root .fsec[open] > summary .fsec-t { flex: 1; }
+.sl-root .fsec[open] .fsec-body { padding: 14px 20px 18px; }
+.sl-root .filter-label { font: 600 var(--sl-fs-label)/1.4 var(--sl-font-ui); letter-spacing: .01em; text-transform: none; color: var(--text); }
+.sl-root .place-note { font: 400 13px/1.5 var(--sl-font-ui); color: var(--text-muted); }
+/* active filters + Reset: one tidy line above the results */
+.sl-root .fbar-pill { border-color: var(--sl-primary); background: var(--sl-primary-tint); color: var(--text); }
+.sl-root .fbar-reset { border-color: var(--border); background: transparent; }
+.sl-root .fbar-reset:hover { background: var(--surface-hover); }
+
+/* ---- 7. results header + cards: the photograph leads ---- */
+.sl-root .sl-resbar { margin-top: 18px; margin-bottom: 14px; }
+.sl-root .result-count, .sl-root #result-count { font: 600 15px/1.3 var(--sl-font-ui); color: var(--text); }
+.sl-root .sl-sort { min-height: 38px; font: 500 13.5px/1 var(--sl-font-ui); box-shadow: var(--sl-sh-1); }
+.sl-root .grid { gap: 18px; }
+#grid .card { padding: 14px 16px 16px; gap: 10px; border-radius: var(--sl-r-lg); border-color: var(--border); box-shadow: var(--sl-sh-1); }
+/* the whole photo (3:2, the size every card photo is stored at) instead of a thin 2.2:1 strip */
+.card::before { aspect-ratio: 3 / 2; }
+#grid .card::before { aspect-ratio: 3 / 2; margin: -14px -16px 2px; border-radius: calc(var(--sl-r-lg) - 1px) calc(var(--sl-r-lg) - 1px) 0 0; border-bottom: 0; }
+/* a photo that fails to load (offline, blocked) shows a quiet picture icon on the photo area instead of an empty box:
+   it sits UNDER the photo, so a loaded photo (3:2, covering the area exactly) hides it */
+#grid .card[style*="--slp:"]::before { background-image: var(--slp), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2387977f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='m21 16-5-5L5 20'/%3E%3C/svg%3E");
+  background-size: 100% auto, 40px 40px; background-position: 50% var(--slp-y), 50% 50%; background-repeat: no-repeat, no-repeat; }
+#grid .card-top { gap: 8px; }
+#grid .card-name { font: 600 18px/1.25 var(--sl-font-display); letter-spacing: -.005em; }
+#grid .card-sci { font: italic 500 14px/1.35 var(--sl-font-sci); letter-spacing: 0; color: var(--text-muted); margin-top: 3px; }
+#grid .card-name.is-sci { font-style: italic; font-weight: 600; }
+#grid .card-tags { gap: 6px; }
+#grid .card-tags > * { font-family: var(--sl-font-ui); font-size: 12px; line-height: 1.2; letter-spacing: 0; padding: 4px 9px; }
+#grid .card-tags .tag:not(.venom):not(.tag-inv):not(.sl-tag) { font-weight: 500; }
+#grid .card-tags .tag.sl7-quiet { display: none; }
+/* the status tags (Venomous, Invasive, Common, Rare, Snake eater, Extinct, New species): solid, no two-colour sweeps */
+#grid .card-tags .tag.venom, #grid .card-tags .tag.tag-inv { background: var(--sl-st-venom); border-color: var(--sl-st-venom); color: #fff; font-weight: 600; }
+#fav-layer .sl-tag, .sl-tag { font-family: var(--sl-font-ui); font-size: 12px; line-height: 1.2; letter-spacing: 0; padding: 4px 9px; font-weight: 600; }
+.sl-tag.com, .sl-badge.com { background: var(--sl-st-common) !important; border-color: var(--sl-st-common) !important; color: #fff !important; }
+.sl-tag.rare { background: var(--sl-st-rare); border-color: var(--sl-st-rare); color: #fff; }
+.sl-tag.eat { background: var(--sl-st-eat); border-color: var(--sl-st-eat); color: #fff; }
+.sl-tag.ext { background: var(--sl-st-ext); border-color: var(--sl-st-ext); color: #fff; }
+#fav-layer .sl-tag.newsp, .sl-tag.newsp { background: var(--sl-st-new) !important; border-color: var(--sl-st-new) !important; } /* a type that says nothing ("Other") */
+/* actions: one even row - Mark Seen | See more info | 3D. Seen is the only filled one, so a seen snake stands out */
+#grid .card-bottom { gap: 8px; margin-top: auto; padding-top: 4px; flex-wrap: nowrap; }
+#grid .card-bottom .seen-btn { order: 1; flex: 1 1 auto; min-width: 0; margin: 0; min-height: 40px; padding: 8px 10px; border-radius: var(--sl-r-sm);
+  font: 600 13.5px/1.2 var(--sl-font-ui); border-color: var(--border); }
+#grid .card-bottom .seen-btn:hover { border-color: var(--sl-primary); }
+#grid .card-bottom .map-btn { order: 2; flex: 1 1 auto; min-width: 0; margin: 0; min-height: 40px; padding: 8px 8px; border-radius: var(--sl-r-sm);
+  font: 600 13.5px/1.2 var(--sl-font-ui); background: var(--sl-primary-tint); border: 1px solid transparent; color: var(--sl-primary-ink); opacity: 1; }
+#grid .card-bottom .map-btn:hover { background: var(--sl-primary-tint-hover); opacity: 1; }
+#grid .card-bottom .td-card-btn { order: 3; flex: none; width: 44px; min-height: 40px; height: auto; align-self: stretch; margin: 0; border-radius: var(--sl-r-sm);
+  font: 700 12.5px/1 var(--sl-font-ui); }
+#grid .card-bottom .note-btn, #grid .card-bottom .photo-btn { order: 0; }
+#grid .card.done .card-bottom { flex-wrap: wrap; }
+#grid .card.done { border-color: var(--gold-soft); }
+#grid .card .wish-row { top: 10px; right: 10px; }
+#grid .card .wish-btn { font: 600 12px/1 var(--sl-font-ui); padding: 7px 11px; }
+#grid .card .follow-btn { width: 34px; height: 34px; margin: -4px -6px 0 0; }
+/* empty states: calm, centred, with the way forward */
+.sl-root .empty-state { font: 400 var(--sl-fs-body)/1.55 var(--sl-font-ui); font-style: normal; color: var(--text-muted); padding: 32px 16px; }
+
+/* ---- 8. dialogs/panels: one look - same scrim, card, title, close button ---- */
+.sl-achdlg-bg { background: var(--sl-scrim); }
+.report-sheet, .ins-sheet, .cmp-sheet { background: var(--sl-scrim); }
+.sl-achbox, .report-card, .cmp-card { border-radius: var(--sl-r-lg); box-shadow: var(--sl-sh-3); border-color: var(--border); }
+.sl-ahead h2, .report-card h2, .ins-card h2, .cmp-head h2 { font: 600 var(--sl-fs-h2)/1.2 var(--sl-font-display); letter-spacing: -.005em; }
+.sl-aclose, .cmp-x, .sl7-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  display: inline-grid; place-items: center; cursor: pointer; transition: background-color .15s ease; flex: none; }
+.sl-aclose:hover, .cmp-x:hover, .sl7-x:hover { background: var(--surface-hover); }
+.sl7-x svg, .sl-aclose svg, .cmp-x svg { width: 18px; height: 18px; display: block; }
+.report-card, .ins-card { position: relative; }
+.report-card .sl7-x, .ins-card .sl7-x { position: absolute; top: 14px; right: 14px; }
+.report-card h2, .ins-card h2 { padding-right: 48px; }
+.sl-root input[type="text"], .sl-root input[type="search"], .sl-root input[type="email"], .sl-root input[type="password"], .sl-root input[type="number"], .sl-root textarea {
+  font-family: var(--sl-font-ui); }
+
+/* the filled (primary) buttons of the app's own dialogs and bars: one green with AA words, one hover, one press */
+.ins-ok, #report-send, .wn-ok, #wn-all, #note-save, .tour-actions .primary, #signin-page .signin-primary, .ck-yes, .keep-go, .sl-nudge .nd-go, .ed-bar-btns .edb-done, .sl-lv-btns .sl-lv-go {
+  background-color: var(--sl-primary) !important; border-color: var(--sl-primary) !important; color: var(--sl-on-primary) !important; background-image: none !important; }
+:is(.ins-ok, #report-send, .wn-ok, #wn-all, #note-save, .tour-actions .primary, #signin-page .signin-primary, .ck-yes, .keep-go, .sl-nudge .nd-go, .ed-bar-btns .edb-done, .sl-lv-btns .sl-lv-go):not(:disabled):hover {
+  background-color: var(--sl-primary-hover) !important; border-color: var(--sl-primary-hover) !important; filter: none !important; opacity: 1 !important; }
+:is(.ins-ok, #report-send, .wn-ok, #wn-all, #note-save, .tour-actions .primary, #signin-page .signin-primary, .ck-yes, .keep-go, .sl-nudge .nd-go, .ed-bar-btns .edb-done, .sl-lv-btns .sl-lv-go):not(:disabled):active {
+  background-color: var(--sl-primary-press) !important; }
+.ins-ok, #report-send, .wn-ok, #note-save, #signin-page .signin-primary { border-radius: var(--sl-r-sm) !important; min-height: 44px; font-weight: 600; }
+
+/* toasts and small floating notes: one shape (12px corners), one shadow, solid colours (no two-colour sweeps) */
+.ff-toast, .sl-undo, .sl-nudge { border-radius: var(--sl-r-md); box-shadow: var(--sl-sh-3); font-family: var(--sl-font-ui); }
+.sl-nudge { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+html:not([data-sl-theme="dark"]) .sl-nudge { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: var(--sl-sh-3); }
+[data-sl-theme="dark"] .sl-nudge { background: #1d5a3e; color: #eef6ee; border-color: var(--border); }
+.sl-nudge .nd-t b { font: 600 15.5px/1.3 var(--sl-font-display); }
+.sl-nudge .nd-x { width: 36px; height: 36px; top: 4px; right: 4px; font-size: 20px; }
+.sl-nudge .nd-x:hover { background: var(--surface-hover); }
+.sl-nudge .nd-go { border-radius: var(--sl-r-pill); min-height: 36px; }
+@media (pointer: coarse) { .sl-nudge .nd-x { width: 44px; height: 44px; top: 0; right: 0; } }
+
+/* ---- 9. footer ---- */
+/* (back to top keeps Eduardo's round green button in the middle at the bottom, v6.28) */
+.sl-root .sl-foot { margin-top: 48px; padding: 28px 16px 40px; font: 400 13.5px/1.7 var(--sl-font-ui); }
+
+/* ---- 10. phones and tablets ---- */
+@media (max-width: 1100px) and (min-width: 601px) { #grid.grid, .sl-root .grid { gap: 14px; } }
+/* big monitors (1680 px and up): the checklist uses the room - five photos a row in a 1560 px column instead of four in 1280 px
+   with 300 px of empty page on each side */
+@media (min-width: 1680px) {
+  .sl-root :is(.sl-header, .tabs, .controls, .sl-achrow, .fsecs, .fbar, #result-count, .sl-resbar, .grid, .follow-feed, .empty-state, .sl-foot, .city-lookup, .city-search-panel) { max-width: 1560px; }
+  #grid.grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sl-root .sl-body, .sl-body { padding-left: 16px; padding-right: 16px; }
+  .sl-root .sl-sub { font-size: 15px; margin-top: 8px; }
+  /* the browse links (A-Z, countries, families) on one line that scrolls sideways, instead of three wrapped lines */
+  .sl-root .sl-browse { white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin-top: 8px; padding-bottom: 2px;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .sl-root .sl-browse::-webkit-scrollbar { display: none; }
+  .sl-root .sl-me { margin-top: 10px; }
+  /* header on phones: the two word buttons share the first row, the round icon buttons sit evenly on the second (never one
+     button left alone on a line); full screen is left out on phones (iPhones can't, and the app is already full screen) */
+  .sl-root .eyebrow-row .hdr-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 6px; }
+  html.sl-web .sl-root .eyebrow-row .hdr-actions .install-btn, .sl-root .eyebrow-row .hdr-actions .auth-btn { order: -1; flex: 1 1 calc(50% - 3px); justify-content: center; min-height: 44px; }
+  .sl-root .eyebrow-row .hdr-actions .theme-btn, .sl-root .eyebrow-row .hdr-actions .slp-chip { width: 44px; height: 44px; flex: none; padding: 0; justify-content: center; }
+  .sl-root .eyebrow-row .hdr-actions #fs-btn { display: none; }
+  .sl-root .eyebrow-row { margin-bottom: 10px; }
+  /* nav: every tab visible as a two-row grid of icon + label (8 tabs = 4 + 4) - no tab hidden off the side of the phone */
+  .sl-root .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; overflow: visible; padding-bottom: 8px; margin-top: 20px; }
+  .sl-root .tabs .tab-btn, .sl-root .tabs .tab-btn:first-child { flex-direction: column; justify-content: center; gap: 4px; min-height: 58px; padding: 6px 2px;
+    font: 500 12px/1.15 var(--sl-font-ui); white-space: normal; text-align: center; border-radius: var(--sl-r-md); border-bottom: 0; margin: 0; }
+  .sl-root .tabs .tab-btn.active { background: var(--sl-primary-tint-hover); box-shadow: inset 0 -3px 0 var(--sl-primary); }
+  .sl-root .tabs .tab-btn svg, .sl-root .tabs .tab-btn .ic, .sl-root .tabs .tab-star { width: 20px; height: 20px; font-size: 18px; }
+  .sl-root .tabs .tab-n { position: absolute; top: 4px; right: calc(50% - 26px); min-width: 17px; height: 17px; line-height: 17px; font-size: 10.5px; padding: 0 4px; }
+  .sl-root .tabs .tab-more { display: none !important; }
+  .sl-root .tabs .tab-btn.tab-ovf { display: flex !important; }
+  /* filters: the buttons wrap in two short rows; the open one is a full-width panel */
+  .sl-root .fsecs { gap: 6px; }
+  .sl-root .fsec > summary { min-height: 40px; padding: 0 10px 0 14px; font-size: 13.5px; }
+  .sl-root .fsec[open] > summary { padding: 0 12px 0 16px; }
+  .sl-root .fsec[open] .fsec-body { padding: 12px 14px 16px; }
+  .sl-root .search-box { min-height: 50px; }
+  #grid .card::before { margin: -14px -16px 2px; }
+}
+@media (pointer: coarse) {
+  .sl-root .fsec > summary { min-height: 44px; }
+  #grid .card-bottom .seen-btn, #grid .card-bottom .map-btn, #grid .card-bottom .td-card-btn { min-height: 44px; }
+  .sl-aclose, .cmp-x, .sl7-x { width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  #grid .card-bottom .seen-btn, #grid .card-bottom .map-btn { font-size: 12.5px; padding-left: 6px; padding-right: 6px; }
+}
+
+/* ---- 11. reduced motion ---- */
+@media (prefers-reduced-motion: reduce) { .sl7-skel { animation: none; } .sl7-btn, .sl-btn, .sl-root .fsec, .sl-root .tabs .tab-btn { transition: none; } }
+</style>
+<script>
+// ---- SL DESIGN SYSTEM v7: small helpers for the shared components (see #sl-ds7-css) ----
+(function () {
+  var D = document;
+  // cards: a type tag that says nothing ("Other") is left out of the card's row of tags (the Type filter still has it)
+  function quiet(c) {
+    var t = c.querySelectorAll ? c.querySelectorAll(".card-tags .tag") : [];
+    for (var i = 0; i < t.length; i++) if (!t[i].classList.contains("sl7-quiet") && t[i].textContent.trim() === "Other") t[i].classList.add("sl7-quiet");
+  }
+  (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(quiet);
+  var g = D.getElementById("grid"); if (g) quiet(g);
+  // dialogs: every panel gets the same round close button in its top-right corner (it does what its own Cancel / Got it does)
+  var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  [["#report-sheet .report-card", "report-cancel", "Close"], ["#ins-sheet .ins-card", "ins-ok", "Close"]].forEach(function (a) {
+    var card = D.querySelector(a[0]), act = D.getElementById(a[1]);
+    if (!card || !act || card.querySelector(".sl7-x")) return;
+    var b = D.createElement("button"); b.type = "button"; b.className = "sl7-x"; b.setAttribute("aria-label", a[2]); b.innerHTML = X;
+    b.addEventListener("click", function () { act.click(); });
+    card.insertBefore(b, card.firstChild);
+  });
+})();
+</script>
 <style id="sl-g-css">
 /* ---- G18: "Show me" - the button you need, on a real card, circled for a moment ---- */
 .sl-coach { position: relative; z-index: 7; outline: 3px solid #58b351 !important; outline-offset: 3px; border-radius: inherit;
