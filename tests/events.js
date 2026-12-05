@@ -423,7 +423,7 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     ok(await p.evaluate(() => SL_EVENTS.advent.inventory().find((x) => x.id === 'eve-moon').owned), 'on its day the reward is yours');
     ok(await p.$eval('#sl-ev-adv .sl-ev-door[data-day="23"]', (d) => d.classList.contains('is-ready')), '... and the door says "Unwrap!"');
     await p.click('#sl-ev-adv .sl-ev-door[data-day="23"]'); await p.waitForSelector('.sl-ev-reveal');
-    ok(/Christmas Eve Ouroboros Moon/.test(await p.textContent('.sl-ev-reveal')) && /Subscriber bonus/.test(await p.textContent('.sl-ev-reveal')), 'unwrapping shows the reward and, apart from it, the subscriber bonus');
+    ok(/Christmas Eve Ouroboros Moon/.test(await p.textContent('.sl-ev-reveal')) && /Plus bonus/.test(await p.textContent('.sl-ev-reveal')), 'unwrapping shows the reward and, apart from it, the subscriber bonus');
     await p.click('.sl-ev-reveal [data-close]');
     await p.evaluate(() => SL_EVENTS.setTestMode(false));
     ok(await p.evaluate(() => SL_EVENTS.advent.kind() === 'local' && SL_EVENTS.advent.state().claimed === 0), 'switching TEST off: the real (local) calendar is untouched');
