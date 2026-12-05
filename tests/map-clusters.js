@@ -2,9 +2,10 @@
 //   PORT=<port> node tests/map-clusters.js [screenshot-dir]
 // batch109 - map sightings at world scale. iNaturalist is MOCKED (its map tiles api/v1/points/z/x/y.grid.json, the
 // per_page=0 count and /observations/{id}), with crowded tiles so the whole world is covered in dots. Checks:
-//  - zoomed out, crowded dots are drawn as groups (bigger dots), every sighting either a single dot or in a group;
-//    clicking a group zooms in to it (an Undo step) and the groups split into dots
-//  - dots at one exact spot, as close as the map goes: a group that fans out on click (spiderfy), each one opens its
+//  - H5 (5 Dec 2026, Eduardo: sightings stay INDIVIDUAL dots - no count clusters): zoomed out there are no group dots,
+//    every sighting is its own dot; a click on dots lying on top of each other spreads them apart (or, too many to spread,
+//    zooms in to them - an Undo step) instead of opening one at random (this test asserted groups before H5)
+//  - dots at one exact spot, as close as the map goes: a click fans them out (spiderfy), each one opens its
 //    own record, and a click on empty map folds them back
 //  - the counts say what they are: iNaturalist's total in view, the dots shown (a sample), the groups; a count that
 //    can't load says so; "Most favourited sighting" names favourites; "Zoom out to all sightings"
@@ -79,7 +80,7 @@ async function route(r) {
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     p.on('requestfailed', rq => { if (/points\/\d+/.test(rq.url())) M.aborted.push(rq.url()); });
     await p.route(/^https?:\/\/(?!localhost)/, route);
-    await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach(k => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
+    await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
     await p.goto(BASE + 'index.html?tab=map' + (preview ? '&preview=' + preview : '&preview=sightings-off'), { waitUntil: 'load' });
     await p.waitForFunction(() => window.SL_MAP_GEO_DONE, null, { timeout: 90000 });
     await p.waitForTimeout(800);
@@ -101,30 +102,27 @@ async function route(r) {
     const { ctx, p, errs } = await open({ width: 1280, height: 860 });
     await p.click('#sg-toggle'); await p.waitForTimeout(2600);
     let d = await dbg(p);
-    const inG = d.clusters.reduce((a, c) => a + c.n, 0);
-    ok(d.mode === 'tiles' && d.clusters.length >= 10, 'world view: crowded dots are drawn as groups (' + d.clusters.length + ' groups, ' + d.dots.length + ' single dots)');
-    ok(d.clusters.every(c => c.n >= 3), 'a group holds 3 or more dots');
-    const onScreen = await p.evaluate(() => { const B = window.SL_MAP_VIEW(); return window.SL_SG_DEBUG().ids.length; });
-    ok(inG + d.dots.length <= onScreen && inG > d.dots.length, 'every dot is drawn once - as a single dot or inside one group (' + inG + ' in groups + ' + d.dots.length + ' single)');
+    ok(d.mode === 'tiles' && d.clusters.length === 0 && d.dots.length > 200, 'world view: no group dots - every sighting is its own dot (' + d.dots.length + ' dots, ' + d.clusters.length + ' groups)');
+    const crowd = d.dots.map(a => ({ a, n: d.dots.filter(c => Math.hypot(a.x - c.x, a.y - c.y) <= 8).length })).filter(o => o.a.x > 100 && o.a.x < 1180 && o.a.y > 120 && o.a.y < 560).sort((x, y) => y.n - x.n)[0];
+    ok(crowd && crowd.n > 30, 'the world view is crowded: ' + (crowd ? crowd.n : 0) + ' dots on top of each other at one spot');
     const hint = await p.evaluate(() => document.getElementById('sg-hint').innerText);
-    ok(/2,345,678 iNaturalist sightings in view/.test(hint) && /shown \(a sample/.test(hint) && /\d+ groups/.test(hint) && /group of nearby dots/.test(hint), 'the key says what each number counts: iNaturalist\'s total in view, the dots shown (a sample), the groups (' + hint.replace(/\s+/g, ' ') + ')');
+    ok(/2,345,678 iNaturalist sightings in view/.test(hint) && /shown \(a sample/.test(hint) && !/groups?\b/.test(hint), 'the key says what each number counts: iNaturalist\'s total in view, the dots shown (a sample) - and no groups (' + hint.replace(/\s+/g, ' ') + ')');
     ok(!/One iNaturalist sighting[^·]*·\s*\d[\d,]* sightings in view/.test(hint), 'no "one sighting" next to "millions of sightings" without saying the dots are a sample');
     ok(await p.evaluate(() => /Most favourited sighting/.test(document.getElementById('sg-popular').textContent) && !/most view/i.test(document.getElementById('sg-popular').textContent) && /Zoom out to all sightings/.test(document.getElementById('sg-all').textContent)),
       'buttons say what they do: "Most favourited sighting" (favourites, never views) and "Zoom out to all sightings"');
     ok(await p.evaluate(() => !document.querySelector('.sg2-key:not([hidden]), .sg2-chips:not([hidden])') && !document.getElementById('globe-stage').classList.contains('sg2-on')), 'preview off: no compact key, no chip row (the map looks as before)');
     await shot(p, 'clusters-world-desktop');
-    // a group clicked: the map zooms in to it, and it splits
-    const v0 = await view(p), G = d.clusters.filter(c => c.x > 100 && c.x < 1180 && c.y > 120 && c.y < 560).sort((a, c) => c.n - a.n)[0];
+    // a click on that crowded spot: too many to spread, so the map zooms in to them, and they come apart
+    const v0 = await view(p), G = crowd.a;
     await click(p, G.x, G.y); await p.waitForTimeout(2600);
     const v1 = await view(p); d = await dbg(p);
-    // (the mock's closer tiles hold other dots, as iNaturalist's do: compare what is on screen now)
-    const nowSingles = d.dots.length, biggest = Math.max(0, ...d.clusters.map(c => c.n));
-    ok((v1.e - v1.w) < (v0.e - v0.w) / 4, 'clicking a group zooms the map in to it (' + (v0.e - v0.w).toFixed(1) + ' -> ' + (v1.e - v1.w).toFixed(2) + ' degrees wide)');
-    ok(nowSingles > 0 && biggest < G.n, 'zoomed in, the groups split into dots (' + nowSingles + ' single dots; the biggest group ' + biggest + ', was ' + G.n + ')');
+    ok((v1.e - v1.w) < (v0.e - v0.w) / 4 && d.open == null, 'clicking dots piled on top of each other zooms in to them - no random one opens (' + (v0.e - v0.w).toFixed(1) + ' -> ' + (v1.e - v1.w).toFixed(2) + ' degrees wide)');
+    ok(d.dots.length > 0 && d.clusters.length === 0, 'zoomed in, still every sighting its own dot (' + d.dots.length + ')');
     ok(await p.evaluate(() => !!document.getElementById('map-undo') && !document.getElementById('map-undo').disabled), 'the zoom is an Undo step');
     // the selected dot: opened, marked, its own record
-    let one = d.dots.find(o => o.x > 80 && o.x < 900 && o.y > 140 && o.y < 600);
-    if (!one) { const g2 = d.clusters[0]; await tap(p, g2.x, g2.y); await p.waitForTimeout(2400); d = await dbg(p); one = d.dots.find(o => o.x > 80 && o.x < 900 && o.y > 140 && o.y < 600); }
+    const alone = o => !d.dots.some(c => c !== o && Math.hypot(o.x - c.x, o.y - c.y) <= 10);
+    let one = d.dots.find(o => o.x > 80 && o.x < 900 && o.y > 140 && o.y < 600 && alone(o));
+    for (let k = 0; !one && k < 3; k++) { await p.evaluate(() => { const v = window.SL_MAP_VIEW(), cx = (v.w + v.e) / 2, cy = (v.s + v.n) / 2, h = (v.e - v.w) / 6, g = (v.n - v.s) / 6; window.SL_FLY_BOX(cx - h, cx + h, cy - g, cy + g); }); await p.waitForTimeout(2400); d = await dbg(p); one = d.dots.find(o => o.x > 80 && o.x < 900 && o.y > 140 && o.y < 600 && alone(o)); }
     await click(p, one.x, one.y); await p.waitForTimeout(1200);
     d = await dbg(p);
     ok(d.open === one.id && d.view, 'a single dot opens its own record, and it is the picked (ringed) dot (' + one.id + ')');
@@ -133,7 +131,7 @@ async function route(r) {
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => document.getElementById('sg-pop').hidden && document.activeElement === document.getElementById('globe')), 'Escape closes the card and the keyboard goes back to the map');
     await p.evaluate(() => window.scrollTo(0, 0)); await p.click('#globe-full'); await p.waitForTimeout(1200);
-    d = await dbg(p); one = d.dots[Math.floor(d.dots.length / 2)];
+    d = await dbg(p); one = d.dots.filter(o => !d.dots.some(c => c !== o && Math.hypot(o.x - c.x, o.y - c.y) <= 10))[0] || d.dots[0];
     await tap(p, one.x, one.y); await p.waitForTimeout(900);
     await p.keyboard.press('Escape'); await p.waitForTimeout(400);
     const afterEsc = await p.evaluate(() => ({ card: document.getElementById('sg-pop').hidden, full: document.getElementById('globe-stage').classList.contains('full') }));
@@ -143,13 +141,13 @@ async function route(r) {
     // the pile at one exact spot, as close as the map goes: a group that fans out
     await p.evaluate(a => window.SL_FLY_BOX(a.lon - 0.0006, a.lon + 0.0006, a.lat - 0.0004, a.lat + 0.0004), PILE); await p.waitForTimeout(2600);
     d = await dbg(p);
-    const pg = d.clusters.find(c => c.ids.some(id => id >= 990000));
-    ok(!!pg && pg.n === PILE.n, 'dots at one exact spot, fully zoomed in: one group (' + (pg ? pg.n : 0) + ' of ' + PILE.n + ')');
+    const pd = d.dots.filter(o => o.id >= 990000), pg = pd.length ? { x: pd.reduce((a, o) => a + o.x, 0) / pd.length, y: pd.reduce((a, o) => a + o.y, 0) / pd.length } : null;
+    ok(pd.length === PILE.n && d.clusters.length === 0, 'dots at one exact spot, fully zoomed in: ' + pd.length + ' of ' + PILE.n + ' dots, no group');
     if (pg) {
-      await tap(p, pg.x, pg.y); await p.waitForTimeout(500);
+      await tap(p, pd[0].x, pd[0].y); await p.waitForTimeout(500);
       d = await dbg(p);
       const fan = d.dots.filter(o => o.id >= 990000);
-      ok(d.spider === PILE.n && fan.length === PILE.n && fan.every((a, i) => fan.every((c, j) => i === j || Math.hypot(a.x - c.x, a.y - c.y) >= 14)), 'clicking it fans them out round the spot, each its own dot (' + fan.length + ')');
+      ok(d.spider === PILE.n && d.open == null && fan.length === PILE.n && fan.every((a, i) => fan.every((c, j) => i === j || Math.hypot(a.x - c.x, a.y - c.y) >= 14)), 'clicking them fans them out round the spot, each its own dot - none opened at random (' + fan.length + ')');
       await shot(p, 'clusters-spiderfy');
       const f3 = fan[2]; await tap(p, f3.x, f3.y); await p.waitForTimeout(900);
       ok((await dbg(p)).open === f3.id, 'a fanned-out dot opens its own record');
@@ -208,7 +206,7 @@ async function route(r) {
     await p.click('#sg-toggle'); await p.waitForTimeout(2600);
     ok(await p.evaluate(() => !document.getElementById('sg2-key').hidden && document.getElementById('sg2-key-body').hidden && getComputedStyle(document.getElementById('sg-hint')).display === 'none'), 'preview: a compact key (closed) instead of the long line');
     await p.click('.sg2-key-btn'); await p.waitForTimeout(200);
-    ok(await p.evaluate(() => { const k = document.getElementById('sg2-key-body'); return !k.hidden && /group of nearby dots/.test(k.innerText) && /not how many snakes live there/.test(k.innerText); }), 'preview: the key opens - dot, group, picked dot, and "not how many snakes live there"');
+    ok(await p.evaluate(() => { const k = document.getElementById('sg2-key-body'); return !k.hidden && /spread apart/.test(k.innerText) && !/group of nearby dots/.test(k.innerText) && /not how many snakes live there/.test(k.innerText); }), 'preview: the key opens - dot, group, picked dot, and "not how many snakes live there"');
     await p.keyboard.press('Escape'); await p.waitForTimeout(150);
     ok(await p.evaluate(() => document.getElementById('sg2-key-body').hidden), 'preview: Escape closes the key');
     ok(await p.evaluate(() => /Snakes/.test(document.getElementById('sg2-chips').innerText) && !document.getElementById('sg2-chips').hidden), 'preview: the chip row says which snakes are shown');
@@ -217,8 +215,10 @@ async function route(r) {
     await p.click('#sg2-chips .sg2-chip-x'); await p.waitForTimeout(2200);
     ok(await p.evaluate(() => /all snakes/.test(document.getElementById('sg2-chips').innerText) && document.getElementById('heat-search').value === ''), 'preview: x clears the search - all snakes again');
     let d = await dbg(p);
-    let one = d.dots.find(o => o.x > 120 && o.x < 700 && o.y > 160 && o.y < 600);
-    if (!one) { await p.evaluate(() => window.SL_FLY_BOX(-9, -8, 39, 40)); await p.waitForTimeout(2500); d = await dbg(p); one = d.dots.find(o => o.x > 120 && o.x < 700 && o.y > 160 && o.y < 600); }
+    // (H5: a dot lying on others spreads the pile instead of opening - so the dot opened here is one on its own)
+    const lone = o => o.x > 120 && o.x < 700 && o.y > 160 && o.y < 600 && !d.dots.some(c => c !== o && Math.hypot(o.x - c.x, o.y - c.y) <= 10);
+    let one = d.dots.find(lone);
+    if (!one) { await p.evaluate(() => window.SL_FLY_BOX(-9, -8, 39, 40)); await p.waitForTimeout(2500); d = await dbg(p); one = d.dots.find(lone); }
     const cam0 = await view(p);
     await click(p, one.x, one.y); await p.waitForTimeout(1500);
     const P = await p.evaluate(() => {
@@ -269,8 +269,10 @@ async function route(r) {
     await p.evaluate(() => window.SL_FLY_BOX(-10, 4, 36, 44)); await p.waitForTimeout(300);
     await p.click('#sg-toggle'); await p.waitForTimeout(2600);
     let d = await dbg(p);
-    let one = d.dots.find(o => o.y > 200 && o.y < 450);
-    if (!one && d.clusters[0]) { await tap(p, d.clusters[0].x, d.clusters[0].y); await p.waitForTimeout(2500); d = await dbg(p); one = d.dots.find(o => o.y > 200 && o.y < 450) || d.dots[0]; }
+    // (H5: a dot lying on others spreads the pile instead of opening - so the one tapped here is on its own)
+    const lone2 = o => o.y > 200 && o.y < 450 && !d.dots.some(c => c !== o && Math.hypot(o.x - c.x, o.y - c.y) <= 10);
+    let one = d.dots.find(lone2);
+    if (!one) { await p.evaluate(() => window.SL_FLY_BOX(-9.5, -8, 38.5, 39.5)); await p.waitForTimeout(2500); d = await dbg(p); one = d.dots.find(lone2) || d.dots[0]; }
     await tap(p, one.x, one.y); await p.waitForTimeout(1200);
     const S = await p.evaluate(() => { const s = document.getElementById('sg-pop'), r = s.getBoundingClientRect(), st = document.getElementById('globe-stage').getBoundingClientRect();
       return { sheet: s.classList.contains('sgc-sheet') && s.classList.contains('sg2-pop'), left: Math.round(r.left - st.left), right: Math.round(st.right - r.right), bottom: Math.round(st.bottom - r.bottom) }; });

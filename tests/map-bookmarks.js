@@ -33,7 +33,8 @@ const xyOf = (p, lon, lat) => p.evaluate(([lon, lat]) => {
   const c = document.getElementById('globe'), r = c.getBoundingClientRect(), b = window.SL_MAP_BOX();
   return [r.left + b[0] + (lon + 180) / 360 * b[2], r.top + b[1] + (90 - lat) / 180 * b[3]];
 }, [lon, lat]);
-async function tapLL(p, lon, lat) { const xy = await xyOf(p, lon, lat); await p.mouse.click(xy[0], xy[1]); await p.waitForTimeout(1500); }
+// (H5: the map's toolbar sits above the map now, so the map starts lower on the page - a spot below the window is scrolled to first)
+async function tapLL(p, lon, lat) { let xy = await xyOf(p, lon, lat); const vh = await p.evaluate(() => innerHeight); if (xy[1] > vh - 20) { await p.evaluate(dy => window.scrollBy(0, dy), Math.ceil(xy[1] - vh / 2)); await p.waitForTimeout(400); xy = await xyOf(p, lon, lat); } await p.mouse.click(xy[0], xy[1]); await p.waitForTimeout(1500); }
 const saved = p => p.evaluate(() => { try { return JSON.parse(localStorage.getItem('sl-map-bookmarks') || '[]'); } catch (e) { return null; } });
 const sheetOpen = p => p.evaluate(() => document.getElementById('bm-sheet').classList.contains('open'));
 const names = p => p.evaluate(() => [...document.querySelectorAll('#bm-list .bm-item .bm-name')].map(e => e.textContent));
@@ -49,12 +50,15 @@ async function run(phone, theme) {
 
   // ---- the map's button
   const btn = await p.evaluate(() => {
-    const b = document.getElementById('globe-bm'), col = document.querySelector('#globe-stage .globe-zoom'), st = document.getElementById('globe-stage').getBoundingClientRect();
-    if (!b) return null; const r = b.getBoundingClientRect();
-    return { inCol: b.parentNode === col, label: b.getAttribute('aria-label'), pop: b.getAttribute('aria-haspopup'), title: b.hasAttribute('title'),
-      inside: r.left >= st.left && r.right <= st.right && r.top >= st.top && r.bottom <= st.bottom, w: r.width, h: r.height };
+    // H5 (map redesign): the button moved from the column of round buttons on the map to the map's toolbar, group My wildlife
+    const b = document.getElementById('globe-bm'), g = b && b.closest('#mx-bar .mx-g'), st = document.getElementById('globe-stage').getBoundingClientRect(), bar = document.getElementById('mx-bar');
+    if (!b) return null;
+    b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); // (on a phone the toolbar's row scrolls sideways: bring it into the row first)
+    const r = b.getBoundingClientRect(), br = bar.getBoundingClientRect();
+    return { inCol: !!g && g.getAttribute('data-g') === 'mine', label: b.getAttribute('aria-label'), pop: b.getAttribute('aria-haspopup'), title: b.hasAttribute('title'),
+      inside: r.left >= br.left - 1 && r.right <= br.right + 1 && (bar.parentNode.id === 'globe-stage' || br.bottom <= st.top + 1), w: r.width, h: r.height };
   });
-  ok(btn && btn.inCol && btn.inside, 'a Bookmarks button in the map\'s column of buttons (zoom, reset, near me, full screen), on the map');
+  ok(btn && btn.inCol && btn.inside, 'a Bookmarks button in the map\'s toolbar (My wildlife), above the map - not over it');
   ok(btn && /Bookmarks/.test(btn.label) && btn.pop === 'dialog' && !btn.title, 'it has a spoken name ("' + (btn && btn.label) + '"), says it opens a panel, and no hover tooltip');
   ok(btn && btn.w >= 28 && btn.h >= 28, 'big enough to tap (' + (btn && btn.w) + 'x' + (btn && btn.h) + ')');
   await p.click('#globe-bm'); await p.waitForTimeout(400);

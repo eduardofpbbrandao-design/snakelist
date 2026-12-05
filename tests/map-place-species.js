@@ -15,7 +15,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) { fails
   const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, deviceScaleFactor: 1 });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.route(/^https?:\/\/(?!localhost)/, r => r.abort());
-  await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach(k => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
+  await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
   await p.goto(BASE + 'index.html?tab=map', { waitUntil: 'load', timeout: 90000 });
   await p.waitForFunction(() => window.SL_MAP_GEO_DONE, null, { timeout: 90000 });
   await p.waitForTimeout(800);

@@ -18,7 +18,7 @@ async function open(browser, opts) {
   p.on('pageerror', e => errs.push(String(e)));
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());
   await p.addInitScript(th => {
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off'].forEach(k => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-theme', th);
   }, opts.theme || 'light');
   await p.goto(BASE + 'index.html?tab=map', { waitUntil: 'load' });
@@ -43,7 +43,8 @@ const buttons = p => p.evaluate(() => [...document.querySelectorAll('.globe-zoom
     ok(rs && zin && rs.w === zin.w && rs.h === zin.h, mode + ': Reset view is the size of the + button (' + (rs && rs.w + 'x' + rs.h) + ' / ' + (zin && zin.w + 'x' + zin.h) + ')');
     ok(bs.every(b => b.w === bs[0].w && b.h === bs[0].h), mode + ': every map button the same size');
     ok(rs && rs.icon && rs.icon[0] === 15 && rs.icon[1] === 15 && !rs.text, mode + ': its icon is a drawn 15 px icon, like full screen\'s (' + JSON.stringify(rs && rs.icon) + ')');
-    const full = bs.find(b => b.id === 'globe-full');
+    // (H5: Full screen moved from the column on the map to the map's toolbar - its icon is still compared)
+    const full = await p.evaluate(() => { const s = document.querySelector('#globe-full svg'), q = s && s.getBoundingClientRect(); return q ? { icon: [Math.round(q.width), Math.round(q.height)] } : null; });
     ok(full && full.icon && rs && rs.icon && full.icon[0] === rs.icon[0], mode + ': same icon size as the full screen button');
     if (SHOTS) await p.locator('.globe-zoom').screenshot({ path: SHOTS + '/buttons-' + mode + '.png' });
     if (mode === 'desktop') {

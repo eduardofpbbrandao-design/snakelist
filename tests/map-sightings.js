@@ -113,7 +113,7 @@ async function route(r) {
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.route(/^https?:\/\/(?!localhost)/, route);
     await p.addInitScript(th => {
-      localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-tour-seen', '1'); localStorage.setItem('sl-news-off', '1');
+      localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-tour-seen', '1'); localStorage.setItem('sl-news-off', '1'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1');
       if (th) localStorage.setItem('sl-theme', th);
       // the Cameras layer's storage, mocked (Firebase can't be reached here): the real fields
       window.SL_CAM_API = { list: () => Promise.resolve([
@@ -156,7 +156,9 @@ async function route(r) {
     'one button, one set of dots: no Sightings bar, options, Load more, key or Cameras button');
   ok(await p.evaluate(() => !/Sightings/.test(document.getElementById('hm-measure').textContent)), 'the heatmap has no second "Sightings" switch');
   ok(await p.evaluate(() => document.getElementById('sg-toggle').innerText.trim()) === 'Sightings', 'the button label is just "Sightings"');
-  ok(await p.evaluate(() => getComputedStyle(document.getElementById('sg-toggle')).backgroundColor) === 'rgb(88, 179, 81)', 'Sightings on: the dots\' SnakeList green');
+  // H5 (map redesign): every switched-on map button has the same look (it was a different colour per button) - the toolbar's green
+  await p.mouse.move(2, 2); await p.waitForTimeout(250); // (not the hover shade)
+  ok(await p.evaluate(() => { const a = getComputedStyle(document.getElementById('sg-toggle')).backgroundColor, h = document.getElementById('hm-toggle'); return a === 'rgb(44, 122, 87)' && (!h.classList.contains('on') || getComputedStyle(h).backgroundColor === a); }), 'Sightings on: the map toolbar\'s one "on" green, the same as the other switched-on buttons');
   ok(await p.evaluate(() => document.querySelectorAll('#sg-toggle').length === 1), 'one Sightings toggle only');
   await shot(p, 'desktop-light-sightings-on', '#globe-stage');
   // the right record per marker: tap single dots, compare the panel with the marker's own id
