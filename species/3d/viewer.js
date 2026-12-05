@@ -2330,6 +2330,8 @@ function eyeTexture(P) {
     // the highlight moves as you go round the head; a soft shadow inside the rim instead, where the socket's edge overhangs
     { const rs = x.createRadialGradient(C, C, RI * 0.7, C, C, RI); rs.addColorStop(0, 'rgba(0,0,0,0)'); rs.addColorStop(1, 'rgba(0,0,0,.28)'); x.fillStyle = rs; x.beginPath(); x.arc(C, C, RI, 0, TAU); x.fill(); }
     EYE_TEX.set(key, cv);
+    // H11: keep only the last few eyes (each a 512 px canvas, 1 MB) - browsing many species no longer piles them up
+    while (EYE_TEX.size > 4) EYE_TEX.delete(EYE_TEX.keys().next().value);
   }
   const t = new THREE.CanvasTexture(EYE_TEX.get(key)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
