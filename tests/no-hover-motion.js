@@ -119,6 +119,8 @@ async function probe(p, name, scope, max) {
     await probe(p, 'species cards', '#grid', 90);
     // the Christmas Cabin, its tasks and decorations panels
     await p.evaluate(() => XM.cabin.open(true)); await sleep(1200);
+    // H13: the first visit walks in through the front door - wait until that is over (the room settles into place)
+    await p.waitForFunction(() => !document.querySelector('#xm-cabin .xc-entry') && !document.querySelector('#xm-cabin .xc-view').getAnimations().length, null, { timeout: 15000 }).catch(() => {}); await sleep(300);
     await probe(p, 'Christmas Cabin', '#xm-cabin');
     await p.evaluate(() => XM.cabin.showTasks()); await sleep(700);
     await probe(p, 'Cabin: Christmas tasks', '#xm-cabin');
