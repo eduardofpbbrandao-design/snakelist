@@ -1,5 +1,5 @@
 // Checks of the 3D viewer's "3d" preview (v6.35, the shared realism pass in species/3d/viewer.js) and the live fixes made with
-// it: the preview is off unless switched on; on, every body plan gets its group and shape; grounded snakes touch the ground
+// it: (H11, 5 Dec 2026) the pass is now ON by default and off only when its switch is turned off on purpose; on, every body plan gets its group and shape; grounded snakes touch the ground
 // (no floating stretches, nothing sunk into it); touch devices get finger instructions (an iPad too) and a toolbar that fits
 // a phone; closing the viewer frees the graphics memory.
 // Run: python3 build-site.py; python3 -m http.server $PORT --bind 127.0.0.1 (repo root); PORT=$PORT node tests/viewer3d-realism.js
@@ -38,9 +38,9 @@ const CONTACT = () => {
 };
 (async () => {
   const br = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium', args: ['--use-gl=swiftshader', '--enable-webgl', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  // 1. off by default: the live model is untouched
+  // 1. switched off on purpose ("sl-art-preview-3d" = "0"): the old model is untouched
   {
-    const { ctx, pg, errs } = await open(br, 'oxyuranus-microlepidotus');
+    const { ctx, pg, errs } = await open(br, 'oxyuranus-microlepidotus', { preview: false });
     const r = await pg.evaluate(() => { const P = window.__sp3d.P; return { rz: P.realism || null, fore: P.body.fore || null, lip: P.head.lipK || null, hint: document.querySelector('.sp3d-hint').textContent }; });
     ok('preview off: no realism pass', !r.rz && !r.fore && !r.lip, JSON.stringify(r));
     ok('desktop: mouse and keyboard instructions', /W A S D/.test(r.hint), r.hint);
@@ -53,10 +53,10 @@ const CONTACT = () => {
     ok('no page errors (off)', errs.length === 0, errs.slice(0, 2).join(' | '));
     await ctx.close();
   }
-  // 2. on: each body plan gets its group and shape; contact holds
+  // 2. on by default (H11: no switch set at all): each body plan gets its group and shape; contact holds
   const want = { 'oxyuranus-microlepidotus': 'elapid', 'opheodrys-vernalis': 'racer', 'crotalus-atrox': 'rattlesnake', 'python-regius': 'python', 'ahaetulla-prasina': 'vine', 'indotyphlops-braminus': 'blind' };
   for (const [id, grp] of Object.entries(want)) {
-    const { ctx, pg, errs } = await open(br, id, { preview: true });
+    const { ctx, pg, errs } = await open(br, id);
     const r = await pg.evaluate(() => { const P = window.__sp3d.P, F = window.__sp3d.info().F; return { rz: P.realism, fore: P.body.fore, tail: P.body.tailShape || '', lift: P.pose.lift, wf: P.body.fore ? F.W(F.L * P.body.fore[0]) / F.w0 : 0, neck: F.W(F.Hl * 1.5) / F.w0, head: F.W(F.Hl * 0.75) / F.w0, tip: F.W(F.L * 0.995) / F.w0 }; });
     ok(id + ': group ' + grp, r.rz === grp, JSON.stringify(r));
     if (grp !== 'blind') {

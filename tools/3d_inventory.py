@@ -65,7 +65,7 @@ def group_of(sid, plan):
             return "colubrine"
         return "pitviper" if plan == "pitviper" else "viper"
     if plan == "python":
-        return hf if hf in ("boa", "sandboa") else "python"
+        return hf if hf in ("boa", "sandboa", "file") else "python"
     if plan == "elapid":
         if hf in ("cobra", "mamba", "deathadder", "burrow"):
             return hf
@@ -75,7 +75,7 @@ def group_of(sid, plan):
         return "hognose"
     if g in LONGSNOUT or hf == "vine":
         return "vine"
-    if hf in ("broad", "burrow", "natricine"):
+    if hf in ("broad", "burrow", "natricine", "mud"):
         return hf
     if g in RACER:
         return "racer"
@@ -102,6 +102,8 @@ DESC = {
     "burrow": "burrowing snake: blunt head no wider than the neck, small eyes, short tail",
     "blind": "blind / thread snake: blunt rounded head, tiny eye spots under the scales, uniform body, spine-tipped tail",
     "sea": "sea snake: small head, laterally flattened body, paddle tail",
+    "mud": "mud snake (Homalopsidae): flat head a little wider than the thick neck, small eyes set high, stout body",
+    "file": "file snake (Acrochordus): small head hardly wider than the neck, tiny eyes, baggy granular skin, flattened tail",
 }
 
 rows = []
