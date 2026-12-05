@@ -23,5 +23,11 @@
   "oxybelis-aeneus": { "x": 0.42, "y": 0.33, "w": 0.09, "a": 15, "flip": true },
   "rough-green-hq": { "x": 0.615, "y": 0.238, "w": 0.17, "a": 16, "flip": true },
   "trimeresurus-insularis": { "x": 0.505, "y": 0.25, "w": 0.17, "a": 0 },
-  "zamenis-scalaris": { "x": 0.367, "y": 0.378, "w": 0.09, "a": -3, "flip": true }
+  "zamenis-scalaris": { "x": 0.367, "y": 0.378, "w": 0.09, "a": -3, "flip": true },
+  "craspedocephalus-gramineus": { "x": 0.57, "y": 0.19, "w": 0.14, "a": -14 },
+  "elaphe-quatuorlineata": { "x": 0.705, "y": 0.225, "w": 0.11, "a": -5 },
+  "gonyosoma-oxycephalum": { "x": 0.665, "y": 0.335, "w": 0.12, "a": 12 },
+  "natrix-natrix": { "x": 0.38, "y": 0.405, "w": 0.1, "a": 4, "flip": true },
+  "pseudechis-porphyriacus": { "x": 0.53, "y": 0.37, "w": 0.12, "a": 6 },
+  "vipera-berus": { "x": 0.385, "y": 0.285, "w": 0.11, "a": 18, "flip": true }
 }
