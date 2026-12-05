@@ -35,6 +35,8 @@
     // New Year 2026-2027 (G32): the Lounge / live midnight celebration, the telescope quiz, the featured species and a
     // window decoration - each noted by noteNY() below, only from the trusted time inside the event's dates
     s.nyLounge = vis.nyLounge ? 1 : 0; s.nyQuiz = vis.nyQuiz ? 1 : 0; s.nySpecies = vis.nySpecies ? 1 : 0; s.nyDeco = vis.nyDeco ? 1 : 0;
+    // H16: the lucky charms found in the Observatory (each kept with the time it was found) and a firework launched
+    s.nyCharms = Object.keys(vis.nyCharms || {}).length; s.nyFw = vis.nyFw ? 1 : 0;
     // achievements of the app itself dated inside an event's window (New Year: Fresh Start; anniversary: Collector)
     var dates = EV.ls.get("sl-ach-dates", {}) || {};
     function achIn(id) { var ev = EV.event(id); if (!ev) return 0; var n0 = EV.evMs(ev, "start"), n1 = EV.evMs(ev, "end"); return Object.keys(dates).filter(function (k) { var t = Date.parse(dates[k]); return isFinite(t) && t >= n0 && t < n1; }).length; }
@@ -177,9 +179,12 @@
   window.SL_ACH_EXTRA = items;
   /* New Year (G32): a New Year activity done for real - noted only with the trusted (server) time inside the New Year
      event's dates, never from a preview before the event or a replayed celebration. Returns true when it counted. */
-  var NY_KEYS = { lounge: "nyLounge", quiz: "nyQuiz", species: "nySpecies", deco: "nyDeco" };
+  var NY_KEYS = { lounge: "nyLounge", quiz: "nyQuiz", species: "nySpecies", deco: "nyDeco", fw: "nyFw" };
+  var CHARMS = /^charm:(c[1-7])$/;
   function nyLive() { var ev = EV.event("newyear2027"), now = EV.time.now(); return !!ev && inWindow(ev, now); }
   function noteNY(what) {
+    var cm = CHARMS.exec(what || "");
+    if (cm) { if (!nyLive()) return false; var v2 = EV.ls.get(VIS, {}) || {}; v2.nyCharms = v2.nyCharms || {}; if (!v2.nyCharms[cm[1]]) { v2.nyCharms[cm[1]] = new Date(EV.time.now()).toISOString(); EV.ls.set(VIS, v2); setTimeout(evaluate, 200); } return true; }
     var k = NY_KEYS[what]; if (!k || !nyLive()) return false;
     var vis = EV.ls.get(VIS, {}) || {};
     if (!vis[k]) { vis[k] = new Date(EV.time.now()).toISOString(); EV.ls.set(VIS, vis); setTimeout(evaluate, 200); }
@@ -199,6 +204,6 @@
   EV.on("time", function (t) { lastSig = ""; if (t != null) evaluate(); });
   EV.on("auth", loadFromAccount);
   D.addEventListener("sl-ach-earned", function () { setTimeout(evaluate, 300); });
-  EV.seasonal = { evaluate: evaluate, noteNY: noteNY, nyLive: nyLive, nyNoted: function (what) { var v = EV.ls.get(VIS, {}) || {}; return !!v[NY_KEYS[what]]; }, earned: function () { return JSON.parse(JSON.stringify(earned)); }, stats: stats, paint: paint, items: items,
+  EV.seasonal = { evaluate: evaluate, noteNY: noteNY, nyLive: nyLive, nyNoted: function (what) { var v = EV.ls.get(VIS, {}) || {}; return !!v[NY_KEYS[what]]; }, nyCharms: function () { var v = EV.ls.get(VIS, {}) || {}; return JSON.parse(JSON.stringify(v.nyCharms || {})); }, earned: function () { return JSON.parse(JSON.stringify(earned)); }, stats: stats, paint: paint, items: items,
                   reset: function () { earned = {}; EV.ls.del(KEY()); EV.ls.del(VIS); paint(); } };
 })();

@@ -1,22 +1,22 @@
-/* SnakeList events preview - the Midnight Lounge (New Year 2026-2027; preview key "newyear").
-   The New Year's answer to the Christmas Cabin: a tab beside the Species Checklist that opens a small observatory at
-   night. Fetched by events/newyear.js only while the New Year preview is showing; nothing loads for anyone else.
+/* SnakeList events preview - the Midnight Observatory (New Year 2026-2027; preview key "newyear").
+   The New Year's answer to the Christmas Cabin: a tab beside the Species Checklist (id tab-lounge, ?tab=lounge - the
+   names of the earlier "Midnight Lounge" are kept so links and tests still work). Fetched by events/newyear.js only
+   while the New Year preview is showing; nothing loads for anyone else.
 
-   Round 3 (G32, Dec 2026) - a finished, layered scene (no 3D: a well-composed 2D scene in depth is lighter and looks
-   better than crude 3D):
-     sky (stars, moon)  ->  fireworks (one canvas, rising from behind the city)  ->  the city across the river with a
-     suspension bridge  ->  the room (arched window with glass reflections, wall panelling, perspective floor, rug,
-     collectibles cabinet, brass telescope, longcase clock on Lisbon time, reward display under a glass dome, window
-     bench with the year book, contact shadows)  ->  the foreground (velvet curtains, vignette).
-   Each layer is its own SVG with the same 1200 x 700 drawing; the view is fitted to the stage ("cover") and a gentle,
-   bounded look-around moves the layers by different amounts (drag, or the arrow keys on the focused view; "Reset view").
-   Things in the room are touchable with a quiet outline on hover; their names show in the line under the scene (never
-   on top of it). Every action is also in ONE list of buttons under the scene (touch and keyboard) - the scene itself is
-   not a second set of tab stops. Full screen (the browser's own where it can, else the page) with its button always
-   in the same place and Escape.
-   Activities: the telescope quiz, the collection (inspect each item), the featured species, your year in review,
-   decorating the window (one choice, kept) and the rewards - all in events/newyear.js / here, counted only during the
-   event (EV.seasonal.noteNY). Its only own memory is localStorage sl-ny-lounge { fw, deco }. */
+   H16 (Dec 2026, Eduardo "not happy with the New Year preview") - a real room you can look around, not a flat panel:
+     * on a device with WebGL the stage holds events/observatory.js, a 3D rotunda above Lisbon at midnight (three.js
+       from species/3d/, both fetched the first time the Observatory or the midnight moment opens - never before);
+       the 2D layered room below is kept for devices without WebGL (or if the 3D cannot start).
+     * look around: drag (mouse / one finger; a vertical swipe still scrolls the page), the arrow keys and + / - on
+       the focused view, pinch, the wheel in full screen; "Reset view" appears once you have moved. Bounded and eased.
+     * things you can use glow softly under the pointer; small markers (not tab stops) show where they are and the
+       line under the scene names them. Every action is also in ONE list of buttons under the scene.
+     * activities: the telescope quiz, seven lucky charms hidden in the room, the firework maker (design one, launch
+       it from the window), the collection (one medal per achievement, lit in the vitrine), the featured species, your
+       year in review, decorating the window, the rewards - counted only during the event (EV.seasonal.noteNY).
+     * the midnight moment plays inside this same room (stage() / unstage(), used by newyear.js celebrate()).
+   Its own memory: localStorage sl-ny-lounge { fw, deco, fwd, hinted }; charms found in the preview only for the visit
+   (sessionStorage sl-ny-charms-pv). */
 (function () {
   "use strict";
   var EV = window.SL_EVENTS; if (!EV || EV.pub || EV.lounge || !EV.newYear) return;
@@ -24,7 +24,7 @@
   var KEY = "sl-ny-lounge", ST = EV.ls.get(KEY, null) || {}; if (ST.fw == null) ST.fw = true;
   function save() { EV.ls.set(KEY, ST); }
   var RM = function () { return EV.reducedMotion(); };
-  var L = { root: null, fw: null, t: 0, pan: 0, vb: null };
+  var L = { root: null, fw: null, t: 0, pan: 0, vb: null, mode: null, obs: null };
   var VW = 1200, VH = 700;
 
   function rnd(seed) { var s = seed; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
@@ -224,7 +224,22 @@
       '<g fill="url(#nl-brassv)"><path d="M383 250h12l-2 14h-8z"/><path d="M805 250h12l-2 14h-8z"/></g><g fill="#FBF3DD"><path d="M381 250q8-22 16 0z"/><path d="M803 250q8-22 16 0z"/></g>' +
       windowLayer() + '<g class="nl-deco">' + decoArt(ST.deco) + "</g>" +
       hot("window", "Window: hang a New Year decoration", [450, 46, 300, 426], "") +
-      bench() + cabinet() + telescope() + clockArt() + display();
+      bench() + cabinet() + telescope() + clockArt() + display() + workshop2d() + charms2d();
+  }
+  // (2D) the firework workshop: a little stand of rockets on the floor
+  function workshop2d() {
+    var r = "", cols = ["#14224A", "#E2C98F", "#2F9E6E", "#DCE2EA", "#6CC95A"];
+    cols.forEach(function (c, i) { var x = 748 + i * 11; r += '<rect x="' + x + '" y="560" width="7" height="44" rx="2" fill="' + c + '"/><path d="M' + (x - 1) + " 560L" + (x + 3.5) + " 550L" + (x + 8) + ' 560Z" fill="#C9A866"/>'; });
+    return hot("fwmaker", "Firework workshop: design and launch one", [734, 540, 80, 104],
+      '<ellipse cx="774" cy="626" rx="40" ry="6" class="nl-cs"/><rect x="738" y="600" width="72" height="22" rx="3" fill="url(#nl-wood2)"/><path d="M738 600h72" stroke="#E2C98F" stroke-opacity=".6"/>' + r);
+  }
+  // (2D) the seven lucky charms, small gold coils (the ones already found are not drawn)
+  var CH2 = { c1: [196, 160], c2: [452, 646], c3: [742, 466], c4: [811, 238], c5: [968, 52], c6: [928, 574], c7: [560, 584] };
+  function charms2d() {
+    var f = found(), s = "";
+    Object.keys(CH2).forEach(function (k) { if (f[k]) return; var p = CH2[k];
+      s += '<g class="nl-charm" data-charm="' + k + '" transform="translate(' + p[0] + " " + p[1] + ')"><circle r="16" fill="transparent"/><circle r="9" fill="#F3E2B3" opacity=".18"/><path d="M-5 3a5.5 5.5 0 1 1 9-2.5c-1 2.4-4 2.6-5 .8-.8-1.6.6-3 2-2.4" fill="none" stroke="#E2C98F" stroke-width="2" stroke-linecap="round"/><circle cx="2.2" cy="-1.6" r="1.4" fill="#F3E2B3"/></g>'; });
+    return s;
   }
   // 4. the foreground: velvet curtains in deep forest green with gold tie-backs, and a soft vignette
   function frontLayer() {
@@ -240,73 +255,209 @@
       drape(false) + drape(true) + '<rect x="-400" y="-100" width="2000" height="900" fill="url(#nl-vig)"/>';
   }
 
-  /* ================= the panel ================= */
+  /* ================= the panel: one shell for the 3D room (or the 2D room without WebGL) ================= */
   var FS_ON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   var FS_OFF = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
   var ACTS = [
     ["telescope", "telescope", "Telescope", "Snakes in the stars quiz"],
-    ["cabinet", "cabinet", "Collection", "Inspect your New Year items"],
+    ["charms", "gem", "Lucky charms", "Find the 7 hidden charms"],
+    ["fwmaker", "spark", "Firework maker", "Design one and launch it"],
+    ["cabinet", "cabinet", "Collection", "Inspect your New Year medals"],
     ["species", "eye", "Featured species", "The Gold-ringed Cat Snake"],
     ["album", "book", "Your 2026", "Your year in review"],
     ["window", "window", "Decorate the window", "Choose one decoration"],
     ["display", "award", "Rewards", "New Year achievements"],
     ["clock", "clock", "Clock and time zone", "Midnight in Lisbon"],
-    ["play", "spark", "Midnight moment", ""]
+    ["play", "star", "Midnight moment", ""]
   ];
+  var LABEL = { telescope: "Brass telescope: snakes in the stars quiz", cabinet: "Vitrine: your New Year medals", species: "Bell jar: the Gold-ringed Cat Snake", album: "Lectern: your 2026 in review",
+    window: "Grand window: hang a decoration", display: "Reward display: the New Year achievements", clock: "The countdown clock: midnight in Lisbon", fwmaker: "Firework workshop: design and launch one" };
+  var SHORT = { telescope: "Telescope", cabinet: "Collection", species: "Featured species", album: "Year book", window: "Grand window", display: "Rewards", clock: "Countdown clock", fwmaker: "Firework workshop" };
+  var TOUCH = "ontouchstart" in window || (navigator.maxTouchPoints || 0) > 0;
   function layer(cls, inner, k) { return '<svg class="nl-l ' + cls + '" data-k="' + k + '" viewBox="0 0 ' + VW + " " + VH + '" preserveAspectRatio="none" aria-hidden="true">' + inner + "</svg>"; }
+
+  /* ---------- WebGL? (asked once; the test context is let go at once) ---------- */
+  var glOk = null;
+  function canGL() {
+    if (glOk != null) return glOk;
+    try { var c = D.createElement("canvas"), g = window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")); glOk = !!g; var x = g && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); }
+    catch (e) { glOk = false; }
+    if (/[?&]ny2d=1/.test(location.search)) glOk = false;
+    return glOk;
+  }
+  /* ---------- the 3D module and three.js: fetched only when the Observatory (or the midnight moment) first opens ---------- */
+  var SRC = (D.currentScript && D.currentScript.src) || (((window.SL_EV && SL_EV.root) || "events/") + "lounge.js");
+  var modP = null, tries = 0;
+  function mod() {
+    if (!modP) {
+      var imp, q = SRC.indexOf("?") > 0 ? SRC.slice(SRC.indexOf("?")) : "", r = tries++ ? (q ? "&" : "?") + "r=" + tries : "";
+      try { imp = new Function("u", "return import(u)"); } catch (e) { return Promise.reject(e); }
+      modP = Promise.all([imp(new URL("../species/3d/three.module.min.js" + (r ? "?r=" + tries : ""), SRC).href), imp(new URL("observatory.js" + q + r, SRC).href)])
+        .catch(function (e) { modP = null; throw e; });
+    }
+    return modP;
+  }
+  // one room, made once and moved between the Observatory tab and the midnight moment
+  var obsP = null, parking = null;
+  function lisParts(t) {
+    try { if (!lisParts.f) lisParts.f = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }); var p = lisParts.f.formatToParts(new Date(t)), o = {}; p.forEach(function (x) { o[x.type] = +x.value; }); return o; }
+    catch (e) { var dd = new Date(t); return { hour: dd.getUTCHours(), minute: dd.getUTCMinutes(), second: dd.getUTCSeconds() }; }
+  }
+  function prep(host) {
+    if (L.obs) return Promise.resolve(L.obs);
+    if (!canGL()) return Promise.reject(new Error("no webgl"));
+    if (!obsP) {
+      if (!host) { parking = parking || D.createElement("div"); parking.style.cssText = "position:fixed;left:-10px;top:-10px;width:8px;height:8px;overflow:hidden;opacity:0;pointer-events:none"; if (!parking.isConnected) D.body.appendChild(parking); host = parking; }
+      obsP = mod().then(function (r) {
+        var o = r[1].create(r[0], { host: host, reducedMotion: RM, deco: ST.deco || "", onBurst: function () { if (EV.nySound) EV.nySound.pop(); },
+          onFrame: frame, onLost: function () { lost(); } });
+        L.obs = o; o.setRewards(NYX.rewards()); o.setCharms(found()); o.setFireworks(!!ST.fw); timeTick(true);
+        return o;
+      }).catch(function (e) { obsP = null; throw e; });
+    }
+    return obsP;
+  }
+  function lost() {
+    // the graphics card took the room away (rare): back to the 2D room
+    if (L.obs) { try { L.obs.destroy(); } catch (e) {} L.obs = null; obsP = null; }
+    glOk = false; if (L.root && !L.root.hidden) { L.mode = null; scene(); }
+  }
+
+  /* ---------- the shell ---------- */
   function build() {
     if (L.root) return L.root;
     var r = D.createElement("section"); r.id = "sl-lounge"; r.className = "nl sl-ev-t-newyear"; r.hidden = true; r.setAttribute("aria-labelledby", "nl-title");
-    r.innerHTML = '<div class="nl-head"><div class="nl-ht"><p class="nl-k"><span class="nl-tagw">' + (EV.nyTag ? EV.nyTag() : "") + '</span> New Year 2026&ndash;2027</p><h2 id="nl-title">The Midnight Lounge</h2></div>' +
+    r.innerHTML = '<div class="nl-head"><div class="nl-ht"><p class="nl-k"><span class="nl-tagw">' + (EV.nyTag ? EV.nyTag() : "") + '</span> New Year 2026&ndash;2027</p><h2 id="nl-title">The Midnight Observatory</h2></div>' +
       '<p class="nl-cdl" aria-live="off"><span class="nl-cd"></span><small class="nl-lis"></small></p>' +
-      '<div class="nl-tg"><button type="button" class="ny-chip" data-act="fw" aria-pressed="true">' + ic("spark", 14) + '<span>Fireworks</span></button></div></div>' +
-      '<div class="nl-room"><div class="nl-stage" tabindex="0" role="group" aria-roledescription="room view" aria-label="The Midnight Lounge, an observatory at night: an arched window over a city and a river with a bridge, a collectibles cabinet, a brass telescope, a longcase clock on Lisbon time, a window bench with a year book and a reward display under a glass dome. Use the left and right arrow keys to look around; every action is in the list below.">' +
-      layer("nl-sky", skyLayer(), .2) + '<div class="nl-fwbox" data-k=".2"></div>' + layer("nl-city", cityLayer(), .45) + layer("nl-roomsvg", roomLayer(), 1) + layer("nl-front", frontLayer(), 1.35) +
+      '<div class="nl-tg"><button type="button" class="ny-chip" data-act="fw" aria-pressed="true">' + ic("spark", 14) + '<span>Fireworks</span></button>' +
+      '<button type="button" class="ny-chip" data-act="snd" aria-pressed="false">' + ic("mute", 14) + "<span>Sound off</span></button></div></div>" +
+      '<div class="nl-room"><div class="nl-stage" tabindex="0" role="group" aria-roledescription="room view" aria-label="The Midnight Observatory: a round room at night with five tall windows over Lisbon and the river, a countdown clock in the middle, a brass telescope, a vitrine of medals, the featured snake under a bell jar, a year book on a lectern, a reward display and a firework workshop. Use the arrow keys to look around and plus and minus to step closer; every action is in the list below.">' +
+      '<div class="nl-scene"></div><div class="nl-marks" aria-hidden="true"></div>' +
+      '<div class="nl-veil" aria-hidden="true"><span class="nl-spin"></span><span>Lighting the Observatory&hellip;</span></div>' +
+      '<button type="button" class="nl-pill" data-act="charms"><span class="nl-pill-ic">' + ic("gem", 14) + '</span><span data-charmn>Lucky charms</span></button>' +
       '<button type="button" class="nl-fs" aria-pressed="false">' + FS_ON + '<span>Full screen</span></button>' +
-      '<button type="button" class="nl-reset" hidden>' + ic("back", 14) + "<span>Reset view</span></button></div>" +
-      '<p class="nl-status" aria-hidden="true">' + ("ontouchstart" in window ? "Drag to look around. Tap things in the room." : "Drag, or use the arrow keys, to look around. Click things in the room.") + '</p>' +
-      '<ul class="nl-acts" aria-label="Things to do in the Lounge">' + ACTS.map(function (a) {
-        return '<li><button type="button" class="nl-btn" data-act="' + a[0] + '">' + ic(a[1], 18) + "<span><b>" + a[2] + "</b><small" + (a[0] === "play" ? " data-playsub" : "") + ">" + a[3] + "</small></span></button></li>";
+      '<button type="button" class="nl-reset" hidden>' + ic("back", 14) + "<span>Reset view</span></button>" +
+      '<p class="nl-hint" aria-hidden="true">' + (TOUCH ? "Drag to look around &middot; tap what glows" : "Drag or use the arrow keys to look around &middot; click what glows") + "</p></div>" +
+      '<p class="nl-status" aria-hidden="true"></p>' +
+      '<ul class="nl-acts" aria-label="Things to do in the Observatory">' + ACTS.map(function (a) {
+        return '<li><button type="button" class="nl-btn" data-act="' + a[0] + '">' + ic(a[1], 18) + "<span><b>" + a[2] + "</b><small" + (a[0] === "play" ? " data-playsub" : a[0] === "charms" ? " data-charmsub" : "") + ">" + a[3] + "</small></span></button></li>";
       }).join("") + "</ul></div>";
     L.root = r;
+    var stage = r.querySelector(".nl-stage"), status = r.querySelector(".nl-status");
+    L.base = TOUCH ? "Drag to look around. Tap things in the room." : "Drag, or use the arrow keys, to look around. Click things in the room.";
+    status.textContent = L.base;
     r.addEventListener("click", function (e) {
       if (L.dragged) { L.dragged = false; return; }
+      var ch = e.target.closest("[data-charm]"); if (ch) { collect(ch.getAttribute("data-charm")); return; }
       var b = e.target.closest("[data-act], [data-hot]"); if (b) { act(b.getAttribute("data-act") || b.getAttribute("data-hot")); return; }
-      if (e.target.closest(".nl-fs")) setFull(!r.classList.contains("nl-full"));
-      if (e.target.closest(".nl-reset")) setPan(0, true);
+      if (e.target.closest(".nl-fs")) { setFull(!r.classList.contains("nl-full")); return; }
+      if (e.target.closest(".nl-reset")) { setPan(0, true); return; }
+      // a click in the 3D room: what is under the pointer?
+      if (L.mode === "3d" && L.obs && e.target.closest(".nl-scene")) { var p = L.obs.pick(e.clientX, e.clientY); if (p && p.charm) collect(p.charm); else if (p && p.hot) act(p.hot); }
     });
     r.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && r.classList.contains("nl-full")) { e.stopPropagation(); setFull(false); }
-      if (e.target.classList && e.target.classList.contains("nl-stage") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); setPan(L.pan + (e.key === "ArrowLeft" ? -.25 : .25), true); }
-      if (e.target.classList && e.target.classList.contains("nl-stage") && e.key === "Home") { e.preventDefault(); setPan(0, true); }
+      if (e.key === "Escape" && r.classList.contains("nl-full")) { e.stopPropagation(); setFull(false); return; }
+      if (!(e.target.classList && e.target.classList.contains("nl-stage"))) return;
+      var k = e.key, dy = 0, dp = 0, z = 1;
+      if (k === "ArrowLeft") dy = -1; else if (k === "ArrowRight") dy = 1; else if (k === "ArrowUp") dp = 1; else if (k === "ArrowDown") dp = -1;
+      else if (k === "+" || k === "=") z = .85; else if (k === "-" || k === "_") z = 1 / .85;
+      else if (k === "Home" || k === "0") { e.preventDefault(); setPan(0, true); return; } else return;
+      e.preventDefault(); look(dy, dp, z); hinted();
     });
-    // hover / focus: a quiet outline on the thing, its name in the line under the scene
-    var status = r.querySelector(".nl-status"), base = status.textContent;
-    function hl(id) { [].forEach.call(r.querySelectorAll(".nl-hot"), function (h) { h.classList.toggle("is-hl", h.getAttribute("data-hot") === id); }); var h = id && r.querySelector('.nl-hot[data-hot="' + id + '"]'); status.textContent = h ? h.getAttribute("data-label") : base; }
-    r.addEventListener("pointerover", function (e) { var h = e.target.closest && e.target.closest(".nl-hot, .nl-btn[data-act]"); hl(h ? h.getAttribute("data-hot") || h.getAttribute("data-act") : null); });
+    // hover / focus: a soft glow on the thing and its name under the scene
+    function hl(id) {
+      [].forEach.call(r.querySelectorAll(".nl-hot"), function (h) { h.classList.toggle("is-hl", h.getAttribute("data-hot") === id); });
+      if (L.obs && L.mode === "3d") L.obs.highlight(id || null);
+      status.textContent = id && LABEL[id] ? LABEL[id] : L.base;
+    }
+    L.hl = hl;
+    r.addEventListener("pointerover", function (e) { var h = e.target.closest && e.target.closest(".nl-hot, .nl-btn[data-act]"); if (h) hl(h.getAttribute("data-hot") || h.getAttribute("data-act")); });
+    r.addEventListener("pointerout", function (e) { var h = e.target.closest && e.target.closest(".nl-hot, .nl-btn[data-act]"); if (h && !(e.relatedTarget && h.contains(e.relatedTarget))) hl(null); });
     r.addEventListener("pointerleave", function () { hl(null); });
     r.addEventListener("focusin", function (e) { var b = e.target.closest && e.target.closest(".nl-btn[data-act]"); hl(b ? b.getAttribute("data-act") : null); });
     r.addEventListener("focusout", function () { hl(null); });
-    // look around: drag the view (bounded), never with a giant zoom
-    var stage = r.querySelector(".nl-stage"), sx = 0, sp = 0, id = null;
-    stage.addEventListener("pointerdown", function (e) { if (e.button !== 0 || e.target.closest("button")) return; id = e.pointerId; sx = e.clientX; sp = L.pan; L.dragged = false; });
-    stage.addEventListener("pointermove", function (e) {
-      if (id !== e.pointerId) return; var dx = e.clientX - sx; if (Math.abs(dx) > 6) { L.dragged = true; try { stage.setPointerCapture(id); } catch (er) {} }
-      if (L.dragged && L.vb) setPan(sp - dx * (L.vb.w / Math.max(1, stage.clientWidth)) / L.vb.slack, false);
+    // look around: drag (one finger or the mouse), pinch to step closer; the page still scrolls with a vertical swipe
+    var ptrs = {}, sx = 0, sy = 0, sp = 0, pinch0 = 0, id = null;
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || e.target.closest("button")) return;
+      ptrs[e.pointerId] = [e.clientX, e.clientY];
+      if (Object.keys(ptrs).length === 2) { var a = Object.keys(ptrs).map(function (k) { return ptrs[k]; }); pinch0 = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); return; }
+      id = e.pointerId; sx = e.clientX; sy = e.clientY; sp = L.pan; L.dragged = false; L.lx = e.clientX; L.ly = e.clientY;
     });
-    function up(e) { if (id === e.pointerId) { id = null; try { stage.releasePointerCapture(e.pointerId); } catch (er) {} } }
+    stage.addEventListener("pointermove", function (e) {
+      if (ptrs[e.pointerId]) ptrs[e.pointerId] = [e.clientX, e.clientY];
+      var n = Object.keys(ptrs).length;
+      if (n === 2 && pinch0 && L.obs) { var a = Object.keys(ptrs).map(function (k) { return ptrs[k]; }), d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (d > 0) { L.obs.zoom(pinch0 / d); pinch0 = d; } L.dragged = true; return; }
+      if (id !== e.pointerId) {
+        // hover in the 3D room
+        if (!n && L.mode === "3d" && L.obs && e.pointerType === "mouse") { var p = L.obs.pick(e.clientX, e.clientY), hid = p ? (p.hot || null) : null; stage.classList.toggle("is-pt", !!p); if (hid !== L.hov) { L.hov = hid; hl(hid); } }
+        return;
+      }
+      var dx = e.clientX - sx, dy2 = e.clientY - sy;
+      if (!L.dragged && Math.hypot(dx, dy2) > 6) { L.dragged = true; try { stage.setPointerCapture(id); } catch (er) {} hinted(); }
+      if (!L.dragged) return;
+      if (L.mode === "3d" && L.obs) { var w = Math.max(1, stage.clientWidth); L.obs.rotate(-(e.clientX - L.lx) / w * 2.4, (e.clientY - L.ly) / w * 1.8); L.lx = e.clientX; L.ly = e.clientY; resetBtn(); }
+      else if (L.vb) setPan(sp - dx * (L.vb.w / Math.max(1, stage.clientWidth)) / L.vb.slack, false);
+    });
+    function up(e) { delete ptrs[e.pointerId]; if (Object.keys(ptrs).length < 2) pinch0 = 0; if (id === e.pointerId) { id = null; try { stage.releasePointerCapture(e.pointerId); } catch (er) {} } }
     stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+    stage.addEventListener("pointerleave", function () { if (L.hov) { L.hov = null; hl(null); } stage.classList.remove("is-pt"); });
+    // the wheel steps closer only in full screen (elsewhere it scrolls the page, as people expect)
+    stage.addEventListener("wheel", function (e) { if (!r.classList.contains("nl-full") || !L.obs || L.mode !== "3d") return; e.preventDefault(); L.obs.zoom(e.deltaY > 0 ? 1.08 : 1 / 1.08); resetBtn(); }, { passive: false });
     if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(stage);
     D.addEventListener("fullscreenchange", function () { if (!D.fullscreenElement && r.classList.contains("nl-full") && L.nativeFs) setFull(false); });
-    paintFw();
+    paintChips();
     return r;
   }
+  function look(dy, dp, z) {
+    if (L.mode === "3d" && L.obs) { if (dy || dp) L.obs.rotate(dy * .14, dp * .09); if (z !== 1) L.obs.zoom(z); resetBtn(); }
+    else if (dy) setPan(L.pan + dy * .25, true);
+  }
+  function hinted() { if (ST.hinted) return; ST.hinted = 1; save(); var h = L.root && L.root.querySelector(".nl-hint"); if (h) h.classList.add("out"); }
+  function resetBtn() { var rs = L.root && L.root.querySelector(".nl-reset"); if (!rs) return; var v = L.mode === "3d" && L.obs ? L.obs.view().moved : Math.abs(L.pan) >= .02; if (rs.hidden === v) rs.hidden = !v; }
 
-  /* ---------------- fitting the drawing to the stage, and the gentle look-around ----------------
-     "cover": the drawing fills the stage, cropped a little; L.pan (-1 ... 1) moves the view inside what is cropped,
-     each layer by its depth (the sky least, the curtains most), so the room seems to have depth. */
+  /* ---------- what fills the stage: the 3D room, or (no WebGL, or it failed) the 2D one ---------- */
+  function scene() {
+    var r = L.root, sc = r.querySelector(".nl-scene"), veil = r.querySelector(".nl-veil");
+    if (L.mode === "3d" || L.mode === "2d" || L.mode === "loading") return;
+    if (canGL()) {
+      L.mode = "loading"; r.classList.add("nl-loading"); veil.hidden = false;
+      prep(sc).then(function (o) {
+        L.mode = "3d"; r.classList.remove("nl-loading"); r.classList.add("nl-3d"); veil.hidden = true;
+        if (!L.borrowed) o.attach(sc);
+        marks(); o.setFireworks(!!ST.fw && !r.hidden); timeTick(true);
+      }).catch(function () { L.mode = null; r.classList.remove("nl-loading"); glOk = false; scene(); });
+      return;
+    }
+    L.mode = "2d"; veil.hidden = true; r.classList.add("nl-2d");
+    sc.innerHTML = layer("nl-sky", skyLayer(), .2) + '<div class="nl-fwbox" data-k=".2"></div>' + layer("nl-city", cityLayer(), .45) + layer("nl-roomsvg", roomLayer(), 1) + layer("nl-front", frontLayer(), 1.35);
+    fit(); paintFw();
+  }
+  // the markers over the things you can use (3D): no tab stops - the list under the scene is the keyboard way in
+  function marks() {
+    var box = L.root.querySelector(".nl-marks"); if (box.firstChild) return;
+    box.innerHTML = Object.keys(LABEL).map(function (k) { return '<span class="nl-hot nl-mk" data-hot="' + k + '" data-label="' + esc(LABEL[k]) + '"><i></i><b>' + esc(SHORT[k]) + "</b></span>"; }).join("");
+    L.mk = {}; [].forEach.call(box.children, function (m) { L.mk[m.getAttribute("data-hot")] = m; });
+  }
+  function frame() {
+    // after each frame of the 3D room: move the markers, show / hide Reset view
+    if (!L.obs || L.borrowed || !L.mk) return;
+    var ms = L.obs.markers();
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], el = L.mk[m.id]; if (!el) continue;
+      var vis = m.on && m.d < 15, op = vis ? Math.max(.35, Math.min(1, 1.6 - m.d / 12)) : 0;
+      var tx = "translate(" + Math.round(m.x) + "px," + Math.round(m.y) + "px)";
+      if (el._t !== tx) { el._t = tx; el.style.transform = tx; }
+      if (el._o !== op) { el._o = op; el.style.opacity = op; el.style.visibility = op ? "" : "hidden"; }
+    }
+    resetBtn();
+  }
+
+  /* ---------- fitting the 2D drawing, and the look-around (2D: the layers move by their depth; 3D: the camera turns) ---------- */
   function fit() {
     var r = L.root; if (!r || r.hidden) return;
+    if (L.mode === "3d") { if (L.obs && !L.borrowed) L.obs.resize(); return; }
+    if (L.mode !== "2d") return;
     var st = r.querySelector(".nl-stage"), w = st.clientWidth, h = st.clientHeight; if (!w || !h) return;
     var vw, vh; if (w / h > VW / VH) { vw = VW * .95; vh = vw * h / w; } else { vh = VH * .97; vw = vh * w / h; }
     if (vw > VW) { vw = VW; vh = vw * h / w; }
@@ -321,11 +472,14 @@
       var k = +s.getAttribute("data-k"), x = (VW - v.w) / 2 + L.pan * v.slack * k;
       s.setAttribute("viewBox", f1(x) + " " + f1(v.y) + " " + f1(v.w) + " " + f1(v.h));
     });
-    var rs = r.querySelector(".nl-reset"); if (rs) rs.hidden = Math.abs(L.pan) < .02;
+    resetBtn();
     if (L.fw && L.fw.redraw) L.fw.redraw();
   }
-  function setPan(p, anim) { L.pan = Math.max(-1, Math.min(1, p)); place(); }
-  // where the window's sky is on the screen (for the fireworks: they rise from behind the city, burst inside the arch)
+  function setPan(p) {
+    if (L.mode === "3d" && L.obs) { if (p === 0) L.obs.reset(); else { var v = L.obs.view(); L.obs.rotate(p * 2.2 - v.yaw, 0); } L.pan = p; resetBtn(); if (p === 0) { var rs = L.root.querySelector(".nl-reset"); if (rs) rs.hidden = true; } return; }
+    L.pan = Math.max(-1, Math.min(1, p)); place();
+  }
+  // where the window's sky is on the screen (2D fireworks: they rise from behind the city, burst inside the arch)
   function winBox(w, h) {
     var v = L.vb || { w: VW, h: VH, y: 0, slack: 0 }, s = w / v.w, x0 = (VW - v.w) / 2 + L.pan * v.slack * 1;
     function X(x) { return (x - x0) * s; } function Y(y) { return (y - v.y) * s; }
@@ -351,47 +505,142 @@
     setTimeout(fit, 60);
   }
   function act(k) {
-    if (k === "telescope") NYX.openQuiz();
-    else if (k === "cabinet") collectibles();
-    else if (k === "species") NYX.openSpecies();
-    else if (k === "album") NYX.openReview();
-    else if (k === "window") decorate();
-    else if (k === "display") NYX.openRewards();
-    else if (k === "clock") NYX.openInfo();
-    else if (k === "fw") { ST.fw = !ST.fw; save(); paintFw(); }
+    if (k === "telescope") { turn("telescope"); NYX.openQuiz(); }
+    else if (k === "cabinet") { turn("cabinet"); collectibles(); }
+    else if (k === "species") { turn("species"); NYX.openSpecies(); }
+    else if (k === "album") { turn("album"); NYX.openReview(); }
+    else if (k === "window") { turn("window"); decorate(); }
+    else if (k === "display") { turn("display"); NYX.openRewards(); }
+    else if (k === "clock") { turn("clock"); NYX.openInfo(); }
+    else if (k === "fwmaker") { turn("fwmaker"); fwMaker(); }
+    else if (k === "charms") charmsPanel();
+    else if (k === "fw") { ST.fw = !ST.fw; save(); paintChips(); paintFw(); }
+    else if (k === "snd") { if (EV.nySound) { EV.nySound.set(!EV.nySound.on()); if (EV.nySound.on()) EV.nySound.chime(); } paintChips(); }
     else if (k === "play") NYX.celebrate(true);
   }
+  // the room turns towards the thing whose panel opens (so closing the panel shows it)
+  function turn(id) { if (L.mode === "3d" && L.obs) { L.obs.lookAt(id); resetBtn(); } }
 
-  /* ---------------- fireworks outside the window, the clock on the wall ---------------- */
-  function paintFw() {
+  /* ---------- fireworks and sound toggles ---------- */
+  function paintChips() {
     var r = L.root; if (!r) return;
     var b = r.querySelector('[data-act="fw"]'); b.setAttribute("aria-pressed", String(!!ST.fw)); b.querySelector("span").textContent = ST.fw ? "Fireworks on" : "Fireworks off";
+    var s = r.querySelector('[data-act="snd"]'), on = !!(EV.nySound && EV.nySound.on()); s.setAttribute("aria-pressed", String(on)); s.innerHTML = ic(on ? "sound" : "mute", 14) + "<span>" + (on ? "Sound on" : "Sound off") + "</span>";
+  }
+  function paintFw() {
+    var r = L.root; if (!r) return;
     var want = !!ST.fw && !r.hidden;
+    if (L.mode === "3d" && L.obs) { if (!L.borrowed) L.obs.setFireworks(want); return; }
+    if (L.mode !== "2d") return;
     if (want && !L.fw) L.fw = EV.nyFireworks(r.querySelector(".nl-fwbox"), { rate: 2600,
       area: function (w, h) { var q = winBox(w, h); return [q.x0, q.x1, q.top, q.bottom]; },
       from: function (w, h) { return winBox(w, h).from; }, reach: function (w, h) { return winBox(w, h).reach; } });
     if (!want && L.fw) { L.fw.stop(); L.fw = null; }
   }
+
+  /* ---------- the clock and the countdown, once a second (four times a second in the last 15) ---------- */
   function left() { return NYX.midnight() - EV.time.display(); }
   function short(ms) {
     if (ms <= 0) return "It’s 2027 in Lisbon";
     var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, two = function (n) { return (n < 10 ? "0" : "") + n; };
     return (d ? d + "d " : "") + two(h) + ":" + two(m) + ":" + two(x) + " to midnight";
   }
-  var lisF = null;
-  function lisParts(t) {
-    try { if (!lisF) lisF = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }); var p = lisF.formatToParts(new Date(t)), o = {}; p.forEach(function (x) { o[x.type] = +x.value; }); return o; }
-    catch (e) { var dd = new Date(t); return { hour: dd.getUTCHours(), minute: dd.getUTCMinutes(), second: dd.getUTCSeconds() }; }
+  function dialTxt(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, two = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d ? { txt: d + "d " + two(h) + "h", sub: "TO MIDNIGHT" } : { txt: two(h) + ":" + two(m) + ":" + two(x), sub: "TO MIDNIGHT" };
   }
-  function clock() {
+  function timeTick(force) {
+    var tm = EV.time.display(), lf = NYX.midnight() - tm;
+    if (L.obs && (force || !L.root || !L.root.hidden || L.borrowed)) L.obs.setTime(lf, lisParts(tm), dialTxt(lf));
     var r = L.root; if (!r || r.hidden) return;
-    var tm = EV.time.display(), p = lisParts(tm), s = p.second, m = p.minute + s / 60, h = p.hour % 12 + m / 60;
+    var p = lisParts(tm), s = p.second, m = p.minute + s / 60, h = p.hour % 12 + m / 60;
     var set = function (sel, deg) { var g = r.querySelector(sel); if (g) g.setAttribute("transform", "rotate(" + deg.toFixed(1) + ")"); };
-    set(".nl-hh", h * 30); set(".nl-mh", m * 6); set(".nl-sh", s * 6);
-    var cd = r.querySelector(".nl-cd"), tx = short(left()); if (cd.textContent !== tx) cd.textContent = tx;
+    if (L.mode === "2d") { set(".nl-hh", h * 30); set(".nl-mh", m * 6); set(".nl-sh", s * 6); }
+    var cd = r.querySelector(".nl-cd"), tx = short(lf); if (cd.textContent !== tx) cd.textContent = tx;
     var tw = r.querySelector(".nl-tagw"), th = EV.nyTag ? EV.nyTag() : ""; if (tw && tw.innerHTML !== th) tw.innerHTML = th;
     var li = r.querySelector(".nl-lis"), lt = "Lisbon " + NYX.policy.clock(tm); if (li.textContent !== lt) li.textContent = lt;
-    var ps = r.querySelector("[data-playsub]"), pt = left() > 0 ? "Preview: nothing is awarded" : "Replay: nothing is awarded"; if (ps && ps.textContent !== pt) ps.textContent = pt;
+    var ps = r.querySelector("[data-playsub]"), pt = lf > 0 ? "Preview: nothing is awarded" : "Replay: nothing is awarded"; if (ps && ps.textContent !== pt) ps.textContent = pt;
+    paintCharmN();
+    var want = lf > 0 && lf < 15500 ? 250 : 1000; if (L.tms !== want) { clearInterval(L.t); L.tms = want; L.t = setInterval(timeTick, want); }
+  }
+
+  /* ---------- the lucky charms: 7 hidden in the room; during the event each one found counts (Lucky Charm Hunter) ----------
+     In the preview they can be found too, but only for this visit (sessionStorage) - so they are all back, and count, in the
+     event. Found during the event they are kept for good (EV.seasonal.noteNY("charm:<id>")). */
+  var CHARM_IDS = ["c1", "c2", "c3", "c4", "c5", "c6", "c7"];
+  var CHARM_HINT = { c1: "on top of the vitrine", c2: "at the foot of the telescope", c3: "on a window sill to the right", c4: "on a lamp near the door", c5: "up on the cornice, left of the grand window", c6: "on the floor on the far side of the clock", c7: "under the firework workshop's table" };
+  function pvFound() { try { return JSON.parse(sessionStorage.getItem("sl-ny-charms-pv") || "{}") || {}; } catch (e) { return {}; } }
+  function found() { var o = {}, pv = pvFound(), live = EV.seasonal && EV.seasonal.nyCharms ? EV.seasonal.nyCharms() : {}; CHARM_IDS.forEach(function (k) { if (pv[k] || live[k]) o[k] = 1; }); return o; }
+  function nFound() { return Object.keys(found()).length; }
+  function paintCharmN() {
+    var r = L.root; if (!r) return; var n = nFound(), t = n >= 7 ? "All 7 lucky charms found" : "Lucky charms " + n + " of 7";
+    var el = r.querySelector("[data-charmn]"); if (el && el.textContent !== t) el.textContent = t;
+    var sb = r.querySelector("[data-charmsub]"), st = n ? n + " of 7 found" : "Find the 7 hidden charms"; if (sb && sb.textContent !== st) sb.textContent = st;
+  }
+  function collect(id) {
+    if (CHARM_IDS.indexOf(id) < 0 || found()[id]) return;
+    var counted = EV.seasonal && EV.seasonal.noteNY ? EV.seasonal.noteNY("charm:" + id) : false;
+    if (!counted) { var pv = pvFound(); pv[id] = 1; try { sessionStorage.setItem("sl-ny-charms-pv", JSON.stringify(pv)); } catch (e) {} }
+    if (L.obs && L.mode === "3d") L.obs.charmGone(id);
+    var g = L.root && L.root.querySelector('.nl-charm[data-charm="' + id + '"]'); if (g) g.classList.add("is-found");
+    var n = nFound();
+    if (EV.toast) EV.toast(ic("gem", 15) + " Lucky charm " + n + " of 7 found" + (n >= 7 ? " &mdash; you found them all!" : "") + (counted ? "" : ' <small>(preview: not recorded)</small>'), 3200);
+    paintCharmN();
+  }
+  function charmsPanel() {
+    var f = found(), n = Object.keys(f).length;
+    var d = dlg("nl-charms", "Lucky charms", '<p class="ny-pv' + (NYX.live() ? " is-live" : "") + '">' + esc(NYX.live() ? "Each charm you find now counts towards Lucky Charm Hunter (find all 7)." : "Preview: you can hunt for them now, but finds are not recorded until the event opens on 31 December 2026 (they will all be back then).") + "</p>" +
+      "<p>Seven little gold snake charms are hidden around the Midnight Observatory. Look around the room &mdash; up, down and behind things &mdash; and " + (TOUCH ? "tap" : "click") + " one when you spot it.</p>" +
+      '<ul class="nl-cgrid">' + CHARM_IDS.map(function (k, i) { return '<li class="' + (f[k] ? "is-found" : "") + '"><span>' + (f[k] ? ic("check", 16) : (i + 1)) + "</span><small>" + (f[k] ? esc(CHARM_HINT[k]) : "Not found yet") + "</small></li>"; }).join("") + "</ul>" +
+      '<p class="ny-note">' + n + " of 7 found.</p>" +
+      (n < 7 ? '<div class="ny-row"><button type="button" class="ny-btn ny-primary" data-hint>' + ic("eye", 16) + "<span>Give me a hint</span></button></div>" : ""));
+    var h = d.querySelector("[data-hint]");
+    if (h) h.addEventListener("click", function () {
+      var k = CHARM_IDS.filter(function (x) { return !found()[x]; })[0]; if (!k) return;
+      d.close(); if (L.obs && L.mode === "3d") L.obs.lookAt(k);
+      var st = L.root && L.root.querySelector(".nl-status"); if (st) st.textContent = "Hint: look " + CHARM_HINT[k] + ".";
+      if (EV.toast) EV.toast(ic("eye", 15) + " Hint: look " + esc(CHARM_HINT[k]) + ".", 4200);
+    });
+    return d;
+  }
+
+  /* ---------- the firework maker: choose a shape and colours, launch it from the window ---------- */
+  var FWS = [["peony", "Peony", "A full round sphere"], ["ring", "Ring", "A circle of stars"], ["willow", "Willow", "Long golden trails"], ["glitter", "Glitter", "Crackling silver"], ["serpent", "Serpent", "A snake of sparks"]];
+  var FWC = [["champagne", "Champagne", "#F3E2B3"], ["silver", "Silver", "#DCE2EA"], ["emerald", "Emerald", "#5CD08E"], ["green", "SnakeList green", "#6CC95A"], ["night", "Midnight mix", "linear-gradient(90deg,#F3E2B3,#DCE2EA,#5CD08E)"]];
+  function fwArt(shape, colour) {
+    var c = (FWC.filter(function (x) { return x[0] === colour; })[0] || FWC[0])[2], cs = /gradient/.test(c) ? ["#F3E2B3", "#DCE2EA", "#5CD08E"] : [c, c, "#FBF8F1"], s = "", i;
+    if (shape === "ring") for (i = 0; i < 28; i++) { var a = i / 28 * Math.PI * 2; s += '<circle cx="' + f1(60 + Math.cos(a) * 34) + '" cy="' + f1(52 + Math.sin(a) * 22) + '" r="2" fill="' + cs[i % 3] + '"/>'; }
+    else if (shape === "serpent") { var p = ""; for (i = 0; i <= 40; i++) { var t = i / 40, aa = (t * 1.6 - .3) * Math.PI * 2; p += (i ? "L" : "M") + f1(60 + Math.sin(aa) * 18) + " " + f1(14 + t * 76); } s = '<path d="' + p + '" fill="none" stroke="' + cs[0] + '" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="' + f1(60 + Math.sin(-.3 * Math.PI * 2) * 18) + '" cy="14" r="4" fill="' + cs[2] + '"/>'; }
+    else for (i = 0; i < 24; i++) { var b = i / 24 * Math.PI * 2, r1 = shape === "glitter" ? 6 + (i * 7 % 30) : 10, r2 = shape === "willow" ? 30 : 38; var x2 = 60 + Math.cos(b) * r2, y2 = 50 + Math.sin(b) * r2 + (shape === "willow" ? 18 : 0);
+      s += shape === "glitter" ? '<circle cx="' + f1(60 + Math.cos(b) * r1) + '" cy="' + f1(50 + Math.sin(b) * r1) + '" r="1.6" fill="' + cs[i % 3] + '"/>' : '<path d="M' + f1(60 + Math.cos(b) * r1) + " " + f1(50 + Math.sin(b) * r1) + (shape === "willow" ? "Q" + f1(60 + Math.cos(b) * 30) + " " + f1(50 + Math.sin(b) * 26) + " " : "L") + f1(x2) + " " + f1(y2) + '" stroke="' + cs[i % 3] + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>'; }
+    return '<svg viewBox="0 0 120 100" class="nl-fwprev" aria-hidden="true"><rect width="120" height="100" rx="10" fill="#050B1E"/>' + s + "</svg>";
+  }
+  function fwMaker() {
+    var pick = ST.fwd || { shape: "serpent", colour: "emerald" };
+    var d = dlg("nl-fwm", "Firework maker", "");
+    var body = d.querySelector(".sl-ev-body");
+    function paint(msg) {
+      body.innerHTML = '<p class="ny-pv' + (NYX.live() ? " is-live" : "") + '">' + esc(NYX.live() ? "Launching your own firework now counts towards Firework Maker." : "Preview: launch as many as you like - nothing is recorded until the event opens on 31 December 2026.") + "</p>" +
+        '<div class="nl-fwm"><div class="nl-fwm-prev">' + fwArt(pick.shape, pick.colour) + "</div><div>" +
+        '<p class="ny-k">Shape</p><div class="nl-seg" role="radiogroup" aria-label="Shape">' + FWS.map(function (x) { return '<button type="button" role="radio" class="nl-opt" aria-checked="' + (pick.shape === x[0]) + '" data-shape="' + x[0] + '"><b>' + x[1] + "</b><small>" + x[2] + "</small></button>"; }).join("") + "</div>" +
+        '<p class="ny-k">Colours</p><div class="nl-seg nl-seg-c" role="radiogroup" aria-label="Colours">' + FWC.map(function (x) { return '<button type="button" role="radio" class="nl-opt" aria-checked="' + (pick.colour === x[0]) + '" data-colour="' + x[0] + '"><i style="background:' + x[2] + '"></i><b>' + x[1] + "</b></button>"; }).join("") + "</div>" +
+        '<div class="ny-row"><button type="button" class="ny-btn ny-primary" data-launch>' + ic("spark", 16) + "<span>Launch it from the window</span></button></div>" +
+        '<p class="ny-note" data-msg aria-live="polite">' + esc(msg || "") + "</p></div></div>";
+    }
+    paint();
+    body.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-shape], [data-colour]");
+      if (b) { if (b.dataset.shape) pick.shape = b.dataset.shape; if (b.dataset.colour) pick.colour = b.dataset.colour; ST.fwd = pick; save(); paint(); var f = body.querySelector(b.dataset.shape ? '[data-shape="' + pick.shape + '"]' : '[data-colour="' + pick.colour + '"]'); if (f) try { f.focus({ preventScroll: true }); } catch (er) {} return; }
+      if (e.target.closest("[data-launch]")) {
+        var counted = EV.seasonal && EV.seasonal.noteNY ? EV.seasonal.noteNY("fw") : false;
+        var nm = (FWC.filter(function (x) { return x[0] === pick.colour; })[0] || [])[1] + " " + ((FWS.filter(function (x) { return x[0] === pick.shape; })[0] || [])[1] || "").toLowerCase();
+        d.close();
+        if (L.mode === "3d" && L.obs) { L.obs.setFireworks(!!ST.fw); L.obs.launch({ shape: pick.shape, pal: pick.colour }); }
+        else if (L.fw && L.fw.burst) L.fw.burst();
+        if (EV.toast) EV.toast(ic("spark", 15) + " Your firework: <b>" + esc(nm) + "</b>" + (counted ? " &mdash; counted for Firework Maker" : ' <small>(preview: not recorded)</small>'), 3600);
+      }
+    });
+    return d;
   }
 
   /* ---------------- the collection (inspect each item) and decorating the window ---------------- */
@@ -409,9 +658,10 @@
     function grid() {
       var got = it.filter(function (x) { return x.status === "earned"; }).length;
       return '<p class="ny-pv' + (NYX.live() ? " is-live" : "") + '">' + esc(NYX.counts()) + "</p>" +
-        '<p class="ny-k">New Year badges &middot; ' + got + " of " + it.length + ' earned</p><div class="nl-grid">' + it.map(function (x) {
+        '<p class="ny-k">New Year medals &middot; ' + got + " of " + it.length + ' earned &middot; each one lights up in the Observatory&rsquo;s vitrine</p><div class="nl-grid">' + it.map(function (x) {
         return '<button type="button" class="nl-col" data-inspect="' + esc(x.id) + '">' + medal(x) + "<b>" + esc(x.reward ? x.reward.text.split(" + ")[0] : x.name) + "</b><small>" + esc(STAT[x.status] || "") + "</small></button>";
       }).join("") + "</div>" +
+        '<p class="ny-k">Lucky charms</p><div class="nl-xm"><p>' + nFound() + ' of 7 found in the Observatory.</p><button type="button" class="ny-btn" data-charms>' + ic("gem", 15) + "<span>Lucky charms</span></button></div>" +
         '<p class="ny-k">In the window</p><div class="nl-xm"><p>' + (deco ? esc(deco.name) + (decoGot ? " &mdash; collected." : " &mdash; hung in the preview (not collected yet).") : "No decoration yet: choose one with Decorate the window.") + "</p>" +
         '<button type="button" class="ny-btn" data-deco>' + ic("window", 15) + "<span>Decorate the window</span></button></div>" +
         '<p class="ny-k">From Christmas</p><div class="nl-xm"><p>' + (n ? "You covered <b>" + n + "</b> Advent door" + (n === 1 ? "" : "s") + ". Every reward behind them stays yours." : "Your Christmas collection stays yours for good.") + "</p>" +
@@ -431,6 +681,7 @@
       var b = e.target.closest("[data-inspect]"); if (b) { show(b.getAttribute("data-inspect")); return; }
       if (e.target.closest("[data-back]")) { show(null); return; }
       if (e.target.closest("[data-deco]")) { d.close(); decorate(); return; }
+      if (e.target.closest("[data-charms]")) { d.close(); charmsPanel(); return; }
       if (e.target.closest("[data-xmcol]")) { d.close(); EV.advent.openInventory(); }
     });
     show(inspect || null);
@@ -449,6 +700,7 @@
       ST.deco = b.getAttribute("data-d"); save();
       [].forEach.call(d.querySelectorAll("[data-d]"), function (o) { o.setAttribute("aria-checked", String(o === b)); });
       var g = L.root && L.root.querySelector(".nl-deco"); if (g) g.innerHTML = decoArt(ST.deco);
+      if (L.obs) L.obs.setDeco(ST.deco);
       var counted = EV.seasonal && EV.seasonal.noteNY ? EV.seasonal.noteNY("deco") : false;
       d.querySelector("[data-msg]").textContent = (DECOS.filter(function (x) { return x.id === ST.deco; })[0] || {}).name + " is in the window. " + (counted ? "Collected for Window Decorator." : "Preview: not collected yet.");
     });
@@ -462,7 +714,7 @@
     var b = D.getElementById("tab-lounge");
     if (!b) {
       b = D.createElement("button"); b.className = "tab-btn nl-tab"; b.id = "tab-lounge"; b.type = "button";
-      b.innerHTML = MOON + " Midnight Lounge";
+      b.innerHTML = MOON + " Midnight Observatory";
       b.addEventListener("click", function () { open(false); });
       g.parentNode.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest(".tab-btn"); if (t && t.id !== "tab-lounge") close(); });
       window.addEventListener("popstate", function () { var q = new URLSearchParams(location.search).get("tab"); if (q === "lounge" && NYX.active()) open(false); else close(); });
@@ -481,11 +733,15 @@
     r.hidden = false; D.body.classList.add("sl-lounge-on");
     var b = D.getElementById("tab-lounge"); if (b) { b.classList.add("nl-active"); b.setAttribute("aria-current", "page"); }
     if (push && new URLSearchParams(location.search).get("tab") !== "lounge") { var u = new URL(location.href); u.searchParams.set("tab", "lounge"); try { history.pushState({ slTab: "lounge" }, "", u.pathname + u.search + u.hash); } catch (e) {} }
-    // refresh what the cabinet shows (earned badges light up)
-    var rs = r.querySelector(".nl-roomsvg"); if (rs && rs._sig !== JSON.stringify(NYX.rewards().map(function (x) { return x.status; }))) { rs._sig = JSON.stringify(NYX.rewards().map(function (x) { return x.status; })); rs.innerHTML = roomLayer(); }
-    fit(); paintFw(); clock();
-    if (!L.t) L.t = setInterval(clock, 1000);
-    // visiting the Lounge during the event counts for Midnight Celebration (never in the preview before it)
+    if (ST.hinted) { var h = r.querySelector(".nl-hint"); if (h) h.classList.add("out"); }
+    scene();
+    // refresh what the vitrine shows (earned medals light up)
+    var sig = JSON.stringify(NYX.rewards().map(function (x) { return x.status; }));
+    if (L.mode === "2d") { var rs = r.querySelector(".nl-roomsvg"); if (rs && rs._sig !== sig) { rs._sig = sig; rs.innerHTML = roomLayer(); } }
+    if (L.obs) { L.obs.setRewards(NYX.rewards()); L.obs.setCharms(found()); if (!L.borrowed) { L.obs.attach(r.querySelector(".nl-scene")); L.obs.pause(false); } }
+    fit(); paintFw(); paintChips(); timeTick(true);
+    if (!L.t) { L.tms = 1000; L.t = setInterval(timeTick, 1000); }
+    // visiting the Observatory during the event counts for Midnight Celebration (never in the preview before it)
     if (EV.seasonal && EV.seasonal.noteNY) EV.seasonal.noteNY("lounge");
     if (push && tabs) tabs.scrollIntoView({ block: "start", behavior: RM() ? "auto" : "smooth" });
   }
@@ -494,14 +750,37 @@
     setFull(false); L.root.hidden = true; D.body.classList.remove("sl-lounge-on");
     var b = D.getElementById("tab-lounge"); if (b) { b.classList.remove("nl-active"); b.removeAttribute("aria-current"); }
     if (L.fw) { L.fw.stop(); L.fw = null; }
-    clearInterval(L.t); L.t = 0;
+    if (L.obs && !L.borrowed) { L.obs.setFireworks(false); L.obs.pause(true); }
+    clearInterval(L.t); L.t = 0; L.tms = 0;
     if (new URLSearchParams(location.search).get("tab") === "lounge") { var u = new URL(location.href); u.searchParams.delete("tab"); try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {} }
   }
   // the preview switched on / off, or the event over: the tab comes and goes with it
   function sync() {
     var a = NYX.active();
     if (a) { var n = 0; (function t() { if (!tabBtn() && n++ < 40) setTimeout(t, 250); else if (new URLSearchParams(location.search).get("tab") === "lounge" && (!L.root || L.root.hidden)) open(false); })(); }
-    else { close(); var b = D.getElementById("tab-lounge"); if (b) b.remove(); if (L.root) { L.root.remove(); L.root = null; } }
+    else { close(); var b = D.getElementById("tab-lounge"); if (b) b.remove(); if (L.root) { L.root.remove(); L.root = null; L.mode = null; } if (L.obs) { L.obs.destroy(); L.obs = null; obsP = null; } }
   }
-  EV.lounge = { open: open, close: close, sync: sync, info: NYX.openInfo, collectibles: collectibles, rewards: NYX.openRewards, decorate: decorate, full: setFull, pan: setPan, state: function () { return ST; }, view: function () { return L.vb && { w: L.vb.w, h: L.vb.h, pan: L.pan }; } };
+
+  /* ---------------- the midnight moment in the real room (newyear.js celebrate()) ----------------
+     stage(el) moves the 3D room into the celebration's window (it is made first if needed), turns to the window and plays
+     the finale; unstage() gives it back to the Observatory tab. Resolves to false where there is no 3D. */
+  function stage(el) {
+    if (!canGL()) return Promise.resolve(false);
+    return prep(null).then(function (o) {
+      if (!el.isConnected) return false;
+      L.borrowed = el; o.attach(el); o.pause(false); o.setFireworks(true); timeTick(true); o.finale(true);
+      return true;
+    }).catch(function () { return false; });
+  }
+  function unstage() {
+    if (!L.borrowed || !L.obs) { L.borrowed = null; return; }
+    L.borrowed = null; L.obs.finale(false); L.obs.reset(true);
+    if (L.root && !L.root.hidden && L.mode === "3d") { L.obs.attach(L.root.querySelector(".nl-scene")); L.obs.setFireworks(!!ST.fw); }
+    else { L.obs.setFireworks(false); L.obs.pause(true); if (parking) L.obs.attach(parking); }
+    timeTick(true);
+  }
+  EV.lounge = { open: open, close: close, sync: sync, info: NYX.openInfo, collectibles: collectibles, rewards: NYX.openRewards, decorate: decorate, full: setFull, pan: setPan, state: function () { return ST; },
+    charms: charmsPanel, collect: collect, found: found, fwMaker: fwMaker, can3d: canGL, prep: function () { return prep(null).then(function () { return true; }, function () { return false; }); }, stage: stage, unstage: unstage,
+    mode: function () { return L.mode; }, obs: function () { return L.obs; }, ready: function () { return !!L.root && (L.mode === "3d" || L.mode === "2d"); },
+    view: function () { if (L.mode === "3d" && L.obs) { var v = L.obs.view(); v.mode = "3d"; v.fw = !!ST.fw; return v; } return L.vb && { w: L.vb.w, h: L.vb.h, pan: L.pan, mode: "2d", fw: !!ST.fw }; } };
 })();

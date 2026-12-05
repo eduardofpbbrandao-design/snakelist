@@ -1,7 +1,7 @@
 /* SnakeList events preview - New Year 2026-2027 (preview key "newyear", tools/previews.js).
    Loaded with the other events modules (tools/events_loader.js loads them when the "events" OR the "newyear" preview
    is on); it only does anything while the "newyear" preview is on and the New Year event (config.js newyear2027)
-   hasn't ended. Its look lives in events/newyear.css (fetched here, next to this file) and the Midnight Lounge in
+   hasn't ended. Its look lives in events/newyear.css (fetched here, next to this file) and the Midnight Observatory in
    events/lounge.js (fetched only once the preview shows).
 
    Round 3 (G32, Eduardo, Dec 2026) - a premium evening look, not a recolour:
@@ -123,11 +123,28 @@
   EV.nyIcon = ic;
 
   /* ---------------- SnakeList's little snake in its New Year hat (window.SL_MARK) ---------------- */
-  function hatSnake(cls) {
-    if (window.SL_MARK && SL_MARK.svg) return SL_MARK.svg({ hat: "newyear", cls: "sl-ny-snake " + (cls || "") });
+  // (H16: words = true draws the hat's HAPPY NEW YEAR! lettering - only where the snake is big enough to read it;
+  //  the header and other small logos wear the simplified hat: stripes and a star)
+  function hatSnake(cls, words) {
+    if (window.SL_MARK && SL_MARK.svg) return SL_MARK.svg({ hat: "newyear", words: !!words, cls: "sl-ny-snake " + (cls || "") });
     return '<svg class="sl-ny-snake ' + (cls || "") + '" viewBox="-23.5 2 156 145.5" aria-hidden="true"><use href="#mark-snake"></use></svg>';
   }
   EV.art.partySnake = function () { return hatSnake(); };
+  // the banner snake (the New Year card): the same snake wearing a BIG party hat whose HAPPY NEW YEAR! can be read -
+  // a champagne cone with navy lettering in three tiers, emerald and silver bands, a silver brim and a gold star
+  function bannerSnake(cls) {
+    var hat = '<g transform="translate(79 23) rotate(-9)">' +
+      '<path d="M-31 0L0-76 0 0Z" fill="#F3E2B3"/><path d="M0-76L31 0 0 0Z" fill="#D9BC7E"/>' +
+      '<path d="M-31 0L0-76 31 0" fill="none" stroke="#8C6C38" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M-12.2-48.6H12.2L10.9-45.4H-10.9ZM-5.2-62.4H5.2L4-59.4H-4Z" fill="#1F7A55"/>' +
+      '<g font-family="SL Outfit,Inter,Arial,sans-serif" font-weight="800" text-anchor="middle" fill="#14224A">' +
+      '<text y="-35.4" font-size="10.4" textLength="25" lengthAdjust="spacingAndGlyphs">HAPPY</text>' +
+      '<text y="-20.6" font-size="12.4" textLength="27" lengthAdjust="spacingAndGlyphs">NEW</text>' +
+      '<text y="-4.6" font-size="14.6" textLength="42" lengthAdjust="spacingAndGlyphs">YEAR!</text></g>' +
+      '<path d="M-33 .8Q0 10 33 .8Q0-4.6-33 .8Z" fill="#DCE2EA" stroke="#8E9BAE" stroke-width=".8"/><path d="M-27 .4Q0 6 27 .4" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity=".85"/>' +
+      '<g transform="translate(0 -78)"><path d="M0-9L2.1-2.1 9 0 2.1 2.1 0 9-2.1 2.1-9 0-2.1-2.1Z" fill="#F3E2B3" stroke="#8C6C38" stroke-width=".7"/><circle r="2.8" fill="#FFFFFF"/></g></g>';
+    return '<svg class="sl-ny-snake sl-ny-banner ' + (cls || "") + '" viewBox="-24 -64 160 212" style="overflow:visible;--sl-ph-o:0;--xm-hat-o:0" aria-hidden="true"><use href="#mark-snake"></use>' + hat + "</svg>";
+  }
 
   /* ---------------- fireworks, drawn on one small canvas ----------------
      Restrained: champagne, gold, silver, white and a little emerald; one rocket at a time, slow glitter, short trails.
@@ -289,13 +306,14 @@
   function cardHtml(t, ph) {
     var left = Math.max(0, MID - t), counting = ph === "before" || ph === "final";
     return '<div class="ny-c">' +
+      '<div class="ny-c-mark" aria-hidden="true">' + bannerSnake("ny-c-snake") + "</div>" +
       '<div class="ny-c-txt"><p class="ny-c-k">' + tagHtml() + "<span>New Year 2026&ndash;2027</span></p>" +
       '<h2 class="ny-c-h">' + esc(HEAD[ph]) + "</h2>" +
       '<p class="ny-c-tz">' + esc(counting ? policy.short() : ph === "midnight" ? "Midnight has struck in Lisbon (00:00 GMT, 1 January 2027)." : "Thank you for exploring snakes with SnakeList in 2026.") +
       ' <button type="button" class="ny-why" data-ny="tz">' + (counting ? "Why Lisbon?" : "Time zone") + "</button></p></div>" +
       (counting ? '<div class="ny-c-clock">' + EV.clock.html(left, "sl-ev-mini ny-clock") + '<span class="sl-ev-sr" data-sr aria-live="polite" aria-atomic="true">' + esc("Time until midnight in Lisbon: " + EV.clock.spokenMin(left)) + "</span></div>"
         : '<div class="ny-c-yr" aria-hidden="true">2027</div>') +
-      '<div class="ny-c-acts"><button type="button" class="ny-btn ny-primary" data-ny="lounge">' + ic("moon", 16) + "<span>Midnight Lounge</span></button>" +
+      '<div class="ny-c-acts"><button type="button" class="ny-btn ny-primary" data-ny="lounge">' + ic("moon", 16) + "<span>Midnight Observatory</span></button>" +
       '<button type="button" class="ny-btn" data-ny="rewards">' + ic("award", 16) + '<span>Rewards <small data-rws>' + esc(rwSummary()) + "</small></span></button>" +
       (counting ? "" : '<button type="button" class="ny-btn" data-ny="review">' + ic("book", 16) + "<span>Your 2026</span></button>") +
       '<button type="button" class="ny-btn ny-quiet" data-ny="play">' + ic("spark", 16) + "<span>" + (counting ? "Preview the midnight moment" : "Replay the midnight moment") + "</span></button></div></div>" +
@@ -386,22 +404,34 @@
       '<div class="ny-win-fw"></div>' +
       '<svg class="ny-win-city" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + skyline(400) + "</svg>" +
       '<svg class="ny-win-frame" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path d="M50 2V120M2 70H98" stroke="#C9A866" stroke-width="1.1" vector-effect="non-scaling-stroke" fill="none"/></svg>' +
-      '<span class="ny-win-glass" aria-hidden="true"></span></div>' +
+      '<span class="ny-win-glass" aria-hidden="true"></span><div class="ny-win-3d" aria-hidden="true"></div></div>' +
       '<p class="sl-ny-cel-k">Midnight in Lisbon &middot; 1 January 2027' + (loc ? ' &middot; <span>' + esc(loc) + " for you</span>" : "") + "</p>" +
       '<div class="sl-ny-yr" aria-hidden="true"><span class="o">2026</span><span class="n">2027</span></div>' +
       '<h2 id="sl-ny-cel-h">Happy New Year 2027</h2>' +
       "<p>Thank you for exploring snakes with SnakeList this year.</p>" +
       '<div class="ny-cel-acts"><button type="button" class="ny-btn ny-quiet" data-snd aria-pressed="' + soundOn() + '">' + ic(soundOn() ? "sound" : "mute", 16) + "<span>" + (soundOn() ? "Sound on" : "Sound off") + "</span></button>" +
-      '<button type="button" class="ny-btn ny-primary" data-x>' + (EV.lounge && D.getElementById("sl-lounge") && !D.getElementById("sl-lounge").hidden ? "Back to the Lounge" : "Skip") + "</button></div></div>";
+      '<button type="button" class="ny-btn ny-primary" data-x>' + (EV.lounge && D.getElementById("sl-lounge") && !D.getElementById("sl-lounge").hidden ? "Back to the Observatory" : "Skip") + "</button></div></div>";
     D.body.appendChild(ov);
     var win = ov.querySelector(".ny-win-fw");
     var fw = fireworks(win, { rate: 900, big: true, onBurst: sound.pop,
       area: function (w, h) { return [w * .24, w * .76, h * .2, h * .44]; }, from: function (w, h) { return h * .82; }, reach: function (w, h) { return Math.min(w * .19, h * .17); } });
     setTimeout(sound.chime, EV.reducedMotion() ? 0 : 600);
-    var tmr = setTimeout(close, EV.reducedMotion() ? 12000 : 14000), prev = D.activeElement, sy = window.scrollY;
+    // H16: on a device with WebGL the window becomes the Midnight Observatory itself (the 3D room, already fetched a
+    // minute or two before midnight): the neon year turns from 2026 to 2027, confetti, fireworks over the river and
+    // "2027" written in the sky. The flat window plays until the room is ready (and stays where there is no 3D).
+    var w3 = ov.querySelector(".ny-win-3d"), staged = false;
+    if (EV.lounge && EV.lounge.stage && EV.lounge.can3d && EV.lounge.can3d()) {
+      ov.classList.add("is-3d");
+      EV.lounge.stage(w3).then(function (ok) {
+        if (!ok || !ov.isConnected || ov.classList.contains("out")) { if (ok) EV.lounge.unstage(); ov.classList.remove("is-3d"); return; }
+        staged = true; fw.stop(); ov.classList.add("is-3d-on");
+      });
+    }
+    var tmr = setTimeout(close, EV.reducedMotion() ? 12000 : 16000), prev = D.activeElement, sy = window.scrollY;
     function close() {
       if (!ov.isConnected || ov.classList.contains("out")) return;
       clearTimeout(tmr); fw.stop(); D.removeEventListener("keydown", key, true);
+      if (staged && EV.lounge) { staged = false; EV.lounge.unstage(); }
       CEL = null;
       if (EV.reducedMotion()) ov.remove(); else { ov.classList.add("out"); setTimeout(function () { ov.remove(); }, 260); }   // (no fade with reduce motion)
       try { if (prev && prev.focus && prev.isConnected) prev.focus({ preventScroll: true }); } catch (e) {}
@@ -569,7 +599,7 @@
     return d;
   }
 
-  /* ---------------- the Midnight Lounge (events/lounge.js), fetched only once the preview is showing ---------------- */
+  /* ---------------- the Midnight Observatory (events/lounge.js), fetched only once the preview is showing ---------------- */
   var lg = 0, lgWant = false;
   function loadLounge() {
     if (EV.lounge || lg) return; lg = 1;
@@ -586,7 +616,7 @@
                  live: live, counts: countsLine, policy: policy, icon: ic, sky: SKY, celebrated: function () { return celebrated || seen(); } };
 
   /* ---------------- keeping in step ---------------- */
-  var was = null, prevT = null;
+  var was = null, prevT = null, prepped = false;
   function tick() {
     if (D.hidden || !cssReady) return;
     var t = now(), a = active(t);
@@ -601,6 +631,8 @@
     var ph = phase(t);
     topBanner(ph); card(t, ph); band();
     finalTen(MID - t);
+    // H16: two minutes before midnight the 3D room is fetched and made (hidden), so the midnight moment starts at once
+    if (!prepped && MID - t > 0 && MID - t < 120000 && EV.lounge && EV.lounge.prep && EV.lounge.can3d && EV.lounge.can3d()) { prepped = true; EV.lounge.prep(); }
     // the page was open as midnight came: the live celebration, once (not for a page opened later). A tab that was
     // asleep across midnight wakes up within the first minute too; later than that it simply shows "after".
     if (prevT != null && prevT < MID && t >= MID && t - MID < 60000) celebrate(false);

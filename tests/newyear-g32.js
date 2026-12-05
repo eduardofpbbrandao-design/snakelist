@@ -169,7 +169,7 @@ const nyEarned = (p) => p.evaluate(() => Object.keys(SL_EVENTS.seasonal.earned()
         const names = cards.map((c) => c.querySelector('h3').textContent);
         return { n: cards.length, cut, over, parts, names };
       });
-      ok(r.n === 9 && r.parts, vp.width + 'px rewards: nine cards, each with what to do, when, progress and award');
+      ok(r.n === 11 && r.parts, vp.width + 'px rewards: eleven cards, each with what to do, when, progress and award');   // H16: +2 (charms, firework maker)
       ok(r.cut === 0 && r.over === 0, vp.width + 'px rewards: no card or text is cut off (' + r.cut + ' clipped, ' + r.over + ' overflowing)');
       ok(['New Year Pioneer', 'Midnight Celebration', 'Star Serpents', 'Gold-ringed Discovery', 'Window Decorator'].every((n) => r.names.includes(n)), vp.width + 'px rewards: attend, Midnight Celebration, quiz, featured species, decoration');
       if (vp.width === 1280) {
@@ -204,6 +204,7 @@ const nyEarned = (p) => p.evaluate(() => Object.keys(SL_EVENTS.seasonal.earned()
       await p.evaluate(() => SL_EVENTS.newYear.openLounge());
       await p.waitForFunction(() => document.getElementById('sl-lounge') && !document.getElementById('sl-lounge').hidden, null, { timeout: 15000 });
       await p.clock.runFor(1000);
+      await p.waitForFunction(() => SL_EVENTS.lounge.ready(), null, { timeout: 60000 }); await p.clock.runFor(500);   // H16: 3D (or 2D) room ready
       const pos = () => p.evaluate(() => { const s = document.querySelector('#sl-lounge .nl-stage').getBoundingClientRect(), f = document.querySelector('#sl-lounge .nl-fs').getBoundingClientRect(); return [Math.round(s.right - f.right), Math.round(f.top - s.top)].join(); });
       const p0 = await pos();
       await p.click('#sl-lounge .nl-fs'); await sleep(200);
@@ -217,10 +218,10 @@ const nyEarned = (p) => p.evaluate(() => Object.keys(SL_EVENTS.seasonal.earned()
       await sleep(100);
       const lk = await p.evaluate(() => ({ reset: !document.querySelector('#sl-lounge .nl-reset').hidden, v: SL_EVENTS.lounge.view ? SL_EVENTS.lounge.view() : null }));
       ok(lk.reset, 'looking around (arrow keys) shows "Reset view"');
-      ok(!lk.v || (Math.abs(lk.v.x || lk.v.px || 0) <= 1.0001), 'the look-around is bounded (' + JSON.stringify(lk.v) + ')');
+      ok(!lk.v || (lk.v.mode === '3d' ? Math.abs(lk.v.yaw) <= 2.2001 : Math.abs(lk.v.x || lk.v.px || 0) <= 1.0001), 'the look-around is bounded (' + JSON.stringify(lk.v) + ')');
       await p.click('#sl-lounge .nl-reset'); await sleep(150);
       ok(await p.evaluate(() => document.querySelector('#sl-lounge .nl-reset').hidden), 'Reset view goes back to the start');
-      ok(await p.evaluate(() => document.querySelectorAll('#sl-lounge .nl-acts button[data-act]').length === 8 && [...document.querySelectorAll('#sl-lounge .nl-hot')].every((h) => !h.hasAttribute('tabindex'))), 'one accessible action list (8 buttons); the drawn hotspots are not extra tab stops');
+      ok(await p.evaluate(() => document.querySelectorAll('#sl-lounge .nl-acts button[data-act]').length === 10 && [...document.querySelectorAll('#sl-lounge .nl-hot')].every((h) => !h.hasAttribute('tabindex'))), 'one accessible action list (10 buttons); the drawn hotspots are not extra tab stops');
       ok(await p.evaluate(() => !document.querySelector('#sl-lounge [title], .sl-ny-card [title]')), 'no hover title tooltips');
       ok(p.errs.length === 0, 'lounge: no page errors ' + p.errs.join(' | '));
       await ctx.close();

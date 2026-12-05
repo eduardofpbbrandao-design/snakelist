@@ -140,11 +140,11 @@
       },
       {
         id: "newyear2027", name: "New Year 2026–2027", short: "New Year", theme: "newyear",
-        description: "Ring in 2027 with SnakeList: a countdown to midnight in Lisbon, the Midnight Lounge with its telescope quiz, your year in review and nine free New Year achievements.",
+        description: "Ring in 2027 with SnakeList: a countdown to midnight in Lisbon, the Midnight Observatory (a 3D room to explore, with its telescope quiz, lucky charms and firework maker), your year in review and eleven free New Year achievements.",
         start: "2026-12-31T00:00:00Z", end: "2027-01-08T00:00:00Z", earlyAccess: null, midnight: "2027-01-01T00:00:00Z",
         countdownFrom: "2026-12-26T00:00:00Z",
         promo: { kind: "price", label: "New Year promotion", note: "Proposed: first month free (see pricing note)" },
-        free: ["Nine New Year achievements", "The telescope quiz: snakes in the stars", "Your year in review", "Three window decorations"], subscriber: []
+        free: ["Eleven New Year achievements", "The Midnight Observatory to explore", "The telescope quiz: snakes in the stars", "Seven lucky charms to find", "The firework maker", "Your year in review", "Three window decorations"], subscriber: []
       },
       {
         id: "firstever", name: "First Ever SnakeList Event", short: "First Ever Event", theme: "xmas", meta: true, inside: "xmas2026", local: true,
@@ -297,14 +297,17 @@
       // New Year 2026-2027 - their own category, "New Year 2026–2027" (cat "newyear", G32). No need to be online at midnight.
       // Counted only from the trusted (server) time inside the event's dates; a preview or a replayed celebration never counts.
       { id: "n-explorer",  event: "newyear2027", cat: "newyear", icon: "flag",    rar: "common",   name: "New Year Pioneer",     desc: "Attend SnakeList's first New Year event: visit SnakeList during New Year 2026–2027.", goal: 1, stat: "nyVisit",  reward: "Firework badge", cursor: "trail:fireworks" },
-      { id: "n-celebrate", event: "newyear2027", cat: "newyear", icon: "star",    rar: "common",   name: "Midnight Celebration", desc: "Visit the Midnight Celebration: open the Midnight Lounge during the event. (If your page is open at midnight in Lisbon, the live celebration counts too.)", goal: 1, stat: "nyLounge", reward: "Observatory badge" },
-      { id: "n-quiz",      event: "newyear2027", cat: "newyear", icon: "quiz",    rar: "uncommon", name: "Star Serpents",        desc: "Complete the New Year quiz: look through the Lounge's telescope and name all 5 snake constellations (any score finishes it).", goal: 1, stat: "nyQuiz", reward: "Star chart badge" },
-      { id: "n-species",   event: "newyear2027", cat: "newyear", icon: "eye",     rar: "uncommon", name: "Gold-ringed Discovery", desc: "Discover the featured New Year species, the Gold-ringed Cat Snake: open its card in the Lounge's cabinet.", goal: 1, stat: "nySpecies", reward: "Gold ring badge" },
-      { id: "n-deco",      event: "newyear2027", cat: "newyear", icon: "gem",     rar: "uncommon", name: "Window Decorator",     desc: "Collect a New Year decoration: choose one of the three decorations and hang it in the Lounge's window.", goal: 1, stat: "nyDeco", reward: "Champagne star decoration" },
+      { id: "n-celebrate", event: "newyear2027", cat: "newyear", icon: "star",    rar: "common",   name: "Midnight Celebration", desc: "Visit the Midnight Celebration: open the Midnight Observatory during the event. (If your page is open at midnight in Lisbon, the live celebration counts too.)", goal: 1, stat: "nyLounge", reward: "Observatory badge" },
+      { id: "n-quiz",      event: "newyear2027", cat: "newyear", icon: "quiz",    rar: "uncommon", name: "Star Serpents",        desc: "Complete the New Year quiz: look through the Observatory's telescope and name all 5 snake constellations (any score finishes it).", goal: 1, stat: "nyQuiz", reward: "Star chart badge" },
+      { id: "n-species",   event: "newyear2027", cat: "newyear", icon: "eye",     rar: "uncommon", name: "Gold-ringed Discovery", desc: "Discover the featured New Year species, the Gold-ringed Cat Snake: open its bell jar in the Observatory.", goal: 1, stat: "nySpecies", reward: "Gold ring badge" },
+      { id: "n-deco",      event: "newyear2027", cat: "newyear", icon: "gem",     rar: "uncommon", name: "Window Decorator",     desc: "Collect a New Year decoration: choose one of the three decorations and hang it in the Observatory's grand window.", goal: 1, stat: "nyDeco", reward: "Champagne star decoration" },
       { id: "n-midnight",  event: "newyear2027", cat: "newyear", icon: "moon",    rar: "uncommon", name: "Midnight Explorer",    desc: "Visit SnakeList on New Year's Eve or New Year's Day (any time - you don't have to stay up until midnight).", goal: 1, stat: "nyEve", reward: "Midnight badge", cursor: "style:midstar" },
       { id: "n-begin",     event: "newyear2027", cat: "newyear", icon: "sprout",  rar: "uncommon", name: "Fresh Start",          desc: "Earn any SnakeList achievement during the New Year event.", goal: 1, stat: "nyAch", reward: "New leaf badge", cursor: "click:firework" },
       { id: "n-collector", event: "newyear2027", cat: "newyear", icon: "calendar", rar: "rare",    name: "New Year Collector",   desc: "Visit SnakeList on 3 different days of the New Year event.", goal: 3, stat: "nyDays", reward: "Golden 2027 badge", cursor: "style:ny2027" },
-      { id: "n-complete",  event: "newyear2027", cat: "newyear", icon: "crown",   rar: "epic",     name: "New Year Completionist", desc: "Earn every other New Year achievement (8 of them).", goal: 8, stat: "nyAll", reward: "Celebration crown", cursor: "colour:silver" },
+      // H16: two that need the 3D room (the 2D one has them too): the hidden charms and your own firework
+      { id: "n-charms",    event: "newyear2027", cat: "newyear", icon: "gem",     rar: "rare",     name: "Lucky Charm Hunter",   desc: "Find all 7 lucky charms hidden around the Midnight Observatory (look up, down and behind things; each one found during the event counts).", goal: 7, stat: "nyCharms", reward: "Lucky charm badge" },
+      { id: "n-fwmaker",   event: "newyear2027", cat: "newyear", icon: "spark",   rar: "uncommon", name: "Firework Maker",       desc: "Design your own firework in the Observatory's firework workshop (a shape and its colours) and launch it from the window.", goal: 1, stat: "nyFw", reward: "Firework designer badge" },
+      { id: "n-complete",  event: "newyear2027", cat: "newyear", icon: "crown",   rar: "epic",     name: "New Year Completionist", desc: "Earn every other New Year achievement (10 of them).", goal: 10, stat: "nyAll", reward: "Celebration crown", cursor: "colour:silver" },
       // later events
       { id: "s-day",       event: "snakeday2027",   icon: "globe", rar: "uncommon", name: "Snake Day Champion", desc: "Visit SnakeList on World Snake Day (16 July 2027).", goal: 1, stat: "visit", reward: "World Snake Day badge" },
       { id: "h-spooky",    event: "halloween2027",  icon: "moon",  rar: "uncommon", name: "Spooky Spotter",     desc: "Visit SnakeList during Halloween 2027.", goal: 1, stat: "visit", reward: "Glowing-eyes badge", cursor: "trail:ember" },
