@@ -492,7 +492,7 @@ def build(app):
         _dk = re.search(r'\[data-sl-theme="dark"\] \{([^}]*)\}', _cbt)
         CB_CSS = ("/* the checklist cards' buttons (copied from the app's sl-cardbtn block by build_species.py) */\n" +
                   _cbt.replace(_dk.group(0), "@media (prefers-color-scheme:dark){:root{" + _dk.group(1).strip() + "}}") + "\n")
-    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS)
+    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS)
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
@@ -717,7 +717,6 @@ GENUS_FILE = "data/genus-info.json"
 FAMILY_FILE = "data/family-info.json"
 GENUS_INFO, FAMILY_INFO = {}, {}
 GEN_MARK = "@@PAGE-GENERATED@@"
-GEN_ISO = "@@PAGE-DATE-ISO@@"  # (H23: the same day as an ISO date, for the page's structured data)
 FOSSIL_AGE_RAW = {}  # the app's FOSSIL_AGE, as read by the build
 ALIAS_MAP = {}  # the app's ALIAS: old name id -> the species it is now part of
 REMOVED_NO_TARGET = ["dinodon-horridus"]  # cards taken off the list that are no snake at all (Dinodon horridus Leidy 1856 is a dinosaur tooth)
@@ -809,11 +808,20 @@ class PageDates:
         import datetime
         self.old = load_json(self.FILE); self.new = {}; self.today = datetime.date.today().isoformat()
 
-    def get(self, key, content):
+    def get(self, key, content, data=None):
+        """data: (field-guide redesign) a fingerprint of what the page SAYS - the species' card, its account and the
+        other data it is built from. With it, a page's date changes only when that changes, not when the page template
+        (its look) does. An entry saved before fingerprints existed keeps its date the first time (the build that added
+        them changed only the template) and gets its fingerprint."""
         import hashlib
         h = hashlib.sha1(content.encode("utf-8")).hexdigest()[:12]
         o = self.old.get(key)
-        self.new[key] = [h, o[1] if o and o[0] == h else self.today]
+        if data is None:
+            self.new[key] = [h, o[1] if o and o[0] == h else self.today]
+        else:
+            ch = hashlib.sha1(data.encode("utf-8")).hexdigest()[:12]
+            same = o and (o[2] == ch if len(o) > 2 else True)
+            self.new[key] = [h, o[1] if same else self.today, ch]
         return self.new[key][1]
 
     def save(self):
@@ -921,14 +929,14 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     def rel_html(c, rg, rf):
         out = ""
         if rg:
-            out += '<h3 class="sp-relh">Same genus: <a href="genus/%s"><i>%s</i></a> <small>%s</small></h3><ul class="sp-rel sp-clip">%s</ul>%s' % (
+            out += '<h3 class="sp-relh">Same genus: <a href="genus/%s"><i>%s</i></a> <small>%s</small></h3><ul class="sp-rel fg-rel sp-clip">%s</ul>%s' % (
                 slugify(c["genus"]), esc(c["genus"]), "closest relatives" if len(rg) > 1 else "its closest relative",
-                "".join('<li%s><a href="%s">%s</a> <i>%s</i>%s</li>' % (xcls(i, len(rg)), page_name(x), esc(x["name"]), esc(x["sci"] if not x["is_sci"] else ""), ext_lab(x)) for i, x in enumerate(rg)),
+                rel_cards(rg),
                 see_all("of the genus", len(rg)))
         if rf:
-            out += '<h3 class="sp-relh">Same family: <a href="family/%s">%s</a> <small>other genera</small></h3><ul class="sp-rel">%s</ul>' % (
+            out += '<h3 class="sp-relh">Same family: <a href="family/%s">%s</a> <small>other genera</small></h3><ul class="sp-rel fg-rel">%s</ul>' % (
                 slugify(c["family"]), esc(c["family"]),
-                "".join('<li><a href="%s">%s</a> <i>%s</i>%s</li>' % (page_name(x), esc(x["name"]), esc(x["sci"] if not x["is_sci"] else ""), ext_lab(x)) for x in rf))
+                rel_cards(rf, False))
         return out or '<p class="sp-muted">No other species of its genus or family in SnakeList.</p>'
     by_id = {c["id"]: c for c in cards}
     INFO = load_info(by_id)
@@ -938,6 +946,92 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     ISTAT = load_json(INTRO_FILE); FOSSIL = {x["id"]: x for x in (load_json(FOSSIL_FILE) or [])}
     FPB = {k: v for k, v in load_json(FOSSIL_PBDB_FILE).items() if not k.startswith("_")}
     AUTH = {k: v for k, v in load_json(AUTH_FILE).items() if not k.startswith("_")}
+    # ---- v6.6x field-guide redesign (H23): hero photo, quick facts, size ruler, related cards, Compare with... ----
+    HEADY = load_json("data/photo-head.json")                      # how far down each photo tile the snake's head is (0-1)
+    ADULT_LEN = (load_json("data/adult-length.json") or {}).get("species", {})   # sourced typical adult length (cm)
+    GROWTH = (load_json("data/growth-sizes.json") or {}).get("species", {})      # sourced hatchling / newborn length (cm)
+    def tile_of(x):
+        """SnakeList's own 540 x 360 copy of a species' photo (species-photos/t), else iNaturalist's small size, else None"""
+        p = x["photo"]
+        if not p or len(p) < 5 or "Illustration" in p[2]: return None
+        t = "species-photos/t/%d-%d.webp" % (p[0], p[1])
+        if os.path.exists(t): return "../" + t
+        return img_of(x, "small")
+    def short(t, n=110):
+        t = plain(t).strip()
+        s = re.split(r"(?<=[.!?])\s+(?=[A-Z])", t)[0]
+        if len(s) > n: s = s[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        return s.rstrip(".")
+    def cm_txt(lo, hi):
+        f = lambda v: ("%.1f m" % (v / 100)).replace(".0 m", " m") if v >= 100 else "%g cm" % v
+        return f(lo) if lo == hi else (f(lo) + " – " + f(hi) if (lo >= 100) == (hi >= 100) else f(lo) + " – " + f(hi))
+    def venom_short(x):
+        v, h = venom_label(x), harm_of(x)
+        return v + (" · can be dangerous to people" if h == "harmful" else " · low risk to people" if h == "harmless" and v == "Non-venomous" else "")
+    def iucn_of(info):
+        f = ((info or {}).get("facts") or {}).get("iucn")
+        return f if f and f.get("code") else None
+    def size_ruler(x):
+        """a to-scale bar of the sourced typical adult length (and hatchling / newborn size), or ''"""
+        a = ADULT_LEN.get(x["id"])
+        if not a or not a.get("max_cm"): return ""
+        g = GROWTH.get(x["id"]) or {}
+        h = g.get("h") if (g.get("h") or {}).get("max_cm") else None
+        top = max(a["max_cm"], 100); step = 50 if top <= 300 else 100
+        scale = (int(top * 1.12) // step + 1) * step
+        pct = lambda v: "%.2f" % (100.0 * v / scale)
+        rows = []
+        if h:
+            rows.append(("Newborn" if g.get("mode") == "l" else "Hatchling" if g.get("mode") == "e" else "Newborn or hatchling", h["min_cm"], h["max_cm"], "fg-young"))
+        rows.append(("Typical adult", a["min_cm"], a["max_cm"], "fg-adult"))
+        bars = "".join('<div class="fg-srow %s"><span class="fg-sl">%s</span><span class="fg-strack"><span class="fg-sbar" style="left:0;width:%s%%"><span class="fg-srange" style="left:%s%%"></span></span></span><b>%s</b></div>' % (
+            k, lab, pct(hi), "%.2f" % (100.0 * lo / hi) if hi else "0", esc(cm_txt(lo, hi))) for lab, lo, hi, k in rows)
+        ticks = "".join('<span style="left:%s%%">%s</span>' % (pct(v), ("%g m" % (v / 100)) if v % 100 == 0 else "") for v in range(0, scale + 1, step if scale <= 400 else 100))
+        lab = "; ".join("%s %s" % (r[0].lower(), cm_txt(r[1], r[2])) for r in rows)
+        return ('<figure class="fg-size" aria-label="Length to scale: %s"><figcaption>Length to scale</figcaption>%s<div class="fg-srow fg-tickrow" aria-hidden="true"><span class="fg-sticks">%s</span></div>'
+                '<p class="sp-note">From its sourced account (see Size below); total length, snout to tail tip.</p></figure>') % (esc(lab), bars, ticks)
+    def cmp_data(x):
+        """one column of the Compare table: only checklist data and sourced facts, 'Not in our data' otherwise"""
+        xi = INFO.get(x["id"]); XF = (xi or {}).get("facts") or {}
+        a = ADULT_LEN.get(x["id"])
+        ln = ("Typical adults " + cm_txt(a["min_cm"], a["max_cm"])) if a and a.get("max_cm") else (short(XF["length"]["text"], 90) if XF.get("length") else "")
+        rg = ("Recorded in " + places_txt(x["countries"])) if x["countries"] else ""
+        if rg and x["continents"]: rg += " · " + ", ".join(x["continents"])
+        iu = iucn_of(xi)
+        return {"n": x["name"], "s": "" if x["is_sci"] else x["sci"], "u": page_name(x), "i": tile_of(x) or "",
+                "v": "Fossil snake" if x["fossil"] else venom_short(x), "l": ln, "r": rg,
+                "a": short(XF["activity"]["text"], 90) if XF.get("activity") else "",
+                "d": short(XF["diet"]["text"], 90) if XF.get("diet") else "",
+                "e": short(XF["reproduction"]["text"], 90) if XF.get("reproduction") else "",
+                "c": ("%s (%s)" % (iu["text"], iu["code"])) if iu else ""}
+    CMP_ROWS = [("v", "Venom"), ("l", "Length"), ("r", "Range"), ("a", "Active"), ("d", "Diet"), ("e", "Young"), ("c", "IUCN Red List")]
+    def compare_html(c, cands):
+        if not cands: return ""
+        me, cols = cmp_data(c), [cmp_data(x) for x in cands]
+        def head(d, k):
+            im = ('<img src="%s" alt="Photo of %s" width="270" height="180" loading="lazy" decoding="async">' % (esc(d["i"]), esc(d["n"]))) if d["i"] else '<span class="fg-cnoph" aria-hidden="true"></span>'
+            nm = esc(d["n"]) if k == 0 else '<a href="%s">%s</a>' % (esc(d["u"]), esc(d["n"]))
+            return '<th scope="col" class="fg-cc%d">%s<span class="fg-cn">%s</span>%s</th>' % (k, im, nm, ('<i>%s</i>' % esc(d["s"])) if d["s"] else "")
+        def cell(d, key, k):
+            return '<td class="fg-cc%d" data-k="%s">%s</td>' % (k, key, esc(d[key]) if d[key] else '<span class="sp-unk">Not in our data</span>')
+        rows = "".join('<tr><th scope="row">%s</th>%s%s</tr>' % (lab, cell(me, key, 0), cell(cols[0], key, 1)) for key, lab in CMP_ROWS
+                       if me[key] or any(d[key] for d in cols))  # (a row none of them has a source for is left out)
+        pick = ""
+        if len(cols) > 1:
+            pick = ('<label class="fg-cpick">Choose a snake <select>%s</select></label><script type="application/json" class="fg-cmp-data">%s</script>') % (
+                "".join('<option value="%d">%s</option>' % (i, esc(d["n"])) for i, d in enumerate(cols)),
+                json.dumps(cols, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+        return ('<div class="fg-cmp" id="compare"><h3>Compare with&hellip;</h3>%s<div class="fg-ctw"><table class="fg-ct"><thead><tr><td></td>%s%s</tr></thead><tbody>%s</tbody></table></div>'
+                '<p class="sp-note">Venom and range from SnakeList&rsquo;s checklist; the other rows only from sourced species accounts. &ldquo;Not in our data&rdquo; means SnakeList has no checked source yet.</p></div>') % (
+            pick, head(me, 0), head(cols[0], 1), rows)
+    def rel_cards(L, clip=True):
+        out = []
+        for i, x in enumerate(L):
+            t = tile_of(x)
+            im = ('<img src="%s" alt="Photo of %s" width="270" height="180" loading="lazy" decoding="async">' % (esc(t), esc(x["name"]))) if t else '<span class="fg-rnoph" aria-hidden="true"></span>'
+            out.append('<li%s><a class="fg-rc" href="%s">%s<span class="fg-rt"><span class="fg-rn">%s</span>%s%s</span></a></li>' % (
+                xcls(i, len(L)) if clip else "", page_name(x), im, esc(x["name"]), (' <i>%s</i>' % esc(x["sci"])) if not x["is_sci"] else "", ext_lab(x)))
+        return "".join(out)
     def intro_status(c):
         """its introduced populations: [{area, status ('introduced' or 'invasive'), when, text, src}], from
         data/introduced-status.json - "invasive" only where a cited source calls it that"""
@@ -1208,7 +1302,25 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             elif sz: HAB_STATS["size_class_estimate_" + (sz[2] or "model")] += 1
             HAB_STATS["venom: " + re.sub(r"&ndash;.*", "", vt).strip()] += 1
             HAB_STATS["with_account" if info else "without_account"] += 1
-        keyfacts = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(f[0]), f[1]) for f in kf)
+        # field guide: activity, habitat and conservation in the quick facts too - each only from the sourced account
+        IU = iucn_of(info)
+        if not c["fossil"]:
+            if F.get("activity"): kf.append(("Activity", fact("activity")))
+            if S.get("habitat"):
+                kf.append(("Habitat", '%s <a class="fg-more" href="#ecology">More</a>' % esc(short(S["habitat"][0]["text"]))))
+            if not c["extinct"]:
+                kf.append(("Conservation", ('<span class="sp-cat cat-%s">%s</span> %s%s' % (esc(IU["code"]), esc(IU["code"]), esc(IU["text"]), R.cite(IU.get("src")))) if IU else
+                           '<a class="sp-unk" href="#conservation">Not evaluated in our data</a>'))
+        def kf_key(lab, val):
+            l = lab.lower()
+            if "for these yet" in val: return "unk"
+            if "venom" in l: return "venom"
+            if "length" in l or "size" in l: return "size"
+            if l in ("distribution", "fossils found in"): return "range"
+            if l.startswith(("diet", "reproduction", "activity", "habitat", "conservation", "status", "geological", "first described")) and "," not in l and " and " not in l:
+                return l.split()[0]
+            return "unk"
+        keyfacts = "".join('<div data-k="%s"><dt>%s</dt><dd>%s</dd></div>' % (kf_key(f[0], f[1]), esc(f[0]), f[1]) for f in kf)
 
         # ---- photo, with a readable credit linking to the original record ----
         photo = img_of(c); p = c["photo"]
@@ -1221,15 +1333,28 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             who, _, lic = p[2].rpartition(", ")
             if not who: who, lic = p[2], ""
             lk = src_link(p, "original photo")
-            ph = ('<figure class="sp-photo"><img src="%s" data-fb="../species-photos/t/%d-%d.webp" alt="%s" width="500" height="333" fetchpriority="high">'
+            # field-guide hero: iNaturalist's large size where there is one (a wide crop on big screens, centred on the head -
+            # data/photo-head.json), SnakeList's own 540 px copy otherwise (shown beside the title, not stretched)
+            big = img_of(c, "large")
+            wide = big != photo
+            hy = HEADY.get("%d-%d" % (p[0], p[1]))
+            hero_cls = "fg-wide" if wide else "fg-split"
+            ph = ('<figure class="sp-photo fg-ph"><img src="%s"%s data-fb="../species-photos/t/%d-%d.webp" alt="%s" width="%d" height="%d" fetchpriority="high" decoding="async"%s>'
                   '<figcaption>Photo &copy; %s%s%s</figcaption></figure>') % (
-                esc(photo), p[0], p[1], esc("Photo of %s" % ((nm + " (" + sci + ")") if not c["is_sci"] else sci)),
+                esc(photo), (' srcset="%s 500w, %s 1024w" sizes="(min-width:1140px) 1088px, 100vw"' % (esc(photo), esc(big))) if wide else "",
+                p[0], p[1], esc("Photo of %s" % ((nm + " (" + sci + ")") if not c["is_sci"] else sci)),
+                1024 if wide else 540, 683 if wide else 360,
+                (' style="object-position:50%% %d%%"' % round(min(max(hy, 0.12), 0.88) * 100)) if hy is not None else "",
                 esc(who), (", " + lic_link(lic)) if lic else "",
                 (' &middot; cropped &middot; ' + lk) if lk else "")
         elif p:
+            hero_cls = "fg-split"
             ph = '<figure class="sp-photo"><div class="sp-sprite" role="img" aria-label="%s" style="%s"></div><figcaption>%s</figcaption></figure>' % (esc("Illustration of " + label), sprite(c), esc(p[2]))
         else:
-            ph = '<figure class="sp-photo sp-nophoto"><div>No photo of this snake yet</div></figure>'
+            hero_cls = "fg-none"
+            ph = ('<figure class="sp-photo sp-nophoto fg-noph"><div><svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M4 28c14 0 14-16 28-16s14 16 28 16 14-16 28-16 14 10 24 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="113" cy="20" r="1.6" fill="currentColor"/></svg>'
+                  '<b>No photo of this snake yet</b><span>SnakeList only shows photos it can credit to the photographer under an open licence.</span></div></figure>')
+        if c["fossil"]: hero_cls = "fg-fossil"
 
         # ---- the sections, in reading order ----
         def paras(key, h3=None):
@@ -1275,6 +1400,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             ident = ('<h3>How to recognise it</h3><ul class="sp-rcg">%s</ul>' % "".join(
                 "<li>%s%s%s</li>" % (("<b>%s:</b> " % H.escape(x["label"])) if x.get("label") else "", R.rich(x["text"]), R.cite(x.get("src"))) for x in rcg)) if rcg else ""
             ident += paras("identification", "Appearance") + paras("juvenile", "Adults and young") + paras("variation", "Variation") + paras("size", "Size")
+            ident = size_ruler(c) + ident
             if ident: secs.append(("identification", "Identification", ident))
         # range: the published account, then SnakeList's country-level map and regions, then observations
         obs = ""  # (v4.63: no iNaturalist records section)
@@ -1288,16 +1414,40 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             eco = paras("habitat", "Habitat") or ('<h3>Habitat <small>no species-specific source yet</small></h3>' + hab_html(c, gone))
             # the one-line activity fact only where no fuller behaviour text says it again
             eco += paras("activity", "Activity") or (("<h3>Activity</h3><p>%s</p>" % fact("activity")) if F.get("activity") and not S.get("behaviour") else "")
-            eco += paras("behaviour", "Behaviour") + paras("diet", "Diet") + paras("teeth", "Teeth") + paras("reproduction", "Reproduction") + paras("longevity", "Lifespan")
+            eco += paras("behaviour", "Behaviour")
+            # field guide: Diet and Reproduction get their own sections; what no source covers yet is said once, plainly
+            diet_h = paras("diet") + paras("teeth", "Teeth")
+            if not S.get("diet") and F.get("diet"): diet_h = "<p>%s.</p>" % fact("diet") + diet_h
+            repro_h = paras("reproduction") + paras("longevity", "Lifespan")
+            if not S.get("reproduction") and F.get("reproduction"): repro_h = "<p>%s.</p>" % fact("reproduction") + repro_h
+            gaps = [w for w, h in (("diet", diet_h), ("reproduction", repro_h)) if not h]
+            if gaps:
+                eco += ('<div class="fg-gap"><b>Not yet in our data: %s.</b> SnakeList only shows facts it can source, and no checked account covers %s yet. '
+                        'Scientists may well know &ndash; <a href="https://reptile-database.reptarium.cz/species?genus=%s&amp;species=%s" rel="noopener">The Reptile Database</a> lists the published literature.</div>') % (
+                    " and ".join(gaps), "them" if len(gaps) > 1 else "it", quote(sci.partition(" ")[0]), quote(sci.partition(" ")[2].split(" ")[0]))
             # v6.20: a "Did you know?" that only repeats a section of the page (or the intro) is left out
             _secs = [x["text"] for k in S for x in S[k]] + [x["text"] for x in (info or {}).get("recognise") or []]
             _fun = [x for x in (info or {}).get("funfacts") or [] if not said_before(x["text"], _secs, 0.6)]
             if info and len(_fun) < len(info.get("funfacts") or []):
                 HAB_STATS["funfacts_dupes_dropped"] += len(info["funfacts"]) - len(_fun); HAB_STATS["species_funfact_dupes"] += 1
-            if _fun:
-                eco += '<div class="sp-fun"><h3>Did you know?</h3><ul>%s</ul></div>' % "".join(
-                    "<li>%s%s</li>" % (R.rich(x["text"]), R.cite(x.get("src"))) for x in _fun)
-            secs.append(("ecology", "Behaviour and ecology", eco))
+            fun_h = ('<div class="sp-fun"><h3>Did you know?</h3><ul>%s</ul></div>' % "".join(
+                    "<li>%s%s</li>" % (R.rich(x["text"]), R.cite(x.get("src"))) for x in _fun)) if _fun else ""
+            secs.append(("ecology", "Habitat and behaviour", eco + ("" if (diet_h or repro_h) else fun_h)))
+            if diet_h: secs.append(("diet", "Diet", diet_h + ("" if repro_h else fun_h)))
+            if repro_h: secs.append(("reproduction", "Reproduction and life cycle", repro_h + fun_h))
+            # conservation: only a sourced IUCN Red List assessment; otherwise it says plainly that SnakeList has none
+            g1, _, s1 = sci.partition(" ")
+            if IU:
+                con = ('<div class="sp-iucn"><span class="sp-cat cat-%s" aria-hidden="true">%s</span><div><p><b>IUCN Red List: %s</b>%s</p>%s</div></div>') % (
+                    esc(IU["code"]), esc(IU["code"]), esc(IU["text"]), R.cite(IU.get("src")), ('<p class="sp-note">%s</p>' % R.rich(IU["long"])) if IU.get("long") else "")
+            elif c["extinct"]:
+                con = '<p><b>%s.</b></p>' % esc(c["extinct"].split(" - ")[0])
+            else:
+                con = ('<div class="sp-iucn sl-noclamp"><span class="sp-cat cat-NE" aria-hidden="true">?</span><div><p><b>Not evaluated in our data.</b> SnakeList has no checked IUCN Red List '
+                       'assessment for this species yet. That does not mean it is safe: many snakes have never been assessed, or are listed as Data Deficient.</p>'
+                       '<p class="sp-note"><a href="https://www.iucnredlist.org/search?query=%s&amp;searchType=species" rel="noopener">Search the IUCN Red List</a> for its current status.</p></div></div>') % quote(sci)
+            con += paras("conservation")
+            secs.append(("conservation", "Conservation", con))
         else:
             eco = paras("behaviour", "Behaviour") + paras("habitat", "Habitat")
             if eco: secs.append(("ecology", "What it may have been like", '<p class="sp-note">Inferred from the fossils and the rocks around them, not observed.</p>' + eco))
@@ -1312,6 +1462,11 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                                                                          R.rich(x["text"]), R.cite(x.get("src"))))
             relx += '<h3>Similar species and how to tell them apart</h3><ul class="sp-sim">%s</ul>' % "".join(items)
         relx += rel_html(c, rel_g, rel_f)
+        if not c["fossil"]:  # Compare with...: its lookalikes first, then its closest relatives (living ones), up to five
+            _cand, _seen = [], {c["id"]}
+            for x in [by_id.get(y["id"]) for y in (info or {}).get("similar") or []] + rel_g + rel_f:
+                if x and x["id"] not in _seen and not x["fossil"] and not x["extinct"]: _seen.add(x["id"]); _cand.append(x)
+            relx += compare_html(c, _cand[:5])
         relx += '<h3>Find snakes like it in SnakeList</h3><ul class="sp-tags" aria-label="SnakeList filters">%s</ul>' % "".join(
             '<li><a href="../?%s">%s</a></li>' % (esc(q), esc(t)) for t, q in tags)
         secs.append(("related", "Similar and related snakes", relx))
@@ -1397,7 +1552,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             ('<span>Information last reviewed %s</span>' % fmt_date(info["reviewed"])) if info and info.get("reviewed") else "", GEN_MARK)
         secs.append(("sources", "Sources", src))
         toc_names = {"fossil": "Fossils", "identification": "Identification", "range": "Where found" if c["fossil"] else "Distribution",
-                     "ecology": "Behaviour" if not c["fossil"] else "Way of life", "conservation": "Conservation", "related": "Related", "taxonomy": "Taxonomy", "sources": "Sources"}
+                     "ecology": "Habitat" if not c["fossil"] else "Way of life", "diet": "Diet", "reproduction": "Young", "conservation": "Conservation", "related": "Related", "taxonomy": "Taxonomy", "sources": "Sources"}
         toc = "".join('<a href="#%s">%s</a>' % (k, toc_names[k]) for k, _, _ in secs if k in toc_names)
         def sec_html(k, h, body):
             return '<section id="%s" class="sp-sec"><h2>%s</h2>%s</section>' % (k, h, body)
@@ -1566,18 +1721,6 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                        "about": {"@id": tax_id}, "isPartOf": {"@type": "WebPage", "@id": url, "url": url, "name": title},
                        "image": img, "isAccessibleForFree": True, "inLanguage": "en",
                        "creator": {"@type": "Organization", "name": "SnakeList", "url": SITE}})
-        # H23 (SEO): the page itself - a WebPage whose main subject is the Taxon above, with its photo (credit and licence)
-        # and the day its content last changed (data/page-dates.json, filled in where "Page generated" is)
-        wp = {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": title, "description": mdesc, "inLanguage": "en",
-              "isPartOf": {"@type": "WebSite", "@id": SITE + "#website", "name": "SnakeList", "url": SITE},
-              "about": {"@id": tax_id}, "mainEntity": {"@id": tax_id},
-              "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "about.html"}, "dateModified": GEN_ISO}
-        if img_of(c) and not c["fossil"] and c["photo"] and "Illustration" not in c["photo"][2]:
-            _who, _, _lic = c["photo"][2].rpartition(", ")
-            if not _who: _who, _lic = c["photo"][2], ""
-            wp["primaryImageOfPage"] = {"@type": "ImageObject", "url": img, "caption": img_alt, "creditText": _who}
-            if lic_url(_lic): wp["primaryImageOfPage"]["license"] = lic_url(_lic)
-        ld.append(wp)
         nterr = sum(1 for n in c["countries"] if n in NONSOV)
         if c["fossil"]:
             actions = '<a class="sl-cb sl-cb-more" href="../?sp=%s">Open in the SnakeList app</a>' % c["id"]
@@ -1597,13 +1740,25 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # It becomes indexable by itself once it gets a photo or a reviewed account.
         thin = not info and (not photo if not c["fossil"] else not (PB or FI.get("sources")))
         if thin: THIN_PAGES.add(page_name(c)); HAB_STATS["noindex_thin_pages"] += 1
+        # the hero card: what kind of snake it is at a glance, and its family and genus
+        hero_badges = ""
+        if not c["fossil"]:
+            vl, hm2 = venom_label(c), harm(c)
+            hero_badges = '<p class="fg-badges"><span class="fg-b fg-b-%s">%s</span>%s%s</p>' % (
+                "danger" if hm2 == "harmful" else "mild" if c["venom"] else "safe", esc(vl),
+                ('<span class="fg-b">%s</span>' % esc(c["type"])) if c["type"] and c["type"] != "Other" else "",
+                ('<span class="fg-b fg-b-iucn cat-%s">IUCN: %s</span>' % (esc(IU["code"]), esc(IU["text"]))) if IU else "")
+        fi0 = FAMILY_INFO.get(c["family"], {}) if c["family"] else {}
+        famline = ('<p class="fg-fam">%s%s</p>' % (
+            ('Family <a href="family/%s">%s</a>%s' % (slugify(c["family"]), esc(c["family"]), (' <small>(%s)</small>' % esc(fi0["common"])) if fi0.get("common") else "")) if c["family"] else "",
+            (' <span aria-hidden="true">&middot;</span> Genus <a href="genus/%s"><i>%s</i></a>' % (slugify(c["genus"]), esc(c["genus"]))) if c["genus"] else "")) if c["family"] or c["genus"] else ""
         page = PAGE.format(
             robots="noindex,follow" if thin else "index,follow,max-image-preview:large,max-snippet:-1",
             title=esc(title), desc=esc(mdesc), url=url, img=esc(img), img_alt=esc(img_alt), info_json=info_json, ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
             h1=esc(nm), sub=('<i>%s</i>%s' % (esc(sci), (' <span class="sp-auth">%s</span>' % esc(auth_short)) if auth else "")) if not c["is_sci"] else (esc(auth_short) if auth else ""),
             fossil_flag=('<p class="sp-fossil-flag">Extinct &middot; fossil snake%s</p>' % (" &middot; " + esc(c["died"][0]) if c["died"] else "")) if c["fossil"] else
                         ('<p class="sp-fossil-flag">%s</p>' % esc(c["extinct"].split(" - ")[0])) if c["extinct"] else "",
-            photo=ph, intro=intro_html, keyfacts=keyfacts, filtfacts=checklist_facts(c, has_hab=bool(S.get("habitat"))), toc=toc, before=before, after=after,
+            photo=ph, intro=intro_html, hero_cls=hero_cls, badges=hero_badges, famline=famline, keyfacts=keyfacts, filtfacts=checklist_facts(c, has_hab=bool(S.get("habitat"))), toc=toc, before=before, after=after,
             actions=actions, actnote=actnote, range_h=dict((k, h) for k, h, _ in secs)["range"],
             pub=pub_html, obs=obs,
             where_h=("Country where the fossils were found" if len(c["countries"]) == 1 else "Countries where the fossils were found") if c["fossil"] else
@@ -1634,10 +1789,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                       "Shaded countries are those where SnakeList has records of it &ndash; it does not live everywhere inside them, and a country "
                       "with no records is not necessarily outside its range." + (" Its published distribution also names %s." % esc(plist([the_country(x) for x in pub_missing], 6)) if pub_missing else ""))))
                     if codes or icodes or ishapes or dots else '<p class="sp-muted">No range data for this snake yet.</p>')
-        # (the WebPage's structured data is left out of the "has this page changed" check: adding it is not new content)
-        pd = dates.get(page_name(c), page.replace(", " + json.dumps(wp, ensure_ascii=False).replace("</", "<\\/"), "", 1))
+        pd = dates.get(page_name(c), page, json.dumps([c, info, IST, FI, PB, G, AUTH.get(c["id"]), MODELS.get(c["id"]), [x["id"] for x in rel_g + rel_f], pub_missing, st_rows, cities],
+                                                      sort_keys=True, default=lambda o: sorted(map(str, o)) if isinstance(o, (set, frozenset)) else str(o), ensure_ascii=False))
         PAGE_LASTMOD[url] = pd
-        page = page.replace(GEN_MARK, fmt_date(pd)).replace(GEN_ISO, pd)
+        page = page.replace(GEN_MARK, fmt_date(pd))
         open("%s/%s.html" % (OUT, page_name(c)), "w", encoding="utf-8").write(page)
         if page_name(c) != c["id"]:  # the old address (and the app's ?sp ids) still lead here
             open("%s/%s.html" % (OUT, c["id"]), "w", encoding="utf-8").write(REDIRECT.format(name=esc(c["name"]), url=url, page=page_name(c)))
@@ -2018,18 +2173,18 @@ PAGE = """<!doctype html>
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="manifest" href="../app/snakelist.webmanifest">
 <link rel="stylesheet" href="sp.css">""" + DS_HEAD + """<script>document.documentElement.className+=" js"</script>
 <script type="application/ld+json">{ld}</script>
-</head><body>
+</head><body class="sp-fg">
 {site_head}
 <main class="sp-main" data-id="{id}" data-sci="{sci_attr}"{lenattr}>{info_json}
 <nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../">SnakeList</a> &rsaquo; <a href="./">All species</a>{crumb_tax} &rsaquo; <span aria-current="page">{h1}</span></nav>
 <article>
-<header class="sp-head">{photo}
-<div class="sp-title">{fossil_flag}<h1>{h1}</h1><p class="sp-sci">{sub}</p>
-{intro}
-</div></header>
-<div class="sp-keybox"><h2 class="sp-vh">Key facts</h2>{filtfacts}<dl class="sp-key">{keyfacts}</dl>
+<header class="sp-head fg-hero {hero_cls}">{photo}
+<div class="sp-title fg-card">{fossil_flag}{badges}<h1>{h1}</h1><p class="sp-sci">{sub}</p>{famline}
 <div class="sp-actions">{actions}{realbtn}</div>
-<p class="sp-actnote">{actnote}</p></div>
+<p class="sp-actnote">{actnote}</p>
+</div></header>
+<div class="fg-lead">{intro}</div>
+<div class="sp-keybox"><h2 class="fg-kh">Key facts</h2>{filtfacts}<dl class="sp-key fg-qf">{keyfacts}</dl></div>
 <nav class="sp-toc" aria-label="On this page">{toc}</nav>
 {before}<section id="range" class="sp-sec"><h2>{range_h}</h2>{pub}
 <h3>Map</h3>
@@ -2222,6 +2377,136 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media (prefers-reduced-motion:reduce){.sp-tags a:hover{transform:none}}
 """
 
+# the field-guide look of the species pages (H23), last in sp.css; every rule is under body.sp-fg, so the country,
+# family, genus and region pages that share sp.css are unchanged
+FG_CSS = """/* ---- field-guide species pages (H23): everything below only applies to a species page (body.sp-fg) ---- */
+body.sp-fg{--fg-deep:#1f5a3a;--fg-ink:#183020;--fg-shadow:0 22px 46px -24px rgba(16,42,32,.42);--fg-ic:#2e7d4f}
+@media (prefers-color-scheme:dark){body.sp-fg{--fg-ink:#e3eedf;--fg-shadow:0 22px 46px -24px rgba(0,0,0,.6);--fg-ic:#a8ef94}}
+body.sp-fg .sp-main{max-width:1120px}
+body.sp-fg .sp-crumbs{margin:2px 0 12px}
+/* hero */
+body.sp-fg .fg-hero{display:block;position:relative;margin:0;gap:0}
+body.sp-fg .fg-hero .sp-photo{margin:0;position:relative;border-radius:24px;overflow:hidden;background:#173f2a;box-shadow:var(--fg-shadow)}
+body.sp-fg .fg-hero .sp-photo img,body.sp-fg .fg-hero .sp-sprite{border-radius:0;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;background:#173f2a}
+body.sp-fg .fg-wide .sp-photo img{aspect-ratio:16/7}
+body.sp-fg .fg-hero .sp-photo figcaption{position:absolute;right:12px;bottom:12px;margin:0;max-width:min(400px,calc(100% - 24px));padding:5px 11px;border-radius:12px;background:rgba(8,24,15,.66);color:#eef6ea;font-size:12px;line-height:1.35;opacity:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.sp-fg .fg-hero .sp-photo figcaption a{color:#fff}
+body.sp-fg .fg-card{position:relative;z-index:2;margin:-128px 0 0 28px;max-width:660px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 26px 18px;box-shadow:var(--fg-shadow)}
+body.sp-fg .fg-split,body.sp-fg .fg-none,body.sp-fg .fg-fossil{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'photo title';gap:0;align-items:center}
+body.sp-fg .fg-split>.sp-photo,body.sp-fg .fg-none>.sp-photo,body.sp-fg .fg-fossil>.sp-photo{grid-area:photo}
+body.sp-fg .fg-split>.fg-card,body.sp-fg .fg-none>.fg-card,body.sp-fg .fg-fossil>.fg-card{grid-area:title;margin:0 0 0 -36px;max-width:none}
+body.sp-fg .fg-noph div,body.sp-fg .fg-fossil .sp-fossilfig div{aspect-ratio:3/2;min-height:0;border-radius:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 56px 28px 28px;text-align:center}
+body.sp-fg .fg-noph div{background:radial-gradient(circle at 20% 15%,rgba(124,197,118,.35),transparent 55%),radial-gradient(circle at 85% 90%,rgba(88,179,81,.28),transparent 50%),linear-gradient(135deg,#1f5a3a,#123526);color:#dff5d6}
+body.sp-fg .fg-noph svg{color:#9be07c;opacity:.9}body.sp-fg .fg-noph b{font:700 19px Fraunces,Georgia,serif;color:#fff}body.sp-fg .fg-noph span{font-size:13.5px;max-width:34ch;color:#c6dfcf}
+body.sp-fg .fg-fossil .sp-fossilfig div{background:radial-gradient(circle at 25% 20%,rgba(255,236,200,.18),transparent 55%),repeating-linear-gradient(160deg,#6b5843 0 18px,#5e4d3a 18px 36px)!important;color:#f3e9da!important}
+body.sp-fg .fg-fossil .sp-fossilfig b{color:#fff}
+/* the title card */
+body.sp-fg .fg-card .sp-fossil-flag{margin:0 0 10px}
+body.sp-fg .fg-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+body.sp-fg .fg-b{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font:700 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;background:var(--tag);color:var(--fg-ink);border:1px solid var(--tagline)}
+body.sp-fg .fg-b-danger{background:#fde4dc;color:#8f2a12;border-color:#f0b4a2}body.sp-fg .fg-b-mild{background:#fff0d2;color:#7a4f00;border-color:#efcf8e}body.sp-fg .fg-b-safe{background:#e1f3da;color:#1d5e2c;border-color:#a9cf9c}
+body.sp-fg .fg-b-iucn{background:var(--card)}
+@media (prefers-color-scheme:dark){body.sp-fg .fg-b-danger{background:#5a2318;color:#ffd5c8;border-color:#8a3a28}body.sp-fg .fg-b-mild{background:#4d3a12;color:#ffe2a6;border-color:#80642a}body.sp-fg .fg-b-safe{background:#1f4d30;color:#c9f2bb;border-color:#3f7f52}}
+body.sp-fg .fg-card h1{font:700 clamp(32px,4.6vw,54px)/1.04 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.015em;margin:0;overflow-wrap:break-word}
+body.sp-fg .fg-card .sp-sci{font-size:19px;margin:8px 0 6px}body.sp-fg .fg-card .sp-sci i{font-family:Fraunces,Georgia,serif}
+body.sp-fg .fg-fam{margin:0 0 14px;font-size:14px;color:var(--muted)}body.sp-fg .fg-fam a{color:var(--link);font-weight:600}body.sp-fg .fg-fam small{font-size:13px}
+body.sp-fg .fg-card .sp-actions{margin:0;padding-top:14px;border-top:1px solid var(--line)}
+body.sp-fg .fg-card .sp-actions>*{min-width:0;white-space:normal;text-align:center}body.sp-fg .fg-card .sp-actnote{font-size:12px;line-height:1.45;margin:10px 0 0}
+/* the lead paragraph(s) */
+body.sp-fg .fg-lead{max-width:72ch;margin:26px 0 0}
+body.sp-fg .fg-lead .sp-intro{font-size:18.5px;line-height:1.65;color:var(--fg-ink);margin:0 0 12px}
+body.sp-fg .fg-lead .sp-intro2,body.sp-fg .fg-lead p{font-size:17px;line-height:1.7;max-width:72ch}
+/* quick facts */
+body.sp-fg .sp-keybox{margin-top:22px;border-radius:22px;padding:8px 22px 20px;box-shadow:0 1px 0 rgba(16,42,32,.04)}
+body.sp-fg .fg-kh{font:700 12.5px/1.2 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:14px 0 0}
+body.sp-fg .sp-keybox .fg-qf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px;margin:8px 0 0;border:0}
+body.sp-fg .sp-keybox .fg-qf>div{position:relative;padding:12px 14px 12px 56px;border:1px solid var(--line);border-radius:16px;background:var(--bg);min-width:0}
+body.sp-fg .fg-qf>div::before{content:"";position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:10px;background:var(--tag)}
+body.sp-fg .fg-qf>div::after{content:"";position:absolute;left:19px;top:19px;width:18px;height:18px;background:var(--fg-ic);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+body.sp-fg .sp-keybox .fg-qf dt{font:700 11.5px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 3px}
+body.sp-fg .sp-keybox .fg-qf dd{font-size:15px;font-weight:600;line-height:1.45;color:var(--fg-ink)}
+body.sp-fg .sp-keybox .fg-qf div[data-k=unk]{grid-column:1/-1}
+body.sp-fg .fg-qf .sp-cat{width:30px;height:22px;border-radius:6px;font-size:11.5px;margin-right:4px;vertical-align:1px;display:inline-grid}
+body.sp-fg .fg-more{font-size:13px;font-weight:600;white-space:nowrap}
+/* contents bar and sections */
+body.sp-fg .sp-toc{margin:22px 0 0;padding:8px 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);top:8px;box-shadow:0 8px 20px -16px rgba(16,42,32,.5)}
+body.sp-fg .sp-toc a{padding:6px 13px}
+body.sp-fg .sp-sec{border-radius:22px;padding:22px 28px 24px;margin-top:20px;scroll-margin-top:72px}
+body.sp-fg .sp-sec>h2{font:700 27px/1.2 Fraunces,Georgia,serif;margin:0 0 12px;letter-spacing:-.01em}
+body.sp-fg .sp-sec p,body.sp-fg .sp-sec .sp-rcg,body.sp-fg .sp-sec .sp-sim,body.sp-fg .sp-fun,body.sp-fg .fg-gap{max-width:72ch}
+body.sp-fg .sp-sec p,body.sp-fg .sp-sec li{line-height:1.68}body.sp-fg .sp-sec>p,body.sp-fg .sp-sec>.sp-rcg{font-size:16.5px}
+body.sp-fg .sp-sec h3{margin-top:20px}
+body.sp-fg .fg-gap{margin:16px 0 0;padding:12px 16px;border:1.5px dashed var(--tagline);border-radius:14px;font-size:14.5px;line-height:1.55;color:var(--muted)}body.sp-fg .fg-gap b{color:var(--fg-ink)}
+body.sp-fg #conservation .sp-iucn{align-items:flex-start}body.sp-fg #conservation .sp-cat{width:52px;height:52px;font-size:17px}
+/* size to scale */
+body.sp-fg .fg-size{margin:2px 0 18px;padding:14px 18px 10px;border:1px solid var(--line);border-radius:16px;background:var(--bg);max-width:720px}
+body.sp-fg .fg-size figcaption{font:700 12px/1.2 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+body.sp-fg .fg-srow{display:grid;grid-template-columns:112px minmax(0,1fr) 132px;grid-template-areas:'l t v';align-items:center;gap:6px 12px;margin:8px 0}
+body.sp-fg .fg-sl{grid-area:l;font-size:13.5px;color:var(--muted)}body.sp-fg .fg-srow b{grid-area:v;font-size:14.5px;white-space:nowrap}
+body.sp-fg .fg-strack{grid-area:t;position:relative;height:14px;border-radius:999px;background:var(--tag)}
+body.sp-fg .fg-sbar{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:#a9d99e}
+body.sp-fg .fg-srange{position:absolute;top:0;bottom:0;right:0;border-radius:999px;background:#2f8a3a;min-width:6px}
+body.sp-fg .fg-young .fg-srange{background:#7cc576}
+body.sp-fg .fg-tickrow{margin:0}body.sp-fg .fg-sticks{grid-area:t;position:relative;height:18px;border-top:1px solid var(--line)}
+body.sp-fg .fg-sticks span{position:absolute;top:0;height:5px;border-left:1px solid var(--muted);font-size:11px;color:var(--muted);padding:5px 0 0;transform:translateX(-50%);text-indent:0;white-space:nowrap;line-height:1}
+body.sp-fg .fg-sticks span:first-child{transform:none}body.sp-fg .fg-sticks span:last-child{transform:translateX(-100%)}
+body.sp-fg .fg-size .sp-note{margin:8px 0 0}
+/* related species: photo cards */
+body.sp-fg .sp-rel.fg-rel{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;padding:0;margin:8px 0 6px;list-style:none}
+body.sp-fg .fg-rel li{margin:0;min-width:0}
+body.sp-fg .fg-rc{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);color:var(--fg-ink);text-decoration:none;transition:transform .18s ease-out,box-shadow .18s ease-out,border-color .15s}
+body.sp-fg .fg-rc img,body.sp-fg .fg-rnoph{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--tag)}
+body.sp-fg .fg-rnoph,body.sp-fg .fg-cnoph{background:repeating-linear-gradient(135deg,var(--tag) 0 10px,var(--bg) 10px 20px)}
+body.sp-fg .fg-rt{padding:8px 10px 10px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}body.sp-fg .fg-rn{display:block;font-weight:700;font-size:14px;color:var(--link)}
+body.sp-fg .fg-rt i{color:var(--muted);font-size:12.5px}
+@media (hover:hover) and (pointer:fine){body.sp-fg .fg-rc:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(16,42,32,.55);border-color:var(--tagline)}}
+@media (prefers-reduced-motion:reduce){body.sp-fg .fg-rc{transition:none}body.sp-fg .fg-rc:hover{transform:none}}
+/* Compare with... */
+body.sp-fg .fg-cmp{margin:22px 0 4px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+body.sp-fg .fg-cmp h3{margin:0 0 8px}body.sp-fg .fg-cpick{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:0 0 10px;flex-wrap:wrap}
+body.sp-fg .fg-cpick select{font:inherit;font-weight:500;max-width:100%;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+body.sp-fg .fg-ctw{overflow-x:auto;max-width:100%}
+body.sp-fg .fg-ct{width:100%;max-width:880px;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.45}
+body.sp-fg .fg-ct thead th{vertical-align:top;text-align:left;padding:0 8px 10px;font-weight:400}
+body.sp-fg .fg-ct thead td{width:118px}
+body.sp-fg .fg-ct thead img,body.sp-fg .fg-cnoph{display:block;width:100%;max-width:220px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 6px}
+body.sp-fg .fg-cn{display:block;font-weight:700;color:var(--fg-ink)}body.sp-fg .fg-ct thead i{font-size:12.5px;color:var(--muted)}
+body.sp-fg .fg-ct tbody th{text-align:left;font:700 11.5px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:9px 8px 9px 0;vertical-align:top}
+body.sp-fg .fg-ct tbody td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}body.sp-fg .fg-ct tbody th{border-top:1px solid var(--line)}
+/* phones */
+@media (max-width:760px){
+body.sp-fg .fg-hero .sp-photo{border-radius:18px}
+body.sp-fg .fg-wide .sp-photo img{aspect-ratio:3/2}
+body.sp-fg .fg-card{margin:-34px 10px 0;padding:18px 18px 14px;border-radius:18px}
+body.sp-fg .fg-split,body.sp-fg .fg-none,body.sp-fg .fg-fossil{display:block}
+body.sp-fg .fg-split>.fg-card,body.sp-fg .fg-none>.fg-card,body.sp-fg .fg-fossil>.fg-card{margin:-34px 10px 0}
+body.sp-fg .fg-noph div,body.sp-fg .fg-fossil .sp-fossilfig div{aspect-ratio:auto!important;min-height:170px;padding:22px 18px 50px}
+body.sp-fg .fg-hero .sp-photo figcaption{right:8px;bottom:8px;font-size:11px;padding:4px 9px}
+body.sp-fg .fg-wide .sp-photo figcaption,body.sp-fg .fg-split .sp-photo figcaption{position:static;max-width:none;border-radius:0;background:#173f2a;-webkit-backdrop-filter:none;backdrop-filter:none;padding:7px 12px 40px}
+body.sp-fg .fg-lead{margin-top:20px}body.sp-fg .fg-lead .sp-intro{font-size:17.5px}
+body.sp-fg .sp-keybox{padding:6px 14px 16px;border-radius:18px}
+body.sp-fg .sp-sec{padding:18px 16px 20px;border-radius:18px}body.sp-fg .sp-sec>h2{font-size:23px}
+body.sp-fg .sp-toc{border-radius:14px}
+body.sp-fg .fg-srow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'l v' 't t';gap:4px 10px;margin:10px 0}
+body.sp-fg .sp-rel.fg-rel{grid-template-columns:repeat(auto-fill,minmax(min(124px,calc(50% - 5px)),1fr));gap:10px}
+body.sp-fg .fg-cmp{padding:14px 12px}body.sp-fg .fg-ct{font-size:13px}body.sp-fg .fg-ct thead td{width:64px}
+body.sp-fg .fg-ct tbody th{font-size:10.5px;letter-spacing:.03em}
+}
+@media (max-width:380px){body.sp-fg .fg-card{margin:-28px 6px 0;padding:16px 14px 12px}body.sp-fg .fg-card h1{font-size:30px}body.sp-fg .sp-keybox .fg-qf>div{padding-left:52px}}
+body.sp-fg .fg-qf div[data-k=venom]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=size]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='8' width='19' height='8' rx='1.5'/%3E%3Cpath d='M6.5 8v3M10.5 8v4M14.5 8v3M18.5 8v2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='8' width='19' height='8' rx='1.5'/%3E%3Cpath d='M6.5 8v3M10.5 8v4M14.5 8v3M18.5 8v2'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=range]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.8' r='2.3'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.8' r='2.3'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=diet]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3v7a2 2 0 0 0 4 0V3M9 12v9M16.5 3c-2.2 2-2.2 7.5 0 9.5V21'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3v7a2 2 0 0 0 4 0V3M9 12v9M16.5 3c-2.2 2-2.2 7.5 0 9.5V21'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=reproduction]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3.6 0 6.2 6 6.2 10.3a6.2 6.2 0 0 1-12.4 0C5.8 9 8.4 3 12 3z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3.6 0 6.2 6 6.2 10.3a6.2 6.2 0 0 1-12.4 0C5.8 9 8.4 3 12 3z'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=activity]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=habitat]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19.5C5 11 11 5 19.5 5 19.5 13.5 13.5 19.5 5 19.5zM5 19.5l7.5-7.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19.5C5 11 11 5 19.5 5 19.5 13.5 13.5 19.5 5 19.5zM5 19.5l7.5-7.5'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=conservation]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5.2c0 4.4-3 8.3-7 9.8-4-1.5-7-5.4-7-9.8V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5.2c0 4.4-3 8.3-7 9.8-4-1.5-7-5.4-7-9.8V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=status]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4zM3 12.5l9 4 9-4M3 17l9 4 9-4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4zM3 12.5l9 4 9-4M3 17l9 4 9-4'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=geological]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4zM3 12.5l9 4 9-4M3 17l9 4 9-4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4zM3 12.5l9 4 9-4M3 17l9 4 9-4'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=first]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5V5.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5V5.5'/%3E%3C/svg%3E")}
+body.sp-fg .fg-qf div[data-k=unk]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .9-1 1.6M12 17h.01'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .9-1 1.6M12 17h.01'/%3E%3C/svg%3E")}
+"""
+
 # v5.57: shared by the species pages (sp.js), the country / family / genus / region / city pages (country.js)
 # and the A-Z directory (inline): no SnakeList page ever reloads SnakeList when it can go Back to it,
 # and Enter in a search box puts a phone's keyboard away instead of doing anything else
@@ -2311,7 +2596,13 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 })();
 """
 
-JS = """// v5.68: the small See more under the key tags shows the rest of the checklist's values (and Show less hides them)
+JS = """// field guide: "Compare with..." swaps the second column for another related species (data in the page)
+(function(){var w=document.querySelector('.fg-cmp');if(!w)return;var sel=w.querySelector('select'),dj=w.querySelector('.fg-cmp-data');if(!sel||!dj)return;var D;try{D=JSON.parse(dj.textContent)}catch(e){return}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+sel.addEventListener('change',function(){var d=D[+sel.value];if(!d)return;var th=w.querySelector('th.fg-cc1');
+th.innerHTML=(d.i?'<img src="'+esc(d.i)+'" alt="Photo of '+esc(d.n)+'" width="270" height="180" decoding="async">':'<span class="fg-cnoph" aria-hidden="true"></span>')+'<span class="fg-cn"><a href="'+esc(d.u)+'">'+esc(d.n)+'</a></span>'+(d.s?'<i>'+esc(d.s)+'</i>':'');
+[].forEach.call(w.querySelectorAll('td.fg-cc1'),function(td){var v=d[td.dataset.k];td.innerHTML=v?esc(v):'<span class="sp-unk">Not in our data</span>'})})})();
+// v5.68: the small See more under the key tags shows the rest of the checklist's values (and Show less hides them)
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.sp-fmore');if(!b)return;var l=document.getElementById(b.getAttribute('aria-controls'));if(!l)return;
 var o=!l.classList.contains('open');l.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'Show less':'See more';});
 // v4.81: ?embed=map shows only the range map (with See states / See cities and the list of countries), for the 3D viewer's "See countries" panel
@@ -2321,11 +2612,11 @@ var mh=[].filter.call(r.querySelectorAll(':scope>h3'),function(h){return /^Map/.
 var b=document.createElement('base');b.target='_blank';document.head.appendChild(b);var st=document.createElement('style');
 st.textContent='html.sp-embed body>*:not(main){display:none!important}html.sp-embed body{margin:0;padding:8px 10px 12px;min-width:0}html.sp-embed main,html.sp-embed article{margin:0;padding:0;max-width:none;width:auto}html.sp-embed #range{margin:0;padding:0;border:0;box-shadow:none;background:none}html.sp-embed #range>h2{font-size:17px;margin:0 0 6px}html.sp-embed #range h3{margin:10px 0 4px}html.sp-embed .sp-map{max-height:none}';
 document.head.appendChild(st)})();
-(function(){function nf(t){if(!t||t.tagName!=='IMG'||t.dataset.nf)return;if(t.dataset.fb){var fb=t.dataset.fb;t.removeAttribute('data-fb');t.src=fb;return}t.dataset.nf=1;var d=document.createElement('span');d.className='sl-nophoto';d.setAttribute('role','img');d.setAttribute('aria-label',t.alt||'Photo unavailable');d.textContent='Photo unavailable';if(t.width&&t.height)d.style.aspectRatio=t.width+'/'+t.height;t.replaceWith(d)}
+(function(){function nf(t){if(!t||t.tagName!=='IMG'||t.dataset.nf)return;if(t.dataset.fb){var fb=t.dataset.fb;t.removeAttribute('data-fb');t.removeAttribute('srcset');t.src=fb;return}t.dataset.nf=1;var d=document.createElement('span');d.className='sl-nophoto';d.setAttribute('role','img');d.setAttribute('aria-label',t.alt||'Photo unavailable');d.textContent='Photo unavailable';if(t.width&&t.height)d.style.aspectRatio=t.width+'/'+t.height;t.replaceWith(d)}
 window.addEventListener('error',function(e){nf(e.target)},true);[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src'))nf(i)})})();
 (function(){
 var m=document.querySelector('.sp-map');
-if(m){fetch('world.svg').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){m.innerHTML=t;var s=m.querySelector('svg'),NS='http://www.w3.org/2000/svg';
+if(m){(function(run){if(!('IntersectionObserver' in window)||/[?&]embed=map/.test(location.search)||location.hash)return run();var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();run()}},{rootMargin:'900px 0px'});io.observe(m)})(function(){fetch('world.svg').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){m.innerHTML=t;var s=m.querySelector('svg'),NS='http://www.w3.org/2000/svg';
 s.removeAttribute('width');s.removeAttribute('height');s.setAttribute('preserveAspectRatio','xMidYMid meet');s.setAttribute('aria-hidden','true');
 [['intro','in'],['codes','on']].forEach(function(a){(m.dataset[a[0]]||'').split(' ').forEach(function(c){var p=c&&s.getElementById('c-'+c);if(p){p.setAttribute('class',a[1]);s.appendChild(p)}})});var mk=document.createComment('states');s.appendChild(mk);
 var tp=document.querySelector('template.sp-ishapes');if(tp&&tp.innerHTML.trim()){var g=new DOMParser().parseFromString('<svg xmlns="'+NS+'">'+tp.innerHTML+'</svg>','image/svg+xml').documentElement;[].slice.call(g.childNodes).forEach(function(n){s.appendChild(document.importNode(n,true))})}
@@ -2375,7 +2666,7 @@ cg=document.createElementNS(NS,'g');var k=v.w/Math.max(1,m.clientWidth);cs.forEa
 d.addEventListener('click',function(ev){ev.stopPropagation();var old=cg.querySelector('text.ctl');if(old)old.remove();[].forEach.call(cg.querySelectorAll('circle.on'),function(x){x.classList.remove('on')});d.classList.add('on');
 var lb=document.createElementNS(NS,'text');lb.setAttribute('class','ctl');lb.setAttribute('x',(+d.getAttribute('cx')+7*k).toFixed(1));lb.setAttribute('y',(+d.getAttribute('cy')+4*k).toFixed(1));lb.setAttribute('font-size',(13*k).toFixed(2));lb.setAttribute('stroke-width',(3.5*k).toFixed(2));lb.textContent=c[2];cg.appendChild(lb)});cg.appendChild(d)});s.appendChild(cg)}
 cb.textContent=on?'Hide cities':'See cities';cb.setAttribute('aria-pressed',on?'true':'false');if(cl)cl.classList.toggle('sp-open',on)});
-}).catch(function(){})}
+}).catch(function(){})})}
 [].forEach.call(document.querySelectorAll('.sp-all[data-all]'),function(b){b.addEventListener('click',function(){var l=b.previousElementSibling,o=!l.classList.contains('sp-open');l.classList.toggle('sp-open',o);b.textContent=o?'Show less':b.dataset.all;b.setAttribute('aria-expanded',o?'true':'false')})});
 var im=document.querySelector('.sp-photo img');
 if(im){im.style.cursor='zoom-in';im.addEventListener('click',function(){var o=document.createElement('div');o.className='sp-lb';o.setAttribute('role','dialog');
