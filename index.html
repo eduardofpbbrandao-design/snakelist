@@ -790,6 +790,12 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .intro-skip.out { opacity: 0 !important; animation: none; pointer-events: none; }
   @keyframes intro-skip-in { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .intro-skip { animation-duration: .01s; } }
+  /* I3 (5 Dec 2026): the opening clip (video/web/opening-clip*) - a first visit's opening starts with it, full screen over the
+     opening; its last frame (the logo on dark green) hands over to the opening's own logo, which then glides onto the photo */
+  .intro-clip { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; background: #0b2215; will-change: opacity; }
+  .intro-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: transparent;
+    transform-origin: 0 0; will-change: transform; }
+  .intro.intro-afterclip .photo-zoom { visibility: hidden; }
 
   /* the zoom-in and the slow drift sit on two elements: two transform animations on one element
      can't run on the GPU, so the drift used to run on the main thread and froze whenever the page
@@ -3403,6 +3409,12 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .wn-hl { display: flex; gap: 12px; align-items: center; margin: 4px 0 6px; padding: 12px 14px; border-radius: 12px;
     background: rgba(88,179,81,0.16); border: 1px solid rgba(160,222,140,0.35); font-size: 13.5px; line-height: 1.45; }
   .wn-hl b { font-weight: 600; }
+  /* the update film (video/web/update-film-v2-720p.mp4): plays only when pressed - never by itself, nothing downloaded until then
+     but its small cover picture; its 16:9 box is kept from the start, so nothing below it moves when the cover arrives */
+  .wn-film { margin: 4px 0 12px; }
+  .wn-film video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 12px; background: #0b2215; border: 1px solid rgba(160,222,140,0.35); }
+  .wn-film figcaption { margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: inherit; opacity: .8; } /* (the card's own text colour: light and dark) */
+  .wn-film figcaption b { font-weight: 600; }
   /* v4.81: the "3D" here looks just like the small 3D button on the checklist cards */
   .wn-hl-3d { flex: none; box-sizing: border-box; display: grid; place-items: center; width: 34px; height: 31px; border-radius: 8px; border: 1px solid var(--border, rgba(160,222,140,0.35)); background: transparent; color: inherit; font: 600 12px 'Inter', sans-serif; letter-spacing: .02em; }
   .ck-bar { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 95; max-width: 720px; margin: 0 auto; display: flex; gap: 14px; align-items: center;
@@ -6036,6 +6048,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       // the photo fades in once it is ready.
       var deadline = 0;
       window.__dismissIntro = function () {
+        if (clip && !clip.gone) { clip.dismiss = true; return; } // (I3: the clip is still on screen - the hand-over comes once it has faded)
         if (handing) { if (window.__introSkipped) hurry(); return; }
         var cap = performance.now() + (window.__introSkipped ? 1200 : 6500);
         deadline = deadline ? Math.min(deadline, cap) : cap;
@@ -6051,6 +6064,102 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
           setTimeout(tick, 60);
         })();
       };
+      // ---- I3 / H7 (5 Dec 2026, Eduardo: "build and connect the actual opening"): the opening clip ----
+      // A first visit (and, as an occasional treat, a visitor back after two weeks away - at most once a month) starts with the 7 s
+      // opening clip (video/web/opening-clip*: three snake photos with their credits, then the SnakeList logo on dark green), full
+      // screen over the opening. Its last frame - the logo - is moved onto the opening's own identical logo and fades into it, and
+      // the opening goes straight on to its usual hand-over (the logo glides onto the photo); the wall of photos is left out then.
+      // Never: for a link into a place, reduced motion, Save-Data or a 2G connection, the collage / cinematic previews, or any other
+      // returning visit - nothing is downloaded then. If it cannot start within 1.2 s (slow connection, autoplay blocked, an error)
+      // or stalls, the opening simply goes on without it. Skip, a tap, Enter/Escape, a scroll or the scroll keys end it at once.
+      // ?opening=clip plays it whatever (to look at it again).
+      var clip = null, wallIn = null;
+      (function () {
+        var now = Date.now(), lsg = function (k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } };
+        var lastClip = lsg("sl-clip-at"), lastVisit = lsg("sl-visit-at");
+        try { localStorage.setItem("sl-visit-at", String(now)); } catch (e) {}
+        var ask = /[?&]opening=clip(?=[&#]|$)/.test(location.search), DAY = 864e5;
+        var want = ask || (now - lastClip > 30 * DAY && (!seen || (lastVisit && now - lastVisit > 14 * DAY)));
+        var cn = navigator.connection || {};
+        // (not in the claude.ai copy: its video files are not published there)
+        if (!want || !lockOn || (window.claude && window.claude.use) || window.SL_CINE || window.SL_CINE_ON || intro.classList.contains("intro-collage") || RM() || !intro.animate) return;
+        if (!ask && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ""))) return;
+        var v = document.createElement("video");
+        if (!v.canPlayType || !(v.canPlayType('video/webm; codecs="vp9"') || v.canPlayType('video/mp4; codecs="avc1.640028"'))) return;
+        var VW = window.innerWidth || 1, VH = window.innerHeight || 1, portrait = VW / VH < 0.85, dir = "video/web/";
+        // where the logo is in the clip's last frame (pixels of the video), measured from the frames themselves
+        var LG = portrait ? { w: 720, h: 1280, x0: 125, x1: 593, y0: 597, y1: 671 } : { w: 1280, h: 720, x0: 373, x1: 907, y0: 311, y1: 396 };
+        var box = document.createElement("div"); box.className = "intro-clip"; box.setAttribute("aria-hidden", "true");
+        // under the video: its first frame (the poster) - so a moment where the video draws nothing (it is starting, or the device
+        // is busy) shows that frame, never an empty screen; at the end, the clip's own dark green ground (a tiny blurred copy, ~0.7 KB)
+        // so the video can be made a touch smaller to sit on the opening's logo without its edges showing
+        var GROUND = "data:image/jpeg;base64," + (portrait ? "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAgABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5egj4p8kfFTWq5wKkuEwKg81y1MspzRU5XmimacxZtWxg1JcPkVSgk4p8knFIzcdRhbmioC/NFM05T//Z" : "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAASACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5Ughz2q5Ha57VXt5QMVfiuFAxUnBNyIJLXHaqc8IHatOW4UjFULiUHNCHByKcRPrVhCfWiig0kDk+tV5SfWiigIn/2Q==");
+        box.style.backgroundImage = "url(" + dir + (portrait ? "opening-poster-portrait.jpg" : "opening-poster.jpg") + ")"; box.style.backgroundSize = "cover"; box.style.backgroundPosition = "center";
+        v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+        v.autoplay = true; v.preload = "auto"; v.setAttribute("disablepictureinpicture", ""); v.setAttribute("disableremoteplayback", ""); v.tabIndex = -1;
+        v.poster = dir + (portrait ? "opening-poster-portrait.jpg" : "opening-poster.jpg");
+        (portrait ? [["opening-clip-portrait.webm", "video/webm"], ["opening-clip-portrait.mp4", "video/mp4"]] : [["opening-clip.webm", "video/webm"], ["opening-clip.mp4", "video/mp4"]]).forEach(function (s) {
+          var so = document.createElement("source"); so.src = dir + s[0]; so.type = s[1]; v.appendChild(so); });
+        box.style.opacity = "0"; box.appendChild(v); intro.appendChild(box);
+        var C = clip = tl.clip = { on: true, portrait: portrait, started: false, over: false, gone: false, played: false, dismiss: false, why: "" };
+        mark("clip");
+        var free = function () { // the video is let go of (its memory and any download still running)
+          try { v.pause(); [].slice.call(v.querySelectorAll("source")).forEach(function (s) { s.parentNode.removeChild(s); }); v.removeAttribute("src"); v.load(); } catch (e) {}
+          if (box.parentNode) box.parentNode.removeChild(box);
+        };
+        // it fades in (0.45 s) over the opening's dark green ground as soon as its first frame can be drawn - never a hard cut from the
+        // ground to a photo; every later fade starts from wherever this one is
+        var fin = null, opNow = function () { var o = 1; try { if (fin) { fin.commitStyles(); fin.cancel(); fin = null; } o = parseFloat(getComputedStyle(box).opacity); } catch (e) {} return isNaN(o) ? 1 : o; };
+        var show = function () { if (C.shown || C.over) return; C.shown = true; mark("clip-shown");
+          fin = box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out", fill: "forwards" });
+          fin.finished.then(function () { if (fin) { try { fin.commitStyles(); fin.cancel(); } catch (e) {} fin = null; } }, function () {}); };
+        try { var pim = new Image(); pim.onload = show; pim.src = v.poster; } catch (e) {}
+        v.addEventListener("loadeddata", show);
+        var gone = function () { if (C.gone) return; C.gone = true; mark("clip-gone"); free(); if (C.dismiss) { C.dismiss = false; window.__dismissIntro(); } };
+        // it did not start (or broke before it had shown anything): the usual opening, from its start
+        var abandon = function (why) {
+          if (C.over) return; C.over = true; C.why = why; mark("clip-off");
+          var fo = box.animate([{ opacity: opNow() }, { opacity: 0 }], { duration: 300, easing: "ease", fill: "forwards" });
+          C.gone = true; fo.finished.then(free, free); setTimeout(free, 900);
+          (wallIn || Promise.resolve()).then(function () { release(); }, function () { release(); });
+        };
+        // it has played (or was skipped): the opening's logo is put in place under it, the clip's logo is moved exactly onto it and
+        // the clip fades - then the hand-over (planned in release(): it starts the moment the clip has gone)
+        var finish = function (fast) {
+          if (C.over) return; C.over = true; C.played = true; mark("clip-end"); tl.clipAt = Math.round((v.currentTime || 0) * 1000);
+          C.fade = fast ? 280 : 520; C.move = fast ? 0 : 340; C.out = C.move + C.fade;
+          if (!fast) box.style.backgroundImage = "url(" + GROUND + ")";
+          release();
+          var line = intro.querySelector(".intro-line"), a = line && line.getBoundingClientRect(), mv = null;
+          if (C.move && a && a.width) {
+            var vw = window.innerWidth || VW, vh = window.innerHeight || VH, c = Math.max(vw / LG.w, vh / LG.h), ox = (vw - LG.w * c) / 2, oy = (vh - LG.h * c) / 2;
+            var lx = ox + LG.x0 * c, lw = (LG.x1 - LG.x0) * c, ly = oy + (LG.y0 + LG.y1) / 2 * c;
+            var s0 = intro.querySelector(".intro-title .snake-s"), bx = intro.querySelector(".intro-box"), r0 = s0 && s0.getBoundingClientRect(), r1 = bx && bx.getBoundingClientRect();
+            var L0 = r0 && r0.width ? r0.left : a.left, L1 = r1 && r1.width ? r1.right : a.right, k = (L1 - L0) / lw;
+            var ty = r0 && r0.height ? r0.top + r0.height * 0.5 : a.top + a.height / 2;
+            if (k > 0.3 && k < 3) { C.k = +k.toFixed(4); mv = v.animate([{ transform: "none" }, { transform: "translate(" + (L0 - k * lx).toFixed(2) + "px," + (ty - k * ly).toFixed(2) + "px) scale(" + k.toFixed(5) + ")" }],
+              { duration: C.move, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards" }); }
+          }
+          var fo = box.animate([{ opacity: opNow() }, { opacity: 0 }], { duration: C.fade, delay: C.move, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+          fo.finished.then(gone, gone); setTimeout(gone, C.out + 700);
+        };
+        C.finish = finish; C.abandon = abandon;
+        var started = function () {
+          if (C.started || C.over) return; C.started = true; mark("clip-play");
+          try { localStorage.setItem("sl-clip-at", String(Date.now())); } catch (e) {}
+        };
+        var stall = 0;
+        v.addEventListener("playing", function () { clearTimeout(stall); show(); started(); });
+        v.addEventListener("waiting", function () { clearTimeout(stall); if (C.started) stall = setTimeout(function () { if (!C.over) finish(true); }, 1500); });
+        v.addEventListener("timeupdate", function () { clearTimeout(stall); if (!C.over && v.duration && v.currentTime >= v.duration - 0.72) finish(false); });
+        v.addEventListener("ended", function () { if (!C.over) finish(false); });
+        v.addEventListener("error", function (e) { // (caught on the way down: a <source>'s error too - only the last one's counts, the browser tries the next)
+          var t = e.target; if (t && t.tagName === "SOURCE" && t.nextElementSibling) return;
+          if (!C.started) abandon("error"); else if (!C.over) finish(true); }, true);
+        setTimeout(function () { if (!C.started && !C.over) abandon("slow"); }, 1200);
+        try { var pp = v.play(); if (pp && pp.catch) pp.catch(function (e) { if (!C.started && !C.over && !(e && e.name === "AbortError")) abandon("blocked"); }); } catch (e) {}
+        document.addEventListener("sl-intro-done", function () { C.over = true; gone(); }, { once: true });
+      })();
       // v6.13 (iPad: "it did not open or respond"): a watchdog. However the opening goes - a photo that never decodes, a
       // timer the browser held back, an error somewhere on the page - after 15 s it is over: the page can scroll again and SnakeList
       // is drawn. It no longer cuts: the opening fades away (0.45 s) over the photo screen.
@@ -6071,7 +6180,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         };
         try { intro.classList.add("intro-wipe"); var fo = intro.animate && intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: "forwards" }); if (fo) fo.finished.then(fin, fin); } catch (e) {}
         setTimeout(fin, 1200);
-      }, 15000);
+      }, clip ? 22000 : 15000); // (I3: 7 s more when the opening clip plays)
       // PREVIEW (cinematic opening): it plays on its own single timeline (the script above); this one keeps the scroll lock,
       // drawing SnakeList under the photo afterwards and the watchdog
       if (window.SL_CINE && lockOn) { window.SL_CINE.start({ unhideLater: unhideLater, end: function () { done = true; } }); return; }
@@ -6084,12 +6193,18 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         // rest of SnakeList, not the big photo (only needed at the hand-over) and not the fonts (the logo's letters and the
         // wall's photos are built into the page) - only for those to be decoded, below.
         var go = false, t0 = 0, release = function () {
+          // I3: while the opening clip plays the opening waits under it (a skip ends the clip - see finish() above - which calls this again)
+          if (clip && !clip.over) { if (window.__introSkipped) clip.finish(true); return; }
           if (go) return; go = true; t0 = performance.now(); releasedAt = t0; mark("in");
+          var afterClip = !!(clip && clip.played);
+          if (afterClip) { intro.classList.add("intro-afterclip"); var pw = intro.querySelector(".photo-wall"); if (pw) pw.parentNode.removeChild(pw); }
           // v5.12: its final size (the photo's logo), set the moment before it appears
           try { var hr0 = document.getElementById("sl-hero"); if (hr0 && hr0.__placeLogo) hr0.__placeLogo(); else if (window.__sizeIntroLogo) window.__sizeIntroLogo(); } catch (e) {}
           // a returning visitor: the same wall, played faster (its green light keeps its own pace - it has already started)
           try { if (T.rate !== 1 && intro.getAnimations) intro.getAnimations({ subtree: true }).forEach(function (an) { if (an.animationName && an.animationName !== "intro-light" && an.animationName !== "wall-drift") an.playbackRate = T.rate; }); } catch (e) {}
           intro.classList.remove("intro-hold");
+          // I3: after the clip the logo is simply there, complete (the clip has just shown it): every part of it at its end
+          if (afterClip) try { intro.getAnimations({ subtree: true }).forEach(function (an) { try { var ti = an.effect && an.effect.getComputedTiming(); if (ti && isFinite(ti.endTime)) an.finish(); } catch (e) {} }); } catch (e) {}
           // v5.38: if the logo's typeface arrives after it is already showing, keep the logo exactly as wide as it first
           // appeared - the letters swap shape, but it never grows or shrinks (its width is taken once it can't be resized any more)
           try {
@@ -6106,7 +6221,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
               ro.observe(il0);
             }
           } catch (e) {}
-          plan(RM() ? T.rmLook : T.look); // time to look at the photographs (the wall fills in ~1.4 s)
+          plan(afterClip ? clip.out : RM() ? T.rmLook : T.look); // time to look at the photographs (the wall fills in ~1.4 s); after the clip: until it has faded
         };
         // the logo can still be given its final size while it is invisible (it starts fading in after 0.22 s): the photo's
         // own script, just below, sizes it as soon as it runs
@@ -6125,7 +6240,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         });
         var fontsIn = Promise.resolve();
         try { if (document.fonts && document.fonts.load) fontsIn = Promise.all([document.fonts.load('600 1em "SL Mark"', "SnakeList"), document.fonts.load('500 1em "SL Mark"', "List")]).catch(function () {}); } catch (e) {}
-        Promise.all(waits.concat([fontsIn])).then(release, release);
+        wallIn = Promise.all(waits.concat([fontsIn])); wallIn.then(release, release);
         setTimeout(release, 6000); // (ui-pass, Eduardo: "start only when it is ready" - it waits longer for its photos; a normal load is ready long before)
         // v4.93: never make anyone sit through it - a tap, a click or Enter / Escape goes straight to the photo.
         // F5 (1 Dec 2026, Eduardo: "if you scroll down during the opening SnakeList doesn't let you - only during the photo"): a scroll
@@ -29077,6 +29192,23 @@ window.SL_GEO_READY = new Promise(function (res) {
     { v: "v2.70", items: ["Search any town, city or island in the world on the map", "Satellite map", "Snake Sightings follow the species you search", "My lists filters: Following, Want to see, My sightings"] }
   ];
   var sheet = document.getElementById("wn-sheet");
+  // the update film: one fixed address (a newer cut replaces the file itself), started only by its own play button
+  var FILM = "video/web/update-film-v2-720p.mp4", FILM_POSTER = "video/web/update-film-v2-poster.jpg";
+  function filmHTML() {
+    if (window.claude && window.claude.use) return ""; // (the claude.ai copy has no video files)
+    return '<figure class="wn-film"><video controls preload="none" playsinline poster="' + FILM_POSTER + '" aria-label="SnakeList update film">' +
+      '<source src="' + FILM + '" type="video/mp4"></video><figcaption><b>Watch the update film</b> &middot; what is new in SnakeList, in 1&frac12; minutes (with music)</figcaption></figure>';
+  }
+  // one film box for the whole visit, put back at the top of the list each time the panel is filled (a new <video> each time made
+  // the browser start fetching the film again for the second one); if the film can't be played here its box goes away
+  var filmEl = null;
+  function filmWire() {
+    var h = filmHTML(), list = document.getElementById("wn-list"); if (!h || !list) return;
+    if (!filmEl) { var t = document.createElement("div"); t.innerHTML = h; filmEl = t.firstChild;
+      var so = filmEl.querySelector("source"); if (so) so.addEventListener("error", function () { filmEl.hidden = true; }); }
+    list.insertBefore(filmEl, list.firstChild);
+  }
+  function filmStop() { [].forEach.call(sheet.querySelectorAll(".wn-film video"), function (v) { try { v.pause(); } catch (e) {} }); }
   function listHTML(L) {
     return L.map(function (n) {
       return "<h3>" + n.v + (n.v === VER ? " · this version" : "") + (n.d ? ' <span class="wn-date">' + n.d + "</span>" : "") + "</h3><ul>" +
@@ -29095,11 +29227,11 @@ window.SL_GEO_READY = new Promise(function (res) {
     document.getElementById("wn-ver").textContent = "Now on " + v;
     document.getElementById("wn-h").textContent = "What's new in " + v;
     document.getElementById("wn-subt").textContent = n && n.v === v && n.d ? "Updated " + n.d : "The latest changes to SnakeList.";
-    document.getElementById("wn-list").innerHTML =
+    filmStop(); document.getElementById("wn-list").innerHTML =
       '<div class="wn-hl"><span class="wn-hl-3d" aria-hidden="true">3D</span><span><b>Every snake in 3D.</b> All ' + tt +
       "species on SnakeList now have an interactive 3D model - tap the 3D button on any card to spin one round.</span></div>" +
       (n ? "<h3>" + esc1(n.v) + (n.v === v ? " · this version" : " · latest notes") + "</h3><ul>" + n.items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" : "");
-    verMode = true; backTo = from || document.activeElement;
+    filmWire(); verMode = true; backTo = from || document.activeElement;
     sheet.classList.add("wn-v");
     document.getElementById("wn-ok").hidden = true; muteBtn.hidden = true;
     document.getElementById("wn-all").hidden = false; document.getElementById("wn-x").hidden = false;
@@ -29125,7 +29257,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     }
     document.getElementById("wn-h").textContent = all ? "Every SnakeList update" : "What's new in SnakeList";
     document.getElementById("wn-subt").textContent = all ? "All " + L.length + " versions, newest first." : "The latest updates since you were last here.";
-    document.getElementById("wn-list").innerHTML = listHTML(L);
+    filmStop(); document.getElementById("wn-list").innerHTML = listHTML(L); filmWire();
     document.getElementById("wn-ok").textContent = all ? "Close" : "Explore SnakeList";
     newsAll = !!all; paintMute();
     sheet.classList.add("open");
@@ -29146,7 +29278,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     paintMute();
   });
   function closeNews() {
-    sheet.classList.remove("open"); set("sl-seen-ver", VER); maybeCookies();
+    filmStop(); sheet.classList.remove("open"); set("sl-seen-ver", VER); maybeCookies();
     if (verMode) { verMode = false; sheet.classList.remove("wn-v"); document.getElementById("wn-ok").hidden = false; muteBtn.hidden = false; document.getElementById("wn-all").hidden = true; }
     document.getElementById("wn-x").hidden = true;
     var b = backTo; backTo = null;

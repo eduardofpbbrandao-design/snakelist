@@ -4,7 +4,7 @@ photo credit (CC BY attribution), then the SnakeList logo reveal. No title cards
 
     python3 video/opening_clip.py WORKDIR OUTDIR
 WORKDIR holds cards/ from cards-v2.js (credit-N.png, v-credit-N.png, bg.png). Writes to OUTDIR:
-  opening-clip.mp4 (1280x720 H.264, faststart), opening-clip.webm (VP9), opening-clip-portrait.mp4 (720x1280),
+  opening-clip.mp4 (1280x720 H.264, faststart), opening-clip.webm (VP9), opening-clip-portrait.mp4 / .webm (720x1280),
   opening-poster.jpg (the first frame), opening-poster-portrait.jpg.
 """
 import os, sys, subprocess
@@ -82,4 +82,4 @@ if __name__ == '__main__':
     work, out_dir = sys.argv[1], sys.argv[2]
     os.makedirs(out_dir, exist_ok=True)
     encode(work, out_dir, (1280, 720), False, ['opening-clip.mp4', 'opening-clip.webm'])
-    encode(work, out_dir, (720, 1280), True, ['opening-clip-portrait.mp4'])
+    encode(work, out_dir, (720, 1280), True, ['opening-clip-portrait.mp4', 'opening-clip-portrait.webm'])
