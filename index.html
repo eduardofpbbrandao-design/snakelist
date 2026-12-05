@@ -6314,9 +6314,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         // H7 (OPEN, 5 Dec 2026 - Eduardo: "at the end the application appears to refresh"): a scroll kept while the list was still
         // arriving used to glide you down into SnakeList whenever the list came in - on a slow connection seconds after you had
         // stopped touching anything, so the page suddenly jumped from the photo to the list by itself, which looks exactly like a
-        // reload. Now it only carries on if the list arrives within 1.5 s of that scroll; otherwise the photo simply stays and the
+        // reload. Now it only carries on if the list arrives within 4 s of the last scroll (an answer to it, not a surprise); otherwise the photo simply stays and the
         // next scroll goes in at once.
-        if (window.__introWantsInAt && performance.now() - window.__introWantsInAt > 1500) { window.__introWantsIn = false; enter.q = false; return; }
+        if (window.__introWantsInAt && performance.now() - window.__introWantsInAt > 4000) { window.__introWantsIn = false; enter.q = false; return; }
         goIn.done = true; requestAnimationFrame(function () { requestAnimationFrame(enter); }); }); };
     if (window.__introDone) goIn(); else document.addEventListener("sl-intro-done", goIn, { once: true }); // (the preview opening still carries a scroll on)
     var cta = document.getElementById("hero-go-btn"); if (cta) cta.addEventListener("click", function (e) { e.stopPropagation(); enter(); });
@@ -6624,17 +6624,21 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     var lastInT = 0;
     ["pointerdown", "keydown", "input", "wheel", "touchstart"].forEach(function (n) { window.addEventListener(n, function (e) { if (e.isTrusted) lastInT = Date.now(); }, { capture: true, passive: true }); });
     window.SL_lastInput = function () { return lastInT; };
-    function busy() {
+    // (here = the pop-up answers the user opening this very feature - the Map guide offer on the Map tab: being on that feature, or
+    // having just clicked its tab, does not count as busy; typing, a dialog or a panel still does)
+    function busy(here) {
       var de = document.documentElement, b = document.body, a = document.activeElement;
       if (a && a !== b && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !(a.closest && a.closest(SEL))) return true; // typing
-      if (/(^|\s)(sl3d-lock|sl-achdlg-on|sl-modal-on|sl-lock|slp-on|sg-sheet-on|sl-on-map)(\s|$)/.test(de.className)) return true; // 3D, dialogs, panels, Plus, the map
+      if (/(^|\s)(sl3d-lock|sl-achdlg-on|sl-modal-on|sl-lock|slp-on|sg-sheet-on)(\s|$)/.test(de.className)) return true; // 3D, dialogs, panels, Plus
+      if (here) return !!document.querySelector("dialog[open], .report-sheet.open, .note-sheet.open, .map-sheet.open, .ins-sheet.open, .photo-lightbox.open, .signin-page:not([hidden]), .sl3d-ov:not([hidden])");
+      if (/(^|\s)sl-on-map(\s|$)/.test(de.className)) return true; // the map
       if (b && /(^|\s)(tab-map|tab-cam|tab-quiz|tab-sightings|map-full)(\s|$)/.test(b.className)) return true; // using another feature
       var at = document.querySelector(".tab-btn.active"); if (at && /^tab-(map|cam|quiz|sightings)$/.test(at.id)) return true;
       var tl = document.getElementById("tour-layer"); if (tl && !tl.hidden) return true;
       if (document.querySelector("dialog[open], .report-sheet.open, .note-sheet.open, .map-sheet.open, .ins-sheet.open, .photo-lightbox.open, .signin-page:not([hidden]), .sl3d-ov:not([hidden])")) return true;
       return Date.now() - lastInT < 2500; // (in the middle of doing something)
     }
-    window.SL_userBusy = busy;
+    window.SL_userBusy = function () { return busy(); };
     window.SL_canPrompt = function (except, soft) { return ready() && Date.now() - lastRun > 900 && Date.now() - lastScrollT > 900 && !showing(except, soft) && !busy(); };
     window.SL_promptsReady = function () { return ready() && Date.now() - lastScrollT > 900 && !busy(); };
     // a toast or small pop-up that comes up by itself: now, or once the user is idle. `direct` = it answers something the user just
@@ -6644,7 +6648,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     window.SL_whenQuiet = function (fn, direct) { if (window.SL_quietNow(direct) && !qq.length) { try { fn(); } catch (e) {} return; } qq.push(fn); if (!qt) qt = setTimeout(function flush() { qt = 0; if (!qq.length) return; if (window.SL_quietNow(false)) { var f = qq.shift(); try { f(); } catch (e) {} } if (qq.length) qt = setTimeout(flush, qq.length && window.SL_quietNow(false) ? 1200 : 600); }, 600); };
     // run fn as soon as a pop-up may show (queued, one at a time, in the order asked)
     // (opt.urgent - the "new version" bar: first in the queue, and only waits for the opening and the photo, never for another pop-up)
-    window.SL_whenPrompt = function (fn, opt) { if (opt && opt.hero) fn.__hero = 1; if (opt && opt.urgent) { fn.__urgent = 1; q.unshift(fn); } else q.push(fn); pump(); };
+    window.SL_whenPrompt = function (fn, opt) { if (opt && opt.hero) fn.__hero = 1; if (opt && opt.here) fn.__here = 1; if (opt && opt.urgent) { fn.__urgent = 1; q.unshift(fn); } else q.push(fn); pump(); };
     // v6.11 (Eduardo): What's new never shows over the opening or the photo - it comes up the moment you have scrolled
     // completely down into SnakeList (no waiting for the page to be still), and Welcome back right after it
     function readyHero() { return ready() && !busy(); }
@@ -6653,7 +6657,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     window.SL_promptShown = function () { lastRun = Date.now(); }; // one that decides by itself tells us it just showed
     function pump() {
       clearTimeout(timer); if (!q.length) return;
-      var ok = q[0] && q[0].__urgent ? ready() : q[0] && q[0].__hero ? (readyHero() && Date.now() - lastRun > 900 && !showing()) : window.SL_canPrompt();
+      var ok = q[0] && q[0].__urgent ? ready() : q[0] && q[0].__here ? (ready() && Date.now() - lastRun > 900 && !showing() && !busy(true)) : q[0] && q[0].__hero ? (readyHero() && Date.now() - lastRun > 900 && !showing()) : window.SL_canPrompt();
       if (ok) { var fn = q.shift(); try { fn(); } catch (e) {} lastRun = Date.now(); }
       if (q.length) timer = setTimeout(pump, 400);
     }
@@ -36414,7 +36418,7 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
       setTimeout(bye, 15000);
       D.addEventListener("click", function off(e) { if (e.target.closest && e.target.closest(".tabs .tab-btn") && activeTab() !== tab) { bye(); D.removeEventListener("click", off, true); } }, true);
     };
-    if (W.SL_whenPrompt) W.SL_whenPrompt(function () { setTimeout(shown, 600); }); else setTimeout(shown, 1200);
+    if (W.SL_whenPrompt) W.SL_whenPrompt(function () { setTimeout(shown, 600); }, { here: true }); else setTimeout(shown, 1200); // (H9: it answers opening this tab, so being on it is not "busy")
   }
   D.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".tab-btn[id^='tab-']"); if (!b || !e.isTrusted || running()) return; var tab = b.id.replace(/^tab-/, ""); if (TIPS[tab]) setTimeout(function () { offer(tab); }, 50); });
 
