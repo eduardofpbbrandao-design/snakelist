@@ -269,7 +269,7 @@ const shownIds = (p) => p.evaluate(() => (window.SL_SHOWN_IDS || []).slice());
       ok(await count(p) >= 0, 'phone ' + tag + ': filters work');
       // contrast of the New species tag
       const ct = await p.evaluate(() => { const t = document.createElement('button'); t.className = 'tag sl-tag newsp'; t.textContent = 'New species'; t.style.position = 'static'; document.body.appendChild(t);
-        const cs = getComputedStyle(t), r = [cs.color, cs.backgroundImage]; t.remove(); return r; });
+        const cs = getComputedStyle(t), r = [cs.color, cs.backgroundImage + ' ' + cs.backgroundColor]; t.remove(); return r; }); // (solid blue since the v7 design system, a gradient before)
       ok(/255, 255, 255/.test(ct[0]) && /37, 99, 235|59, 111, 240/.test(ct[1]), 'phone ' + tag + ': New species tag white on blue (' + ct[0] + ')');
       if (SHOTS) {
         for (const s of ['location', 'traits', 'other', 'cons', 'mine']) { const el = await p.$('.fsec[data-sec="' + s + '"]'); await el.scrollIntoViewIfNeeded(); await shot(p, 'phone-' + tag + '-' + s, el); }
