@@ -90,7 +90,7 @@ function logicTests() {
       await p.clock.runFor(1500);
       await p.evaluate(() => SL_EVENTS.advent.open()); await p.waitForSelector('#sl-ev-adv .sl-ev-door');
       const st = await p.evaluate(() => { const q = (d) => document.querySelector('#sl-ev-adv .sl-ev-door[data-day="' + d + '"]');
-        return { today: q(9).classList.contains('is-today') && /Today/.test(q(9).textContent) && /Claim/.test(q(9).textContent),
+        return { today: q(9).classList.contains('is-today') && /Today/.test(q(9).textContent) && /Open/.test(q(9).textContent),
           missed: q(3).classList.contains('is-missed') && /Missed/.test(q(3).textContent) && !!q(3).querySelector('.st svg'),
           locked: q(20).classList.contains('is-locked') && !!q(20).querySelector('.ic svg') && /20/.test(q(20).textContent),
           claimed: q(1).classList.contains('is-claimed') && !!q(1).querySelector('.inside svg'),
@@ -98,7 +98,7 @@ function logicTests() {
           lockedNum: getComputedStyle(q(20).querySelector('.leaf b')).opacity,
           help: document.querySelectorAll('#sl-ev-adv .sl-ev-howskip').length, helpOpen: document.querySelector('#sl-ev-adv .sl-ev-howskip').open,
           key: document.querySelectorAll('#sl-ev-adv .sl-ev-key li').length, oldRule: !!document.querySelector('#sl-ev-adv .sl-ev-rule') }; });
-      ok(st.today, 'today\'s door is highlighted and says "Today" and "Claim"');
+      ok(st.today, 'today\'s door is highlighted and says "Today" and "Open"');
       ok(st.missed && st.locked && st.claimed && st.reserved, 'missed / coming / opened / reserved doors each have their own word or icon (not colour alone)');
       ok(+st.lockedNum === 1, 'locked doors keep their number at full strength (legible)');
       ok(st.key === 5, 'the key names the five door states');

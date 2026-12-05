@@ -54,6 +54,11 @@
       ST.loaded = true; changed(); setTimeout(carryToday, 0); return ST.state;
     }).catch(function (e) { ST.err = "Couldn't load your Advent Calendar from your account (" + (e.code || e.message) + ")."; ST.loaded = true; changed(); return ST.state; });
   }
+  // H14: a door opened in another tab of this browser shows here at once (the doors, streak and skips follow)
+  window.addEventListener("storage", function (e) {
+    if (!e.key || ST.kind === "account" || e.key !== lsKey(ST.kind)) return;
+    ST.state = L.norm(EV.ls.get(lsKey(ST.kind), null)); changed();
+  });
   // v6.51: today's door opened on this device before the account was connected is opened on the account too (it is
   // still its own day, so the server accepts it with no skip). The device copy is never changed or removed.
   function carryToday() {
@@ -76,7 +81,12 @@
   // claim a door: resolves with { state, day, via, earnedSkip }
   function claim(day, via) {
     if (ST.busy) return Promise.reject(Object.assign(new Error("busy"), { reason: "busy" }));
-    var k = kind(); if (k !== ST.kind) return load().then(function () { return claim(day, via); });
+    // H14 (5 Dec 2026): never claim on a stale copy. Another account signed in here (same "account" kind, different
+    // user) reloads first; on this device, the copy another tab may have just written is read again first - before, a
+    // second tab that still showed an old calendar could write it back over the first tab's newer doors.
+    var u0 = EV.user();
+    var k = kind(); if (k !== ST.kind || (k === "account" && u0 && u0.uid !== ST.uid)) return load().then(function () { return claim(day, via); });
+    if (k !== "account") { var fresh = L.norm(EV.ls.get(lsKey(k), null)); if (L.mask(fresh, N) !== L.mask(ST.state, N) || fresh.earnedUsed !== ST.state.earnedUsed || fresh.subUsed !== ST.state.subUsed) ST.state = fresh; }
     var now = EV.time.now(), sub = EV.isSubscriber();
     var c = L.check(E, ST.state, day, now, via, sub);
     if (!c.ok) return Promise.reject(Object.assign(new Error(c.reason), { reason: c.reason }));
@@ -143,7 +153,8 @@
     return '<div class="sl-ev-adv-stats">' +
       '<div class="sl-ev-stat" aria-label="Doors in a row, opened on their day or covered with a skip"><small>Streak</small><b data-stat="streak">' + str + " day" + (str === 1 ? "" : "s") + '</b><span class="dots" aria-hidden="true">' + dots + '</span><span class="sl-ev-stat-sub">' + (nx.need - nx.have) + " more to a free skip</span></div>" +
       '<div class="sl-ev-stat"><small>Free skips left</small><b data-stat="earned">' + sk.earned + '</b><span class="sl-ev-stat-sub">' + sk.earnedTotal + " earned · " + used + " used</span></div>" +
-      '<div class="sl-ev-stat"><small>Subscriber skips left</small>' + (sub ? '<b data-stat="sub">' + sk.sub + " / " + sk.cap + '</b><span class="sl-ev-stat-sub">for this event</span>' : '<b class="sl-ev-stat-lock"><span class="sl-ev-lock">' + ic("lock", 11) + " Subscribers</span></b>") + "</div>" +
+      // (H14: "Plus" - the name people see everywhere else - instead of "Subscriber"; locked says why: it is a Plus benefit)
+      '<div class="sl-ev-stat is-plus"><small>Plus skips left</small>' + (sub ? '<b data-stat="sub">' + sk.sub + " / " + sk.cap + '</b><span class="sl-ev-stat-sub">SnakeList Plus · this event</span>' : '<b class="sl-ev-stat-lock"><span class="sl-ev-lock">' + ic("crown", 11) + " Plus only</span></b><span class=\"sl-ev-stat-sub\">" + E.advent.subscriberSkips + " extra skips with SnakeList Plus</span>") + "</div>" +
       '<div class="sl-ev-stat is-missed' + (miss ? "" : " none") + '" aria-label="Days that have passed without their door - a skip can still recover them"><small>Missed days</small><b data-stat="missed">' + miss + '</b><span class="sl-ev-stat-sub">' +
       (miss ? "can still be recovered with a skip" : "none - every past day is covered") + "</span></div></div>";
   }
@@ -156,16 +167,46 @@
     if (t < N) return '<p class="sl-ev-clockline">' + ic("clock", 14) + " Door " + (t + 1) + " opens in <b data-cd>" + cd(L.unlockAt(E, t + 1) - now) + "</b> - at " + esc(EV.localTime(L.unlockAt(E, t + 1), { hour: "2-digit", minute: "2-digit", timeZoneName: "short" })) + ", " + esc(EV.tzNote()) + "</p>";
     return '<p class="sl-ev-clockline">All 24 doors are open. Missed days can be recovered with skips until <b>' + esc(EV.localTime(EV.wallMs(E.advent.recoverUntil), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" })) + "</b> (" + esc(EV.tzNote()) + ").</p>";
   }
+  /* H14 (5 Dec 2026, Eduardo: the calendar must make it IMMEDIATELY clear what can be opened today, what's claimed,
+     what's locked and why, and what the next reward or action is): one card at the very top says the ONE thing to do
+     now, with its button - open today's door / unwrap a reserved one / come back when the next door opens (with its
+     countdown) - and under it, in one quiet line, the next free skip and any missed days a skip can still recover. */
+  function nextHtml() {
+    var now = EV.time.now(); if (now == null) return '<div class="sl-ev-next is-wait">' + clockLine() + "</div>";
+    var t = L.today(E, now), s = ST.state, sk = L.skipsLeft(E, s), nx = L.toNextSkip(E, s, now), miss = 0, rdy = 0, d;
+    for (d = 1; d <= N; d++) { var stt = L.status(E, s, d, now); if (stt === "missed") miss++; if (stt === "claimed" && ready(d, now)) rdy = rdy || d; }
+    var when = function (x) { return esc(dayName(x, { weekday: "long", day: "numeric", month: "long" })); };
+    var nextLine = t < N && now < L.closesAt(E) ? "Door " + (t + 1) + " opens in <b data-cd>" + cd(L.unlockAt(E, t + 1) - now) + "</b> &middot; " + esc(EV.localTime(L.unlockAt(E, t + 1), { weekday: "short", hour: "2-digit", minute: "2-digit" })) + ", your time" : "";
+    var k, title, sub, btn = "";
+    if (t < 1) { k = "is-wait"; title = "The calendar opens on " + when(1); sub = "Door 1 opens in <b data-cd>" + cd(L.unlockAt(E, 1) - now) + "</b>."; }
+    else if (now >= L.closesAt(E)) { k = "is-done"; title = "The Advent Calendar has closed"; sub = "Thank you for taking part!"; }
+    else if (t <= N && L.status(E, s, t, now) === "open") {
+      k = "is-open"; title = "Door " + t + " is ready to open";
+      sub = "Today's reward is a surprise for everyone" + (BONUS[t] ? (EV.isSubscriber() ? ", plus your <b>Plus bonus</b>" : " &middot; Plus members get a bonus too") : "") + ".";
+      btn = '<button type="button" class="sl-ev-btn pri sl-ev-next-go" data-act="open-today" data-day="' + t + '">' + ic("gift", 16) + "Open door " + t + "</button>";
+    } else if (rdy) { k = "is-open"; title = "Door " + rdy + " is ready to unwrap"; sub = "You reserved it with a skip - its day has come."; btn = '<button type="button" class="sl-ev-btn pri sl-ev-next-go" data-act="open-today" data-day="' + rdy + '">' + ic("gift", 16) + "Unwrap door " + rdy + "</button>"; }
+    else if (t <= N) { k = "is-done"; title = ic("check", 18) + "Today's door is opened"; sub = nextLine ? nextLine + "." : "All 24 doors are open."; nextLine = ""; }
+    else { k = "is-done"; title = "All 24 doors are open"; sub = "Missed days can still be recovered with skips until " + esc(EV.localTime(EV.wallMs(E.advent.recoverUntil), { day: "numeric", month: "long" })) + "."; }
+    var bits = [];
+    if (t >= 1 && t <= N) bits.push(ic("flame", 13) + (nx.need - nx.have === 0 ? "A free skip is yours" : "<b>" + (nx.need - nx.have) + " more door" + (nx.need - nx.have === 1 ? "" : "s") + "</b> in a row for a free skip"));
+    if (miss) bits.push(ic("skip", 13) + "<b>" + miss + " missed day" + (miss > 1 ? "s" : "") + "</b> - " + (sk.earned || (EV.isSubscriber() && sk.sub) ? "tap one to recover it" : "a skip can recover " + (miss > 1 ? "them" : "it")));
+    if (nextLine) bits.push(ic("clock", 13) + nextLine);
+    var tasks = window.SL_XMAS_TASKS && window.SL_XMAS_TASKS.summary ? window.SL_XMAS_TASKS.summary() : null;
+    return '<div class="sl-ev-next ' + k + '"><div class="sl-ev-next-main"><span class="sl-ev-next-art" aria-hidden="true">' + ic(k === "is-open" ? "gift" : k === "is-done" ? "check" : "clock", 24) + "</span>" +
+      '<div class="sl-ev-next-t"><small>' + (t >= 1 && t <= N ? "Today &middot; " + when(t) : "Advent Calendar") + "</small><b>" + title + "</b><span>" + sub + "</span></div>" + btn + "</div>" +
+      (bits.length ? '<p class="sl-ev-next-bits">' + bits.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</p>" : "") +
+      (tasks && tasks.total ? '<button type="button" class="sl-ev-next-tasks" data-act="tasks">' + ic("gift", 14) + "<span><b>Christmas tasks</b> &middot; " + (tasks.ready ? tasks.ready + " present" + (tasks.ready > 1 ? "s" : "") + " to open" : tasks.games ? tasks.games + " game" + (tasks.games > 1 ? "s" : "") + " to play" : "all done for now") + "</span>" + ic("arrow", 14) + "</button>" : "") + "</div>";
+  }
   function cd(ms) { ms = Math.max(0, ms); var h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3); return h + "h " + (m < 10 ? "0" : "") + m + "m " + (s < 10 ? "0" : "") + s + "s"; }
   function dayName(d, o) { return EV.localTime(L.unlockAt(E, d), o || { weekday: "long", day: "numeric", month: "long" }); }
   // what each kind of door looks like: every state has its own icon and word as well as its colour (never colour alone)
   function keyHtml() {
     return '<ul class="sl-ev-key" aria-label="What the doors show">' +
-      '<li class="k-claim">' + ic("gift", 13) + "<span><b>Today</b> - claim it</span></li>" +
+      '<li class="k-claim">' + ic("gift", 13) + "<span><b>Today</b> - open it</span></li>" +
       '<li class="k-done">' + ic("check", 13) + "<span><b>Opened</b> - or recovered</span></li>" +
       '<li class="k-recover">' + ic("skip", 13) + "<span><b>Missed</b> - recover with a skip</span></li>" +
       '<li class="k-reserve">' + ic("gift", 13) + "<span><b>Reserved</b> - unwraps on its day</span></li>" +
-      '<li class="k-locked">' + ic("lock", 13) + "<span><b>Coming</b>" + (E.advent.skipCanClaimFuture ? " - a skip can reserve it" : "") + "</span></li></ul>" +
+      '<li class="k-locked">' + ic("lock", 13) + "<span><b>Coming</b> - opens on its date" + (E.advent.skipCanClaimFuture ? " (or reserve it with a skip)" : "") + "</span></li></ul>" +
       // the gold crown on a door: it brought its subscriber bonus too (said only once someone has one)
       (ST.state && Object.keys(ST.state.doors || {}).some(function (d) { return ST.state.doors[d] && ST.state.doors[d].bonus && BONUS[d]; }) ? '<p class="sl-ev-keyplus"><span class="plusb" aria-hidden="true">' + ic("crown", 10) + "</span><span><b>Gold crown</b> - the door's subscriber bonus is yours too</span></p>" : "");
   }
@@ -176,14 +217,14 @@
     return '<details class="sl-ev-howskip"' + (first ? " open" : "") + "><summary>" + ic("skip", 13) + "<span>How skips work</span></summary><ul>" +
       "<li>A skip covers <b>one door you choose</b>: <b>recover</b> a day you missed (its reward is yours at once)" + (E.advent.skipCanClaimFuture ? " or <b>reserve</b> a future day (its reward unwraps on that day)" : "") + ". You confirm first.</li>" +
       "<li><b>Free skips</b>: everyone earns 1 for every " + E.advent.streakForSkip + " doors in a row. Each door counts once.</li>" +
-      "<li><b>Subscriber skips</b>: up to " + E.advent.subscriberSkips + " per event, kept separate from the free ones.</li>" +
+      "<li><b>Plus skips</b> (SnakeList Plus): up to " + E.advent.subscriberSkips + " per event, kept separate from the free ones.</li>" +
       "<li>Each door can be covered once. Covered doors count towards the 24 and the grand prize.</li></ul></details>";
   }
   // "Jump to today": scrolls today's door into view, focuses it and lights it up for a moment
   function jumpHtml() {
     var now = EV.time.now(), t = now == null ? 0 : L.today(E, now);
     if (t < 1 || t > N || now >= L.closesAt(E)) return "";
-    return '<button type="button" class="sl-ev-btn sl-ev-btn-sm sl-ev-jump" data-act="today">' + ic("gift", 14) + "Jump to today &middot; door " + t + "</button>";
+    return '<button type="button" class="sl-ev-btn sl-ev-btn-sm sl-ev-jump" data-act="today">' + ic("spark", 14) + "Find door " + t + " in the calendar</button>";
   }
   function jumpToday() {
     var now = EV.time.now(), t = now == null ? 0 : L.today(E, now), el = P && P.querySelector('.sl-ev-door[data-day="' + t + '"]');
@@ -204,7 +245,7 @@
         st === "claimed" ? r.name + (c.via === "skip" ? " (covered with a free skip)" : c.via === "sub" ? " (covered with a subscriber skip)" : " (opened on its day)") :
         st === "open" ? "today's door - claim it!" : st === "missed" ? "missed - recover it with a skip" : st === "closed" ? "closed" :
         "opens " + EV.localTime(L.unlockAt(E, d), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }) + (tg === "reserve" ? " (or reserve it now with a skip)" : ""));
-      var word = rsv ? ic("gift", 10) + "Reserved" : rdy ? ic("gift", 10) + "Unwrap!" : st === "open" ? ic("gift", 10) + "Claim" : st === "missed" ? ic("skip", 10) + "Missed" : rec ? ic("skip", 10) + "Recovered" : "";
+      var word = rsv ? ic("gift", 10) + "Reserved" : rdy ? ic("gift", 10) + "Unwrap!" : st === "open" ? ic("gift", 10) + "Open" : st === "missed" ? ic("skip", 10) + "Missed" : rec ? ic("skip", 10) + "Recovered" : "";
       var showInside = st === "claimed" && !rsv && !rdy, isToday = now != null && d === L.today(E, now);
       return '<button type="button" role="listitem" class="sl-ev-door ' + cls + (c ? " via-" + c.via : "") + (tg === "reserve" ? " can-reserve" : "") + (isToday ? " is-today" : "") + '" data-day="' + d + '" aria-label="' + esc((isToday ? "Today. " : "") + lab + (c && c.bonus && BONUS[d] ? " Subscriber bonus included." : "")) + '">' +
         (isToday ? '<span class="today" aria-hidden="true">Today</span>' : "") +
@@ -212,7 +253,7 @@
         (showInside ? '<span class="inside">' + EV.art.item(r) + "</span>" : "") +
         // F45 (3 Dec 2026, Eduardo: "delete the door opened when opened a door"): an opened door shows only its reward -
         // no swung-open door leaf left standing at its side
-        (showInside ? "" : '<span class="leaf"><b>' + d + "</b>" + (st === "locked" ? '<span class="ic">' + ic("lock", 12) + "</span>" : "") + "</span>") +
+        (showInside ? "" : '<span class="leaf"><b>' + d + "</b>" + (st === "locked" ? '<span class="ic">' + ic("lock", 12) + '</span><span class="when" aria-hidden="true">' + esc(EV.localTime(L.unlockAt(E, d), { weekday: "short", day: "numeric" })) + "</span>" : "") + "</span>") +
         (rsv || rdy ? '<span class="bow" aria-hidden="true"></span>' : "") +
         (showInside ? '<span class="tag">' + d + "</span>" : "") +
         // the Plus bonus this door gave (a little gold crown in its corner)
@@ -233,9 +274,11 @@
   }
   function html() {
     if (!ST.loaded) return '<p class="sl-ev-muted">Loading your Advent Calendar…</p>';
-    var h = EV.earlyNoteHtml(E) + modeNote() + (ST.err ? '<div class="sl-ev-note warn">' + esc(ST.err) + "</div>" : "") + statsHtml() + skipsHelp() +
-      '<div class="sl-ev-calhead">' + clockLine() + jumpHtml() + "</div>" + keyHtml() + doorsHtml() +
-      '<div class="sl-ev-skip" data-skip hidden></div>' +
+    var h = EV.earlyNoteHtml(E) + modeNote() + (ST.err ? '<div class="sl-ev-note warn">' + esc(ST.err) + "</div>" : "") + nextHtml() +
+      // (H14) the doors come straight after "what to do now"; the key right under them; the numbers and how skips
+      // work after that (they used to fill the whole first screen before a single door)
+      '<div class="sl-ev-calhead">' + jumpHtml() + "</div>" + doorsHtml() + '<div class="sl-ev-skip" data-skip hidden></div>' + keyHtml() +
+      statsHtml() + skipsHelp() +
       '<p class="sl-ev-h4">' + ic("star", 13) + "Final reward &middot; for all 24 doors</p>" + grandHtml() +
       '<p class="sl-ev-muted sl-ev-notcabin">' + ic("gift", 12) + " Behind every door: a reward for everyone" + (BONUS[1] ? ", plus subscriber bonus rewards" : "") + ". (The Cabin's presents under the tree are separate - they come from Christmas tasks.)</p>" +
       '<div class="sl-ev-row"><button type="button" class="sl-ev-btn" data-act="inv">' + ic("gift") + 'My collection</button><button type="button" class="sl-ev-btn" data-act="sub">' + ic("crown") + "Subscriber benefits</button></div>";
@@ -268,10 +311,16 @@
       if (w === "confirm") doClaim(+a.getAttribute("data-day"), a.getAttribute("data-via"));
       if (w === "back") showSkip(+a.getAttribute("data-day"));
       if (w === "noskip") { var s = P.querySelector("[data-skip]"); if (s) { s.hidden = true; s.innerHTML = ""; } }
+      // (H14) the top card's button does exactly what tapping that door does
+      if (w === "open-today") doorAct(+a.getAttribute("data-day"));
+      if (w === "tasks" && window.SL_XMAS_TASKS) { P.close(); window.SL_XMAS_TASKS.open(); }
       return;
     }
     var dEl = e.target.closest(".sl-ev-door"); if (!dEl) return;
-    var d = +dEl.getAttribute("data-day"), now = EV.time.now(), st = L.status(E, ST.state, d, now);
+    doorAct(+dEl.getAttribute("data-day"));
+  }
+  function doorAct(d) {
+    var now = EV.time.now(), st = L.status(E, ST.state, d, now);
     if (st === "claimed" && L.reserved(E, ST.state, d, now)) EV.toast(ic("lock", 14) + " Door " + d + " is reserved. Its reward will be unwrapped on <b>" + esc(dayName(d)) + "</b>.");
     else if (st === "claimed") { var first = ready(d, now); markUnwrapped(d); reveal(d, { again: !first, unwrap: first }); if (first) render(); }
     else if (st === "open") doClaim(d, "day");
@@ -295,7 +344,7 @@
     s.innerHTML = '<div class="sl-ev-act ' + (rec ? "is-recover" : "is-reserve") + '">' + head + what +
       '<p class="sl-ev-act-left">Skips left: <b>' + sk.earned + " free</b>" + (sub ? " · <b>" + sk.sub + " / " + sk.cap + " subscriber</b>" : "") + "</p>" +
       '<div class="sl-ev-row"><button type="button" class="sl-ev-btn pri" data-act="skip" data-day="' + d + '"' + (sk.earned ? "" : " disabled") + ">" + ic("skip") + (rec ? "Recover" : "Reserve") + " with a free skip</button>" +
-      '<button type="button" class="sl-ev-btn" data-act="subskip" data-day="' + d + '"' + (sub && sk.sub ? "" : " disabled") + ">" + ic("crown") + (sub ? (rec ? "Recover" : "Reserve") + " with a subscriber skip" : "Subscriber skip (subscribers)") + "</button></div>" +
+      '<button type="button" class="sl-ev-btn" data-act="subskip" data-day="' + d + '"' + (sub && sk.sub ? "" : " disabled") + ">" + ic("crown") + (sub ? (rec ? "Recover" : "Reserve") + " with a Plus skip" : "Plus skip (SnakeList Plus only)") + "</button></div>" +
       (sk.earned ? "" : '<p class="sl-ev-muted" style="margin:0 0 6px">No free skips yet: cover ' + E.advent.streakForSkip + " doors in a row to earn one.</p>") +
       '<button type="button" class="sl-ev-btn sl-ev-btn-sm" data-act="noskip">Not now</button></div>';
     try { s.scrollIntoView({ block: "nearest" }); } catch (e) {}
@@ -305,7 +354,7 @@
     var s = P && P.querySelector("[data-skip]"); if (!s) return;
     var now = EV.time.now(), tg = L.skipTarget(E, ST.state, d, now); if (!tg) return;
     var sk = L.skipsLeft(E, ST.state), rec = tg === "missed", free = via === "skip", ci = L.claimInfo(E, ST.state, d);
-    var left = free ? sk.earned - 1 + ci.gain : sk.sub - 1, kindW = free ? "free skip" : "subscriber skip";
+    var left = free ? sk.earned - 1 + ci.gain : sk.sub - 1, kindW = free ? "free skip" : "Plus skip";
     s.hidden = false; s.setAttribute("data-day", d);
     s.innerHTML = '<div class="sl-ev-act sl-ev-confirm ' + (rec ? "is-recover" : "is-reserve") + '" role="alertdialog" aria-label="Confirm">' +
       '<p class="sl-ev-act-k">' + (rec ? ic("skip", 13) + "Recover" : ic("lock", 13) + "Reserve") + " · please confirm</p>" +
@@ -316,14 +365,19 @@
       '<button type="button" class="sl-ev-btn" data-act="back" data-day="' + d + '">Cancel</button></div></div>';
     try { s.querySelector('[data-act="confirm"]').focus({ preventScroll: true }); s.scrollIntoView({ block: "nearest" }); } catch (e) {}
   }
+  // (H14) one claim per door at a time: a double click / double tap, or the top card's button and the door pressed
+  // together, start it once (the Firestore rules refuse a second copy anyway; this keeps the screen from asking twice)
+  var claiming = {};
   function doClaim(d, via) {
+    if (claiming[d]) return; claiming[d] = 1;
     var tg = via === "day" ? "" : L.skipTarget(E, ST.state, d, EV.time.now());
     claim(d, via).then(function (r) {
+      delete claiming[d];
       var sk = P && P.querySelector("[data-skip]"); if (sk) { sk.hidden = true; sk.innerHTML = ""; }
       render();
       if (tg === "reserve") reserveCard(d, r.earnedSkip); else { markUnwrapped(d); reveal(d, { earnedSkip: r.earnedSkip, via: via }); }
       EV.emit("advent-claim", r);
-    }, function (e) { if (e.reason !== "busy") EV.toast(esc(reasonText(e.reason))); render(); });
+    }, function (e) { delete claiming[d]; if (e.reason !== "busy") EV.toast(esc(reasonText(e.reason))); render(); });
   }
 
   /* ---------------- the reveal ---------------- */
@@ -334,16 +388,16 @@
   function sparkles() {
     if (EV.reducedMotion()) return "";
     var h = '<div class="sl-ev-rv-sparks" aria-hidden="true">';
-    for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2 + Math.random() * .3, r = 70 + Math.random() * 70; h += '<i style="--x:' + Math.round(Math.cos(a) * r) + "px;--y:" + Math.round(Math.sin(a) * r) + "px;animation-delay:" + (.15 + Math.random() * .35).toFixed(2) + 's"></i>'; }
+    for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2 + Math.random() * .3, r = 70 + Math.random() * 70; h += '<i style="--x:' + Math.round(Math.cos(a) * r) + "px;--y:" + Math.round(Math.sin(a) * r) + "px;animation-delay:" + (.15 + Math.random() * .35).toFixed(2) + 's"></i>'; }
     return h + "</div>";
   }
   // the door's subscriber bonus rewards, shown apart from the regular one
   function bonusHtml(d, c) {
     var list = BONUS[d] || []; if (!list.length) return "";
     var kept = !!(c && c.bonus);
-    return '<div class="sl-ev-rv-bonus' + (kept ? "" : " locked") + '"><p class="sl-ev-rv-bk">' + ic("crown", 12) + (kept ? "Subscriber bonus" + (list.length > 1 ? "es" : "") : "Subscriber bonus" + (list.length > 1 ? "es" : "") + " - for subscribers") + "</p>" +
+    return '<div class="sl-ev-rv-bonus' + (kept ? "" : " locked") + '"><p class="sl-ev-rv-bk">' + ic("crown", 12) + (kept ? "Plus bonus" + (list.length > 1 ? "es" : "") : "Plus bonus" + (list.length > 1 ? "es" : "") + " - for SnakeList Plus members") + "</p>" +
       '<div class="sl-ev-rv-blist">' + list.map(function (b) { return '<div class="sl-ev-rv-bitem">' + EV.art.item(b) + "<span>" + esc(b.name) + "</span></div>"; }).join("") + "</div>" +
-      (kept ? "" : '<p class="sl-ev-rv-bnote">Subscribers who cover this door get ' + (list.length > 1 ? "these too" : "this too") + ".</p>") + "</div>";
+      (kept ? "" : '<p class="sl-ev-rv-bnote">SnakeList Plus members who cover this door get ' + (list.length > 1 ? "these too" : "this too") + ".</p>") + "</div>";
   }
   function reveal(d, o) {
     o = o || {};

@@ -274,6 +274,35 @@
   var W = null, PILL = null;
   function compact(ms) { var p = parts(ms); return (p.d ? p.d + "d " : "") + two(p.h) + "h " + two(p.m) + "m"; }
   var pillTxt = "";
+  // H12 (5 Dec 2026): the Christmas event's three places, one tap from the home page, each with what is waiting there
+  // ("Door 5 is ready", "2 presents ready", the Cabin). A small row under the Christmas box (never inside its button),
+  // only while the Christmas event is open for the viewer. Nothing pops up: it just says it.
+  var XN = null, xnKey = "";
+  function xnav(st) {
+    var A = EV.advent, s = A && A.summary && A.summary(), on = st.ev.theme === "xmas" && st.open && st.go && s && s.trusted && s.today >= 1;
+    if (!on) { if (XN) { XN.remove(); XN = null; xnKey = ""; } return; }
+    if (!XN) {
+      XN = D.createElement("nav"); XN.className = "sl-ev-xnav"; XN.setAttribute("aria-label", "Christmas event");
+      XN.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-xnav]"); if (!b) return;
+        var k = b.getAttribute("data-xnav");
+        if (k === "advent") A.open();
+        else if (k === "tasks" && window.SL_XMAS_TASKS) window.SL_XMAS_TASKS.open();
+        else if (k === "cabin" && window.XM && XM.cabin) XM.cabin.open(true);
+      });
+    }
+    if (XN.parentNode !== W) W.appendChild(XN);
+    var st0 = A.state(), td = s.today <= s.total ? s.today : 0, ready = td && !(st0 && st0.doors && st0.doors[td]);
+    var T = window.SL_XMAS_TASKS && window.SL_XMAS_TASKS.summary ? window.SL_XMAS_TASKS.summary() : null;
+    var adv = ready ? "Door " + td + " is ready to open" : "Advent Calendar · " + s.covered + " of " + s.total;
+    var advS = ready ? "Door " + td + " ready" : "Advent " + s.covered + "/" + s.total;   // the phone's shorter words
+    var tk = !T ? "" : T.ready ? T.ready + (T.ready === 1 ? " present" : " presents") + " ready" : T.play ? T.play + (T.play === 1 ? " game" : " games") + " to play" : "All done";
+    var key = adv + "|" + tk + "|" + !!(window.XM && XM.cabin);
+    if (key === xnKey) return; xnKey = key;
+    XN.innerHTML = '<button type="button" class="sl-ev-xn' + (ready ? " is-hot" : "") + '" data-xnav="advent">' + ic("door", 15) + '<span class="xn-l">' + esc(adv) + '</span><span class="xn-s">' + esc(advS) + "</span></button>" +
+      (T ? '<button type="button" class="sl-ev-xn' + (T.ready ? " is-hot" : "") + '" data-xnav="tasks">' + ic("gift", 15) + "<span><i class=\"xn-l\">Christmas t</i><i class=\"xn-s\">T</i>asks <b>" + esc(tk).replace(" to play", "<i class=\"xn-l\"> to play</i>") + "</b></span></button>" : "") +
+      (window.XM && XM.cabin ? '<button type="button" class="sl-ev-xn" data-xnav="cabin">' + ic("flame", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>" : "");
+  }
   // returns true when minimised (the banner itself needn't be drawn)
   function pubWrap(tabs, st) {
     if (!W) {
@@ -287,6 +316,7 @@
     var min = false;
     W.className = "sl-ev-pubwrap sl-ev-t-" + st.ev.theme;
     B.hidden = false;
+    xnav(st);
     if (!min) return false;
     var t = st.ev.short + " · " + (st.open && !st.go ? (st.now < EV.evMs(st.ev, "start") + DAY ? "coming today" : "coming soon") : compact(st.left));
     if (t !== pillTxt) {

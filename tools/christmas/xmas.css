@@ -22,7 +22,7 @@ html.xm svg.xm-has-stk { overflow: visible; }
    box - which cut off the stocking's cuff and the presents sticking out of it. With the stocking there is no line to
    draw, so the window is switched off and the stocking is hung in place instead (a small swing in) */
 html.xm .intro-box .tick-wipe, html.xm .intro-box .tick-unwipe { transform: none; animation: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-html.xm .intro-box svg.xm-has-stk .xm-stk { transform-box: view-box; transform-origin: 70% 8%; animation: xm-hang .7s .45s cubic-bezier(.34,1.42,.5,1) both; }
+html.xm .intro-box svg.xm-has-stk .xm-stk { transform-box: view-box; transform-origin: 70% 8%; animation: xm-hang .7s .45s cubic-bezier(.22,.8,.32,1) both; }
 @keyframes xm-hang { from { transform: rotate(-14deg) translateY(-6%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html.xm .intro-box svg.xm-has-stk .xm-stk { animation: none; } }
 /* snow on the letters (xmas.js measures each letter's top): real snow is not flat white - a soft blue-grey body in
