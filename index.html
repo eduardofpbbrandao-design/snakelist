@@ -3567,6 +3567,41 @@ try { if (!(/[?&](sp|map|f|hab|type|fam|q)=/.test(location.search) || window.SL_
   .cam-res .cam-btn { padding: 7px 11px; font-size: 12.5px; }
   .cam-note { font-size: 13.5px; color: var(--text-muted); margin: 6px 0 0; }
   .cam-safe { margin: 18px 0 0; font-size: 12.5px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px; }
+  /* ==== H21 camera: confidence, meters, safety, tips, try again ==== */
+  .cam-conf { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: rgba(88,179,81,0.12); font-size: 13.5px; }
+  .cam-conf b { font-size: 14px; } .cam-conf span:last-child { color: var(--text-muted); }
+  .cam-conf-dot { width: 10px; height: 10px; border-radius: 50%; background: #58b351; align-self: center; flex: none; }
+  .cam-conf.mid { background: rgba(224,165,38,0.14); } .cam-conf.mid .cam-conf-dot { background: #e0a526; }
+  .cam-conf.low { background: rgba(120,120,120,0.12); } .cam-conf.low .cam-conf-dot { background: #8a8f86; }
+  .cam-warn { padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(192,57,43,0.45); background: rgba(192,57,43,0.09); font-size: 13.5px; line-height: 1.45; }
+  .cam-warn b { color: #b03a2e; } html[data-sl-theme="dark"] .cam-warn b { color: #ff8a7a; }
+  .cam-warn.soft { border-color: var(--border); background: transparent; } .cam-warn.soft b { color: inherit; }
+  .cam-pct { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 64px; }
+  .cam-pct small { font: 500 10.5px 'Inter', sans-serif; color: var(--text-muted); }
+  .cam-meter { display: block; width: 56px; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .cam-meter i { display: block; height: 100%; background: #58b351; border-radius: 3px; }
+  .cam-tips { font-size: 13.5px; padding: 10px 13px; border-radius: 12px; border: 1px dashed var(--border); }
+  .cam-tips ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-muted); } .cam-tips li { margin: 2px 0; }
+  .cam-again { display: flex; gap: 8px; flex-wrap: wrap; }
+  /* the Camera tab's card: the camera-trap sheet's ".cam-card" (a pop-up, 560 px, its own scroll) must not squeeze this one */
+  #cam-panel > .cam-card { width: auto; max-height: none; overflow: visible; }
+  /* a result: photo | name, tags | match meter on one line, its buttons in one row under it (was four stacked buttons) */
+  #cam-results .cam-res { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; grid-template-areas: "th info pct" "acts acts acts"; gap: 10px 14px; align-items: center; padding: 12px; }
+  #cam-results .cam-thumb { grid-area: th; width: 120px; height: 80px; }
+  #cam-results .cam-info { grid-area: info; } #cam-results .cam-pct { grid-area: pct; }
+  #cam-results .cam-acts { grid-area: acts; flex-direction: row; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+  #cam-results .cam-info b { font-size: 16px; } #cam-results .cam-info i { display: block; }
+  #cam-results .cam-meta { margin-top: 6px; }
+  #cam-results .cam-meta button, #cam-results .cam-meta .cam-near { min-height: 0; padding: 3px 10px; border-radius: 999px; font: 600 11.5px/1.3 'Inter', sans-serif; border: 0; box-shadow: none; width: auto; }
+  #cam-results .cam-meta button:not(.v):not([data-filter="safe"]) { background: rgba(88,179,81,0.14); color: inherit; font-weight: 500; }
+  #cam-results .cam-res .cam-btn { padding: 7px 12px; font-size: 12.5px; flex: 0 1 auto; width: auto; }
+  #cam-results .cam-res .cam-btn:first-child { background: #58b351; border-color: #58b351; color: #fff; }
+  @media (max-width: 560px) {
+    #cam-results .cam-res { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: "th info" "pct pct" "acts acts"; }
+    #cam-results .cam-thumb { width: 88px; height: 60px; }
+    .cam-pct { flex-direction: row; align-items: center; justify-content: flex-start; min-width: 0; gap: 8px; } .cam-meter { flex: 1; width: auto; } .cam-pct small { display: none; }
+    #cam-results .cam-res .cam-btn { flex: 1 1 calc(50% - 6px); }
+  }
   @media (max-width: 560px) { .cam-res { flex-wrap: wrap; } .cam-thumb { width: 84px; height: 56px; } .cam-acts { flex-direction: row; flex-wrap: wrap; width: 100%; } }
 </style>
 <style>
@@ -6854,6 +6889,193 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     <p class="result-count" id="result-count"></p>
     <button type="button" class="ck-onmap" id="ck-onmap" hidden aria-description="Open the Map with these filters - the map keeps its own filters after that">View filtered species on map</button>
     <section class="follow-feed" id="follow-feed" hidden></section>
+
+    <!-- ==== H19 field journal (start): My Sightings as Cards or as a dated Journal, with your own numbers - reads the
+         sightings saved on the cards (never writes them; editing opens the usual Mark seen panel) ==== -->
+    <div class="jv-bar" id="jv-bar" hidden>
+      <div class="jv-seg" role="group" aria-label="Show my sightings as">
+        <button type="button" data-v="cards" aria-pressed="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>Cards</button>
+        <button type="button" data-v="journal" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"></path><circle cx="3.5" cy="6" r="1.2"></circle><circle cx="3.5" cy="12" r="1.2"></circle><circle cx="3.5" cy="18" r="1.2"></circle></svg>Journal</button>
+      </div>
+    </div>
+    <section class="jv" id="jv" hidden aria-label="Field journal"></section>
+    <style id="sl-jv-css">
+      .jv-bar { display: flex; justify-content: flex-end; margin: 0 auto 12px; max-width: 1280px; }
+      .sl-resbar .jv-bar { margin: 0; } html.sl-jv-on.sl-in-sightings .sl-sort-wrap, html.sl-jv-on.sl-in-sightings #ck-onmap { display: none !important; }
+      .jv-bar[hidden], .jv[hidden] { display: none; }
+      .jv-seg { display: inline-flex; padding: 3px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); gap: 2px; }
+      .jv-seg button { display: inline-flex; align-items: center; gap: 6px; font: 600 13px 'Inter', sans-serif; padding: 7px 13px; border-radius: 9px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
+      .jv-seg button[aria-pressed="true"] { background: #58b351; color: #fff; }
+      .jv-seg button:focus-visible, .jv-edit:focus-visible, .jv-add:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      html.sl-jv-on.sl-in-sightings #grid, html.sl-jv-on.sl-in-sightings #more-row, html.sl-jv-on.sl-in-sightings #empty { display: none !important; }
+      .jv { max-width: 1280px; margin: 0 auto 30px; } #jv-body, .jv-tools { max-width: 980px; }
+      .jv-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+      .jv-stat { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+      .jv-stat b { display: block; font: 700 26px/1.1 'Fraunces', serif; color: var(--text); }
+      .jv-stat span { font: 600 10.5px 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+      .jv-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 2px 18px; font-size: 13.5px; color: var(--text-muted); }
+      .jv-facts b { color: var(--text); font-weight: 600; }
+      .jv-years { display: flex; align-items: flex-end; gap: 4px; height: 44px; margin: 0 2px 4px; }
+      .jv-years i { flex: 1; max-width: 34px; min-height: 3px; border-radius: 4px 4px 0 0; background: rgba(88,179,81,.55); }
+      .jv-years-l { display: flex; gap: 4px; margin: 0 2px 18px; } .jv-years-l span { flex: 1; max-width: 34px; font: 500 9.5px 'JetBrains Mono', monospace; color: var(--text-muted); text-align: center; overflow: hidden; }
+      .jv-tools { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; }
+      .jv-tools input { flex: 1; max-width: 360px; font: 14px 'Inter', sans-serif; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+      .jv-tools small { color: var(--text-muted); font-size: 12.5px; }
+      .jv-year { position: sticky; top: 0; z-index: 2; margin: 18px 0 8px; padding: 6px 2px; font: 600 20px 'Fraunces', serif; color: var(--text); background: linear-gradient(var(--bg, transparent) 70%, transparent); display: flex; align-items: baseline; gap: 10px; }
+      .jv-year small { font: 500 12px 'Inter', sans-serif; color: var(--text-muted); }
+      .jv-list { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid rgba(88,179,81,.35); display: grid; gap: 10px; }
+      .jv-e { position: relative; display: grid; grid-template-columns: 74px 104px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+      .jv-e::before { content: ""; position: absolute; left: -26px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #58b351; box-shadow: 0 0 0 3px var(--surface); }
+      .jv-e.dead::before { background: #8a8f86; }
+      .jv-d { text-align: center; line-height: 1.1; } .jv-d b { display: block; font: 700 22px 'Fraunces', serif; } .jv-d span { font: 500 11px 'JetBrains Mono', monospace; color: var(--text-muted); text-transform: uppercase; }
+      .jv-ph { width: 104px; height: 70px; border-radius: 10px; background-color: var(--border); background-repeat: no-repeat; background-size: cover; background-position: center; position: relative; }
+      .jv-ph.own::after { content: "Your photo"; position: absolute; left: 5px; bottom: 5px; padding: 1px 6px; border-radius: 99px; background: rgba(10,22,14,.7); color: #fff; font: 600 9.5px 'Inter', sans-serif; }
+      .jv-m { min-width: 0; } .jv-m b { display: block; font-size: 15.5px; } .jv-m i { color: var(--text-muted); font-size: 12.5px; }
+      .jv-where { display: flex; gap: 5px; align-items: center; margin-top: 4px; font-size: 13.5px; } .jv-where svg { flex: none; color: var(--text-muted); }
+      .jv-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+      .jv-chip { font: 600 10.5px 'Inter', sans-serif; padding: 2px 8px; border-radius: 99px; background: rgba(88,179,81,.14); color: var(--text); }
+      .jv-chip.v { background: rgba(180,83,42,.16); color: var(--rust, #b4532a); } .jv-chip.g { background: rgba(120,120,120,.14); }
+      .jv-edit, .jv-add { font: 600 12.5px 'Inter', sans-serif; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; white-space: nowrap; }
+      .jv-edit:hover, .jv-add:hover { border-color: #58b351; }
+      .jv-add { border-color: #58b351; color: #2b6a2a; } html[data-sl-theme="dark"] .jv-add { color: #9be29a; }
+      .jv-empty { padding: 26px; text-align: center; color: var(--text-muted); border: 1px dashed var(--border); border-radius: 14px; }
+      @media (max-width: 860px) { .jv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 560px) {
+        .jv-bar { margin: 0 0 4px; justify-content: stretch; width: 100%; } .jv-seg { width: 100%; } .jv-seg button { flex: 1; justify-content: center; }
+        .jv-stats { gap: 8px; } .jv-stat { padding: 10px; } .jv-stat b { font-size: 21px; }
+        .jv-list { padding-left: 12px; } .jv-e::before { left: -19px; }
+        .jv-e { grid-template-columns: 54px minmax(0, 1fr) auto; grid-template-areas: "d m e" "ph ph ph"; gap: 8px 10px; }
+        .jv-d { grid-area: d; } .jv-m { grid-area: m; } .jv-edit, .jv-add { grid-area: e; align-self: start; }
+        .jv-ph { grid-area: ph; width: 100%; height: 120px; } .jv-ph:not(.own) { display: none; }
+        .jv-d b { font-size: 19px; }
+      }
+      @media (max-width: 380px) { .jv-stat { padding: 9px 8px; } .jv-stat span { font-size: 9.5px; letter-spacing: .04em; } }
+    </style>
+    <script>
+    (function () {
+      var bar = document.getElementById("jv-bar"), box = document.getElementById("jv"), root = document.documentElement;
+      if (!bar || !box) return;
+      var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      var mode = "cards"; try { if (localStorage.getItem("sl-jv-view") === "journal") mode = "journal"; } catch (e) {}
+      var q = "";
+      var PIN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.4"></circle></svg>';
+      var CTRY = null;
+      function countries() { // every country name SnakeList knows (from the cards), plus the usual short forms
+        if (CTRY) return CTRY; CTRY = { usa: "United States", "united states of america": "United States", us: "United States", uk: "United Kingdom", england: "United Kingdom", scotland: "United Kingdom", wales: "United Kingdom" };
+        document.querySelectorAll("#grid .card[data-countries]").forEach(function (c) { c.getAttribute("data-countries").split("|").forEach(function (n) { if (n) CTRY[n.toLowerCase()] = n; }); });
+        return CTRY;
+      }
+      function countryOf(where) {
+        var parts = String(where || "").replace(/^≈\s*/, "").split(",").map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean), C = countries();
+        for (var i = parts.length - 1; i >= 0; i--) if (C[parts[i]]) return C[parts[i]];
+        return "";
+      }
+      function ownPhoto(id) {
+        try { var a = JSON.parse(localStorage.getItem("sl-sighting-photos:" + id) || "null"); if (Array.isArray(a) && a[0]) return a[0]; return localStorage.getItem("sl-sighting-photo:" + id) || ""; } catch (e) { return ""; }
+      }
+      function tile(id) {
+        var D = window.SL_PHOTOS, it = D && D.items[id]; if (!it) return "";
+        var col = it[1] % D.cols, row = Math.floor(it[1] / D.cols);
+        return "background-image:url('" + D.path.replace("%d", it[0]) + "');background-size:" + D.cols * 100 + "% " + D.rows * 100 + "%;background-position:" + (D.cols > 1 ? col / (D.cols - 1) * 100 : 0) + "% " + (D.rows > 1 ? row / (D.rows - 1) * 100 : 0) + "%";
+      }
+      // everything you logged, from the cards (the one place it is saved)
+      function collect() {
+        var out = [], sp = [];
+        document.querySelectorAll("#grid .card.done").forEach(function (c) {
+          var nb = c.querySelector(".note-btn"), nm = c.querySelector(".card-name"); if (!nm) return;
+          var isSci = nm.classList.contains("is-sci"), sciEl = c.querySelector(".card-sci");
+          var s = { id: c.dataset.id, card: c, btn: nb, name: nm.textContent.trim(), sci: isSci ? "" : ((sciEl && sciEl.textContent) || "").trim(), fam: c.dataset.family || "",
+            venom: c.dataset.venomous === "1", harm: c.dataset.venomous === "1" && window.SL_HARM ? window.SL_HARM(c.dataset.id) : "" };
+          var list = nb && window.SL_readEnc ? window.SL_readEnc(nb) : [];
+          s.n = list.length; sp.push(s);
+          list.forEach(function (x, k) { out.push({ sp: s, k: k, iso: x.iso || "", where: x.where || "", cond: x.cond || "" }); });
+        });
+        return { sp: sp, enc: out };
+      }
+      function dateBits(iso) {
+        var p = iso ? iso.split("-").map(Number) : [];
+        if (p.length === 3) { var d = new Date(p[0], p[1] - 1, p[2]); return { big: String(p[2]), small: d.toLocaleDateString(undefined, { month: "short" }), full: window.SL_whenLabel ? window.SL_whenLabel(iso) : iso }; }
+        if (p.length === 2) { var m = new Date(p[0], p[1] - 1, 1); return { big: m.toLocaleDateString(undefined, { month: "short" }), small: "month", full: window.SL_whenLabel ? window.SL_whenLabel(iso) : iso }; }
+        if (p.length === 1) return { big: "—", small: "that year", full: String(p[0]) };
+        return { big: "?", small: "no date", full: "" };
+      }
+      function render() {
+        var D = collect(), enc = D.enc, sp = D.sp;
+        var fams = {}, ctry = {}, years = {}, alive = 0, dead = 0, own = 0, ven = 0, first = "", last = "";
+        sp.forEach(function (s) { if (s.fam) fams[s.fam] = 1; if (s.harm === "harmful") ven++; if (ownPhoto(s.id)) own++; });
+        enc.forEach(function (e) { var c = countryOf(e.where); if (c) ctry[c] = 1; if (e.cond === "alive") alive++; else if (e.cond === "dead") dead++;
+          if (e.iso) { var y = e.iso.slice(0, 4); years[y] = (years[y] || 0) + 1; if (!first || e.iso < first) first = e.iso; if (!last || e.iso > last) last = e.iso; } });
+        var total = +(document.querySelector("[data-sl-total]") || {}).textContent.replace(/\D/g, "") || 0;
+        var nC = Object.keys(ctry).length, nF = Object.keys(fams).length;
+        var tiles = [[sp.length, "Species"], [enc.length, enc.length === 1 ? "Encounter" : "Encounters"], [nF, nF === 1 ? "Family" : "Families"], [nC, nC === 1 ? "Country" : "Countries"], [ven, "Venomous"], [own, "Your photos"]];
+        var ys = Object.keys(years).sort(), best = ys.slice().sort(function (a, b) { return years[b] - years[a] || b.localeCompare(a); })[0];
+        var span = []; if (ys.length) { for (var y = +ys[0]; y <= +ys[ys.length - 1]; y++) span.push(String(y)); } if (span.length > 16) span = span.slice(-16);
+        var mx = Math.max.apply(null, span.map(function (y) { return years[y] || 0; }).concat([1]));
+        var wl = window.SL_whenLabel || String;
+        var h = '<div class="jv-stats">' + tiles.map(function (t) { return '<div class="jv-stat"><b>' + Number(t[0]).toLocaleString() + "</b><span>" + t[1] + "</span></div>"; }).join("") + "</div>" +
+          '<p class="jv-facts">' + (total ? "<span>Life list <b>" + (sp.length / total * 100).toFixed(sp.length / total < 0.01 ? 2 : 1) + "%</b> of " + total.toLocaleString() + " species</span>" : "") +
+          (first ? "<span>First logged <b>" + esc(wl(first)) + "</b></span>" : "") + (last && last !== first ? "<span>Latest <b>" + esc(wl(last)) + "</b></span>" : "") +
+          (best && ys.length > 1 ? "<span>Busiest year <b>" + best + "</b> (" + years[best] + ")</span>" : "") +
+          (alive || dead ? "<span><b>" + alive + "</b> alive &middot; <b>" + dead + "</b> found dead</span>" : "") + "</p>" +
+          (span.length > 1 ? '<div class="jv-years" aria-hidden="true">' + span.map(function (y) { return '<i style="height:' + Math.round((years[y] || 0) / mx * 100) + '%"></i>'; }).join("") + '</div><div class="jv-years-l" aria-hidden="true">' + span.map(function (y) { return "<span>&rsquo;" + y.slice(2) + "</span>"; }).join("") + "</div>" : "") +
+          '<div class="jv-tools"><input type="search" id="jv-q" placeholder="Filter by snake or place" aria-label="Filter your journal by snake or place" value="' + esc(q) + '"><small id="jv-n"></small></div><div id="jv-body"></div>';
+        box.innerHTML = h;
+        body(enc, sp);
+      }
+      function body(enc, sp) {
+        var f = q.trim().toLowerCase(), hit = function (s, where) { return !f || (s.name + " " + s.sci + " " + (where || "")).toLowerCase().indexOf(f) >= 0; };
+        var E = enc.filter(function (e) { return hit(e.sp, e.where); }).sort(function (a, b) { return (b.iso || "").localeCompare(a.iso || "") || a.sp.name.localeCompare(b.sp.name); });
+        var none = sp.filter(function (s) { return !s.n && hit(s, ""); });
+        var groups = {}, order = [];
+        E.forEach(function (e) { var g = e.iso ? e.iso.slice(0, 4) : "Date not recorded"; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(e); });
+        var row = function (e) {
+          var s = e.sp, d = dateBits(e.iso), op = ownPhoto(s.id);
+          return '<li class="jv-e' + (e.cond === "dead" ? " dead" : "") + '"><div class="jv-d"><b>' + esc(d.big) + "</b><span>" + esc(d.small) + "</span></div>" +
+            '<div class="jv-ph' + (op ? " own" : "") + '" style="' + (op ? "background-image:url('" + op.replace(/'/g, "%27") + "')" : tile(s.id)) + '"></div>' +
+            '<div class="jv-m"><b>' + esc(s.name) + "</b>" + (s.sci ? "<i>" + esc(s.sci) + "</i>" : "") +
+            (e.where ? '<div class="jv-where">' + PIN + "<span>" + esc(e.where.replace(/^≈\s*/, "")) + (e.where.indexOf("≈") === 0 ? " (rough)" : "") + "</span></div>" : '<div class="jv-where">' + PIN + "<span>Place not recorded</span></div>") +
+            '<div class="jv-chips">' + (d.full ? '<span class="jv-chip g">' + esc(d.full) + "</span>" : "") + (e.cond === "alive" ? '<span class="jv-chip">Alive</span>' : e.cond === "dead" ? '<span class="jv-chip g">Found dead</span>' : "") +
+            (s.harm === "harmful" ? '<span class="jv-chip v">Venomous</span>' : "") + (s.n > 1 ? '<span class="jv-chip g">Encounter ' + (s.n - e.k) + " of " + s.n + "</span>" : "") + "</div></div>" +
+            '<button type="button" class="jv-edit" data-id="' + esc(s.id) + '" data-k="' + e.k + '" aria-label="Edit this sighting of ' + esc(s.name) + '">Edit</button></li>';
+        };
+        var h = order.map(function (g) { return '<h3 class="jv-year">' + esc(g) + "<small>" + groups[g].length + " encounter" + (groups[g].length === 1 ? "" : "s") + "</small></h3><ul class=\"jv-list\">" + groups[g].map(row).join("") + "</ul>"; }).join("");
+        if (none.length) h += '<h3 class="jv-year">Seen, no details yet<small>' + none.length + "</small></h3><ul class=\"jv-list\">" + none.map(function (s) {
+          return '<li class="jv-e"><div class="jv-d"><b>+</b><span>add</span></div><div class="jv-ph" style="' + tile(s.id) + '"></div><div class="jv-m"><b>' + esc(s.name) + "</b>" + (s.sci ? "<i>" + esc(s.sci) + "</i>" : "") +
+            '<div class="jv-where"><span>Add when and where you saw it, to put it in your journal.</span></div></div><button type="button" class="jv-add" data-id="' + esc(s.id) + '" data-k="new">Add details</button></li>';
+        }).join("") + "</ul>";
+        if (!h) h = '<p class="jv-empty">' + (f ? "Nothing in your journal matches “" + esc(q) + "”." : "Nothing logged yet.") + "</p>";
+        document.getElementById("jv-body").innerHTML = h;
+        var n = document.getElementById("jv-n"); if (n) n.textContent = f ? E.length + " of " + enc.length + " encounters" : "";
+      }
+      function sync() {
+        var rb = document.querySelector(".sl-resbar"), rc = document.getElementById("result-count");
+        if (rb && rc && bar.parentNode !== rb) rb.insertBefore(bar, (document.getElementById("ck-onmap") && document.getElementById("ck-onmap").parentNode === rb ? document.getElementById("ck-onmap") : rc).nextSibling); // beside the count
+        var on = root.classList.contains("sl-in-sightings"), seen = document.querySelectorAll("#grid .card.done").length;
+        bar.hidden = !on || !seen;
+        var jv = on && seen && mode === "journal";
+        root.classList.toggle("sl-jv-on", !!jv);
+        box.hidden = !jv;
+        bar.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === mode)); });
+        if (jv) { var a = document.activeElement, typing = a && a.id === "jv-q", pos = typing ? a.selectionStart : 0; render(); if (typing) { var i = document.getElementById("jv-q"); i.focus(); try { i.setSelectionRange(pos, pos); } catch (e) {} } }
+      }
+      bar.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-v]"); if (!b) return;
+        mode = b.getAttribute("data-v"); try { localStorage.setItem("sl-jv-view", mode); } catch (er) {}
+        sync();
+      });
+      box.addEventListener("input", function (e) { if (e.target.id === "jv-q") { q = e.target.value; var D = collect(); body(D.enc, D.sp); } });
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest(".jv-edit, .jv-add"); if (!b || !window.SL_openNote) return;
+        var c = document.querySelector('#grid .card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(b.getAttribute("data-id")) : b.getAttribute("data-id")) + '"]'), nb = c && c.querySelector(".note-btn");
+        if (!nb) return;
+        var k = b.getAttribute("data-k");
+        window.SL_openNote(nb, false);
+        if (k !== "new" && +k > 0) { var ch = document.querySelector('#note-encs .note-enc[data-i="' + (+k) + '"]'); if (ch) ch.click(); }
+      });
+      window.addEventListener("sl-refreshed", sync);
+    })();
+    </script>
+    <!-- ==== H19 field journal (end) ==== -->
 
     <!-- which cards are on the current page is pure local view state, nothing worth syncing -
          driving it from a stylesheet (outside artifact-sync) instead of a per-card attribute
@@ -12060,6 +12282,305 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       </div>
     </div>
 
+<!-- ==== H20 photo quiz modes (start): "Name that snake" and "Venomous or harmless?" - 10-question rounds with photos ==== -->
+<style id="sl-pq-css">
+  .pq-modes { margin: 26px 0 0; }
+  .pq-h { font: 600 12px 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-align: center; margin: 0 0 10px; }
+  .pq-mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pq-mode { display: grid; grid-template-columns: 76px 1fr; gap: 0 14px; align-items: center; text-align: left; padding: 10px 14px 10px 10px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; }
+  .pq-mode:hover { border-color: var(--gold); }
+  .pq-mode:focus-visible, .pq-choice:focus-visible, .pq-btn:focus-visible, .pq-seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .pq-mode-ph { grid-row: span 2; width: 76px; height: 56px; border-radius: 10px; background-color: var(--border); background-repeat: no-repeat; position: relative; overflow: hidden; }
+  .pq-mode-ph::after { content: "?"; position: absolute; right: 4px; bottom: 3px; width: 20px; height: 20px; border-radius: 50%; background: rgba(10,22,14,.72); color: #fff; font: 700 12px/20px 'Inter', sans-serif; text-align: center; }
+  .pq-mode[data-mode="venom"] .pq-mode-ph::after { content: "!"; background: rgba(160,45,30,.85); }
+  .pq-mode b { font: 600 16px 'Fraunces', serif; align-self: end; }
+  .pq-mode span { font-size: 12.5px; color: var(--text-muted); align-self: start; line-height: 1.35; }
+  .pq-mode em { font-style: normal; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--gold); }
+  .pq[hidden] { display: none; }
+  .pq { animation: pqIn .25s ease-out; }
+  @keyframes pqIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .pq-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pq-tag { font: 500 10.5px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; padding: 3px 9px; border-radius: 999px; background: var(--ver-bg); color: var(--gold); }
+  .pq-count { font: 500 12px 'JetBrains Mono', monospace; color: var(--text-muted); }
+  .pq-quit { margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--text-muted); font: 500 12px 'Inter', sans-serif; padding: 6px 11px; cursor: pointer; }
+  .pq-quit:hover { color: var(--text); border-color: var(--gold-soft, var(--gold)); }
+  .pq-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin: 0 0 12px; }
+  .pq-dots i { height: 6px; border-radius: 3px; background: var(--border); transition: background .25s; }
+  .pq-dots i.now { background: var(--gold); } .pq-dots i.ok { background: #58b351; } .pq-dots i.no { background: var(--rust, #b4532a); }
+  .pq-clock { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; margin: -6px 0 12px; }
+  .pq-clock i { display: block; height: 100%; background: var(--gold); width: 100%; }
+  .pq-photo { position: relative; aspect-ratio: 3 / 2; width: 100%; border-radius: 16px; background-color: var(--border); background-repeat: no-repeat; box-shadow: 0 8px 26px rgba(10,30,15,.16); overflow: hidden; }
+  .pq-photo button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: none; cursor: zoom-in; }
+  .pq-credit { font-size: 11px; color: var(--text-muted); margin: 5px 2px 0; min-height: 14px; }
+  .pq-q { font: 600 clamp(19px, 3.4vw, 23px) 'Fraunces', serif; margin: 12px 0 10px; text-align: center; }
+  .pq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pq-choice { display: flex; flex-direction: row; align-items: center; gap: 12px; text-align: left; min-height: 56px; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font: 600 15px 'Inter', sans-serif; cursor: pointer; transition: transform .12s, background .2s, border-color .2s; }
+  .pq-choice > span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .pq-choice small { font: italic 400 12px 'Inter', sans-serif; color: var(--text-muted); }
+  .pq-choice kbd { font: 500 10px 'JetBrains Mono', monospace; color: var(--text-muted); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; flex: none; }
+  .pq-choice:hover:not(:disabled) { border-color: #58b351; transform: translateY(-1px); }
+  .pq-choice:disabled { cursor: default; }
+  .pq-choice.right { background: #58b351; border-color: #58b351; color: #fff; } .pq-choice.right small, .pq-choice.right kbd { color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.5); }
+  .pq-choice.wrong { background: var(--rust, #b4532a); border-color: var(--rust, #b4532a); color: #fff; animation: pqShake .3s; } .pq-choice.wrong small, .pq-choice.wrong kbd { color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.5); }
+  .pq-choice.dim { opacity: .55; }
+  @keyframes pqShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .pq-choices.yn .pq-choice { align-items: center; justify-content: center; text-align: center; font-size: 16px; min-height: 64px; }
+  .pq-fb { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; animation: pqIn .2s ease-out; }
+  .pq-fb.ok { border-color: rgba(88,179,81,.6); background: rgba(88,179,81,.1); } .pq-fb.no { border-color: rgba(180,83,42,.5); background: rgba(180,83,42,.08); }
+  .pq-fb p { margin: 0; font-size: 14px; line-height: 1.45; } .pq-fb p b { font-family: 'Fraunces', serif; font-size: 16px; }
+  .pq-fb a { color: var(--gold); font-weight: 600; font-size: 13px; }
+  .pq-btn { font: 600 14px 'Inter', sans-serif; padding: 10px 18px; border-radius: 11px; border: 1px solid #58b351; background: #58b351; color: #fff; cursor: pointer; white-space: nowrap; }
+  .pq-btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .pq-btn:disabled { opacity: .5; cursor: default; }
+  .pq-set { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+  .pq-set h3 { margin: 0; font: 600 22px 'Fraunces', serif; } .pq-set p { margin: 0; color: var(--text-muted); font-size: 14px; }
+  .pq-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; align-items: center; } .pq-row > span { font: 600 11px 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+  .pq-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .pq-seg button { font: 500 13px 'Inter', sans-serif; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+  .pq-seg button[aria-pressed="true"] { background: #58b351; border-color: #58b351; color: #fff; }
+  .pq-note { font-size: 12.5px; color: var(--text-muted); }
+  .pq-res { text-align: center; padding: 22px 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+  .pq-ring { --p: 0; width: 132px; height: 132px; margin: 4px auto 10px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(#58b351 calc(var(--p) * 1%), var(--border) 0); transition: --p 1s; }
+  .pq-ring div { width: 106px; height: 106px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font: 700 30px 'Fraunces', serif; }
+  .pq-ring div small { display: block; font: 500 11px 'JetBrains Mono', monospace; color: var(--text-muted); margin-top: -6px; }
+  .pq-res h3 { margin: 0 0 4px; font: 600 22px 'Fraunces', serif; } .pq-res > p { margin: 0 0 4px; color: var(--text-muted); font-size: 14px; }
+  .pq-best { display: inline-block; margin: 6px 0 0; font: 500 11.5px 'JetBrains Mono', monospace; color: var(--gold); }
+  .pq-miss { text-align: left; margin: 16px 0 0; } .pq-miss h4 { margin: 0 0 8px; font: 600 13px 'Inter', sans-serif; }
+  .pq-miss ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  .pq-miss li { display: flex; gap: 9px; align-items: center; padding: 6px; border: 1px solid var(--border); border-radius: 11px; font-size: 13px; }
+  .pq-miss li i { flex: none; width: 54px; height: 36px; border-radius: 7px; background-color: var(--border); background-repeat: no-repeat; }
+  .pq-miss li a { color: var(--text); font-weight: 600; text-decoration: none; } .pq-miss li a:hover { text-decoration: underline; }
+  .pq-miss li small { display: block; color: var(--text-muted); font-style: italic; font-size: 11.5px; }
+  .pq-acts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  @media (max-width: 560px) {
+    .pq-mode-row { grid-template-columns: 1fr; }
+    .pq-choices { grid-template-columns: 1fr; gap: 8px; } .pq-choices.yn { grid-template-columns: 1fr 1fr; }
+    .pq-choice { min-height: 50px; }
+    .pq-fb { grid-template-columns: 1fr; } .pq-fb .pq-btn { width: 100%; }
+    .pq-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pq, .pq-fb, .pq-choice.wrong { animation: none; } .pq-ring { transition: none; } }
+  @media (hover: none) { .pq-choice kbd { display: none; } } /* (number keys only help with a keyboard) */
+</style>
+<script>
+(function () {
+  var lv = document.getElementById("quiz-levels"), panel = document.getElementById("quiz-panel");
+  if (!lv || !panel) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var bump = function (k) { LS.set(k, (+LS.get(k) || 0) + 1); };
+  var MODES = {
+    name: { title: "Name that snake", tag: "Photo ID", blurb: "See a photo, pick its name from four.", q: "Which snake is this?" },
+    venom: { title: "Venomous or harmless?", tag: "Venom check", blurb: "Look at the snake and decide: can it seriously hurt people?", q: "Can this snake seriously hurt people?" }
+  };
+  var REGIONS = ["Anywhere", "Africa", "Asia", "Europe", "North America", "South America", "Oceania"];
+  var ROUND = 10, TIME = 12;
+  // the two buttons on the quiz's start screen
+  var sec = document.createElement("section"); sec.className = "pq-modes"; sec.setAttribute("aria-labelledby", "pq-h");
+  sec.innerHTML = '<h3 class="pq-h" id="pq-h">More ways to play &middot; with photos</h3><div class="pq-mode-row">' + Object.keys(MODES).map(function (m) {
+    return '<button type="button" class="pq-mode" data-mode="' + m + '"><span class="pq-mode-ph" data-ph="' + (m === "name" ? "python-regius" : "micrurus-fulvius") + '"></span><b>' + MODES[m].title + "</b><span>" + MODES[m].blurb + ' <em data-best="' + m + '"></em></span></button>';
+  }).join("") + "</div>";
+  lv.appendChild(sec);
+  var box = document.createElement("div"); box.className = "pq"; box.id = "pq"; box.hidden = true;
+  panel.appendChild(box);
+
+  var P = null, pool = null;
+  function photos() { return P || (P = window.SL_PHOTOS || null); }
+  function tile(id) { // the species' own photo in SnakeList's photo sheets (never an illustration)
+    var D = photos(), it = D && D.items[id];
+    if (!it || /illustration/i.test(it[2] || "")) return null;
+    var col = it[1] % D.cols, row = Math.floor(it[1] / D.cols);
+    return { css: "background-image:url('" + D.path.replace("%d", it[0]) + "');background-size:" + D.cols * 100 + "% " + D.rows * 100 + "%;background-position:" +
+      (D.cols > 1 ? col / (D.cols - 1) * 100 : 0) + "% " + (D.rows > 1 ? row / (D.rows - 1) * 100 : 0) + "%", by: it[2] || "" };
+  }
+  function paintModePhotos() { sec.querySelectorAll("[data-ph]").forEach(function (e) { var t = tile(e.getAttribute("data-ph")); if (t) e.setAttribute("style", t.css); }); paintBest(); }
+  function bestKey(m, d) { return "sl-quiz-pq-best-" + m + "-" + d; }
+  function paintBest() { sec.querySelectorAll("[data-best]").forEach(function (e) { var m = e.getAttribute("data-best"), b = Math.max(+LS.get(bestKey(m, "easy")) || 0, +LS.get(bestKey(m, "medium")) || 0, +LS.get(bestKey(m, "hard")) || 0); e.textContent = b ? "Best " + b + "/" + ROUND : ""; }); }
+  // every snake with a real photo, with what the questions need
+  function getPool() {
+    if (pool) return pool;
+    var F = window.SL_FACTS || {}, EXT = F.EXTINCT || {}, spots = F.spotsOf || function () { return 0; };
+    pool = [];
+    document.querySelectorAll("#grid .card").forEach(function (c) {
+      var id = c.dataset.id; if (!id || EXT[id]) return;
+      var t = tile(id); if (!t) return;
+      var nm = c.querySelector(".card-name"); if (!nm) return;
+      var isSci = nm.classList.contains("is-sci"), sciEl = c.querySelector(".card-sci");
+      var harm = c.dataset.venomous === "1" ? (window.SL_HARM ? window.SL_HARM(id) : "unknown") : "none";
+      pool.push({ id: id, card: c, name: nm.textContent.trim(), sci: isSci ? nm.textContent.trim() : ((sciEl && sciEl.textContent) || "").trim(), isSci: isSci,
+        cont: (c.dataset.continents || "").split("|"), fam: c.dataset.family || "", type: c.dataset.type || "", pop: c.dataset.popular === "1", spots: spots(c), harm: harm });
+    });
+    return pool;
+  }
+  var st = null; // the round being played
+  var opts = { mode: "name", level: "easy", region: "Anywhere", timed: false };
+  try { var o = JSON.parse(LS.get("sl-quiz-pq-opts") || "null"); if (o) { ["level", "region"].forEach(function (k) { if (o[k]) opts[k] = o[k]; }); opts.timed = !!o.timed; } } catch (e) {}
+  function inRegion(x) { return opts.region === "Anywhere" || x.cont.indexOf(opts.region) >= 0; }
+  function famous(x, lvl) { return lvl === "easy" ? x.pop || x.spots >= 250 : lvl === "medium" ? x.spots >= 40 : true; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // the snakes a round asks about (the widest that still gives ROUND different snakes)
+  function candidates() {
+    var all = getPool().filter(inRegion), lv0 = opts.level, out;
+    var venomOk = function (x) { return opts.mode !== "venom" || x.harm === "harmful" || x.harm === "none"; }; // "mildly venomous" snakes are left out: no fair yes/no answer
+    out = all.filter(function (x) { return venomOk(x) && famous(x, lv0); });
+    if (lv0 === "hard") out = out.filter(function (x) { return !famous(x, "easy"); });
+    if (out.length < ROUND * 2) out = all.filter(function (x) { return venomOk(x) && (lv0 === "easy" ? x.spots >= 40 || x.pop : true); });
+    if (out.length < ROUND) out = all.filter(venomOk);
+    return out;
+  }
+  function pickQuestions() {
+    var c = shuffle(candidates().slice());
+    if (opts.mode === "venom") { // half and half, in a random order
+      var v = c.filter(function (x) { return x.harm === "harmful"; }), h = c.filter(function (x) { return x.harm === "none"; });
+      var nv = Math.min(v.length, Math.max(ROUND - h.length, Math.round(ROUND / 2 + (Math.random() - 0.5) * 2)));
+      return shuffle(v.slice(0, nv).concat(h.slice(0, ROUND - nv)));
+    }
+    return c.slice(0, ROUND);
+  }
+  // three wrong names: easy = any other well-known snake; medium = the same part of the world; hard = look-alikes (same family or kind)
+  function decoys(x) {
+    var all = getPool(), used = {}; used[x.name] = 1;
+    var tiers = opts.level === "easy" ? [function (y) { return famous(y, "easy") && y.type !== x.type; }, function (y) { return famous(y, "medium"); }, function () { return true; }]
+      : opts.level === "medium" ? [function (y) { return y.spots >= 20 && y.cont.some(function (k) { return x.cont.indexOf(k) >= 0; }); }, function (y) { return y.spots >= 20; }, function () { return true; }]
+      : [function (y) { return (y.type === x.type || y.fam === x.fam) && y.cont.some(function (k) { return x.cont.indexOf(k) >= 0; }); }, function (y) { return y.fam === x.fam; }, function () { return true; }];
+    var out = [];
+    tiers.forEach(function (f) { if (out.length >= 3) return; shuffle(all.filter(function (y) { return y.id !== x.id && !used[y.name] && f(y); })).slice(0, 3 - out.length).forEach(function (y) { used[y.name] = 1; out.push(y); }); });
+    return out;
+  }
+  function pageLink(x) {
+    var inClaude = !!(window.claude && window.claude.use);
+    return (inClaude ? "https://snakelist.com/species/" : "species/") + encodeURIComponent(x.id) + (inClaude ? "" : ".html");
+  }
+  // ---- screens ----
+  function show(on) {
+    box.hidden = !on; lv.hidden = on; $("quiz-play").hidden = true;
+    if (!on) { stopClock(); st = null; if (window.SL_QUIZ_LEVELS) window.SL_QUIZ_LEVELS(); else lv.hidden = false; paintBest(); }
+  }
+  function setup(mode) {
+    opts.mode = mode; show(true); st = null; stopClock();
+    var seg = function (key, vals, labels) { return '<div class="pq-seg" role="group" data-k="' + key + '">' + vals.map(function (v, i) { return '<button type="button" data-v="' + esc(v) + '" aria-pressed="' + (opts[key] === v) + '">' + esc(labels ? labels[i] : v) + "</button>"; }).join("") + "</div>"; };
+    box.innerHTML = '<div class="pq-set"><div class="pq-top"><span class="pq-tag">' + MODES[mode].tag + '</span><button type="button" class="pq-quit" data-act="back">Back to the quiz menu</button></div>' +
+      "<h3>" + MODES[mode].title + "</h3><p>" + (mode === "name" ? "Ten photos. For each one, choose the right snake from four names. Harder levels ask about rarer snakes and use look-alikes from the same family." :
+        "Ten photos. For each snake, decide: is it dangerously venomous, or harmless to people? Snakes that are only mildly venomous are left out.") + "</p>" +
+      '<div class="pq-row"><span>Difficulty</span>' + seg("level", ["easy", "medium", "hard"], ["Easy", "Medium", "Hard"]) + "</div>" +
+      '<div class="pq-row"><span>Snakes from</span>' + seg("region", REGIONS) + "</div>" +
+      '<div class="pq-row"><span>Clock</span>' + seg("timed", ["off", "on"], ["No clock", "Beat the clock (" + TIME + " s each)"]) + "</div>" +
+      '<p class="pq-note" id="pq-n"></p><div class="pq-acts" style="justify-content:flex-start;margin:0"><button type="button" class="pq-btn" data-act="start">Start ' + ROUND + " questions</button></div></div>";
+    box.querySelector('[data-k="timed"] [data-v="' + (opts.timed ? "on" : "off") + '"]').setAttribute("aria-pressed", "true");
+    box.querySelector('[data-k="timed"] [data-v="' + (opts.timed ? "off" : "on") + '"]').setAttribute("aria-pressed", "false");
+    count();
+  }
+  function count() {
+    var n = candidates().length, el = $("pq-n"), go = box.querySelector('[data-act="start"]');
+    if (el) el.textContent = n >= ROUND ? n.toLocaleString() + " snakes with photos to ask about." : "Not enough snakes with photos here - choose a wider area.";
+    if (go) go.disabled = n < ROUND;
+  }
+  function ask() {
+    var x = st.qs[st.i]; st.answered = false;
+    var D = opts.mode === "name" ? shuffle([x].concat(decoys(x))) : null, t = tile(x.id);
+    var dots = st.qs.map(function (q, k) { return '<i class="' + (k < st.i ? (st.res[k] ? "ok" : "no") : k === st.i ? "now" : "") + '"></i>'; }).join("");
+    box.innerHTML = '<div class="pq-top"><span class="pq-tag">' + MODES[opts.mode].tag + " &middot; " + opts.level + '</span><span class="pq-count">Question ' + (st.i + 1) + " of " + st.qs.length + " &middot; " + st.right + " right</span>" +
+      '<button type="button" class="pq-quit" data-act="setup">Change settings</button><button type="button" class="pq-quit" data-act="back" style="margin-left:0">Quiz menu</button></div>' +
+      '<div class="pq-dots" aria-hidden="true">' + dots + "</div>" + (opts.timed ? '<div class="pq-clock" aria-hidden="true"><i id="pq-clk"></i></div>' : "") +
+      '<div class="pq-photo" style="' + t.css + '" role="img" aria-label="Photo of the snake in this question"></div>' +
+      '<p class="pq-credit">' + (t.by ? "Photo &copy; " + esc(t.by) : "") + "</p>" +
+      '<h3 class="pq-q">' + MODES[opts.mode].q + "</h3>" +
+      (D ? '<div class="pq-choices">' + D.map(function (y, k) { return '<button type="button" class="pq-choice" data-id="' + esc(y.id) + '"><kbd>' + (k + 1) + "</kbd><span>" + esc(y.name) + (opts.level !== "easy" && !y.isSci ? "<small>" + esc(y.sci) + "</small>" : "") + "</span></button>"; }).join("") + "</div>"
+        : '<div class="pq-choices yn"><button type="button" class="pq-choice" data-v="harmful"><kbd>1</kbd>Venomous</button><button type="button" class="pq-choice" data-v="none"><kbd>2</kbd>Harmless</button></div>') +
+      '<div id="pq-fb" aria-live="polite"></div>';
+    st.t0 = Date.now(); startClock();
+  }
+  function answer(btn, timeout) {
+    if (!st || st.answered) return; st.answered = true; stopClock();
+    var x = st.qs[st.i], ok;
+    var all = box.querySelectorAll(".pq-choice");
+    if (opts.mode === "name") {
+      ok = !!btn && btn.getAttribute("data-id") === x.id;
+      all.forEach(function (b) { b.disabled = true; if (b.getAttribute("data-id") === x.id) b.classList.add("right"); else if (b === btn) b.classList.add("wrong"); else b.classList.add("dim"); });
+    } else {
+      ok = !!btn && btn.getAttribute("data-v") === x.harm;
+      all.forEach(function (b) { b.disabled = true; if (b.getAttribute("data-v") === x.harm) b.classList.add("right"); else if (b === btn) b.classList.add("wrong"); });
+    }
+    st.res[st.i] = ok; if (ok) st.right++; else st.miss.push(x);
+    if (ok) bump(opts.mode === "name" ? "sl-quiz-photo-ok" : "sl-quiz-venom-ok");
+    var who = "<b>" + esc(x.name) + "</b>" + (x.isSci ? "" : " <i>" + esc(x.sci) + "</i>");
+    var fact = opts.mode === "venom" ? (x.harm === "harmful" ? " is <b>venomous</b> and can seriously hurt people" + (x.fam ? " (" + esc(x.fam) + ")" : "") + "." : " is <b>harmless</b> - not venomous" + (x.type ? " (" + esc(x.type.toLowerCase()) + ")" : "") + ".")
+      : (x.fam ? " - family " + esc(x.fam) + (x.cont.filter(Boolean).length ? ", " + esc(x.cont.filter(Boolean).join(", ")) : "") + "." : ".");
+    var lead = timeout ? "Time's up. " : ok ? "Right! " : "Not quite. ";
+    $("pq-fb").innerHTML = '<div class="pq-fb ' + (ok ? "ok" : "no") + '"><p>' + lead + who + fact + ' <a href="' + pageLink(x) + '" target="_blank" rel="noopener">About this snake</a></p>' +
+      '<button type="button" class="pq-btn" data-act="next">' + (st.i + 1 < st.qs.length ? "Next photo" : "See my score") + "</button></div>";
+    var ph = box.querySelector(".pq-photo"); if (ph && window.SL_openPhoto) ph.insertAdjacentHTML("beforeend", '<button type="button" data-act="zoom" aria-label="See the photo bigger"></button>');
+    var nb = box.querySelector('[data-act="next"]'); if (nb) nb.focus({ preventScroll: true });
+    var dot = box.querySelectorAll(".pq-dots i")[st.i]; if (dot) dot.className = ok ? "ok" : "no";
+    var cnt = box.querySelector(".pq-count"); if (cnt) cnt.textContent = "Question " + (st.i + 1) + " of " + st.qs.length + " · " + st.right + " right";
+  }
+  function results() {
+    stopClock();
+    var n = st.qs.length, r = st.right, pct = Math.round(r / n * 100), mode = opts.mode, k = bestKey(mode, opts.level), old = +LS.get(k) || 0;
+    if (r > old) LS.set(k, String(r));
+    bump("sl-quiz-rounds"); // a finished round counts for the Achievements like the other quizzes
+    if (r === n) bump(mode === "name" ? "sl-quiz-photo-perfect" : "sl-quiz-venom-perfect");
+    if (window.SL_checkAch) try { window.SL_checkAch(); } catch (e) {}
+    var verdict = r === n ? "Perfect round!" : r >= 8 ? "Excellent eye." : r >= 6 ? "Good work." : r >= 4 ? "Getting there." : "Keep practising.";
+    var tip = mode === "venom" ? "In real life, treat any snake you can't name for certain as venomous - colour rules and head shape often fool people." : "";
+    box.innerHTML = '<div class="pq-res"><div class="pq-top" style="justify-content:center"><span class="pq-tag">' + MODES[mode].tag + " &middot; " + opts.level + (opts.region !== "Anywhere" ? " &middot; " + esc(opts.region) : "") + "</span></div>" +
+      '<div class="pq-ring" style="--p:' + pct + '"><div><span>' + r + "<small>of " + n + "</small></span></div></div>" +
+      "<h3>" + verdict + "</h3><p>" + (r > old && old ? "New best - up from " + old + "." : r > old ? "Your first score on this level." : "Your best here: " + old + " of " + n + ".") + "</p>" +
+      (tip ? '<p class="pq-note" style="margin-top:8px">' + tip + "</p>" : "") +
+      (st.miss.length ? '<div class="pq-miss"><h4>Snakes to look at again</h4><ul>' + st.miss.map(function (x) { var t = tile(x.id); return '<li><i style="' + (t ? t.css : "") + '"></i><span><a href="' + pageLink(x) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a>" + (x.isSci ? "" : "<small>" + esc(x.sci) + "</small>") + "</span></li>"; }).join("") + "</ul></div>" : "") +
+      '<div class="pq-acts"><button type="button" class="pq-btn" data-act="start">Play again</button><button type="button" class="pq-btn ghost" data-act="setup">Change settings</button><button type="button" class="pq-btn ghost" data-act="back">Quiz menu</button></div></div>';
+    st.done = true;
+  }
+  // ---- the clock (Beat the clock): stops while the Quiz tab is hidden ----
+  var clk = null;
+  function startClock() {
+    stopClock(); if (!opts.timed) return;
+    st.left = TIME * 1000; var last = performance.now();
+    clk = setInterval(function () {
+      var now = performance.now(), dt = now - last; last = now;
+      if (panel.hidden || document.hidden) return;
+      st.left -= dt; var bar = $("pq-clk"); if (bar) bar.style.width = Math.max(0, st.left / (TIME * 10)) + "%";
+      if (st.left <= 0) answer(null, true);
+    }, 100);
+  }
+  function stopClock() { if (clk) { clearInterval(clk); clk = null; } }
+  // ---- input ----
+  sec.addEventListener("click", function (e) { var b = e.target.closest(".pq-mode"); if (b) { setup(b.getAttribute("data-mode")); panel.scrollIntoView({ block: "nearest" }); } });
+  box.addEventListener("click", function (e) {
+    var sg = e.target.closest(".pq-seg button");
+    if (sg) {
+      var k = sg.parentNode.getAttribute("data-k"), v = sg.getAttribute("data-v");
+      opts[k] = k === "timed" ? v === "on" : v;
+      sg.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === sg)); });
+      LS.set("sl-quiz-pq-opts", JSON.stringify({ level: opts.level, region: opts.region, timed: opts.timed })); count(); return;
+    }
+    var c = e.target.closest(".pq-choice"); if (c) { answer(c); return; }
+    var a = e.target.closest("[data-act]"); if (!a) return;
+    var act = a.getAttribute("data-act");
+    if (act === "back") show(false);
+    else if (act === "setup") setup(opts.mode);
+    else if (act === "start") { var qs = pickQuestions(); if (qs.length < ROUND) { count(); return; } st = { qs: qs, i: 0, right: 0, res: [], miss: [] }; ask(); }
+    else if (act === "next") { if (st.i + 1 < st.qs.length) { st.i++; ask(); box.scrollIntoView({ block: "nearest" }); } else results(); }
+    else if (act === "zoom" && window.SL_openPhoto && st) { var x = st.qs[st.i]; if (st.answered) window.SL_openPhoto(x.id, x.name, x.isSci ? "" : x.sci); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (box.hidden || panel.hidden || !st || st.done || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    if (!st.answered && /^[1-4]$/.test(e.key)) { var b = box.querySelectorAll(".pq-choice")[+e.key - 1]; if (b) { e.preventDefault(); answer(b); } }
+  });
+  // the Quiz tab keeps a round in progress when you come back to it
+  window.SL_PQ = { active: function () { return !box.hidden; }, cur: function () { var x = st && !st.done && st.qs[st.i]; return x ? { id: x.id, harm: x.harm } : null; } };
+  var once = false;
+  new MutationObserver(function () { if (!panel.hidden && !once) { once = true; paintModePhotos(); } }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+  if (!panel.hidden) { once = true; paintModePhotos(); }
+})();
+</script>
+<!-- ==== H20 photo quiz modes (end) ==== -->
+
 
   </div>
 <div class="signin-page" id="signin-page" hidden>
@@ -12138,6 +12659,48 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       </div>
     </div>
   </div>
+  <!-- ==== H19 Mark seen panel: the snake's photo in the header, and one-tap Today / Yesterday for the date (start) ==== -->
+  <style id="sl-ns-css">
+    .note-head .note-th { position: absolute; left: 22px; top: 16px; width: 52px; height: 52px; border-radius: 12px; background-color: var(--border); background-repeat: no-repeat; box-shadow: 0 0 0 1px var(--border); }
+    .note-head.has-th { padding-left: 88px; min-height: 52px; }
+    .note-quick { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 0; }
+    .note-quick button { font: 600 12.5px 'Inter', sans-serif; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; min-height: 32px; }
+    .note-quick button:hover { border-color: #58b351; }
+    .note-quick button[aria-pressed="true"] { background: rgba(88,179,81,0.16); border-color: #58b351; }
+    @media (max-width: 640px) { .note-head .note-th { left: 16px; top: 24px; width: 46px; height: 46px; } .note-head.has-th { padding-left: 74px; } }
+  </style>
+  <script>
+  (function () {
+    var sheet = document.getElementById("note-sheet"); if (!sheet) return;
+    var head = sheet.querySelector(".note-head"), prec = document.getElementById("note-prec"), date = document.getElementById("note-date");
+    var row = sheet.querySelector(".note-date-row");
+    if (!head || !prec || !date || !row) return;
+    var th = document.createElement("span"); th.className = "note-th"; th.setAttribute("aria-hidden", "true"); head.insertBefore(th, head.firstChild);
+    var q = document.createElement("div"); q.className = "note-quick"; q.setAttribute("role", "group"); q.setAttribute("aria-label", "Quick dates");
+    q.innerHTML = '<button type="button" data-d="0" aria-pressed="false">Today</button><button type="button" data-d="1" aria-pressed="false">Yesterday</button>';
+    row.parentNode.insertBefore(q, row.nextSibling);
+    var iso = function (n) { var d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    function mark() { q.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(prec.value === "day" && date.value === iso(+b.getAttribute("data-d")))); }); }
+    q.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-d]"); if (!b) return;
+      if (prec.value !== "day") { prec.value = "day"; prec.dispatchEvent(new Event("change", { bubbles: true })); }
+      date.value = iso(+b.getAttribute("data-d")); date.dispatchEvent(new Event("input", { bubbles: true })); date.dispatchEvent(new Event("change", { bubbles: true }));
+      mark();
+    });
+    date.addEventListener("input", mark); date.addEventListener("change", mark); prec.addEventListener("change", mark);
+    function opened() {
+      var c = window.SL_noteCard && window.SL_noteCard(), D = window.SL_PHOTOS, it = c && D && D.items[c.dataset.id];
+      if (it && !/illustration/i.test(it[2] || "")) {
+        var col = it[1] % D.cols, r = Math.floor(it[1] / D.cols);
+        th.style.cssText = "background-image:url('" + D.path.replace("%d", it[0]) + "');background-size:" + D.cols * 150 + "% " + D.rows * 100 + "%;background-position:" + ((1.5 * col + 0.25) / (1.5 * D.cols - 1) * 100) + "% " + (D.rows > 1 ? r / (D.rows - 1) * 100 : 0) + "%";
+        head.classList.add("has-th");
+      } else { th.style.cssText = ""; head.classList.remove("has-th"); }
+      mark();
+    }
+    new MutationObserver(function () { if (sheet.classList.contains("open")) opened(); }).observe(sheet, { attributes: true, attributeFilter: ["class"] });
+  })();
+  </script>
+  <!-- ==== H19 Mark seen panel (end) ==== -->
   <div class="map-sheet" id="map-sheet" role="dialog" aria-modal="true" aria-label="Where this snake lives">
     <div class="map-card">
       <div class="map-head">
@@ -13966,6 +14529,10 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     A("qr", "quiz", "rangeOk", 10, "Range Reader", "Get 10 correct answers across questions about where snakes live.", "common", "globe"),
     A("qf", "quiz", "factOk", 10, "Snake Facts", "Get 10 correct answers across snake-fact questions.", "common", "journal"),
     A("qKnow", "quiz", "knowMin", 50, "Knowledge Specialist", "Get 50 correct answers about where snakes live AND 50 about snake facts.", "epic", "journal"),
+    // H20: the photo quizzes (Name that snake, Venomous or harmless?)
+    A("qPhoto25", "quiz", "photoOk", 25, "Sharp Eyes", "Name 25 snakes from their photos in Name that snake.", "common", "camera"),
+    A("qPhotoPerf", "quiz", "photoPerf", 1, "Photo Detective", "Get all 10 right in a round of Name that snake.", "uncommon", "star"),
+    A("qVenomPerf", "quiz", "venomPerf", 1, "Venom Spotter", "Get all 10 right in a round of Venomous or harmless?", "uncommon", "star"),
     A("qMaster", "quiz", "perfKinds", 3, "Quiz Master", "Get a perfect round on Easy, Medium and Hard.", "epic", "crown", { reward: { text: "Star Flash click effect", cursor: "click:star" } }),
     // --- 3D Exploration (only what the 3D viewer can tell: which models you opened and what you did with them)
     A("m3d1", "3d", "m3d", 1, "First Model", "Open a snake in 3D.", "common", "cube"),
@@ -14088,6 +14655,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     });
     Object.keys(famSeen).forEach((f) => { if (famTotals[f] && famSeen[f] >= famTotals[f] && famTotals[f] >= 2) s.famDone = 1; });
     s.families = fam.size; s.genera = gen.size; s.days = days.size; s.countries = ctys.size; s.continents = conts.size;
+    s.photoOk = achNum("sl-quiz-photo-ok"); s.photoPerf = achNum("sl-quiz-photo-perfect"); s.venomPerf = achNum("sl-quiz-venom-perfect"); // (H20)
     s.rounds = achNum("sl-quiz-rounds"); s.perfEasy = achNum("sl-quiz-perfect-easy"); s.perfMedium = achNum("sl-quiz-perfect-medium"); s.perfHard = achNum("sl-quiz-perfect-hard");
     s.rangeOk = achNum("sl-quiz-range-ok"); s.factOk = achNum("sl-quiz-fact-ok"); s.quick = achNum("sl-quiz-quick");
     s.knowMin = Math.min(s.rangeOk, s.factOk); s.perfKinds = (s.perfEasy ? 1 : 0) + (s.perfMedium ? 1 : 0) + (s.perfHard ? 1 : 0);
@@ -14395,7 +14963,6 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     document.addEventListener("click", (e) => {
       const t = e.target; if (!t || !t.closest) return;
       const tb = t.closest('[id^="tab-"]'); if (tb && /^tab-(guide|sightings|wish|follow|map|quiz|cam)$/.test(tb.id)) achNote("tabs", tb.id.slice(4));
-      if (t.closest("#cam-take")) achNote("cam", "+");
       if (t.closest(".sl-ver")) achNote("ver");
       const b = t.closest("button"); if (b && /near me/i.test(b.textContent || "")) achNote("near");
       const ov = t.closest(".sl3d-ov");
@@ -14406,7 +14973,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       }
     }, true);
     let serpT = [];
-    document.addEventListener("change", (e) => { if (e.target && e.target.id === "cam-pick" && e.target.files && e.target.files.length) achNote("cam", "+"); }, true);
+    document.addEventListener("change", (e) => { if (e.target && /^cam-file-(take|pick)$/.test(e.target.id) && e.target.files && e.target.files.length) achNote("cam", "+"); }, true);
     window.addEventListener("wheel", (e) => { if (e.target && e.target.closest && e.target.closest(".sl3d-ov canvas, .sl3d-host")) achNote("close"); }, { capture: true, passive: true });
     let drag = 0;
     window.addEventListener("pointerdown", () => { drag = 0; }, { capture: true, passive: true });
@@ -16006,6 +16573,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   let quizLevel = null, quizTimerId = null, quizTimeLeft = 0, quizScore = { right: 0, total: 0 }, quizCurrent = null, quizAnswered = false;
 
   function initQuizTab() {
+    if (window.SL_PQ && window.SL_PQ.active()) return; // (H20: a photo-quiz round is on screen - keep it)
     if (quizLevel) {
       // back from another tab mid-question in Impossible: the clock was stopped, so it picks
       // up again from the same deadline (time away still counts)
@@ -16912,6 +17480,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     btn.addEventListener("click", () => startQuiz(btn.dataset.level));
   });
   document.getElementById("quiz-quit").addEventListener("click", showQuizLevels);
+  window.SL_QUIZ_LEVELS = showQuizLevels; // (H20: the photo quizzes go back to the start screen)
   document.getElementById("quiz-leave").addEventListener("click", leaveQuiz);
   document.getElementById("quiz-redo").addEventListener("click", redoQuiz);
   document.getElementById("quiz-submit").addEventListener("click", () => submitQuizAnswer(false));
@@ -29212,7 +29781,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (e.target.closest("#g-sync")) signIn(true);
   });
   // ---- what follows your account: the lists, notes, favourites, quiz score and your photos ----
-  var QK = ["sl-quiz-rounds", "sl-quiz-perfect-easy", "sl-quiz-perfect-medium", "sl-quiz-perfect-hard", "sl-quiz-range-ok", "sl-quiz-fact-ok", "sl-quiz-quick"]; // v5.45: quiz history for the Achievements
+  var QK = ["sl-quiz-rounds", "sl-quiz-perfect-easy", "sl-quiz-perfect-medium", "sl-quiz-perfect-hard", "sl-quiz-range-ok", "sl-quiz-fact-ok", "sl-quiz-quick", "sl-quiz-photo-ok", "sl-quiz-photo-perfect", "sl-quiz-venom-perfect"]; // v5.45 (+ H20 photo quizzes): quiz history for the Achievements
   var KV = ["sl-favs", "sl-pinned", "sl-follow-meta", "sl-quiz-correct", "sl-quiz-wrong", "sl-app-installs"].concat(QK), SETKV = { "sl-favs": 1 }, MAXKV = { "sl-quiz-correct": 1, "sl-quiz-wrong": 1 };
   // previews follow the account: each preview's switch (sl-art-preview-<name>, tools/previews.js on the website) is synced
   // with the list like the favourites, so wherever this account signs in the same previews are on. Nobody else has these keys.
@@ -29920,7 +30489,9 @@ window.SL_GEO_READY = new Promise(function (res) {
       return Promise.all([probs.data(), nearP]).then(function (r) { probs.dispose(); near = r[1]; return r[0]; });
     }).then(show, function (e) {
       if (window.console) console.warn("SnakeList camera:", e);
-      status("Sorry - the recogniser couldn't load" + (navigator.onLine === false ? " (you're offline)" : "") + ". Try again in a moment.");
+      status("Sorry - the recogniser couldn't load" + (navigator.onLine === false ? " (you're offline - it needs the internet the first time)" : "") + ". Try again in a moment.");
+      $("cam-results").innerHTML = '<div class="cam-again"><button type="button" class="cam-btn" data-retry="1">Try again</button></div>'; // (H21: retry the same photo)
+      var rb = $("cam-results").querySelector("[data-retry]"); if (rb) rb.addEventListener("click", function () { $("cam-results").innerHTML = ""; identify(img); });
     });
   }
   var near = null;
@@ -29967,23 +30538,42 @@ window.SL_GEO_READY = new Promise(function (res) {
     var tot = list.reduce(function (t, x) { return t + x.s; }, 0) || 1, top = list.slice(0, 5);
     var best = top[0] ? top[0].s / tot : 0;
     status(best >= 0.5 ? "Best guess: <b>" + esc(top[0].info.name) + "</b>." : best >= 0.2 ? "Probably <b>" + esc(top[0].info.name) + "</b> - but check the others below." : "Not sure - compare these with your snake:");
-    $("cam-results").innerHTML = top.map(function (x, k) {
+    // ==== H21 camera: honest confidence + venom safety (start) ====
+    // a confidence word for the whole guess, a meter on every row, a loud warning when any likely match is dangerously
+    // venomous (also a look-alike further down), tips when the recogniser isn't sure, and "try another photo" right there
+    var harmOfId = function (id) { return window.SL_HARM ? window.SL_HARM(id) : "unknown"; };
+    var lvl = best >= 0.5 ? ["high", "High confidence"] : best >= 0.2 ? ["mid", "Medium confidence"] : ["low", "Low confidence - not sure"];
+    var risky = top.filter(function (x) { return x.s / tot >= 0.03 && harmOfId(x.info.id) === "harmful"; });
+    var topRisky = top[0] && harmOfId(top[0].info.id) === "harmful";
+    var safety = "";
+    if (topRisky) safety = '<div class="cam-warn" role="alert"><b>Treat this snake as dangerously venomous.</b> The best match, ' + esc(top[0].info.name) +
+      ", can seriously hurt people. Stay well back (at least 2 m), keep pets and children away, and let it move off on its own.</div>";
+    else if (risky.length) safety = '<div class="cam-warn" role="alert"><b>Venomous look-alike possible.</b> ' + risky.map(function (x) { return esc(x.info.name); }).join(", ") +
+      (risky.length === 1 ? " is" : " are") + " also on this list and can seriously hurt people. Don&rsquo;t use this guess to decide the snake is harmless - keep your distance.</div>";
+    else if (best < 0.2) safety = '<div class="cam-warn soft" role="status"><b>Not sure.</b> Treat any snake you can&rsquo;t name for certain as venomous and keep your distance.</div>';
+    var head = '<div class="cam-conf ' + lvl[0] + '"><span class="cam-conf-dot" aria-hidden="true"></span><b>' + lvl[1] + "</b><span>" +
+      (lvl[0] === "high" ? "The photo matches one snake far better than the rest." : lvl[0] === "mid" ? "One snake fits best, but others are close." : "No snake clearly fits this photo.") + "</span></div>" + safety;
+    var tips = best < 0.5 ? '<div class="cam-tips"><b>For a better guess</b><ul><li>Zoom in so the snake fills most of the photo - from a safe distance.</li><li>Show the head and the body pattern, side-on if you can.</li><li>Good light, no blur; one snake per photo.</li></ul></div>' : "";
+    var again = '<div class="cam-again"><button type="button" class="cam-btn" data-again="pick">Try another photo</button><button type="button" class="cam-btn ghost" data-again="take">Take a new photo</button></div>';
+    // ==== H21 camera (end of the head part) ====
+    $("cam-results").innerHTML = head + top.map(function (x, k) {
       var i = x.info, pct = Math.round(x.s / tot * 100);
       var seen = i.card.classList.contains("done");
       return '<div class="cam-res' + (k === 0 ? " top" : "") + '" data-id="' + esc(i.id) + '"><button type="button" class="cam-thumb" data-photo="' + esc(i.id) + '" aria-label="See the full photo" style="' + thumb(i.id) + '"></button><div class="cam-info"><b>' + esc(i.name) + "</b><i>" + esc(i.sci) + "</i>" +
         '<div class="cam-meta">' + (i.venom ? '<button type="button" class="v" data-filter="venom">Venomous</button>' : '<button type="button" data-filter="safe">Not venomous</button>') +
         (i.type ? '<button type="button" data-filter="type" data-value="' + esc(i.type) + '">' + esc(i.type) + "</button>" : "") +
         (x.near ? '<span class="cam-near">Seen ' + x.near + " time" + (x.near === 1 ? "" : "s") + " within " + near.r + " km</span>" : near && Object.keys(near.m).length ? '<span class="cam-near no">No sightings within ' + near.r + " km</span>" : "") + "</div></div>" +
-        '<div class="cam-pct">' + (pct < 1 ? "<1" : pct) + '%</div><div class="cam-acts">' +
+        '<div class="cam-pct"><span>' + (pct < 1 ? "<1" : pct) + '%</span><span class="cam-meter" aria-hidden="true"><i style="width:' + Math.max(2, pct) + '%"></i></span><small>' + (k === 0 ? "best match" : "match") + '</small></div><div class="cam-acts">' +
         '<button type="button" class="cam-btn" data-keep="' + esc(i.id) + '">' + SL_DSW("Mark Seen", "Mark seen") + ' &amp; keep this photo</button>' +
         '<button type="button" class="cam-btn ghost sl-sb' + (seen ? " seen" : "") + '" data-seen="' + esc(i.id) + '">' + (window.SL_SEEN_UI ? window.SL_SEEN_UI.html() : seen ? "&#10003; Seen" : "Mark Seen") + "</button>" + // (Mark Seen smooth)
         '<button type="button" class="cam-btn ghost" data-countries="' + esc(i.id) + '">' + SL_DSW("See countries", "See more info") + '</button>' +
         '<button type="button" class="cam-btn ghost" data-see="' + esc(i.name) + '">See in checklist</button></div></div>';
     }).join("") + (anyHere || !here ? "" : '<p class="cam-note">No snakes are on record where you are, so these are from anywhere in the world.</p>') +
       '<p class="cam-note">Guesses come from what the snake looks like, where you are' + (near && Object.keys(near.m).length ? " and the snakes recorded within " + near.r + " km of there on iNaturalist" : "") + '. Use them as a starting point, not a final answer.</p>' +
-      (here && !near ? '<p class="cam-note">Couldn\u2019t check iNaturalist just now, so nearby sightings weren\u2019t used.</p>' : "");
+      (here && !near ? '<p class="cam-note">Couldn\u2019t check iNaturalist just now, so nearby sightings weren\u2019t used.</p>' : "") + tips + again; // (H21: tips + try again)
   }
   $("cam-results").addEventListener("click", function (e) {
+    var ag = e.target.closest("[data-again]"); if (ag) { $(ag.getAttribute("data-again") === "take" ? "cam-file-take" : "cam-file-pick").click(); return; } // (H21)
     var b = e.target.closest("[data-see]"); if (b && window.SL_showInChecklist) { window.SL_showInChecklist(b.getAttribute("data-see")); return; }
     var f = e.target.closest("[data-filter]"); if (f && window.SL_applyFilter) { window.SL_applyFilter(f.getAttribute("data-filter"), f.getAttribute("data-value")); window.scrollTo({ top: 0 }); return; }
     var ph = e.target.closest("[data-photo]");
