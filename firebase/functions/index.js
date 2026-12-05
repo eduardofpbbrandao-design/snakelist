@@ -39,6 +39,9 @@ const CHECKOUT_OPEN_TO = defineString("CHECKOUT_OPEN_TO", {
 const STRIPE_AUTOMATIC_TAX = defineBoolean("STRIPE_AUTOMATIC_TAX", { default: false, description: "Use Stripe Tax at checkout (needs Stripe Tax set up)" });
 const ALLOW_LOCALHOST_URLS = defineBoolean("ALLOW_LOCALHOST_URLS", { default: true, description: "Also allow http://localhost return addresses (testing)" });
 const ALLOW_LIVE_MODE = defineBoolean("ALLOW_LIVE_MODE", { default: false, description: "Must be true before a live Stripe key can take real money" });
+// H17: SnakeList Plus stays "Coming soon" until Stripe live verification is done. false (the default) = checkout is closed
+// to everyone except the tester path (admins/{uid}, never a live key). Set to true ONLY when going live (DEPLOY.md).
+const PLUS_SALES_OPEN = defineBoolean("PLUS_SALES_OPEN", { default: false, description: "true opens SnakeList Plus checkout to the public (only after Stripe live verification); false = testers (admins) only, sandbox only" });
 
 initializeApp();
 let client = null;
@@ -54,6 +57,7 @@ const payments = makePayments({
     automaticTax: STRIPE_AUTOMATIC_TAX.value(),
     allowLocalhost: ALLOW_LOCALHOST_URLS.value(),
     allowLive: ALLOW_LIVE_MODE.value(),
+    salesOpen: PLUS_SALES_OPEN.value(),
     secretKey: STRIPE_SECRET_KEY.value(),
     webhookSecret: STRIPE_WEBHOOK_SECRET.value()
   }),

@@ -140,12 +140,47 @@ test("checkout: both EU consents and a request id are required", async () => {
   await rejects(p.createCheckoutSession(call("owner", goodData({ requestId: "x" }))), "invalid-argument");
 });
 
-test("checkout: test mode -> only admins; 'everyone' opens it to all accounts", async () => {
+test("checkout: test mode -> only admins; 'everyone' opens it to all accounts (once sales are open)", async () => {
   let s = setup();
   await rejects(s.p.createCheckoutSession(call("alice", goodData())), "permission-denied");
-  s = setup({ cfg: { checkoutOpenTo: "everyone" } });
+  s = setup({ cfg: { checkoutOpenTo: "everyone", salesOpen: true } });
   await s.p.createCheckoutSession(call("alice", goodData()));
   assert.equal(s.st.calls.sessions.length, 1);
+});
+
+// H17: SnakeList Plus is "Coming soon" until Stripe live verification is done - closed by default on the server too
+test("checkout: sales closed by default -> only the tester path (admins, never a live key)", async () => {
+  // the default config has no salesOpen at all: closed
+  let s = setup({ cfg: { checkoutOpenTo: "everyone" } });
+  await rejects(s.p.createCheckoutSession(call("alice", goodData())), "permission-denied");
+  assert.equal(s.st.calls.sessions.length, 0, "a normal account can't open checkout while sales are closed, even with CHECKOUT_OPEN_TO=everyone");
+  // salesOpen must be exactly true (not "true", not 1)
+  for (const v of ["true", 1, "yes"]) {
+    s = setup({ cfg: { checkoutOpenTo: "everyone", salesOpen: v } });
+    await rejects(s.p.createCheckoutSession(call("alice", goodData())), "permission-denied");
+  }
+  // a live key while sales are closed: refused even for the owner and even with ALLOW_LIVE_MODE on
+  s = setup({ cfg: { secretKey: "rk_live_" + "placeholder", allowLive: true } });
+  await rejects(s.p.createCheckoutSession(call("owner", goodData())), "failed-precondition");
+  assert.equal(s.st.calls.sessions.length, 0);
+  // the tester path still works: an admin account with a sandbox key
+  s = setup();
+  const r = await s.p.createCheckoutSession(call("owner", goodData()));
+  assert.match(r.url, /^https:\/\/checkout\.stripe\.com\//);
+  // opened on purpose: live key + ALLOW_LIVE_MODE + PLUS_SALES_OPEN + everyone -> a normal account may buy
+  s = setup({ cfg: { secretKey: "rk_live_" + "placeholder", allowLive: true, salesOpen: true, checkoutOpenTo: "everyone" } });
+  await s.p.createCheckoutSession(call("alice", goodData()));
+  assert.equal(s.st.calls.sessions.length, 1);
+  // ... but sales open without ALLOW_LIVE_MODE still refuses a live key
+  s = setup({ cfg: { secretKey: "rk_live_" + "placeholder", salesOpen: true, checkoutOpenTo: "everyone" } });
+  await rejects(s.p.createCheckoutSession(call("alice", goodData())), "failed-precondition");
+});
+
+test("portal: existing members can still manage their subscription while sales are closed", async () => {
+  const s = setup();
+  s.db.docs.set("customers/alice", { stripeCustomerId: "cus_alice" });
+  const r = await s.p.createPortalSession(call("alice", { returnUrl: "https://snakelist.com/" }));
+  assert.match(r.url, /^https:\/\/billing\.stripe\.com\//);
 });
 
 test("checkout: a live key is refused unless live mode is switched on", async () => {
