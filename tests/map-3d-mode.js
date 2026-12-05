@@ -62,7 +62,9 @@ const SAT = png(70, 110, 60), DEM = png(128, 40, 0) /* terrarium: 40 m */, PHOTO
       return { inside: t.left >= st.left && t.right <= st.right && t.top >= st.top && t.bottom <= st.bottom, right: st.right - t.right, bottom: st.bottom - t.bottom, w: t.width, h: t.height,
         lapZoom: lap('.globe-zoom, .layers-wrap, .map-tools'), lapKey: lap('.map-legend:not([hidden])'), lapHint: lap('.globe-hint'), lapAttr: lap('.leaflet-control-attribution') };
     });
-    ok(geo.inside && geo.right <= 16 && geo.bottom <= 50, `${label}: the 3D button is inside the map's bottom-right corner (${Math.round(geo.right)} px from the right, ${Math.round(geo.bottom)} px from the bottom)`);
+    // H5 (map redesign): the 3D button moved from the map's bottom-right corner to the map's toolbar (group View)
+    const inBar = await p.evaluate(() => { const g = document.getElementById('td-toggle').closest('#mx-bar .mx-g'); return !!g && g.getAttribute('data-g') === 'view'; });
+    ok(inBar, `${label}: the 3D button is in the map's toolbar (View), not over the map`);
     ok(!geo.lapZoom && !geo.lapKey && !geo.lapHint && !geo.lapAttr, `${label}: it overlaps no zoom button, colour key, hint or map credit`);
     ok(geo.w >= 40 && geo.h >= 34 && geo.w <= 90, `${label}: compact and still easy to tap (${Math.round(geo.w)} x ${Math.round(geo.h)})`);
     if (SHOTS) await (await p.$('#globe-stage')).screenshot({ path: `${SHOTS}/3d-${label}-off.png` });

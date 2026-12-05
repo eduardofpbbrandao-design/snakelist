@@ -102,7 +102,7 @@ async function run(theme, phone) {
   await clickArea('malpolon-monspessulanus');
   await llClick(p, -24, 31); // the Atlantic (v6.28: away from the names - a click on a name zooms to it)
   ok((await info()) === null && await p.evaluate(() => !document.getElementById('country-panel').hidden && document.getElementById('cp-title').textContent === 'Portugal'), 'a click on the empty sea puts the area away, the list stays');
-  await llClick(p, -20, 40);
+  await llClick(p, -22, 35); // (H5: on a phone the map's toolbar moved the map's name "Portugal" onto -20,40 - open sea further south)
   ok(await p.evaluate(() => document.getElementById('country-panel').hidden), 'the next click on the sea closes the list as before');
   // a place: area goes and the place shows
   await llClick(p, -8, 39.5);

@@ -22678,7 +22678,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // full screen moves the search onto the map), each one, in this order, is checked against
   // the ones already placed and the layers/zoom column, and moved down just below anything it
   // would cover. Measured, not guessed, so it holds at every screen size and in every mode.
-  var DEO_ORDER = [".heat-search", ".globe-btns", ".map-tools", ".hm-panel:not(.docked)", ".hab-panel:not(.docked)", ".sg-note", ".sg-key"];
+  var DEO_ORDER = [".heat-search", ".mx-bar" /* H5: the map toolbar, in full screen */, ".globe-btns", ".map-tools", ".hm-panel:not(.docked)", ".hab-panel:not(.docked)", ".sg-note", ".sg-key"];
   var deoRaf = 0;
   function deoverlapNow() {
     deoRaf = 0;
@@ -22686,7 +22686,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     var sr = stage.getBoundingClientRect(); if (!sr.width) return;
     var placed = [];
     var vis = function (el) { return el && !el.hidden && el.offsetParent !== null && getComputedStyle(el).visibility !== "hidden"; };
-    [".layers-wrap", ".globe-zoom"].forEach(function (q) { var el = stage.querySelector(q); if (vis(el)) placed.push(el.getBoundingClientRect()); });
+    // (H5: Map style now lives inside the map's toolbar - the toolbar must not be pushed off its own button, or it flickers between two places)
+    [".layers-wrap", ".globe-zoom"].forEach(function (q) { var el = stage.querySelector(q); if (vis(el) && !el.closest(".mx-bar")) placed.push(el.getBoundingClientRect()); });
     var seen = [];
     DEO_ORDER.forEach(function (q) {
       [].slice.call(stage.querySelectorAll(q)).forEach(function (el) {
@@ -27114,7 +27115,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   sgHintN.className = "sg-hint-n";
   // batch109: when groups are on the map, the key says what a bigger dot is
   var sgHintG = document.createElement("span"); sgHintG.className = "sg-hint-g"; sgHintG.hidden = true;
-  sgHintG.innerHTML = ' &middot; <span class="sg-hint-grp" aria-hidden="true"></span> a group of nearby dots (' + (window.matchMedia && matchMedia("(pointer: coarse)").matches ? "tap" : "click") + " to zoom in)";
+  // (H5: no group dots any more - kept only behind SL_MX_GROUPS; the words say what a click on a pile of dots does)
+  sgHintG.innerHTML = ' &middot; dots on top of each other spread apart when you ' + (window.matchMedia && matchMedia("(pointer: coarse)").matches ? "tap" : "click") + " them";
   if (sgHint) { // (one line of text beside the dot: the key, then the counts)
     var sgHintT = document.createElement("span"); sgHintT.className = "sg-hint-t";
     [].slice.call(sgHint.childNodes).forEach(function (nd) { if (!(nd.classList && nd.classList.contains("sg-hint-dot"))) sgHintT.appendChild(nd); });
@@ -27139,7 +27141,7 @@ window.SL_GEO_READY = new Promise(function (res) {
         sh = T != null && T >= 0 ? (n >= T ? "all " + T.toLocaleString() + " in view shown" : T.toLocaleString() + " in view · " + n.toLocaleString() + " shown (a sample)") : n ? n.toLocaleString() + " shown" : "";
         if (loadingNow) { txt += " · loading more…"; sh += (sh ? " · " : "") + "loading…"; }
       }
-      if (sgHint) sgHint.title = "The dots come from iNaturalist's own map. Close up there is one dot for each sighting with a public location; further out, iNaturalist sends a sample (it thins out the busiest places), so zoom in to see every one. A bigger dot is a group of dots close together - click it to zoom in. Sightings whose real spot is hidden for privacy are shown at their approximate place. Dots show where people recorded snakes, not how many snakes live there.";
+      if (sgHint) sgHint.title = "The dots come from iNaturalist's own map. Close up there is one dot for each sighting with a public location; further out, iNaturalist sends a sample (it thins out the busiest places), so zoom in to see every one. Dots on top of each other spread apart when you click them. Sightings whose real spot is hidden for privacy are shown at their approximate place. Dots show where people recorded snakes, not how many snakes live there.";
     } else {
       var tot = SG.total || 0;
       if (SG.busy && !n) txt = "loading…";
@@ -27240,7 +27242,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   sg2Key.innerHTML = '<button type="button" class="sg2-key-btn" aria-expanded="false" aria-controls="sg2-key-body"><span class="sg-hint-dot" aria-hidden="true"></span>Key</button><span class="sg2-key-n" aria-live="polite"></span>' +
     '<div class="sg2-key-body" id="sg2-key-body" hidden>' +
     '<p><span class="sg-hint-dot" aria-hidden="true"></span>One iNaturalist sighting - ' + (window.matchMedia && matchMedia("(pointer: coarse)").matches ? "tap" : "click") + ' it for its photo and details</p>' +
-    '<p><span class="sg2-k-grp" aria-hidden="true">12</span>A group of nearby dots - the number is how many dots; ' + (window.matchMedia && matchMedia("(pointer: coarse)").matches ? "tap" : "click") + ' to zoom in</p>' +
+    '<p><span class="sg2-k-grp" aria-hidden="true"></span>Dots on top of each other - ' + (window.matchMedia && matchMedia("(pointer: coarse)").matches ? "tap" : "click") + ' them and they spread apart, each one its own sighting</p>' + // H5: no more groups
     '<p><span class="sg2-k-sel" aria-hidden="true"></span>The sighting you picked</p>' +
     '<p class="sg2-k-note">Zoomed out, iNaturalist sends a sample of its sightings - zoom in to see every one. A sighting whose real spot is hidden for privacy is shown at its approximate place.</p>' +
     '<p class="sg2-k-note">Dots show where people recorded snakes, not how many snakes live there - and they are not a range map.</p></div>';
@@ -27353,6 +27355,10 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (SG.spider && Math.abs(SG.spider.b2 / b[2] - 1) > 1e-6) sgUnspider(); // (zoomed since: folded back)
     var D = sgDots(), key = b[2].toFixed(3) + "|" + b[3].toFixed(3) + "|" + (SG.ver || 0) + "|" + D.length + "|" + (SG.spider ? SG.spider.key : "");
     if (SG.cl && SG.cl.key === key) return SG.cl;
+    // H5 (Eduardo asked for individual dots, never groups): every sighting is its own dot at every zoom. Dots on top of
+    // each other are spread apart when clicked (SL_MAP_TAP below) - no more bigger "group" dots merging them.
+    // (the grouping below is kept only for SL_MX_GROUPS = true, to compare - nothing turns it on)
+    if (!window.SL_MX_GROUPS) return (SG.cl = { key: key, groups: [], singles: D.slice(), deep: b[2] >= SG_CL_DEEP });
     var deep = b[2] >= SG_CL_DEEP, R = deep ? 3.5 : SG_CL_R, MIN = deep ? 2 : SG_CL_MIN, n = D.length;
     var out = { key: key, groups: [], singles: [], deep: deep };
     var px = new Float64Array(n), py = new Float64Array(n), used = new Uint8Array(n), grid = {}, i, j, m, gx, gy, k;
@@ -27560,6 +27566,25 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (SG.openM || !sgPop.hidden) { sgCloseView(false); return true; }
       if (SG.selM) { SG.selM = null; window.SL_MAP_REDRAW && window.SL_MAP_REDRAW(); }
       return false;
+    }
+    // H5: dots on top of each other under the tap (it was a lottery which one opened): they spread out round the spot,
+    // each one clickable - or, too many to spread, the map zooms in to them (an Undo step) and they come apart
+    if (!(SG.spider && SG.spider.members.indexOf(m) >= 0)) {
+      var B = SG.lastB, pile = [], Dl = SG.cl ? SG.cl.singles : sgDots(), lim = 6 * 6 /* (dots 6 px or closer hide each other; ones already set apart stay clickable) */, cx = 0, cy = 0;
+      for (var i = 0; i < Dl.length; i++) { var q = Dl[i]; if (q.qx || q.qy || sgPos(q, B, B[4], B[5]) == null) continue; var dx = q.sx - m.sx, dy = q.sy - m.sy; if (dx * dx + dy * dy <= lim) { pile.push(q); cx += q.sx; cy += q.sy; } }
+      sgPos(m, B, B[4], B[5]);
+      // a tap clearly nearer one dot than any other (3 px or more) opens that one - only a real toss-up spreads them
+      if (pile.length > 1) {
+        var d0 = Math.hypot(m.sx - x, m.sy - y), d1 = Infinity;
+        for (var k = 0; k < pile.length; k++) if (pile[k] !== m) d1 = Math.min(d1, Math.hypot(pile[k].sx - x, pile[k].sy - y));
+        if (d1 - d0 >= 3) pile = [m];
+      }
+      if (pile.length > 1) {
+        var G = { x: cx / pile.length - B[0], y: cy / pile.length - B[1], n: pile.length, members: pile, id: "t" + m.id };
+        if (pile.length <= 30) sgSpider(G); else sgGroupOpen(G);
+        if (window.SL_MX_SPREAD) try { window.SL_MX_SPREAD(pile.length); } catch (e) {}
+        return true;
+      }
     }
     sgOpen(m);
     return true;
@@ -33592,7 +33617,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     if (!navigator.geolocation) { save({ ans: "denied" }); cb(false, "This browser can't share its location, so See near me can't work here."); return; }
     navigator.geolocation.getCurrentPosition(function (p) {
       save({ ans: "yes", lat: r1(p.coords.latitude), lon: r1(p.coords.longitude) });
-      cb(true, "Done! On the Map, tap See near me - the round button just above Full screen.");
+      cb(true, "Done! On the Map, tap Near me in the map's toolbar (My wildlife).");
     }, function (e) {
       save({ ans: "denied" });
       cb(false, e && e.code === 1 ? "Location is blocked for SnakeList. You can allow it in your browser's settings, then turn it on again from your account."
@@ -33901,12 +33926,12 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   }
   function spotHtml(o, sp) {
     if (!o) return '<p class="sp-info-h">Best spot near you</p><p>Looking for the best spot near you…</p>';
-    var far = o.km < 2 ? "right around you" : "about " + (o.km < 10 ? o.km.toFixed(1) : Math.round(o.km)) + " km " + o.dir + " of you", t;
+    var far = o.km < 2 ? "within about 2 km of you" : "about " + (o.km < 10 ? o.km.toFixed(1) : Math.round(o.km)) + " km " + o.dir + " of you", t;
     if (o.kind === "inat") t = "<b>" + esc(far.charAt(0).toUpperCase() + far.slice(1)) + "</b> (marked on the map): " + (o.n > 1 ? esc(o.n + " of its iNaturalist sightings were made within about 10 km of there - the closest group of sightings to you.") : "the nearest iNaturalist sighting of it to you was made there.") +
       (o.approx ? " iNaturalist hides the exact place of this snake's sightings, so the mark is only approximate." : "") + " A good place to start - but snakes move about, so there's no guarantee.";
     else if (o.kind === "coast") t = (o.inat ? "iNaturalist has no sightings of it close to you. " : "iNaturalist couldn't be reached, so this is from SnakeList's own map. ") + "A sea snake lives in the sea: the nearest coast is <b>" + esc(far) + "</b> (marked on the map). Look from a boat or while snorkelling, with a local guide.";
     else if (o.kind === "region") t = (o.inat ? "iNaturalist has no sightings of it close to you. " : "iNaturalist couldn't be reached, so this is from SnakeList's own records. ") + "The nearest place SnakeList records it in is " + esc(o.name || "") + ", <b>" + esc(far) + "</b> (marked on the map).";
-    else t = "SnakeList records it where you are" + (o.name ? " (" + esc(o.name) + ")" : "") + ", but " + (o.inat ? "iNaturalist has no sightings of it close to you" : "iNaturalist couldn't be reached") + ", so there is no exact spot to point to. Search the habitats below around you.";
+    else t = "SnakeList's range records include your area" + (o.name ? " (" + esc(o.name) + ")" : "") + ", but " + (o.inat ? "iNaturalist has no sightings of it close to you" : "iNaturalist couldn't be reached") + ", so there is no exact spot to point to. Search the habitats below around you.";
     return '<p class="sp-info-h">Best spot near you</p><p>' + t + '</p><button type="button" class="nm-spot-go"' + (o.kind === "here" && o.km < 2 ? " hidden" : "") + ">Show on map</button>";
   }
   // the spot on the map (drawn by SL_OVERLAY_DRAW below) and the map moved so it is in view
@@ -33915,7 +33940,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function spotLabel(o) {
     var sp = lastList.filter(function (x) { return x.id === howId; })[0], nm = sp && sp.name ? sp.name : "";
     if (nm.length > 28) nm = "";
-    return o.kind === "here" ? "Look around here" + (nm ? " for the " + nm : "") : "Best spot" + (nm ? " for the " + nm : " near you");
+    return o.kind === "here" ? "Recorded in this area" + (nm ? ": " + nm : "") : "Best spot" + (nm ? " for the " + nm : " near you");
   }
   function showSpot(o) {
     var M = window.SL_NEARME_MAP, r = rec(); if (!M || !r) return;
@@ -33934,7 +33959,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   // the map scrolled into view (from the list under it); not in full screen, where it already fills the screen
   function mapIntoView() {
     if (!stage || stage.classList.contains("full")) return 0;
-    var rt = stage.getBoundingClientRect(), want = window.innerWidth <= 640 ? 4 : 8;
+    var mxb = document.getElementById("mx-bar"); // H5: the map's toolbar is part of the map - keep it in view too
+    var rt = (mxb && mxb.offsetParent && mxb.nextElementSibling && mxb.nextElementSibling.contains(stage) ? mxb : stage).getBoundingClientRect(), want = window.innerWidth <= 640 ? 4 : 8;
     if (Math.abs(rt.top - want) < 6) return 0;
     var smooth = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     window.scrollTo({ top: Math.max(0, window.scrollY + rt.top - want), behavior: smooth ? "smooth" : "auto" });
@@ -34109,13 +34135,16 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
         '<p class="nm-ask-msg" role="status" hidden></p>' +
         '<div class="nm-sec nm-ask-ipc" hidden><p class="sp-info-h">Or see your country</p><p>No exact location needed: your approximate country, from your internet connection.</p><button type="button" class="nm-ask-go nm-ask-ipc-go"></button></div>' +
         '<div class="nm-sec"><p class="sp-info-h">Or choose a place instead</p><p>No location needed: type a town or city.</p>' +
-        '<input type="search" class="nm-ask-q" placeholder="Town or city&hellip;" autocomplete="off" aria-label="Choose a town or city"><div class="nm-ask-res" role="list"></div></div>' +
+        '<input type="search" class="nm-ask-q" placeholder="Town or city&hellip;" autocomplete="off" aria-label="Choose a town or city"><div class="nm-ask-res" role="list"></div>' +
+        // H6: or tap the spot on the map itself
+        '<button type="button" class="nm-ask-go nm-ask-pickmap"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg> Pick the spot on the map</button></div>' +
         '</div></div>';
       stage.appendChild(askWrap);
       askWrap.addEventListener("click", function (e) {
         if (e.target === askWrap || e.target.closest(".sp-info-x")) { askClose(); return; }
         var ig = e.target.closest(".nm-ask-ipc-go"); // your country (from your internet connection) on the map
         if (ig) { askClose(); if (window.SL_IPC) window.SL_IPC.open(ig.getAttribute("data-cc")); return; }
+        if (e.target.closest(".nm-ask-pickmap")) { pickStart(); return; }
         if (e.target.closest(".nm-ask-go")) { askLocate(e.target.closest(".nm-ask-go")); return; }
         var pk = e.target.closest(".nm-ask-pick");
         if (pk) { setPos(+pk.getAttribute("data-lat"), +pk.getAttribute("data-lon"), "place", pk.getAttribute("data-name")); askClose(); seeNear(); }
@@ -34142,6 +34171,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       var pl = r && I.place(r.cc); if (!pl) { box.hidden = true; return; }
       var b = box.querySelector("button"), f = I.flag(pl.code);
       b.setAttribute("data-cc", pl.code);
+      // H6: say where the country comes from - the internet connection, or only a guess from this device's time zone / language
+      var why = box.querySelector("p:not(.sp-info-h)");
+      if (why) why.textContent = r.src === "guess" ? "No exact location needed: a guess from this device's time zone and language (your internet connection couldn't be checked) - it may be wrong." : "No exact location needed: your approximate country, from your internet connection.";
       b.innerHTML = 'See snakes from: ' + (f ? '<span translate="no" aria-hidden="true">' + f + "</span> " : "") + esc(pl.name) + " (" + pl.n.toLocaleString() + ")";
       box.hidden = false;
       if (focus && !askWrap.hidden) { b.focus({ preventScroll: true }); if (b.scrollIntoView) b.scrollIntoView({ block: "nearest" }); }
@@ -34166,11 +34198,45 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       b.disabled = false; setPos(p.coords.latitude, p.coords.longitude, "gps"); askClose(); seeNear();
     }, function (e) {
       b.disabled = false;
+      // H6: each reason said as it is (blocked by you, the device can't tell, or it took too long)
       askMsg(e && e.code === 1 ? "Location is blocked for SnakeList in this browser. To use it, allow location for this site in your browser's settings and try again - or choose a place below."
-        : "Your device couldn't find where you are just now (no signal, or it took too long). Try again in a moment, or choose a place below.");
+        : e && e.code === 3 ? "Finding your location took too long (over 15 seconds). Try again, or choose a place or pick the spot on the map below."
+        : "Your device couldn't work out where you are (location services off, or no signal). Turn on location services and try again - or choose a place below.");
       askCountry(true); // (then your country, from your internet connection, is offered first)
     }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
   }
+  // ---- H6: pick your spot on the map (no location needed): the next tap on the map is your spot ----
+  var pickEl = null;
+  function pickEnd() { if (pickEl) pickEl.hidden = true; document.removeEventListener("keydown", pickKey, true); }
+  function pickKey(e) { if (e.key === "Escape" && pickEl && !pickEl.hidden) { e.stopPropagation(); pickEnd(); } }
+  function pickStart() {
+    askClose();
+    if (!stage || !window.SL_MAP_BOX || stage.classList.contains("m3d-on") || stage.classList.contains("real-map")) {
+      askOpen("Picking a spot works on the flat map: turn off 3D (or switch Map style to SnakeList map) first - or type a town above."); return;
+    }
+    if (!pickEl) {
+      pickEl = document.createElement("div"); pickEl.className = "mx-pick"; pickEl.hidden = true;
+      pickEl.innerHTML = '<div class="mx-pick-msg" role="status"><span>Tap the map where you are</span><button type="button" class="mx-pick-x">Cancel</button></div>';
+      var down = null;
+      pickEl.addEventListener("pointerdown", function (e) { if (e.target.closest(".mx-pick-msg")) return; down = [e.clientX, e.clientY]; });
+      pickEl.addEventListener("pointerup", function (e) {
+        if (!down || e.target.closest(".mx-pick-msg")) return;
+        var moved = Math.abs(e.clientX - down[0]) + Math.abs(e.clientY - down[1]); down = null; if (moved > 10) return;
+        var cv = document.getElementById("globe"), r = cv && cv.getBoundingClientRect(), b = window.SL_MAP_BOX && window.SL_MAP_BOX(); if (!r || !b || !b[2]) return;
+        var lon = (e.clientX - r.left - b[0]) / b[2] * 360 - 180, lat = 90 - (e.clientY - r.top - b[1]) / b[3] * 180;
+        if (!(lat < 84 && lat > -60)) return; // (not a place anyone lives)
+        lon = ((lon + 180) % 360 + 360) % 360 - 180;
+        pickEnd(); setPos(lat, lon, "map", "The spot you picked on the map"); seeNear();
+      });
+      // (the mouse wheel still zooms the map underneath, so you can get closer first)
+      pickEl.addEventListener("wheel", function (e) { var cv = document.getElementById("globe"); if (cv) { e.preventDefault(); cv.dispatchEvent(new WheelEvent("wheel", e)); } }, { passive: false });
+      pickEl.querySelector(".mx-pick-x").addEventListener("click", pickEnd);
+    }
+    stage.appendChild(pickEl); pickEl.hidden = false;
+    document.addEventListener("keydown", pickKey, true);
+    mapIntoView();
+  }
+  window.SL_NEARME_PICK = { start: pickStart, end: pickEnd };
   // ---- See near me ----
   function seeNear() {
     var r = rec(), M = window.SL_NEARME_MAP;
@@ -34196,7 +34262,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       f = Object.assign({}, f, { list: L0.map(function (x) { return x[0]; }) });
     }
     lastTime = T ? { T: T, info: info, key: (f.list || []).map(function (o) { return sts[o.sp.id].t; }).join("|") } : null;
-    var off = '<p class="cp-note">From SnakeList\'s range records, not from sightings. Not listed is not the same as absent. Your location stays on this device.</p>' +
+    var off = '<p class="cp-note">From SnakeList\'s range records for the ' + (f.level === "country" ? "whole country" : "state or region") + ' around you, not from sightings at your exact spot - each one lives somewhere in that area, not necessarily right where you are. Not listed is not the same as absent. Your location stays on this device.</p>' +
       '<button type="button" class="nm-off" id="nm-off">Turn off location</button>';
     if (!f.cc) {
       sub = "No snakes recorded here";
@@ -34208,7 +34274,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       var L = f.list || [], n = L.length;
       lastList = L.map(function (o) { return o.sp; });
       L.forEach(function (o) { if (o.intro) introOf[o.sp.id] = o.intro; });
-      sub = f.where + " \u00b7 " + (n ? n + " living species recorded in " + f.place : "no snakes recorded here");
+      // H6: say what the data supports - range records for a state/province (or the whole country), not snakes seen at your spot
+      sub = f.where + " \u00b7 " + (n ? n + " living species whose range includes " + (f.level === "country" ? "this country" : f.place) : "no snakes recorded here");
       if (!n) html = f.snakeFree ? '<div class="cp-row"><b>No snakes live here.</b><i>Too cold, or too remote for snakes ever to have reached.</i></div>'
         : '<div class="cp-row"><b>No snakes recorded here.</b><i>SnakeList has no snake records for ' + esc(f.where) + ' yet.</i></div>';
       else html = L.map(row).join(""); // (the line above the list already says where: no heading, which took a whole card's room in the sideways strip)
@@ -34217,7 +34284,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     }
     if (keep && cpList) { // (the Time button or the clock: the same panel, its list redone in place)
       document.getElementById("cp-sub").textContent = sub; cpList.innerHTML = html + off; cpList.scrollLeft = 0; cpList.scrollTop = 0;
-    } else { M.show("Near you", sub, html + off); M.fly(lat, lon); }
+    } else { M.show(f.cc ? (f.level === "country" ? "Snakes recorded in your country" : "Snakes recorded in your area") : "Near you", sub, html + off); M.fly(lat, lon); }
     timeBar(T, info);
     if (tbar) tbar.hidden = false;
     var o = document.getElementById("nm-off");
@@ -34462,6 +34529,242 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 })();
 </script>
 <!-- ==== See snakes from - END ============================================================================ -->
+<!-- ==== H5 Map redesign (toolbar, controls, states) - BEGIN ========================================================== -->
+<style id="sl-mx-css">
+/* H5 (5 Dec 2026, Eduardo: "a complete redesign of the map, not a minor colour change"). The map's controls were ten
+   separate floating buttons over the map (four mode pills top-left, a layers button, six round buttons down the right,
+   a 3D button bottom-right). Now they sit in one toolbar fixed to the top edge of the map - never over it - in four
+   labelled groups: Explore (Species heatmap, Sightings, Habitats) - Filter (Filters) - My wildlife (Near me, My lists,
+   Bookmarks) - View (map style, 3D, full screen). Only zoom in / zoom out / back to the whole world stay on the map,
+   as one small joined group. Active layers are filled green with a tick, the same everywhere. In full screen the toolbar
+   floats under the search. On a phone it is one row of chips that scrolls sideways. The buttons are the SAME elements as
+   before (moved, not copied), so every click handler, state and test hook keeps working. */
+.mx-bar { position: relative; z-index: 8; box-sizing: border-box; width: 100%;
+  background: var(--surface); border: 1px solid var(--border); border-bottom: 0; border-radius: 14px 14px 0 0;
+  font-family: 'Inter', sans-serif; container-type: inline-size; }
+.mx-bar[hidden], body.sl3d-on .mx-bar { display: none; }
+.heat-panel .mx-bar + .globe-row > .globe-stage:not(.full) { border-top-left-radius: 0; border-top-right-radius: 0; scroll-margin-top: 56px; }
+.mx-in { display: flex; align-items: stretch; padding: 7px 8px; }
+.mx-g { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 8px; }
+.mx-g + .mx-g { border-left: 1px solid var(--border); }
+.mx-g[data-g="view"] { margin-left: auto; border-left: 0; }
+.mx-g[data-g="view"] .mx-cap { text-align: right; }
+.mx-cap { font: 600 9.5px/1 'JetBrains Mono', monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--text-muted); padding-left: 2px; white-space: nowrap; }
+.mx-row { display: flex; align-items: center; gap: 5px; }
+.mx-g[hidden] { display: none; }
+/* narrower: no group captions, shorter words; narrower still (a tablet, a phone): one row that scrolls sideways,
+   its end fading out while there is more to see */
+@container (max-width: 1120px) { .mx-cap { display: none; } .mx-bar#mx-bar .lbl-l { display: none; } .mx-bar#mx-bar #globe-full::after { content: none; } }
+@container (max-width: 940px) {
+  .mx-in { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; padding: 6px 4px; scroll-padding: 0 30px; }
+  .mx-in::-webkit-scrollbar { display: none; }
+  .mx-g { padding: 0 5px; }
+  .mx-g[data-g="view"] { margin-left: 0; border-left: 1px solid var(--border); }
+  .mx-bar#mx-bar .layers-btn::after { content: none; }
+  .mx-bar:not(.mx-end)::after { content: ""; position: absolute; top: 1px; right: 0; bottom: 0; width: 34px; pointer-events: none; border-top-right-radius: inherit;
+    background: linear-gradient(90deg, transparent, var(--surface) 85%); }
+  .mx-bar .layers-pop { position: fixed; top: auto !important; bottom: 0; left: 0; right: 0 !important; width: auto; border-radius: 16px 16px 0 0; z-index: 401;
+    padding: 12px 12px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 30px rgba(0,0,0,0.3); }
+}
+/* every button in the toolbar: one look (they came from four different scripts, each with its own style) */
+#mx-bar .mx-b { position: static !important; inset: auto !important; transform: none; margin: 0; z-index: auto; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; height: 34px; min-width: 34px; min-height: 0; padding: 0 11px;
+  border-radius: 9px; border: 1px solid var(--border); background: transparent; color: var(--text); box-shadow: none; filter: none; text-shadow: none;
+  font: 600 12.5px/1 'Inter', sans-serif; white-space: nowrap; cursor: pointer; backdrop-filter: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease; }
+#mx-bar .mx-b[hidden] { display: none !important; }
+#mx-bar .mx-b svg { flex: none; width: 15px; height: 15px; }
+#mx-bar .mx-b:hover { background: var(--surface-hover); border-color: var(--gold-soft); }
+#mx-bar .mx-b:active { transform: scale(0.97); }
+#mx-bar .mx-b:focus-visible { outline: 3px solid var(--focus-ring, #58b351); outline-offset: 2px; }
+/* on = filled green with a white tick (Heatmap was rust, Sightings light green, Habitats dark green, Filters another green) */
+#mx-bar .mx-b.on, #mx-bar .mx-b[aria-pressed="true"], #mx-bar .mx-b[aria-expanded="true"]:not(.layers-btn) {
+  background: #2c7a57; border-color: #2c7a57; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); }
+#mx-bar .mx-b.on:hover, #mx-bar .mx-b[aria-pressed="true"]:hover { background: #256846; border-color: #256846; }
+/* Filters with some picked: lit up as well, with how many on it */
+#mx-bar #mf-toggle:has(.mf-n:not([hidden])) { background: #2c7a57; border-color: #2c7a57; color: #fff; }
+#mx-bar #mf-toggle .mf-n { background: #fff; color: #1f5a3a; }
+#mx-bar .mx-b[aria-pressed="true"]::before, #mx-bar .mx-b.on.mx-tog::before { content: ""; flex: none; order: -1; width: 7px; height: 4px; margin: -2px -1px 0 0;
+  border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+#mx-bar .mx-b[aria-pressed="true"] svg, #mx-bar .mx-b.on.mx-tog svg { display: none; }
+#mx-bar .mx-b .sg-on-ic { display: none !important; }
+#mx-bar .mf-n { margin-left: 0; }
+/* the buttons that were icons only get their words */
+#mx-bar #nm-toggle::after { content: "Near me"; }
+#mx-bar #globe-bm::after { content: "Bookmarks"; }
+#mx-bar #globe-full::after { content: "Full screen"; }
+.globe-stage.full #mx-bar #globe-full::after { content: "Exit"; }
+#mx-bar #td-toggle { min-width: 44px; justify-content: center; } /* "3D" is short: still a comfortable target */
+#mx-bar #globe-bm.bm-flash { animation: bmFlash 1.1s ease-in-out 3; }
+#mx-bar .mx-mine::after { content: "My lists"; }
+/* the map style: a menu button that names the style showing */
+#mx-bar .layers-wrap { position: relative !important; top: auto !important; right: auto !important; z-index: 9; display: flex; }
+#mx-bar .layers-btn::after { content: attr(data-mx-style); }
+#mx-bar .layers-btn .mx-caret { width: 6px; height: 6px; margin: -3px 0 0 1px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); opacity: .7; order: 3; }
+#mx-bar .layers-pop { top: calc(100% + 8px); right: 0; z-index: 9; }
+#mx-bar .td-toggle { font-weight: 700; letter-spacing: .02em; }
+#mx-bar .td-toggle .sl-new, #mx-bar .td-toggle [class*="new"] { display: none; }
+/* heatmap-only style: just the heatmap (as before); the 3D map: no map styles; a 3D model open in the map: no toolbar */
+.mx-bar.mx-heat-only #sg-toggle, .mx-bar.mx-heat-only #hab-toggle, .mx-bar.mx-heat-only #mf-toggle, .mx-bar.mx-heat-only #nm-toggle,
+.mx-bar.mx-heat-only #td-toggle, .mx-bar.mx-heat-only .mx-mine, .mx-bar.mx-heat-only #cam-toggle, .mx-bar.mx-m3d-on .layers-wrap { display: none !important; }
+.mx-bar.mx-sl3d-open { display: none; }
+
+/* on the map itself: only zoom in, zoom out and back to the whole world, as one joined group in the top-right corner */
+.globe-stage.mx-on .globe-zoom { top: 10px; right: 10px; gap: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.22); background: rgba(10,20,32,0.74); backdrop-filter: blur(6px); }
+.globe-stage.mx-on .globe-zoom > button { width: 34px; height: 34px; border: 0; border-radius: 0; background: transparent; color: #f2f6fa; font-size: 17px; }
+.globe-stage.mx-on .globe-zoom > button + button { border-top: 1px solid rgba(255,255,255,0.16); }
+.globe-stage.mx-on .globe-zoom > button:hover { background: rgba(255,255,255,0.92); color: #10375f; }
+@media (hover: none) { .globe-stage.mx-on .globe-zoom > button:hover { background: transparent; color: #f2f6fa; } }
+.globe-stage.mx-on .globe-zoom:not(:has(> button:not([hidden]))) { display: none; }
+/* what used to sit under the old buttons moves up into the space they left */
+@media (min-width: 641px) { .globe-stage.mx-on .hm-panel:not(.docked), .globe-stage.mx-on .sg-note { top: 10px; } }
+.globe-stage.mx-on .map-tools { top: 10px; max-width: calc(100% - 70px); }
+.globe-stage.mx-on .map-legend { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+.globe-stage.mx-on .globe-hint { max-width: calc(100% - 24px); }
+.globe-stage.mx-on:has(.map-legend:not([hidden])) .globe-hint { max-width: calc(100% - 210px); }
+
+/* full screen: the toolbar floats over the map under the search, as one rounded bar */
+.globe-stage.full .mx-bar { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 120px);
+  container-type: normal; z-index: 6; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 26px rgba(0,0,0,0.28); padding: 5px 6px; }
+.globe-stage.full .mx-bar .mx-cap { display: none; }
+.globe-stage.full .mx-in { padding: 0; flex-wrap: wrap; justify-content: center; row-gap: 5px; }
+.globe-stage.full .globe-zoom { top: 50%; transform: translateY(-50%); }
+
+/* a phone: one row of chips that scrolls sideways (the end fades out to say there is more) */
+@media (max-width: 640px) {
+  .mx-bar { border-radius: 12px 12px 0 0; }
+  #mx-bar .mx-b { padding: 0 10px; }
+  .globe-stage.mx-on .globe-zoom { top: 8px; right: 8px; }
+  /* the "Drag to explore" hint: one short line on a phone (it was two lines across the bottom of the map) */
+  .globe-stage.mx-on .globe-hint:not(.sg-hint) { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 3px 8px; }
+  .globe-stage.full .mx-bar { top: 58px; left: 8px; right: 8px; transform: none; width: auto; max-width: none; container-type: inline-size; }
+  .globe-stage.full .mx-in { flex-wrap: nowrap; justify-content: flex-start; padding: 4px 2px; }
+  .globe-stage.full .globe-zoom { top: 120px; transform: none; }
+  /* full screen on a phone: the View group (with Exit) comes first, so leaving full screen never needs a scroll */
+  .globe-stage.full .mx-g[data-g="view"] { order: -1; border-left: 0; border-right: 1px solid var(--border); }
+}
+@media (prefers-reduced-motion: reduce) { #mx-bar .mx-b { transition: none; } #mx-bar .mx-b:active { transform: none; } }
+
+/* H6: picking your spot on the map (See near me) */
+.mx-pick { position: absolute; inset: 0; z-index: 9; cursor: crosshair; touch-action: none; }
+.mx-pick[hidden] { display: none; }
+.mx-pick-msg { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); box-sizing: border-box;
+  padding: 8px 8px 8px 14px; border-radius: 12px; background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  font: 600 13px/1.3 'Inter', sans-serif; cursor: default; }
+.mx-pick-msg button { flex: none; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text); font: 600 12.5px 'Inter', sans-serif; cursor: pointer; }
+.mx-pick-msg button:hover { background: var(--surface-hover); }
+.nm-ask .nm-ask-pickmap { margin-top: 6px; }
+.nm-ask-level { display: inline-block; margin: 0 0 6px; padding: 2px 8px; border-radius: 999px; font: 600 11px/1.5 'Inter', sans-serif; background: rgba(88,179,81,0.16); color: var(--text); }
+</style>
+<script id="sl-mx-js">
+(function () {
+  var D = document, stage = D.getElementById("globe-stage"), row = D.getElementById("globe-row");
+  if (!stage || !row || window.__slMx) return; window.__slMx = 1;
+  var ICON_MINE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"></path><path d="m15 17 2 2 4-4"></path></svg>';
+  var GROUPS = [["explore", "Explore"], ["filter", "Filter"], ["mine", "My wildlife"], ["view", "View"]];
+  // which control goes where, in order (an id, or a selector for the map style menu)
+  var WANT = { explore: ["hm-toggle", "sg-toggle", "hab-toggle", "cam-toggle"], filter: ["mf-toggle"], mine: ["nm-toggle", "mx-mine", "globe-bm"], view: [".layers-wrap", "td-toggle", "globe-full"] };
+  var bar = D.createElement("div"); bar.className = "mx-bar"; bar.id = "mx-bar";
+  bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Map tools");
+  var rows = {}, inner = D.createElement("div"); inner.className = "mx-in"; bar.appendChild(inner);
+  GROUPS.forEach(function (g) {
+    var el = D.createElement("div"); el.className = "mx-g"; el.setAttribute("data-g", g[0]); el.setAttribute("role", "group"); el.setAttribute("aria-label", g[1]);
+    el.innerHTML = '<span class="mx-cap" aria-hidden="true">' + g[1] + '</span><div class="mx-row"></div>';
+    inner.appendChild(el); rows[g[0]] = el.querySelector(".mx-row");
+  });
+  // "My lists": the map filters' My lists (My sightings, Want to see, Following) in one tap
+  var mine = D.createElement("button"); mine.type = "button"; mine.id = "mx-mine"; mine.className = "mx-mine";
+  mine.setAttribute("aria-label", "My lists: show the snakes you have seen, want to see or follow on the map"); mine.innerHTML = ICON_MINE;
+  mine.addEventListener("click", function () {
+    var p = D.getElementById("mf-panel"), t = D.getElementById("mf-toggle"); if (!t) return;
+    if (!p || p.hidden) t.click();
+    setTimeout(function () {
+      var s = D.querySelector('#mf-panel details.mf-sec[data-s="mine"]'); if (!s) return;
+      [].forEach.call(D.querySelectorAll("#mf-panel details.mf-sec[open]"), function (o) { if (o !== s) o.open = false; });
+      s.open = true; var sm = s.querySelector("summary"); if (sm) sm.focus({ preventScroll: true });
+      if (s.scrollIntoView) s.scrollIntoView({ block: "nearest" });
+    }, 60);
+  });
+  function el(k) { return k.charAt(0) === "." ? D.querySelector("#globe-stage " + k + ", #mx-bar " + k) : k === "mx-mine" ? mine : D.getElementById(k); }
+  function home() { // the toolbar: right above the map, or over it in full screen
+    var full = stage.classList.contains("full");
+    if (full) { if (bar.parentNode !== stage) stage.appendChild(bar); }
+    else if (bar.parentNode !== row.parentNode || bar.nextElementSibling !== row) row.parentNode.insertBefore(bar, row);
+  }
+  function place() {
+    home();
+    Object.keys(WANT).forEach(function (g) {
+      var prev = null;
+      WANT[g].forEach(function (k) {
+        var e = el(k); if (!e) return;
+        if (e.parentNode !== rows[g] || (prev ? e.previousElementSibling !== prev : e !== rows[g].firstElementChild)) rows[g].insertBefore(e, prev ? prev.nextSibling : rows[g].firstChild);
+        var b = e.classList.contains("layers-wrap") ? e.querySelector(".layers-btn") : e;
+        if (b && !b.classList.contains("mx-b")) {
+          b.classList.add("mx-b");
+          if (/^(hm|sg|hab|cam)-toggle$/.test(b.id) || b.id === "nm-toggle") b.classList.add("mx-tog");
+          if (b.classList.contains("layers-btn") && !b.querySelector(".mx-caret")) { var c = D.createElement("i"); c.className = "mx-caret"; c.setAttribute("aria-hidden", "true"); b.appendChild(c); styleName(); }
+        }
+        prev = e;
+      });
+    });
+    states();
+  }
+  // the map style button names the style showing ("SnakeList map", "Satellite", "Heatmap")
+  function styleName() {
+    var b = D.getElementById("layers-btn"), on = D.querySelector("#layers-pop button.on"); if (!b) return;
+    var t = on && on.querySelector(".lp-txt"), name = String(on ? (t && t.firstChild ? t.firstChild.textContent : on.textContent) : "").trim();
+    b.setAttribute("data-mx-style", name || "Map style");
+    b.setAttribute("aria-label", "Map style" + (name ? ": " + name : ""));
+  }
+  // the stage's modes, mirrored onto the toolbar (its CSS was written against the stage)
+  var MIRROR = ["heat-only", "m3d-on", "sl3d-open", "real-map", "full"];
+  function states() {
+    MIRROR.forEach(function (c) { bar.classList.toggle("mx-" + c, stage.classList.contains(c)); });
+    // a group with none of its buttons showing (the Heatmap style hides Filter's) goes, caption and divider too
+    [].forEach.call(bar.querySelectorAll(".mx-g"), function (g) { var any = [].some.call(g.querySelectorAll(".mx-b"), function (b) { return !b.hidden && getComputedStyle(b).display !== "none"; }); if (g.hidden === any) g.hidden = !any; });
+  }
+  // no hover tooltips on the map: a title becomes the button's description for screen readers (once, as they're set)
+  function untitle(n) {
+    if (!n || n.nodeType !== 1 || !n.hasAttribute("title")) return;
+    var t = n.getAttribute("title"); n.removeAttribute("title");
+    if (t && !n.getAttribute("aria-label") && !String(n.textContent || "").trim()) n.setAttribute("aria-label", t);
+    else if (t && n.getAttribute("aria-label") !== t) n.setAttribute("aria-description", t);
+  }
+  function untitleAll(root) { if (root) [].forEach.call(root.querySelectorAll("[title]"), untitle); }
+  var hp = D.getElementById("heat-panel");
+  stage.classList.add("mx-on");
+  place(); untitleAll(hp); untitleAll(bar);
+  var raf = 0; function soon() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; place(); }); }
+  if (window.MutationObserver) {
+    new MutationObserver(function () { states(); home(); soon(); }).observe(stage, { attributes: true, attributeFilter: ["class"] });
+    var mo = new MutationObserver(soon);
+    mo.observe(stage, { childList: true });
+    [".globe-zoom", ".map-tools"].forEach(function (q) { var x = stage.querySelector(q); if (x) mo.observe(x, { childList: true }); });
+    if (hp) new MutationObserver(function (ms) { ms.forEach(function (m) { untitle(m.target); }); }).observe(hp, { attributes: true, attributeFilter: ["title"], subtree: true });
+    new MutationObserver(function (ms) { ms.forEach(function (m) { untitle(m.target); }); }).observe(bar, { attributes: true, attributeFilter: ["title"], subtree: true });
+    var lp = D.getElementById("layers-pop"); if (lp) new MutationObserver(styleName).observe(lp, { attributes: true, attributeFilter: ["class"], subtree: true });
+  }
+  // the map style menu's own click handler may only be added later: keep the name in step on any click in it
+  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#layers-pop")) setTimeout(styleName, 0); }, true);
+  // one menu or dialog at a time: opening Filters, Map style or Bookmarks closes the others
+  // (Filters and the Near me question were both open at once, on top of each other)
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".mx-b"); if (!b) return;
+    var lp = D.getElementById("layers-pop"), mf = D.getElementById("mf-panel"), ask = stage.querySelector(".nm-ask-wrap:not([hidden]) .sp-info-x");
+    if (b.id !== "layers-btn" && lp && !lp.hidden) { var lb = D.getElementById("layers-btn"); if (lb) lb.click(); }
+    if (b.id !== "mf-toggle" && b.id !== "mx-mine" && mf && !mf.hidden && b.id !== "hm-toggle" && b.id !== "sg-toggle" && b.id !== "hab-toggle") { var x = mf.querySelector(".mf-x"); if (x) x.click(); }
+    if (ask && b.id !== "nm-toggle") ask.click();
+  }, true);
+  // a phone: the chip row fades at its end until scrolled to it
+  function endFade() { bar.classList.toggle("mx-end", inner.scrollLeft + inner.clientWidth >= inner.scrollWidth - 4); }
+  inner.addEventListener("scroll", endFade, { passive: true }); window.addEventListener("resize", endFade);
+  if (window.ResizeObserver) new ResizeObserver(endFade).observe(inner);
+  setTimeout(endFade, 0);
+  window.SL_MX = { bar: bar, place: place };
+})();
+</script>
+<!-- ==== H5 Map redesign - END ========================================================================================= -->
 <!-- ==== Country card - BEGIN (PREVIEW "country", waiting for Eduardo's OK) ================================= -->
 <style id="sl-cc-css">
   /* a compact card at the top of the Species Checklist (under the opening photo, never over it, not a pop-up) */
