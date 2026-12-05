@@ -1,1 +1,9 @@
-{"date":"5 Dec 2026","photos":"4 research-grade iNaturalist photos each","species":[]}
+{"date":"5 Dec 2026","photos":"4 research-grade iNaturalist photos each","species":[
+ {"id":"naja-naja","what":"hood spread, head against neck, pupil, colour","result":"hood was a flat plate; now cupped (hollow in front, bell-shaped outline). Round pupil correct. Banding and colour left to the colour pass"},
+ {"id":"boa-constrictor","what":"head shape, heat pits, pupil, pattern, tail","result":"no pits and vertical pupil, both correct; fuller forebody and gripping tail from the realism pass. The model has bands where the photos show saddles (colour pass, not fixed here)"},
+ {"id":"python-regius","what":"head, lip heat pits, pupil, pattern, pose","result":"good match: pits, vertical pupil and blotches; fuller forebody from the realism pass"},
+ {"id":"crotalus-atrox","what":"head width against neck, face pit, rattle, diamonds, tail bands","result":"good match before and after (hand-made profile); unchanged"},
+ {"id":"pantherophis-guttatus","what":"head, round pupil, saddles, colour","result":"shape matches well; the side view of the head is half hidden by a big leaf in the scenery (framing problem, not fixed)"},
+ {"id":"acrochordus-javanicus","what":"head, eyes, skin, body shape, pose","result":"was built as a generic python (big head, coiled, heat pits); now a small head hardly wider than the neck, tiny high-set eyes, no pits, grainy skin, flattened tail, lying stretched out"},
+ {"id":"homalopsis-buccata","what":"head shape, eye position, pupil","result":"was a generic colubrid head with round pupils; now a broad, flat mud-snake head with small high-set eyes and vertical pupils. The model's head is too dark (photos show brown; colour pass)"}
+]}

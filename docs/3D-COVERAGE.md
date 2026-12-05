@@ -22,7 +22,7 @@ Every species takes its **group template** (head form, eye and pupil, heat pits,
 | pitviper | 237 | pitviper | slit | loreal | abrupt 154, prehensile 83 | round 153, arched / loaf (arboreal) 84 | stack 150, drape 87 |
 | broad | 229 | broad | slit | none | taper | flattened side to side 130, arched / loaf (arboreal) 54, round 45 | wave 175, branch 54 |
 | burrow | 227 | burrow | round | none | blunt | round | wave |
-| python | 84 | python | slit | none 44, labial 40 | prehensile | round 77, arched / loaf (arboreal) 7 | stack 80, drape 2, wave 1, coil 1 |
+| python | 84 | python | slit | none 43, labial 41 | prehensile | round 77, arched / loaf (arboreal) 7 | stack 80, drape 2, wave 1, coil 1 |
 | viper | 99 | viper 73, bitis 26 | slit | none | abrupt 81, prehensile 18 | round 80, arched / loaf (arboreal) 19 | stack 78, drape 19, coil 2 |
 | sea | 76 | sea | round | none | paddle | flattened (paddle tail) | wave |
 | rattlesnake | 60 | pitviper | slit | loreal | rattle | round | stack 59, coil 1 |
@@ -35,6 +35,8 @@ Every species takes its **group template** (head form, eye and pupil, heat pits,
 | deathadder | 7 | deathadder | slit | none | lure | round | wave 6, stack 1 |
 | file | 4 | file | slit | none | prehensile | round | wave |
 | mamba | 4 | mamba | round | none | whip | round | wave |
+
+The "python" group also holds the dwarf boas (Tropidophis, Ungaliophis, Trachyboa, Exiliboa) and the Round Island boas: they share the python body but take no heat pits, which is why it shows both. Heat pits are set per genus (pythons except Aspidites; Corallus, Epicrates, Chilabothrus, Sanzinia among boas).
 
 ## By family
 
@@ -120,7 +122,7 @@ Genus: species count - group / head form / pupil / pits / tail / pose (the most 
 ### Boidae
 
 *Acrantophis* 2 - boa / boa / slit / none / prehensile / stack  
-*Australiasis* 1 - python / python / slit / none / prehensile / stack  
+*Australiasis* 1 - python / python / slit / labial / prehensile / stack  
 *Boa* 4 - boa / boa / slit / none / prehensile / stack  
 *Calabaria* 1 - sandboa / sandboa / slit / none / blunt / stack  
 *Candoia* 5 - boa / boa / slit / none / prehensile / stack  
@@ -727,5 +729,12 @@ Only these were looked at one by one in this pass (H11, 5 Dec 2026): the model r
 
 | species | template | what was compared | result |
 |---|---|---|---|
+| naja-naja | cobra | hood spread, head against neck, pupil, colour | hood was a flat plate; now cupped (hollow in front, bell-shaped outline). Round pupil correct. Banding and colour left to the colour pass |
+| boa-constrictor | boa | head shape, heat pits, pupil, pattern, tail | no pits and vertical pupil, both correct; fuller forebody and gripping tail from the realism pass. The model has bands where the photos show saddles (colour pass, not fixed here) |
+| python-regius | python | head, lip heat pits, pupil, pattern, pose | good match: pits, vertical pupil and blotches; fuller forebody from the realism pass |
+| crotalus-atrox | rattlesnake | head width against neck, face pit, rattle, diamonds, tail bands | good match before and after (hand-made profile); unchanged |
+| pantherophis-guttatus | colubrine | head, round pupil, saddles, colour | shape matches well; the side view of the head is half hidden by a big leaf in the scenery (framing problem, not fixed) |
+| acrochordus-javanicus | file | head, eyes, skin, body shape, pose | was built as a generic python (big head, coiled, heat pits); now a small head hardly wider than the neck, tiny high-set eyes, no pits, grainy skin, flattened tail, lying stretched out |
+| homalopsis-buccata | mud | head shape, eye position, pupil | was a generic colubrid head with round pupils; now a broad, flat mud-snake head with small high-set eyes and vertical pupils. The model's head is too dark (photos show brown; colour pass) |
 
-0 species individually checked in this pass, out of 4104 living species. The other 4104 take their group's template and were not individually verified here.
+7 species individually checked in this pass, out of 4104 living species. The other 4097 take their group's template and were not individually verified here.

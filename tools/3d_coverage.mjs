@@ -52,6 +52,7 @@ for (const [k, list] of Object.entries(G).sort((p, q) => q[1].length - p[1].leng
   if (!l.length) continue;
   out.push(`| ${k} | ${l.length} | ${cnt(l, 'head')} | ${cnt(l, 'pupil')} | ${cnt(l, 'pits')} | ${cnt(l, 'tail')} | ${cnt(l, 'section')} | ${cnt(l, 'pose')} |`);
 }
+out.push('', 'The "python" group also holds the dwarf boas (Tropidophis, Ungaliophis, Trachyboa, Exiliboa) and the Round Island boas: they share the python body but take no heat pits, which is why it shows both. Heat pits are set per genus (pythons except Aspidites; Corallus, Epicrates, Chilabothrus, Sanzinia among boas).');
 out.push('', '## By family', '', '| family | species (living) | fossil reconstructions | groups used |', '|---|---:|---:|---|');
 const Fm = by('family');
 for (const [k, list] of Object.entries(Fm).sort((p, q) => q[1].length - p[1].length)) {

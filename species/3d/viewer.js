@@ -333,7 +333,7 @@ for (const [k, l] of Object.entries({
 // file snakes, sunbeam and Mexican burrowing pythons and the Round Island boas all had a row of pit holes in their lips
 // they don't have, and the Madagascar tree boa (Sanzinia, which has them) lacked them in its profile. Pythons have labial
 // pits except Aspidites (woma, black-headed python); among boas only Corallus, Epicrates, Chilabothrus and Sanzinia do.
-const LABIAL_PITS = new Set('python malayopython morelia simalia liasis leiopython apodora antaresia bothrochilus nyctophilopython corallus epicrates chilabothrus sanzinia'.split(' '));
+const LABIAL_PITS = new Set('python malayopython morelia simalia liasis australiasis leiopython apodora antaresia bothrochilus nyctophilopython corallus epicrates chilabothrus sanzinia'.split(' '));
 // H11: tree snakes that the generator left lying on the ground (about 250 species of these genera had no pose of their own):
 // colubrids along a branch, the arboreal pit vipers coiled over one, as their relatives with hand-set poses already were
 const TREE_POSE = {};
