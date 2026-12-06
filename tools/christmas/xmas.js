@@ -1005,7 +1005,22 @@
     sideH.forEach(function (h) { var o = !sideG.on || sideHero; if (h.hidden !== o) h.hidden = o; h.__S.off = o; });
     kick();
   }
-  function sideSoon() { var f = function () { (window.requestIdleCallback || setTimeout)(sideMeasure, { timeout: 1500 }); }; if (window.__introDone) f(); else D.addEventListener("sl-intro-done", function () { setTimeout(f, 600); }, { once: true }); }
+  // (v6.68, Eduardo: "the snowflakes falling should start falling the second you enter snakelist when everything loads, same
+  // thing if you refresh") measured on the very next frame once the opening is done (was: +600 ms, then an idle wait of up to 1.5 s);
+  // the flakes start spread over the whole height, so the sides are full of falling snow from the first frame
+  function sideSoon() { var f = function () { requestAnimationFrame(sideMeasure); }; if (window.__introDone) f(); else D.addEventListener("sl-intro-done", f, { once: true }); }
+  /* (v6.68, Eduardo: "when you scroll down the snow ... should be different since you're not looking at the same one") the side
+     snow belongs to the page: scrolling carries the flakes up or down with it (near flakes a little more than far ones, a soft
+     depth), so after a scroll you are looking at other flakes, as if the snow filled the whole page. Only scrollY is read. */
+  var sideSY = window.scrollY || 0;
+  window.addEventListener("scroll", function () {
+    var sy = window.scrollY || 0, d = sy - sideSY; sideSY = sy; if (!d || !sideH) return;
+    sideH.forEach(function (h) {
+      var S = h.__S; if (!S || !S.w || S.off) return; var H = S.h + 24;
+      for (var i = 0; i < S.fl.length; i++) { var f = S.fl[i]; f.y -= d * (0.8 + 0.2 * f.z); f.y = ((f.y + 12) % H + H) % H - 12; }
+      if (still()) draw(S, 0);
+    });
+  }, { passive: true });
   var sideT = 0; window.addEventListener("resize", function () { clearTimeout(sideT); sideT = setTimeout(sideMeasure, 250); });
 
   /* ================= the "Christmas preview" pill ================= */

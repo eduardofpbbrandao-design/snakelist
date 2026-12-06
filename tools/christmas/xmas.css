@@ -206,7 +206,7 @@ html.xm-welcome-open .tour-layer, html.xm-welcome-open .ck-bar { visibility: hid
 /* ============ small accents on the SnakeList pages' headings, empty lists and the quiz ============ */
 html.xm .xm-acc::before { content: ""; display: inline-block; width: .95em; height: .75em; margin-right: .35em; vertical-align: -.02em; background: no-repeat center / contain; background-image: var(--xm-sprig-url); }
 html.xm .xm-flake::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .35em; vertical-align: -.05em; background: no-repeat center / contain; background-image: var(--xm-flake-url); }
-html.xm .empty-state::before { content: ""; display: block; width: 26px; height: 26px; margin: 0 auto 12px; background: var(--xm-flake-url) no-repeat center / contain; opacity: .9; }
+html.xm .empty-state:not(.has-s)::before { content: ""; display: block; width: 26px; height: 26px; margin: 0 auto 12px; background: var(--xm-flake-url) no-repeat center / contain; opacity: .9; }
 html.xm .quiz-intro::before { content: ""; display: inline-block; width: 1.3em; height: .95em; margin-right: .45em; vertical-align: -.15em; background: var(--xm-sprig-url) no-repeat center / contain; }
 
 /* ============ the preview pill ============ */
@@ -231,3 +231,6 @@ html.sl3d-lock .xm-pill, html.sl-modal-on .xm-pill, html.xm-welcome-open .xm-pil
 
 /* (v6.51, Eduardo: "delete the effect of hovering a button and it goes up and down with colours" - the festive rising
    colour on hover is gone; buttons keep SnakeList's own instant colour/border hover) */
+/* (v6.68, Eduardo) no results: the SnakeList S in its Santa hat above the words, not a snowflake */
+html.xm .empty-state .sl-empty-s { display: block; width: 64px; height: 64px; margin: 0 auto 10px; }
+html.xm .empty-state .sl-empty-s svg { width: 100%; height: 100%; display: block; overflow: visible; }
