@@ -475,70 +475,22 @@ def cabin_present_peek(p):
             '</g>')
 
 def stocking_tick(outline=None, p="xms", tick=None):
-    # H12 (5 Dec 2026, Eduardo: the copied Cabin stocking "no longer looks like a tick"). The tick IS a stocking again,
-    # but drawn the other way round: the check mark's own shape comes first - a short arm down to the corner and a long
-    # arm up to the right, both the same even width, meeting in a sharp V - and the stocking is made out of it, in
-    # the Cabin stocking's style (cabin_stocking_g: the same velvet red, dark outline, white fur cuff with its little
-    # loop and the same small present peeking out):
-    #   the long arm  = the leg, with the white fur cuff across its top end and the present poking out above it
-    #   the corner    = the heel (a little fuller at the back, so it reads as a heel and still as the tick's point)
-    #   the short arm = the foot, ending in a rounded toe
-    # Drawn straight in the tick's viewBox (5.6 0.3 36.9 36.0) along the tick's own centre line (box-tick: from about
-    # (8.4, 23.8) through the corner (19.6, 32.6) to (31.8, 15.6)). The outline is the same shapes drawn twice: a dark
-    # one 1.7 wider underneath, then the velvet on top, so the edge is one clean line all round.
-    # (outline, tick: kept for the callers that pass them; the tick's own drawing is hidden while the stocking is there)
-    def _n(v): return ("%.2f" % v).rstrip("0").rstrip(".")
-    W = 7.0                                    # the arms' width (the plain tick's is about 5)
-    C = (19.6, 32.2)                           # the corner = the heel
-    L = (0.5592, -0.8290)                      # up the long arm (34 degrees from upright)
-    S = (-0.7930, -0.6092)                     # out along the short arm
-    def at(o, v, k): return (o[0] + v[0] * k, o[1] + v[1] * k)
-    top, toe = at(C, L, 25.0), at(C, S, 12.4)
-    heel = (C[0] + 1.25, C[1] + 0.7)            # the heel's fuller back
-    leg = "M%s %sL%s %sL%s %s" % tuple(_n(v) for v in (toe + C + top))
-    red, dk, fur = "#B8293B", "#5C0A16", "#FFF8ED"
-    nl, ns = (-L[1], L[0]), (S[1], -S[0])     # across the leg / across the foot
-    # the leg widens a little towards the cuff, as a hung stocking does; the toe is a little rounder than the foot
-    b0, b1 = at(at(C, L, 6.0), nl, W / 2), at(at(C, L, 6.0), nl, -W / 2)
-    t0, t1 = at(top, nl, -(W / 2 + .8)), at(top, nl, W / 2 + .8)
-    legp = "M%s %sL%s %sL%s %sL%s %sZ" % tuple(_n(v) for v in (b0 + b1 + t0 + t1))
-    def shapes(col, grow, extra=""):
-        return ('<path d="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s/>' % (leg, col, _n(W + grow), extra) +
-                '<path d="%s" fill="%s" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>' % (legp, col, col, _n(grow + .01)) +
-                '<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_n(heel[0]), _n(heel[1]), _n(W / 2 + .15 + grow / 2), col) +
-                '<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_n(toe[0] - .2), _n(toe[1] + .3), _n(W / 2 + .8 + grow / 2), col))
-    # the velvet: lit from the top left, darker towards the heel and the sole
-    g = ('<linearGradient id="' + p + '-v" gradientUnits="userSpaceOnUse" x1="15" y1="12" x2="26" y2="37">'
-         '<stop offset="0" stop-color="#D33A4D"/><stop offset=".55" stop-color="' + red + '"/><stop offset="1" stop-color="#8F1B2B"/></linearGradient>'
-         '<linearGradient id="' + p + '-sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>')
-    # a soft sheen down the leg's lit side and along the top of the foot; a darker fold inside the heel
-    h0, h1 = at(at(C, L, 3.6), (-nl[0], -nl[1]), 1.65), at(at(C, L, 21.0), (-nl[0], -nl[1]), 1.65)
-    f0, f1 = at(at(C, S, 3.4), (-ns[0], -ns[1]), -1.5), at(at(C, S, 9.6), (-ns[0], -ns[1]), -1.5)
-    sheen = ('<path d="M%s %sL%s %sM%s %sL%s %s" stroke="#fff" stroke-width=".95" stroke-linecap="round" fill="none" opacity=".3"/>' %
-             tuple(_n(v) for v in (h0 + h1 + f0 + f1)))
-    fold = '<path d="M%s %sQ%s %s %s %s" stroke="%s" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".45"/>' % tuple(
-        [_n(v) for v in at(C, L, 4.0) + (C[0] + 1.6, C[1] - .4) + at(C, S, 2.6)] + [dk])
-    toeglint = '<circle cx="%s" cy="%s" r=".9" fill="#fff" opacity=".28"/>' % (_n(toe[0] - .9), _n(toe[1] - .9))
-    # the cuff: white fur across the leg's top end (in its own frame: x across the leg, y up the leg is negative)
-    ang = math.degrees(math.atan2(L[0], -L[1]))
-    cc = at(C, L, 24.4)
-    bumps = "".join('<circle cx="%s" cy="%s" r=".95"/>' % (_n(x), _n(y)) for x, y in
-                    ((-4.9, -2.3), (-2.5, -2.85), (0, -3.0), (2.5, -2.85), (4.9, -2.3), (-4.8, 2.25), (-2.4, 2.7), (0, 2.85), (2.4, 2.7), (4.8, 2.25), (-5.8, 0), (5.8, 0)))
-    cuff = ('<g transform="translate(%s %s) rotate(%s)">' % (_n(cc[0]), _n(cc[1]), _n(ang)) +
-            # the present peeking out of the top (the Cabin's full stocking: red with a gold ribbon and bow)
-            '<g transform="translate(1.3 -6.4) rotate(-10)">'
-            '<rect x="-3.6" y="-2.9" width="7.2" height="5.8" rx="1" fill="#A92E3E" stroke="' + dk + '" stroke-width=".6"/>'
-            '<rect x="-3.6" y="-2.9" width="7.2" height="5.8" rx="1" fill="url(#' + p + '-sh)"/>'
-            '<rect x="-.75" y="-2.9" width="1.5" height="5.8" fill="#E4C57A"/>'
-            '<path d="M0 -2.9c-3-3.1-5.4-.5-1.6.35zM0 -2.9c3-3.1 5.4-.5 1.6.35z" fill="none" stroke="#E4C57A" stroke-width="1.1"/></g>'
-            # the little hanging loop
-            '<path d="M4.4 -2.4C5.5-5.9 8.8-5 7.4-2" fill="none" stroke="' + dk + '" stroke-width=".9" stroke-linecap="round"/>'
-            '<g fill="' + dk + '"><rect x="-6.1" y="-3.35" width="12.2" height="6.7" rx="2.9"/></g>'
-            '<g fill="' + fur + '"><rect x="-5.55" y="-2.65" width="11.1" height="5.3" rx="2.5"/>' + bumps + '</g>'
-            '<path d="M-4.8 1.35Q0 2.55 4.8 1.35" stroke="#d9cdb8" stroke-width=".65" fill="none" stroke-linecap="round"/>'
-            '</g>')
-    return ('<g class="xm-stk"><defs>' + g + '</defs>' +
-            shapes(dk, 1.7) + shapes("url(#" + p + "-v)", 0) + fold + sheen + toeglint + cuff + '</g>')
+    # (outline, tick: kept for callers that pass them; the stocking IS the tick now, so the tick itself is not drawn)
+    # 6 Dec 2026 (Eduardo: "the stocking should have no presents on it, and should be how it was before"): back to the
+    # stocking of 4 Dec - the Cabin's own drawing (cabin_stocking_g, a copy of cabin.js stockingG: the classic red velvet
+    # boot with the fluffy white fur cuff and its little loop) laid along the tick - and now with nothing in it (no
+    # present peeking out). Its leg runs up the tick's long arm and its foot along the short one, so it is shown mirrored
+    # (the Cabin's toe points right; the tick's short arm goes left) and turned onto the tick in the tick's viewBox
+    # (5.6 0.3 36.9 36.0): the arms meet near (20.6, 33), the long arm 32 degrees from upright. The Cabin's frame (cuff top
+    # y -5.4 .. sole y 69, leg centre x 2) is scaled by K so the sole sits on the tick's corner and the cuff where the
+    # long arm ends. (The 5 Dec tick-shaped stocking with a present is in git history: 815a2df7d.)
+    k = STK_K
+    return ('<g class="xm-stk">'
+            '<g transform="translate(20.6 33) rotate(32)">'
+            '<g transform="translate(%s %s) scale(-%s %s)">' % (_f1(2 * k), "%.2f" % (3.9 - 69 * k), k, k) +
+            cabin_stocking_g("stock-plain") +
+            '</g></g></g>')
+STK_K = 0.455
 
 STOCKING = stocking_tick()
 

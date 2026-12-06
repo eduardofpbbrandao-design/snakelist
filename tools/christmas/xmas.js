@@ -784,15 +784,29 @@
   // being read in) made the browser lay out the whole page there and then
   var phRO = null;
   function phLater() { var im = phIm; if (phRO && im) { phRO.unobserve(im); phRO.observe(im); } else placePhotoHat(); }
+  /* (6 Dec 2026, Eduardo: "COMPLETELY REDESIGN THE SANTA HATS ... NO MORE RED PLASTIC BLOBS") each photo's hat is now a real
+     3D hat - velvet crown, fur brim and pompom - rendered for that one photo (turned to its head, lit and tinted like it:
+     tools/render_hats.mjs) into christmas/hats/<key>.webp. XM_ART.hatImgs says, per photo, the image's width as a multiple
+     of the brim's width (iw), its height / width (ar) and where the middle of the brim's underside is in it (ax, ay); the
+     photo's entry says where that point touches the head (x, y) and how wide the brim is (w). */
+  function hatImg(L, key) {
+    var M = (ART.hatImgs || {})[key]; if (!M) return null;
+    if (L.__hid !== key) { L.__hid = key; L.innerHTML = '<img alt="" decoding="async" draggable="false" src="' + (M.d || XM.asset("hats/" + M.f)) + '">'; }
+    return M;
+  }
+  function putHat(im2, M, P, cw, ch, ox, oy) {
+    var w = P.w * cw * M.iw, h = w * M.ar;
+    im2.style.width = w + "px"; im2.style.height = h + "px";
+    im2.style.left = (ox + P.x * cw - M.ax * w) + "px"; im2.style.top = (oy + P.y * ch - M.ay * h) + "px";
+  }
   function placePhotoHat() {
-    var hero = D.getElementById("sl-hero"); if (!hero || !ART.hatSvg) return;
+    var hero = D.getElementById("sl-hero"); if (!hero || !ART.hatImgs) return;
     var im = hero.querySelector(".hero-media img:not(.hero-fill)"); if (!im) return;
     var L = hero.querySelector(".xm-phat");
-    var P = (ART.photoHats || {})[photoId(im)];
-    if (!P || !im.naturalWidth) { if (L) L.hidden = true; return; }
-    var pid = photoId(im);
+    var pid = photoId(im), P = (ART.photoHats || {})[pid];
+    if (!P || !(ART.hatImgs || {})[pid] || !im.naturalWidth) { if (L) L.hidden = true; return; }
     if (!L) { L = D.createElement("div"); L.className = "xm-phat"; L.setAttribute("aria-hidden", "true"); im.parentNode.insertBefore(L, im.nextSibling); }
-    if (L.__hid !== pid) { L.__hid = pid; L.innerHTML = '<svg viewBox="-72 -84 144 116" preserveAspectRatio="xMidYMid meet">' + ART.hatFor(pid, P) + "</svg>"; }
+    var M = hatImg(L, pid);
     L.hidden = false;
     var bw = im.offsetWidth, bh = im.offsetHeight, nw = im.naturalWidth, nh = im.naturalHeight, cs = getComputedStyle(im);
     var k = cs.objectFit === "cover" ? Math.max(bw / nw, bh / nh) : Math.min(bw / nw, bh / nh), cw = nw * k, ch = nh * k;
@@ -800,11 +814,7 @@
     if (isNaN(px)) px = .5; if (isNaN(py)) py = .5;
     var ox = (bw - cw) * px, oy = (bh - ch) * py;
     L.style.left = im.offsetLeft + "px"; L.style.top = im.offsetTop + "px"; L.style.width = bw + "px"; L.style.height = bh + "px";
-    var w = P.w * cw, sv = L.firstChild;
-    sv.style.width = (w * 1.44) + "px"; sv.style.height = (w * 1.16) + "px";
-    sv.style.left = (ox + P.x * cw - w * .72) + "px"; sv.style.top = (oy + P.y * ch - w * .84) + "px";
-    sv.style.transformOrigin = (w * .72) + "px " + (w * .84) + "px";
-    sv.style.transform = "rotate(" + (P.a || 0) + "deg)" + (P.flip ? " scaleX(-1)" : "");
+    putHat(L.firstChild, M, P, cw, ch, ox, oy);
   }
   // wired the moment the photo is in the page (from dressCover, while the page is still loading), so the hat is
   // placed as soon as the photo has its size - before the opening dissolves into it, never popping in afterwards
@@ -814,21 +824,16 @@
      (nw, nh), so each hat is placed the moment its tile exists - inside the tile, so it fades in WITH the photo
      from the first frame (it was missing before: the wall had no hats at all) */
   function wallHats() {
-    var wall = D.querySelector("#intro .photo-wall"); if (!wall || !ART.hatSvg) return;
+    var wall = D.querySelector("#intro .photo-wall"); if (!wall || !ART.hatImgs) return;
     [].forEach.call(wall.querySelectorAll(".ph"), function (ph) {
-      var m = /data\/ui\/([^.")]+)\./.exec(ph.style.backgroundImage || ""), P = m && (ART.photoHats || {})["ui/" + m[1]];
-      if (!P) return;
+      var m = /data\/ui\/([^.")]+)\./.exec(ph.style.backgroundImage || ""), wid = m && "ui/" + m[1], P = wid && (ART.photoHats || {})[wid];
+      if (!P || !(ART.hatImgs || {})[wid]) return;
       var L = ph.querySelector(".xm-what");
-      var wid = "ui/" + m[1];
       if (!L) { L = D.createElement("div"); L.className = "xm-what"; L.setAttribute("aria-hidden", "true"); ph.appendChild(L); }
-      if (L.__hid !== wid) { L.__hid = wid; L.innerHTML = '<svg viewBox="-72 -84 144 116" preserveAspectRatio="xMidYMid meet">' + ART.hatFor(wid, P).replace(/xmp(\d*)-/g, "xmw$1-") + "</svg>"; }
+      var M = hatImg(L, wid);
       var bw = ph.offsetWidth, bh = ph.offsetHeight; if (!bw || !bh) return;
-      var k = Math.max(bw / P.nw, bh / P.nh), cw = P.nw * k, ch = P.nh * k, ox = (bw - cw) / 2, oy = (bh - ch) / 2;
-      var w = P.w * cw, sv = L.firstChild;
-      sv.style.width = (w * 1.44) + "px"; sv.style.height = (w * 1.16) + "px";
-      sv.style.left = (ox + P.x * cw - w * .72) + "px"; sv.style.top = (oy + P.y * ch - w * .84) + "px";
-      sv.style.transformOrigin = (w * .72) + "px " + (w * .84) + "px";
-      sv.style.transform = "rotate(" + (P.a || 0) + "deg)" + (P.flip ? " scaleX(-1)" : "");
+      var k = Math.max(bw / P.nw, bh / P.nh), cw = P.nw * k, ch = P.nh * k;
+      putHat(L.firstChild, M, P, cw, ch, (bw - cw) / 2, (bh - ch) / 2);
     });
   }
   var wallRO = null;
@@ -1125,18 +1130,23 @@
     var id = "xsi-hat" + n;
     if (!hatDone[id]) {
       var sv = D.createElementNS(NS, "svg"); sv.setAttribute("aria-hidden", "true"); sv.setAttribute("class", "xm-sprite"); D.body.appendChild(sv);
-      sv.innerHTML = '<defs><g id="' + id + '">' + ((ART.hatMinis || [])[n] || "") + "</g></defs>";
+      // (6 Dec 2026) the same real velvet-and-fur hat as on the photos, small (christmas/hats/mini-<n>.webp): placed by its
+      // brim's underside, 100 units wide, where the drawn hat's brim was
+      var M = (ART.hatImgs || {})["mini/" + n];
+      var g = M ? '<image href="' + (M.d || XM.asset("hats/" + M.f)) + '" width="' + (100 * M.iw).toFixed(1) + '" height="' + (100 * M.iw * M.ar).toFixed(1) + '" x="' + (-M.ax * 100 * M.iw).toFixed(1) + '" y="' + (8 - M.ay * 100 * M.iw * M.ar).toFixed(1) + '"/>' : ((ART.hatMinis || [])[n] || "");
+      sv.innerHTML = '<defs><g id="' + id + '">' + g + "</g></defs>";
       hatDone[id] = 1;
     }
     return id;
   }
+  function miniCount() { var n = 0; while ((ART.hatImgs || {})["mini/" + n]) n++; return n || (ART.hatMinis || []).length; }
   var DEF_CODE = "6b5142edboc";   // SnakeList's own green S when a species has no colours yet
   function slug(s) { return String(s || "").trim().toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-+|-+$/g, ""); }
   function addIcon(el, id) {
     if (!el || el.querySelector(":scope > .xm-spi")) return;
     var code = (SP && SP[id]) || DEF_CODE;
     var s = D.createElementNS(NS, "svg"); s.setAttribute("class", "xm-spi"); s.setAttribute("aria-hidden", "true"); s.setAttribute("viewBox", "0 0 24 24");
-    var hn = (ART.hatMinis || []).length;
+    var hn = miniCount();
     s.innerHTML = '<use href="#' + spSym(code) + '"/>' + (hn ? '<use href="#' + hatSym(hatIx(id, hn)) + '" transform="' + HAT_AT + '"/>' : "");
     el.insertBefore(s, el.firstChild);
   }

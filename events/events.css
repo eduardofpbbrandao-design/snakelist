@@ -1038,7 +1038,8 @@ html.sl-calm .sl-ev-doors > .sl-ev-door:not(.is-claimed):hover .leaf { transform
 /* the clock sits right after the title, not pushed against the arrow */
 @media (min-width: 761px) {
   .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-txt { flex: 0 1 auto; max-width: 42%; }
-  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-right { flex: 1 1 auto; align-items: flex-start; padding-left: clamp(16px, 4vw, 56px); }
+  /* (6 Dec 2026, Eduardo: "make the countdown more to the left") close up to the title, not out in the middle */
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-right { flex: 1 1 auto; align-items: flex-start; padding-left: 6px; }
   .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-lab { padding-left: 2px; }
   .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-right .sl-ev-clock.sl-ev-mini { margin: 0; }
   .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-when { padding-left: 2px; }

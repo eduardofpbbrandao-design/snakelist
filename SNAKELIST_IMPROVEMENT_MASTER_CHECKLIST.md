@@ -374,3 +374,16 @@ Owners: DESIGN, MAP, OPEN, 3D, XMAS, NY, PLUS, FEAT, VID helpers. Statuses: NOT 
 | I13 | Desktop + mobile, scrolling, touch targets, contrast, keyboard, performance; root-cause lag and repeated popups; keep collections, accounts, rewards, progress | IMPLEMENTED (v6.66): 320-1920 no sideways scroll, 44px targets, AA contrast, focus rings; mobile.js ALL PASSED; real iPhone not tested | all (H25, H26) |
 | I14 | Update film video (separate task) + web-ready cut | IMPLEMENTED: film v2 88.7 s + short + web cut + "Watch the update film" in What's new; Cabin exterior/new Plus/home to be re-filmed | VID (H27, VIDEO_CHECKLIST.md) |
 | I15 | Version + changelog per conventions; final report: changes + where, before/after screenshots, desktop/mobile tests, unfinished/blocked with exact reason | DONE: v6.66 + NEWS entry, deployed to main 6 Dec, artifact v320 | main, at release |
+
+## 6 Dec - Santa hats redesign + stocking/countdown/filters (J-rows, v6.67)
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| J1 | Completely redesign the Santa hats on the Christmas photos: realistic proportions, velvet, thick fluffy fur brim, pompom, folds, real light/shadow, perspective | FUNCTIONALLY TESTED: real 3D hats (three.js: velvet crown with sheen + folds, ~260k fur strands brim, fur pompom, contact shadow) rendered per photo; before/after sheets sent (scratchpad hats/hats-before-after-1/2.jpg) | tools/christmas/hat-render.html, tools/render_hats.mjs, tools/christmas/hats/ |
+| J2 | Hats adapt to each head: angle, perspective, sit on top, no floating, never over the eyes, not glued-on | IMPLEMENTED: every photo measured from zoomed grids; per photo x/y (head crown behind the eye), width, tilt, yaw, pitch, flip; lit/tinted from the photo; checked on composites + live page (desktop) | tools/christmas/photo-hats.json |
+| J3 | Inspect EVERY Christmas photo and every place a hat appears; drop photos that cannot take a convincing hat | DONE: 29 photos inspected; 23 hats; no hat on 6 (python/emerald boa/blurred cobra/rattlesnake wall tiles - head not visible or unclear; milksnake + coral snake - top-down heads). Species-name mini icons now use the same rendered hat. Logo S hat (drawn logo art) unchanged | xmas.js placePhotoHat/wallHats/hatSym |
+| J4 | Show before/after examples of several species | DONE: 8 species sent before deploying | chat |
+| J5 | Stocking: no presents, how it was before | DONE: back to the 4 Dec Cabin stocking on the tick, present removed; zoom comparison checked | tools/christmas_art.py stocking_tick |
+| J6 | Countdown more to the left | DONE: banner clock now right after the title on desktop (was pushed ~56px right); phones already left-aligned | events/events.css |
+| J7 | Filter things how they were before | DONE: v6.66 one-row filter pills removed; the big two-column filter boxes are back (phone: one column) - screenshots match v6.65 | snakelist-synced.html sl-ds7-css section 6 |
+| J8 | Version + NEWS | DONE: v6.67 | snakelist-synced.html |

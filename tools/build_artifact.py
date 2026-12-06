@@ -34,7 +34,7 @@ Artifact tool's `files` maps ({published path: source path}), at most 250 files 
     (events/ - countdown, Advent Calendar, seasonal achievements, subscription page, cursor), on unless --events off;
     tools/events_loader.js reads its switch through window.SL_PREVIEW_ON("events").
 """
-import io, json, os, re, shutil, sys, time, urllib.request
+import base64, io, json, os, re, shutil, sys, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1018,8 +1018,21 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
             for f in sorted(fs):
                 p = os.path.join(base, f)
                 rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
-                if rel != "christmas/index.html":  # (the website's redirect page)
-                    put(rel, src=p)
+                if rel == "christmas/index.html": continue  # (the website's redirect page)
+                # (6 Dec 2026) the rendered Santa hats (christmas/hats/*.webp, one per photo) would take the copy over its
+                # file limit: here they ride inside xmas.js instead, as data: URLs on XM_ART.hatImgs (xmas.js uses M.d first)
+                if rel.startswith("christmas/hats/"): continue
+                if rel == "christmas/xmas.js":
+                    js = open(p, encoding="utf-8").read()
+                    head, rest = js.split("\n", 1)
+                    assert head.startswith("window.XM_ART=") and head.endswith(";")
+                    art = json.loads(head[len("window.XM_ART="):-1])
+                    for M in (art.get("hatImgs") or {}).values():
+                        hp = os.path.join(ROOT, "christmas", "hats", M["f"])
+                        if os.path.isfile(hp): M["d"] = "data:image/webp;base64," + base64.b64encode(open(hp, "rb").read()).decode("ascii")
+                    put(rel, data="window.XM_ART=" + json.dumps(art, separators=(",", ":")) + ";\n" + rest)
+                    continue
+                put(rel, src=p)
         previews.append({"key": "xmas", "label": "Christmas preview", "about": "Christmas look + Christmas Cabin", "on": christmas_default})
     # the events preview (events/ - countdown, Advent Calendar, seasonal achievements, subscription page, cursor)
     if os.path.isfile(os.path.join(ROOT, "events", "core.js")):

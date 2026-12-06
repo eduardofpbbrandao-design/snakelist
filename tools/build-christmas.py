@@ -121,6 +121,8 @@ def write_art():
         # photo from its id): the photo hats (with fur filters) and the species icons' light versions
         "hatSvgs": [art.hat_variant(i, "xmp%d" % i) for i in range(len(art.HAT_VARIANTS))],
         "hatMinis": [art.hat_variant(i, "xmi%d" % i, detail=False) for i in range(len(art.HAT_VARIANTS))],
+        # (6 Dec 2026) the photo hats are real rendered hats now: tools/christmas/hats/<key>.webp (copied to christmas/hats/), made by tools/render_hats.mjs
+        "hatImgs": json.load(open(os.path.join(SRC_THEME, "hats", "hats.json"), encoding="utf-8")),
         "photoHats": {k: v for k, v in json.load(open(os.path.join(SRC_THEME, "photo-hats.json"), encoding="utf-8")).items() if not k.startswith("_")},
         "cabin": cab.cabin_data(),
     }
@@ -257,7 +259,9 @@ def main():
         q = os.path.join(OUT, f)
         shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
     for f in sorted(os.listdir(SRC_THEME)):
-        if f in ("xmas.js", "xmas.css", "cabin.js", "cabin.css", "tasks.js", "tasks.css", "photo-hats.json") or f.startswith("xmas-cabin") or f.endswith(".png") or f.startswith("xmas-logo-"): continue
+        if f in ("xmas.js", "xmas.css", "cabin.js", "cabin.css", "tasks.js", "tasks.css", "photo-hats.json", "hat-render.html") or f.startswith("xmas-cabin") or f.endswith(".png") or f.startswith("xmas-logo-"): continue
+        # (the rendered Santa hats - tools/render_hats.mjs keeps them in tools/christmas/hats/)
+        if os.path.isdir(os.path.join(SRC_THEME, f)): shutil.copytree(os.path.join(SRC_THEME, f), os.path.join(OUT, f), ignore=shutil.ignore_patterns("hats.json")); continue
         shutil.copy2(os.path.join(SRC_THEME, f), os.path.join(OUT, f))
     write_art()
     events_hat()

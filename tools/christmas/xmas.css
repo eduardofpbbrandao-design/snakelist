@@ -83,11 +83,10 @@ html.xm .sl-hero .hero-copy, html.xm .sl-hero .hero-below { z-index: 2; }
 html.xm .xm-phat { position: absolute; pointer-events: none; z-index: 0; }
 html.xm .xm-phat[hidden] { display: none; }
 /* toned a touch to the photo's soft light, so it looks worn in the picture rather than pasted on it */
-html.xm .xm-phat svg { position: absolute; overflow: visible; filter: brightness(.94) saturate(.92) drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+html.xm .xm-phat img, html.xm .xm-what img { position: absolute; max-width: none; display: block; user-select: none; -webkit-user-drag: none; } /* (the real hat carries its own shadow and the photo's light) */
 /* the opening's photo wall: a hat on every tile's snake, inside the tile (so it fades in with the photo, above it) */
 html.xm .photo-wall .ph { position: relative; }
 html.xm .xm-what { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
-html.xm .xm-what svg { position: absolute; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
 
 /* ============ a tiny Santa-hat snake by each snake's name ============ */
 html.xm .xm-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
