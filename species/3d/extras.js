@@ -1948,7 +1948,7 @@ export function create(V) {
     const circ = info.tree && info.tree.userData.circuit, sea = !!(P.scene && P.scene.kind === 'sea');
     // how far the centre line is above what the belly rests on, and the head held up a little as it goes
     const off = new Float32Array(N), lift = new Float32Array(N);
-    for (let i = 0; i < N; i++) { const x = i * dx; off[i] = F.Hh(x) * F.bf; lift[i] = circ ? 0 : F.Hh(Hl * 0.6) * 0.55 * (1 - sstep(Hl * 1.5, Hl * 4, x)); }
+    for (let i = 0; i < N; i++) { const x = i * dx; off[i] = F.Hh(x) * F.bf; lift[i] = 0; } // (v6.68: the head no longer rises as it sets off and drops as it stops - it slides along the ground)
     // the resting line (what the belly lies on), tail to head, at the body's own spacing: the trail starts as this
     const rf = new Float32Array(N * 3); for (let i = 0; i < N; i++) for (let c = 0; c < 3; c++) rf[i * 3 + c] = R.rc[i * 3 + c] - R.rU[i * 3 + c] * off[i];
     // F50 (Eduardo: "when the snake is moving it is very glitchy"): measured frame by frame, the head tipped up and down by up
@@ -3049,7 +3049,7 @@ export function create(V) {
         idle.flickD = 0.55 + Math.random() * 0.6; idle.fo = { w: 2.4 + Math.random() * 2.4, r: 0.7 + Math.random() * 0.3 };
         idle.flickAt = t + (again ? 250 + Math.random() * 400 : 3500 + Math.random() * 7000); }
     }
-    // a slight lift and turn of the head, now and then (High detail only)
+    // a slight turn of the head, now and then, on the ground (High detail only)
     if (V.quality === 'low' || !V.info || V.info.tree || parked) return;
     // (v6.20: no new turn of the head while you are turning the view)
     if (!idle.head && t > idle.next && !(V.controls && V.controls.st.dragging)) { ensureRig(); if (rig) idle.head = { t0: t, yaw: (Math.random() < 0.5 ? -1 : 1) * (0.08 + Math.random() * 0.1), dur: 2600 }; }
@@ -3057,7 +3057,7 @@ export function create(V) {
       const R = rig, u = (t - idle.head.t0) / idle.head.dur;
       if (u >= 1) { idle.head = null; R.release(); idle.next = t + 7000 + Math.random() * 7000; return; }
       const F = V.info.F, is = Math.min(R.N - 2, Math.round((F.Hl * 4.5) / R.dx)), th = R.rth.slice(), ys = R.restY.slice(), e = Math.sin(Math.PI * sstep(0, 1, u));
-      for (let i = 0; i < is; i++) { const k = Math.pow(1 - i / is, 1.5); th[i] += idle.head.yaw * e * k; ys[i] += F.Hl * 0.07 * e * k; }
+      for (let i = 0; i < is; i++) { const k = Math.pow(1 - i / is, 1.5); th[i] += idle.head.yaw * e * k; } // (v6.68, Eduardo: "the animations still make you jump and fall" - the head only turns along the ground; it no longer rises and drops)
       R.setPose(R.integrate(th, is, R.rc[is * 3], R.rc[is * 3 + 2], ys)); R.apply(true);
     }
   }

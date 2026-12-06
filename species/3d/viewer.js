@@ -952,7 +952,10 @@ function makePose(P, F, seed) {
   if (special && special.drape) { const d = special.drape, tr = (u, v) => { const x = u - cx, z = v - cz; return [x * Math.cos(rot) - z * Math.sin(rot), x * Math.sin(rot) + z * Math.cos(rot)]; }; d.a = tr(d.u0, 0); d.b = tr(d.u1, 0); }
   const at = (x) => { const f = clamp(x / ds, 0, N - 1.0001), i = Math.floor(f), t = f - i; return [lerp(pts[i][0], pts[i + 1][0], t), lerp(pts[i][1], pts[i + 1][1], t)]; };
   // a slight lift of the head and neck off the ground (in head heights)
-  const lift = (pose.lift != null ? pose.lift : 0.35) * F.Hh(F.Hl * 0.6) * 2, liftLen = F.Hl * (pose.liftLen || 2.6);
+  // v6.68 (Eduardo: "the snake must always rest on the ground"): on the ground (wave, stack, litter...) the head and neck lie
+  // on the ground (or on its own coils) - no lift. A held-up head dropped onto the ground the moment the snake set off and
+  // rose again when it came back to rest: a jump and fall. Only a snake reaching out along a branch holds its head up.
+  const lift = pose.kind === 'branch' ? (pose.lift != null ? pose.lift : 0.35) * F.Hh(F.Hl * 0.6) * 2 : 0, liftLen = F.Hl * (pose.liftLen || 2.6);
   // drape: wherever the body crosses a part laid down before it (the tail end is laid first), it rests
   // on top of it; the rise and fall are smoothed so the body bends over the coil like a real one
   const E = new Float32Array(N);
@@ -3861,7 +3864,9 @@ const SPECIES_LOOK = {
   // v6.45 (beside six research-grade iNaturalist photos each): the copperhead's crossbands chestnut, not brick red, on a
   // pinkish tan that is not near-white; the reticulated python's head olive-gold, not yellow, its eye line thin
   'agkistrodon-contortrix': { h: {}, colors: { dorsal: '#b28866', lateral: '#ae8664', sat: 0.95 }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch') Object.assign(l, { color: '#7a4a2e', edgeColor: '#4e2c1a', h0: 0.07, h1: 1.9, len: 0.95, edge: 0.1 }); else if (l.type === 'cap') l.color = '#a8784e'; } }, // (pass 2: the hourglass pinched to a narrow waist over the spine, broad on the flanks)
-  'malayopython-reticulatus': { h: {}, patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'cap') l.color = '#8e7446'; if (l.type === 'line' && l.color === '#120c06') l.wid = Math.min(l.wid, 0.016); } } },
+  // v6.68: a heavier body (ld 27, was 32: an adult retic is as thick as a man's thigh at 4-5 m), a darker olive-brown ground
+  // (it read pale straw from any distance) and the pale flank diamonds big enough to be seen beside the black net
+  'malayopython-reticulatus': { h: {}, body: { ld: 27 }, colors: { dorsal: '#6f5b38', lateral: '#7c6640' }, patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'cap') l.color = '#8e7446'; if (l.type === 'line' && l.color === '#120c06') l.wid = Math.min(l.wid, 0.016); if (l.type === 'blotch' && l.mirror && l.color === '#f4f4f0') Object.assign(l, { wid: 0.16, len: 0.4 }); } } },
   'dendroaspis-polylepis': { h: { iris: '#2c2a24', irisInner: '#3e3a30', irisDark: 1 } }, // (v6.45: a black mamba's eye is dark, not pale-ringed; pass 2: irisDark - it was still lifted to a pale ring)
   // eastern green mamba: a slightly yellower leaf green (it was emerald) and an olive-green iris, not a yellow ring
   // F49: the gaboon viper's pale back rectangles are buff to pinkish-tan in its photos, not near-white (they glared cream-white)
@@ -3938,7 +3943,12 @@ const SPECIES_LOOK = {
   'heterodon-platirhinos': { h: { iris: '#5e4630', irisInner: '#7c5e3e', irisDark: 1, lw: 1.3 }, body: { hn: 1.25 }, colors: { dorsal: '#9c7d4e', lateral: '#a08250', belly: '#a8a094' } },
   // California and eastern kingsnakes: the lips were black - in photos the lip scales are white to cream with black
   // sutures between them (barred lips), the chin white
-  'lampropeltis-californiae': { h: { lips: 'barred', lipColor: '#ebe7da', barColor: '#141210' } },
+  // v6.68 (beside its SnakeList photo - a brown-and-cream adult - and the pale-banded morph): the bands widen low on the
+  // flanks and are narrowest over the spine, each band scale dark-edged so a band reads as a row of pale scales (they
+  // were clean even white rings); the ground a very dark chocolate brown, not jet black; body fuller (ld 33, was 38)
+  'lampropeltis-californiae': { h: { lips: 'barred', lipColor: '#ebe5cf', barColor: '#1a1210' }, body: { ld: 33 },
+    colors: { dorsal: '#2b1e18', lateral: '#2f211a', belly: '#2b1e18', scaleEdge: { color: '#140c08', k: 0.45 } },
+    patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'band') Object.assign(l, { color: '#ebe4c6', dorsalWide: -0.35, len: 0.34, warp: 0.35 }); if (l.type === 'line') l.color = '#ebe4c6'; } } },
   'lampropeltis-getula': { h: { lips: 'barred', lipColor: '#e9e4d2', barColor: '#141210' } },
   // cottonmouth: the body read as wet grey plastic with the crossbands hardly showing; in photos adults are olive-brown with
   // dark, broad hourglass crossbands still visible (paler-centred on the flanks), a dull skin, and a dark cheek stripe from the
@@ -4107,8 +4117,8 @@ const AUTO_FIX = {
       { type: 'blotch', t: [0.06, 0.95], count: 90, a: 0, wid: 0.03, len: 0.7, shape: 'rect', color: '#f0f0e8', jit: 0.1, skip: 0.35 }] },
   // green tree python: a yellower lime green (it was a deep saturated green) with a broken line of white scales down the
   // spine and only a few white scales on the flanks (they were scattered big spots)
-  'morelia-viridis': { d: '#68b42c', lat: '#72ba30', t: 'uniform',
-    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 80, a: 0, wid: 0.03, len: 0.6, shape: 'rect', color: '#f0f0e8', jit: 0.15, skip: 0.35 },
+  'morelia-viridis': { d: '#84b626', lat: '#8cbc2a', t: 'uniform', // (v6.68: its photo samples a yellow-lime green, hue ~65 deg; the render read a deep leaf green)
+    pat: [{ type: 'blotch', t: [0.06, 0.95], count: 72, a: 0, wid: 0.032, len: 0.32, shape: 'round', color: '#f0f0e8', jit: 0.3, sj: 0.3, skip: 0.4 }, // (v6.68: short groups of white scales on the spine, not long dashes)
       { type: 'blotch', t: [0.06, 0.95], count: 30, a: 0.3, mirror: true, alt: true, wid: 0.025, len: 0.4, shape: 'round', color: '#f0f0e8', jit: 0.4, skip: 0.6 }] },
   'naja-haje': { d: '#3a2e24', lat: '#3e3226', h: { iris: '#2a221c', irisInner: '#4a3a2c' } }, // Egyptian cobra: dark brown to near-black, dark eyes
 };
@@ -4125,8 +4135,30 @@ const CORAL_HEAD = new Set(['micrurus-tener', 'micrurus-diastema', 'micrurus-bro
   'micrurus-elegans', 'micrurus-laticollaris', 'micrurus-limbatus', 'micrurus-latifasciatus', 'micrurus-ephippifer', 'micrurus-bernadi',
   'micrurus-proximans', 'micrurus-tamaulipensis', 'micrurus-stewarti', 'micrurus-stuarti', 'micrurus-clarki', 'micrurus-mosquitensis',
   'micrurus-ruatanus', 'micrurus-pachecogili', 'micrurus-latifasciatus', 'micruroides-euryxanthus']);
+// v6.68 (Eduardo: "wrong amount of patterns"): a generated profile took its number of marks from its length only
+// (tools/auto_models.py: 22 + L^0.3 x 14, so every 1 m snake had about 36 marks, a copperhead 28 crossbands where it has
+// 10-18). Where the genus has a well-known usual count of dorsal marks (blotches, saddles, crossbands, rings or chevrons,
+// counted from the neck to the tail tip, as in field guides), that count is used instead - only for profiles whose count
+// is still the length formula's (hand-set and curated counts stay). Typical mid-range values, not per-species counts.
+const GENUS_MARKS = { agkistrodon: 14, crotalus: 32, sistrurus: 38, bothrops: 22, bothrocophias: 20, porthidium: 22, atropoides: 22, metlapilcoatlus: 22,
+  cerrophidion: 30, lachesis: 30, gloydius: 32, calloselasma: 26, deinagkistrodon: 22, protobothrops: 40, ovophis: 34, hypnale: 30, bitis: 20,
+  daboia: 26, macrovipera: 34, montivipera: 40, echis: 32, cerastes: 32, pseudocerastes: 26, causus: 26,
+  pantherophis: 36, pituophis: 50, lampropeltis: 26, arizona: 50, bogertophis: 34, senticolis: 50, elaphe: 32, heterodon: 26, nerodia: 30,
+  python: 34, morelia: 50, antaresia: 52, liasis: 40, boa: 24, epicrates: 36, chilabothrus: 50, corallus: 36, eunectes: 50, eryx: 36, candoia: 40,
+  acrantophis: 30, bungarus: 26, micrurus: 20, micruroides: 14, laticauda: 36, hydrophis: 46, aipysurus: 32, boiga: 40, lycodon: 22, dasypeltis: 50,
+  oligodon: 18, telescopus: 32, leptodeira: 32, dipsas: 18, sibon: 22, imantodes: 36, oxyrhopus: 16, erythrolamprus: 16, xenodon: 16,
+  acanthophis: 45, aspidites: 50, hemachatus: 40, aspidelaps: 26, vermicella: 60, simoselaps: 40, lystrophis: 16 };
+const MARK_K = { blotch: 1, saddle: 1, diamond: 0.75, hourglass: 0.8, rblotch: 0.85, daboia: 0.7, echis: 0.9, trap: 0.6, esaddle: 0.85, rings: 0.9, boa: 0.55,
+  xband: 0.75, hourglass2: 0.5, chain: 0.6, net: 0.8, chevron: 0.7, zigzag: 1, band: 0.7, coral: 0.55, tricolor: 0.55, carpet: 0.75, irregular: 0.8,
+  tsaddle: 0.7, rhomb: 1, chevronF: 0.9, nerodia: 0.85, ocelli: 0.9 };
+const lenMarks = (L) => [Math.round(22 + Math.pow(L, 0.3) * 14), Math.floor(22 + Math.pow(L, 0.3) * 14 + 0.5)].map((v) => Math.max(14, Math.min(70, v)));
+function genusMarks(p, id) {
+  const a = p && p.auto; if (!a || !a.n || !MARK_K[a.t] || AUTO_FIX[id] && AUTO_FIX[id].n != null) return p;
+  const g = String(id || '').split('-')[0], want = GENUS_MARKS[g]; if (!want || want < 4 || !lenMarks(a.L).includes(a.n)) return p;
+  return Object.assign({}, p, { auto: Object.assign({}, a, { n: Math.max(4, Math.round(want / MARK_K[a.t])), nG: 1 }) });
+}
 function withLook(p, id) {
-  p = fixAuto(p, id);
+  p = genusMarks(fixAuto(p, id), id);
   if (p && p.auto && !p.auto.ps && !String(p.auto.x || '').includes('f')) { const tp = treePose(id); if (tp) p = Object.assign({}, p, { auto: Object.assign({}, p.auto, { ps: tp }) }); } // H11: tree snakes in a tree
   if (p && p.auto && p.auto.t === 'coral' && CORAL_HEAD.has(id) && !p.auto.ch) { p = JSON.parse(JSON.stringify(p)); p.auto.ch = id === 'micruroides-euryxanthus' ? '#efeee6' : 1; }
   const L = SPECIES_LOOK[id]; if (!L || !p) return p;
