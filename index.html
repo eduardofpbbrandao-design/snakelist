@@ -15565,6 +15565,37 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       else setTimeout(() => go(0), 0);
     }
   } catch (err) {}
+  // v6.68 checklist bookmarks (Bookmarks > Checklist): the search, every filter and the sort, read and put back while the page
+  // is open - the same fields (and the same checks) as the Back restore above
+  window.SL_CK_SNAP = () => ({ query, typeFilter, continentFilters, countryFilters, familyFilters, placeFilters, cityFilters, habitatFilters,
+    popularOnly, uncommonOnly, exoticOnly, venomousOnly, nonVenomousOnly, constrictorOnly, nonConstrictorOnly, invasiveOnly, commonOnly, rareOnly,
+    snakeEaterOnly, noPhotoOnly, extinctOnly, harmfulOnly, harmlessOnly, mineFollow, mineWish, mineSeen, traitFilters,
+    newSpOnly, hasPhotoOnly, mineNotSeen, consFilters, originFilter, lenMin, lenMax, lenUnknown, sort: SORT });
+  window.SL_CK_APPLY = (f) => {
+    if (!f || typeof f !== "object") return false;
+    const A = (v) => Array.isArray(v) ? v.slice() : [], B = (v) => v === true, N = (v) => typeof v === "number" && isFinite(v) && v >= 0 ? v : null;
+    query = typeof f.query === "string" ? f.query : ""; typeFilter = typeof f.typeFilter === "string" ? f.typeFilter : "All";
+    continentFilters = A(f.continentFilters); countryFilters = A(f.countryFilters); familyFilters = A(f.familyFilters);
+    placeFilters = A(f.placeFilters); cityFilters = A(f.cityFilters); habitatFilters = A(f.habitatFilters);
+    popularOnly = B(f.popularOnly); uncommonOnly = B(f.uncommonOnly); exoticOnly = B(f.exoticOnly); venomousOnly = B(f.venomousOnly);
+    nonVenomousOnly = B(f.nonVenomousOnly); constrictorOnly = B(f.constrictorOnly); nonConstrictorOnly = B(f.nonConstrictorOnly);
+    invasiveOnly = B(f.invasiveOnly); commonOnly = B(f.commonOnly); rareOnly = B(f.rareOnly); snakeEaterOnly = B(f.snakeEaterOnly);
+    noPhotoOnly = B(f.noPhotoOnly); extinctOnly = B(f.extinctOnly); harmfulOnly = B(f.harmfulOnly); harmlessOnly = B(f.harmlessOnly);
+    mineFollow = B(f.mineFollow); mineWish = B(f.mineWish); mineSeen = B(f.mineSeen);
+    newSpOnly = B(f.newSpOnly); hasPhotoOnly = B(f.hasPhotoOnly); mineNotSeen = B(f.mineNotSeen); consFilters = A(f.consFilters);
+    originFilter = f.originFilter === "native" || f.originFilter === "introduced" ? f.originFilter : ""; lenMin = N(f.lenMin); lenMax = N(f.lenMax); lenUnknown = B(f.lenUnknown);
+    if (consFilters.length) setTimeout(() => consLoad(), 0);
+    const si = document.getElementById("search"); if (si) si.value = query;
+    [["len-min", lenMin], ["len-max", lenMax]].forEach((x) => { const e = document.getElementById(x[0]); if (e) e.value = x[1] == null ? "" : x[1]; });
+    const lu = document.getElementById("len-unk"); if (lu) lu.checked = lenUnknown;
+    const srt = typeof f.sort === "string" && (f.sort === "default" || SORTERS[f.sort]) ? f.sort : "default";
+    const ss = document.getElementById("sl-sort");
+    if (ss && ss.tagName === "SELECT") { ss.value = srt; const sb = ss.parentNode && ss.parentNode.querySelector("button.sl-sort"), op = ss.options[ss.selectedIndex]; if (sb && op) sb.textContent = op.textContent; }
+    if (window.SL_SET_TRAITS) window.SL_SET_TRAITS(A(f.traitFilters)); else traitFilters = A(f.traitFilters);
+    if (window.SL_SET_SORT) window.SL_SET_SORT(srt); // (both refresh the list)
+    refresh();
+    return true;
+  };
   // where you are in each list, noted while it is on screen (hiding it for the map lets the
   // browser jump to the top before anything else hears about the switch)
   // (v4.66: the one round back-to-top button further down replaces the old "Top" one that sat under it)
@@ -20219,6 +20250,17 @@ window.SL_GEO_READY = new Promise(function (res) {
     ctx.strokeStyle = lineColor;
     ctx.lineWidth = lineW(0);
     ctx.lineJoin = "round";
+    // v6.68 (Eduardo: "the species heatmap doesn't have a good border around countries"): over the heatmap's greens the one
+    // dark see-through line vanished on the dark shades and drew no coast at all. Now a cased line - a fine light line in a
+    // thin dark edge - stroked ONCE over the whole outline path (so shared borders are not doubled), the same width at every
+    // zoom: it reads on the palest and the darkest greens, on the greys and along the coast.
+    if (heatNow && window.SL_HEAT_LINE && dCover < 1) {
+      var hcN = document.documentElement.getAttribute("data-sl-theme") === "dark", hcS = window.SL_MAP_SAT || OVB;
+      ctx.save(); ctx.globalAlpha = 1 - dCover; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.strokeStyle = hcN || hcS ? "rgba(0,10,4,0.62)" : "rgba(16,42,24,0.55)"; ctx.lineWidth = 2.1; STROKE();
+      ctx.strokeStyle = hcN ? "rgba(226,240,220,0.9)" : "rgba(250,252,246,0.94)"; ctx.lineWidth = 0.85; STROKE();
+      ctx.restore();
+    } else
     if (dCover < 1) { ctx.save(); ctx.globalAlpha = 1 - dCover; lineHalo(ctx); STROKE(); ctx.restore(); }
     // the picked country: the same line, just thicker, along exactly the same outline
     // (not while a snake's colours show: only its range is marked then - v5.78)
@@ -21024,7 +21066,13 @@ window.SL_GEO_READY = new Promise(function (res) {
   // tapped state, or else the picked country - gets one bright gold border (a dark edge under it so it reads on pale and
   // dark greens, on the heatmap and on the satellite photo), drawn last so nothing covers it. Its colour is left alone.
   // (not while a snake's range shows: only that range is marked then, as before)
-  var PICK_RING = "#ffc81e";
+  // v6.68 (Eduardo: "when clicking a country the border should not be thick and yellow"): a thin, clean line in the map's own
+  // colours instead - SnakeList's dark green edged in white on the light plain map; near-white edged in dark green on the
+  // dark map, the heatmap's greens and the satellite photo (a little wider than their own fine white borders). About 1.5-2
+  // px, the same at every zoom.
+  var PICK_COLS = { light: { core: "#1b412b", edge: "rgba(250,252,246,0.95)" }, dark: { core: "#f6faf1", edge: "rgba(0,14,6,0.72)" } };
+  function pickCols() { return PICK_COLS[document.documentElement.getAttribute("data-sl-theme") === "dark" || window.SL_HEAT_LINE || window.SL_MAP_SAT || OVB ? "dark" : "light"]; }
+  var PICK_RING = PICK_COLS.light.core;
   var _prBox = { c: null, b: null };
   function drawPickRing(to) {
     if (areaShow || !POLY || !POLY.length) return;
@@ -21040,16 +21088,17 @@ window.SL_GEO_READY = new Promise(function (res) {
       P = LASTP; traced = !P;
     } else return;
     if (!P && !traced) return;
-    var w = lineW(0);
+    var w = lineW(0), pc = pickCols();
     ctx.save();
     ctx.lineJoin = "round"; ctx.lineCap = "round";
-    ctx.strokeStyle = "rgba(18,40,20,0.62)"; ctx.lineWidth = w + 3.4;
+    ctx.strokeStyle = pc.edge; ctx.lineWidth = w + 2.2;
     if (P) ctx.stroke(P); else ctx.stroke();
-    ctx.strokeStyle = PICK_RING; ctx.lineWidth = w + 1.5;
+    ctx.strokeStyle = pc.core; ctx.lineWidth = w + (pc === PICK_COLS.dark ? 0.9 : 0.6);
     if (P) ctx.stroke(P); else ctx.stroke();
     ctx.restore();
   }
   window.SL_MAP_PICK_RING = PICK_RING; // (the map tests look for this colour)
+  window.SL_MAP_PICK_COLS = PICK_COLS; window.SL_MAP_PICK_CORE = function () { return pickCols().core; };
 
   // which of the shown states/provinces holds this lon/lat (even-odd, so holes such as
   // Brasilia's district inside Goias go to the right state)
@@ -29864,7 +29913,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // quiz score, badges and photos. The account in use lives in localStorage as always; the
   // others are put away in IndexedDB and swapped back in (then a reload) when you switch.
   var ACCT_KEYS = ["sl-photo-chosen", "sl-photo-sent", "sl-sx-name", /* (v6.63: the chosen card photos, photos sent, the posting nickname) */ "sl-web-state", "sl-favs", "sl-follow-meta", "sl-pinned", "sl-quiz-correct", "sl-quiz-wrong", "sl-badges", "sl-interests", "sl-ach-dates", "sl-ach-seen", "sl-ach-acts", "sl-ach-show",
-    "sl-google", "sl-gtoken", "sl-sync-base", "sl-sync-photos", "sl-last-sync", "sl-nearme" /* See near me: kept per account, never synced */, "sl-map-bookmarks" /* G22: map bookmarks */], ACCT_PRE = ["sl-sighting-photos:", "sl-sighting-photo:", "sl-quiz-"];
+    "sl-google", "sl-gtoken", "sl-sync-base", "sl-sync-photos", "sl-last-sync", "sl-nearme" /* See near me: kept per account, never synced */, "sl-map-bookmarks" /* G22: map bookmarks */, "sl-ck-bookmarks" /* v6.68: checklist bookmarks */], ACCT_PRE = ["sl-sighting-photos:", "sl-sighting-photo:", "sl-quiz-"];
   function isAcctKey(k) { return ACCT_KEYS.indexOf(k) >= 0 || ACCT_PRE.some(function (p) { return k.indexOf(p) === 0; }); }
   function idbStore(mode, fn) {
     return new Promise(function (res, rej) {
@@ -30083,6 +30132,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   var CABINKV = { "sl-xmas-cabin-state": 1 };
   KV.push("sl-xmas-cabin-state");
   KV.push("sl-map-bookmarks"); // G22: the map bookmarks follow the account (the whole list, like the pins)
+  KV.push("sl-ck-bookmarks"); // v6.68: the checklist bookmarks (Bookmarks > Checklist) too
   function mergeCabin(l, r) {
     var a = null, b = null; try { a = JSON.parse(l || "null"); } catch (e) {} try { b = JSON.parse(r || "null"); } catch (e) {}
     if (!a || typeof a !== "object") return b ? JSON.stringify(b) : null;
@@ -32028,16 +32078,25 @@ window.SL_welcome = function (u, back) {
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 0 1 1-1z"></path></svg>';
   var TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>';
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function load() {
-    var a = []; try { a = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
-    return Array.isArray(a) ? a.filter(function (b) { return b && b.id && b.view && typeof b.view.lon === "number"; }).slice(0, MAX) : [];
+  // v6.68 (Eduardo: "make the bookmarks also be usable in homescreen so in bookmarks theres 2 tabs of the map and one of the
+  // checklist"): two kinds of bookmark, each its own list and key - "map" (sl-map-bookmarks, as before: same format) and
+  // "ck" (sl-ck-bookmarks: the Species Checklist's search, filters and sort, put back with SL_CK_APPLY)
+  var CKKEY = "sl-ck-bookmarks", kind = "map";
+  function keyOf(k) { return (k || kind) === "ck" ? CKKEY : KEY; }
+  function load(k) {
+    k = k || kind;
+    var a = []; try { a = JSON.parse(localStorage.getItem(keyOf(k)) || "[]"); } catch (e) {}
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (b) { return b && b.id && (k === "ck" ? b.f && typeof b.f === "object" : b.view && typeof b.view.lon === "number"); }).slice(0, MAX);
   }
-  function store(a) { try { if (a.length) localStorage.setItem(KEY, JSON.stringify(a)); else localStorage.removeItem(KEY); return true; } catch (e) { return false; } }
+  function store(a, k) { try { if (a.length) localStorage.setItem(keyOf(k), JSON.stringify(a)); else localStorage.removeItem(keyOf(k)); return true; } catch (e) { return false; } }
   function when(t) { try { return new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } }
   function onMap() { return D.body.classList.contains("tab-map"); }
   function mapReady() { return !!(window.SL_MAP_BM && window.SL_MAP_BM.ready()); }
   function pressed(id) { var b = D.getElementById(id); return !!(b && b.getAttribute("aria-pressed") === "true"); }
   function styleNow() { var b = D.querySelector("#layers-pop button.on[data-style]"); return b ? b.getAttribute("data-style") : null; }
+  var CK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"></path></svg>';
+  var MAP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"></path><path d="M9 4v13.5M15 6.5V20"></path></svg>';
 
   // ---- the panel ----
   var sheet = D.createElement("div");
@@ -32045,12 +32104,16 @@ window.SL_welcome = function (u, back) {
   sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-labelledby", "bm-h");
   sheet.innerHTML = '<div class="bm-card">' +
     '<div class="bm-head"><h2 id="bm-h">' + ICON + 'Bookmarks</h2><button type="button" class="bm-x" id="bm-close" aria-label="Close bookmarks">&times;</button></div>' +
+    '<div class="bm-tabs" role="tablist" aria-label="Kind of bookmark">' +
+    '<button type="button" role="tab" class="bm-tab" id="bm-tab-map" data-k="map" aria-controls="bm-body">' + MAP_ICON + '<span>Map</span><span class="bm-tn"></span></button>' +
+    '<button type="button" role="tab" class="bm-tab" id="bm-tab-ck" data-k="ck" aria-controls="bm-body">' + CK_ICON + '<span>Checklist</span><span class="bm-tn"></span></button></div>' +
+    '<div class="bm-body" id="bm-body" role="tabpanel">' +
     '<p class="bm-sub" id="bm-sub"></p>' +
-    '<div class="bm-acts"><button type="button" class="bm-add" id="bm-add"></button><button type="button" class="bm-pick" id="bm-pick" aria-pressed="false">Choose to delete</button></div>' +
+    '<div class="bm-acts"><button type="button" class="bm-add" id="bm-add"></button><button type="button" class="bm-pick" id="bm-pick" aria-pressed="false">Delete</button></div>' +
     '<p class="bm-note" id="bm-note" role="status" aria-live="polite"></p>' +
     '<ul class="bm-list" id="bm-list" aria-label="Saved bookmarks"></ul>' +
     '<div class="bm-delbar" id="bm-delbar" hidden><span id="bm-delcount"></span><button type="button" id="bm-del-cancel">Cancel</button><button type="button" class="bm-danger" id="bm-del" disabled>Delete</button></div>' +
-    '</div>';
+    '</div></div>';
   D.body.appendChild(sheet);
   var toast = D.createElement("div"); toast.className = "bm-toast"; toast.id = "bm-toast"; toast.hidden = true; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
   D.body.appendChild(toast);
@@ -32062,38 +32125,93 @@ window.SL_welcome = function (u, back) {
     clearTimeout(noteT); note.innerHTML = html || "";
     if (ms) noteT = setTimeout(function () { note.innerHTML = ""; lastDeleted = null; }, ms);
   }
+  // ---- the checklist: what is picked now, in words ----
+  var CK_FLAGS = [["venomousOnly", "Venomous"], ["nonVenomousOnly", "Non-venomous"], ["harmfulOnly", "Harmful"], ["harmlessOnly", "Harmless"],
+    ["constrictorOnly", "Constrictors"], ["nonConstrictorOnly", "Not constrictors"], ["popularOnly", "Popular"], ["uncommonOnly", "Uncommon"],
+    ["exoticOnly", "Exotic"], ["commonOnly", "Common"], ["rareOnly", "Rare"], ["invasiveOnly", "Invasive"], ["snakeEaterOnly", "Snake eaters"],
+    ["newSpOnly", "Newly described"], ["hasPhotoOnly", "With photos"], ["noPhotoOnly", "No photo"], ["extinctOnly", "Extinct"],
+    ["mineSeen", "My sightings"], ["mineNotSeen", "Not seen yet"], ["mineWish", "Want to see"], ["mineFollow", "Following"]];
+  function ckParts(f) {
+    var out = [], ck = window.SL_CK;
+    if (f.query) out.push("“" + f.query + "”");
+    if (f.typeFilter && f.typeFilter !== "All") out.push(f.typeFilter);
+    (f.familyFilters || []).forEach(function (x) { out.push(x); });
+    (f.continentFilters || []).forEach(function (x) { out.push(x); });
+    (f.countryFilters || []).forEach(function (x) { out.push(window.SL_DISPLAY_NAME ? window.SL_DISPLAY_NAME(x) : x); });
+    (f.placeFilters || []).forEach(function (x) { out.push(ck && ck.placeName ? ck.placeName(x) : String(x)); });
+    (f.cityFilters || []).forEach(function (x) { if (x && x.name) out.push(x.name); });
+    (f.habitatFilters || []).forEach(function (x) { var n = typeof x === "number" && ck && ck.habitatName ? ck.habitatName(x) : String(x); if (n) out.push(n); });
+    CK_FLAGS.forEach(function (p) { if (f[p[0]] === true) out.push(p[1]); });
+    if (f.originFilter) out.push(f.originFilter === "native" ? "Native" : "Introduced");
+    (f.traitFilters || []).forEach(function (k) { var t = (window.SL_TRAIT_LIST ? window.SL_TRAIT_LIST() : []).filter(function (x) { return x.key === k; })[0]; out.push(t ? t.label : k); });
+    (f.consFilters || []).forEach(function (x) { out.push(String(x)); });
+    if (f.lenMin != null || f.lenMax != null) out.push("Length " + (f.lenMin != null ? f.lenMin : "") + "–" + (f.lenMax != null ? f.lenMax : ""));
+    return out;
+  }
+  function sortName(k) { var s = $("sl-sort"), o = s && [].filter.call(s.options, function (x) { return x.value === k; })[0]; return o ? o.textContent : ""; }
+  function ckName(f) {
+    var p = ckParts(f), n = p.length > 3 ? p.slice(0, 3).join(" · ") + " +" + (p.length - 3) : p.join(" · ");
+    return n || "All snakes";
+  }
+  function ckCount() {
+    if (!window.SL_PASSER) return null;
+    var pass = window.SL_PASSER(), n = 0; [].forEach.call(D.querySelectorAll(".card[data-id]"), function (c) { if (pass(c)) n++; }); return n;
+  }
+  function itemHTML(b) {
+    var on = !!chosen[b.id], ck = kind === "ck";
+    var label = (picking ? (on ? "Chosen to delete: " : "Choose to delete: ") : ck ? "Open the checklist: " : "Go to ") + b.name + ", saved " + when(b.t);
+    var pic = ck ? '<span class="bm-ckpic">' + CK_ICON + "</span>" : b.thumb ? '<img src="' + esc(b.thumb) + '" alt="" width="192" height="120" loading="lazy">' : '<span class="bm-noimg">' + ICON + "</span>";
+    var sub = ck ? [b.n != null ? b.n.toLocaleString("en-GB") + " species" : "", b.f.sort && b.f.sort !== "default" ? sortName(b.f.sort) : ""].filter(Boolean).join(" · ") : "";
+    return '<li><button type="button" class="bm-item' + (ck ? " bm-ck" : "") + '" data-id="' + esc(b.id) + '"' + (picking ? ' aria-pressed="' + on + '"' : "") + ' aria-label="' + esc(label) + '">' + pic +
+      '<span class="bm-txt"><span class="bm-name">' + esc(b.name) + "</span>" + (sub ? '<span class="bm-meta">' + esc(sub) + "</span>" : "") + '<span class="bm-when">' + esc(when(b.t)) + "</span></span>" +
+      '<span class="bm-tick" aria-hidden="true">' + TICK + "</span></button></li>";
+  }
   function paint() {
-    var a = load(), full = a.length >= MAX;
-    $("bm-sub").textContent = onMap()
-      ? "Save the spot the map is showing - with what you picked on it - and come back to it any time."
+    var a = load(), full = a.length >= MAX, ck = kind === "ck";
+    [["map", "bm-tab-map"], ["ck", "bm-tab-ck"]].forEach(function (t) {
+      var b = $(t[1]), n = load(t[0]).length; b.setAttribute("aria-selected", String(kind === t[0])); b.tabIndex = kind === t[0] ? 0 : -1;
+      b.querySelector(".bm-tn").textContent = n ? String(n) : "";
+    });
+    $("bm-body").setAttribute("aria-labelledby", ck ? "bm-tab-ck" : "bm-tab-map");
+    $("bm-sub").textContent = ck ? "Save the Species Checklist as it is now - your search, filters and sort - and open it again any time."
+      : onMap() ? "Save the spot the map is showing - with what you picked on it - and come back to it any time."
       : "Places on the map you saved. Tap one to go there.";
-    addB.innerHTML = onMap() ? '<span aria-hidden="true">+</span> Bookmark this view' : "Open the map to add one";
-    addB.disabled = onMap() && full;
-    pickB.hidden = !a.length;
+    addB.innerHTML = ck ? '<span aria-hidden="true">+</span> Bookmark this checklist' : onMap() ? '<span aria-hidden="true">+</span> Bookmark this view' : "Open the map to add one";
+    addB.disabled = (ck || onMap()) && full;
     if (!a.length && picking) setPicking(false);
+    pickB.hidden = !a.length || picking; // (while choosing, the bar below has Cancel and Delete N)
     list.classList.toggle("picking", picking);
-    list.innerHTML = a.length ? a.map(function (b) {
-      var on = !!chosen[b.id];
-      return '<li><button type="button" class="bm-item" data-id="' + esc(b.id) + '"' + (picking ? ' aria-pressed="' + on + '"' : "") +
-        ' aria-label="' + esc((picking ? (on ? "Chosen to delete: " : "Choose to delete: ") : "Go to ") + b.name + ", saved " + when(b.t)) + '">' +
-        (b.thumb ? '<img src="' + esc(b.thumb) + '" alt="" width="192" height="120" loading="lazy">' : '<span class="bm-noimg">' + ICON + "</span>") +
-        '<span class="bm-name">' + esc(b.name) + '</span><span class="bm-when">' + esc(when(b.t)) + '</span><span class="bm-tick" aria-hidden="true">' + TICK + "</span></button></li>";
-    }).join("") : '<li class="bm-empty">No bookmarks yet. ' + (onMap() ? "Move the map to a place you like and press <b>Bookmark this view</b>." : "Open the map, go to a place you like and save it.") + "</li>";
-    if (onMap() && full && !lastDeleted) say(MAX + " bookmarks is the most - choose one to delete to save another.");
+    list.classList.toggle("bm-cklist", ck);
+    list.setAttribute("aria-label", ck ? "Saved checklists" : "Saved places on the map");
+    list.innerHTML = a.length ? a.map(itemHTML).join("") : '<li class="bm-empty">No bookmarks yet. ' +
+      (ck ? "Search or pick some filters in the Species Checklist, then press <b>Bookmark this checklist</b>."
+        : onMap() ? "Move the map to a place you like and press <b>Bookmark this view</b>." : "Open the map, go to a place you like and save it.") + "</li>";
+    if ((ck || onMap()) && full && !lastDeleted) say(MAX + " bookmarks is the most - choose one to delete to save another.");
     var n = Object.keys(chosen).length;
     delbar.hidden = !picking;
     $("bm-delcount").textContent = n ? n + " chosen" : "Tap the bookmarks to delete";
     delB.disabled = !n; delB.textContent = n ? "Delete " + n : "Delete";
     syncButtons();
   }
-  function setPicking(on) { picking = !!on; chosen = {}; pickB.setAttribute("aria-pressed", String(picking)); pickB.textContent = picking ? "Done choosing" : "Choose to delete"; }
-  function focusables() { return [].slice.call(sheet.querySelectorAll("button:not([disabled]):not([hidden])")).filter(function (b) { return b.offsetParent !== null; }); }
-  function open(from) {
+  // (v6.68, Eduardo: "change the name of change to delete in bookmarks": the button that starts choosing says Delete)
+  function setPicking(on) { picking = !!on; chosen = {}; pickB.setAttribute("aria-pressed", String(picking)); pickB.textContent = picking ? "Done" : "Delete"; }
+  function setKind(k) { if (k !== "map" && k !== "ck") return; if (k !== kind) { kind = k; setPicking(false); lastDeleted = null; say(""); } paint(); }
+  [].forEach.call(sheet.querySelectorAll(".bm-tab"), function (t) {
+    t.addEventListener("click", function () { setKind(t.getAttribute("data-k")); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault(); setKind(kind === "map" ? "ck" : "map"); $(kind === "ck" ? "bm-tab-ck" : "bm-tab-map").focus();
+    });
+  });
+  function focusables() { return [].slice.call(sheet.querySelectorAll("button:not([disabled]):not([hidden])")).filter(function (b) { return b.offsetParent !== null && b.tabIndex !== -1; }); }
+  function open(from, k) {
     opener = from || D.activeElement;
+    // the map's own button opens the Map tab; the home screen's (and anywhere off the map) the Checklist tab
+    kind = k === "map" || k === "ck" ? k : onMap() ? "map" : "ck";
     setPicking(false); lastDeleted = null; say("");
     paint();
     sheet.classList.add("open");
-    var f = focusables(); (f[1] || f[0] || sheet).focus();
+    var t = $(kind === "ck" ? "bm-tab-ck" : "bm-tab-map"); (t || sheet).focus();
   }
   function close() {
     sheet.classList.remove("open"); setPicking(false); say("");
@@ -32111,6 +32229,39 @@ window.SL_welcome = function (u, back) {
     else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
   });
 
+  // ---- "Your bookmarks are here": once, the first time the map is opened from the Bookmarks panel ----
+  var HINT = "sl-bm-hint-done", hint = null, hintT = 0;
+  function hintSeen() { try { return localStorage.getItem(HINT) === "1"; } catch (e) { return true; } }
+  function hintPlace() {
+    var b = $("globe-bm"); if (!hint || !b) return;
+    var r = b.getBoundingClientRect(), w = hint.offsetWidth, vw = D.documentElement.clientWidth;
+    if (!r.width || r.bottom < 0 || r.top > innerHeight) { hint.style.visibility = "hidden"; return; }
+    hint.style.visibility = "";
+    var x = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2));
+    hint.style.left = x + "px"; hint.style.top = (r.bottom + 10) + "px";
+    hint.style.setProperty("--bm-hx", (r.left + r.width / 2 - x) + "px");
+  }
+  function hintOff(remember) {
+    if (!hint) return;
+    clearTimeout(hintT); hint.remove(); hint = null;
+    window.removeEventListener("scroll", hintPlace); window.removeEventListener("resize", hintPlace);
+    var b = $("globe-bm"); if (b) b.classList.remove("bm-hinted");
+    if (remember) try { localStorage.setItem(HINT, "1"); } catch (e) {}
+  }
+  function showHint() {
+    var b = $("globe-bm"); if (!b || hint || hintSeen()) return false;
+    if (b.scrollIntoView) { var row = b.closest(".mx-in"); if (row && row.scrollWidth > row.clientWidth) b.scrollIntoView({ block: "nearest", inline: "center" }); }
+    toast.hidden = true; // (not "Opening the map..." as well)
+    hint = D.createElement("div"); hint.className = "bm-hint"; hint.id = "bm-hint"; hint.setAttribute("role", "status");
+    hint.innerHTML = "<b>Your bookmarks are here</b><span>Move the map to a place you like, then tap Bookmarks to save it.</span><button type=\"button\">Got it</button>";
+    D.body.appendChild(hint); b.classList.add("bm-hinted");
+    hint.querySelector("button").addEventListener("click", function () { hintOff(true); });
+    hintPlace(); window.addEventListener("scroll", hintPlace, { passive: true }); window.addEventListener("resize", hintPlace);
+    hintT = setTimeout(function () { hintOff(true); }, 14000);
+    return true;
+  }
+  D.addEventListener("click", function (e) { if (hint && e.target.closest && e.target.closest("#globe-bm")) hintOff(true); }, true);
+
   // ---- saving ----
   function showToast(t, ms) { toast.textContent = t; toast.hidden = false; clearTimeout(showToast.t); showToast.t = setTimeout(function () { toast.hidden = true; }, ms || 4500); }
   function goMap(then) {
@@ -32123,24 +32274,40 @@ window.SL_welcome = function (u, back) {
       if (Date.now() - t0 < 60000) setTimeout(wait, 150);
     })();
   }
+  function saveCk() {
+    if (!window.SL_CK_SNAP) { say("The checklist is still loading - try again in a moment."); return; }
+    var a = load("ck");
+    if (a.length >= MAX) { say(MAX + " bookmarks is the most - choose one to delete to save another."); return; }
+    var f = window.SL_CK_SNAP(), name = ckName(f);
+    if (!ckParts(f).length && (!f.sort || f.sort === "default")) { say("Search or pick a filter in the Species Checklist first - then save it here."); return; }
+    var b = { id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now(), name: name, n: ckCount(), f: JSON.parse(JSON.stringify(f)) };
+    a.unshift(b);
+    if (!store(a, "ck")) { say("Couldn't save - this device's storage is full."); return; }
+    lastDeleted = null; paint();
+    say("Saved <b>" + esc(name) + "</b>.", 5000);
+  }
   addB.addEventListener("click", function () {
+    if (kind === "ck") { saveCk(); return; }
     if (!onMap()) {
-      // (from the home screen: saving goes through the map - you move it to the place, then save)
+      // (from the home screen: saving goes through the map - you move it to the place, then save; the first time, a hint
+      // points at the map's Bookmarks button - "when you click bookmarks and add one it sends you to map but doesn't tell
+      // you where the bookmarks button is", Eduardo)
       close();
       goMap(function () {
+        if (showHint()) return;
         var b = $("globe-bm"); if (b) { b.classList.remove("bm-flash"); void b.offsetWidth; b.classList.add("bm-flash"); setTimeout(function () { b.classList.remove("bm-flash"); }, 3400); }
-        showToast("Move the map to a place you like, then press the bookmark button on the map to save it.");
+        showToast("Move the map to a place you like, then press Bookmarks above the map to save it.");
       });
       return;
     }
     if (!mapReady()) { say("The map is still loading - try again in a moment."); return; }
-    var a = load();
+    var a = load("map");
     if (a.length >= MAX) { say(MAX + " bookmarks is the most - choose one to delete to save another."); return; }
     var b = window.SL_MAP_BM.take(); if (!b) { say("Couldn't read the map - try again in a moment."); return; }
     b.id = "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); b.t = Date.now();
     b.style = styleNow(); b.heat = pressed("hm-toggle"); b.sight = pressed("sg-toggle");
     a.unshift(b);
-    if (!store(a)) { b.thumb = null; if (!store(a)) { say("Couldn't save - this device's storage is full."); return; } }
+    if (!store(a, "map")) { b.thumb = null; if (!store(a, "map")) { say("Couldn't save - this device's storage is full."); return; } }
     lastDeleted = null;
     paint();
     say("Saved <b>" + esc(b.name) + "</b>." + (a.length >= MAX ? " " + MAX + " bookmarks is the most - choose one to delete to save another." : ""), a.length >= MAX ? 0 : 5000);
@@ -32149,14 +32316,25 @@ window.SL_welcome = function (u, back) {
 
   // ---- going to one ----
   function go(b) {
+    var fromHome = !onMap();
     close();
     goMap(function () {
       var s = styleNow(), lp = D.getElementById("layers-pop");
       if (b.style && s && b.style !== s) { var sb = D.querySelector('#layers-pop button[data-style="' + b.style + '"]'); if (sb) { sb.click(); if (lp) lp.hidden = true; var lb = $("layers-btn"); if (lb) lb.setAttribute("aria-expanded", "false"); } }
       if (typeof b.heat === "boolean" && b.heat !== pressed("hm-toggle")) { var h = $("hm-toggle"); if (h) h.click(); }
       if (typeof b.sight === "boolean" && b.sight !== pressed("sg-toggle")) { var g = $("sg-toggle"); if (g) g.click(); }
-      setTimeout(function () { window.SL_MAP_BM.go(b); }, 30);
+      setTimeout(function () { window.SL_MAP_BM.go(b); if (fromHome) setTimeout(showHint, 700); }, 30);
     });
+  }
+  function goCk(b) {
+    close();
+    var tg = $("tab-guide"); if (tg && !tg.classList.contains("active")) tg.click();
+    setTimeout(function () {
+      if (!window.SL_CK_APPLY || !window.SL_CK_APPLY(b.f)) { showToast("Couldn't open that checklist - try again in a moment."); return; }
+      var t = D.querySelector(".sl-resbar") || $("fsecs") || $("search");
+      if (t) { var y = t.getBoundingClientRect().top + scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: "auto" }); }
+      showToast("Opened your checklist: " + b.name, 3500);
+    }, 60);
   }
 
   // ---- choosing which to delete ----
@@ -32170,22 +32348,22 @@ window.SL_welcome = function (u, back) {
       var again = list.querySelector('.bm-item[data-id="' + id + '"]'); if (again) again.focus();
       return;
     }
-    go(b);
+    if (kind === "ck") goCk(b); else go(b);
   });
   $("bm-del-cancel").addEventListener("click", function () { setPicking(false); paint(); pickB.focus(); });
   delB.addEventListener("click", function () {
     var a = load(), gone = [], keep = [];
     a.forEach(function (b, i) { if (chosen[b.id]) gone.push([i, b]); else keep.push(b); });
     if (!gone.length) return;
-    store(keep); lastDeleted = gone; setPicking(false); paint();
+    store(keep); lastDeleted = { k: kind, items: gone }; setPicking(false); paint();
     say("Deleted " + (gone.length === 1 ? "<b>" + esc(gone[0][1].name) + "</b>" : gone.length + " bookmarks") + '. <button type="button" id="bm-undo">Undo</button>', 10000);
     var u = $("bm-undo"); if (u) u.focus();
   });
   note.addEventListener("click", function (e) {
     if (!e.target.closest("#bm-undo") || !lastDeleted) return;
-    var a = load(), back = lastDeleted; lastDeleted = null;
+    var k = lastDeleted.k, a = load(k), back = lastDeleted.items; lastDeleted = null;
     back.forEach(function (p) { if (!a.some(function (b) { return b.id === p[1].id; })) a.splice(Math.min(p[0], a.length), 0, p[1]); });
-    store(a.slice(0, MAX)); paint(); say("Put back.", 3000); addB.focus();
+    store(a.slice(0, MAX), k); paint(); say("Put back.", 3000); addB.focus();
   });
 
   // ---- the buttons: on the map, at the start of the home screen, and in the top-right corner ----
@@ -32193,23 +32371,36 @@ window.SL_welcome = function (u, back) {
     var col = D.querySelector("#globe-stage .globe-zoom"); if (!col || $("globe-bm")) return;
     var b = D.createElement("button"); b.type = "button"; b.id = "globe-bm"; b.innerHTML = ICON;
     b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-label", "Bookmarks: save this place on the map, or go to a saved one");
-    b.addEventListener("click", function () { open(b); });
+    b.addEventListener("click", function () { open(b, "map"); });
     col.appendChild(b);
   }
   function homeBtns() {
     var me = D.querySelector(".sl-header .sl-me");
     if (me && !$("bm-home")) {
       var h = D.createElement("button"); h.type = "button"; h.className = "bm-home"; h.id = "bm-home"; h.innerHTML = ICON + "Bookmarks";
-      h.setAttribute("aria-haspopup", "dialog"); h.setAttribute("aria-label", "Bookmarks: your saved places on the map");
-      h.addEventListener("click", function () { open(h); });
+      h.setAttribute("aria-haspopup", "dialog"); h.setAttribute("aria-label", "Bookmarks: your saved checklists and places on the map");
+      h.addEventListener("click", function () { open(h, "ck"); });
       me.appendChild(h);
     }
     if (!$("bm-corner")) {
       var c = D.createElement("button"); c.type = "button"; c.id = "bm-corner"; c.hidden = true; c.innerHTML = ICON;
-      c.setAttribute("aria-haspopup", "dialog"); c.setAttribute("aria-label", "Bookmarks: your saved places on the map");
-      c.addEventListener("click", function () { open(c); });
+      c.setAttribute("aria-haspopup", "dialog"); c.setAttribute("aria-label", "Bookmarks: your saved checklists and places on the map");
+      c.addEventListener("click", function () { open(c, "ck"); });
       D.body.appendChild(c);
     }
+  }
+  // is a box to type in, or the filter row, where the corner button sits? (measured with the button itself left out, 6px round it)
+  // (not every button: on a long list the cards' own buttons pass under it all the time - it would never show)
+  var USE = "input, textarea, select, [role=combobox], .search-box, .fbar, .fsec > summary, .sl-resbar, .sl-sort-wrap";
+  function coversSomething(c) {
+    var x1 = innerWidth - 12 - 42 - 6, x2 = innerWidth - 12 + 6, y1 = 12 - 6, y2 = 12 + 42 + 6;
+    try { var sa = parseFloat(getComputedStyle(D.documentElement).getPropertyValue("--sat")) || 0; y1 += sa; y2 += sa; } catch (e) {}
+    var pts = [[x1, y1], [x2 - 1, y1], [x1, y2], [x2 - 1, y2], [(x1 + x2) / 2, (y1 + y2) / 2]];
+    for (var i = 0; i < pts.length; i++) {
+      var hits = D.elementsFromPoint ? D.elementsFromPoint(Math.max(0, pts[i][0]), Math.max(0, pts[i][1])) : [];
+      for (var j = 0; j < hits.length; j++) { var h = hits[j]; if (h === c || c.contains(h)) continue; if (h.closest && h.closest(USE)) return true; }
+    }
+    return false;
   }
   // the corner one: on the home screen (Species Checklist), once the home's own Bookmarks button has scrolled up out of view
   function syncButtons() {
@@ -32219,6 +32410,9 @@ window.SL_welcome = function (u, back) {
     var hero = $("sl-hero"), heroOn = hero && !hero.hidden && hero.getBoundingClientRect().bottom > 40; // (the photo at the top still on screen)
     var gone = h && h.getBoundingClientRect().bottom < 0;
     var want = home && !heroOn && !!gone && !D.querySelector(".sl-root.intro-on") && !sheet.classList.contains("open");
+    // v6.68: never over something you use - the checklist's search box (and its clear x), a filter, a button - that scrolled
+    // under the corner (on a phone the search bar sat right under it): it steps aside until that has scrolled on
+    if (want && coversSomething(c)) want = false;
     if (c.hidden === want) c.hidden = !want;
   }
   var sRaf = 0; function soon() { if (sRaf) return; sRaf = requestAnimationFrame(function () { sRaf = 0; syncButtons(); }); }
@@ -32227,11 +32421,11 @@ window.SL_welcome = function (u, back) {
   // another device's bookmarks arrived (the account's sync), or another account was switched to: the list is read again
   function reread() { if (sheet.classList.contains("open")) paint(); }
   window.addEventListener("sl-kv-synced", reread); D.addEventListener("sl-account-switch", function () { setTimeout(reread, 0); });
-  window.addEventListener("storage", function (e) { if (e.key === KEY) reread(); });
+  window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === CKKEY) reread(); });
   function init() { mapBtn(); homeBtns(); syncButtons(); }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
   setTimeout(init, 1500); // (the map's column is filled by other scripts too)
-  window.SL_BOOKMARKS = { open: open, close: close, list: load, KEY: KEY, MAX: MAX };
+  window.SL_BOOKMARKS = { open: open, close: close, list: function (k) { return load(k || "map"); }, KEY: KEY, CKKEY: CKKEY, MAX: MAX, hint: showHint, tab: function () { return kind; } };
 })();
 </script>
 <script>
@@ -33786,7 +33980,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     if (!navigator.geolocation) { save({ ans: "denied" }); cb(false, "This browser can't share its location, so See near me can't work here."); return; }
     navigator.geolocation.getCurrentPosition(function (p) {
       save({ ans: "yes", lat: r1(p.coords.latitude), lon: r1(p.coords.longitude) });
-      cb(true, "Done! On the Map, tap Near me in the map's toolbar (My wildlife).");
+      cb(true, "Done! On the Map, tap Near me in the bar above the map.");
     }, function (e) {
       save({ ans: "denied" });
       cb(false, e && e.code === 1 ? "Location is blocked for SnakeList. You can allow it in your browser's settings, then turn it on again from your account."
@@ -34304,7 +34498,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
         '<p class="nm-ask-msg" role="status" hidden></p>' +
         '<div class="nm-sec nm-ask-ipc" hidden><p class="sp-info-h">Or see your country</p><p>No exact location needed: your approximate country, from your internet connection.</p><button type="button" class="nm-ask-go nm-ask-ipc-go"></button></div>' +
         '<div class="nm-sec"><p class="sp-info-h">Or choose a place instead</p><p>No location needed: type a town or city.</p>' +
-        '<input type="search" class="nm-ask-q" placeholder="Town or city&hellip;" autocomplete="off" aria-label="Choose a town or city"><div class="nm-ask-res" role="list"></div>' +
+        '<input type="search" class="nm-ask-q" placeholder="Type a place&hellip;" autocomplete="off" aria-label="Choose a place (a town, for example)"><div class="nm-ask-res" role="list"></div>' +
         // H6: or tap the spot on the map itself
         '<button type="button" class="nm-ask-go nm-ask-pickmap"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg> Pick the spot on the map</button></div>' +
         '</div></div>';
@@ -34826,22 +35020,207 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 .nm-ask .nm-ask-pickmap { margin-top: 6px; }
 .nm-ask-level { display: inline-block; margin: 0 0 6px; padding: 2px 8px; border-radius: 999px; font: 600 11px/1.5 'Inter', sans-serif; background: rgba(88,179,81,0.16); color: var(--text); }
 </style>
+<style id="sl-map-v668-css">
+/* ==== v6.68 map toolbar, map bookmarks tabs and hint (Eduardo, 6 Dec 2026: "I particularly dislike how the panel above the map
+   currently looks. Completely inspect and redesign it.") ====
+   One calm bar joined to the top of the map, in SnakeList's own colours (--surface, --border, --gold #3f7d43 / night #9be07c):
+   - what colours the map is ONE segmented choice: Plain | Species Heatmap | Habitats (only one can be on - the active one is
+     filled with the SnakeList green); Sightings sits beside it as an on/off switch, because it is laid over any of them;
+   - Filters (outlined; tinted green with its count when some are on);
+   - your own things (Near me, Bookmarks) and the view (map style menu, 3D, full screen) as quiet buttons on the right;
+   - no group captions, no glows, no gradients, one 34px button height; the bar is 52px high (was 63px with captions);
+   - a phone gets its own layout: the segmented choice across the full width, then one row of small tools (icon over a short
+     word) that fits a 360px screen without scrolling sideways. */
+.mx-bar { --mx-track: rgba(63,125,67,0.08); --mx-tint: rgba(63,125,67,0.11); background: var(--surface); }
+[data-sl-theme="dark"] .mx-bar { --mx-track: rgba(0,0,0,0.16); --mx-tint: rgba(155,224,124,0.16); }
+.mx-bar .mx-cap { display: none !important; }
+.mx-in { align-items: center; padding: 8px 10px; min-height: 52px; box-sizing: border-box; }
+.mx-g { flex-direction: row; align-items: center; gap: 6px; padding: 0 10px; }
+.mx-g:first-child { padding-left: 0; }
+.mx-g:last-child { padding-right: 0; }
+.mx-g + .mx-g { border-left: 1px solid var(--border); }
+.mx-g[data-g="mine"] { margin-left: auto; border-left: 0; }
+.mx-g[data-g="view"] { margin-left: 0; border-left: 1px solid var(--border); }
+.mx-row { gap: 6px; }
+/* every button: one height, one font, one radius */
+#mx-bar .mx-b { height: 34px; padding: 0 12px; gap: 7px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: 600 13px/1 'Inter', sans-serif; letter-spacing: 0; box-shadow: none; }
+#mx-bar .mx-b svg { width: 15px; height: 15px; display: block; }
+#mx-bar .mx-b:hover { background: var(--surface-hover); border-color: var(--gold-soft); }
+#mx-bar .mx-b:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* the old "filled with a tick" look is replaced (below) */
+#mx-bar .mx-b[aria-pressed="true"]::before, #mx-bar .mx-b.on.mx-tog::before { content: none; }
+#mx-bar .mx-b[aria-pressed="true"] svg, #mx-bar .mx-b.on.mx-tog svg { display: block; }
+#mx-bar .mx-b.on, #mx-bar .mx-b[aria-pressed="true"], #mx-bar .mx-b[aria-expanded="true"]:not(.layers-btn) {
+  background: var(--mx-tint); border-color: var(--gold); color: var(--text); box-shadow: none; }
+#mx-bar .mx-b.on:hover, #mx-bar .mx-b[aria-pressed="true"]:hover { background: var(--mx-tint); border-color: var(--gold); }
+/* the segmented choice */
+#mx-bar .mx-seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 11px; background: var(--mx-track); border: 1px solid var(--border); }
+#mx-bar .mx-seg .mx-b { height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); }
+#mx-bar .mx-seg .mx-b:hover { background: var(--surface); color: var(--text); }
+#mx-bar .mx-seg .mx-b[aria-pressed="true"], #mx-bar .mx-seg .mx-b.on, #mx-bar .mx-seg .mx-b[aria-pressed="true"]:hover {
+  background: var(--gold); color: var(--on-accent); border: 0; box-shadow: 0 1px 2px rgba(20,40,20,0.18); }
+[data-sl-theme="dark"] #mx-bar .mx-seg .mx-b[aria-pressed="true"] { color: #0e2f1e; }
+#mx-bar .mx-seg .mx-b .sg-what { display: none; }
+/* Sightings (and the camera traps): an on/off switch */
+#mx-bar .mx-sw::after { content: ""; flex: none; width: 26px; height: 15px; margin-right: -3px; border-radius: 99px; box-sizing: border-box;
+  background: radial-gradient(circle at 7.5px 50%, #fff 4.6px, transparent 5.2px), var(--border); transition: background-color .15s ease, background-position .15s ease; }
+#mx-bar .mx-sw[aria-pressed="true"]::after, #mx-bar .mx-sw.on::after { background: radial-gradient(circle at 18.5px 50%, #fff 4.6px, transparent 5.2px), var(--gold); }
+[data-sl-theme="dark"] #mx-bar .mx-sw[aria-pressed="true"]::after { background: radial-gradient(circle at 18.5px 50%, #0e2f1e 4.6px, transparent 5.2px), var(--gold); }
+#mx-bar .mx-sw[aria-pressed="true"], #mx-bar .mx-sw.on { background: var(--surface); }
+/* Filters: tinted with its count when any are on */
+#mx-bar #mf-toggle:has(.mf-n:not([hidden])) { background: var(--mx-tint); border-color: var(--gold); color: var(--text); }
+#mx-bar #mf-toggle .mf-n { background: var(--gold); color: var(--on-accent); min-width: 18px; height: 18px; border-radius: 99px; font: 700 11px/18px 'Inter', sans-serif; padding: 0 5px; box-sizing: border-box; text-align: center; }
+[data-sl-theme="dark"] #mx-bar #mf-toggle .mf-n { color: #0e2f1e; }
+/* your things and the view: quiet buttons (no box until hovered or on) */
+#mx-bar .mx-g[data-g="mine"] .mx-b:not([aria-pressed="true"]):not(.on), #mx-bar .mx-g[data-g="view"] .mx-b:not([aria-pressed="true"]):not(.on):not([aria-expanded="true"]) { border-color: transparent; background: transparent; }
+#mx-bar .mx-g[data-g="mine"] .mx-b:hover, #mx-bar .mx-g[data-g="view"] .mx-b:hover { background: var(--surface-hover) !important; border-color: var(--border) !important; }
+#mx-bar #globe-full { padding: 0 10px; }
+#mx-bar #td-toggle { min-width: 40px; padding: 0 10px; font-weight: 700; }
+#mx-bar .layers-btn { padding: 0 10px; }
+/* the bookmarks button pointed at (see the hint below) */
+#mx-bar #globe-bm.bm-hinted { border-color: var(--gold) !important; background: var(--mx-tint) !important; }
+/* narrower screens (a tablet, a small laptop window): shorter words */
+@container (max-width: 1120px) { #mx-bar .lbl-l { display: none; } }
+@container (max-width: 940px) {
+  .mx-in { overflow: visible; flex-wrap: wrap; row-gap: 8px; padding: 8px; }
+  .mx-bar:not(.mx-end)::after { content: none; }
+  .mx-g[data-g="mine"] { margin-left: auto; }
+  .mx-bar#mx-bar .layers-btn::after { content: attr(data-mx-style); }
+}
+/* ---- a phone (the bar 700px wide or less): its own layout ---- */
+@container (max-width: 700px) {
+  .mx-in { display: flex; flex-wrap: wrap; gap: 6px 2px; padding: 8px 6px 6px; overflow: visible; }
+  .mx-g, .mx-row { display: contents; }
+  #mx-bar .mx-seg { order: 0; flex: 1 0 100%; display: flex; }
+  #mx-bar .mx-seg .mx-b { flex: 1 1 0; min-width: 0; padding: 0 6px; height: 32px; gap: 5px; font-size: 13px; }
+  #mx-bar .mx-seg .mx-b svg { width: 15px; height: 15px; }
+  /* the tools: an icon over a short word, all in one row */
+  #mx-bar .mx-b:not(.mx-segb) { order: 1; flex: 1 1 auto; min-width: 0; height: 46px; padding: 4px 2px 3px; flex-direction: column; gap: 3px; border: 0; border-radius: 10px;
+    background: transparent; color: var(--text); font: 600 10px/1.1 'Inter', sans-serif; letter-spacing: -0.01em; position: relative !important; }
+  #mx-bar .mx-b:not(.mx-segb) svg { width: 18px; height: 18px; }
+  #mx-bar .mx-b:not(.mx-segb):hover { background: var(--surface-hover); }
+  #mx-bar .mx-b:not(.mx-segb)[aria-pressed="true"], #mx-bar .mx-b:not(.mx-segb).on, #mx-bar .mx-b:not(.mx-segb)[aria-expanded="true"],
+  #mx-bar #mf-toggle:has(.mf-n:not([hidden])) { background: var(--mx-tint) !important; color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
+  #mx-bar .mx-g[data-g="mine"] .mx-b:hover, #mx-bar .mx-g[data-g="view"] .mx-b:hover { border-color: transparent !important; }
+  #mx-bar .layers-wrap { order: 1; flex: 1 1 auto; min-width: 0; display: flex; }
+  #mx-bar .layers-wrap .layers-btn { flex: 1 1 auto; }
+  .mx-bar#mx-bar .layers-btn::after { content: "Layers"; }
+  #mx-bar .layers-btn .mx-caret { display: none; }
+  /* Sightings: the switch becomes a small dot in the corner when on */
+  #mx-bar .mx-sw::after { content: none; }
+  #mx-bar .mx-sw[aria-pressed="true"]::after, #mx-bar .mx-sw.on::after { content: ""; position: absolute; top: 5px; right: calc(50% - 15px); width: 7px; height: 7px; margin: 0; border-radius: 50%; background: var(--gold); }
+  #mx-bar #mf-toggle .mf-n { position: absolute; top: 2px; right: calc(50% - 20px); min-width: 16px; height: 16px; font-size: 10px; line-height: 16px; padding: 0 4px; }
+  /* 3D: its two letters stand in for an icon, "3D map" underneath */
+  #mx-bar #td-toggle { font-size: 0; min-width: 0; padding: 4px 2px 3px; }
+  #mx-bar #td-toggle::before { content: "3D"; display: block; order: 0; width: auto; height: 18px; margin: 0; border: 0; transform: none; font: 800 14px/18px 'Inter', sans-serif; letter-spacing: .02em; }
+  #mx-bar #td-toggle::after { content: "3D map"; font: 600 10px/1.1 'Inter', sans-serif; }
+  #mx-bar #globe-full { width: auto; }
+  .mx-bar#mx-bar #globe-full::after { content: "Full screen"; }
+  .globe-stage.full .mx-bar#mx-bar #globe-full::after { content: "Exit"; }
+  .globe-stage.full #mx-bar #globe-full { order: 2; }
+}
+@container (max-width: 345px) {
+  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 9.5px; letter-spacing: -0.02em; }
+  .mx-in { gap: 6px 0; padding-left: 4px; padding-right: 4px; }
+}
+/* the floating bar in full screen keeps one row on a computer */
+.globe-stage.full .mx-bar { padding: 4px 8px; }
+.globe-stage.full .mx-in { min-height: 0; padding: 2px 0; flex-wrap: nowrap; }
+.globe-stage.full .mx-g[data-g="mine"] { margin-left: 0; border-left: 1px solid var(--border); }
+/* bug (v6.68 review): in full screen the floating toolbar covered the top of the search's suggestion list - an open list
+   now comes above the toolbar */
+.globe-stage.full .heat-search:has(.gmenu:not([hidden])) { z-index: 9; }
+@media (max-width: 640px) {
+  .globe-stage.full .mx-bar { padding: 0; }
+  .globe-stage.full .mx-in { flex-wrap: wrap; padding: 6px 4px 4px; }
+  .globe-stage.full .globe-zoom { top: 150px; }
+}
+/* a touch screen keeps no "hover" tint on the tool just tapped */
+@container (max-width: 700px) { @media (hover: none) { #mx-bar .mx-b:not([aria-pressed="true"]):not(.on):not([aria-expanded="true"]):hover { background: transparent; } #mx-bar .mx-seg .mx-b:not([aria-pressed="true"]):hover { background: transparent; color: var(--text-muted); } } }
+@media (prefers-reduced-motion: reduce) { #mx-bar .mx-sw::after { transition: none; } }
+
+/* ---- the line above the map ("All 4,098 living species - found across 188 countries"): calmer words, small buttons ---- */
+#heat-panel > .heat-caption { font: 500 13px/1.45 'Inter', sans-serif; color: var(--text-muted); margin: 0 8px 10px 2px; }
+#heat-panel > .heat-caption .cap-link { font: inherit; font-weight: 600; color: var(--text); }
+#heat-panel > #globe-btns .all-countries { min-height: 30px; padding: 0 12px; border-radius: 9px; font: 600 12.5px/1 'Inter', sans-serif; box-shadow: none; }
+#heat-panel > #globe-btns .all-countries:not(.see-species) { background: var(--surface); color: var(--gold); border: 1px solid var(--border); }
+#heat-panel > #globe-btns .all-countries:not(.see-species):hover { background: var(--surface-hover); border-color: var(--gold-soft); }
+
+/* ---- Bookmarks: two tabs (Map, Checklist) ---- */
+.bm-tabs { display: flex; gap: 2px; padding: 2px; margin: 12px 0 2px; border-radius: 11px; background: rgba(63,125,67,0.08); border: 1px solid var(--border); }
+[data-sl-theme="dark"] .bm-tabs { background: rgba(0,0,0,0.16); }
+.bm-tab { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-muted); font: 600 13.5px/1 'Inter', sans-serif; cursor: pointer; }
+.bm-tab svg { width: 16px; height: 16px; flex: none; }
+.bm-tab:hover { background: var(--surface); color: var(--text); }
+.bm-tab[aria-selected="true"] { background: var(--gold); color: var(--on-accent); box-shadow: 0 1px 2px rgba(20,40,20,0.18); }
+[data-sl-theme="dark"] .bm-tab[aria-selected="true"] { color: #0e2f1e; }
+.bm-tab .bm-tn:not(:empty) { min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; font: 700 11px/18px 'Inter', sans-serif; background: rgba(0,0,0,0.08); }
+.bm-tab[aria-selected="true"] .bm-tn:not(:empty) { background: rgba(255,255,255,0.22); }
+.bm-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.bm-body { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.bm-body .bm-sub { margin-top: 10px; }
+.bm-acts .bm-pick { display: inline-flex; align-items: center; gap: 6px; }
+.bm-acts .bm-pick[aria-pressed="true"] { border-color: #b6412c; color: #b6412c; box-shadow: none; }
+[data-sl-theme="dark"] .bm-acts .bm-pick[aria-pressed="true"] { border-color: #eda183; color: #eda183; }
+.bm-item .bm-txt { display: block; }
+.bm-item .bm-meta { display: block; padding: 2px 9px 0; font-size: 12px; color: var(--text-muted); }
+/* a saved map spot with no picture: a small sign, not a giant one */
+.bm-item .bm-noimg svg { width: 30px; height: 30px; }
+/* checklist bookmarks: a list of rows (no picture of the map) */
+.bm-list.bm-cklist { grid-template-columns: 1fr; gap: 8px; }
+.bm-item.bm-ck { flex-direction: row; align-items: center; gap: 12px; padding: 10px 40px 10px 12px; }
+.bm-item.bm-ck .bm-ckpic { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: rgba(63,125,67,0.1); color: var(--gold); }
+.bm-item.bm-ck .bm-ckpic svg { width: 20px; height: 20px; }
+.bm-item.bm-ck .bm-name, .bm-item.bm-ck .bm-meta, .bm-item.bm-ck .bm-when { padding-left: 0; padding-right: 0; }
+.bm-item.bm-ck .bm-when { padding-bottom: 0; }
+.bm-item.bm-ck .bm-tick { top: 50%; transform: translateY(-50%); right: 10px; }
+/* "Your bookmarks are here" (once) */
+.bm-hint { position: fixed; z-index: 60; width: 240px; box-sizing: border-box; padding: 12px 12px 10px 14px; border-radius: 12px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--gold); box-shadow: 0 10px 28px rgba(20,40,20,0.28); font: 400 13px/1.4 'Inter', sans-serif; animation: bmHintIn .2s ease-out; }
+.bm-hint::before { content: ""; position: absolute; top: -7px; left: calc(var(--bm-hx, 120px) - 6px); width: 12px; height: 12px; background: var(--surface);
+  border-left: 1px solid var(--gold); border-top: 1px solid var(--gold); transform: rotate(45deg); }
+.bm-hint b { display: block; font-weight: 700; margin-bottom: 3px; color: var(--gold); }
+.bm-hint span { display: block; color: var(--text-muted); }
+.bm-hint button { margin-top: 8px; height: 30px; padding: 0 12px; border-radius: 8px; border: 0; background: var(--gold); color: var(--on-accent); font: 600 12.5px 'Inter', sans-serif; cursor: pointer; }
+[data-sl-theme="dark"] .bm-hint button { color: #0e2f1e; }
+@keyframes bmHintIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bm-hint { animation: none; } }
+</style>
 <script id="sl-mx-js">
 (function () {
   var D = document, stage = D.getElementById("globe-stage"), row = D.getElementById("globe-row");
   if (!stage || !row || window.__slMx) return; window.__slMx = 1;
   var ICON_MINE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"></path><path d="m15 17 2 2 4-4"></path></svg>';
-  var GROUPS = [["explore", "Explore"], ["filter", "Filter"], ["mine", "My wildlife"], ["view", "View"]];
+  var GROUPS = [["explore", "Colour the map"], ["filter", "Filter"], ["mine", "My wildlife"], ["view", "View"]];
   // which control goes where, in order (an id, or a selector for the map style menu)
-  var WANT = { explore: ["hm-toggle", "sg-toggle", "hab-toggle", "cam-toggle"], filter: ["mf-toggle"], mine: ["nm-toggle", "mx-mine", "globe-bm"], view: [".layers-wrap", "td-toggle", "globe-full"] };
+  // v6.68 toolbar (Eduardo: "I particularly dislike how the panel above the map currently looks"): what colours the map is ONE
+  // segmented choice - Plain / Species heatmap / Habitats (only one of them can be on) - with Sightings beside it as a switch
+  // laid over any of them; "My lists" (the same as Filters > My lists) is no longer a second button; no group captions.
+  var WANT = { seg: ["mx-plain", "hm-toggle", "hab-toggle"], explore: ["sg-toggle", "cam-toggle"], filter: ["mf-toggle"], mine: ["nm-toggle", "globe-bm"], view: [".layers-wrap", "td-toggle", "globe-full"] };
   var bar = D.createElement("div"); bar.className = "mx-bar"; bar.id = "mx-bar";
   bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Map tools");
   var rows = {}, inner = D.createElement("div"); inner.className = "mx-in"; bar.appendChild(inner);
   GROUPS.forEach(function (g) {
     var el = D.createElement("div"); el.className = "mx-g"; el.setAttribute("data-g", g[0]); el.setAttribute("role", "group"); el.setAttribute("aria-label", g[1]);
-    el.innerHTML = '<span class="mx-cap" aria-hidden="true">' + g[1] + '</span><div class="mx-row"></div>';
+    el.innerHTML = '<div class="mx-row"></div>';
     inner.appendChild(el); rows[g[0]] = el.querySelector(".mx-row");
   });
+  var seg = D.createElement("div"); seg.className = "mx-seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Colour the map by");
+  rows.explore.appendChild(seg); rows.seg = seg;
+  // Plain: neither the heatmap nor the habitats (it switches off whichever is on)
+  var plain = D.createElement("button"); plain.type = "button"; plain.id = "mx-plain"; plain.className = "mx-plain";
+  plain.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"></path><path d="M9 4v13.5M15 6.5V20"></path></svg><span>Plain</span>';
+  plain.setAttribute("aria-label", "Plain map: no heatmap or habitat colours");
+  plain.addEventListener("click", function () {
+    ["hm-toggle", "hab-toggle"].forEach(function (id) { var b = D.getElementById(id); if (b && b.getAttribute("aria-pressed") === "true") b.click(); });
+    syncPlain();
+  });
+  function syncPlain() {
+    var on = ["hm-toggle", "hab-toggle"].some(function (id) { var b = D.getElementById(id); return b && b.getAttribute("aria-pressed") === "true"; });
+    var v = String(!on); if (plain.getAttribute("aria-pressed") !== v) plain.setAttribute("aria-pressed", v);
+  }
   // "My lists": the map filters' My lists (My sightings, Want to see, Following) in one tap
   var mine = D.createElement("button"); mine.type = "button"; mine.id = "mx-mine"; mine.className = "mx-mine";
   mine.setAttribute("aria-label", "My lists: show the snakes you have seen, want to see or follow on the map"); mine.innerHTML = ICON_MINE;
@@ -34855,7 +35234,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       if (s.scrollIntoView) s.scrollIntoView({ block: "nearest" });
     }, 60);
   });
-  function el(k) { return k.charAt(0) === "." ? D.querySelector("#globe-stage " + k + ", #mx-bar " + k) : k === "mx-mine" ? mine : D.getElementById(k); }
+  function el(k) { return k.charAt(0) === "." ? D.querySelector("#globe-stage " + k + ", #mx-bar " + k) : k === "mx-mine" ? mine : k === "mx-plain" ? plain : D.getElementById(k); }
   function home() { // the toolbar: right above the map, or over it in full screen
     var full = stage.classList.contains("full");
     if (full) { if (bar.parentNode !== stage) stage.appendChild(bar); }
@@ -34864,7 +35243,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function place() {
     home();
     Object.keys(WANT).forEach(function (g) {
-      var prev = null;
+      var prev = g === "explore" ? seg : null;
       WANT[g].forEach(function (k) {
         var e = el(k); if (!e) return;
         if (e.parentNode !== rows[g] || (prev ? e.previousElementSibling !== prev : e !== rows[g].firstElementChild)) rows[g].insertBefore(e, prev ? prev.nextSibling : rows[g].firstChild);
@@ -34872,6 +35251,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
         if (b && !b.classList.contains("mx-b")) {
           b.classList.add("mx-b");
           if (/^(hm|sg|hab|cam)-toggle$/.test(b.id) || b.id === "nm-toggle") b.classList.add("mx-tog");
+          if (g === "seg") b.classList.add("mx-segb");
+          if (b.id === "sg-toggle" || b.id === "cam-toggle") b.classList.add("mx-sw");
           if (b.classList.contains("layers-btn") && !b.querySelector(".mx-caret")) { var c = D.createElement("i"); c.className = "mx-caret"; c.setAttribute("aria-hidden", "true"); b.appendChild(c); styleName(); }
         }
         prev = e;
@@ -34890,6 +35271,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   var MIRROR = ["heat-only", "m3d-on", "sl3d-open", "real-map", "full"];
   function states() {
     MIRROR.forEach(function (c) { bar.classList.toggle("mx-" + c, stage.classList.contains(c)); });
+    syncPlain();
     // a group with none of its buttons showing (the Heatmap style hides Filter's) goes, caption and divider too
     [].forEach.call(bar.querySelectorAll(".mx-g"), function (g) { var any = [].some.call(g.querySelectorAll(".mx-b"), function (b) { return !b.hidden && getComputedStyle(b).display !== "none"; }); if (g.hidden === any) g.hidden = !any; });
   }
@@ -34912,6 +35294,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     [".globe-zoom", ".map-tools"].forEach(function (q) { var x = stage.querySelector(q); if (x) mo.observe(x, { childList: true }); });
     if (hp) new MutationObserver(function (ms) { ms.forEach(function (m) { untitle(m.target); }); }).observe(hp, { attributes: true, attributeFilter: ["title"], subtree: true });
     new MutationObserver(function (ms) { ms.forEach(function (m) { untitle(m.target); }); }).observe(bar, { attributes: true, attributeFilter: ["title"], subtree: true });
+    new MutationObserver(syncPlain).observe(bar, { attributes: true, attributeFilter: ["aria-pressed"], subtree: true });
     var lp = D.getElementById("layers-pop"); if (lp) new MutationObserver(styleName).observe(lp, { attributes: true, attributeFilter: ["class"], subtree: true });
   }
   // the map style menu's own click handler may only be added later: keep the name in step on any click in it
@@ -34922,7 +35305,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     var b = e.target.closest && e.target.closest(".mx-b"); if (!b) return;
     var lp = D.getElementById("layers-pop"), mf = D.getElementById("mf-panel"), ask = stage.querySelector(".nm-ask-wrap:not([hidden]) .sp-info-x");
     if (b.id !== "layers-btn" && lp && !lp.hidden) { var lb = D.getElementById("layers-btn"); if (lb) lb.click(); }
-    if (b.id !== "mf-toggle" && b.id !== "mx-mine" && mf && !mf.hidden && b.id !== "hm-toggle" && b.id !== "sg-toggle" && b.id !== "hab-toggle") { var x = mf.querySelector(".mf-x"); if (x) x.click(); }
+    if (b.id !== "mf-toggle" && b.id !== "mx-mine" && b.id !== "mx-plain" && mf && !mf.hidden && b.id !== "hm-toggle" && b.id !== "sg-toggle" && b.id !== "hab-toggle") { var x = mf.querySelector(".mf-x"); if (x) x.click(); }
     if (ask && b.id !== "nm-toggle") ask.click();
   }, true);
   // a phone: the chip row fades at its end until scrolled to it
@@ -34931,6 +35314,39 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   if (window.ResizeObserver) new ResizeObserver(endFade).observe(inner);
   setTimeout(endFade, 0);
   window.SL_MX = { bar: bar, place: place };
+})();
+</script>
+<script id="sl-map-v668-js">
+// v6.68 (Eduardo: on the map's Location filter, Chrome's own address pop-up - "London / Naples / Manage addresses..." - covered
+// the list of places while typing in "Add a city..."): no browser autofill on SnakeList's search and filter boxes.
+// Why autocomplete="off" was not enough: Chrome ignores "off" for its ADDRESS autofill and guesses from the box's words (a
+// country, a state and a city box on one page look like an address form to it). A value it does not recognise as a kind of
+// field (autocomplete="sl-search") makes it leave the box alone; the password managers' own "ignore" marks are added too.
+// Not touched: real sign-in boxes (name, email, password), date/number/url boxes, read-only ones, and the checklist's main
+// search (#search), which is styled and handled with the checklist.
+(function () {
+  var D = document;
+  var SKIP = "#search, [id^='signin-'], [readonly], [type=email], [type=password], [type=url], [type=number], [type=date], [type=month], [type=tel], [type=file], [type=checkbox], [type=radio], [type=range], [type=hidden]";
+  function guard(i) {
+    if (!i || i.tagName !== "INPUT" || i.hasAttribute("data-sl-nf")) return;
+    var t = (i.getAttribute("type") || "text").toLowerCase(); if (t !== "text" && t !== "search") return;
+    if (i.matches(SKIP)) return;
+    i.setAttribute("data-sl-nf", "1");
+    i.setAttribute("autocomplete", "sl-search");
+    i.setAttribute("autocorrect", "off"); i.setAttribute("autocapitalize", "off"); i.spellcheck = false;
+    i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", "true"); i.setAttribute("data-bwignore", "true"); i.setAttribute("data-form-type", "other");
+    if (!i.getAttribute("name")) i.setAttribute("name", "sl-q-" + (i.id || i.className || "box").replace(/[^a-z0-9]+/gi, "-").replace(/(city|address|town|state|region|province|country|zip|postal|name)/gi, "x").slice(0, 30));
+  }
+  function all() { [].forEach.call(D.querySelectorAll("input:not([data-sl-nf])"), guard); }
+  // before the browser looks at a box (it does on focus), and for boxes made later by the panels
+  D.addEventListener("focusin", function (e) { guard(e.target); }, true);
+  D.addEventListener("pointerdown", function (e) { if (e.target && e.target.tagName === "INPUT") guard(e.target); }, true);
+  var t = 0; function soon() { if (!t) t = setTimeout(function () { t = 0; all(); }, 400); }
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    for (var k = 0; k < ms.length; k++) { var a = ms[k].addedNodes; for (var j = 0; j < a.length; j++) { var n = a[j]; if (n.nodeType === 1 && (n.tagName === "INPUT" || n.querySelector && n.querySelector("input"))) { soon(); return; } } }
+  }).observe(D.body, { childList: true, subtree: true });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", all); else all();
+  window.SL_NOFILL = guard;
 })();
 </script>
 <!-- ==== H5 Map redesign - END ========================================================================================= -->
@@ -40471,7 +40887,7 @@ html.sl-achdlg-on { overflow: hidden; scrollbar-gutter: stable; }
     var t = e.target; if (!t || t.tagName !== "INPUT" || !/^(text|search|)$/.test(t.type || "")) return;
     var ac = (t.getAttribute("autocomplete") || "").toLowerCase();
     if (/(email|username|password|name|tel|street|postal|country|address|one-time)/.test(ac) && ac !== "off") return;
-    if (ac !== "off") t.setAttribute("autocomplete", "off");
+    if (!ac) t.setAttribute("autocomplete", "off");  // (a box the map already set to "sl-search" keeps it)
     t.setAttribute("data-lpignore", "true"); t.setAttribute("data-form-type", "other");
   }, true);
 })();

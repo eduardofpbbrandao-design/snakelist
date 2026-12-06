@@ -41062,7 +41062,7 @@ html.sl-achdlg-on { overflow: hidden; scrollbar-gutter: stable; }
     var t = e.target; if (!t || t.tagName !== "INPUT" || !/^(text|search|)$/.test(t.type || "")) return;
     var ac = (t.getAttribute("autocomplete") || "").toLowerCase();
     if (/(email|username|password|name|tel|street|postal|country|address|one-time)/.test(ac) && ac !== "off") return;
-    if (ac !== "off") t.setAttribute("autocomplete", "off");
+    if (!ac) t.setAttribute("autocomplete", "off");  // (a box the map already set to "sl-search" keeps it)
     t.setAttribute("data-lpignore", "true"); t.setAttribute("data-form-type", "other");
   }, true);
 })();
