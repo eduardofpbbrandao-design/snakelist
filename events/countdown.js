@@ -279,7 +279,7 @@
   // only while the Christmas event is open for the viewer. Nothing pops up: it just says it.
   var XN = null, xnKey = "";
   function xnav(st) {
-    var A = EV.advent, s = A && A.summary && A.summary(), on = st.ev.theme === "xmas" && st.open && st.go && s && s.trusted && s.today >= 1;
+    var A = EV.advent, s = A && A.summary && A.summary(), on = st.ev.theme === "xmas" && !window.SL_XMAS_OFF && st.open && st.go && s && s.trusted && s.today >= 1;  // (v6.68: not with Christmas switched off)
     if (!on) { if (XN) { XN.remove(); XN = null; xnKey = ""; } return; }
     if (!XN) {
       XN = D.createElement("nav"); XN.className = "sl-ev-xnav"; XN.setAttribute("aria-label", "Christmas event");

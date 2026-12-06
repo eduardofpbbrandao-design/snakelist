@@ -40696,3 +40696,56 @@ html.sl-achdlg-on { overflow: hidden; scrollbar-gutter: stable; }
   window.addEventListener("sl-refreshed", function () { setTimeout(all, 0); });
 })();
 </script>
+<!-- ==== v6.68 buttons: back to SnakeList's own colours (Eduardo, 6 Dec 2026) ==== -->
+<style id="sl-btn668-css">
+/* Eduardo: "I previously preferred SnakeList's original colors ... check Git history". The base tokens never changed
+   (v1.47 -> now); what changed the look was the v6.66 override layer. These rules put the v6.65-and-earlier button
+   colours back, as ONE system:
+     primary   = filled brand green (#3f7d43 light / #8fd46c dark), white / dark text  - See more info, dialog OKs
+     brand     = bright SnakeList green #58b351 with deep-green words (AA)               - Install the app
+     secondary = surface + hairline border, ink text                                     - Mark Seen, 3D, Sign in, icon buttons
+     nav       = green words + green underline on the open tab, nothing filled
+     status    = Common bright green, Rare purple, Snake eater rust, Venomous red-brown (the original tag colours)
+     danger    = #a24b34 with white text
+   Christmas keeps its own colours (xmas.css / events.css); this is the normal theme. */
+:root:not([data-sl-theme="dark"]) { --gold-fill: #58b351; --on-fill: #ffffff; --sl-st-common: #3f9a3b; --sl-st-rare: #7a4fa0; --sl-st-eat: #b4532a; }
+:root { --sl-danger: #a24b34; --sl-brand-fill: #58b351; --sl-brand-ink: #0e2f1e; }
+/* primary: See more info on every card is THE main action again - filled, not a pale tint */
+#grid .card-bottom .map-btn { background: var(--sl-primary); border-color: var(--sl-primary); color: var(--sl-on-primary); }
+#grid .card-bottom .map-btn:hover { background: var(--sl-primary-hover); border-color: var(--sl-primary-hover); color: var(--sl-on-primary); }
+#grid .card-bottom .map-btn:active { background: var(--sl-primary-press); }
+/* secondary: Mark Seen and 3D quiet outlined buttons in the card's own surface */
+#grid .card-bottom .seen-btn:not(.done), #grid .card-bottom .td-card-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+#grid .card-bottom .seen-btn:not(.done):hover, #grid .card-bottom .td-card-btn:hover { background: var(--surface-hover); border-color: var(--sl-primary); }
+/* header: Install the app in the bright SnakeList green again; Sign in a neutral outlined button (not a second green) */
+html.sl-web .sl-root .hdr-actions .install-btn { background: var(--sl-brand-fill); border: 1px solid var(--sl-brand-fill); color: var(--sl-brand-ink); }
+html.sl-web .sl-root .hdr-actions .install-btn:hover { background: #4ea748; border-color: #4ea748; color: var(--sl-brand-ink); }
+html.sl-web .sl-root .hdr-actions .install-btn svg { color: currentColor; }
+.sl-root .hdr-actions .auth-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.sl-root .hdr-actions .auth-btn:hover { background: var(--surface-hover); border-color: var(--sl-primary); color: var(--text); }
+/* nav: the open tab says so in green (words + underline); never a filled box, so only one tab ever looks open */
+.sl-root .tabs .tab-btn.active { color: var(--sl-primary-ink, var(--gold)); border-bottom-color: var(--sl-primary); }
+:root[data-sl-theme="dark"] .sl-root .tabs .tab-btn.active { color: var(--sl-primary); }
+@media (max-width: 600px) {
+  .sl-root .tabs .tab-btn.active { background: transparent; box-shadow: inset 0 -3px 0 var(--sl-primary); color: var(--sl-primary-ink, var(--gold)); font-weight: 600; }
+  :root[data-sl-theme="dark"] .sl-root .tabs .tab-btn.active { color: var(--sl-primary); }
+}
+/* status tags: the original colours, flat (no sweeps) and readable */
+#grid .card-tags .tag.venom, #grid .card-tags .tag.tag-inv { background: var(--sl-st-venom); border-color: var(--sl-st-venom); }
+/* danger buttons share one red-brown */
+:is(.sl-btn, .sl7-btn).is-danger, .bm-del, .sl-danger-btn { background: var(--sl-danger); border-color: var(--sl-danger); color: #fff; }
+/* the install dialog's "step-by-step guide" link was pale green on a pale panel (1.6:1) */
+.ins-more { color: var(--gold); }
+:root[data-sl-theme="dark"] .ins-more { color: #9be07c; }
+/* quiz difficulty lines: the page font, not code type */
+.quiz-level-btn span { font-family: var(--sl-font-ui, 'Inter', sans-serif) !important; font-variant-numeric: tabular-nums; }
+/* the photo filter buttons' counts readable over busy photos */
+#type-chips .chip[data-type] .chip-n, #continent-chips .chip[data-continent] .chip-n { text-shadow: 0 1px 3px rgba(0,0,0,.9); color: #fff; }
+/* Plus card: its gold "Learn more" again (it was a plain neutral button) */
+.slp-card .slp-btn[data-slp="open"] { background: #b7860b; border-color: #b7860b; color: #fff; }
+.slp-card .slp-btn[data-slp="open"]:hover { background: #a07508; border-color: #a07508; }
+/* focus: one ring everywhere */
+:is(button, [role="button"], a, summary):focus-visible { outline: 3px solid var(--focus-ring, #58b351); outline-offset: 2px; }
+/* the report box doesn't open looking like an error (thick ring before you typed anything) */
+#report-text:focus { outline: 2px solid var(--sl-primary); outline-offset: 0; }
+</style>
