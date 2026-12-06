@@ -386,4 +386,4 @@ Owners: DESIGN, MAP, OPEN, 3D, XMAS, NY, PLUS, FEAT, VID helpers. Statuses: NOT 
 | J5 | Stocking: no presents, how it was before | DONE: back to the 4 Dec Cabin stocking on the tick, present removed; zoom comparison checked | tools/christmas_art.py stocking_tick |
 | J6 | Countdown more to the left | DONE: banner clock now right after the title on desktop (was pushed ~56px right); phones already left-aligned | events/events.css |
 | J7 | Filter things how they were before | DONE: v6.66 one-row filter pills removed; the big two-column filter boxes are back (phone: one column) - screenshots match v6.65 | snakelist-synced.html sl-ds7-css section 6 |
-| J8 | Version + NEWS | DONE: v6.67 | snakelist-synced.html |
+| J8 | Version + NEWS | DONE: v6.67, deployed to main 6 Dec, artifact v321. Tests: christmas-r4, xmas-h12-h15, launch-dec1, mobile, events ALL PASSED; new-filters 85/2 - the 2 (phone scrollWidth 980 from the cover's blurred fill) fail identically on v6.66 today, so not from this change; real phone check (iPhone 13 + 360px, all filters open) has no sideways scroll | snakelist-synced.html |
