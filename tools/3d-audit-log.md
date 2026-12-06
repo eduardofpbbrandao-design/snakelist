@@ -1004,3 +1004,58 @@ file first), so every open sat at the 30 s worker timeout and then drew the patt
 queued until the handler is ready; (2) the first picture waited for the full-detail pattern – it now waits at most 700 ms and
 then shows the quick preview, swapping in the sharp pattern when the worker is done; (3) the last 3 species' pattern and head
 textures are cached, so reopening skips the worker. What is left on the test machine is software-GPU shader compiling and frames.
+
+## v6.68 (Eduardo: "in 3d the animations still make you jump and fall which I said not to"; full 3D redesign request)
+
+**No jumping or falling.** Measured headless with `tools/3d_motion_probe.js` (virtual 30 fps clock; per frame: clearance of
+65 points along the belly above the ground or perch, the camera's height; open 10 s -> Slither 14 s -> Stop 7 s -> See it eat
+22 s -> Stop eating 4 s). Before = the code at the start of this pass, after = this pass. Numbers are the largest change in one
+frame (step) or the largest height above the ground (clear), in mm.
+
+| species | moment | before | after |
+| --- | --- | --- | --- |
+| ball python | head at rest (held up) | 21.9 clear | 4.5 clear (the head lies on the ground) |
+| ball python | body in Slither | 13.9 clear | 0.1 clear |
+| ball python | camera as Slither starts / stops | 289 / 227 in one frame (a leap, then easing) | 87 / 108 at most, speeding up and slowing down smoothly (critically damped spring, no jolt in the first frame) |
+| ball python | Stop eating | body dropped 16.2 in one frame | 0.6 (eases back to rest in 0.7 s) |
+| inland taipan | head at rest | 23.5 clear | 5.7 clear |
+| inland taipan | Stop eating | body dropped 20.8 in one frame | 0.7 |
+| inland taipan | camera as Slither starts | 344 in one frame | 102 at most, smooth |
+| western diamondback | Stop eating | body dropped 27.4 in one frame | 1.8 |
+| all three | group (the whole model) height | 0 | 0 (nothing lifts or drops the model) |
+
+Changes: rest pose - the head lies on the ground or its own coils (it was lifted 35% of a head height on every species;
+only branch poses keep a lift); Slither - no head lift; idle head turns - turn only, no rise; Stop eating - eases back to
+rest (length-preserving blend) instead of snapping; camera glides - critically damped spring instead of an exponential
+ease that moved a third of the way in its first frame; See it eat - the show's first pose is put back right after the
+hunt is planned (the planning leaves the body in a working pose). Still moving vertically, on purpose: the head rises
+1-2 cm when it strikes and swallows, cobras raise their hood, tree snakes follow their branch.
+
+**Looks.** Before/after sheets (photo, then scene, side, top, front and head close-up, before and after) for 16 species in
+`docs/evidence/3d-v668/` (`index.jpg` = all 16). Species changes: green tree python (yellower lime, short white spine marks),
+California kingsnake (dark chocolate ground, cream bands narrower on the spine), reticulated python (white flank spots),
+corn snake (deeper saddles, bolder black edges, fuller body), eastern diamondback (new look: darker ground, thinner pale
+diamond edges), rainbow boa (closed round rings), Brahminy blind snake (reddish-brown). Shared: generated species of 40
+genera take their genus's typical number of bands/blotches (`GENUS_MARKS`, 778 species) instead of a count from length alone.
+
+**Tracking.** `tools/3d-tracking.md` / `.json` (`python3 tools/3d_tracking.py`): five stages per species, each only where a
+file records the evidence; `tools/3d-v668-checks.json` holds this pass's evidence. 80 most popular species built headless
+without page errors (`tools/3d_batch_check.js`).
+
+**Not done / honest limits.** Most of the 4,273 species are still shared family/genus templates coloured from their photo;
+only 75 have an after render judged against a photo. The Gaboon viper, black mamba, king cobra, coral snake, boomslang, sea
+snake and vine snake were compared but not changed. The California kingsnake's habitat now places a tall grass clump
+close to the default camera (plant placement depends on the body's size); the near-lens grass rule only acts during See it
+eat. Performance and load numbers on this shared software-GPU machine vary by 2x between runs when it is busy.
+
+**Performance, before vs after** (`tools/3d_render_views.js`, Medium quality, 640x440, software GPU; runs alternated
+before, after, before, after on the same machine; two runs each, ranges shown):
+
+| species | first picture (ms) | full detail (ms) | frame (ms, median) | draw calls | triangles | JS heap (MB) |
+| --- | --- | --- | --- | --- | --- | --- |
+| ball python | 881-962 / 894-911 | 5623-5823 / 5470-5564 | 33-67 / 33 | 39 / 39 | 350k / 350k | 76-91 / 78-84 |
+| green tree python | 1175-1492 / 1234-1243 | 6617-8458 / 6264-7853 | 33-50 / 33-67 | 69-76 / 76 | 287-387k / 387k | 73-88 / 72-74 |
+| corn snake | 1588-1704 / 1389-1574 | 7750-9337 / 6670-6739 | 33 / 33-50 | 60 / 58 | 367k / 358k | 106-108 / 108-116 |
+
+(before / after.) No change beyond run-to-run noise: nothing in this pass adds geometry, textures or draw calls
+(the green tree python's 69 vs 76 calls is the habitat's state when measured - it reads 76 in the second before-run too).

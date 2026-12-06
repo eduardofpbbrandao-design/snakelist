@@ -758,7 +758,7 @@ export function create(V) {
   THREE = V.THREE; injectCSS();
   const P = V.P, el = V.el, on = V.on, labels = V.labels, stage = V.stage, wrap = V.wrap, bar = V.bar;
   const now = () => performance.now();
-  let rig = null, show = null, slither = null, anat = null, sizeLay = null, camBlend = null, alive = true;
+  let rig = null, show = null, slither = null, anat = null, sizeLay = null, camBlend = null, alive = true, settle = null;
   const plan = P.plan || 'colubrid', venomous = ['viper', 'pitviper', 'elapid', 'sea'].includes(plan);
   const fanged = () => !!(V.extras && V.extras.mouth && V.extras.mouth.fanged);
 
@@ -1217,7 +1217,10 @@ export function create(V) {
     try { s.end && s.end(); } catch (e) { /* never leave the viewer stuck */ }
     for (const o of s.objs) disposeTree(o);
     (s.undo || []).forEach((f) => f());
-    if (rig) rig.release();
+    // v6.68 (Eduardo: "the animations make you jump and fall"): stopped part-way (Stop eating), the body used to snap back to
+    // its resting pose in one frame - parts lifted on the prey or a coil dropped 1-2 cm at once. It now eases back along
+    // the ground (turning and climbing angles blended, so its length never changes) in about 0.7 s.
+    if (rig && rig.active && !quiet && !V.reduce()) { const p0 = rig.cur(), r0 = rig.rest(); settle = { p0, A0: rig.ang3(p0), r0, A1: rig.ang3(r0), t0: now() }; } else if (rig) rig.release();
     if (V.extras && V.extras.mouth) { V.extras.mouth.set(V.extras.mouth.t); V.mouthGoal = s.mouth0 || 0; flick(0); }
     say(''); stepTag.hidden = true; bPause.hidden = bReplay.hidden = true; setPaused(false, true);
     if (s.orbit0) { const st = V.controls.st, o = s.orbit0; st.az = o.az; st.el = o.el; st.d = o.d; st.px = o.px; st.pz = o.pz; st.goal = null; st.vaz = st.vel = st.vpx = st.vpz = 0; } // (back to the view you had; the glide below)
@@ -1948,7 +1951,7 @@ export function create(V) {
     const circ = info.tree && info.tree.userData.circuit, sea = !!(P.scene && P.scene.kind === 'sea');
     // how far the centre line is above what the belly rests on, and the head held up a little as it goes
     const off = new Float32Array(N), lift = new Float32Array(N);
-    for (let i = 0; i < N; i++) { const x = i * dx; off[i] = F.Hh(x) * F.bf; lift[i] = circ ? 0 : F.Hh(Hl * 0.6) * 0.55 * (1 - sstep(Hl * 1.5, Hl * 4, x)); }
+    for (let i = 0; i < N; i++) { const x = i * dx; off[i] = F.Hh(x) * F.bf; lift[i] = 0; } // (v6.68: the head no longer rises as it sets off and drops as it stops - it slides along the ground)
     // the resting line (what the belly lies on), tail to head, at the body's own spacing: the trail starts as this
     const rf = new Float32Array(N * 3); for (let i = 0; i < N; i++) for (let c = 0; c < 3; c++) rf[i * 3 + c] = R.rc[i * 3 + c] - R.rU[i * 3 + c] * off[i];
     // F50 (Eduardo: "when the snake is moving it is very glitchy"): measured frame by frame, the head tipped up and down by up
@@ -2950,7 +2953,7 @@ export function create(V) {
   // ================================================================= events
   // v6.13: the button answers at once (green, "Stop eating"); the hunt itself (the prey, the paths) is planned just after that
   // is on screen, so the click never waits for it
-  const eatSoon = () => { const s0 = show; requestAnimationFrame(() => setTimeout(() => { if (!alive || show !== s0 || !show || show.step) return; eat(); if (show === s0) { if (!show.step) stopShow(); else show.t0 = show.lastF = now(); } V.kick(); }, 0)); };
+  const eatSoon = () => { const s0 = show; requestAnimationFrame(() => setTimeout(() => { if (!alive || show !== s0 || !show || show.step) return; eat(); if (show === s0) { if (!show.step) stopShow(); else { show.t0 = show.lastF = now(); show.time = 0; show.step(0); show.stepped = true; } } V.kick(); }, 0)); }; // (v6.68: the planning leaves the body in a working pose - the show's first pose is put back at once, never left for a frame)
   on(bEat, 'click', () => { if (deferSlither(() => bEat.click(), bEat)) return; if (show && show.name === 'eat') { stopShow(); return; } startShow({ name: 'eat', btn: bEat }); eatSoon(); });
   // v6.02: pressed while it slithers home, it sets off again as soon as it is back
   on(bSlither, 'click', () => { clearWait(); if (slither && slither.parked) resumeSlither(); else if (slither && !slither.ret) { if (!parkSlither()) stopSlither(true); } else if (slither) { slither.then = () => { exclusive('slither'); startSlither(); }; bSlither.setAttribute('aria-pressed', 'true'); } else { exclusive('slither'); startSlither(); } });
@@ -3029,7 +3032,7 @@ export function create(V) {
     m.userData.slBreath = true; m.needsUpdate = true; idle.mat = m;
   }
   function idleStep() {
-    const t = now(), parked = !!(slither && slither.parked), busy = !!show || (!!slither && !parked) || !!(anat && anat.on) || V.mouthGoal > 0.01 || V.reduce(); // (F54: lying still after Stop slithering it breathes and flicks its tongue)
+    const t = now(), parked = !!(slither && slither.parked), busy = !!show || !!settle || (!!slither && !parked) || !!(anat && anat.on) || V.mouthGoal > 0.01 || V.reduce(); // (F54: lying still after Stop slithering it breathes and flicks its tongue)
     // breathing: in for about 1.6 s, out for 2.2 s, then a pause (a snake at rest breathes only a few times a minute)
     // (v6.26: no two breaths alike - each a little longer or shorter and deeper or shallower, with a pause of 1.5-5 s between;
     // a fixed 6.5 s cycle read as a machine. It starts breathed in, so the body first settles as the view opens.)
@@ -3049,7 +3052,7 @@ export function create(V) {
         idle.flickD = 0.55 + Math.random() * 0.6; idle.fo = { w: 2.4 + Math.random() * 2.4, r: 0.7 + Math.random() * 0.3 };
         idle.flickAt = t + (again ? 250 + Math.random() * 400 : 3500 + Math.random() * 7000); }
     }
-    // a slight lift and turn of the head, now and then (High detail only)
+    // a slight turn of the head, now and then, on the ground (High detail only)
     if (V.quality === 'low' || !V.info || V.info.tree || parked) return;
     // (v6.20: no new turn of the head while you are turning the view)
     if (!idle.head && t > idle.next && !(V.controls && V.controls.st.dragging)) { ensureRig(); if (rig) idle.head = { t0: t, yaw: (Math.random() < 0.5 ? -1 : 1) * (0.08 + Math.random() * 0.1), dur: 2600 }; }
@@ -3057,7 +3060,7 @@ export function create(V) {
       const R = rig, u = (t - idle.head.t0) / idle.head.dur;
       if (u >= 1) { idle.head = null; R.release(); idle.next = t + 7000 + Math.random() * 7000; return; }
       const F = V.info.F, is = Math.min(R.N - 2, Math.round((F.Hl * 4.5) / R.dx)), th = R.rth.slice(), ys = R.restY.slice(), e = Math.sin(Math.PI * sstep(0, 1, u));
-      for (let i = 0; i < is; i++) { const k = Math.pow(1 - i / is, 1.5); th[i] += idle.head.yaw * e * k; ys[i] += F.Hl * 0.07 * e * k; }
+      for (let i = 0; i < is; i++) { const k = Math.pow(1 - i / is, 1.5); th[i] += idle.head.yaw * e * k; } // (v6.68, Eduardo: "the animations still make you jump and fall" - the head only turns along the ground; it no longer rises and drops)
       R.setPose(R.integrate(th, is, R.rc[is * 3], R.rc[is * 3 + 2], ys)); R.apply(true);
     }
   }
@@ -3165,6 +3168,10 @@ export function create(V) {
         if (!show.paused || show.time !== tPrev || !show.stepped) { show.step(show.time); show.stepped = true; } moving = !show.paused;
         if (show.freeze == null && show.time >= show.dur) stopShow();
       } else if (slither) moving = slither.parked ? false : stepSlither() || !!slither; // (F54: lying still where it stopped: nothing to draw)
+      if (settle) { // (v6.68: easing back to rest after a show was stopped part-way)
+        if (show || slither || (anat && anat.on) || (sizeLay && sizeLay.on) || !rig) settle = null;
+        else { const e = ease((now() - settle.t0) / 700); if (e >= 1) { settle = null; rig.release(); } else { rig.setPose(rig.blend3(settle.p0, settle.A0, settle.r0, settle.A1, e, rig.N - 1)); rig.apply(); } moving = true; }
+      }
       if (camBlend) moving = true;
       const mv0 = moving; idleStep(); if (idle.flicking || idle.head) moving = true; // (v5.93: a flick or a turn of the head is drawn at the full frame rate)
       lightOnly = !mv0 && idle.flicking && !idle.head; // (v6.20: only the tongue moves - viewer.js keeps the shadows)
