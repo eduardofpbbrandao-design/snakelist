@@ -717,6 +717,7 @@ GENUS_FILE = "data/genus-info.json"
 FAMILY_FILE = "data/family-info.json"
 GENUS_INFO, FAMILY_INFO = {}, {}
 GEN_MARK = "@@PAGE-GENERATED@@"
+GEN_ISO = "@@PAGE-DATE-ISO@@"  # (H23: the same day as an ISO date, for the page's structured data)
 FOSSIL_AGE_RAW = {}  # the app's FOSSIL_AGE, as read by the build
 ALIAS_MAP = {}  # the app's ALIAS: old name id -> the species it is now part of
 REMOVED_NO_TARGET = ["dinodon-horridus"]  # cards taken off the list that are no snake at all (Dinodon horridus Leidy 1856 is a dinosaur tooth)
@@ -1721,6 +1722,18 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                        "about": {"@id": tax_id}, "isPartOf": {"@type": "WebPage", "@id": url, "url": url, "name": title},
                        "image": img, "isAccessibleForFree": True, "inLanguage": "en",
                        "creator": {"@type": "Organization", "name": "SnakeList", "url": SITE}})
+        # H23 (SEO): the page itself - a WebPage whose main subject is the Taxon above, with its photo (credit and licence)
+        # and the day its content last changed (data/page-dates.json, filled in where "Page generated" is)
+        wp = {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": title, "description": mdesc, "inLanguage": "en",
+              "isPartOf": {"@type": "WebSite", "@id": SITE + "#website", "name": "SnakeList", "url": SITE},
+              "about": {"@id": tax_id}, "mainEntity": {"@id": tax_id},
+              "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "about.html"}, "dateModified": GEN_ISO}
+        if img_of(c) and not c["fossil"] and c["photo"] and "Illustration" not in c["photo"][2]:
+            _who, _, _lic = c["photo"][2].rpartition(", ")
+            if not _who: _who, _lic = c["photo"][2], ""
+            wp["primaryImageOfPage"] = {"@type": "ImageObject", "url": img, "caption": img_alt, "creditText": _who}
+            if lic_url(_lic): wp["primaryImageOfPage"]["license"] = lic_url(_lic)
+        ld.append(wp)
         nterr = sum(1 for n in c["countries"] if n in NONSOV)
         if c["fossil"]:
             actions = '<a class="sl-cb sl-cb-more" href="../?sp=%s">Open in the SnakeList app</a>' % c["id"]
@@ -1792,7 +1805,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         pd = dates.get(page_name(c), page, json.dumps([c, info, IST, FI, PB, G, AUTH.get(c["id"]), MODELS.get(c["id"]), [x["id"] for x in rel_g + rel_f], pub_missing, st_rows, cities],
                                                       sort_keys=True, default=lambda o: sorted(map(str, o)) if isinstance(o, (set, frozenset)) else str(o), ensure_ascii=False))
         PAGE_LASTMOD[url] = pd
-        page = page.replace(GEN_MARK, fmt_date(pd))
+        page = page.replace(GEN_MARK, fmt_date(pd)).replace(GEN_ISO, pd)
         open("%s/%s.html" % (OUT, page_name(c)), "w", encoding="utf-8").write(page)
         if page_name(c) != c["id"]:  # the old address (and the app's ?sp ids) still lead here
             open("%s/%s.html" % (OUT, c["id"]), "w", encoding="utf-8").write(REDIRECT.format(name=esc(c["name"]), url=url, page=page_name(c)))
