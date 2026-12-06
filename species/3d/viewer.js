@@ -3905,11 +3905,11 @@ const SPECIES_LOOK = {
   // forward between the eyes, splitting into two stripes down the neck to the first saddle), a bar across the snout in front
   // of the eyes and a stripe from the eye to the angle of the jaw, all dark-edged; a black-and-white chequered belly; a dark
   // coppery red-brown iris with a round pupil; a moderately broad head a little wider than the neck, the snout rounded
-  'pantherophis-guttatus': { h: { iris: '#743624', irisInner: '#8c4a2c', irisDark: 1, lw: 1.45, snout: 0.64, snoutH: 0.72 }, body: { hn: 1.4 },
-    colors: { dorsal: '#b4703a', lateral: '#bf7c42', belly: '#e6dcc6', sat: 1.0, deepen: 0.95 },
-    patch: (q) => { const R = '#8f3a1c', K = '#1f1410';
+  'pantherophis-guttatus': { h: { iris: '#743624', irisInner: '#8c4a2c', irisDark: 1, lw: 1.45, snout: 0.64, snoutH: 0.72 }, body: { hn: 1.4, ld: 37 },
+    colors: { dorsal: '#bd7634', lateral: '#c4803c', belly: '#e6dcc6', sat: 1.0, deepen: 0.95 },
+    patch: (q) => { const R = '#7a2a15', K = '#1a100c'; // (v6.68: saddles darker brick red - beside the photo they barely stood out from the orange ground)
       q.pattern = [
-        { type: 'blotch', t: [0.07, 0.95], count: 34, a: 0, wid: 0.36, len: 0.64, shape: 'saddle', color: R, edgeColor: K, edge: 0.09, warp: 0.25, edgeOut: true, jit: 0.08, sj: 0.12 },
+        { type: 'blotch', t: [0.07, 0.95], count: 34, a: 0, wid: 0.36, len: 0.64, shape: 'saddle', color: R, edgeColor: K, edge: 0.14, warp: 0.25, edgeOut: true, jit: 0.08, sj: 0.12 },
         { type: 'blotch', t: [0.07, 0.95], count: 34, phase: 0.5, a: 0.6, mirror: true, alt: true, wid: 0.09, len: 0.36, shape: 'round', color: '#8a3a1e', edgeColor: K, edge: 0.12, edgeOut: true, jit: 0.2, sj: 0.2 },
         { type: 'blotch', t: [0.07, 0.97], count: 70, a: 0.9, mirror: true, alt: true, belly: true, wid: 0.06, len: 0.5, shape: 'rect', color: '#1a1512' },
         { type: 'checker', belly: true, color: '#141210', alpha: 0.9, skip: 0.1 },
