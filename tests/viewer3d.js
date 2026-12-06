@@ -167,7 +167,9 @@ const waitViewer = (pg) => pg.waitForFunction(() => window.__sp3d && document.qu
       click('See it eat'); let mouthMax = 0;
       for (let t = 0.5; t <= 40 && mouthMax <= 0.3; t += 0.5) { fx.test.freeze(t); s.frame(); mouthMax = Math.max(mouthMax, s.mouthGoal); }
       out.eating = { show: fx.test.show && fx.test.show.name, locked: fx.locked, mouth: mouthMax, rig: fx.test.rig.active };
-      click('Stop eating'); s.frame(); out.after = { show: fx.test.show, locked: fx.locked, mouth: s.mouthGoal, rig: fx.test.rig.active };
+      click('Stop eating'); s.frame(); out.after = { show: fx.test.show, locked: fx.locked, mouth: s.mouthGoal, settling: fx.test.rig.active };
+      // v6.68: the body eases back to its resting pose over 0.7 s (it used to drop there in one frame), then the rig lets go
+      for (let i = 0; i < 12 && fx.test.rig.active; i++) { await new Promise((r) => setTimeout(r, 150)); s.frame(); } out.after.rig = fx.test.rig.active;
       click('Slither'); await new Promise((r) => setTimeout(r, 400)); s.frame(); out.slither = fx.test.slither && fx.test.rig.active;
       [...document.querySelectorAll('.sp3d-bar button')].find((b) => /slither/i.test(b.textContent)).click(); await until(() => !fx.test.slither, 300); // (v6.02: it slithers home first)
       out.slitherStopped = !fx.test.slither;

@@ -1,0 +1,287 @@
+{
+ "about": "v6.68 3D pass: what was checked for each species, with the evidence (read by tools/3d_tracking.py)",
+ "species": {
+  "natrix-natrix": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "agkistrodon-contortrix": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "boa-constrictor": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 133 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "eunectes-murinus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 138 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "thamnophis-sirtalis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "bitis-arietans": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 119 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "malayopython-reticulatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/malayopython-reticulatus.jpg)",
+   "redesigned": "SPECIES_LOOK: warmer browns, white flank spots inside the net",
+   "visually_verified": "recognisable: net pattern with pale flank spots; the photo is a head close-up so only the head colour could be checked"
+  },
+  "naja-naja": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 19 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "ophiophagus-hannah": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 145 samples, 22 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/ophiophagus-hannah.jpg)",
+   "visually_verified": "recognisable: raised hood, pale bands on olive-black; the photo is a banded juvenile, the model an adult"
+  },
+  "agkistrodon-piscivorus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "crotalus-atrox": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "dendroaspis-polylepis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 144 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/dendroaspis-polylepis.jpg)",
+   "visually_verified": "recognisable: plain grey-olive slender body, coffin-shaped head"
+  },
+  "pantherophis-guttatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/pantherophis-guttatus.jpg)",
+   "redesigned": "SPECIES_LOOK: deeper red saddles with bolder black edges on orange, fuller body",
+   "visually_verified": "recognisable: red saddles edged in black on orange-brown"
+  },
+  "crotalus-adamanteus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/crotalus-adamanteus.jpg)",
+   "redesigned": "SPECIES_LOOK (new): darker olive-brown ground, thinner cream edges to the diamonds",
+   "visually_verified": "recognisable: dark diamonds with pale edges; the photo animal is darker and greyer still"
+  },
+  "crotalus-horridus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "dispholidus-typus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 141 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/dispholidus-typus.jpg)",
+   "visually_verified": "recognisable as an adult green male; the reference photo shows a brown juvenile, so colour could not be checked against it"
+  },
+  "lampropeltis-triangulum": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "crotalus-cerastes": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 21 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "crotalus-viridis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "echis-carinatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 128 samples, 0 floating, 40 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "morelia-spilota": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 138 samples, 7 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "python-bivittatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "bitis-gabonica": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 115 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/bitis-gabonica.jpg)",
+   "visually_verified": "recognisable: pale and brown geometric blotches, broad head resting on its coils; unchanged this pass"
+  },
+  "epicrates-cenchria": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 139 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/epicrates-cenchria.jpg)",
+   "redesigned": "SPECIES_LOOK: dorsal rings rounder and closed (ocelli), 32 of them",
+   "visually_verified": "recognisable as the usual orange form; this photo shows a pale atypical animal"
+  },
+  "hydrophis-platurus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 131 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/hydrophis-platurus.jpg)",
+   "visually_verified": "recognisable: black back, yellow belly, flattened paddle tail"
+  },
+  "python-regius": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 129 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/python-regius.jpg)",
+   "visually_verified": "recognisable: dark brown with pale-edged gold blotches, small head"
+  },
+  "crotalus-scutulatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "eunectes-notaeus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 138 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "naja-haje": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 19 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "opheodrys-vernalis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 143 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "lachesis-muta": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "lampropeltis-californiae": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/lampropeltis-californiae.jpg)",
+   "redesigned": "SPECIES_LOOK: dark chocolate ground, cream bands narrowing at the spine",
+   "visually_verified": "recognisable: dark and cream bands; still darker than this photo's blue-grey specimen"
+  },
+  "micrurus-fulvius": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 146 samples, 0 floating, 5 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/micrurus-fulvius.jpg)",
+   "visually_verified": "recognisable: red-yellow-black rings in the right order, black snout then yellow band"
+  },
+  "naja-nigricollis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 19 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "corallus-caninus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 138 samples, 138 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "dendroaspis-angusticeps": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 144 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "heterodon-nasicus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 133 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "naja-kaouthia": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 19 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "oxyuranus-microlepidotus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 138 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/oxyuranus-microlepidotus.jpg)",
+   "visually_verified": "recognisable: dark head on a paler brown body; the head now lies on the ground (it was held 2 cm up at rest)"
+  },
+  "lampropeltis-holbrooki": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "morelia-viridis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 138 samples, 138 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/morelia-viridis.jpg)",
+   "redesigned": "yellower lime green and a row of short white vertebral marks (AUTO_FIX)",
+   "visually_verified": "recognisable: bright green coiled over its branch, white spine flecks like the photo"
+  },
+  "oxyuranus-scutellatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "sistrurus-catenatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "lichanura-trivirgata": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 143 samples, 12 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "nerodia-rhombifer": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 136 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "python-brongersmai": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 128 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "thelotornis-capensis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 139 samples, 139 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "bitis-rhinoceros": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 119 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "coronella-austriaca": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "eryx-colubrinus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 132 samples, 0 floating, 44 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "vipera-berus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "coluber-constrictor": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "natrix-tessellata": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "python-molurus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 138 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "vipera-aspis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "zamenis-longissimus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 22 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "diadophis-punctatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "hierophis-viridiflavus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "natrix-maura": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 136 samples, 12 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "pantherophis-obsoletus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "daboia-russelii": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "malpolon-monspessulanus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "notechis-scutatus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "ptyas-mucosa": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "ahaetulla-prasina": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 140 samples, 140 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)",
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/ahaetulla-prasina.jpg)",
+   "visually_verified": "recognisable: very slender bright green, long pointed snout"
+  },
+  "bothrops-asper": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "nerodia-sipedon": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 136 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "vipera-ammodytes": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "bungarus-multicinctus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "charina-bottae": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 143 samples, 9 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "naja-nivea": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 19 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "pseudonaja-textilis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 142 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "storeria-dekayi": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "bungarus-caeruleus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 145 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "heterodon-platirhinos": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 133 samples, 0 floating, 59 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "lampropeltis-getula": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "opheodrys-aestivus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 4 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "amphiesma-stolatum": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "boiga-irregularis": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 141 samples, 141 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "crotalus-durissus": {
+   "tested": "built headless (Performance quality, habitat on) with no page errors in tools/3d_batch_check.js; ground contact 125 samples, 0 floating, 0 sunk (tree, raised-hood and coil poses read as floating/sunk by this simple measure)"
+  },
+  "indotyphlops-braminus": {
+   "compared": "side, top, front and head-close-up renders beside its SnakeList photo (docs/evidence/3d-v668/indotyphlops-braminus.jpg)",
+   "redesigned": "SPECIES_LOOK: glossy reddish-brown instead of grey-black",
+   "tested": "rendered headless with no page errors (tools/3d_render_views.js, before and after)",
+   "visually_verified": "recognisable: tiny glossy reddish-brown snake, blunt head"
+  }
+ }
+}

@@ -2953,7 +2953,7 @@ export function create(V) {
   // ================================================================= events
   // v6.13: the button answers at once (green, "Stop eating"); the hunt itself (the prey, the paths) is planned just after that
   // is on screen, so the click never waits for it
-  const eatSoon = () => { const s0 = show; requestAnimationFrame(() => setTimeout(() => { if (!alive || show !== s0 || !show || show.step) return; eat(); if (show === s0) { if (!show.step) stopShow(); else show.t0 = show.lastF = now(); } V.kick(); }, 0)); };
+  const eatSoon = () => { const s0 = show; requestAnimationFrame(() => setTimeout(() => { if (!alive || show !== s0 || !show || show.step) return; eat(); if (show === s0) { if (!show.step) stopShow(); else { show.t0 = show.lastF = now(); show.time = 0; show.step(0); show.stepped = true; } } V.kick(); }, 0)); }; // (v6.68: the planning leaves the body in a working pose - the show's first pose is put back at once, never left for a frame)
   on(bEat, 'click', () => { if (deferSlither(() => bEat.click(), bEat)) return; if (show && show.name === 'eat') { stopShow(); return; } startShow({ name: 'eat', btn: bEat }); eatSoon(); });
   // v6.02: pressed while it slithers home, it sets off again as soon as it is back
   on(bSlither, 'click', () => { clearWait(); if (slither && slither.parked) resumeSlither(); else if (slither && !slither.ret) { if (!parkSlither()) stopSlither(true); } else if (slither) { slither.then = () => { exclusive('slither'); startSlither(); }; bSlither.setAttribute('aria-pressed', 'true'); } else { exclusive('slither'); startSlither(); } });
