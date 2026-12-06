@@ -45,7 +45,8 @@ const buttons = p => p.evaluate(() => [...document.querySelectorAll('.globe-zoom
     ok(rs && rs.icon && rs.icon[0] === 15 && rs.icon[1] === 15 && !rs.text, mode + ': its icon is a drawn 15 px icon, like full screen\'s (' + JSON.stringify(rs && rs.icon) + ')');
     // (H5: Full screen moved from the column on the map to the map's toolbar - its icon is still compared)
     const full = await p.evaluate(() => { const s = document.querySelector('#globe-full svg'), q = s && s.getBoundingClientRect(); return q ? { icon: [Math.round(q.width), Math.round(q.height)] } : null; });
-    ok(full && full.icon && rs && rs.icon && full.icon[0] === rs.icon[0], mode + ': same icon size as the full screen button');
+    // (v6.68: on a phone the toolbar is a row of tools with an icon over a word - those icons are a little bigger, 18px)
+    ok(full && full.icon && rs && rs.icon && (mode.startsWith('phone') ? full.icon[0] >= rs.icon[0] && full.icon[0] <= 18 : full.icon[0] === rs.icon[0]), mode + ': same icon size as the full screen button' + (mode.startsWith('phone') ? ' (or the phone toolbar\'s 18px)' : '') + ' (' + (full && full.icon) + ')');
     if (SHOTS) await p.locator('.globe-zoom').screenshot({ path: SHOTS + '/buttons-' + mode + '.png' });
     if (mode === 'desktop') {
       await p.evaluate(() => window.SL_FLY_BOX(-10, 4, 36, 44)); await p.waitForTimeout(1200);

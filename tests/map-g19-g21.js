@@ -34,21 +34,30 @@ const xyOf = (p, lon, lat) => p.evaluate(([lon, lat]) => {
   const c = document.getElementById('globe'), r = c.getBoundingClientRect(), b = window.SL_MAP_BOX();
   return [r.left + b[0] + (lon + 180) / 360 * b[2], r.top + b[1] + (90 - lat) / 180 * b[3]];
 }, [lon, lat]);
-async function tapLL(p, lon, lat) { const xy = await xyOf(p, lon, lat); await p.mouse.click(xy[0], xy[1]); await p.waitForTimeout(1500); }
+async function tapLL(p, lon, lat) {
+  // (v6.68: on a phone the map's toolbar is two rows, so after a button above the map the point can be just below the screen -
+  // a person scrolls down to it first)
+  let xy = await xyOf(p, lon, lat);
+  if (xy[1] < 0 || xy[1] > p.viewportSize().height - 4) { await p.evaluate(() => document.getElementById('globe-stage').scrollIntoView()); await p.waitForTimeout(300); xy = await xyOf(p, lon, lat); }
+  await p.mouse.click(xy[0], xy[1]); await p.waitForTimeout(1500);
+}
 // the colour the map shows at a lon/lat (read from the map's own canvas)
 const px = (p, lon, lat) => p.evaluate(([lon, lat]) => {
   const c = document.getElementById('globe'), b = window.SL_MAP_BOX(), k = c.width / c.clientWidth;
   const x = Math.round((b[0] + (lon + 180) / 360 * b[2]) * k), y = Math.round((b[1] + (90 - lat) / 180 * b[3]) * k);
   return Array.from(c.getContext('2d').getImageData(x, y, 1, 1).data.slice(0, 3));
 }, [lon, lat]);
-// how many pixels of the bright gold border are inside a lon/lat box
+// how many pixels of the picked place's border are inside a lon/lat box (v6.68: a thin line in the map's own colours - the
+// core colour for the current map, SL_MAP_PICK_CORE - not the thick gold one)
 const gold = (p, w, e, s, n) => p.evaluate(([w, e, s, n]) => {
+  const C = window.SL_MAP_PICK_CORE();
+  const cr = parseInt(C.slice(1, 3), 16), cg = parseInt(C.slice(3, 5), 16), cb = parseInt(C.slice(5, 7), 16);
   const c = document.getElementById('globe'), b = window.SL_MAP_BOX(), k = c.width / c.clientWidth;
   const X = l => Math.round((b[0] + (l + 180) / 360 * b[2]) * k), Y = l => Math.round((b[1] + (90 - l) / 180 * b[3]) * k);
   const x0 = Math.max(0, X(w)), x1 = Math.min(c.width, X(e)), y0 = Math.max(0, Y(n)), y1 = Math.min(c.height, Y(s));
   if (x1 <= x0 || y1 <= y0) return 0;
   const d = c.getContext('2d').getImageData(x0, y0, x1 - x0, y1 - y0).data; let g = 0;
-  for (let i = 0; i < d.length; i += 4) if (d[i] > 225 && d[i + 1] > 170 && d[i + 1] < 225 && d[i + 2] < 90) g++;
+  for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - cr) < 8 && Math.abs(d[i + 1] - cg) < 8 && Math.abs(d[i + 2] - cb) < 8) g++;
   return g;
 }, [w, e, s, n]);
 const close = (a, b, t) => a.every((v, i) => Math.abs(v - b[i]) <= (t || 6));
@@ -158,7 +167,7 @@ async function run(phone, theme) {
   ok(g1 > 40, 'São Paulo has the bright gold border (' + g1 + ' gold pixels)');
   ok(await gold(p, -70, -58, -8, -2) < 10, 'no gold anywhere else (Amazonas, not tapped)');
   await shot('g21-sao-paulo');
-  ok((await p.evaluate(() => window.SL_MAP_PICK_RING)) === '#ffc81e', 'one border colour for a picked place (#ffc81e)');
+  ok(await p.evaluate(() => { const c = window.SL_MAP_PICK_COLS; return window.SL_MAP_PICK_RING === c.light.core && !/ffc81e/i.test(JSON.stringify(c)); }), 'one border colour for a picked place, in the map\'s own colours (no yellow)');
   await p.click('#see-provinces'); await p.waitForTimeout(1200);
   // a picked country, heatmap on: its heatmap shade stays and it gets the border
   await p.click('#cp-close'); await p.waitForTimeout(500);

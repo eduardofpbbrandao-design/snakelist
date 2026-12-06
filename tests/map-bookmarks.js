@@ -178,6 +178,9 @@ async function run(phone, theme) {
   ok(cb.vis && cb.right < 40 && cb.top < 40 && /Bookmarks/.test(cb.label), 'scrolled down the home: a small Bookmarks button in the top-right corner (no need to scroll up)');
   await shot('home-corner');
   await p.click('#bm-corner'); await p.waitForTimeout(400);
+  // (v6.68: from the home the panel opens at its Checklist tab; the map's places are one tap away, in the Map tab)
+  ok(await p.evaluate(() => document.getElementById('bm-tab-ck').getAttribute('aria-selected') === 'true'), 'from the home it opens at the Checklist tab');
+  await p.click('#bm-tab-map'); await p.waitForTimeout(300);
   ok(await sheetOpen(p) && (await names(p)).length === 2 && /Open the map/.test(await p.evaluate(() => document.getElementById('bm-add').textContent)), 'it opens the same panel, with "Open the map to add one" (saving goes through the map)');
   await shot('home-panel');
   const homeNames = await names(p);
@@ -189,8 +192,10 @@ async function run(phone, theme) {
   await p.click('#tab-guide'); await p.waitForTimeout(600);
   await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);
   await p.click('#bm-home'); await p.waitForTimeout(300);
+  await p.click('#bm-tab-map'); await p.waitForTimeout(300);
   await p.click('#bm-add'); await p.waitForTimeout(2000);
-  ok(await p.evaluate(() => document.body.classList.contains('tab-map') && !document.getElementById('bm-sheet').classList.contains('open') && !document.getElementById('bm-toast').hidden), '"Open the map to add one": the map opens and a note says how to save');
+  // (v6.68: the first time, the "Your bookmarks are here" bubble says it instead of the note)
+  ok(await p.evaluate(() => document.body.classList.contains('tab-map') && !document.getElementById('bm-sheet').classList.contains('open') && (!document.getElementById('bm-toast').hidden || !!(document.getElementById('bm-hint') && !document.getElementById('bm-hint').hidden))), '"Open the map to add one": the map opens and a note says how to save');
 
   // ---- phone: a sheet from the bottom, nothing wider than the screen
   if (phone) {
