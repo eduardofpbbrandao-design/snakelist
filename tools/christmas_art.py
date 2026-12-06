@@ -439,7 +439,7 @@ def _js_num(v):
     # a number written the way JavaScript's string concatenation writes it (so the copy below matches cabin.js's output)
     return str(int(v)) if float(v).is_integer() else repr(float(v))
 
-def cabin_stocking_g(kind="stock-plain"):
+def cabin_stocking_g(kind="stock-plain", body=None):
     """The Christmas Cabin's stocking - a character-for-character copy of stockingG() in tools/christmas/cabin.js
     (the classic red one hung over the fire; keep the two the same). Its own
     frame: the cuff at the top (y 0), the leg down from it, the heel bulging out on the left, the foot running right
@@ -448,7 +448,7 @@ def cabin_stocking_g(kind="stock-plain"):
     dk = "#5C0A16"
     deco = ('<path d="M-10 26h24M-10 34h24" stroke="#E4C57A" stroke-width="2" stroke-dasharray="3 3"/>' if kind == "stock-knit" else
             '<g stroke="#FFF8ED" stroke-width="1.6" stroke-linecap="round"><path d="M2 24v14M-5 31h14M-3 26l10 10M7 26l-10 10"/></g>' if kind == "stock-flake" else "")
-    body = "M-10 8H14V40C14 45 17 47 23 48C31 49 36 55 34 61C32 67 27 69 21 69H-1C-11 69-17 63-16 55C-15 49-10 46-10 40Z"
+    body = body or "M-10 8H14V40C14 45 17 47 23 48C31 49 36 55 34 61C32 67 27 69 21 69H-1C-11 69-17 63-16 55C-15 49-10 46-10 40Z"
     fur = "".join('<circle cx="%s" cy="%s" r="3.4"/>' % (_js_num(x), _js_num(y)) for x, y in (
         (-13, 0), (-8, -1.6), (-2, -2), (4, -2), (10, -1.6), (15, 0), (-13, 11), (-7, 12.4), (-1, 12.8), (5, 12.8), (11, 12.4), (16, 11), (-15, 5.5), (18, 5.5)))
     return ('<path d="M14 2C16-6 24-5 22 2" fill="none" stroke="' + dk + '" stroke-width="2" stroke-linecap="round"/>'
@@ -488,11 +488,15 @@ def stocking_tick(outline=None, p="xms", tick=None):
     return ('<g class="xm-stk">'
             '<g transform="translate(20.6 33) rotate(32)">'
             '<g transform="translate(%s %s) scale(-%s %s)">' % (_f1(2 * k * STK_W), "%.2f" % (3.9 - 69 * k), "%.4f" % (k * STK_W), k) +
-            cabin_stocking_g("stock-plain") +
+            cabin_stocking_g("stock-plain", STK_LOGO_BODY) +
             '</g></g></g>')
 STK_K = 0.455
 # (v6.68, Eduardo: "make the stocking less thick") the stocking's width as a part of its height scale: slimmer, same length
 STK_W = 0.74
+# (v6.72, Eduardo: "make the curve of the stocking in the logo when the thing curves be less fat, make the end of it
+# longer") the logo's own boot: a slimmer heel and foot where it bends (heel bulge -13 instead of -16, the foot 17 tall
+# instead of 21) and the toe running on 10 units further (x 44 instead of 34). The Cabin keeps its own stocking.
+STK_LOGO_BODY = "M-10 8H14V42C14 47 17 50 23 51C33 52 44 54 44 60.5C44 67 38 69 31 69H-1C-9 69-13 64-13 57.5C-13 51.5-10 47-10 42Z"
 
 STOCKING = stocking_tick()
 
