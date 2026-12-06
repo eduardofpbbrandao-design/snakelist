@@ -758,7 +758,7 @@ export function create(V) {
   THREE = V.THREE; injectCSS();
   const P = V.P, el = V.el, on = V.on, labels = V.labels, stage = V.stage, wrap = V.wrap, bar = V.bar;
   const now = () => performance.now();
-  let rig = null, show = null, slither = null, anat = null, sizeLay = null, camBlend = null, alive = true;
+  let rig = null, show = null, slither = null, anat = null, sizeLay = null, camBlend = null, alive = true, settle = null;
   const plan = P.plan || 'colubrid', venomous = ['viper', 'pitviper', 'elapid', 'sea'].includes(plan);
   const fanged = () => !!(V.extras && V.extras.mouth && V.extras.mouth.fanged);
 
@@ -1217,7 +1217,10 @@ export function create(V) {
     try { s.end && s.end(); } catch (e) { /* never leave the viewer stuck */ }
     for (const o of s.objs) disposeTree(o);
     (s.undo || []).forEach((f) => f());
-    if (rig) rig.release();
+    // v6.68 (Eduardo: "the animations make you jump and fall"): stopped part-way (Stop eating), the body used to snap back to
+    // its resting pose in one frame - parts lifted on the prey or a coil dropped 1-2 cm at once. It now eases back along
+    // the ground (turning and climbing angles blended, so its length never changes) in about 0.7 s.
+    if (rig && rig.active && !quiet && !V.reduce()) { const p0 = rig.cur(), r0 = rig.rest(); settle = { p0, A0: rig.ang3(p0), r0, A1: rig.ang3(r0), t0: now() }; } else if (rig) rig.release();
     if (V.extras && V.extras.mouth) { V.extras.mouth.set(V.extras.mouth.t); V.mouthGoal = s.mouth0 || 0; flick(0); }
     say(''); stepTag.hidden = true; bPause.hidden = bReplay.hidden = true; setPaused(false, true);
     if (s.orbit0) { const st = V.controls.st, o = s.orbit0; st.az = o.az; st.el = o.el; st.d = o.d; st.px = o.px; st.pz = o.pz; st.goal = null; st.vaz = st.vel = st.vpx = st.vpz = 0; } // (back to the view you had; the glide below)
@@ -3029,7 +3032,7 @@ export function create(V) {
     m.userData.slBreath = true; m.needsUpdate = true; idle.mat = m;
   }
   function idleStep() {
-    const t = now(), parked = !!(slither && slither.parked), busy = !!show || (!!slither && !parked) || !!(anat && anat.on) || V.mouthGoal > 0.01 || V.reduce(); // (F54: lying still after Stop slithering it breathes and flicks its tongue)
+    const t = now(), parked = !!(slither && slither.parked), busy = !!show || !!settle || (!!slither && !parked) || !!(anat && anat.on) || V.mouthGoal > 0.01 || V.reduce(); // (F54: lying still after Stop slithering it breathes and flicks its tongue)
     // breathing: in for about 1.6 s, out for 2.2 s, then a pause (a snake at rest breathes only a few times a minute)
     // (v6.26: no two breaths alike - each a little longer or shorter and deeper or shallower, with a pause of 1.5-5 s between;
     // a fixed 6.5 s cycle read as a machine. It starts breathed in, so the body first settles as the view opens.)
@@ -3165,6 +3168,10 @@ export function create(V) {
         if (!show.paused || show.time !== tPrev || !show.stepped) { show.step(show.time); show.stepped = true; } moving = !show.paused;
         if (show.freeze == null && show.time >= show.dur) stopShow();
       } else if (slither) moving = slither.parked ? false : stepSlither() || !!slither; // (F54: lying still where it stopped: nothing to draw)
+      if (settle) { // (v6.68: easing back to rest after a show was stopped part-way)
+        if (show || slither || (anat && anat.on) || (sizeLay && sizeLay.on) || !rig) settle = null;
+        else { const e = ease((now() - settle.t0) / 700); if (e >= 1) { settle = null; rig.release(); } else { rig.setPose(rig.blend3(settle.p0, settle.A0, settle.r0, settle.A1, e, rig.N - 1)); rig.apply(); } moving = true; }
+      }
       if (camBlend) moving = true;
       const mv0 = moving; idleStep(); if (idle.flicking || idle.head) moving = true; // (v5.93: a flick or a turn of the head is drawn at the full frame rate)
       lightOnly = !mv0 && idle.flicking && !idle.head; // (v6.20: only the tongue moves - viewer.js keeps the shadows)

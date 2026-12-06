@@ -3704,9 +3704,18 @@ function Controls(dom, cam, opt) {
       if (u >= 1) tw = null; else moving = true;
     }
     if (st.goal) {
-      const k = 1 - Math.exp(-dt * 12); st.az += (st.goal.az - st.az) * k; st.d *= Math.pow(st.goal.d / st.d, k); /* (v5.78: zoom glides in proportion - the same feel close up and far away) */ st.el = limitEl(st.el + (st.goal.el - st.el) * k, st.d); st.px += (st.goal.px - st.px) * k; st.pz += (st.goal.pz - st.pz) * k;
-      if (Math.abs(st.goal.az - st.az) < 1e-4 && Math.abs(st.goal.d - st.d) / st.d < 1e-4 && Math.abs(st.goal.el - st.el) < 1e-4 && Math.hypot(st.goal.px - st.px, st.goal.pz - st.pz) < st.d * 1e-4) { st.az = st.goal.az; st.d = st.goal.d; st.px = st.goal.px; st.pz = st.goal.pz; st.goal = null; } else moving = true;
+      // v6.68 (Eduardo: "the animations still make you jump and fall"): a glide to a new goal (the view drawing back as the
+      // snake sets off, closing in as it stops, Reset, the camera buttons, wheel and keys) was an exponential ease - fastest
+      // in its very first frame: at 30 fps the view leapt a third of the way up or down at once (29 cm in one frame as Slither
+      // started). Now a critically damped spring: it starts from rest (or from the speed it already had), speeds up smoothly
+      // and settles without overshoot in about 0.4 s - no jolt at the start.
+      if (!st.gOn) st.gv = null; st.gOn = true; // (a new glide after the camera was still or dragged starts from rest)
+      const gv = st.gv || (st.gv = { az: 0, el: 0, ld: 0, px: 0, pz: 0 }), W = 13, n = Math.max(1, Math.ceil(dt / 0.012)), h = dt / n;
+      const spring = (x, g, q) => { for (let i = 0; i < n; i++) { gv[q] += (W * W * (g - x) - 2 * W * gv[q]) * h; x += gv[q] * h; } return x; };
+      st.az = spring(st.az, st.goal.az, 'az'); st.d = Math.exp(spring(Math.log(st.d), Math.log(st.goal.d), 'ld')); /* (v5.78: zoom glides in proportion - the same feel close up and far away) */ st.el = limitEl(spring(st.el, st.goal.el, 'el'), st.d); st.px = spring(st.px, st.goal.px, 'px'); st.pz = spring(st.pz, st.goal.pz, 'pz');
+      if (Math.abs(st.goal.az - st.az) < 1e-4 && Math.abs(st.goal.d - st.d) / st.d < 1e-4 && Math.abs(st.goal.el - st.el) < 1e-4 && Math.hypot(st.goal.px - st.px, st.goal.pz - st.pz) < st.d * 1e-4) { st.az = st.goal.az; st.d = st.goal.d; st.px = st.goal.px; st.pz = st.goal.pz; st.goal = null; if (st.gv) st.gv.az = st.gv.el = st.gv.ld = st.gv.px = st.gv.pz = 0; } else moving = true;
     }
+    if (!st.goal) st.gOn = false;
     st.el = limitEl(st.el, st.d); if (st.taz != null) { st.fz[0] = st.az; st.fz[1] = st.el; }
     // v6.20 (Eduardo: "too laggy when going around"): a drag turns the camera in the pointer handler, not here - so this
     // said "not moving" all through a drag, and every frame of it redrew the whole shadow map (and the dynamic resolution
@@ -3877,7 +3886,7 @@ const SPECIES_LOOK = {
   // v6.45: the Brazilian rainbow boa's back is a chain of big black rings (they were small dots on a plain orange body), its
   // flanks dark spots with a pale crescent above, its crown three dark lines
   'epicrates-cenchria': { h: {}, colors: { dorsal: '#b0602c', lateral: '#ae6430' }, patch: (q) => { const P = q.pattern || [];
-    if (P[0]) Object.assign(P[0], { wid: 0.5, len: 1.25, count: 24, color: '#c27434', edge: 0.24 });
+    if (P[0]) Object.assign(P[0], { wid: 0.3, len: 0.72, count: 32, color: '#c8793a', edge: 0.3, shape: 'round' }); // (v6.68: separate oval black rings with orange centres, about 32 down the back - wider and longer ones ran into each other and read as plain black bars)
     if (P[1]) Object.assign(P[1], { wid: 0.15, len: 0.5, count: 26, inner: { r: 0.45, color: '#e0a868' } });
     P.push({ type: 'line', p0: [0.3, 0.1], p1: [1.1, 0.12], wid: 0.025, color: '#2a1a12', mirror: true }); } },
   // v6.45: the Burmese python is golden tan between its dark brown, black-edged blotches - it read as cream with brick-red
@@ -3946,6 +3955,9 @@ const SPECIES_LOOK = {
   // v6.68 (beside its SnakeList photo - a brown-and-cream adult - and the pale-banded morph): the bands widen low on the
   // flanks and are narrowest over the spine, each band scale dark-edged so a band reads as a row of pale scales (they
   // were clean even white rings); the ground a very dark chocolate brown, not jet black; body fuller (ld 33, was 38)
+  // v6.68 (beside its SnakeList photo and the usual adult look): a darker olive-brown ground (it read bright tan), the
+  // diamonds' pale cream borders thinner so they read as diamonds, not as bold white zigzags
+  'crotalus-adamanteus': { h: {}, colors: { dorsal: '#584a32', lateral: '#5e5036' }, patch: (q) => { for (const l of q.pattern || []) if (l.type === 'blotch' && l.shape === 'diamond') Object.assign(l, { edge: 0.12, edgeColor: '#dccb92', inner: Object.assign({}, l.inner, { color: '#6c5b3b' }) }); } },
   'lampropeltis-californiae': { h: { lips: 'barred', lipColor: '#ebe5cf', barColor: '#1a1210' }, body: { ld: 33 },
     colors: { dorsal: '#2b1e18', lateral: '#2f211a', belly: '#2b1e18', scaleEdge: { color: '#140c08', k: 0.45 } },
     patch: (q) => { for (const l of q.pattern || []) { if (l.type === 'band') Object.assign(l, { color: '#ebe4c6', dorsalWide: -0.35, len: 0.34, warp: 0.35 }); if (l.type === 'line') l.color = '#ebe4c6'; } } },
@@ -3991,7 +4003,7 @@ const SPECIES_LOOK = {
     patch: (q) => { for (const l of q.pattern || []) if (l.type === 'cap') Object.assign(l, { x1: 1.15, soft: 0.28, vee: 0.25 }); } },
   // G35 (beside six iNaturalist photos): the brahminy blind snake was a warm reddish brown; in life it is a glossy near-black
   // charcoal with a faint purple-brown cast, only the snout and the tail tip paler
-  'indotyphlops-braminus': { h: {}, colors: { dorsal: '#25201f', lateral: '#2a2423', belly: '#3b3432' }, patch: (q) => { for (const l of q.pattern || []) if (l.color === '#8a6a58') l.color = '#80695f'; } },
+  'indotyphlops-braminus': { h: {}, colors: { dorsal: '#2c201d', lateral: '#312421', belly: '#3d3330' }, patch: (q) => { for (const l of q.pattern || []) if (l.color === '#8a6a58') l.color = '#80695f'; } },
   'hydrophis-platurus': { h: {}, colors: { belly: '#e9a522', bellyA: 0.42 } },
 };
 // v6.45 (Eduardo: "mostly all species have wrong head shapes, patterns, colours - look online, not just one photo"): species
@@ -4143,7 +4155,7 @@ const CORAL_HEAD = new Set(['micrurus-tener', 'micrurus-diastema', 'micrurus-bro
 const GENUS_MARKS = { agkistrodon: 14, crotalus: 32, sistrurus: 38, bothrops: 22, bothrocophias: 20, porthidium: 22, atropoides: 22, metlapilcoatlus: 22,
   cerrophidion: 30, lachesis: 30, gloydius: 32, calloselasma: 26, deinagkistrodon: 22, protobothrops: 40, ovophis: 34, hypnale: 30, bitis: 20,
   daboia: 26, macrovipera: 34, montivipera: 40, echis: 32, cerastes: 32, pseudocerastes: 26, causus: 26,
-  pantherophis: 36, pituophis: 50, lampropeltis: 26, arizona: 50, bogertophis: 34, senticolis: 50, elaphe: 32, heterodon: 26, nerodia: 30,
+  pantherophis: 36, pituophis: 50, lampropeltis: 22, arizona: 50, bogertophis: 34, senticolis: 50, elaphe: 32, heterodon: 26, nerodia: 30,
   python: 34, morelia: 50, antaresia: 52, liasis: 40, boa: 24, epicrates: 36, chilabothrus: 50, corallus: 36, eunectes: 50, eryx: 36, candoia: 40,
   acrantophis: 30, bungarus: 26, micrurus: 20, micruroides: 14, laticauda: 36, hydrophis: 46, aipysurus: 32, boiga: 40, lycodon: 22, dasypeltis: 50,
   oligodon: 18, telescopus: 32, leptodeira: 32, dipsas: 18, sibon: 22, imantodes: 36, oxyrhopus: 16, erythrolamprus: 16, xenodon: 16,
