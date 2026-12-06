@@ -103,6 +103,7 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: path.join(S
     if (await p.evaluate(() => document.getElementById('note-sheet').classList.contains('open'))) { await p.click('#note-cancel'); await p.waitForTimeout(300); }
     ok(await p.evaluate(() => !document.getElementById('note-sheet').classList.contains('open') && !(JSON.parse(localStorage.getItem('sl-web-state')).notes || {})['vipera-berus']), tag + ': Cancel keeps nothing');
     // ---- Photo quizzes ----
+    await p.waitForTimeout(500); // (Mark seen's double-tap shield swallows clicks for 450 ms after it closes - on purpose)
     await p.click('#tab-quiz'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => document.querySelectorAll('.pq-mode').length === 2 && [...document.querySelectorAll('.pq-mode-ph')].every((e) => /url\(/.test(e.style.backgroundImage))), tag + ': the quiz offers Name that snake and Venomous or harmless?, with photos');
     for (const mode of ['name', 'venom']) {

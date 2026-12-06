@@ -6807,8 +6807,12 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     window.SL_promptShown = function () { lastRun = Date.now(); }; // one that decides by itself tells us it just showed
     function pump() {
       clearTimeout(timer); if (!q.length) return;
-      var ok = q[0] && q[0].__urgent ? ready() : q[0] && q[0].__here ? (ready() && Date.now() - lastRun > 900 && !showing() && !busy(true)) : q[0] && q[0].__hero ? (readyHero() && Date.now() - lastRun > 900 && !showing()) : window.SL_canPrompt();
-      if (ok) { var fn = q.shift(); try { fn(); } catch (e) {} lastRun = Date.now(); }
+      var can = function (f) { return f && f.__urgent ? ready() : f && f.__here ? (ready() && Date.now() - lastRun > 900 && !showing() && !busy(true)) : f && f.__hero ? (readyHero() && Date.now() - lastRun > 900 && !showing()) : window.SL_canPrompt(); };
+      // (v6.66: an offer that answers what the user just did - "here", like the Map guide when the Map tab opens - may go ahead of
+      // an ordinary pop-up that is still waiting for the user to be free, instead of waiting behind it)
+      var i = can(q[0]) ? 0 : -1;
+      if (i < 0) for (var j = 1; j < q.length; j++) if (q[j] && q[j].__here && can(q[j])) { i = j; break; }
+      if (i >= 0) { var fn = q.splice(i, 1)[0]; try { fn(); } catch (e) {} lastRun = Date.now(); }
       if (q.length) timer = setTimeout(pump, 400);
     }
     // a safety net: while the opening or the photo is on screen these never show, even if something asks too early
