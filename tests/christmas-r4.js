@@ -1,7 +1,8 @@
 // Christmas round 4 (preview): the Advent skip rule (missed AND chosen future days, no exploits), the Advent
 // calendar's door states / "Jump to today" / skips explained once / skippable reveal, the countdown's screen-reader
 // text and slim map state, the Cursor section's place in Settings (no nested buttons), the Legendary box as the only
-// gold-and-emerald one, the Cabin's layout and log basket, and the New Year 2026-27 preview ("newyear").
+// gold-and-emerald one, the Cabin's layout (v6.72: one room, the 24 presents are the doors; the log basket, the
+// control groups and the sound sliders were removed on purpose), and the New Year 2026-27 preview ("newyear").
 // Run: python3 build-site.py && python3 tools/build-christmas.py, then  node tests/christmas-r4.js [screenshot-dir]
 // Like tests/events.js it needs no web server: the repo's files are served from disk (page.route) and the "server"
 // Date header the app trusts follows the fake clock (page.clock). No real dates or user data are touched.
@@ -124,7 +125,8 @@ function logicTests() {
       ok(!(await p.$('.sl-ev-reveal [data-skipanim]')) && !(await p.$('.sl-ev-reveal .is-opening')), 'opening a door again shows the reward at once (no animation to sit through)');
       await p.click('.sl-ev-reveal [data-close]');
       await p.clock.resume();
-      ok(/Cabin's presents under the tree are separate/.test(await p.textContent('#sl-ev-adv')), 'the calendar says the Cabin\'s task presents are separate from the 24 doors');
+      // (v6.72: the Cabin's presents under the tree ARE the 24 doors now - the calendar says so)
+      ok(/These are the presents under the tree in your Christmas Cabin/.test(await p.textContent('#sl-ev-adv')), 'the calendar says its doors are the presents under the Cabin\'s tree');
       await shot(p, 'advent');
       // gold-and-emerald: the Legendary box only
       await p.waitForSelector('#sl-ev-adv .sl-ev-grand'); await p.evaluate(() => window.SL_openAch && SL_openAch()); await sleep(800);
@@ -186,23 +188,25 @@ function logicTests() {
       // past the opening photo first (while it shows, the page under it can't take the focus)
       await p.evaluate(() => { const h = document.getElementById('sl-hero'); if (h && !h.hidden) window.scrollBy(0, 400); }); await p.clock.runFor(1500);
       await p.evaluate(() => XM.cabin.open(false)); await p.clock.runFor(1500); await sleep(300);
-      await p.evaluate(() => { document.querySelector('#xm-cabin .xc-head').scrollIntoView({ block: 'start' }); });
-      const m = await p.evaluate(() => { const room = document.querySelector('#xm-cabin .xc-room').getBoundingClientRect(), st = document.querySelector('#xm-cabin .xc-stage').getBoundingClientRect();
-        return { room: room.height, stageH: st.height, vh: innerHeight, over: document.documentElement.scrollWidth > innerWidth + 1, groups: [...document.querySelectorAll('#xm-cabin .xc-gh')].map((g) => g.textContent.replace(/\s+remembered.*/, '')),
-          labels: [...document.querySelectorAll('#xm-cabin .xm-au-row label span')].map((s) => s.textContent), logs: document.querySelector('#xm-cabin .xc-logs').textContent.trim(),
-          hot: [...document.querySelectorAll('#xm-cabin .xc-hot')].filter((h) => h.getAttribute('role') === 'button' && h.getAttribute('tabindex') === '0').length }; });
+      // (v6.72, Eduardo: "simplify everything") one room and a slim bar. Removed on purpose, so no longer checked: the
+      // labelled control groups, the two volume sliders (the header's music button has them), the log basket and its
+      // count, the collection cabinet. The fire still answers Enter (it warms up: the "logs" task counter goes up).
+      await p.evaluate(() => { document.querySelector('#xm-cabin .xc-top').scrollIntoView({ block: 'start' }); });
+      const m = await p.evaluate(() => { const top = document.querySelector('#xm-cabin .xc-top').getBoundingClientRect(), st = document.querySelector('#xm-cabin .xc-stage').getBoundingClientRect();
+        return { bottom: st.bottom - top.top, vh: innerHeight, over: document.documentElement.scrollWidth > innerWidth + 1, prog: document.querySelector('#xm-cabin .xc-prog').textContent,
+          bar: [...document.querySelectorAll('#xm-cabin .xc-top button')].map((x) => x.querySelector('span').textContent.trim()).join('|'), old: document.querySelectorAll('#xm-cabin .xc-gh, #xm-cabin .xm-au-row, #xm-cabin .xc-logs').length,
+          hot: [...document.querySelectorAll('#xm-cabin .xc-hot')].filter((h) => h.getAttribute('role') === 'button' && h.getAttribute('tabindex') === '0').map((h) => h.getAttribute('data-hot')).join(','),
+          prs: document.querySelectorAll('#xm-cabin .xc-pr').length, hero: [...document.querySelectorAll('#xm-cabin .xc-pr.is-hero')].map((x) => x.getAttribute('data-day') + ' ' + x.className).join('') }; });
       ok(!m.over, vp + ': the Cabin causes no sideways scrolling');
-      if (vp === 'desktop') ok(m.room <= m.vh - 120, 'desktop: the scene and every control fit on one screen (' + Math.round(m.room) + 'px of ' + m.vh + ')');
-      ok(m.groups.join('|') === 'In your Cabin|Fireplace|The room|Sound', vp + ': the controls are in labelled groups (' + m.groups.join(', ') + ')');
-      ok(m.labels.join('|') === 'Christmas music|Fireplace', vp + ': the two volume sliders are labelled');
-      ok(/^2 logs in the basket/.test(m.logs), vp + ': the log count is said in words (' + m.logs + ')');
-      ok(m.hot === 4, vp + ': the tree, the fire, the log basket and the collection cabinet can be focused and pressed (H13 added the cabinet)');
+      if (vp === 'desktop') ok(m.bottom <= m.vh, 'desktop: the bar and the whole room fit on one screen (' + Math.round(m.bottom) + 'px of ' + m.vh + ')');
+      ok(m.bar === 'SnakeList|More' && m.old === 0, vp + ': one slim bar (back to SnakeList, More) and none of the old control groups (' + m.bar + ')');
+      ok(/^Today's present is waiting · 0 of 24 opened$/.test(m.prog), vp + ': one progress line (' + m.prog + ')');
+      ok(m.hot === 'tree,fire,advent', vp + ': the tree, the fire and the Advent board can be focused and pressed (' + m.hot + ')');
+      ok(m.prs === 24 && /^5 .*is-open/.test(m.hero), vp + ': 24 presents under the tree, today\'s (5) the one in front and ready to open (' + m.hero + ')');
       if (vp === 'desktop') {
-        for (const want of ['1 log', '0 logs']) { await p.focus('#xm-cabin .xc-hot-fire'); await p.keyboard.press('Enter'); await p.waitForFunction((w) => document.querySelector('#xm-cabin .xc-logs').textContent.trim().indexOf(w) === 0, want, { timeout: 5000 }).catch(() => {}); }
-        const lt = await p.textContent('#xm-cabin .xc-logs');
-        ok(/^0 logs/.test(lt), 'the fire takes a log with Enter (keyboard): ' + lt);
-        await p.focus('#xm-cabin .xc-hot-fire'); await p.keyboard.press('Enter'); await sleep(200);
-        ok(await p.evaluate(() => /basket is empty/.test(document.querySelector('#xm-cabin .xc-loghint').textContent) && document.querySelector('#xm-cabin .xc-loghint').classList.contains('xc-flash')), 'with no logs, a friendly line says how to get more (and lights up)');
+        const c0 = await p.evaluate(() => XM.cabin.cnt('logs'));
+        await p.focus('#xm-cabin .xc-hot[data-hot=fire]'); await p.keyboard.press('Enter'); await sleep(200);
+        ok(await p.evaluate((c) => XM.cabin.cnt('logs') === c + 1 && document.querySelector('#xm-cabin .xc-svg').classList.contains('xc-flare'), c0), 'the fire warms up with Enter (keyboard) and counts for the "warm up the fire" task');
         await p.evaluate(() => XM.audio.setVolume('music', .3));
         ok(await p.evaluate(() => JSON.parse(localStorage.getItem('sl-xmas-audio') || '{}').mv === .3), 'a volume change is remembered in this browser (sl-xmas-audio)');
       }
