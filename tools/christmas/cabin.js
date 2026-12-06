@@ -1,13 +1,16 @@
-/* SnakeList - Christmas preview: the Christmas Cabin (a tab beside the Species Checklist) and its tasks.
+/* SnakeList - Christmas preview: the Christmas Cabin (a tab beside the Species Checklist).
    Only ever runs inside the preview (xmas.js is only loaded with the Christmas switch on). Everything is saved in
-   this browser under keys starting "sl-xmas-cabin-"; presents, rewards and decorations stay earned for good.
-   The task progress comes from things people really do in SnakeList: the app's own quiz counters (sl-quiz-rounds,
-   sl-quiz-correct - the same numbers the Achievements use), the species pages and species boxes opened, the
-   Compare panel, the 3D viewer and the Want to see / seen lists. Nothing here changes how SnakeList itself works.
-   The room itself is a picture painted at build time (xmas-cabin.webp, plus the nearest furniture in
-   xmas-cabin-fg.webp and the outside of the cabin for the entrance in xmas-cabin-out[-day].webp - all from
-   tools/christmas_cabin_art.py); the living parts - fire, lights, snow outside, the tree's decorations, stockings,
-   presents, logs, the collection cabinet - are drawn over it at the places in XM_ART.cabin. */
+   this browser under keys starting "sl-xmas-cabin-" (and, signed in, with the account); presents, rewards and
+   decorations stay earned for good.
+   v6.72 (6 Dec 2026, Eduardo: "simplify everything and redesign it properly"): the Cabin is ONE cosy room and opening
+   the day's present is the main thing to do. The room is a picture rendered offline in 3D (tools/cabin3d ->
+   xmas-cabin.webp, the presents in xmas-cabin-gifts.webp, the hover glows in xmas-cabin-glow.webp, a few alternative
+   corners in xmas-cabin-extra.webp; their places in XM_ART.cabin). Only the flames, the window's snow, the tree's lights
+   and decorations and the presents are drawn over it. Gone (on purpose): the look-around camera and zoom, full screen,
+   the door-opening entrance, the side panel of controls, the log basket and log counts, the room options, the sound
+   sliders (the header's music button has them), the clickable stockings and collection cabinet, the mistletoe.
+   The task progress still comes from things people really do in SnakeList (quiz counters, species opened, Compare,
+   3D, Want to see) and the Christmas Tasks (tools/christmas/tasks.js); their presents are opened from "More". */
 (function () {
   "use strict";
   var XM = window.XM || {}, D = document, ART = (window.XM_ART || {}).cabin || {};
@@ -32,7 +35,7 @@
     // the first account noted on this device (the app names it a moment after the page starts) is not a switch
     if (!ACCT) { ACCT = a; return false; }
     ACCT = a; S = setup(base(load())); DCACHE = {}; ADV = null;
-    if (C.svg) { renderTree(); paint(); }
+    if (C.root) { renderTree(); paint(); }
     return true;
   }
   function save() { if (acctCheck()) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -50,7 +53,7 @@
     var rd = R.daily || {}; S.daily = S.daily || {}; Object.keys(rd).forEach(function (d) { if (rd[d] && !S.daily[d]) { S.daily[d] = rd[d]; ch = true; DCACHE = {}; } });
     var rc = R.cnt || {}; S.cnt = S.cnt || {}; Object.keys(rc).forEach(function (k) { if ((+rc[k] || 0) > (S.cnt[k] || 0)) { S.cnt[k] = +rc[k]; ch = true; } });
     if (R.plusGot && !S.plusGot) { S.plusGot = R.plusGot; ch = true; }
-    if (ch) { save(); if (C.svg) { renderTree(); paint(); } }
+    if (ch) { save(); if (C.root) { renderTree(); paint(); } }
   }
   window.addEventListener("sl-xmas-cabin-synced", absorb);
   window.addEventListener("storage", function (e) { if (e.key === KEY && e.newValue) absorb(); });
@@ -60,6 +63,8 @@
   /* ---------------- rewards: every one can be put on the tree ---------------- */
   var ITEMS = {
     "top-none":      { cat: "topper",   name: "No topper", free: true },
+    // v6.72: every tree has a topper from the start (a slim gold glass finial); the stars and the gold snake are earned
+    "top-finial":    { cat: "topper",   name: "Gold glass finial", free: true },
     "top-star":      { cat: "topper",   name: "Golden star" },
     "top-snake":     { cat: "topper",   name: "Gold snake topper", special: "all" },
     "top-aurora":    { cat: "topper",   name: "Aurora star", advent: 22 },
@@ -117,6 +122,7 @@
     if (!Array.isArray(S.orns)) { S.orns = ["orn-bell"]; var o0 = S.deco.ornament; if (o0 === "orn-snake" || o0 === "orn-glow") S.orns.push(o0); }
     delete S.deco.ornament;
     S.col = S.col || {}; S.cnt = S.cnt || {}; S.daily = S.daily || {};
+    if (!S.topSet && (!S.deco.topper || S.deco.topper === "top-none")) S.deco.topper = "top-finial";
     CATS.forEach(function (c) { if (c[0] !== "ornament" && c[0] !== "colour" && !S.deco[c[0]]) S.deco[c[0]] = Object.keys(ITEMS).filter(function (k) { return ITEMS[k].cat === c[0] && ITEMS[k].free; })[0]; });
     return S;
   }
@@ -160,8 +166,8 @@
       { k: "want", name: "Add another snake to Want to see", goal: 1, how: "want", note: "or mark one you have really seen", f: function (d) { return since(d, "want", wantOrSeen()); } }
     ],
     cabin: [
-      { k: "logs", name: "Put 2 logs on the fire", goal: 2, how: "fire", f: function (d) { return since(d, "logs", cnt("logs")); } },
-      { k: "look", name: "Look around your Cabin", goal: 1, how: "look", note: "drag the room to see more of it", f: function (d) { return since(d, "look", cnt("look")); } },
+      { k: "logs", name: "Warm up the fire twice", goal: 2, how: "fire", note: "tap the fireplace", f: function (d) { return since(d, "logs", cnt("logs")); } },
+      { k: "look", name: "Visit your Cabin", goal: 1, how: "look", note: "just come in", f: function (d) { return since(d, "look", cnt("look")); } },
       { k: "rec", name: "Try the Recommended look on your tree", goal: 1, how: "rec", f: function (d) { return since(d, "rec", cnt("rec")); } },
       { k: "hang", name: "Hang 4 kinds of ornaments on your tree", goal: 4, how: "decos", f: function () { return (S.orns || []).filter(have).length; } },
       { k: "open", name: "Open a present", goal: 1, how: "present", f: function (d) { return since(d, "op", openedAll()); } }
@@ -304,7 +310,7 @@
     if (!C.root || C.root.hidden || D.hidden || (G && G.isOpen && G.isOpen())) return;
     if (XM.unpoint) XM.unpoint();
     var inApp = XM.kind === "xm-app";
-    XM.toast('<span aria-hidden="true">' + giftIcon() + "</span><span>Congrats! You finished the <b>" + esc(t.name) + "</b> task!</span>", "See present", function () {
+    XM.toast('<span aria-hidden="true">' + giftIcon() + "</span><span>Congrats! You finished the <b>" + esc(t.name) + "</b> task! Its present is ready to open.</span>", "Open it", function () {
       if (!inApp) { location.href = XM.root + "../?tab=cabin"; return; }
       openCabin(true); setTimeout(function () { seePresent(t.id); }, 450);
     }, 9000);
@@ -504,6 +510,8 @@
   var LIGHTC = { "lights-warm": ["#ffe9a8", "#fff1c4", "#ffd98a"], "lights-multi": ["#ff5d5d", "#ffd34d", "#5dd0ff", "#7dff8a", "#ff8cf0"], "lights-gold": ["#ffd46b", "#f5c04a", "#ffe7a1"], "lights-ice": ["#bfe8ff", "#e6f7ff", "#8fd0f2"] };
   function baubleCols(k) { return [colOf(k), colOf(k, true)]; }
   function topperG(k) {
+    if (k === "top-finial") return '<g class="xc-finial"><circle cy="-14" r="26" fill="url(#xcg-halo)" opacity=".7"/><path d="M0 -46C3 -34 6 -26 6 -18C6 -12 3 -9 0 -8C-3 -9 -6 -12 -6 -18C-6 -26 -3 -34 0 -46Z" fill="url(#xcm-gold)" stroke="#8a6414" stroke-width=".7"/>' +
+      '<ellipse cy="-4" rx="8.5" ry="8" fill="url(#xcg-gold)"/><ellipse cx="-2.6" cy="-7" rx="2.4" ry="1.8" fill="#fff" opacity=".8"/><rect x="-3.4" y="2" width="6.8" height="8" rx="1.4" fill="url(#xcm-gold)"/><path d="M-2 -40L-1 -22" stroke="#fff8d8" stroke-width="1" opacity=".7"/></g>';
     if (k === "top-star") return '<g class="xc-star"><circle cy="-2" r="38" fill="url(#xcg-halo)"/>' + facetStar(27, 11, "gold") + "</g>";
     if (k === "top-aurora") return '<g class="xc-star"><circle cy="-2" r="40" fill="url(#xcg-ghalo)"/>' + facetStar(27, 11, "aurora") + "</g>";
     // the gold snake: the SnakeList S in polished gold, sitting on the tree's tip
@@ -528,23 +536,31 @@
   }
   XM.cabinThumb = thumb;
 
-  /* ---------------- the scene ----------------
-     4 Dec 2026: the room is built in layers so the cabin stays smooth (also in full screen) - the painted room is a
-     plain picture (<img>), the moving things (fire, fairy lights, snow at the window, mistletoe) are one light SVG layer
-     on their own, the fire's warm light is a CSS gradient that only changes its opacity, and everything you can touch
-     (decorations, presents, stockings, the tree, the fire, the log basket) is the top SVG layer, which hardly ever
-     repaints. No SVG blur filters on anything that moves. All of it sits in one "camera" (.xc-cam) that you can move to
-     look around the room. */
-  var C = { root: null, svg: null, l1: null, cam: null };
-  /* H13 (5 Dec 2026): the room is a wide panorama - x from -300 to 1300 (the old 1000 x 600 view is its middle, so every
-     place things are drawn keeps its coordinates), y from 0 to 600. ROOM = [x, y, width, height]. */
-  var ROOM = ART.room || [0, 0, 1000, 600], RW = ROOM[2], CABR = ART.cab || null;
-  function px(x) { return ((x - ROOM[0]) / RW * 100).toFixed(4); }
-  // the tip of a pine branch drawn over an ornament's hook, so every ornament hangs from a branch (not in the air)
+  /* ================= the room (v6.72, 6 Dec 2026: "simplify everything and redesign it properly") =================
+     ONE fixed, cosy view of the cabin - no camera, no zoom, no full screen, no entrance film, no panels beside it.
+     The room is one picture rendered offline in 3D (tools/cabin3d: log walls, a window with snow outside, the tree, a
+     river-stone fireplace with its mantel, stockings and the Advent calendar board, an armchair, a rug); on top of it,
+     only the living parts: the flames, the snow at the window, the tree's lights and your decorations, and the 24
+     Advent presents under the tree - each its own little picture, wrapped or opened, with its own soft shadow.
+     What you can touch, and nothing else: today's present (THE main thing), the other presents, the tree (decorate it),
+     the fireplace (warm it up) and the Advent calendar board. Hover / focus shows a soft glow the shape of the thing
+     itself (never a shape drawn over it) and a small label; on a touch screen a tap just does it.
+     Positions are in the picture's own units, 1600 x 1000 (XM_ART.cabin, from tools/christmas/cabin-layout.json). */
+  var C = { root: null };
+  var LAY = ART, UW = 1600, UH = 1000;
+  function pc(x, w) { return (x / (w || UW) * 100).toFixed(4) + "%"; }
+  function box(r) { return "left:" + pc(r[0]) + ";top:" + pc(r[1], UH) + ";width:" + pc(r[2]) + ";height:" + pc(r[3], UH); }
+  // a part of one of the packed pictures, as a CSS background
+  function atlasBg(file, A, a) {
+    var aw = a[2], ah = a[3];
+    return "background-image:url(" + XM.asset(file) + ");background-size:" + (A[0] / aw * 100).toFixed(3) + "% " + (A[1] / ah * 100).toFixed(3) + "%;background-position:" +
+      (A[0] === aw ? 0 : a[0] / (A[0] - aw) * 100).toFixed(3) + "% " + (A[1] === ah ? 0 : a[1] / (A[1] - ah) * 100).toFixed(3) + "%";
+  }
+  // the tip of a pine branch drawn over an ornament's hook, so every ornament hangs from a branch (never in the air)
   var TWIGS = {};
   function twig(y) {
     if (TWIGS[y]) return TWIGS[y];
-    var n = { "#163d26": "", "#22573a": "", "#2f7048": "" }, cs = Object.keys(n), r = 3;
+    var n = { "#173f26": "", "#24563a": "", "#336f49": "" }, cs = Object.keys(n), r = 3;
     for (var x = -11; x <= 11; x += 1.6) {
       var yy = y + 1 - x * .09 + (x * x) * .006;
       for (var k = -1; k <= 1; k += 2) { r = (r * 9301 + 49297) % 233280; var q = r / 233280;
@@ -553,160 +569,88 @@
     return (TWIGS[y] = '<g class="xc-twig" aria-hidden="true"><path d="M-12 ' + (y + 2) + "Q0 " + (y - 1) + " 12 " + (y - 1) + '" stroke="#3a2a18" stroke-width="1.4" fill="none"/>' +
       cs.map(function (c) { return '<path d="' + n[c] + '" stroke="' + c + '" stroke-width="1.5" stroke-linecap="round" fill="none"/>'; }).join("") + "</g>");
   }
-  // a part of the room you can touch: an invisible hit area, the soft light on it on hover / focus / press,
-  // and a small label saying what it does
-  function hot(k, label, d, lx, ly) {
-    var vis = label.replace(/^The fire: /, ""), w; vis = vis.charAt(0).toUpperCase() + vis.slice(1); w = vis.length * 7.4 + 22;
-    return '<g class="xc-hot xc-hot-' + k + '" data-hot="' + k + '" role="button" tabindex="0" aria-label="' + esc(label) + '">' +
-      '<path class="xc-hotarea" d="' + d + '"/><path class="xc-hotsheen" d="' + d + '"/><path class="xc-hotline" d="' + d + '"/>' +
-      '<g class="xc-hotlab" transform="translate(' + lx + " " + ly + ')"><rect x="' + (-w / 2) + '" y="-13" width="' + w + '" height="26" rx="13"/><text y="5" text-anchor="middle">' + esc(vis) + "</text></g></g>";
-  }
-  /* the mistletoe (Eduardo, 4 Dec 2026: "better, more Christmassy"): a full sprig hanging from the ceiling beam on a red
-     velvet ribbon with a bow - forked stems, pairs of rounded olive-green leaves with a light midrib, and clusters of
-     glossy, pearly white berries. Beside the tree's top, never over the topper. It sways very slowly. */
-  var MX = 566;
-  function mistletoe() {
-    var leaf = function (x, y, a, L, W, c) {
-      return '<g transform="translate(' + x + " " + y + ") rotate(" + a + ')"><path d="M0 0C' + (L * .22) + " " + (-W) + " " + (L * .82) + " " + (-W * 1.1) + " " + L + " 0C" + (L * .82) + " " + (W * 1.1) + " " + (L * .22) + " " + W + ' 0 0Z" fill="url(#xc-mleaf' + c + ')" stroke="#3b5218" stroke-width=".5"/>' +
-        '<path d="M1.5 0Q' + (L * .5) + " " + (-W * .12) + " " + (L * .86) + ' 0" stroke="#d7e59a" stroke-width=".6" fill="none" opacity=".75"/><path d="M' + (L * .25) + " " + (-W * .55) + "Q" + (L * .5) + " " + (-W * .9) + " " + (L * .72) + " " + (-W * .62) + '" stroke="#fff" stroke-width=".7" fill="none" opacity=".25"/></g>';
-    };
-    var berry = function (x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#xc-mberry)"/><circle cx="' + (x - r * .35).toFixed(1) + '" cy="' + (y - r * .38).toFixed(1) + '" r="' + (r * .3).toFixed(1) + '" fill="#fff"/><circle cx="' + (x + r * .1).toFixed(1) + '" cy="' + (y + r * .55).toFixed(1) + '" r="' + (r * .16).toFixed(1) + '" fill="#6a5a3a" opacity=".55"/>'; };
-    var y0 = 86, s = "";
-    // stems
-    s += '<path d="M0 ' + y0 + "V" + (y0 + 8) + "M0 " + (y0 + 6) + "Q-6 " + (y0 + 10) + " -14 " + (y0 + 16) + "M0 " + (y0 + 6) + "Q6 " + (y0 + 10) + " 14 " + (y0 + 16) + "M0 " + (y0 + 8) + "Q1 " + (y0 + 14) + " 0 " + (y0 + 21) + '" stroke="#6f8a33" stroke-width="2" fill="none" stroke-linecap="round"/>';
-    // leaves (the back pair first)
-    [[-14, y0 + 16, 205, 19, 4.6, 2], [14, y0 + 16, -25, 19, 4.6, 2], [0, y0 + 21, 112, 18, 4.4, 1], [0, y0 + 21, 68, 18, 4.4, 1], [-14, y0 + 16, 148, 21, 5, 1], [14, y0 + 16, 32, 21, 5, 1],
-     [-3, y0 + 7, 176, 15, 3.8, 2], [3, y0 + 7, 4, 15, 3.8, 2]].forEach(function (q) { s += leaf(q[0], q[1], q[2], q[3], q[4], q[5]); });
-    // berries in little clusters where the stems fork
-    [[-14, y0 + 17, 3], [-11, y0 + 19.5, 2.6], [-16.6, y0 + 19.8, 2.4], [14, y0 + 17, 3], [11.2, y0 + 19.6, 2.6], [16.6, y0 + 19.8, 2.4], [0, y0 + 22, 3.1], [-2.8, y0 + 24.6, 2.5], [2.9, y0 + 24.4, 2.6], [0, y0 + 9, 2.4], [-2.4, y0 + 11, 2.1], [2.4, y0 + 11, 2.1]]
-      .forEach(function (b) { s += berry(b[0], b[1], b[2]); });
-    // the ribbon from the beam and its bow
-    var rib = '<path d="M-1.9 0V' + (y0 - 6) + 'h2.6V0z" fill="#8f1a2a"/><path d="M-1.2 0V' + (y0 - 6) + '" stroke="#c9485a" stroke-width=".5" opacity=".7"/><path d="M0 ' + (y0 - 5) + "c-11-9-18 3-4.6 5.4zM0 " + (y0 - 5) + 'c11-9 18 3 4.6 5.4z" fill="url(#xcg-velvet)" stroke="#5c0a16" stroke-width=".6"/>' +
-      '<path d="M-1.4 ' + (y0 - 3) + "l-5 10 2.2-.4 1 2L0 " + (y0 - 1.6) + "zM1.4 " + (y0 - 3) + "l5 10-2.2-.4-1 2L0 " + (y0 - 1.6) + 'z" fill="url(#xcg-velvet)"/><circle cy="' + (y0 - 4.4) + '" r="2.6" fill="#7c1424"/><circle cx="-.7" cy="' + (y0 - 5.1) + '" r=".9" fill="#f3909a" opacity=".6"/>';
-    return '<g class="xc-mistle" aria-hidden="true"><g transform="translate(' + MX + ' 38) scale(1.32) translate(0 -38)">' + rib + s + "</g></g>";
-  }
-  var MDEFS = '<linearGradient id="xc-mleaf1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f7d2a"/><stop offset=".55" stop-color="#8fae4a"/><stop offset="1" stop-color="#a9c25e"/></linearGradient>' +
-    '<linearGradient id="xc-mleaf2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a6521"/><stop offset=".6" stop-color="#6f8f35"/><stop offset="1" stop-color="#86a446"/></linearGradient>' +
-    '<radialGradient id="xc-mberry" cx=".4" cy=".36" r=".64"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f6f3e6"/><stop offset=".85" stop-color="#d9d2b6"/><stop offset="1" stop-color="#b9b090"/></radialGradient>';
-  /* the view through the window by day (the painted room shows it by night): set by this device's own clock - day from
-     7:00 to 16:59, night otherwise (Eduardo, 4 Dec 2026) */
-  function windowDay() {
-    var pine = function (x, base, h, col) {
-      var w = h * .42, t = '<rect x="' + (x - h * .035).toFixed(1) + '" y="' + (base - h * .12).toFixed(1) + '" width="' + (h * .07).toFixed(1) + '" height="' + (h * .14).toFixed(1) + '" fill="#3b2a1d"/>';
-      for (var k = 0; k < 4; k++) { var yy = base - h * .1 - k * h * .21, ww = w * (1 - k * .2);
-        t += '<path d="M' + (x - ww).toFixed(1) + " " + yy.toFixed(1) + "L" + x.toFixed(1) + " " + (yy - h * .34).toFixed(1) + "L" + (x + ww).toFixed(1) + " " + yy.toFixed(1) + 'Z" fill="' + col + '"/>' +
-          '<path d="M' + (x - ww * .7).toFixed(1) + " " + (yy - h * .06).toFixed(1) + "Q" + (x - ww * .2).toFixed(1) + " " + (yy - h * .18).toFixed(1) + " " + x.toFixed(1) + " " + (yy - h * .3).toFixed(1) + '" stroke="#fff" stroke-width="' + Math.max(.9, h * .035).toFixed(1) + '" fill="none"/>'; }
-      return t + '<ellipse cx="' + x + '" cy="' + base + '" rx="' + (h * .26).toFixed(1) + '" ry="' + (h * .05).toFixed(1) + '" fill="#eaf2fc"/>';
-    };
-    var hill = function (y0, amp, ph) { var d = "M100 330V"; for (var x = 100; x <= 340; x += 6) d += (x > 100 ? "L" + x + " " : "") + (y0 + amp * Math.sin(x / 38 + ph)).toFixed(1); return d + "V330Z"; };
-    var s = '<g class="xc-daywin" clip-path="url(#xc-wclip)"><rect x="112" y="96" width="210" height="210" fill="url(#xc-dsky)"/>' +
-      '<circle cx="276" cy="134" r="46" fill="url(#xc-dsun)"/><circle cx="276" cy="134" r="11" fill="#fffbea"/>' +
-      '<g fill="#fff" opacity=".85"><ellipse cx="160" cy="128" rx="26" ry="7"/><ellipse cx="176" cy="122" rx="14" ry="7"/><ellipse cx="240" cy="160" rx="20" ry="5"/></g>' +
-      '<path d="M100 236L140 206L176 222L214 192L250 214L284 198L330 226V320H100Z" fill="url(#xc-dfar)"/>' +
-      '<path d="M140 206L150 214L158 210L166 216L176 222M214 192L222 200L230 197L240 207L250 214" stroke="#fff" stroke-width="3" fill="none"/>' +
-      '<path d="' + hill(252, 6, 1) + '" fill="#f2f7fd"/>';
-    [[126, 30], [158, 34], [196, 27], [232, 36], [268, 30], [300, 33]].forEach(function (q) { s += pine(q[0], 252 + 6 * Math.sin(q[0] / 38 + 1) + 2, q[1], "#2f6b4f"); });
-    s += '<path d="' + hill(284, 4, 2.2) + '" fill="#ffffff"/>';
-    [[138, 55], [212, 50], [292, 58]].forEach(function (q) { s += pine(q[0], 284 + 4 * Math.sin(q[0] / 38 + 2.2) + 2, q[1], "#24583f"); });
-    s += '<path d="M112 300Q160 288 220 296T322 292V306H112Z" fill="#fff"/><path d="M130 96L190 96L130 200Z" fill="#fff" opacity=".12"/><path d="M228 96L262 96L228 160Z" fill="#fff" opacity=".1"/>' +
-      // the window bars and the frame's shadow, drawn again over the daylight
-      '<path d="M112 201H322M217 96V306" stroke="#4a2c15" stroke-width="9"/><path d="M104 88L116 100L116 302L104 314Z" fill="#2a1709" opacity=".85"/></g>';
-    return s;
-  }
-  // H13: the front door's little arched window by day (the painted room shows it by night)
-  function doorDay(w) {
-    var x0 = w[0], y0 = w[1], x1 = w[2], y1 = w[3], rx = (x1 - x0) / 2;
-    return '<g class="xc-daywin"><clipPath id="xc-dwclip"><path d="M' + x0 + " " + y1 + "V" + (y0 + 22) + "A" + rx + " 22 0 0 1 " + x1 + " " + (y0 + 22) + "V" + y1 + 'Z"/></clipPath>' +
-      '<g clip-path="url(#xc-dwclip)"><rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" fill="url(#xc-dsky)"/><path d="M' + x0 + " " + (y1 - 18) + "Q" + (x0 + rx) + " " + (y1 - 28) + " " + x1 + " " + (y1 - 16) + "V" + y1 + "H" + x0 + 'Z" fill="#fff"/>' +
-      '<path d="M' + (x0 + 10) + " " + (y1 - 18) + 'l8 -24 8 24z" fill="#2f6b4f"/><path d="M' + (x1 - 22) + " " + (y1 - 20) + 'l6 -18 6 18z" fill="#24583f"/></g>' +
-      '<path d="M' + (x0 + rx) + " " + y0 + "V" + y1 + "M" + x0 + " " + (y0 + 40) + "H" + x1 + '" stroke="#3b2210" stroke-width="3"/></g>';
-  }
   function isDay(d) { var h = (d || new Date()).getHours(); return h >= 7 && h < 17; }
+  var HOT = {
+    tree:   { label: "Decorate the tree" },
+    fire:   { label: "Warm up the fire" },
+    advent: { label: "Open the Advent calendar" }
+  };
+  function poly(pts) { return (pts || []).map(function (p) { return p[0] + "," + p[1]; }).join(" "); }
+  // the fire: thin tongues of flame rising off the logs (soft-edged, each swaying slowly from its own base)
+  function flames() {
+    var f = LAY.fire || [1015, 630, 1185, 773], x0 = f[0], x1 = f[2], fw = x1 - x0, cx = (x0 + x1) / 2, y1 = f[3] - 24;
+    // [x offset (share of the opening's width), half width, height, lean, gradient]
+    var T = [[-.3, 9, 36, -3, "xc-flame"], [-.2, 12, 54, 2, "xc-flame"], [-.08, 15, 74, -4, "xc-flame"], [.04, 16, 86, 3, "xc-flame"], [.15, 13, 62, -2, "xc-flame"], [.27, 9, 40, 3, "xc-flame"],
+      [-.12, 8, 40, 2, "xc-flame2"], [.06, 9, 50, -2, "xc-flame2"], [.2, 6, 28, 1, "xc-flame2"], [-.02, 5, 24, 0, "xc-flame3"], [.1, 4, 18, 0, "xc-flame3"]];
+    var tongues = T.map(function (t, i) {
+      var bx = cx + t[0] * fw, hw = t[1], h = t[2], ln = t[3], tx = bx + ln, ty = y1 - h;
+      var d = "M" + (bx - hw).toFixed(1) + " " + y1 + "C" + (bx - hw * 1.1).toFixed(1) + " " + (y1 - h * .45).toFixed(1) + " " + (tx - hw * .25).toFixed(1) + " " + (y1 - h * .7).toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1) +
+        "C" + (tx + hw * .3).toFixed(1) + " " + (y1 - h * .66).toFixed(1) + " " + (bx + hw * 1.15).toFixed(1) + " " + (y1 - h * .42).toFixed(1) + " " + (bx + hw).toFixed(1) + " " + y1 + "Z";
+      return '<path class="xc-fl xc-f' + (i % 5 + 1) + '" d="' + d + '" fill="url(#' + t[4] + ')"/>';
+    }).join("");
+    return '<g class="xc-fire" aria-hidden="true"><ellipse class="xc-fglow" cx="' + cx + '" cy="' + (y1 - 26) + '" rx="' + (fw * .62).toFixed(1) + '" ry="62" fill="url(#xc-fglowg)"/>' +
+      '<g filter="url(#xc-fblur)">' + tongues + '</g><ellipse cx="' + cx + '" cy="' + (y1 + 4) + '" rx="' + (fw * .36).toFixed(1) + '" ry="6" fill="url(#xc-embg)"/><g class="xc-sparks"></g></g>';
+  }
   function scene() {
-    var A = ART, W = A.win || [112, 96, 322, 306], f = A.fire || [780, 446], fx = f[0], fy = f[1], i, snow = "", bk = A.basket || [902, 470];
-    for (i = 0; i < 46; i++) snow += '<circle class="xc-sn" style="--d:' + (5 + (i * 7) % 6) + "s;--o:-" + ((i * 1.37) % 7).toFixed(2) + "s;--dx:" + (((i * 13) % 9) - 4) + 'px" cx="' + (W[0] + (i * 37.3) % (W[2] - W[0])).toFixed(1) + '" cy="' + (W[1] - 10) + '" r="' + (0.9 + (i % 3) * .55) + '"/>';
-    // the moving layer: the view outside and its snow, the fire, the tree's garland and fairy lights, the mistletoe
-    // the moving things, each in its own small picture so a flicker repaints only its own corner of the room
-    var sv = function (cls, x, y, w, h, body) { return '<svg class="xc-l xc-l-' + cls + '" viewBox="' + [x, y, w, h].join(" ") + '" style="left:' + px(x) + "%;top:" + y / 6 + "%;width:" + (w / RW * 100).toFixed(4) + "%;height:" + h / 6 + '%" aria-hidden="true" focusable="false">' + body + "</svg>"; };
-    var l1 = '<svg class="xc-l xc-l-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
-      '<clipPath id="xc-wclip"><rect x="' + W[0] + '" y="' + W[1] + '" width="' + (W[2] - W[0]) + '" height="' + (W[3] - W[1]) + '"/></clipPath>' +
-      '<linearGradient id="xc-dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa8dc"/><stop offset=".6" stop-color="#a9d0f0"/><stop offset="1" stop-color="#e2f0fa"/></linearGradient>' +
-      '<radialGradient id="xc-dsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#fff3c4" stop-opacity=".7"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="xc-dfar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e5f4"/><stop offset="1" stop-color="#a7bfdc"/></linearGradient>' +
-      '<linearGradient id="xc-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a10"/><stop offset=".45" stop-color="#ffa42a"/><stop offset="1" stop-color="#fff1a8" stop-opacity=".1"/></linearGradient>' +
-      '<linearGradient id="xc-flame2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient>' +
-      '<radialGradient id="xc-emb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".95"/><stop offset=".6" stop-color="#ff7a1a" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="xc-fglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>' +
-      MDEFS + '</defs></svg>' +
-      sv("win", W[0], W[1], W[2] - W[0], W[3] - W[1], windowDay() + '<g class="xc-wsnow" clip-path="url(#xc-wclip)">' + snow + '</g>') +
-      sv("fire", fx - 100, fy - 170, 200, 200,
-      '<g class="xc-embers"><ellipse cx="' + fx + '" cy="' + (fy - 6) + '" rx="62" ry="11" fill="url(#xc-emb)"/><path d="M' + (fx - 40) + " " + (fy - 9) + "h80M" + (fx - 30) + " " + (fy - 22) + 'l60-8" stroke="#ffb347" stroke-width="2" stroke-dasharray="6 9 3 7" opacity=".85"/></g>' +
-      '<g class="xc-fire" transform="translate(' + (fx - 780) + ' ' + (fy - 446) + ')"><ellipse cx="780" cy="410" rx="74" ry="58" fill="url(#xc-fglow)"/>' +
-      '<path class="xc-f1" d="M738 446Q730 408 754 384Q752 408 766 416Q764 378 788 356Q786 396 804 408Q810 390 808 378Q830 410 816 446z" fill="url(#xc-flame)"/>' +
-      '<path class="xc-f4" d="M756 446Q748 424 760 410Q764 426 772 430Q770 410 782 398Q790 422 798 430Q804 420 806 412Q816 432 806 446z" fill="url(#xc-flame)" opacity=".9"/>' +
-      '<path class="xc-f2" d="M752 446Q748 420 764 404Q766 424 778 428Q778 402 794 392Q796 420 804 430Q810 440 800 446z" fill="url(#xc-flame2)"/>' +
-      '<path class="xc-f3" d="M764 446Q762 432 772 424Q776 436 784 436Q788 426 796 422Q800 438 792 446z" fill="#fff3c4" opacity=".9"/></g>' +
-      '<g class="xc-sparks"></g>') +
-      sv("tree", 236, 50, 432, 460, '<g class="xc-ribbon"></g><g class="xc-tlights"></g>') + sv("mist", MX - 70, 0, 140, 160, mistletoe()) +
-      // H13: the little window in the front door shows the day too
-      (ART.doorwin ? sv("dwin", ART.doorwin[0], ART.doorwin[1], ART.doorwin[2] - ART.doorwin[0], ART.doorwin[3] - ART.doorwin[1], doorDay(ART.doorwin)) : "");
-    // the touchable layer: decorations, presents, stockings, logs, and the tree / fire / basket
-    var l2 = '<svg class="xc-svg" viewBox="' + [ROOM[0], ROOM[1], ROOM[2], ROOM[3]].join(" ") + '" preserveAspectRatio="none" role="img" aria-label="A log cabin: a Christmas tree, a stone fireplace with stockings, a reading corner with an armchair and a cabinet of your decorations, the front door, and snow outside the window">' +
-      '<defs><radialGradient id="xc-pshade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#140a04" stop-opacity=".62"/><stop offset=".6" stop-color="#140a04" stop-opacity=".3"/><stop offset="1" stop-color="#140a04" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="xc-sheen" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE2A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE2A0" stop-opacity=".25"/></radialGradient></defs>' +
-      '<g class="xc-basket-logs" transform="translate(' + bk.join(" ") + ')"></g>' +
-      '<g class="xc-tree"><g class="xc-items"></g><g class="xc-topper"></g></g>' +
-      '<g class="xc-dpresents" aria-hidden="true"></g>' +
-      // things you can touch: the tree (decorations), the fire (a log) and the log basket
-      hot("tree", "Decorate the tree", "M" + 452 + " 54L" + 640 + " 470H" + 262 + "Z", 452, 34) +
-      hot("fire", "The fire: add a log", "M" + (fx - 86) + " " + (fy + 6) + "V" + (fy - 74) + "Q" + fx + " " + (fy - 130) + " " + (fx + 86) + " " + (fy - 74) + "V" + (fy + 6) + "Z", fx, fy + 36) +
-      hot("basket", "The log basket", "M" + (bk[0] - 12) + " " + (bk[1] + 14) + "h112v76h-112Z", bk[0] + 44, bk[1] + 4) +
-      // H13: the collectibles cabinet in the reading corner shows what you have earned (pressing it opens My decorations)
-      (CABR ? '<g class="xc-collect" aria-hidden="true"></g>' + hot("cabinet", "Your collection: see all your decorations", "M" + CABR[0] + " " + (CABR[1] - 40) + "H" + CABR[2] + "V" + CABR[3] + "H" + CABR[0] + "Z", (CABR[0] + CABR[2]) / 2, CABR[1] - 54) : "") +
-      '<g class="xc-stockings"></g><g class="xc-presents"></g>' +
-      '</svg>';
-    // H13: the room (a wide picture), the moving things, the warm light, the nearest furniture (its own picture, which
-    // slides a little faster as you look around), then everything you can touch. .xc-view is what the entrance moves.
-    return '<div class="xc-view"><div class="xc-cam"><img class="xc-pic" src="' + XM.asset("xmas-cabin.webp") + '" alt="" width="1600" height="600" decoding="async" draggable="false">' + l1 +
-      '<div class="xc-fx xc-fx-fire" aria-hidden="true"></div><div class="xc-fx xc-fx-tree" aria-hidden="true"></div>' +
-      '<div class="xc-fg" aria-hidden="true"><img src="' + XM.asset("xmas-cabin-fg.webp") + '" alt="" width="1600" height="600" decoding="async" draggable="false"></div>' + l2 + "</div></div>" +
-      '<div class="xc-vig" aria-hidden="true"></div>';
+    var W = LAY.win || [189, 283, 427, 548], snow = "", i;
+    for (i = 0; i < 34; i++) snow += '<i style="left:' + ((i * 37.3) % 100).toFixed(1) + "%;--d:" + (6 + (i * 7) % 6) + "s;--o:-" + ((i * 1.37) % 9).toFixed(2) + "s;--dx:" + (((i * 13) % 9) - 4) * 2 + "px;--s:" + (2 + (i % 3)) + 'px"></i>';
+    var ex = LAY.extras || {}, EA = LAY.extra_atlas || [1, 1];
+    var extra = function (k, cls) { var e = ex[k]; return e ? '<div class="xc-x ' + cls + '" style="' + box(e.r) + ";" + atlasBg("xmas-cabin-extra.webp", EA, e.a) + '" aria-hidden="true"></div>' : ""; };
+    var GA = LAY.glow_atlas || [1, 1], gl = LAY.glows || {};
+    var glows = Object.keys(gl).map(function (k) { return '<div class="xc-glow xc-glow-' + k + '" style="' + box(gl[k].r) + ";" + atlasBg("xmas-cabin-glow.webp", GA, gl[k].a) + '" aria-hidden="true"></div>'; }).join("");
+    var m = LAY.mantel || [922, 514, 1294, 514];
+    var svgDefs = '<defs>' +
+      '<filter id="xc-fblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
+      '<linearGradient id="xc-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".35" stop-color="#ff7a1c" stop-opacity=".85"/><stop offset=".75" stop-color="#d9440f" stop-opacity=".45"/><stop offset="1" stop-color="#a8300a" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="xc-flame2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="xc-flame3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></linearGradient>' +
+      '<radialGradient id="xc-fglowg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a2c" stop-opacity=".32"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="xc-embg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf6a"/><stop offset=".6" stop-color="#ff6a14" stop-opacity=".7"/><stop offset="1" stop-color="#ff6a14" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="xc-bulb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
+    return '<div class="xc-scene">' +
+      '<img class="xc-pic" src="' + XM.asset("xmas-cabin.webp") + '" alt="" width="1600" height="1000" decoding="async" draggable="false">' +
+      extra("day", "xc-x-day") + '<div class="xc-wsnow" style="' + box([W[0], W[1], W[2] - W[0], W[3] - W[1]]) + '" aria-hidden="true">' + snow + "</div>" +
+      extra("stock-knit", "xc-x-stock xc-x-stock-knit") + extra("stock-flake", "xc-x-stock xc-x-stock-flake") +
+      glows +
+      '<svg class="xc-svg" viewBox="0 0 1600 1000" aria-hidden="true" focusable="false">' + svgDefs + flames() +
+      '<g class="xc-garl"></g><g class="xc-tlights"></g><g class="xc-items"></g><g class="xc-topper"></g></svg>' +
+      '<div class="xc-mantel" style="' + box([m[0] + 40, m[1] - 64, m[2] - m[0] - 80, 64]) + '"></div>' +
+      '<div class="xc-prs" role="group" aria-label="Your Advent presents under the tree"></div>' +
+      '<svg class="xc-hots" viewBox="0 0 1600 1000" role="presentation">' + Object.keys(HOT).map(function (k) {
+        return '<polygon class="xc-hot" data-hot="' + k + '" points="' + poly((LAY.hits || {})[k]) + '" role="button" tabindex="0" aria-label="' + HOT[k].label + '"/>';
+      }).join("") + "</svg>" +
+      '<p class="xc-prompt" aria-hidden="true"></p>' +
+      '<div class="xc-hunt xt-hunt"></div>' +
+      "</div>";
   }
 
   /* ---------------- decorations on the tree ----------------
-     Every decoration is placed by spacing them out (Eduardo, 4 Dec 2026: "decorations must never overlap"): the spots
-     are points on the painted tree's branches (christmas_art.cabin_data: lights, baubles, orns); each decoration takes
-     the free spot farthest from the ones already hung, whose box is fully inside the tree's outline and clear of every
-     other decoration's box (3 units apart at least). The baubles are a little bigger low on the tree, smaller up top. */
-  var TREE_X = 452, TREE_TOP = 66, TREE_BASE = 498;
-  function halfW(y) { return 10 + (y - TREE_TOP) / (TREE_BASE - TREE_TOP) * 196; }
-  var SPOTS = null;
-  function spots() {
-    if (SPOTS) return SPOTS;
-    var all = [].concat(ART.orns || [], ART.baubles || [], ART.lights || []), out = [];
-    all.forEach(function (p) { if (!out.some(function (q) { return Math.abs(q[0] - p[0]) < 5 && Math.abs(q[1] - p[1]) < 5; })) out.push([p[0], p[1]]); });
-    return (SPOTS = out);
-  }
-  function ballR(y) { return +(7.6 + Math.max(0, Math.min(1, (y - 110) / 330)) * 3.2).toFixed(1); }
+     Spread out so they never overlap (Eduardo, 4 Dec 2026): each one takes the free spot on the tree's branches
+     (from the 3D tree itself: points at the outer ends of its branches, facing you) farthest from the ones already
+     hung, whose box stays inside the tree's outline. The decorations' drawings are made for a tree about 430 units tall;
+     this one is drawn bigger, so each is scaled by SC. */
+  var T = LAY.tree || { x: 613, top: 153, base: 723, halfBase: 276, tip: [611, 148] }, SC = (T.base - T.top) / 432 * 1.04;
+  function halfW(y) { return Math.max(4, (y - T.top) / (T.base - T.top) * T.halfBase); }
+  function ballR(y) { return +((7.6 + Math.max(0, Math.min(1, (y - T.top - 50) / (T.base - T.top))) * 3.2) * SC).toFixed(1); }
   function itemBox(it, x, y) {
-    var w = it.w, h = it.h;
-    if (it.kind === "ball") { var r = ballR(y); w = 2 * r; h = 7 + 2 * r; }
-    w = Math.max(w, 20);               // the twig over the hook is about 20 wide
-    return { x0: x - w / 2, x1: x + w / 2, y0: y - 4, y1: y + h };
+    var w = it.w * SC, h = it.h * SC;
+    if (it.kind === "ball") { var r = ballR(y); w = 2 * r; h = 7 * SC + 2 * r; }
+    w = Math.max(w, 20 * SC);
+    return { x0: x - w / 2, x1: x + w / 2, y0: y - 4 * SC, y1: y + h };
   }
   function layout(items) {
-    var sp = spots(), used = {}, placed = [];
+    var sp = LAY.spots || [], used = {}, placed = [];
     items.forEach(function (it) {
       var best = -1, bestS = -1, bestB = null;
       sp.forEach(function (p, i) {
-        if (used[i] || p[1] < 104) return;
+        if (used[i] || p[1] < T.top + 60) return;
         var b = itemBox(it, p[0], p[1]);
-        if (b.y1 > TREE_BASE - 34) return;
-        var hw = halfW((b.y0 + b.y1) / 2) * .93;
-        if (b.x0 < TREE_X - hw || b.x1 > TREE_X + hw) return;
-        for (var j = 0; j < placed.length; j++) { var o = placed[j].b; if (b.x0 < o.x1 + 3 && b.x1 > o.x0 - 3 && b.y0 < o.y1 + 3 && b.y1 > o.y0 - 3) return; }
+        if (b.y1 > T.base - 30) return;
+        var hw = halfW((b.y0 + b.y1) / 2) * .9;
+        if (b.x0 < T.x - hw || b.x1 > T.x + hw) return;
+        for (var j = 0; j < placed.length; j++) { var o = placed[j].b; if (b.x0 < o.x1 + 4 && b.x1 > o.x0 - 4 && b.y0 < o.y1 + 4 && b.y1 > o.y0 - 4) return; }
         var sc = 1e9; placed.forEach(function (o) { var dx = o.x - p[0], dy = o.y - p[1]; sc = Math.min(sc, dx * dx + dy * dy); });
-        if (!placed.length) sc = -p[1] - Math.abs(p[0] - TREE_X);   // the first one: high up, near the middle
+        if (!placed.length) sc = -p[1] - Math.abs(p[0] - T.x);
         if (sc > bestS || best < 0) { best = i; bestS = sc; bestB = b; }
       });
       if (best >= 0) { used[best] = 1; placed.push({ it: it, x: sp[best][0], y: sp[best][1], b: bestB }); }
@@ -715,9 +659,8 @@
   }
   function treeItems() {
     var d = S.deco, out = [], orns = (S.orns || []).filter(function (k) { return ORN[k] && have(k); });
-    var nO = orns.length ? Math.min(14, Math.max(orns.length * 2, 6)) : 0, nB = d.baubles && d.baubles !== "baubles-none" ? 12 : 0, nR = d.ribbon === "ribbon-red" ? 6 : 0;
+    var nO = orns.length ? Math.min(14, Math.max(orns.length * 2, 6)) : 0, nB = d.baubles && d.baubles !== "baubles-none" ? 14 : 0, nR = d.ribbon === "ribbon-red" ? 7 : 0;
     var bc = nB ? baubleCols(d.baubles) : null, o = 0, b = 0, r = 0;
-    // interleaved, so every kind gets its share of good spots all round the tree
     while (o < nO || b < nB || r < nR) {
       if (o < nO) { var k = orns[o % orns.length], bx = OBOX[k] || [28, 30]; out.push({ kind: "orn", k: k, w: bx[0], h: bx[1] }); o++; }
       if (b < nB) { out.push({ kind: "ball", c: bc[b % 2], frost: d.baubles === "baubles-frost" }); b++; }
@@ -727,568 +670,271 @@
     return out;
   }
   function renderTree() {
-    if (!C.svg) return;
+    if (!C.root) return;
     ensureDefs();
-    var d = S.deco, A = ART, l1q = function (s) { return C.l1.querySelector(s); };
+    var d = S.deco, q = function (s) { return C.root.querySelector(s); };
     var lc = LIGHTC[d.lights] || LIGHTC["lights-warm"];
-    l1q(".xc-ribbon").innerHTML = d.ribbon === "ribbon-gold" ? (A.garland || []).map(function (g) { return '<path d="' + g + '" fill="none" stroke="#8c6a22" stroke-width="7.5" stroke-linecap="round"/><path d="' + g + '" fill="none" stroke="url(#xcm-gold)" stroke-width="5.5" stroke-linecap="round"/><path d="' + g + '" fill="none" stroke="#fff3c4" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 6" opacity=".9"/>'; }).join("") : "";
-    var placed = layout(treeItems());
-    placed.sort(function (a, b) { return a.y - b.y; });
-    l1q(".xc-tlights").innerHTML = (A.lights || []).map(function (p, i) { if (placed.some(function (q) { return Math.abs(q.x - p[0]) < 15 && p[1] > q.y - 16 && p[1] < q.y + 22; })) return ""; var c = lc[i % lc.length]; return '<g class="xc-tl xc-tl' + (i % 3) + (d.lights === "lights-gold" || d.lights === "lights-ice" ? " xc-tw" : "") + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="8.5" fill="' + c + '" class="xc-lglow"/><ellipse cx="' + p[0] + '" cy="' + (p[1] + .5) + '" rx="3" ry="4" fill="' + c + '" class="xc-lb"/></g>'; }).join("");
+    q(".xc-garl").innerHTML = d.ribbon === "ribbon-gold" ? (LAY.garland || []).map(function (g) { return '<path d="' + g + '" fill="none" stroke="#7d5c1c" stroke-width="' + (6 * SC).toFixed(1) + '" stroke-linecap="round"/><path d="' + g + '" fill="none" stroke="url(#xcm-gold)" stroke-width="' + (4.4 * SC).toFixed(1) + '" stroke-linecap="round"/><path d="' + g + '" fill="none" stroke="#fff3c4" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 7" opacity=".8"/>'; }).join("") : "";
+    var placed = layout(treeItems()); placed.sort(function (a, b) { return a.y - b.y; });
     C.lastLayout = placed;
-    C.svg.querySelector(".xc-items").innerHTML = placed.map(function (p) {
-      var it = p.it, g = it.kind === "ball" ? ball(it.c, ballR(p.y), it.frost, 1) : it.kind === "bow" ? '<g transform="translate(0 6)">' + bow("#A92E3E", "#7c1d2b") + "</g>" : ORN[it.k]();
-      return '<g class="xc-it xc-it-' + it.kind + '" data-k="' + (it.k || it.kind) + '" transform="translate(' + p.x + " " + p.y + ')">' + twig(-1) + g + "</g>";
+    // the fairy lights: on the branch ends that hold no decoration (about one in two), a soft glow each
+    var tw = d.lights === "lights-gold" || d.lights === "lights-ice", n = 0;
+    q(".xc-tlights").innerHTML = (LAY.spots || []).map(function (p, i) {
+      if (i % 2 || p[1] < T.top + 22 || p[1] > T.base - 8) return "";
+      if (placed.some(function (o) { return Math.abs(o.x - p[0]) < 14 * SC && p[1] > o.y - 12 && p[1] < o.y + 26 * SC; })) return "";
+      var c = lc[n++ % lc.length], r = (6 + (p[1] - T.top) / (T.base - T.top) * 3).toFixed(1);
+      return '<g class="xc-tl' + (tw && n % 3 === 0 ? " xc-tw" : "") + '" style="--dl:-' + ((i * .37) % 4).toFixed(2) + 's"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * 2.6).toFixed(1) + '" fill="url(#xc-bulb)" opacity=".38" style="color:' + c + '"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * .62).toFixed(1) + '" fill="' + c + '"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * .3).toFixed(1) + '" fill="#fff" opacity=".85"/></g>';
     }).join("");
-    var tp = A.top || [452, 62];
-    C.svg.querySelector(".xc-topper").innerHTML = d.topper && d.topper !== "top-none" && have(d.topper) ? '<g transform="translate(' + tp[0] + " " + (tp[1] + 6) + ')">' + topperG(d.topper) + "</g>" : "";
-    renderStockings(); renderPresents(); renderLogs(); renderCollection(); renderHunt(); lightsOpt();
-  }
-  /* H13: the treasure hunt (tools/christmas/tasks.js) in the wider room. tasks.js gives each hidden thing a spot in the
-     old 1000 x 600 picture (still the middle of the panorama, so its spots stay right); a few of them move out into the
-     room's new corners - the top of the cabinet, the armchair, the coat hooks, the bench and the boots by the door - so
-     looking around is part of the hunt. The buttons keep tasks.js's own class (.xt-hid), so a tap counts as before. */
-  var HUNT = [], HUNT_MOVE = { "40,250": [-130, 62], "82,392": [-60, 505], "950,528": [1140, 590], "935,400": [1240, 392], "868,290": [1252, 262] };
-  window.SL_XMAS_CABIN_HUNT = function (items) { HUNT = items || []; renderHunt(); };
-  function renderHunt() {
-    if (!C.cam) return;
-    var lay = C.cam.querySelector(".xc-hunt");
-    if (!lay) { lay = D.createElement("div"); lay.className = "xt-hunt xc-hunt"; C.cam.appendChild(lay); }
-    lay.innerHTML = HUNT.map(function (o) {
-      var at = HUNT_MOVE[o.x + "," + o.y] || [o.x, o.y];
-      return '<button type="button" class="xt-hid" data-hid="' + esc(o.id) + '" style="left:' + px(at[0]) + "%;top:" + (at[1] / 6).toFixed(3) + '%" aria-label="Something hidden: ' + esc(o.name) + '">' + o.svg + "</button>";
+    q(".xc-items").innerHTML = placed.map(function (p) {
+      var it = p.it, g = it.kind === "ball" ? ball(it.c, ballR(p.y) / SC, it.frost, 1) : it.kind === "bow" ? '<g transform="translate(0 6)">' + bow("#A92E3E", "#7c1d2b") + "</g>" : ORN[it.k]();
+      return '<g class="xc-it xc-it-' + it.kind + '" data-k="' + (it.k || it.kind) + '" transform="translate(' + p.x + " " + p.y + ") scale(" + SC.toFixed(3) + ')">' + twig(-1) + g + "</g>";
     }).join("");
-  }
-  /* H13: the collectibles cabinet - the decorations you have earned (not the ones everyone starts with) stand on its lit
-     glass shelves, newest first, three to a shelf; an empty place keeps a little wooden stand for the next one. */
-  function renderCollection() {
-    var g = C.svg && C.svg.querySelector(".xc-collect"); if (!g || !CABR) return;
-    var sh = ART.shelves || [170, 236, 302], x0 = CABR[0] + 12, x1 = CABR[2] - 12, n = 3, cw = (x1 - x0) / n, sz = Math.min(34, cw - 4);
-    var got = Object.keys(ITEMS).filter(function (k) { var it = ITEMS[k]; return !it.free && it.cat !== "colour" && have(k); })
-      .sort(function (a, b) { return (+S.unlocked[b] || 0) - (+S.unlocked[a] || 0); });
-    var out = "";
-    sh.forEach(function (y, row) {
-      for (var i = 0; i < n; i++) {
-        var k = got[row * n + i], cx = x0 + cw * (i + .5);
-        if (k) out += '<svg x="' + (cx - sz / 2).toFixed(1) + '" y="' + (y - sz - 1).toFixed(1) + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 40 40" overflow="visible">' + thumb(k).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + "</svg>";
-        else out += '<path d="M' + (cx - 7).toFixed(1) + " " + y + "l2-5h10l2 5z" + '" fill="#5a3418" opacity=".55"/>';
-      }
-    });
-    // the glass: a soft reflection over the shelves
-    out += '<path d="M' + (x0 - 2) + " " + (sh[0] - 62) + "l26 0-26 70zM" + (x0 + 34) + " " + (sh[0] - 62) + "l12 0-40 120v-30z" + '" fill="#fff" opacity=".06"/>';
-    g.innerHTML = out;
-    var hc = C.svg.querySelector(".xc-hot-cabinet"); if (hc) hc.setAttribute("aria-label", "Your collection: " + got.length + " earned decoration" + (got.length === 1 ? "" : "s") + " - see them all");
-  }
-  /* the stockings on the mantel: each one you can press. A stocking holds the present of a finished task (the same
-     present that waits under the tree - opening it here or there is the same, once); a little wrapped gift peeks out of
-     its cuff. An empty one says how to fill it. No present ever comes from a stocking by itself. */
-  function renderStockings() {
-    if (!C.svg) return;
-    var my = (ART.mantel || 300) + 24, w = waiting(), kind = S.deco.stocking;
-    C.svg.querySelector(".xc-stockings").innerHTML = (ART.stockings || [684, 742, 818, 876]).map(function (x, i) {
-      var t = w[i], peek = t ? '<g class="xc-peek" transform="translate(6 -8) rotate(-9)">' + present(0, 0, 16, 13, S.deco.wrap, pcol(t)) + "</g>" : "";
-      return '<g class="xc-stock' + (t ? " xc-full" : "") + '" data-stock="' + i + '" role="button" tabindex="0" aria-label="' + (t ? "Stocking: the present for " + esc(t.name) + " - open it" : "Stocking: empty - finish a Christmas task to fill it") + '">' +
-        '<g transform="translate(' + x + " " + my + ') scale(.8)">' + peek + stockingG(kind) + '<rect class="xc-stockhit" x="-18" y="-22" width="56" height="94" fill="#fff" fill-opacity="0"/></g></g>';
-    }).join("");
-  }
-  function stockAct(i) {
-    var t = waiting()[i];
-    if (t) { openPresent(t.id); return; }
-    var nxt = allTasks().filter(function (x) { return !S.done[x.id]; })[0];
-    XM.toast('<span aria-hidden="true">' + giftIcon() + "</span><span>This stocking is empty for now. " + (nxt ? "Finish a Christmas task - like <b>" + esc(nxt.name) + "</b> - and its present waits here." : "Every task's present has been opened - well done!") + "</span>",
-      nxt ? "Christmas tasks" : "", nxt ? function () { showDlg("tasks", { task: nxt.id, html: "Finish a task and its present appears in a stocking and under the tree." }); } : null, 6000);
-  }
-  /* the presents: one for every task whose present isn't opened yet, each in its own colour, each standing on the floor
-     (x, the floor line it stands on, width, height - its bottom edge IS that floor line, so nothing floats). A present
-     stays locked (dimmer, a small padlock) until its task is finished; then it can be opened, once.
-     4 Dec 2026 (Eduardo: "presents everywhere in the cabin"): under the tree first, then round the room - by the window,
-     in front of the hearth, by the log basket - and every spot no task present needs holds a wrapped present just for
-     looks. None of the spots touches the tree, the fire, the stockings, the log basket or the buttons. */
-  // H13: the room is wider now - the presents also stand by the window seat, the hearth and the front door
-  var PRESENT_PTS = [[372, 541, 54, 40], [522, 547, 58, 44], [318, 553, 42, 30], [596, 551, 44, 32], [432, 557, 44, 32], [652, 561, 40, 28], [270, 565, 40, 28], [480, 567, 38, 26],
-    [150, 594, 48, 36], [700, 522, 38, 28], [1100, 522, 44, 32], [850, 530, 36, 26], [214, 588, 40, 30], [748, 598, 44, 30], [1040, 566, 40, 28], [806, 597, 40, 28],
-    [160, 546, 34, 24], [226, 538, 32, 24], [1276, 502, 30, 22], [-246, 540, 34, 24], [960, 592, 38, 26]];
-  var PCOL = [["#A92E3E", "#E4C57A"], ["#216B45", "#E4C57A"], ["#D8B76A", "#A92E3E"], ["#2E5E8C", "#F3E2B6"], ["#F3E2B6", "#A92E3E"], ["#7A2E5C", "#E4C57A"], ["#C2512E", "#FFF8ED"], ["#1F4D3A", "#C9D7E4"]];
-  function pcol(t) { var a = allTasks(), i = a.indexOf(t); return PCOL[(i < 0 ? 0 : i) % PCOL.length]; }
-  function lockG(x, y) { return '<g class="xc-lock" transform="translate(' + x + " " + y + ')"><circle r="7.2" fill="rgba(18,12,6,.7)" stroke="rgba(255,248,237,.55)" stroke-width="1"/><rect x="-3.4" y="-.8" width="6.8" height="5.4" rx="1" fill="#FFF8ED"/><path d="M-2-.8v-1.7a2 2 0 0 1 4 0v1.7" stroke="#FFF8ED" stroke-width="1.3" fill="none"/></g>'; }
-  function shadowG(p) { return '<ellipse class="xc-pshadow" cx="' + p[0] + '" cy="' + (p[1] - 1) + '" rx="' + (p[2] * .66).toFixed(1) + '" ry="' + (4 + p[3] * .08).toFixed(1) + '" fill="url(#xc-pshade)"/>'; }
-  function renderPresents() {
-    if (!C.svg) return;
-    var wrap = S.deco.wrap || "wrap-classic", list = [], tasks = allTasks(), n = 0;
-    // main tasks keep their own spot under the tree; the daily ones fill the next free spots
-    tasks.forEach(function (t, i) { if (!S.opened[t.id]) { var at = i < TASKS.length ? i : TASKS.length + n++; if (at < PRESENT_PTS.length) list.push({ t: t, at: at, p: PRESENT_PTS[at], c: PCOL[i % PCOL.length] }); } });
-    var taken = {}; list.forEach(function (o) { taken[o.at] = 1; });
-    var deco = [];
-    PRESENT_PTS.forEach(function (p, i) { if (!taken[i]) deco.push({ p: [p[0], p[1], Math.round(p[2] * .86), Math.round(p[3] * .86)], c: PCOL[(i * 3 + 1) % PCOL.length] }); });
-    deco.sort(function (a, b) { return a.p[1] - b.p[1]; });
-    C.svg.querySelector(".xc-dpresents").innerHTML = deco.map(function (o) { var p = o.p; return '<g class="xc-dp">' + shadowG(p) + present(p[0], p[1] - p[3] / 2, p[2], p[3], wrap, o.c) + "</g>"; }).join("");
-    list.sort(function (a, b) { return a.p[1] - b.p[1]; });   // the ones further back first, so the front ones stand in front of them
-    C.svg.querySelector(".xc-presents").innerHTML = list.map(function (o) {
-      var t = o.t, p = o.p, ready = !!S.done[t.id], cy = p[1] - p[3] / 2;
-      return '<g class="xc-present' + (ready ? " xc-ready" : " xc-locked") + (t.daily ? " xc-daily" : "") + '" tabindex="0" role="button" data-task="' + t.id + '" aria-label="' + (ready ? "Open the present for: " : "Locked present - finish the task first: ") + esc(t.name) + '">' +
-        shadowG(p) + '<g class="xc-pbody">' + present(p[0], cy, p[2], p[3], wrap, o.c) + "</g>" + (ready ? "" : lockG(p[0] + p[2] / 2 - 4, cy + p[3] / 2 - 9)) + "</g>";
-    }).join("");
-  }
-  function presentAct(g) { var id = g.getAttribute("data-task"); if (S.done[id] && !S.opened[id]) openPresent(id); else lockedPresent(id); }
-  // a locked present: to the Christmas tasks, its task marked
-  function lockedPresent(id) {
-    var t = task(id); if (!t) return;
-    showDlg("tasks", { task: t.id, html: "This present is still locked - finish <b>" + esc(t.name) + "</b> to open it." });
-  }
-  function renderLogs() {
-    if (!C.svg) return;
-    var n = S.logs || 0, out = "";
-    for (var i = 0; i < n; i++) { var row = Math.floor(i / 3), col = i % 3; out += '<g transform="translate(' + (8 + col * 27 + (row % 2) * 12) + " " + (24 - row * 14) + ')"><rect width="30" height="14" rx="7" fill="#6e4628" stroke="#4b2e18"/><ellipse cx="28" cy="7" rx="5" ry="6" fill="#c9a06b" stroke="#4b2e18"/><path d="M27 4.5a3 3 0 1 1 0 5" stroke="#8a6238" fill="none"/></g>'; }
-    C.svg.querySelector(".xc-basket-logs").innerHTML = out;
-    if (!C.root) return;
-    // the count in words, how logs are earned, and a friendly line (not a dead button) when the basket is empty
-    var b = C.root.querySelector(".xc-log"), lg = C.root.querySelector(".xc-logs"), h = C.root.querySelector(".xc-loghint");
-    if (b) { b.setAttribute("aria-disabled", String(!n)); b.classList.toggle("xc-empty", !n); b.setAttribute("aria-label", n ? "Add a log to the fire (" + n + " left)" : "Add a log - the basket is empty"); }
-    if (lg) { lg.querySelector("b").textContent = n; lg.querySelector(".xc-logw").textContent = (n === 1 ? "log" : "logs") + " in the basket" + (n >= LOG_MAX ? " (full)" : ""); }
-    if (h) h.innerHTML = n ? "Earn more by answering quiz questions, exploring snakes and finishing Christmas tasks. The basket holds " + LOG_MAX + "."
-      : "<b>The basket is empty</b> - the fire keeps burning. Answer a quiz question, explore a snake or finish a Christmas task to collect more logs.";
-    var hf = C.svg.querySelector(".xc-hot-fire"); if (hf) hf.setAttribute("aria-label", n ? "The fire: add a log (" + n + " left)" : "The fire: the log basket is empty");
-  }
-  function lightsOpt() {
-    if (!C.root) return;
-    C.root.classList.toggle("xc-lights-off", !S.opt.lights);
-    C.root.classList.toggle("xc-snow-off", !S.opt.snow);
-    [].forEach.call(C.root.querySelectorAll("[data-opt]"), function (b) { b.setAttribute("aria-pressed", String(!!S.opt[b.getAttribute("data-opt")])); });
+    var tp = T.tip || [T.x, T.top];
+    var tk = d.topper && have(d.topper) ? d.topper : "top-finial";   // (a topper that is not yours (yet) - the gold finial stands in)
+    q(".xc-topper").innerHTML = tk !== "top-none" ? '<g transform="translate(' + tp[0] + " " + (tp[1] + 4) + ") scale(" + (SC * 1.05).toFixed(3) + ')">' + topperG(tk) + "</g>" : "";
+    // the stockings on the mantel: the kind you chose (the room picture has the classic red ones)
+    [].forEach.call(C.root.querySelectorAll(".xc-x-stock"), function (el) { el.hidden = !el.classList.contains("xc-x-" + (d.stocking || "stock-plain")); });
   }
 
-  /* ---------------- the cabin panel ---------------- */
-  function progressText() {
-    var o = opened(), all = TASKS.length;
-    if (o >= all) return "Tree presents: all " + all + " opened - the Christmas collection is complete!";
-    if (o < GLOW_AT) return "Tree presents: " + o + " of " + all + " opened · open " + GLOW_AT + " for a glowing snake ornament";
-    return "Tree presents: " + o + " of " + all + " opened · open all " + all + " for the gold snake tree topper";
+  /* ---------------- the 24 Advent presents under the tree ----------------
+     Opening the day's present is THE thing to do here (Eduardo, 6 Dec 2026). Each present is one Advent door (the very
+     same claim as the calendar's door - events/advent.js, server time, one per day). Today's present is the big one out
+     in front, with a soft warm light under it and a small "Today" tag; the others sit around the tree in day order:
+       wrapped, bright   - today's (or a reserved day whose reward has come): open it
+       opened (lid off)  - already opened: tap to see its reward again
+       wrapped, dimmer   - a day still to come (or a missed day: tap to see how to recover it in the calendar)
+     No label on the others (their day is said on hover / focus and to screen readers). */
+  function adv() { var EV = window.SL_EVENTS, A = EV && EV.advent; return A && A.state && EV.logic && A.event ? { EV: EV, A: A, L: EV.logic, E: A.event } : null; }
+  function giftStates() {
+    var a = adv(), out = [], n = 24;
+    if (!a) return null;
+    var now = a.EV.time && a.EV.time.now(), s = a.A.state() || { doors: {} }, t = now == null ? 0 : a.L.today(a.E, now);
+    n = a.E.advent.days || 24;
+    var hero = Math.max(1, Math.min(n, t || 1));
+    for (var d = 1; d <= n; d++) {
+      var st = now == null ? "locked" : a.L.status(a.E, s, d, now), res = st === "claimed" && a.L.reserved(a.E, s, d, now);
+      var ready = st === "claimed" && !res && a.L.wasReserved(a.E, s, d) && (a.A.unwrapped ? a.A.unwrapped().indexOf(d) < 0 : false);
+      out.push({ d: d, st: ready ? "open" : res ? "reserved" : st, hero: d === hero });
+    }
+    return { list: out, today: t, trusted: now != null, now: now, n: n };
   }
-  var FS_ON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-  var FS_OFF = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var DAYN = ["", "1st", "2nd", "3rd"];
+  function nth(d) { return d + (d % 10 < 4 && Math.floor(d / 10) !== 1 && DAYN[d % 10] ? DAYN[d % 10].slice(1) : "th"); }
+  function giftLabel(g, info) {
+    var day = "the " + nth(g.d) + " of December";
+    if (g.st === "open") return "Today's present, " + day + ": open it";
+    if (g.st === "claimed") return "Present for " + day + ": opened. See its reward again";
+    if (g.st === "reserved") return "Present for " + day + ": reserved with a skip, it unwraps on its day";
+    if (g.st === "missed") return "Present for " + day + ": missed. You can recover it with a skip in the Advent calendar";
+    if (g.st === "closed") return "Present for " + day + ": the calendar has closed";
+    return "Present for " + day + ": opens on its day";
+  }
+  function renderGifts() {
+    if (!C.root) return;
+    var host = C.root.querySelector(".xc-prs"), info = giftStates(), G = (LAY.gifts || []).slice(), GA = LAY.gifts_atlas || [1, 1];
+    if (!info) { host.innerHTML = ""; return; }
+    // the spots: the hero spot holds today's present, the others hold the other days in order
+    var heroSpot = G.filter(function (s) { return s.hero; })[0], rest = G.filter(function (s) { return !s.hero; }).sort(function (a, b) { return a.i - b.i; });
+    var others = info.list.filter(function (g) { return !g.hero; }), hero = info.list.filter(function (g) { return g.hero; })[0];
+    var pairs = [[heroSpot, hero]].concat(rest.map(function (s, k) { return [s, others[k]]; })).filter(function (p) { return p[0] && p[1]; });
+    pairs.sort(function (a, b) { return b[0].depth - a[0].depth; });   // the farthest first, so nearer presents sit in front
+    var key = JSON.stringify(info.list.map(function (g) { return g.st[0] + (g.hero ? "*" : ""); })) + UNWRAP;
+    if (host._k === key) return; host._k = key;
+    host.innerHTML = pairs.map(function (p, z) {
+      var s = p[0], g = p[1], un = g.d === UNWRAP, st = un ? "open" : g.st, opened = st === "claimed", sp = s[opened ? "o" : "w"];
+      if (!sp) return "";
+      var cls = "xc-pr is-" + st + (g.hero ? " is-hero" : "");
+      var tag = g.hero ? '<span class="xc-tag">' + (st === "open" ? "<b>Today</b><span>Tap to open</span>" : st === "claimed" ? "<b>Opened</b><span>See your reward</span>" : info.trusted && info.today < 1 ? "<b>1 December</b><span>Opens soon</span>" : "<b>Day " + g.d + "</b>") + "</span>" : "";
+      return '<button type="button" class="' + cls + '" data-day="' + g.d + '" style="' + box(sp.r) + ";z-index:" + (z + 1) + '" aria-label="' + esc(giftLabel(g, info)) + '">' +
+        (g.hero && st === "open" ? '<i class="xc-halo" aria-hidden="true"></i>' : "") +
+        '<i class="xc-gpic" style="' + atlasBg("xmas-cabin-gifts.webp", GA, sp.a) + '"></i>' + tag +
+        (g.hero ? "" : '<span class="xc-gday" aria-hidden="true">' + g.d + "</span>") + "</button>";
+    }).join("");
+  }
+  // BUSY: a present is being opened; UNWRAP: its day, kept looking wrapped while it unwraps (the calendar may already
+  // have redrawn everything: the claim is saved before the unwrapping starts)
+  var BUSY = 0, UNWRAP = 0;
+  function giftAct(el) {
+    var d = +el.getAttribute("data-day"), a = adv(); if (!a || !d) return;
+    var info = giftStates(), g = info && info.list[d - 1]; if (!g) return;
+    if (g.st === "open") {
+      if (BUSY) return; BUSY = 1;
+      // the present unwraps right there under the tree, then the reward is shown (the calendar's own reveal)
+      var unwrap = function () {
+        return new Promise(function (res) {
+          if (RM.matches || D.documentElement.classList.contains("sl-calm")) return res();
+          UNWRAP = d; renderGifts();
+          var q = function () { return C.root.querySelector('.xc-pr[data-day="' + d + '"]'); };
+          requestAnimationFrame(function () { requestAnimationFrame(function () { var e = q(); if (e) e.classList.add("is-unwrapping"); }); });
+          setTimeout(function () { var e = q(); if (e) e.classList.add("is-unwrapping"); res(); }, 900);
+        });
+      };
+      var done = function () { BUSY = 0; UNWRAP = 0; renderGifts(); paint(); };
+      if (a.A.door) a.A.door(d, unwrap).then(done, done); else { a.A.open(); done(); }
+      return;
+    }
+    if (g.st === "claimed" || g.st === "reserved") { if (a.A.door) a.A.door(d); return; }
+    if (g.st === "missed") { if (a.A.door) a.A.door(d); else a.A.open(); return; }
+    if (g.st === "closed") { XM.toast("<span>The Advent calendar has closed - your presents stay yours.</span>", "", null, 4500); return; }
+    if (!info.trusted) { XM.toast("<span>Checking the time with SnakeList - presents open with the server's time. Try again in a moment.</span>", "", null, 4500); return; }
+    var when = ""; try { when = new Date(a.L.unlockAt(a.E, d)).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }); } catch (e) {}
+    XM.toast('<span aria-hidden="true">' + giftIcon() + "</span><span>This present is for <b>" + (when || "day " + d) + "</b> - no peeking! Come back then to open it.</span>", "", null, 4500);
+  }
+
+  /* ---------------- the treasure hunt (Christmas Tasks): hidden things, only while such a task is going ----------------
+     tools/christmas/tasks.js gives each hidden thing a spot in the old room's 1000 x 600 picture; here each of those
+     spots has its own hiding place in this room. They show only while a treasure-hunt task is unfinished. */
+  var HUNT = [], HUNT_OLD = [[300, 318], [692, 290], [950, 528], [318, 548], [40, 250], [646, 572], [612, 468], [82, 392], [935, 400], [560, 108], [232, 520], [868, 290]];
+  var HUNT_AT = [[246, 552], [1404, 306], [1428, 708], [300, 640], [96, 700], [420, 905], [968, 792], [128, 470], [1066, 446], [820, 120], [404, 552], [884, 768]];
+  window.SL_XMAS_CABIN_HUNT = function (items) { HUNT = items || []; renderHunt(); };
+  function renderHunt() {
+    if (!C.root) return;
+    var lay = C.root.querySelector(".xc-hunt"), seen = {};
+    lay.innerHTML = HUNT.map(function (o) {
+      var best = 0, bd = 1e9; HUNT_OLD.forEach(function (p, i) { var dx = p[0] - o.x, dy = p[1] - o.y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = i; } });
+      var at = HUNT_AT[best].slice(); while (seen[at.join()]) { at[0] += 30; at[1] -= 8; } seen[at.join()] = 1;
+      return '<button type="button" class="xt-hid" data-hid="' + esc(o.id) + '" style="left:' + pc(at[0]) + ";top:" + pc(at[1], UH) + '" aria-label="Something hidden: ' + esc(o.name) + '">' + o.svg + "</button>";
+    }).join("");
+  }
+
+  /* ---------------- the Cabin: a slim bar (back to SnakeList, one progress line, "More") and the room ---------------- */
   var X_IC = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var BACK_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  var MORE_IC = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
   var SPARK_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="#E4C57A"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#F3E2B6"/></svg>';
-  var LOOK_IC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3M12 3v18M12 3L9 6M12 3l3 3M12 21l-3-3M12 21l3-3"/></svg>';
   function panel(cls, title, sub) {
     return '<div class="xm-panel-wrap xc-dlg ' + cls + '" role="dialog" aria-modal="true" aria-label="' + title + '" hidden><div class="xm-panel-bg xc-close"></div><div class="xm-panel">' +
       '<div class="xm-ph"><h3>' + title + '</h3><button type="button" class="xm-px xc-close" aria-label="Close">' + X_IC + "</button></div>" + (sub ? '<p class="xc-sub">' + sub + "</p>" : "") + '<div class="xc-body"></div></div></div>';
   }
-  var COARSE = window.matchMedia ? matchMedia("(pointer: coarse)") : { matches: false };
   function build() {
     if (C.root) return C.root;
     ensureDefs();
     var r = D.createElement("section"); r.id = "xm-cabin"; r.className = "xc"; r.hidden = true; r.setAttribute("aria-label", "Christmas Cabin");
-    // the room: one dark evergreen card holding the scene and, beside it on wide screens (under it on narrow ones),
-    // a compact control area in labelled groups - the Cabin's own things, the fire, the room, the sound
-    r.innerHTML = '<div class="xc-head"><h2>' + treeIcon() + ' Christmas Cabin</h2></div>' +
-      '<div class="xc-room">' +
-      '<div class="xc-stage" tabindex="0" role="group" aria-roledescription="room" aria-label="Your Christmas Cabin. Use the arrow keys or drag to look around the room.">' + scene() +
-      // H13: look left / right - quiet arrows at the sides of the room (gone at the room's ends)
-      '<button type="button" class="xc-look xc-look-l" aria-label="Look left"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="xc-look xc-look-r" aria-label="Look right"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
-      '<div class="xc-tools"><button type="button" class="xc-fs" aria-label="Full screen" aria-pressed="false">' + FS_ON + '</button>' +
-      '<button type="button" class="xc-zbtn xc-zin" aria-label="Zoom in">+</button><button type="button" class="xc-zbtn xc-zout" aria-label="Zoom out">−</button>' +
-      '<button type="button" class="xc-zbtn xc-reset" aria-label="Reset the view" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div>' +
-      '<div class="xc-lookhint" hidden><span class="xc-lh-ic">' + LOOK_IC + '</span><span class="xc-lh-t"></span><button type="button" class="xc-lh-x" aria-label="Got it">' + X_IC + '</button></div>' +
-      '<div class="xc-celebrate" hidden></div></div>' +
-      '<div class="xc-ctrl">' +
-      '<div class="xc-grp xc-grp-main"><p class="xc-gh">In your Cabin</p>' +
-      '<div class="xc-new" hidden></div>' +
-      '<div class="xc-bar">' +
-      '<button type="button" class="xc-btn xc-tasks">' + giftIcon() + '<span>Christmas tasks<small class="xc-bsub">' + TASKS.length + ' presents to earn</small></span><i class="xc-badge" hidden></i></button>' +
-      '<button type="button" class="xc-btn xc-decos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="#A92E3E"/><rect x="9.5" y="4.5" width="5" height="3" rx="1" fill="#D8B76A"/><circle cx="9.5" cy="11.5" r="2" fill="#fff" opacity=".6"/></svg><span>My decorations<small class="xc-bsub">Decorate the tree</small></span></button>' +
-      '</div><p class="xc-prog" aria-live="polite"></p></div>' +
-      '<div class="xc-grp xc-grp-fire"><p class="xc-gh">Fireplace</p>' +
-      '<div class="xc-fireline"><span class="xc-logs" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="17" height="7" rx="3.5" fill="#7a4d2b" stroke="#4b2e18"/><ellipse cx="18.5" cy="12.5" rx="3" ry="3.5" fill="#d4ab74" stroke="#4b2e18"/></svg><b>0</b> <span class="xc-logw">logs in the basket</span></span>' +
-      '<button type="button" class="xc-btn xc-btn-sm xc-log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3 0-6 1-8z" fill="#ff9a3c"/></svg><span>Add a log</span></button></div>' +
-      '<p class="xc-note xc-loghint"></p></div>' +
-      '<div class="xc-grp xc-grp-room"><p class="xc-gh">The room</p><div class="xc-chips">' +
-      '<button type="button" class="xc-btn xc-btn-sm xc-chip" data-opt="lights" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6q9 9 18 0" stroke="currentColor" stroke-width="1.5" fill="none"/><ellipse cx="7" cy="11" rx="2.2" ry="3" fill="#ffd34d"/><ellipse cx="12" cy="12.4" rx="2.2" ry="3" fill="#ff5d5d"/><ellipse cx="17" cy="11" rx="2.2" ry="3" fill="#5dd0ff"/></svg><span>Festive lights</span></button>' +
-      '<button type="button" class="xc-btn xc-btn-sm xc-chip" data-opt="snow" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#9cc4e6" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></g></svg><span>Snow outside</span></button>' +
-      '</div></div>' +
-      '<div class="xc-grp xc-grp-sound"><p class="xc-gh">Sound <small>remembered on this device</small></p><div class="xc-audio"></div></div>' +
-      '</div></div>' +
-      panel("xc-dlg-tasks", "Christmas tasks", "Each task puts a wrapped present in your Cabin - every present can be opened once. Every Advent door you open brings 3 new tasks.") +
-      panel("xc-dlg-decos", "My decorations", "Choose what goes on your tree. Locked ones come in presents - tap one to see how to get it.") +
+    r.innerHTML = '<div class="xc-top"><button type="button" class="xc-back">' + BACK_IC + "<span>SnakeList</span></button>" +
+      '<h2 class="xc-title">' + treeIcon() + " Christmas Cabin</h2>" +
+      '<p class="xc-prog" aria-live="polite"></p>' +
+      '<button type="button" class="xc-more" aria-haspopup="dialog">' + MORE_IC + '<span>More</span><i class="xc-badge" hidden></i></button></div>' +
+      '<div class="xc-stage" role="group" aria-label="Your Christmas Cabin: today\'s present is under the tree">' + scene() + "</div>" +
+      panel("xc-dlg-more", "My Christmas", "") +
+      panel("xc-dlg-decos", "Decorate the tree", "Choose what goes on your tree. Locked ones come in presents - tap one to see how to get it.") +
+      panel("xc-dlg-tasks", "Christmas tasks", "") +
       panel("xc-dlg-plus", "Your Plus snake", "A SnakeList Plus decoration: choose any snake species and it hangs on your tree in its own colours.") +
       '<div class="xm-panel-wrap xc-open" role="dialog" aria-modal="true" aria-label="Opening a present" hidden><div class="xm-panel-bg"></div><div class="xm-panel xc-ob"></div></div>';
-    C.root = r; C.svg = r.querySelector(".xc-svg"); C.l1 = r.querySelector(".xc-cam"); C.cam = r.querySelector(".xc-cam"); C.stage = r.querySelector(".xc-stage"); C.view = r.querySelector(".xc-view");
-    if (XM.audio) XM.audio.panel(r.querySelector(".xc-audio"), { dark: true });
-    r.querySelector(".xc-tasks").onclick = function () { showDlg("tasks"); };
-    r.querySelector(".xc-decos").onclick = function () { showDlg("decos"); };
-    r.querySelector(".xc-log").onclick = addLog;
-    r.querySelector(".xc-fs").onclick = function () { setFull(!r.classList.contains("xc-full")); };
-    r.querySelector(".xc-zin").onclick = function () { zoomBy(1.25); };
-    r.querySelector(".xc-zout").onclick = function () { zoomBy(1 / 1.25); };
-    r.querySelector(".xc-reset").onclick = function () { resetCam(true); };
-    r.querySelector(".xc-lh-x").onclick = function () { lookHint(false, true); };
+    C.root = r;
+    r.querySelector(".xc-back").onclick = function () { closeCabin(); var g = D.getElementById("tab-guide"); if (g && !g.classList.contains("active")) g.click(); var t = D.querySelector(".tabs"); if (t) try { t.scrollIntoView({ block: "start" }); } catch (e) {} };
+    r.querySelector(".xc-more").onclick = function () { showDlg("more"); };
     r.addEventListener("click", function (e) {
       var t = e.target;
       if (t.closest(".xc-close")) { hideDlgs(); return; }
-      var op = t.closest("[data-opt]"); if (op) { var k = op.getAttribute("data-opt"); S.opt[k] = !S.opt[k]; save(); lightsOpt(); return; }
-      var p = t.closest(".xc-present"); if (p) { presentAct(p); return; }
-      var sk = t.closest(".xc-stock"); if (sk) { stockAct(+sk.getAttribute("data-stock")); return; }
+      var gf = t.closest(".xc-pr"); if (gf) { giftAct(gf); return; }
       var ht = t.closest(".xc-hot"); if (ht) { hotAct(ht.getAttribute("data-hot")); return; }
+      var mo = t.closest("[data-more]"); if (mo) { moreAct(mo.getAttribute("data-more")); return; }
       var op2 = t.closest("[data-open-present]"); if (op2) { hideDlgs(); openPresent(op2.getAttribute("data-open-present"), true); return; }
-      var sp = t.closest("[data-see-present]"); if (sp) { hideDlgs(); seePresent(sp.getAttribute("data-see-present")); return; }
       var hw = t.closest("[data-how]"); if (hw) { how(hw.getAttribute("data-how"), hw.getAttribute("data-task")); return; }
       var rc = t.closest("[data-rec]"); if (rc) { recommend(); return; }
       var sw = t.closest("[data-col]"); if (sw) { pickCol(sw.getAttribute("data-for"), sw.getAttribute("data-col")); return; }
       var pp = t.closest("[data-plus-pick]"); if (pp) { plusPicker(); return; }
       var ps = t.closest("[data-sp]"); if (ps) { plusChoose(ps); return; }
-      var nw = t.closest("[data-new]"); if (nw) { var a = nw.getAttribute("data-new"); if (a === "tasks") showDlg("tasks"); else if (a === "advent" && window.SL_EVENTS && SL_EVENTS.advent) SL_EVENTS.advent.open(); return; }
       var dc = t.closest("[data-deco]"); if (dc) { pickDeco(dc.getAttribute("data-deco")); return; }
     });
     r.addEventListener("keydown", function (e) {
-      var p = e.target.closest && e.target.closest(".xc-present");
-      var ht2 = e.target.closest && e.target.closest(".xc-hot"), sk2 = e.target.closest && e.target.closest(".xc-stock");
-      if (ht2 && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hotAct(ht2.getAttribute("data-hot")); }
-      if (sk2 && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); stockAct(+sk2.getAttribute("data-stock")); }
-      if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); presentAct(p); }
-      if (e.key === "Escape") { if (!r.querySelector(".xc-open").hidden) { closeOpen(); e.stopPropagation(); } else if (r.querySelector(".xc-dlg:not([hidden])")) { hideDlgs(); e.stopPropagation(); } else if (r.classList.contains("xc-full")) setFull(false); }
+      var ht = e.target.closest && e.target.closest(".xc-hot");
+      if (ht && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hotAct(ht.getAttribute("data-hot")); }
+      if (e.key === "Escape") { if (!r.querySelector(".xc-open").hidden) { closeOpen(); e.stopPropagation(); } else if (r.querySelector(".xc-dlg:not([hidden])")) { hideDlgs(); e.stopPropagation(); } }
+    });
+    // the soft glow + small label: on hover (a mouse) and on keyboard focus; a touch just acts
+    var hov = function (k, on) {
+      Object.keys(HOT).forEach(function (h) { r.classList.toggle("xc-h-" + h, on && h === k); });
+      var p = r.querySelector(".xc-prompt"), g = (LAY.glows || {})[k];
+      if (!on || !g) { p.classList.remove("on"); return; }
+      var gr = g.r, x = gr[0] + gr[2] / 2, y = k === "fire" ? gr[1] + gr[3] - 6 : gr[1] + 14;
+      p.textContent = HOT[k].label; p.style.left = pc(x); p.style.top = pc(y, UH); p.classList.toggle("xc-pr-below", k === "fire"); p.classList.add("on");
+    };
+    [].forEach.call(r.querySelectorAll(".xc-hot"), function (h) {
+      var k = h.getAttribute("data-hot");
+      h.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") hov(k, true); });
+      h.addEventListener("pointerleave", function () { hov(k, false); });
+      h.addEventListener("focus", function () { hov(k, true); });
+      h.addEventListener("blur", function () { hov(k, false); });
     });
     r.querySelector(".xc-dlg-plus .xc-body").addEventListener("input", function (e) { if (e.target.classList.contains("xc-spq")) { clearTimeout(plusPicker.t); plusPicker.t = setTimeout(function () { plusList(e.target.value); }, 120); } });
-    camera(); setDay();
-    return r;   // (the room is drawn by openCabin, once)
+    setDay();
+    return r;
   }
-
-  /* ================ H13 (5 Dec 2026): looking round the room ================
-     Eduardo: "the current Cabin is not what I wanted" - you can now really look round a wide room, not just zoom into
-     one picture. The room is a panorama (reading corner and cabinet on the left, the tree and fireplace in the middle,
-     the front door on the right); the view shows as much of it as the screen's shape allows, as tall as the stage.
-     - drag / swipe sideways (or the arrows at the sides, the arrow keys, Shift + wheel, a trackpad's sideways swipe)
-       looks left and right; + and - (pinch, Ctrl + wheel) come closer; the round arrow (or a double tap, 0, Home)
-       goes back to the first view. An up-and-down swipe on a phone still scrolls the page.
-     - the view never goes past the room's edges; it glides to a stop when you let go (a short, soft glide).
-     - the nearest furniture (armchair, lamp, boots) slides a little faster than the room (parallax), so the room
-       has depth.
-     - a decoration, present or stocking reached with the Tab key comes into view by itself.
-     The camera is one transform on .xc-cam (the pictures are never re-drawn at a new size while you move). */
-  var CAM = { z: 1, x: 0, y: 300 };        // x, y: the room point at the middle of the view; z: how close
-  var TGT = { z: 1, x: 0, y: 300 };        // where the view is going
-  var ZMAX = 2.4, VEL = 0, camRAF = 0, camLast = 0, camEase = 0, SZ = { w: 0, h: 0, s: 1 };
-  // the first view: on a wide screen the old view (the tree and the fire), on a narrow one between the tree and the fire
-  function homeX() { var w = SZ.w / SZ.s; return w >= 900 ? 500 : w >= 640 ? 560 : 600; }
-  function measure() {
-    if (!C.stage) return false;
-    var w = C.stage.clientWidth, h = C.stage.clientHeight;
-    if (!w || !h) return false;
-    var s = Math.max(h / ROOM[3], w / RW);
-    if (w !== SZ.w || h !== SZ.h || s !== SZ.s) {
-      var first = !SZ.w; SZ = { w: w, h: h, s: s };
-      C.cam.style.width = (RW * s).toFixed(1) + "px"; C.cam.style.height = (ROOM[3] * s).toFixed(1) + "px";
-      if (first) { CAM.x = TGT.x = homeX(); CAM.y = TGT.y = ROOM[3] / 2; }
-    }
-    return true;
-  }
-  function clampV(v) {
-    var s = SZ.s * v.z, hw = SZ.w / 2 / s, hh = SZ.h / 2 / s;
-    v.z = Math.max(1, Math.min(ZMAX, v.z));
-    v.x = Math.max(ROOM[0] + hw, Math.min(ROOM[0] + RW - hw, v.x));
-    v.y = Math.max(hh, Math.min(ROOM[3] - hh, v.y));
-    return v;
-  }
-  function drawCam() {
-    var s = SZ.s * CAM.z, tx = SZ.w / 2 - (CAM.x - ROOM[0]) * s, ty = SZ.h / 2 - CAM.y * s;
-    C.cam.style.transform = "translate3d(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px,0) scale(" + CAM.z.toFixed(4) + ")";
-    // parallax: the nearest furniture moves 14% more than the room
-    var d = (CAM.x - homeX()) * s;
-    if (C.fg) C.fg.style.transform = "translate3d(" + (-d * .14 / CAM.z).toFixed(2) + "px,0,0)";
-    var b = clampV({ x: -1e9, y: 0, z: CAM.z }).x, e = clampV({ x: 1e9, y: 0, z: CAM.z }).x;
-    var atL = CAM.x <= b + 2, atR = CAM.x >= e - 2, home = Math.abs(CAM.x - homeX()) < 4 && CAM.z < 1.01;
-    if (atL !== C.atL) { C.atL = atL; C.lookL.classList.toggle("xc-off", atL); C.lookL.tabIndex = atL ? -1 : 0; }
-    if (atR !== C.atR) { C.atR = atR; C.lookR.classList.toggle("xc-off", atR); C.lookR.tabIndex = atR ? -1 : 0; }
-    if (home !== C.home) { C.home = home; C.resetB.hidden = home; }
-    var z = CAM.z > 1.01; if (z !== C.zoomed) { C.zoomed = z; C.root.classList.toggle("xc-zoomed", z); C.zout.disabled = !z; }
-    C.zin.disabled = CAM.z >= ZMAX - .01;
-  }
-  // the view glides to its target: an exponential ease (no bounce), about a quarter of a second
-  function camStep(t) {
-    camRAF = 0;
-    var dt = Math.min(64, camLast ? t - camLast : 16); camLast = t;
-    if (VEL && !C.dragging) { TGT.x += VEL * dt; VEL *= Math.pow(.9, dt / 16); if (Math.abs(VEL) < .005) VEL = 0; clampV(TGT); }
-    var k = 1 - Math.exp(-dt / (camEase || 85));
-    CAM.x += (TGT.x - CAM.x) * k; CAM.y += (TGT.y - CAM.y) * k; CAM.z += (TGT.z - CAM.z) * k;
-    var done = !VEL && Math.abs(TGT.x - CAM.x) < .05 && Math.abs(TGT.y - CAM.y) < .05 && Math.abs(TGT.z - CAM.z) < .0005;
-    if (done) { CAM.x = TGT.x; CAM.y = TGT.y; CAM.z = TGT.z; camLast = 0; C.root.classList.remove("xc-moving"); }
-    drawCam();
-    if (!done) camRAF = requestAnimationFrame(camStep);
-  }
-  function camGo(instant, ease) {
-    if (!measure()) return;
-    clampV(TGT); camEase = ease || 85;
-    if (instant || RM.matches) { if (camRAF) cancelAnimationFrame(camRAF); camRAF = 0; camLast = 0; VEL = 0; CAM.x = TGT.x; CAM.y = TGT.y; CAM.z = TGT.z; drawCam(); return; }
-    C.root.classList.add("xc-moving");
-    if (!camRAF) camRAF = requestAnimationFrame(camStep);
-  }
-  function applyCam(smooth) { camGo(!smooth); }
-  function panBy(dx) { TGT.x += dx; camGo(false, 130); looked(); }
-  function zoomBy(f, cx, cy) {
-    if (!measure()) return;
-    var z0 = TGT.z, z1 = Math.max(1, Math.min(ZMAX, z0 * f));
-    // keep the room point under the fingers / pointer where it is
-    if (cx != null) { var s0 = SZ.s * z0, s1 = SZ.s * z1, rx = TGT.x + (cx - SZ.w / 2) / s0, ry = TGT.y + (cy - SZ.h / 2) / s0; TGT.x = rx - (cx - SZ.w / 2) / s1; TGT.y = ry - (cy - SZ.h / 2) / s1; }
-    TGT.z = z1; if (z1 <= 1.001) TGT.y = ROOM[3] / 2;
-    camGo(cx != null && !!C.pinching, 120); if (z1 > 1.001) looked();
-  }
-  function resetCam(smooth) { VEL = 0; TGT.x = homeX(); TGT.y = ROOM[3] / 2; TGT.z = 1; camGo(!smooth, 160); }
-  var LOOKED = false;
-  function looked() { lookHint(false, true); if (!LOOKED) { LOOKED = true; bump("look"); } }
-  // bring a room point (a present, a stocking...) into view, if it isn't
-  function showPoint(x, y, pad) {
-    if (!measure()) return;
-    var s = SZ.s * TGT.z, hw = SZ.w / 2 / s, m = (pad || 60);
-    if (x - m < TGT.x - hw) TGT.x = x - m + hw; else if (x + m > TGT.x + hw) TGT.x = x + m - hw; else return;
-    camGo(false, 150);
-  }
-  function camera() {
-    var st = C.stage, ptrs = {}, start = null, pinch = null, lastTap = 0, hist = [];
-    C.fg = st.querySelector(".xc-fg"); C.zin = C.root.querySelector(".xc-zin"); C.zout = C.root.querySelector(".xc-zout"); C.resetB = C.root.querySelector(".xc-reset");
-    C.lookL = st.querySelector(".xc-look-l"); C.lookR = st.querySelector(".xc-look-r");
-    C.lookL.onclick = function () { panBy(-SZ.w / SZ.s / CAM.z * .45); };
-    C.lookR.onclick = function () { panBy(SZ.w / SZ.s / CAM.z * .45); };
-    st.addEventListener("pointerdown", function (e) {
-      if (e.target.closest(".xc-tools, .xc-lookhint, .xc-celebrate, .xc-look, .xc-entry-skip") || (e.pointerType === "mouse" && e.button !== 0)) return;
-      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
-      var ids = Object.keys(ptrs);
-      if (ids.length === 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]], r = st.getBoundingClientRect(); pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: TGT.z, cx: (a.x + b.x) / 2 - r.left, cy: (a.y + b.y) / 2 - r.top }; start = null; C.pinching = true; return; }
-      measure(); VEL = 0;
-      start = { x: e.clientX, y: e.clientY, cx: TGT.x, cy: TGT.y, id: e.pointerId, moved: false };
-      hist = [[e.timeStamp, e.clientX]];
-    });
-    st.addEventListener("pointermove", function (e) {
-      if (!ptrs[e.pointerId]) return;
-      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
-      if (pinch) { var ids = Object.keys(ptrs); if (ids.length < 2) return; var a = ptrs[ids[0]], b = ptrs[ids[1]]; TGT.z = pinch.z; zoomBy(Math.hypot(a.x - b.x, a.y - b.y) / Math.max(20, pinch.d), pinch.cx, pinch.cy); return; }
-      if (!start || start.id !== e.pointerId) return;
-      var dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (!start.moved) {
-        if (Math.abs(dx) + Math.abs(dy) < 7) return;
-        // at the first view on a touch screen, an up-and-down swipe is the page scrolling (touch-action: pan-y)
-        start.moved = true; C.dragged = true; C.dragging = true;
-        try { st.setPointerCapture(e.pointerId); } catch (x) {}
-        C.root.classList.add("xc-grab"); looked();
-      }
-      var s = SZ.s * TGT.z;
-      TGT.x = start.cx - dx / s; TGT.y = TGT.z > 1.01 ? start.cy - dy / s : TGT.y;
-      clampV(TGT); CAM.x = TGT.x; CAM.y = TGT.y; drawCam();     // the room follows the finger exactly
-      hist.push([e.timeStamp, e.clientX]); if (hist.length > 6) hist.shift();
-    });
-    var up = function (e) {
-      delete ptrs[e.pointerId];
-      if (Object.keys(ptrs).length < 2) { pinch = null; C.pinching = false; }
-      if (start && start.id === e.pointerId) {
-        if (!start.moved && e.type === "pointerup") { var t = Date.now(); if (t - lastTap < 320 && !e.target.closest(".xc-present, .xc-stock, .xc-hot")) resetCam(true); lastTap = t; }
-        // let go while moving: the view glides on a little and comes softly to rest
-        if (start.moved && hist.length > 1 && e.type === "pointerup") {
-          var h0 = hist[0], h1 = hist[hist.length - 1], dt = h1[0] - h0[0];
-          if (dt > 0 && dt < 160) { VEL = -(h1[1] - h0[1]) / dt / (SZ.s * TGT.z) * .9; VEL = Math.max(-3, Math.min(3, VEL)); camGo(false, 85); }
-        }
-        start = null; C.dragging = false; C.root.classList.remove("xc-grab");
-        setTimeout(function () { C.dragged = false; }, 0);
-      }
-    };
-    st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up); st.addEventListener("lostpointercapture", function (e) { if (start && start.id === e.pointerId) up(e); });
-    // a drag is not a press: the present / stocking / tree under the pointer isn't opened when the view was moved
-    st.addEventListener("click", function (e) { if (C.dragged) { e.stopPropagation(); e.preventDefault(); C.dragged = false; } }, true);
-    st.addEventListener("wheel", function (e) {
-      var r = st.getBoundingClientRect();
-      if (e.ctrlKey) { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * .01), e.clientX - r.left, e.clientY - r.top); return; }
-      // sideways (a trackpad's sideways swipe, or Shift + wheel) looks round; up and down still scrolls the page
-      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
-      if (!dx) return;
-      e.preventDefault(); measure(); TGT.x += dx / (SZ.s * TGT.z); camGo(false, 70); looked();
-    }, { passive: false });
-    // the keyboard: on the room itself, the arrows look round, + / - come closer, 0 or Home goes back
-    st.addEventListener("keydown", function (e) {
-      if (e.target !== st) return;
-      var w = SZ.w / SZ.s / TGT.z;
-      if (e.key === "ArrowLeft") panBy(-w * .25); else if (e.key === "ArrowRight") panBy(w * .25);
-      else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && TGT.z > 1.01) { TGT.y += (e.key === "ArrowUp" ? -1 : 1) * w * .15; camGo(false, 130); }
-      else if (e.key === "+" || e.key === "=") zoomBy(1.25); else if (e.key === "-") zoomBy(1 / 1.25);
-      else if (e.key === "0" || e.key === "Home") resetCam(true);
-      else return;
-      e.preventDefault();
-    });
-    // a thing reached with Tab comes into view by itself
-    st.addEventListener("focusin", function (e) {
-      // (the browser would scroll the stage itself to show a focused thing - the camera does that instead)
-      if (st.scrollLeft || st.scrollTop) { st.scrollLeft = 0; st.scrollTop = 0; }
-      var hb = e.target.closest && e.target.closest(".xc-hunt .xt-hid");
-      if (hb) { showPoint(ROOM[0] + parseFloat(hb.style.left) / 100 * RW, parseFloat(hb.style.top) / 100 * ROOM[3], 70); return; }
-      var t = e.target.closest && e.target.closest(".xc-present, .xc-stock, .xc-hot"); if (!t || !t.getBBox) return;
-      try { var b = t.getBBox(), mx = b.x + b.width / 2; if (t.classList.contains("xc-hot-tree")) mx = 452; showPoint(mx, b.y + b.height / 2, Math.min(140, b.width / 2 + 30)); } catch (x) {}
-    });
-    st.addEventListener("scroll", function () { if (st.scrollLeft || st.scrollTop) { st.scrollLeft = 0; st.scrollTop = 0; } });
-    var fit = function () { if (!C.root || C.root.hidden || !measure()) return; if (C.home !== false) { TGT.x = CAM.x = homeX(); } clampV(TGT); clampV(CAM); drawCam(); };
-    var ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
-    if (ro) ro.observe(st); else window.addEventListener("resize", fit);
-    C.atL = C.atR = C.home = C.zoomed = null;
-    if (measure()) { clampV(TGT); clampV(CAM); drawCam(); }
-  }
-  // the short hint when you come into the Cabin: "Drag to look around your 3D cabin" (until it's closed or you do it)
-  var HINT_KEY = "sl-xmas-cabin-lookhint", hintT = 0;
-  function lookHint(show, forever) {
-    var h = C.root && C.root.querySelector(".xc-lookhint"); if (!h) return;
-    if (forever) { try { localStorage.setItem(HINT_KEY, "1"); } catch (e) {} }
-    clearTimeout(hintT);
-    if (show) {
-      var seen = false; try { seen = !!localStorage.getItem(HINT_KEY); } catch (e) {}
-      if (seen) return;
-      h.querySelector(".xc-lh-t").innerHTML = "<b>" + (COARSE.matches ? "Swipe" : "Drag") + " to look around</b> your cabin" + (C.stage && C.stage.clientWidth < 560 ? "" : " and find every present");
-      h.hidden = false; h.classList.remove("xc-out");
-      hintT = setTimeout(function () { lookHint(false); }, 9000);
-    } else if (!h.hidden) { h.classList.add("xc-out"); hintT = setTimeout(function () { h.hidden = true; h.classList.remove("xc-out"); }, 350); }
-  }
-  // day or night outside, by this device's clock
+  function setDay(force) { if (!C.root) return; var d = force == null ? isDay() : !!force; C.root.classList.toggle("xc-daytime", d); var x = C.root.querySelector(".xc-x-day"); if (x) x.hidden = !d; }
   var dayT = 0;
-  function setDay() { if (!C.root) return; var d = isDay(); C.root.classList.toggle("xc-daytime", d); C.root.classList.toggle("xc-night", !d); }
 
-  /* ================ H13 (5 Dec 2026): the entrance - in through the cabin's front door ================
-     Opening the Cabin, you arrive outside in the snow (night or day by this device's clock): the cabin with its warm
-     windows, lanterns and snowy roof. The door swings open, the light spills out onto the snow and the view goes in
-     through the doorway; the room settles into place. The first time takes about 2.5 seconds; after that it is a
-     quick step in (about 1 second). "Skip" (or Escape, or a tap) goes straight in. With reduced motion (or SnakeList's
-     calm mode) there is no entrance at all. It never blocks anything: the room is ready underneath, the keyboard and
-     screen readers go straight to it, and if the picture of the outside is not ready in time the entrance is left out.
-     Only transform and opacity are animated (no repaints), with the Web Animations API. */
-  var ENTER_KEY = "sl-xmas-cabin-entered", ENT = null;
-  var DOOR_SVG = '<svg viewBox="0 0 116 212" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>' +
-    '<linearGradient id="xc-dg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3216"/><stop offset=".5" stop-color="#8a5428"/><stop offset="1" stop-color="#5a3216"/></linearGradient></defs>' +
-    '<rect width="116" height="212" fill="url(#xc-dg)"/><path d="M23 0V212M46 0V212M70 0V212M93 0V212" stroke="#2f190a" stroke-width="2.4" opacity=".7"/>' +
-    '<path d="M6 36H110M6 180H110M10 176L106 40" stroke="#6a3c1a" stroke-width="12"/><path d="M6 31H110M6 175H110" stroke="#a46a38" stroke-width="2" opacity=".5"/>' +
-    '<path d="M0 46h44M0 166h44" stroke="#1b1816" stroke-width="7" stroke-linecap="round"/><circle cx="14" cy="46" r="2" fill="#6a625a"/><circle cx="32" cy="166" r="2" fill="#6a625a"/>' +
-    '<circle cx="98" cy="118" r="5" fill="#2a2522"/><path d="M98 118v16" stroke="#2a2522" stroke-width="4" stroke-linecap="round"/>' +
-    // the wreath on the door: pine, berries, a velvet bow
-    '<g transform="translate(58 92)"><circle r="23" fill="none" stroke="#123d28" stroke-width="14"/><circle r="23" fill="none" stroke="#1f6b45" stroke-width="9" stroke-dasharray="3 4"/><circle r="26" fill="none" stroke="#2f8a58" stroke-width="3" stroke-dasharray="2 5"/>' +
-    '<circle cx="-14" cy="-17" r="2.6" fill="#c4202f"/><circle cx="18" cy="-13" r="2.6" fill="#c4202f"/><circle cx="21" cy="9" r="2.6" fill="#c4202f"/><circle cx="-22" cy="6" r="2.6" fill="#c4202f"/>' +
-    '<path d="M0 22c-10-9-19-2-11 4zM0 22c10-9 19-2 11 4z" fill="#b3283a"/><path d="M-2 25l-6 15 4-1 2 3 3-16zM2 25l6 15-4-1-2 3-3-16z" fill="#b3283a"/><circle cy="23" r="3.4" fill="#7c1424"/></g>' +
-    '<rect width="116" height="212" fill="none" stroke="#2a1608" stroke-width="3"/></svg>';
-  function entering() { return !!ENT; }
-  function entrance() {
-    var st = C.stage; if (!st || ENT) return;
-    var calm = RM.matches || D.documentElement.classList.contains("sl-calm");
-    var seen = false; try { seen = !!localStorage.getItem(ENTER_KEY); } catch (e) {}
-    if (calm) { try { localStorage.setItem(ENTER_KEY, "1"); } catch (e) {} return; }
-    if (!st.clientWidth || !st.clientHeight || !(C.view && C.view.animate)) return;
-    var quick = seen, day = isDay(), E = ART.ext || [1600, 1000], dr = ART.edoor || [742, 600, 858, 812];
-    var ov = D.createElement("div"); ov.className = "xc-entry" + (quick ? " xc-entry-quick" : "");
-    var dcx = (dr[0] + dr[2]) / 2, dcy = (dr[1] + dr[3]) / 2;
-    var flakes = ""; for (var i = 0; i < 36; i++) flakes += '<i style="left:' + ((i * 37.7) % 100).toFixed(1) + "%;--d:" + (4 + (i * 7) % 5) + "s;--o:-" + ((i * 1.3) % 6).toFixed(1) + "s;--s:" + (.5 + (i % 4) * .25) + '"></i>';
-    ov.innerHTML = '<div class="xc-ext"><img class="xc-ext-pic" alt="" decoding="async" draggable="false" src="' + XM.asset(day ? "xmas-cabin-out-day.webp" : "xmas-cabin-out.webp") + '">' +
-      '<div class="xc-ext-spill"></div><div class="xc-ext-door">' + DOOR_SVG + '</div>' +
-      '<div class="xc-ext-lamp" style="left:' + ((dr[0] - 46) / E[0] * 100).toFixed(2) + "%;top:" + ((dr[1] + 46) / E[1] * 100).toFixed(2) + '%"></div><div class="xc-ext-lamp" style="left:' + ((dr[2] + 46) / E[0] * 100).toFixed(2) + "%;top:" + ((dr[1] + 46) / E[1] * 100).toFixed(2) + '%"></div>' +
-      '<div class="xc-ext-smoke"><i></i><i></i><i></i></div></div><div class="xc-ext-snow" aria-hidden="true">' + flakes + "</div>" +
-      '<button type="button" class="xc-entry-skip">Skip <span aria-hidden="true">&rsaquo;</span></button>';
-    var ext = ov.firstChild, door = ext.querySelector(".xc-ext-door"), spill = ext.querySelector(".xc-ext-spill"), pic = ext.querySelector("img");
-    // the outside picture covers the stage, the doorway in the middle
-    var W = st.clientWidth, H = st.clientHeight, s = Math.max(W / E[0], H / E[1]);
-    var left = W / 2 - dcx * s, top = Math.max(H - E[1] * s, Math.min(0, H * .56 - dcy * s));
-    left = Math.max(W - E[0] * s, Math.min(0, left));
-    ext.style.cssText = "width:" + (E[0] * s).toFixed(1) + "px;height:" + (E[1] * s).toFixed(1) + "px;left:" + left.toFixed(1) + "px;top:" + top.toFixed(1) + "px;transform-origin:" + (dcx * s).toFixed(1) + "px " + (dcy * s).toFixed(1) + "px";
-    door.style.cssText = "left:" + (dr[0] / E[0] * 100) + "%;top:" + (dr[1] / E[1] * 100) + "%;width:" + ((dr[2] - dr[0]) / E[0] * 100) + "%;height:" + ((dr[3] - dr[1]) / E[1] * 100) + "%";
-    spill.style.cssText = "left:" + ((dr[0] - 90) / E[0] * 100) + "%;top:" + (dr[3] / E[1] * 100) + "%;width:" + ((dr[2] - dr[0] + 180) / E[0] * 100) + "%;height:" + (140 / E[1] * 100) + "%";
-    ext.querySelector(".xc-ext-smoke").style.cssText = "left:" + (1058 / E[0] * 100) + "%;top:" + (76 / E[1] * 100) + "%";
-    var anims = [], timer = 0, gone = false;
-    var finish = function (fast) {
-      if (gone) return; gone = true; clearTimeout(timer);
-      try { localStorage.setItem(ENTER_KEY, "1"); } catch (e) {}
-      var t = fast ? 220 : 520;
-      var vs = getComputedStyle(C.view), from = { transform: vs.transform, opacity: vs.opacity };
-      // skipped: everything outside stops where it is and fades; the room glides from wherever it was into place
-      if (fast) anims.forEach(function (a) { try { if (a.effect && a.effect.target === C.view) a.cancel(); else a.pause(); } catch (e) {} });
-      var f = ov.animate([{ opacity: getComputedStyle(ov).opacity }, { opacity: 0 }], { duration: t, easing: "ease-out", fill: "forwards" });
-      if (fast && (from.transform !== "none" || from.opacity !== "1")) C.view.animate([from, { transform: "none", opacity: 1 }], { duration: t, easing: "ease-out" });
-      f.onfinish = function () { ov.remove(); anims.forEach(function (a) { try { if (!(a.effect && a.effect.target === C.view)) a.cancel(); } catch (e) {} }); if (ENT === api) ENT = null; C.root.classList.remove("xc-entering"); };
-      if (ENT === api) ENT = null;
-    };
-    var api = { skip: function () { finish(true); } };
-    ov.querySelector(".xc-entry-skip").onclick = function (e) { e.stopPropagation(); finish(true); };
-    // a press anywhere during the entrance goes straight in (and is not a press on the room under it)
-    var press = function (e) { if (!ENT || ENT !== api) { st.removeEventListener("pointerdown", press, true); return; } if (e.target.closest(".xc-tools")) return; e.preventDefault(); e.stopPropagation(); finish(true); st.removeEventListener("pointerdown", press, true); };
-    st.addEventListener("pointerdown", press, true);
-    ENT = api; C.root.classList.add("xc-entering");
-    st.appendChild(ov);
-    var run = function () {
-      if (gone) return;
-      var EO = "cubic-bezier(.16,1,.3,1)", IO = "cubic-bezier(.65,0,.35,1)", IN = "cubic-bezier(.55,0,.75,.2)";
-      var t0 = quick ? 0 : 450, open = quick ? 0 : 1100, fly = quick ? 720 : 1050, flyAt = quick ? 80 : t0 + open - 250;
-      // the room waits just behind the doorway: a little closer and dim, then settles into place
-      anims.push(C.view.animate([{ transform: "scale(1.14)", opacity: .25 }, { transform: "scale(1.14)", opacity: .25, offset: .001 }, { transform: "none", opacity: 1 }],
-        { duration: quick ? 800 : 1100, delay: flyAt + fly * .55, easing: EO, fill: "backwards" }));
-      // outside: a slow step towards the door...
-      if (!quick) anims.push(ext.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }], { duration: t0 + open, easing: "ease-out", fill: "forwards" }));
-      // ...the door swings open into the cabin, its warm light spilling out over the snow...
-      anims.push(door.animate(quick ? [{ transform: "perspective(900px) rotateY(-72deg)" }, { transform: "perspective(900px) rotateY(-100deg)" }] : [{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(-100deg)" }],
-        { duration: quick ? 500 : open, delay: quick ? 0 : t0, easing: IO, fill: "both" }));
-      anims.push(spill.animate([{ opacity: quick ? .7 : 0 }, { opacity: 1 }], { duration: quick ? 300 : open * .8, delay: quick ? 0 : t0 + 150, easing: "ease-out", fill: "both" }));
-      // ...and in through the doorway
-      anims.push(ext.animate([{ transform: "scale(" + (quick ? 1 : 1.06) + ")" }, { transform: "scale(5.2)" }], { duration: fly, delay: flyAt, easing: IN, fill: "forwards" }));
-      anims.push(ov.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: fly + 80, delay: flyAt, easing: "linear", fill: "forwards" }));
-      timer = setTimeout(function () { finish(false); }, flyAt + fly + 120);
-    };
-    // the picture of the outside must be ready (fetched when the Cabin tab is pointed at); if not, no entrance
-    var ok = false, wait = setTimeout(function () { if (!ok) { gone = true; ov.remove(); ENT = null; C.root.classList.remove("xc-entering"); } }, quick ? 350 : 1200);
-    var go = function () { if (ok || gone) return; ok = true; clearTimeout(wait); run(); };
-    if (pic.complete && pic.naturalWidth) go();
-    else { (pic.decode ? pic.decode() : Promise.reject()).then(go, function () { pic.onload = go; }); }
+  /* ---------------- the one progress line, and the "More" view (everything optional lives there) ---------------- */
+  function progressText() {
+    var info = giftStates(); if (!info) return "";
+    var got = info.list.filter(function (g) { return g.st === "claimed" || g.st === "reserved"; }).length, t = info.today, todayG = t >= 1 && t <= info.n ? info.list[t - 1] : null;
+    var lead = !info.trusted ? "" : t < 1 ? "Presents open from 1 December" : t > info.n ? "Advent is over" : todayG && todayG.st === "open" ? "Today's present is waiting" : "Next present tomorrow";
+    return (lead ? lead + " · " : "") + got + " of " + info.n + " opened";
   }
-  function skipEntrance() { if (ENT) ENT.skip(); }
-  // fetch the Cabin's pictures as soon as someone points at the Cabin tab (so the entrance is ready when they click)
-  var PRE = false;
-  function preload() {
-    if (PRE) return; PRE = true;
-    [isDay() ? "xmas-cabin-out-day.webp" : "xmas-cabin-out.webp", "xmas-cabin.webp", "xmas-cabin-fg.webp"].forEach(function (f) { var i = new Image(); i.decoding = "async"; i.src = XM.asset(f); });
-  }
-  D.addEventListener("keydown", function (e) { if (ENT && e.key === "Escape") { e.stopPropagation(); skipEntrance(); } }, true);
-
-  /* full screen: the room fills the screen (the browser's own full screen where it has one, so even the address bar
-     goes), the exit button in the same corner as the one that opened it. The scene keeps its shape, as large as fits. */
-  function fsEl() { return D.fullscreenElement || D.webkitFullscreenElement || null; }
-  function setFull(on) {
-    var r = C.root; if (!r) return;
-    on = !!on; skipEntrance();
-    if (r.classList.contains("xc-full") !== on) {
-      r.classList.toggle("xc-full", on); D.body.classList.toggle("xm-cabin-full", on);
-      var b = r.querySelector(".xc-fs"); b.innerHTML = on ? FS_OFF : FS_ON; b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); b.setAttribute("aria-pressed", String(on));
-      resetCam(false);
-    }
-    var el = D.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen, ex = D.exitFullscreen || D.webkitExitFullscreen;
-    try {
-      if (on && !fsEl() && req) { var pr = req.call(el); if (pr && pr.catch) pr.catch(function () {}); }
-      else if (!on && fsEl() && ex) { var p2 = ex.call(D); if (p2 && p2.catch) p2.catch(function () {}); }
-    } catch (e) {}
-  }
-  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (n) { D.addEventListener(n, function () { if (!fsEl() && C.root && C.root.classList.contains("xc-full")) setFull(false); if (C.root && CAM.z > 1.001) applyCam(false); }); });
-  D.addEventListener("keydown", function (e) { if (e.key === "Escape" && C.root && C.root.classList.contains("xc-full") && !C.root.querySelector(".xm-panel-wrap:not([hidden])") && !D.querySelector(".xm-pt")) setFull(false); });
-
   function paint() {
     if (!C.root) return;
-    C.root.querySelector(".xc-prog").textContent = progressText();
-    var w = waiting().length, bd = C.root.querySelector(".xc-badge"); bd.hidden = !w; bd.textContent = w;
-    var all = allTasks().length; C.root.querySelector(".xc-tasks .xc-bsub").textContent = all + " presents to earn";
-    renderPresents(); renderStockings(); renderLogs(); paintNew(); paintTasks(); paintDecos();
+    var p = C.root.querySelector(".xc-prog"), tx = progressText(); if (p.textContent !== tx) p.textContent = tx;
+    var w = waiting().length, bd = C.root.querySelector(".xc-badge"); bd.hidden = !w; bd.textContent = w; C.root.querySelector(".xc-more").setAttribute("aria-label", "More" + (w ? " - " + w + " task present" + (w > 1 ? "s" : "") + " to open" : ""));
+    renderGifts(); paintMore(); paintTasks(); paintDecos();
     var tab = D.getElementById("tab-cabin"); if (tab) tab.classList.toggle("xm-has-gift", !!w);
   }
-  /* what's new today, said plainly in the Cabin: new tasks from today's Advent door - finish them for more presents */
-  function paintNew() {
-    var box = C.root && C.root.querySelector(".xc-new"); if (!box) return;
-    var EV = window.SL_EVENTS, A = EV && EV.advent, h = "";
-    var dts = games().concat(dailyTasks()), left = dts.filter(function (t) { return !S.done[t.id]; }), ready = dts.filter(function (t) { return S.done[t.id] && !S.opened[t.id]; });
-    var sm = null; try { sm = A && A.summary ? A.summary() : null; } catch (e) {}
-    var todayOpen = sm && sm.trusted && sm.today >= 1 && sm.today <= sm.total && !(A.state().doors || {})[sm.today];
-    if (left.length) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>' + left.length + " new task" + (left.length > 1 ? "s" : "") + " for you!</b> Finish " + (left.length > 1 ? "them" : "it") + " and more presents appear in your Cabin.</span>" +
-      '<button type="button" class="xc-new-go" data-new="tasks">See tasks</button>';
-    else if (ready.length) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>' + ready.length + " present" + (ready.length > 1 ? "s" : "") + " to open!</b> Your tasks are done - unwrap " + (ready.length > 1 ? "them" : "it") + ".</span>" +
-      '<button type="button" class="xc-new-go" data-new="tasks">Open</button>';
-    else if (todayOpen) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>2 new games are waiting!</b> Open today\'s Advent door - each one gives you a present.</span>' +
-      '<button type="button" class="xc-new-go" data-new="advent">Open door ' + sm.today + "</button>";
-    else if (dts.length) h = '<span class="xc-new-ic" aria-hidden="true">' + giftIcon() + '</span><span class="xc-new-t"><b>All of today\'s tasks are done.</b> Open tomorrow\'s Advent door for 2 new games.</span>';
-    box.hidden = !h; if (box.innerHTML !== h) box.innerHTML = h;
+  function paintMore() {
+    var box = C.root && C.root.querySelector(".xc-dlg-more .xc-body"); if (!box || box.closest(".xc-dlg").hidden) return;
+    var a = adv(), sm = null; try { sm = a && a.A.summary ? a.A.summary() : null; } catch (e) {}
+    var G = window.SL_XMAS_TASKS, ts = null; try { ts = G && G.summary ? G.summary() : null; } catch (e) {}
+    var w = waiting().length, play = ts ? ts.play : allTasks().filter(function (t) { return !S.done[t.id]; }).length;
+    var row = function (k, ic, t, s, b) { return '<button type="button" class="xc-mrow" data-more="' + k + '">' + ic + "<span><b>" + t + "</b><small>" + s + "</small></span>" + (b ? '<i class="xc-mbadge">' + b + "</i>" : "") + "</button>"; };
+    box.innerHTML = '<p class="xc-how">Every day of Advent, one present under the tree is yours. Tap it to open it and get that day\'s reward. Rewards stay yours for good.</p>' +
+      row("advent", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M10 9v12M16 9v12" stroke="currentColor" stroke-width="1.6"/></svg>', "Advent calendar",
+        sm && sm.trusted ? "Streak " + sm.streak + " · " + sm.skips.free + " free skip" + (sm.skips.free === 1 ? "" : "s") + (sm.recoverable.length ? " · " + sm.recoverable.length + " missed day" + (sm.recoverable.length > 1 ? "s" : "") + " to recover" : "") : "All 24 days, streaks and skips") +
+      row("rewards", giftIcon(), "My rewards", "Everything you have earned; choose what stands on the mantel") +
+      row("tasks", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', "Christmas tasks",
+        (w ? w + " present" + (w > 1 ? "s" : "") + " to open · " : "") + (play ? play + " to play" : "Little games that earn tree decorations"), w || "") +
+      row("decos", '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="#A92E3E"/><rect x="9.5" y="4.5" width="5" height="3" rx="1" fill="#D8B76A"/><circle cx="9.5" cy="11.5" r="2" fill="#fff" opacity=".6"/></svg>', "Decorate the tree", "Ornaments, lights, topper, stockings") +
+      '<div class="xc-soon"><b>SnakeList Plus extras</b> <span class="xc-soonb">Coming soon</span><small>Extra skips and premium decorations. Not available to buy yet.</small></div>';
   }
+  function moreAct(k) {
+    var a = adv();
+    if (k === "advent") { hideDlgs(); if (a) a.A.open(); return; }
+    if (k === "rewards") { hideDlgs(); if (a && a.A.openInventory) a.A.openInventory(); return; }
+    if (k === "tasks") { showDlg("tasks"); return; }
+    if (k === "decos") { showDlg("decos"); return; }
+  }
+  function hotAct(k) {
+    if (k === "tree") showDlg("decos");
+    else if (k === "fire") warmFire();
+    else if (k === "advent") { var a = adv(); if (a) a.A.open(); }
+  }
+  /* the fireplace's one small thing: the fire flares up softly and crackles (it counts as "a log on the fire" for the
+     Christmas tasks that ask for it). The crackle turned on here goes off again when you leave the Cabin. */
+  var FIRE_T = 0, FIRE_MINE = false;
+  function warmFire() {
+    var sv = C.root.querySelector(".xc-svg"); sv.classList.remove("xc-flare"); void sv.getBoundingClientRect(); sv.classList.add("xc-flare");
+    clearTimeout(FIRE_T); FIRE_T = setTimeout(function () { sv.classList.remove("xc-flare"); }, 2200);
+    bump("logs");
+    if (!RM.matches) {
+      var f = LAY.fire || [1015, 630, 1185, 773], g = C.root.querySelector(".xc-sparks"), s = "", cx = (f[0] + f[2]) / 2;
+      for (var i = 0; i < 9; i++) s += '<circle class="xc-spk" cx="' + (cx - 30 + Math.random() * 60).toFixed(1) + '" cy="' + (f[3] - 60) + '" r="' + (1.6 + Math.random() * 1.6).toFixed(1) + '" style="--dx:' + (Math.random() * 30 - 15).toFixed(0) + "px;--dl:" + (Math.random() * .5).toFixed(2) + 's"/>';
+      g.innerHTML = s; setTimeout(function () { g.innerHTML = ""; }, 2400);
+    }
+    var AU = XM.audio; if (AU) { var st = AU.state && AU.state(); if (st && !st.fire) { AU.setFire(true); FIRE_MINE = true; } setTimeout(function () { AU.burst(); }, 60); }
+  }
+
+  /* ---------------- panels ---------------- */
+  function showDlg(n, hi) {
+    // (H15) the tasks have one home: the Christmas Tasks panel (tools/christmas/tasks.js), the same from everywhere
+    if (n === "tasks" && window.SL_XMAS_TASKS) { hideDlgs(); window.SL_XMAS_TASKS.open(hi); return; }
+    build(); hideDlgs(); var d = C.root.querySelector(".xc-dlg-" + n); d.hidden = false; paint(); if (hi) paintTasks(hi);
+    var row = hi && d.querySelector(".xc-hi"); if (row) setTimeout(function () { row.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" }); }, 60);
+    var x = d.querySelector(".xm-px"); try { x.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function hideDlgs() { if (!C.root) return; [].forEach.call(C.root.querySelectorAll(".xc-dlg"), function (d) { d.hidden = true; }); }
+
   function taskRow(t, hi) {
     var done = !!S.done[t.id], op = !!S.opened[t.id], n = done ? t.goal : Math.min(t.now(), t.goal);
     var act = op ? '<span class="xc-st xc-st-op">Opened</span>' : done ? '<button type="button" class="xc-st xc-st-go" data-open-present="' + t.id + '">' + giftIcon() + "Open present</button>" :
       '<button type="button" class="xc-st xc-st-how" data-how="' + t.how + '" data-task="' + t.id + '">Show me</button>';
-    var gifts = t.daily || t.play ? '<i class="xc-rwi">' + giftIcon() + (S.opened[t.id] ? "Opened" : "A new decoration or colour + 2 logs") + "</i>" : t.gifts.map(function (g) { return '<i class="xc-rwi">' + thumb(g) + esc(ITEMS[g].name) + "</i>"; }).join("");
+    var gifts = t.daily || t.play ? '<i class="xc-rwi">' + giftIcon() + (S.opened[t.id] ? "Opened" : "A new decoration or colour") + "</i>" : t.gifts.map(function (g) { return '<i class="xc-rwi">' + thumb(g) + esc(ITEMS[g].name) + "</i>"; }).join("");
     return '<li class="' + (op ? "op" : done ? "ready" : "") + (t.bonus ? " xc-bonus" : "") + (hi && hi.task === t.id ? " xc-hi" : "") + '" data-tid="' + t.id + '"><div class="xc-tt"><b>' + (t.bonus ? '<span class="xc-bonustag">Bonus</span>' : "") + esc(t.name) + "</b>" +
       (done && !op ? '<small class="xc-fin">Finished - open your present</small>' : t.note && !op ? "<small>" + esc(t.note) + "</small>" : "") +
       '<span class="xc-rw">' + gifts + "</span>" +
@@ -1308,7 +954,7 @@
       dh += '<h4 class="xc-th4">' + giftIcon() + "Advent door " + d + " <small>" + ts.length + " present" + (ts.length > 1 ? "s" : "") + " to earn</small></h4><ol class=\"xc-tlist\">" + ts.map(row).join("") + "</ol>";
     });
     var EV = window.SL_EVENTS, sm = null; try { sm = EV && EV.advent && EV.advent.summary ? EV.advent.summary() : null; } catch (e) {}
-    var more = sm && sm.trusted && sm.today >= 1 && sm.today <= sm.total && !(EV.advent.state().doors || {})[sm.today] ? '<p class="xc-hint xc-more">' + giftIcon() + '<span>Open today\'s Advent door (door ' + sm.today + ') for <b>3 new tasks</b> - each one is a present.</span><button type="button" class="xc-st xc-st-how" data-new="advent">Open door ' + sm.today + "</button></p>" : "";
+    var more = sm && sm.trusted && sm.today >= 1 && sm.today <= sm.total && !(EV.advent.state().doors || {})[sm.today] ? '<p class="xc-hint xc-moreline">' + giftIcon() + '<span>Open today\'s Advent door (door ' + sm.today + ') for <b>3 new tasks</b> - each one is a present.</span><button type="button" class="xc-st xc-st-how" data-new="advent">Open door ' + sm.today + "</button></p>" : "";
     ol.innerHTML = (hi && hi.html ? '<p class="xc-hint">' + hi.html + "</p>" : "") + more + dh +
       (dh ? '<h4 class="xc-th4">' + treeIcon() + "Christmas tasks</h4>" : "") +
       (live.length ? "" : '<p class="xc-alldone">Every Christmas task is finished and every present opened - well done!</p>') +
@@ -1346,7 +992,7 @@
         ks.map(function (k) { var own = have(k); return '<button type="button" class="xc-colchip' + (own ? "" : " locked") + '" data-deco="' + k + '" aria-pressed="false" style="--c:' + PAL[ITEMS[k].c][0] + '"><i></i><span>' + esc(ITEMS[k].name) + (own ? "" : " " + LOCK_IC) + "</span></button>"; }).join("") + "</div></fieldset>";
       return '<fieldset class="xc-cat xc-cat-' + c[0] + '"><legend>' + c[1] + ' <small>' + hv + " of " + real.length + " collected" + (c[0] === "ornament" ? " &middot; hang up to " + MAX_ORN + " kinds" : "") + "</small></legend><div class=\"xc-opts\">" + ks.map(function (k) {
         var it = ITEMS[k], un = have(k), on = c[0] === "ornament" ? (S.orns || []).indexOf(k) >= 0 && un : S.deco[c[0]] === k;
-        var sub = un ? (on ? (c[0] === "ornament" ? "On the tree" : "Chosen") : it.plus ? "SnakeList Plus" : c[2]) : LOCK_IC + " " + (it.plus ? "SnakeList Plus" : c[2] + " &middot; how to get it");
+        var sub = un ? (on ? (c[0] === "ornament" ? "On the tree" : "Chosen") : it.plus ? "SnakeList Plus" : c[2]) : LOCK_IC + " " + (it.plus ? "SnakeList Plus &middot; coming soon" : c[2] + " &middot; how to get it");
         return '<button type="button" class="xc-opt' + (on ? " on" : "") + (un ? "" : " locked") + (it.plus ? " xc-opt-plus" : "") + '" data-deco="' + k + '" aria-pressed="' + on + '">' + thumb(k) +
           '<span><b>' + esc(it.plus && S.plusSp ? "Plus: " + S.plusSp.name : it.name) + "</b><small>" + sub + "</small></span></button>";
       }).join("") + "</div>" + extra + "</fieldset>";
@@ -1360,7 +1006,7 @@
     if (it.cat === "ornament") {
       var a = S.orns || (S.orns = []), i = a.indexOf(k);
       if (i >= 0) a.splice(i, 1); else { a.push(k); if (a.length > MAX_ORN) a.shift(); if (k === "orn-plus" && !S.plusSp) setTimeout(plusPicker, 50); }
-    } else S.deco[it.cat] = k;
+    } else { S.deco[it.cat] = k; if (it.cat === "topper") S.topSet = 1; }
     save(); renderTree(); paintDecos(); evaluate(true);
   }
   function pickCol(forKey, c) {
@@ -1379,7 +1025,7 @@
   function recommend() {
     var prev = JSON.stringify({ deco: S.deco, orns: S.orns, col: S.col });
     var first = function (l) { return l.filter(have)[0]; };
-    S.deco.topper = first(["top-snake", "top-aurora", "top-star"]) || "top-none";
+    S.deco.topper = first(["top-snake", "top-aurora", "top-star"]) || "top-finial"; S.topSet = 1;
     S.deco.lights = first(["lights-gold", "lights-warm"]);
     S.deco.baubles = first(["baubles-cran", "baubles-pine", "baubles-frost"]) || "baubles-none";
     S.deco.ribbon = S.deco.baubles !== "baubles-none" ? first(["ribbon-gold", "ribbon-none"]) : first(["ribbon-red", "ribbon-gold", "ribbon-none"]);
@@ -1403,27 +1049,15 @@
   /* a decoration not earned yet: to the Christmas tasks, the task (or present) that gives it marked */
   function howToGet(k) {
     var it = ITEMS[k], t = source(k), hi;
-    if (it.plus) { var EV = window.SL_EVENTS; if (EV && EV.subscribe && EV.subscribe.open) { hideDlgs(); EV.subscribe.open(); } else XM.toast("<span><b>Your Plus snake</b> comes with SnakeList Plus: choose any snake species to hang on your tree.</span>", "", null, 6000); return; }
+    if (it.plus) { XM.toast("<span><b>Your Plus snake</b> is a SnakeList Plus decoration - <b>coming soon</b> (Plus is not available to buy yet).</span>", "", null, 6000); return; }
     if (it.advent) { XM.toast('<span aria-hidden="true">' + giftIcon() + "</span><span><b>" + esc(it.name) + "</b> is behind Advent door " + it.advent + " - open it (or recover it with a skip) and it comes to your Cabin.</span>", "Advent Calendar", function () { if (window.SL_EVENTS && SL_EVENTS.advent) SL_EVENTS.advent.open(); }, 7000); return; }
     if (DAILY_GIFTS.indexOf(k) >= 0 && !t) { showDlg("tasks", { html: "<b>" + esc(it.name) + "</b> comes in a present from the Advent doors' daily tasks - every door you open brings 3 of them." }); return; }
     if (it.special === 5) hi = { task: "glow", html: "<b>" + esc(it.name) + "</b> is the reward for opening " + GLOW_AT + " presents - " + opened() + " opened so far." };
     else if (it.special === "all") hi = { task: "all", html: "<b>" + esc(it.name) + "</b> is the reward for opening every present." };
-    else if (t && S.done[t.id] && !S.opened[t.id]) hi = { task: t.id, html: "<b>" + esc(it.name) + "</b> is in a present waiting under your tree and in a stocking - tap <b>Open present</b>." };
+    else if (t && S.done[t.id] && !S.opened[t.id]) hi = { task: t.id, html: "<b>" + esc(it.name) + "</b> is in a finished task present - tap <b>Open present</b>." };
     else if (t) hi = { task: t.id, html: "<b>" + esc(it.name) + "</b> comes in the present for <b>" + esc(t.name) + "</b> - tap <b>Show me</b> to see how." };
     showDlg("tasks", hi);
   }
-  function showDlg(n, hi) {
-    // (H15) the tasks have one home: the Christmas Tasks panel (tools/christmas/tasks.js), the same from everywhere
-    skipEntrance();
-    if (n === "tasks" && window.SL_XMAS_TASKS) { hideDlgs(); window.SL_XMAS_TASKS.open(hi); return; }
-    hideDlgs(); var d = C.root.querySelector(".xc-dlg-" + n); d.hidden = false; paused(); paint(); if (hi) paintTasks(hi);
-    var row = hi && d.querySelector(".xc-hi"); if (row) setTimeout(function () { row.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" }); }, 60);
-    var x = d.querySelector(".xm-px"); try { x.focus({ preventScroll: true }); } catch (e) {}
-  }
-  function hideDlgs() { if (!C.root) return; [].forEach.call(C.root.querySelectorAll(".xc-dlg"), function (d) { d.hidden = true; }); paused(); }
-  // while a panel is open over the room, the room stands still (nothing under the panel repaints: smooth scrolling)
-  function paused() { if (C.root) C.root.classList.toggle("xc-paused", !!C.root.querySelector(".xm-panel-wrap:not([hidden])")); }
-
   /* ---------------- the Plus snake: pick any species ---------------- */
   function spId(sci) { return String(sci || "").trim().toLowerCase().replace(/[^a-z\s-]/g, "").replace(/\s+/g, "-"); }
   function spThumb(id) { var c = spColours(id); return '<svg class="xc-th" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 6)">' + snakeG(c ? c.d : "#5fbf56", c ? c.c : "#173d27", .2) + "</g></svg>"; }
@@ -1455,18 +1089,14 @@
     XM.toast("<span>Your <b>" + esc(S.plusSp.name) + "</b> is hanging on your Christmas tree!</span>", "Change", plusPicker, 6000);
   }
 
-  /* ---------------- "See present": the panel closes and the cabin shows the present waiting under the tree ---------------- */
+  /* ---------------- a finished task's present: it is opened from the task list ("More" > Christmas tasks) ---------------- */
   function seePresent(id) {
-    skipEntrance(); hideDlgs();
-    var go = function () {
-      var p = C.svg && C.svg.querySelector('.xc-present[data-task="' + id + '"]');
-      if (p && XM.point) XM.point(p, "Tap your present to open it!", { title: (task(id) || {}).name });
-    };
-    if (!C.root || C.root.hidden) { openCabin(true); setTimeout(go, 500); } else go();
+    var go = function () { showDlg("tasks", { task: id }); };
+    if (!C.root || C.root.hidden) { openCabin(true); setTimeout(go, 300); } else go();
   }
   /* ---------------- "Show me": SnakeList goes there and points at what to do ---------------- */
   function visibleCard() { var cs = D.querySelectorAll("#grid .card[data-id]"); for (var i = 0; i < cs.length; i++) { var r = cs[i].getBoundingClientRect(); if (cs[i].offsetParent && r.height) return cs[i]; } return null; }
-  function toTab(id) { setFull(false); closeCabin(); var t = D.getElementById(id); if (t && !t.classList.contains("active")) t.click(); }
+  function toTab(id) { closeCabin(); var t = D.getElementById(id); if (t && !t.classList.contains("active")) t.click(); }
   function how(k, tid) {
     var t = task(tid) || {}, title = t.name;
     var point = function (sel, text, wait) {
@@ -1477,19 +1107,19 @@
       })();
     };
     // the ones done right here in the Cabin
-    if (k === "fire") { hideDlgs(); point(function () { return C.root.querySelector(".xc-log"); }, "Tap Add a log (or the fire itself) to put a log on the fire."); return; }
-    if (k === "look") { hideDlgs(); point(function () { return C.stage; }, (COARSE.matches ? "Swipe" : "Drag") + " across the room to look around your Cabin."); return; }
+    if (k === "fire") { hideDlgs(); if (!C.root || C.root.hidden) openCabin(true); point(function () { return C.root.querySelector(".xc-hot-fire, .xc-hot[data-hot=fire]"); }, "Tap the fireplace to warm up the fire."); return; }
+    if (k === "look") { hideDlgs(); openCabin(true); return; }
     if (k === "rec") { showDlg("decos"); point(function () { return C.root.querySelector(".xc-recbtn"); }, "Tap Recommended - it decorates the tree for you."); return; }
     if (k === "decos") { showDlg("decos"); point(function () { return C.root.querySelector(".xc-cat-ornament .xc-opt"); }, "Tap ornaments to hang them on your tree."); return; }
     if (k === "colour") { showDlg("decos"); point(function () { return C.root.querySelector(".xc-dlg-decos .xc-colrow .xc-sw:not(.on):not(.locked)"); }, "Tap a colour to give that decoration a new colour."); return; }
-    if (k === "present") { var w = waiting()[0]; if (w) { hideDlgs(); seePresent(w.id); } else showDlg("tasks", { html: "Finish any task and open its present - this one is done too." }); return; }
+    if (k === "present") { var w = waiting()[0]; if (w) seePresent(w.id); else showDlg("tasks", { html: "Finish any task and open its present - this one is done too." }); return; }
     hideDlgs();
     if (k === "quiz") { toTab("tab-quiz"); point(function () { var b = D.querySelectorAll("#quiz-levels .quiz-level-btn"); for (var i = 0; i < b.length; i++) if (b[i].offsetParent) return b[i]; return null; }, "Pick a level here and answer the questions" + (t.goal > 1 ? " - get " + t.goal + " right in all." : " - finish the round.")); return; }
     if (k === "species") { toTab("tab-guide"); point(function () { var c = visibleCard(); return c && c.querySelector(".map-btn"); }, "Tap See more info on any snake to explore it. Each different snake counts" + (t.goal && !t.daily ? " (" + Math.min(t.goal, S.species.length) + " of " + t.goal + " so far)." : ".")); return; }
     if (k === "want") { toTab("tab-guide"); point(function () { var c = visibleCard(); return c && c.querySelector(".wish-btn"); }, "Tap Want to see on a snake you would love to find."); return; }
     if (k === "3d") { toTab("tab-guide"); point(function () { var c = visibleCard(); if (!c) return null; var bs = c.querySelectorAll("button"); for (var i = 0; i < bs.length; i++) if (bs[i].textContent.trim() === "3D") return bs[i]; return c.querySelector(".map-btn"); }, "Tap 3D to see this snake as a 3D model."); return; }
     if (k === "compare") {
-      setFull(false); var c = visibleCard() || D.querySelector("#grid .card[data-id]"), id = c && c.getAttribute("data-id");
+      closeCabin(); var c = visibleCard() || D.querySelector("#grid .card[data-id]"), id = c && c.getAttribute("data-id");
       if (window.SL_compare && id) { window.SL_compare(id); point(".cmp-sheet.open .cmp-pick, .cmp-sheet.open .cmp-card", "Choose a second snake here to compare the two side by side."); }
       return;
     }
@@ -1500,7 +1130,9 @@
      (or "Open present" in the task list, which is the same press) opens it: the present gives a little shake, the
      ribbon and lid come off and the rewards rise out of it. Closing before that leaves it wrapped, under the tree. */
   var openT = [];
-  var LOG_TH = '<svg class="xc-th" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(4 14)"><rect width="26" height="12" rx="6" fill="#6e4628" stroke="#4b2e18"/><ellipse cx="25" cy="6" rx="5" ry="6" fill="#c9a06b" stroke="#4b2e18"/></g><g transform="translate(9 4)"><rect width="22" height="10" rx="5" fill="#7d5130" stroke="#4b2e18"/><ellipse cx="21" cy="5" rx="4" ry="5" fill="#d4ab74" stroke="#4b2e18"/></g></svg>';
+  // each task's present has its own wrapping colours in the opening box
+  var PCOL = [["#A92E3E", "#E4C57A"], ["#216B45", "#E4C57A"], ["#D8B76A", "#A92E3E"], ["#2E5E8C", "#F3E2B6"], ["#F3E2B6", "#A92E3E"], ["#7A2E5C", "#E4C57A"], ["#C2512E", "#FFF8ED"], ["#1F4D3A", "#E4C57A"]];
+  function pcol(t) { var a = allTasks(), i = a.indexOf(t); return PCOL[(i < 0 ? 0 : i) % PCOL.length]; }
   function openPresent(id, now) {
     var t = task(id); if (!t || !S.done[id] || S.opened[id]) return;
     if (XM.unpoint) XM.unpoint();
@@ -1511,7 +1143,7 @@
       '<div class="xc-reveal" hidden><p class="xc-rk">You unwrapped</p><div class="xc-ritems"></div>' +
       '<p class="xc-rsub">Added to My decorations.</p><div class="xc-racts"><button type="button" class="xc-btn xc-use">Put it on the tree</button><button type="button" class="xc-btn xc-done">Close</button></div></div>' +
       '<p class="xc-owait">Finished! Your present is ready.</p><button type="button" class="xc-go">' + giftIcon() + "Open present</button></div>";
-    wrapEl.hidden = false; paused(); ov.classList.remove("xc-o1", "xc-o2", "xc-o3", "xc-shake"); void ov.offsetWidth;
+    wrapEl.hidden = false; ov.classList.remove("xc-o1", "xc-o2", "xc-o3", "xc-shake"); void ov.offsetWidth;
     ov.classList.add("xc-o1");
     var got = null, logs = 0;
     var reveal = function () {
@@ -1526,7 +1158,7 @@
       if (!got) absorb();
       if (got || S.opened[id]) { if (!got) { closeOpen(); XM.toast("<span>This present was already opened.</span>"); } return; }
       S.opened[id] = Date.now();
-      if (t.daily || t.play) { var nx = DAILY_GIFTS.filter(function (k) { return !S.unlocked[k]; })[0]; got = nx ? [nx] : []; logs = 2; addLogs(2); }
+      if (t.daily || t.play) { var nx = DAILY_GIFTS.filter(function (k) { return !S.unlocked[k]; })[0]; got = nx ? [nx] : []; addLogs(2); }
       else got = t.gifts.slice();
       got.forEach(function (g) { S.unlocked[g] = S.unlocked[g] || 1; });
       var o = opened();
@@ -1534,8 +1166,8 @@
       if (o >= TASKS.length && !S.unlocked["top-snake"]) { S.unlocked["top-snake"] = 1; got.push("top-snake"); S.celebrate = 1; }
       save(); paint(); renderTree(); setTimeout(function () { evaluate(); }, 0);
       ov.querySelector(".xc-ritems").innerHTML = got.map(function (g, k) { return '<div class="xc-ritem" style="--k:' + k + '">' + thumb(g) + "<b>" + esc(ITEMS[g].name) + "</b><small>" + CATS.filter(function (c) { return c[0] === ITEMS[g].cat; })[0][2] + "</small></div>"; }).join("") +
-        (logs ? '<div class="xc-ritem" style="--k:' + got.length + '">' + LOG_TH + "<b>" + logs + " logs</b><small>For the fire</small></div>" : "");
-      if (!got.length) { ov.querySelector(".xc-use").hidden = true; ov.querySelector(".xc-rsub").textContent = "You have every decoration already - these logs keep the fire going."; }
+        "";
+      if (!got.length) { ov.querySelector(".xc-use").hidden = true; ov.querySelector(".xc-rsub").textContent = "You have every decoration already - well done!"; }
       else if (got.every(function (g) { return ITEMS[g].cat === "colour"; })) { ov.querySelector(".xc-use").textContent = "Colour my baubles"; if (!S.deco.baubles || S.deco.baubles === "baubles-none") ov.querySelector(".xc-use").hidden = true; }
       var b = ov.querySelector(".xc-go"); b.hidden = true; ov.querySelector(".xc-owait").hidden = true;
       if (RM.matches || D.documentElement.classList.contains("sl-calm")) { ov.classList.add("xc-o2"); reveal(); return; }
@@ -1560,41 +1192,20 @@
   }
   function closeOpen() {
     openT.forEach(clearTimeout); openT = [];
-    var w = C.root.querySelector(".xc-open"); w.hidden = true; w.querySelector(".xc-ob").innerHTML = ""; paused();
+    var w = C.root.querySelector(".xc-open"); w.hidden = true; w.querySelector(".xc-ob").innerHTML = "";
     if (S.celebrate) { S.celebrate = 0; save(); celebrate(); }
   }
   function celebrate() {
-    var c = C.root.querySelector(".xc-celebrate"); c.hidden = false;
-    var sp = ""; for (var i = 0; i < (RM.matches ? 0 : 16); i++) sp += '<i style="--x:' + (Math.random() * 100).toFixed(1) + "%;--d:" + (1.6 + Math.random() * 1.6).toFixed(2) + "s;--w:" + (Math.random() * .8).toFixed(2) + 's"></i>';
-    c.innerHTML = sp + '<div class="xc-cmsg" role="status"><b>The Christmas collection is complete!</b><span>The gold snake topper is yours - it is on your tree now.</span><button type="button" class="xc-btn">Lovely</button></div>';
-    S.deco.topper = "top-snake"; save(); renderTree();
-    c.querySelector("button").onclick = function () { c.hidden = true; c.innerHTML = ""; };
-  }
-
-  /* ---------------- the room's touchable parts ---------------- */
-  function hotAct(k) {
-    if (k === "tree") showDlg("decos");
-    else if (k === "fire") addLog();
-    else if (k === "basket") addLog();       // a log from the basket onto the fire (or, empty, how to get more)
-    else if (k === "cabinet") showDlg("decos");
-  }
-
-  /* ---------------- the fire ---------------- */
-  function addLog() {
-    // an empty basket: no dead button - the line saying how to get more logs lights up instead
-    if (!(S.logs > 0)) { var h = C.root.querySelector(".xc-loghint"); if (h) { h.classList.remove("xc-flash"); void h.offsetWidth; h.classList.add("xc-flash"); } return; }
-    S.logs--; save(); renderLogs(); bump("logs");
-    var st = C.root.querySelector(".xc-stage"); st.classList.remove("xc-roar"); void st.offsetWidth; st.classList.add("xc-roar");
-    setTimeout(function () { st.classList.remove("xc-roar"); }, 2600);
-    if (!RM.matches) {
-      var f = ART.fire || [780, 446], g = C.l1.querySelector(".xc-sparks"), s = "";
-      for (var i = 0; i < 12; i++) s += '<circle class="xc-spk" cx="' + (f[0] - 20 + Math.random() * 40) + '" cy="' + (f[1] - 26) + '" r="' + (1.5 + Math.random() * 1.8).toFixed(1) + '" style="--dx:' + (Math.random() * 40 - 20).toFixed(0) + "px;--dl:" + (Math.random() * .6).toFixed(2) + 's"/>';
-      g.innerHTML = s; setTimeout(function () { g.innerHTML = ""; }, 2800);
-    }
-    if (XM.audio) XM.audio.burst();
+    S.deco.topper = "top-snake"; S.topSet = 1; save(); renderTree();
+    XM.toast('<span aria-hidden="true">' + SPARK_IC.replace("<svg ", '<svg width="22" height="22" ') + "</span><span><b>The Christmas collection is complete!</b> The gold snake topper is yours - it is on your tree now.</span>", "", null, 8000);
   }
 
   /* ---------------- the tab ---------------- */
+  var PRE = false;
+  function preload() {
+    if (PRE) return; PRE = true;
+    ["xmas-cabin.webp", "xmas-cabin-gifts.webp"].forEach(function (f) { var i = new Image(); i.decoding = "async"; i.src = XM.asset(f); });
+  }
   function tabBtn() {
     var g = D.getElementById("tab-guide"); if (!g || D.getElementById("tab-cabin")) return !!g;
     var b = D.createElement("button"); b.className = "tab-btn xm-tab-cabin"; b.id = "tab-cabin"; b.type = "button";
@@ -1606,12 +1217,12 @@
     window.addEventListener("popstate", function () { var q = new URLSearchParams(location.search).get("tab"); if (q === "cabin") openCabin(false); else closeCabin(); });
     return true;
   }
-  // the Advent button and the Advent rewards on the mantel go in the Cabin's own bar and camera (so they move with the view)
+  // the Advent rewards you chose to show stand on the mantel (events/advent.js draws them; it adds no button here)
   function mountAdvent() {
     var EV = window.SL_EVENTS; if (!C.root || !EV || !EV.cabin || !EV.cabin.mount || C.mounted) return;
-    C.mounted = true; EV.cabin.mount({ bar: C.root.querySelector(".xc-bar"), stage: C.cam });
+    C.mounted = true; EV.cabin.mount({ bar: null, stage: C.root.querySelector(".xc-mantel") });
   }
-  var mountT = 0;
+  var mountT = 0, giftT = 0, LOOKED = false;
   function openCabin(push) {
     // SnakeList under the opening photo is drawn only a few seconds after the photo comes to rest (content-visibility:
     // hidden until then); a Cabin opened before that (?tab=cabin, the tutorial) could not be seen, focused or pressed
@@ -1623,32 +1234,38 @@
     r.hidden = false; D.body.classList.add("xm-cabin-on");
     var b = D.getElementById("tab-cabin"); if (b) { b.classList.add("xm-active"); b.setAttribute("aria-current", "page"); }
     if (push && new URLSearchParams(location.search).get("tab") !== "cabin") { var u = new URL(location.href); u.searchParams.set("tab", "cabin"); try { history.pushState({ slTab: "cabin" }, "", u.pathname + u.search + u.hash); } catch (e) {} }
-    if (XM.audio) XM.audio.setAway(false);
     mountAdvent(); clearInterval(mountT); mountT = setInterval(function () { mountAdvent(); if (C.mounted || !C.root || C.root.hidden) clearInterval(mountT); }, 1000);
     if (hookAdvent()) syncAdvent(true);
     plusCheck(true); setDay(); clearInterval(dayT); dayT = setInterval(setDay, 60000);
-    evaluate(true); renderTree(); paint();
-    if (fresh) entrance();   // H13: in through the front door
-    setTimeout(function () { if (C.root && !C.root.hidden) lookHint(true); }, entering() ? 2900 : 700);
+    // the presents follow the calendar (a door opened in the calendar panel, a new day, the server's time arriving)
+    clearInterval(giftT); giftT = setInterval(function () { if (C.root && !C.root.hidden && !D.hidden) { renderGifts(); var p = C.root.querySelector(".xc-prog"), tx = progressText(); if (p.textContent !== tx) p.textContent = tx; } }, 1500);
+    evaluate(true); renderTree(); renderHunt(); paint();
+    // (old Advent doors' "Look around your Cabin" task: being here is enough now - there is no camera to drag)
+    if (!LOOKED) { LOOKED = true; bump("look"); }
+    if (fresh) {
+      // on a narrow screen the room is wider than the screen: start with the presents and the tree in the middle
+      var st = r.querySelector(".xc-stage");
+      requestAnimationFrame(function () { if (st.scrollWidth > st.clientWidth + 4) st.scrollLeft = Math.max(0, st.scrollWidth * (690 / UW) - st.clientWidth / 2); });
+      r.classList.remove("xc-in"); void r.offsetWidth; r.classList.add("xc-in");
+    }
     var tabs2 = D.querySelector(".tabs"); if (tabs2 && push) tabs2.scrollIntoView({ block: "start", behavior: RM.matches ? "auto" : "smooth" });
   }
-  // leaving the cabin: the fire keeps crackling, quieter, until it is turned off
   function closeCabin() {
     if (!C.root || C.root.hidden) return;
-    setFull(false); clearInterval(dayT);
+    clearInterval(dayT); clearInterval(giftT);
     C.root.hidden = true; D.body.classList.remove("xm-cabin-on"); hideDlgs();
     var b = D.getElementById("tab-cabin"); if (b) { b.classList.remove("xm-active"); b.removeAttribute("aria-current"); }
-    if (XM.audio) XM.audio.setAway(true);
+    if (XM.audio && FIRE_MINE) { FIRE_MINE = false; XM.audio.setFire(false); }
   }
   XM.cabin = { open: openCabin, close: closeCabin, state: function () { return S; }, evaluate: evaluate, tasks: TASKS, items: ITEMS, allTasks: allTasks, layout: function () { return C.lastLayout || []; },
-    showTasks: function () { build(); showDlg("tasks"); }, showDecos: function () { build(); showDlg("decos"); }, full: setFull, seePresent: seePresent, how: how,
-    recommend: recommend, plusPicker: plusPicker,
+    showTasks: function () { build(); showDlg("tasks"); }, showDecos: function () { build(); showDlg("decos"); }, seePresent: seePresent, how: how,
+    recommend: recommend, plusPicker: plusPicker, gifts: giftStates,
     // (H15, for tools/christmas/tasks.js) the Cabin's counters (they only go up; joined with the account), a task's row,
-    // and opening a finished task's present (in the Cabin, under the tree - the one-press opening, given once)
+    // and opening a finished task's present (the one-press opening, given once)
     cnt: cnt, mark: function (k, v) { absorb(); v = +v || 1; if (cnt(k) >= v) return false; S.cnt[k] = v; save(); setTimeout(function () { evaluate(true); }, 0); return cnt(k) >= v; },
     taskRow: taskRow, giftIcon: giftIcon,
     openPresent: function (id) { var t = task(id); if (!t) return; openCabin(true); setTimeout(function () { if (S.done[id] && !S.opened[id]) openPresent(id); else seePresent(id); }, 420); },
-    setDay: function (d) { if (C.root) { C.root.classList.toggle("xc-daytime", !!d); C.root.classList.toggle("xc-night", !d); } }, cam: function () { return CAM; }, resetView: function () { resetCam(false); } };
+    setDay: function (d) { setDay(d); }, full: function () {}, cam: function () { return null; }, resetView: function () {} };
 
   function start() {
     hooks();

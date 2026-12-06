@@ -19,8 +19,9 @@ This script writes christmas/:
                       with XM_ART in front: the Santa hat, the stocking, the snow on the logo's S, the photo
                       hats (tools/christmas/photo-hats.json), the cover's light positions and the cabin's layout
   xmas-corner-l/r.svg the cover's pine corners, baubles hung on their branches (tools/christmas_art.py)
-  xmas-cabin*.webp    the Christmas Cabin: the room, its nearest furniture, the cabin outside by night / day
-                      (tools/christmas_cabin_art.py, rendered by tools/christmas-icons.js; fetched only when the Cabin opens)
+  xmas-cabin*.webp    the Christmas Cabin: the room, its presents, the hover glows and a few alternative corners
+                      (rendered offline in 3D by tools/cabin3d - see its render.js / pack.py - and kept in
+                      tools/christmas/ with their layout, cabin-layout.json; fetched only when the Cabin opens)
   xmas-sp.json        each species' colours and pattern for its little Santa-hat snake (from species/3d/models.json)
   xmas-logo-*.svg     the pages' header logo (species/logo-light/dark.svg) with the hat, snow and stocking
   xmas-icon.svg       the app icon: SnakeList's own icon (favicon.svg) with the Santa hat and a little snow
@@ -33,7 +34,6 @@ This script writes christmas/:
 import os, re, sys, json, shutil, posixpath, time, tempfile, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import christmas_art as art
-import christmas_cabin_art as cab
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -124,7 +124,7 @@ def write_art():
         # (6 Dec 2026) the photo hats are real rendered hats now: tools/christmas/hats/<key>.webp (copied to christmas/hats/), made by tools/render_hats.mjs
         "hatImgs": json.load(open(os.path.join(SRC_THEME, "hats", "hats.json"), encoding="utf-8")),
         "photoHats": {k: v for k, v in json.load(open(os.path.join(SRC_THEME, "photo-hats.json"), encoding="utf-8")).items() if not k.startswith("_")},
-        "cabin": cab.cabin_data(),
+        "cabin": json.load(open(os.path.join(SRC_THEME, "cabin-layout.json"), encoding="utf-8")),
     }
     js = ("window.XM_ART=" + json.dumps(data, separators=(",", ":")) + ";\n" + open(os.path.join(SRC_THEME, "xmas.js"), encoding="utf-8").read() + "\n"
           + open(os.path.join(SRC_THEME, "cabin.js"), encoding="utf-8").read() + "\n"
@@ -225,30 +225,14 @@ def restock(path, stocking):
     else: return
     if s[a:i] != stocking: open(path, "w", encoding="utf-8").write(s[:a] + stocking + s[i:])
 
-# H13 (5 Dec 2026): the Christmas Cabin's pictures - the room as a wide panorama, the nearest furniture on a picture of
-# its own (it slides a little faster when you look around), and the cabin from outside by night and by day (the
-# entrance). All are drawn by tools/christmas_cabin_art.py and only fetched when someone opens the Cabin.
-#   name, drawing, CSS size (w, h), pixel scale, WebP quality, transparent
-CABIN_PICS = [("xmas-cabin.webp", lambda: cab.cabin_svg(), (1600, 600), 2, 80, False),
-              ("xmas-cabin-fg.webp", lambda: cab.cabin_fg_svg(), (1600, 600), 2, 82, True),
-              ("xmas-cabin-out.webp", lambda: cab.exterior_svg(False), (1600, 1000), 1.25, 78, False),
-              ("xmas-cabin-out-day.webp", lambda: cab.exterior_svg(True), (1600, 1000), 1.25, 78, False)]
+# v6.72 (6 Dec 2026): the Christmas Cabin is one room rendered offline in 3D (tools/cabin3d: node render.js, then
+# python3 pack.py, which writes these pictures and cabin-layout.json into tools/christmas/). They are only copied here.
+CABIN_PICS = ["xmas-cabin.webp", "xmas-cabin-gifts.webp", "xmas-cabin-glow.webp", "xmas-cabin-extra.webp"]
 def render_cabin():
-    """the cabin's pictures, rendered with Chromium and saved as WebP (the saved ones are used when Node + Playwright
-    are not here - the drawings are deterministic, so they match the layout data)"""
-    for name, draw, (w, h), sc, q, alpha in CABIN_PICS:
+    for name in CABIN_PICS:
         saved = os.path.join(SRC_THEME, name)
-        try:
-            from PIL import Image
-            with tempfile.TemporaryDirectory() as td:
-                sv, png = os.path.join(td, "cabin.svg"), os.path.join(td, "cabin.png")
-                open(sv, "w").write(draw())
-                subprocess.run(["node", os.path.join("tools", "christmas-icons.js"), "--render", sv, png, str(sc), str(w), str(h)], check=True, timeout=240, capture_output=True)
-                im = Image.open(png)
-                (im.convert("RGBA") if alpha else im.convert("RGB")).save(saved, "WEBP", quality=q, method=6)
-        except Exception as e:
-            print("note: %s was not redrawn (%s); the saved one is used" % (name, e.__class__.__name__))
         if os.path.isfile(saved): shutil.copy2(saved, posixpath.join(OUT, name))
+        else: print("note: %s is missing (run tools/cabin3d)" % name)
 
 def main():
     t0 = time.time()
@@ -259,7 +243,7 @@ def main():
         q = os.path.join(OUT, f)
         shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
     for f in sorted(os.listdir(SRC_THEME)):
-        if f in ("xmas.js", "xmas.css", "cabin.js", "cabin.css", "tasks.js", "tasks.css", "photo-hats.json", "hat-render.html") or f.startswith("xmas-cabin") or f.endswith(".png") or f.startswith("xmas-logo-"): continue
+        if f in ("xmas.js", "xmas.css", "cabin.js", "cabin.css", "tasks.js", "tasks.css", "photo-hats.json", "hat-render.html", "cabin-layout.json") or f.startswith("xmas-cabin") or f.endswith(".png") or f.startswith("xmas-logo-"): continue
         # (the rendered Santa hats - tools/render_hats.mjs keeps them in tools/christmas/hats/)
         if os.path.isdir(os.path.join(SRC_THEME, f)): shutil.copytree(os.path.join(SRC_THEME, f), os.path.join(OUT, f), ignore=shutil.ignore_patterns("hats.json")); continue
         shutil.copy2(os.path.join(SRC_THEME, f), os.path.join(OUT, f))

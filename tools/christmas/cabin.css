@@ -1,97 +1,176 @@
-/* ============ the Christmas Cabin (cabin.js) ============ */
+/* ============ the Christmas Cabin (cabin.js) ============
+   v6.72: one cosy room (a picture rendered offline in 3D) with only its living parts drawn over it - the flames, the
+   window's snow, the tree's lights and decorations, the 24 Advent presents. Everything is placed in the picture's own
+   units (percentages of the 1600 x 1000 scene), so it scales with the room and never drifts. */
 body.xm-cabin-on .sl-body > .tabs ~ :not(#xm-cabin):not(script):not(style) { display: none !important; }
 body.xm-cabin-on #sl-hero, body.xm-cabin-on .hero-cue { display: none !important; }
-/* the tab: SnakeList's own tab look; while the cabin is open it is the chosen one */
+
+.xc { margin: 12px 0 28px; color: var(--text); font-family: Inter, system-ui, sans-serif; --xc-gold: #9a7424; }
+[data-sl-theme="dark"] .xc { --xc-gold: #E2C47C; }
+.xc.xc-in .xc-stage { animation: xc-in .5s ease both; }
+@keyframes xc-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* the slim bar: back to SnakeList, the title, ONE progress line, "More" */
+.xc-top { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin: 0 auto 10px; max-width: calc((100vh - 170px) * 1.6); }
+.xc-back, .xc-more { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 14px Inter, sans-serif; cursor: pointer; position: relative; }
+.xc-back { padding-left: 10px; }
+.xc-back:focus-visible, .xc-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) { .xc-back:hover, .xc-more:hover { background: var(--surface-hover); } }
+.xc-title { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 600 clamp(20px, 2.6vw, 26px)/1.2 Fraunces, Georgia, serif; color: var(--text); }
+.xc-title .xm-tree-ic { width: 1em; height: 1em; color: var(--gold); }
+.xc-prog { flex: 1; min-width: 0; margin: 0; text-align: right; color: var(--text-muted); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.xc-badge { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #A92E3E; color: #fff; font: 700 11px/18px Inter, sans-serif; font-style: normal; text-align: center; }
+.xc-badge[hidden] { display: none; }
+@media (max-width: 640px) {
+  .xc-top { gap: 6px 8px; }
+  .xc-title { order: -1; flex: 1 1 100%; font-size: 20px; }
+  .xc-prog { order: 1; flex: 1 1 100%; text-align: left; font-size: 13.5px; }
+  .xc-back, .xc-more { min-height: 42px; }
+}
+
+/* the room: fits the screen on a computer; on a narrow screen it keeps a good height and scrolls sideways */
+.xc-stage { position: relative; margin: 0 auto; width: min(100%, calc((100vh - 170px) * 1.6)); min-width: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(20,12,6,.28); background: #1c1008; }
+.xc-scene { position: relative; width: 100%; aspect-ratio: 1600 / 1000; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; contain: layout paint; }
+@media (max-width: 760px) {
+  .xc-stage { width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .xc-stage::-webkit-scrollbar { display: none; }
+  .xc-scene { width: max(100%, 640px); }
+}
+.xc-pic { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.xc-x { position: absolute; background-repeat: no-repeat; pointer-events: none; }
+.xc-x[hidden] { display: none; }
+.xc-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; overflow: visible; }
+
+/* the soft glow around the tree / fireplace / calendar board: the thing's own outline, blurred; never a shape on it */
+.xc-glow { position: absolute; background-repeat: no-repeat; pointer-events: none; opacity: 0; mix-blend-mode: screen; transition: opacity .35s ease; }
+.xc-h-tree .xc-glow-tree, .xc-h-fire .xc-glow-fire, .xc-h-advent .xc-glow-advent { opacity: .8; }
+.xc-hots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.xc-hot { fill: transparent; stroke: none; pointer-events: all; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.xc-prompt { position: absolute; z-index: 30; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(24,14,7,.82); border: 1px solid rgba(228,197,122,.55); color: #F6E7C4; font: 600 13px/1.2 Inter, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% - 6px)); transition: opacity .2s ease; }
+.xc-prompt.xc-pr-below { transform: translate(-50%, 10px); }
+.xc-prompt.on { opacity: 1; }
+
+/* the fire: a few soft flames that sway slowly from their base; tapping the fireplace makes it flare up a little */
+.xc-fire { mix-blend-mode: screen; }
+.xc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: xc-flick 1.7s ease-in-out infinite alternate; }
+.xc-f2 { animation-duration: 2.1s; animation-delay: -.6s; }
+.xc-f3 { animation-duration: 1.4s; animation-delay: -.3s; }
+.xc-f4 { animation-duration: 1.1s; animation-delay: -.8s; }
+.xc-f5 { animation-duration: .9s; animation-delay: -.2s; }
+@keyframes xc-flick { 0% { transform: scale(1, .94) skewX(-2deg); opacity: .9; } 50% { transform: scale(.96, 1.05) skewX(1.5deg); opacity: 1; } 100% { transform: scale(1.03, .98) skewX(-1deg); opacity: .92; } }
+.xc-fglow { animation: xc-fglow 2.4s ease-in-out infinite alternate; }
+@keyframes xc-fglow { from { opacity: .75; } to { opacity: 1; } }
+.xc-fire > * { transition: opacity .6s ease; }
+.xc-svg .xc-fire { transition: transform .8s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+.xc-flare .xc-fire { transform: scale(1.12, 1.22); }
+.xc-flare .xc-fglow { opacity: 1; }
+.xc-spk { fill: #ffd27a; opacity: 0; animation: xc-spk 1.6s ease-out var(--dl, 0s) 1 both; }
+@keyframes xc-spk { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 0), -90px); } }
+
+/* the snow outside the window: small, slow, gentle */
+.xc-wsnow { position: absolute; overflow: hidden; pointer-events: none; }
+.xc-wsnow i { position: absolute; top: -4%; width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%; background: #fff; opacity: .75; animation: xc-wsnow var(--d, 8s) linear var(--o, 0s) infinite; }
+@keyframes xc-wsnow { from { top: -4%; transform: translateX(0); } to { top: 104%; transform: translateX(var(--dx, 0)); } }
+.xc-daytime .xc-wsnow i { opacity: .9; background: #f4f8ff; }
+
+/* the tree's lights: steady; a few gold / ice ones twinkle slowly */
+.xc-tw { animation: xc-tw 3.2s ease-in-out var(--dl, 0s) infinite; }
+@keyframes xc-tw { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* the Advent rewards chosen for the Cabin stand on the mantel (events/advent.js puts its shelf in .xc-mantel) */
+.xc-mantel { position: absolute; pointer-events: none; z-index: 2; }
+.xc-mantel .sl-ev-shelf { left: 0; right: 0; bottom: 0; top: auto; width: auto; gap: 0; justify-content: space-evenly; align-items: flex-end; }
+.xc-mantel .sl-ev-shelf svg { flex: 0 1 14%; width: 14%; min-width: 0; height: auto; filter: drop-shadow(0 2px 1.5px rgba(10,5,2,.6)); }
+.xc-mantel .sl-ev-shelf .serp { flex-basis: 24%; width: 24%; }
+.xc-mantel .sl-ev-snow { display: none; }
+
+/* the 24 presents under the tree (each one Advent door). Today's is the big one in front. */
+.xc-prs { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.xc-pr { position: absolute; display: block; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; transition: filter .25s ease; }
+/* only the present itself answers a tap - its picture's empty corners (its shadow, the air round its bow) let the
+   presents behind it be pressed */
+.xc-pr { pointer-events: none; }
+.xc-pr::before { content: ""; position: absolute; inset: 22% 10% 6% 10%; pointer-events: auto; }
+.xc-pr.is-claimed::before { inset: 26% 6% 6% 6%; }
+.xc-pr.is-hero::before { inset: 10% 8% 4% 8%; }
+.xc-gpic { pointer-events: none; }
+.xc-gpic { position: absolute; inset: 0; background-repeat: no-repeat; transition: opacity .5s ease, transform .6s ease, filter .5s ease; }
+.xc-pr.is-locked, .xc-pr.is-closed { filter: brightness(.66) saturate(.75); }
+.xc-pr.is-missed { filter: brightness(.55) saturate(.45); }
+.xc-pr.is-reserved { filter: brightness(.85) saturate(.9); }
+@media (hover: hover) {
+  .xc-pr:hover { filter: brightness(1.12); }
+  .xc-pr.is-locked:hover, .xc-pr.is-closed:hover { filter: brightness(.8) saturate(.85); }
+  .xc-pr.is-missed:hover { filter: brightness(.7) saturate(.6); }
+}
+.xc-pr:focus-visible { outline: 2px solid #E4C57A; outline-offset: 3px; border-radius: 6px; }
+.xc-gday { position: absolute; left: 50%; top: 0; transform: translate(-50%, -110%); padding: 2px 7px; border-radius: 999px; background: rgba(24,14,7,.8); color: #F6E7C4; font: 600 11.5px/1.3 Inter, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.xc-pr:focus-visible .xc-gday { opacity: 1; }
+@media (hover: hover) { .xc-pr:hover .xc-gday { opacity: 1; } }
+/* today's present: a soft warm light on the floor under it and one small tag */
+.xc-halo { position: absolute; left: -45%; right: -45%; bottom: -14%; height: 46%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,140,.55), rgba(255,190,100,.18) 60%, rgba(255,190,100,0)); pointer-events: none; animation: xc-halo 3.4s ease-in-out infinite; }
+@keyframes xc-halo { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+.xc-tag { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); display: grid; justify-items: center; gap: 1px; padding: 5px 12px 6px; border-radius: 12px; background: rgba(24,14,7,.84); border: 1px solid rgba(228,197,122,.65); color: #F6E7C4; font: 500 11.5px/1.2 Inter, sans-serif; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.xc-tag b { font: 700 13.5px/1.2 Inter, sans-serif; color: #FFE3A3; letter-spacing: .02em; }
+.xc-tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 8px; height: 8px; background: inherit; border: inherit; border-top: 0; border-left: 0; transform: translate(-50%, -4px) rotate(45deg); }
+.xc-pr.is-hero:not(.is-open) .xc-tag { background: rgba(24,14,7,.7); border-color: rgba(228,197,122,.35); }
+@media (max-width: 760px) { .xc-tag { font-size: 11px; padding: 4px 10px 5px; } .xc-tag b { font-size: 12.5px; } }
+/* opening it: the present lifts a little and glows, then the calendar's reward card is shown */
+.xc-pr.is-unwrapping .xc-gpic { transform: translateY(-4%) scale(1.06); filter: brightness(1.35) drop-shadow(0 0 14px rgba(255,220,150,.9)); opacity: 0; transition: transform .7s ease, filter .5s ease, opacity .4s ease .5s; }
+.xc-pr.is-unwrapping .xc-halo { animation: none; opacity: 1; transform: scale(1.3); transition: transform .7s ease; }
+.xc-pr.is-unwrapping .xc-tag { opacity: 0; transition: opacity .2s ease; }
+
+/* the treasure hunt's hidden things (tools/christmas/tasks.css styles them) */
+.xc-hunt { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.xc-hunt .xt-hid { width: 2.2%; }
+.xc-hunt .xt-hid::after { animation: none; }   /* (a treasure hunt: the things stay hidden - no pulsing glow giving them away) */
+
+/* while a panel is open, the room rests (nothing moves behind it) */
+.xc:has(.xm-panel-wrap:not([hidden])) .xc-scene *, html.sl-achdlg-on #xm-cabin .xc-scene * { animation-play-state: paused !important; }
+
+/* "More": the optional things, one row each */
+.xc-how { margin: 0 0 14px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+.xc-mrow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); text-align: left; font: 500 14px Inter, sans-serif; cursor: pointer; }
+.xc-mrow > svg { flex: none; width: 26px; height: 26px; color: var(--gold); }
+.xc-mrow > span { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.xc-mrow b { font-weight: 600; font-size: 15px; }
+.xc-mrow small { color: var(--text-muted); font-size: 12.5px; }
+.xc-mrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) { .xc-mrow:hover { background: var(--surface-hover); } }
+.xc-mbadge { flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #A92E3E; color: #fff; font: 700 12px/22px Inter, sans-serif; font-style: normal; text-align: center; }
+.xc-soon { margin-top: 14px; padding: 12px; border-radius: 12px; border: 1px dashed var(--border); color: var(--text-muted); font-size: 13.5px; }
+.xc-soon b { color: var(--text); font-weight: 600; }
+.xc-soon small { display: block; margin-top: 4px; font-size: 12.5px; }
+.xc-soonb { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(216,183,106,.2); color: var(--xc-gold); font: 600 11.5px/1.6 Inter, sans-serif; }
+
+/* moving less: no flames swaying, no snow falling, no twinkling, no glow pulsing */
+@media (prefers-reduced-motion: reduce) {
+  .xc-fl, .xc-fglow, .xc-tw, .xc-halo, .xc-spk { animation: none !important; }
+  .xc-wsnow, .xc-spk { display: none; }
+  .xc.xc-in .xc-stage { animation: none; }
+  .xc-pr, .xc-gpic, .xc-glow, .xc-svg .xc-fire { transition: none; }
+
+}
+html.sl-calm .xc-fl, html.sl-calm .xc-fglow, html.sl-calm .xc-tw, html.sl-calm .xc-halo { animation: none !important; }
+html.sl-calm .xc-wsnow, html.sl-calm .xc-spk { display: none; }
+html.sl-calm .xc.xc-in .xc-stage { animation: none; }
+
+/* ---------------- the panels, the decorations, the tasks, opening a task's present (kept from before) ---------------- */
 html.xm .tab-btn.xm-tab-cabin { display: inline-flex; align-items: center; gap: 6px; }
 html.xm .tab-btn.xm-tab-cabin .xm-tree-ic { color: currentColor; }
 html.xm .tab-btn.xm-tab-cabin.xm-has-gift::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #A92E3E; box-shadow: 0 0 6px rgba(169,46,62,.6); }
 body.xm-cabin-on .tabs .tab-btn.active:not(.xm-tab-cabin) { color: var(--text-muted) !important; font-weight: 500 !important; border-bottom-color: transparent !important; }
 body.xm-cabin-on .tabs .tab-btn.active:not(.xm-tab-cabin) .tab-n { color: inherit !important; }
 html.xm .tabs .tab-btn.xm-tab-cabin.xm-active { color: var(--gold); font-weight: 600; border-bottom-color: var(--gold); }
-
-.xc { margin: 16px 0 28px; color: var(--text); font-family: Inter, system-ui, sans-serif; --xc-gold: #9a7424; }
-[data-sl-theme="dark"] .xc { --xc-gold: #E2C47C; }
-.xc-head { margin: 0 0 10px; }
-.xc-head h2 { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 600 clamp(22px, 3vw, 28px)/1.2 Fraunces, Georgia, serif; color: var(--text); }
-.xc-head h2 .xm-tree-ic { width: 1em; height: 1em; color: var(--gold); }
-.xc-stage { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(20,12,6,.28); background: #1c1008; }
-.xc-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
-.xc-ctrl { position: relative; }
-/* the progress, in gold, under the cabin */
-.xc-prog { margin: 10px 2px 0; font: 600 15px/1.35 Inter, sans-serif; color: var(--xc-gold); }
-.xc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 .xc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 12px; cursor: pointer;
   font: 600 14.5px Inter, system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--border); position: relative; }
 .xc-btn:hover { background: var(--surface-hover); }
 .xc-btn svg { width: 22px; height: 22px; flex: none; }
 .xc-btn:disabled { opacity: .5; cursor: not-allowed; }
 .xc-btn b { font: 700 13px Inter, sans-serif; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: inline-grid; place-items: center; background: var(--surface-hover); color: inherit; }
-.xc-chip[aria-pressed="false"] { opacity: .62; }
-.xc-chip[aria-pressed="false"] svg { filter: grayscale(1); }
-.xc-badge { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #A92E3E; color: #fff; font: 700 12.5px/22px Inter, sans-serif; font-style: normal; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-/* the sound: icons and volume bars only */
-.xc-audio { flex: 1 1 260px; min-width: 240px; }
-.xc-audio .xm-audio { display: flex; gap: 14px; }
-.xc-audio .xm-au-row { flex: 1; min-width: 0; }
-.xm-audio-compact .xm-au-row label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.xc-fs { position: absolute; top: 10px; right: 10px; z-index: 3; width: 38px; height: 38px; border-radius: 10px; display: inline-grid; place-items: center; cursor: pointer; padding: 0;
-  color: #fff; background: rgba(20,12,6,.55); border: 1px solid rgba(255,255,255,.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.xc-fs:hover { background: rgba(20,12,6,.75); }
-@media (max-width: 640px) { .xc-bar { display: grid; grid-template-columns: 1fr 1fr; } .xc-btn { min-height: 50px; padding: 0 10px; font-size: 14px; } .xc-audio { grid-column: 1 / -1; } .xc-stage { border-radius: 14px; margin: 0 -4px; } }
-
-/* full screen, like the map's: the scene fills the screen, the progress and buttons sit over its bottom */
-.xc.xc-full { position: fixed; inset: 0; z-index: 2100; margin: 0; background: #120a05; display: flex; flex-direction: column; }
-.xc.xc-full .xc-head { display: none; }
-.xc.xc-full .xc-stage { flex: 1; border: 0; border-radius: 0; box-shadow: none; display: flex; align-items: center; justify-content: center; }
-.xc.xc-full .xc-svg { width: 100%; height: 100%; max-height: none; }
-.xc.xc-full .xc-ctrl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 26px 16px calc(14px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, rgba(12,7,3,0), rgba(12,7,3,.72) 38%, rgba(12,7,3,.85)); }
-.xc.xc-full .xc-prog { color: #E9CF8C; margin-top: 0; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-.xc.xc-full .xc-btn { background: rgba(255,248,237,.12); color: #fff; border-color: rgba(255,255,255,.3); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.xc.xc-full .xc-btn b { background: rgba(255,255,255,.18); }
-.xc.xc-full .xc-fs { top: calc(10px + env(safe-area-inset-top)); }
-html.xm-cabin-full, body.xm-cabin-full { overflow: hidden; }
-body.xm-cabin-full .xm-pill { display: none; }
-
-/* the scene's life: fire, lights, snow, presents */
-.xc-fire path { transform-box: fill-box; transform-origin: 50% 100%; }
-.xc-f1 { animation: xc-flick 1.9s ease-in-out infinite; }
-.xc-f4 { animation: xc-flick 1.5s ease-in-out -.7s infinite; }
-.xc-f2 { animation: xc-flick 1.3s ease-in-out -.4s infinite; }
-.xc-f3 { animation: xc-flick 1.1s ease-in-out -.8s infinite; }
-@keyframes xc-flick { 0%, 100% { transform: scale(1, 1) skewX(0); } 30% { transform: scale(1.05, 1.1) skewX(-3deg); } 60% { transform: scale(.96, .93) skewX(2.5deg); } }
-.xc-firelight { mix-blend-mode: screen; animation: xc-warm 2.3s ease-in-out infinite; }
-.xc-embers { animation: xc-warm 1.7s ease-in-out infinite; }
-@keyframes xc-warm { 0%, 100% { opacity: .78; } 35% { opacity: 1; } 70% { opacity: .86; } }
-.xc-roar .xc-fire { animation: xc-roar 2.4s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
-.xc-roar .xc-firelight { animation: xc-roarl 2.4s ease-out; }
-@keyframes xc-roar { 0% { transform: scale(1); filter: none; } 20% { transform: scale(1.22, 1.38); filter: brightness(1.35) saturate(1.2); } 100% { transform: scale(1); filter: none; } }
-@keyframes xc-roarl { 20% { opacity: 1; filter: brightness(1.6); } }
-.xc-spk { fill: #ffd27a; animation: xc-spark 2.2s ease-out var(--dl, 0s) both; }
-@keyframes xc-spark { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(var(--dx, 0), -330px); opacity: 0; } }
-/* fairy lights: on, twinkling softly; with Festive lights off they hang there unlit */
-.xc-bulb { fill: #fff3cf; } .xc-bglow { fill: #ffe7a8; opacity: .45; }
-.xc-gl0 { animation: xc-tw 3.6s ease-in-out infinite; } .xc-gl1 { animation: xc-tw 4.4s ease-in-out -1.2s infinite; } .xc-gl2 { animation: xc-tw 3s ease-in-out -2s infinite; }
-.xc-tl0 { animation: xc-tw 4s ease-in-out infinite; } .xc-tl1 { animation: xc-tw 3.2s ease-in-out -1s infinite; } .xc-tl2 { animation: xc-tw 4.6s ease-in-out -2.2s infinite; }
-.xc-lglow { opacity: .3; }
-.xc-tw { animation-duration: 1.6s !important; }
-@keyframes xc-tw { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
-.xc-lights-off :is(.xc-gl0, .xc-gl1, .xc-gl2, .xc-tl0, .xc-tl1, .xc-tl2) { animation: none; opacity: 1; }
-.xc-lights-off :is(.xc-bglow, .xc-lglow, .xc-tglow) { display: none; }
-.xc-lights-off :is(.xc-bulb, .xc-lb) { fill: #6d6a5e; }
-.xc-sn { fill: #fff; opacity: .9; animation: xc-snow var(--d, 5s) linear var(--o, 0s) infinite; }
-@keyframes xc-snow { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 0), 230px); } }
-.xc-snow-off .xc-wsnow { display: none; }
-.xc-halo { animation: xc-tw 2.4s ease-in-out infinite; }
-.xc-glow { filter: drop-shadow(0 0 5px #b8ff9a); }
-.xc-present { cursor: pointer; outline: none; }
-.xc-present .xc-pglow { animation: xc-tw 2s ease-in-out infinite; }
-.xc-present:hover, .xc-present:focus-visible { filter: brightness(1.12); }
-.xc-present:focus-visible .xc-pglow { opacity: 1; fill: #E4C57A; }
-.xc-present { animation: xc-bob 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes xc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-
-/* the panels (the size of the Achievements panel: .xm-panel in xmas.css) */
+@media (max-width: 640px) {
+  .xc-btn { min-height: 50px; padding: 0 10px; font-size: 14px; }
+}
 .xc-sub { margin: 0 0 14px; color: var(--text-muted); font-size: 14px; }
 .xc-hint { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(216,183,106,.18); border: 1px solid rgba(184,145,63,.45); font-size: 14px; }
 .xc-tlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -127,8 +206,6 @@ span.xc-st { cursor: default; }
 .xc-opt.locked b { color: var(--text-muted); }
 .xc-th { flex: none; width: 44px; height: 44px; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #3a2412, #1e120a); color: #e9dcc8; overflow: visible; }
 .xc-cat-ornament .xc-opts { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-
-/* opening a present */
 .xc-ob { display: flex; flex-direction: column; }
 .xc-ostage { position: relative; flex: 1; display: grid; place-items: center; min-height: 320px; border-radius: 14px; background: radial-gradient(circle at 50% 45%, #3a2a18, #1a0f07 75%); color: #FFF8ED; padding: 20px 16px 70px; }
 .xc-gift { position: relative; width: 150px; height: 140px; transform: translateY(60px) scale(.5); opacity: 0; transition: transform .6s cubic-bezier(.2,.9,.3,1.2), opacity .3s; }
@@ -140,17 +217,20 @@ span.xc-st { cursor: default; }
 .xc-rib { left: 66px; width: 18px; top: 18px; bottom: 0; background: #E4C57A; z-index: 3; transition: transform .45s ease, opacity .35s; transform-origin: 50% 0; }
 .xc-bow { left: 45px; top: -4px; width: 60px; height: 28px; z-index: 4; transition: transform .5s ease, opacity .4s; }
 .xc-bow::before, .xc-bow::after { content: ""; position: absolute; top: 2px; width: 30px; height: 20px; border-radius: 50%; border: 6px solid #E4C57A; box-sizing: border-box; }
-.xc-bow::before { left: -2px; transform: rotate(-22deg); } .xc-bow::after { right: -2px; transform: rotate(22deg); }
+.xc-bow::before { left: -2px; transform: rotate(-22deg); }
+.xc-bow::after { right: -2px; transform: rotate(22deg); }
 .xc-gift-wrap-gold .xc-bow::before, .xc-gift-wrap-gold .xc-bow::after { border-color: #A92E3E; }
 .xc-paper { top: 40px; bottom: 0; width: 50%; z-index: 1; transition: transform .7s cubic-bezier(.3,.7,.3,1) .15s, opacity .5s .4s; }
-.xc-paper.l { left: 10px; width: 65px; background: #A92E3E; border-radius: 6px 0 0 6px; } .xc-paper.r { right: 10px; width: 65px; background: #A92E3E; border-radius: 0 6px 6px 0; }
+.xc-paper.l { left: 10px; width: 65px; background: #A92E3E; border-radius: 6px 0 0 6px; }
+.xc-paper.r { right: 10px; width: 65px; background: #A92E3E; border-radius: 0 6px 6px 0; }
 .xc-gift-wrap-gold .xc-box, .xc-gift-wrap-gold .xc-paper, .xc-gift-wrap-gold .xc-lid { background: repeating-linear-gradient(35deg, #D8B76A 0 10px, #FFF8ED 0 20px); }
 .xc-gift-wrap-gold .xc-rib { background: #A92E3E; }
 .xc-gift-wrap-tartan .xc-box, .xc-gift-wrap-tartan .xc-paper, .xc-gift-wrap-tartan .xc-lid { background: linear-gradient(90deg, transparent 45%, rgba(169,46,62,.9) 45% 50%, transparent 50%), linear-gradient(0deg, transparent 45%, rgba(228,197,122,.9) 45% 50%, transparent 50%), #216B45; background-size: 22px 22px; }
 .xc-o2 .xc-bow { transform: translateY(-60px) rotate(-30deg); opacity: 0; }
 .xc-o2 .xc-rib { transform: scaleY(0); opacity: 0; }
 .xc-o2 .xc-lid { transform: translate(40px, -110px) rotate(28deg); opacity: 0; }
-.xc-o2 .xc-paper.l { transform: translateX(-70px) rotate(-18deg); opacity: 0; } .xc-o2 .xc-paper.r { transform: translateX(70px) rotate(18deg); opacity: 0; }
+.xc-o2 .xc-paper.l { transform: translateX(-70px) rotate(-18deg); opacity: 0; }
+.xc-o2 .xc-paper.r { transform: translateX(70px) rotate(18deg); opacity: 0; }
 .xc-o2 .xc-box { box-shadow: 0 -30px 60px 10px rgba(255,231,168,.6); }
 .xc-o3 .xc-gift { display: none; }
 .xc-reveal { text-align: center; animation: xm-fade .3s ease both; }
@@ -163,179 +243,10 @@ span.xc-st { cursor: default; }
 .xc-rsub { margin: 12px 0 16px; color: rgba(255,248,237,.85); font-size: 14px; }
 .xc-racts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .xc-racts .xc-use { background: #A92E3E; color: #fff; border-color: transparent; }
-.xc-skip { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(216,183,106,.8); background: rgba(9,26,18,.5); color: #FFF8ED; font: 600 14px Inter, sans-serif; cursor: pointer; }
-.xc-skip[hidden] { display: none; }
-
-/* the completion celebration */
-.xc-celebrate { position: absolute; inset: 0; z-index: 4; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(255,231,168,.35), rgba(18,61,42,.35)); }
-.xc-celebrate[hidden] { display: none; }
-.xc-celebrate i { position: absolute; top: -10px; left: var(--x); width: 7px; height: 12px; border-radius: 2px; background: #E4C57A; animation: xc-conf var(--d) linear var(--w) infinite; }
-.xc-celebrate i:nth-child(3n) { background: #A92E3E; } .xc-celebrate i:nth-child(3n+1) { background: #FFF8ED; width: 6px; height: 6px; border-radius: 50%; }
-@keyframes xc-conf { to { transform: translateY(700px) rotate(540deg); } }
-.xc-cmsg { position: relative; display: grid; gap: 8px; justify-items: center; max-width: 360px; margin: 16px; padding: 18px 20px; border-radius: 16px; text-align: center; background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
-.xc-cmsg b { font: 600 20px/1.2 Fraunces, Georgia, serif; }
-
 @media (prefers-reduced-motion: reduce) {
-  .xc-f1, .xc-f2, .xc-f3, .xc-f4, .xc-firelight, .xc-embers, .xc-gl0, .xc-gl1, .xc-gl2, .xc-tl0, .xc-tl1, .xc-tl2, .xc-sn, .xc-halo, .xc-present, .xc-present .xc-pglow, .xc-celebrate i, .xc-tlist li.xc-hi { animation: none !important; }
-  .xc-sn { display: none; }
-  .xc-roar .xc-fire, .xc-roar .xc-firelight { animation: none !important; filter: brightness(1.25); }
+  .xc-f1, .xc-f2, .xc-f3, .xc-f4, .xc-embers, .xc-gl0, .xc-gl1, .xc-gl2, .xc-tl0, .xc-tl1, .xc-tl2, .xc-halo, .xc-tlist li.xc-hi { animation: none !important; }
 }
-/* on a tall screen (phone held upright) the buttons sit under the scene in full screen, not over it */
-@media (max-aspect-ratio: 1/1) {
-  .xc.xc-full .xc-ctrl { position: static; background: #120a05; padding-top: 12px; }
-}
-
-/* ============ round 4: the Cabin as one dark evergreen card ============
-   The app's pale page frames ONE dark card: the scene and its controls together. On a wide screen the controls sit in
-   a compact column beside the scene (tree, fireplace, presents and every control visible at once); on an iPad or a
-   phone they sit under it in labelled groups: In your Cabin, Fireplace, The room, Sound. */
-.xc-room { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 18px; overflow: hidden; color: #FFF8ED;
-  background: linear-gradient(165deg, #1A5136 0%, #123D2A 48%, #0C2D1E 100%); border: 1px solid rgba(255,248,237,.14);
-  box-shadow: 0 18px 40px rgba(10,32,21,.3), inset 0 1px 0 rgba(255,248,237,.08); }
-.xc-room .xc-stage { border: 0; border-radius: 0; box-shadow: none; margin: 0; }
-@media (min-width: 980px) {
-  .xc-room { grid-template-columns: minmax(0, 1fr) 296px; }
-  .xc-room .xc-stage { align-self: center; }
-}
-.xc-room .xc-ctrl { padding: 14px 14px 16px; display: grid; gap: 14px; align-content: start; }
-@media (min-width: 641px) and (max-width: 979px) { .xc-room .xc-ctrl { grid-template-columns: 1fr 1fr; gap: 14px 18px; } .xc-grp-main { grid-column: 1 / -1; } }
-.xc-grp { min-width: 0; }
-.xc-gh { margin: 0 0 7px; font: 800 10.5px/1.2 Inter, sans-serif; letter-spacing: .11em; text-transform: uppercase; color: rgba(255,248,237,.64); }
-.xc-gh small { margin-left: 4px; font: 500 11px Inter, sans-serif; letter-spacing: 0; text-transform: none; color: rgba(255,248,237,.5); }
-.xc-room .xc-bar { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; }
-@media (min-width: 641px) and (max-width: 979px) { .xc-room .xc-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .xc-room .xc-bar { grid-template-columns: 1fr 1fr; } .xc-room .xc-bar .sl-ev-cabin-btn { grid-column: 1 / -1; } }
-.xc-room .xc-btn { justify-content: flex-start; text-align: left; min-height: 50px; padding: 6px 12px; color: #FFF8ED; background: rgba(255,248,237,.07); border-color: rgba(255,248,237,.18); }
-.xc-room .xc-btn:hover { background: rgba(255,248,237,.14); }
-.xc-room .xc-btn:active { transform: scale(.98); }
-.xc-room .xc-btn:focus-visible { outline: 3px solid #D8B76A; outline-offset: 2px; }
-.xc-room .xc-btn > span { display: flex; flex-direction: column; gap: 1px; line-height: 1.2; min-width: 0; }
 .xc-bsub { font: 500 11.5px/1.25 Inter, sans-serif; color: rgba(255,248,237,.66); }
-.xc-room .xc-btn-sm { min-height: 40px; padding: 0 12px; font-size: 13.5px; justify-content: center; }
-.xc-room .xc-btn-sm svg { width: 19px; height: 19px; }
-.xc-room .xc-chip[aria-pressed="false"] { opacity: .6; }
-.xc-room .xc-prog { margin: 9px 2px 0; font: 600 13px/1.4 Inter, sans-serif; color: #E4C885; }
-.xc-room .sl-ev-dot { box-shadow: 0 0 0 2px #123D2A; }
-/* the fireplace: the log count in words, the button, how logs are earned */
-.xc-fireline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.xc-logs { display: inline-flex; align-items: center; gap: 6px; font: 500 13.5px Inter, sans-serif; color: rgba(255,248,237,.86); }
-.xc-logs svg { width: 24px; height: 24px; flex: none; }
-.xc-logs b { font: 700 19px Inter, sans-serif; font-variant-numeric: tabular-nums; color: #FFF8ED; }
-.xc-room .xc-log.xc-empty { opacity: .72; }
-.xc-note { margin: 7px 0 0; padding: 6px 8px; border-radius: 10px; font: 400 12px/1.45 Inter, sans-serif; color: rgba(255,248,237,.74); }
-.xc-note b { color: #FFF8ED; }
-.xc-flash { animation: xc-flash 1.4s ease; }
-@keyframes xc-flash { 0%, 100% { background: transparent; } 20%, 65% { background: rgba(216,183,106,.24); color: #FFF8ED; } }
-.xc-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.xc-chips .xc-btn { flex: 1 1 120px; }
-/* the sound: two labelled, compact sliders (their volumes are remembered: sl-xmas-audio) */
-.xc-room .xc-audio { flex: none; min-width: 0; }
-.xc-room .xc-audio .xm-audio { display: grid; gap: 8px; }
-.xc-room .xm-au-row { gap: 9px; }
-.xc-room .xm-au-row label { gap: 2px; }
-.xc-room .xm-au-row label span { font-size: 12px; font-weight: 600; color: rgba(255,248,237,.86); }
-.xc-room .xm-au-on { width: 32px; height: 32px; }
-@media (max-width: 640px) { .xc-room { border-radius: 16px; margin: 0 -4px; } .xc-room .xc-ctrl { padding: 12px 12px 14px; gap: 12px; } .xc-room .xc-btn { min-height: 48px; } }
-
-/* the touchable parts of the room: the tree, the fire and the log basket light up on hover, focus and touch */
-.xc-hot { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
-.xc-hotarea { fill: #fff; fill-opacity: 0; }
-.xc-hotline { fill: none; stroke: #FFE7A8; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 8 7; opacity: 0; transition: opacity .2s; pointer-events: none; }
-.xc-hot-tree .xc-hotline { fill: rgba(255,231,168,.05); }
-.xc-hotlab { opacity: 0; transition: opacity .2s; pointer-events: none; }
-.xc-hotlab rect { fill: rgba(18,61,42,.9); stroke: rgba(255,248,237,.45); stroke-width: 1; }
-.xc-hotlab text { fill: #FFF8ED; font: 600 13px Inter, sans-serif; }
-@media (hover: hover) { .xc-hot:hover .xc-hotline, .xc-hot:hover .xc-hotlab { opacity: 1; } }
-.xc-hot:focus-visible .xc-hotline { opacity: 1; stroke: #D8B76A; stroke-dasharray: none; }
-.xc-hot:focus-visible .xc-hotlab, .xc-hot:active .xc-hotlab { opacity: 1; }
-.xc-hot:active .xc-hotline { opacity: 1; stroke-dasharray: none; }
-.xc-present { transition: filter .2s; }
-@media (hover: hover) { .xc-present:hover { filter: brightness(1.15) drop-shadow(0 0 6px rgba(255,231,168,.85)); } }
-.xc-present:focus-visible { filter: brightness(1.15) drop-shadow(0 0 2px #D8B76A) drop-shadow(0 0 7px rgba(255,231,168,.9)); }
-.xc-present:active { filter: brightness(.95); }
-/* the firelight on the hearth, the stones, the mantel and the rug flickers with the flames and swells with a new log */
-.xc-warm { mix-blend-mode: screen; animation: xc-warm 2.1s ease-in-out -.6s infinite; pointer-events: none; }
-.xc-roar .xc-warm { animation: xc-roarl 2.4s ease-out; }
-.xc-twig { pointer-events: none; }
-/* the premium snowfall falls over the window and the upper room only - never over the presents, the controls or labels */
-.xc-stage .sl-ev-snow { bottom: 32%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-html.sl-calm .xc-stage .sl-ev-snow, html.sl-calm .xc-sn { display: none; }
-html.sl-calm .xc-warm, html.sl-calm .xc-present, html.sl-calm .xc-firelight { animation: none !important; }
-
-/* full screen: the card fills the screen, the controls in one row over the bottom of the scene */
-.xc.xc-full .xc-room { display: flex; flex-direction: column; flex: 1; border: 0; border-radius: 0; box-shadow: none; background: #120a05; margin: 0; }
-.xc.xc-full .xc-room .xc-ctrl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
-.xc.xc-full .xc-room .xc-bar { display: flex; flex-wrap: wrap; }
-.xc.xc-full .xc-gh, .xc.xc-full .xc-note, .xc.xc-full .xc-bsub { display: none; }
-.xc.xc-full .xc-grp-sound { min-width: 240px; }
-@media (prefers-reduced-motion: reduce) { .xc-warm, .xc-flash { animation: none !important; } }
-/* wide screens: the scene sits in the card like a framed picture, the control column beside it a little wider */
-@media (min-width: 980px) {
-  .xc-room { grid-template-columns: minmax(0, 1fr) 316px; }
-  .xc-room .xc-stage { margin: 12px 0 12px 12px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,248,237,.1), 0 6px 18px rgba(0,0,0,.35); }
-  .xc-room .xc-ctrl { padding: 14px 14px 14px 16px; gap: 12px; }
-}
-.xc-room .xc-btn-sm { white-space: nowrap; }
-.xc-room .xc-chips .xc-btn { padding: 0 10px; gap: 6px; }
-.xc-note { margin-left: -8px; margin-right: -8px; }
-.xc-logs { flex-wrap: wrap; }
-
-/* ============ round 5: the rewards stand on the mantel, the tree's lights warm the floor ============
-   The Advent rewards chosen for the Cabin (events/advent.js, .sl-ev-shelf) stand on the mantel shelf - the top of
-   the beam at y 300 between x 616 and 946 of the 1000 x 600 scene - not on the rug in front of the tree. They never
-   take clicks (pointer-events: none) so they can't cover a control. */
-.xc-stage .sl-ev-shelf { left: 61.6%; right: auto; width: 33%; top: auto; bottom: 50%; gap: 0; justify-content: space-evenly; align-items: flex-end; z-index: 1; }
-.xc-stage .sl-ev-shelf svg { flex: 0 1 12.5%; width: 12.5%; min-width: 0; height: auto; filter: drop-shadow(0 2px 1.5px rgba(10,5,2,.6)) drop-shadow(0 0 6px rgba(255,190,110,.18)); }
-.xc-stage .sl-ev-shelf .serp { flex-basis: 21%; width: 21%; }
-/* full screen: the scene is letterboxed inside the stage, so the shelf follows the scene's own scale */
-.xc.xc-full .xc-stage { container-type: size; }
-.xc.xc-full .xc-stage .sl-ev-shelf { left: calc(50cqw + 116 * min(.1cqw, .16667cqh)); width: calc(330 * min(.1cqw, .16667cqh)); bottom: 50cqh; }
-/* the tree's fairy lights throw a soft pool of warm light on the floor and the rug (off with Festive lights off) */
-.xc-tpool { mix-blend-mode: screen; pointer-events: none; animation: xc-warm 3.4s ease-in-out -1s infinite; }
-.xc-lights-off .xc-tpool { display: none; }
-/* the presents lift a touch towards you on hover / focus, on top of their slow bob */
-.xc-present > :not(.xc-pglow) { transition: transform .25s cubic-bezier(.22,.8,.32,1.04); transform-box: fill-box; transform-origin: 50% 100%; }
-/* (ui-pass, Eduardo: no hover that moves buttons up and down - the presents only brighten, see above) */
-/* the controls: the same quiet lift as the Christmas panels */
-.xc-room .xc-btn { transition: transform .25s cubic-bezier(.22,.8,.32,1.04), background-color .2s, border-color .2s, box-shadow .2s; }
-@media (hover: hover) { .xc-room .xc-btn:not(:disabled):hover { border-color: rgba(241,221,168,.42); } } /* (ui-pass: no lift - a plain border change only) */
-@media (prefers-reduced-motion: reduce) { .xc-tpool { animation: none; } .xc-present > *, .xc-room .xc-btn { transition: none !important; transform: none !important; } }
-html.sl-calm .xc-tpool { animation: none; }
-
-/* ============ 1 Dec 2026 (Eduardo): presents on the floor, red stockings that hold presents, mistletoe, a calmer
-   touch highlight, and presents that open only when you press "Open present" ============ */
-:root { --xm-ease-out: cubic-bezier(.16, 1, .3, 1); --xm-ease-io: cubic-bezier(.65, 0, .35, 1); }
-/* presents: standing still on the floor (no bobbing, no glow under them), each in its own colour; a soft contact shadow */
-.xc-present, .xc-present .xc-pglow { animation: none !important; }
-.xc-present { transition: filter .25s var(--xm-ease-out); }
-.xc-present.xc-locked .xc-pbody { filter: saturate(.7) brightness(.82); }
-.xc-present .xc-lock { pointer-events: none; }
-@media (hover: hover) { .xc-present:hover, .xc-present.xc-locked:hover { filter: brightness(1.08); } }
-.xc-present:focus-visible { filter: brightness(1.08) drop-shadow(0 0 1.5px #D8B76A); outline: none; }
-.xc-present:active { filter: brightness(.96); }
-/* the stockings: buttons; a full one has a little present peeking out of its cuff */
-.xc-stock { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: filter .25s var(--xm-ease-out); }
-@media (hover: hover) { .xc-stock:hover { filter: brightness(1.1); } }
-.xc-stock:focus-visible { filter: brightness(1.1) drop-shadow(0 0 1.5px #D8B76A) drop-shadow(0 0 1.5px #D8B76A); }
-.xc-stock:active { filter: brightness(.95); }
-.xc-stock .xc-peek { pointer-events: none; }
-/* mistletoe: a very slow sway from where it hangs */
-.xc-mistle { pointer-events: none; transform-box: view-box; transform-origin: 512px 49px; animation: xc-sway 7s ease-in-out infinite; }
-@keyframes xc-sway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
-/* the touchable parts of the room (tree, fire, log basket): no dashed outline, no box - a soft warm light on the thing
-   itself, and its name fading in quietly in place. Pressing on a phone shows the same light. */
-.xc-hotsheen { fill: #FFE2A0; opacity: 0; transition: opacity .35s var(--xm-ease-out); pointer-events: none; mix-blend-mode: screen; }
-.xc-hot .xc-hotline { stroke-dasharray: none !important; stroke: #D8B76A; stroke-width: 2; fill: none !important; opacity: 0 !important; }
-.xc-hot:focus-visible .xc-hotline { opacity: .9 !important; }
-@media (hover: hover) { .xc-hot:hover .xc-hotsheen { opacity: .11; } }
-.xc-hot:active .xc-hotsheen, .xc-hot:focus-visible .xc-hotsheen { opacity: .11; }
-.xc-hotlab { transition: opacity .3s var(--xm-ease-out) .12s; }
-.xc-hotlab rect { fill: rgba(14,10,6,.62); stroke: none; }
-.xc-hotlab text { font: 500 12.5px Inter, sans-serif; fill: rgba(255,248,237,.95); }
-@media (hover: hover) { .xc-hot:hover .xc-hotlab { opacity: .95; } }
-.xc-hot:active .xc-hotlab { opacity: .95; }
-
-/* the task list: a finished task says so; opened ones move to "Done" */
 .xc-fin { color: #A92E3E !important; font-weight: 700; }
 [data-sl-theme="dark"] .xc-fin { color: #F0A3AE !important; }
 .xc-st-go { display: inline-flex; align-items: center; gap: 6px; }
@@ -345,8 +256,6 @@ html.sl-calm .xc-tpool { animation: none; }
 .xc-donelist summary { cursor: pointer; font: 700 14px Inter, sans-serif; padding: 6px 2px; }
 .xc-donelist summary span { font-weight: 500; color: var(--text-muted); margin-left: 6px; }
 .xc-donelist .xc-tlist { margin-top: 8px; }
-
-/* opening a present: it comes up wrapped and waits; "Open present" -> a short shake -> the lid lifts -> the rewards rise */
 .xc-gift { --g1: #A92E3E; --g2: #E4C57A; transition: transform .55s var(--xm-ease-out), opacity .35s var(--xm-ease-out); }
 .xc-o1 .xc-gift { animation: none; }
 .xc-box, .xc-paper.l, .xc-paper.r { background: var(--g1); }
@@ -366,7 +275,8 @@ html.sl-calm .xc-tpool { animation: none; }
 .xc-paper { transition: transform .75s var(--xm-ease-out) .1s, opacity .5s var(--xm-ease-out) .35s; }
 .xc-o2 .xc-lid { transform: translate(26px, -90px) rotate(16deg); }
 .xc-o2 .xc-bow { transform: translateY(-46px) rotate(-14deg); }
-.xc-o2 .xc-paper.l { transform: translateX(-54px) rotate(-10deg); } .xc-o2 .xc-paper.r { transform: translateX(54px) rotate(10deg); }
+.xc-o2 .xc-paper.l { transform: translateX(-54px) rotate(-10deg); }
+.xc-o2 .xc-paper.r { transform: translateX(54px) rotate(10deg); }
 .xc-o2 .xc-box { box-shadow: 0 -24px 50px 6px rgba(255,231,168,.38); transition: box-shadow .6s var(--xm-ease-out); }
 .xc-owait { position: absolute; left: 0; right: 0; bottom: 70px; margin: 0; text-align: center; font: 500 13.5px Inter, sans-serif; color: rgba(255,248,237,.8); }
 .xc-owait[hidden], .xc-go[hidden] { display: none; }
@@ -374,137 +284,42 @@ html.sl-calm .xc-tpool { animation: none; }
   border: 1px solid rgba(241,221,168,.75); background: #A92E3E; color: #FFF8ED; font: 700 15px Inter, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.3); white-space: nowrap; }
 .xc-go svg { width: 22px; height: 22px; }
 .xc-go:focus-visible { outline: 3px solid #D8B76A; outline-offset: 3px; }
-@media (hover: hover) { .xc-go:hover { background: #B5384A; } }
+@media (hover: hover) {
+  .xc-go:hover { background: #B5384A; }
+}
 .xc-reveal { animation: xm-pop-in .5s var(--xm-ease-out) both; }
 .xc-ritem { animation: xm-pop-in .55s var(--xm-ease-out) both; animation-delay: calc(.08s + var(--k, 0) * .07s); }
-.xc-cmsg { animation: xm-pop-in .5s var(--xm-ease-out) both; }
 @keyframes xm-pop-in { from { opacity: 0; transform: translateY(10px) scale(.965); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .xc-mistle, .xc-shake .xc-gift, .xc-reveal, .xc-ritem, .xc-cmsg { animation: none !important; } }
-html.sl-calm .xc-mistle, html.sl-calm .xc-shake .xc-gift, html.sl-calm .xc-reveal, html.sl-calm .xc-ritem, html.sl-calm .xc-cmsg { animation: none !important; }
-
-/* ============ 4 Dec 2026 (Eduardo): a smoother, prettier Cabin ============
-   The scene is now layers inside one "camera" (.xc-cam), so the room can be looked around and nothing repaints the
-   whole picture every frame: the painted room (an image), the moving things (fire, lights, snow, mistletoe), the warm
-   light as plain CSS gradients that only fade (cheap), and on top what you touch (decorations, presents, stockings). */
-.xc-stage { touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-.xc-zoomed .xc-stage { touch-action: none; }
-@media (pointer: fine) { .xc-zoomed .xc-stage { cursor: grab; } }
-.xc-grab .xc-stage, .xc-grab .xc-stage * { cursor: grabbing !important; }
-.xc-cam { position: relative; aspect-ratio: 1000 / 600; transform-origin: 50% 50%; }
-.xc-zoomed .xc-cam { will-change: transform; }
-.xc-camsmooth { transition: transform .45s var(--xm-ease-out, cubic-bezier(.16,1,.3,1)); }
-.xc-pic { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; pointer-events: none; }
-.xc-cam > .xc-svg, .xc-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
-.xc-l { position: absolute; display: block; pointer-events: none; overflow: hidden; }
-.xc-l-defs { width: 0; height: 0; }
-.xc-cam > .xc-svg { height: 100%; }
-/* the firelight and the tree's glow: gradients that only change their opacity */
-.xc-fx { pointer-events: none; }
-.xc-fx-fire { background:
-  radial-gradient(20% 7.3% at 78% 80.7%, rgba(255,150,60,.38), transparent),
-  radial-gradient(15% 19.7% at 78% 62.7%, rgba(255,150,60,.3), transparent),
-  radial-gradient(15% 2.5% at 78% 56.3%, rgba(255,170,80,.34), transparent),
-  radial-gradient(15% 3.7% at 66% 90.3%, rgba(255,150,60,.24), transparent),
-  radial-gradient(42% 70% at 78% 71%, rgba(255,176,74,.26), rgba(255,140,42,.08) 30%, transparent 70%);
-  animation: xc-warm 2.2s ease-in-out -.6s infinite; }
-.xc-roar .xc-fx-fire { animation: xc-roarl 2.4s ease-out; }
-.xc-fx-tree { background: radial-gradient(23% 6.3% at 45.2% 88.7%, rgba(255,214,140,.26), transparent), radial-gradient(23% 43% at 45.2% 50%, rgba(255,214,140,.1), transparent 75%);
-  animation: xc-warm 3.4s ease-in-out -1s infinite; }
-.xc-lights-off .xc-fx-tree { display: none; }
-html.sl-calm .xc-fx { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .xc-fx { animation: none !important; } }
-/* the scene stands still while a panel is open over it (the page under a panel never repaints - smooth scrolling) */
-/* (a class set by cabin.js, not :has() - a :has() on the page re-checks styles on every change anywhere) */
-.xc-paused .xc-stage *, html.sl-achdlg-on #xm-cabin .xc-stage * { animation-play-state: paused !important; }
-.xc-paused .xc-stage .sl-ev-snow, html.sl-achdlg-on #xm-cabin .xc-stage .sl-ev-snow { visibility: hidden; }
-/* the mistletoe now hangs from its own red ribbon */
-.xc-mistle { transform-origin: 566px 38px; }
-
-/* day and night through the window, by the clock of this device (7 am to 5 pm is day) */
-.xc-daywin { display: none; }
-.xc-daytime .xc-daywin { display: inline; }
-.xc-daytime .xc-sn { fill: #fff; stroke: rgba(110,140,175,.55); stroke-width: .6; }
-
-/* the view buttons, top right of the room: full screen, zoom, reset. The same place in and out of full screen. */
-.xc-tools { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; flex-direction: column; gap: 6px; }
-.xc-tools .xc-fs { position: static; }
-.xc-fs, .xc-zbtn { width: 38px; height: 38px; border-radius: 10px; display: inline-grid; place-items: center; cursor: pointer; padding: 0; color: #fff;
-  background: rgba(20,12,6,.62); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: none; backdrop-filter: none; font: 600 21px/1 Inter, sans-serif;
-  transition: background-color .2s, border-color .2s; }
-.xc-zbtn[hidden] { display: none; }
-.xc-zbtn:disabled { opacity: .42; cursor: default; }
-@media (hover: hover) { .xc-fs:hover, .xc-zbtn:not(:disabled):hover { background: rgba(20,12,6,.8); border-color: rgba(241,221,168,.6); } }
-.xc-fs:focus-visible, .xc-zbtn:focus-visible { outline: 3px solid #D8B76A; outline-offset: 2px; }
-@media (max-width: 640px) { .xc-tools { top: 8px; right: 8px; gap: 5px; } .xc-fs, .xc-zbtn { width: 36px; height: 36px; } .xc-zin, .xc-zout { display: none; } }
-/* the first-time hint: "Drag to look around" (closed with its x, or by looking around) */
-.xc-lookhint { position: absolute; left: 12px; top: 12px; z-index: 4; width: max-content; display: flex; align-items: center; gap: 9px; max-width: calc(100% - 120px); box-sizing: border-box;
-  padding: 7px 8px 7px 12px; border-radius: 999px; background: rgba(14,30,21,.86); color: #FFF8ED; border: 1px solid rgba(241,221,168,.4); box-shadow: 0 6px 18px rgba(0,0,0,.35);
-  font: 500 13px/1.3 Inter, sans-serif; animation: xm-pop-in .5s var(--xm-ease-out, ease-out) both; }
-.xc-lookhint[hidden] { display: none; }
-.xc-lookhint.xc-out { opacity: 0; transition: opacity .3s; }
-.xc-lookhint b { color: #F1DDA8; }
-.xc-lh-ic { display: inline-grid; color: #F1DDA8; animation: xc-lookpan 2.4s ease-in-out infinite; }
-@keyframes xc-lookpan { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
-.xc-lh-x { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0; padding: 0; display: inline-grid; place-items: center; cursor: pointer; color: #FFF8ED; background: rgba(255,248,237,.12); }
-@media (hover: hover) { .xc-lh-x:hover { background: rgba(255,248,237,.24); } }
-@media (max-width: 640px) { .xc-lookhint { left: 50%; translate: -50% 0; top: auto; bottom: 8px; max-width: calc(100% - 20px); padding: 5px 6px 5px 10px; font-size: 12px; gap: 7px; } .xc-lh-ic svg { width: 17px; height: 17px; } .xc-lh-x { width: 24px; height: 24px; } }
-@media (prefers-reduced-motion: reduce) { .xc-lh-ic { animation: none; } }
-
-/* full screen: the room fills the screen and keeps its shape, as large as fits; the controls sit under it, so they
-   never cover a present. (The old full screen gave the scene no width on a wide screen - a blank screen.) */
-.xc.xc-full .xc-room .xc-stage, .xc.xc-full .xc-stage { flex: 1 1 0; min-height: 0; align-self: stretch; margin: 0; border-radius: 0; box-shadow: none;
-  display: grid; place-items: center; container-type: size; background: #0d0704; }
-.xc.xc-full .xc-cam { width: min(100cqw, 166.667cqh); height: auto; }
-.xc.xc-full .xc-stage .sl-ev-shelf { left: 61.6%; width: 33%; bottom: 50%; }
-.xc.xc-full .xc-room .xc-ctrl { position: static; background: #120a05; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,248,237,.1); }
-.xc.xc-full .xc-room { min-height: 0; }
-.xc.xc-full .xc-btn { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.xc.xc-full .xc-tools { top: calc(10px + env(safe-area-inset-top)); right: calc(10px + env(safe-area-inset-right)); }
-.xc.xc-full .xc-new { display: none; }
-@media (max-aspect-ratio: 1/1) { .xc.xc-full .xc-room .xc-stage { flex: none; container-type: normal; margin-top: env(safe-area-inset-top); } .xc.xc-full .xc-cam { width: 100%; }
-  .xc.xc-full .xc-room .xc-ctrl { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; align-content: start; } .xc.xc-full .xc-tools { top: 8px; } }
-
-/* the tree's decorations: no blur filters - the shine is painted in */
-.xc-it { transition: opacity .3s; }
-
-/* gentler hovers on what you touch in the room */
-@media (hover: hover) { .xc-present:hover, .xc-present.xc-locked:hover { filter: brightness(1.06); } .xc-stock:hover { filter: brightness(1.06); } .xc-hot:hover .xc-hotsheen { opacity: .08; } }
-.xc-dp { pointer-events: none; }
-
-/* "What's new" in the Cabin: today's Advent tasks, said plainly */
-.xc-new { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 9px 10px 9px 11px; border-radius: 12px; color: #FFF8ED;
-  background: linear-gradient(120deg, rgba(169,46,62,.5), rgba(169,46,62,.24)); border: 1px solid rgba(241,221,168,.36); font: 400 13px/1.38 Inter, sans-serif; }
-.xc-new[hidden] { display: none; }
-.xc-new b { color: #FFF1CF; }
-.xc-new-ic svg { width: 26px; height: 26px; display: block; }
-.xc-new-t { flex: 1; min-width: 0; }
-.xc-new-go { flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(241,221,168,.7); background: #A92E3E; color: #FFF8ED; font: 700 12.5px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
-@media (hover: hover) { .xc-new-go:hover { background: #B5384A; } }
-.xc-new-go:focus-visible { outline: 3px solid #D8B76A; outline-offset: 2px; }
-
-/* the task list: Advent doors' tasks, the bonus colour task */
+@media (prefers-reduced-motion: reduce) {
+  .xc-shake .xc-gift, .xc-reveal, .xc-ritem { animation: none !important; }
+}
+html.sl-calm .xc-shake .xc-gift, html.sl-calm .xc-reveal, html.sl-calm .xc-ritem { animation: none !important; }
 .xc-th4 { display: flex; align-items: center; gap: 7px; margin: 16px 2px 8px; font: 700 14.5px Inter, sans-serif; color: var(--text); }
-.xc-th4:first-child, .xc-hint + .xc-th4, .xc-more + .xc-th4 { margin-top: 4px; }
+.xc-th4:first-child, .xc-hint + .xc-th4, .xc-moreline + .xc-th4 { margin-top: 4px; }
 .xc-th4 svg { width: 20px; height: 20px; color: var(--gold); }
 .xc-th4 small { font: 500 12.5px Inter, sans-serif; color: var(--text-muted); }
 .xc-tlist li.xc-bonus:not(.op) { background: linear-gradient(120deg, rgba(216,183,106,.16), transparent 70%), var(--bg); }
 .xc-bonustag { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #B8913F; color: #fff; font: 700 10.5px/1.6 Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
-.xc-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.xc-more svg { width: 20px; height: 20px; }
-.xc-more .xc-st { margin-left: auto; }
-
-/* My decorations: Recommended, colour rows, the Plus snake */
+.xc-moreline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.xc-moreline svg { width: 20px; height: 20px; }
+.xc-moreline .xc-st { margin-left: auto; }
 .xc-rec { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 10px; border-radius: 14px; border: 1px solid rgba(184,145,63,.45);
   background: linear-gradient(120deg, rgba(216,183,106,.18), rgba(216,183,106,.04)); }
 .xc-rec p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
 .xc-recbtn { flex: none; justify-content: flex-start; text-align: left; min-height: 52px; background: #123D2A; color: #FFF8ED; border-color: rgba(216,183,106,.7); }
 .xc-recbtn > span { display: flex; flex-direction: column; line-height: 1.2; }
 .xc-recbtn .xc-bsub { color: rgba(255,248,237,.72); }
-@media (hover: hover) { .xc-recbtn:hover { background: #18513A; } }
-@media (max-width: 520px) { .xc-rec { flex-direction: column; align-items: stretch; } }
+@media (hover: hover) {
+  .xc-recbtn:hover { background: #18513A; }
+}
+@media (max-width: 520px) {
+  .xc-rec { flex-direction: column; align-items: stretch; }
+}
 .xc-cols { display: grid; gap: 8px; margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
 .xc-colrow { display: grid; grid-template-columns: 118px 1fr; align-items: center; gap: 8px; }
-@media (max-width: 520px) { .xc-colrow { grid-template-columns: 1fr; gap: 5px; } }
+@media (max-width: 520px) {
+  .xc-colrow { grid-template-columns: 1fr; gap: 5px; }
+}
 .xc-coll { font: 600 12.5px/1.3 Inter, sans-serif; color: var(--text-muted); }
 .xc-sws { display: flex; flex-wrap: wrap; gap: 6px; }
 .xc-sw { position: relative; width: 30px; height: 30px; border-radius: 50%; padding: 0; cursor: pointer; display: inline-grid; place-items: center; color: rgba(255,255,255,.95);
@@ -513,7 +328,9 @@ html.sl-calm .xc-fx { animation: none !important; }
 .xc-sw.on { box-shadow: 0 0 0 2px var(--gold-fill, #B8913F), 0 0 0 4px rgba(216,183,106,.35); }
 .xc-sw.locked { opacity: .5; filter: saturate(.6); }
 .xc-sw.locked svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
-@media (hover: hover) { .xc-sw:not(.on):hover { box-shadow: 0 0 0 2px rgba(184,145,63,.6); } }
+@media (hover: hover) {
+  .xc-sw:not(.on):hover { box-shadow: 0 0 0 2px rgba(184,145,63,.6); }
+}
 .xc-sw:focus-visible { outline: 3px solid #D8B76A; outline-offset: 2px; }
 .xc-colgrid { display: flex; flex-wrap: wrap; gap: 6px; }
 .xc-colchip { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px 0 6px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 500 12.5px Inter, sans-serif; cursor: pointer; }
@@ -526,7 +343,6 @@ html.sl-calm .xc-fx { animation: none !important; }
 .xc-plusrow small { color: var(--text-muted); font-size: 12px; }
 .xc-opt-plus small { color: #9a7424; }
 [data-sl-theme="dark"] .xc-opt-plus small { color: #E2C47C; }
-/* the Plus species picker */
 .xc-spsearch { display: grid; gap: 6px; margin: 0 0 12px; font: 600 13px Inter, sans-serif; }
 .xc-spq { min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 15px Inter, sans-serif; }
 .xc-spq:focus-visible { outline: 3px solid #D8B76A; outline-offset: 1px; }
@@ -536,96 +352,9 @@ html.sl-calm .xc-fx { animation: none !important; }
 .xc-sp b { display: block; font: 600 14px/1.25 Inter, sans-serif; }
 .xc-sp i { display: block; font-size: 12px; color: var(--text-muted); }
 .xc-sp.on { border-color: var(--gold-fill, #B8913F); box-shadow: inset 0 0 0 2px var(--gold-fill, #B8913F); }
-@media (hover: hover) { .xc-sp:hover { background: var(--surface-hover); } }
-
-/* the Advent door reveal says what the door brought to the Cabin */
+@media (hover: hover) {
+  .xc-sp:hover { background: var(--surface-hover); }
+}
 .sl-ev-rv-cabin { display: flex; align-items: center; gap: 10px; margin: 12px auto 0; max-width: 420px; padding: 10px 12px; border-radius: 12px; text-align: left;
   background: rgba(216,183,106,.14); border: 1px solid rgba(216,183,106,.45); font: 400 13.5px/1.4 Inter, sans-serif; }
 .sl-ev-rv-cabin svg { width: 28px; height: 28px; flex: none; }
-@media (min-aspect-ratio: 1/1) { .xc.xc-full .xc-room .xc-audio .xm-audio { display: flex; gap: 14px; } .xc.xc-full .xc-grp-sound { flex: 1 1 380px; } .xc.xc-full .xc-room .xc-ctrl { align-items: center; } .xc.xc-full .xc-prog { display: none; } }
-
-/* the "new" note: icon and words, the button under them across the full width (it fits the narrow column) */
-.xc-new { display: grid; grid-template-columns: auto 1fr; }
-.xc-new-go { grid-column: 1 / -1; justify-self: stretch; }
-@media (min-width: 641px) and (max-width: 979px) { .xc-new { grid-template-columns: auto 1fr auto; } .xc-new-go { grid-column: auto; } }
-
-/* ============ H13 (5 Dec 2026): the Cabin you walk into ============
-   The room is a wide panorama (1600 x 600) seen through the stage like a window: the stage has its own shape (square-ish
-   on a phone, wide on a tablet, filling the card on a computer, the whole screen in full screen) and the camera
-   (.xc-cam, moved by cabin.js with one transform) shows part of the room at a time - look left to the reading corner
-   and the cabinet, right to the front door. Nothing letterboxes: no empty bands above or below the room. */
-.xc-stage { aspect-ratio: 1 / 1; max-height: 72vh; max-height: 72svh; width: 100%; isolation: isolate; outline: none; }
-.xc-stage:focus-visible { box-shadow: inset 0 0 0 3px #F1DDA8; }
-@media (min-width: 560px) { .xc-stage { aspect-ratio: 16 / 10; } }
-@media (min-width: 980px) {
-  .xc-room .xc-stage { aspect-ratio: auto; align-self: stretch; max-height: none; min-height: clamp(440px, calc(100vh - 300px), 600px); }
-}
-.xc-view { position: absolute; inset: 0; transform-origin: 50% 55%; }
-.xc-cam { position: absolute; left: 0; top: 0; aspect-ratio: auto; transform-origin: 0 0; will-change: transform; }
-.xc.xc-full .xc-cam { width: auto; }
-.xc-camsmooth { transition: none; }
-.xc-fg { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
-.xc-fg img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
-/* the corners of the view fall into shadow, like looking into a firelit room */
-.xc-vig { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(120% 95% at 50% 46%, transparent 58%, rgba(10,5,2,.42) 100%), linear-gradient(rgba(10,5,2,.25), transparent 14%); }
-/* the Advent rewards stand on the mantel (the panorama's percentages) */
-.xc-stage .sl-ev-shelf, .xc.xc-full .xc-stage .sl-ev-shelf { left: 57.25%; width: 20.625%; bottom: 50%; }
-.xc-fx-fire { background:
-  radial-gradient(12.5% 7.3% at 67.5% 80.7%, rgba(255,150,60,.38), transparent),
-  radial-gradient(9.4% 19.7% at 67.5% 62.7%, rgba(255,150,60,.3), transparent),
-  radial-gradient(9.4% 2.5% at 67.5% 56.3%, rgba(255,170,80,.34), transparent),
-  radial-gradient(9.4% 3.7% at 60% 90.3%, rgba(255,150,60,.24), transparent),
-  radial-gradient(26.25% 70% at 67.5% 71%, rgba(255,176,74,.26), rgba(255,140,42,.08) 30%, transparent 70%); }
-.xc-fx-tree { background: radial-gradient(14.4% 6.3% at 47% 88.7%, rgba(255,214,140,.26), transparent), radial-gradient(14.4% 43% at 47% 50%, rgba(255,214,140,.1), transparent 75%); }
-
-/* look left / right: quiet arrows at the room's sides (they fade at the room's ends) */
-.xc-look { position: absolute; top: 50%; z-index: 2; width: 40px; height: 64px; margin-top: -32px; padding: 0; border: 0; cursor: pointer; display: grid; place-items: center;
-  color: #FFF8ED; background: rgba(14,10,6,.38); border: 1px solid rgba(255,248,237,.16); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-  transition: opacity .3s, background-color .2s; }
-.xc-look-l { left: 0; border-left: 0; border-radius: 0 12px 12px 0; }
-.xc-look-r { right: 0; border-right: 0; border-radius: 12px 0 0 12px; }
-.xc-look.xc-off { opacity: 0; pointer-events: none; }
-@media (hover: hover) { .xc-look:hover { background: rgba(14,10,6,.62); } }
-.xc-look:focus-visible { outline: 3px solid #F1DDA8; outline-offset: -3px; }
-.xc-entering .xc-look, .xc-entering .xc-lookhint { opacity: 0; pointer-events: none; }
-@media (max-width: 640px) { .xc-look { width: 32px; height: 52px; margin-top: -26px; } }
-
-/* the fire's roar when a log goes on: a lift of the flames, not a jump */
-@keyframes xc-roar { 0% { transform: scale(1); filter: none; } 22% { transform: scale(1.06, 1.14); filter: brightness(1.28) saturate(1.1); } 100% { transform: scale(1); filter: none; } }
-/* the collection complete: a slow fall of golden light, not confetti everywhere */
-.xc-celebrate { background: radial-gradient(circle at 50% 42%, rgba(255,226,160,.28), rgba(10,26,18,.55) 70%); }
-.xc-celebrate i, .xc-celebrate i:nth-child(3n), .xc-celebrate i:nth-child(3n+1) { width: 5px; height: 5px; border-radius: 50%; background: #F6E2A8; box-shadow: 0 0 8px 2px rgba(255,214,140,.55); opacity: .85; }
-
-/* ---- the entrance: outside in the snow, the door opens, in we go ---- */
-.xc-entry { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; background: #0b1420; contain: strict; }
-.xc-ext { position: absolute; will-change: transform; }
-.xc-ext-pic { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
-.xc-ext-door { position: absolute; transform-origin: 0 50%; backface-visibility: visible; }
-.xc-ext-door svg { display: block; width: 100%; height: 100%; filter: drop-shadow(4px 0 6px rgba(0,0,0,.5)); }
-.xc-ext-spill { position: absolute; opacity: 0; mix-blend-mode: screen;
-  background: radial-gradient(50% 100% at 50% 0, rgba(255,196,116,.75), rgba(255,160,70,.25) 55%, transparent 100%); }
-.xc-ext-lamp { position: absolute; width: 9%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; mix-blend-mode: screen;
-  background: radial-gradient(closest-side, rgba(255,206,130,.55), rgba(255,170,80,.18) 45%, transparent); animation: xc-elamp 2.6s ease-in-out infinite; }
-.xc-ext-lamp + .xc-ext-lamp { animation-delay: -1.3s; }
-@keyframes xc-elamp { 0%, 100% { opacity: .85; } 40% { opacity: 1; } 70% { opacity: .75; } }
-.xc-ext-smoke { position: absolute; width: 6%; aspect-ratio: 1 / 3; translate: -50% -100%; }
-.xc-ext-smoke i { position: absolute; left: 30%; bottom: 0; width: 40%; aspect-ratio: 1; border-radius: 50%; background: rgba(220,226,236,.32); filter: blur(4px); animation: xc-esmoke 3.6s linear infinite; }
-.xc-ext-smoke i:nth-child(2) { animation-delay: -1.2s; } .xc-ext-smoke i:nth-child(3) { animation-delay: -2.4s; }
-@keyframes xc-esmoke { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(60%, -560%) scale(2.2); opacity: 0; } }
-.xc-ext-snow { position: absolute; inset: 0; }
-.xc-ext-snow i { position: absolute; top: -8px; width: calc(4px * var(--s)); height: calc(4px * var(--s)); border-radius: 50%; background: #fff; opacity: .85;
-  animation: xc-esnow var(--d) linear var(--o) infinite; }
-@keyframes xc-esnow { to { transform: translate(24px, calc(100cqh + 20px)); } }
-.xc-ext-snow { container-type: size; }
-.xc-entry-skip { pointer-events: auto; position: absolute; right: 12px; bottom: 12px; z-index: 2; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
-  font: 600 14px/1 Inter, sans-serif; color: #FFF8ED; background: rgba(14,10,6,.55); border: 1px solid rgba(255,248,237,.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-@media (hover: hover) { .xc-entry-skip:hover { background: rgba(14,10,6,.8); } }
-.xc-entry-skip:focus-visible { outline: 3px solid #F1DDA8; outline-offset: 2px; }
-.xc-entry-quick .xc-entry-skip { display: none; }
-@media (prefers-reduced-motion: reduce) { .xc-entry { display: none; } }
-html.sl-calm .xc-entry { display: none; }
-/* the treasure hunt's hidden things in the panorama: the same size in the room as before (3.1% of the old 1000-wide view) */
-.xc-cam .xc-hunt .xt-hid { width: 1.94%; }
-/* the stage never scrolls itself (focusing something at the room's edge used to slide the whole view and its buttons) */
-.xc-stage { overflow: clip; }

@@ -220,7 +220,7 @@
     oNow.sort(function (a, b) { return (S.done[b.id] ? 1 : 0) - (S.done[a.id] ? 1 : 0); });
     var head = '<div class="xt-sum" role="status"><span class="xt-sum-art" aria-hidden="true">' + ic("gift", 26) + "</span><span class=\"xt-sum-t\"><b>" +
       (sm.ready ? sm.ready + " present" + (sm.ready > 1 ? "s are" : " is") + " ready to open" : sm.games ? sm.games + " game" + (sm.games > 1 ? "s" : "") + " to play" : "Everything is done for now") +
-      "</b><small>Each task you finish puts a present under your Cabin's tree. " + sm.done + " of " + sm.total + " opened.</small></span>" +
+      "</b><small>Each task you finish gives you a present to open - a new decoration for your Cabin's tree. " + sm.done + " of " + sm.total + " opened.</small></span>" +
       '<span class="xt-sum-bar" aria-hidden="true"><i style="width:' + Math.round(sm.done / Math.max(1, sm.total) * 100) + '%"></i></span></div>';
     var adv = advLine();
     var h = (hi && hi.html ? '<p class="xt-hint">' + hi.html + "</p>" : "") + head + adv +
@@ -440,7 +440,7 @@
     if (first) {
       var left = TYPES.hunt.goal - progress(tid, "hunt");
       // said right there, in the Cabin (where the person is looking) - never elsewhere
-      if (XM.toast) XM.toast('<span aria-hidden="true">' + itemSvg(item, 22) + "</span><span>You found <b>" + esc(ITEMS[item][0]) + "</b>! " + (left > 0 ? left + " more to find." : "That's all of them - your present is under the tree.") + "</span>", left > 0 ? "" : "Open present", left > 0 ? null : function () { present(tid); }, 6000);
+      if (XM.toast) XM.toast('<span aria-hidden="true">' + itemSvg(item, 22) + "</span><span>You found <b>" + esc(ITEMS[item][0]) + "</b>! " + (left > 0 ? left + " more to find." : "That's all of them - your present is ready to open.") + "</span>", left > 0 ? "" : "Open present", left > 0 ? null : function () { present(tid); }, 6000);
       if (C() && C().evaluate) try { C().evaluate(true); } catch (e) {}
     }
     huntPaint(); repaint();
@@ -482,7 +482,7 @@
     var b = e.target.closest && e.target.closest(".xt-hs"); if (!b) return;
     e.stopPropagation(); e.preventDefault();
     var id = b.getAttribute("data-t"); b.classList.add("is-found");
-    if (mark(key(id), 1)) { if (C() && C().evaluate) try { C().evaluate(true); } catch (x) {} var EV = EVs(); if (EV && EV.toast) EV.toast(ic("snake", 16) + " <b>You found the hidden snake!</b> Its present is under your Cabin's tree.", 5200); }
+    if (mark(key(id), 1)) { if (C() && C().evaluate) try { C().evaluate(true); } catch (x) {} var EV = EVs(); if (EV && EV.toast) EV.toast(ic("snake", 16) + " <b>You found the hidden snake!</b> Its present is ready to open in your Christmas Tasks.", 5200); }
     setTimeout(function () { if (b.isConnected) b.remove(); hidePaint(); }, calm() ? 0 : 600);
   }, true);
 

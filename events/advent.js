@@ -280,7 +280,7 @@
       '<div class="sl-ev-calhead">' + jumpHtml() + "</div>" + doorsHtml() + '<div class="sl-ev-skip" data-skip hidden></div>' + keyHtml() +
       statsHtml() + skipsHelp() +
       '<p class="sl-ev-h4">' + ic("star", 13) + "Final reward &middot; for all 24 doors</p>" + grandHtml() +
-      '<p class="sl-ev-muted sl-ev-notcabin">' + ic("gift", 12) + " Behind every door: a reward for everyone" + (BONUS[1] ? ", plus subscriber bonus rewards" : "") + ". (The Cabin's presents under the tree are separate - they come from Christmas tasks.)</p>" +
+      '<p class="sl-ev-muted sl-ev-notcabin">' + ic("gift", 12) + " Behind every door: a reward for everyone" + (BONUS[1] ? ", plus subscriber bonus rewards" : "") + ". (These are the presents under the tree in your Christmas Cabin: open today's there or here.)</p>" +
       '<div class="sl-ev-row"><button type="button" class="sl-ev-btn" data-act="inv">' + ic("gift") + 'My collection</button><button type="button" class="sl-ev-btn" data-act="sub">' + ic("crown") + "Subscriber benefits</button></div>";
     if (helpOpen == null) helpOpen = !EV.ls.get(EXPLAINED, 0); EV.ls.set(EXPLAINED, 1);
     return h;
@@ -368,15 +368,19 @@
   // (H14) one claim per door at a time: a double click / double tap, or the top card's button and the door pressed
   // together, start it once (the Firestore rules refuse a second copy anyway; this keeps the screen from asking twice)
   var claiming = {};
-  function doClaim(d, via) {
-    if (claiming[d]) return; claiming[d] = 1;
+  // pre (v6.72, the Christmas Cabin): called once the claim is accepted, before the reward is shown - the Cabin unwraps
+  // its present under the tree first (it returns a Promise). Returns a Promise (settled when the reward is shown).
+  function doClaim(d, via, pre) {
+    if (claiming[d]) return Promise.resolve(); claiming[d] = 1;
     var tg = via === "day" ? "" : L.skipTarget(E, ST.state, d, EV.time.now());
-    claim(d, via).then(function (r) {
+    return claim(d, via).then(function (r) {
       delete claiming[d];
       var sk = P && P.querySelector("[data-skip]"); if (sk) { sk.hidden = true; sk.innerHTML = ""; }
       render();
-      if (tg === "reserve") reserveCard(d, r.earnedSkip); else { markUnwrapped(d); reveal(d, { earnedSkip: r.earnedSkip, via: via }); }
-      EV.emit("advent-claim", r);
+      return Promise.resolve(pre ? pre(r) : 0).catch(function () {}).then(function () {
+        if (tg === "reserve") reserveCard(d, r.earnedSkip); else { markUnwrapped(d); reveal(d, { earnedSkip: r.earnedSkip, via: via }); }
+        EV.emit("advent-claim", r);
+      });
     }, function (e) { delete claiming[d]; if (e.reason !== "busy") EV.toast(esc(reasonText(e.reason))); render(); });
   }
 
@@ -609,6 +613,14 @@
              recoverable: rec, reservable: res, covered: st.covered, reserved: st.reserved, doors: st.doors, total: N, complete: st.complete, kind: ST.kind };
   }
 
-  EV.advent = { open: open, claim: claim, load: load, state: function () { return ST.state; }, kind: function () { return ST.kind; }, stats: stats, summary: summary,
+  // (v6.72) the Christmas Cabin's presents are the doors: door(d) does exactly what tapping that door in the calendar does
+  // (today's: claim it and show the reward; an opened one: its reward again; a missed one: the calendar, at its skip box)
+  function door(d, pre) {
+    var now = EV.time.now(), st = L.status(E, ST.state, d, now);
+    if (st === "open") return doClaim(d, "day", pre);
+    if (st === "missed") { open(); showSkip(d); return Promise.resolve(); }
+    doorAct(d); return Promise.resolve();
+  }
+  EV.advent = { open: open, claim: claim, door: door, unwrapped: unwrapped, load: load, state: function () { return ST.state; }, kind: function () { return ST.kind; }, stats: stats, summary: summary,
                 inventory: inventory, openInventory: openInventory, reasonText: reasonText, event: E };
 })();

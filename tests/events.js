@@ -559,15 +559,17 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     const { ctx, p, errs } = await open(b, { time: T('2026-12-05T10:00:00Z'), query: '?christmas&preview=events' });
     await p.waitForSelector('#tab-cabin', { timeout: 30000 });
     await p.evaluate(() => document.getElementById('tab-cabin').click());
-    await p.waitForSelector('#xm-cabin .xc-bar .sl-ev-cabin-btn', { timeout: 10000 });
-    ok(true, 'an "Advent Calendar" button is added inside the Cabin');
-    ok(await p.evaluate(() => !!document.querySelector('#xm-cabin .sl-ev-cabin-btn .sl-ev-dot')), 'it shows a dot while today\'s door is waiting');
-    await p.click('#xm-cabin .sl-ev-cabin-btn'); await p.waitForSelector('#sl-ev-adv .sl-ev-door.is-open');
+    // (v6.72: the Cabin's own "Advent Calendar" button and its dot were removed on purpose - the 24 presents under the
+    // tree are the doors, today's one says "Today", and the Advent board on the chimney opens the calendar)
+    await p.waitForSelector('#xm-cabin .xc-pr.is-hero', { timeout: 10000 });
+    ok(await p.evaluate(() => /^5$/.test(document.querySelector('#xm-cabin .xc-pr.is-hero').getAttribute('data-day')) && document.querySelector('#xm-cabin .xc-pr.is-hero').classList.contains('is-open')), 'today\'s door is the present in front of the tree, ready to open');
+    await p.focus('#xm-cabin .xc-hot[data-hot=advent]'); await p.keyboard.press('Enter'); await p.waitForSelector('#sl-ev-adv .sl-ev-door.is-open');
+    ok(true, 'the Advent board in the Cabin opens the Advent Calendar');
     await p.click('#sl-ev-adv .sl-ev-door[data-day="5"]'); await p.waitForSelector('.sl-ev-reveal'); await p.click('.sl-ev-reveal [data-close]');
     await p.keyboard.press('Escape');
     await p.clock.runFor(1500);
     ok(await p.evaluate(() => document.querySelectorAll('#xm-cabin .xc-stage .sl-ev-shelf svg').length >= 1), 'the reward is displayed on the Cabin mantel');
-    ok(await p.evaluate(() => !document.querySelector('#xm-cabin .sl-ev-cabin-btn .sl-ev-dot')), 'the dot goes once today\'s door is open');
+    ok(await p.evaluate(() => document.querySelector('#xm-cabin .xc-pr[data-day="5"]').classList.contains('is-claimed')), 'the present under the tree shows opened once today\'s door is open');
     await p.evaluate(() => document.getElementById('xm-cabin').scrollIntoView());
     await shot(p, 'cabin-with-advent');
     ok(errs.length === 0, 'no page errors ' + errs.join(' | '));

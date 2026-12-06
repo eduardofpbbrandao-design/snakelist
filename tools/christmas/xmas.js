@@ -1523,9 +1523,9 @@
       goTab("tab-guide"); setTimeout(function () { var c = firstCard(), i = c && c.querySelector(".xm-spi"); XM.point(i || (c && c.querySelector(".card-name")), "Every snake has a tiny Santa-hat snake in its own colours by its name.", { ms: 9000 }); }, 400); }],
     ["music", "Christmas music", "real recordings of Christmas songs by the fire - the music button is up by the other buttons", function () {
       var b = D.getElementById("xm-music-btn"); XM.point(b, "Tap here for Christmas music. It plays along with the cabin's fireplace - each has its own volume.", { ms: 9000 }); }],
-    ["cabin", "The Christmas Cabin", "a new tab: do Christmas tasks, open presents and decorate your tree", function () {
-      if (XM.cabin) XM.cabin.open(true); setTimeout(function () { XM.point(D.querySelector("#xm-cabin .xc-stage"), "Your Christmas Cabin. Do Christmas tasks to earn presents for your tree.", { ms: 9000 }); }, 500); }],
-    ["tasks", "Christmas tasks", "each one puts a present under your tree - tap Show me to see how", function () {
+    ["cabin", "The Christmas Cabin", "a new tab: open the day's present under the tree and decorate your tree", function () {
+      if (XM.cabin) XM.cabin.open(true); setTimeout(function () { XM.point(D.querySelector("#xm-cabin .xc-stage"), "Your Christmas Cabin. Tap today's present under the tree to open it.", { ms: 9000 }); }, 500); }],
+    ["tasks", "Christmas tasks", "little games - each one gives a decoration for your tree", function () {
       if (XM.cabin) { XM.cabin.open(true); setTimeout(function () { XM.cabin.showTasks(); }, 400); } }]
   ];
   function show() {
