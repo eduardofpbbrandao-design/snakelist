@@ -158,7 +158,8 @@ async function route(r) {
   ok(await p.evaluate(() => document.getElementById('sg-toggle').innerText.trim()) === 'Sightings', 'the button label is just "Sightings"');
   // H5 (map redesign): every switched-on map button has the same look (it was a different colour per button) - the toolbar's green
   await p.mouse.move(2, 2); await p.waitForTimeout(250); // (not the hover shade)
-  ok(await p.evaluate(() => { const a = getComputedStyle(document.getElementById('sg-toggle')).backgroundColor, h = document.getElementById('hm-toggle'); return a === 'rgb(44, 122, 87)' && (!h.classList.contains('on') || getComputedStyle(h).backgroundColor === a); }), 'Sightings on: the map toolbar\'s one "on" green, the same as the other switched-on buttons');
+  // (v6.68 toolbar: Sightings is a switch next to the map's colour choice - its switch is filled with SnakeList's green when on)
+  ok(await p.evaluate(() => { const b = document.getElementById('sg-toggle'), g = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim(), t = document.createElement('i'); t.style.color = g; document.body.appendChild(t); const rgb = getComputedStyle(t).color; t.remove(); return b.getAttribute('aria-pressed') === 'true' && getComputedStyle(b, '::after').backgroundImage.indexOf('gradient') >= 0 && getComputedStyle(b, '::after').backgroundColor === rgb; }), 'Sightings on: its switch is filled with the toolbar\'s green (--gold)');
   ok(await p.evaluate(() => document.querySelectorAll('#sg-toggle').length === 1), 'one Sightings toggle only');
   await shot(p, 'desktop-light-sightings-on', '#globe-stage');
   // the right record per marker: tap single dots, compare the panel with the marker's own id

@@ -39,7 +39,10 @@ async function llXY(p, lon, lat) {
   }, [lon, lat]);
 }
 async function llClick(p, lon, lat) {
-  const xy = await llXY(p, lon, lat);
+  // (v6.68: on a phone the map's toolbar is two rows, so after a button above the map the point can be just below the screen -
+  // a person scrolls down to it first)
+  let xy = await llXY(p, lon, lat);
+  if (xy[1] < 0 || xy[1] > p.viewportSize().height - 4) { await p.evaluate(() => document.getElementById('globe-stage').scrollIntoView()); await p.waitForTimeout(300); xy = await llXY(p, lon, lat); }
   await p.mouse.click(xy[0], xy[1]); await p.waitForTimeout(900);
 }
 let fails = 0;

@@ -62,23 +62,30 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     const { browser, p, errs } = await open();
     let L = await layout(p);
     ok(L.barAbove, 'desktop: the toolbar sits above the map, not over it');
-    ok(L.groups.join(' ') === 'explore:hm-toggle,sg-toggle,hab-toggle filter:mf-toggle mine:nm-toggle,mx-mine,globe-bm view:layers-btn,td-toggle,globe-full', 'desktop: four groups in order - ' + L.groups.join(' '));
+    // (v6.68 toolbar: Plain | Species Heatmap | Habitats is one segmented choice, Sightings a switch after it; "My lists" went -
+    // it was the same as Filters > My lists)
+    ok(L.groups.join(' ') === 'explore:mx-plain,hm-toggle,hab-toggle,sg-toggle filter:mf-toggle mine:nm-toggle,globe-bm view:layers-btn,td-toggle,globe-full', 'desktop: four groups in order - ' + L.groups.join(' '));
     ok(L.zoom.join(',') === 'globe-in,globe-out,globe-reset', 'desktop: only zoom in / zoom out / Reset view stay on the map (' + L.zoom.join(',') + ')');
     ok(L.over.length === 0, 'desktop: no other button floats over the map (' + L.over.join(',') + ')');
     ok(L.words.every(w => w.length >= 2), 'desktop: every toolbar button has words (' + L.words.join(' | ') + ')');
-    ok(await p.evaluate(() => [...document.querySelectorAll('#mx-bar .mx-cap')].filter(c => c.offsetParent).map(c => c.textContent).join(',')) === 'Explore,Filter,My wildlife,View', 'desktop: the groups are labelled Explore, Filter, My wildlife, View');
+    ok(await p.evaluate(() => [...document.querySelectorAll('#mx-bar .mx-g')].map(g => g.getAttribute('aria-label')).join(',')) === 'Colour the map,Filter,My wildlife,View' && await p.evaluate(() => [...document.querySelectorAll('#mx-bar .mx-cap')].filter(c => c.offsetParent).length) === 0, 'desktop: the groups are named for screen readers (no printed captions since v6.68)');
     ok(L.titles.length === 0, 'no hover title tooltips on the map\'s controls (' + L.titles.join(',') + ')');
     ok(await p.evaluate(() => document.getElementById('layers-btn').getAttribute('data-mx-style')) === 'SnakeList map', 'the map style button names the style showing (SnakeList map)');
     await shot(p, 'desktop-plain');
-    // one "on" look for every layer
+    // one "on" look for the map's colours (the segmented choice), Sightings a switch
     const looks = [];
-    for (const id of ['hm-toggle', 'sg-toggle', 'hab-toggle']) {
+    for (const id of ['hm-toggle', 'hab-toggle']) {
       await p.click('#' + id); await p.waitForTimeout(900);
       looks.push(await onLook(p, id) + ':' + await p.evaluate(id => document.getElementById(id).getAttribute('aria-pressed'), id));
       await p.click('#' + id); await p.waitForTimeout(700);
     }
-    ok(new Set(looks).size === 1 && /true$/.test(looks[0]), 'Species heatmap, Sightings and Habitats look the same when on (' + looks.join(' / ') + ')');
-    ok(await p.evaluate(() => getComputedStyle(document.getElementById('hm-toggle')).backgroundColor) !== looks[0].split('|')[0], 'and different when off');
+    ok(new Set(looks).size === 1 && /true$/.test(looks[0]), 'Species heatmap and Habitats look the same when chosen (' + looks.join(' / ') + ')');
+    ok(await p.evaluate(() => getComputedStyle(document.getElementById('hm-toggle')).backgroundColor) !== looks[0].split('|')[0], 'and different when not');
+    await p.click('#sg-toggle'); await p.waitForTimeout(900);
+    const sw = await p.evaluate(() => { const b = document.getElementById('sg-toggle'); return b.getAttribute('aria-pressed') + '|' + getComputedStyle(b, '::after').backgroundColor; });
+    await p.click('#sg-toggle'); await p.waitForTimeout(700);
+    const sw0 = await p.evaluate(() => getComputedStyle(document.getElementById('sg-toggle'), '::after').backgroundColor);
+    ok(/^true\|/.test(sw) && sw.split('|')[1] !== sw0, 'Sightings: its switch turns green when on (' + sw + ' / off ' + sw0 + ')');
     // one menu at a time
     await p.click('#mf-toggle'); await p.waitForTimeout(500);
     ok(await p.evaluate(() => !document.getElementById('mf-panel').hidden), 'Filters opens its panel');
@@ -92,9 +99,9 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     ok(!/sg-toggle|hab-toggle|mf-toggle|nm-toggle|td-toggle/.test(L.groups.join(' ')) && /hm-toggle/.test(L.groups.join(' ')), 'Heatmap style: the layers that don\'t go with it step aside (' + L.groups.join(' ') + ')');
     await p.click('#layers-btn'); await p.waitForTimeout(300); await p.click('#layers-pop button[data-style="classic"]'); await p.waitForTimeout(1200);
     if (await p.evaluate(() => document.getElementById('hm-toggle').getAttribute('aria-pressed') === 'true')) { await p.click('#hm-toggle'); await p.waitForTimeout(600); }
-    // My lists opens the Filters at My lists
-    await p.click('#mx-mine'); await p.waitForTimeout(700);
-    ok(await p.evaluate(() => !document.getElementById('mf-panel').hidden && document.querySelector('#mf-panel details.mf-sec[data-s="mine"]').open), 'My lists opens the map filters at My lists (My sightings, Want to see, Following)');
+    // My lists (My sightings, Want to see, Following) are in the Filters (v6.68: no second toolbar button for them)
+    await p.click('#mf-toggle'); await p.waitForTimeout(700);
+    ok(await p.evaluate(() => !document.getElementById('mf-panel').hidden && !!document.querySelector('#mf-panel details.mf-sec[data-s="mine"]') && !document.querySelector('#mx-bar #mx-mine')), 'My lists (My sightings, Want to see, Following) are in the map filters');
     await p.evaluate(() => document.querySelector('#mf-panel .mf-x').click()); await p.waitForTimeout(300);
     // full screen
     await p.click('#globe-full'); await p.waitForTimeout(1200);
@@ -115,8 +122,10 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
   for (const w of [390, 320]) {
     const { browser, p, errs } = await open({ phone: true, w, h: w === 320 ? 640 : 844 });
     const L = await layout(p);
-    ok(L.barAbove && L.barH <= 52, w + ' px: the toolbar is one row above the map (' + L.barH + ' px tall)');
-    ok(L.inBarScroll, w + ' px: it scrolls sideways (the rest of the buttons are reachable)');
+    // (v6.68: a phone's own layout - the colour choice across the width, then one row of tools with an icon over a word, all in
+    // sight: nothing to scroll sideways for)
+    ok(L.barAbove && L.barH <= (w < 340 ? 160 : 112), w + ' px: the toolbar sits above the map (' + L.barH + ' px tall)');
+    ok(!L.inBarScroll && await p.evaluate(() => { const br = document.getElementById('mx-bar').getBoundingClientRect(); return [...document.querySelectorAll('#mx-bar .mx-b')].filter(b => b.offsetParent).every(b => { const r = b.getBoundingClientRect(); return r.left >= br.left - 1 && r.right <= br.right + 1; }); }), w + ' px: every tool in sight, no sideways scrolling');
     ok(L.over.length === 0 && L.zoom.length === 3, w + ' px: only the zoom group is over the map (' + L.over.join(',') + ')');
     ok(!L.sideways, w + ' px: the page never scrolls sideways');
     // the last button can be reached by scrolling the row, and works
@@ -135,7 +144,7 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     const F = await p.evaluate(() => { const b = document.getElementById('mx-bar').getBoundingClientRect(), z = document.querySelector('#globe-stage .globe-zoom').getBoundingClientRect();
       const x = document.getElementById('globe-full').getBoundingClientRect();
       return { h: Math.round(b.height), left: Math.round(b.left), right: Math.round(innerWidth - b.right), zoomClear: z.top >= b.bottom - 1 || z.bottom <= b.top + 1, exitShown: x.left >= b.left && x.right <= b.right }; });
-    ok(F.h <= 56 && F.left >= 0 && F.right >= 0 && F.zoomClear, w + ' px, full screen: one row across the top, clear of the zoom group ' + JSON.stringify(F));
+    ok(F.h <= (w < 340 ? 160 : 112) && F.left >= 0 && F.right >= 0 && F.zoomClear, w + ' px, full screen: the toolbar across the top, clear of the zoom group ' + JSON.stringify(F));
     ok(F.exitShown, w + ' px, full screen: Exit is in sight without scrolling the row');
     await shot(p, 'phone' + w + '-full');
     await p.click('#globe-full'); await p.waitForTimeout(800);
