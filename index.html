@@ -40574,6 +40574,28 @@ html.sl-web .sl-root .hdr-actions .install-btn svg { color: currentColor; }
 /* the report box doesn't open looking like an error (thick ring before you typed anything) */
 #report-text:focus { outline: 2px solid var(--sl-primary); outline-offset: 0; }
 </style>
+<style id="sl-phone668-css">
+/* (v6.68 review: on a phone the header filled the whole first screen - the tabs started at y=740 of 844) */
+@media (max-width: 600px) {
+  /* Plus card: one slim line (name + badge + Learn more + Not now); the long sentence lives on the Plus page */
+  .sl-root .sl-header > .slp-card:not([hidden]) { padding: 8px 10px 8px 12px; gap: 10px; margin: 10px 0 4px; }
+  .sl-root .sl-header > .slp-card .slp-cic { display: none; }
+  .sl-root .sl-header > .slp-card:not([hidden]) { flex-wrap: nowrap; align-items: center; }
+  .sl-root .sl-header > .slp-card .slp-ctx { flex: 1 1 auto; min-width: 0; }
+  .sl-root .sl-header > .slp-card .slp-cbtns { width: auto; flex: none; gap: 2px; }
+  .sl-root .sl-header > .slp-card .slp-badge { font-size: 9.5px; padding: 1px 6px; }
+  .sl-root .sl-header > .slp-card .slp-ctx small { display: none; }
+  .sl-root .sl-header > .slp-card .slp-ctx { font-size: 13px; }
+  .sl-root .sl-header > .slp-card .slp-btn { min-height: 34px; padding: 6px 12px; }
+  .sl-root .sl-header > .slp-card .slp-x { font-size: 12.5px; }
+  /* Install / Sign in: shorter pills */
+  html.sl-web .sl-root .eyebrow-row .hdr-actions .install-btn, .sl-root .eyebrow-row .hdr-actions .auth-btn { min-height: 40px; }
+  /* the "Snakes of Mexico · Brazil · …" line shows it scrolls sideways (it was simply cut off) */
+  .sl-root .sl-browse { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+}
+/* share dialog: Copy link on one line, Copy text beside it */
+.sl-shr-link button { white-space: nowrap; flex: none; }
+</style>
 
 </body>
 </html>
