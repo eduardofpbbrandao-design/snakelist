@@ -4003,7 +4003,7 @@ const SPECIES_LOOK = {
     patch: (q) => { for (const l of q.pattern || []) if (l.type === 'cap') Object.assign(l, { x1: 1.15, soft: 0.28, vee: 0.25 }); } },
   // G35 (beside six iNaturalist photos): the brahminy blind snake was a warm reddish brown; in life it is a glossy near-black
   // charcoal with a faint purple-brown cast, only the snout and the tail tip paler
-  'indotyphlops-braminus': { h: {}, colors: { dorsal: '#2c201d', lateral: '#312421', belly: '#3d3330' }, patch: (q) => { for (const l of q.pattern || []) if (l.color === '#8a6a58') l.color = '#80695f'; } },
+  'indotyphlops-braminus': { h: {}, colors: { dorsal: '#3b1f18', lateral: '#43241c', belly: '#4a3530' }, patch: (q) => { for (const l of q.pattern || []) if (l.color === '#8a6a58') l.color = '#80695f'; } },
   'hydrophis-platurus': { h: {}, colors: { belly: '#e9a522', bellyA: 0.42 } },
 };
 // v6.45 (Eduardo: "mostly all species have wrong head shapes, patterns, colours - look online, not just one photo"): species
