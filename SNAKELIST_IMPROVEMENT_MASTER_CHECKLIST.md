@@ -387,3 +387,27 @@ Owners: DESIGN, MAP, OPEN, 3D, XMAS, NY, PLUS, FEAT, VID helpers. Statuses: NOT 
 | J6 | Countdown more to the left | DONE: banner clock now right after the title on desktop (was pushed ~56px right); phones already left-aligned | events/events.css |
 | J7 | Filter things how they were before | DONE: v6.66 one-row filter pills removed; the big two-column filter boxes are back (phone: one column) - screenshots match v6.65 | snakelist-synced.html sl-ds7-css section 6 |
 | J8 | Version + NEWS | DONE: v6.67, deployed to main 6 Dec, artifact v321. Tests: christmas-r4, xmas-h12-h15, launch-dec1, mobile, events ALL PASSED; new-filters 85/2 - the 2 (phone scrollWidth 980 from the cover's blurred fill) fail identically on v6.66 today, so not from this change; real phone check (iPhone 13 + 360px, all filters open) has no sideways scroll | snakelist-synced.html |
+
+## 6 Dec (afternoon) - search, filters, buttons, map, 3D (K-rows, v6.68+)
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| K1 | Species heatmap: good borders around countries | IMPLEMENTING (map helper) | map |
+| K2 | Bookmarks: "Change" -> "Delete"; Map + Checklist tabs; hint showing where Bookmarks is after adding one; floating bookmark button overlapping the phone search | IMPLEMENTING (map helper) | map/bookmarks |
+| K3 | White browser panel over search bars; Recent searches ("Recent") + "Suggestions" panel under the search | FUNCTIONALLY TESTED v6.68: own panel (Recent with remove/Clear, Suggestions ranked name-start first, keyboard arrows/Enter/Esc), saved in localStorage sl-recent-q; autocomplete off + no address-like words in the field's hints; all text boxes get autocomplete off on focus. Real Chrome address autofill can't be reproduced headless (no saved addresses) | snakelist-synced.html sl-qsug |
+| K4 | 3D: no jumping/falling animations | IMPLEMENTING (3D helper) | species/3d |
+| K5 | 3D: species-accurate colours/patterns/sizes/anatomy/heads/scales/movement/habitats/viewer/See in Spot/perf for all species, tracking per stage, honest coverage | IMPLEMENTING (3D helper) | species/3d, tools/3d-tracking.* |
+| K6 | Nothing wider than the page (the "no results / closest match" bar went edge to edge) | FUNCTIONALLY TESTED v6.68: note in the cards' column (max-width like #grid) | .fuzzy-note |
+| K7 | Closest results note says ONLY "Closest results"; stale "nothing found for ...m" after editing; still shown after leaving to another tab | FUNCTIONALLY TESTED v6.68: text "Closest results"; hidden on any typed change and on every other tab (screenshot map tab after a fuzzy search: no note) | render() + #search input |
+| K8 | Filters as they were before (not big boxes) -> the compact row (the newer version) | FUNCTIONALLY TESTED v6.68: v6.66 one-row filter buttons restored (desktop + phone rules) | sl-ds7-css |
+| K9 | Filter photos on the same tags in cards; then: tags plain, coloured only on hover, hover colour = that filter's picked colour; pop-out on coloured buttons | FUNCTIONALLY TESTED v6.68: photos shared via --tp-*/--cp-* (one copy); hover measured: transform scale 1.07 -2px, photo / venom gradient / chip-active gradient / status colours; touch screens stay plain | sl-tagph-css |
+| K10 | Snow: scrolling moves the flakes with the page; snow starts the moment you enter / refresh | FUNCTIONALLY TESTED v6.68: side snow shifted by the scroll delta (depth 0.8-1.0); measured on the next frame after the opening (was +600 ms + idle wait) | tools/christmas/xmas.js |
+| K11 | Pop-up effect on the buttons under the Christmas countdown | FUNCTIONALLY TESTED v6.68: lift 3 px + 1.035 + shadow, mouse only, none with reduced motion/calm | events/events.css |
+| K12 | No-results: S with Christmas hat instead of snowflake | VISUALLY VERIFIED v6.68 (screenshot) | render() + xmas.css |
+| K13 | Button colours / one button system from the original colours (git history) | IMPLEMENTED v6.68: research of 14 old versions - base tokens unchanged since v1.47; v6.66 override layer changed buttons. Restored: bright green Install (dark words, AA), neutral Sign in, green open tab (no filled box on phones), original tag colours, gold Plus button. See more info kept its tint (Eduardo asked). Screenshots desktop light/dark | sl-btn668-css |
+| K14 | Map toolbar redesign + whole map review + mobile map | IMPLEMENTING (map helper) | map |
+| K15 | Country click border not thick yellow | IMPLEMENTING (map helper) | map |
+| K16 | Page shouldn't look darker when scrolling down | IMPLEMENTED v6.68: even page green (no sinking to near-black at the bottom), light and dark | sl-bg668-css |
+| K17 | Stocking less thick | VISUALLY VERIFIED v6.68: width 0.74 of before, same length (logo screenshot) | tools/christmas_art.py STK_W |
+| K18 | Words of the panel above SnakeList further from the buttons below | IMPLEMENTED v6.68: Plus card text -> buttons +12 px (desktop); phone eyebrow -> header buttons +12 px | sl-bg668-css |
+| K19 | Own design review of all pages | PARTLY v6.68: audit of every page (report in session); fixed: phone header (tabs 740 -> 595 px), Plus card slim on phones, install-dialog link contrast, quiz monospace, chip counts readable, share Copy link, report box focus ring, Christmas shortcuts hidden with Christmas off. Left: Advent doors double number, Cabin frame alignment, tutorial logo vs credit, achievements phone selects, About page green text (creator page - not changed without asking) | |

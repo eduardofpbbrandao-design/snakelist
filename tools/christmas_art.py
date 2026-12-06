@@ -487,10 +487,12 @@ def stocking_tick(outline=None, p="xms", tick=None):
     k = STK_K
     return ('<g class="xm-stk">'
             '<g transform="translate(20.6 33) rotate(32)">'
-            '<g transform="translate(%s %s) scale(-%s %s)">' % (_f1(2 * k), "%.2f" % (3.9 - 69 * k), k, k) +
+            '<g transform="translate(%s %s) scale(-%s %s)">' % (_f1(2 * k * STK_W), "%.2f" % (3.9 - 69 * k), "%.4f" % (k * STK_W), k) +
             cabin_stocking_g("stock-plain") +
             '</g></g></g>')
 STK_K = 0.455
+# (v6.68, Eduardo: "make the stocking less thick") the stocking's width as a part of its height scale: slimmer, same length
+STK_W = 0.74
 
 STOCKING = stocking_tick()
 
