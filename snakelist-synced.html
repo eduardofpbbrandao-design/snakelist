@@ -40547,6 +40547,7 @@ html.sl-achdlg-on { overflow: hidden; scrollbar-gutter: stable; }
 #sl-qsug .qs-s { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 12px/1.2 'JetBrains Mono', monospace; color: var(--text-muted); }
 #sl-qsug .qs-x { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; color: var(--text-muted); }
 #sl-qsug .qs-x:hover { background: rgba(127,127,127,.18); color: var(--text); }
+@media (max-width: 520px) { #sl-qsug .qs-s { display: none; } }
 #sl-qsug .qs-sep { height: 1px; margin: 6px 8px; background: var(--border); }
 </style>
 <script>
@@ -40581,6 +40582,7 @@ html.sl-achdlg-on { overflow: hidden; scrollbar-gutter: stable; }
     D.querySelectorAll("#grid .card[data-name]").forEach(function (c) {
       var n = c.getAttribute("data-name"), id = c.getAttribute("data-id") || "", sciEl = c.querySelector(".card-sci");
       var sci = sciEl && sciEl.textContent.trim() || "";
+      if (!sci || /no common name/i.test(sci) || fold(sci) === fold(n)) sci = "";
       NAMES.push({ n: n, s: sci, f: fold(n), fs: fold(sci), id: id });
     });
     return NAMES;
@@ -40671,8 +40673,9 @@ html.sl-achdlg-on { overflow: hidden; scrollbar-gutter: stable; }
 .card-tags .tag[data-tv="South America"] { --tvp: var(--cp-south-america); }
 #grid .card-tags .tag[data-tv], .card-tags .tag[data-tv] { position: relative; isolation: isolate; overflow: hidden; color: #fff !important; border-color: transparent !important; font-weight: 600;
   background-color: #2b3a2c !important; background-image: var(--tvp) !important; background-size: cover !important; background-position: center 40% !important; background-repeat: no-repeat !important;
-  text-shadow: 0 1px 2px rgba(0,0,0,.85); }
-.card-tags .tag[data-tv]::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.22), rgba(0,0,0,.55)); pointer-events: none; }
+  text-shadow: 0 1px 2px rgba(0,0,0,.9); box-shadow: none !important; outline: 0; }
+.card-tags .tag[data-tv]::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.34), rgba(0,0,0,.6)); pointer-events: none; }
+.card-tags .tag[data-tv]::before { display: none !important; }
 .card-tags .tag[data-tv] .ic { color: #fff !important; }
 #grid .card-tags .tag[data-tv]:hover { filter: brightness(1.12) saturate(1.1); color: #fff !important; }
 </style>
