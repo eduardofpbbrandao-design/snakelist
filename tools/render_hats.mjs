@@ -31,7 +31,7 @@ for (const [k, e] of Object.entries(P)) {
   // tint: the place's colour cast, gently (a hat in green leaf-light is a little green; in warm sun a little warm)
   const wl = lum(env.wide) || .3, cast = env.wide.map(v => Math.pow((v + .02) / (wl + .02), .15));
   // the brim's width on the page at its biggest (the cover photo is up to about 1920 px wide; a wall tile about 330 px)
-  const big = (k.startsWith("ui/") ? 330 : 1920) * e.w * 1.6, ppu = Math.max(40, Math.min(240, Math.round(big / D)));
+  const big = (k.startsWith("ui/") ? 330 : 1920) * e.w * 1.6 * 1.4, ppu = Math.max(40, Math.min(240, Math.round(big / D)));
   const o = Object.assign({
     seed: h % 1000 + 1, yaw: e.yaw || 0, pitch: e.pitch == null ? 18 : e.pitch, roll: e.a || 0, flip: !!e.flip,
     height: 1.62 + (h % 7) * .035, droop: 1.15 + ((h >> 3) % 5) * .05, tipZ: -.15 - ((h >> 6) % 4) * .08,
@@ -51,7 +51,7 @@ for (const [k, e] of Object.entries(P)) {
 // the little hats on the species icons by the names (each species always wears the same one of these, picked from its id)
 const MINIS = [{ yaw: 10, pitch: 16, height: 1.6, droop: 1.15 }, { yaw: 25, pitch: 22, height: 1.75, droop: 1.25 }, { yaw: 5, pitch: 12, height: 1.5, droop: 1.05 }, { yaw: 35, pitch: 18, height: 1.68, droop: 1.2, tipZ: -.4 }];
 if (!only.length || only.includes("minis")) for (let i = 0; i < MINIS.length; i++) {
-  const o = Object.assign({ seed: 100 + i, ppu: 26, roll: -6, grain: 0, shadow: 0, light: [-.45, .85, .6], exposure: 1.05 }, MINIS[i]);
+  const o = Object.assign({ seed: 100 + i, ppu: 36, roll: -6, grain: 0, shadow: 0, light: [-.45, .85, .6], exposure: 1.05 }, MINIS[i]);
   const r = await pg.evaluate(o => renderHat(o), o);
   const webp = await pg.evaluate(async (png) => { const im = new Image(); im.src = png; await im.decode(); const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; c.getContext("2d").drawImage(im, 0, 0); return c.toDataURL("image/webp", .92); }, r.png);
   const file = "mini-" + i + ".webp"; fs.writeFileSync(path.join(OUT, file), Buffer.from(webp.split(",")[1], "base64"));

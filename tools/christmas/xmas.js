@@ -795,7 +795,8 @@
     return M;
   }
   function putHat(im2, M, P, cw, ch, ox, oy) {
-    var w = P.w * cw * M.iw, h = w * M.ar;
+    // (6 Dec 2026, Eduardo: "the hat is too small") every photo's hat 1.4 times as big as it was placed
+    var w = P.w * 1.4 * cw * M.iw, h = w * M.ar;
     im2.style.width = w + "px"; im2.style.height = h + "px";
     im2.style.left = (ox + P.x * cw - M.ax * w) + "px"; im2.style.top = (oy + P.y * ch - M.ay * h) + "px";
   }
@@ -1158,10 +1159,10 @@
      gets its own fit - where the brim sits on the crown (x, y), how big the hat is (k) and its tilt (r): a viper's big wide head a
      bigger hat set higher, a python's long head a wider one further forward, a blind snake's tiny head a small one - and then
      every species its own small difference (a little bigger or smaller, tilted and moved a little), always the same for it */
-  var HAT_FIT = { c: [1.6, -1.55, .058, -6], e: [1.5, -1.7, .056, -8], v: [2.1, -2.75, .068, -12], b: [2.3, -1.75, .063, -3], n: [1.3, -1.15, .045, -2], s: [1.5, -1.5, .055, -5] };
+  var HAT_FIT = { c: [1.3, -2.05, .058, -6], e: [1.2, -2.2, .056, -8], v: [1.8, -3.25, .068, -12], b: [1.9, -2.3, .063, -3], n: [1.1, -1.55, .045, -2], s: [1.2, -2.0, .055, -5] };
   function hatAt(code, id) {
     var F = HAT_FIT[String(code).charAt(10)] || HAT_FIT.c, h = hatIx(id + "~fit", 1e6), j = function (n) { return ((h = Math.imul(h ^ (h >>> 13), 1103515245) + 12345 >>> 0) % 1000) / 1000 * 2 - 1; };
-    var k = F[2] * (1 + .12 * j()), r = F[3] + 6 * j(), x = F[0] + .35 * j(), y = F[1] + .15 * j();
+    var k = F[2] * 1.3 * (1 + .12 * j()), r = F[3] + 6 * j(), x = F[0] + .3 * j(), y = F[1] + .12 * j();
     return "translate(13.7 8.3) rotate(-14) scale(1.22) translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") rotate(" + r.toFixed(1) + ") scale(" + k.toFixed(4) + ")";
   }
   function miniCount() { var n = 0; while ((ART.hatImgs || {})["mini/" + n]) n++; return n || (ART.hatMinis || []).length; }

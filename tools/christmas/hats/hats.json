@@ -1,191 +1,191 @@
 {
  "ui/1310f8ba59b7c4": {
   "f": "ui-1310f8ba59b7c4.webp",
-  "iw": 1.4,
-  "ar": 0.7286,
-  "ax": 0.6044,
-  "ay": 0.775
+  "iw": 1.37,
+  "ar": 0.7591,
+  "ax": 0.6322,
+  "ay": 0.7793
  },
  "ui/d72b01d04aafa7": {
   "f": "ui-d72b01d04aafa7.webp",
-  "iw": 1.27,
-  "ar": 0.748,
-  "ax": 0.539,
-  "ay": 0.8582
+  "iw": 1.25,
+  "ar": 0.792,
+  "ax": 0.5636,
+  "ay": 0.8437
  },
  "ui/1c35c8d9842dba": {
   "f": "ui-1c35c8d9842dba.webp",
-  "iw": 1.0138,
-  "ar": 1.0612,
-  "ax": 0.5,
-  "ay": 0.799
+  "iw": 1.0012,
+  "ar": 1.0858,
+  "ax": 0.4988,
+  "ay": 0.8042
  },
  "ui/4a931cdd90e77d": {
   "f": "ui-4a931cdd90e77d.webp",
-  "iw": 1.28,
-  "ar": 0.7422,
-  "ax": 0.5413,
-  "ay": 0.8354
+  "iw": 1.26,
+  "ar": 0.7857,
+  "ax": 0.5658,
+  "ay": 0.8219
  },
  "agkistrodon-contortrix": {
   "f": "agkistrodon-contortrix.webp",
-  "iw": 1.26,
-  "ar": 0.7651,
-  "ax": 0.572,
-  "ay": 0.7496
+  "iw": 1.2345,
+  "ar": 0.7832,
+  "ax": 0.5974,
+  "ay": 0.7643
  },
  "ahaetulla-prasina": {
   "f": "ahaetulla-prasina.webp",
-  "iw": 1.1855,
-  "ar": 0.8455,
-  "ax": 0.5117,
-  "ay": 0.8863
+  "iw": 1.1655,
+  "ar": 0.8846,
+  "ax": 0.5329,
+  "ay": 0.876
  },
  "corallus-caninus": {
   "f": "corallus-caninus.webp",
-  "iw": 1.2396,
-  "ar": 0.8085,
-  "ax": 0.5716,
-  "ay": 0.7493
+  "iw": 1.1938,
+  "ar": 0.8351,
+  "ax": 0.6064,
+  "ay": 0.7667
  },
  "corallus-hortulana": {
   "f": "corallus-hortulana.webp",
-  "iw": 1.2886,
-  "ar": 0.7438,
-  "ax": 0.5947,
-  "ay": 0.7598
+  "iw": 1.2612,
+  "ar": 0.7602,
+  "ax": 0.6201,
+  "ay": 0.7769
  },
  "dendroaspis-angusticeps": {
   "f": "dendroaspis-angusticeps.webp",
-  "iw": 1.1444,
-  "ar": 0.8608,
-  "ax": 0.5,
-  "ay": 0.8622
+  "iw": 1.1073,
+  "ar": 0.9187,
+  "ax": 0.4761,
+  "ay": 0.8514
  },
  "echis-omanensis": {
   "f": "echis-omanensis.webp",
-  "iw": 1.1253,
-  "ar": 0.9883,
-  "ax": 0.4955,
-  "ay": 0.8029
+  "iw": 1.1156,
+  "ar": 1.0028,
+  "ax": 0.4788,
+  "ay": 0.8101
  },
  "farancia-erytrogramma": {
   "f": "farancia-erytrogramma.webp",
-  "iw": 1.1379,
-  "ar": 0.9394,
-  "ax": 0.4974,
-  "ay": 0.7993
+  "iw": 1.0963,
+  "ar": 1,
+  "ax": 0.4983,
+  "ay": 0.7924
  },
  "morelia-viridis": {
   "f": "morelia-viridis.webp",
-  "iw": 1.1655,
-  "ar": 0.8402,
-  "ax": 0.5,
-  "ay": 0.8344
+  "iw": 1.121,
+  "ar": 0.9031,
+  "ax": 0.5154,
+  "ay": 0.8231
  },
  "naja-kaouthia": {
   "f": "naja-kaouthia.webp",
-  "iw": 1.1414,
-  "ar": 0.9758,
-  "ax": 0.4885,
-  "ay": 0.771
+  "iw": 1.1337,
+  "ar": 0.9827,
+  "ax": 0.4699,
+  "ay": 0.7852
  },
  "oxybelis-aeneus": {
   "f": "oxybelis-aeneus.webp",
-  "iw": 1.2424,
-  "ar": 0.7659,
-  "ax": 0.4588,
-  "ay": 0.84
+  "iw": 1.1957,
+  "ar": 0.8129,
+  "ax": 0.4293,
+  "ay": 0.8322
  },
  "rough-green-hq": {
   "f": "rough-green-hq.webp",
-  "iw": 1.2295,
-  "ar": 0.7686,
-  "ax": 0.4573,
-  "ay": 0.8429
+  "iw": 1.1923,
+  "ar": 0.8154,
+  "ax": 0.427,
+  "ay": 0.8352
  },
  "trimeresurus-insularis": {
   "f": "trimeresurus-insularis.webp",
-  "iw": 1.003,
-  "ar": 1.0701,
-  "ax": 0.5,
-  "ay": 0.7843
+  "iw": 0.9967,
+  "ar": 1.0853,
+  "ax": 0.4983,
+  "ay": 0.7942
  },
  "zamenis-scalaris": {
   "f": "zamenis-scalaris.webp",
-  "iw": 1.1518,
-  "ar": 0.8494,
-  "ax": 0.5,
-  "ay": 0.8308
+  "iw": 1.1207,
+  "ar": 0.8985,
+  "ax": 0.4738,
+  "ay": 0.8218
  },
  "craspedocephalus-gramineus": {
   "f": "craspedocephalus-gramineus.webp",
-  "iw": 1.2451,
-  "ar": 0.7899,
-  "ax": 0.5695,
-  "ay": 0.7909
+  "iw": 1.2194,
+  "ar": 0.8131,
+  "ax": 0.5957,
+  "ay": 0.8024
  },
  "elaphe-quatuorlineata": {
   "f": "elaphe-quatuorlineata.webp",
-  "iw": 1.3148,
-  "ar": 0.7296,
-  "ax": 0.5637,
-  "ay": 0.8664
+  "iw": 1.2848,
+  "ar": 0.7711,
+  "ax": 0.5881,
+  "ay": 0.8556
  },
  "gonyosoma-oxycephalum": {
   "f": "gonyosoma-oxycephalum.webp",
-  "iw": 1.1301,
-  "ar": 0.8593,
-  "ax": 0.4986,
-  "ay": 0.8558
+  "iw": 1.0655,
+  "ar": 0.9369,
+  "ax": 0.4885,
+  "ay": 0.8468
  },
  "natrix-natrix": {
   "f": "natrix-natrix.webp",
-  "iw": 1.2044,
-  "ar": 0.8431,
-  "ax": 0.4781,
-  "ay": 0.839
+  "iw": 1.1719,
+  "ar": 0.8907,
+  "ax": 0.452,
+  "ay": 0.8292
  },
  "pseudechis-porphyriacus": {
   "f": "pseudechis-porphyriacus.webp",
-  "iw": 1.152,
-  "ar": 0.875,
-  "ax": 0.4996,
-  "ay": 0.8656
+  "iw": 1.1281,
+  "ar": 0.9235,
+  "ax": 0.5203,
+  "ay": 0.8531
  },
  "vipera-berus": {
   "f": "vipera-berus.webp",
-  "iw": 1.2615,
-  "ar": 0.77,
-  "ax": 0.452,
-  "ay": 0.8168
+  "iw": 1.2219,
+  "ar": 0.8107,
+  "ax": 0.4218,
+  "ay": 0.8125
  },
  "mini/0": {
   "f": "mini-0.webp",
-  "iw": 1.2769,
-  "ar": 0.7711,
-  "ax": 0.5732,
-  "ay": 0.8196
+  "iw": 1.2778,
+  "ar": 0.7826,
+  "ax": 0.5721,
+  "ay": 0.8173
  },
  "mini/1": {
   "f": "mini-1.webp",
-  "iw": 1.2769,
-  "ar": 0.8072,
-  "ax": 0.585,
-  "ay": 0.795
+  "iw": 1.2889,
+  "ar": 0.8103,
+  "ax": 0.5842,
+  "ay": 0.7903
  },
  "mini/2": {
   "f": "mini-2.webp",
-  "iw": 1.2154,
-  "ar": 0.7722,
-  "ax": 0.5517,
-  "ay": 0.8451
+  "iw": 1.2333,
+  "ar": 0.7748,
+  "ax": 0.5568,
+  "ay": 0.8336
  },
  "mini/3": {
   "f": "mini-3.webp",
-  "iw": 1.2462,
-  "ar": 0.8025,
-  "ax": 0.5873,
-  "ay": 0.8061
+  "iw": 1.2556,
+  "ar": 0.8053,
+  "ax": 0.5822,
+  "ay": 0.8075
  }
 }
