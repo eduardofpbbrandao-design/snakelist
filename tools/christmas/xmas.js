@@ -1140,7 +1140,7 @@
   }
   // F38: the Santa hat is no longer inside the look's symbol: each species wears one of a few hats (one small hidden
   // <svg> per hat, made once), placed on the head exactly where the single hat was
-  var hatDone = {}, HAT_AT = "translate(13.7 8.3) rotate(-14) scale(1.22) translate(1.6 -1.55) rotate(-6) scale(.058)";
+  var hatDone = {};
   function hatSym(n) {
     var id = "xsi-hat" + n;
     if (!hatDone[id]) {
@@ -1154,6 +1154,16 @@
     }
     return id;
   }
+  /* (6 Dec 2026, Eduardo: "make santa hats bigger or smaller or different position depending on the snake") each head shape
+     gets its own fit - where the brim sits on the crown (x, y), how big the hat is (k) and its tilt (r): a viper's big wide head a
+     bigger hat set higher, a python's long head a wider one further forward, a blind snake's tiny head a small one - and then
+     every species its own small difference (a little bigger or smaller, tilted and moved a little), always the same for it */
+  var HAT_FIT = { c: [1.6, -1.55, .058, -6], e: [1.5, -1.7, .056, -8], v: [2.1, -2.75, .068, -12], b: [2.3, -1.75, .063, -3], n: [1.3, -1.15, .045, -2], s: [1.5, -1.5, .055, -5] };
+  function hatAt(code, id) {
+    var F = HAT_FIT[String(code).charAt(10)] || HAT_FIT.c, h = hatIx(id + "~fit", 1e6), j = function (n) { return ((h = Math.imul(h ^ (h >>> 13), 1103515245) + 12345 >>> 0) % 1000) / 1000 * 2 - 1; };
+    var k = F[2] * (1 + .12 * j()), r = F[3] + 6 * j(), x = F[0] + .35 * j(), y = F[1] + .15 * j();
+    return "translate(13.7 8.3) rotate(-14) scale(1.22) translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") rotate(" + r.toFixed(1) + ") scale(" + k.toFixed(4) + ")";
+  }
   function miniCount() { var n = 0; while ((ART.hatImgs || {})["mini/" + n]) n++; return n || (ART.hatMinis || []).length; }
   var DEF_CODE = "6b5142edboc";   // SnakeList's own green S when a species has no colours yet
   function slug(s) { return String(s || "").trim().toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-+|-+$/g, ""); }
@@ -1162,7 +1172,7 @@
     var code = (SP && SP[id]) || DEF_CODE;
     var s = D.createElementNS(NS, "svg"); s.setAttribute("class", "xm-spi"); s.setAttribute("aria-hidden", "true"); s.setAttribute("viewBox", "0 0 24 24");
     var hn = miniCount();
-    s.innerHTML = '<use href="#' + spSym(code) + '"/>' + (hn ? '<use href="#' + hatSym(hatIx(id, hn)) + '" transform="' + HAT_AT + '"/>' : "");
+    s.innerHTML = '<use href="#' + spSym(code) + '"/>' + (hn ? '<use href="#' + hatSym(hatIx(id, hn)) + '" transform="' + hatAt(code, id) + '"/>' : "");
     el.insertBefore(s, el.firstChild);
   }
   XM.spIcon = function (el, id) { spData().then(function () { addIcon(el, id); }); };

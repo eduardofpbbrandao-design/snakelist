@@ -437,3 +437,10 @@ Owners: DESIGN, MAP, OPEN, 3D, XMAS, NY, PLUS, FEAT, VID helpers. Statuses: NOT 
 | K3D5 | Tests | viewer3d 46-47 pass + "one-finger touch orbits" (fails on the old code too); realism 46, stages 13, morph 51, spot-3d 65 all pass; viewer3d-scene "plays again" fails on old and new code alike (time stalls on the overloaded test machine); late viewer3d sections sometimes time out loading a page - old code too | tests/ |
 | K3D6 | Version bump, deploy, artifact | TO DO by whoever merges: this work did not touch snakelist-synced.html / index.html | - |
 | K3D7 | (coordinator) Merge 3D branch, deploy | DONE: merged b5716ed56 into the branch, v6.69 + NEWS, build-site; re-run on the merged build: viewer3d-realism PASS, viewer3d-stages PASS, spot-3d ALL PASSED, map-3d-mode all passed; deployed to main, artifact republished | snakelist-synced.html, species/3d/* |
+
+## 6 Dec (evening) - Santa hats (v6.70)
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| H1 | "the santa hats should never look so realistic that they have fur on them" | DONE: fur strands removed from tools/christmas/hat-render.html; brim = smooth lumpy white roll, pompom = smooth ball, velvet texture toned down; all 26 photo hats + 4 mini hats re-rendered (tools/render_hats.mjs). Checked by eye: before/after sheet of 4 photos (cobra, green tree python, adder, grass snake) | tools/christmas/hat-render.html, christmas/hats/ |
+| H2 | "make santa hats bigger or smaller or different position depending on the snake" | DONE: icon hats fit by head shape (HAT_FIT: viper bigger/higher, boa/python wider/forward, blind snake small, elapid/sea snake own fit) + per-species size +-12%, tilt +-6 deg, small shift (hatAt in xmas.js). Checked by eye on 12 species icons; photo hats keep their per-photo place and size. Tests: christmas-r4 ALL PASSED, xmas-h12-h15 ALL PASSED | tools/christmas/xmas.js |

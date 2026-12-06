@@ -130,26 +130,31 @@ window.renderHat = async function (o) {
   const maps = velvetMaps(o.seed);
   // the crown: deep red velvet - dark in its body, the pile glowing pinkish-red where it turns away from you
   const cr = crown(o, r);
-  const velvet = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(o.red), map: maps.tc, normalMap: maps.tn, normalScale: new THREE.Vector2(.55, .55), roughness: .82, metalness: 0, sheen: 1, sheenColor: new THREE.Color("#ff7a7e"), sheenRoughness: .45, vertexColors: true, side: THREE.DoubleSide });
+  const velvet = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(o.red), map: maps.tc, normalMap: maps.tn, normalScale: new THREE.Vector2(.18, .18), roughness: .78, metalness: 0, sheen: 1, sheenColor: new THREE.Color("#ff7a7e"), sheenRoughness: .45, vertexColors: true, side: THREE.DoubleSide });
   const cm = new THREE.Mesh(cr.g, velvet); cm.castShadow = cm.receiveShadow = true; hat.add(cm);
   // the brim: a thick roll of fur round the head (a slightly oval ring, wider side to side than front to back... of the head)
   const R = 1.0, rt = .25, RX = 1.0, RZ = .9;
   const ringPt = (u, v2, out) => { const cu = Math.cos(u), su = Math.sin(u); const c = V(cu * RX, 0, su * RZ); const n = V(cu * Math.cos(v2), Math.sin(v2), su * Math.cos(v2)).normalize(); return { p: c.add(n.clone().multiplyScalar(rt * (out || 1))), n }; };
-  const furMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, color: new THREE.Color("#fbf8f2"), emissive: new THREE.Color("#77726c"), side: THREE.DoubleSide });
-  const core = new THREE.Mesh(new THREE.TorusGeometry(1, rt * .9, 48, 220), new THREE.MeshStandardMaterial({ color: "#ece7de", roughness: 1 }));
+  // (6 Dec 2026, Eduardo: "the santa hats should never look so realistic that they have fur on them") no fur strands any
+  // more: the brim and the pompom are smooth, soft white puffs - a gently lumpy roll and a round ball, like a cosy toy hat
+  const puffMat = new THREE.MeshStandardMaterial({ color: new THREE.Color("#fbfaf6"), emissive: new THREE.Color("#5e5b56"), roughness: .95, metalness: 0 });
+  const lump = (u, v2, k) => 1 + .07 * Math.sin(u * k + 1.3) * Math.cos(v2 * 2 + u * 3) + .04 * Math.sin(u * (k * 2 + 1) + v2);
+  const brimG = new THREE.TorusGeometry(1, rt * 1.04, 48, 220), bp = brimG.attributes.position;
+  for (let i = 0; i < bp.count; i++) {
+    // torus in its own xy plane: the ring's centre line at radius 1; push each point out from it by a soft lump
+    const x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i), u = Math.atan2(y, x), cx = Math.cos(u), cy = Math.sin(u);
+    const ox = x - cx, oy = y - cy, v2 = Math.atan2(z, Math.hypot(x, y) - 1), f = lump(u, v2, 9);
+    bp.setXYZ(i, cx + ox * f, cy + oy * f, z * f);
+  }
+  brimG.computeVertexNormals();
+  const core = new THREE.Mesh(brimG, puffMat);
   core.rotation.x = Math.PI / 2; core.scale.set(RX, RZ, 1); core.castShadow = core.receiveShadow = true; hat.add(core);
-  const brimFur = fur((r) => {
-    const u = r() * Math.PI * 2, v2 = (r() * 2 - 1) * Math.PI * .95; const s = ringPt(u, v2, .85);
-    // fur lies a little back and down, combed round the ring; less light reaches deep into the roll's underside
-    const flow = V(-Math.sin(u), -.3, Math.cos(u));
-    s.ao = .86 + .14 * Math.max(0, Math.sin(v2) * .5 + .5); s.flow = flow; return s;
-  }, 260000, r, { len: .12, w: .0042, mess: .9, curl: .45, grav: .05, flowK: .3 });
-  const bm = new THREE.Mesh(brimFur, furMat); bm.castShadow = bm.receiveShadow = true; hat.add(bm);
-  // the pompom: a ball of fur sewn onto the very end of the tip
+  // the pompom: a soft round ball on the very end of the tip
   const pr = .2 * o.pom, pc = cr.tip.clone().add(cr.tipDir.clone().multiplyScalar(pr * .55));
-  const pcore = new THREE.Mesh(new THREE.SphereGeometry(pr * .78, 48, 32), new THREE.MeshStandardMaterial({ color: "#d9d3c9", roughness: 1 })); pcore.position.copy(pc); pcore.castShadow = true; hat.add(pcore);
-  const pomFur = fur((r) => { const z = r() * 2 - 1, a = r() * Math.PI * 2, s = Math.sqrt(1 - z * z); const n = V(s * Math.cos(a), z, s * Math.sin(a)); return { p: pc.clone().add(n.clone().multiplyScalar(pr * .72)), n, ao: .88 + .12 * (n.y * .5 + .5) }; }, 50000, r, { len: pr * .42, w: .0038, mess: 1, curl: .5, grav: .03, flowK: 0 });
-  const pm = new THREE.Mesh(pomFur, furMat); pm.castShadow = pm.receiveShadow = true; hat.add(pm);
+  const pomG = new THREE.SphereGeometry(pr * 1.02, 48, 32), pp = pomG.attributes.position;
+  for (let i = 0; i < pp.count; i++) { const v3 = V(pp.getX(i), pp.getY(i), pp.getZ(i)), f = 1 + .06 * Math.sin(v3.x * 31) * Math.sin(v3.y * 27 + 1) * Math.sin(v3.z * 29 + 2); pp.setXYZ(i, v3.x * f, v3.y * f, v3.z * f); }
+  pomG.computeVertexNormals();
+  const pm = new THREE.Mesh(pomG, puffMat); pm.position.copy(pc); pm.castShadow = pm.receiveShadow = true; hat.add(pm);
 
   // pose: mirrored for a snake looking left; then turned to the head (yaw), seen from a little above (pitch), tilted with it (roll)
   if (o.flip) hat.scale.x = -1;
