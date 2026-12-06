@@ -6457,6 +6457,11 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     if (!entered) { if (window.__introDone) listenOn(); else document.addEventListener("sl-intro-done", listenOn, { once: true }); }
     document.addEventListener("sl-hero-entered", function () { listen(false); onHeroCls(); if (heldTouch) window.addEventListener("touchmove", holdTm, { passive: false }); }, { once: true });
     document.getElementById("hero-cue").addEventListener("click", enter);
+    // v6.66: "Scroll to continue" is fixed to the screen - however SnakeList was reached (the glide, a keyboard key, the scroll bar,
+    // a link), it is never left floating over the tabs once the photo is out of sight
+    (function () { var cue = document.getElementById("hero-cue"), t = 0;
+      function chk() { t = 0; var r = hero.getBoundingClientRect(); cue.style.visibility = (hero.hidden || r.bottom < innerHeight * 0.6) ? "hidden" : ""; }
+      window.addEventListener("scroll", function () { if (!t) t = requestAnimationFrame(chk); }, { passive: true }); document.addEventListener("sl-hero-entered", chk); })();
     // F5: a scroll on the photo made before SnakeList's list had been read in goes on down into it the moment the list is there
     // (not after the whole page: the map, sign-in and the tutorial still arriving no longer hold it back)
     var goIn = function () { if (!(window.__introWantsIn && !entered && !hero.hidden && window.__introDone)) return;
