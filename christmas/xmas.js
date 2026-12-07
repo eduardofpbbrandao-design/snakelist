@@ -872,6 +872,20 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     g.fillStyle = gr; g.beginPath(); g.arc(s, s, e, 0, Math.PI * 2); g.fill();
     return { c: c, s: s };
   }
+  /* (v6.78) the same flakes with a faint dark-green rim, made once - for the snow over the pale page (it used to be a CSS
+     drop-shadow filter on the whole canvas, redone every frame: too heavy now that the snow fills the screen) */
+  var rimImg = null;
+  function rimSprites() {
+    if (rimImg) return rimImg;
+    var b = flakeSprites();
+    function rim(o) {
+      var p = 2, c = D.createElement("canvas"); c.width = c.height = o.c.width + p * 2; var g = c.getContext("2d");
+      g.shadowColor = "rgba(34,82,56,.6)"; g.shadowBlur = 1.5; g.drawImage(o.c, p, p); g.shadowBlur = 0; g.drawImage(o.c, p, p);
+      return { c: c, s: o.s + p };
+    }
+    rimImg = { sharp: b.sharp.map(rim), soft: b.soft.map(rim) };
+    return rimImg;
+  }
   function flakeSprites() {
     if (flakesImg) return flakesImg;
     flakesImg = { sharp: FSTEP.map(function (r) { return flakeSprite(r, false); }), soft: [4.5, 6, 7.5].map(function (r) { return flakeSprite(r, true); }) };
@@ -883,7 +897,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   function makeSnow(host, opt) {
     var c = D.createElement("canvas"); c.className = "xm-snow"; c.setAttribute("aria-hidden", "true");
     host.appendChild(c);
-    var S = { host: host, cv: c, g: c.getContext("2d"), w: 0, h: 0, dpr: 1, fl: [], on: true, dens: (opt && opt.dens) || 1, fixed: !!(opt && opt.fixed), off: !!(opt && opt.off) };
+    var S = { host: host, cv: c, g: c.getContext("2d"), w: 0, h: 0, dpr: 1, fl: [], on: true, dens: (opt && opt.dens) || 1, rim: !!(opt && opt.rim), lowres: !!(opt && opt.lowres), fixed: !!(opt && opt.fixed), off: !!(opt && opt.off) };
     if ("ResizeObserver" in window) new ResizeObserver(function (es) { var r = es[es.length - 1].contentRect; S.rw = r.width; S.rh = r.height; if (S.w) size(S); }).observe(host);
     size(S); snows.push(S);
     // v6.50 (memory): a snow canvas off screen (or under a hidden cover) for a couple of seconds lets its picture go;
@@ -906,6 +920,8 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     // v6.50 (memory, iPad): a screen-sized snow canvas is drawn at 1 pixel per CSS pixel - the flakes are soft dots, and at the
     // screen's own 2x each cover's snow took ~4x the memory (two covers: ~75 MB on a Retina iPad). Small ones keep up to 1.5x.
     var dpr = w * h > 300000 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    // (v6.78) the whole-screen snow on a touch screen: half the pixels each way (a quarter of the work) - the flakes are soft dots
+    if (S.fixed && S.lowres) dpr = .5;
     if (w === S.w && h === S.h && dpr === S.dpr) return;
     S.w = w; S.h = h; S.dpr = dpr; S.cv.width = Math.round(w * dpr); S.cv.height = Math.round(h * dpr);
     var n = Math.round(Math.min(240, Math.max(50, w * h / 4200)) * S.dens);
@@ -923,7 +939,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   XM.sizeSnow = size;
   function breeze(t) { return 9 * Math.sin(t * 0.13) + 6 * Math.sin(t * 0.31 + 1.7) + 4 * Math.sin(t * 0.71 + 0.4); } // a slow, gusting wind (px/s)
   function draw(S, dt) {
-    var g = S.g, sp = flakeSprites(), w = S.w, h = S.h, t = performance.now() / 1000, wind = breeze(t);
+    var g = S.g, sp = S.rim && D.documentElement.getAttribute("data-sl-theme") !== "dark" ? rimSprites() : flakeSprites(), w = S.w, h = S.h, t = performance.now() / 1000, wind = breeze(t);
     g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); g.clearRect(0, 0, w, h);
     for (var i = 0; i < S.fl.length; i++) {
       var f = S.fl[i];
@@ -937,6 +953,8 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     }
     g.globalAlpha = 1;
   }
+  // (v6.78) the whole-screen snow holds still while the page scrolls, so the scroll gets the device's full attention
+  var lastScrollAt = -1e9;
   function frame(now) {
     raf = 0;
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
@@ -946,7 +964,10 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       // (v6.50: its cover is gone. 4 Dec 2026: no layout is read here any more - offsetParent made the browser lay out the page,
       // still arriving, on every frame of the opening; a cover that is hidden is reported off screen by its IntersectionObserver)
       if (!S.host.isConnected) { release(S); continue; }
-      if (!S.w) size(S); any = true; draw(S, dt); }
+      if (!S.w) size(S); any = true;
+      // (v6.78) the snow over the whole screen is drawn every other frame (30 a second is plenty for falling snow, and halves
+      // what it costs a tablet); its flakes still move by all the time that has passed
+      if (S.fixed) { S.acc = (S.acc || 0) + dt; if ((S.k = !S.k) || now - lastScrollAt < 180) continue; draw(S, S.acc); S.acc = 0; } else draw(S, dt); }
     if (any && !D.hidden && !still()) raf = requestAnimationFrame(frame); else last = 0;
   }
   function kick() { if (!raf && !still() && !D.hidden) { last = 0; raf = requestAnimationFrame(frame); } else if (still()) snows.forEach(function (S) { draw(S, 0); }); }
@@ -988,22 +1009,25 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   function sideMeasure() {
     if (XM.kind !== "xm-app" || !D.body) return;
     var col = D.querySelector(".sl-header") || D.getElementById("grid"); if (!col) return;
-    var r = col.getBoundingClientRect(), vw = D.documentElement.clientWidth, gl = Math.floor(r.left), gr = Math.floor(vw - r.right);
-    sideG = { l: gl, r: gr, on: r.width > 0 && Math.min(gl, gr) >= 56 };
+    // (v6.78, Eduardo: "Snakelist should snow everywhere so on the left and right, top all except the actual panels and
+    // buttons of snakelist inside") one snow layer over the whole screen, behind everything: it shows wherever the page's own
+    // background shows - beside the page, above it, between its panels - and never over a panel or a button. On every screen.
+    sideG = { on: true };
     sideApply();
   }
   function sideApply() {
     if (!sideG) return;
     if (!sideH) {
       if (!sideG.on) return;
-      sideH = ["l", "r"].map(function (k) {
+      sideH = ["all"].map(function (k) {
         var h = D.createElement("div"); h.className = "xm-side xm-side-" + k; h.setAttribute("aria-hidden", "true"); h.hidden = true; D.body.appendChild(h);
-        h.__S = makeSnow(h, { dens: .42, fixed: true, off: true }); return h;
+        // (fewer flakes on a touch screen - phones and tablets)
+        var coarse = matchMedia("(pointer: coarse)").matches;
+        h.__S = makeSnow(h, { dens: coarse ? .45 : .65, fixed: true, off: true, rim: true, lowres: coarse }); return h;
       });
       var hero = D.getElementById("sl-hero");
       if (hero && "IntersectionObserver" in window) new IntersectionObserver(function (es) { var e = es[es.length - 1]; sideHero = e.isIntersecting && e.intersectionRatio > .9; sideApply(); }, { threshold: [0, .9, 1] }).observe(hero);
     }
-    sideH[0].style.width = sideG.l + "px"; sideH[1].style.width = sideG.r + "px";
     sideH.forEach(function (h) { var o = !sideG.on || sideHero; if (h.hidden !== o) h.hidden = o; h.__S.off = o; });
     kick();
   }
@@ -1016,7 +1040,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
      depth), so after a scroll you are looking at other flakes, as if the snow filled the whole page. Only scrollY is read. */
   var sideSY = window.scrollY || 0;
   var sideRaf = 0;   // (v6.77, iPad lag: once per frame, however many scroll events the frame had)
-  window.addEventListener("scroll", function () { if (!sideRaf) sideRaf = requestAnimationFrame(sideScroll); }, { passive: true });
+  window.addEventListener("scroll", function () { lastScrollAt = performance.now(); if (!sideRaf) sideRaf = requestAnimationFrame(sideScroll); }, { passive: true });
   function sideScroll() {
     sideRaf = 0;
     var sy = window.scrollY || 0, d = sy - sideSY; sideSY = sy; if (!d || !sideH) return;

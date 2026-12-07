@@ -71,7 +71,8 @@ html.xm .xm-side { position: fixed; top: 0; bottom: 0; z-index: -1; pointer-even
 html.xm .xm-side-l { left: 0; } html.xm .xm-side-r { right: 0; }
 html.xm .xm-side[hidden] { display: none; }
 html.xm .xm-side .xm-snow { opacity: .85; }
-html.xm:not([data-sl-theme="dark"]) .xm-side .xm-snow { opacity: 1; filter: drop-shadow(0 0 1px rgba(34, 82, 56, .55)); }   /* (white on the pale page: a faint rim so it shows) */
+html.xm:not([data-sl-theme="dark"]) .xm-side .xm-snow { opacity: 1; }   /* (white on the pale page: the flakes carry their own faint rim, drawn once - v6.78) */
+html.xm .xm-side-all { left: 0; right: 0; }
 @media print { html.xm .xm-side { display: none; } }
 html.xm .sl-hero > .xm-deco { z-index: 0; }
 html.xm .sl-hero .hero-copy, html.xm .sl-hero .hero-below { z-index: 2; }
