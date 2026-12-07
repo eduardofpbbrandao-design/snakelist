@@ -51,7 +51,7 @@ body.xm-cabin-on #sl-hero, body.xm-cabin-on .hero-cue { display: none !important
 .xc-prompt.on { opacity: 1; }
 
 /* the fire: a few soft flames that sway slowly from their base; tapping the fireplace makes it flare up a little */
-.xc-fire { mix-blend-mode: screen; }
+.xc-fglow { mix-blend-mode: screen; }
 .xc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: xc-flick 1.7s ease-in-out infinite alternate; }
 .xc-f2 { animation-duration: 2.1s; animation-delay: -.6s; }
 .xc-f3 { animation-duration: 1.4s; animation-delay: -.3s; }
@@ -110,10 +110,11 @@ body.xm-cabin-on #sl-hero, body.xm-cabin-on .hero-cue { display: none !important
 /* today's present: a soft warm light on the floor under it and one small tag */
 .xc-halo { position: absolute; left: -45%; right: -45%; bottom: -14%; height: 46%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,140,.55), rgba(255,190,100,.18) 60%, rgba(255,190,100,0)); pointer-events: none; animation: xc-halo 3.4s ease-in-out infinite; }
 @keyframes xc-halo { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
-.xc-tag { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); display: grid; justify-items: center; gap: 1px; padding: 5px 12px 6px; border-radius: 12px; background: rgba(24,14,7,.84); border: 1px solid rgba(228,197,122,.65); color: #F6E7C4; font: 500 11.5px/1.2 Inter, sans-serif; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
-.xc-tag b { font: 700 13.5px/1.2 Inter, sans-serif; color: #FFE3A3; letter-spacing: .02em; }
-.xc-tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 8px; height: 8px; background: inherit; border: inherit; border-top: 0; border-left: 0; transform: translate(-50%, -4px) rotate(45deg); }
-.xc-pr.is-hero:not(.is-open) .xc-tag { background: rgba(24,14,7,.7); border-color: rgba(228,197,122,.35); }
+.xc-tag { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); display: grid; justify-items: center; gap: 1px; padding: 5px 13px 6px; border-radius: 14px; background: linear-gradient(#ff5f66, #e2283a); border: 2.5px solid #4a0a14; color: #fff; font: 600 11.5px/1.2 Inter, sans-serif; white-space: nowrap; pointer-events: none; box-shadow: 0 3px 0 #4a0a14, 0 6px 14px rgba(0,0,0,.3); text-shadow: 0 1px 0 rgba(74,10,20,.6); }
+.xc-tag b { font: 800 14px/1.2 Inter, sans-serif; color: #FFE58A; letter-spacing: .02em; }
+.xc-tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 9px; height: 9px; background: #e2283a; border: inherit; border-top: 0; border-left: 0; transform: translate(-50%, -4px) rotate(45deg); }
+.xc-pr.is-hero:not(.is-open) .xc-tag { background: rgba(40,22,12,.82); border-color: rgba(255,229,138,.55); box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.xc-pr.is-hero:not(.is-open) .xc-tag::after { background: rgba(40,22,12,.82); }
 @media (max-width: 760px) { .xc-tag { font-size: 11px; padding: 4px 10px 5px; } .xc-tag b { font-size: 12.5px; } }
 /* opening it: the present lifts a little and glows, then the calendar's reward card is shown */
 .xc-pr.is-unwrapping .xc-gpic { transform: translateY(-4%) scale(1.06); filter: brightness(1.35) drop-shadow(0 0 14px rgba(255,220,150,.9)); opacity: 0; transition: transform .7s ease, filter .5s ease, opacity .4s ease .5s; }

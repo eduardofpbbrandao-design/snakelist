@@ -576,20 +576,31 @@
     advent: { label: "Open the Advent calendar" }
   };
   function poly(pts) { return (pts || []).map(function (p) { return p[0] + "," + p[1]; }).join(" "); }
-  // the fire: thin tongues of flame rising off the logs (soft-edged, each swaying slowly from its own base)
+  // the fire: chunky cartoon flames (v6.76) - each tongue three bold bands of colour (red-orange, orange, yellow) with a
+  // thin dark-red ink line round it, like the rest of the room; each sways slowly from its own base
+  function flamePath(bx, y1, hw, h, ln) {
+    var tx = bx + ln, ty = y1 - h, f = function (v) { return v.toFixed(1); };
+    return "M" + f(bx - hw) + " " + f(y1) +
+      "C" + f(bx - hw * 1.3) + " " + f(y1 - h * .36) + " " + f(bx - hw * .55 + ln * .3) + " " + f(y1 - h * .56) + " " + f(bx - hw * .4 + ln * .45) + " " + f(y1 - h * .64) +
+      "C" + f(bx - hw * .15 + ln * .65) + " " + f(y1 - h * .78) + " " + f(tx - hw * .2) + " " + f(ty + h * .16) + " " + f(tx) + " " + f(ty) +
+      "C" + f(tx + hw * .3) + " " + f(ty + h * .3) + " " + f(bx + hw * .8 + ln * .3) + " " + f(y1 - h * .52) + " " + f(bx + hw * .5 + ln * .2) + " " + f(y1 - h * .4) +
+      "C" + f(bx + hw * 1.35) + " " + f(y1 - h * .3) + " " + f(bx + hw * 1.25) + " " + f(y1 - h * .06) + " " + f(bx + hw) + " " + f(y1) +
+      "Q" + f(bx) + " " + f(y1 + hw * .4) + " " + f(bx - hw) + " " + f(y1) + "Z";
+  }
   function flames() {
-    var f = LAY.fire || [1015, 630, 1185, 773], x0 = f[0], x1 = f[2], fw = x1 - x0, cx = (x0 + x1) / 2, y1 = f[3] - 24;
-    // [x offset (share of the opening's width), half width, height, lean, gradient]
-    var T = [[-.3, 9, 36, -3, "xc-flame"], [-.2, 12, 54, 2, "xc-flame"], [-.08, 15, 74, -4, "xc-flame"], [.04, 16, 86, 3, "xc-flame"], [.15, 13, 62, -2, "xc-flame"], [.27, 9, 40, 3, "xc-flame"],
-      [-.12, 8, 40, 2, "xc-flame2"], [.06, 9, 50, -2, "xc-flame2"], [.2, 6, 28, 1, "xc-flame2"], [-.02, 5, 24, 0, "xc-flame3"], [.1, 4, 18, 0, "xc-flame3"]];
+    var f = LAY.fire || [1015, 630, 1185, 773], x0 = f[0], x1 = f[2], fw = x1 - x0, cx = (x0 + x1) / 2, y1 = f[3] - 22;
+    // [x offset (share of the opening's width), half width, height, lean]; drawn back to front
+    var T = [[-.3, 15, 44, -5], [.29, 15, 48, 6], [-.15, 20, 70, -4], [.15, 19, 66, 5], [.01, 24, 84, 2]];
     var tongues = T.map(function (t, i) {
-      var bx = cx + t[0] * fw, hw = t[1], h = t[2], ln = t[3], tx = bx + ln, ty = y1 - h;
-      var d = "M" + (bx - hw).toFixed(1) + " " + y1 + "C" + (bx - hw * 1.1).toFixed(1) + " " + (y1 - h * .45).toFixed(1) + " " + (tx - hw * .25).toFixed(1) + " " + (y1 - h * .7).toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1) +
-        "C" + (tx + hw * .3).toFixed(1) + " " + (y1 - h * .66).toFixed(1) + " " + (bx + hw * 1.15).toFixed(1) + " " + (y1 - h * .42).toFixed(1) + " " + (bx + hw).toFixed(1) + " " + y1 + "Z";
-      return '<path class="xc-fl xc-f' + (i % 5 + 1) + '" d="' + d + '" fill="url(#' + t[4] + ')"/>';
+      var bx = cx + t[0] * fw, hw = t[1], h = t[2], ln = t[3];
+      return '<g class="xc-fl xc-f' + (i % 5 + 1) + '">' +
+        '<path d="' + flamePath(bx, y1, hw, h, ln) + '" fill="#ff5a24" stroke="#9e1f12" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<path d="' + flamePath(bx, y1, hw * .7, h * .74, ln * .7) + '" fill="#ff9d1e"/>' +
+        '<path d="' + flamePath(bx, y1, hw * .42, h * .46, ln * .4) + '" fill="#ffd84a"/>' +
+        '<ellipse cx="' + bx.toFixed(1) + '" cy="' + (y1 - h * .1).toFixed(1) + '" rx="' + (hw * .26).toFixed(1) + '" ry="' + (h * .12).toFixed(1) + '" fill="#fff6c8"/></g>';
     }).join("");
-    return '<g class="xc-fire" aria-hidden="true"><ellipse class="xc-fglow" cx="' + cx + '" cy="' + (y1 - 26) + '" rx="' + (fw * .62).toFixed(1) + '" ry="62" fill="url(#xc-fglowg)"/>' +
-      '<g filter="url(#xc-fblur)">' + tongues + '</g><ellipse cx="' + cx + '" cy="' + (y1 + 4) + '" rx="' + (fw * .36).toFixed(1) + '" ry="6" fill="url(#xc-embg)"/><g class="xc-sparks"></g></g>';
+    return '<g class="xc-fire" aria-hidden="true"><ellipse class="xc-fglow" cx="' + cx + '" cy="' + (y1 - 30) + '" rx="' + (fw * .66).toFixed(1) + '" ry="70" fill="url(#xc-fglowg)"/>' +
+      tongues + '<ellipse cx="' + cx + '" cy="' + (y1 + 4) + '" rx="' + (fw * .38).toFixed(1) + '" ry="7" fill="url(#xc-embg)"/><g class="xc-sparks"></g></g>';
   }
   function scene() {
     var W = LAY.win || [189, 283, 427, 548], snow = "", i;
@@ -600,11 +611,7 @@
     var glows = Object.keys(gl).map(function (k) { return '<div class="xc-glow xc-glow-' + k + '" style="' + box(gl[k].r) + ";" + atlasBg("xmas-cabin-glow.webp", GA, gl[k].a) + '" aria-hidden="true"></div>'; }).join("");
     var m = LAY.mantel || [922, 514, 1294, 514];
     var svgDefs = '<defs>' +
-      '<filter id="xc-fblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
-      '<linearGradient id="xc-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".35" stop-color="#ff7a1c" stop-opacity=".85"/><stop offset=".75" stop-color="#d9440f" stop-opacity=".45"/><stop offset="1" stop-color="#a8300a" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="xc-flame2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="xc-flame3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></linearGradient>' +
-      '<radialGradient id="xc-fglowg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a2c" stop-opacity=".32"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="xc-fglowg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb040" stop-opacity=".42"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="xc-embg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf6a"/><stop offset=".6" stop-color="#ff6a14" stop-opacity=".7"/><stop offset="1" stop-color="#ff6a14" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="xc-bulb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
     return '<div class="xc-scene">' +
@@ -669,6 +676,12 @@
     }
     return out;
   }
+  // one fairy light, cartoon style (v6.76): a little dark cap and a round glowing bulb with an ink line and a shine
+  function bulb(x, y, r, c) {
+    return '<rect x="' + (x - r * .32).toFixed(1) + '" y="' + (y - r * .62).toFixed(1) + '" width="' + (r * .64).toFixed(1) + '" height="' + (r * .5).toFixed(1) + '" rx="' + (r * .14).toFixed(1) + '" fill="#2f4a2a"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y + r * .22).toFixed(1) + '" rx="' + (r * .58).toFixed(1) + '" ry="' + (r * .78).toFixed(1) + '" fill="' + c + '" stroke="rgba(50,22,8,.6)" stroke-width="1.1"/>' +
+      '<ellipse cx="' + (x - r * .2).toFixed(1) + '" cy="' + (y + r * .02).toFixed(1) + '" rx="' + (r * .16).toFixed(1) + '" ry="' + (r * .28).toFixed(1) + '" fill="#fff" opacity=".9"/>';
+  }
   function renderTree() {
     if (!C.root) return;
     ensureDefs();
@@ -683,7 +696,7 @@
       if (i % 2 || p[1] < T.top + 22 || p[1] > T.base - 8) return "";
       if (placed.some(function (o) { return Math.abs(o.x - p[0]) < 14 * SC && p[1] > o.y - 12 && p[1] < o.y + 26 * SC; })) return "";
       var c = lc[n++ % lc.length], r = (6 + (p[1] - T.top) / (T.base - T.top) * 3).toFixed(1);
-      return '<g class="xc-tl' + (tw && n % 3 === 0 ? " xc-tw" : "") + '" style="--dl:-' + ((i * .37) % 4).toFixed(2) + 's"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * 2.6).toFixed(1) + '" fill="url(#xc-bulb)" opacity=".38" style="color:' + c + '"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * .62).toFixed(1) + '" fill="' + c + '"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * .3).toFixed(1) + '" fill="#fff" opacity=".85"/></g>';
+      return '<g class="xc-tl' + (tw && n % 3 === 0 ? " xc-tw" : "") + '" style="--dl:-' + ((i * .37) % 4).toFixed(2) + 's"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * 2.6).toFixed(1) + '" fill="url(#xc-bulb)" opacity=".38" style="color:' + c + '"/>' + bulb(p[0], p[1], +r, c) + "</g>";
     }).join("");
     q(".xc-items").innerHTML = placed.map(function (p) {
       var it = p.it, g = it.kind === "ball" ? ball(it.c, ballR(p.y) / SC, it.frost, 1) : it.kind === "bow" ? '<g transform="translate(0 6)">' + bow("#A92E3E", "#7c1d2b") + "</g>" : ORN[it.k]();
