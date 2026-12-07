@@ -1258,3 +1258,16 @@ html.sl-calm .sl-ev-dlg .sl-achbox, html.sl-calm .xm-panel, html.sl-calm #xm-toa
   .sl-ev-xn:active { transform: translateY(-1px) scale(1.01); transition-duration: .08s; }
 }
 html.sl-calm .sl-ev-xn:hover { transform: none; }
+
+/* v6.75 (Eduardo: "the scrollwheel shouldn't be going up and down by itself when you open a present, it's too glitchy"):
+   the reward card's turning light rays were a 560 px wheel turning inside the card, and its corners poked out past the
+   card's bottom as it turned - the card (which scrolls when it is taller than the screen) kept getting a scrollbar that
+   moved up and down and went away. Now the rays sit in a still frame exactly the card's size that cuts them off; only
+   the wheel inside it turns, so nothing ever reaches past the card. */
+.sl-ev-rv-card > .sl-ev-rv-rays { position: absolute; inset: 0; left: 0; top: 0; width: auto; height: auto; margin: 0; overflow: hidden;
+  border-radius: inherit; background: none; animation: none; -webkit-mask: none; mask: none; pointer-events: none; }
+.sl-ev-rv-card > .sl-ev-rv-rays::before { content: ""; position: absolute; left: 50%; top: 40%; width: 560px; height: 560px; margin: -280px; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255,230,140,.8) 0 8deg, transparent 8deg 20deg); animation: sl-ev-spin 14s linear infinite;
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 65%); mask: radial-gradient(circle, #000 20%, transparent 65%); }
+@media (prefers-reduced-motion: reduce) { .sl-ev-rv-card > .sl-ev-rv-rays::before { animation: none; } }
+html.sl-calm .sl-ev-rv-card > .sl-ev-rv-rays::before { animation: none; }

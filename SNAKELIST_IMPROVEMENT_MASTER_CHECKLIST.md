@@ -467,3 +467,10 @@ Owners: DESIGN, MAP, OPEN, 3D, XMAS, NY, PLUS, FEAT, VID helpers. Statuses: NOT 
 | C12 | Preserve Advent claims, streaks, rewards, subscriptions, storage keys | DONE: no key renamed (sl-xmas-cabin-state, sl-ev-advent:*); test seeds a state with an unknown field and checks every field survives (PASS); presents use the calendar's own claim | tests/cabin-v672.js |
 | C13 | Tests | DONE: tests/cabin-v672.js 69 PASS 0 FAIL; christmas-r4 77 PASS (section 5 + the calendar's Cabin sentence updated for removed behaviour); xmas-h12-h15 22 PASS (one earlier run had 2 two-tab FAILs that did not repeat in 2 reruns - timing); events.js all passed (Cabin section updated: the Cabin's Advent button was removed on purpose); no-hover-motion: Cabin PASS, main page FAIL on .sl-ev-xn countdown tiles (events.css, not touched here) | tests/ |
 | C14 | Version bump, deploy, artifact | TO DO by whoever merges (not done here on purpose) | - |
+
+## 7 Dec
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| D1 | "the scrollwheel shouldn't be going up and down by itself when you open a present, its too glitchy" | DONE v6.75: measured - the reward card (overflow-y:auto) got a scrollbar whose size changed every frame because the 560px turning rays poked past its bottom (scrollHeight 585-629 vs 581). Rays now turn inside a still clip frame (events.css end). Re-measured with real scrollbars: card never scrollable while opening, page scrollY unchanged | events/events.css |
+| D2 | "make the stocking on logo slightly bigger to be the size of the snakelist check" | DONE v6.75: STK_K 0.455 -> 0.51; checked by eye against the real tick outline overlaid (toe reaches the short arm end); phone 390px no sideways scroll | tools/christmas_art.py |

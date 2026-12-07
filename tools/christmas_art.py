@@ -490,7 +490,7 @@ def stocking_tick(outline=None, p="xms", tick=None):
             '<g transform="translate(%s %s) scale(-%s %s)">' % (_f1(2 * k * STK_W), "%.2f" % (3.9 - 69 * k), "%.4f" % (k * STK_W), k) +
             cabin_stocking_g("stock-plain", STK_LOGO_BODY) +
             '</g></g></g>')
-STK_K = 0.455
+STK_K = 0.51
 # (v6.68, Eduardo: "make the stocking less thick") the stocking's width as a part of its height scale: slimmer, same length
 STK_W = 0.74
 # (v6.72, Eduardo: "make the curve of the stocking in the logo when the thing curves be less fat, make the end of it
