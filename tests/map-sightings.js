@@ -335,9 +335,10 @@ async function route(r) {
   ({ ctx, p, errs } = await run({ width: 1280, height: 900 }, 'light'));
   await p.fill('#heat-search', 'Portugal'); await p.waitForTimeout(1500); await p.keyboard.press('Escape');
   let sub = await p.evaluate(() => document.getElementById('cp-sub').textContent);
-  ok(/^10 living species recorded here/.test(sub) && /1 fossil or extinct listed apart/.test(sub), 'Portugal: 10 living species, the fossil listed apart (' + sub + ')');
+  // (v6.78, M11: the line under the name is now "10 species (range records, not sightings)", the fossil line under it)
+  ok(/^10 species \(range records, not sightings\)/.test(sub) && /1 fossil or extinct listed apart/.test(sub), 'Portugal: 10 living species, the fossil listed apart (' + sub + ')');
   ok(await p.evaluate(() => { const g = document.querySelector('#cp-list .cp-gone[data-sp="portugalophis-lignites"]'); const main = [].slice.call(document.querySelectorAll('#cp-list .cp-sp:not(.cp-gone)')).some(r => r.dataset.sp === 'portugalophis-lignites'); return !!g && !main && /Fossil and extinct/.test(document.querySelector('.cp-gone-h').textContent); }), 'Portugalophis lignites is only in the labelled fossil section');
-  ok(/living species/.test(await p.evaluate(() => document.getElementById('heat-caption').textContent)), 'the caption says living species');
+  ok(/10 species \(range records, not sightings\) · 1 fossil or extinct listed apart/.test(await p.evaluate(() => document.getElementById('heat-caption').textContent)), 'the caption gives the living count, its note and the fossil apart');
   await p.evaluate(() => document.getElementById('see-search-cities').click()); await p.waitForTimeout(1500);
   const rk = await p.evaluate(() => ({ most: !!document.querySelector('#cp-list [data-rank="most"]'), fewest: (document.querySelector('#cp-list [data-rank="fewest"]') || {}).innerText || '', sub: document.getElementById('cp-sub').textContent, porto: ([].find.call(document.querySelectorAll('#cp-list > .cp-row'), r => /^Porto\b/.test(r.innerText)) || {}).innerText || '' }));
   ok(rk.most && /Fewest species \((\d+)\)/.test(rk.fewest) && +rk.fewest.match(/\((\d+)\)/)[1] > 0, 'cities: Most and Fewest (fewest is positive): ' + rk.fewest.split('\n')[0]);

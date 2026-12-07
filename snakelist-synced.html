@@ -1243,6 +1243,11 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
      #6fbf8a on the dark green one (about 2.5:1): now #4b7650 by day (5:1) and #b5dcb0 at night (5:1) */
   .country-panel .cp-sub { color: #4b7650; }
   [data-sl-theme="dark"] .country-panel .cp-sub { color: #b5dcb0; }
+  /* v6.78: the count under the name ("429 species") a little stronger, its note in brackets beside it, the rest below */
+  .cp-sub .cp-count b { font-weight: 700; font-size: 13px; }
+  .cp-sub .cp-count-note { font-size: 11px; }
+  .cp-sub .cp-sub-more { display: block; margin-top: 3px; }
+  .cp-sub .cp-sep { display: none; }
   .cp-page { display: inline-block; margin: -6px 0 12px; font: 600 13px 'Inter', sans-serif; color: var(--map-on, #58b351); text-decoration: none; }
   .cp-page:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cp-page[hidden] { display: none; }
@@ -17747,7 +17752,6 @@ window.SL_GEO_READY = new Promise(function (res) {
     drawIslands(toFlat);
     if (statesMode && !areaShow) drawCountryProvinces(toFlat, statesMode);
     lyrEnd();
-    drawPickRing(toFlat);
     if (areaShow) placeAreaKey();
     drawContinentShow(toFlat);
     // the close-up's town names and its credit - and with land coloured in (heatmap, habitats, a range, a picked
@@ -17791,7 +17795,6 @@ window.SL_GEO_READY = new Promise(function (res) {
       drawIslands(to);
       if (statesMode && !areaShow) drawCountryProvinces(to, statesMode);
       lyrEnd();
-      drawPickRing(to);
       drawContinentShow(to);
       ctx.restore();
       drawPins();
@@ -19116,18 +19119,30 @@ window.SL_GEO_READY = new Promise(function (res) {
       // no sourced species for this state yet - reads as plain unhighlighted land rather than
       // stretching the gradient down to a misleadingly "some, but very few" light green
       ctx.fillStyle = n > 0 ? (heatOn ? window.SL_HEAT_COLOR(0.06 + 0.94 * Math.log(1 + n) / Math.log(1 + Math.max(1, maxN))) : stateShadeColor(maxN ? n / maxN : 0)) : NO_SPECIES_COLOR; // "No species recorded": one solid grey, never white or see-through
-      // one state tapped: G21 (Eduardo, 5 Dec 2026: "do not stop showing the colours of the states") - it keeps its own
-      // shade like every other state (F7: the others keep theirs too); drawPickRing() gives it a bright border instead
+      // one state tapped: it takes the picked green (F7, Eduardo: the others keep their own colours - they used to
+      // turn plain grey land, or go under a grey wash with the heatmap on)
+      // v6.78 (Eduardo, 7 Dec 2026: "make it show how it used to before it had orange lights on the click and really thick
+      // border"): the v6.64 look is back - the G21 gold border (v6.65) and its v6.68 cased line are gone
+      if (fade && !heatOn && s === pickedProvince) ctx.fillStyle = mapOnColor();
       if (path) ctx.fill(path); else ctx.fill();
       if (it && lines) lines.addPath(stateOnScreen(it, lvl, M, true));
       else { ctx.strokeStyle = STATE_LINE(false); ctx.lineWidth = lineW(1); if (it) ctx.stroke(stateOnScreen(it, lvl, M, true)); else ctx.stroke(); }
     });
     if (lines) lineStroke(1, lines, clip, STATE_LINE(false));
-    // (the clicked state: no wash over its colour any more - its bright border is drawn by drawPickRing(), on top of
-    // everything, G21; the state lines under that border are taken out so they don't show through it)
+    // the clicked state gets a thin line in the bright green the Seen styling lifts to -
+    // light enough to read on dark-green states too. Drawn last so no neighbour paints over it.
     if (fade) {
-      var pit = pp && pp.items[list.indexOf(pickedProvince)];
-      if (pit) lyrErase(1, stateOnScreen(pit, lvl, M, 2), 2, clip);
+      var lift = css.getPropertyValue("--chip-lift").trim() || "#7fc266";
+      var pit = pp && pp.items[list.indexOf(pickedProvince)], pk = pit ? stateOnScreen(pit, lvl, M, false) : null;
+      if (!pk) { ctx.beginPath(); traceStateRings(to, pickedProvince); }
+      // a bright green wash over its own colour, then the thin line on top
+      ctx.globalAlpha = 0.3;
+      ctx.fillStyle = lift;
+      if (pk) ctx.fill(pk); else ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = lift;
+      ctx.lineWidth = 2;
+      if (pk) { var pkl = stateOnScreen(pit, lvl, M, 2); ctx.stroke(pkl); lyrErase(1, pkl, 2, clip); } else ctx.stroke();
     }
     ctx.restore();
     // the coast once more, on top: clipped to it, the states end in a clean, even edge - round
@@ -19136,44 +19151,15 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (!strokeBigRings(function (r) { return !!ccs[r.code]; }, 12, clip)) lineStroke(0, countryClip(cc, M, true), clip); }
   }
 
-  // G21 (Eduardo, 5 Dec 2026: "when clicking a region ... keep the colours and change the clicked region's border to a
-  // more vibrant colour so you know you clicked it - same for a clicked country"): the place clicked most recently - the
-  // tapped state, or else the picked country - gets one bright gold border (a dark edge under it so it reads on pale and
-  // dark greens, on the heatmap and on the satellite photo), drawn last so nothing covers it. Its colour is left alone.
-  // (not while a snake's range shows: only that range is marked then, as before)
-  // v6.68 (Eduardo: "when clicking a country the border should not be thick and yellow"): a thin, clean line in the map's own
-  // colours instead - SnakeList's dark green edged in white on the light plain map; near-white edged in dark green on the
-  // dark map, the heatmap's greens and the satellite photo (a little wider than their own fine white borders). About 1.5-2
-  // px, the same at every zoom.
-  var PICK_COLS = { light: { core: "#1b412b", edge: "rgba(250,252,246,0.95)" }, dark: { core: "#f6faf1", edge: "rgba(0,14,6,0.72)" } };
-  function pickCols() { return PICK_COLS[document.documentElement.getAttribute("data-sl-theme") === "dark" || window.SL_HEAT_LINE || window.SL_MAP_SAT || OVB ? "dark" : "light"]; }
-  var PICK_RING = PICK_COLS.light.core;
-  var _prBox = { c: null, b: null };
-  function drawPickRing(to) {
-    if (areaShow || !POLY || !POLY.length) return;
-    var P = null, traced = false;
-    if (statesMode && pickedProvince && pickedProvince.rings) {
-      var plist = statesMode === "us" ? US_STATES : (getCountryProvinces()[statesMode] || []), pp = provPaths(statesMode);
-      var it = pp && pp.items[plist.indexOf(pickedProvince)];
-      if (it) P = stateOnScreen(it, detailLevel(), viewMatrix(), 2);
-      else { ctx.beginPath(); traceStateRings(to, pickedProvince); traced = true; }
-    } else if (selected) {
-      var vb = flatBox(), bx = _prBox.c === selected ? _prBox.b : (_prBox = { c: selected, b: countryBox(selected) }).b, tiny = !bx || (bx[1] - bx[0]) / 360 * vb[2] < 24;
-      shapePath(to, function (r) { return (r.code === selected || ENCLAVE[r.code] === selected) && (tiny || (r.e - r.w) / 360 * vb[2] > 8); }, Math.max(1, Math.round((dragging ? 8 : 3) / fz)), true);
-      P = LASTP; traced = !P;
-    } else return;
-    if (!P && !traced) return;
-    var w = lineW(0), pc = pickCols();
-    ctx.save();
-    ctx.lineJoin = "round"; ctx.lineCap = "round";
-    ctx.strokeStyle = pc.edge; ctx.lineWidth = w + 2.2;
-    if (P) ctx.stroke(P); else ctx.stroke();
-    ctx.strokeStyle = pc.core; ctx.lineWidth = w + (pc === PICK_COLS.dark ? 0.9 : 0.6);
-    if (P) ctx.stroke(P); else ctx.stroke();
-    ctx.restore();
-  }
-  window.SL_MAP_PICK_RING = PICK_RING; // (the map tests look for this colour)
-  window.SL_MAP_PICK_COLS = PICK_COLS; window.SL_MAP_PICK_CORE = function () { return pickCols().core; };
+  // v6.78 (Eduardo, 7 Dec 2026: "when you click a country or whatever in map make it show how it used to before it had orange
+  // lights on the click and really thick border"): the extra border drawn over the picked place - G21's bright gold one
+  // (v6.65) and the v6.68 dark-and-white cased line that replaced it - is gone. A picked country is drawn as in v6.64: its
+  // fill in the picked green and the map's own border line, a touch wider, in SnakeList green (borders()); a tapped state
+  // the picked green with a thin light-green line (drawCountryProvinces()). For the tests: the picked country's line now.
+  window.SL_MAP_PICK_LINE = function () {
+    var sat = !!(window.SL_MAP_SAT || OVB), dark = document.documentElement.getAttribute("data-sl-theme") === "dark";
+    return { color: sat ? null : dark ? "rgba(225,245,215,0.8)" : "#3f7d43", width: lineW(0) + 0.55, ring: false };
+  };
 
   // which of the shown states/provinces holds this lon/lat (even-odd, so holes such as
   // Brasilia's district inside Goias go to the right state)
@@ -20063,6 +20049,17 @@ window.SL_GEO_READY = new Promise(function (res) {
         return '<div class="cp-row cp-sp cp-gone" data-sp="' + attrEsc(sp.id) + '">' + photoBtn(sp) + "<b>" + sp.name + '</b><i>' + sp.sci + '</i><span class="cp-gone-tag">' + (sp.gone === "fossil" ? "Fossil" : "Extinct") + "</span></div>";
       }).join("");
   }
+  // v6.78 (Eduardo, 7 Dec 2026: "Snakelist should say how many species the country has below the country name ... and
+  // next to it in brackets it is recorded not confirmed or something like that"): the line under a clicked country's or
+  // state's name starts with the count ("429 species") and a short note on what it counts. The lists come from
+  // SnakeList's range records - each species' recorded countries and states (and records of snakes people brought in) -
+  // not from sightings checked at that place, so the note says so. Anything else (invasive, fossil) follows on its own line.
+  var CP_COUNT_NOTE = "(range records, not sightings)";
+  function setCpCount(n, label, more) {
+    var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    document.getElementById("cp-sub").innerHTML = '<span class="cp-count"><b>' + e(n.toLocaleString() + " " + label) + '</b> <span class="cp-count-note">' +
+      e(CP_COUNT_NOTE) + "</span></span>" + (more ? '<span class="cp-sub-more"><span class="cp-sep"> · </span>' + e(more) + "</span>" : ""); // (the hidden dot: the line read as text, e.g. the search caption, keeps a gap)
+  }
   // the living species a country's panel lists: its own (fossil and extinct apart) plus the ones people
   // brought there - kept to the map's filters unless noFilter (the "most species" list under the map)
   function countryLiving(code, noFilter) {
@@ -20102,11 +20099,9 @@ window.SL_GEO_READY = new Promise(function (res) {
     // fossil and extinct snakes recorded here: listed apart, never in the count (v4.62)
     var gone = ((GONE_BYCODE && GONE_BYCODE[code]) || []).filter(function (sp) { return !MFSET || MFSET[sp.id]; });
     var nInt = extra.length;
-    document.getElementById("cp-sub").textContent = !total && NO_SNAKES[code]
-      ? "Snake-free"
-      : (MFSET ? total + " living species matching your filters" : total + (total === 1 ? " living species recorded here" : " living species recorded here")) +
-        (nInt ? " (including " + nInt + " invasive)" : "") +
-        (gone.length ? " · " + gone.length + " fossil or extinct listed apart" : "");
+    if (!total && NO_SNAKES[code]) document.getElementById("cp-sub").textContent = "Snake-free";
+    else setCpCount(total, MFSET ? "species matching your filters" : "species",
+      [nInt ? "Including " + nInt + " invasive" : "", gone.length ? gone.length + " fossil or extinct listed apart" : ""].filter(Boolean).join(" · "));
     var rows = list.map(function (sp) { return [sp, false]; }).concat(extra.map(function (sp) { return [sp, true]; }));
     rows.sort(function (a, b) { return a[0].name.localeCompare(b[0].name); });
     // for the US, sourced state-level range beats the blanket country - the same states
@@ -20769,9 +20764,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     // come up as "possible" (recorded elsewhere in the country), or, where the country has none, that is said plainly
     var cName = NAME[cc] || TITLE[cc] || cc.toUpperCase(), elsewhere = [];
     if (!rows.length) elsewhere = ((BYCODE && BYCODE[cc]) || []).filter(function (sp) { return !sp.gone && (!MFSET || MFSET[sp.id]); }).sort(function (a, b) { return a.name.localeCompare(b.name); });
-    document.getElementById("cp-sub").textContent = rows.length
-      ? rows.length + (rows.length === 1 ? " living species recorded here" : " living species recorded here") + (nIntro ? " (including " + nIntro + " invasive)" : "")
-      : elsewhere.length ? "None recorded in " + place + " itself · " + elsewhere.length + " possible (recorded elsewhere in " + cName + ")"
+    if (rows.length) setCpCount(rows.length, "species", nIntro ? "Including " + nIntro + " invasive" : "");
+    else document.getElementById("cp-sub").textContent = elsewhere.length ? "None recorded in " + place + " itself · " + elsewhere.length + " possible (recorded elsewhere in " + cName + ")"
       : "No snakes recorded in " + place + " · " + cName + " has no native land snakes in SnakeList's records";
     document.getElementById("cp-list").innerHTML = rows.length ? rows.map(function (r) {
       return '<div class="cp-row cp-sp' + (r[1] ? " cp-intro" : "") + '" data-sp="' + attrEsc(r[0].id) + '">' + photoBtn(r[0]) + "<b>" + r[0].name + "</b><i>" + r[0].sci + "</i></div>";

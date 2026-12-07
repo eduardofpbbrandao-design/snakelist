@@ -6,8 +6,10 @@
 //  G20 - clicking something new hides what was clicked before: islands shown, then a country tapped -> the islands go;
 //        a snake's colours (Show colours), then See states / See islands -> the colours go; Show colours with the Species
 //        heatmap or Habitats on -> that layer is switched off (they are never drawn together, so its button can't stay "on").
-//  G21 - a tapped state keeps its species-count shade (it used to turn the picked green) and gets a bright gold border;
-//        a picked country gets the same border, over its colour (the heatmap's shade is kept too).
+//  G21 - (v6.78, M10: undone at Eduardo's request, 7 Dec 2026 - "make it show how it used to before it had orange lights on the
+//        click and really thick border") a tapped state is drawn as in v6.64 again: the picked green with a thin light-green
+//        line, its neighbours keep their shades; a picked country has no extra border ring; no gold/orange anywhere; with the
+//        heatmap on a picked country still keeps its heatmap shade.
 // Desktop light, then a phone in dark mode. Outside sites are blocked (none are needed).
 const { chromium, devices } = require('/opt/node22/lib/node_modules/playwright');
 const PORT = process.env.PORT || 8766, BASE = 'http://localhost:' + PORT + '/';
@@ -47,19 +49,22 @@ const px = (p, lon, lat) => p.evaluate(([lon, lat]) => {
   const x = Math.round((b[0] + (lon + 180) / 360 * b[2]) * k), y = Math.round((b[1] + (90 - lat) / 180 * b[3]) * k);
   return Array.from(c.getContext('2d').getImageData(x, y, 1, 1).data.slice(0, 3));
 }, [lon, lat]);
-// how many pixels of the picked place's border are inside a lon/lat box (v6.68: a thin line in the map's own colours - the
-// core colour for the current map, SL_MAP_PICK_CORE - not the thick gold one)
-const gold = (p, w, e, s, n) => p.evaluate(([w, e, s, n]) => {
-  const C = window.SL_MAP_PICK_CORE();
-  const cr = parseInt(C.slice(1, 3), 16), cg = parseInt(C.slice(3, 5), 16), cb = parseInt(C.slice(5, 7), 16);
+// how many pixels inside a lon/lat box are of one kind: 'lift' - the tapped state's thin line (--chip-lift, v6.64 look),
+// 'orange' - gold/orange (the G21 ring was #ffc81e)
+const count = (p, kind, w, e, s, n) => p.evaluate(([kind, w, e, s, n]) => {
+  const L = (getComputedStyle(document.documentElement).getPropertyValue('--chip-lift').trim() || '#7fc266');
+  const cr = parseInt(L.slice(1, 3), 16), cg = parseInt(L.slice(3, 5), 16), cb = parseInt(L.slice(5, 7), 16);
   const c = document.getElementById('globe'), b = window.SL_MAP_BOX(), k = c.width / c.clientWidth;
   const X = l => Math.round((b[0] + (l + 180) / 360 * b[2]) * k), Y = l => Math.round((b[1] + (90 - l) / 180 * b[3]) * k);
   const x0 = Math.max(0, X(w)), x1 = Math.min(c.width, X(e)), y0 = Math.max(0, Y(n)), y1 = Math.min(c.height, Y(s));
   if (x1 <= x0 || y1 <= y0) return 0;
   const d = c.getContext('2d').getImageData(x0, y0, x1 - x0, y1 - y0).data; let g = 0;
-  for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - cr) < 8 && Math.abs(d[i + 1] - cg) < 8 && Math.abs(d[i + 2] - cb) < 8) g++;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], gg = d[i + 1], bl = d[i + 2];
+    if (kind === 'lift' ? Math.abs(r - cr) < 10 && Math.abs(gg - cg) < 10 && Math.abs(bl - cb) < 10 : r > 190 && gg > 90 && gg < 215 && bl < 110 && r - bl > 120) g++;
+  }
   return g;
-}, [w, e, s, n]);
+}, [kind, w, e, s, n]);
 const close = (a, b, t) => a.every((v, i) => Math.abs(v - b[i]) <= (t || 6));
 // what is under the map: the top-countries list showing, or another panel there
 const under = p => p.evaluate(() => {
@@ -148,43 +153,42 @@ async function run(phone, theme) {
   await p.click('#cp-close'); await p.waitForTimeout(500);
   await tapLL(p, -20, 40);
 
-  // ---- G21: the tapped state keeps its colour and gets the gold border
+  // ---- G21 undone (v6.78, M10): the tapped state as in v6.64 - the picked green, a thin light-green line, no gold/orange
   await p.evaluate(() => window.SL_FLY_BOX(-75, -30, -35, 6)); await p.waitForTimeout(1200);
   await tapLL(p, -50, -10);
   await p.click('#see-provinces'); await p.waitForTimeout(2200);
   const SP = [-48.6, -22.4], MG = [-44.6, -18.4];
   const sp0 = await px(p, ...SP), mg0 = await px(p, ...MG);
-  // (inland box on São Paulo's borders with Minas Gerais / Mato Grosso do Sul - Brazil itself is still picked, so its coast is gold)
+  // (inland box on São Paulo's borders with Minas Gerais / Mato Grosso do Sul)
   const SPIN = [-53.2, -47, -22.6, -19.4];
-  ok(await gold(p, ...SPIN) < 15, 'Brazil\'s states, none tapped: no gold border round São Paulo yet');
+  const l0 = await count(p, 'lift', ...SPIN);
   await tapLL(p, ...SP);
   ok(await title(p) === 'São Paulo', 'São Paulo tapped');
-  const sp1 = await px(p, ...SP), mg1 = await px(p, ...MG), on = await p.evaluate(() => document.documentElement.getAttribute('data-sl-theme') === 'dark' ? [189, 238, 165] : [116, 179, 102]);
-  ok(close(sp0, sp1, 8), 'São Paulo keeps its own shade (before ' + sp0 + ', after ' + sp1 + ')');
-  ok(!close(sp1, on, 10) || close(sp0, on, 10), 'it is not painted the picked green');
-  ok(close(mg0, mg1, 8), 'Minas Gerais next to it keeps its shade too');
-  const g1 = await gold(p, ...SPIN);
-  ok(g1 > 40, 'São Paulo has the bright gold border (' + g1 + ' gold pixels)');
-  ok(await gold(p, -70, -58, -8, -2) < 10, 'no gold anywhere else (Amazonas, not tapped)');
+  const sp1 = await px(p, ...SP), mg1 = await px(p, ...MG);
+  ok(!close(sp0, sp1, 8), 'São Paulo takes the picked green again, as in v6.64 (before ' + sp0 + ', after ' + sp1 + ')');
+  ok(close(mg0, mg1, 8), 'Minas Gerais next to it keeps its shade');
+  const l1 = await count(p, 'lift', ...SPIN);
+  ok(l1 > l0 + 20, 'São Paulo has its thin light-green line (' + l0 + ' -> ' + l1 + ' pixels of it)');
+  ok(await count(p, 'orange', -75, -33, -35, 6) === 0, 'no gold/orange anywhere round Brazil');
   await shot('g21-sao-paulo');
-  ok(await p.evaluate(() => { const c = window.SL_MAP_PICK_COLS; return window.SL_MAP_PICK_RING === c.light.core && !/ffc81e/i.test(JSON.stringify(c)); }), 'one border colour for a picked place, in the map\'s own colours (no yellow)');
+  ok(await p.evaluate(() => !window.SL_MAP_PICK_COLS && !window.SL_MAP_PICK_RING && window.SL_MAP_PICK_LINE && !window.SL_MAP_PICK_LINE().ring), 'no extra pick ring any more (the G21 / v6.68 ring is gone)');
   await p.click('#see-provinces'); await p.waitForTimeout(1200);
-  // a picked country, heatmap on: its heatmap shade stays and it gets the border
+  // a picked country, heatmap on: its heatmap shade stays, nothing gold/orange
   await p.click('#cp-close'); await p.waitForTimeout(500);
   await tapLL(p, -20, -40);
   await p.click('#hm-toggle'); await p.waitForTimeout(1600);
   if (phone) await p.evaluate(() => { const c = document.querySelector('#hm-collapse'); if (c && c.getAttribute('aria-expanded') !== 'false') c.click(); });
   await p.waitForTimeout(500);
-  const br0 = await px(p, -55, -12);
+  // (its shade is read in Amazonas, away from the tap: on a phone the picked country's name label is drawn over -55,-12)
+  const br0 = await px(p, -63, -5);
   await tapLL(p, -55, -12);
-  const br1 = await px(p, -55, -12);
+  const br1 = await px(p, -63, -5);
   ok(await title(p) === 'Brazil', 'heatmap on: Brazil tapped');
   ok(close(br0, br1, 8), 'Brazil keeps its heatmap shade (before ' + br0 + ', after ' + br1 + ')');
-  const gb = await gold(p, -75, -33, -35, 6);
-  ok(gb > 150, 'and gets the gold border (' + gb + ' gold pixels)');
+  ok(await count(p, 'orange', -75, -33, -35, 6) === 0, 'and no gold/orange border');
   await shot('g21-brazil-heatmap');
   await p.click('#hm-toggle'); await p.waitForTimeout(1200);
-  ok(await gold(p, -75, -33, -35, 6) > 150, 'heatmap off: the picked country still has its gold border');
+  ok(await count(p, 'orange', -75, -33, -35, 6) === 0, 'heatmap off: still no gold/orange round the picked country');
 
   ok(errs.length === 0, tag + ': no page errors ' + errs.join(' | '));
   await browser.close();
