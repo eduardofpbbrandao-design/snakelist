@@ -120,7 +120,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"c61323b9a5",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"bd33f9f5ec",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -499,6 +499,102 @@ start()}catch(e){}})();</script>
   })();
 </script>
 <title>SnakeList - the snake life list, map and quiz</title>
+<script id="sl-slowconn-js">
+// Poor connection notice (7 Dec 2026, Eduardo: "if snakelist opens on a slow device it should say poor connection").
+// (No "<" + letter in this script: build-site.py takes the first one as the start of the page body, so tags are written \x3c.)
+// Runs this early in the page so it works while the rest of the (big) page is still arriving. A small, calm, closable
+// pill, shown at most once per tab session (sessionStorage sl-slowconn-shown), only when loading is clearly slow:
+//   - this device says the connection is slow (navigator.connection effectiveType slow-2g / 2g / 3g, or Data Saver on)
+//     AND the page hasn't finished loading 1.5 s after it started, or
+//   - the page hasn't finished loading 7 s after it started (any connection), or
+//   - the device is offline when SnakeList opens (it came from the copy saved on this device): "You're offline".
+// Where: at the bottom middle, unless a button or link is there (the opening's Skip on a phone, the scroll arrow) - then
+// at the top middle, then the bottom-left / top-left corner; checked again every second while it is up.
+// It goes away by itself a moment after the page has loaded (offline: when the connection is back, or after 10 s),
+// or when closed. Nothing is shown on a normal fast load. window.SL_SLOWCONN: { state(), hide() } (for tests).
+(function () {
+  var W = window, D = document, KEY = "sl-slowconn-shown", el = null, shownAt = 0, timers = [], tick = 0, done = false, why = "";
+  function ss(v) { try { if (v) sessionStorage.setItem(KEY, "1"); return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function loaded() { return D.readyState === "complete"; }
+  function t() { try { return performance.now(); } catch (e) { return 0; } }
+  function later(f, ms) { timers.push(setTimeout(f, Math.max(0, ms))); }
+  function conn() { var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection; return c || null; }
+  function slowNet() { var c = conn(); if (!c) return ""; if (c.saveData) return "savedata"; return /^(slow-2g|2g|3g)$/.test(c.effectiveType || "") ? "type:" + c.effectiveType : ""; }
+  function css() {
+    if (D.getElementById("sl-slowconn-css")) return;
+    var s = D.createElement("style"); s.id = "sl-slowconn-css";
+    var B = "calc(14px + env(safe-area-inset-bottom,0px))", T = "calc(12px + env(safe-area-inset-top,0px))";
+    s.textContent = "#sl-slowconn{position:fixed;left:50%;right:auto;top:auto;bottom:" + B + ";z-index:2147483000;transform:translateX(-50%);" +
+      "display:flex;align-items:center;gap:8px;box-sizing:border-box;max-width:calc(100vw - 32px);width:max-content;padding:6px 6px 6px 12px;border-radius:999px;" +
+      "background:rgba(22,48,33,.94);color:#f1f7ec;border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);" +
+      "font:500 13px/1.35 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-align:left;animation:sl-slowconn-in .3s ease both;transition:opacity .3s ease}" +
+      "#sl-slowconn[data-pos=t]{top:" + T + ";bottom:auto}" +
+      "#sl-slowconn[data-pos=bl],#sl-slowconn[data-pos=tl]{left:16px;transform:none;max-width:min(420px,calc(100vw - 140px));border-radius:18px}#sl-slowconn[data-pos=tl]{top:" + T + ";bottom:auto}" +
+      "#sl-slowconn.out{opacity:0}@keyframes sl-slowconn-in{from{opacity:0}to{opacity:1}}" +
+      "#sl-slowconn svg{flex:none;opacity:.85}#sl-slowconn span{min-width:0}" +
+      "#sl-slowconn button{all:unset;box-sizing:border-box;flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#f1f7ec}" +
+      "#sl-slowconn button:hover{background:rgba(255,255,255,.12)}#sl-slowconn button:focus-visible{outline:2px solid #9be08f;outline-offset:1px}" +
+      "@media (prefers-reduced-motion: reduce){#sl-slowconn{animation:none;transition:none}}html.sl-calm #sl-slowconn{animation:none;transition:none}" +
+      "@media print{#sl-slowconn{display:none}}";
+    (D.head || D.documentElement).appendChild(s);
+  }
+  // a control (button, link, field) under the notice's area?
+  var CTL = "button,a[href],[role=button],[role=tab],[role=link],input,select,textarea,summary,label";
+  function covers() {
+    var r = el.getBoundingClientRect(), n = 0;
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 3; j++) {
+      var x = r.left + 4 + (r.width - 8) * i / 3, y = r.top + 4 + (r.height - 8) * j / 2, l = D.elementsFromPoint ? D.elementsFromPoint(x, y) : [];
+      for (var k = 0; k < l.length; k++) {
+        var e = l[k]; if (e === el || el.contains(e)) continue;
+        var c = e.closest ? e.closest(CTL) : null; if (c && !el.contains(c)) { var cs = getComputedStyle(c); if (cs.visibility !== "hidden" && +cs.opacity > 0.05 && cs.pointerEvents !== "none") n++; }
+      }
+    }
+    return n;
+  }
+  function place() {
+    if (!el) return;
+    var best = null, P = ["b", "t", "bl", "tl"];
+    for (var i = 0; i < P.length; i++) { el.setAttribute("data-pos", P[i]); var n = covers(); if (!n) return; if (!best || n < best[1]) best = [P[i], n]; }
+    el.setAttribute("data-pos", best ? best[0] : "b");
+  }
+  function show(kind) {
+    if (el || done || ss()) return;
+    if (D.hidden) { D.addEventListener("visibilitychange", function v() { if (D.hidden) return; D.removeEventListener("visibilitychange", v); if (kind === "offline" ? !navigator.onLine : !loaded()) show(kind); }); return; }
+    ss(true); css(); why = kind; shownAt = t();
+    var off = kind === "offline";
+    el = D.createElement("div"); el.id = "sl-slowconn"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); el.setAttribute("data-pos", "b");
+    el.innerHTML = '\x3csvg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (off ? '\x3cpath d="M2 8.8a15 15 0 0 1 4.2-2.6M9.6 5.2A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.2-2M15.4 10.4A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/>'
+           : '\x3cpath d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/>') + "\x3c/svg>" +
+      "\x3cspan>" + (off ? "You’re offline – SnakeList is using the copy saved on this device." : "Poor connection – SnakeList may take longer to load.") + "\x3c/span>" +
+      '\x3cbutton type="button" aria-label="Close this notice">\x3csvg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">\x3cpath d="M6 6l12 12M18 6 6 18"/>\x3c/svg>\x3c/button>';
+    el.querySelector("button").addEventListener("click", function () { hide(true); });
+    (D.body || D.documentElement).appendChild(el);
+    place(); tick = setInterval(place, 1000);
+    if (off) { W.addEventListener("online", function () { hide(); }, { once: true }); later(hide, 10000); }
+    else { if (loaded()) onLoad(); later(hide, 45000); }   // never stays for ever, even if something never finishes loading
+  }
+  function hide(now) {
+    done = true; timers.forEach(clearTimeout); timers = []; clearInterval(tick);
+    var e = el; el = null; if (!e) return;
+    var calm = (W.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || D.documentElement.classList.contains("sl-calm");
+    if (now || calm) { e.remove(); return; }
+    e.classList.add("out"); setTimeout(function () { e.remove(); }, 320);
+  }
+  // loaded: leave it up a moment (at least ~2.5 s in all) so it doesn't just flash, then it goes by itself
+  function onLoad() { if (el && why !== "offline") later(hide, Math.max(1200, 2500 - (t() - shownAt))); }
+  W.SL_SLOWCONN = { state: function () { return { shown: !!el, why: why, done: done, once: ss(), pos: el ? el.getAttribute("data-pos") : "" }; }, hide: function () { hide(true); } };
+  try {
+    if (ss()) return;
+    W.addEventListener("load", onLoad);
+    if (navigator.onLine === false) { later(function () { if (navigator.onLine === false) show("offline"); }, 600 - t()); }
+    else {
+      if (slowNet()) later(function () { if (!loaded() && slowNet()) show("slow:" + slowNet()); }, 1500 - t());
+      later(function () { if (!loaded()) show("slow:time"); }, 7000 - t());
+    }
+  } catch (e) {}
+})();
+</script>
 <script>
 // Previews (Settings > Previews; on the website tools/previews.js runs first and puts the classes): an html class sl-pv-NAME for each
 // preview that was on when this page started. SL_PV_ON(NAME) answers from that, so a page never mixes old and new halfway;
@@ -41129,6 +41225,255 @@ body { background-color: var(--page-under); }
   .sl-root .eyebrow-row .eyebrow { margin-bottom: 12px; }
 }
 </style>
+<style id="sl-cfx-css">
+/* Click effect (v6.78 work, Eduardo 7 Dec 2026) - see the script below. The choices look like the Cursor section's. */
+.sl-cfx-sec > h3 { display: flex; align-items: center; gap: 6px; }
+.sl-cfx-sub { margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; color: var(--text-muted); }
+.sl-cfx-prev { position: relative; display: flex; align-items: center; justify-content: center; height: 76px; margin: 0 0 10px; border-radius: 12px; border: 1px dashed var(--border);
+  background: linear-gradient(90deg, #1d3b2a 0 50%, #f4f1e6 50% 100%); font: 500 12px/1.3 'Inter', sans-serif; color: #6b7a70; user-select: none; -webkit-user-select: none; touch-action: manipulation; cursor: pointer; overflow: hidden; }
+.sl-cfx-prev span { padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.92); color: #2f3d33; box-shadow: 0 1px 4px rgba(0,0,0,.12); pointer-events: none; }
+.sl-cfx-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 560px) { .sl-cfx-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sl-cfx-sw { all: unset; box-sizing: border-box; position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 7px; row-gap: 1px; min-width: 0; min-height: 36px; padding: 7px 10px;
+  border-radius: 10px; border: 1px solid var(--border); cursor: pointer; font: 600 12.5px 'Inter', sans-serif; color: var(--text); transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.sl-cfx-sw:hover { background: var(--surface-hover); }
+.sl-cfx-sw[aria-pressed="true"] { border-color: var(--gold-fill); box-shadow: 0 0 0 2px var(--gold-fill); }
+.sl-cfx-sw:focus-visible { outline: 2px solid var(--focus-ring, #58b351); outline-offset: 2px; }
+.sl-cfx-sw > svg { flex: none; }
+.sl-cfx-sw > b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 0; }
+.sl-cfx-sw > small { flex-basis: 100%; font: 500 10.5px/1.25 'Inter', sans-serif; color: var(--text-muted); white-space: normal; }
+.sl-cfx-sw.is-locked { border-style: dashed; color: var(--text-muted); }
+.sl-cfx-sw.is-locked > svg:first-child { opacity: .6; filter: saturate(.6); }
+.sl-cfx-sw.is-try { border-style: dashed; border-color: var(--gold-fill); }
+.sl-cfx-lk { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); }
+.sl-cfx-msg { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+.sl-cfx-msg:empty { display: none; }
+.sl-cfx-msg button { all: unset; cursor: pointer; font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.sl-cfx-msg button:focus-visible { outline: 2px solid var(--focus-ring, #58b351); outline-offset: 2px; }
+/* the effect itself: a few small nodes that ignore the pointer and are removed after ~600 ms */
+.sl-cfx { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483600; }
+.sl-cfx i, .sl-cfx b { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+.sl-cfx i { width: var(--w, 10px); height: var(--h, 10px); margin: calc(var(--h, 10px) / -2) 0 0 calc(var(--w, 10px) / -2); opacity: 0;
+  animation: sl-cfx-fly var(--d, 560ms) cubic-bezier(.15,.7,.35,1) forwards; animation-delay: var(--dl, 0ms); }
+.sl-cfx i svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes sl-cfx-fly { 0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(var(--s0, .6)); } 70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot, 0deg)) scale(var(--s1, 1)); } }
+.sl-cfx i.sl-cfx-ring { width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 3px solid var(--c, #22a447); box-shadow: 0 0 0 1px rgba(0,40,10,.18), inset 0 0 0 1px rgba(255,255,255,.5);
+  animation: sl-cfx-ring 520ms cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes sl-cfx-ring { 0% { opacity: 1; transform: scale(.2); } 60% { opacity: .9; } 100% { opacity: 0; transform: scale(1.05); } }
+.sl-cfx b.sl-cfx-spin { animation: sl-cfx-spin 600ms cubic-bezier(.2,.6,.4,1) forwards; }
+@keyframes sl-cfx-spin { to { transform: rotate(150deg); } }
+.sl-cfx i.sl-cfx-conf { border-radius: 1.5px; background: var(--c); }
+.sl-cfx i.sl-cfx-scale { border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(circle at 50% 30%, #bef264, var(--c) 60%, #14532d); box-shadow: 0 0 0 1px rgba(20,83,45,.5); }
+@media (prefers-reduced-motion: reduce) { .sl-cfx { display: none !important; } }
+html.sl-calm .sl-cfx { display: none !important; }
+</style>
+<script id="sl-cfx-js">
+/* Click effect (Eduardo, 7 Dec 2026: "Make in settings you be able to change your click effect when you click something
+   with the subscription having more stuff to use"). Settings > Display > "Click effect", next to the Cursor section.
+   A small effect plays where you click or tap - with a mouse, a pen or a finger (unlike the Cursor section, which is for
+   mouse pointers):
+     Free: None (the default), Ripple, Sparkle burst.   Snowflake burst: free during Christmas (the decorations' window),
+     SnakeList Plus otherwise.   SnakeList Plus: Hearts, Confetti, Snake scales, Stars, Leaf swirl.
+   Plus = window.SL_PLUS.active() (the account's real subscription, or the events preview's labelled TEST switch - the same
+   check the Cursor section uses). While Plus is Coming soon (SL_PLUS.info().soon) the Plus effects show as locked
+   "SnakeList Plus · Coming soon": tapping one only PREVIEWS it in the box above the list; it is never chosen, and nothing
+   here sells anything. A choice that isn't (or no longer is) available simply doesn't play; it is kept.
+   Light: each click adds ONE small fixed box with 1-11 tiny nodes (CSS animations of transform/opacity only), removed after
+   ~650 ms; at most 6 at once. Nothing runs when idle. pointer-events: none, a passive listener - the click itself is never
+   delayed or blocked. Off with the device's "reduce motion" and with SnakeList's Calm mode.
+   With a mouse, if the Plus cursor (events/cursor.js) has its own click effect switched on, that one plays instead.
+   Saved in localStorage sl-click-effect (an id) and - when events/cursor.js is loaded and you are signed in - in the
+   account with the cursor settings (prefs/{uid}.cursor.p as "tap"; no new keys there, the Firestore rule is unchanged).
+   window.SL_CLICKFX: { get(), set(id), list(), available(id), play(id, x, y, host), mount(container) }. */
+(function () {
+  "use strict";
+  if (window.SL_CLICKFX) return;
+  var W = window, D = document, KEY = "sl-click-effect";
+  var SV = function (inner, vb) { return '<svg viewBox="' + (vb || "0 0 24 24") + '" aria-hidden="true">' + inner + "</svg>"; };
+  var G = {   // little pictures: for the buttons (stroke) and the particles (filled)
+    ripple: '<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5" opacity=".55"/>',
+    sparkle: '<path d="M12 3l1.6 6.4L20 11l-6.4 1.6L12 19l-1.6-6.4L4 11l6.4-1.6z"/>',
+    snow: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.2 2.4M12 2l2.2 2.4M12 22l-2.2-2.4M12 22l2.2-2.4"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    conf: '<rect x="4" y="5" width="4" height="7" rx="1" transform="rotate(-20 6 8.5)"/><rect x="14" y="4" width="4" height="7" rx="1" transform="rotate(25 16 7.5)"/><rect x="9" y="13" width="4" height="7" rx="1" transform="rotate(10 11 16.5)"/>',
+    scale: '<path d="M12 4c4 0 6.5 3.5 6.5 8.5 0 4-3 7.5-6.5 7.5s-6.5-3.5-6.5-7.5C5.5 7.5 8 4 12 4z"/><path d="M12 8c2 0 3.2 1.8 3.2 4.2"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    leaf: '<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19l8-8"/>',
+    none: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>'
+  };
+  // tier: "free" | "xmas" (free during Christmas, else Plus) | "plus"
+  var LIST = [
+    { id: "none", name: "None", tier: "free", ic: "none" },
+    { id: "ripple", name: "Ripple", tier: "free", ic: "ripple" },
+    { id: "sparkle", name: "Sparkle burst", tier: "free", ic: "sparkle" },
+    { id: "snow", name: "Snowflake burst", tier: "xmas", ic: "snow" },
+    { id: "hearts", name: "Hearts", tier: "plus", ic: "heart" },
+    { id: "confetti", name: "Confetti", tier: "plus", ic: "conf" },
+    { id: "scales", name: "Snake scales", tier: "plus", ic: "scale" },
+    { id: "stars", name: "Stars", tier: "plus", ic: "star" },
+    { id: "leaves", name: "Leaf swirl", tier: "plus", ic: "leaf" }
+  ];
+  function find(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
+  function lsGet() { try { var v = localStorage.getItem(KEY); return find(v) ? v : "none"; } catch (e) { return "none"; } }
+  function lsSet(v) { try { if (v === "none") localStorage.removeItem(KEY); else localStorage.setItem(KEY, v); } catch (e) {} }
+  var cur = lsGet();
+
+  /* ---------------- who may use what ---------------- */
+  function plusOn() { try { return !!(W.SL_PLUS && W.SL_PLUS.active()); } catch (e) { return false; } }
+  function plusSoon() { try { var i = W.SL_PLUS && W.SL_PLUS.info(); return !i || !!i.soon; } catch (e) { return true; } }
+  // Christmas: the decorations are on (window.XM), or today is inside the decorations' window (tools/xmas_loader.js)
+  function xmas() {
+    if (W.XM) return true;
+    var w = W.SL_XMAS_WINDOW, n = Date.now(); return !!(w && w[0] && w[1] && n >= w[0] - 504e5 && n < w[1] + 504e5);
+  }
+  function available(id) { var it = find(id); if (!it) return false; return it.tier === "free" || plusOn() || (it.tier === "xmas" && xmas()); }
+  function calm() { return !!((W.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || D.documentElement.classList.contains("sl-calm")); }
+
+  /* ---------------- the effect ---------------- */
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function svgOf(k, fill, stroke) { return SV(G[k].replace(/<path /g, '<path fill="' + fill + '" stroke="' + (stroke || "none") + '" stroke-width="1.4" stroke-linejoin="round" ').replace(/<rect /g, '<rect fill="' + fill + '" ')); }
+  var SPEC = {
+    sparkle: { n: 8, dist: [24, 42], size: [13, 18], k: "sparkle", cols: ["#facc15", "#fde68a", "#fbbf24", "#a7f3d0"], stroke: "rgba(110,70,0,.6)", rot: 90 },
+    snow:    { n: 7, dist: [24, 44], size: [14, 18], k: "snow", line: true, cols: ["#ffffff", "#e0f2fe"], stroke: "#4f86c6", rot: 120 },
+    hearts:  { n: 6, dist: [20, 36], size: [13, 17], k: "heart", cols: ["#f43f5e", "#fb7185", "#ec4899", "#e11d48"], stroke: "rgba(120,0,30,.4)", rot: 30, up: 18 },
+    confetti:{ n: 11, dist: [24, 46], conf: true, cols: ["#f43f5e", "#facc15", "#22c55e", "#3b82f6", "#a855f7", "#fb923c"], rot: 420 },
+    scales:  { n: 7, dist: [20, 36], scale: true, cols: ["#16a34a", "#22c55e", "#15803d"], rot: 0 },
+    stars:   { n: 6, dist: [24, 42], size: [13, 17], k: "star", cols: ["#facc15", "#fde047", "#fbbf24"], stroke: "rgba(120,80,0,.5)", rot: 72 },
+    leaves:  { n: 6, dist: [20, 36], size: [14, 18], k: "leaf", cols: ["#16a34a", "#65a30d", "#ca8a04", "#15803d"], stroke: "rgba(20,60,20,.45)", rot: 200, spin: true }
+  };
+  var live = [];
+  function play(id, x, y, host) {
+    var it = find(id); if (!it || id === "none" || calm()) return null;
+    while (live.length >= 6) { var o = live.shift(); if (o.parentNode) o.remove(); }
+    var box = D.createElement("div"); box.className = "sl-cfx"; box.setAttribute("aria-hidden", "true");
+    box.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+    var h = "";
+    if (id === "ripple") h = '<i class="sl-cfx-ring" style="--c:#22a447"></i><i class="sl-cfx-ring" style="--c:#86d97a;animation-delay:110ms;opacity:0"></i>';
+    else {
+      var s = SPEC[id], n = s.n, a0 = rnd(0, Math.PI * 2);
+      for (var i = 0; i < n; i++) {
+        var a = a0 + i * Math.PI * 2 / n + rnd(-.25, .25), d = rnd(s.dist[0], s.dist[1]), dx = Math.cos(a) * d, dy = Math.sin(a) * d - (s.up || 0), c = s.cols[i % s.cols.length];
+        var st = "--dx:" + dx.toFixed(1) + "px;--dy:" + dy.toFixed(1) + "px;--rot:" + Math.round(rnd(-1, 1) * s.rot) + "deg;--dl:" + Math.round(rnd(0, 50)) + "ms;--d:" + Math.round(rnd(480, 560)) + "ms;";
+        if (s.conf) h += '<i class="sl-cfx-conf" style="' + st + "--w:5px;--h:9px;--c:" + c + ';--s0:1;--s1:.8"></i>';
+        else if (s.scale) h += '<i class="sl-cfx-scale" style="' + st + "--w:9px;--h:11px;--c:" + c + ";--s0:.5;--s1:1;--rot:" + Math.round(a * 180 / Math.PI + 90) + 'deg"></i>';
+        else { var z = rnd(s.size[0], s.size[1]); h += '<i style="' + st + "--w:" + z.toFixed(1) + "px;--h:" + z.toFixed(1) + 'px">' + (s.line ? SV(G.snow.replace("<path ", '<path fill="none" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round" ') + G.snow.replace("<path ", '<path fill="none" stroke="' + s.stroke + '" stroke-width="1" stroke-linecap="round" ')) : svgOf(s.k, c, s.stroke)) + "</i>"; }
+      }
+      if (s.spin) h = '<b class="sl-cfx-spin">' + h + "</b>";
+    }
+    box.innerHTML = h;
+    (host || D.body || D.documentElement).appendChild(box);
+    live.push(box);
+    setTimeout(function () { box.remove(); var k = live.indexOf(box); if (k >= 0) live.splice(k, 1); }, 650);
+    return box;
+  }
+  // where the box goes: inside a full-screen element or an open modal <dialog> (the top layer), else the page
+  function hostFor(t) {
+    var fs = D.fullscreenElement || D.webkitFullscreenElement; if (fs && fs.appendChild && fs.tagName !== "VIDEO") return fs;
+    try { var dl = t && t.closest && t.closest("dialog[open]"); if (dl && dl.matches(":modal")) return dl; } catch (e) {}
+    return null;
+  }
+  // with a mouse, the Plus cursor's own click effect (events/cursor.js) wins, so two never play at once
+  function cursorClick() { try { var C = W.SL_EVENTS && W.SL_EVENTS.cursor; if (!C || !C.active()) return false; var p = C.pref(); return p.clickOn !== false && p.click && p.click !== "none"; } catch (e) { return false; } }
+  W.addEventListener("pointerdown", function (e) {
+    if (cur === "none" || !e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (e.target && e.target.closest && e.target.closest("[data-cfx-prev]")) return;   // the Settings preview plays its own
+    if (!available(cur) || calm() || (e.pointerType === "mouse" && cursorClick())) return;
+    play(cur, e.clientX, e.clientY, hostFor(e.target));
+  }, { capture: true, passive: true });
+
+  /* ---------------- saving ---------------- */
+  function set(id, o) {
+    if (!find(id)) return false; o = o || {};
+    if (!o.fromAccount && !available(id)) return false;   // never chosen while locked
+    cur = id; lsSet(id); paintAll();
+    if (!o.fromAccount) { try { var C = W.SL_EVENTS && W.SL_EVENTS.cursor; if (C && C.syncTap) C.syncTap(); } catch (e) {} }
+    return true;
+  }
+  W.addEventListener("storage", function (e) { if (e.key === KEY) { cur = lsGet(); paintAll(); } });
+
+  /* ---------------- Settings > Display: "Click effect" ---------------- */
+  var LOCK = SV('<rect x="5.5" y="10.5" width="13" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/>');
+  function icon(k, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 16) + '" height="' + (s || 16) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + G[k] + "</svg>"; }
+  function plusLabel() { return "SnakeList Plus" + (plusSoon() ? " · Coming soon" : ""); }
+  var UIS = [];
+  function UI(sec) { this.sec = sec; this.tryId = null; this.msg = ""; UIS.push(this); this.render(); this.wire(); }
+  UI.prototype.render = function () {
+    var self = this, xm = xmas(), rm = calm();
+    var btns = LIST.map(function (it) {
+      var ok = available(it.id), lk = !ok, note = "";
+      if (lk) note = plusLabel() + (it.tier === "xmas" ? " (free at Christmas)" : "");
+      else if (it.tier === "xmas" && xm && !plusOn()) note = "Free at Christmas";
+      return '<button type="button" class="sl-cfx-sw' + (lk ? " is-locked" : "") + (self.tryId === it.id ? " is-try" : "") + '" data-cfx="' + it.id + '" aria-pressed="' + (cur === it.id && ok) + '"' +
+        (lk ? ' aria-label="' + it.name + " (locked: " + plusLabel() + ')"' : "") + ">" + icon(it.ic) + "<b>" + it.name + "</b>" + (note ? "<small>" + note + "</small>" : "") +
+        (lk ? '<span class="sl-cfx-lk">' + LOCK.replace("<svg ", '<svg width="11" height="11" ') + "</span>" : "") + "</button>";
+    }).join("");
+    this.sec.querySelector(".sl-cfx-body").innerHTML =
+      '<p class="sl-cfx-sub">A small effect where you click or tap - with a mouse or a finger. It never gets in the way of what you tap.</p>' +
+      '<div class="sl-cfx-prev" data-cfx-prev><span>' + (rm ? "Effects are off: your device asks for reduced motion (or Calm mode is on)" : "Tap or click here to try it") + "</span></div>" +
+      '<div class="sl-cfx-list" role="group" aria-label="Click effect">' + btns + "</div>" +
+      '<p class="sl-cfx-msg" aria-live="polite">' + this.msg + "</p>";
+  };
+  UI.prototype.at = function (id, x, y) {
+    var pv = this.sec.querySelector("[data-cfx-prev]"); if (!pv) return;
+    var r = pv.getBoundingClientRect();
+    if (x == null) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    play(id, x, y, hostFor(pv));
+  };
+  UI.prototype.wire = function () {
+    var self = this, S = this.sec;
+    S.addEventListener("pointerdown", function (e) {
+      if (!e.target.closest("[data-cfx-prev]") || !e.isPrimary) return;
+      var id = self.tryId || cur; if (id === "none") id = "ripple";
+      self.at(id, e.clientX, e.clientY);
+    }, { passive: true });
+    S.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t || !S.contains(t)) return;
+      if (t.hasAttribute("data-cfx-plus")) { try { if (W.SL_PLUS && W.SL_PLUS.open) W.SL_PLUS.open(); } catch (er) {} return; }
+      var id = t.getAttribute("data-cfx"), it = find(id); if (!it) return;
+      if (available(id)) { self.tryId = null; self.msg = id === "none" ? "No click effect." : "<b>" + it.name + "</b> is on - it plays wherever you click or tap."; set(id); }
+      else {
+        self.tryId = id;
+        self.msg = "Previewing <b>" + it.name + "</b>. It's part of SnakeList Plus" + (plusSoon() ? ", which is coming soon - it can't be chosen yet" : " - it can't be chosen without Plus") +
+          (it.tier === "xmas" ? " (it is free for everyone at Christmas)" : "") + '. <button type="button" data-cfx-plus>About SnakeList Plus</button>';
+        paintAll();
+      }
+      var nb = S.querySelector('[data-cfx="' + id + '"]'); if (nb) nb.focus({ preventScroll: true });
+      // a little preview: the effect plays in the box above, twice
+      if (id !== "none") { self.at(id); setTimeout(function () { var pv = S.querySelector("[data-cfx-prev]"); if (!pv) return; var r = pv.getBoundingClientRect(); self.at(id, r.left + r.width * .28, r.top + r.height * .5); }, 260); }
+    });
+  };
+  function paintAll() { UIS = UIS.filter(function (u) { return u.sec.isConnected; }); UIS.forEach(function (u) { u.render(); }); }
+  function mount(container) {
+    if (!container || container.querySelector(".sl-cfx-sec")) return;
+    var sec = D.createElement("section"); sec.className = "sl-sgrp sl-cfx-sec"; sec.setAttribute("data-section", "clickfx"); sec.setAttribute("data-group", "appearance");
+    sec.innerHTML = "<h3>" + icon("sparkle", 15) + " Click effect</h3><div class=\"sl-cfx-body\"></div>";
+    // after the Cursor section when it is there (events/cursor.js puts it right after Appearance), else after Appearance
+    var cs = container.querySelector(".sl-ev-cur-sec"), first = container.querySelector(".sl-sgrp");
+    var after = cs && cs.parentNode === container ? cs : first && first.parentNode === container ? first : null;
+    if (after) container.insertBefore(sec, after.nextSibling); else container.appendChild(sec);
+    new UI(sec);
+  }
+  function settingsBody(panel) {
+    var p = panel || D.getElementById("sl-settings"); if (!p) return null;
+    return p.querySelector("[data-sl-settings-body]") || p.querySelector("#ssp-display") || p.querySelector(".sl-pbody");
+  }
+  // keep it right after the Cursor section, which can arrive a moment later
+  function place(panel) {
+    var b = settingsBody(panel); if (!b || b.tagName === "BUTTON" || (b.closest && b.closest("button, a, [role=button]"))) return;
+    var sec = b.querySelector(".sl-cfx-sec");
+    if (!sec) { mount(b); return; }
+    var cs = b.querySelector(".sl-ev-cur-sec"); if (cs && cs.parentNode === sec.parentNode && cs.nextSibling !== sec) cs.parentNode.insertBefore(sec, cs.nextSibling);
+    paintAll();
+  }
+  D.addEventListener("sl-settings-open", function (e) { var p = e.detail && e.detail.panel; place(p); setTimeout(function () { place(p); }, 60); setTimeout(function () { place(p); }, 1700); });
+  D.addEventListener("sl-plus-changed", paintAll);
+  try { if (W.matchMedia) { var mq = matchMedia("(prefers-reduced-motion: reduce)"); if (mq.addEventListener) mq.addEventListener("change", paintAll); } } catch (e) {}
+
+  W.SL_CLICKFX = { get: function () { return cur; }, set: set, list: function () { return LIST.map(function (x) { return { id: x.id, name: x.name, tier: x.tier, available: available(x.id) }; }); },
+    available: available, play: play, mount: mount, xmas: xmas, _live: function () { return live.length; } };
+})();
+</script>
 
 </body>
 </html>
