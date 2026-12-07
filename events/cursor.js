@@ -17,7 +17,7 @@
    moving and stops by itself (and when the tab is hidden). With "reduce motion" on, moving trails become a still glow
    and click effects a quick fade.
    Saved in this browser and, when signed in, in the account (prefs/{uid}.cursor, as 4 short strings - the Firestore
-   rule allows a map of at most 4 keys). If a subscription ends, the normal pointer comes back; choices are kept.
+   rule allows a map of at most 4 keys; the app's Click effect for everyone, window.SL_CLICKFX, is kept in p as "tap"). If a subscription ends, the normal pointer comes back; choices are kept.
    Christmas items stay hidden while the Christmas event isn't public (config.js xmasPublic). */
 (function () {
   "use strict";
@@ -653,8 +653,11 @@
   if (window.MutationObserver) new MutationObserver(function () { if (pref.mode === "adaptive") { applyPointer(); repaintAll(); } }).observe(D.documentElement, { attributes: true, attributeFilter: ["data-sl-theme"] });
 
   /* ================= saving ================= */
+  // the app's Click effect (window.SL_CLICKFX, Settings > Display) rides along in p as "tap" - no new keys in prefs/{uid}.cursor
+  function tapNow() { try { return window.SL_CLICKFX ? window.SL_CLICKFX.get() : null; } catch (e) { return null; } }
   function saveAccount() {
     var u = EV.user(); if (!u || EV.testMode()) return;
+    var tp = tapNow(); if (tp) pref.tap = tp;
     var data = { cursor: { v: 2, p: JSON.stringify(pref), presets: JSON.stringify(presets), u: JSON.stringify(unlocks) }, updated: EV.serverTimestamp() };
     EV.db().then(function (db) { return db.collection("prefs").doc(u.uid).set(data); }).catch(function () {});
   }
@@ -666,6 +669,7 @@
       try {
         if (c.v === 2) {
           pref = norm(JSON.parse(c.p || "{}"));
+          if (typeof pref.tap === "string" && window.SL_CLICKFX) window.SL_CLICKFX.set(pref.tap, { fromAccount: true });
           var ps = JSON.parse(c.presets || "[]"); if (Array.isArray(ps)) { var have = {}; presets.forEach(function (x) { have[x.name] = 1; }); ps.forEach(function (x) { if (x && x.name && !have[x.name]) presets.push(x); }); presets = presets.slice(0, MAXP); }
           var uu = JSON.parse(c.u || "{}"); Object.keys(uu || {}).forEach(function (k) { if (unlocks[k] == null) unlocks[k] = uu[k]; });
         } else if (c.colour) pref = norm({ colour: c.colour, effect: c.effect || "none" });
@@ -720,6 +724,7 @@
       h += this.sliders(["len", "intensity", "fade", "psize"]);
     } else if (t === "clicks") {
       h += '<h3 class="sl-ev-h3">Click effect</h3><div class="sl-ev-fxlist" role="group" aria-label="Click effect">' + std(CLICKS).map(function (f) { return listSw("click", f, v.click); }).join("") + "</div>" + this.sliders(["speed"]);
+      if (window.SL_CLICKFX && !this.inPanel) h += '<p class="sl-ev-muted">These play with a mouse pointer. For an effect everyone can pick - with a mouse or on touch - see <b>Click effect</b> just below.</p>';
     } else if (t === "hover") {
       h += '<h3 class="sl-ev-h3">On links and buttons</h3><div class="sl-ev-fxlist" role="group" aria-label="Hover effect">' + HOVERS.map(function (f) { return listSw("hover", f, v.hover); }).join("") + "</div>" +
         '<p class="sl-ev-muted">Text boxes, the map while you drag it, 3D models while you turn them and anything that can’t be used keep their usual pointers.</p>';
@@ -933,5 +938,5 @@
   EV.cursor = { open: open, showItem: showItem, apply: apply, pref: function () { return Object.assign({}, pref); }, presets: function () { return presets.slice(); },
                 active: active, supported: supported, nameOf: nameOf, unlocked: function (key) { var m = /^(style|trail|click|colour):(.+)$/.exec(key || ""), it = m && find(m[1], m[2]); return !!(it && unlocked(m[1], it)); },
                 catalogue: KINDS, check: checkUnlocks, css: function (p, v) { return cursorCss(norm(p || pref), v || ""); },
-                mountSettings: function (c) { autoSettings = false; mountSettings(c); }, _fx: function () { return G; }, _svg: cursorSvg };
+                mountSettings: function (c) { autoSettings = false; mountSettings(c); }, syncTap: saveAccount, _fx: function () { return G; }, _svg: cursorSvg };
 })();
