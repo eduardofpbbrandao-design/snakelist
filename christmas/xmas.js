@@ -1015,14 +1015,17 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
      snow belongs to the page: scrolling carries the flakes up or down with it (near flakes a little more than far ones, a soft
      depth), so after a scroll you are looking at other flakes, as if the snow filled the whole page. Only scrollY is read. */
   var sideSY = window.scrollY || 0;
-  window.addEventListener("scroll", function () {
+  var sideRaf = 0;   // (v6.77, iPad lag: once per frame, however many scroll events the frame had)
+  window.addEventListener("scroll", function () { if (!sideRaf) sideRaf = requestAnimationFrame(sideScroll); }, { passive: true });
+  function sideScroll() {
+    sideRaf = 0;
     var sy = window.scrollY || 0, d = sy - sideSY; sideSY = sy; if (!d || !sideH) return;
     sideH.forEach(function (h) {
       var S = h.__S; if (!S || !S.w || S.off) return; var H = S.h + 24;
       for (var i = 0; i < S.fl.length; i++) { var f = S.fl[i]; f.y -= d * (0.8 + 0.2 * f.z); f.y = ((f.y + 12) % H + H) % H - 12; }
       if (still()) draw(S, 0);
     });
-  }, { passive: true });
+  }
   var sideT = 0; window.addEventListener("resize", function () { clearTimeout(sideT); sideT = setTimeout(sideMeasure, 250); });
 
   /* ================= the "Christmas preview" pill ================= */
@@ -1106,12 +1109,16 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     n: ["M-.4-1.5C1-1.9 2.8-1.8 3.8-1.1 4.5-.5 4.5.6 3.8 1.1 2.7 1.8 .9 1.9-.4 1.5Z", 2.6, -.5, .34, 0],
     s: ["M-.6-1.7C1.2-2.4 3.4-2.3 4.8-1.4 5.6-.8 5.8.3 5.2.9 4 1.9 1.4 2.1-.6 1.7Z", 3, -.75, .74, 0]
   };
+  /* (v6.77, "SnakeList on iPad is too laggy") every small hidden icon drawing goes into ONE holder, made once - each one added
+     straight onto the page made SnakeList's open-panel watcher search the whole page again, many times while scrolling */
+  var spHost = null;
+  function spriteHost() { if (!spHost || !spHost.isConnected) { spHost = D.createElement("div"); spHost.className = "xm-sprites"; spHost.setAttribute("aria-hidden", "true"); D.body.appendChild(spHost); } return spHost; }
   function spSym(code) {
     var id = "xsi-" + code.replace(/[^a-z0-9]/gi, "");
     if (symDone[id]) return id;
     // v6.52 (memory): each look in its own small hidden <svg> - adding a look to one shared sprite made every icon already
     // on the page (and the hat inside each) be built again, hundreds of times while scrolling a long list
-    sprite = D.createElementNS(NS, "svg"); sprite.setAttribute("aria-hidden", "true"); sprite.setAttribute("class", "xm-sprite"); D.body.appendChild(sprite);
+    sprite = D.createElementNS(NS, "svg"); sprite.setAttribute("aria-hidden", "true"); sprite.setAttribute("class", "xm-sprite"); spriteHost().appendChild(sprite);
     var T = tube(), d = "#" + code.slice(0, 3), c = "#" + code.slice(3, 6), b = "#" + code.slice(6, 9), t = code.charAt(9) || "p", h = HEADS[code.charAt(10)] || HEADS.c;
     var pat = (PAT[t] || "").replace(/#M/g, T.mid).replace(/#L/g, T.lit).replace(/#C/g, c).replace(/#B/g, b);
     var defs = "";
@@ -1146,7 +1153,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   function hatSym(n) {
     var id = "xsi-hat" + n;
     if (!hatDone[id]) {
-      var sv = D.createElementNS(NS, "svg"); sv.setAttribute("aria-hidden", "true"); sv.setAttribute("class", "xm-sprite"); D.body.appendChild(sv);
+      var sv = D.createElementNS(NS, "svg"); sv.setAttribute("aria-hidden", "true"); sv.setAttribute("class", "xm-sprite"); spriteHost().appendChild(sv);
       // (6 Dec 2026) the same real velvet-and-fur hat as on the photos, small (christmas/hats/mini-<n>.webp): placed by its
       // brim's underside, 100 units wide, where the drawn hat's brim was
       var M = (ART.hatImgs || {})["mini/" + n];
@@ -1185,7 +1192,8 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     // v6.52: a card kept "light" off screen (SnakeList's memory saving) gets its icon the moment it is made whole
     function lightCard(c) { return !!(window.SL_LIGHT && window.SL_LIGHT.isLight && window.SL_LIGHT.isLight(c)); }
     (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(function (c) { if (SP) addIcon(c.querySelector(".card-name"), c.getAttribute("data-id")); });
-    var seenCards = new WeakSet(), iconed = new WeakSet();
+    var seenCards = new WeakSet(), iconed = new WeakSet(), cardsScanned = false;
+    var cpRows = D.getElementsByClassName("cp-row"), s3Names = D.getElementsByClassName("sl3d-name"), spMains = D.getElementsByClassName("sp-main");
     // (1 Dec 2026, "scrolling ... causes lag"): the cards skip being drawn while far off screen (content-visibility: auto), and the
     // browser says when one starts being drawn - only those are watched. Watching all 4,000+ cards made the browser check every one
     // of them in every frame of a scroll (the glide into SnakeList stuttered). Browsers without that signal watch them all, as before.
@@ -1197,19 +1205,28 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     }, true);
     function scan(root) {
       root = root || D;
-      if (io) [].forEach.call(root.querySelectorAll ? root.querySelectorAll("#grid .card[data-id]") : [], function (c) {
+      // (v6.77, iPad lag) where the browser says when each card comes on screen, the whole list is looked through only once -
+      // after that the cards are watched from that signal (and new cards get their icon from SL_CARD_HOOKS)
+      if (io && !(cvEv && cardsScanned)) [].forEach.call(root.querySelectorAll ? root.querySelectorAll("#grid .card[data-id]") : [], function (c) {
         if (seenCards.has(c)) return; seenCards.add(c);
         // (a card already on screen when this first looks has sent its signal before anyone listened: it is watched now)
         if (!cvEv) { io.observe(c); return; }
         var r = c.getBoundingClientRect(); if (r.bottom > -800 && r.top < innerHeight + 800 && r.height) io.observe(c);
+        cardsScanned = true;
       });
-      [].forEach.call(D.querySelectorAll(".cp-row[data-sp] > b:first-of-type"), function (b) { addIcon(b, b.parentNode.getAttribute("data-sp")); });
-      [].forEach.call(D.querySelectorAll(".sl3d-name"), function (a) { var i = a.querySelector("i"); addIcon(a, slug(i ? i.textContent : a.textContent)); });
-      var sp = D.querySelector(".sp-main[data-id]"); if (sp) addIcon(sp.querySelector("h1"), sp.getAttribute("data-id"));
+      // (v6.77, iPad lag) live lists kept by the browser - nothing is searched when there are none
+      if (cpRows.length) [].forEach.call(D.querySelectorAll(".cp-row[data-sp] > b:first-of-type"), function (b) { addIcon(b, b.parentNode.getAttribute("data-sp")); });
+      if (s3Names.length) [].forEach.call(s3Names, function (a) { var i = a.querySelector("i"); addIcon(a, slug(i ? i.textContent : a.textContent)); });
+      if (spMains.length) { var sp = D.querySelector(".sp-main[data-id]"); if (sp) addIcon(sp.querySelector("h1"), sp.getAttribute("data-id")); }
     }
     spData().then(function () {
       scan(D);
-      var t = 0; new MutationObserver(function () { if (!t) t = setTimeout(function () { t = 0; scan(D); }, 120); }).observe(D.body, { childList: true, subtree: true });
+      var t = 0, WANT = ".card[data-id], .cp-row, .sl3d-name, .sp-main";
+      // (v6.77, iPad lag) only when something that wears an icon was added - not on every change while the list scrolls
+      new MutationObserver(function (recs) {
+        if (t) return;
+        for (var i = 0; i < recs.length; i++) { var a = recs[i].addedNodes; for (var j = 0; j < a.length; j++) { var n = a[j]; if (n.nodeType === 1 && (n.matches(WANT) || n.querySelector(WANT))) { t = setTimeout(function () { t = 0; scan(D); }, 120); return; } } }
+      }).observe(D.body, { childList: true, subtree: true });
     });
   }
 
