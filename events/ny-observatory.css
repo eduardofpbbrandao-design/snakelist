@@ -1,0 +1,172 @@
+/* SnakeList events preview - the Midnight Observatory's shell (events/lounge.js; NY-rows, Dec 2026).
+   The 3D world fills a tall stage; everything over it is a calm "game HUD": the title top left, the countdown top
+   right, the golden-snake counter, the card of the current viewpoint and the viewpoint dock along the bottom.
+   Glass panels in midnight navy with champagne-gold lines - no glowing card grid. Phones: the same pieces, stacked. */
+.nw { --nw-gold: #E9C77E; --nw-gold2: #C9A35E; --nw-ink: #FBF8F1; --nw-glass: rgba(9, 15, 42, .58); --nw-line: rgba(233, 199, 126, .38);
+  margin: 14px 0 28px; color: var(--nw-ink); }
+.nw-stage { position: relative; height: clamp(470px, 76vh, 780px); border-radius: 20px; overflow: hidden; isolation: isolate; background: radial-gradient(120% 90% at 50% 20%, #1B2160, #060A1E 70%);
+  border: 1px solid var(--nw-line); box-shadow: 0 24px 60px rgba(3, 6, 22, .55), inset 0 0 0 1px rgba(255, 255, 255, .04); outline: none; touch-action: pan-y; }
+.nw-stage:focus-visible { box-shadow: 0 0 0 3px #FBF8F1, 0 24px 60px rgba(3, 6, 22, .55); }
+.nw-stage.is-pt { cursor: pointer; }
+.nw-scene { position: absolute; inset: 0; }
+.nw-scene canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.nw-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* loading */
+.nw-veil { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 12px; font: 600 13px/1.3 Inter, sans-serif; letter-spacing: .06em; color: var(--nw-gold);
+  background: radial-gradient(80% 70% at 50% 40%, #1A2058, #070B22); transition: opacity .6s; }
+.nw:not(.nw-load) .nw-veil { opacity: 0; pointer-events: none; }
+.nw-spin { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(233, 199, 126, .25); border-top-color: var(--nw-gold); animation: nw-spin 1s linear infinite; }
+@keyframes nw-spin { to { transform: rotate(360deg); } }
+
+/* ---------- the HUD ---------- */
+.nw-hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity .7s ease; }
+.nw-hud > *, .nw-top > * { pointer-events: auto; }
+.nw-top { position: absolute; left: 18px; right: 18px; top: 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; }
+.nw-tt { text-shadow: 0 2px 12px rgba(4, 8, 28, .8); }
+.nw-k { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font: 700 11px/1.2 Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--nw-gold); }
+.nw-k .ny-tag { text-shadow: none; }
+.nw-tt h2 { margin: 0; font: 600 clamp(22px, 2.6vw, 30px)/1.1 Fraunces, Georgia, serif; color: #fff; letter-spacing: .005em; }
+.nw-tools { display: flex; gap: 8px; margin-right: 54px; }   /* clear of the page's floating bookmarks button */
+.nw-ib, .nw-hunt-chip, .nw-pl, .nw-skip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  font: 600 13px/1 Inter, sans-serif; color: var(--nw-ink); background: var(--nw-glass); border: 1px solid rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 6px 18px rgba(3, 6, 22, .35); transition: background .2s, border-color .2s, transform .2s; }
+.nw-ib:hover, .nw-hunt-chip:hover, .nw-pl:hover, .nw-skip:hover { background: rgba(20, 30, 72, .72); border-color: var(--nw-line); }
+.nw-ib:focus-visible, .nw-hunt-chip:focus-visible, .nw-pl:focus-visible, .nw-skip:focus-visible, .nw-ta:focus-visible, .nw-medals:focus-visible { outline: 2px solid #FBF8F1; outline-offset: 2px; }
+.nw-ib svg, .nw-pl svg { flex: none; color: var(--nw-gold); }
+/* the countdown: top right, a glass plaque with fixed-width digits */
+.nw-cd { position: absolute; right: 18px; top: 70px; padding: 10px 16px 9px; border-radius: 16px; text-align: center; background: var(--nw-glass); border: 1px solid var(--nw-line);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); box-shadow: 0 10px 30px rgba(3, 6, 22, .45), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.nw-cd-k { margin: 0 0 6px; font: 700 10.5px/1 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--nw-gold); }
+.nw-cd-n { display: flex; gap: 4px; justify-content: center; }
+.nw-cc { display: grid; justify-items: center; min-width: 54px; }
+.nw-cc b { font: 700 30px/1.05 Outfit, "SL Outfit", Inter, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em;
+  background: linear-gradient(180deg, #FFF6DD 20%, #E9C77E 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nw-cc small { margin-top: 3px; font: 600 9.5px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #AEB6D8; }
+.nw-cc + .nw-cc { border-left: 1px solid rgba(233, 199, 126, .22); }
+.nw-cd-s { margin: 7px 0 0; font: 500 11px/1.2 Inter, sans-serif; color: #C9D1E6; }
+.nw-hny { margin: 2px 4px 2px; font: 600 clamp(22px, 2.4vw, 30px)/1.1 Fraunces, Georgia, serif; background: linear-gradient(180deg, #FFF6DD, #E9C77E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* the golden snake counter */
+.nw-hunt-chip { position: absolute; left: 18px; top: 92px; min-height: 36px; padding: 0 12px 0 10px; font-weight: 500; }
+.nw-hunt-chip b { color: var(--nw-gold); font-weight: 700; }
+.nw-gs { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFF2C8, #E9C77E 45%, #9C7B42); box-shadow: 0 0 10px rgba(255, 210, 122, .7); }
+/* the card of the viewpoint */
+.nw-card { position: absolute; left: 18px; bottom: 76px; width: min(370px, calc(100% - 36px)); padding: 14px 16px 14px; border-radius: 16px; background: var(--nw-glass); border: 1px solid rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); box-shadow: 0 14px 34px rgba(3, 6, 22, .45); }
+.nw-card:empty { display: none; }
+.nw-card h3 { margin: 0 0 5px; display: flex; align-items: center; gap: 10px; font: 600 18px/1.2 Fraunces, Georgia, serif; color: #fff; }
+.nw-card p { margin: 0 0 11px; font: 400 13.5px/1.45 Inter, sans-serif; color: #D7DCEC; }
+.nw-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.nw-acts .ny-btn { min-height: 40px; }
+.nw-ok { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font: 700 10.5px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #0B1533; background: #8FD3B0; }
+/* the viewpoints */
+.nw-dock { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(6, 10, 30, .5);
+  border: 1px solid rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
+.nw-dock::-webkit-scrollbar { display: none; }
+.nw-pl { flex: none; min-height: 40px; box-shadow: none; background: transparent; border-color: transparent; white-space: nowrap; }
+.nw-pl.on { color: #0B1533; background: linear-gradient(180deg, #F6DFA6, #E2BD6E); border-color: rgba(255, 255, 255, .5); }
+.nw-pl.on svg { color: #0B1533; }
+.nw-pl-c { margin-left: 4px; border-left: 1px solid rgba(255, 255, 255, .14); border-radius: 0 999px 999px 0; padding-left: 14px; }
+/* pins over the scene */
+.nw-pins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.nw-pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; margin: -13px 0 0 -13px; padding: 0 10px 0 0; height: 26px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 600 12px/1 Inter, sans-serif; color: #fff; background: transparent; opacity: 0; pointer-events: none; transition: opacity .35s; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+.nw-pin.on { opacity: 1; pointer-events: auto; }
+.nw-pin i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255, 228, 166, .95); background: rgba(9, 15, 42, .35); box-shadow: 0 0 0 4px rgba(233, 199, 126, .18), 0 0 14px rgba(255, 210, 122, .55);
+  animation: nw-pulse 2.4s ease-in-out infinite; }
+.nw-pin span { padding: 5px 9px; border-radius: 999px; background: rgba(9, 15, 42, .62); }
+@keyframes nw-pulse { 50% { box-shadow: 0 0 0 7px rgba(233, 199, 126, .06), 0 0 18px rgba(255, 210, 122, .75); } }
+/* the entrance: only the Skip button; the HUD fades in when the camera arrives */
+.nw-skip { position: absolute; z-index: 5; right: 18px; bottom: 18px; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.nw.nw-intro .nw-skip { opacity: 1; pointer-events: auto; }
+.nw.nw-intro .nw-hud { opacity: 0; pointer-events: none; }
+.nw.nw-intro .nw-hud * { pointer-events: none; }
+/* notes */
+.nw-toast { position: absolute; z-index: 5; left: 50%; bottom: 74px; transform: translate(-50%, 8px); margin: 0; padding: 9px 16px; border-radius: 999px; font: 600 13px/1.2 Inter, sans-serif; color: #0B1533;
+  background: linear-gradient(180deg, #F6DFA6, #E2BD6E); box-shadow: 0 10px 24px rgba(3, 6, 22, .45); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; white-space: nowrap; }
+.nw-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.nw-help { margin: 8px 4px 0; font: 400 12.5px/1.4 Inter, sans-serif; color: #AEB6D8; }
+/* full screen */
+html.nw-noscroll, html.nw-noscroll body { overflow: hidden !important; }
+.nw.nw-full .nw-stage { position: fixed; inset: 0; z-index: 2400; height: auto; border-radius: 0; border: 0; touch-action: none; }
+
+/* ---------- under the stage ---------- */
+.nw-below { margin-top: 14px; }
+.nw-below .ny-pv { margin: 0 0 12px; }
+.nw-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+.nw-todo, .nw-shelf { padding: 14px 16px; border-radius: 16px; background: linear-gradient(180deg, rgba(20, 34, 74, .75), rgba(11, 21, 51, .75)); border: 1px solid rgba(233, 199, 126, .22); }
+.nw-todo h3, .nw-shelf h3 { margin: 0 0 10px; display: flex; align-items: baseline; gap: 8px; font: 600 16px/1.2 Fraunces, Georgia, serif; color: #fff; }
+.nw-shelf h3 small { font: 600 12px/1 Inter, sans-serif; color: var(--nw-gold); }
+.nw-todo ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nw-ta { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; cursor: pointer; text-align: left; color: var(--nw-ink);
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); transition: background .2s, border-color .2s; }
+.nw-ta:hover { background: rgba(255, 255, 255, .08); border-color: var(--nw-line); }
+.nw-ta svg { flex: none; color: var(--nw-gold); }
+.nw-ta.is-d svg { color: #8FD3B0; }
+.nw-ta span { display: grid; gap: 2px; min-width: 0; }
+.nw-ta b { font: 600 13.5px/1.2 Inter, sans-serif; }
+.nw-ta small { font: 400 12px/1.25 Inter, sans-serif; color: #AEB6D8; }
+.nw-medals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; gap: 6px 2px; padding: 4px; width: 100%; border: 0; border-radius: 12px; background: transparent; cursor: pointer; }
+.nw-medals:hover { background: rgba(255, 255, 255, .04); }
+/* the medals: never hidden, greyed until earned */
+.ny-badge { display: block; flex: none; overflow: visible; }
+.ny-badge.is-not .ny-badge-art { filter: grayscale(.6) brightness(.86); opacity: .82; }
+.ny-badge.is-earned { filter: drop-shadow(0 4px 10px rgba(255, 200, 100, .35)); }
+
+/* ---------- panels: the ID challenge, the hunt, the collection ---------- */
+.nw-id { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.nw-id-ph { margin: 0; }
+.nw-id-ph span { display: block; aspect-ratio: 3 / 2; border-radius: 12px; border: 3px solid #C9A35E; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); background-color: #0B1533; }
+.nw-id-ph figcaption { margin-top: 5px; font-size: 11px; color: #AFC0D4; }
+.nw-id-q h3 { margin: 2px 0 10px; font: 600 20px/1.2 Fraunces, Georgia, serif; color: #F3E2B3; }
+.nw-id-q .ny-fact span { color: #AFC0D4; }
+@media (max-width: 640px) { .nw-id { grid-template-columns: 1fr; } }
+.nw-hunt-top { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.nw-hunt-top p { margin: 0; }
+.nw-hunt { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.nw-hunt li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .04); font-size: 13.5px; color: #D7DCEC; }
+.nw-hunt li.is-f { color: #fff; background: rgba(143, 211, 176, .1); }
+.nw-hn { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 12px/1 Inter, sans-serif; color: #0B1533; background: #E9C77E; }
+.nw-hunt li.is-f .nw-hn { background: #8FD3B0; }
+.nw-coll { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.nw-coll li { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
+.nw-coll li.is-e { border-color: rgba(233, 199, 126, .45); background: rgba(233, 199, 126, .07); }
+.nw-coll h3 { margin: 0 0 2px; font: 600 15px/1.2 Inter, sans-serif; color: #fff; }
+.nw-coll p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.4; color: #C9D1E6; }
+.nw-coll .nw-c-r { color: #E9C77E; font-weight: 600; }
+.nw-c-s { display: flex; align-items: center; gap: 8px; }
+.nw-c-s .ny-bar { flex: 1; max-width: 120px; }
+.nw-c-s b { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #E9C77E; }
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .nw-stage { height: max(560px, min(84vh, 760px)); border-radius: 16px; }
+  .nw-top { left: 12px; right: 12px; top: 12px; }
+  .nw-tt h2 { font-size: 18px; white-space: nowrap; }
+  .nw-tools { margin-right: 54px; gap: 6px; }
+  .nw-k { font-size: 10px; letter-spacing: .12em; }
+  .nw-ib { width: 40px; padding: 0; justify-content: center; }
+  .nw-ib span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .nw-cd { left: 12px; right: 12px; top: 64px; padding: 8px 10px; }
+  .nw-cd-k { display: none; }
+  .nw-cc { min-width: 0; flex: 1; }
+  .nw-cc b { font-size: 26px; }
+  .nw-cd-s { margin-top: 5px; font-size: 10.5px; }
+  .nw-hunt-chip { left: 12px; top: 152px; min-height: 32px; font-size: 12px; }
+  .nw-card { left: 10px; right: 10px; width: auto; bottom: 66px; padding: 11px 13px; }
+  .nw-card h3 { font-size: 16px; }
+  .nw-card p { font-size: 12.5px; margin-bottom: 9px; }
+  .nw-acts { gap: 6px; }
+  .nw-acts .ny-btn { min-height: 38px; padding: 0 12px; font-size: 13px; }
+  .nw-dock { bottom: 10px; left: 10px; right: 10px; transform: none; max-width: none; justify-content: space-between; gap: 2px; padding: 4px; }
+  .nw-pl { flex-direction: column; gap: 3px; min-height: 44px; padding: 4px 6px; font-size: 10.5px; flex: 1; justify-content: center; }
+  .nw-pl-c { margin-left: 0; border-left: 0; border-radius: 999px; padding-left: 6px; }
+  .nw-toast { bottom: 64px; }
+  .nw-skip { right: 12px; bottom: 12px; }
+  .nw-pin span { font-size: 11px; }
+  .nw-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) { .nw-todo ul { grid-template-columns: 1fr; } }
+@media (max-height: 560px) and (min-width: 761px) { .nw-card p { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .nw-spin, .nw-pin i { animation: none; } .nw-hud, .nw-veil, .nw-toast, .nw-pin { transition: none; } }
+html.sl-calm .nw-spin, html.sl-calm .nw-pin i { animation: none; }

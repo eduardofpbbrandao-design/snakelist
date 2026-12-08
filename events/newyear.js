@@ -2,7 +2,7 @@
    Loaded with the other events modules (tools/events_loader.js loads them when the "events" OR the "newyear" preview
    is on); it only does anything while the "newyear" preview is on and the New Year event (config.js newyear2027)
    hasn't ended. Its look lives in events/newyear.css (fetched here, next to this file) and the Midnight Observatory in
-   events/lounge.js (fetched only once the preview shows).
+   events/lounge.js (fetched only once the preview shows; its 3D world is events/ny-world.js - NY-rows, Dec 2026).
 
    Round 3 (G32, Eduardo, Dec 2026) - a premium evening look, not a recolour:
      * identity: midnight navy, deep forest green, champagne gold, restrained silver, elegant white, a little emerald and
@@ -121,6 +121,72 @@
   };
   function ic(n, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 16) + '" height="' + (s || 16) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || IC.star) + "</svg>"; }
   EV.nyIcon = ic;
+
+  /* ---------------- NY-rows: the New Year medals (original art, one per achievement: config.js badge) ----------------
+     EV.nyBadge(badge, { earned, size, cls }) -> an SVG medal. A rosette ring in the achievement's metal (common:
+     silver, uncommon: champagne gold, rare: gold with emerald, epic: gold with a star), a midnight-navy centre with
+     the emblem in gold, and ribbon tails. Not earned: the same medal, quietly greyed (never hidden). Pure SVG, no files. */
+  var BADGE_N = 0;
+  var EMB = {
+    // a burst of rays behind the year
+    pioneer: '<g stroke="url(#G)" stroke-width="1.6" stroke-linecap="round">' + (function () { var s = ""; for (var i = 0; i < 16; i++) { var a = i / 16 * Math.PI * 2, r0 = i % 2 ? 15 : 12, r1 = i % 2 ? 23 : 27; s += '<path d="M' + (50 + Math.sin(a) * r0).toFixed(1) + " " + (50 - Math.cos(a) * r0).toFixed(1) + "L" + (50 + Math.sin(a) * r1).toFixed(1) + " " + (50 - Math.cos(a) * r1).toFixed(1) + '"/>'; } return s; })() + '</g>' +
+      '<circle cx="50" cy="50" r="11.5" fill="#0E1B45" stroke="url(#G)" stroke-width="1.4"/><text x="50" y="54" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.5" fill="url(#G)">2027</text>',
+    // the domed observatory under three stars
+    observatory: '<path d="M33 66V52h34v14z" fill="url(#G)"/><path d="M31 52a19 19 0 0 1 38 0z" fill="url(#G)"/><path d="M48 33.4h4V52h-4z" fill="#0E1B45"/><path d="M51 43l12-12" stroke="url(#G)" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M45 66v-7a5 5 0 0 1 10 0v7z" fill="#0E1B45"/><path d="M28 66h44" stroke="url(#G)" stroke-width="2"/>' +
+      '<g fill="#FBF3DC"><path d="M30 31l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/><path d="M71 39l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M64 24l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></g>',
+    // a magnifying glass over a snake's eye (a round pupil-less glint and a slit pupil)
+    spotter: '<circle cx="46" cy="46" r="15" fill="#13245A" stroke="url(#G)" stroke-width="3.4"/><path d="M57 57l11 11" stroke="url(#G)" stroke-width="5.4" stroke-linecap="round"/>' +
+      '<ellipse cx="46" cy="46" rx="10" ry="7" fill="#E9C77E"/><ellipse cx="46" cy="46" rx="1.8" ry="6.4" fill="#0B1533"/><circle cx="42.6" cy="43.6" r="1.4" fill="#fff"/><path d="M36 41a14 14 0 0 1 8-6" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+    // a snake drawn in stars (a constellation)
+    stars: '<path d="M27 60L35 50L44 55L52 44L61 48L69 37L74 30" stroke="#E9C77E" stroke-opacity=".7" stroke-width="1.1" fill="none"/>' +
+      '<g fill="#FBF3DC">' + [[27, 60, 2], [35, 50, 2.4], [44, 55, 2], [52, 44, 2.6], [61, 48, 2], [69, 37, 2.4], [74, 30, 3.2]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>'; }).join("") + '</g>' +
+      '<g fill="url(#G)" opacity=".85"><circle cx="31" cy="34" r="1"/><circle cx="62" cy="64" r="1.1"/><circle cx="46" cy="30" r=".9"/><circle cx="70" cy="58" r=".8"/></g>',
+    // the Gold-ringed Cat Snake: glossy black, narrow gold rings
+    goldring: '<path d="M30 64C30 52 46 54 48 46S40 34 52 31 70 36 68 44" fill="none" stroke="#0A0A10" stroke-width="7.4" stroke-linecap="round"/>' +
+      '<path d="M30 64C30 52 46 54 48 46S40 34 52 31 70 36 68 44" fill="none" stroke="url(#G)" stroke-width="7.4" stroke-dasharray="1.6 5.4"/>' +
+      '<ellipse cx="68.5" cy="46" rx="4.6" ry="3.6" fill="#0A0A10"/><circle cx="70" cy="45" r="1.1" fill="#E9C77E"/>',
+    // a little golden snake, coiled
+    hunter: '<path d="M50 50m-3 0a3 3 0 1 1 6 0a8 8 0 1 1-16 0a13 13 0 1 1 26 0a18 18 0 0 1-12 17" fill="none" stroke="url(#G)" stroke-width="5" stroke-linecap="round"/>' +
+      '<ellipse cx="61" cy="67.4" rx="5" ry="3.6" fill="url(#G)" transform="rotate(-20 61 67.4)"/><circle cx="62.6" cy="66.4" r="1" fill="#0B1533"/><path d="M66 69.6l3 1.2" stroke="#2F9E6E" stroke-width="1.1" stroke-linecap="round"/>',
+    // the moon beside a clock at midnight
+    midnight: '<path d="M44 26a19 19 0 1 0 22 26 15 15 0 0 1-22-26z" fill="url(#G)"/><circle cx="58" cy="48" r="11" fill="#13245A" stroke="#E4E9F2" stroke-width="2"/><path d="M58 48V39.6M58 48v-6" stroke="#E4E9F2" stroke-width="2" stroke-linecap="round"/><circle cx="58" cy="48" r="1.4" fill="#E4E9F2"/>',
+    // a new leaf from a little egg
+    fresh: '<ellipse cx="50" cy="60" rx="10" ry="8" fill="url(#G)"/><path d="M50 52V38" stroke="#3BC48A" stroke-width="2.4" stroke-linecap="round"/><path d="M50 42c-2-8-10-11-16-9 1 7 8 11 16 9z" fill="#3BC48A"/><path d="M50 39c3-7 10-9 15-6-2 6-8 9-15 6z" fill="#2F9E6E"/>' +
+      '<g fill="#FBF3DC"><circle cx="34" cy="56" r="1"/><circle cx="66" cy="54" r="1.2"/></g>',
+    // three gold stars and the year
+    collector: '<g fill="url(#G)">' + [[34, 44, 7], [50, 36, 9], [66, 44, 7]].map(function (p) { var s = "", i; for (i = 0; i < 10; i++) { var a = i / 10 * Math.PI * 2, r = i % 2 ? p[2] * .42 : p[2]; s += (i ? "L" : "M") + (p[0] + Math.sin(a) * r).toFixed(1) + " " + (p[1] - Math.cos(a) * r).toFixed(1); } return '<path d="' + s + 'Z"/>'; }).join("") + '</g>' +
+      '<text x="50" y="66" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" fill="url(#G)">2027</text>',
+    // a crown with a serpent round its band
+    crown: '<path d="M30 60l-3-24 12 10 11-15 11 15 12-10-3 24z" fill="url(#G)"/><path d="M30 60h40v6H30z" fill="url(#G)"/>' +
+      '<path d="M28 63c6-5 10 5 16 0s10 5 16 0 10 5 14 0" fill="none" stroke="#2F9E6E" stroke-width="2.6" stroke-linecap="round"/><circle cx="74" cy="63" r="2" fill="#2F9E6E"/>' +
+      '<g fill="#FBF3DC"><circle cx="27" cy="36" r="2"/><circle cx="50" cy="21" r="2.2"/><circle cx="73" cy="36" r="2"/></g><circle cx="50" cy="51" r="3" fill="#3BC48A"/>'
+  };
+  var METAL = {
+    common: ["#FFFFFF", "#DCE2EA", "#8E9BAE"], uncommon: ["#FFF3D2", "#E2C98F", "#9C7B42"],
+    rare: ["#FFF0C2", "#E6C886", "#8C6C38"], epic: ["#FFF6DA", "#F0CF7E", "#946A28"], legendary: ["#FFF6DA", "#F0CF7E", "#946A28"]
+  };
+  function nyBadge(badge, o) {
+    o = o || {}; var id = "nyb" + (++BADGE_N), rar = o.rar || "uncommon", m = METAL[rar] || METAL.uncommon, s = o.size || 64;
+    var a = (EV.cfg.achievements || []).filter(function (x) { return x.badge === badge; })[0]; if (a && !o.rar) { rar = a.rar; m = METAL[rar] || m; }
+    var rib = rar === "common" ? ["#1B2A5E", "#2A3F7E"] : rar === "rare" || rar === "epic" ? ["#16694A", "#1F8A5E"] : ["#14224A", "#203472"];
+    var ros = ""; for (var i = 0; i < 48; i++) { var an = i / 48 * Math.PI * 2, r = i % 2 ? 43 : 46; ros += (i ? "L" : "M") + (50 + Math.sin(an) * r).toFixed(1) + " " + (50 - Math.cos(an) * r).toFixed(1); }
+    var emb = (EMB[badge] || EMB.pioneer).replace(/url\(#G\)/g, "url(#" + id + "g)");
+    var gems = rar === "rare" || rar === "epic" ? '<g fill="#2F9E6E" stroke="' + m[2] + '" stroke-width=".6">' + [0, 90, 180, 270].map(function (d) { var an = d * Math.PI / 180; return '<circle cx="' + (50 + Math.sin(an) * 39.5).toFixed(1) + '" cy="' + (50 - Math.cos(an) * 39.5).toFixed(1) + '" r="2.4"/>'; }).join("") + "</g>" : "";
+    var star = rar === "epic" || rar === "legendary" ? '<path d="M50 -1l2.6 6.4 6.6.6-5 4.4 1.6 6.6L50 13.6 44.2 17l1.6-6.6-5-4.4 6.6-.6z" fill="url(#' + id + 'g)" stroke="' + m[2] + '" stroke-width=".6"/>' : "";
+    return '<svg class="ny-badge' + (o.earned ? " is-earned" : " is-not") + (o.cls ? " " + o.cls : "") + '" viewBox="0 -4 100 122" width="' + s + '" height="' + Math.round(s * 1.22) + '" role="img" aria-label="' + esc(o.label || (a ? a.reward || a.name : badge)) + '">' +
+      '<defs><linearGradient id="' + id + 'g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="' + m[0] + '"/><stop offset=".5" stop-color="' + m[1] + '"/><stop offset="1" stop-color="' + m[2] + '"/></linearGradient>' +
+      '<radialGradient id="' + id + 'n" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#22357A"/><stop offset="1" stop-color="#0B1533"/></radialGradient></defs>' +
+      '<g class="ny-badge-art">' +
+      '<path d="M34 80L26 114 36 107 42 116 48 84z" fill="' + rib[0] + '"/><path d="M66 80L74 114 64 107 58 116 52 84z" fill="' + rib[1] + '"/>' +
+      '<path d="M34 80L26 114 36 107 42 116 48 84z" fill="none" stroke="' + m[1] + '" stroke-width=".9" opacity=".8"/><path d="M66 80L74 114 64 107 58 116 52 84z" fill="none" stroke="' + m[1] + '" stroke-width=".9" opacity=".8"/>' +
+      '<path d="' + ros + 'Z" fill="url(#' + id + 'g)"/><circle cx="50" cy="50" r="40.5" fill="none" stroke="' + m[2] + '" stroke-width="1"/>' +
+      '<circle cx="50" cy="50" r="36" fill="url(#' + id + 'n)"/><circle cx="50" cy="50" r="33" fill="none" stroke="url(#' + id + 'g)" stroke-width=".8" opacity=".7"/>' +
+      gems + emb + star +
+      '<path d="M22 34a32 32 0 0 1 20-17" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg>';
+  }
+  EV.nyBadge = nyBadge;
+  EV.nyBadges = Object.keys(EMB);
 
   /* ---------------- SnakeList's little snake in its New Year hat (window.SL_MARK) ---------------- */
   // (H16: words = true draws the hat's HAPPY NEW YEAR! lettering - only where the snake is big enough to read it;
@@ -354,7 +420,7 @@
     var body = D.querySelector(".sl-body"), tabs = D.querySelector(".tabs"); if (!body || !tabs) return;
     var n = Date.now(); if (n - bandAt < 300) return; bandAt = n;
     // (with the Lounge open, the band runs on behind it: the room is part of the evening, not a dark box on a pale page)
-    var lo = D.getElementById("sl-lounge"), end = lo && !lo.hidden && !lo.classList.contains("nl-full") ? lo.getBoundingClientRect().bottom + 24 : tabs.getBoundingClientRect().bottom;
+    var lo = D.getElementById("sl-lounge"), end = lo && !lo.hidden && !lo.classList.contains("nw-full") ? lo.getBoundingClientRect().bottom + 24 : tabs.getBoundingClientRect().bottom;
     var h = Math.max(0, Math.round(end - body.getBoundingClientRect().top));
     var v = h + "px"; if (body.style.getPropertyValue("--ny-band-h") !== v) body.style.setProperty("--ny-band-h", v);
   }
@@ -407,7 +473,7 @@
       '<span class="ny-win-glass" aria-hidden="true"></span><div class="ny-win-3d" aria-hidden="true"></div></div>' +
       '<p class="sl-ny-cel-k">Midnight in Lisbon &middot; 1 January 2027' + (loc ? ' &middot; <span>' + esc(loc) + " for you</span>" : "") + "</p>" +
       '<div class="sl-ny-yr" aria-hidden="true"><span class="o">2026</span><span class="n">2027</span></div>' +
-      '<h2 id="sl-ny-cel-h">Happy New Year 2027</h2>' +
+      '<h2 id="sl-ny-cel-h">HAPPY NEW YEAR 2027!</h2>' +
       "<p>Thank you for exploring snakes with SnakeList this year.</p>" +
       '<div class="ny-cel-acts"><button type="button" class="ny-btn ny-quiet" data-snd aria-pressed="' + soundOn() + '">' + ic(soundOn() ? "sound" : "mute", 16) + "<span>" + (soundOn() ? "Sound on" : "Sound off") + "</span></button>" +
       '<button type="button" class="ny-btn ny-primary" data-x>' + (EV.lounge && D.getElementById("sl-lounge") && !D.getElementById("sl-lounge").hidden ? "Back to the Observatory" : "Skip") + "</button></div></div>";

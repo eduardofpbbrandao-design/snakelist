@@ -170,7 +170,8 @@ html.sl-calm .sl-ny-ten b.tick, html.sl-calm .nl-pend { animation: none !importa
 .ny-dlg .sl-achbox { background: linear-gradient(180deg, #13214A, #0B1533 60%); color: #FBF8F1; border-color: rgba(226,201,143,.4); }
 .ny-dlg-wide .sl-achbox { width: min(940px, calc(100vw - 24px)); max-width: none; }
 .ny-dlg .sl-ahead h2 { color: #F3E2B3; font-family: Fraunces, Georgia, serif; font-weight: 600; }
-.ny-dlg .sl-aclose { color: #FBF8F1; }
+.ny-dlg .sl-aclose { color: #FBF8F1; background: rgba(251,248,241,.08); border-color: rgba(226,201,143,.45); }   /* (the page's light surface made the white cross invisible) */
+.ny-dlg .sl-aclose:hover { background: rgba(251,248,241,.16); }
 .ny-dlg p { color: rgba(251,248,241,.9); line-height: 1.5; }
 .ny-pv { margin: 0 0 12px !important; font-size: 13px; padding: 9px 12px; border-radius: 10px; background: rgba(226,201,143,.1); border: 1px solid rgba(226,201,143,.35); color: #F3E2B3 !important; }
 .ny-pv:empty { display: none; }
@@ -238,91 +239,11 @@ body.sl-lounge-on #sl-hero, body.sl-lounge-on .hero-cue { display: none !importa
 body.sl-lounge-on .tabs .tab-btn.active:not(.nl-tab) { color: #C9D1DC !important; font-weight: 500 !important; border-bottom-color: transparent !important; }
 body.sl-lounge-on .tabs .tab-btn.active:not(.nl-tab) .tab-n { color: inherit !important; background: rgba(251,248,241,.1) !important; }
 .tabs .tab-btn.nl-tab.nl-active { color: #FBF8F1; font-weight: 600; border-bottom-color: #6CC95A; }
-.nl { margin: 14px auto 28px; max-width: 1280px; font-family: Inter, system-ui, sans-serif; color: #FBF8F1;
-  --text: #FBF8F1; --text-muted: #C9D1DC; --border: rgba(201,209,220,.3); --surface: rgba(251,248,241,.07); }
-.nl-head { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 10px; }
-.nl-ht { flex: 1 1 260px; min-width: 0; }
-.nl-head .nl-k { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font: 600 11px/1.2 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
-.nl-head h2 { margin: 0; font: 600 clamp(24px, 3vw, 32px)/1.1 Fraunces, Georgia, serif; color: var(--text); }
-.nl-cdl { margin: 0; display: grid; justify-items: end; gap: 2px; }
-.nl-cd { font: 600 15px/1.2 "SL Outfit", Inter, sans-serif; font-variant-numeric: tabular-nums; color: var(--text); }
-.nl-lis { font: 500 12px/1.2 Inter, sans-serif; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.nl-tg { display: flex; gap: 6px; }
-.ny-chip { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; font: 600 12.5px/1 Inter, sans-serif;
-  color: var(--text); border: 1px solid var(--border); background: var(--surface); }
-.ny-chip[aria-pressed="false"] { opacity: .75; } .ny-chip:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.nl-room { border-radius: 18px; overflow: hidden; background: #070F26; border: 1px solid rgba(226,201,143,.4); box-shadow: 0 18px 44px rgba(3,8,22,.35); }
-.nl-stage { position: relative; aspect-ratio: 1200 / 680; max-height: max(300px, 70vh); width: 100%; overflow: hidden; background: #050B1E; touch-action: pan-y; cursor: grab; outline: none; }
-.nl-stage:focus-visible { box-shadow: inset 0 0 0 3px rgba(251,248,241,.85); }
-.nl-stage:active { cursor: grabbing; }
-.nl-l, .nl-fwbox { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.nl-fwbox { pointer-events: none; } .nl-fwbox .sl-ny-fw { position: absolute; inset: 0; width: 100%; height: 100%; }
-.nl-sky, .nl-city, .nl-front { pointer-events: none; }
-.nl-front { z-index: 2; }
-.nl-cs { fill: #000; opacity: .5; filter: url(#nl-soft); } .nl-cs2 { fill: #000; opacity: .55; }
-.nl-hot { cursor: pointer; }
-.nl-hl { fill: none; stroke: #F3E2B3; stroke-width: 1.6; stroke-dasharray: 5 5; opacity: 0; transition: opacity .18s; pointer-events: none; }
-.nl-hot:hover .nl-hl, .nl-hot.is-hl .nl-hl { opacity: .7; }
-.nl-pend { transform-box: view-box; transform-origin: 885px 340px; animation: nl-swing 2s ease-in-out infinite alternate; }
-@keyframes nl-swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
-.nl-fs, .nl-reset { all: unset; box-sizing: border-box; position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 13px; border-radius: 999px; cursor: pointer;
-  font: 600 12.5px/1 Inter, sans-serif; color: #FBF8F1; background: rgba(7,15,38,.72); border: 1px solid rgba(226,201,143,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.nl-fs { top: 12px; right: 12px; } .nl-reset { left: 12px; bottom: 12px; }
-.nl-fs:hover, .nl-reset:hover { background: rgba(20,34,74,.85); } .nl-fs:focus-visible, .nl-reset:focus-visible { outline: 2px solid #FBF8F1; outline-offset: 2px; }
-.nl-reset[hidden] { display: none; }
-.nl-status { margin: 0; padding: 8px 16px; min-height: 18px; font: 500 12.5px/1.4 Inter, sans-serif; color: #C9D1DC; border-top: 1px solid rgba(226,201,143,.2); background: #0A1430; }
-.nl-acts { list-style: none; margin: 0; padding: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: #0A1430; }
-.nl-btn { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 12px; border-radius: 12px; cursor: pointer;
-  background: rgba(251,248,241,.04); border: 1px solid rgba(201,209,220,.2); transition: background-color .15s, border-color .15s; }
-.nl-btn svg { flex: none; color: #E2C98F; }
-.nl-btn span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.nl-btn b { font: 600 14px/1.2 Inter, sans-serif; color: #FBF8F1; }
-.nl-btn small { font: 500 12px/1.3 Inter, sans-serif; color: #AFC0D4; }
-.nl-btn:hover { background: rgba(251,248,241,.08); border-color: rgba(226,201,143,.5); }
-.nl-btn:focus-visible { outline: 2px solid #FBF8F1; outline-offset: 2px; }
-@media (max-width: 900px) { .nl-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) {
-  .nl-acts .nl-btn small { display: none; }
-  .nl-stage { aspect-ratio: auto; height: clamp(280px, 56vh, 440px); max-height: none; }
-  .nl-room { border-radius: 14px; }
-  .nl-acts { padding: 10px; gap: 6px; } .nl-btn { min-height: 50px; padding: 7px 10px; gap: 8px; } .nl-btn b { font-size: 13.5px; } .nl-btn small { font-size: 11.5px; }
-  .nl-cdl { justify-items: start; }
-  .nl-fs span { display: none; } .nl-fs { padding: 0 11px; }
-}
-/* full screen: the browser's own (the element) or the page's (fixed) - the button stays in the same place */
-.nl.nl-full { position: fixed; inset: 0; z-index: 2100; margin: 0; max-width: none; background: #050B1E; display: flex; flex-direction: column; overflow: auto; }
-.nl.nl-full .nl-head { display: none; }
-.nl.nl-full .nl-room { flex: 1; display: flex; flex-direction: column; border: 0; border-radius: 0; box-shadow: none; }
-.nl.nl-full .nl-stage { flex: 1 1 auto; height: auto; min-height: 240px; aspect-ratio: auto; max-height: none; }
-.nl.nl-full .nl-fs { top: calc(12px + env(safe-area-inset-top)); }
-.nl.nl-full .nl-acts { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
-@media (max-width: 640px) { .nl.nl-full .nl-acts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nl.nl-full .nl-btn small { display: none; } .nl.nl-full .nl-btn { flex-direction: column; gap: 4px; min-height: 56px; text-align: center; } .nl.nl-full .nl-btn b { font-size: 11.5px; } }
-html.sl-lounge-full, body.sl-lounge-full { overflow: hidden; }
-/* collection / decorate panels */
-.nl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 8px; }
-.nl-col { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px 10px; border-radius: 12px; text-align: center;
-  background: rgba(251,248,241,.04); border: 1px solid rgba(201,209,220,.2); }
-.nl-col:hover { border-color: rgba(226,201,143,.6); } .nl-col:focus-visible { outline: 2px solid #FBF8F1; outline-offset: 2px; }
-.nl-col b { font: 600 12.5px/1.25 Inter, sans-serif; color: #FBF8F1; } .nl-col small { font-size: 11px; color: #AFC0D4; }
-.nl-medal { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: #0B1533; box-shadow: 0 0 0 2px rgba(226,201,143,.3), 0 6px 14px rgba(0,0,0,.35); }
-.nl-medal.big { width: 112px; height: 112px; }
-.nl-medal.nl-dim { filter: grayscale(.6) brightness(.78); }
-.nl-one { display: grid; justify-items: center; gap: 8px; text-align: center; }
-.nl-one .ny-dl { text-align: left; max-width: 560px; }
-.nl-one h3 { margin: 6px 0 0; font: 600 21px/1.2 Fraunces, Georgia, serif; color: #F3E2B3; }
-.nl-rar { margin: 0 !important; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #C9D1DC !important; }
-.nl-xm { display: grid; gap: 8px; justify-items: start; }
-.nl-dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-.nl-dopt { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 4px; padding: 10px; border-radius: 12px; background: rgba(251,248,241,.04); border: 1px solid rgba(201,209,220,.22); }
-.nl-dopt[aria-checked="true"] { border-color: #6CC95A; background: rgba(47,158,110,.14); }
-.nl-dopt:hover { border-color: rgba(226,201,143,.6); } .nl-dopt:focus-visible { outline: 2px solid #FBF8F1; outline-offset: 2px; }
-.nl-dopt b { font: 600 14px/1.25 Inter, sans-serif; color: #FBF8F1; } .nl-dopt small { font-size: 12px; color: #AFC0D4; }
-.nl-dprev { width: 100%; height: auto; border-radius: 8px; background: #050B1E; }
-@media (prefers-reduced-motion: reduce) { .nl-hl { transition: none; } }
+/* (the Lounge itself is styled in events/ny-observatory.css) */
 
 /* =============================================================================================================
-   H16 (Dec 2026): the Midnight Observatory (3D room, events/observatory.js), the banner snake in its big hat,
-   the lucky charms, the firework maker and the midnight moment played inside the room.
+   H16 (Dec 2026): the banner snake in its big hat and the midnight moment played inside the Observatory
+   (the Observatory itself: events/ny-world.js, events/lounge.js, events/ny-observatory.css).
    ============================================================================================================= */
 /* the card: the snake in its big, readable HAPPY NEW YEAR! hat leads (the header wears the simplified hat) */
 .ny-c { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "mark txt clock" "mark acts acts"; column-gap: 20px; }
@@ -337,58 +258,6 @@ html.sl-lounge-full, body.sl-lounge-full { overflow: hidden; }
 /* a tablet: the clock under the heading, so the words keep a comfortable width */
 @media (min-width: 761px) and (max-width: 1020px) { .ny-c { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark txt" "mark clock" "acts acts"; } .ny-c-clock { justify-self: start; } }
 
-/* the 3D stage */
-.nl-scene { position: absolute; inset: 0; }
-.nl-scene canvas { display: block; position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
-.nl.nl-full.nl-3d .nl-stage { touch-action: none; }   /* full screen: every gesture looks around */
-.nl.nl-3d .nl-stage.is-pt { cursor: pointer; }
-.nl-veil { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 12px; font: 600 13px/1.3 Inter, sans-serif; letter-spacing: .04em; color: #E2C98F;
-  background: radial-gradient(60% 60% at 50% 45%, #14224A, #050B1E); }
-.nl-veil[hidden] { display: none; }
-.nl-spin { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(226,201,143,.25); border-top-color: #E2C98F; animation: nl-spin 1s linear infinite; }
-@keyframes nl-spin { to { transform: rotate(360deg); } }
-/* the markers over the things you can use: a small gold ring and a short name (no tab stops; the list is the way in) */
-.nl-marks { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.nl-mk { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; transition: opacity .25s; will-change: transform; }
-.nl-mk i { flex: none; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #F3E2B3; background: rgba(226,201,143,.25); box-shadow: 0 0 0 4px rgba(243,226,179,.14), 0 0 12px rgba(243,226,179,.5); }
-.nl-mk b { margin-top: -6px; padding: 3px 8px; border-radius: 999px; font: 600 11.5px/1.2 Inter, sans-serif; color: #FBF8F1; background: rgba(7,15,38,.7); border: 1px solid rgba(226,201,143,.35); white-space: nowrap; }
-.nl-mk.is-hl i { background: #F3E2B3; box-shadow: 0 0 0 5px rgba(243,226,179,.25), 0 0 16px rgba(243,226,179,.8); }
-.nl-mk.is-hl b { border-color: #F3E2B3; background: rgba(20,34,74,.9); }
-@media (max-width: 640px) { .nl-mk b { display: none; } }
-/* the lucky-charm counter and the hint */
-.nl-pill { all: unset; box-sizing: border-box; position: absolute; z-index: 3; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 13px 0 6px; border-radius: 999px; cursor: pointer;
-  font: 600 12.5px/1 Inter, sans-serif; color: #FBF8F1; background: rgba(7,15,38,.72); border: 1px solid rgba(47,158,110,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.nl-pill-ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #0B1533; background: linear-gradient(180deg, #8FD3B0, #2F9E6E); }
-.nl-pill:hover { background: rgba(20,34,74,.85); } .nl-pill:focus-visible { outline: 2px solid #FBF8F1; outline-offset: 2px; }
-.nl-hint { position: absolute; z-index: 3; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; padding: 7px 14px; border-radius: 999px; pointer-events: none; white-space: nowrap;
-  font: 500 12.5px/1.2 Inter, sans-serif; color: #FBF8F1; background: rgba(7,15,38,.72); border: 1px solid rgba(201,209,220,.25); transition: opacity .6s; }
-.nl-hint.out { opacity: 0; }
-.nl.nl-loading .nl-pill, .nl.nl-loading .nl-hint { visibility: hidden; }
-@media (max-width: 640px) { .nl-hint { bottom: 60px; font-size: 12px; } .nl-pill { min-height: 36px; } }
-/* the 2D room's charms (a soft twinkle so they can be found) */
-.nl-charm { cursor: pointer; }
-.nl-charm > circle:nth-child(2) { animation: nl-tw 2.6s ease-in-out infinite; }
-.nl-charm.is-found { display: none; }
-@keyframes nl-tw { 50% { opacity: .5; } }
-/* the charms panel */
-.nl-cgrid { list-style: none; margin: 10px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
-.nl-cgrid li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(251,248,241,.04); border: 1px dashed rgba(201,209,220,.3); }
-.nl-cgrid li span { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 Inter, sans-serif; color: #AFC0D4; border: 1px solid rgba(201,209,220,.3); }
-.nl-cgrid li small { font: 500 12px/1.3 Inter, sans-serif; color: #AFC0D4; }
-.nl-cgrid li.is-found { border-style: solid; border-color: rgba(47,158,110,.6); background: rgba(47,158,110,.12); }
-.nl-cgrid li.is-found span { color: #0B1533; background: #E2C98F; border-color: #C9A866; }
-.nl-cgrid li.is-found small { color: #FBF8F1; }
-/* the firework maker */
-.nl-fwm { display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); gap: 16px; align-items: start; }
-.nl-fwprev { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(226,201,143,.35); }
-.nl-seg { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin: 0 0 12px; }
-.nl-opt { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: rgba(251,248,241,.04); border: 1px solid rgba(201,209,220,.25); }
-.nl-opt b { font: 600 13px/1.2 Inter, sans-serif; color: #FBF8F1; } .nl-opt small { font: 500 11.5px/1.3 Inter, sans-serif; color: #AFC0D4; }
-.nl-seg-c .nl-opt { flex-direction: row; align-items: center; gap: 8px; }
-.nl-seg-c .nl-opt i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); }
-.nl-opt[aria-checked="true"] { border-color: #E2C98F; background: rgba(226,201,143,.14); box-shadow: inset 0 0 0 1px #E2C98F; }
-.nl-opt:hover { border-color: rgba(226,201,143,.6); } .nl-opt:focus-visible { outline: 2px solid #FBF8F1; outline-offset: 2px; }
-@media (max-width: 560px) { .nl-fwm { grid-template-columns: 1fr; } .nl-fwm-prev { max-width: 220px; justify-self: center; } }
 
 /* the midnight moment inside the Observatory: a wide window onto the room (the flat window plays until it is ready) */
 .ny-win-3d { z-index: 5; opacity: 0; transition: opacity .8s; pointer-events: none; }

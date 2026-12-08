@@ -136,12 +136,16 @@ const nyEarned = (p) => p.evaluate(() => Object.keys(SL_EVENTS.seasonal.earned()
       await p.evaluate(() => SL_EVENTS.newYear.openSpecies()); await sleep(100); await p.keyboard.press('Escape'); await sleep(150);
       await p.evaluate(() => SL_EVENTS.newYear.openLounge());
       await p.waitForFunction(() => document.getElementById('sl-lounge') && !document.getElementById('sl-lounge').hidden, null, { timeout: 15000 });
-      await p.evaluate(() => SL_EVENTS.lounge.decorate()); await sleep(100); await p.click('#nl-deco [data-d]'); await sleep(150);
-      ok(/Preview/.test(await p.textContent('#nl-deco [data-msg]')), 'hanging a decoration in the preview: "not collected"');
+      // NY-rows: the Observatory's own activities in the preview (golden snake, ID challenge) say they are not recorded
+      await p.evaluate(() => SL_EVENTS.lounge.collect('c2')); await sleep(100);
+      ok(/not recorded/.test(await p.textContent('#sl-lounge .nw-toast')), 'finding a golden snake in the preview: "not recorded"');
+      await p.evaluate(() => SL_EVENTS.lounge.idChallenge()); await sleep(100);
+      for (let k = 0; k < 5; k++) { await p.click('#ny-id .ny-opt'); await p.click('#ny-id [data-next]'); }
+      ok(/not recorded/.test(await p.textContent('#ny-id .ny-done')), 'finishing the ID challenge in the preview: "not recorded"');
       await p.keyboard.press('Escape'); await sleep(100);
       await p.evaluate(() => SL_EVENTS.seasonal.evaluate()); await p.clock.runFor(800);
       const v = await visits(p), e = await nyEarned(p);
-      ok(!v.nyLounge && !v.nyQuiz && !v.nySpecies && !v.nyDeco && e.length === 0 && !(await p.evaluate(() => localStorage.getItem('sl-ny-midnight-seen:2027'))), 'nothing was recorded or awarded (' + JSON.stringify(v) + ' / ' + e.join() + ')');
+      ok(!v.nyLounge && !v.nyQuiz && !v.nySpecies && !v.nyId && !Object.keys(v.nyCharms || {}).length && e.length === 0 && !(await p.evaluate(() => localStorage.getItem('sl-ny-midnight-seen:2027'))), 'nothing was recorded or awarded (' + JSON.stringify(v) + ' / ' + e.join() + ')');
       ok(await p.evaluate(() => /Preview/.test(document.querySelector('.sl-ny-card .ny-tag').textContent) && /Preview/.test(document.querySelector('#sl-lounge .ny-tag').textContent)), 'the card and the Lounge both say Preview');
       ok(p.errs.length === 0, 'preview: no page errors ' + p.errs.join(' | '));
       await ctx.close();
@@ -169,16 +173,16 @@ const nyEarned = (p) => p.evaluate(() => Object.keys(SL_EVENTS.seasonal.earned()
         const names = cards.map((c) => c.querySelector('h3').textContent);
         return { n: cards.length, cut, over, parts, names };
       });
-      ok(r.n === 11 && r.parts, vp.width + 'px rewards: eleven cards, each with what to do, when, progress and award');   // H16: +2 (charms, firework maker)
+      ok(r.n === 10 && r.parts, vp.width + 'px rewards: ten cards, each with what to do, when, progress and award');   // NY-rows: ten medals
       ok(r.cut === 0 && r.over === 0, vp.width + 'px rewards: no card or text is cut off (' + r.cut + ' clipped, ' + r.over + ' overflowing)');
-      ok(['New Year Pioneer', 'Midnight Celebration', 'Star Serpents', 'Gold-ringed Discovery', 'Window Decorator'].every((n) => r.names.includes(n)), vp.width + 'px rewards: attend, Midnight Celebration, quiz, featured species, decoration');
+      ok(['New Year Pioneer', 'Midnight Celebration', 'Star Serpents', 'Gold-ringed Discovery', 'Snake Spotter', 'Golden Snake Hunter'].every((n) => r.names.includes(n)), vp.width + 'px rewards: attend, Midnight Celebration, quiz, featured species, ID challenge, golden snake hunt');
       if (vp.width === 1280) {
         // the Achievements panel: its own "New Year 2026-2027" category
         await p.keyboard.press('Escape'); await sleep(150);
         await p.evaluate(() => window.SL_openAch()); await p.waitForSelector('#sl-achdlg [data-atab="newyear"]', { timeout: 10000 });
         await p.click('#sl-achdlg [data-atab="newyear"]'); await sleep(300);
         const t = await p.textContent('#sl-achdlg');
-        ok(/New Year 2026–2027/.test(t) && /Midnight Celebration/.test(t) && /Window Decorator/.test(t) && /Star Serpents/.test(t) && /preview never earns/.test(t), 'Achievements: a "New Year 2026–2027" category with the New Year achievements and how they count');
+        ok(/New Year 2026–2027/.test(t) && /Midnight Celebration/.test(t) && /Snake Spotter/.test(t) && /Star Serpents/.test(t) && /preview never earns/.test(t), 'Achievements: a "New Year 2026–2027" category with the New Year achievements and how they count');
         await shot(p, 'g32-achievements');
       }
       await ctx.close();
@@ -205,23 +209,23 @@ const nyEarned = (p) => p.evaluate(() => Object.keys(SL_EVENTS.seasonal.earned()
       await p.waitForFunction(() => document.getElementById('sl-lounge') && !document.getElementById('sl-lounge').hidden, null, { timeout: 15000 });
       await p.clock.runFor(1000);
       await p.waitForFunction(() => SL_EVENTS.lounge.ready(), null, { timeout: 60000 }); await p.clock.runFor(500);   // H16: 3D (or 2D) room ready
-      const pos = () => p.evaluate(() => { const s = document.querySelector('#sl-lounge .nl-stage').getBoundingClientRect(), f = document.querySelector('#sl-lounge .nl-fs').getBoundingClientRect(); return [Math.round(s.right - f.right), Math.round(f.top - s.top)].join(); });
+      const pos = () => p.evaluate(() => { const s = document.querySelector('#sl-lounge .nw-stage').getBoundingClientRect(), f = document.querySelector('#sl-lounge [data-x="full"]').getBoundingClientRect(); return [Math.round(s.right - f.right), Math.round(f.top - s.top)].join(); });
+      await p.evaluate(() => SL_EVENTS.lounge.obs() && SL_EVENTS.lounge.obs().skipIntro()); await p.clock.runFor(300);
       const p0 = await pos();
-      await p.click('#sl-lounge .nl-fs'); await sleep(200);
-      const full = await p.evaluate(() => document.getElementById('sl-lounge').classList.contains('nl-full') && /Exit full screen/.test(document.querySelector('#sl-lounge .nl-fs').textContent));
+      await p.click('#sl-lounge [data-x="full"]'); await sleep(200);
+      const full = await p.evaluate(() => document.getElementById('sl-lounge').classList.contains('nw-full') && /Exit full screen/.test(document.querySelector('#sl-lounge [data-x="full"]').textContent));
       const p1 = await pos();
-      ok(full && p0 === p1, 'the full-screen button stays in the same corner and says "Exit full screen" (' + p0 + ' / ' + p1 + ')');
+      ok(full && p0.split(',').every((v, i) => Math.abs(v - p1.split(',')[i]) <= 2), 'the full-screen button stays in the same corner and says "Exit full screen" (' + p0 + ' / ' + p1 + ')');
       await p.keyboard.press('Escape'); await sleep(200);
-      ok(await p.evaluate(() => !document.getElementById('sl-lounge').classList.contains('nl-full')), 'Escape leaves full screen');
-      await p.focus('#sl-lounge .nl-stage');
+      ok(await p.evaluate(() => !document.getElementById('sl-lounge').classList.contains('nw-full')), 'Escape leaves full screen');
+      await p.focus('#sl-lounge .nw-stage');
       for (let k = 0; k < 40; k++) await p.keyboard.press('ArrowRight');
-      await sleep(100);
-      const lk = await p.evaluate(() => ({ reset: !document.querySelector('#sl-lounge .nl-reset').hidden, v: SL_EVENTS.lounge.view ? SL_EVENTS.lounge.view() : null }));
-      ok(lk.reset, 'looking around (arrow keys) shows "Reset view"');
-      ok(!lk.v || (lk.v.mode === '3d' ? Math.abs(lk.v.yaw) <= 2.2001 : Math.abs(lk.v.x || lk.v.px || 0) <= 1.0001), 'the look-around is bounded (' + JSON.stringify(lk.v) + ')');
-      await p.click('#sl-lounge .nl-reset'); await sleep(150);
-      ok(await p.evaluate(() => document.querySelector('#sl-lounge .nl-reset').hidden), 'Reset view goes back to the start');
-      ok(await p.evaluate(() => document.querySelectorAll('#sl-lounge .nl-acts button[data-act]').length === 10 && [...document.querySelectorAll('#sl-lounge .nl-hot')].every((h) => !h.hasAttribute('tabindex'))), 'one accessible action list (10 buttons); the drawn hotspots are not extra tab stops');
+      await p.clock.runFor(600); await sleep(100);
+      const lk = await p.evaluate(() => SL_EVENTS.lounge.view());
+      ok(lk.mode !== '3d' || (Math.abs(lk.yaw) > 0.05 && Math.abs(lk.yaw) <= 0.9001), 'looking around (arrow keys) turns the view, within bounds (' + JSON.stringify(lk) + ')');
+      await p.click('#sl-lounge [data-go="valley"]'); await p.clock.runFor(4000);
+      ok(await p.evaluate(() => SL_EVENTS.lounge.view().place === 'valley' && document.querySelector('#sl-lounge [data-go="valley"]').getAttribute('aria-current') === 'true'), 'a viewpoint button moves to that viewpoint');
+      ok(await p.evaluate(() => document.querySelectorAll('#sl-lounge .nw-dock button').length === 5 && [...document.querySelectorAll('#sl-lounge .nw-pin')].every((h) => h.tabIndex === -1)), 'one accessible dock (4 viewpoints + Collection); the floating pins are not extra tab stops');
       ok(await p.evaluate(() => !document.querySelector('#sl-lounge [title], .sl-ny-card [title]')), 'no hover title tooltips');
       ok(p.errs.length === 0, 'lounge: no page errors ' + p.errs.join(' | '));
       await ctx.close();

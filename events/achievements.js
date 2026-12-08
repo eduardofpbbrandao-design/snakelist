@@ -37,6 +37,8 @@
     s.nyLounge = vis.nyLounge ? 1 : 0; s.nyQuiz = vis.nyQuiz ? 1 : 0; s.nySpecies = vis.nySpecies ? 1 : 0; s.nyDeco = vis.nyDeco ? 1 : 0;
     // H16: the lucky charms found in the Observatory (each kept with the time it was found) and a firework launched
     s.nyCharms = Object.keys(vis.nyCharms || {}).length; s.nyFw = vis.nyFw ? 1 : 0;
+    // NY-rows: the snake ID challenge on the Snake Pavilion's photo boards
+    s.nyId = vis.nyId ? 1 : 0;
     // achievements of the app itself dated inside an event's window (New Year: Fresh Start; anniversary: Collector)
     var dates = EV.ls.get("sl-ach-dates", {}) || {};
     function achIn(id) { var ev = EV.event(id); if (!ev) return 0; var n0 = EV.evMs(ev, "start"), n1 = EV.evMs(ev, "end"); return Object.keys(dates).filter(function (k) { var t = Date.parse(dates[k]); return isFinite(t) && t >= n0 && t < n1; }).length; }
@@ -179,7 +181,7 @@
   window.SL_ACH_EXTRA = items;
   /* New Year (G32): a New Year activity done for real - noted only with the trusted (server) time inside the New Year
      event's dates, never from a preview before the event or a replayed celebration. Returns true when it counted. */
-  var NY_KEYS = { lounge: "nyLounge", quiz: "nyQuiz", species: "nySpecies", deco: "nyDeco", fw: "nyFw" };
+  var NY_KEYS = { lounge: "nyLounge", quiz: "nyQuiz", species: "nySpecies", deco: "nyDeco", fw: "nyFw", id: "nyId" };
   var CHARMS = /^charm:(c[1-7])$/;
   function nyLive() { var ev = EV.event("newyear2027"), now = EV.time.now(); return !!ev && inWindow(ev, now); }
   function noteNY(what) {
