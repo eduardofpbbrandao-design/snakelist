@@ -1,0 +1,146 @@
+// PROPOSAL - NOT DEPLOYED, NOT PART OF firestore.rules YET (v6.79, 8 Dec 2026).
+//
+// Community sightings for the Sightings tab (sightings/sj.js). The app keeps COMMUNITY_LIVE = false and shows
+// "Community sharing is coming soon" until these blocks are reviewed, tested in the emulator, copied INTO the
+// `match /databases/{database}/documents { ... }` block of firebase/firestore.rules and deployed
+// (`cd firebase && firebase deploy --only firestore:rules`, see DEPLOY.md). Nothing in the app writes to these
+// collections today.
+//
+// What it enforces on the SERVER (the browser can't be trusted for any of it):
+//   * owner-only: only the signed-in owner (uid) creates, edits or deletes their observation;
+//   * no self-verification: `status` can only be unverified / photo / needs-id from the owner; "verified" and every
+//     review field can only be written by a reviewer (reviewers/{uid}, created by hand in the console, like admins/),
+//     and every review is an append-only audit record (observations/{id}/reviews/{rid});
+//   * coordinates are rounded in the public document: 1 decimal (~10 km) for "approximate", 2 decimals (~1 km) for
+//     "precise", and 0 decimals (~100 km) for every species in sensitiveSpecies/{speciesId} (venomous + rare, written
+//     by an admin from the app's rarity / harm lists) - whatever the owner asks for;
+//   * no exact coordinates, notes, owner names or e-mail addresses are ever in a public document: only a chosen
+//     nickname (letters, numbers, spaces, _ . -) or "A SnakeList member"; the private journal stays in the owner's
+//     own lists/{uid} document (already protected by `match /lists/{uid}`);
+//   * photos: JPEG data URLs the app has re-encoded (which strips EXIF / GPS), at most ~650 KB;
+//   * kids' safety: no free-text fields that others can read except the species name and the rough place name;
+//     identification help is structured (a species id, a confidence from a fixed list, a reason from a fixed list) -
+//     no comments, no messages; reports hide a post until an admin checks it (like the v6.63 sightings preview);
+//   * official ranges never change: nothing here is read by the range maps.
+//
+// Rate limiting / spam: one document per (uid, minute) is enforced with the `lastPost/{uid}` document below.
+
+    function obsRounded(x, d) { return x is number && math.abs(x * math.pow(10, d) - math.round(x * math.pow(10, d))) < 0.000001; }
+    function isReviewer() { return signedIn() && exists(/databases/$(database)/documents/reviewers/$(request.auth.uid)); }
+    function isSensitive(sp) { return sp != '' && exists(/databases/$(database)/documents/sensitiveSpecies/$(sp)); }
+    function obsPlaceOk(d) {
+      let dec = isSensitive(d.species) ? 0 : (d.privacy == 'public-exact' ? 2 : 1);
+      return (d.lat == null && d.lng == null)
+        || (d.lat is number && d.lng is number && d.lat >= -90 && d.lat <= 90 && d.lng >= -180 && d.lng <= 180
+            && obsRounded(d.lat, dec) && obsRounded(d.lng, dec) && d.precisionKm == (dec == 0 ? 100 : dec == 1 ? 10 : 1));
+    }
+    function validObservation(d) {
+      return d.keys().hasOnly(['uid', 'by', 'species', 'name', 'sci', 'date', 'datePrec', 'place', 'country', 'lat', 'lng', 'precisionKm',
+                               'privacy', 'status', 'cond', 'count', 'habitat', 'photo', 'flags', 'createdAt', 'updatedAt', 'hidden', 'reports',
+                               'verified', 'reviewedBy', 'reviewedAt', 'reviewId'])
+        && d.keys().hasAll(['uid', 'by', 'species', 'date', 'datePrec', 'place', 'privacy', 'status', 'createdAt', 'updatedAt', 'hidden', 'reports', 'verified'])
+        && d.by is string && (d.by == 'A SnakeList member' || (d.by.matches('^[A-Za-z0-9 _.-]{2,24}$')))
+        && d.species is string && d.species.size() <= 80 && (d.species == '' || d.species.matches('^[a-z0-9-]+$'))
+        && (!('name' in d) || (d.name is string && d.name.size() <= 120))
+        && (!('sci' in d) || (d.sci is string && d.sci.size() <= 120))
+        && d.datePrec in ['day', 'month', 'year', 'unknown']
+        && d.date is string && (d.date == '' || d.date.matches('^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$'))
+        // a sensitive snake's day is never published (month at most)
+        && (!isSensitive(d.species) || d.datePrec != 'day')
+        && d.place is string && d.place.size() <= 80 && (!('country' in d) || (d.country is string && d.country.size() <= 60))
+        && d.privacy in ['public-approx', 'public-exact']            // a private sighting is never uploaded at all
+        && (d.privacy != 'public-exact' || !isSensitive(d.species))
+        && obsPlaceOk(d)
+        && (!('cond' in d) || d.cond in ['', 'alive', 'dead'])
+        && (!('count' in d) || d.count == null || (d.count is int && d.count >= 1 && d.count <= 999))
+        && (!('habitat' in d) || (d.habitat is string && d.habitat.size() <= 40))
+        && (!('photo' in d) || validJpeg(d.photo, 650000, true))
+        && (!('flags' in d) || (d.flags is list && d.flags.size() <= 5))
+        && d.hidden is bool && d.reports is int && d.verified is bool;
+    }
+
+    match /observations/{id} {
+      allow read: if (resource.data.hidden == false) || isUser(resource.data.uid) || isAdmin() || isReviewer();
+      // the owner creates it: their own uid, the server's time, not hidden, no reports, and NEVER verified / reviewed;
+      // the owner's status can only be one of the self-assigned ones
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
+                    && request.resource.data.hidden == false && request.resource.data.reports == 0
+                    && request.resource.data.verified == false && !('reviewedBy' in request.resource.data) && !('reviewedAt' in request.resource.data) && !('reviewId' in request.resource.data)
+                    && request.resource.data.status in ['unverified', 'photo', 'needs-id']
+                    && validObservation(request.resource.data)
+                    // written in the same batch as lastPost/{uid} (whose own rule allows one per minute)
+                    && getAfter(/databases/$(database)/documents/lastPost/$(request.auth.uid)).data.at == request.time;
+      allow update: if
+        // the owner corrects their own description - never the owner, the status "verified", the review or the reports
+        (isUser(resource.data.uid)
+           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['species', 'name', 'sci', 'date', 'datePrec', 'place', 'country', 'lat', 'lng', 'precisionKm', 'privacy', 'status', 'cond', 'count', 'habitat', 'photo', 'flags', 'updatedAt'])
+           && request.resource.data.updatedAt == request.time
+           && request.resource.data.status in ['unverified', 'photo', 'needs-id']
+           // changing the species takes away any earlier verification
+           && (request.resource.data.species == resource.data.species || resource.data.verified == false)
+           && validObservation(request.resource.data))
+        // anyone else signed in may report it once: hidden until an admin checks it (written with its report)
+        || (signedIn() && !isUser(resource.data.uid)
+           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden', 'reports'])
+           && request.resource.data.hidden == true && request.resource.data.reports == resource.data.reports + 1
+           && !exists(/databases/$(database)/documents/observationReports/$(id + '_' + request.auth.uid))
+           && existsAfter(/databases/$(database)/documents/observationReports/$(id + '_' + request.auth.uid)))
+        // a reviewer verifies (or un-verifies) - never their own observation - together with an audit record
+        || (isReviewer() && !isUser(resource.data.uid)
+           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['verified', 'status', 'reviewedBy', 'reviewedAt', 'reviewId'])
+           && request.resource.data.reviewedBy == request.auth.uid && request.resource.data.reviewedAt == request.time
+           && ((request.resource.data.verified == true && request.resource.data.status == 'verified')
+               || (request.resource.data.verified == false && request.resource.data.status in ['unverified', 'photo', 'needs-id']))
+           && getAfter(/databases/$(database)/documents/observations/$(id)/reviews/$(request.resource.data.reviewId)).data.by == request.auth.uid
+           && getAfter(/databases/$(database)/documents/observations/$(id)/reviews/$(request.resource.data.reviewId)).data.at == request.time)
+        // an admin decides on reports
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden', 'reports']));
+      allow delete: if isUser(resource.data.uid) || isAdmin();
+
+      // the audit trail of every verification decision: append-only, written by the reviewer who made it
+      match /reviews/{rid} {
+        allow read: if isUser(get(/databases/$(database)/documents/observations/$(id)).data.uid) || isAdmin() || isReviewer();
+        allow create: if isReviewer() && !isUser(get(/databases/$(database)/documents/observations/$(id)).data.uid)
+                      && request.resource.data.keys().hasOnly(['by', 'at', 'decision', 'species', 'standard', 'evidence'])
+                      && request.resource.data.by == request.auth.uid && request.resource.data.at == request.time
+                      && request.resource.data.decision in ['verified', 'not-verified', 'needs-more-evidence']
+                      && request.resource.data.species is string && request.resource.data.species.size() <= 80
+                      && request.resource.data.standard is string && request.resource.data.standard.size() <= 40
+                      && request.resource.data.evidence in ['photo', 'photos', 'specimen', 'expert-observation'];
+        allow update, delete: if false;
+      }
+      // structured identification help - no free text, so no comments or messages between members
+      match /idSuggestions/{uid} {
+        allow read: if get(/databases/$(database)/documents/observations/$(id)).data.hidden == false || isAdmin() || isReviewer();
+        allow create, update: if isUser(uid) && !isUser(get(/databases/$(database)/documents/observations/$(id)).data.uid)
+                      && request.resource.data.keys().hasOnly(['species', 'confidence', 'reason', 'at'])
+                      && request.resource.data.species is string && request.resource.data.species.matches('^[a-z0-9-]{3,80}$')
+                      && request.resource.data.confidence in ['sure', 'probably', 'unsure']
+                      && request.resource.data.reason in ['pattern', 'head-shape', 'scales', 'colour', 'range', 'size', 'other']
+                      && request.resource.data.at == request.time;
+        allow delete: if isUser(uid) || isAdmin();
+      }
+    }
+    match /observationReports/{rid} {
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['obs', 'uid', 'why', 'at'])
+                    && request.resource.data.uid == request.auth.uid && request.resource.data.at == request.time
+                    && request.resource.data.why in ['wrong-id', 'spam', 'fake', 'unsafe-location', 'inappropriate-photo']
+                    && rid == request.resource.data.obs + '_' + request.auth.uid
+                    && exists(/databases/$(database)/documents/observations/$(request.resource.data.obs));
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+    // one new observation per account per minute (the app writes this together with the observation)
+    match /lastPost/{uid} {
+      allow read: if isUser(uid);
+      allow write: if isUser(uid) && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+                   && (resource == null || request.time > resource.data.at + duration.value(60, 's'));
+    }
+    match /reviewers/{uid} { allow read: if isUser(uid); allow write: if false; }
+    match /sensitiveSpecies/{sp} { allow read: if true; allow write: if false; }
+
+// OPEN QUESTIONS before deploying:
+//   * filling sensitiveSpecies/ (an admin script from the app's rarity-data + venomous lists);
+//   * who the first reviewers are and the written verification standard (the `standard` field names its version);
+//   * the app side (sj.js): upload publicView(record) + the photo when a record is Public, delete it when made Private.
