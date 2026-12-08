@@ -532,6 +532,8 @@ def build(app):
               "@media (min-width:900px){html.sl-ts-up body.sp-fg .fg-hero .sp-photo figcaption{max-width:min(340px,calc(100% - 24px))}}\n")
     open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS)
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS)
+    open(OUT + "/sv.css", "w").write(SV_CSS)  # v6.98 species page layout (cards + contents list)
+    open(OUT + "/sv.js", "w").write(SV_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
     # v4.63: every other species (living, extinct and fossil) gets a generated profile (tools/auto_models.py)
@@ -981,6 +983,14 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     by_id = {c["id"]: c for c in cards}
     INFO = load_info(by_id)
     GENUS_INFO.clear(); GENUS_INFO.update(load_json(GENUS_FILE)); FAMILY_INFO.clear(); FAMILY_INFO.update(load_json(FAMILY_FILE))
+    # v6.98 species pages: names in other languages (Wikidata; The Reptile Database), venom status sources, the families' fossil history
+    WIKIDATA = {k: v for k, v in (load_json("data/wikidata-species.json") or {}).items() if isinstance(v, dict)}
+    CHINESE = {k: v for k, v in (load_json("data/chinese-names.json") or {}).items() if isinstance(v, dict)}
+    VENOM_ST = load_json("data/venom-status.json") or {}
+    PRO_FAM = {}
+    if os.path.isdir("data/species-pro/families"):
+        for _f in os.listdir("data/species-pro/families"):
+            if _f.endswith(".json"): PRO_FAM[_f[:-5]] = load_json("data/species-pro/families/" + _f) or {}
     dates = PageDates()
     links = []
     ISTAT = load_json(INTRO_FILE); FOSSIL = {x["id"]: x for x in (load_json(FOSSIL_FILE) or [])}
@@ -1029,7 +1039,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         ticks = "".join('<span style="left:%s%%">%s</span>' % (pct(v), ("%g m" % (v / 100)) if v % 100 == 0 else "") for v in range(0, scale + 1, step if scale <= 400 else 100))
         lab = "; ".join("%s %s" % (r[0].lower(), cm_txt(r[1], r[2])) for r in rows)
         return ('<figure class="fg-size" aria-label="Length to scale: %s"><figcaption>Length to scale</figcaption>%s<div class="fg-srow fg-tickrow" aria-hidden="true"><span class="fg-sticks">%s</span></div>'
-                '<p class="sp-note">From its sourced account (see Size below); total length, snout to tail tip.</p></figure>') % (esc(lab), bars, ticks)
+                '<p class="sp-note">From its sourced account; total length, snout to tail tip.</p></figure>') % (esc(lab), bars, ticks)
     def cmp_data(x):
         """one column of the Compare table: only checklist data and sourced facts, 'Not in our data' otherwise"""
         xi = INFO.get(x["id"]); XF = (xi or {}).get("facts") or {}
@@ -1561,6 +1571,223 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                    'keeps a list of its older scientific names, with who used them and when.</p>') % (
                 "For more," if syn and syn.get("names") else "SnakeList doesn&rsquo;t list its older scientific names.", quote(g1), quote(s1.split(" ")[0]))
         secs.append(("taxonomy", "Taxonomy", tx))
+        # ---- v6.98 species page redesign (docs/quality/species.md): one card per topic, in reading order, with a contents
+        # list (sticky beside the cards on a computer, a compact jump menu on a phone). Only local, sourced data; a topic with
+        # no checked source is not padded out - it is named once in the "Not yet documented" card.
+        NS, GAPS = [], []  # NS: (id, contents label, heading, html); GAPS: (contents label, what is missing)
+        def svs(i, toc, h2, body): NS.append((i, toc, h2, body))
+        def sv_dl(rows):
+            rows = [(a, b) for a, b in rows if b]
+            return ('<dl class="sv-dl">%s</dl>' % "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (a, b) for a, b in rows)) if rows else ""
+        SV_ND = '<span class="sv-nd">Not yet documented</span>'
+        def src_dicts(key, L):  # sources given as {"title", "publisher", "url"} dicts (adult-length / growth-sizes): numbered keys
+            ks = []
+            for j, s in enumerate(L or []):
+                if isinstance(s, dict) and (s.get("url") or s.get("title")):
+                    k = "%s-%d" % (key, j); R.add(k, {"title": s.get("title") or s.get("publisher") or s.get("url"), "publisher": s.get("publisher", ""), "url": s.get("url", "")}); ks.append(k)
+            return ks
+        def sents_matching(rx, keys=None):  # whole sourced sentences from the account that match rx, each with its paragraph's sources
+            out, seen = [], set()
+            for k in (keys or sorted(S)):
+                for x in S.get(k) or []:
+                    for t in re.split(r"(?<=[.!?])\s+(?=[A-Z])", x["text"]):
+                        if re.search(rx, t, re.I) and t not in seen: seen.add(t); out.append((t, x.get("src")))
+            for x in (info or {}).get("funfacts") or []:
+                if re.search(rx, x["text"], re.I) and x["text"] not in seen: seen.add(x["text"]); out.append((x["text"], x.get("src")))
+            return out
+        if not c["fossil"]:
+            g0, _, s0 = sci.partition(" ")
+            rdb_url = "https://reptile-database.reptarium.cz/species?genus=%s&amp;species=%s" % (quote(g0), quote(s0.split(" ")[0]))
+            # Names: common and scientific names, other languages (Wikidata / The Reptile Database), older names, what they mean
+            WDx, CNx = WIKIDATA.get(c["id"]) or {}, CHINESE.get(c["id"]) or {}
+            if WDx.get("q"): R.add("wikidata", {"title": "%s (%s)" % (sci, WDx["q"]), "publisher": "Wikidata", "url": "https://www.wikidata.org/wiki/" + WDx["q"]})
+            if CNx.get("zh"): R.add("rdb-zh", {"title": sci, "publisher": "The Reptile Database", "url": H.unescape(rdb_url)})
+            nrows = [("Common name", esc(nm) if not c["is_sci"] else '<span class="sv-nd">No English common name in SnakeList&rsquo;s data</span>'),
+                     ("Scientific name", "<i>%s</i>%s" % (esc(sci), (" " + esc(auth)) if auth else ""))]
+            ew = (WDx.get("enwiki") or "").strip()
+            if ew and ew.lower() not in (nm.lower(), sci.lower()):
+                nrows.append(("English Wikipedia title", esc(ew) + R.cite(["wikidata"])))
+            if CNx.get("zh"): nrows.append(("Chinese", '<span lang="zh">%s</span>%s' % (esc(CNx["zh"]), R.cite(["rdb-zh"]))))
+            elif WDx.get("zh"): nrows.append(("Chinese", '<span lang="zh">%s</span>%s' % (esc(WDx["zh"]), R.cite(["wikidata"]))))
+            if syn and syn.get("names"): nrows.append(("Older scientific names", '%d listed &ndash; see <a href="#classification">Classification</a>' % len(syn["names"])))
+            names_h = sv_dl(nrows)
+            if ety:
+                names_h += ('<h3>Where the name comes from</h3>%s<p class="sp-note">Worked out from the Latin and Greek roots and the words in the name; '
+                            'parts SnakeList can&rsquo;t explain are left out.</p>') % "".join(ety)
+            svs("names", "Names", "Names", names_h)
+            # Classification
+            fi1 = FAMILY_INFO.get(c["family"], {}) if c["family"] else {}
+            n_gen = len([x for x in by_genus.get(c["genus"], []) if not x["fossil"]])
+            crows = [("Order", "Squamata (snakes: suborder Serpentes)"),
+                     ("Family", ('<a href="family/%s">%s</a>%s' % (slugify(c["family"]), esc(c["family"]), (" (%s)" % esc(fi1["common"])) if fi1.get("common") else "")) if c["family"] else SV_ND),
+                     ("Subfamily", SV_ND),
+                     ("Genus", ('<a href="genus/%s"><i>%s</i></a> <small class="sv-small">%s living species in SnakeList</small>' % (slugify(c["genus"]), esc(c["genus"]), "{:,}".format(n_gen))) if c["genus"] else SV_ND),
+                     ("Species", "<i>%s</i>%s" % (esc(sci), (" " + esc(auth)) if auth else ""))]
+            cls_h = sv_dl(crows) + paras("taxonomy", "Classification notes")
+            if syn and syn.get("names"):
+                cls_h += '<details class="sp-det"><summary>Other scientific names it has had (%d)</summary><ul>%s</ul>%s</details>' % (
+                    len(syn["names"]), "".join("<li>%s</li>" % R.rich(s) for s in syn["names"]), ('<p class="sp-note">Source%s</p>' % R.cite(syn.get("src"))) if syn.get("src") else "")
+            cls_h += ('<p class="sp-note">%s <a href="%s" rel="noopener">The Reptile Database</a> keeps the full list of its older scientific names, with who used them and when.</p>') % (
+                "For more," if syn and syn.get("names") else "SnakeList doesn&rsquo;t list its older scientific names.", rdb_url)
+            svs("classification", "Classification", "Classification", cls_h)
+            # Identification and similar species
+            sim_h = ""
+            if info and info.get("similar"):
+                items = []
+                for x in info["similar"]:
+                    o = by_id.get(x["id"])
+                    if not o: continue
+                    items.append('<li><a href="%s">%s</a>%s &ndash; %s%s</li>' % (page_name(o), esc(o["name"]), (" <i>%s</i>" % esc(o["sci"])) if not o["is_sci"] else "",
+                                                                             R.rich(x["text"]), R.cite(x.get("src"))))
+                if items: sim_h = '<h3>Similar species and how to tell them apart</h3><ul class="sp-sim">%s</ul>' % "".join(items)
+            id_core = ident.replace(size_ruler(c), "", 1) if ident else ""
+            id_core = re.sub(r"<h3>Size</h3>.*$", "", id_core, flags=re.S) if S.get("size") else id_core  # (size has its own card)
+            if id_core or sim_h:
+                svs("identification", "Identification", "Identification", id_core + (sim_h or '<p class="sp-note">Similar species: not yet documented in SnakeList&rsquo;s sources.</p>'))
+            else: GAPS.append(("Identification", "what it looks like and how to tell it from similar snakes"))
+            # Distribution (the map is filled in once the page's map data is ready)
+            svs("range", "Distribution", "Distribution", None)
+            # Habitat (a sourced account, or the labelled estimate from where it is recorded)
+            hab_h = paras("habitat")
+            if not hab_h:  # (the estimate again, without counting it twice in the content audit)
+                _hs = HAB_STATS.copy(); hab_h = '<p class="sp-note"><b>No species-specific source yet.</b></p>' + hab_html(c, gone); HAB_STATS.clear(); HAB_STATS.update(_hs)
+            svs("habitat", "Habitat", "Habitat", hab_h)
+            # Behaviour
+            beh_h = paras("activity", "Activity") or (("<h3>Activity</h3><p>%s.</p>" % fact("activity")) if F.get("activity") else "")
+            beh_h += paras("behaviour", "Behaviour" if beh_h else None)
+            if beh_h: svs("behaviour", "Behaviour", "Behaviour", beh_h)
+            else: GAPS.append(("Behaviour", "when it is active and how it behaves"))
+            # Diet (teeth and fangs are in the Venom card)
+            dh = paras("diet")
+            if not dh and F.get("diet"): dh = "<p>%s.</p>" % fact("diet")
+            if dh: svs("diet", "Diet", "Diet", dh)
+            else: GAPS.append(("Diet", "what it eats"))
+            # Reproduction
+            rep_h = paras("reproduction")
+            if not rep_h and F.get("reproduction"): rep_h = "<p>%s.</p>" % fact("reproduction")
+            if rep_h: svs("reproduction", "Reproduction", "Reproduction", rep_h)
+            else: GAPS.append(("Reproduction", "eggs or live young, and how many"))
+            # Size: typical adult size vs the documented maximum, and the size at hatching or birth - each labelled
+            AL, GR = ADULT_LEN.get(c["id"]), (GROWTH.get(c["id"]) or {})
+            srows = []
+            if AL and AL.get("max_cm"):
+                srows.append(("Typical adult length", '<b>%s</b> <span class="sv-ev sv-ev-typ">Typical range</span><br><small class="sv-small">&ldquo;%s&rdquo;</small>%s' % (
+                    esc(cm_txt(AL["min_cm"], AL["max_cm"])), esc(AL.get("text", "")), R.cite(src_dicts("al", AL.get("src"))))))
+            if F.get("length"):
+                lk = length_kind(F["length"]["text"])
+                lab = length_label(F["length"]["text"])
+                ev = ('<span class="sv-ev sv-ev-max">Documented maximum</span>' if lk == {"max"} else
+                      '<span class="sv-ev sv-ev-typ">Typical range</span>' if lk <= {"typ", "avg"} and lk else
+                      '<span class="sv-ev">Typical and maximum</span>' if "max" in lk else "")
+                srows.append((esc(lab) + " <small>(as its account gives it)</small>", fact("length") + " " + ev))
+            hh = GR.get("h") if (GR.get("h") or {}).get("max_cm") else None
+            if hh:
+                stage = "Newborn" if GR.get("mode") == "l" else "Hatchling" if GR.get("mode") == "e" else "Newborn or hatchling"
+                srows.append(("%s length" % stage, '<b>%s</b><br><small class="sv-small">&ldquo;%s&rdquo;</small>%s' % (
+                    esc(cm_txt(hh["min_cm"], hh["max_cm"])), esc(hh.get("quote", "")), R.cite(src_dicts("gr", hh.get("src"))))))
+            size_h = size_ruler(c) + sv_dl(srows) + paras("size")
+            if size_h:
+                size_h += ('<p class="sp-note">A <b>typical range</b> is what most adults measure; a <b>documented maximum</b> is the largest figure its source gives, '
+                           'not a typical size. Lengths are total length, snout to tail tip.</p>')
+                svs("size", "Size", "Size", size_h)
+            else: GAPS.append(("Size", "typical adult length and maximum records"))
+            # Lifespan
+            life = sents_matching(r"lifespan|life span|longevity|\blive[sd]?\b[^.]*\b\d+\s*years|\bage of \d+|\byears in captivity")
+            life_h = paras("longevity") + "".join("<p>%s%s</p>" % (R.rich(t), R.cite(k)) for t, k in life if not S.get("longevity"))
+            if life_h: svs("lifespan", "Lifespan", "Lifespan", life_h)
+            else: GAPS.append(("Lifespan", "how long it lives"))
+            # Conservation (the sourced IUCN Red List category, or a plain "not evaluated in our data")
+            svs("conservation", "Conservation", "Conservation", con)
+            # Family facts: the family's sourced account, its size in SnakeList and (where checked) The Reptile Database's count
+            PF = PRO_FAM.get(c["family"]) or {}
+            if fi1.get("text"):
+                for k, s in (fi1.get("sources") or {}).items(): R.src.setdefault("fam-" + k, s)
+                for k, s in (PF.get("sources") or {}).items(): R.src.setdefault("pfam-" + k, s)
+                n_fam = len([x for x in by_family.get(c["family"], []) if not x["fossil"]])
+                fam_h = "".join("<p>%s%s</p>" % (R.rich(x["text"]), R.cite(["fam-" + k for k in x.get("src") or []])) for x in fi1["text"])
+                cnt = PF.get("count") or {}
+                frow = [("In SnakeList", '<a href="family/%s">%s living species of the family</a>' % (slugify(c["family"]), "{:,}".format(n_fam)))]
+                if cnt.get("n"): frow.append(("Recognized species", "{:,}".format(cnt["n"]) + (" (The Reptile Database, %s)" % esc(cnt["date"]) if cnt.get("date") else "") + R.cite(["pfam-" + k for k in cnt.get("src") or []])))
+                fam_h = '<p class="sp-note">Traits of the family %s as a whole &ndash; not every member shares all of them.</p>' % esc(c["family"]) + fam_h + sv_dl(frow)
+                svs("family", "Family", "Family facts: %s" % esc(c["family"]), fam_h)
+            # Venom: the checklist's venom status, with the source for its group where SnakeList has one
+            vg = (VENOM_ST.get("genera") or {}).get(c["genus"]) or (VENOM_ST.get("families") or {}).get(c["family"])
+            vsrc = []
+            if vg:
+                for k in vg.get("src") or []:
+                    t = (VENOM_ST.get("_sources") or {}).get(k)
+                    if t: R.add("vs-" + k, {"title": t}); vsrc.append("vs-" + k)
+            if c["venom"] and hm == "harmful":
+                vhead = ('<div class="sv-venom sv-venom-hi"><b>Venomous &ndash; treat as medically significant</b><p>It belongs to a group whose bites can be dangerous to people '
+                         '(SnakeList rates groups, not single species). Keep your distance, and treat any bite as a medical emergency: get to hospital straight away.</p></div>')
+            elif c["venom"]:
+                vhead = ('<div class="sv-venom sv-venom-mid"><b>Mildly venomous</b><p>SnakeList has no record of serious bites to people from it. '
+                         'That is not proof that a bite is harmless &ndash; don&rsquo;t handle it.</p></div>')
+            else:
+                vhead = ('<div class="sv-venom sv-venom-lo"><b>Not venomous</b><p>%s</p></div>' % (
+                    "Not venomous, but big enough to injure people." if hm == "harmful" else "It has no venom that matters to people, though it can still bite."))
+            ven_h = vhead
+            if vg and vg.get("why"): ven_h += "<p>%s.%s</p>" % (esc(vg["why"][0].upper() + vg["why"][1:]), R.cite(vsrc))
+            elif c["family"] in ("Viperidae", "Elapidae", "Atractaspididae") and fi1.get("text"):
+                fang = [(t, x) for x in fi1["text"] for t in re.split(r"(?<=[.!?])\s+(?=[A-Z])", x["text"]) if re.search(r"venomous|\bfangs?\b", t, re.I)]
+                if fang: ven_h += "<p>%s%s</p>" % (R.rich(fang[0][0]), R.cite(["fam-" + k for k in fang[0][1].get("src") or []]))
+            ven_h += paras("teeth", "Teeth and fangs")
+            vs = [(t, k) for t, k in sents_matching(r"\bvenom|antivenom|\bbites?\b", ["behaviour", "overview", "conservation"]) if not re.search(r"\bprey\b.*\bbite", t, re.I)][:3]
+            if vs: ven_h += "<h3>From its account</h3>" + "".join("<p>%s%s</p>" % (R.rich(t), R.cite(k)) for t, k in vs)
+            ven_h += ('<p class="sp-note">Venom status comes from SnakeList&rsquo;s checklist (by family and genus%s). SnakeList gives no &ldquo;most venomous&rdquo; '
+                      'rankings: venom strength in the laboratory is not the same as danger to people.</p>') % (", with the source above" if vsrc else "")
+            svs("venom", "Venom", "Venom and safety", ven_h)
+            # Predators: only sentences of its sourced account that name them
+            pr = sents_matching(r"\bpredator|\bpreyed (?:up)?on\b|\beaten by\b|\bfalls? prey\b")
+            if pr: svs("predators", "Predators", "Predators", "".join("<p>%s%s</p>" % (R.rich(t), R.cite(k)) for t, k in pr))
+            else: GAPS.append(("Predators", "which animals hunt it"))
+            # Evolution: the family's sourced fossil history, and the fossil species of its family in SnakeList
+            evo_h = ""
+            if PF.get("evolution"):
+                for k, s in (PF.get("sources") or {}).items(): R.src.setdefault("pfam-" + k, s)
+                evo_h += "<p>%s%s</p>" % (R.rich(PF["evolution"]["text"]), R.cite(["pfam-" + k for k in PF["evolution"].get("src") or []]))
+            fos_rel = sorted([x for x in by_family.get(c["family"], []) if x["fossil"]], key=lambda x: x["name"].lower()) if c["family"] else []
+            if fos_rel:
+                evo_h += '<h3>Fossil %s in SnakeList</h3><ul class="sv-inline">%s</ul>' % (esc(c["family"]), "".join(
+                    '<li><a href="%s">%s</a>%s</li>' % (page_name(x), ("<i>%s</i>" % esc(x["name"])) if x["is_sci"] else esc(x["name"]), (" <small>(%s)</small>" % esc(x["died"][0])) if x.get("died") else "") for x in fos_rel[:12]))
+            if evo_h: svs("evolution", "Evolution", "Evolution", evo_h)
+            # Discovery: who described it and when (the scientific name's authority); wd.js may add a checked Wikidata name
+            svs("discovery", "Discovery", "Discovery", '<div class="sp-who" id="sp-who" data-sci="%s" data-auth="%s"%s>%s<div class="sp-who-p"></div></div>' % (
+                esc(sci), esc(auth), (' data-y="%d"' % am[2]) if am else "", who))
+            # 3D model and sightings (the person's own sightings stay private; iNaturalist has the public records)
+            mp1 = MODELS.get(c["id"])
+            if mp1:
+                x3 = ('<div class="sv-3d"><div><p>%s</p><p class="sp-note">%s</p></div><button type="button" class="sl-cb sl-cb-3d sv-open3d" aria-haspopup="dialog">Open the 3D model</button></div>') % (
+                    "@@SV-M3@@",
+                    "Made by SnakeList from published descriptions and photos &ndash; a reconstruction, not a scan of a real snake." if not mp1.get("auto") else
+                    "Not checked against this species by an expert, so details may be wrong.")
+            else:
+                x3 = '<p class="sp-note">No 3D model of this species yet.</p>'
+            x3 += ('<h3>Sightings</h3><div class="sv-yours" data-sp="%s"><p class="sv-ystate" aria-live="polite">Your sightings are private: they are kept in SnakeList on this device '
+                   '(or in your account when you are signed in) and are never shown on this page.</p>'
+                   '<p class="sv-acts"><a class="sl-cb" href="../?sp=%s&amp;do=sighting">Add a sighting</a><a class="sl-cb" href="../?sp=%s">Your sightings in SnakeList</a>'
+                   '<a class="sl-cb" href="https://www.inaturalist.org/taxa/search?q=%s" rel="noopener">Public records on iNaturalist</a></p></div>') % (c["id"], c["id"], c["id"], quote(sci))
+            svs("explore", "3D & sightings", "3D model and sightings", x3)
+            # Did you know?
+            if _fun: svs("facts", "Did you know?", "Did you know?", '<ul class="sv-fun">%s</ul>' % "".join("<li>%s%s</li>" % (R.rich(x["text"]), R.cite(x.get("src"))) for x in _fun))
+            # Related snakes, Compare with... and the app's filters
+            rel2 = rel_html(c, rel_g, rel_f)
+            _cand, _seen = [], {c["id"]}
+            for x in [by_id.get(y["id"]) for y in (info or {}).get("similar") or []] + rel_g + rel_f:
+                if x and x["id"] not in _seen and not x["fossil"] and not x["extinct"]: _seen.add(x["id"]); _cand.append(x)
+            rel2 += compare_html(c, _cand[:5])
+            rel2 += '<h3>Find snakes like it in SnakeList</h3><ul class="sp-tags" aria-label="SnakeList filters">%s</ul>' % "".join(
+                '<li><a href="../?%s">%s</a></li>' % (esc(q), esc(t)) for t, q in tags)
+            svs("related", "Related snakes", "Similar and related snakes", rel2)
+            if GAPS:
+                svs("gaps", "Not yet documented", "Not yet documented", (
+                    '<p>SnakeList has no checked source yet for these topics, so it says nothing about them rather than guess:</p><ul class="sv-gaps">%s</ul>'
+                    '<p class="sp-note">Information unavailable here is not necessarily unknown to science &ndash; <a href="%s" rel="noopener">The Reptile Database</a> '
+                    'lists the published literature on it.</p>') % ("".join("<li><b>%s</b> &ndash; %s</li>" % (a, b) for a, b in GAPS), rdb_url))
+        else:
+            fos_toc = {"fossil": "Fossils", "range": "Where found", "ecology": "Way of life", "related": "Related", "taxonomy": "Taxonomy"}
+            for k, h, b in secs:
+                svs(k, fos_toc.get(k, h), h, b)
         # sources: the numbered references, the photo, where to look further, provenance and the dates
         src = ""
         if FI.get("sources") and not info:
@@ -1591,6 +1818,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         src += '<p class="sp-dates">%s<span>Page generated %s</span></p>' % (
             ('<span>Information last reviewed %s</span>' % fmt_date(info["reviewed"])) if info and info.get("reviewed") else "", GEN_MARK)
         secs.append(("sources", "Sources", src))
+        NS.append(("sources", "Sources", "Sources", src))
         toc_names = {"fossil": "Fossils", "identification": "Identification", "range": "Where found" if c["fossil"] else "Distribution",
                      "ecology": "Habitat" if not c["fossil"] else "Way of life", "diet": "Diet", "reproduction": "Young", "conservation": "Conservation", "related": "Related", "taxonomy": "Taxonomy", "sources": "Sources"}
         toc = "".join('<a href="#%s">%s</a>' % (k, toc_names[k]) for k, _, _ in secs if k in toc_names)
@@ -1843,6 +2071,16 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                       "Shaded countries are those where SnakeList has records of it &ndash; it does not live everywhere inside them, and a country "
                       "with no records is not necessarily outside its range." + (" Its published distribution also names %s." % esc(plist([the_country(x) for x in pub_missing], 6)) if pub_missing else ""))))
                     if codes or icodes or ishapes or dots else '<p class="sp-muted">No range data for this snake yet.</p>')
+        # v6.98: the cards and their contents list (sticky beside them on a computer, a jump menu on a phone - sv.js)
+        _cards, _toc = [], []
+        for _k, _tl, _h2, _b in NS:
+            if _b is None: _b = pub_html + RANGE_TPL.format(**kw)
+            _b = _b.replace("@@SV-M3@@", esc(m3 or ""))
+            _cards.append('<section id="%s" class="sp-sec sv-sec sv-s-%s" aria-labelledby="h-%s"><h2 id="h-%s">%s</h2>%s</section>' % (_k, _k, _k, _k, _h2, _b))
+            _toc.append('<li><a href="#%s">%s</a></li>' % (_k, _tl))
+        kw["layout"] = ('<div class="sv-layout"><nav class="sv-toc" aria-label="On this page"><button type="button" class="sv-tocbtn" aria-expanded="false" aria-controls="sv-toclist">'
+                        '<span class="sv-toch">On this page</span><span class="sv-tocnow"></span></button><ol class="sv-toclist" id="sv-toclist">%s</ol></nav>'
+                        '<div class="sv-secs">%s</div></div>') % ("".join(_toc), "".join(_cards))
         page = PAGE.format(**kw)
         # v6.79 (8 Dec 2026): the new species page design (tools/species_pro.py) - only for the species in
         # data/species-pro/enabled.json for now (Eduardo: show five examples before it goes to every species)
@@ -2248,7 +2486,7 @@ PAGE = """<!doctype html>
 <meta name="twitter:image" content="{img}"><meta name="twitter:image:alt" content="{img_alt}">
 <meta name="theme-color" content="#1F5A3A">
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="manifest" href="../app/snakelist.webmanifest">
-<link rel="stylesheet" href="sp.css">""" + DS_HEAD + """<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="sp.css"><link rel="stylesheet" href="sv.css">""" + DS_HEAD + """<script>document.documentElement.className+=" js"</script>
 <script type="application/ld+json">{ld}</script>
 </head><body class="sp-fg">
 {site_head}
@@ -2262,21 +2500,19 @@ PAGE = """<!doctype html>
 </div></header>
 <div class="fg-lead">{intro}</div>
 <div class="sp-keybox"><h2 class="fg-kh">Key facts</h2>{filtfacts}<dl class="sp-key fg-qf">{keyfacts}</dl></div>
-<nav class="sp-toc" aria-label="On this page">{toc}</nav>
-{before}<section id="range" class="sp-sec"><h2>{range_h}</h2>{pub}
-<h3>Map</h3>
-<div class="sp-map" data-codes="{codes}" data-intro="{intro_codes}" data-dots="{dots}" data-view="{view}" data-st="{st}" data-ns="{ns}" data-sview="{sview}" data-cities="{cities_json}" aria-label="Map of {nplaces_txt} where {h1} {lives}"></div><template class="sp-ishapes">{ishapes}</template><div class="sp-mapbar">{legend}{stbtn}</div>{mapnote}{states}{cities_list}
-<h3 class="sp-whereh">{where_h}</h3><ul class="sp-where sp-clip">{where}</ul>{where_all}{obs}</section>
-{after}
+{layout}
 <p class="sp-safe"{safe_hidden}><b>Stay safe:</b> a photo or a web page can never tell you for certain that a snake is harmless. Keep your distance, never handle a wild snake, and get medical help straight away after any bite.</p>
 </article></main>
 {site_foot}
-<script src="sp.js" defer></script><script src="wd.js" defer></script>
+<script src="sp.js" defer></script><script src="wd.js" defer></script><script src="sv.js" defer></script>
 </body></html>
 """
 
 # the range map and its lists, as the normal page has them - the new design (species_pro) puts the same map in its Distribution section
-MAP_TPL = PAGE[PAGE.index('<h3>Map</h3>'):PAGE.index('</section>\n{after}')].replace('<h3>Map</h3>', '<h3 class="pro-h3">Map: countries where SnakeList has records</h3>', 1)
+RANGE_TPL = """<h3>Map</h3>
+<div class="sp-map" data-codes="{codes}" data-intro="{intro_codes}" data-dots="{dots}" data-view="{view}" data-st="{st}" data-ns="{ns}" data-sview="{sview}" data-cities="{cities_json}" aria-label="Map of {nplaces_txt} where {h1} {lives}"></div><template class="sp-ishapes">{ishapes}</template><div class="sp-mapbar">{legend}{stbtn}</div>{mapnote}{states}{cities_list}
+<h3 class="sp-whereh">{where_h}</h3><ul class="sp-where sp-clip">{where}</ul>{where_all}{obs}"""
+MAP_TPL = RANGE_TPL.replace('<h3>Map</h3>', '<h3 class="pro-h3">Map: countries where SnakeList has records</h3>', 1)
 INDEX = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>All {n} snake species A-Z, by family and country | SnakeList</title>
@@ -2616,6 +2852,103 @@ body.sp-fg .fg-noph div,body.sp-fg .fg-fossil .sp-fossilfig div{padding-bottom:2
 body.sp-fg .sp-sec{padding-left:max(28px,calc((100% - 760px) / 2));padding-right:max(28px,calc((100% - 760px) / 2))}
 body.sp-fg .sp-sec p,body.sp-fg .sp-sec .sp-rcg,body.sp-fg .sp-sec .sp-sim,body.sp-fg .sp-fun,body.sp-fg .fg-gap,body.sp-fg .fg-size{max-width:none}
 }
+"""
+# v6.98 (species page redesign, docs/quality/species.md): every species page's topics are cards in reading order, with a
+# contents list - sticky beside the cards on a computer, a compact "On this page" jump menu at the top of the screen on a phone.
+# Written to species/sv.css and species/sv.js; loaded after sp.css / sp.js, so the hero, key facts, map and buttons are unchanged.
+SV_CSS = """/* SnakeList species pages (v6.98): cards with a contents list. Colours: sp.css's own tokens plus one emerald accent. */
+body.sp-fg{--sv-em:#11734f;--sv-em-soft:#e2f2e8;--sv-warm:#fff1d6;--sv-warm-ink:#6b4500;--sv-warm-line:#ecd08f}
+@media (prefers-color-scheme:dark){body.sp-fg{--sv-em:#7fd9ad;--sv-em-soft:rgba(127,217,173,.13);--sv-warm:#45340f;--sv-warm-ink:#ffe2a6;--sv-warm-line:#7a6128}}
+.sv-layout{display:grid;grid-template-columns:214px minmax(0,1fr);gap:26px;align-items:start;margin-top:26px}
+.sv-toc{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;padding:14px 8px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);scrollbar-width:thin}
+.sv-toc::before{content:"On this page";display:block;padding:0 12px 8px;font:700 11.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sv-tocbtn{display:none}
+.sv-toclist{list-style:none;margin:0;padding:0}
+.sv-toclist li{margin:0}
+.sv-toclist a{display:block;padding:6px 10px 6px 9px;border-left:3px solid transparent;border-radius:0 10px 10px 0;font:500 14px/1.3 Inter,system-ui,sans-serif;color:var(--muted);text-decoration:none}
+.sv-toclist a:focus-visible{outline:2px solid var(--sv-em);outline-offset:1px}
+.sv-toclist a[aria-current]{color:var(--sv-em);font-weight:700;background:var(--sv-em-soft);border-left-color:var(--sv-em)}
+.sv-secs{min-width:0}
+body.sp-fg .sv-secs .sp-sec{margin:0 0 18px;padding:22px 28px 24px;border:1px solid var(--line);border-radius:20px;background:var(--card);scroll-margin-top:16px}
+body.sp-fg .sv-secs .sp-sec>h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:700 24px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
+body.sp-fg .sv-secs .sp-sec>h2::before{content:"";flex:none;width:5px;height:22px;border-radius:3px;background:var(--sv-em)}
+body.sp-fg .sv-secs .sp-sec p,body.sp-fg .sv-secs .sp-sec li{max-width:72ch}
+body.sp-fg .sv-secs .sp-sec>h3:first-of-type{margin-top:6px}
+.sv-dl{display:grid;grid-template-columns:minmax(118px,180px) minmax(0,1fr);margin:0 0 14px;border-top:1px solid var(--line)}
+.sv-dl>div{display:contents}
+.sv-dl dt,.sv-dl dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.sv-dl dt{padding:12px 14px 10px 0;font:700 11.5px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sv-dl dd{font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
+.sv-dl dt small{text-transform:none;letter-spacing:0;font-weight:500}
+.sv-nd{color:var(--muted);font-style:italic}
+.sv-small{color:var(--muted);font-size:13px;line-height:1.45}
+.sv-ev{display:inline-block;padding:1px 9px;border:1px solid var(--line);border-radius:999px;font:700 11px/1.6 Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--muted);vertical-align:2px;white-space:nowrap}
+.sv-ev-typ{background:var(--sv-em-soft);border-color:transparent;color:var(--sv-em)}
+.sv-ev-max{background:var(--sv-warm);border-color:var(--sv-warm-line);color:var(--sv-warm-ink)}
+.sv-venom{margin:0 0 14px;padding:14px 16px;border:1px solid transparent;border-radius:14px}
+.sv-venom b{display:block;margin:0 0 4px;font-size:16.5px}
+body.sp-fg .sv-venom p{margin:0;max-width:none}
+.sv-venom-hi{background:#fde6de;border-color:#efb7a5;color:#6b1f0c}
+.sv-venom-mid{background:var(--sv-warm);border-color:var(--sv-warm-line);color:var(--sv-warm-ink)}
+.sv-venom-lo{background:var(--sv-em-soft);color:var(--text)}
+@media (prefers-color-scheme:dark){.sv-venom-hi{background:#4a1f16;border-color:#8a3a28;color:#ffd8cc}}
+.sv-3d{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 8px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#1f5a3a,#133b28);color:#e6f4ea}
+body.sp-fg .sv-3d p{margin:0 0 6px;color:#e6f4ea}body.sp-fg .sv-3d .sp-note{margin:0;color:#bfdccb}
+.sv-3d .sv-open3d{flex:none}
+.sv-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.sv-ystate b{color:var(--sv-em)}
+.sv-gaps{margin:8px 0 12px;padding-left:20px}.sv-gaps li{margin:5px 0}
+body.sp-fg .sv-secs .sv-s-gaps{border-style:dashed;border-width:1.5px;background:transparent}
+.sv-fun{padding-left:20px}.sv-fun li{margin:7px 0}
+.sv-inline{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;padding:0;list-style:none}
+@media (max-width:999px){
+.sv-layout{display:block;margin-top:22px}
+.sv-toc{top:0;z-index:30;max-height:none;overflow:visible;margin:0 0 14px;padding:0;border-radius:14px;box-shadow:0 10px 20px -16px rgba(16,42,32,.55)}
+.sv-toc::before{display:none}
+html.js .sv-tocbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:10px 14px;border:0;background:none;color:var(--text);font:600 14.5px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.sv-tocbtn::after{content:"";flex:none;width:8px;height:8px;margin:0 2px 4px auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.sv-tocbtn[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-2px}
+.sv-toch{flex:none;color:var(--muted);font-weight:500}
+.sv-tocnow{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--sv-em);font-weight:700}
+html.js .sv-toclist{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:min(62vh,520px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 18px 34px -18px rgba(16,42,32,.6)}
+html.js .sv-toc.is-open .sv-toclist{display:block}
+html:not(.js) .sv-toclist{display:flex;flex-wrap:wrap;gap:2px;padding:8px}
+.sv-toclist a{padding:11px 12px;border-radius:10px;border-left:0;font-size:15px}
+.sv-toclist a[aria-current]{border-left:0}
+body.sp-fg .sv-secs .sp-sec{padding:18px 16px 20px;border-radius:18px;scroll-margin-top:62px}
+body.sp-fg .sv-secs .sp-sec>h2{font-size:21px}
+.sv-dl{grid-template-columns:minmax(0,1fr)}
+.sv-dl dt{padding:10px 0 0;border-bottom:0}
+.sv-dl dd{padding:2px 0 10px}
+.sv-3d{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
+"""
+SV_JS = r"""// SnakeList species pages (v6.98): the contents list marks the card you are reading; on a phone it is a jump menu.
+// "Open the 3D model" presses the page's own 3D button; Sightings says whether this snake is on your lists (read from this
+// device's SnakeList data, never changed here - your sightings are private).
+(function(){var toc=document.querySelector('.sv-toc');if(!toc)return;
+var btn=toc.querySelector('.sv-tocbtn'),now=toc.querySelector('.sv-tocnow'),links=[].slice.call(toc.querySelectorAll('.sv-toclist a'));
+var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+function close(){toc.classList.remove('is-open');if(btn)btn.setAttribute('aria-expanded','false')}
+if(btn)btn.addEventListener('click',function(e){e.stopPropagation();var o=!toc.classList.contains('is-open');toc.classList.toggle('is-open',o);btn.setAttribute('aria-expanded',String(o))});
+links.forEach(function(a){a.addEventListener('click',close)});
+document.addEventListener('click',function(e){if(!toc.contains(e.target))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toc.classList.contains('is-open')){close();if(btn)btn.focus()}});
+var cur=-2,tick=0;
+function mark(){tick=0;var y=Math.min(140,innerHeight*.3),c=-1;
+for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<=y)c=i}
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&secs.length)c=secs.length-1;
+if(c===cur)return;cur=c;
+links.forEach(function(a,k){if(k===c)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+if(now)now.textContent=c>=0?links[c].textContent:'';
+var a=links[c];if(a&&toc.scrollHeight>toc.clientHeight+4&&getComputedStyle(toc).overflowY!=='visible'){var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();if(r.top<t.top+30||r.bottom>t.bottom-10)toc.scrollTop+=r.top-t.top-60}}
+addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(mark)},{passive:true});addEventListener('resize',mark);mark();
+var o3=document.querySelector('.sv-open3d');if(o3)o3.addEventListener('click',function(){var b=document.querySelector('.sp-realbtn');if(b)b.click()});
+var y=document.querySelector('.sv-yours'),st=null;if(y){try{st=JSON.parse(localStorage.getItem('sl-web-state')||'null')}catch(e){}
+if(st){var id=y.getAttribute('data-sp'),p=y.querySelector('.sv-ystate'),t=(st.done||[]).indexOf(id)>=0?'You have marked it Seen. ':(st.wish||[]).indexOf(id)>=0?'It is on your Want to see list. ':'';
+if(p&&t){var b=document.createElement('b');b.textContent=t;p.insertBefore(b,p.firstChild)}}}
+})();
 """
 APP_BACK_JS = r"""// v5.68 (Eduardo): no text pops up when you rest the mouse on a button or link, on any SnakeList page. A title on a
 // button, link or other control (in the page or added later, e.g. by the 3D viewer) is taken off; when the control has
