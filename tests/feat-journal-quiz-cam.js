@@ -71,7 +71,7 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: path.join(S
     const { ctx, p } = await open(b, vp);
     // ---- Journal ----
     const before = await p.evaluate(() => localStorage.getItem('sl-web-state'));
-    await p.click('#tab-sightings'); await p.waitForTimeout(300);
+    await p.click('#tab-sightings'); await p.waitForTimeout(300); await p.evaluate(() => { const t = document.getElementById('sj-tab-seen'); if (t) t.click(); }); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !document.getElementById('jv-bar').hidden && document.getElementById('jv').hidden), tag + ': My Sightings shows Cards / Journal, Cards first');
     await p.click('#jv-bar [data-v="journal"]'); await p.waitForTimeout(400);
     const J = await p.evaluate(() => ({ grid: getComputedStyle(document.getElementById('grid')).display, n: document.querySelectorAll('#jv .jv-e').length,

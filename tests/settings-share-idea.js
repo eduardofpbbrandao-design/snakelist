@@ -125,7 +125,7 @@ const vis = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s);
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   // v6.28: Share my sightings in the My Sightings tab as well (only there, not on the other tabs' result bar)
   ok(!(await vis(p, '#sl-share-sightings-tab')), 'the My Sightings share button is not shown on the Species Checklist');
-  await p.evaluate(() => document.getElementById('tab-sightings').click()); await p.waitForTimeout(500);
+  await p.evaluate(() => document.getElementById('tab-sightings').click()); await p.waitForTimeout(500); await p.evaluate(() => { const t = document.getElementById('sj-tab-seen'); if (t) t.click(); }); await p.waitForTimeout(300);
   ok(await vis(p, '#sl-share-sightings-tab'), 'Share my sightings is in the My Sightings tab');
   await p.click('#sl-share-sightings-tab'); await p.waitForTimeout(800);
   ok(await vis(p, '#sl-share .sl-achbox') && await p.evaluate(() => /species seen/.test(document.querySelector('#sl-share .sl-ahead p').textContent)), '...and it opens the same Share my sightings sheet');

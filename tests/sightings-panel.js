@@ -78,7 +78,7 @@ async function page(b, vp, phone) {
     console.log('--- ' + label);
     if (phone) ok(await p.evaluate(() => !/Turn your phone sideways/i.test(document.body.innerText) && !document.querySelector('.rotate-gate')), label + ': no "Turn your phone sideways" screen upright');
     // ---- My Sightings: species and encounters apart
-    await p.click('#tab-sightings'); await p.waitForTimeout(900);
+    await p.click('#tab-sightings'); await p.waitForTimeout(900); await p.evaluate(() => { const t = document.getElementById('sj-tab-seen'); if (t) t.click(); }); await p.waitForTimeout(400);
     const rc = await p.evaluate(() => document.getElementById('result-count').textContent);
     ok(/^4 species seen · 5 encounters logged$/.test(rc), label + ': My Sightings counts species and encounters apart ("' + rc + '")');
     const nb = await p.evaluate(() => getComputedStyle(document.querySelector('#grid .card[data-id="boa-constrictor"] .note-btn'), '::before').content);
