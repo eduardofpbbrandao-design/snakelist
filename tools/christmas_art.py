@@ -360,6 +360,62 @@ def _logo_hat(p, detail=True):
     s.append('</g>')
     return "".join(s)
 
+# (8 Dec 2026, Eduardo: "The Santa hats for snakelist should always look like the one on the s for snakelist but a bit
+# different. Never make them cel shaded and never make them cover the snakes faces") - every snake's hat is the S's own hat
+# (the same velvet crown with its soft light and shade, the tip folded back, the fluffy brim and pompom - no flat cartoon
+# steps), each a little different: the crown a little taller or lower (sy), the tip drooping a little more or less (droop,
+# degrees about where it leaves the crown), the pompom bigger or smaller (pom), the brim fuller or slimmer (brim). Nothing
+# hangs below the brim and there is no shadow under it, so the brim's underside is the hat's lowest point: placed on the
+# crown of the head behind the eyes, it never covers the face.
+def santa_hat(p, sy=1.0, droop=0.0, pom=1.0, brim=1.0, detail=True):
+    z = ' filter="url(#%s-z)"' % p if detail else ""
+    o = ' filter="url(#%s-o)"' % p if detail else ""
+    v = ' filter="url(#%s-v)"' % p if detail else ""
+    crown = HAT2_CROWN
+    tip = "M21-54C11-68-12-71-31-62C-46-55-57-43-62-30L-53-26C-49-34-42-40-33-43C-18-48 2-50 14-48Z"
+    brimp = "M-51-7C-32 3 32 3 51-7C58-8 60 5 51 9C32 19-32 19-51 9C-59 5-58-8-51-7Z"
+    px, py, pr = -58.5, -21.5, 11 * pom
+    s = ['<g class="xm-hat">', '<g transform="scale(1 %.3f)">' % sy,
+         '<path d="%s" fill="url(#%s-r)"/>' % (crown, p),
+         '<path d="%s" fill="url(#%s-s)"/>' % (crown, p),
+         '<g clip-path="url(#%s-c)">' % p,
+         '<path d="M33-40C38-29 40.5-16 41.5-3" stroke="#4a0712" stroke-width="7" fill="none" stroke-linecap="round" opacity=".38"%s/>' % v,
+         '<path d="M-29-10C-26-23-18-33-7-41" stroke="#ffb0b8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".28"%s/>' % v,
+         '<path d="M-33-35C-19-43-2-46 14-44" stroke="#3a0510" stroke-width="6" fill="none" stroke-linecap="round" opacity=".42"%s/>' % v,
+         '</g>',
+         '<g transform="rotate(%.1f 17 -51)">' % -droop,
+         '<path d="%s" fill="url(#%s-d)"/>' % (tip, p),
+         '<path d="M16-58C6-65-10-66-26-60C-39-54-49-45-56-35" stroke="#f58a96" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"%s/>' % v,
+         '<path d="M-52-28C-47-36-40-41-32-44C-17-49 2-50 13-48" stroke="#3a0510" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"%s/>' % v,
+         '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#2a0309" opacity=".3"%s/>' % (px + 2.5, py + 3.5, pr * .9, o),
+         '<g%s><circle cx="%.1f" cy="%.1f" r="%.1f" fill="url(#%s-p)"/></g>' % (z, px, py, pr, p),
+         '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff" opacity=".75"%s/>' % (px - pr * .27, py - pr * .32, pr * .35, v),
+         '</g>',
+         '<path d="M-42-3C-20 1 20 1 43-3L43-11C20-6-20-6-42-11Z" fill="#3a0510" opacity=".34"%s/>' % v,
+         '</g>',
+         '<g transform="translate(0 2) scale(1 %.3f) translate(0 -2)">' % brim,
+         '<g%s><path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/></g>' % (z, brimp, p, brimp, p),
+         '<path d="M-45-2C-25 6 25 6 45-2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"%s/>' % v,
+         '<path d="M-47 8C-27 16 27 16 47 8" stroke="#94877a" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"%s/>' % v,
+         '</g></g>']
+    return "".join(s)
+
+# the brim's underside, middle (where the hat touches the head), for santa_hat(..., brim=b)
+def santa_hat_foot(brim=1.0):
+    return (0.0, 2 + 16.5 * brim - 2 * brim)
+
+# the family: (sy, droop, pom, brim, size) - all small differences from the S's own hat (the first one IS the S's hat)
+SANTA_HATS = [
+    (1.00,  0, 1.00, 1.00, 1.00),
+    (1.10,  6, 0.92, 1.00, 0.96),
+    (0.92, -4, 1.12, 1.10, 1.04),
+    (1.05, -7, 1.00, 0.92, 1.00),
+    (0.96,  4, 1.18, 1.05, 0.98),
+    (1.12, -2, 0.90, 1.12, 1.02),
+    (0.94,  8, 1.05, 0.95, 1.06),
+    (1.04,  2, 1.10, 1.08, 0.94),
+]
+
 def logo_hat_at(cx, cy, width, angle=0.0, defs=True, prefix="xmh", detail=True):
     k = width / 100.0
     return ('<g transform="translate(%s %s) rotate(%s) scale(%.4f %.4f)">%s%s</g>'

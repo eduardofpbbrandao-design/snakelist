@@ -730,6 +730,7 @@ Evidence: `docs/evidence/community-v694/` (before-* = the old Community tab; aft
 | v6.94 | Places: every country's own divisions (234 countries, 165,811 places) on the map + a checklist area filter (GX rows) | places-v694 (104/104), map-v679, home-search-v679, mobile; artifact copy tested (Places, range maps, species info, sightings snapshot) |
 | v6.95 | Support SnakeList page (/support/, /donate/ redirects), Coming soon - no live payments; backend written + tested, not deployed (SU rows) | support-page (68/68), functions npm test (39/39), home-search-v679, mobile |
 | v6.96 | Community Sightings + Species Discovered + public profiles, all opt-in and private by default; Firestore rules + 2 functions written and emulator-tested, NOT deployed (shows "opens soon") (SG16-SG29) | sightings-community (88), sightings-v679, feat-journal-quiz-cam, community rules emulator 56/56, functions 47/47 |
+| v6.97 | Santa hats: the S's own hat on every snake, each a little different; no cel shading; none over a face (HT rows) | christmas-r4, xmas-h12-h15, hat sheet before/after |
 ## 8 Dec - New Year redesign (NY-rows)
 
 Worktree branch, not yet versioned / deployed. Evidence: docs/evidence/newyear-v679/ (before-*.jpg = the old 3D room, after-*.jpg = the new Observatory, entrance.webm (frames 0.5 s apart, 2 fps), entrance-frame-*.jpg, after-entrance-frames-sheet.jpg). Tests: tests/newyear-observatory.js (new; supersedes the removed tests/newyear-h16.js), tests/newyear.js and tests/newyear-g32.js updated for the new Observatory.
@@ -922,3 +923,14 @@ Code: `tools/build_admin.py` (builder), `tools/admin_sources/caop_pt.py` (Portug
 | SU6 | Thank-you page only after the backend confirms paid | FUNCTIONALLY TESTED | support/thanks/: paid / unpaid / cancelled / error / bad id / no id / no backend (mocked fetch); reduced motion = still snake |
 | SU7 | Backend createSupportCheckout / getSupportSession / webhook (kind=support, once per event, never Plus) | FUNCTIONALLY TESTED (unit, Stripe mocked) - NOT DEPLOYED | firebase/functions/support.js + test/support.test.js; npm test 39/39 |
 | SU8 | Stripe eligibility notes + account holder checklist | DONE | firebase/SUPPORT-PAYMENTS.md (Stripe pages read 8 Dec 2026). Account holder must get Stripe's OK for tips, set refund policy/tax, then flip SUPPORT_PAYMENTS_OPEN + SUPPORT_LIVE |
+
+## 8 Dec - Santa hats like the S's hat (HT rows, v6.97)
+
+Eduardo: "The Santa hats for snakelist should always look like the one on the s for snakelist but a bit different. Never make them cel shaded and never make them cover the snakes faces"
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| HT1 | Always look like the S's hat, a bit different | VISUALLY VERIFIED: every photo hat and name icon hat is the S's own drawing (christmas_art.santa_hat - same crown, folded tip, brim, pompom, colours), with small differences per snake (crown height, tip droop, pompom size, brim fullness, size; 8 variants) | tools/christmas_art.py, tools/christmas/make_hats.py |
+| HT2 | Never cel shaded (STANDING RULE) | DONE: the three.js toon-rendered webp hats (v6.71, hat-render.html) are gone; soft gradient light and shade only. hat-render.html / render_hats.mjs are no longer used | christmas/hats/*.svg |
+| HT3 | Never cover the snakes' faces (STANDING RULE) | VISUALLY VERIFIED on all 23 photos (sheet with close-ups, docs/evidence/hats-v697/before/after-photo-hats.jpg): no shadow under the brim, nothing hangs below it; the 2 snakes facing the camera (Gaboon viper wall tile, Trimeresurus insularis) had hats over their faces - now smaller (k 1.0) on the crown above the eyes | tools/christmas/photo-hats.json |
+| HT4 | Tests | christmas-r4 ALL PASSED, xmas-h12-h15 ALL PASSED; live page cover + name icons checked light/dark | docs/evidence/hats-v697 |

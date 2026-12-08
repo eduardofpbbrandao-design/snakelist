@@ -243,8 +243,8 @@ def main():
         q = os.path.join(OUT, f)
         shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
     for f in sorted(os.listdir(SRC_THEME)):
-        if f in ("xmas.js", "xmas.css", "cabin.js", "cabin.css", "tasks.js", "tasks.css", "photo-hats.json", "hat-render.html", "cabin-layout.json") or f.startswith("xmas-cabin") or f.endswith(".png") or f.startswith("xmas-logo-"): continue
-        # (the rendered Santa hats - tools/render_hats.mjs keeps them in tools/christmas/hats/)
+        if f in ("xmas.js", "xmas.css", "cabin.js", "cabin.css", "tasks.js", "tasks.css", "photo-hats.json", "hat-render.html", "hat-sheet.html", "make_hats.py", "cabin-layout.json") or f.startswith("xmas-cabin") or f.endswith(".png") or f.startswith("xmas-logo-"): continue
+        # (the Santa hats - tools/christmas/make_hats.py keeps them in tools/christmas/hats/)
         if os.path.isdir(os.path.join(SRC_THEME, f)): shutil.copytree(os.path.join(SRC_THEME, f), os.path.join(OUT, f), ignore=shutil.ignore_patterns("hats.json")); continue
         shutil.copy2(os.path.join(SRC_THEME, f), os.path.join(OUT, f))
     write_art()

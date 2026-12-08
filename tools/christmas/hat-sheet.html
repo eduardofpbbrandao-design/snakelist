@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Santa hat sheet</title>
+<!-- Checks every Christmas photo's Santa hat: the whole photo and a close-up of the head, so a hat over a face is easy to
+     spot. Serve the repo (python3 -m http.server 8990 --bind 127.0.0.1) and open
+     /tools/christmas/hat-sheet.html            the hats in tools/christmas/hats/ (what the site uses)
+     /tools/christmas/hat-sheet.html?dir=<url>  another folder with its own hats.json -->
+<style>
+  body { margin: 0; padding: 12px; background: #1d2a22; color: #eee; font: 13px system-ui, sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cell { background: #0e1712; border-radius: 6px; overflow: hidden; }
+  .row { display: flex; }
+  .ph, .zm { position: relative; overflow: hidden; flex: 1; }
+  .ph img.p, .zm img.p { display: block; width: 100%; }
+  .h { position: absolute; pointer-events: none; }
+  .zm { aspect-ratio: 1; }
+  .zm .in { position: absolute; transform-origin: 0 0; }
+  b { display: block; padding: 4px 6px; font-weight: 600; }
+</style>
+<div class="grid" id="g"></div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), dir = (q.get("dir") || "/tools/christmas/hats/").replace(/\/?$/, "/");
+  const P = await (await fetch("/tools/christmas/photo-hats.json")).json();
+  const H = await (await fetch(dir + "hats.json")).json();
+  const big = +(q.get("k") || 1.4); // xmas.js putHat makes every hat 1.4x its entry's width
+  const g = document.getElementById("g");
+  for (const [key, p] of Object.entries(P)) {
+    if (key[0] === "_" || !H[key]) continue;
+    const src = key.startsWith("ui/") ? "/data/ui/" + key.slice(3) + ".jpg" : "/species-photos/hero/" + key + "-900.webp";
+    const c = document.createElement("div"); c.className = "cell";
+    c.innerHTML = '<div class="row"><div class="ph"></div><div class="zm"><div class="in"></div></div></div><b>' + key + "</b>";
+    g.appendChild(c);
+    const im = new Image(); im.className = "p"; im.src = src; await im.decode().catch(() => {});
+    const M = H[key];
+    const place = (box, W, Hh) => {
+      const w = p.w * (p.k || big) * W * M.iw, h = w * M.ar, hat = new Image();
+      hat.className = "h"; hat.src = dir + M.f;
+      Object.assign(hat.style, { width: w + "px", height: h + "px", left: (p.x * W - M.ax * w) + "px", top: (p.y * Hh - M.ay * h) + "px" });
+      box.appendChild(hat);
+    };
+    const ph = c.querySelector(".ph"); ph.appendChild(im);
+    const W = ph.clientWidth, Hh = W * im.naturalHeight / im.naturalWidth;
+    place(ph, W, Hh);
+    // the close-up: 3.2x round the hat
+    const zm = c.querySelector(".zm"), inn = c.querySelector(".in"), Z = 3.2, zw = zm.clientWidth;
+    const im2 = im.cloneNode(); im2.style.width = W + "px"; inn.style.width = W + "px"; inn.appendChild(im2); place(inn, W, Hh);
+    inn.style.transform = "scale(" + Z + ") translate(" + (zw / Z / 2 - p.x * W) + "px," + (zw / Z / 2 - p.y * Hh + p.w * W * .3) + "px)";
+  }
+  document.body.dataset.ready = "1";
+})();
+</script>

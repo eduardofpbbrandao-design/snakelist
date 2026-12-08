@@ -836,8 +836,9 @@
     return M;
   }
   function putHat(im2, M, P, cw, ch, ox, oy) {
-    // (6 Dec 2026, Eduardo: "the hat is too small") every photo's hat 1.4 times as big as it was placed
-    var w = P.w * 1.4 * cw * M.iw, h = w * M.ar;
+    // (6 Dec 2026, Eduardo: "the hat is too small") every photo's hat 1.4 times as big as it was placed - except where the
+    // photo says otherwise (k: a snake looking straight at you keeps a smaller hat on its crown, above its eyes)
+    var w = P.w * (P.k || 1.4) * cw * M.iw, h = w * M.ar;
     im2.style.width = w + "px"; im2.style.height = h + "px";
     im2.style.left = (ox + P.x * cw - M.ax * w) + "px"; im2.style.top = (oy + P.y * ch - M.ay * h) + "px";
   }
