@@ -934,3 +934,14 @@ Eduardo: "The Santa hats for snakelist should always look like the one on the s 
 | HT2 | Never cel shaded (STANDING RULE) | DONE: the three.js toon-rendered webp hats (v6.71, hat-render.html) are gone; soft gradient light and shade only. hat-render.html / render_hats.mjs are no longer used | christmas/hats/*.svg |
 | HT3 | Never cover the snakes' faces (STANDING RULE) | VISUALLY VERIFIED on all 23 photos (sheet with close-ups, docs/evidence/hats-v697/before/after-photo-hats.jpg): no shadow under the brim, nothing hangs below it; the 2 snakes facing the camera (Gaboon viper wall tile, Trimeresurus insularis) had hats over their faces - now smaller (k 1.0) on the crown above the eyes | tools/christmas/photo-hats.json |
 | HT4 | Tests | christmas-r4 ALL PASSED, xmas-h12-h15 ALL PASSED; live page cover + name icons checked light/dark | docs/evidence/hats-v697 |
+
+## 8 Dec - v6.98 overhaul: other pages (PG rows, helper "pages")
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| PG1 | Camera/Map/Cabin first-visit guide offer one word per line on phones | FUNCTIONALLY TESTED: text 50x208 px -> 197x57 px at 390 | .sl-tour-tip; docs/evidence/pages-v698/camera-panel-*; docs/quality/pages.md |
+| PG2 | Tour welcome: photo credit over the wordmark on phones | VISUALLY VERIFIED | tour-before/after-phone |
+| PG3 | 3D viewer phone toolbar covered 38% of the view; "Show less" see-through | FUNCTIONALLY TESTED: bar 284 -> 142 px of 740; menus still on screen | viewer3d-before/after-phone |
+| PG4 | Sign-in "Forgot password?" cut off at 320 px | VISUALLY VERIFIED | signin-before/after-w320 |
+| PG5 | Live Christmas panel said "Starts" with a past date | VISUALLY VERIFIED ("Started") | events/countdown.js; xmas-hub-after-phone |
+| PG6 | All About Snakes menu missing Install + Support | VISUALLY VERIFIED; link crawl 0 dead | tools/about-snakes/page.src.html |
+| PG7 | Inspected with no problem found: quiz, achievements, settings (persist), Plus (Coming soon), Support (Coming soon), About SnakeList, About creator, Install page + prompt, privacy, terms, news popup (never during opening), tutorial skip, advent/hub | FUNCTIONALLY TESTED | docs/quality/pages.md |
