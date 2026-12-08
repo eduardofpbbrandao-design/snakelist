@@ -693,3 +693,11 @@ Helper branch work (not released yet: no version bump, NEWS, push or artifact fr
 | SG13 | Counts for the achievements helper | DONE: window.SL_SIGHT_STATS() and the "sl-sightings-changed" event. Sighting achievements themselves: NOT DONE here (achievements helper) | sj.js stats |
 | SG14 | Not done yet | Species-page "add a sighting" link; reviewers / ID suggestions / community uploads (Phase 3-4, need the rules deployed); journal points on the main Map tab | - |
 | SG15 | Existing tests | tests/feat-journal-quiz-cam.js ALL PASS (updated to click the Seen list sub-tab). tests/sightings-panel.js, settings-share-idea.js and data-safety.js show the SAME failures on the untouched base commit (Settings tab list, Christmas decoration, Christmas welcome popup timing) - not caused by this work | tests/ |
+
+
+## Releases 8 Dec
+
+| Version | What went live | Tests |
+|---|---|---|
+| v6.79 | snow holes, countdown left + lights + bigger presents, Cabin tree icon, home/search/settings fixes (HS rows), species page fixes + 5 example pro pages (SP rows), poor-connection notice only on a slow network | species-v679, home-search-v679, map tests, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old fail |
+| v6.80 | 3D Christmas Cabin + 3-tap presents + countdown surprise (CB rows), Sightings tab phase 1 (SG rows), map fixes (MP rows) | map-v679/v678/v668-toolbar/bookmarks/sightings/h5-redesign, sightings-v679, species-v679, home-search-v679, click-effects, poor-connection, cabin-3d, cabin-v672, christmas-r4 (updated for the 8 Dec Cabin bar), xmas-h12-h15, feat-journal-quiz-cam pass; events 2 old fails; mobile 1 old fail |
