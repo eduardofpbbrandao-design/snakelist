@@ -25582,10 +25582,12 @@ window.SL_GEO_READY = new Promise(function (res) {
   var q = null; try { q = new URLSearchParams(search); } catch (e) {} if (!q) return;
   var map = q.get("map"), f = q.get("f"), hab = q.get("hab"), type = q.get("type"), fam = q.get("fam"), qs = q.get("q");
   // ?tab=map / quiz / cam / ach / guide: opens SnakeList on that tab (the About page's feature cards)
+  // ?tab=updates (About SnakeList's "See every update"): the list of every SnakeList update, as in Settings > About & Help
   var tabQ = q.get("tab");
-  if (tabQ && /^(map|quiz|cam|ach|guide|sightings|wish|follow)$/.test(tabQ) && !map && !f && !hab && !type && !fam && !qs) {
+  if (tabQ && /^(map|quiz|cam|ach|guide|sightings|wish|follow|updates)$/.test(tabQ) && !map && !f && !hab && !type && !fam && !qs) {
     (function go(n) { if (!window.__introDone && document.getElementById("intro") && n < 40) { setTimeout(function () { go(n + 1); }, 300); return; }
       if (tabQ === "ach") { if (window.SL_openAch) window.SL_openAch(); return; }
+      if (tabQ === "updates") { if (window.SL_openAllUpdates) window.SL_openAllUpdates(); else if (n < 40) setTimeout(function () { go(n + 1); }, 300); return; }
       var t = document.getElementById("tab-" + tabQ); if (t) t.click(); })(0);
     return;
   }

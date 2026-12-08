@@ -794,3 +794,27 @@ Worktree branch; not yet versioned / deployed / published to the artifact (the r
 | AC7 | R43 Secret Easter eggs (6-8, kid-friendly) | FUNCTIONALLY TESTED: 8 harmless eggs saved in localStorage sl-eggs, window.SL_EGGS.found(id) (true only on the first find): tap the title word 5 times, search "hiss", search "ouroboros", arrow-key dance, tap the trophy 7 times, hold the "Snakes seen" number, the tiny egg in the panel footer, and countdown-present (the Cabin helper's surprise present; an existing sl-egg-countdown-present key counts as found). Unfound eggs show "???" + a hint. All 8 = Legendary "Golden Egg Hunter" + golden hero frame. Depends on the Cabin helper's change being merged for the countdown-present trigger | v680-golden.jpg; tests/achievements-v680.js |
 | AC8 | Tests, phone + desktop, light + dark | tests/achievements-v680.js all passed (migration, panel, trophies, all 8 eggs, toast / reveal, reduced motion, fallback, no overflow + tap sizes at 390 px and desktop, light + dark, no page errors). tests/newyear-g32.js 50 PASS; tests/christmas-r4.js 77 PASS (2 checks adapted to the new panel); tests/events.js seasonal block adapted (its cursor / long-task failures also happen on the unchanged baseline under machine load); tests/no-hover-motion.js "header, tabs, countdown, filters" failure also happens on the unchanged baseline (pre-existing) | tests/ |
 | AC9 | Artifact copy | tools/build_artifact.py now copies achievements/*.js / *.css (not built / published here) | tools/build_artifact.py |
+
+## 8 Dec - About SnakeList page (AB rows)
+
+Request: rebuild about-snakelist.html completely (Eduardo's 8 Dec spec, checklist row R46). Test: `PORT=8985 node tests/about-snakelist.js docs/evidence/about-snakelist` - ALL PASSED (desktop 1280 + phone 390, light + dark). Evidence: docs/evidence/about-snakelist/before-*.jpg (old page) and after-*.jpg (new page), reviewed by eye.
+
+| Row | Item | Status / evidence | Where |
+|---|---|---|---|
+| AB1 | Hero "ABOUT SNAKELIST / The story behind a growing world of snakes." + Explore SnakeList button | DONE: credited CC BY photo, no green button; after-*.jpg | about-snakelist.html .ab-hero |
+| AB2 | Why I created SnakeList (from the existing About + Creator text) | DONE: only facts already on the site | #story |
+| AB3 | Verified interactive timeline + compact release explorer | DONE: 21 milestones checked against git history / NEWS; month chips + "Show every milestone"; "All SnakeList updates" opens the app's own list (`./?tab=updates`, new in the app's openLink handler); test checks default / November / all and that ?tab=updates opens "Every SnakeList update" | #timeline, snakelist-synced.html openLink |
+| AB4 | Four months of evolution - genuine before/after | DONE: old versions v0.43 (21 Aug), v0.95, v1.48, v2.45, v2.74 rendered from the archived code in git and compared with today's app (2 sliders + strip). Shots are re-renders of the archived HTML, not period screenshots (said on the page) | #evolution, about/img/ |
+| AB5 | Features showcase with honest labels | DONE: Live / Preview / Coming soon; Christmas 2026 Live (computed from events/config.js + date), New Year 2026-27 Preview, SnakeList Plus Coming soon + "Payments aren't switched on yet"; test checks the labels | #features, about/about.js |
+| AB6 | SnakeList by the numbers - real statistics | DONE: tools/build_about_stats.py counts them from the app on every build-site.py run (about/stats.json: 4,273 species, 4,098 living, 37 families, 188 countries + 22 territories, 3,049 photos, 521 versions, v6.79, 66 test scripts); test checks they equal the app's own numbers | #numbers, about/stats.json |
+| AB7 | Behind the scenes (Claude Code + verified tech only) | DONE: HTML/CSS/JS, Python builders, GitHub Pages, Leaflet/MapLibre, three.js, TensorFlow.js, Firebase, Playwright - each one found in the repo | #behind |
+| AB8 | Our wildlife information - sources, transparency, reporting mistakes | DONE: sources named, photo licences + permissions explained, how to report a mistake | #sources |
+| AB9 | Mission | DONE | #mission |
+| AB10 | Creator - short, privacy-safe, link to about.html | DONE: no age, no location, no contact details | #creator |
+| AB11 | What's next (now / in development / planned) | DONE: nothing claimed as released that isn't | #next |
+| AB12 | Ending "The journey is just beginning" + Explore SnakeList / Discover snake species | DONE: phone credit/button overlap fixed and re-checked | .ab-end |
+| AB13 | Subtle motion, respects reduced motion + Calm | DONE: reveal/count-up off with prefers-reduced-motion or sl-calm; test has a reduced-motion check | about/about.css, about.js |
+| AB14 | Phone + desktop, light + dark, fast | DONE: no horizontal overflow at 390/1280 in both themes (test); images lazy-loaded with 700px variants; page code in about/ | after-*.jpg |
+| AB15 | Opens from the app | DONE: test opens it from the app footer link | tests/about-snakelist.js |
+| AB16 | Link to the trophies place | NOT DONE: no hook (window.SL_ACH.openTrophies) exists yet - add it once the Achievements helper ships one | - |
+| AB17 | "All About Snakes" encyclopedia link / old species-page comparison / New Year screenshot | NOT DONE: no encyclopedia exists; no archived species-page shot; New Year is being redesigned, so not shown | - |

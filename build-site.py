@@ -21,6 +21,9 @@ def _fix_totals(path):
     t2 = re.sub(r'(<span data-sl-photos>)[\d,]+(</span>)', r"\g<1>" + P_TXT + r"\2", t2)
     if t2 != t: open(path, "w", encoding="utf-8").write(t2)
 for _p in ("about.html", "about-snakelist.html", "install.html", "privacy.html", "terms.html"): _fix_totals(_p)
+# the About SnakeList page's real numbers (species, families, countries, photos, versions...): about/stats.json, read by
+# about/about.js, and the same numbers as the page's own fallback text - all counted from the app (tools/build_about_stats.py)
+import runpy as _rp; _rp.run_path("tools/build_about_stats.py", run_name="__main__")
 # the design preview's head line (tools/ds_scope.py) on these hand-made pages too, right after sl-fx.css: only with
 # Settings > Previews > New design on in this browser does it do anything (the sl-ds styles in sl-fx.css then apply)
 import sys as _sys_ds; _sys_ds.path.insert(0, "tools"); from ds_scope import DS_HEAD as _DSH
