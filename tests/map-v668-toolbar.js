@@ -48,8 +48,9 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: SHOTS + '/v
         caps: [...bar.querySelectorAll('.mx-cap')].filter(vis).length, mine: !!document.getElementById('mx-mine') && vis(document.getElementById('mx-mine')),
         sw: document.getElementById('sg-toggle').classList.contains('mx-sw'), tops: [...bar.querySelectorAll('.mx-b')].filter(vis).map(b => Math.round(b.getBoundingClientRect().top + b.getBoundingClientRect().height / 2)) };
     });
-    ok(L.seg && L.seg.join() === 'mx-plain,hm-toggle,hab-toggle', 'one segmented choice: Plain | Species Heatmap | Habitats (' + L.seg + ')');
-    ok(L.sw, 'Sightings is a switch beside it');
+    // (v6.79, Eduardo: "make the sighting button switch in map not have a SWITCH" / "make it a tab": Sightings is the 4th tab)
+    ok(L.seg && L.seg.join() === 'mx-plain,hm-toggle,hab-toggle,sg-toggle', 'one segmented choice: Plain | Species Heatmap | Habitats | Sightings (' + L.seg + ')');
+    ok(!L.sw, 'Sightings has no on/off switch any more');
     ok(L.h <= 56 && L.above, 'the bar is one slim row above the map (' + L.h + 'px), not over it');
     ok(L.caps === 0 && !L.mine, 'no group captions and no second "My lists" button');
     ok(Math.max(...L.tops) - Math.min(...L.tops) <= 2, 'every tool is on one centre line');
@@ -73,10 +74,9 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: SHOTS + '/v
     await p.click('#hab-toggle'); await p.waitForTimeout(1000);
     ok(await pressed(p, 'hab-toggle') === 'true' && await pressed(p, 'hm-toggle') === 'false', 'Habitats chosen: the heatmap goes (one at a time)');
     await p.click('#sg-toggle'); await p.waitForTimeout(800);
-    ok(await pressed(p, 'sg-toggle') === 'true' && await pressed(p, 'hab-toggle') === 'true', 'Sightings switched on over the habitats');
+    ok(await pressed(p, 'sg-toggle') === 'true' && await pressed(p, 'hab-toggle') === 'false', 'Sightings tab: the habitats go (one tab at a time, v6.79)');
     await p.click('#mx-plain'); await p.waitForTimeout(800);
-    ok(await pressed(p, 'mx-plain') === 'true' && await pressed(p, 'hab-toggle') === 'false' && await pressed(p, 'sg-toggle') === 'true', 'Plain: the colours go, Sightings stays on');
-    await p.click('#sg-toggle'); await p.waitForTimeout(500);
+    ok(await pressed(p, 'mx-plain') === 'true' && await pressed(p, 'hab-toggle') === 'false' && await pressed(p, 'sg-toggle') === 'false', 'Plain: the colours and the sightings go');
     // ---- 5. autofill
     await p.click('#mf-toggle'); await p.waitForTimeout(500);
     const af = await p.evaluate(() => [...document.querySelectorAll('#heat-panel input[type=text], #heat-panel input[type=search], #heat-panel input:not([type])')].map(i => (i.id || i.className) + ':' + i.getAttribute('autocomplete') + ':' + i.getAttribute('data-lpignore')));
@@ -128,7 +128,7 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: SHOTS + '/v
     await p.click('#bm-undo'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => JSON.parse(localStorage.getItem('sl-map-bookmarks') || '[]').length === 1), 'Undo puts it back (same storage, same format)');
     await p.click('#bm-tab-ck'); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => document.getElementById('bm-tab-ck').getAttribute('aria-selected') === 'true' && /Bookmark this checklist/.test(document.getElementById('bm-add').textContent) && /No bookmarks yet/.test(document.getElementById('bm-list').textContent)), 'Checklist tab: its own empty list and "Bookmark this checklist"');
+    ok(await p.evaluate(() => document.getElementById('bm-tab-ck').getAttribute('aria-selected') === 'true' && /Go to the Checklist to add one/.test(document.getElementById('bm-add').textContent) && /No bookmarks yet/.test(document.getElementById('bm-list').textContent)), 'Checklist tab (on the map): its own empty list and "Go to the Checklist to add one" (v6.79)');
     await p.keyboard.press('Escape');
     ok(errs.length === 0, 'no page errors');
     await ctx.close();

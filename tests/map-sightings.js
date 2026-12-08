@@ -159,7 +159,8 @@ async function route(r) {
   // H5 (map redesign): every switched-on map button has the same look (it was a different colour per button) - the toolbar's green
   await p.mouse.move(2, 2); await p.waitForTimeout(250); // (not the hover shade)
   // (v6.68 toolbar: Sightings is a switch next to the map's colour choice - its switch is filled with SnakeList's green when on)
-  ok(await p.evaluate(() => { const b = document.getElementById('sg-toggle'), g = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim(), t = document.createElement('i'); t.style.color = g; document.body.appendChild(t); const rgb = getComputedStyle(t).color; t.remove(); return b.getAttribute('aria-pressed') === 'true' && getComputedStyle(b, '::after').backgroundImage.indexOf('gradient') >= 0 && getComputedStyle(b, '::after').backgroundColor === rgb; }), 'Sightings on: its switch is filled with the toolbar\'s green (--gold)');
+  // (v6.79, Eduardo: Sightings is a tab, no on/off switch: when on it is the chosen tab)
+  ok(await p.evaluate(() => { const b = document.getElementById('sg-toggle'), a = getComputedStyle(b, '::after').content; return b.getAttribute('aria-pressed') === 'true' && (a === 'none' || a === 'normal'); }), 'Sightings on: it is the chosen tab, with no switch drawn (v6.79)');
   ok(await p.evaluate(() => document.querySelectorAll('#sg-toggle').length === 1), 'one Sightings toggle only');
   await shot(p, 'desktop-light-sightings-on', '#globe-stage');
   // the right record per marker: tap single dots, compare the panel with the marker's own id
@@ -261,8 +262,8 @@ async function route(r) {
   const mid = d.dots.find(o => o.x > cvs[0] * 0.35 && o.x < cvs[0] * 0.65 && o.y > cvs[1] * 0.45 && o.y < cvs[1] * 0.75);
   if (mid) { await cvClick(p, mid.x, mid.y); await p.waitForTimeout(900); }
   ok(mid && (await cardId(p)) === mid.id, 'after full screen + resize, a tap opens the dot under it');
-  const edge = await p.evaluate(() => { const s = document.getElementById('sg-pop').getBoundingClientRect(), g = document.getElementById('globe-stage').getBoundingClientRect(); return s.left >= g.left && s.right <= g.right && s.top >= g.top && s.bottom <= g.bottom && s.width <= 310; });
-  ok(edge, 'the sighting card is small and inside the map (A17)');
+  const edge = await p.evaluate(() => { const s = document.getElementById('sg-pop').getBoundingClientRect(), g = document.getElementById('globe-stage').getBoundingClientRect(); return s.left >= g.left && s.right <= g.right && s.top >= g.top && s.bottom <= g.bottom && s.width <= 470; });
+  ok(edge, 'the sighting card is inside the map (A17; wider on a computer since v6.79, at most 460-470 px)');
   await p.evaluate(() => { const x = document.querySelector('#sg-pop .sg-x'); if (x) x.click(); }); await p.click('#globe-full'); await p.setViewportSize({ width: 1280, height: 900 }); await p.waitForTimeout(800);
   console.log('  page errors:', errs);
   ok(!errs.length, 'no page errors (desktop)');

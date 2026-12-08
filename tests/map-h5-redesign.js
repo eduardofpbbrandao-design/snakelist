@@ -82,10 +82,11 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     ok(new Set(looks).size === 1 && /true$/.test(looks[0]), 'Species heatmap and Habitats look the same when chosen (' + looks.join(' / ') + ')');
     ok(await p.evaluate(() => getComputedStyle(document.getElementById('hm-toggle')).backgroundColor) !== looks[0].split('|')[0], 'and different when not');
     await p.click('#sg-toggle'); await p.waitForTimeout(900);
-    const sw = await p.evaluate(() => { const b = document.getElementById('sg-toggle'); return b.getAttribute('aria-pressed') + '|' + getComputedStyle(b, '::after').backgroundColor; });
+    const sw = await p.evaluate(() => { const b = document.getElementById('sg-toggle'); return b.getAttribute('aria-pressed') + '|' + getComputedStyle(b).backgroundColor; });
     await p.click('#sg-toggle'); await p.waitForTimeout(700);
     const sw0 = await p.evaluate(() => getComputedStyle(document.getElementById('sg-toggle'), '::after').backgroundColor);
-    ok(/^true\|/.test(sw) && sw.split('|')[1] !== sw0, 'Sightings: its switch turns green when on (' + sw + ' / off ' + sw0 + ')');
+    // (v6.79: Sightings is the 4th tab - no switch - so when chosen it looks like the other chosen tabs)
+    ok(/^true\|/.test(sw) && sw.split('|')[1] === looks[0].split('|')[0], 'Sightings: chosen, it looks like the other chosen tabs (' + sw + ')');
     // one menu at a time
     await p.click('#mf-toggle'); await p.waitForTimeout(500);
     ok(await p.evaluate(() => !document.getElementById('mf-panel').hidden), 'Filters opens its panel');
