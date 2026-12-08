@@ -1126,10 +1126,20 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     # "Coming soon" - the copy's support/config.js has SUPPORT_LIVE false and no functions address, whatever the website's
     # says, so nothing here can ever start a payment. Settings > About & Help and the footer open the local page.
     if os.path.isfile(os.path.join(ROOT, "support", "index.html")):
-        for rel in ("support/index.html", "support/thanks/index.html", "support/support.css", "support/support.js"):
-            put(rel, src=os.path.join(ROOT, rel))
-        put("support/config.js", data="/* claude.ai artifact copy: Support SnakeList is always Coming soon here (tools/build_artifact.py) */\n"
-            "window.SL_SUPPORT_CONFIG = { SUPPORT_LIVE: false, functionsBase: \"\" };\nwindow.SL_SUPPORT_FORCE_SOON = true;\n")
+        # its own css, js and config go inside the two pages (this copy is near its file limit); sl-fx stays a file (it finds
+        # the site's root from its own address)
+        sup_cfg = ("/* claude.ai artifact copy: Support SnakeList is always Coming soon here (tools/build_artifact.py) */\n"
+                   "window.SL_SUPPORT_CONFIG = { SUPPORT_LIVE: false, functionsBase: \"\" };\nwindow.SL_SUPPORT_FORCE_SOON = true;\n")
+        sup_css = open(os.path.join(ROOT, "support", "support.css"), encoding="utf-8").read()
+        sup_js = open(os.path.join(ROOT, "support", "support.js"), encoding="utf-8").read().replace("</script", "<\\/script")
+        for rel in ("support/index.html", "support/thanks/index.html"):
+            t = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+            t, n1 = re.subn(r'<link rel="stylesheet" href="(?:\.\./)?support\.css">', lambda m: "<style>\n" + sup_css + "\n</style>", t)
+            t, n2 = re.subn(r'<script src="(?:\.\./)?config\.js"></script>', lambda m: "<script>\n" + sup_cfg + "</script>", t)
+            t, n3 = re.subn(r'<script src="(?:\.\./)?support\.js" defer></script>', "", t)
+            t, n4 = re.subn(r"</body>", lambda m: "<script>\n" + sup_js + "\n</script>\n</body>", t, count=1)
+            assert n1 == n2 == n3 == n4 == 1, (rel, n1, n2, n3, n4)
+            put(rel, data=t)
         for rel in ("species/sl-fx.css", "species/sl-fx.js"):  # the shared page look + the Christmas switch the page uses
             if os.path.isfile(os.path.join(ROOT, rel)) and rel not in files:
                 put(rel, src=os.path.join(ROOT, rel))
@@ -1204,7 +1214,8 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
            "bytes": total, "batches": bpaths, "sightings_snapshot": cfg["sight"]["date"], "built": time.strftime("%Y-%m-%d %H:%M")}
     json.dump(man, open(os.path.join(out, "publish", "manifest.json"), "w"), indent=1)
     log("  %d supporting files, %.1f MB (+ index.html %.1f MB), %d publish batch(es) - %.0fs" % (len(assets), total / 1e6, page_size / 1e6, len(batches), time.time() - t0))
-    assert len(assets) <= 500 and total + page_size <= 250_000_000 and page_size <= 16_000_000 and not big, (len(assets), total, big)
+    # (the real limit is 511 files a version, the page included)
+    assert len(assets) <= 505 and total + page_size <= 250_000_000 and page_size <= 16_000_000 and not big, (len(assets), total, big)
     for bp in bpaths:
         log("  " + bp)
     return man
