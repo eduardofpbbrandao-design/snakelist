@@ -961,3 +961,13 @@ So this work stays on branch `claude/bold-ramanujan-io9p7a` (not `main`) and is 
 | LC4 | Observation licence separate (non-CC0/CC BY record = minimal facts); obscured/private never precise | FUNCTIONALLY TESTED: notes hidden, coarse place, positions rounded to 0.1 deg with a note | after-*-feed-hidden.jpg |
 | LC5 | Audit script + report; API limits (1 req/s, cache, User-Agent) | DONE: tools/licence/audit_photos.py -> docs/licence/photo-audit.json + PHOTO-AUDIT.md | docs/licence/PHOTO-AUDIT.md |
 | LC6 | Quality doc incl. uncertainties | DONE | docs/quality/licence.md (24 app-style pictures of unknown origin kept for Eduardo's decision; ~1,900 iNaturalist photos verifiable only by taxon search) |
+
+## 8 Dec - Branding: favicon set + soft Santa hat (BR rows, v6.98 overhaul, helper "branding")
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| BR1 | Complete crisp icon set from a vector master (svg, ico 16/32/48, PNG 16/32/48, apple-touch 180, PWA 192/512 + maskable) | FUNCTIONALLY TESTED (tests/favicons-v698.js 31/31): favicon.svg holds the logo S (48 px+) and a hand-tuned bold small S (40 px and under, picked by the SVG's own size); ICO 16/32/48; new app/favicon-16/32.png + link tags; maskable S inside the safe circle (checked by pixels); dark-mode rim | tools/make_favicons.py, docs/evidence/branding-v698/*browser-tabs*.jpg |
+| BR2 | Christmas favicon variant, only in the Christmas season (same switch as before: xmas.js icons()) | FUNCTIONALLY TESTED: christmas/xmas-icon.svg from the same master with the new hat (a bigger simple hat on the small S, eye clear at 16 px); 16/32/48/180 PNGs; in December every icon link is the Christmas one and loads | make_favicons.xmas_master, tools/christmas/xmas.js |
+| BR3 | Logo hat redesigned: soft fabric, folds, gentle droop, fluffy brim, pompom attached, no plastic, no floating, no intersections | VISUALLY VERIFIED (header size + 6x, light/dark): one continuous crown+tip silhouette, pompom over the tip's end, blurred folds and velvet edge sheen, brim sits on the head. One drawing (soft_hat) now for logo, icon, pages' logo, events preview, photo hats, name icons. Eduardo should judge the look | tools/christmas_art.py, after-logo-*.jpg |
+| BR4 | Photo + name hats regenerated from it, a bit different each; never cel shaded; never over faces | VISUALLY VERIFIED on all 23 photo close-ups: 2 placements fixed (ahaetulla-prasina floated, corallus-hortulana brim near the eye); name hats soft (no hard fold lines) | photo-hats.json, after-photo-hat-closeups.jpg, after-mini-hats-*.jpg |
+| BR5 | Tests | christmas-r4 77/0 (one flaky reload on the first run, rerun passed), xmas-h12-h15 22/0, festival-logos 55/0, favicons-v698 31/0 | docs/quality/branding.md |

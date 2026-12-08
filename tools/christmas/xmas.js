@@ -753,8 +753,10 @@
     var head = D.head; if (!head) return;
     if (!D.querySelector("link[data-xm-icon]")) {
       [].slice.call(D.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')).forEach(function (l) { l.remove(); });
-      [["icon", "xmas-icon.svg", "image/svg+xml"], ["icon", "xmas-icon-48.png", "image/png"], ["apple-touch-icon", "xmas-icon-180.png"]].forEach(function (a) {
-        var l = D.createElement("link"); l.rel = a[0]; l.href = asset(a[1]); if (a[2]) l.type = a[2]; l.setAttribute("data-xm-icon", ""); head.appendChild(l);
+      // (v6.98) the SVG first (it has its own small drawing for tabs), then PNGs by size for browsers without SVG icons
+      [["icon", "xmas-icon.svg", "image/svg+xml"], ["icon", "xmas-icon-16.png", "image/png", "16x16"], ["icon", "xmas-icon-32.png", "image/png", "32x32"],
+       ["icon", "xmas-icon-48.png", "image/png", "48x48"], ["apple-touch-icon", "xmas-icon-180.png"]].forEach(function (a) {
+        var l = D.createElement("link"); l.rel = a[0]; l.href = asset(a[1]); if (a[2]) l.type = a[2]; if (a[3]) l.setAttribute("sizes", a[3]); l.setAttribute("data-xm-icon", ""); head.appendChild(l);
       });
     }
     [].slice.call(D.querySelectorAll(".sl-brand img, .site-logo img, .ins-card > img")).forEach(function (im) {

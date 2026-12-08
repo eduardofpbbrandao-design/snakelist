@@ -17,7 +17,7 @@ import christmas_art as art
 OUT = os.path.join(HERE, "hats")
 # the hat's outline in its own units (brim 100 wide, centred on 0, 0), with room for every variant's taller crown / drooping
 # tip / bigger pompom and the fur filter's fluffy edge
-BOX = (-76.0, -86.0, 58.0, 24.0)
+BOX = (-78.0, -96.0, 60.0, 26.0)
 
 
 def variant(key):
@@ -42,7 +42,7 @@ def hat_svg(key, tilt=0.0, flip=False, back=-6.0, detail=True, prefix="sh"):
     body = ('<g transform="rotate(%.2f) scale(%.4f %.4f)">%s</g>'
             % (tilt + fx * back, size * fx, size, art.santa_hat(prefix, sy, droop, pom, brim, detail)))
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%.1f %.1f %.1f %.1f" width="%d" height="%d">'
-           '<defs>%s</defs>%s</svg>' % (vx0, vy0, w, h, round(w * 4), round(h * 4), art.logo_hat_defs(prefix), body))
+           '<defs>%s</defs>%s</svg>' % (vx0, vy0, w, h, round(w * 4), round(h * 4), art.logo_hat_defs(prefix, droop, detail), body))
     meta = {"iw": round(w / 100, 4), "ar": round(h / w, 4), "ax": round((foot[0] - vx0) / w, 4), "ay": round((foot[1] - vy0) / h, 4)}
     return svg, meta
 
@@ -62,9 +62,10 @@ def main():
         f = key.replace("/", "-") + ".svg"
         open(os.path.join(OUT, f), "w", encoding="utf-8").write(svg)
         index[key] = dict(f=f, **meta)
-    # the little hats by the species names (xmas.js tilts and sizes them per species; small, so no fur filter)
+    # the little hats by the species names (xmas.js tilts and sizes them per species; small: the soft folds, but no fur
+    # displacement or cloth noise, which would only be noise at that size)
     for n in range(4):
-        svg, meta = hat_svg("mini-%d" % n, 0, False, 0, detail=False, prefix="sm")
+        svg, meta = hat_svg("mini-%d" % n, 0, False, 0, detail="soft", prefix="sm")
         f = "mini-%d.svg" % n
         open(os.path.join(OUT, f), "w", encoding="utf-8").write(svg)
         index["mini/%d" % n] = dict(f=f, **meta)

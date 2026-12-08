@@ -208,59 +208,169 @@ def mini_sprig():
 # head (the back half is hidden behind the head and the hat's own body), the red body sits down inside the brim,
 # and a soft shadow lies on the head just under the brim. Red velvet: a lit side, a shadow side, a sheen and the
 # folds where the tip droops over; white fur: fluffy edges and a soft texture (SVG filters), shaded underneath.
-def _hat_defs(p, detail=True):
-    d = ('<linearGradient id="%s-r" x1="0" y1="0" x2="1" y2=".18"><stop offset="0" stop-color="#e24a5a"/><stop offset=".38" stop-color="#c62c40"/><stop offset=".78" stop-color="#8f1627"/><stop offset="1" stop-color="#6c0e1c"/></linearGradient>'
-         '<linearGradient id="%s-d" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#d23a4c"/><stop offset=".5" stop-color="#a51d31"/><stop offset="1" stop-color="#6a0d1b"/></linearGradient>'
-         '<radialGradient id="%s-s" cx=".3" cy=".3" r=".55"><stop offset="0" stop-color="#ff9aa4" stop-opacity=".5"/><stop offset="1" stop-color="#ff9aa4" stop-opacity="0"/></radialGradient>'
-         '<linearGradient id="%s-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f8f4ee"/><stop offset="1" stop-color="#d2c9ba"/></linearGradient>'
-         '<linearGradient id="%s-e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a7c68" stop-opacity=".5"/><stop offset=".22" stop-color="#8a7c68" stop-opacity="0"/><stop offset=".72" stop-color="#8a7c68" stop-opacity="0"/><stop offset="1" stop-color="#6e604e" stop-opacity=".55"/></linearGradient>'
-         '<radialGradient id="%s-p" cx=".38" cy=".32" r=".72"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f4efe6"/><stop offset="1" stop-color="#bfb4a2"/></radialGradient>') % ((p,) * 6)
+# ---------------------------------------------------------------------------------------------------------------
+# The Santa hat (v6.98, 8 Dec 2026, Eduardo: "redesign the logo hat ... so it looks like a real soft Santa hat: soft
+# fabric with natural folds and a gentle droop, a fluffy white fur brim, a pompom that is attached to the tip, no
+# plastic/clay look, no floating, no intersections"). ONE drawing for every Santa hat on SnakeList - the logo's S, the
+# app icon and favicon, the pages' logo, the events preview, the photo hats and the little hats by the species names -
+# each snake's a little different (sy, droop, pom, brim: SANTA_HATS). Never cel shaded: soft gradients and blurred folds.
+# Its own coordinates: the fur brim is 100 wide, centred on (0, 0) (its top edge near y -9, its underside's middle at
+# y 15 = where it sits on the head); the crown rises out of the brim and its tip flops over to the LEFT (towards the
+# neck of a snake looking right) and droops down to a pompom that hangs clear of the crown, beside it, never below the
+# brim (so it never comes over the face).
+#   - one continuous fabric silhouette (crown + tip, no separate pieces that could cross each other)
+#   - velvet cues, not plastic: matte base colour lit from the upper left, a soft sheen along the silhouette's edges
+#     (velvet brightens where it turns away), a faint woven texture, and folds = a soft dark crease with a soft light
+#     ridge beside it (the compression folds where the tip bends over, a long fold down the crown, the shade under the
+#     overhang); no glossy blob highlight
+#   - the fur: a thick rounded band, fluffy edges (displacement), a soft pile, lit on top, shaded underneath, a few tufts
+#   - the pompom is drawn over the end of the tip (the tip runs into it), fluffy, a little shade where it joins
+
+_SH_PIVOT = (-16.0, -64.0)       # the tip turns about here for more or less droop
+# (point, is it part of the tip?)
+_SH_SEGS = [
+    ("M", [((-44.0, -2.0), 0)]),
+    ("C", [((-43.0, -20.0), 0), ((-37.0, -36.0), 0), ((-25.0, -50.0), 0)]),       # the crown's back, up to the fold
+    ("C", [((-33.0, -46.5), 1), ((-40.5, -39.5), 1), ((-46.0, -31.0), 1)]),       # the tip's underside, drooping down
+    ("C", [((-50.0, -32.5), 1), ((-55.0, -35.5), 1), ((-58.5, -39.5), 1)]),       # the tip's end (inside the pompom)
+    ("C", [((-57.0, -56.0), 1), ((-44.0, -70.5), 1), ((-22.0, -77.0), 1)]),       # the tip's top, up to the bend
+    ("C", [((-6.0, -81.5), 0), ((12.0, -74.0), 0), ((22.0, -62.0), 0)]),          # over the top of the bend
+    ("C", [((34.0, -46.0), 0), ((44.5, -24.0), 0), ((46.0, -2.0), 0)]),           # the crown's front, down into the fur
+]
+_SH_POM = (-55.5, -31.5)
+SOFT_BRIM = "M-50-9C-30 0 30 0 50-9C57.5-10.5 59.5 4 51 7.5C31 17.5-31 17.5-51 7.5C-59.5 4-57.5-10.5-50-9Z"
+
+
+def _rot(pt, a, c=_SH_PIVOT):
+    s, k = math.sin(math.radians(a)), math.cos(math.radians(a))
+    x, y = pt[0] - c[0], pt[1] - c[1]
+    return (c[0] + x * k - y * s, c[1] + x * s + y * k)
+
+
+def soft_hat_silhouette(droop=0.0):
+    """the fabric's outline (crown + tip) with the tip turned down by `droop` degrees (negative: lifted)"""
+    out = []
+    for cmd, pts in _SH_SEGS:
+        q = [_rot(p, -droop) if t else p for p, t in pts]
+        out.append(cmd + " ".join("%s %s" % (_f1(x), _f1(y)) for x, y in q))
+    return "".join(out) + "Z"
+
+
+def soft_hat_defs(p, droop=0.0, detail=True):
+    """the hat's gradients, its fabric clip (for this droop) and - with detail - its fur, cloth and blur filters"""
+    d = ('<clipPath id="%(p)s-c"><path d="' + soft_hat_silhouette(droop) + '"/></clipPath>'
+         # red velvet, lit from the upper left; the tip a little lighter where it faces the light
+         '<linearGradient id="%(p)s-r" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" stop-color="#cf3a4a"/><stop offset=".42" stop-color="#b0263a"/><stop offset=".8" stop-color="#86172b"/><stop offset="1" stop-color="#6a1120"/></linearGradient>'
+         '<linearGradient id="%(p)s-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#3a0510" stop-opacity=".0"/><stop offset="1" stop-color="#3a0510" stop-opacity=".35"/></linearGradient>'
+         '<radialGradient id="%(p)s-s" cx=".28" cy=".3" r=".6"><stop offset="0" stop-color="#ff9aa6" stop-opacity=".22"/><stop offset="1" stop-color="#ff9aa6" stop-opacity="0"/></radialGradient>'
+         # fur: lit on top, warm grey underneath; its ends a little in shade (it curves away round the head)
+         '<linearGradient id="%(p)s-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f6f2ea"/><stop offset="1" stop-color="#d3c8b6"/></linearGradient>'
+         '<linearGradient id="%(p)s-e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a6c58" stop-opacity=".42"/><stop offset=".18" stop-color="#7a6c58" stop-opacity="0"/><stop offset=".8" stop-color="#7a6c58" stop-opacity="0"/><stop offset="1" stop-color="#66594a" stop-opacity=".48"/></linearGradient>'
+         '<radialGradient id="%(p)s-p" cx=".38" cy=".32" r=".72"><stop offset="0" stop-color="#ffffff"/><stop offset=".52" stop-color="#f3eee5"/><stop offset="1" stop-color="#c2b5a1"/></radialGradient>') % {"p": p}
     if detail:
-        # fluffy edges (a soft displacement by noise) and a soft fur texture (blurred noise inside the shape)
-        d += ('<filter id="%s-z" x="-15%%" y="-40%%" width="130%%" height="180%%" color-interpolation-filters="sRGB">'
-              '<feTurbulence type="fractalNoise" baseFrequency=".23" numOctaves="3" seed="4" result="n"/>'
-              '<feDisplacementMap in="SourceGraphic" in2="n" scale="6.5" xChannelSelector="R" yChannelSelector="G" result="g"/>'
-              '<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9"/><feGaussianBlur stdDeviation=".45" result="t"/>'
-              '<feColorMatrix in="t" type="matrix" values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .45  1.9 0 0 0 -.9" result="k"/>'
+        d += ('<filter id="%(p)s-z" x="-14%%" y="-40%%" width="128%%" height="180%%" color-interpolation-filters="sRGB">'
+              '<feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="2" seed="7" result="n"/>'
+              '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.3" xChannelSelector="R" yChannelSelector="G" result="g"/>'
+              '<feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3"/><feGaussianBlur stdDeviation=".55" result="t"/>'
+              '<feColorMatrix in="t" type="matrix" values="0 0 0 0 .52  0 0 0 0 .48  0 0 0 0 .42  1.25 0 0 0 -.62" result="k"/>'
               '<feComposite in="k" in2="g" operator="in" result="k2"/>'
               '<feMerge><feMergeNode in="g"/><feMergeNode in="k2"/></feMerge></filter>'
-              '<filter id="%s-b" x="-30%%" y="-60%%" width="160%%" height="220%%"><feGaussianBlur stdDeviation="2.6"/></filter>'
-              '<filter id="%s-v" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="1.7"/></filter>') % ((p,) * 3)
+              # the cloth's faint texture (a fine, soft noise - matte, not shiny)
+              '<filter id="%(p)s-n" x="0" y="0" width="100%%" height="100%%" color-interpolation-filters="sRGB">'
+              '<feTurbulence type="fractalNoise" baseFrequency=".9 .55" numOctaves="2" seed="11"/>'
+              '<feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .02  0 0 0 0 .05  0 0 0 -1.4 1.05"/></filter>'
+              '<filter id="%(p)s-o" x="-30%%" y="-60%%" width="160%%" height="220%%"><feGaussianBlur stdDeviation="1.6"/></filter>'
+              '<filter id="%(p)s-v" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="1.5"/></filter>'
+              '<filter id="%(p)s-w" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="2.6"/></filter>') % {"p": p}
     return d
 
-BRIM = "M-50-8C-31 1 31 1 50-8C56-9 57 3 50 6C31 16-31 16-50 6C-57 3-56-9-50-8Z"
-def _hat(p, detail=True, shadow=True):
-    z = ' filter="url(#%s-z)"' % p if detail else ""
-    b = ' filter="url(#%s-b)"' % p if detail else ""
-    v = ' filter="url(#%s-v)"' % p if detail else ""
+
+def soft_hat(p, sy=1.0, droop=0.0, pom=1.0, brim=1.0, detail=True, shadow=False):
+    """the Santa hat (its defs from soft_hat_defs(p, droop)). sy: the crown taller / lower; droop: the tip lower (+) or
+    higher (-), in degrees; pom: the pompom's size; brim: the fur's thickness; shadow: a soft, tight contact shadow on
+    the head just under the brim (the logo; never on the photos)"""
+    # detail: True = everything; "soft" = the soft blurs only (no fur displacement or cloth noise - the little hats by
+    # the names, where those would only be noise); False = no filters at all (and no folds, which would be hard lines)
+    f = lambda k: (' filter="url(#%s-%s)"' % (p, k)) if detail and not (detail == "soft" and k in "zn") else ""
+    folds = bool(detail)
+    sil = soft_hat_silhouette(droop)
+    R = lambda pt: _rot(pt, -droop)
+    def stroke(d, col, w, op, k="v"):
+        return '<path d="%s" stroke="%s" stroke-width="%s" fill="none" stroke-linecap="round" opacity="%s"%s/>' % (d, col, _f1(w), op, f(k))
+    def tipd(pts):   # a path through points of the tip, turned with it
+        q = [R(x) for x in pts]
+        return "M%s %sC%s" % (_f1(q[0][0]), _f1(q[0][1]), " ".join("%s %s" % (_f1(x), _f1(y)) for x, y in q[1:]))
     s = ['<g class="xm-hat">']
     if shadow:
-        # the brim's soft shadow on the head, just under the fur
-        s.append('<path d="M-47 5C-30 18 30 18 47 5L46 13C30 27-30 27-46 13Z" fill="#06140c" opacity="%s"%s/>' % (".45" if detail else ".22", b))
+        s.append('<path d="M-46 9C-28 19 28 19 46 9L45 14C28 24-28 24-45 14Z" fill="#06140c" opacity="%s"%s/>' % (".32" if detail else ".18", f("o")))
+    s.append('<g transform="translate(0 0) scale(1 %.3f)">' % sy)
+    s.append('<path d="%s" fill="url(#%s-r)"/>' % (sil, p))
+    s.append('<g clip-path="url(#%s-c)">' % p)
+    s.append('<path d="%s" fill="url(#%s-s)"/>' % (sil, p))
+    if detail is True:
+        s.append('<rect x="-70" y="-90" width="125" height="95" filter="url(#%s-n)" opacity=".16"/>' % p)
+    if folds: s += [
+        # the shade side (away from the light), wide and soft
+        stroke("M26-58C38-43 44.5-23 45.5-3", "#3e0610", 9, ".28", "w"),
+        # a long soft fold down the crown: its crease and the light ridge beside it
+        stroke("M20-6C22-22 21-38 14-52", "#4a0712", 5.5, ".22", "w"),
+        stroke("M11-8C13.5-22 12-36 5-48", "#ffb4bc", 4, ".1", "w"),
+        stroke("M-24-6C-24-18-20-30-13-40", "#4a0712", 4, ".18", "w"),
+        # the shade on the crown under the tip's overhang, and the creases where the fabric bends over
+        stroke(tipd([(-25, -46), (-10, -54), (4, -59), (15, -61)]), "#3a0510", 6, ".42", "w"),
+        stroke(tipd([(-27, -54), (-14, -62), (-1, -67), (11, -69)]), "#ff9fab", 2.4, ".3"),
+        stroke("M-10-70C-2-73 8-72 16-68", "#4a0712", 2.4, ".28"),
+        stroke("M-8-74.5C0-77 10-76 18-72", "#ff9fab", 1.8, ".2"),
+        # the tip is a soft tube: light along its top, its underside in shade
+        stroke(tipd([(-20, -74), (-36, -69), (-48, -59), (-54, -46)]), "#ff96a2", 3.2, ".4"),
+        stroke(tipd([(-26, -48), (-33, -44.5), (-39, -39), (-44, -32)]), "#3a0510", 3.2, ".38"),
+    ]
     s += [
-        # the red body: it rises out of the brim to a soft crown...
-        '<path d="M-41-2C-39-26-26-50-6-64C6-72 22-70 30-56C37-44 42-24 43-2Z" fill="url(#%s-r)"/>' % p,
-        '<path d="M-41-2C-39-26-26-50-6-64C6-72 22-70 30-56C37-44 42-24 43-2Z" fill="url(#%s-s)"/>' % p,
-        # ...with its shadow side and a lit fold
-        '<path d="M31-50C37-36 40-20 41-3" stroke="#4d0812" stroke-width="7" fill="none" stroke-linecap="round" opacity=".42"%s/>' % v,
-        '<path d="M-27-9C-24-24-16-36-5-44" stroke="#ffa3ac" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".3"%s/>' % v,
-        # where the tip folds over, the body is in its shade
-        '<path d="M-34-40C-22-54-4-61 14-58" stroke="#3e0610" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"%s/>' % v,
-        # the tip, drooping over to the back: its top side (lit along the crest)
-        '<path d="M29-57C21-74-5-79-26-69C-42-61-54-46-61-30L-51-26C-46-39-36-51-22-57C-9-63 5-62 16-57Z" fill="url(#%s-d)"/>' % p,
-        '<path d="M24-63C14-73-6-75-24-67C-38-60-49-48-56-34" stroke="#f47c88" stroke-width="2.8" fill="none" stroke-linecap="round" opacity=".55"%s/>' % v,
-        '<path d="M-50-28C-45-40-35-51-22-57C-10-62 3-61 13-57" stroke="#3a0510" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".55"%s/>' % v,
-        # the body's shade just above the brim (it sits down inside the fur)
-        '<path d="M-41-4C-20 0 20 0 43-4L43-12C20-7-20-7-41-12Z" fill="#3e0610" opacity=".38"%s/>' % v,
-        # the pompom
-        '<g%s><circle cx="-57" cy="-26" r="10.2" fill="url(#%s-p)"/></g>' % (z, p),
-        '<circle cx="-59.5" cy="-29.5" r="3.6" fill="#fff" opacity=".8"%s/>' % v,
-        # the front half of the fur brim: it curves down round the front of the head (the back half is hidden)
-        '<g%s><path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/></g>' % (z, BRIM, p, BRIM, p),
-        '<path d="M-44-3C-25 5 25 5 44-3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"%s/>' % v,
-        '<path d="M-46 7C-26 15 26 15 46 7" stroke="#9d907c" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"%s/>' % v,
-        '</g>']
+        # velvet: a soft sheen all along the silhouette's edge
+        ('<path d="%s" stroke="#ff8d9a" stroke-width="4" fill="none" opacity=".22"%s/>' % (sil, f("v"))) if folds else "",
+        # where the fabric goes down into the fur
+        '<path d="M-45-5C-20-1 20-1 47-5L47-14C20-8-20-8-45-14Z" fill="#3a0510" opacity=".34"%s/>' % f("v"),
+        '<path d="%s" fill="url(#%s-d)"/>' % (sil, p),
+    ]
+    s.append('</g></g>')
+    # the pompom, over the end of the tip (the tip runs into it)
+    px, py = R(_SH_POM); py *= sy
+    pr = 10.5 * pom
+    ex, ey = R((-51, -33.5)); ey *= sy
+    s += ['<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#3a0510" opacity=".35"%s/>' % (_f1(ex + 1.5), _f1(ey + 1), _f1(pr * .62), _f1(pr * .5), f("v")),
+          '<g%s><circle cx="%s" cy="%s" r="%s" fill="url(#%s-p)"/></g>' % (f("z"), _f1(px), _f1(py), _f1(pr), p),
+          '<circle cx="%s" cy="%s" r="%s" fill="#fff" opacity=".7"%s/>' % (_f1(px - pr * .3), _f1(py - pr * .34), _f1(pr * .36), f("v")),
+          '<path d="M%s %sA%s %s 0 0 0 %s %s" stroke="#8f816c" stroke-width="%s" fill="none" opacity=".35" stroke-linecap="round"%s/>'
+          % (_f1(px - pr * .8), _f1(py + pr * .35), _f1(pr * .85), _f1(pr * .85), _f1(px + pr * .55), _f1(py + pr * .62), _f1(pr * .22), f("v"))]
+    # the fur brim (fuller or slimmer about its top edge), lit on top, shaded underneath, a few tufts
+    s.append('<g transform="translate(0 -4) scale(1 %.3f) translate(0 4)">' % brim)
+    s.append('<g%s><path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/></g>' % (f("z"), SOFT_BRIM, p, SOFT_BRIM, p))
+    s.append(stroke("M-46-3.5C-26 4.5 26 4.5 46-3.5", "#fff", 2.6, ".85"))
+    s.append(stroke("M-48 8C-28 15.5 28 15.5 48 8", "#94877a", 2.8, ".42"))
+    s.append('</g></g>')
     return "".join(s)
+
+
+def santa_hat_foot(brim=1.0):
+    """the brim's underside, middle (where the hat touches the head), for santa_hat(..., brim=b)"""
+    return (0.0, -4 + 19.0 * brim)
+
+
+# the old names, all drawing this one hat now
+def logo_hat_defs(p, droop=0.0, detail=True):
+    return soft_hat_defs(p, droop, detail)
+
+def _hat_defs(p, detail=True):
+    return soft_hat_defs(p, 0.0, detail)
+
+def _hat(p, detail=True, shadow=True):
+    return soft_hat(p, detail=detail, shadow=shadow)
+
+def _logo_hat(p, detail=True):
+    return soft_hat(p, detail=detail, shadow=True)
+
+def santa_hat(p, sy=1.0, droop=0.0, pom=1.0, brim=1.0, detail=True):
+    return soft_hat(p, sy, droop, pom, brim, detail, shadow=False)
 
 HAT = _hat("xmh")
 HAT_DEFS = _hat_defs("xmh")
@@ -289,27 +399,6 @@ LOGO_HAT = dict(cx=-6.5, cy=-16.0, width=37, angle=-15)
 XPAL = dict(pine="#1d5a3b", pine2="#2c7a50", cran="#a3253a", cran2="#c8364a", snow="#fbfaf6", gold="#cdb37a")
 LOGO_HAT2 = dict(cx=-5.5, cy=-15.4, width=38, angle=-14)
 
-HAT2_CROWN = "M-42-1C-41-20-34-37-19-49C-8-57 8-60 21-54C32-49 38-38 41-24C42.5-16 43.5-8 43-1Z"
-def logo_hat_defs(p):
-    return ('<clipPath id="%(p)s-c"><path d="' + HAT2_CROWN + '"/></clipPath>'
-            '<linearGradient id="%(p)s-r" x1="0" y1=".1" x2="1" y2=".35"><stop offset="0" stop-color="#d4404f"/><stop offset=".4" stop-color="#b52539"/><stop offset=".82" stop-color="#871628"/><stop offset="1" stop-color="#690f1e"/></linearGradient>'
-            '<linearGradient id="%(p)s-d" x1=".2" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#cf3a4b"/><stop offset=".55" stop-color="#a6223a"/><stop offset="1" stop-color="#7a1324"/></linearGradient>'
-            '<radialGradient id="%(p)s-s" cx=".3" cy=".34" r=".5"><stop offset="0" stop-color="#ff9fab" stop-opacity=".38"/><stop offset="1" stop-color="#ff9fab" stop-opacity="0"/></radialGradient>'
-            '<linearGradient id="%(p)s-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f5f1e9"/><stop offset="1" stop-color="#cfc4b1"/></linearGradient>'
-            '<linearGradient id="%(p)s-e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d705c" stop-opacity=".45"/><stop offset=".2" stop-color="#7d705c" stop-opacity="0"/><stop offset=".78" stop-color="#7d705c" stop-opacity="0"/><stop offset="1" stop-color="#6a5d4a" stop-opacity=".5"/></linearGradient>'
-            '<radialGradient id="%(p)s-p" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f3eee5"/><stop offset="1" stop-color="#beb19c"/></radialGradient>'
-            '<radialGradient id="%(p)s-b" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#e2475a"/><stop offset=".6" stop-color="#a51d33"/><stop offset="1" stop-color="#6e0d1d"/></radialGradient>'
-            # fur: fluffy edges and a soft pile texture; soft shadows
-            '<filter id="%(p)s-z" x="-12%%" y="-35%%" width="124%%" height="170%%" color-interpolation-filters="sRGB">'
-            '<feTurbulence type="fractalNoise" baseFrequency=".26" numOctaves="2" seed="7" result="n"/>'
-            '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="g"/>'
-            '<feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="1" seed="3"/><feGaussianBlur stdDeviation=".7" result="t"/>'
-            '<feColorMatrix in="t" type="matrix" values="0 0 0 0 .5  0 0 0 0 .46  0 0 0 0 .4  1.1 0 0 0 -.6" result="k"/>'
-            '<feComposite in="k" in2="g" operator="in" result="k2"/>'
-            '<feMerge><feMergeNode in="g"/><feMergeNode in="k2"/></feMerge></filter>'
-            '<filter id="%(p)s-o" x="-30%%" y="-60%%" width="160%%" height="220%%"><feGaussianBlur stdDeviation="2.4"/></filter>'
-            '<filter id="%(p)s-v" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="1.5"/></filter>') % {"p": p}
-
 # holly: one leaf (pointing right from its stem at 0,0, 18 long) and the sprig (two leaves, three berries)
 HOLLY_LEAF = ("M0 0C2.2-2.6 4.6-2.2 6-4.4C6.9-2.6 8.9-2.4 10.8-3.8C11.4-1.9 13.4-1.2 15.8-1.9C15.1-.4 15.6 1 17.6 1.6"
               "C15.4 2.4 13.6 2.8 12.6 4.6C11 3 9 3.3 7.6 5C6.6 3.2 4.6 3 3.6 3.6C3.2 2 1.6 1.2 0 0Z")
@@ -322,89 +411,6 @@ def holly_sprig(s=1.0):
     return (leaf(-158, XPAL["pine"], "#0f3a25") + leaf(-24, XPAL["pine2"], "#174d33")
             + berry(-1.6, -.6, 3.1) + berry(2.4, -1.4, 2.9) + berry(.6, 2.2, 2.7))
 
-def _logo_hat(p, detail=True):
-    z = ' filter="url(#%s-z)"' % p if detail else ""
-    o = ' filter="url(#%s-o)"' % p if detail else ""
-    v = ' filter="url(#%s-v)"' % p if detail else ""
-    crown = HAT2_CROWN
-    tip = "M21-54C11-68-12-71-31-62C-46-55-57-43-62-30L-53-26C-49-34-42-40-33-43C-18-48 2-50 14-48Z"
-    brim = "M-51-7C-32 3 32 3 51-7C58-8 60 5 51 9C32 19-32 19-51 9C-59 5-58-8-51-7Z"
-    s = ['<g class="xm-hat">',
-         # the brim's soft shadow on the head
-         '<path d="M-47 6C-30 18 30 18 47 6L46 14C30 27-30 27-46 14Z" fill="#06140c" opacity="%s"%s/>' % (".4" if detail else ".2", o),
-         # the velvet crown: lit side, shade side, a sheen, the shade where it sits into the fur
-         '<path d="%s" fill="url(#%s-r)"/>' % (crown, p),
-         '<path d="%s" fill="url(#%s-s)"/>' % (crown, p),
-         '<g clip-path="url(#%s-c)">' % p,
-         '<path d="M33-40C38-29 40.5-16 41.5-3" stroke="#4a0712" stroke-width="7" fill="none" stroke-linecap="round" opacity=".38"%s/>' % v,
-         '<path d="M-29-10C-26-23-18-33-7-41" stroke="#ffb0b8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".28"%s/>' % v,
-         # under the fold-over, the crown is in its shade
-         '<path d="M-33-35C-19-43-2-46 14-44" stroke="#3a0510" stroke-width="6" fill="none" stroke-linecap="round" opacity=".42"%s/>' % v,
-         '</g>',
-         # the tip folded back over the neck: its lit top, the crease along its underside
-         '<path d="%s" fill="url(#%s-d)"/>' % (tip, p),
-         '<path d="M16-58C6-65-10-66-26-60C-39-54-49-45-56-35" stroke="#f58a96" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"%s/>' % v,
-         '<path d="M-52-28C-47-36-40-41-32-44C-17-49 2-50 13-48" stroke="#3a0510" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"%s/>' % v,
-         # the crown's foot, in the fur's shade
-         '<path d="M-42-3C-20 1 20 1 43-3L43-11C20-6-20-6-42-11Z" fill="#3a0510" opacity=".34"%s/>' % v,
-         # the pompom (its own little shadow on the hat, then the fluff, then a soft light)
-         '<circle cx="-56" cy="-18" r="10" fill="#2a0309" opacity=".3"%s/>' % o,
-         '<g%s><circle cx="-58.5" cy="-21.5" r="11" fill="url(#%s-p)"/></g>' % (z, p),
-         '<circle cx="-61.5" cy="-25" r="3.8" fill="#fff" opacity=".75"%s/>' % v,
-         # the plush brim (front half, wrapping round the head), lit on top, shaded underneath
-         '<g%s><path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/></g>' % (z, brim, p, brim, p),
-         '<path d="M-45-2C-25 6 25 6 45-2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"%s/>' % v,
-         '<path d="M-47 8C-27 16 27 16 47 8" stroke="#94877a" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"%s/>' % v]
-    # (F66, 3 Dec 2026, Eduardo: "delete the jingle bell on the S for SnakeList on the Santa hat": the little sprig on the
-    # front of the brim - three red berries on the white fur, which read as a bell - is gone; a plain Santa hat)
-    s.append('</g>')
-    return "".join(s)
-
-# (8 Dec 2026, Eduardo: "The Santa hats for snakelist should always look like the one on the s for snakelist but a bit
-# different. Never make them cel shaded and never make them cover the snakes faces") - every snake's hat is the S's own hat
-# (the same velvet crown with its soft light and shade, the tip folded back, the fluffy brim and pompom - no flat cartoon
-# steps), each a little different: the crown a little taller or lower (sy), the tip drooping a little more or less (droop,
-# degrees about where it leaves the crown), the pompom bigger or smaller (pom), the brim fuller or slimmer (brim). Nothing
-# hangs below the brim and there is no shadow under it, so the brim's underside is the hat's lowest point: placed on the
-# crown of the head behind the eyes, it never covers the face.
-def santa_hat(p, sy=1.0, droop=0.0, pom=1.0, brim=1.0, detail=True):
-    z = ' filter="url(#%s-z)"' % p if detail else ""
-    o = ' filter="url(#%s-o)"' % p if detail else ""
-    v = ' filter="url(#%s-v)"' % p if detail else ""
-    crown = HAT2_CROWN
-    tip = "M21-54C11-68-12-71-31-62C-46-55-57-43-62-30L-53-26C-49-34-42-40-33-43C-18-48 2-50 14-48Z"
-    brimp = "M-51-7C-32 3 32 3 51-7C58-8 60 5 51 9C32 19-32 19-51 9C-59 5-58-8-51-7Z"
-    px, py, pr = -58.5, -21.5, 11 * pom
-    s = ['<g class="xm-hat">', '<g transform="scale(1 %.3f)">' % sy,
-         '<path d="%s" fill="url(#%s-r)"/>' % (crown, p),
-         '<path d="%s" fill="url(#%s-s)"/>' % (crown, p),
-         '<g clip-path="url(#%s-c)">' % p,
-         '<path d="M33-40C38-29 40.5-16 41.5-3" stroke="#4a0712" stroke-width="7" fill="none" stroke-linecap="round" opacity=".38"%s/>' % v,
-         '<path d="M-29-10C-26-23-18-33-7-41" stroke="#ffb0b8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".28"%s/>' % v,
-         '<path d="M-33-35C-19-43-2-46 14-44" stroke="#3a0510" stroke-width="6" fill="none" stroke-linecap="round" opacity=".42"%s/>' % v,
-         '</g>',
-         '<g transform="rotate(%.1f 17 -51)">' % -droop,
-         '<path d="%s" fill="url(#%s-d)"/>' % (tip, p),
-         '<path d="M16-58C6-65-10-66-26-60C-39-54-49-45-56-35" stroke="#f58a96" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"%s/>' % v,
-         '<path d="M-52-28C-47-36-40-41-32-44C-17-49 2-50 13-48" stroke="#3a0510" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"%s/>' % v,
-         '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#2a0309" opacity=".3"%s/>' % (px + 2.5, py + 3.5, pr * .9, o),
-         '<g%s><circle cx="%.1f" cy="%.1f" r="%.1f" fill="url(#%s-p)"/></g>' % (z, px, py, pr, p),
-         '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff" opacity=".75"%s/>' % (px - pr * .27, py - pr * .32, pr * .35, v),
-         '</g>',
-         '<path d="M-42-3C-20 1 20 1 43-3L43-11C20-6-20-6-42-11Z" fill="#3a0510" opacity=".34"%s/>' % v,
-         '</g>',
-         '<g transform="translate(0 2) scale(1 %.3f) translate(0 -2)">' % brim,
-         '<g%s><path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/></g>' % (z, brimp, p, brimp, p),
-         '<path d="M-45-2C-25 6 25 6 45-2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"%s/>' % v,
-         '<path d="M-47 8C-27 16 27 16 47 8" stroke="#94877a" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"%s/>' % v,
-         '</g></g>']
-    return "".join(s)
-
-# the brim's underside, middle (where the hat touches the head), for santa_hat(..., brim=b)
-def santa_hat_foot(brim=1.0):
-    return (0.0, 2 + 16.5 * brim - 2 * brim)
-
-# the family: (sy, droop, pom, brim, size) - all small differences from the S's own hat (the first one IS the S's hat)
 SANTA_HATS = [
     (1.00,  0, 1.00, 1.00, 1.00),
     (1.10,  6, 0.92, 1.00, 0.96),
@@ -700,11 +706,10 @@ def _hat_v(p, var, detail=True, shadow=True):
     return "".join(s)
 
 def hat_variant(i, prefix, detail=True, shadow=True):
-    """variant i of the hat family (brim centred on (0, 0), 100 wide, as hat_at(0, 0, 100)), with its own ids"""
-    var = HAT_VARIANTS[i % len(HAT_VARIANTS)]
-    sc = var[6] if len(var) > 6 else 1.0
-    # (bigger or smaller about the brim's middle, so it still sits on the same head)
-    return ('<g transform="rotate(%s) scale(%s)"><defs>%s</defs>%s</g>' % (var[5], sc, _hat_v_defs(prefix, HAT_PALS[var[0]], detail), _hat_v(prefix, var, detail, shadow)))
+    """variant i of the hat family (brim centred on (0, 0), 100 wide, as hat_at(0, 0, 100)), with its own ids - since
+    v6.98 the one soft Santa hat (soft_hat) with SANTA_HATS' small differences"""
+    sy, droop, pom, brim, size = SANTA_HATS[i % len(SANTA_HATS)]
+    return ('<g transform="scale(%s)"><defs>%s</defs>%s</g>' % (size, soft_hat_defs(prefix, droop, detail), soft_hat(prefix, sy, droop, pom, brim, detail, shadow=False)))
 
 # ---------------------------------------------------------------------------------------------------------------
 # Snow lying on top of a shape: wherever the shape's top edge is flat enough to hold it, a soft white cap,

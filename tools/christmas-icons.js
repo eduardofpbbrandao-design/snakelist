@@ -1,6 +1,6 @@
 // Renders the Christmas preview's pictures (made by tools/build-christmas.py), with Playwright + Chromium:
 //   node tools/christmas-icons.js                       the PNG icons from christmas/xmas-icon.svg
-//                                                       -> tools/christmas/xmas-icon-48.png, -180.png, -192.png
+//                                                       -> tools/christmas/xmas-icon-16.png, -32, -48, -180, -192.png
 //   node tools/christmas-icons.js --cabin in.svg out.png  the Christmas Cabin's room (1000 x 600 drawing) at 2x
 //   node tools/christmas-icons.js --render in.svg out.png scale w h   any drawing, transparent (the pages' logo letters)
 // The build calls it when Node + Playwright are here and otherwise keeps the saved pictures.
@@ -25,9 +25,14 @@ let pw; try { pw = require(process.env.PLAYWRIGHT || 'playwright'); } catch (e) 
     await p.screenshot({ path: process.argv[ci + 2], clip: { x: 0, y: 0, width: 1000, height: 600 } });
   } else {
     const svg = fs.readFileSync(path.join(root, 'christmas', 'xmas-icon.svg'), 'utf8');
-    for (const n of [48, 180, 192]) {
+    // (v6.98) drawn as an <img>, as a browser draws a favicon: the icon's own media queries pick its small drawing at 16 / 32
+    // 180 / 192 (home screens): a full square without the rim - the system rounds it itself (no see-through corners)
+    const sq = svg.replace(/(<rect width="512" height="512") rx="\d+"/, '$1').replace(/<rect class="rim"[^>]*\/>/, '').replace('<g class="t-b">', '<g class="t-b" transform="translate(25.6 25.6) scale(.9)">');
+    for (const n of [16, 32, 48, 180, 192]) {
+      const url = 'data:image/svg+xml;base64,' + Buffer.from(n >= 180 ? sq : svg).toString('base64');
       const p = await b.newPage({ viewport: { width: n, height: n } });
-      await p.setContent('<html><body style="margin:0;background:transparent">' + svg.replace('<svg ', `<svg width="${n}" height="${n}" `) + '</body></html>');
+      await p.setContent(`<html><body style="margin:0;background:transparent"><img src="${url}" width="${n}" height="${n}" style="display:block"></body></html>`);
+      await p.waitForFunction(() => document.images[0].complete); await p.waitForTimeout(60);
       await p.screenshot({ path: path.join(root, 'tools', 'christmas', `xmas-icon-${n}.png`), omitBackground: true, clip: { x: 0, y: 0, width: n, height: n } });
       await p.close();
     }
