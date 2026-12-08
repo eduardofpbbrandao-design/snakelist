@@ -239,6 +239,8 @@ function fileFor(href) {
     const links = await p.$$eval('a[href="https://snakelist.com/about-snakes/"]', a => a.map(x => (x.closest('header, footer') || {}).tagName));
     ok(links.includes('HEADER') && links.includes('FOOTER'), (phone ? 'phone' : 'desktop') + ' app: All about snakes link in the header and the footer');
     const head = p.locator('.sl-header a[data-sl-about-snakes]');
+    // the opening still covers the app for a moment after load: the header link shows once it ends
+    await p.waitForSelector('.sl-root:not(.intro-on)', { timeout: 30000 }).catch(() => {});
     await head.scrollIntoViewIfNeeded();
     ok(await head.isVisible(), (phone ? 'phone' : 'desktop') + ' app: the header link is visible');
     if (SHOTS) { await p.waitForTimeout(400); await p.locator('.sl-header').screenshot({ path: path.join(SHOTS, 'after-app-entry-' + (phone ? 'phone' : 'desktop') + '.jpg'), type: 'jpeg', quality: 70 }); }

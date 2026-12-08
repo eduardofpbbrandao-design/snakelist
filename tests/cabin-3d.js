@@ -65,7 +65,9 @@ const press = async (p, vp, kind, id) => {
   return true;
 };
 const doorsOf = (p) => p.evaluate((k) => Object.keys((JSON.parse(localStorage.getItem(k) || '{}').doors) || {}).map(Number).sort((a, b) => a - b).join(','), AKEY);
-const closeReveal = async (p) => { const sk = await p.$('.sl-ev-reveal [data-skipanim]'); if (sk) await sk.click({ timeout: 3000 }).catch(() => {}); await p.click('.sl-ev-reveal [data-close]', { timeout: 10000 }).catch(() => {}); await until(p, () => !document.querySelector('.sl-ev-reveal'), null, 10000); };
+const closeReveal = async (p) => { const sk = await p.$('.sl-ev-reveal [data-skipanim]'); if (sk) await sk.click({ timeout: 3000 }).catch(() => {}); await p.click('.sl-ev-reveal [data-close]', { timeout: 10000 }).catch(() => {}); await until(p, () => !document.querySelector('.sl-ev-reveal'), null, 10000);
+  // (the page lets the room be pressed again a frame later - the open-window guard un-freezes what was behind it; a person is never that quick)
+  await until(p, () => !(document.querySelector('.sl-root') || {}).inert, null, 5000); };
 
 (async () => {
   const b = await chromium.launch();
@@ -81,7 +83,7 @@ const closeReveal = async (p) => { const sk = await p.$('.sl-ev-reveal [data-ski
       ok(!p.reqs.some((u) => /cabin3d\.js|three\.module/.test(u)) && !(await p.evaluate(() => XM.cabin.three())), vp + ': the 3D code is not loaded before the Cabin opens');
 
       /* going in: the entrance from outside, skippable */
-      await p.evaluate(() => { window.SL_EGGS = window.SL_EGGS || { found: (k) => { window.__eggFound = k; } }; XM.cabin.open(true); });
+      await p.evaluate(() => { if (window.SL_EGGS && window.SL_EGGS.found) { const f0 = window.SL_EGGS.found; window.SL_EGGS.found = function (k) { window.__eggFound = k; return f0.apply(this, arguments); }; } else window.SL_EGGS = { found: (k) => { window.__eggFound = k; } }; XM.cabin.open(true); });
       ok(await p.evaluate(() => XM.cabin.ready().then(() => true, () => false)), vp + ': the 3D room loads when the Cabin opens');
       ok(p.reqs.some((u) => /christmas\/cabin3d\.js/.test(u)) && p.reqs.some((u) => /three\.module\.min\.js/.test(u)), vp + ': ... loading three.js and the room only now');
       const m = await p.evaluate(() => {

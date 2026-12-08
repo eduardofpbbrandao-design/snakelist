@@ -225,7 +225,9 @@ const spot = (p) => p.evaluate(() => { for (let y = 200; y < innerHeight - 50; y
     }
     // ------------------------------------------------ 5. outside Christmas (February): Snowflake burst is locked
     {
-      const { ctx, p } = await open(b, { time: new Date('2027-02-10T12:00:00Z').getTime() });
+      // (v6.82: 3 March, outside every 2027 festival window - on a festival day the events code loads and trusts the test server's
+      // own clock, which is really December here, so it would rightly be Christmas)
+      const { ctx, p } = await open(b, { time: new Date('2027-03-03T12:00:00Z').getTime() });
       const st = await p.evaluate(() => ({ xm: SL_CLICKFX.xmas(), snow: SL_CLICKFX.available('snow'), set: SL_CLICKFX.set('snow') }));
       ok(!st.xm && !st.snow && !st.set, 'February: not Christmas, Snowflake burst locked (' + JSON.stringify(st) + ')');
       await openSettings(p);
