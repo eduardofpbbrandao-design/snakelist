@@ -87,7 +87,9 @@ const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.joi
         return { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, tabs: t('.tabs'), search: t('#search'), vh: innerHeight };
       });
       ok(m.sw <= m.cw, L + ': no sideways scroll (' + m.sw + ' <= ' + m.cw + ')');
-      ok(m.search > 0 && m.search < m.vh * 1.6 + 200, L + ': the search is near the top (' + m.search + ' px down, screen ' + m.vh + ')');
+      // (v6.82: SnakeList's words now follow the browser's own text size, so at 200% the header and the countdown above the
+      // search really are twice as big - a little more room for that case only)
+      ok(m.search > 0 && m.search < m.vh * (text ? 2 : 1.6) + 200, L + ': the search is near the top (' + m.search + ' px down, screen ' + m.vh + ')');
       await shot(p, 'm-' + w + 'x' + h + (text ? '-text' : '') + '-home');
       await p.evaluate(() => window.SL_OPEN_SETTINGS()); await p.waitForTimeout(1200);
       const s = await p.evaluate(() => { const d = document.getElementById('sl-settings'); const x = d && [].filter.call(d.querySelectorAll('button'), (b) => /close/i.test(b.getAttribute('aria-label') || '') && b.getClientRects().length)[0]; const r = x && x.getBoundingClientRect(); return r ? { t: r.top, b: r.bottom, l: r.left, r: r.right, vw: innerWidth, vh: innerHeight } : null; });

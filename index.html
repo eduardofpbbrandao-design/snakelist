@@ -31715,10 +31715,15 @@ window.SL_welcome = function (u, back) {
     var extra = [];
     // v5.17: measure every tag first, then place them all - measuring and moving one at a time made the
     // browser re-lay out the whole page for each tag, which is what made scrolling stutter
-    var rows = [].slice.call(layer.querySelectorAll(".sl-tagrow")).map(function (g) { return { g: g, ts: [].slice.call(g.children).map(function (t) { return { t: t, w: t.offsetWidth }; }) }; });
+    var rows = [].slice.call(layer.querySelectorAll(".sl-tagrow")).map(function (g) { return { g: g, ts: [].slice.call(g.children).map(function (t) { return { t: t, w: t.style.maxWidth ? Math.max(t.offsetWidth, t.scrollWidth + 2) : t.offsetWidth }; }) }; });
     rows.forEach(function (o) {
       var g = o.g, L = +g.dataset.l, R = +g.dataset.r, x = +g.dataset.x, y = +g.dataset.y, h = +g.dataset.h, y0 = y;
       o.ts.forEach(function (q) {
+        // v6.82: a tag wider than the whole card (very big text - the browser's own text size at 200%) is cut to the
+        // card's width with "…" instead of sticking out past the screen's edge
+        var cap = R - L, st = q.t.style;
+        if (cap > 40 && q.w > cap + 1) { if (st.maxWidth !== cap + "px") { st.maxWidth = cap + "px"; st.overflow = "hidden"; st.textOverflow = "ellipsis"; } q.w = cap; }
+        else if (st.maxWidth) { st.maxWidth = ""; st.overflow = ""; st.textOverflow = ""; }
         if (x + q.w > R + 1) { x = L; y += h + 6; }
         if (q.t.style.left !== x + "px") q.t.style.left = x + "px";
         if (q.t.style.top !== y + "px") q.t.style.top = y + "px";
@@ -35901,6 +35906,10 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   .mx-g, .mx-row { display: contents; }
   #mx-bar .mx-seg { order: 0; flex: 1 0 100%; display: flex; }
   #mx-bar .mx-seg .mx-b { flex: 1 1 0; min-width: 0; padding: 0 6px; height: 32px; gap: 5px; font-size: 13px; }
+  /* v6.82: very big text (the browser's own text size at 200%): the four buttons go on two lines instead of sticking out
+     past the screen's edge - at the usual sizes they fit on one line exactly as before */
+  #mx-bar .mx-seg { min-width: 0; flex-wrap: wrap; row-gap: 2px; }
+  #mx-bar .mx-seg .mx-b { min-width: min-content; height: auto; min-height: 32px; }
   #mx-bar .mx-seg .mx-b svg { width: 15px; height: 15px; }
   /* the tools: an icon over a short word, all in one row */
   #mx-bar .mx-b:not(.mx-segb) { order: 1; flex: 1 1 auto; min-width: 0; height: 46px; padding: 4px 2px 3px; flex-direction: column; gap: 3px; border: 0; border-radius: 10px;
