@@ -1043,6 +1043,10 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         if os.path.isdir(fd):
             for f in sorted(os.listdir(fd)):
                 put("events/fonts/" + f, src=os.path.join(fd, f))
+        nd = os.path.join(ROOT, "events", "ny")  # NY-rows: the Observatory's still picture (shown where WebGL is missing)
+        if os.path.isdir(nd):
+            for f in sorted(os.listdir(nd)):
+                put("events/ny/" + f, src=os.path.join(nd, f))
         previews.append({"key": "events", "label": "Events preview", "about": "Event countdown, Advent Calendar, seasonal achievements, subscription page, cursor", "on": events_default})
         # the New Year 2026-27 preview (events/newyear.js, the same files): off at first - switch it on in Previews
         if os.path.isfile(os.path.join(ROOT, "events", "newyear.js")):

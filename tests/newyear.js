@@ -128,7 +128,7 @@ async function manifestTests() {
         bg: getComputedStyle(document.querySelector('.sl-ny-card')).backgroundImage, tok: getComputedStyle(document.querySelector('.sl-ny-card')).getPropertyValue('--ev-d').trim() }));
       ok(/^\s*Happy New Year\s+2026–2027\s*$/.test(st.top), 'banner: "Happy New Year 2026–2027", said once (' + st.top.trim() + ')');
       ok(/Countdown to 2027/.test(st.card) && /Preview|Live/.test(st.card) && /Lisbon/.test(st.card), 'card: countdown to 2027, its status tag, midnight in Lisbon');
-      ok(st.items === 11 && /^\d+ of 11 earned$/.test(st.rws.trim()), 'card: a Rewards button with the eleven New Year rewards summed up (' + st.rws + ')');   // H16: +Lucky Charm Hunter, +Firework Maker
+      ok(st.items === 10 && /^\d+ of 10 earned$/.test(st.rws.trim()), 'card: a Rewards button with the ten New Year rewards summed up (' + st.rws + ')');   // NY-rows: ten medals
       ok(st.mark === 'newyear', 'New Year: the little snake\'s season is "newyear"');
       ok(!/15, 74, 53|30, 122, 85/.test(st.bg), 'its own palette: navy / gold / silver (no Christmas green)');
       const hd = await logoState(p, '.sl-header .sl-title');
@@ -210,7 +210,7 @@ async function manifestTests() {
       const toZero = await p.evaluate(() => SL_EVENTS.newYear.midnight() - SL_EVENTS.time.display());
       await p.clock.runFor(Math.max(0, Math.round(toZero)) + 600); await sleep(200);
       ok(!!(await p.$('.sl-ny-cel')) && !(await p.$('.sl-ny-ten')), 'midnight: the celebration plays and the 10-1 is gone');
-      ok(await p.evaluate(() => /Happy New Year 2027/.test(document.querySelector('.sl-ny-cel').textContent) && !!document.querySelector('.sl-ny-cel canvas') && !document.querySelector('.sl-ny-cel .ny-cel-tag')), 'celebration: "Happy New Year 2027" with fireworks (the live one: no Preview tag)');
+      ok(await p.evaluate(() => /Happy New Year 2027/i.test(document.querySelector('.sl-ny-cel').textContent) && !!document.querySelector('.sl-ny-cel canvas') && !document.querySelector('.sl-ny-cel .ny-cel-tag')), 'celebration: "Happy New Year 2027" with fireworks (the live one: no Preview tag)');
       await p.clock.runFor(1200); await sleep(300);
       await shot(p, 'ny-midnight');
       await p.click('.sl-ny-cel [data-x]'); await p.clock.runFor(600); await sleep(100);

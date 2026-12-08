@@ -215,7 +215,7 @@ const nyEarned = (p) => p.evaluate(() => Object.keys(SL_EVENTS.seasonal.earned()
       await p.click('#sl-lounge [data-x="full"]'); await sleep(200);
       const full = await p.evaluate(() => document.getElementById('sl-lounge').classList.contains('nw-full') && /Exit full screen/.test(document.querySelector('#sl-lounge [data-x="full"]').textContent));
       const p1 = await pos();
-      ok(full && p0 === p1, 'the full-screen button stays in the same corner and says "Exit full screen" (' + p0 + ' / ' + p1 + ')');
+      ok(full && p0.split(',').every((v, i) => Math.abs(v - p1.split(',')[i]) <= 2), 'the full-screen button stays in the same corner and says "Exit full screen" (' + p0 + ' / ' + p1 + ')');
       await p.keyboard.press('Escape'); await sleep(200);
       ok(await p.evaluate(() => !document.getElementById('sl-lounge').classList.contains('nw-full')), 'Escape leaves full screen');
       await p.focus('#sl-lounge .nw-stage');

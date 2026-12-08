@@ -20,7 +20,7 @@ const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.joi
 async function open(b, o) {
   const ctx = await b.newContext(Object.assign({ viewport: { width: 1280, height: 860 }, timezoneId: 'Europe/Lisbon' }, o.ctx || {}));
   const p = await ctx.newPage(); p.errs = []; p.reqs = [];
-  p.on('pageerror', (e) => p.errs.push(e.message)); p.on('dialog', (d) => d.dismiss());
+  p.on('pageerror', (e) => p.errs.push(e.message)); p.on('dialog', (d) => d.dismiss()); p.on('crash', () => console.log('   (the page crashed - out of memory on this machine?)'));
   await ctx.route('**/*', async (r) => {
     const u = new URL(r.request().url());
     if (u.origin + '/' !== HOST) return r.abort();
@@ -52,10 +52,14 @@ const earned = (p) => p.evaluate(() => Object.keys(JSON.parse(localStorage.getIt
 const cdText = (p) => p.evaluate(() => [...document.querySelectorAll('#sl-lounge .nw-cd .nw-cc')].map((c) => c.textContent).join('|') || document.querySelector('#sl-lounge .nw-cd').textContent);
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const L = () => chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  let b = await L();
+  const FROM = +process.env.FROM || 1;   // FROM=3 node tests/newyear-observatory.js runs parts 3 onwards
+  // (a fresh browser for each part: a long software-WebGL run on a busy machine stays light)
+  const fresh = async () => { await b.close().catch(() => {}); b = await L(); };
   try {
     /* ---------------- 1. lazy, the entrance, viewpoints, bounded look, pins, picking ---------------- */
-    {
+    if (FROM <= 1) {
       const { ctx, p } = await open(b, { time: new Date('2026-12-28T15:00:00Z') });
       ok(!p.reqs.some((u) => /ny-world\.js|three\.module/.test(u)), 'nothing 3D is fetched before the Observatory opens');
       const br = await p.evaluate(() => {
@@ -120,7 +124,8 @@ const cdText = (p) => p.evaluate(() => [...document.querySelectorAll('#sl-lounge
       await ctx.close();
     }
     /* ---------------- 2. activities count only during the event ---------------- */
-    for (const [when, live] of [['2026-12-20T18:00:00Z', false], ['2026-12-31T20:00:00Z', true]]) {
+    if (FROM <= 2) for (const [when, live] of [['2026-12-20T18:00:00Z', false], ['2026-12-31T20:00:00Z', true]]) {
+      await fresh();
       const { ctx, p } = await open(b, { time: new Date(when) });
       await p.evaluate(() => sessionStorage.setItem('sl-ny-intro', '1'));
       await openRoom(p);
@@ -161,7 +166,8 @@ const cdText = (p) => p.evaluate(() => [...document.querySelectorAll('#sl-lounge
       await ctx.close();
     }
     /* ---------------- 3. without WebGL: a still picture of the terrace, the same activities, no 3D fetched ---------------- */
-    {
+    await fresh();
+    if (FROM <= 3) {
       const { ctx, p } = await open(b, { time: new Date('2026-12-28T15:00:00Z'), q: '&ny2d=1' });
       await openRoom(p);
       await p.waitForFunction(() => { const i = document.querySelector('#sl-lounge .nw-poster'); return i && i.complete; }, null, { timeout: 15000 }).catch(() => {});
@@ -173,14 +179,16 @@ const cdText = (p) => p.evaluate(() => [...document.querySelectorAll('#sl-lounge
       await ctx.close();
     }
     /* ---------------- 4. reduced motion: no entrance ---------------- */
-    {
+    await fresh();
+    if (FROM <= 4) {
       const { ctx, p } = await open(b, { time: new Date('2026-12-28T15:00:00Z'), ctx: { reducedMotion: 'reduce' } });
       await openRoom(p);
       ok(await p.evaluate(() => SL_EVENTS.lounge.mode() === '3d' && !SL_EVENTS.lounge.obs().inIntro() && !document.getElementById('sl-lounge').classList.contains('nw-intro')), 'reduced motion: no entrance, straight to the clock');
       await ctx.close();
     }
     /* ---------------- 5. phone ---------------- */
-    {
+    await fresh();
+    if (FROM <= 5) {
       const { ctx, p } = await open(b, { time: new Date('2026-12-28T15:00:00Z'), ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } });
       await p.evaluate(() => sessionStorage.setItem('sl-ny-intro', '1'));
       await openRoom(p);
@@ -200,7 +208,8 @@ const cdText = (p) => p.evaluate(() => [...document.querySelectorAll('#sl-lounge
       await ctx.close();
     }
     /* ---------------- 6. the midnight moment in the 3D world; the countdown at zero ---------------- */
-    {
+    await fresh();
+    if (FROM <= 6) {
       const { ctx, p } = await open(b, { time: new Date('2026-12-31T23:58:00Z') });
       await p.evaluate(() => sessionStorage.setItem('sl-ny-intro', '1'));
       await p.clock.pauseAt(new Date('2026-12-31T23:58:30Z'));
@@ -228,7 +237,8 @@ const cdText = (p) => p.evaluate(() => [...document.querySelectorAll('#sl-lounge
       await ctx.close();
     }
     /* ---------------- 7. the preview midnight moment shows the world AT midnight, records nothing ---------------- */
-    {
+    await fresh();
+    if (FROM <= 7) {
       const { ctx, p } = await open(b, { time: new Date('2026-12-28T15:00:00Z') });
       await p.evaluate(() => SL_EVENTS.newYear.celebrate(true));
       await p.waitForFunction(() => document.querySelector('.sl-ny-cel.is-3d-on'), null, { timeout: 60000 });

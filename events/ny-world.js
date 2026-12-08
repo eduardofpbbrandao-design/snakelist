@@ -40,7 +40,7 @@ export const VIEWS = {
   clock:     { pos: [0, 2.15, 9.6],   at: [0, 4.6, -6],     fov: 50, name: "The clock" },
   valley:    { pos: [1.2, 2.6, -8.2], at: [-14, 9, -160],   fov: 56, name: "The valley" },
   telescope: { pos: [4.4, 2.35, 3.6], at: [9.6, 2.3, -3.4], fov: 50, name: "The telescope" },
-  pavilion:  { pos: [-4.2, 2.3, 4.4], at: [-9.4, 1.9, -2.6], fov: 50, name: "The pavilion" }
+  pavilion:  { pos: [-3.6, 2.3, 5.0], at: [-10.4, 1.8, -1.4], fov: 50, name: "The pavilion" }
 };
 
 export function create(THREE, o) {
@@ -56,7 +56,7 @@ export function create(THREE, o) {
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance", stencil: false }); }
   catch (e) { throw new Error("webgl"); }
   const GL2 = renderer.capabilities.isWebGL2;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.info.autoReset = false;   // (counted per frame, all passes)
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.setClearColor(0x050818, 1);
   // quality: 2 = everything, 1 = no shadows + lower resolution, 0 = no bloom either (the page steps down by itself)
@@ -883,7 +883,7 @@ export function create(THREE, o) {
   }
   // the cinematic entrance: high over the valley, along the lake, up the hill and onto the terrace, ending at the clock
   const INTRO = { d: 9.5,
-    path: new THREE.CatmullRomCurve3([vec([150, 70, -330]), vec([90, 40, -170]), vec([34, 18, -62]), vec([10, 7.5, -16]), vec([2.6, 3.6, 4]), vec(VIEWS.clock.pos)], false, "centripetal", .5),
+    path: new THREE.CatmullRomCurve3([vec([150, 70, -330]), vec([90, 40, -170]), vec([34, 18, -62]), vec([17, 9.5, -12]), vec([8.5, 4.6, 6.5]), vec(VIEWS.clock.pos)], false, "centripetal", .5),
     look: new THREE.CatmullRomCurve3([vec([-15, 6, -15]), vec([-12, 5, -12]), vec([-6, 5, -8]), vec([0, 5, -6]), vec(VIEWS.clock.at), vec(VIEWS.clock.at)], false, "centripetal", .5) };
   function intro(done) {
     if (RM()) { placeAt("clock"); if (done) done(); return; }
@@ -1031,6 +1031,7 @@ export function create(THREE, o) {
     Object.keys(HID).forEach((k) => { const h = HID[k]; if (h.t >= 0) { h.t += dt; h.g.position.y += dt * 1.4; h.g.rotation.y += dt * 9; h.g.scale.setScalar(Math.max(.01, 1 - h.t / .7)); if (h.t > .7) { h.g.visible = false; h.t = -1; } } else if (h.g.visible) h.g.rotation.y = t * .8; });
     if (CLOCK.star) CLOCK.star.rotation.y = t * .5;
     if (finaleOn) { finaleT += dt; if (!RM() && finaleT > 1.2) { cam.ty = Math.sin(finaleT * .18) * .18; cam.tp = .08 + Math.sin(finaleT * .23) * .04; } }
+    renderer.info.reset();
     if (Q > 0) POST.render(); else { renderer.setRenderTarget(null); renderer.render(scene, camera); }
     dirty = false;
     if (o.onFrame) o.onFrame();
