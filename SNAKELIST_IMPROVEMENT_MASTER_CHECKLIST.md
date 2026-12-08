@@ -937,12 +937,14 @@ Eduardo: "The Santa hats for snakelist should always look like the one on the s 
 | HT4 | Tests | christmas-r4 ALL PASSED, xmas-h12-h15 ALL PASSED; live page cover + name icons checked light/dark | docs/evidence/hats-v697 |
 
 ## 8 Dec - Emergency quality overhaul + iNaturalist licences (OV rows; TEST BUILD ONLY - not published to snakelist.com)
+
+Test build v6.98 = claude.ai artifact version 343 (8 Dec). Tests after all merges: licence-photos, opening-final, shell-v698, sightings-v698, favicons-v698 (31), cabin-v698, tutorial - all pass.
 Eduardo: "DO NOT PUBLISH ANYTHING OF THIS INSTEAD MAKE THE TEST VERSION OF SNAKELIST IN CLAUDE SNAKELIST JUST WITH PREVIEWS".
 So this work stays on branch `claude/bold-ramanujan-io9p7a` (not `main`) and is shown only in the claude.ai artifact. Per-area notes: `docs/quality/<area>.md`; screenshots: `docs/evidence/<area>-v698/`.
 
 | # | Area | Status | Evidence |
 |---|------|--------|----------|
-| OV1 | Loading speed + opening (lag, refresh, CLS, no popups in opening) | in progress | baseline `docs/evidence/perf-v698/before.json` (phone usable 24.9 s, CLS 9.69, TBT 4.4 s) |
+| OV1 | Loading speed + opening (lag, refresh, CLS, no popups in opening) | partly done (test build only): phone page-jumping CLS 9.69 -> 0.049, phone usable 24.9 s -> 18.8 s; phone LCP 3.5 s -> 7.5 s WORSE (licence-safe opening photo is heavier; re-encoded 317 -> 182 KB); desktop usable 3.0 -> 3.2 s | `docs/evidence/perf-v698/before.json`, `after.json`, `docs/quality/perf.md` |
 | OV2 | Cabin: entrance freeze root cause, FPS, adaptive quality, new cosy look, presents | done on work branch (test build only): root cause = shaders compiling mid-walk, now prepared before the walk; adaptive quality + 2D fallback; v2 look (presents, garland, stockings, firelight). Draw calls desktop ~300, phone 215. cabin-v698 + cabin-3d pass | `docs/quality/cabin.md`, `docs/evidence/cabin-v698/` |
 | OV3 | Opening video private preview (control in the test build only) | done in the claude.ai test build only (pill "Opening video preview (private)"); NOT published - waiting for Eduardo to approve | 74.3 s, 1080p; tests/video-preview-artifact.js |
 | OV4 | Mobile layouts 320-430/tablet, Filters bottom sheet, calm filter colours, design system, compact map panel | done on work branch (test build only): Filters sheet, phone bottom nav, map toolbar fold, calm selected-chip colour; shell-v698 passes at 320/375/390/430 | `docs/quality/shell.md`, `docs/evidence/shell-v698/` |
