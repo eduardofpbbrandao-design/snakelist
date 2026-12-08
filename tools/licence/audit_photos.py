@@ -206,7 +206,7 @@ def main():
     summary = {"date": TODAY, "network": "offline (--offline)" if offline else (net.blocked or "reachable"), "requests": net.n,
                "photos": len(R), "byStatus": count(lambda r: r["status"]), "byKind": count(lambda r: r["kind"]),
                "byLicence": count(lambda r: "%s · %s" % (r["source"], r["licenceLabel"])),
-               "verification": count(lambda r: r["verified"].split(" - ")[0] if r["source"] == "iNaturalist" else "n/a (not iNaturalist)")}
+               "verification": count(lambda r: re.sub(r"species' \d+ most-voted", "species' most-voted", r["verified"].split(" - ")[0]) if r["source"] == "iNaturalist" else "n/a (not iNaturalist)")}
     head = json.dumps({"about": "Photo licence audit written by tools/licence/audit_photos.py - see docs/licence/PHOTO-AUDIT.md", "summary": summary},
                       ensure_ascii=False, indent=1)[:-2]
     open(OUT_JSON, "w", encoding="utf-8").write(head + ',\n "photos": [\n' + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in R) + "\n ]\n}\n")

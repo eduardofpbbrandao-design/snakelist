@@ -30,8 +30,8 @@ By kind:
 | source · licence | photos | shown now |
 |---|---:|---:|
 | iNaturalist · CC BY 4.0 | 1340 | 1337 |
-| iNaturalist · CC BY-NC 4.0 | 1013 | 0 |
-| iNaturalist · CC0 1.0 | 287 | 287 |
+| iNaturalist · CC BY-NC 4.0 | 1012 | 0 |
+| iNaturalist · CC0 1.0 | 288 | 288 |
 | iNaturalist · CC BY-SA 4.0 | 251 | 0 |
 | Wikimedia Commons · CC BY-SA 3.0 | 125 | 125 |
 | Wikimedia Commons · CC BY-SA 4.0 | 123 | 123 |
@@ -63,20 +63,20 @@ By kind:
 
 | result | photos |
 |---|---:|
-| not verified (no observation recorded) | 1898 |
+| verified with the iNaturalist API (cc-by) | 1258 |
 | verified with the iNaturalist API (cc-by-nc) | 974 |
 | n/a (not iNaturalist) | 582 |
+| not verified (no observation recorded) | 299 |
+| verified with the iNaturalist API (cc0) | 282 |
+| not found among the species' most-voted CC0 / CC BY observations | 64 |
 | verified with the iNaturalist API (cc-by-nc-sa) | 26 |
 | observation found, photo not on it | 14 |
-| verified with the iNaturalist API (cc-by) | 4 |
 | LICENCE CHANGED on iNaturalist: stored CC BY-NC, now cc-by-nc-sa | 2 |
-| LICENCE CHANGED on iNaturalist: stored CC BY-NC, now cc0 | 1 |
 | verified with the iNaturalist API (cc-by-sa) | 1 |
 
-## Licence changed on iNaturalist since import (3)
+## Licence changed on iNaturalist since import (2)
 
 - `atractus-paisa` (species): stored CC BY-NC, now cc-by-nc-sa - https://www.inaturalist.org/photos/616707204
-- `mastigodryas-bruesi` (species): stored CC BY-NC, now cc0 - https://www.inaturalist.org/photos/729226161
 - `synophis-niceforomariae` (species): stored CC BY-NC, now cc-by-nc-sa - https://www.inaturalist.org/photos/104944187
 
 ## Shown now although not allowed (24) - must be zero except the app's style pictures

@@ -18,7 +18,7 @@ const STATE = { done: ['natrix-natrix', 'vipera-berus'], wish: [], follow: [], n
 const OBS = HERO.map((h, i) => ({ id: 9100 + i, uri: 'https://www.inaturalist.org/observations/' + (9100 + i), quality_grade: i % 3 ? 'research' : 'needs_id',
   observed_on: '2025-0' + (9 - i) + '-1' + i, user: { login: 'naturalist_' + (i + 1), name: null }, place_guess: ['Sintra, Portugal', 'Gerês, Portugal', 'Picos de Europa, Spain', 'Camargue, France'][i % 4],
   taxon: { id: 26089, name: 'Natrix natrix', preferred_common_name: 'Grass Snake' }, license_code: 'cc-by-nc',
-  photos: [{ id: 91000 + i, url: 'https://static.inaturalist.org/photos/' + h + '-' + i + '/square.jpg', attribution: '(c) naturalist_' + (i + 1) + ', some rights reserved (CC BY)', license_code: 'cc-by' }] // (photo licence rule: iNaturalist is asked for CC0 / CC BY photos only) }));
+  photos: [{ id: 91000 + i, url: 'https://static.inaturalist.org/photos/' + h + '-' + i + '/square.jpg', attribution: '(c) naturalist_' + (i + 1) + ', some rights reserved (CC BY)', license_code: 'cc-by' }] })); // (photo licence rule: iNaturalist is asked for CC0 / CC BY photos only)
 const urls = [];
 async function route(r) {
   const u = r.request().url(); urls.push(u);

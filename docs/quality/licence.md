@@ -108,8 +108,10 @@ script). Audit: `docs/licence/PHOTO-AUDIT.md` (readable) and `docs/licence/photo
   figures, habitat photos and the pictures inside the app's CSS.
 - **How it checks:** it verifies against the iNaturalist API v2 in batches of known observation ids, and with a taxon
   search for shown iNaturalist species. Flags: `--offline`, `--no-taxon-search`, `--max-requests`.
-- **Result (8 Dec):** 2,180 allowed, 1,292 disallowed and 30 to review. No species, hero, family or habitat photo is
-  shown without being allowed. Full numbers are in `docs/licence/PHOTO-AUDIT.md`.
+- **Result (8 Dec, full run with taxon search, 1,599 API requests at most 1 per second):** 2,180 allowed, 1,292
+  disallowed and 30 to review. Of the 1,625 iNaturalist photos shown, 1,540 were confirmed CC BY or CC0 on iNaturalist
+  itself (1,258 CC BY, 282 CC0). No species, hero, family or habitat photo is shown without being allowed. Full numbers
+  are in `docs/licence/PHOTO-AUDIT.md`.
 - **Ported licences:** `policy.norm` now reads Wikimedia's ported licences ("CC BY-SA 3.0 igo", "CC BY 3.0 br", ...) and
   links them to their own deed.
 
@@ -129,19 +131,24 @@ script). Audit: `docs/licence/PHOTO-AUDIT.md` (readable) and `docs/licence/photo
   - obscured rounding
   - no script errors
 - Fixture: `tests/fixtures/inat-licence.json`, with made-up observations 8101-8107.
-- The related older tests were run before and after; results are in the merge notes of the helper's report.
+- The related older tests were run before and after (logs in the helper's scratchpad). Six tests were updated for the
+  new rule because their fixtures used CC BY-NC photos or a species whose photo is now hidden: `sightings-v679` (S13),
+  `map-sightings`, `sightings2`, `sightings-card`, `species-v679` and `new-filters`.
 - Script syntax: all 107 scripts in `index.html` and `sightings/sj.js` parse.
 
 ## Still uncertain or not done
 
-1. **About 1,900 shown iNaturalist photos have only a photo id and no observation id.** The API has no lookup by photo
-   id, so these can only be checked through a taxon search. That search is slow (about 1 request per species, roughly
-   30 minutes) and finds a photo only when it is among a species' 200 most-voted open photos. A photo not found that way
-   is marked "not verified", not "wrong".
+1. **85 shown iNaturalist photos could not be confirmed on iNaturalist.** Most stored photos have only a photo id, and
+   the API has no lookup by photo id, so they are checked with a taxon search (1 request per species, about 30 minutes),
+   which only sees a species' 200 most-voted CC0 / CC BY photos. Not confirmed:
+   - 64 photos were not found that way
+   - 13 photos are no longer on their observation
+   - 8 photos have no observation recorded
+   They keep their stored CC BY / CC0 licence. This means "not confirmed", not "wrong".
 2. **3 photos changed licence on iNaturalist since import.** One is now CC0 and was restored. Two are now CC BY-NC-SA and
    stay hidden. Licences can change at any time, so the audit should be rerun before each release.
-3. **14 records have an observation id whose photos no longer include the stored photo.** The photographer removed or
-   replaced it, and these photos are hidden anyway.
+3. **14 records have an observation id whose photos no longer include the stored photo.** 13 of them are shown (stored as
+   CC BY / CC0). The photographer may have removed or replaced the photo, so they are worth a manual look.
 4. **24 pictures inside the app's CSS have no recorded origin:** type chips, continent chips and the opening's
    photo-wall images (listed one by one in `docs/licence/PHOTO-AUDIT.md`). They are kept, because they are part of the design, and
    listed for review. Replacing them is Eduardo's call.

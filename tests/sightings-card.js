@@ -13,6 +13,9 @@ const path = require('path');
 const PORT = process.env.PORT || 8766, BASE = 'http://localhost:' + PORT + '/';
 const SHOTS = process.argv[2] || null;
 const FIX = require(path.join(__dirname, 'fixtures', 'inat-sightings.json')).results;
+// (photo licence rule, Dec 2026: only CC0 / CC BY photos are shown - the shared fixture's photos are CC BY-NC, so this
+// test, which checks that each dot shows ITS OWN photo, relicenses them CC BY; tests/licence-photos.js covers NC photos)
+FIX.forEach(o => (o.photos || []).forEach(ph => { ph.license_code = 'cc-by'; ph.attribution = String(ph.attribution || '').replace(/CC BY-NC/g, 'CC BY'); }));
 const BY_ID = {}; FIX.forEach(o => { BY_ID[o.id] = o; });
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 let fails = 0;
