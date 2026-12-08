@@ -1075,8 +1075,15 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         put("ad/inat-obs-%d.json" % i, gz_text("[" + ",".join(ch) + "]"))
     log("  sightings snapshot: %d observations of %d species, %d shard(s)" % (len(rows_), len({r[1] for r in rows_}), len(sh_paths)))
     wk = fetch_wiki(cache, [s for _, s in species], log=log)
-    put("ad/small.json", compact({"lens": lens, "wiki": {k: [v["title"], v["extract"][:2500]] for k, v in sorted(wk.items())}}))
-    log("  wikipedia intros: %d" % len(wk))
+    wiki_rows = {k: [v["title"], v["extract"][:2500]] for k, v in wk.items()}
+    # intros saved from an earlier (online) build - <cache>/wiki-published.json, {sci: [title, extract]} - fill any this
+    # build could not fetch, so an offline build never publishes fewer intros than the copy already had
+    prev = os.path.join(cache, "wiki-published.json") if cache else None
+    if prev and os.path.exists(prev):
+        for k, v in json.load(open(prev, encoding="utf-8")).items():
+            wiki_rows.setdefault(k, v)
+    put("ad/small.json", compact({"lens": lens, "wiki": dict(sorted(wiki_rows.items()))}))
+    log("  wikipedia intros: %d (%d with the ones saved earlier)" % (len(wk), len(wiki_rows)))
 
     # ---- 4. the app's own checks + the stand-ins ----
     html = use_habitat_sheet(html)
