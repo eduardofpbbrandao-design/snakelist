@@ -14,6 +14,9 @@ The app itself is one large interactive page. Every species also has its own sma
 - Snakes by family: https://snakelist.com/species/family/<family> - e.g. [Elapidae](https://snakelist.com/species/family/elapidae)
 - Snakes by genus: https://snakelist.com/species/genus/<genus> - e.g. [Oxyuranus](https://snakelist.com/species/genus/oxyuranus)
 
+## Learn
+- [All About Snakes](https://snakelist.com/about-snakes/) - an illustrated guide to snakes in general: evolution, anatomy, movement, senses, venom, snakebite first aid, feeding, reproduction, habitats, families, records, myths and conservation, with sources
+
 ## About
 - [About SnakeList](https://snakelist.com/about-snakelist.html) - what it is, why and when it was made, and who made it
 - [Install SnakeList](https://snakelist.com/install.html) - how to install SnakeList on Android, iPhone, iPad, Windows and Mac
