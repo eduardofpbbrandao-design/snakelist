@@ -998,3 +998,13 @@ Eduardo is unhappy with the design, especially on phones. Details: docs/quality/
 | SH3 | Filters: one "Filters" button (count) + bottom sheet with sections, search, Clear, easy close | FUNCTIONALLY TESTED: open/close by X, tap outside, Esc, drag, Back; counts identical before/after for 7 combinations | after/filters-*.jpg |
 | SH4 | Filter colours: no rainbow, emerald when picked, IUCN dot only; "Harmful" → "Dangerous to people" | VISUALLY VERIFIED (all widths, light) - needs Eduardo's OK (replaces G23/HS3 coloured buttons) | after/filters2-*.jpg |
 | SH5 | Map toolbar compact: one row desktop, collapsible on phones | FUNCTIONALLY TESTED: desktop 53 px one row (already); phones fold button; Sightings button untouched | after/map-*.jpg |
+## 8 Dec - v6.98 overhaul: other pages (PG rows, helper "pages")
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| PG1 | Camera/Map/Cabin first-visit guide offer one word per line on phones | FUNCTIONALLY TESTED: text 50x208 px -> 197x57 px at 390 | .sl-tour-tip; docs/evidence/pages-v698/camera-panel-*; docs/quality/pages.md |
+| PG2 | Tour welcome: photo credit over the wordmark on phones | VISUALLY VERIFIED | tour-before/after-phone |
+| PG3 | 3D viewer phone toolbar covered 38% of the view; "Show less" see-through | FUNCTIONALLY TESTED: bar 284 -> 142 px of 740; menus still on screen | viewer3d-before/after-phone |
+| PG4 | Sign-in "Forgot password?" cut off at 320 px | VISUALLY VERIFIED | signin-before/after-w320 |
+| PG5 | Live Christmas panel said "Starts" with a past date | VISUALLY VERIFIED ("Started") | events/countdown.js; xmas-hub-after-phone |
+| PG6 | All About Snakes menu missing Install + Support | VISUALLY VERIFIED; link crawl 0 dead | tools/about-snakes/page.src.html |
+| PG7 | Inspected with no problem found: quiz, achievements, settings (persist), Plus (Coming soon), Support (Coming soon), About SnakeList, About creator, Install page + prompt, privacy, terms, news popup (never during opening), tutorial skip, advent/hub | FUNCTIONALLY TESTED | docs/quality/pages.md |

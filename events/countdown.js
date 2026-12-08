@@ -423,7 +423,7 @@
   function heroHtml(st) {
     var ev = st.ev, c = cdc(ev), sub = EV.isSubscriber(), el = earlyLine(ev), tz = tzName();
     var opens = EV.evMs(ev, st.kind === "early-access" ? "earlyAccess" : "start");
-    var whenLab = st.kind === "early-access" ? "Your early access opens" : PUB ? "Starts" : "Opens for everyone";
+    var whenLab = st.kind === "early-access" ? "Your early access opens" : PUB ? (st.open ? "Started" : "Starts") : "Opens for everyone"; // v6.98 pages: a live event said "Starts" with a past date
     var tag = '<p class="sl-ev-tag' + (st.open ? " is-live" : "") + '">' + esc(tagText(st)) + "</p>";
     var body = st.open && PUB && !st.go
       ? '<p class="sl-ev-comes sl-ev-soon">' + esc(comingText(st)) + "</p>" +
