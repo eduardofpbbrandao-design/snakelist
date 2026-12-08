@@ -251,10 +251,10 @@ body.xm-cabin-on #sl-hero, body.xm-cabin-on .hero-cue { display: none !important
 
 /* the slim bar: back to SnakeList, the title, ONE progress line, "More" */
 .xc-top { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin: 0 auto 10px; max-width: calc((100vh - 170px) * 1.6); }
-.xc-back, .xc-more { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 14px Inter, sans-serif; cursor: pointer; position: relative; }
+.xc-back, .xc-more, .xc-full { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 14px Inter, sans-serif; cursor: pointer; position: relative; }
 .xc-back { padding-left: 10px; }
-.xc-back:focus-visible, .xc-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-@media (hover: hover) { .xc-back:hover, .xc-more:hover { background: var(--surface-hover); } }
+.xc-back:focus-visible, .xc-more:focus-visible, .xc-full:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) { .xc-back:hover, .xc-more:hover, .xc-full:hover { background: var(--surface-hover); } }
 .xc-title { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 600 clamp(20px, 2.6vw, 26px)/1.2 Fraunces, Georgia, serif; color: var(--text); }
 .xc-title .xm-tree-ic { width: 1em; height: 1em; color: var(--gold); }
 .xc-prog { flex: 1; min-width: 0; margin: 0; text-align: right; color: var(--text-muted); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -598,6 +598,73 @@ html.sl-calm .xc-shake .xc-gift, html.sl-calm .xc-reveal, html.sl-calm .xc-ritem
 .sl-ev-rv-cabin { display: flex; align-items: center; gap: 10px; margin: 12px auto 0; max-width: 420px; padding: 10px 12px; border-radius: 12px; text-align: left;
   background: rgba(216,183,106,.14); border: 1px solid rgba(216,183,106,.45); font: 400 13.5px/1.4 Inter, sans-serif; }
 .sl-ev-rv-cabin svg { width: 28px; height: 28px; flex: none; }
+
+/* ============ 8 Dec 2026: the Cabin in real-time 3D (cabin3d.js) ============
+   The stage fills the width and most of the screen's height; the 3D canvas fills it. The page's own buttons over the
+   presents / tree / fire / Advent board stay (moved with the camera) for the keyboard and screen readers, but the 3D
+   room does the pressing. Hover = the 3D room's own very soft outline + a small label - nothing grows, moves or glows. */
+.xc-gl, .xc-load, .xc-views, .xc-tugbar, .xc-hint3d, .xc-skip { display: none; }
+.xc.xc-3d .xc-top { max-width: none; }
+.xc.xc-3d .xc-stage { width: 100%; height: min(calc(100vh - 150px), 64vw); min-height: 380px; overflow: hidden; background: #0d1628; touch-action: pan-y; }
+.xc.xc-3d .xc-scene { aspect-ratio: auto; width: 100%; height: 100%; }
+.xc.xc-3d .xc-gl { display: block; position: absolute; inset: 0; }
+.xc-gl canvas { display: block; width: 100%; height: 100%; outline: none; -webkit-tap-highlight-color: transparent; }
+.xc-gl canvas.xc-dragging { cursor: grabbing !important; }
+.xc.xc-3d .xc-pic, .xc.xc-3d .xc-x, .xc.xc-3d .xc-glow, .xc.xc-3d .xc-svg, .xc.xc-3d .xc-wsnow, .xc.xc-3d .xc-gpic, .xc.xc-3d .xc-halo, .xc.xc-3d .xc-gday { display: none; }
+.xc.xc-3d .xc-pr, .xc.xc-3d .xc-hot, .xc.xc-3d .xc-pr::before { pointer-events: none; }
+.xc.xc-3d .xc-pr { filter: none; border-radius: 10px; }
+.xc.xc-3d .xc-pr:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
+.xc.xc-3d .xc-hot:focus-visible { stroke: #ffe9a8; stroke-width: 2; stroke-dasharray: 6 5; }
+.xc.xc-3d .xc-hunt .xt-hid { width: 30px; transform: translate(-50%, -50%); pointer-events: auto; }
+.xc.xc-3d .xc-pr.is-tugging .xc-tag, .xc.xc-3d .xc-pr.is-unwrapping .xc-tag { opacity: 0; }
+.xc.xc-3d.xc-intro .xc-tag, .xc.xc-3d.xc-intro .xc-mantel, .xc.xc-3d.xc-intro .xc-views, .xc.xc-3d.xc-intro .xc-hunt { opacity: 0; pointer-events: none; }
+.xc.xc-3d .xc-tag { transition: opacity .3s ease; }
+/* waiting for the 3D room (a second or two the first time) */
+.xc.xc-3d-wait .xc-load { display: flex; position: absolute; inset: 0; z-index: 40; margin: 0; align-items: center; justify-content: center; gap: 10px; color: #F6E7C4; font: 600 15px Inter, sans-serif;
+  background: radial-gradient(ellipse at 50% 70%, #3a2410, #120a06 70%); }
+.xc-load i { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(246,231,196,.3); border-top-color: #ffcf6a; animation: xc-spin 1s linear infinite; }
+@keyframes xc-spin { to { transform: rotate(360deg); } }
+.xc.xc-3d-wait .xc-gl { opacity: 0; }
+/* the places to look from (bottom of the room) and the present-opening card in their place */
+.xc.xc-3d .xc-views { display: flex; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,12,6,.62); border: 1px solid rgba(255,233,168,.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); max-width: calc(100% - 20px); }
+.xc.xc-3d .xc-views[hidden] { display: none; }
+.xc-vw { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #F6E7C4; font: 600 13.5px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+.xc-vw[aria-pressed="true"] { background: rgba(255,233,168,.2); color: #fff; }
+.xc-vw.xc-ctx { background: #c42638; color: #fff; }
+.xc-vw.xc-ctx[hidden] { display: none; }
+.xc-vw:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 1px; }
+@media (hover: hover) { .xc-vw:hover { background: rgba(255,233,168,.12); } .xc-vw.xc-ctx:hover { background: #d43246; } }
+.xc.xc-3d .xc-tugbar { display: flex; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 21; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; border-radius: 999px; background: rgba(20,12,6,.78); border: 1px solid rgba(255,233,168,.35); color: #F6E7C4; font: 600 14px Inter, sans-serif; white-space: nowrap; max-width: calc(100% - 20px); }
+.xc.xc-3d .xc-tugbar[hidden] { display: none; }
+.xc-pips { display: inline-flex; gap: 6px; }
+.xc-pips i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #ffe9a8; transition: background .2s ease; }
+.xc-pips i.on { background: #ffcf4a; }
+.xc-tugx { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: #F6E7C4; cursor: pointer; }
+.xc-tugx:focus-visible { outline: 2px solid #ffe9a8; }
+.xc.xc-3d .xc-hint3d { display: block; position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 20; margin: 0; padding: 7px 14px; border-radius: 999px; background: rgba(20,12,6,.66); color: #F6E7C4; font: 500 13px Inter, sans-serif; white-space: nowrap; pointer-events: none; transition: opacity .6s ease; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+.xc.xc-3d .xc-hint3d[hidden] { display: none; }
+.xc-hint3d.off { opacity: 0; }
+.xc.xc-3d .xc-skip { display: block; position: absolute; right: 14px; bottom: 14px; z-index: 22; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,233,168,.4); background: rgba(20,12,6,.66); color: #F6E7C4; font: 600 14px Inter, sans-serif; cursor: pointer; }
+.xc.xc-3d .xc-skip[hidden] { display: none; }
+.xc.xc-3d .xc-prompt { transform: translate(-50%, calc(-100% - 4px)); }
+/* full screen: the Cabin fills the whole screen (the page itself goes full screen where the browser allows) */
+html.xc-fs-on, html.xc-fs-on body { overflow: hidden !important; }
+.xc.xc-fs { position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 10px 12px 12px; display: flex; flex-direction: column; background: #120a06; color: #F6E7C4; }
+.xc.xc-fs .xc-top { flex: none; margin-bottom: 8px; }
+.xc.xc-fs .xc-title, .xc.xc-fs .xc-prog { color: #F6E7C4; }
+.xc.xc-fs .xc-stage { flex: 1; height: auto; min-height: 0; touch-action: none; }
+@media (max-width: 760px) {
+  .xc.xc-3d .xc-stage { height: min(72vh, 640px); min-height: 400px; border-radius: 14px; }
+  .xc-vw { padding: 0 10px; font-size: 13px; min-height: 36px; }
+  .xc.xc-3d .xc-views { bottom: 10px; gap: 2px; }
+  .xc.xc-3d .xc-tugbar { font-size: 13px; padding-left: 14px; gap: 8px; bottom: 10px; }
+  .xc-full span { display: none; }
+  .xc-full { padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .xc-load i { animation: none; } .xc-hint3d { transition: none; } }
+/* the rewards you chose to show stand at the two ends of the 3D mantel (the SnakeList picture is in the middle) */
+.xc.xc-3d .xc-mantel .sl-ev-shelf { justify-content: space-between; }
+.xc.xc-3d .xc-mantel .sl-ev-shelf svg { flex-basis: 16%; width: 16%; }
 
 /* SnakeList - Christmas Tasks panel and games (H15, 5 Dec 2026; tools/christmas/tasks.js). Built into christmas/xmas.css.
    The festive palette of the Christmas pieces (pine, cranberry, gold, snow); calm motion only - a short fade and rise,

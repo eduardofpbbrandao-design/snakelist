@@ -1,4 +1,4 @@
-// v6.72 (6 Dec 2026): the redesigned Christmas Cabin - one room, the 24 Advent presents under the tree.
+// v6.72 (6 Dec 2026): the redesigned Christmas Cabin (since v6.79: its 2D room, for devices without WebGL) - one room, the 24 Advent presents under the tree.
 // Checks, on a computer (1280 x 800) and a phone (iPhone 13, touch): going in and back out to SnakeList, the one
 // progress line, today's present (opens with the very same claim as the calendar's door, once), an opened present
 // (its reward again, nothing claimed), a present still to come (a "no peeking" note, nothing claimed), a missed one
@@ -36,6 +36,9 @@ async function open(b, vp, o) {
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     return r.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }, body: fs.readFileSync(f) });
   });
+  // (since v6.79 the Cabin is a 3D room where WebGL works - tests/cabin-3d.js checks that; this file checks the 2D
+  // room that devices without WebGL still get, so it asks for it)
+  await p.addInitScript(() => { window.XM_CABIN_2D = true; });
   await p.addInitScript((seed) => {
     ['sl-intro-seen', 'sl-intro-done', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-clip-at', String(Date.now()));
@@ -66,7 +69,7 @@ const press = async (p, vp, sel) => {
 };
 const pr = (d) => '#xm-cabin .xc-pr[data-day="' + d + '"]';
 const doorsOf = (p) => p.evaluate((k) => Object.keys((JSON.parse(localStorage.getItem(k) || '{}').doors) || {}).map(Number).sort((a, b) => a - b).join(','), AKEY);
-const closeReveal = async (p) => { const sk = await p.$('.sl-ev-reveal [data-skipanim]'); if (sk) { await sk.click(); await tick(p, 200); } await p.click('.sl-ev-reveal [data-close]'); await tick(p, 400); };
+const closeReveal = async (p) => { const sk = await p.$('.sl-ev-reveal [data-skipanim]'); if (sk) { await sk.click({ timeout: 3000 }).catch(() => {}); await tick(p, 200); } await p.click('.sl-ev-reveal [data-close]'); await tick(p, 400); };
 
 (async () => {
   const b = await chromium.launch();
@@ -102,7 +105,7 @@ const closeReveal = async (p) => { const sk = await p.$('.sl-ev-reveal [data-ski
       ok(!m.over, vp + ': no sideways page scrolling');
       if (vp === 'phone') ok(m.stageScrolls, 'phone: the room keeps a good height and scrolls sideways inside its frame');
       else ok(m.bottom <= m.vh, 'desktop: the bar and the whole room fit on one screen (' + Math.round(m.bottom) + ' of ' + m.vh + 'px)');
-      ok(m.hots === 'tree,fire,advent', vp + ': only the tree, the fireplace and the Advent board are touchable in the room (' + m.hots + ')');
+      ok(m.hots === 'tree,fire,advent,stockings', vp + ': only the tree, the fireplace, the Advent board and the stockings are touchable in the room (' + m.hots + ')');
       ok(m.titles === 0, vp + ': no hover tooltips (title attributes)');
       await shot(p, vp + '-1-room');
 
