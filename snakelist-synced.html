@@ -40,8 +40,25 @@
   }
   // a control (button, link, field) under the notice's area?
   var CTL = "button,a[href],[role=button],[role=tab],[role=link],input,select,textarea,summary,label";
-  function covers() {
-    var r = el.getBoundingClientRect(), n = 0;
+  // v6.98 (perf): every place is worked out from the notice's size and the screen - the notice itself is never moved to try a
+  // place. Trying each place on the real notice (bottom, then top, then back, once a second) was a layout shift of the whole
+  // pill each time: on a slow phone it added up to a layout-shift score of ~9.7 (good is under 0.1) while SnakeList loaded.
+  var gap = null;
+  function gaps() {   // the top and bottom distances of the CSS above (12 / 14 px + the screen's safe areas), measured once
+    if (gap) return gap;
+    var p = D.createElement("div"); p.style.cssText = "position:fixed;left:0;width:1px;visibility:hidden;pointer-events:none;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))";
+    (D.body || D.documentElement).appendChild(p); var r = p.getBoundingClientRect(); p.remove();
+    return (gap = { t: r.top || 12, b: Math.max(0, innerHeight - r.bottom) || 14 });
+  }
+  function rectAt(pos) {
+    var r = el.getBoundingClientRect(), w = r.width, h = r.height, vw = D.documentElement.clientWidth || innerWidth, vh = innerHeight, g = gaps();
+    var cur = el.getAttribute("data-pos") || "b", corner = pos.length > 1;
+    if (corner && cur.length < 2) { var mw = Math.min(420, vw - 140); if (w > mw && mw > 40) { h = h * Math.ceil(w / mw); w = mw; } }   // (narrower in a corner: it may wrap)
+    var left = corner ? 16 : (vw - w) / 2, top = pos.charAt(0) === "t" ? g.t : vh - g.b - h;
+    return { left: left, top: top, width: w, height: h };
+  }
+  function covers(r) {
+    var n = 0;
     for (var i = 0; i < 4; i++) for (var j = 0; j < 3; j++) {
       var x = r.left + 4 + (r.width - 8) * i / 3, y = r.top + 4 + (r.height - 8) * j / 2, l = D.elementsFromPoint ? D.elementsFromPoint(x, y) : [];
       for (var k = 0; k < l.length; k++) {
@@ -52,10 +69,12 @@
     return n;
   }
   function place() {
-    if (!el) return;
-    var best = null, P = ["b", "t", "bl", "tl"];
-    for (var i = 0; i < P.length; i++) { el.setAttribute("data-pos", P[i]); var n = covers(); if (!n) return; if (!best || n < best[1]) best = [P[i], n]; }
-    el.setAttribute("data-pos", best ? best[0] : "b");
+    if (!el || D.hidden) return;
+    var best = null, pick = "", P = ["b", "t", "bl", "tl"], cur = el.getAttribute("data-pos") || "b";
+    if (!covers(rectAt(cur))) return;   // where it is is still free: it stays (no hopping back and forth)
+    for (var i = 0; i < P.length; i++) { var n = covers(rectAt(P[i])); if (!n) { pick = P[i]; break; } if (!best || n < best[1]) best = [P[i], n]; }
+    pick = pick || (best ? best[0] : "b");
+    if (el.getAttribute("data-pos") !== pick) el.setAttribute("data-pos", pick);   // (it only moves when it really has to)
   }
   function netFine() {
     try {
@@ -78,7 +97,7 @@
       '\x3cbutton type="button" aria-label="Close this notice">\x3csvg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">\x3cpath d="M6 6l12 12M18 6 6 18"/>\x3c/svg>\x3c/button>';
     el.querySelector("button").addEventListener("click", function () { hide(true); });
     (D.body || D.documentElement).appendChild(el);
-    place(); tick = setInterval(place, 1000);
+    place(); tick = setInterval(function () { requestAnimationFrame(place); }, 1000); W.addEventListener("resize", function () { gap = null; });
     if (off) { W.addEventListener("online", function () { hide(); }, { once: true }); later(hide, 10000); }
     else { if (loaded()) onLoad(); later(hide, 45000); }   // never stays for ever, even if something never finishes loading
   }
@@ -2456,7 +2475,11 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       var D = document, de = D.documentElement, KEY = "sl-text-size", on = false, seen = typeof WeakSet == "function" ? new WeakSet() : null, tf = 1;
       var STEPS = [[85, "Extra Small"], [90, "Small"], [100, "Medium"], [115, "Large"], [130, "Extra Large"]];
       function get() { var v = 100; try { v = +(localStorage.getItem(KEY) || 100); } catch (e) {} return STEPS.some(function (s) { return s[0] === v; }) ? v : 100; }
-      function browserBase() {   // the browser's own default text size (its Settings > Appearance > Font size), 16px unless changed
+      // v6.98 (perf): measured once - the browser's default text size doesn't change while a page is open, and every measuring
+      // made the browser work out the styles of the whole (half-arrived) page again (SL_APPLY_LOOK runs several times as it opens)
+      var bb0 = 0;
+      function browserBase() { return bb0 || (bb0 = browserBase0()); }
+      function browserBase0() {   // the browser's own default text size (its Settings > Appearance > Font size), 16px unless changed
         try { var p = D.createElement("i"); p.style.cssText = "position:absolute;visibility:hidden;font-family:serif;font-size:medium"; (D.body || de).appendChild(p);
           var b = parseFloat(getComputedStyle(p).fontSize); p.parentNode.removeChild(p); return b >= 6 && b <= 72 ? b : 16; } catch (e) { return 16; }
       }
@@ -9580,7 +9603,12 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     // builds or takes apart anything; only longer lists (Show more, Show all) are built as they come near the screen
     firstPage = new Set(ids.slice(0, 60));
     for (i = 0; i < Math.min(ids.length, 60); i++) { c = cardById(ids[i]); if (c && light.has(c)) full(c); }
-    nearFull(ids, 5);
+    // v6.98 (perf): the cards beyond the first 60 that are near the screen are looked for in the next frame - measuring them right
+    // here made the browser lay out the whole half-arrived page at once (twice as SnakeList opened: ~2 s of a slow phone's
+    // time, the page frozen), and behind the opening (drawn only at its end) the measuring even laid out the hidden page;
+    // there they wait until the page is drawn. (The first 60 above are whole at once, as before - they fill 5+ screens.)
+    var nf = function () { if (lazyIds === ids) nearFull(ids, 5); };
+    if (window.SL_WHEN_DRAWN && document.querySelector(".sl-root.intro-on")) window.SL_WHEN_DRAWN(nf); else requestAnimationFrame(nf);
     for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) farWatch(c); }
   }
   // (v6.28: once per frame at most - a finger scroll on an iPad sends several scroll events per frame, each measuring cards)
@@ -23412,7 +23440,21 @@ window.SL_GEO_READY = new Promise(function (res) {
     var isL = window.SL_LIGHT ? window.SL_LIGHT.isLight : function () { return false; };
     [].forEach.call(grid0.getElementsByClassName("card"), function (c) { if (!isL(c)) cardPhoto(c); });
     (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(function (c) { cardPhoto(c); });
-    st.textContent = '.card[style*="--slp:"]::before{content:"";cursor:zoom-in;background-image:var(--slp);background-size:100% auto;background-position:50% var(--slp-y)}';
+    st.textContent = '.card[style*="--slp:"]::before{content:"";cursor:zoom-in;background-image:var(--slp);background-size:100% auto;background-position:50% var(--slp-y)}' +
+      "html.sl-ph-hold #grid .card::before{background-image:none!important}";
+    // v6.98 (perf, Eduardo: "it loads slowly and lags"): while the page itself is still arriving and the list is nowhere near the
+    // screen (the opening and its photo cover it), the first page's ~60 card photos (~2 MB) wait. On a phone on a slow
+    // connection they used to download at the same time as the rest of SnakeList and made it seconds later. They come the
+    // moment the list gets within half a screen of view (a scroll), or once the page has arrived, whichever is first.
+    if (document.readyState === "loading" && window.IntersectionObserver) {
+      var phDe = document.documentElement, phIO = null;
+      var phGo = function () { phDe.classList.remove("sl-ph-hold"); if (phIO) { phIO.disconnect(); phIO = null; } };
+      phDe.classList.add("sl-ph-hold");
+      phIO = new IntersectionObserver(function (es) { for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { phGo(); return; } }, { rootMargin: "50% 0px" });
+      phIO.observe(grid0);
+      document.addEventListener("DOMContentLoaded", phGo);
+      setTimeout(phGo, 30000); // (whatever happens)
+    }
   } else st.textContent = css.join("");
   document.head.appendChild(st);
 
@@ -37334,12 +37376,26 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
     });
   }
   var pend = 0;
-  function soon() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; check(); setTimeout(check, 400); }); } // (and once a fade-in has got going)
+  // (v6.98 perf: the second look is in a frame as well - styles read in a frame cost nothing extra, the frame works them out anyway)
+  function soon() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; check(); setTimeout(function () { requestAnimationFrame(check); }, 400); }); } // (and once a fade-in has got going)
   // only the page's top-level parts are watched (not the thousands of cards inside them)
   var watched = new WeakSet(), ATTR = { attributes: true, attributeFilter: ["class", "hidden", "style", "open"] };
+  // v6.98 (perf): a script, style or text added to the page (hundreds of them while the page is still arriving) can't be a
+  // layer - only those changes wake the check now. Each check reads styles, and while SnakeList was still being read in every
+  // such read made the browser work out the whole page's styles again: seconds of a frozen opening on a phone.
+  function plain(l) { for (var j = 0; j < l.length; j++) { var n = l[j]; if (n.nodeType === 1 && !TAGS.test(n.tagName)) return false; } return true; }
   var mo = new MutationObserver(function (ms) {
-    for (var i = 0; i < ms.length; i++) if (ms[i].type === "childList") { watch(); break; }
-    soon();
+    var any = false, kids = false;
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i];
+      if (m.type !== "childList") { any = true; continue; }
+      if (plain(m.addedNodes) && plain(m.removedNodes)) continue;
+      kids = true;
+    }
+    if (kids) watch();
+    // (while the page is still being read in, the parts the page itself brings are looked at once it has all arrived)
+    if (kids && !any && D.readyState === "loading") { if (!soon.dcl) { soon.dcl = 1; D.addEventListener("DOMContentLoaded", function () { watch(); soon(); }); } return; }
+    if (any || kids) soon();
   });
   function watch() { cands().forEach(function (e) { if (!watched.has(e) && !TAGS.test(e.tagName)) { watched.add(e); mo.observe(e, ATTR); } }); }
   mo.observe(D.body, { childList: true }); if (root) mo.observe(root, { childList: true });

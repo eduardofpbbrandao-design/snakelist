@@ -928,7 +928,9 @@
     }
   }
   D.addEventListener("sl-settings-open", function () { setTimeout(lookForSettings, 0); setTimeout(repaintAll, 30); });
-  setInterval(function () { if (!D.hidden) lookForSettings(); }, 1500);
+  // (v6.98 perf: only while Settings is open - building the whole cursor panel inside the closed Settings while SnakeList was
+  // still opening cost a phone seconds; opening Settings builds it at once, through sl-settings-open above)
+  setInterval(function () { var s = D.getElementById("sl-settings"); if (!D.hidden && s && !s.hidden) lookForSettings(); }, 1500);
   // unlocks: when an achievement is earned, an Advent door opens, or every so often
   D.addEventListener("sl-ach-earned", function () { setTimeout(checkUnlocks, 200); });
   EV.on("seasonal-achievement", function () { setTimeout(checkUnlocks, 200); });
