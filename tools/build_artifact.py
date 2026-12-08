@@ -1112,7 +1112,7 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
                     art = json.loads(head[len("window.XM_ART="):-1])
                     for M in (art.get("hatImgs") or {}).values():
                         hp = os.path.join(ROOT, "christmas", "hats", M["f"])
-                        if os.path.isfile(hp): M["d"] = "data:image/webp;base64," + base64.b64encode(open(hp, "rb").read()).decode("ascii")
+                        if os.path.isfile(hp): M["d"] = "data:image/%s;base64," % ("svg+xml" if hp.endswith(".svg") else "webp") + base64.b64encode(open(hp, "rb").read()).decode("ascii")
                     put(rel, data="window.XM_ART=" + json.dumps(art, separators=(",", ":")) + ";\n" + rest)
                     continue
                 put(rel, src=p)
