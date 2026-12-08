@@ -303,6 +303,9 @@ The app itself is one large interactive page. Every species also has its own sma
 - Snakes by family: {SITE}species/family/<family> - e.g. [Elapidae]({SITE}species/family/elapidae)
 - Snakes by genus: {SITE}species/genus/<genus> - e.g. [Oxyuranus]({SITE}species/genus/oxyuranus)
 
+## Learn
+- [All About Snakes]({SITE}about-snakes/) - an illustrated guide to snakes in general: evolution, anatomy, movement, senses, venom, snakebite first aid, feeding, reproduction, habitats, families, records, myths and conservation, with sources
+
 ## About
 - [About SnakeList]({SITE}about-snakelist.html) - what it is, why and when it was made, and who made it
 - [Install SnakeList]({SITE}install.html) - how to install SnakeList on Android, iPhone, iPad, Windows and Mac
@@ -313,6 +316,10 @@ The app itself is one large interactive page. Every species also has its own sma
 import build_species, datetime
 TODAY = datetime.date.today().isoformat()
 SPECIES_URLS = build_species.build(app)
+# the All About Snakes page (about-snakes/index.html) - built from tools/about-snakes/page.src.html after the species pages,
+# because it checks every species link and photo it uses
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, "tools/build_about_snakes.py"], check=True)
 import json
 # lastmod only moves when a page really changed, so search engines can trust it
 import hashlib
@@ -333,7 +340,7 @@ def lastmod(u):
     old = DATES.get(u)
     if not old or old[0] != h: DATES[u] = [h, TODAY]
     return DATES[u][1]
-ALL_URLS = [SITE, SITE + "install.html", SITE + "about-snakelist.html", SITE + "about.html", SITE + "privacy.html", SITE + "terms.html"] + SPECIES_URLS
+ALL_URLS = [SITE, SITE + "install.html", SITE + "about-snakelist.html", SITE + "about.html", SITE + "privacy.html", SITE + "terms.html", SITE + "about-snakes/"] + SPECIES_URLS
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, lastmod(u)) for u in ALL_URLS) + "</urlset>\n")
 json.dump(DATES, open(DATES_FILE, "w"), separators=(",", ":"), sort_keys=True)

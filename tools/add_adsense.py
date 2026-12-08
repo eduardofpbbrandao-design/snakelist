@@ -45,6 +45,8 @@ def pages():
     for f in sorted(os.listdir(".")):
         if f.endswith(".html") and f not in SKIP_FILES:
             yield f
+    if os.path.exists(os.path.join("about-snakes", "index.html")):
+        yield os.path.join("about-snakes", "index.html")  # the All About Snakes page (tools/build_about_snakes.py)
     for root, dirs, files in os.walk("species"):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for f in files:
