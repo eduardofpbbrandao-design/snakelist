@@ -13195,8 +13195,59 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     A("xSerp", "secret", "secSerp", 1, "Hidden Serpent", "Tap the S of SnakeList three times in a row.", "rare", "serpent", { secret: true, hint: "The first letter of SnakeList hides more than it shows." }),
     A("xCurious", "secret", "tabsAll", 7, "Curious Explorer", "Open every tab: Checklist, My Sightings, Want to see, Following, Map, Quiz and Camera.", "uncommon", "eye", { secret: true, hint: "Take a peek behind every tab." }),
     A("xChamber", "secret", "secVer", 1, "Secret Chamber", "Click the version number at the top of SnakeList.", "rare", "door", { secret: true, hint: "Every update has a number - and some numbers are doors." }),
-    A("xMystery", "secret", "secAll", 3, "Mystery Collector", "Find the other three secret achievements.", "epic", "question", { secret: true, hint: "Find the other secrets first.", reward: { text: "Snake Fang cursor", cursor: "style:fang" } })
+    A("xMystery", "secret", "secAll", 3, "Mystery Collector", "Find the other three secret achievements.", "epic", "question", { secret: true, hint: "Find the other secrets first.", reward: { text: "Snake Fang cursor", cursor: "style:fang" } }),
+    // R43 (8 Dec 2026): the Easter egg hunt - every secret egg hidden around SnakeList (window.SL_EGGS below)
+    A("xEggs", "secret", "eggs", 8, "Golden Egg Hunter", "Find all 8 secret Easter eggs hidden around SnakeList.", "legendary", "egg", { reward: { text: "The Golden Egg emblem and a gold frame for your trophy room" } })
   ];
+  // ---- R43 (8 Dec 2026): secret Easter eggs. Harmless little surprises hidden around SnakeList (achievements/ach.js listens
+  // for most of them; any feature can award one with SL_EGGS.found(id)). Found ones are kept in "sl-eggs" { id: ISO date },
+  // never removed, and follow the account (the list sync joins both sides). Finding them all earns Golden Egg Hunter.
+  const EGG_LIST = [
+    ["title-list", "The Wiggly Word", "Tap the word “List” in the SnakeList title five times quickly.", "One word in the big title is ticklish."],
+    ["search-hiss", "Hiss!", "Type “hiss” into the checklist search.", "What sound does a snake make? Tell the search box."],
+    ["search-ouroboros", "The Endless Snake", "Search for “ouroboros”.", "An ancient symbol: a snake holding its own tail. Ask the search box about it."],
+    ["arrow-dance", "The Arrow Dance", "Press ↑ ↑ ↓ ↓ ← → ← → on a keyboard (outside a text box).", "Snakes go up, down, left and right... so do some keys."],
+    ["trophy-shine", "Polished Trophy", "Tap the big trophy at the top of Achievements seven times.", "Every trophy likes a good polish."],
+    ["seen-hold", "Counting Carefully", "Press and hold the Snakes seen number for two seconds.", "Hold on to your count."],
+    ["tiny-egg", "A Tiny Egg", "Find the little egg hidden at the very bottom of Achievements.", "Scroll all the way down. Something small is waiting."],
+    ["countdown-present", "The Surprise Present", "Find the surprise present hidden in the Christmas countdown.", "One present in the Christmas event isn’t on any list."]
+  ];
+  const EGG_KEY = "sl-eggs";
+  function eggsGet() {
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem(EGG_KEY) || "{}") || {}; } catch (err) { o = {}; }
+    if (typeof o !== "object" || Array.isArray(o)) o = {};
+    // the Cabin helper's surprise present also saves its own key: it counts as that egg found (kept, never removed)
+    try { const cp = localStorage.getItem("sl-egg-countdown-present"); if (cp && !o["countdown-present"]) { o["countdown-present"] = /^\d{4}-/.test(cp) ? cp : new Date().toISOString(); localStorage.setItem(EGG_KEY, JSON.stringify(o)); } } catch (err) {}
+    return o;
+  }
+  window.SL_EGGS = {
+    list: () => EGG_LIST.map((e) => ({ id: e[0], name: e[1], how: e[2], hint: e[3] })),
+    got: () => eggsGet(),
+    has: (id) => !!eggsGet()[id],
+    count: () => { const o = eggsGet(); return EGG_LIST.filter((e) => o[e[0]]).length; },
+    total: EGG_LIST.length,
+    // returns true the first time an egg is found; unknown ids and eggs already found change nothing
+    found(id) {
+      if (!EGG_LIST.some((e) => e[0] === id)) return false;
+      const o = eggsGet(); if (o[id]) return false;
+      o[id] = new Date().toISOString();
+      try { localStorage.setItem(EGG_KEY, JSON.stringify(o)); } catch (err) { return false; }
+      const n = EGG_LIST.filter((e) => o[e[0]]).length;
+      try { if (window.SL_ACH_UI && SL_ACH_UI.ready) SL_ACH_UI.eggToast(id, n, EGG_LIST.length); else eggToastPlain(id, n); } catch (err) {}
+      try { document.dispatchEvent(new CustomEvent("sl-egg-found", { detail: { id: id, n: n, total: EGG_LIST.length } })); } catch (err) {}
+      if (typeof achSoon === "function") achSoon();
+      return true;
+    }
+  };
+  function eggToastPlain(id, n) {
+    const region = document.getElementById("ach-toast-region"); if (!region) return;
+    const e = EGG_LIST.find((x) => x[0] === id), el = document.createElement("div");
+    el.className = "sl-mtoast"; el.setAttribute("role", "status");
+    el.textContent = "Secret egg found: " + (e ? e[1] : "") + " (" + n + " of " + EGG_LIST.length + ")";
+    region.appendChild(el); setTimeout(() => el.remove(), 4200);
+  }
+  eggsGet();
   const ACH_BY_ID = {}; ACH_LIST.forEach((b) => { ACH_BY_ID[b.id] = b; });
   // the v5.41 milestones were saved by their goal number
   const ACH_V541 = { 1: "sp1", 5: "sp5", 10: "sp10", 25: "sp25" };
@@ -13299,11 +13350,13 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     s.m3d = nKeys(a.m3d); s.d3close = a.close ? 1 : 0; s.d3around = a.around ? 1 : 0; s.d3hab = nKeys(a.habs); s.d3anat = a.anat ? 1 : 0;
     s.camTries = +a.cam || 0;
     s.secSerp = a.serp ? 1 : 0; s.secVer = a.ver ? 1 : 0; s.tabsAll = nKeys(a.tabs);
+    s.eggs = window.SL_EGGS ? window.SL_EGGS.count() : 0; // (R43)
     return s;
   }
   const achHave = (b, s, d) => b.stat === "secAll" ? ["xSerp", "xCurious", "xChamber"].filter((k) => d[k] != null).length : +s[b.stat] || 0;
   // ---- the toast for ordinary unlocks, a bigger pop-up for Rare and better (never changes anything by itself) ----
   function toastMile(b) {
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) { window.SL_ACH_UI.toast(b); return; } // (R45: the new look)
     const region = document.getElementById("ach-toast-region");
     if (!region) return;
     const el = document.createElement("div");
@@ -13319,6 +13372,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   function nextCeleb() {
     const b = celebQ.shift(); if (!b) { celebOn = false; return; }
     celebOn = true;
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) { window.SL_ACH_UI.celebrate(b, nextCeleb); return; } // (R45: the new unlock reveal)
     const big = b.rar === "legendary" || b.rar === "mythic";
     const el = document.createElement("div");
     el.className = "sla-celeb r-" + b.rar + (big ? " is-big" : "") + (achCalm() ? " is-calm" : "");
@@ -13463,6 +13517,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       "</dl>" + (got ? '<button type="button" class="sla-btn' + (feat ? " is-on" : "") + '" data-afeat="' + achEsc(it.id) + '" aria-pressed="' + feat + '">' + aIcon("star", 14) + (feat ? " Featured" : " Feature this badge") + "</button>" : "") + "</div>";
   }
   function renderAchDlg() {
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) { window.SL_ACH_UI.render(); return; }
     const box = document.getElementById("sl-achbody");
     if (!box) return;
     const items = achItems(), cats = ACH_CATS.filter((c) => c[0] === "overview" || c[0] === "all" || items.some((x) => x.cat === c[0]));
@@ -13502,6 +13557,19 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     box.scrollTop = y;
     if (qf) { const q = document.getElementById("sla-q"); if (q) { q.focus({ preventScroll: true }); q.setSelectionRange(q.value.length, q.value.length); } }
   }
+  // ---- R45 (8 Dec 2026): the rebuilt Achievements (achievements/ach.js + ach.css) load the first time they are needed -
+  // quietly in the background once SnakeList is open, or when the panel is opened. Cache-busted with the version number.
+  let achUiP = null;
+  function achUiLoad() {
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) return Promise.resolve(true);
+    if (achUiP) return achUiP;
+    const v = ((document.querySelector(".sl-ver") || {}).textContent || "").replace(/[^\d.]/g, "");
+    const q = "?v=" + v, one = (el) => new Promise((res) => { el.onload = () => res(true); el.onerror = () => res(false); document.head.appendChild(el); });
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "achievements/ach.css" + q;
+    const js = (f) => { const sc = document.createElement("script"); sc.src = "achievements/" + f + q; sc.async = false; return one(sc); };
+    achUiP = Promise.all([one(l), js("art.js").then((a) => a && js("ach.js"))]).then((r) => { const ok = r[0] && r[1] && !!(window.SL_ACH_UI && window.SL_ACH_UI.ready); if (!ok) achUiP = null; return ok; });
+    return achUiP;
+  }
   function closeAch() {
     const dlg = document.getElementById("sl-achdlg");
     if (!dlg || dlg.hidden) return;
@@ -13526,6 +13594,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       dlg.querySelector(".sl-achdlg-bg").addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
       const body = dlg.querySelector("#sl-achbody");
       dlg.addEventListener("click", (e) => {
+        if (window.SL_ACH_UI && window.SL_ACH_UI.ready) return; // (the new panel handles its own clicks)
         const t = e.target.closest && e.target.closest("[data-atab],[data-aopen],[data-aback],[data-afeat],[data-aequip]");
         if (!t) return;
         if (t.dataset.atab) { AV.tab = t.dataset.atab; AV.det = null; try { sessionStorage.setItem("sl-ach-tab", AV.tab); } catch (err) {} renderAchDlg(); body.scrollTop = 0; const b = dlg.querySelector('.sla-tabs [data-atab="' + AV.tab + '"]'); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", inline: "nearest" }); } return; }
@@ -13534,14 +13603,16 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
         if (t.dataset.afeat) { let sc = achShowcase(); const id = t.dataset.afeat; sc = sc.indexOf(id) >= 0 ? sc.filter((x) => x !== id) : sc.concat(id).slice(-3); try { localStorage.setItem("sl-ach-show", JSON.stringify(sc)); } catch (err) {} renderAchDlg(); return; }
         if (t.dataset.aequip && window.SL_EVENTS && window.SL_EVENTS.cursor && window.SL_EVENTS.cursor.showItem) { closeAch(); window.SL_EVENTS.cursor.showItem(t.dataset.aequip); }
       });
-      dlg.addEventListener("input", (e) => { if (e.target.id === "sla-q") { AV.q = e.target.value; renderAchDlg(); } });
+      dlg.addEventListener("input", (e) => { if (window.SL_ACH_UI && window.SL_ACH_UI.ready) return; if (e.target.id === "sla-q") { AV.q = e.target.value; renderAchDlg(); } });
       dlg.addEventListener("change", (e) => {
+        if (window.SL_ACH_UI && window.SL_ACH_UI.ready) return;
         const id = e.target.id;
         if (id === "sla-catsel") { AV.tab = e.target.value; try { sessionStorage.setItem("sl-ach-tab", AV.tab); } catch (err) {} }
         else if (id === "sla-rar") AV.rar = e.target.value; else if (id === "sla-st") AV.st = e.target.value; else if (id === "sla-ev") AV.ev = e.target.value; else if (id === "sla-sort") AV.sort = e.target.value; else return;
         renderAchDlg(); const n = document.getElementById(id); if (n) n.focus({ preventScroll: true });
       });
       dlg.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && window.SL_ACH_UI && window.SL_ACH_UI.ready) { e.preventDefault(); if (!window.SL_ACH_UI.back()) closeAch(); return; }
         if (e.key === "Escape") { e.preventDefault(); if (AV.det) { const b = dlg.querySelector("[data-aback]"); if (b) b.click(); return; } closeAch(); return; }
         if (e.key !== "Tab") return;
         const f = [].filter.call(dlg.querySelectorAll("button, input, select"), (x) => x.offsetParent !== null);
@@ -13550,12 +13621,18 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
         else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
       });
     }
+    const want = id; // (R45: what was asked for, handed to the new panel as it is)
     achLastFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.getElementById("sl-ach-btn");
     // SL_openAch("<category>") opens on that tab, SL_openAch("<achievement id>") on that achievement's details
     if (typeof id === "string" && ACH_CAT_NAME[id]) { AV.tab = id; id = null; }
     AV.det = typeof id === "string" ? id : null;
     if (AV.det) AV.back = 0;
-    renderAchDlg();
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) window.SL_ACH_UI.go(want);
+    else {
+      const bx = document.getElementById("sl-achbody");
+      if (bx) bx.innerHTML = '<p class="sla-muted" style="padding:40px 0;text-align:center">Opening your trophy room…</p>';
+      achUiLoad().then((ok) => { if (dlg.hidden) return; if (ok) window.SL_ACH_UI.go(want); else renderAchDlg(); });
+    }
     dlg.hidden = false;
     document.documentElement.classList.add("sl-achdlg-on");
     const c = dlg.querySelector(AV.det ? "[data-aback]" : ".sl-aclose"); if (c) try { c.focus({ preventScroll: true }); } catch (err) {}
@@ -13563,10 +13640,12 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   window.SL_openAch = openAch;
   // for the cursor rewards and the events system: what is earned, and the definitions
   window.SL_ACH = { earned: (id) => { const d = achStore(); return d[id] != null ? d[id] : null; }, list: () => ACH_LIST.slice(), items: achItems, stats: achStats,
-    rarities: ACH_RAR_NAME, icon: aIcon, art: achArt, open: openAch, refresh: () => { const dlg = document.getElementById("sl-achdlg"); if (dlg && !dlg.hidden) renderAchDlg(); }, celebrate: achCelebrate };
+    rarities: ACH_RAR_NAME, icon: aIcon, art: achArt, open: openAch, close: closeAch, dates: achStore, ui: achUiLoad, refresh: () => { const dlg = document.getElementById("sl-achdlg"); if (dlg && !dlg.hidden) renderAchDlg(); }, celebrate: achCelebrate };
   document.getElementById("sl-ach-btn").addEventListener("click", () => openAch());
   mileReady = true;
   checkAch();
+  // (R45) the new Achievements look loads quietly once SnakeList is open, so unlocks and the secret eggs use it too
+  (function achPre() { if (!window.__introDone) { setTimeout(achPre, 2500); return; } setTimeout(() => { (window.requestIdleCallback || setTimeout)(() => achUiLoad()); }, 3000); })();
   // anything changing on a card (Seen, Want to see, Following, a sighting's date or place, a photo) is checked a moment later
   new MutationObserver(achSoon).observe(document.getElementById("grid"), { subtree: true, attributes: true, attributeFilter: ["class", "data-iso", "data-where", "data-more", "data-cond"] });
   // ---- noticing what the map, the 3D viewer and the camera are used for (cheap checks, only while the page is visible) ----
@@ -29025,7 +29104,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // ---- several SnakeList accounts on one device: each keeps its own list, notes, favourites,
   // quiz score, badges and photos. The account in use lives in localStorage as always; the
   // others are put away in IndexedDB and swapped back in (then a reload) when you switch.
-  var ACCT_KEYS = ["sl-photo-chosen", "sl-photo-sent", "sl-sx-name", /* (v6.63: the chosen card photos, photos sent, the posting nickname) */ "sl-web-state", "sl-favs", "sl-follow-meta", "sl-pinned", "sl-quiz-correct", "sl-quiz-wrong", "sl-badges", "sl-interests", "sl-ach-dates", "sl-ach-seen", "sl-ach-acts", "sl-ach-show",
+  var ACCT_KEYS = ["sl-photo-chosen", "sl-photo-sent", "sl-sx-name", /* (v6.63: the chosen card photos, photos sent, the posting nickname) */ "sl-web-state", "sl-favs", "sl-follow-meta", "sl-pinned", "sl-quiz-correct", "sl-quiz-wrong", "sl-badges", "sl-interests", "sl-ach-dates", "sl-ach-seen", "sl-ach-acts", "sl-ach-show", "sl-eggs",
     "sl-google", "sl-gtoken", "sl-sync-base", "sl-sync-photos", "sl-last-sync", "sl-nearme" /* See near me: kept per account, never synced */, "sl-map-bookmarks" /* G22: map bookmarks */, "sl-ck-bookmarks" /* v6.68: checklist bookmarks */], ACCT_PRE = ["sl-sighting-photos:", "sl-sighting-photo:", "sl-quiz-", "sl-sj-" /* v6.79: the sightings journal, its photos and favourite sightings */];
   function isAcctKey(k) { return ACCT_KEYS.indexOf(k) >= 0 || ACCT_PRE.some(function (p) { return k.indexOf(p) === 0; }); }
   function idbStore(mode, fn) {
@@ -29239,6 +29318,20 @@ window.SL_GEO_READY = new Promise(function (res) {
   // "sl-app-installs" ({ "<account>:<device>": last seen ISO }, the installed app's heartbeat):
   // both sides' devices are kept, each with its latest time; anything not seen for 90 days drops out
   var STAMPKV = { "sl-app-installs": 1 };
+  // R45/R43 (8 Dec 2026): the dates achievements were earned on and the secret eggs found follow the account: both sides are
+  // joined (nothing earned on one device is ever dropped), each keeping its earliest known date ("" = earned, date not known)
+  var UNIONKV = { "sl-ach-dates": 1, "sl-eggs": 1 };
+  KV.push("sl-ach-dates", "sl-eggs");
+  function mergeUnion(l, r) {
+    var a = {}, b = {}; try { a = JSON.parse(l || "{}") || {}; } catch (e) {} try { b = JSON.parse(r || "{}") || {}; } catch (e) {}
+    if (typeof a !== "object" || Array.isArray(a)) a = {}; if (typeof b !== "object" || Array.isArray(b)) b = {};
+    var o = {};
+    Object.keys(Object.assign({}, a, b)).forEach(function (k) {
+      var x = typeof a[k] === "string" ? a[k] : null, y = typeof b[k] === "string" ? b[k] : null;
+      o[k] = x && y ? (x < y ? x : y) : (x || y || "");
+    });
+    return Object.keys(o).length ? JSON.stringify(o) : null;
+  }
   // the Christmas Cabin (christmas/xmas.js, tools/christmas/cabin.js): finished tasks, opened presents and the rewards
   // follow the account - both sides joined, so a finished task stays "Finished - open your present" on every device and a
   // present opened anywhere is opened everywhere (never twice). The room's own choices (decorations, logs) stay this device's.
@@ -29331,6 +29424,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       var v;
       if (MAXKV[k]) v = String(Math.max(+lk[k] || 0, +rk[k] || 0));
       else if (STAMPKV[k]) v = mergeStamps(lk[k], rk[k]);
+      else if (UNIONKV[k]) v = mergeUnion(lk[k], rk[k]);
       else if (CABINKV[k]) v = mergeCabin(lk[k], rk[k]);
       else if (SJKV[k] && window.SL_SJ_MERGE) v = window.SL_SJ_MERGE(lk[k], rk[k]);
       else if (SETKV[k]) v = JSON.stringify(mergeSet(parseArr(lk[k]), rk[k] != null ? parseArr(rk[k]) : null, hb && bk[k] != null ? parseArr(bk[k]) : (hb ? [] : null)));
@@ -29365,7 +29459,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       var cur = null; try { cur = localStorage.getItem(k); } catch (e) {}
       var want = M.kv[k] != null ? M.kv[k] : null;
       if (cur !== want) {
-        if (!STAMPKV[k] && !CABINKV[k]) reload = true; try { if (want == null) localStorage.removeItem(k); else localStorage.setItem(k, want); } catch (e) {}
+        if (!STAMPKV[k] && !CABINKV[k] && !UNIONKV[k]) reload = true; try { if (want == null) localStorage.removeItem(k); else localStorage.setItem(k, want); } catch (e) {}
         if (CABINKV[k]) try { window.dispatchEvent(new Event("sl-xmas-cabin-synced")); } catch (e) {}
         if (SJKV[k]) try { window.dispatchEvent(new Event("sl-sj-synced")); } catch (e) {}
       }

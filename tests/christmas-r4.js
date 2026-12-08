@@ -128,11 +128,12 @@ function logicTests() {
       // (v6.72: the Cabin's presents under the tree ARE the 24 doors now - the calendar says so)
       ok(/These are the presents under the tree in your Christmas Cabin/.test(await p.textContent('#sl-ev-adv')), 'the calendar says its doors are the presents under the Cabin\'s tree');
       await shot(p, 'advent');
-      // gold-and-emerald: the Legendary box only
+      // gold-and-emerald: the Legendary box only (8 Dec R45: the rebuilt Achievements panel's Christmas cards count too)
       await p.waitForSelector('#sl-ev-adv .sl-ev-grand'); await p.evaluate(() => window.SL_openAch && SL_openAch()); await sleep(800);
-      const borders = await p.evaluate(() => [...document.querySelectorAll('.sl-ev-rbox, .sl-ev-earlynote, .sl-ev-act')].map((e) => [e.className + (e.getAttribute('data-ach') ? ' ' + e.getAttribute('data-ach') : ''), getComputedStyle(e).borderTopColor]));
-      const gold = borders.filter((x) => /217, 182, 111|216, 183, 106/.test(x[1])).map((x) => x[0]);
-      ok(borders.length >= 5 && gold.length >= 1 && gold.every((c) => /sl-ev-legendary/.test(c)), 'of ' + borders.length + ' Christmas reward boxes only the Legendary ones have the gold border (' + gold.join(' | ') + ')');
+      await p.waitForFunction(() => document.querySelector('#sl-achdlg .ac-card, #sl-achdlg .sla-card'), null, { timeout: 20000 }).catch(() => {}); await sleep(300);
+      const borders = await p.evaluate(() => [...document.querySelectorAll('.sl-ev-rbox, .sl-ev-earlynote, .sl-ev-act, .ac-card.t-xmas, .ac-legend')].map((e) => [e.className + (e.getAttribute('data-ach') ? ' ' + e.getAttribute('data-ach') : ''), getComputedStyle(e).borderTopColor]));
+      const gold = borders.filter((x) => /217, 182, 111|216, 183, 106|224, 189, 92/.test(x[1])).map((x) => x[0]);
+      ok(borders.length >= 5 && gold.length >= 1 && gold.every((c) => /sl-ev-legendary|r-legendary|ac-legend/.test(c)), 'of ' + borders.length + ' Christmas reward boxes only the Legendary ones have the gold border (' + gold.join(' | ') + ')');
       await p.keyboard.press('Escape'); await sleep(200);
       // nested interactive elements: none in the calendar
       ok(await p.evaluate(() => document.querySelectorAll('#sl-ev-adv button button, #sl-ev-adv button a, #sl-ev-adv a button').length === 0), 'no button inside a button in the calendar');

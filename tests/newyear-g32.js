@@ -179,8 +179,8 @@ const nyEarned = (p) => p.evaluate(() => Object.keys(SL_EVENTS.seasonal.earned()
       if (vp.width === 1280) {
         // the Achievements panel: its own "New Year 2026-2027" category
         await p.keyboard.press('Escape'); await sleep(150);
-        await p.evaluate(() => window.SL_openAch()); await p.waitForSelector('#sl-achdlg [data-atab="newyear"]', { timeout: 10000 });
-        await p.click('#sl-achdlg [data-atab="newyear"]'); await sleep(300);
+        // (R45: the rebuilt Achievements - New Year 2026-2027 is its own section of Seasonal Events)
+        await p.evaluate(() => window.SL_openAch('newyear')); await p.waitForSelector('#sl-achdlg .ac-sec[data-sec="newyear2027"]', { timeout: 15000 }); await sleep(300);
         const t = await p.textContent('#sl-achdlg');
         ok(/New Year 2026–2027/.test(t) && /Midnight Celebration/.test(t) && /Snake Spotter/.test(t) && /Star Serpents/.test(t) && /preview never earns/.test(t), 'Achievements: a "New Year 2026–2027" category with the New Year achievements and how they count');
         await shot(p, 'g32-achievements');

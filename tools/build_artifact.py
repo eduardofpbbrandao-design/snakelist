@@ -1035,6 +1035,11 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
                     continue
                 put(rel, src=p)
         previews.append({"key": "xmas", "label": "Christmas preview", "about": "Christmas look + Christmas Cabin", "on": christmas_default})
+    # R45 (8 Dec 2026): the rebuilt Achievements panel, loaded lazily by the app (achievements/art.js, ach.js, ach.css)
+    if os.path.isdir(os.path.join(ROOT, "achievements")):
+        for f in sorted(os.listdir(os.path.join(ROOT, "achievements"))):
+            if f.endswith((".js", ".css")):
+                put("achievements/" + f, src=os.path.join(ROOT, "achievements", f))
     # the events preview (events/ - countdown, Advent Calendar, seasonal achievements, subscription page, cursor)
     if os.path.isfile(os.path.join(ROOT, "events", "core.js")):
         for f in sorted(os.listdir(os.path.join(ROOT, "events"))):
