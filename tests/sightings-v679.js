@@ -153,7 +153,9 @@ async function exifJpeg(p) {
     let e1 = await p.evaluate((id) => window.SL_SJ.get(id), r1.id);
     ok(e1.notes === 'Swimming across a pond' && e1.behaviour === 'Swimming' && e1.audit.some((a) => a.what === 'Edited') && e1.updatedAt >= e1.createdAt, 'Edit saves the notes and behaviour, with an audit entry', 5);
     // ---- S7: correct the identification (history kept)
-    await p.click('.sj-card[data-id="' + r1.id + '"] .sj-card-open'); await p.waitForSelector('.sj-det');
+    // (v6.98: saving an Edit opened from the sighting goes back to that sighting - where you came from)
+    ok(await p.evaluate(() => !!document.querySelector('.sj-det')), 'after Edit, the sighting it came from is open again');
+    if (!(await p.$('.sj-det'))) { await p.click('.sj-card[data-id="' + r1.id + '"] .sj-card-open'); await p.waitForSelector('.sj-det'); }
     await p.click('[data-d="id"]'); await p.waitForSelector('#sj-c-sp');
     await pickSpecies(p, 'sj-c', 'iberian grass'); await p.keyboard.press('Enter');
     await p.fill('#sj-c-why', 'Grass snakes in Portugal are this species'); await p.click('#sj-c-go'); await p.waitForTimeout(400);
@@ -179,13 +181,13 @@ async function exifJpeg(p) {
     // ---- S6: delete (with undo), and a deleted copied encounter never comes back
     const legacy = R.find((r) => r.legacy && r.species === 'boa-constrictor');
     await p.click('.sj-card[data-id="' + legacy.id + '"] .sj-card-open'); await p.waitForSelector('.sj-det');
-    await p.click('[data-d="del"]'); await p.click('#sj-del-go'); await p.waitForTimeout(300);
+    await p.click('[data-d="del"]'); /* v6.98: one step, with Undo */ await p.waitForTimeout(300);
     ok(!(await p.evaluate((id) => window.SL_SJ.get(id), legacy.id)), 'Delete removes the sighting from the journal', 6);
     ok(await p.evaluate(() => document.querySelector('#grid .card[data-id="boa-constrictor"]').classList.contains('done')), 'the snake stays marked Seen in the checklist', 6);
     await p.click('.sl-undo button'); await p.waitForTimeout(300);
     ok(!!(await p.evaluate((id) => window.SL_SJ.get(id), legacy.id)), 'Undo brings it back', 6);
     await p.click('.sj-card[data-id="' + legacy.id + '"] .sj-card-open'); await p.waitForSelector('.sj-det');
-    await p.click('[data-d="del"]'); await p.click('#sj-del-go'); await p.waitForTimeout(300);
+    await p.click('[data-d="del"]'); /* v6.98: one step, with Undo */ await p.waitForTimeout(300);
     // ---- favourites: heart on a journal card, heart on a checklist card
     await p.click('.sj-card[data-id="' + r2.id + '"] .sj-heart');
     ok(await p.evaluate((id) => window.SL_SJ.favs().indexOf('rec:' + id) >= 0, r2.id), 'the heart on a sighting card makes it a favourite sighting (sl-sj-favs)');

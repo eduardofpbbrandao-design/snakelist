@@ -117,11 +117,11 @@ html[data-sl-theme="dark"] .sj-chip.pb, html[data-sl-theme="dark"] .sj-chip.in {
 /* ---- maps (the SnakeList world map from the location picker) */
 .sj-mapbox { position: relative; border-radius: 14px; overflow: hidden; background: #d8ebf2; touch-action: none; }
 html[data-sl-theme="dark"] .sj-mapbox { background: #17384a; }
-.sj-mapbox svg { display: block; width: 100%; height: 100%; }
-.sj-mapbox svg path { fill: #cfe5c4; stroke: #8fb987; stroke-width: .35; }
-html[data-sl-theme="dark"] .sj-mapbox svg path { fill: #2f6a4c; stroke: #4f8f6c; }
-.sj-mapbox svg path.on { fill: #cfe5c4; } html[data-sl-theme="dark"] .sj-mapbox svg path.on { fill: #2f6a4c; }
-.sj-mapbox .cam-dot { display: none !important; }
+.sj-mapbox:not(.sj-shared) svg { display: block; width: 100%; height: 100%; }
+.sj-mapbox:not(.sj-shared) svg path { fill: #cfe5c4; stroke: #8fb987; stroke-width: .35; }
+html[data-sl-theme="dark"] .sj-mapbox:not(.sj-shared) svg path { fill: #2f6a4c; stroke: #4f8f6c; }
+.sj-mapbox:not(.sj-shared) svg path.on { fill: #cfe5c4; } html[data-sl-theme="dark"] .sj-mapbox:not(.sj-shared) svg path.on { fill: #2f6a4c; }
+.sj-mapbox:not(.sj-shared) .cam-dot { display: none !important; }
 .sj-mini { height: 260px; } .sj-big { height: 460px; }
 .sj-mk { cursor: pointer; stroke: #fff; } .sj-mk.sl { fill: #58b351; } .sj-mk.in { fill: #3d78bd; } .sj-mk.sl.nid { fill: #c8693e; }
 .sj-cl circle { stroke: #fff; cursor: pointer; } .sj-cl.sl circle { fill: #3f8f3a; } .sj-cl.in circle { fill: #2f5f9e; } .sj-cl.mix circle { fill: #b9861a; }
@@ -394,3 +394,100 @@ html[data-sl-theme="dark"] .sjc-avs button[aria-checked="true"] { border-color: 
   .sjc-dcard .sjc-sp-t b { font-size: 14px; } .sjc-dcard-f { padding: 4px 10px 10px; }
   .sjc-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ==== v6.98 (sightings overhaul) ======================================================================================== */
+/* the stray triangle: the browser's own disclosure triangle on every <summary> in Sightings ("How sightings work",
+   "More details", "Identification history", community panels). Gone; they get a quiet chevron on the right instead */
+#sj-root summary, .sj-sheet summary { list-style: none; }
+#sj-root summary::-webkit-details-marker, .sj-sheet summary::-webkit-details-marker { display: none; }
+#sj-root summary::marker, .sj-sheet summary::marker { content: ""; }
+.sj-more summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.sj-more summary .sj-opt { font-weight: 500; }
+.sj-chev { margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: .55; margin-right: 4px; margin-bottom: 3px; }
+.sj-more[open] .sj-chev { transform: rotate(-135deg); margin-bottom: -3px; }
+.sj-help summary, .sj-hist summary { display: flex; align-items: center; justify-content: space-between; }
+.sj-help summary::after, .sj-hist summary::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: .55; margin: 0 4px 4px 10px; }
+.sj-help[open] summary::after, .sj-hist[open] summary::after { transform: rotate(-135deg); margin-bottom: -3px; }
+
+/* small buttons, card actions, Cards / List */
+.sj-btn.sj-sm { min-height: 34px; padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+.sj-card-acts { display: flex; gap: 8px; padding: 0 14px 14px; margin-top: -4px; }
+.sj-card-acts .sj-btn { flex: 1 1 0; }
+.sj-jv { flex: none; }
+.sj-gallery.sj-list { grid-template-columns: 1fr; gap: 10px; }
+.sj-list .sj-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 14px; }
+.sj-list .sj-card-open { display: flex; align-items: center; gap: 12px; padding: 10px; }
+.sj-list .sj-ph { flex: none; width: 76px; height: 76px; aspect-ratio: auto; border-radius: 11px; }
+.sj-list .sj-ph-tag { display: none; } .sj-list .sj-ph-q { font-size: 24px; }
+.sj-list .sj-cb { padding: 0; min-width: 0; gap: 2px; }
+.sj-list .sj-src, .sj-list .sj-notes { display: none; }
+.sj-list .sj-name { font-size: 17px; }
+.sj-list .sj-meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sj-list .sj-chips { margin-top: 4px; }
+.sj-list .sj-card-acts { padding: 10px 52px 10px 0; margin: 0; flex-direction: column; }
+.sj-list .sj-heart { top: 50%; right: 8px; transform: translateY(-50%); width: 34px; height: 34px; background: transparent; color: var(--text-muted); border-color: var(--border); }
+.sj-list .sj-heart.on { color: #d4475b; background: transparent; border-color: rgba(212,71,91,.5); }
+@media (max-width: 560px) {
+  .sj-list .sj-card { grid-template-columns: 1fr; }
+  .sj-list .sj-card-open { padding: 10px 48px 6px 10px; }
+  .sj-list .sj-ph { width: 64px; height: 64px; }
+  .sj-list .sj-card-acts { flex-direction: row; padding: 0 10px 10px 86px; }
+  .sj-list .sj-heart { top: 10px; transform: none; }
+  .sj-tools-r .sj-jv { width: auto; }
+}
+.sj-mapcard-s .sj-mapcard-h { align-items: center; margin-bottom: 0; }
+.sj-mapcard-s h3 { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Add sighting: the core first, the rest under More details */
+.sj-prec-s { margin-top: 8px; }
+.sj-prec-s button { padding: 5px 10px; font-size: 12.5px; }
+.sj-daterow[hidden] { display: none; }
+.sj-locmain { border-color: #58b351; }
+.sj-field > .sj-err { margin: 6px 0 0; }
+.sj-privline { flex: 1 1 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; font-size: 13px; color: var(--text); }
+.sj-privline .sj-muted { font-size: 12.5px; }
+.sj-draftbar { flex: 1 1 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 9px 12px; border-radius: 12px; background: rgba(88,179,81,.12); border: 1px solid rgba(88,179,81,.35); font-size: 13.5px; }
+.sj-draftbar span { flex: 1 1 200px; }
+.sj-savefail { flex: 1 1 100%; margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(180,83,42,.5); background: rgba(180,83,42,.08); color: var(--text); font-size: 13.5px; line-height: 1.5; }
+.sj-savefail[hidden] { display: none; }
+.sj-savefail .sj-btn { margin-top: 8px; display: flex; }
+
+/* the location picker: the shared map in a tall panel */
+.sj-sheet.sj-pick-sheet { width: min(980px, 100%); height: calc(100vh - 40px); height: calc(100dvh - 40px); }
+.sj-pick-sheet .sj-sheet-b { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 12px 16px; }
+.sj-mp { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; gap: 8px; }
+.sj-mp-hint, .sj-mp-now { margin: 0; font-size: 13.5px; } .sj-mp-now { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 20px; }
+.sj-mp-box { position: relative; flex: 1 1 0; min-height: 200px; overflow: hidden; border-radius: 14px; border: 1px solid var(--border); }
+@media (max-width: 560px) { .sj-sheet.sj-pick-sheet { height: 94vh; height: 94dvh; } }
+
+/* the Map tab's map, lent to a Sightings view: only the map itself, its zoom buttons and your pins */
+.sj-mapbox.sj-shared { height: auto; background: none; touch-action: auto; overflow: visible; }
+.sj-mp-box.sj-shared { overflow: hidden; }
+.globe-stage.sj-lent { margin: 0 !important; border-radius: 14px; }
+.globe-stage.sj-lent > :not(canvas):not(.globe-zoom):not(.sj-pins):not(.globe-busy):not(.lmap) { display: none !important; }
+/* your sightings over the map (buttons: a tap opens them) */
+.sj-pins { position: absolute; z-index: 4; pointer-events: none; overflow: hidden; }
+.sj-pins[hidden] { display: none; }
+.sj-pins-in { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.sj-pins .sj-mk, .sj-pins .sj-cl { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer; padding: 0; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.sj-pins .sj-mk { width: 15px; height: 15px; background: #58b351; }
+.sj-pins .sj-mk.in { background: #3d78bd; } .sj-pins .sj-mk.sl.nid { background: #c8693e; }
+.sj-pins .sj-mk::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; } /* a bigger target for a finger */
+.sj-pins .sj-mk.pick { width: 20px; height: 20px; background: #b4532a; border-width: 3px; box-shadow: 0 0 0 6px rgba(180,83,42,.25), 0 2px 6px rgba(0,0,0,.4); pointer-events: none; }
+.sj-pins .sj-cl { min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: #3f8f3a; color: #fff; font: 700 12px 'Inter', sans-serif; display: grid; place-items: center; box-sizing: border-box; }
+.sj-pins .sj-cl.in { background: #2f5f9e; } .sj-pins .sj-cl.mix { background: #b9861a; }
+.sj-pins .sj-mk:focus-visible, .sj-pins .sj-cl:focus-visible { outline: 2px solid var(--gold, #e0a526); outline-offset: 2px; }
+/* the main map's Sightings view: on from here */
+.sj-bridge { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px 10px; max-width: calc(100% - 24px); box-sizing: border-box; padding: 8px 10px 8px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(0,0,0,.18); font: 600 13px 'Inter', sans-serif; color: var(--text); }
+.sj-bridge[hidden] { display: none; }
+.sj-bridge-t { display: inline-flex; align-items: center; gap: 6px; }
+.sj-bridge-bs { display: flex; gap: 6px; flex-wrap: wrap; }
+.sj-bridge .sj-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #58b351; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+@media (max-width: 560px) { .sj-bridge { left: 8px; right: 8px; transform: none; max-width: none; bottom: 8px; padding: 6px 8px; } .sj-bridge-bs { width: 100%; flex-wrap: nowrap; } .sj-bridge-bs .sj-btn { flex: 1 1 0; } }
+.sj-frommap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 10px; padding: 8px 10px 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; }
+.sj-frommap span { flex: 1 1 220px; }
+.sj-bridge .sj-ls { display: none; }
+@media (max-width: 560px) { .sj-bridge .sj-lw { display: none; } .sj-bridge .sj-ls { display: inline; } .sj-bridge { gap: 6px; } .sj-bridge-t { font-size: 12px; } }
+/* cards: Edit / Delete line up at the bottom of each card */
+.sj-gallery:not(.sj-list) > .sj-card { display: flex; flex-direction: column; }
+.sj-gallery:not(.sj-list) > .sj-card > .sj-card-open { flex: 1 1 auto; }

@@ -182,7 +182,7 @@ Ordered by the brief's priorities. Each row gets evidence before it is marked do
 | T9 | Species cards/pages | Field-guide quality pages, sections, missing-data states, SEO, consistent counts | P1 | partly (AdSense helper covers content/SEO) | |
 | T10 | Map | Control grouping, phone drawers, markers, native/introduced, smooth transitions | P1 | NOT STARTED | |
 | T11 | Near me | Button not disappearing when a country is chosen; manual location; honest "near" wording | P1 | NOT STARTED | |
-| T12 | Sightings | Panel layout, form, My Sightings journal, privacy | P1 | NOT STARTED | |
+| T12 | Sightings | Panel layout, form, My Sightings journal, privacy | P1 | FUNCTIONALLY TESTED (sightings helper, v6.98 branch, not deployed) | Triangle = native <summary> markers removed; Add sighting core-only (snake, date=today, place) + closed More details; inline errors; no confirm dialogs; draft sl-sj-draft kept on close / failed save + Try again; journal List/Cards with Edit/Delete (one-step Delete + Undo); picker and Sightings map use the Map tab's own map (#globe-stage lent); map Sightings view shows your pins + Add here / Open in My Sightings at the same place; ?tab=sightings&sj=<part> with Back. tests/sightings-v698.js 100/0; docs/quality/sightings.md; docs/evidence/sightings-v698/ |
 | T13 | Quiz | All difficulties: correctness, design, feedback, results | P1 | NOT STARTED | |
 | T14 | Camera ID | Flow, uncertainty wording, retry, orientation | P1 | NOT STARTED | |
 | T15 | Christmas look | Palette (evergreen/cranberry/gold), Advent doors, Cabin, Serpent, snow performance | P1 | NOT STARTED (logo in progress) | |
