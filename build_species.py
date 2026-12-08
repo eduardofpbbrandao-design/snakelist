@@ -83,6 +83,9 @@ XMAS_LOADER_JS = (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
                   .replace("__ROOT__", 'new URL("../",document.currentScript&&document.currentScript.src||L.href).href')
                   .replace("__KIND__", '(L.href.indexOf(root+"species/")===0?"xm-sp":"xm-site")')
                   .replace("__XMLIVE__", __import__("importlib").import_module("tools.xmas_live").window_js()) + "\n")
+# v6.79: the Want to see pill on a species page's photo (the same dark pill as on the checklist card's photo)
+WANT_PILL = ('<a class="sl-cb sl-cb-want fg-want" data-sp="%s" href="../?sp=%s&amp;do=want"><span class="wish-off"><span aria-hidden="true">&#9734;</span> Want to see</span>'
+             '<span class="wish-on"><span aria-hidden="true">&#9733;</span> Want to see</span></a>')
 CB_CSS = ""  # filled in by main() from the app's "sl-cardbtn shared" block
 # F6: Mark Seen / Want to see on a page show the same state as the snake's card in the app (the lists are kept on this device,
 # localStorage "sl-web-state" {done: [...], wish: [...]}, the same site) - Seen in green, Want to see in amber
@@ -108,12 +111,19 @@ s.innerHTML='<div class="sl-rep-card"><h2>Help make SnakeList better</h2><p>Foun
 '<textarea rows="5" placeholder="What happened, or what would you change?" aria-label="Your message"></textarea><p class="sl-rep-note" aria-live="polite"></p>'+
 '<div class="sl-rep-acts"><button type="button" class="no">Cancel</button><button type="button" class="go">Send</button></div></div>';
 document.body.appendChild(s);var t=s.querySelector('textarea'),n=s.querySelector('.sl-rep-note');
-function open(){s.classList.add('open');n.textContent='';setTimeout(function(){t.focus()},30)}function close(){s.classList.remove('open');try{b.focus()}catch(e){}}
+var h2=s.querySelector('h2'),p1=s.querySelector('.sl-rep-card>p'),H0=h2.textContent,P0=p1.textContent,K=s.querySelector('.sl-rep-kinds');
+function open(){s.classList.add('open');n.textContent='';setTimeout(function(){t.focus()},30)}function close(){s.classList.remove('open');h2.textContent=H0;p1.textContent=P0;K.hidden=false;if(kind==='Photo')kind='Bug';try{b.focus()}catch(e){}}
+// v6.79 (Eduardo, 8 Dec): a species with no photo has "Have a photo? Send it to SnakeList" - the same form, filled in for that snake
+window.SL_PAGE_REPORT=function(k,txt,title,sub){kind=k||'Other';K.hidden=kind==='Photo';[].forEach.call(s.querySelectorAll('.sl-rep-kinds button'),function(y){y.classList.toggle('on',y.getAttribute('data-kind')===kind)});
+if(title)h2.textContent=title;if(sub)p1.textContent=sub;open();t.value=txt||''};
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.fg-sendph');if(!x)return;var nm=x.getAttribute('data-name')||'this snake';
+window.SL_PAGE_REPORT('Photo','I have a photo of '+nm+' that SnakeList could use.\n\nWhere and when I took it: \nI took this photo myself, or I have the right to share it (yes / no): \nName to credit with the photo: \n\n(Attach the photo to the email that opens.)',
+'Send a photo to SnakeList','SnakeList has no photo of '+nm+' yet. Write a few words, press Send, then attach your photo to the email - it goes to the SnakeList creator, who checks every photo before using it.')});
 b.addEventListener('click',open);s.querySelector('.no').addEventListener('click',close);s.addEventListener('click',function(e){if(e.target===s)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.classList.contains('open'))close()});
 [].forEach.call(s.querySelectorAll('.sl-rep-kinds button'),function(x){x.addEventListener('click',function(){kind=x.getAttribute('data-kind');[].forEach.call(s.querySelectorAll('.sl-rep-kinds button'),function(y){y.classList.toggle('on',y===x)})})});
 s.querySelector('.go').addEventListener('click',function(){var m=t.value.trim();if(!m){n.textContent='Write a few words first.';t.focus();return}
-var subj='SnakeList '+(kind==='Bug'?'bug report':kind==='Idea'?'idea':'message')+': '+m.split('\n')[0].slice(0,60);
+var subj='SnakeList '+(kind==='Bug'?'bug report':kind==='Idea'?'idea':kind==='Photo'?'photo':'message')+': '+m.split('\n')[0].slice(0,60);
 var body=m+'\n\n---\nType: '+kind+'\nPage: '+location.href+'\nScreen: '+innerWidth+'x'+innerHeight+'\nBrowser: '+navigator.userAgent;
 var mail='mailto:'+INBOX+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);try{window.open(mail,'_blank')}catch(e){}
 n.innerHTML='Your email app should open with it ready to send. If it didn’t, <a href="'+mail+'" target="_blank" rel="noopener">tap here to send it</a>.'})})();
@@ -492,7 +502,7 @@ def build(app):
         _dk = re.search(r'\[data-sl-theme="dark"\] \{([^}]*)\}', _cbt)
         CB_CSS = ("/* the checklist cards' buttons (copied from the app's sl-cardbtn block by build_species.py) */\n" +
                   _cbt.replace(_dk.group(0), "@media (prefers-color-scheme:dark){:root{" + _dk.group(1).strip() + "}}") + "\n")
-    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS)
+    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS)
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
@@ -831,6 +841,7 @@ class PageDates:
 
 def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll, paths, boxes, region):
     from urllib.parse import quote
+    BY_ID.clear(); BY_ID.update({x["id"]: x for x in cards})
 
     def esc(t): return H.escape(str(t), quote=True)
     def plist(L, n=6):
@@ -1354,7 +1365,9 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         else:
             hero_cls = "fg-none"
             ph = ('<figure class="sp-photo sp-nophoto fg-noph"><div><svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M4 28c14 0 14-16 28-16s14 16 28 16 14-16 28-16 14 10 24 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="113" cy="20" r="1.6" fill="currentColor"/></svg>'
-                  '<b>No photo of this snake yet</b><span>SnakeList only shows photos it can credit to the photographer under an open licence.</span></div></figure>')
+                  '<b>No photo of this snake yet</b><span>SnakeList only shows photos it can credit to the photographer under an open licence.</span>'
+                  # v6.79 (Eduardo, 8 Dec): a button to send a photo to the creator (the page's Report form, filled in for this snake)
+                  '<button type="button" class="fg-sendph" data-name="%s">Have a photo? Send it to SnakeList</button></div></figure>') % esc(label)
         if c["fossil"]: hero_cls = "fg-fossil"
 
         # ---- the sections, in reading order ----
@@ -1718,7 +1731,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         if m3 and not c["fossil"]:  # fossils: no 3D reconstruction is shown (the viewer says so), so no 3DModel either
             ld[0]["subjectOf"] = {"@id": url + "#real"}
             ld.append({"@context": "https://schema.org", "@type": "3DModel", "@id": url + "#real", "name": "%s 3D model" % (nm if not c["is_sci"] else sci),
-                       "url": url + "#real", "description": m3 + " It opens in an interactive WebGL viewer on this page (\u201cExplore in 3D\u201d); it is not a scan of a real snake.",
+                       "url": url + "#real", "description": m3 + " It opens in an interactive WebGL viewer on this page (the \u201c3D\u201d button); it is not a scan of a real snake.",
                        "about": {"@id": tax_id}, "isPartOf": {"@type": "WebPage", "@id": url, "url": url, "name": title},
                        "image": img, "isAccessibleForFree": True, "inLanguage": "en",
                        "creator": {"@type": "Organization", "name": "SnakeList", "url": SITE}})
@@ -1740,8 +1753,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             actnote = "Fossil snakes are in SnakeList&rsquo;s checklist too, but there is nothing alive to see."
         else:
             # F6: the same buttons as the snake's card in the checklist, showing whether it is already on your lists (sl-web-state)
-            actions = ('<a class="sl-cb sl-cb-seen" data-sp="%s" href="../?sp=%s&amp;do=seen"><span class="lbl-mark">Mark Seen</span><span class="lbl-seen"><span aria-hidden="true">&#10003;</span> Seen</span></a>'
-                       '<a class="sl-cb sl-cb-want" data-sp="%s" href="../?sp=%s&amp;do=want"><span class="wish-off"><span aria-hidden="true">&#9734;</span> Want to see</span><span class="wish-on"><span aria-hidden="true">&#9733;</span> Want to see</span></a>') % (c["id"], c["id"], c["id"], c["id"])
+            actions = ('<a class="sl-cb sl-cb-seen" data-sp="%s" href="../?sp=%s&amp;do=seen"><span class="lbl-mark">Mark Seen</span><span class="lbl-seen"><span aria-hidden="true">&#10003;</span> Seen</span></a>') % (c["id"], c["id"])
+            # v6.79 (Eduardo, 8 Dec): "make the want to see a star on the picture that is like the want to see in snakelist homepage" -
+            # the card's dark Want to see pill now sits on the photo's top right corner (fg-want), not in the row of buttons
+            ph = ph.replace("</figure>", WANT_PILL % (c["id"], c["id"]) + "</figure>", 1)
             if c["countries"]: actions += '<a class="sl-cb sl-cb-more" href="../?map=%s">View on map</a>' % esc(quote(sci))
             # (design preview: the app then saves it straight away, with Undo - both wordings, one shown)
             actnote = ('<span class="ds-o">&ldquo;Mark Seen&rdquo; and &ldquo;Want to see&rdquo; open this snake in the SnakeList app, where your lists are kept on your device &ndash; '
@@ -1765,7 +1780,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         famline = ('<p class="fg-fam">%s%s</p>' % (
             ('Family <a href="family/%s">%s</a>%s' % (slugify(c["family"]), esc(c["family"]), (' <small>(%s)</small>' % esc(fi0["common"])) if fi0.get("common") else "")) if c["family"] else "",
             (' <span aria-hidden="true">&middot;</span> Genus <a href="genus/%s"><i>%s</i></a>' % (slugify(c["genus"]), esc(c["genus"]))) if c["genus"] else "")) if c["family"] or c["genus"] else ""
-        page = PAGE.format(
+        kw = dict(
             robots="noindex,follow" if thin else "index,follow,max-image-preview:large,max-snippet:-1",
             title=esc(title), desc=esc(mdesc), url=url, img=esc(img), img_alt=esc(img_alt), info_json=info_json, ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
             h1=esc(nm), sub=('<i>%s</i>%s' % (esc(sci), (' <span class="sp-auth">%s</span>' % esc(auth_short)) if auth else "")) if not c["is_sci"] else (esc(auth_short) if auth else ""),
@@ -1795,13 +1810,29 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             site_head=site_header("../", "species"), site_foot=site_footer("../"),
             crumb_tax=((' &rsaquo; <a href="family/%s">%s</a>' % (slugify(c["family"]), esc(c["family"]))) if c["family"] else "") + ((' &rsaquo; <a href="genus/%s"><i>%s</i></a>' % (slugify(c["genus"]), esc(c["genus"]))) if c["genus"] and not c["fossil"] else ""),
             author=AUTHOR, venom_cls="v" if c["venom"] else "nv",
-            realbtn='<button type="button" class="sl-cb sl-cb-3d sp-realbtn" aria-haspopup="dialog">Explore in 3D</button><button type="button" class="sl-cb sl-cb-3d sp-anatbtn" aria-haspopup="dialog" aria-description="See its fangs, teeth, glottis, tongue, scales and more, labelled on the 3D model">Anatomy</button>',
+            realbtn='<button type="button" class="sl-cb sl-cb-3d sp-realbtn" aria-haspopup="dialog" aria-label="See it in 3D">3D</button><button type="button" class="sl-cb sl-cb-3d sp-anatbtn" aria-haspopup="dialog" aria-description="See its fangs, teeth, glottis, tongue, scales and more, labelled on the 3D model">Anatomy</button>',
             lenattr=len_attr(info),
             mapnote=('<p class="sp-note sp-mapnote">%s</p>' % ("The shaded country is where its fossils were found &ndash; not a living range." if c["fossil"] else
                      ("Shaded countries are those where it was recorded &ndash; it did not live everywhere inside them." if gone else
                       "Shaded countries are those where SnakeList has records of it &ndash; it does not live everywhere inside them, and a country "
                       "with no records is not necessarily outside its range." + (" Its published distribution also names %s." % esc(plist([the_country(x) for x in pub_missing], 6)) if pub_missing else ""))))
                     if codes or icodes or ishapes or dots else '<p class="sp-muted">No range data for this snake yet.</p>')
+        page = PAGE.format(**kw)
+        # v6.79 (8 Dec 2026): the new species page design (tools/species_pro.py) - only for the species in
+        # data/species-pro/enabled.json for now (Eduardo: show five examples before it goes to every species)
+        if c["id"] in PRO_ON:
+            PD = species_pro.load_json("data/species-pro/%s.json" % c["id"])
+            if PD:
+                species_pro.ld_extra(ld, PD, url, SITE)
+                kw["ld"] = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+                head = PAGE[:PAGE.index("{site_head}")].format(**kw).replace('<link rel="stylesheet" href="sp.css">', '<link rel="stylesheet" href="sp.css"><link rel="stylesheet" href="pro.css">', 1).replace('<body class="sp-fg">', '<body class="sp-fg sp-pro">', 1)
+                _p = c["photo"]
+                pro_ctx = {"c": c, "kw": kw, "data": PD, "slugify": slugify, "page_name": page_name, "tile_of": tile_of, "by_id": BY_ID, "by_family": by_family,
+                           "photo_html": ph, "auth_short": auth_short if auth else "", "map_q": esc(quote(sci)) if c["countries"] else "",
+                           "map_html": MAP_TPL.format(**kw), "size_ruler": size_ruler(c), "m3": m3, "m3_reviewed": bool(mp and not mp.get("auto")),
+                           "photo_credit": ('&copy; %s; cropped and resized by SnakeList. <a href="photo-credits.html#%s">All photo credits</a>.' % (esc(_p[2]), c["id"])) if photo and _p else "No licensed photo yet."}
+                page = (head + kw["site_head"] + "\n" + species_pro.render(pro_ctx) + "\n" + kw["site_foot"] +
+                        '\n<script src="sp.js" defer></script><script src="wd.js" defer></script><script src="pro.js" defer></script>\n</body></html>\n')
         pd = dates.get(page_name(c), page, json.dumps([c, info, IST, FI, PB, G, AUTH.get(c["id"]), MODELS.get(c["id"]), [x["id"] for x in rel_g + rel_f], pub_missing, st_rows, cities],
                                                       sort_keys=True, default=lambda o: sorted(map(str, o)) if isinstance(o, (set, frozenset)) else str(o), ensure_ascii=False))
         PAGE_LASTMOD[url] = pd
@@ -2170,6 +2201,9 @@ def hubs(cards, esc, img_of, invasive=None):
     return urls
 
 
+import species_pro  # (tools/species_pro.py: the new species page design, v6.79)
+PRO_ON = set(species_pro.enabled())
+BY_ID = {}  # every card by id (filled in by pages())
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
@@ -2211,6 +2245,8 @@ PAGE = """<!doctype html>
 </body></html>
 """
 
+# the range map and its lists, as the normal page has them - the new design (species_pro) puts the same map in its Distribution section
+MAP_TPL = PAGE[PAGE.index('<h3>Map</h3>'):PAGE.index('</section>\n{after}')].replace('<h3>Map</h3>', '<h3 class="pro-h3">Map: countries where SnakeList has records</h3>', 1)
 INDEX = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>All {n} snake species A-Z, by family and country | SnakeList</title>
@@ -2296,7 +2332,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:18px;p
 .sp-pills a{display:inline-block;border:1px solid var(--tagline);background:var(--tag);color:var(--link);text-decoration:none;border-radius:999px;padding:3px 11px;font-size:13.5px}
 .sp-rel,.sp-az{columns:3 220px;padding-left:18px}.sp-rel i,.sp-az i{color:var(--muted);font-size:13px}.sp-muted{color:var(--muted)}
 .sp-lb{position:fixed;inset:0;z-index:50;background:rgba(5,15,9,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
-.sp-lb img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;cursor:default}.sp-lb-x{position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+.sp-lb{flex-direction:column;gap:10px}.sp-lb-f{position:relative;overflow:hidden;border-radius:10px;touch-action:none;cursor:zoom-in;width:min(100%,calc((100vh - 130px) * var(--ar,1.5)));aspect-ratio:var(--ar,1.5);flex:none}.sp-lb-f.zoomed{cursor:grab}.sp-lb-f img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}.sp-lb-z{display:flex;gap:8px}.sp-lb-z button{width:38px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:600 18px/1 Inter,system-ui,sans-serif;cursor:pointer}.sp-lb-h{margin:0;color:#b9c9b0;font:13px Inter,system-ui,sans-serif;text-align:center}.sp-lb-x{position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
 #sp-wiki p{margin:10px 0 0}#sp-wiki .src{font-size:12px;color:var(--muted)}.sp-foot{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 34px;border-top:1px solid var(--line)}
 .sl-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;max-width:1120px;margin:0 auto;padding:14px 16px}
 .sl-brand{display:inline-flex;align-items:center;gap:9px;font:700 24px/1 Fraunces,Georgia,'Times New Roman',serif;color:#58b351;text-decoration:none}
@@ -2523,6 +2559,34 @@ body.sp-fg .fg-qf div[data-k=unk]::after{-webkit-mask-image:url("data:image/svg+
 # v5.57: shared by the species pages (sp.js), the country / family / genus / region / city pages (country.js)
 # and the A-Z directory (inline): no SnakeList page ever reloads SnakeList when it can go Back to it,
 # and Enter in a search box puts a phone's keyboard away instead of doing anything else
+# v6.79 (Eduardo, 8 Dec 2026) - every species page: the panel with the name and buttons sits NEXT TO the photo on a computer
+# (not on top of it), the sentences are in the middle of the page, Want to see is the card's star pill on the photo, the
+# buttons are less tall, and a snake with no photo has a "Have a photo?" button. Last in sp.css, so it wins over FG_CSS.
+TASKA_CSS = """/* ---- v6.79 species pages: photo beside the title panel, centred text, Want to see on the photo ---- */
+body.sp-fg .fg-hero .sp-photo .fg-want{position:absolute;top:12px;right:12px;z-index:3;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+body.sp-fg .fg-card .sp-actions .sl-cb{padding:5px 11px;min-height:30px;font-size:12.5px;line-height:1.2}
+body.sp-fg .fg-card .sp-actions .sl-cb.sl-cb-3d{min-width:46px}
+body.sp-fg .fg-noph .fg-sendph{margin-top:6px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:600 13px/1.3 Inter,system-ui,sans-serif;cursor:pointer}
+body.sp-fg .fg-noph .fg-sendph:hover{background:rgba(255,255,255,.22);border-color:#fff}
+body.sp-fg .fg-noph .fg-sendph:focus-visible{outline:3px solid #9be07c;outline-offset:2px}
+@media (min-width:761px){
+body.sp-fg .fg-hero.fg-wide,body.sp-fg .fg-hero.fg-split,body.sp-fg .fg-hero.fg-none,body.sp-fg .fg-hero.fg-fossil{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:'photo title';gap:26px;align-items:center}
+body.sp-fg .fg-hero>.sp-photo{grid-area:photo;align-self:center}
+body.sp-fg .fg-hero>.fg-card,body.sp-fg .fg-split>.fg-card,body.sp-fg .fg-none>.fg-card,body.sp-fg .fg-fossil>.fg-card{grid-area:title;margin:0;max-width:none}
+body.sp-fg .fg-wide .sp-photo img{aspect-ratio:3/2}
+body.sp-fg .fg-card h1{font-size:clamp(30px,3.4vw,46px)}
+body.sp-fg .fg-lead{margin-left:auto;margin-right:auto}
+}
+@media (max-width:760px){
+body.sp-fg .fg-hero>.fg-card,body.sp-fg .fg-split>.fg-card,body.sp-fg .fg-none>.fg-card,body.sp-fg .fg-fossil>.fg-card{margin:12px 0 0;box-shadow:none}
+body.sp-fg .fg-wide .sp-photo figcaption,body.sp-fg .fg-split .sp-photo figcaption{padding-bottom:7px}
+body.sp-fg .fg-noph div,body.sp-fg .fg-fossil .sp-fossilfig div{padding-bottom:22px}
+}
+@media (min-width:900px){
+body.sp-fg .sp-sec{padding-left:max(28px,calc((100% - 760px) / 2));padding-right:max(28px,calc((100% - 760px) / 2))}
+body.sp-fg .sp-sec p,body.sp-fg .sp-sec .sp-rcg,body.sp-fg .sp-sec .sp-sim,body.sp-fg .sp-fun,body.sp-fg .fg-gap,body.sp-fg .fg-size{max-width:none}
+}
+"""
 APP_BACK_JS = r"""// v5.68 (Eduardo): no text pops up when you rest the mouse on a button or link, on any SnakeList page. A title on a
 // button, link or other control (in the page or added later, e.g. by the 3D viewer) is taken off; when the control has
 // no words of its own, its text becomes its name for screen readers. The map's own place names (inside the map drawing) stay.
@@ -2682,13 +2746,35 @@ cb.textContent=on?'Hide cities':'See cities';cb.setAttribute('aria-pressed',on?'
 }).catch(function(){})})}
 [].forEach.call(document.querySelectorAll('.sp-all[data-all]'),function(b){b.addEventListener('click',function(){var l=b.previousElementSibling,o=!l.classList.contains('sp-open');l.classList.toggle('sp-open',o);b.textContent=o?'Show less':b.dataset.all;b.setAttribute('aria-expanded',o?'true':'false')})});
 var im=document.querySelector('.sp-photo img');
+// v6.79 (Eduardo, 8 Dec: "the species photos when you click them should open right away" / "you should be able to look around
+// when you click a species photo"): it opens at once on the page's own copy (no animation), and the photo can be zoomed
+// (pinch, scroll wheel, double-tap, + / -) and dragged to look around - the same controls as the photo viewer in the app
 if(im){im.style.cursor='zoom-in';im.addEventListener('click',function(){var o=document.createElement('div');o.className='sp-lb';o.setAttribute('role','dialog');
-var big=new Image();big.alt=im.alt;var s0=im.currentSrc||im.src;big.src=s0;
+o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Photo of this snake: pinch, scroll or double-tap to zoom, drag to look around');
+var fr=document.createElement('div');fr.className='sp-lb-f';var ar=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:1.5;fr.style.setProperty('--ar',ar.toFixed(4));
+var big=new Image();big.alt=im.alt;big.draggable=false;var s0=im.currentSrc||im.src;big.src=s0;fr.appendChild(big);
 // F4: the page's own copy shows at once, then the large one, then the largest there is (the original, up to 2048 px)
 if(/\\/medium\\./.test(s0)){var L=new Image();L.onload=function(){if(document.contains(big))big.src=L.src;var O=new Image();O.onload=function(){if(document.contains(big))big.src=O.src};O.src=s0.replace('/medium.','/original.')};L.src=s0.replace('/medium.','/large.')}
-var x=document.createElement('button');x.type='button';x.className='sp-lb-x';x.textContent='\u00d7';x.setAttribute('aria-label','Close');
-o.appendChild(big);o.appendChild(x);document.body.appendChild(o);function close(){o.remove();document.removeEventListener('keydown',k)}function k(e){if(e.key==='Escape')close()}
-o.addEventListener('click',function(e){if(e.target!==big)close()});document.addEventListener('keydown',k)})}
+var zb=document.createElement('div');zb.className='sp-lb-z';zb.innerHTML='<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="0" aria-label="Fit the photo">&#8635;</button>';
+var hint=document.createElement('p');hint.className='sp-lb-h';hint.textContent='Pinch, scroll or double-tap to zoom · drag to look around';
+var x=document.createElement('button');x.type='button';x.className='sp-lb-x';x.textContent='×';x.setAttribute('aria-label','Close');
+o.appendChild(fr);o.appendChild(zb);o.appendChild(hint);o.appendChild(x);document.body.appendChild(o);try{x.focus({preventScroll:true})}catch(e){}
+var Z={k:1,x:0,y:0},P={},last=null,pin=null,moved=false,tap=0;
+function ap(an){var w=fr.clientWidth,h=fr.clientHeight,mx=(Z.k-1)*w/2,my=(Z.k-1)*h/2;Z.x=Math.max(-mx,Math.min(mx,Z.x));Z.y=Math.max(-my,Math.min(my,Z.y));
+big.style.transition=an?'transform .18s ease-out':'none';big.style.transform='translate('+Z.x+'px,'+Z.y+'px) scale('+Z.k+')';fr.classList.toggle('zoomed',Z.k>1.01)}
+function zt(k,cx,cy,an){k=Math.max(1,Math.min(6,k));var w=fr.clientWidth,h=fr.clientHeight,ox=cx-w/2,oy=cy-h/2;Z.x=ox-(ox-Z.x)*k/Z.k;Z.y=oy-(oy-Z.y)*k/Z.k;Z.k=k;ap(an)}
+fr.addEventListener('pointerdown',function(e){try{fr.setPointerCapture(e.pointerId)}catch(_){}P[e.pointerId]=[e.clientX,e.clientY];moved=false;var ids=Object.keys(P);
+if(ids.length===2){var a=P[ids[0]],b=P[ids[1]];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:Z.k}}last=[e.clientX,e.clientY]});
+fr.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(P),r=fr.getBoundingClientRect();
+if(ids.length===2&&pin){var a=P[ids[0]],b=P[ids[1]];zt(pin.k*Math.hypot(a[0]-b[0],a[1]-b[1])/pin.d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,false);moved=true}
+else if(ids.length===1&&last&&Z.k>1){Z.x+=e.clientX-last[0];Z.y+=e.clientY-last[1];ap(false);if(Math.abs(e.clientX-last[0])+Math.abs(e.clientY-last[1])>1)moved=true}last=[e.clientX,e.clientY]});
+function up(e){delete P[e.pointerId];if(Object.keys(P).length<2)pin=null;if(!moved&&e.type==='pointerup'){var n=Date.now(),r=fr.getBoundingClientRect();
+if(n-tap<320){if(Z.k>1.01){Z.k=1;Z.x=0;Z.y=0;ap(true)}else zt(2.5,e.clientX-r.left,e.clientY-r.top,true);tap=0}else tap=n}}
+fr.addEventListener('pointerup',up);fr.addEventListener('pointercancel',up);
+fr.addEventListener('wheel',function(e){e.preventDefault();var r=fr.getBoundingClientRect();zt(Z.k*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top,false)},{passive:false});
+zb.addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b)return;var z=b.getAttribute('data-z');if(z==='0'){Z.k=1;Z.x=0;Z.y=0;ap(true)}else zt(Z.k*(z==='in'?1.6:1/1.6),fr.clientWidth/2,fr.clientHeight/2,true)});
+function close(){o.remove();document.removeEventListener('keydown',k);try{im.focus({preventScroll:true})}catch(e){}}function k(e){if(e.key==='Escape')close()}
+o.addEventListener('click',function(e){if(e.target===o||e.target===x||e.target===hint)close()});document.addEventListener('keydown',k)})}
 // no photo built in: find one now - only its best sighting marked Alive (never a dead snake; never a map,
 // range map or drawing)
 var nf=document.querySelector('.sp-nophoto:not(.sp-fossilfig)'),sm=document.querySelector('.sp-main[data-sci]');

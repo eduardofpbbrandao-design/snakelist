@@ -1,0 +1,103 @@
+{
+ "id": "bitis-gabonica",
+ "reviewed": "2026-12-08",
+ "review_status": "Researched 8 Dec 2026 from the sources listed; waiting for a second check before the design goes to every species.",
+ "hero_fact": {"text": "Its fangs, about 5 cm long, are the longest of any snake.", "src": ["guinness"]},
+ "overview": [
+  {"text": "The Gaboon Viper is a very heavy-bodied viper of the rainforests of central, eastern and southern Africa. Its pattern of pale oblongs and dark hourglass shapes makes it almost invisible among the dead leaves of the forest floor.", "src": ["wiki", "adw"]},
+  {"text": "It is an ambush hunter: it lies still in the leaf litter, often for long periods, and strikes when prey comes close. Its fangs - about 5 cm long - are the longest of any snake.", "src": ["adw", "guinness"]},
+  {"text": "It gives birth to live young, often 30 or more at a time, after a pregnancy of about seven months. Left alone it is not aggressive, but it is a dangerous venomous snake and should never be handled.", "src": ["adw", "toronto"]}
+ ],
+ "quick": {
+  "typical_length": {"text": "Usually 1.25-1.55 m", "src": ["wiki"]},
+  "max_length": {"text": "About 1.8 m reliably documented (longer claims are doubtful)", "src": ["wiki"]},
+  "mass": {"text": "A 1.8 m snake weighed 11.3 kg with an empty stomach", "src": ["wiki"]},
+  "lifespan": {"text": "About 18 years recorded in captivity; wild lifespan not known", "src": ["adw"]},
+  "diet": {"text": "Mainly small mammals; also ground birds, frogs and toads", "src": ["adw"]},
+  "habitat": {"text": "Rainforest and nearby woodland, hidden in leaf litter", "src": ["wiki", "adw"]},
+  "activity": {"text": "Mainly at night; most active around sunset", "src": ["adw"]},
+  "reproduction": {"text": "Live young, usually 20-50 (often about 30)", "src": ["adw"]},
+  "venom": {"text": "Venomous - can be dangerous to people", "src": ["rdb", "adw"]},
+  "distribution": {"text": "Central, eastern and south-eastern Africa", "src": ["rdb"]}
+ },
+ "records": {
+  "largest": {"kind": "published_max", "length": "About 1.8 m", "weight": "11.3 kg (with an empty stomach)", "location": null, "year": null,
+   "circumstances": "A specimen of 1.8 m that weighed 11.3 kg with an empty stomach, as reported in the Wikipedia account (a secondary source). Heavier weights are unverified.", "src": ["wiki"]},
+  "smallest": {"kind": "typical", "length": "About 30 cm", "stage": "Newborn", "location": null, "year": null,
+   "note": "A typical size at birth, not a record for the smallest individual. No smallest-individual record is documented.", "src": ["adw"]},
+  "sexual": {"text": "Females are larger than males.", "src": ["adw"]},
+  "other": [
+   {"kind": "published_max", "label": "Longest fangs", "text": "Fangs about 5 cm long - the longest of any snake.", "src": ["guinness"]},
+   {"kind": "unverified", "label": "The '205 cm' snake", "text": "A 205 cm snake from Sierra Leone is often quoted as the record, but West African snakes are now treated as a different species, the Rhinoceros Viper (Bitis rhinoceros) - so it is not a record for this species.", "src": ["wiki", "rdb"]}
+  ]
+ },
+ "sections": {
+  "appearance": [
+   {"label": "Body", "text": "Very thick-bodied with a broad head. The scales are keeled (each has a ridge down the middle), in 28-40 rows at midbody.", "src": ["adw", "wiki"]},
+   {"label": "Pattern", "text": "A bold pattern of pale oblongs and dark hourglass shapes down the back gives excellent camouflage among dead leaves.", "src": ["wiki"]},
+   {"label": "Head", "text": "A pair of small horn-like scales sits between the raised nostrils. Two dark triangles below the eye help tell it from the Rhinoceros Viper, which has only one, behind the eye.", "src": ["wiki", "rdb"]},
+   {"label": "Young", "text": "Newborns are about 30 cm long and already have the adult pattern.", "src": ["adw"]}
+  ],
+  "distribution": [
+   {"label": "Range", "text": "The Reptile Database lists Benin, Nigeria, Chad, South Sudan, the Central African Republic, Cameroon, Uganda, Equatorial Guinea, Congo, DR Congo, Angola, Zambia, south-western Kenya, western Rwanda, Gabon, eastern Tanzania, eastern Zimbabwe, Mozambique, South Africa (Zululand), Malawi and Togo. Its type locality is Gabon.", "src": ["rdb"]},
+   {"label": "West Africa", "text": "Snakes from West Africa, once a subspecies (B. gabonica rhinoceros), are now a separate species, the Rhinoceros Viper.", "src": ["rdb"]}
+  ],
+  "habitat": [
+   {"text": "Rainforest and the woodland around it, mostly at low altitudes, where it lies hidden in the leaf litter of the forest floor.", "src": ["wiki", "adw"]}
+  ],
+  "diet": [
+   {"text": "Mainly small mammals such as rodents, plus ground-living birds (francolins and doves) and frogs and toads. Recorded prey also includes giant rats, brush-tailed porcupines and even royal antelopes.", "src": ["adw"]},
+   {"label": "Hunting", "text": "An ambush predator: it waits hidden and strikes quickly with its long fangs.", "src": ["adw"]}
+  ],
+  "venom": [
+   {"label": "Venom", "text": "Venomous. Its venom contains toxins that damage blood cells and blood vessels as well as neurotoxins.", "src": ["adw", "rdb"]},
+   {"label": "Defence", "text": "When disturbed it gives a loud hiss or bites. It is generally not aggressive if left alone.", "src": ["adw"]},
+   {"label": "Safety", "text": "Never approach or handle one. Any bite needs urgent hospital treatment.", "src": []}
+  ],
+  "reproduction": [
+   {"label": "Live birth", "text": "Gives birth to live young after a pregnancy of about seven months. Litters are usually 20 to 50, often about 30.", "src": ["adw", "toronto"]},
+   {"label": "Newborns", "text": "About 30 cm long at birth, with the adult pattern. The mother gives no care after birth.", "src": ["adw"]}
+  ],
+  "conservation": [
+   {"label": "South Africa", "text": "Assessed nationally as Least Concern, because a large part of its small South African range lies inside a protected area (iSimangaliso Wetland Park). This is a regional assessment, not the global one.", "src": ["sanbi"]}
+  ],
+  "behaviour": [
+   {"label": "Daily activity", "text": "Mainly nocturnal, solitary and sedentary; most active around sunset.", "src": ["adw"]},
+   {"label": "Still hunter", "text": "It spends most of its time lying still on the forest floor, waiting for prey.", "src": ["wiki", "adw"]}
+  ],
+  "facts": [
+   {"text": "Its fangs, about 5 cm long, are the longest of any snake.", "src": ["guinness"]},
+   {"text": "Recorded prey includes brush-tailed porcupines and fully grown royal antelopes.", "src": ["adw"]},
+   {"text": "It hybridizes with the Puff Adder in the wild, according to the Reptile Database.", "src": ["rdb"]},
+   {"text": "The often-quoted 205 cm 'record' came from a population now treated as a different species.", "src": ["wiki", "rdb"]}
+  ],
+  "culture": []
+ },
+ "iucn": {"code": "VU", "year": 2021, "src": ["gbif-iucn", "iucn"]},
+ "taxonomy": {
+  "original": "Echidna gabonica Duméril, Bibron & Duméril, 1854",
+  "synonyms": [["Cerastes nasicornis", "Hallowell, 1847 (not of Shaw)"], ["Urobelus gabonicus", "Boulenger, 1887"], ["Bitis gabonica gabonica", "Mertens, 1951"], ["Bitis arietans gabonica", "Broadley, 1959"], ["Bitis (Macrocerastes) gabonica", "Lenk et al., 1999"]],
+  "changes": [
+   {"text": "The West African subspecies, B. gabonica rhinoceros, has been raised to a species of its own: Bitis rhinoceros.", "src": ["rdb"]},
+   {"text": "It is placed in the subgenus Macrocerastes of Bitis (Lenk et al. 1999).", "src": ["rdb"]}
+  ],
+  "src": ["rdb"]
+ },
+ "naming": {"described_by": "André Duméril, Gabriel Bibron and Auguste Duméril", "author": "Duméril, Bibron & Duméril", "year": 1854, "type_locality": "Gabon", "etymology": "gabonica: named after its type locality, Gabon.", "common_names": "Gaboon Viper, Gaboon Adder", "src": ["rdb"]},
+ "elevation": null,
+ "native": "Native to sub-Saharan Africa.",
+ "similar": [
+  {"id": "bitis-rhinoceros", "text": "Its West African sister species, once a subspecies. It has one dark triangle behind the eye (the Gaboon Viper has two below the eye) and much larger nose horns.", "src": ["rdb", "wiki"]},
+  {"id": "bitis-arietans", "text": "The Puff Adder, another African Bitis; the two hybridize in the wild.", "src": ["rdb"]}
+ ],
+ "sources": {
+  "adw": {"title": "Bitis gabonica (J. Howard, 2006)", "publisher": "Animal Diversity Web, University of Michigan", "url": "https://animaldiversity.org/accounts/Bitis_gabonica/", "retrieved": "2026-12-08"},
+  "rdb": {"title": "Bitis gabonica (Duméril, Bibron & Duméril, 1854)", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/species?genus=Bitis&species=gabonica", "retrieved": "2026-12-08"},
+  "guinness": {"title": "Snake with the longest fangs", "publisher": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/world-records/snake-with-the-longest-fangs", "retrieved": "2026-11-11"},
+  "wiki": {"title": "Gaboon viper (secondary source)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gaboon_viper", "retrieved": "2026-11-11"},
+  "toronto": {"title": "Gaboon viper", "publisher": "Toronto Zoo", "url": "https://www.torontozoo.com/animals/Gaboon%20viper", "retrieved": "2026-11-11"},
+  "sanbi": {"title": "Bitis gabonica - Red List of South African Species", "publisher": "South African National Biodiversity Institute", "url": "https://speciesstatus.sanbi.org/assessment/last-assessment/2809/", "retrieved": "2026-12-08"},
+  "iucn": {"title": "Bitis gabonica (Turner, 2021): e.T13300893A13300904", "publisher": "The IUCN Red List of Threatened Species", "url": "https://www.iucnredlist.org/species/13300893/13300904", "retrieved": "2026-12-08"},
+  "gbif-iucn": {"title": "IUCN Red List category for Bitis gabonica (IUCN taxon 13300893), as published in the IUCN dataset on GBIF", "publisher": "IUCN Red List via GBIF", "url": "https://api.gbif.org/v1/species/9102011/iucnRedListCategory", "retrieved": "2026-12-08"}
+ }
+}

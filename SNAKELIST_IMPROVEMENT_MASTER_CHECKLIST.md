@@ -531,26 +531,26 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 | R4 | A filter button's clicked colour should be its colour always | home helper | IN PROGRESS |
 | R5 | New species always say when found | home helper | IN PROGRESS |
 | R6 | No pop-up effect on species filters / filter buttons | home helper | IN PROGRESS |
-| R7 | Species photos open right away when clicked | species helper | IN PROGRESS |
-| R8 | Species page panel: "3D" not "Explore in 3D"; Want to see as a star on the picture like the homepage | species helper | IN PROGRESS |
-| R9 | Species pages: sentences centred; the info panel next to the image, not on top | species helper | IN PROGRESS |
-| R10 | No photo -> button to send a photo to the creator | species helper | IN PROGRESS |
+| R7 | Species photos open right away when clicked | species helper | BUILT: opens instantly with zoom + pan (SP rows) |
+| R8 | Species page panel: "3D" not "Explore in 3D"; Want to see as a star on the picture like the homepage | species helper | BUILT |
+| R9 | Species pages: sentences centred; the info panel next to the image, not on top | species helper | BUILT |
+| R10 | No photo -> button to send a photo to the creator | species helper | BUILT: "Have a photo? Send it to SnakeList" opens the report form |
 | R11 | Opening a present: shaking sound, then click/drag 3 times | cabin helper | IN PROGRESS |
 | R12 | Christmas Cabin rebuilt in a stylized 3D game look (long spec) | cabin helper | IN PROGRESS |
 | R13 | Fullscreen in the Cabin | cabin helper | IN PROGRESS |
 | R14 | 3D map: sightings as markers, not dots; 3D map less laggy | map helper | IN PROGRESS |
-| R15 | Look around (zoom/pan) when you click a species photo | species helper | IN PROGRESS |
+| R15 | Look around (zoom/pan) when you click a species photo | species helper | BUILT |
 | R16 | Sighting panel wider/bigger on laptops and computers (keep phone one) | map helper | IN PROGRESS |
 | R17 | Sightings a tab instead of a button | sightings helper (+ map) | TO DO (wave 2) |
 | R18 | "countdown on the left side not center" | main | BUILT: on wider screens the clock now sits under the title on the left (like phones) |
-| R19 | Species pages completely redesigned (long spec) - 5 example species first, then all | species helper | IN PROGRESS (5 examples) |
+| R19 | Species pages completely redesigned (long spec) - 5 example species first, then all | species helper | BUILT for the 5 examples (template ready; whole catalog waits for Eduardo to see them); comparison tool + galleries NOT DONE |
 | R20 | Pop-up effect of the buttons below the countdown much smaller | main | BUILT: 1 px lift, no growing |
 | R21 | Map sightings switch -> just a button | map helper | IN PROGRESS |
 | R22 | Map buttons (Bookmarks etc.) with a border like the Filters button | map helper | IN PROGRESS |
 | R23 | Map Filters = the new homepage filters; "See it in spot" shows exactly where the photo was taken | map helper | IN PROGRESS |
 | R24 | Favourite button on sighting cards (and homepage) -> Favourite sightings in the Sightings tab | sightings helper | TO DO (wave 2) |
 | R25 | Sightings tab with its own tabs: map sightings, favourites, SnakeList community sightings, My sightings with a posting form + photo from gallery | sightings helper | TO DO (wave 2) |
-| R26 | Mark seen / See more info / 3D buttons less tall | species helper | IN PROGRESS |
+| R26 | Mark seen / See more info / 3D buttons less tall | species helper | BUILT: 32 px buttons |
 | R27 | 3D: the view must not move with the snake when the user doesn't move ("told you 5 times") | 3D helper | TO DO (wave 2) |
 | R28 | 3D snakes more realistic per species: head shape, scale size... | 3D helper | TO DO (wave 2) |
 | R29 | 3D fullscreen button bigger | 3D helper | TO DO (wave 2) |
@@ -586,3 +586,20 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 | R59 | "Make a checklist to not forget what I send" | main | DONE: this table |
 | R60 | Improve ALL species photos across the whole catalog (sharp, correct species, good crop, credits kept, fill missing; a system to find bad photos and track replacements; never replace a good one with worse; before/after) | photo helper | TO DO (wave 2) |
 | R61 | Text Size in Settings: 5 sizes + slider + live preview, instant, saved + synced when signed in, Reset, whole site, no broken layouts at the largest size | text-size helper | TO DO (wave 2) |
+
+## 8 Dec - Species pages (SP-rows, worktree branch; not yet versioned / deployed)
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| SP1 | Name panel: the 3D button says only "3D"; Want to see becomes the homepage card's star pill on the photo | FUNCTIONALLY TESTED (every species page): `.sp-realbtn` text "3D" (aria-label "See it in 3D"); the Want pill (`sl-cb sl-cb-want fg-want`) sits in the photo's top-right corner and is no longer in the button row. tests/species-v679.js checks both. Evidence: docs/evidence/species-v679/taskA-ordinary-before/after-desktop/phone.jpg | build_species.py |
+| SP2 | Sentences centred; the panel sits beside the image on a computer | FUNCTIONALLY TESTED: at 761 px and wider the hero is a 1.2fr/1fr grid with the photo beside the name panel (no overlap); on a phone it stacks. The lead text block is centred (test: under 30 px off centre). Long sections are centred in a 760 px column | build_species.py (TASKA_CSS) |
+| SP3 | Species with no photo: "Have a photo? Send it to SnakeList" (species pages and the app's "No photos found" cards) | FUNCTIONALLY TESTED: opens the existing Report form/mail flow, filled in with the species name and asking "I took this photo myself, or I have the right to share it (yes / no)". It is titled "Send a photo to SnakeList", the bug/idea/other choice is hidden, the normal form comes back after closing, and no address is printed. App: SL_REPORT_OPEN + an SL_CARD_HOOKS card hook. Evidence: taskA-nophoto-*.jpg, taskA-app-nophoto-card-*.jpg, taskA-app-send-photo-form-*.jpg | build_species.py (PAGE_REPORT_JS), snakelist-synced.html (sl-v679-askphoto) |
+| SP4 | Clicking a photo opens the viewer at once, with zoom and pan | FUNCTIONALLY TESTED: the species-page viewer opens synchronously (test: under 700 ms including Playwright overhead). Zoom by pinch, wheel, double-tap and + / - / reset; drag to pan; Esc, X or the backdrop closes it. The app's viewer already had zoom and fast opening (measured about 195 ms), so it is unchanged. Evidence: taskA-viewer-open/zoomed-desktop.jpg | build_species.py (JS) |
+| SP5 | Mark seen / See more info / 3D buttons less tall | FUNCTIONALLY TESTED: app cards 32 px (36 px on touch screens); species page buttons 30-32 px. Evidence: taskA-app-cards-*.jpg | snakelist-synced.html (sl-v679-cards), build_species.py |
+| SP6 | New species-page design, 5 examples only (Inland Taipan, Green Tree Python, Gaboon Viper, California Kingsnake, Smooth Green Snake) | FUNCTIONALLY TESTED, NOT ROLLED OUT: reusable template tools/species_pro.py + species/pro.css + species/pro.js. It is used only by the ids in data/species-pro/enabled.json (5); every other page keeps the Task A design. Contents: hero (photo, names, family, IUCN status, range, one sourced fact, actions), sticky contents list (phone: chip row), quick facts, overview, family band (Reptile Database count + date, traits, member cards), size & records with evidence labels, appearance, distribution + map, habitat, diet, venom & defence (no "most venomous" ranking), reproduction, conservation, behaviour, facts, taxonomy + synonyms, naming, people, similar species, 3D, your sightings, numbered sources. Evidence: <short>-before/after-desktop/phone.jpg, <short>-after-desktop-fullpage.jpg, gaboon-after-*-dark.jpg | tools/species_pro.py, species/pro.*, build_species.py |
+| SP7 | Content only from sourced facts, JSON per species and family | DONE: data/species-pro/<id>.json (every text has src keys; sources have title, URL and retrieved date) and data/species-pro/families/*.json (Reptile Database species counts on 2026-12-08: Elapidae 414, Pythonidae 38, Viperidae 412, Colubridae 2210). Missing facts show "Not documented". Unsupported phrases were removed during checking. Known source caveats: the ADW Gaboon page wrongly lists Madagascar and ADW's CITES note on GTP is out of date, so neither is used. Wikipedia is used once and labelled "secondary source" | data/species-pro/ |
+| SP8 | Never call an unassessed species Least Concern | DONE: the status comes only from the IUCN category in the JSON (GBIF IUCN dataset); with none it shows "Not assessed / not checked". Test: a status of "Least Concern" requires the LC badge. Gaboon is VU (2021); its South African regional LC is labelled as regional | tools/species_pro.py |
+| SP9 | SEO / speed | DONE: JSON-LD gains synonyms (alternateName), sameAs the Reptile Database and citations; images are lazy and sized; one extra CSS file (pro.css) and a small script (pro.js); tests/data-seo.js ALL PASSED | tools/species_pro.py |
+| SP10 | Comparison tool (spec #5), photo gallery | NOT DONE: there is no compare tool yet. The gallery is still the single existing photo, because SnakeList has no extra credited photos for these species | - |
+| SP11 | Tests | tests/species-v679.js: 247 PASS, 0 FAIL. tests/data-seo.js ALL PASSED. tests/previews.js 3 FAIL and tests/consent.js (Christmas welcome covers a button) fail identically on the HEAD build, so they are pre-existing. tests/mobile.js: 1 FAIL ("an hour later: the opening plays as usual"), an opening-timing check; this area was not touched, and the HEAD build also failed in mobile.js. tests/viewer3d.js was not re-run (the container restarted) | tests/ |
+| SP12 | Version bump, NEWS, deploy, artifact | NOT DONE (on purpose): left for the coordinator | - |

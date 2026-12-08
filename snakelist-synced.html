@@ -22863,7 +22863,21 @@ window.SL_GEO_READY = new Promise(function (res) {
   var sheet = document.getElementById("report-sheet"), text = document.getElementById("report-text"), note = document.getElementById("report-note");
   var kind = "Bug";
   function open() { sheet.classList.add("open"); note.innerHTML = ""; setTimeout(function () { text.focus(); }, 30); }
-  function close() { sheet.classList.remove("open"); }
+  function close() { sheet.classList.remove("open"); restore(); }
+  // v6.79 (Eduardo, 8 Dec): "if an image has no photo there should be a button ... sending photo to creator of snakelist" -
+  // a card's "Have a photo?" button opens this same form, filled in for that snake (kind "Photo"); restore() puts it back
+  var rH2 = sheet.querySelector("h2"), rSub = sheet.querySelector(".report-sub"), rKinds = sheet.querySelector(".report-kinds"), rH0 = rH2.textContent, rS0 = rSub.innerHTML;
+  function restore() {
+    if (kind !== "Photo") return;
+    rH2.textContent = rH0; rSub.innerHTML = rS0; rKinds.hidden = false; rKinds.style.display = ""; kind = "Bug";
+    sheet.querySelectorAll(".report-kind").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-kind") === "Bug"); });
+    var hb = document.getElementById("report-helpers-open"); if (hb && window.SL_HELPERS_OPEN) hb.addEventListener("click", window.SL_HELPERS_OPEN);
+  }
+  window.SL_REPORT_OPEN = function (k, msg, title, sub) {
+    open(); kind = k || "Other"; rKinds.hidden = kind === "Photo"; rKinds.style.display = kind === "Photo" ? "none" : "";
+    sheet.querySelectorAll(".report-kind").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-kind") === kind); });
+    if (title) rH2.textContent = title; if (sub) rSub.textContent = sub; text.value = msg || "";
+  };
   document.getElementById("report-btn").addEventListener("click", open);
   document.getElementById("report-cancel").addEventListener("click", close);
   sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
@@ -22899,7 +22913,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     var msg = text.value.trim();
     if (!msg) { note.textContent = "Write a few words first."; text.focus(); return; }
     var ver = (document.querySelector(".sl-ver") || {}).textContent || "";
-    var subject = "SnakeList " + (kind === "Bug" ? "bug report" : kind === "Idea" ? "idea" : "message") + ": " + msg.split("\n")[0].slice(0, 60);
+    var subject = "SnakeList " + (kind === "Bug" ? "bug report" : kind === "Idea" ? "idea" : kind === "Photo" ? "photo" : "message") + ": " + msg.split("\n")[0].slice(0, 60);
     var credit = document.getElementById("report-credit").checked, who = (document.getElementById("report-name").value || "").trim().slice(0, 30);
     if (credit && !who) { note.textContent = "Write the name to show, or untick the box."; document.getElementById("report-name").focus(); return; }
     var body = msg + "\n\n---\nType: " + kind + "\nPeople who helped page: " + (credit ? "YES, I agree to be shown as \"" + who + "\" with what I wrote" : "no, keep it private") + "\nApp version: " + ver + "\nScreen: " + window.innerWidth + "x" + window.innerHeight +
@@ -23206,6 +23220,8 @@ window.SL_GEO_READY = new Promise(function (res) {
       window.scrollTo({ top: c.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" });
       // &do=seen / &do=want (a species page's "Mark seen" / "Want to see"): point at that button on the card; the person still taps it
       var b = act === "seen" ? c.querySelector(".seen-btn") : act === "want" ? c.querySelector(".wish-btn") : null;
+      // v6.79: a species page's Follow / Add sighting point at the card's bell / sighting button (the person taps it)
+      if (!b && (act === "follow" || act === "sighting")) { var b2 = c.querySelector(act === "follow" ? ".follow-btn" : ".note-btn"); if (b2) { try { b2.focus({ preventScroll: true }); } catch (e) {} b2.classList.remove("chip-pulse"); void b2.offsetWidth; b2.classList.add("chip-pulse"); } }
       if (b && SL_PV_ON("design")) {
         // (design preview) it really does it (once: a refresh doesn't flip it back), says so, and offers Undo
         var cls = act === "seen" ? "done" : "wish", already = c.classList.contains(cls), nm = c.querySelector(".card-name").textContent.trim();
@@ -41642,5 +41658,46 @@ html.sl-calm .sl-cfx { display: none !important; }
 
   W.SL_CLICKFX = { get: function () { return cur; }, set: set, list: function () { return LIST.map(function (x) { return { id: x.id, name: x.name, tier: x.tier, available: available(x.id) }; }); },
     available: available, play: play, mount: mount, xmas: xmas, _live: function () { return live.length; } };
+})();
+</script>
+<style id="sl-v679-cards">
+/* v6.79 (Eduardo, 8 Dec 2026): "make the buttons in snakelist like mark seen and see more info be not so tall so smaller same for 3d button" -
+   the card's Mark Seen / See more info / 3D row is shorter (32 px; 36 px on touch screens, still easy to tap) */
+html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn, html body #grid .card-bottom .td-card-btn { min-height: 32px !important; padding-top: 5px !important; padding-bottom: 5px !important; }
+html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { font-size: 13px; }
+@media (pointer: coarse) { html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn, html body #grid .card-bottom .td-card-btn { min-height: 36px !important; } }
+/* a card with no photo: "Have a photo? Send it to SnakeList" on its "No photos found" band (opens the Report form, filled in) */
+#grid .card .sl-askph-w { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 3 / 2; display: flex; align-items: flex-end; justify-content: center; padding: 0 10px 12px; pointer-events: none; z-index: 2; }
+#grid .card[style*="--slp"] .sl-askph-w { display: none; }
+#grid .card .sl-askph { pointer-events: auto; font: 600 12px/1.3 'Inter', system-ui, sans-serif; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+#grid .card .sl-askph:hover { border-color: var(--sl-primary, #58b351); }
+#grid .card .sl-askph:focus-visible { outline: 3px solid var(--sl-primary, #58b351); outline-offset: 2px; }
+</style>
+<script id="sl-v679-askphoto">
+// v6.79 (Eduardo, 8 Dec 2026): "if an image has no photo there should be a button when you click it something about sending photo
+// to creator of snakelist (me) if you have the photo" - every card with no photo gets the button on its photo band
+(function () {
+  if (window.claude && window.claude.use) return;
+  var grid = document.getElementById("grid"); if (!grid) return;
+  function has(id) { var D = window.SL_PHOTOS; return !!((D && D.items && D.items[id]) || (window.SL_EXTRA_PHOTOS && window.SL_EXTRA_PHOTOS[id])); }
+  function add(c) {
+    if (!c || !c.classList || !c.classList.contains("card") || (window.SL_LIGHT && window.SL_LIGHT.isLight(c))) return;
+    var id = c.getAttribute("data-id"); if (!id || has(id) || c.querySelector(".sl-askph-w")) return;
+    var w = document.createElement("div"); w.className = "sl-askph-w";
+    var b = document.createElement("button"); b.type = "button"; b.className = "sl-askph"; b.textContent = "Have a photo? Send it to SnakeList";
+    w.appendChild(b); c.appendChild(w);
+  }
+  [].forEach.call(grid.getElementsByClassName("card"), add);
+  (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(add);
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".sl-askph"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var c = b.closest(".card"), nm = c.querySelector(".card-name"), sc = c.querySelector(".card-sci");
+    var name = nm ? nm.textContent.trim() : c.getAttribute("data-id"), sci = sc && nm && !nm.classList.contains("is-sci") ? sc.textContent.trim() : "";
+    var label = name + (sci ? " (" + sci + ")" : "");
+    if (!window.SL_REPORT_OPEN) return;
+    window.SL_REPORT_OPEN("Photo", "I have a photo of " + label + " that SnakeList could use.\n\nWhere and when I took it: \nI took this photo myself, or I have the right to share it (yes / no): \nName to credit with the photo: \n\n(Attach the photo to the email that opens.)",
+      "Send a photo to SnakeList", "SnakeList has no photo of " + label + " yet. Write a few words, press Send, then attach your photo to the email - it goes to the SnakeList creator, who checks every photo before using it.");
+  }, true);
 })();
 </script>

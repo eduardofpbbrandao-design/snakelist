@@ -1,0 +1,20 @@
+{
+ "family": "Elapidae",
+ "common": "Elapids: cobras, mambas, coral snakes, sea snakes and relatives",
+ "reviewed": "2026-12-08",
+ "count": {"n": 414, "text": "414 species", "date": "2026-12-08", "src": ["rdb"], "note": "Species found in The Reptile Database for the higher taxon Elapidae on 8 Dec 2026. Counts change as species are described or split."},
+ "distinctive": {"text": "All elapids are venomous. Their fangs are fixed at the front of the upper jaw and fairly short, unlike the folding fangs of vipers. Many cobras can spread their neck ribs into a hood.", "src": ["wiki", "ency"]},
+ "body": {"text": "Generally slender and agile, from about 18 cm (the Fijian Ogmodon vitianus) to about 5 m (the King Cobra).", "src": ["ency"]},
+ "habitats": {"text": "From desert, savanna and rainforest to fully tree-living and fully marine. Most live on the ground; mambas are largely tree-living, and sea snakes and sea kraits live on coral reefs.", "src": ["ency"]},
+ "distribution": {"text": "Warm regions around the world - the southern United States to South America, Africa, Asia, Australia and the Pacific and Indian Oceans. Australia is their stronghold: with no vipers there, elapids fill most of the roles land snakes play elsewhere.", "src": ["ency", "unimelb"]},
+ "feeding": {"text": "They subdue prey with venom rather than constriction. Most eat small vertebrates; some specialize - King Cobras eat other snakes and sea kraits mostly eels.", "src": ["ency"]},
+ "reproduction": {"text": "Most lay eggs, but live-bearing has evolved several times, especially in cool climates and in Australia; the true sea snakes and many Australian species give birth to live young. Most give no parental care - the King Cobra is an exception.", "src": ["ency", "unimelb"]},
+ "evolution": {"text": "Definite elapid fossils are rare, from Miocene deposits in Europe, North America, Africa and Australia. Sea snakes are most closely related to the Australo-Papuan land elapids (together, the subfamily Hydrophiinae).", "src": ["ency"]},
+ "not_all": "Family traits are general: individual species differ in venom, size, habitat and whether they lay eggs or give birth.",
+ "sources": {
+  "rdb": {"title": "Advanced search: higher taxon Elapidae", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=Elapidae&submit=Search", "retrieved": "2026-12-08"},
+  "ency": {"title": "Cobras, Kraits, Seasnakes, Death Adders, and Relatives (Elapidae)", "publisher": "Grzimek's Animal Life Encyclopedia, via Encyclopedia.com", "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/cobras-kraits-seasnakes-death-adders-and-relatives-elapidae", "retrieved": "2026-12-08"},
+  "wiki": {"title": "Elapidae (secondary source)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Elapidae", "retrieved": "2026-11-09"},
+  "unimelb": {"title": "Research thesis on the evolution of Australian elapids and sea snakes", "publisher": "University of Melbourne (Minerva Access)", "url": "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/04d5459b-ae83-5dc7-a5d0-d138bbb5df7c/content", "retrieved": "2026-11-09"}
+ }
+}

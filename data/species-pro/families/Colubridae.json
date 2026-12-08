@@ -1,0 +1,19 @@
+{
+ "family": "Colubridae",
+ "common": "Colubrids",
+ "reviewed": "2026-12-08",
+ "count": {"n": 2210, "text": "2,210 species", "date": "2026-12-08", "src": ["rdb"], "note": "Species found in The Reptile Database for the higher taxon Colubridae on 8 Dec 2026. Some scientists treat large groups inside it (such as the natricines and dipsadines) as families of their own, which gives smaller counts."},
+ "distinctive": {"text": "The largest and most mixed snake family. Most have no hind-limb traces. Many have a Duvernoy's gland behind each eye and grooved teeth at the back of the mouth ('rear-fanged'); most of these are harmless to people, but a few, such as the Boomslang, twig snakes and the Yamakagashi, can give dangerous bites.", "src": ["ency", "wiki"]},
+ "body": {"text": "From about 16 cm to 3.7 m long, usually with wide belly scales and fewer rows of back scales than boas and pythons.", "src": ["ency"]},
+ "habitats": {"text": "On the ground, underground, in trees and in water - different lineages have moved into the same kinds of habitat again and again.", "src": ["ency"]},
+ "distribution": {"text": "Worldwide except Antarctica, the far north of Eurasia and North America, and central and western Australia (where elapids outnumber them).", "src": ["ency"]},
+ "feeding": {"text": "Some eat almost anything; others specialize in fish, frogs, eggs or snails. Constriction has evolved in several lineages, while others simply overpower prey or use mild venom.", "src": ["ency"]},
+ "reproduction": {"text": "Most lay eggs, but many give birth to live young - especially at high latitudes and altitudes. Common kingsnakes average about 10 eggs.", "src": ["ency"]},
+ "evolution": {"text": "Colubrid fossils first appear about 35 million years ago (Lower Oligocene). They spread rapidly in the Miocene, when colubrids, elapids and vipers largely replaced the boa-like snakes. How the genera are related is still debated.", "src": ["ency"]},
+ "not_all": "Family traits are general: colubrids differ hugely in size, diet, venom and whether they lay eggs.",
+ "sources": {
+  "rdb": {"title": "Advanced search: higher taxon Colubridae", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=Colubridae&submit=Search", "retrieved": "2026-12-08"},
+  "ency": {"title": "Colubrids (Colubridae)", "publisher": "Grzimek's Animal Life Encyclopedia, via Encyclopedia.com", "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/colubrids-colubridae", "retrieved": "2026-12-08"},
+  "wiki": {"title": "Colubridae (secondary source)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Colubridae", "retrieved": "2026-11-09"}
+ }
+}

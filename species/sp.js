@@ -96,13 +96,35 @@ cb.textContent=on?'Hide cities':'See cities';cb.setAttribute('aria-pressed',on?'
 }).catch(function(){})})}
 [].forEach.call(document.querySelectorAll('.sp-all[data-all]'),function(b){b.addEventListener('click',function(){var l=b.previousElementSibling,o=!l.classList.contains('sp-open');l.classList.toggle('sp-open',o);b.textContent=o?'Show less':b.dataset.all;b.setAttribute('aria-expanded',o?'true':'false')})});
 var im=document.querySelector('.sp-photo img');
+// v6.79 (Eduardo, 8 Dec: "the species photos when you click them should open right away" / "you should be able to look around
+// when you click a species photo"): it opens at once on the page's own copy (no animation), and the photo can be zoomed
+// (pinch, scroll wheel, double-tap, + / -) and dragged to look around - the same controls as the photo viewer in the app
 if(im){im.style.cursor='zoom-in';im.addEventListener('click',function(){var o=document.createElement('div');o.className='sp-lb';o.setAttribute('role','dialog');
-var big=new Image();big.alt=im.alt;var s0=im.currentSrc||im.src;big.src=s0;
+o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Photo of this snake: pinch, scroll or double-tap to zoom, drag to look around');
+var fr=document.createElement('div');fr.className='sp-lb-f';var ar=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:1.5;fr.style.setProperty('--ar',ar.toFixed(4));
+var big=new Image();big.alt=im.alt;big.draggable=false;var s0=im.currentSrc||im.src;big.src=s0;fr.appendChild(big);
 // F4: the page's own copy shows at once, then the large one, then the largest there is (the original, up to 2048 px)
 if(/\/medium\./.test(s0)){var L=new Image();L.onload=function(){if(document.contains(big))big.src=L.src;var O=new Image();O.onload=function(){if(document.contains(big))big.src=O.src};O.src=s0.replace('/medium.','/original.')};L.src=s0.replace('/medium.','/large.')}
+var zb=document.createElement('div');zb.className='sp-lb-z';zb.innerHTML='<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="0" aria-label="Fit the photo">&#8635;</button>';
+var hint=document.createElement('p');hint.className='sp-lb-h';hint.textContent='Pinch, scroll or double-tap to zoom · drag to look around';
 var x=document.createElement('button');x.type='button';x.className='sp-lb-x';x.textContent='×';x.setAttribute('aria-label','Close');
-o.appendChild(big);o.appendChild(x);document.body.appendChild(o);function close(){o.remove();document.removeEventListener('keydown',k)}function k(e){if(e.key==='Escape')close()}
-o.addEventListener('click',function(e){if(e.target!==big)close()});document.addEventListener('keydown',k)})}
+o.appendChild(fr);o.appendChild(zb);o.appendChild(hint);o.appendChild(x);document.body.appendChild(o);try{x.focus({preventScroll:true})}catch(e){}
+var Z={k:1,x:0,y:0},P={},last=null,pin=null,moved=false,tap=0;
+function ap(an){var w=fr.clientWidth,h=fr.clientHeight,mx=(Z.k-1)*w/2,my=(Z.k-1)*h/2;Z.x=Math.max(-mx,Math.min(mx,Z.x));Z.y=Math.max(-my,Math.min(my,Z.y));
+big.style.transition=an?'transform .18s ease-out':'none';big.style.transform='translate('+Z.x+'px,'+Z.y+'px) scale('+Z.k+')';fr.classList.toggle('zoomed',Z.k>1.01)}
+function zt(k,cx,cy,an){k=Math.max(1,Math.min(6,k));var w=fr.clientWidth,h=fr.clientHeight,ox=cx-w/2,oy=cy-h/2;Z.x=ox-(ox-Z.x)*k/Z.k;Z.y=oy-(oy-Z.y)*k/Z.k;Z.k=k;ap(an)}
+fr.addEventListener('pointerdown',function(e){try{fr.setPointerCapture(e.pointerId)}catch(_){}P[e.pointerId]=[e.clientX,e.clientY];moved=false;var ids=Object.keys(P);
+if(ids.length===2){var a=P[ids[0]],b=P[ids[1]];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:Z.k}}last=[e.clientX,e.clientY]});
+fr.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(P),r=fr.getBoundingClientRect();
+if(ids.length===2&&pin){var a=P[ids[0]],b=P[ids[1]];zt(pin.k*Math.hypot(a[0]-b[0],a[1]-b[1])/pin.d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,false);moved=true}
+else if(ids.length===1&&last&&Z.k>1){Z.x+=e.clientX-last[0];Z.y+=e.clientY-last[1];ap(false);if(Math.abs(e.clientX-last[0])+Math.abs(e.clientY-last[1])>1)moved=true}last=[e.clientX,e.clientY]});
+function up(e){delete P[e.pointerId];if(Object.keys(P).length<2)pin=null;if(!moved&&e.type==='pointerup'){var n=Date.now(),r=fr.getBoundingClientRect();
+if(n-tap<320){if(Z.k>1.01){Z.k=1;Z.x=0;Z.y=0;ap(true)}else zt(2.5,e.clientX-r.left,e.clientY-r.top,true);tap=0}else tap=n}}
+fr.addEventListener('pointerup',up);fr.addEventListener('pointercancel',up);
+fr.addEventListener('wheel',function(e){e.preventDefault();var r=fr.getBoundingClientRect();zt(Z.k*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top,false)},{passive:false});
+zb.addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b)return;var z=b.getAttribute('data-z');if(z==='0'){Z.k=1;Z.x=0;Z.y=0;ap(true)}else zt(Z.k*(z==='in'?1.6:1/1.6),fr.clientWidth/2,fr.clientHeight/2,true)});
+function close(){o.remove();document.removeEventListener('keydown',k);try{im.focus({preventScroll:true})}catch(e){}}function k(e){if(e.key==='Escape')close()}
+o.addEventListener('click',function(e){if(e.target===o||e.target===x||e.target===hint)close()});document.addEventListener('keydown',k)})}
 // no photo built in: find one now - only its best sighting marked Alive (never a dead snake; never a map,
 // range map or drawing)
 var nf=document.querySelector('.sp-nophoto:not(.sp-fossilfig)'),sm=document.querySelector('.sp-main[data-sci]');
@@ -373,12 +395,19 @@ s.innerHTML='<div class="sl-rep-card"><h2>Help make SnakeList better</h2><p>Foun
 '<textarea rows="5" placeholder="What happened, or what would you change?" aria-label="Your message"></textarea><p class="sl-rep-note" aria-live="polite"></p>'+
 '<div class="sl-rep-acts"><button type="button" class="no">Cancel</button><button type="button" class="go">Send</button></div></div>';
 document.body.appendChild(s);var t=s.querySelector('textarea'),n=s.querySelector('.sl-rep-note');
-function open(){s.classList.add('open');n.textContent='';setTimeout(function(){t.focus()},30)}function close(){s.classList.remove('open');try{b.focus()}catch(e){}}
+var h2=s.querySelector('h2'),p1=s.querySelector('.sl-rep-card>p'),H0=h2.textContent,P0=p1.textContent,K=s.querySelector('.sl-rep-kinds');
+function open(){s.classList.add('open');n.textContent='';setTimeout(function(){t.focus()},30)}function close(){s.classList.remove('open');h2.textContent=H0;p1.textContent=P0;K.hidden=false;if(kind==='Photo')kind='Bug';try{b.focus()}catch(e){}}
+// v6.79 (Eduardo, 8 Dec): a species with no photo has "Have a photo? Send it to SnakeList" - the same form, filled in for that snake
+window.SL_PAGE_REPORT=function(k,txt,title,sub){kind=k||'Other';K.hidden=kind==='Photo';[].forEach.call(s.querySelectorAll('.sl-rep-kinds button'),function(y){y.classList.toggle('on',y.getAttribute('data-kind')===kind)});
+if(title)h2.textContent=title;if(sub)p1.textContent=sub;open();t.value=txt||''};
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.fg-sendph');if(!x)return;var nm=x.getAttribute('data-name')||'this snake';
+window.SL_PAGE_REPORT('Photo','I have a photo of '+nm+' that SnakeList could use.\n\nWhere and when I took it: \nI took this photo myself, or I have the right to share it (yes / no): \nName to credit with the photo: \n\n(Attach the photo to the email that opens.)',
+'Send a photo to SnakeList','SnakeList has no photo of '+nm+' yet. Write a few words, press Send, then attach your photo to the email - it goes to the SnakeList creator, who checks every photo before using it.')});
 b.addEventListener('click',open);s.querySelector('.no').addEventListener('click',close);s.addEventListener('click',function(e){if(e.target===s)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.classList.contains('open'))close()});
 [].forEach.call(s.querySelectorAll('.sl-rep-kinds button'),function(x){x.addEventListener('click',function(){kind=x.getAttribute('data-kind');[].forEach.call(s.querySelectorAll('.sl-rep-kinds button'),function(y){y.classList.toggle('on',y===x)})})});
 s.querySelector('.go').addEventListener('click',function(){var m=t.value.trim();if(!m){n.textContent='Write a few words first.';t.focus();return}
-var subj='SnakeList '+(kind==='Bug'?'bug report':kind==='Idea'?'idea':'message')+': '+m.split('\n')[0].slice(0,60);
+var subj='SnakeList '+(kind==='Bug'?'bug report':kind==='Idea'?'idea':kind==='Photo'?'photo':'message')+': '+m.split('\n')[0].slice(0,60);
 var body=m+'\n\n---\nType: '+kind+'\nPage: '+location.href+'\nScreen: '+innerWidth+'x'+innerHeight+'\nBrowser: '+navigator.userAgent;
 var mail='mailto:'+INBOX+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);try{window.open(mail,'_blank')}catch(e){}
 n.innerHTML='Your email app should open with it ready to send. If it didn’t, <a href="'+mail+'" target="_blank" rel="noopener">tap here to send it</a>.'})})();

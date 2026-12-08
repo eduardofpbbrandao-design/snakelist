@@ -1,0 +1,18 @@
+{
+ "family": "Pythonidae",
+ "common": "Pythons",
+ "reviewed": "2026-12-08",
+ "count": {"n": 38, "text": "38 species", "date": "2026-12-08", "src": ["rdb"], "note": "Species found in The Reptile Database for the higher taxon Pythonidae on 8 Dec 2026. Counts change as species are described or split."},
+ "distinctive": {"text": "Non-venomous constrictors. They keep tiny traces of a pelvis and claw-like spurs beside the vent (usually larger in males, used in courtship), and many have heat-sensing pits in the centre of their lip scales.", "src": ["ency"]},
+ "body": {"text": "From about 0.5 m to 10.1 m long and from 0.14 kg to 145 kg; only three species are recorded as exceeding 6.1 m.", "src": ["ency"]},
+ "habitats": {"text": "Deserts, wetlands, open woodland, savanna, rocky slopes and rainforest. Some are aquatic for part of the year, and the Green Tree Python is tree-living with a prehensile tail.", "src": ["ency"]},
+ "distribution": {"text": "Sub-Saharan Africa, southern and Southeast Asia, south-eastern China, Indonesia, the Philippines, New Guinea and Australia. There are no pythons in the Western Hemisphere.", "src": ["ency"]},
+ "feeding": {"text": "Mainly ambush hunters of vertebrates. Small pythons eat many lizards; mammals become more important as they grow. A few genera regularly eat other snakes.", "src": ["ency"]},
+ "reproduction": {"text": "All pythons lay eggs. Females coil around the clutch until it hatches, and some raise their temperature by rhythmic 'shivering' muscle contractions to warm the eggs.", "src": ["ency"]},
+ "evolution": {"text": "Pythons probably evolved in the Australo-Papuan region; their sister group is the boas (Boidae). Few fossils can be identified as pythons - Miocene fossils from Australia are placed in Liasis and Morelia.", "src": ["ency"]},
+ "not_all": "Family traits are general: individual pythons differ greatly in size, habitat and diet.",
+ "sources": {
+  "rdb": {"title": "Advanced search: higher taxon Pythonidae", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=Pythonidae&submit=Search", "retrieved": "2026-12-08"},
+  "ency": {"title": "Pythons (Pythonidae)", "publisher": "Grzimek's Animal Life Encyclopedia, via Encyclopedia.com", "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/pythons-pythonidae", "retrieved": "2026-12-08"}
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "id": "lampropeltis-californiae",
+ "reviewed": "2026-12-08",
+ "review_status": "Researched 8 Dec 2026 from the sources listed; waiting for a second check before the design goes to every species.",
+ "hero_fact": {"text": "It eats other snakes - rattlesnakes included - and proteins in its blood neutralize rattlesnake venom.", "src": ["caherps"]},
+ "overview": [
+  {"text": "The California Kingsnake is a powerful, non-venomous constrictor of the south-western United States and north-western Mexico. It is found almost everywhere in California except the damp redwood coast, the Great Basin desert and the high mountains.", "src": ["caherps", "rdb"]},
+  {"text": "It eats almost any animal it can overpower - rodents, lizards, birds and eggs, frogs, and other snakes, including rattlesnakes, whose venom is neutralized by proteins in its blood.", "src": ["caherps"]},
+  {"text": "Most are boldly banded in black or brown and white or pale yellow, but some populations are striped or have other patterns. Outside its home range it has become a serious invasive predator on the Canary Island of Gran Canaria.", "src": ["caherps", "rdb", "pubmed"]}
+ ],
+ "quick": {
+  "typical_length": {"text": "Mostly 76-107 cm; rarely over 122 cm", "src": ["caherps"]},
+  "max_length": {"text": "About 200 cm (published maximum)", "src": ["rdb"]},
+  "mass": null,
+  "lifespan": null,
+  "diet": {"text": "Rodents, lizards, snakes (incl. rattlesnakes), birds, eggs, frogs", "src": ["caherps"]},
+  "habitat": {"text": "Forest, woodland, chaparral, grassland, desert, farmland and suburbs", "src": ["caherps"]},
+  "activity": {"text": "By day in cool weather; at dusk and night when hot", "src": ["caherps"]},
+  "reproduction": {"text": "Lays eggs: 3-24 per clutch (often 8-10)", "src": ["caherps"]},
+  "venom": {"text": "Non-venomous constrictor", "src": ["caherps"]},
+  "distribution": {"text": "SW USA and NW Mexico; introduced on Gran Canaria", "src": ["rdb"]}
+ },
+ "records": {
+  "largest": {"kind": "published_max", "length": "About 200 cm", "weight": null, "location": null, "year": null,
+   "circumstances": "The maximum given by Stebbins (2003), as quoted by the Reptile Database. Most adults are far smaller: CaliforniaHerps says they seldom exceed 122 cm.", "src": ["rdb", "caherps"]},
+  "smallest": {"kind": "typical", "length": "About 30.5 cm", "stage": "Hatchling", "location": null, "year": null,
+   "note": "A typical hatchling size, not a record for the smallest individual. No smallest-individual record is documented.", "src": ["caherps"]},
+  "sexual": null,
+  "other": [
+  ]
+ },
+ "sections": {
+  "appearance": [
+   {"label": "Body", "text": "Smooth, shiny, unkeeled scales; the head is barely wider than the neck.", "src": ["caherps"]},
+   {"label": "Banded form", "text": "The usual form has alternating black or brown and white or pale yellow bands that continue onto the belly, where the light bands are wider.", "src": ["caherps"]},
+   {"label": "Geographic variation", "text": "In coastal southern California some have a pale stripe down the back instead of bands; in the northern San Joaquin and southern Sacramento valleys some are unbanded with a dark belly; in coastal Los Angeles County some are dark-bellied with many bands; desert snakes have dark black bands with narrow bright white ones.", "src": ["caherps"]}
+  ],
+  "distribution": [
+   {"label": "Native range", "text": "USA (California, southern Oregon, western and southern Nevada, southern Utah, Arizona) and Mexico (Baja California, Sonora). CaliforniaHerps also lists extreme south-western Colorado and the islands of Baja California. The type locality is 'California', later restricted to Fresno.", "src": ["rdb", "caherps"]},
+   {"label": "Introduced", "text": "Introduced to Gran Canaria in the Canary Islands, where it has spread and preys on the island's native reptiles.", "src": ["rdb", "pubmed", "lifelamp"]}
+  ],
+  "habitat": [
+   {"text": "Very varied: forest, woodland, chaparral, grassland, marshes, farmland, ranches, deserts and brushy suburbs.", "src": ["caherps"]}
+  ],
+  "diet": [
+   {"text": "Rodents and other small mammals, lizards and their eggs, snakes (including rattlesnakes) and their eggs, turtle eggs and hatchlings, frogs, salamanders, birds with their eggs and chicks, and large invertebrates.", "src": ["caherps"]},
+   {"label": "Constriction", "text": "A powerful constrictor that coils tightly around its prey.", "src": ["caherps"]}
+  ],
+  "venom": [
+   {"label": "Venom", "text": "Not venomous and not dangerous to people.", "src": ["caherps"]},
+   {"label": "Venom resistance", "text": "Proteins in its blood neutralize rattlesnake venom, so it can eat rattlesnakes.", "src": ["caherps"]},
+   {"label": "Defence", "text": "Usually not aggressive. When disturbed it may vibrate its tail, hiss, roll into a ball with its head hidden, and release a foul-smelling musk from its vent.", "src": ["caherps"]}
+  ],
+  "reproduction": [
+   {"label": "Breeding", "text": "Mating usually takes place a few weeks after it comes out of hibernation. Females lay eggs about six weeks later, generally between May and August.", "src": ["caherps"]},
+   {"label": "Eggs", "text": "3 to 24 eggs per clutch, probably 8 to 10 on average. They hatch after 6 weeks to 2 months, faster in warm weather.", "src": ["caherps"]},
+   {"label": "Growth", "text": "Hatchlings are about 30.5 cm long; kingsnakes mature at 3 to 4 years.", "src": ["caherps"]}
+  ],
+  "conservation": [
+   {"label": "California", "text": "No special status: it is not on California's Special Animals List.", "src": ["caherps"]},
+   {"label": "As an invader", "text": "On Gran Canaria it is the problem, not the victim: a 2021 study found far fewer native reptiles where it has spread - over 90% fewer Gran Canaria giant lizards, over 80% fewer Gran Canaria skinks and over 50% fewer Boettger's wall geckos than in uninvaded sites. An EU LIFE project has worked to control it.", "src": ["pubmed", "lifelamp"]}
+  ],
+  "behaviour": [
+   {"label": "Daily activity", "text": "Active in daylight in cool weather, and at dawn, dusk and night when it is hot.", "src": ["caherps"]},
+   {"label": "Snake eater", "text": "It hunts and eats other snakes, including venomous rattlesnakes.", "src": ["caherps"]}
+  ],
+  "facts": [
+   {"text": "It eats rattlesnakes, and proteins in its blood neutralize their venom.", "src": ["caherps"]},
+   {"text": "Some populations are striped instead of banded - in coastal southern California.", "src": ["caherps"]},
+   {"text": "On Gran Canaria, where it was introduced, giant lizards are over 90% fewer in the areas it has invaded.", "src": ["pubmed"]},
+   {"text": "It was treated as a subspecies of the Common Kingsnake until Pyron & Burbrink (2009) raised it to a full species.", "src": ["caherps", "rdb"]},
+   {"text": "A single specimen is the only one known of a closely related kingsnake from Santa Catalina Island (L. catalinensis).", "src": ["rdb"]}
+  ],
+  "culture": []
+ },
+ "iucn": {"code": "LC", "year": null, "src": ["gbif-iucn"]},
+ "taxonomy": {
+  "original": "Coluber (Ophis) californiae Blainville, 1835",
+  "synonyms": [["Ophibolus boylii", "Baird & Girard, 1853"], ["Coronella californiae", "Duméril, Bibron & Duméril, 1854"], ["Lampropeltis nitida", "Van Denburgh, 1895"], ["Lampropeltis getulus yumensis", "Blanchard, 1919"], ["Lampropeltis getula californiae", "Crother, 2000"], ["Lampropeltis californiae", "Pyron & Burbrink, 2009"]],
+  "changes": [
+   {"text": "Long treated as a subspecies of the Common Kingsnake (Lampropeltis getula californiae); Pyron & Burbrink (2009) raised it to a full species.", "src": ["caherps", "rdb"]},
+   {"text": "Harrington & Burbrink (2022) suggested three lineages in the L. getula complex but drew no taxonomic conclusions.", "src": ["caherps"]}
+  ],
+  "src": ["rdb"]
+ },
+ "naming": {"described_by": "Henri Marie Ducrotay de Blainville", "author": "Blainville", "year": 1835, "type_locality": "'California' - restricted to Fresno, California, by Schmidt (1953)", "etymology": "californiae: 'of California', after the type locality.", "common_names": "California Kingsnake", "src": ["rdb"]},
+ "elevation": {"text": "Sea level to 2,164 m (7,100 ft)", "src": ["caherps"]},
+ "native": "Native to the USA and Mexico; introduced on Gran Canaria (Spain).",
+ "similar": [
+  {"id": "lampropeltis-zonata", "text": "Listed as a similar species by CaliforniaHerps.", "src": ["caherps"]},
+  {"id": "rhinocheilus-lecontei", "text": "Listed as a similar species by CaliforniaHerps.", "src": ["caherps"]},
+  {"id": "lampropeltis-getula", "text": "The Common Kingsnake, which it was a subspecies of until 2009.", "src": ["caherps", "rdb"]}
+ ],
+ "sources": {
+  "caherps": {"title": "California Kingsnake - Lampropeltis californiae", "publisher": "CaliforniaHerps.com", "url": "https://californiaherps.com/snakes/pages/l.californiae.html", "retrieved": "2026-12-08"},
+  "rdb": {"title": "Lampropeltis californiae (Blainville, 1835)", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/species?genus=Lampropeltis&species=californiae", "retrieved": "2026-12-08"},
+  "pubmed": {"title": "Piquet & López-Darias (2021), Invasive snake causes massive reduction of all endemic herpetofauna on Gran Canaria", "publisher": "Proceedings of the Royal Society B (PubMed record)", "url": "https://pubmed.ncbi.nlm.nih.gov/34875190", "retrieved": "2026-12-08"},
+  "lifelamp": {"title": "LIFE+ Lampropeltis: project summary", "publisher": "LIFE+ Lampropeltis project", "url": "https://www.lifelampropeltis.com/images/pdf/Summary_Project.pdf", "retrieved": "2026-11-11"},
+  "gbif-iucn": {"title": "IUCN Red List category for Lampropeltis californiae (IUCN taxon 67662524), as published in the IUCN dataset on GBIF", "publisher": "IUCN Red List via GBIF", "url": "https://api.gbif.org/v1/species/8170369/iucnRedListCategory", "retrieved": "2026-12-08"}
+ }
+}
