@@ -36202,10 +36202,13 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
 /* v6.79 (Eduardo: "make the panel at the top of the map also be transferred to 3d panel"): the 3D panel's buttons sit in one
    light toolbar at the top of the view, in the same look as the map's toolbar (H5): a light bar with a thin border, plain
    outlined buttons, the chosen one filled green (#2c7a57) - instead of separate dark floating pills. Same buttons, same places. */
-.sl3d-ov .sp3d-stage>.sp3d-bar { left: 0; top: 0; padding: 8px 10px; box-sizing: border-box; background: var(--card); border: 1px solid var(--line); border-width: 0 1px 1px 0;
-  border-radius: 0 0 14px 0; box-shadow: 0 2px 10px rgba(0,0,0,.10); }
-.sl3d-ov .sp3d-stage.sp3d-lay>.sp3d-bar { top: 0; }
-.sl3d-ov .sp3d-stage>.sp3d-hdb { top: 0; right: 0; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-width: 0 0 1px 1px; border-radius: 0 0 0 14px; box-shadow: 0 2px 10px rgba(0,0,0,.10); }
+.sl3d-ov .sp3d-stage>.sp3d-bar, .sl3d-ov .sp3d-stage.sp3d-lay>.sp3d-bar { left: 0; top: 0; right: 0 !important; padding: 7px 10px; box-sizing: border-box; background: var(--card);
+  border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,.10); align-items: center; }
+/* one row: Show more at the end of it (its open extras wrap onto a row inside the same bar); Compare photo / See countries
+   right-aligned in the same bar (they stay their own element: room is kept for them on the right) */
+.sl3d-ov .sp3d-stage>.sp3d-bar>.sp3d-br { display: none; }
+.sl3d-ov .sp3d-stage:has(>.sp3d-hdb)>.sp3d-bar { padding-right: calc(var(--sl3d-hdbw, 290px) + 14px); }
+.sl3d-ov .sp3d-stage>.sp3d-hdb { top: 10px; right: 10px; padding: 0; background: none; border: 0; box-shadow: none; z-index: 5; }
 .sl3d-ov .sp3d-stage .sp3d-b, .sl3d-ov .sp3d-stage .sp3d-hb, .sl3d-ov .sp3d-stage>.sp3d-bar>.sp3d-seg { background: transparent; border: 1px solid var(--line); color: var(--text);
   box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .sl3d-ov .sp3d-stage .sp3d-b:hover, .sl3d-ov .sp3d-stage .sp3d-hb:hover { background: var(--tag, rgba(0,0,0,.05)); border-color: #57ab45; color: var(--text); }
@@ -36217,7 +36220,8 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
 .sl3d-ov .sp3d-stage>.sp3d-bar>.sp3d-hdb { background: none; border: 0; padding: 0; box-shadow: none; }
 /* phones: no solid panel over the small view (it hid a third of it) - the same light chips, each on its own, like the map's phone toolbar chips */
 @media (max-width: 640px) {
-  .sl3d-ov .sp3d-stage>.sp3d-bar, .sl3d-ov .sp3d-stage>.sp3d-hdb { background: none; border: 0; box-shadow: none; padding: 8px; }
+  .sl3d-ov .sp3d-stage>.sp3d-bar, .sl3d-ov .sp3d-stage.sp3d-lay>.sp3d-bar, .sl3d-ov .sp3d-stage>.sp3d-hdb { background: none; border: 0; box-shadow: none; padding: 8px; }
+  .sl3d-ov .sp3d-stage>.sp3d-bar>.sp3d-br { display: block; }
   .sl3d-ov .sp3d-stage .sp3d-b, .sl3d-ov .sp3d-stage .sp3d-hb, .sl3d-ov .sp3d-stage>.sp3d-bar>.sp3d-seg, .sl3d-ov .sp3d-stage .sp3d-b.sp3d-morebtn { background: var(--card); box-shadow: 0 1px 6px rgba(0,0,0,.18); }
   .sl3d-ov .sp3d-stage>.sp3d-bar>.sp3d-seg>.sp3d-b:not([aria-pressed="true"]) { background: transparent; box-shadow: none; }
 }
