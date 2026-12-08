@@ -945,11 +945,11 @@ So this work stays on branch `claude/bold-ramanujan-io9p7a` (not `main`) and is 
 | OV2 | Cabin: entrance freeze root cause, FPS, adaptive quality, new cosy look, presents | in progress | |
 | OV3 | Opening video private preview (control in the test build only) | in progress | |
 | OV4 | Mobile layouts 320-430/tablet, Filters bottom sheet, calm filter colours, design system, compact map panel | in progress | |
-| OV5 | Favicon set (16-512, SVG master, Christmas variant) + Santa hat redesign | in progress | |
-| OV6 | Sightings: triangle removed, simple Add Sighting, journal, shared map, map Sightings button | in progress | |
-| OV7 | iNaturalist licences: only CC0 / CC BY, credits, audit, obscured locations | in progress | |
-| OV8 | Species pages redesign + sourced content | to do (after first wave) | |
-| OV9 | All other pages inspected + fixed | to do (after first wave) | |
+| OV5 | Favicon set (16-512, SVG master, Christmas variant) + Santa hat redesign | done on work branch (tests: favicons-v698 31/31, xmas-h12-h15, christmas-r4 77/77, festival-logos 55/0) | `docs/quality/branding.md`, `docs/evidence/branding-v698/` (BR rows) |
+| OV6 | Sightings: triangle removed, simple Add Sighting, journal, shared map, map Sightings button | done on work branch (sightings-v698 100/0 after merge; older sightings suites unchanged vs before) - map button hands over via an in-map bar | `docs/quality/sightings.md`, `docs/evidence/sightings-v698/` |
+| OV7 | iNaturalist licences: only CC0 / CC BY, credits, audit, obscured locations | done on work branch (licence-photos all pass after merge); 1,269 species photos hidden (Has photo 3,050 -> 1,780); 85 photos unconfirmable; 24 style images of unknown origin need Eduardo's decision | `docs/quality/licence.md`, `docs/licence/PHOTO-AUDIT.md`, `docs/evidence/licence-v698/` (LC rows) |
+| OV8 | Species pages redesign + sourced content | in progress | |
+| OV9 | All other pages inspected + fixed | in progress | |
 | OV10 | 3D accuracy | to do (later) | |
 
 ## 8 Dec - Photo licences (LC rows, overhaul helper; not yet merged / versioned)
