@@ -943,15 +943,15 @@ So this work stays on branch `claude/bold-ramanujan-io9p7a` (not `main`) and is 
 | # | Area | Status | Evidence |
 |---|------|--------|----------|
 | OV1 | Loading speed + opening (lag, refresh, CLS, no popups in opening) | in progress | baseline `docs/evidence/perf-v698/before.json` (phone usable 24.9 s, CLS 9.69, TBT 4.4 s) |
-| OV2 | Cabin: entrance freeze root cause, FPS, adaptive quality, new cosy look, presents | in progress | |
-| OV3 | Opening video private preview (control in the test build only) | in progress | |
-| OV4 | Mobile layouts 320-430/tablet, Filters bottom sheet, calm filter colours, design system, compact map panel | in progress | |
+| OV2 | Cabin: entrance freeze root cause, FPS, adaptive quality, new cosy look, presents | done on work branch (test build only): root cause = shaders compiling mid-walk, now prepared before the walk; adaptive quality + 2D fallback; v2 look (presents, garland, stockings, firelight). Draw calls desktop ~300, phone 215. cabin-v698 + cabin-3d pass | `docs/quality/cabin.md`, `docs/evidence/cabin-v698/` |
+| OV3 | Opening video private preview (control in the test build only) | done in the claude.ai test build only (pill "Opening video preview (private)"); NOT published - waiting for Eduardo to approve | 74.3 s, 1080p; tests/video-preview-artifact.js |
+| OV4 | Mobile layouts 320-430/tablet, Filters bottom sheet, calm filter colours, design system, compact map panel | done on work branch (test build only): Filters sheet, phone bottom nav, map toolbar fold, calm selected-chip colour; shell-v698 passes at 320/375/390/430 | `docs/quality/shell.md`, `docs/evidence/shell-v698/` |
 | OV5 | Favicon set (16-512, SVG master, Christmas variant) + Santa hat redesign | done on work branch (tests: favicons-v698 31/31, xmas-h12-h15, christmas-r4 77/77, festival-logos 55/0) | `docs/quality/branding.md`, `docs/evidence/branding-v698/` (BR rows) |
 | OV6 | Sightings: triangle removed, simple Add Sighting, journal, shared map, map Sightings button | done on work branch (sightings-v698 100/0 after merge; older sightings suites unchanged vs before) - map button hands over via an in-map bar | `docs/quality/sightings.md`, `docs/evidence/sightings-v698/` |
 | OV7 | iNaturalist licences: only CC0 / CC BY, credits, audit, obscured locations | done on work branch (licence-photos all pass after merge); 1,269 species photos hidden (Has photo 3,050 -> 1,780); 85 photos unconfirmable; 24 style images of unknown origin need Eduardo's decision | `docs/quality/licence.md`, `docs/licence/PHOTO-AUDIT.md`, `docs/evidence/licence-v698/` (LC rows) |
-| OV8 | Species pages redesign + sourced content | done on helper branch (not merged): 4,268 pages in the new card layout with sticky contents / phone jump menu, 21 topic cards from local sourced data only, "Not yet documented" card; species-v698 178/0, species-v679 247/0, licence-photos 38/0, data-seo unchanged (pre-existing about-page fail) | `docs/quality/species.md`, `docs/evidence/species-v698/` |
-| OV9 | All other pages inspected + fixed | in progress | |
-| OV10 | 3D accuracy | to do (later) | |
+| OV8 | Species pages redesign + sourced content | done on work branch (merged; test build only): 4,268 pages in card layout with contents list; "Not yet documented" cards where no source; species-v698 178/0 | `docs/quality/species.md`, `docs/evidence/species-v698/` |
+| OV9 | All other pages inspected + fixed | done on work branch (test build only): 6 fixes (tour tip text, tour photo credit, 3D toolbar 38% -> 19% of phone view, sign-in at 320 px, events "Started", About Snakes menu); 0 dead links of 4,895 + 274 checked | `docs/quality/pages.md`, `docs/evidence/pages-v698/` |
+| OV10 | 3D accuracy | not started - left for the next session | |
 
 ## 8 Dec - Photo licences (LC rows, overhaul helper; not yet merged / versioned)
 | ID | Request | Status | Evidence |
