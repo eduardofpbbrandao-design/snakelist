@@ -649,7 +649,8 @@ CLAUDE_CHECKS = [
     ("b", "= window.SL_PAGE_URL(", True),
     ("b", "var inClaude = !!(", True),
     ("b", "if (a.failed) { factsFail(", False),                         # Following tab facts: the snapshot answers here, so the normal messages
-    ("b", "'<li class=\"fp-wait\">' + why + (", False),                # Following tab: Retry button (as on the website)                                  # design preview: species links open snakelist.com           # design preview: species page opens on snakelist.com
+    ("b", "'<li class=\"fp-wait\">' + why + (", False),
+    ("a", ') return;\n  var grid = document.getElementById("grid"); if (!grid) return;', True),  # "Send a photo" button on cards with no photo: snakelist.com only (its form sends online)                # Following tab: Retry button (as on the website)                                  # design preview: species links open snakelist.com           # design preview: species page opens on snakelist.com
 ]
 CHECK = "window.claude && window.claude.use"
 

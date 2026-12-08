@@ -525,32 +525,32 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 
 | # | Request (Eduardo's words, shortened) | Who | Status |
 |---|---|---|---|
-| R1 | "don't let the snow ever go on top of buttons covering them" | main | BUILT: the whole-page snow leaves a gap behind every button/link/tab (measured: 0 snow pixels behind buttons at 1400/1024/390 px) |
-| R2 | "make the opening not refresh during it" | home helper | BUILT: decorations stay above the opening clip (it looked like a reload) |
-| R3 | Settings: always start from the opening or from the photo, with a test | home helper | BUILT: Settings > Display "When SnakeList opens" + Test |
-| R4 | A filter button's clicked colour should be its colour always | home helper | BUILT: every filter chip always shows its own colour; active = tick + ring |
-| R5 | New species always say when found | home helper | BUILT: "New species · described Feb 2026" |
-| R6 | No pop-up effect on species filters / filter buttons | home helper | BUILT: no lift/pop on chips |
-| R7 | Species photos open right away when clicked | species helper | BUILT: opens instantly with zoom + pan (SP rows) |
-| R8 | Species page panel: "3D" not "Explore in 3D"; Want to see as a star on the picture like the homepage | species helper | BUILT |
-| R9 | Species pages: sentences centred; the info panel next to the image, not on top | species helper | BUILT |
-| R10 | No photo -> button to send a photo to the creator | species helper | BUILT: "Have a photo? Send it to SnakeList" opens the report form |
+| R1 | "don't let the snow ever go on top of buttons covering them" | main | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: the whole-page snow leaves a gap behind every button/link/tab (measured: 0 snow pixels behind buttons at 1400/1024/390 px) |
+| R2 | "make the opening not refresh during it" | home helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: decorations stay above the opening clip (it looked like a reload) |
+| R3 | Settings: always start from the opening or from the photo, with a test | home helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: Settings > Display "When SnakeList opens" + Test |
+| R4 | A filter button's clicked colour should be its colour always | home helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: every filter chip always shows its own colour; active = tick + ring |
+| R5 | New species always say when found | home helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: "New species · described Feb 2026" |
+| R6 | No pop-up effect on species filters / filter buttons | home helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: no lift/pop on chips |
+| R7 | Species photos open right away when clicked | species helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: opens instantly with zoom + pan (SP rows) |
+| R8 | Species page panel: "3D" not "Explore in 3D"; Want to see as a star on the picture like the homepage | species helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT |
+| R9 | Species pages: sentences centred; the info panel next to the image, not on top | species helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT |
+| R10 | No photo -> button to send a photo to the creator | species helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: "Have a photo? Send it to SnakeList" opens the report form |
 | R11 | Opening a present: shaking sound, then click/drag 3 times | cabin helper | IN PROGRESS |
 | R12 | Christmas Cabin rebuilt in a stylized 3D game look (long spec) | cabin helper | IN PROGRESS |
 | R13 | Fullscreen in the Cabin | cabin helper | IN PROGRESS |
 | R14 | 3D map: sightings as markers, not dots; 3D map less laggy | map helper | IN PROGRESS |
-| R15 | Look around (zoom/pan) when you click a species photo | species helper | BUILT |
+| R15 | Look around (zoom/pan) when you click a species photo | species helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT |
 | R16 | Sighting panel wider/bigger on laptops and computers (keep phone one) | map helper | IN PROGRESS |
 | R17 | Sightings a tab instead of a button | sightings helper (+ map) | TO DO (wave 2) |
-| R18 | "countdown on the left side not center" | main | BUILT: on wider screens the clock now sits under the title on the left (like phones) |
-| R19 | Species pages completely redesigned (long spec) - 5 example species first, then all | species helper | BUILT for the 5 examples (template ready; whole catalog waits for Eduardo to see them); comparison tool + galleries NOT DONE |
-| R20 | Pop-up effect of the buttons below the countdown much smaller | main | BUILT: 1 px lift, no growing |
+| R18 | "countdown on the left side not center" | main | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: on wider screens the clock now sits under the title on the left (like phones) |
+| R19 | Species pages completely redesigned (long spec) - 5 example species first, then all | species helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT for the 5 examples (template ready; whole catalog waits for Eduardo to see them); comparison tool + galleries NOT DONE |
+| R20 | Pop-up effect of the buttons below the countdown much smaller | main | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: 1 px lift, no growing |
 | R21 | Map sightings switch -> just a button | map helper | IN PROGRESS |
 | R22 | Map buttons (Bookmarks etc.) with a border like the Filters button | map helper | IN PROGRESS |
 | R23 | Map Filters = the new homepage filters; "See it in spot" shows exactly where the photo was taken | map helper | IN PROGRESS |
 | R24 | Favourite button on sighting cards (and homepage) -> Favourite sightings in the Sightings tab | sightings helper | TO DO (wave 2) |
 | R25 | Sightings tab with its own tabs: map sightings, favourites, SnakeList community sightings, My sightings with a posting form + photo from gallery | sightings helper | TO DO (wave 2) |
-| R26 | Mark seen / See more info / 3D buttons less tall | species helper | BUILT: 32 px buttons |
+| R26 | Mark seen / See more info / 3D buttons less tall | species helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: 32 px buttons |
 | R27 | 3D: the view must not move with the snake when the user doesn't move ("told you 5 times") | 3D helper | TO DO (wave 2) |
 | R28 | 3D snakes more realistic per species: head shape, scale size... | 3D helper | TO DO (wave 2) |
 | R29 | 3D fullscreen button bigger | 3D helper | TO DO (wave 2) |
@@ -562,11 +562,11 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 | R35 | Modes that don't go together hide each other (e.g. Sightings vs Near me), everywhere | map helper | IN PROGRESS |
 | R36 | Map "See near me" doesn't scroll you down to the panel | map helper | IN PROGRESS |
 | R37 | Bookmark in the map with the checklist -> say "go to the checklist to add" instead of nothing | map helper | IN PROGRESS |
-| R38 | Bookmarks button at the top right bigger in the checklist | home helper | BUILT: labelled 48 px Bookmarks pill |
+| R38 | Bookmarks button at the top right bigger in the checklist | home helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: labelled 48 px Bookmarks pill |
 | R39 | Search: no auto-doing things (Tab hint like Google); search countries/states/cities/people/places = same results as filters; truer answers | home helper | PARTLY: no auto-rewrite, Tab hint, places = same as filters; people names in sightings waits for the sightings system |
-| R40 | Christmas Cabin button below the countdown uses the Cabin's tree logo | main | BUILT |
-| R41 | Christmas lights on top of the countdown | main | BUILT: coloured bulb string, a few twinkle (still with reduced motion) |
-| R42 | Clicking the countdown: those lights replace the top lights; presents bigger and more; clicking them -> Cabin to open an Easter-egg present | main + cabin helper | BUILT (Events window part); Cabin surprise present: cabin helper |
+| R40 | Christmas Cabin button below the countdown uses the Cabin's tree logo | main | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT |
+| R41 | Christmas lights on top of the countdown | main | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT: coloured bulb string, a few twinkle (still with reduced motion) |
+| R42 | Clicking the countdown: those lights replace the top lights; presents bigger and more; clicking them -> Cabin to open an Easter-egg present | main + cabin helper | LIVE v6.79 (snakelist.com + artifact, 8 Dec; tests: species-v679, home-search-v679, map, click-effects, poor-connection, christmas-r4, cabin-v672, xmas-h12-h15 pass; events 2 old fails, mobile 1 old flaky fail) - BUILT (Events window part); Cabin surprise present: cabin helper |
 | R43 | Secret SnakeList Easter eggs around the site; find them all -> a really good award | achievements helper | TO DO (wave 2) |
 | R44 | Opened presents appear unwrapped | cabin helper | IN PROGRESS |
 | R45 | Achievements rebuilt from scratch (long spec), keep all earned data | achievements helper | TO DO (wave 2) |
