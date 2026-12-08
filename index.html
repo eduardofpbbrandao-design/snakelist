@@ -51,6 +51,9 @@ var DEFS=[
   live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
  {key:"newyear",label:"New Year 2026–27",about:"New Year theme, countdown to midnight in your time zone, fireworks, the midnight moment",
   live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
+ // events/festivals.js: the 2027 small festivals before their dates (PREVIEW labels, nothing awarded) + the events calendar
+ {key:"festivals",label:"2027 festivals",about:"Three Kings Day, Lunar New Year (Year of the Goat), Carnival, St Patrick's Day and Easter: each festival's banner and panel before its dates (labelled PREVIEW, nothing is awarded) and the events calendar",
+  live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
  {key:"opening",label:"New opening",about:"The opening as a poster collage",
   apply:function(v){try{var ss=W.sessionStorage;if(v){if(!/[?&]opening=/.test(L.search)&&!ss.getItem("sl-opening-style"))ss.setItem("sl-opening-style","collage")}else if(ss.getItem("sl-opening-style")==="collage")ss.removeItem("sl-opening-style")}catch(e){}},
   live:function(){return true}},
@@ -119,12 +122,12 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 <script>(function(){try{var K="sl-art-preview-events",L=location,S=window.localStorage,m=/[?&]preview=([^&#]*)/.exec(L.search),on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
-on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"1c71d38703",p=d.head||h;
+on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"ee805406a2",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
-["config","advent-logic","core","art","countdown","advent","achievements","subscribe","cursor","newyear"].forEach(function(n){js(n)})}
+["config","advent-logic","core","art","countdown","advent","achievements","subscribe","cursor","newyear","festival-dates","festivals"].forEach(function(n){js(n)})}
 window.SL_EV_PREVIEW_LOAD=function(){if(window.SL_EV)return!!window.SL_EV.on;full();return true};
 if(on){full();return}
 // someone who took part in the Christmas event (progress kept in this browser): its modules keep loading after it ends -
@@ -136,8 +139,9 @@ var ran=0;function start(){if(ran)return;ran=1;
 try{t+=+S.getItem("sl-ev-skew")||0}catch(e){}
 if(!C||!C.publicCountdown||window.SL_EV)return;
 x=C.xmasPublic&&(C.events||[]).filter(function(e){return e.id==="xmas2026"})[0];
-if(!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M})&&!(x&&t>=Date.parse(x.start)-M&&had()))return;
-window.SL_EV={on:false,pub:true,root:root,js:js};h.classList.add("sl-ev-pub");css();["core","art","countdown"].forEach(function(n){js(n)})})})()}
+var fw=C.festivalsPublic!==false&&(C.events||[]).some(function(e){return e.festival&&t>=Date.parse(e.start)-7*864e5&&t<Date.parse(e.end)+M/2});
+if(!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M})&&!(x&&t>=Date.parse(x.start)-M&&had())&&!fw)return;
+window.SL_EV={on:false,pub:true,root:root,js:js};h.classList.add("sl-ev-pub");css();["core","art","countdown"].concat(fw?["festival-dates","festivals"]:[]).forEach(function(n){js(n)})})})()}
 start()}catch(e){}})();</script>
 <script>
   // installable app: the offline helper, and the browser's install prompt kept for the Install button
@@ -153,7 +157,7 @@ start()}catch(e){}})();</script>
 </script>
 <script>
   (function () {
-    var BUILD = '6.81', last = 0, shown = false;
+    var BUILD = '6.82', last = 0, shown = false;
     window.SL_BUILD = BUILD;
     function check(force) {
       if (shown || !window.fetch || navigator.onLine === false || location.protocol === 'file:') return;
@@ -5305,6 +5309,99 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       } catch (e) {}
     })();
     window.SL_TOUCHED = false;
+    // R61 (8 Dec 2026, Eduardo): Text size - Extra Small / Small / Medium / Large / Extra Large (Settings > Display > Text size).
+    // Only the WORDS change size, not the whole interface (no zoom): every "font-size" (and a line-height in px) in SnakeList's own
+    // style sheets is rewritten once, in the browser, to follow --sl-tf. Small words grow the most, big headings (22-35px) half as
+    // much, big display titles (36px+, and sizes that follow the screen width) stay as designed. The smallest size never takes text
+    // below 10px. --sl-tf also follows the browser's own default text size (16px = 1). At Medium with the usual 16px nothing is
+    // rewritten at all, so SnakeList looks exactly as before. Saved in localStorage "sl-text-size" (85/90/100/115/130; Medium =
+    // no key, as before) and, when signed in, in the account (events/cursor.js keeps it in prefs/{uid}.cursor.p as "ts").
+    // The species, country and About pages run this same code (build_species.py copies the "sl-ts shared" part).
+    // window.SL_TS: { get(), set(v, {fromAccount}), steps, apply(), factor(), name(v) }; fires the document event "sl-text-size".
+    /* ---- sl-ts shared start ---- */
+    (function () {
+      if (window.SL_TS) return;
+      var D = document, de = D.documentElement, KEY = "sl-text-size", on = false, seen = typeof WeakSet == "function" ? new WeakSet() : null, tf = 1;
+      var STEPS = [[85, "Extra Small"], [90, "Small"], [100, "Medium"], [115, "Large"], [130, "Extra Large"]];
+      function get() { var v = 100; try { v = +(localStorage.getItem(KEY) || 100); } catch (e) {} return STEPS.some(function (s) { return s[0] === v; }) ? v : 100; }
+      function browserBase() {   // the browser's own default text size (its Settings > Appearance > Font size), 16px unless changed
+        try { var p = D.createElement("i"); p.style.cssText = "position:absolute;visibility:hidden;font-family:serif;font-size:medium"; (D.body || de).appendChild(p);
+          var b = parseFloat(getComputedStyle(p).fontSize); p.parentNode.removeChild(p); return b >= 6 && b <= 72 ? b : 16; } catch (e) { return 16; }
+      }
+      function fsVal(v) {
+        if (!v || v.indexOf("--sl-tf") >= 0) return "";
+        var m = /^\s*([\d.]+)px\s*$/.exec(v), n;
+        if (m) { n = +m[1]; if (!(n > 0) || n >= 36) return "";
+          return n >= 22 ? "calc(" + n + "px * (1 + (var(--sl-tf, 1) - 1) * .5))" : "max(" + Math.min(n, 10) + "px, " + n + "px * var(--sl-tf, 1))"; }
+        if (/rem/.test(v) && !/v(w|h|min|max)|%|var\(/.test(v)) return "calc(" + v + " * var(--sl-tfs, 1))";   // rem already follows the browser
+        return "";
+      }
+      function fix(rules) {
+        for (var i = 0; i < rules.length; i++) {
+          var r = rules[i], s = r.style;
+          if (s) {
+            var f = s.getPropertyValue("font-size"), nv = f && fsVal(f);
+            if (nv) s.setProperty("font-size", nv, s.getPropertyPriority("font-size"));
+            // a "font" shorthand with a variable in it (font: 600 18px/1.25 var(--sl-font-display)) keeps its size inside the shorthand
+            var sh = !f && s.getPropertyValue("font");
+            if (sh && sh.indexOf("var(") >= 0 && sh.indexOf("--sl-tf") < 0) {
+              var nsh = sh.replace(/(^|\s)([\d.]+px)(?:\/([\d.]+)px)?(?=[\s\/]|$)/, function (all, sp, sz, lhp) {
+                var z = fsVal(sz); return sp + (z || sz) + (lhp ? "/calc(" + lhp + "px * var(--sl-tf, 1))" : ""); });
+              if (nsh !== sh) s.setProperty("font", nsh, s.getPropertyPriority("font"));
+            }
+            var lh = s.getPropertyValue("line-height"), m = lh && /^\s*([\d.]+)px\s*$/.exec(lh);
+            if (m && +m[1] > 0 && +m[1] < 60) s.setProperty("line-height", "calc(" + m[1] + "px * var(--sl-tf, 1))", s.getPropertyPriority("line-height"));
+            // the design system's text sizes are variables (--ds-fs-ui: 14.5px, --sl-fs-body: 15px ...), used as font: 600 var(--ds-fs-ui) ...
+            for (var k = 0; k < s.length; k++) { var pn = s[k];
+              if (pn.charAt(0) === "-" && /^--(.*-)?fs(-|$)/.test(pn)) { var cv = fsVal(s.getPropertyValue(pn)); if (cv) s.setProperty(pn, cv, s.getPropertyPriority(pn)); } }
+          }
+          try { if (r.cssRules && r.cssRules.length) fix(r.cssRules); } catch (e) {}
+        }
+      }
+      function scan() {
+        var ss = D.styleSheets;
+        for (var i = 0; i < ss.length; i++) {
+          var sh = ss[i], rs = null;
+          if (seen && seen.has(sh)) continue;
+          try { rs = sh.cssRules; } catch (e) { if (seen) seen.add(sh); continue; }   // another site's sheet (fonts): nothing to do
+          if (!rs) continue;
+          if (seen) seen.add(sh);
+          fix(rs);
+        }
+      }
+      function start() {   // from now on every style sheet added later (lazy panels, events, Christmas) is rewritten as it arrives
+        if (on) return; on = true; scan();
+        if (window.MutationObserver) new MutationObserver(function (ms) {
+          for (var i = 0; i < ms.length; i++) { var t = ms[i].target, a = ms[i].addedNodes;
+            if (t.nodeName === "STYLE") return scan();
+            for (var j = 0; j < a.length; j++) if (a[j].nodeName === "STYLE" || a[j].nodeName === "LINK") return scan(); }
+        }).observe(de, { childList: true, subtree: true });
+        D.addEventListener("load", function (e) { if (e.target && e.target.nodeName === "LINK") scan(); }, true);
+        D.addEventListener("DOMContentLoaded", scan);
+        window.addEventListener("load", scan);
+      }
+      function apply() {
+        var v = get(), step = v / 100, base = browserBase();
+        tf = Math.max(.7, Math.min(3, step * base / 16));
+        de.style.setProperty("--sl-tf", String(+tf.toFixed(4))); de.style.setProperty("--sl-tfs", String(step));
+        if (v === 100) de.removeAttribute("data-sl-ts"); else de.setAttribute("data-sl-ts", String(v));
+        de.classList.toggle("sl-ts-up", v > 100);   // Large and Extra Large: rows that would scroll sideways wrap instead
+        if (Math.abs(tf - 1) > .001) start();
+      }
+      function name(v) { v = v == null ? get() : +v; for (var i = 0; i < STEPS.length; i++) if (STEPS[i][0] === v) return STEPS[i][1]; return "Medium"; }
+      function set(v, o) {
+        v = +v; if (!STEPS.some(function (s) { return s[0] === v; })) v = 100;
+        try { if (v === 100) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(v)); } catch (e) {}
+        apply();
+        try { D.dispatchEvent(new CustomEvent("sl-text-size", { detail: { size: v, fromAccount: !!(o && o.fromAccount) } })); } catch (e) {}
+        if (!(o && o.fromAccount)) { try { var C = window.SL_EVENTS && window.SL_EVENTS.cursor; if (C && C.syncTap) C.syncTap(); } catch (e) {} }
+        return v;
+      }
+      window.SL_TS = { get: get, set: set, steps: STEPS, apply: apply, name: name, factor: function () { return tf; } };
+      window.addEventListener("storage", function (e) { if (e.key === KEY) apply(); });   // changed in another tab
+      apply();
+    })();
+    /* ---- sl-ts shared end ---- */
     // v6.11 Settings that must hold from the very first frame (so nothing changes on screen later): brightness for light and
     // for dark (a see-through dark sheet, html::after), text size and reduce motion. The Settings panel (end of the page) changes them.
     (function () {
@@ -5314,7 +5411,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       var de = document.documentElement, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
       window.SL_APPLY_LOOK = function () {
         ["l", "d"].forEach(function (m) { var v = +(g("sl-bright-" + (m === "l" ? "light" : "dark")) || 100); v = isFinite(v) ? Math.max(50, Math.min(100, v)) : 100; de.style.setProperty("--sl-dim-" + m, ((100 - v) / 100).toFixed(3)); });
-        var t = +(g("sl-text-size") || 100); if ([90, 115, 130].indexOf(t) < 0) t = 100; de.classList.toggle("sl-ts", t !== 100); de.style.setProperty("--sl-ts", String(t / 100));
+        if (window.SL_TS) window.SL_TS.apply();   // text size (R61, just above)
         de.classList.toggle("sl-calm", g("sl-calm") === "1");
       };
       window.SL_APPLY_LOOK();
@@ -7001,7 +7098,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
 </script>
 <div class="sl-body">
     <header class="sl-header">
-      <div class="eyebrow-row"><p class="eyebrow">Field checklist &middot; est. herpetology<span class="sl-ver">v6.81</span></p><div class="hdr-actions"><button class="install-btn" id="install-btn" type="button" aria-description="Install SnakeList on this device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span class="ib-long">Install the app</span><span class="ib-short">Install</span></button><button class="auth-btn" data-auth="open" type="button">Sign in</button><button class="theme-btn" id="lang-btn" type="button" aria-label="Translate SnakeList into another language" aria-haspopup="listbox" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button><button class="theme-btn" id="report-btn" type="button" aria-label="Report a bug or suggest an idea"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v4"></path><path d="M12 14h.01"></path></svg></button><button class="theme-btn" id="tour-replay" type="button" aria-label="Replay the tutorial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"></path><path d="M12 17.5h.01"></path></svg></button><button class="theme-btn" id="fs-btn" type="button" hidden aria-label="Show SnakeList full screen" aria-pressed="false"><svg class="fs-in" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><svg class="fs-out" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg></button><button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between day and night"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></svg></button></div></div>
+      <div class="eyebrow-row"><p class="eyebrow">Field checklist &middot; est. herpetology<span class="sl-ver">v6.82</span></p><div class="hdr-actions"><button class="install-btn" id="install-btn" type="button" aria-description="Install SnakeList on this device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span class="ib-long">Install the app</span><span class="ib-short">Install</span></button><button class="auth-btn" data-auth="open" type="button">Sign in</button><button class="theme-btn" id="lang-btn" type="button" aria-label="Translate SnakeList into another language" aria-haspopup="listbox" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button><button class="theme-btn" id="report-btn" type="button" aria-label="Report a bug or suggest an idea"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v4"></path><path d="M12 14h.01"></path></svg></button><button class="theme-btn" id="tour-replay" type="button" aria-label="Replay the tutorial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"></path><path d="M12 17.5h.01"></path></svg></button><button class="theme-btn" id="fs-btn" type="button" hidden aria-label="Show SnakeList full screen" aria-pressed="false"><svg class="fs-in" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><svg class="fs-out" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg></button><button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between day and night"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></svg></button></div></div>
       <h1 class="sl-title" aria-label="SnakeList"><span class="sl-titletext"><svg class="snake-s" viewBox="-23.5 2 156 145.5" aria-hidden="true"><use href="#mark-snake"></use></svg>nake<em>List</em></span><svg class="sl-tick" viewBox="5.6 0.3 36.9 36.0" aria-hidden="true"><defs><clipPath id="tick-clip-head"><path d="M6.1 26.0L6.7 26.5L7.2 27.1L7.8 27.7L8.3 28.2L8.9 28.8L9.5 29.4L10.0 30.0L10.6 30.5L11.3 31.1L11.9 31.7L12.6 32.3L13.2 32.8L14.0 33.4L14.7 33.9L15.6 34.4L16.4 34.9L17.4 35.3L18.7 35.7L20.2 35.7L21.7 35.4L23.0 34.8L24.0 34.1L24.8 33.3L25.5 32.5L26.0 31.7L26.5 30.9L26.9 30.2L27.4 29.5L27.7 28.7L28.1 28.0L28.5 27.3L28.8 26.6L29.2 25.9L29.6 25.2L29.9 24.5L30.3 23.8L30.7 23.1L31.0 22.4L31.4 21.7L31.8 21.0L32.1 20.3L32.5 19.6L32.9 18.9L33.2 18.1L33.6 17.4L33.9 16.7A2.4 2.4 0 0 0 29.7 14.5L29.3 15.2L28.9 15.8L28.5 16.5L28.1 17.2L27.7 17.9L27.3 18.6L26.9 19.3L26.6 19.9L26.2 20.6L25.8 21.3L25.4 22.0L25.0 22.7L24.6 23.4L24.2 24.0L23.8 24.7L23.4 25.4L23.0 26.1L22.6 26.7L22.2 27.4L21.8 28.0L21.4 28.5L21.0 29.0L20.7 29.4L20.3 29.7L20.1 29.9L19.9 30.0L19.9 29.9L19.8 29.9L19.5 29.8L19.1 29.6L18.6 29.3L18.1 29.0L17.6 28.6L17.0 28.1L16.5 27.7L16.0 27.2L15.5 26.7L14.9 26.2L14.4 25.6L13.9 25.1L13.4 24.5L12.8 23.9L12.3 23.4L11.8 22.8L11.2 22.2L10.7 21.6A3.1 3.1 0 0 0 6.1 26.0Z"></path></clipPath></defs><g clip-path="url(#tick-clip-head)"><path class="box-tick" d="M8.4 23.8 C12.2 27.8, 15.4 31.4, 18.6 32.6 C22.0 33.9, 24.0 29.8, 25.8 26.6 C27.8 23.0, 29.9 19.2, 31.8 15.6" fill="none" stroke="var(--sl-check, #5fb246)" stroke-width="9" stroke-linecap="round"></path></g><g class="tick-dia" fill="var(--sl-tpat, #1e3a24)"><g transform="translate(11.7 27.2) rotate(45.7)"><path d="M0 -1.6 L2.3 0 L0 1.6 L-2.3 0 Z"></path></g><g transform="translate(14.6 30.0) rotate(40.6)"><path d="M0 -1.6 L2.2 0 L0 1.6 L-2.2 0 Z"></path></g><g transform="translate(18.0 32.3) rotate(25.2)"><path d="M0 -1.5 L2.2 0 L0 1.5 L-2.2 0 Z"></path></g><g transform="translate(21.8 32.2) rotate(-35.1)"><path d="M0 -1.5 L2.1 0 L0 1.5 L-2.1 0 Z"></path></g><g transform="translate(24.4 29.1) rotate(-58.8)"><path d="M0 -1.4 L2.1 0 L0 1.4 L-2.1 0 Z"></path></g><g transform="translate(26.4 25.5) rotate(-61.0)"><path d="M0 -1.4 L2.0 0 L0 1.4 L-2.0 0 Z"></path></g></g><g class="tick-rattle" transform="translate(31.80 15.60) rotate(-62.1)" fill="var(--sl-check, #5fb246)" stroke="var(--sl-tpat, #1e3a24)" stroke-width="0.5" stroke-linejoin="round"><g transform="translate(-0.80 0)"><path d="M0 -2.70 C0.96 -3.24, 2.24 -3.72, 3.20 -3.10 L3.20 3.10 C2.24 3.72, 0.96 3.24, 0 2.70 Z"></path></g><g transform="translate(2.14 0)"><path d="M0 -3.10 C0.96 -3.72, 2.24 -3.60, 3.20 -3.00 L3.20 3.00 C2.24 3.60, 0.96 3.72, 0 3.10 Z"></path></g><g transform="translate(5.09 0)"><path d="M0 -3.00 C0.90 -3.60, 2.10 -3.24, 3.00 -2.70 L3.00 2.70 C2.10 3.24, 0.90 3.60, 0 3.00 Z"></path></g><g transform="translate(7.85 0)"><path d="M0 -2.70 C0.84 -3.24, 1.96 -2.76, 2.80 -2.30 L2.80 2.30 C1.96 2.76, 0.84 3.24, 0 2.70 Z"></path></g><g transform="translate(10.42 0)"><path d="M0 -2.30 C0.75 -2.76, 1.75 -2.28, 2.50 -1.90 L2.50 1.90 C1.75 2.28, 0.75 2.76, 0 2.30 Z"></path></g><g transform="translate(12.72 0)"><path d="M0 -1.90 C0.66 -2.28, 1.54 -1.37, 2.20 -1.14 L2.20 1.14 C1.54 1.37, 0.66 2.28, 0 1.90 Z"></path></g></g></svg></h1>
       <p class="sl-sub">Your life list of serpents. Search the checklist and mark what you've seen<span class="sub-sync"> &mdash; on every device you open this on</span><span class="sub-local"> &mdash; it's saved on this device</span>.</p>
       <nav class="sl-browse" aria-label="Browse snake species"><a href="https://snakelist.com/species/"><b>All <span data-sl-total>4,273</span> snake species A&ndash;Z</b></a> &middot; Snakes of <a href="https://snakelist.com/species/country/mexico">Mexico</a> &middot; <a href="https://snakelist.com/species/country/brazil">Brazil</a> &middot; <a href="https://snakelist.com/species/country/india">India</a> &middot; <a href="https://snakelist.com/species/country/indonesia">Indonesia</a> &middot; <a href="https://snakelist.com/species/country/colombia">Colombia</a> &middot; <a href="https://snakelist.com/species/country/china">China</a> &middot; <a href="https://snakelist.com/species/country/ecuador">Ecuador</a> &middot; <a href="https://snakelist.com/species/country/vietnam">Vietnam</a> &middot; <a href="https://snakelist.com/species/#by-family">by family</a></nav>
@@ -15050,8 +15147,59 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     A("xSerp", "secret", "secSerp", 1, "Hidden Serpent", "Tap the S of SnakeList three times in a row.", "rare", "serpent", { secret: true, hint: "The first letter of SnakeList hides more than it shows." }),
     A("xCurious", "secret", "tabsAll", 7, "Curious Explorer", "Open every tab: Checklist, My Sightings, Want to see, Following, Map, Quiz and Camera.", "uncommon", "eye", { secret: true, hint: "Take a peek behind every tab." }),
     A("xChamber", "secret", "secVer", 1, "Secret Chamber", "Click the version number at the top of SnakeList.", "rare", "door", { secret: true, hint: "Every update has a number - and some numbers are doors." }),
-    A("xMystery", "secret", "secAll", 3, "Mystery Collector", "Find the other three secret achievements.", "epic", "question", { secret: true, hint: "Find the other secrets first.", reward: { text: "Snake Fang cursor", cursor: "style:fang" } })
+    A("xMystery", "secret", "secAll", 3, "Mystery Collector", "Find the other three secret achievements.", "epic", "question", { secret: true, hint: "Find the other secrets first.", reward: { text: "Snake Fang cursor", cursor: "style:fang" } }),
+    // R43 (8 Dec 2026): the Easter egg hunt - every secret egg hidden around SnakeList (window.SL_EGGS below)
+    A("xEggs", "secret", "eggs", 8, "Golden Egg Hunter", "Find all 8 secret Easter eggs hidden around SnakeList.", "legendary", "egg", { reward: { text: "The Golden Egg emblem and a gold frame for your trophy room" } })
   ];
+  // ---- R43 (8 Dec 2026): secret Easter eggs. Harmless little surprises hidden around SnakeList (achievements/ach.js listens
+  // for most of them; any feature can award one with SL_EGGS.found(id)). Found ones are kept in "sl-eggs" { id: ISO date },
+  // never removed, and follow the account (the list sync joins both sides). Finding them all earns Golden Egg Hunter.
+  const EGG_LIST = [
+    ["title-list", "The Wiggly Word", "Tap the word “List” in the SnakeList title five times quickly.", "One word in the big title is ticklish."],
+    ["search-hiss", "Hiss!", "Type “hiss” into the checklist search.", "What sound does a snake make? Tell the search box."],
+    ["search-ouroboros", "The Endless Snake", "Search for “ouroboros”.", "An ancient symbol: a snake holding its own tail. Ask the search box about it."],
+    ["arrow-dance", "The Arrow Dance", "Press ↑ ↑ ↓ ↓ ← → ← → on a keyboard (outside a text box).", "Snakes go up, down, left and right... so do some keys."],
+    ["trophy-shine", "Polished Trophy", "Tap the big trophy at the top of Achievements seven times.", "Every trophy likes a good polish."],
+    ["seen-hold", "Counting Carefully", "Press and hold the Snakes seen number for two seconds.", "Hold on to your count."],
+    ["tiny-egg", "A Tiny Egg", "Find the little egg hidden at the very bottom of Achievements.", "Scroll all the way down. Something small is waiting."],
+    ["countdown-present", "The Surprise Present", "Find the surprise present hidden in the Christmas countdown.", "One present in the Christmas event isn’t on any list."]
+  ];
+  const EGG_KEY = "sl-eggs";
+  function eggsGet() {
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem(EGG_KEY) || "{}") || {}; } catch (err) { o = {}; }
+    if (typeof o !== "object" || Array.isArray(o)) o = {};
+    // the Cabin helper's surprise present also saves its own key: it counts as that egg found (kept, never removed)
+    try { const cp = localStorage.getItem("sl-egg-countdown-present"); if (cp && !o["countdown-present"]) { o["countdown-present"] = /^\d{4}-/.test(cp) ? cp : new Date().toISOString(); localStorage.setItem(EGG_KEY, JSON.stringify(o)); } } catch (err) {}
+    return o;
+  }
+  window.SL_EGGS = {
+    list: () => EGG_LIST.map((e) => ({ id: e[0], name: e[1], how: e[2], hint: e[3] })),
+    got: () => eggsGet(),
+    has: (id) => !!eggsGet()[id],
+    count: () => { const o = eggsGet(); return EGG_LIST.filter((e) => o[e[0]]).length; },
+    total: EGG_LIST.length,
+    // returns true the first time an egg is found; unknown ids and eggs already found change nothing
+    found(id) {
+      if (!EGG_LIST.some((e) => e[0] === id)) return false;
+      const o = eggsGet(); if (o[id]) return false;
+      o[id] = new Date().toISOString();
+      try { localStorage.setItem(EGG_KEY, JSON.stringify(o)); } catch (err) { return false; }
+      const n = EGG_LIST.filter((e) => o[e[0]]).length;
+      try { if (window.SL_ACH_UI && SL_ACH_UI.ready) SL_ACH_UI.eggToast(id, n, EGG_LIST.length); else eggToastPlain(id, n); } catch (err) {}
+      try { document.dispatchEvent(new CustomEvent("sl-egg-found", { detail: { id: id, n: n, total: EGG_LIST.length } })); } catch (err) {}
+      if (typeof achSoon === "function") achSoon();
+      return true;
+    }
+  };
+  function eggToastPlain(id, n) {
+    const region = document.getElementById("ach-toast-region"); if (!region) return;
+    const e = EGG_LIST.find((x) => x[0] === id), el = document.createElement("div");
+    el.className = "sl-mtoast"; el.setAttribute("role", "status");
+    el.textContent = "Secret egg found: " + (e ? e[1] : "") + " (" + n + " of " + EGG_LIST.length + ")";
+    region.appendChild(el); setTimeout(() => el.remove(), 4200);
+  }
+  eggsGet();
   const ACH_BY_ID = {}; ACH_LIST.forEach((b) => { ACH_BY_ID[b.id] = b; });
   // the v5.41 milestones were saved by their goal number
   const ACH_V541 = { 1: "sp1", 5: "sp5", 10: "sp10", 25: "sp25" };
@@ -15154,11 +15302,13 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     s.m3d = nKeys(a.m3d); s.d3close = a.close ? 1 : 0; s.d3around = a.around ? 1 : 0; s.d3hab = nKeys(a.habs); s.d3anat = a.anat ? 1 : 0;
     s.camTries = +a.cam || 0;
     s.secSerp = a.serp ? 1 : 0; s.secVer = a.ver ? 1 : 0; s.tabsAll = nKeys(a.tabs);
+    s.eggs = window.SL_EGGS ? window.SL_EGGS.count() : 0; // (R43)
     return s;
   }
   const achHave = (b, s, d) => b.stat === "secAll" ? ["xSerp", "xCurious", "xChamber"].filter((k) => d[k] != null).length : +s[b.stat] || 0;
   // ---- the toast for ordinary unlocks, a bigger pop-up for Rare and better (never changes anything by itself) ----
   function toastMile(b) {
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) { window.SL_ACH_UI.toast(b); return; } // (R45: the new look)
     const region = document.getElementById("ach-toast-region");
     if (!region) return;
     const el = document.createElement("div");
@@ -15174,6 +15324,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   function nextCeleb() {
     const b = celebQ.shift(); if (!b) { celebOn = false; return; }
     celebOn = true;
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) { window.SL_ACH_UI.celebrate(b, nextCeleb); return; } // (R45: the new unlock reveal)
     const big = b.rar === "legendary" || b.rar === "mythic";
     const el = document.createElement("div");
     el.className = "sla-celeb r-" + b.rar + (big ? " is-big" : "") + (achCalm() ? " is-calm" : "");
@@ -15318,6 +15469,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       "</dl>" + (got ? '<button type="button" class="sla-btn' + (feat ? " is-on" : "") + '" data-afeat="' + achEsc(it.id) + '" aria-pressed="' + feat + '">' + aIcon("star", 14) + (feat ? " Featured" : " Feature this badge") + "</button>" : "") + "</div>";
   }
   function renderAchDlg() {
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) { window.SL_ACH_UI.render(); return; }
     const box = document.getElementById("sl-achbody");
     if (!box) return;
     const items = achItems(), cats = ACH_CATS.filter((c) => c[0] === "overview" || c[0] === "all" || items.some((x) => x.cat === c[0]));
@@ -15357,6 +15509,19 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     box.scrollTop = y;
     if (qf) { const q = document.getElementById("sla-q"); if (q) { q.focus({ preventScroll: true }); q.setSelectionRange(q.value.length, q.value.length); } }
   }
+  // ---- R45 (8 Dec 2026): the rebuilt Achievements (achievements/ach.js + ach.css) load the first time they are needed -
+  // quietly in the background once SnakeList is open, or when the panel is opened. Cache-busted with the version number.
+  let achUiP = null;
+  function achUiLoad() {
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) return Promise.resolve(true);
+    if (achUiP) return achUiP;
+    const v = ((document.querySelector(".sl-ver") || {}).textContent || "").replace(/[^\d.]/g, "");
+    const q = "?v=" + v, one = (el) => new Promise((res) => { el.onload = () => res(true); el.onerror = () => res(false); document.head.appendChild(el); });
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "achievements/ach.css" + q;
+    const js = (f) => { const sc = document.createElement("script"); sc.src = "achievements/" + f + q; sc.async = false; return one(sc); };
+    achUiP = Promise.all([one(l), js("art.js").then((a) => a && js("ach.js"))]).then((r) => { const ok = r[0] && r[1] && !!(window.SL_ACH_UI && window.SL_ACH_UI.ready); if (!ok) achUiP = null; return ok; });
+    return achUiP;
+  }
   function closeAch() {
     const dlg = document.getElementById("sl-achdlg");
     if (!dlg || dlg.hidden) return;
@@ -15381,6 +15546,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       dlg.querySelector(".sl-achdlg-bg").addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
       const body = dlg.querySelector("#sl-achbody");
       dlg.addEventListener("click", (e) => {
+        if (window.SL_ACH_UI && window.SL_ACH_UI.ready) return; // (the new panel handles its own clicks)
         const t = e.target.closest && e.target.closest("[data-atab],[data-aopen],[data-aback],[data-afeat],[data-aequip]");
         if (!t) return;
         if (t.dataset.atab) { AV.tab = t.dataset.atab; AV.det = null; try { sessionStorage.setItem("sl-ach-tab", AV.tab); } catch (err) {} renderAchDlg(); body.scrollTop = 0; const b = dlg.querySelector('.sla-tabs [data-atab="' + AV.tab + '"]'); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", inline: "nearest" }); } return; }
@@ -15389,14 +15555,16 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         if (t.dataset.afeat) { let sc = achShowcase(); const id = t.dataset.afeat; sc = sc.indexOf(id) >= 0 ? sc.filter((x) => x !== id) : sc.concat(id).slice(-3); try { localStorage.setItem("sl-ach-show", JSON.stringify(sc)); } catch (err) {} renderAchDlg(); return; }
         if (t.dataset.aequip && window.SL_EVENTS && window.SL_EVENTS.cursor && window.SL_EVENTS.cursor.showItem) { closeAch(); window.SL_EVENTS.cursor.showItem(t.dataset.aequip); }
       });
-      dlg.addEventListener("input", (e) => { if (e.target.id === "sla-q") { AV.q = e.target.value; renderAchDlg(); } });
+      dlg.addEventListener("input", (e) => { if (window.SL_ACH_UI && window.SL_ACH_UI.ready) return; if (e.target.id === "sla-q") { AV.q = e.target.value; renderAchDlg(); } });
       dlg.addEventListener("change", (e) => {
+        if (window.SL_ACH_UI && window.SL_ACH_UI.ready) return;
         const id = e.target.id;
         if (id === "sla-catsel") { AV.tab = e.target.value; try { sessionStorage.setItem("sl-ach-tab", AV.tab); } catch (err) {} }
         else if (id === "sla-rar") AV.rar = e.target.value; else if (id === "sla-st") AV.st = e.target.value; else if (id === "sla-ev") AV.ev = e.target.value; else if (id === "sla-sort") AV.sort = e.target.value; else return;
         renderAchDlg(); const n = document.getElementById(id); if (n) n.focus({ preventScroll: true });
       });
       dlg.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && window.SL_ACH_UI && window.SL_ACH_UI.ready) { e.preventDefault(); if (!window.SL_ACH_UI.back()) closeAch(); return; }
         if (e.key === "Escape") { e.preventDefault(); if (AV.det) { const b = dlg.querySelector("[data-aback]"); if (b) b.click(); return; } closeAch(); return; }
         if (e.key !== "Tab") return;
         const f = [].filter.call(dlg.querySelectorAll("button, input, select"), (x) => x.offsetParent !== null);
@@ -15405,12 +15573,18 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
       });
     }
+    const want = id; // (R45: what was asked for, handed to the new panel as it is)
     achLastFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.getElementById("sl-ach-btn");
     // SL_openAch("<category>") opens on that tab, SL_openAch("<achievement id>") on that achievement's details
     if (typeof id === "string" && ACH_CAT_NAME[id]) { AV.tab = id; id = null; }
     AV.det = typeof id === "string" ? id : null;
     if (AV.det) AV.back = 0;
-    renderAchDlg();
+    if (window.SL_ACH_UI && window.SL_ACH_UI.ready) window.SL_ACH_UI.go(want);
+    else {
+      const bx = document.getElementById("sl-achbody");
+      if (bx) bx.innerHTML = '<p class="sla-muted" style="padding:40px 0;text-align:center">Opening your trophy room…</p>';
+      achUiLoad().then((ok) => { if (dlg.hidden) return; if (ok) window.SL_ACH_UI.go(want); else renderAchDlg(); });
+    }
     dlg.hidden = false;
     document.documentElement.classList.add("sl-achdlg-on");
     const c = dlg.querySelector(AV.det ? "[data-aback]" : ".sl-aclose"); if (c) try { c.focus({ preventScroll: true }); } catch (err) {}
@@ -15418,10 +15592,12 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   window.SL_openAch = openAch;
   // for the cursor rewards and the events system: what is earned, and the definitions
   window.SL_ACH = { earned: (id) => { const d = achStore(); return d[id] != null ? d[id] : null; }, list: () => ACH_LIST.slice(), items: achItems, stats: achStats,
-    rarities: ACH_RAR_NAME, icon: aIcon, art: achArt, open: openAch, refresh: () => { const dlg = document.getElementById("sl-achdlg"); if (dlg && !dlg.hidden) renderAchDlg(); }, celebrate: achCelebrate };
+    rarities: ACH_RAR_NAME, icon: aIcon, art: achArt, open: openAch, close: closeAch, dates: achStore, ui: achUiLoad, refresh: () => { const dlg = document.getElementById("sl-achdlg"); if (dlg && !dlg.hidden) renderAchDlg(); }, celebrate: achCelebrate };
   document.getElementById("sl-ach-btn").addEventListener("click", () => openAch());
   mileReady = true;
   checkAch();
+  // (R45) the new Achievements look loads quietly once SnakeList is open, so unlocks and the secret eggs use it too
+  (function achPre() { if (!window.__introDone) { setTimeout(achPre, 2500); return; } setTimeout(() => { (window.requestIdleCallback || setTimeout)(() => achUiLoad()); }, 3000); })();
   // anything changing on a card (Seen, Want to see, Following, a sighting's date or place, a photo) is checked a moment later
   new MutationObserver(achSoon).observe(document.getElementById("grid"), { subtree: true, attributes: true, attributeFilter: ["class", "data-iso", "data-where", "data-more", "data-cond"] });
   // ---- noticing what the map, the 3D viewer and the camera are used for (cheap checks, only while the page is visible) ----
@@ -19782,6 +19958,9 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (!provNameIndex) {
       provNameIndex = {};
       var add = function (k, v) { k = foldName(k).replace(/[^a-z0-9\s']/g, "").replace(/\s+/g, " ").trim(); if (k.length >= 3 && !provNameIndex[k]) provNameIndex[k] = v; };
+      // v6.82: US states first - when two places share a name ("Florida": the US state and a department of
+      // Uruguay) the first one added wins, and the US state is the one people mean
+      if (window.STATE_NAME) Object.keys(window.STATE_NAME).forEach(function (code) { add(window.STATE_NAME[code], ["us", code]); });
       var all = getCountryProvinces();
       Object.keys(all).forEach(function (cc) {
         if (cc === "us") return;
@@ -19793,7 +19972,6 @@ window.SL_GEO_READY = new Promise(function (res) {
           (st.also || []).forEach(function (a) { add(a, [cc, nm]); });
         });
       });
-      if (window.STATE_NAME) Object.keys(window.STATE_NAME).forEach(function (code) { add(window.STATE_NAME[code], ["us", code]); });
     }
     return provNameIndex[fq] || null;
   }
@@ -29185,7 +29363,8 @@ window.SL_GEO_READY = new Promise(function (res) {
         // Enter with nothing highlighted: take the first suggestion if it's what was typed,
         // otherwise just close the list so the search itself shows
         var tq = input.value.trim().toLowerCase();
-        if (tq && String(items[0].label || "").toLowerCase().indexOf(tq) === 0) { e.preventDefault(); choose(items[0]); }
+        // (v6.82, Eduardo: "search not auto-doing things": "Florida" + Enter used to become "Florida Brown Snake") - only an exact match
+        if (tq && String(items[0].label || "").toLowerCase() === tq) { e.preventDefault(); choose(items[0]); }
         else m.hidden = true;
       }
       else if (e.key === "Escape") m.hidden = true;
@@ -29269,7 +29448,12 @@ window.SL_GEO_READY = new Promise(function (res) {
       });
       var ss = speciesMatches(q, cs.length ? 6 : 8)
         .map(function (s) { return { type: "species", label: s.name, sub: s.name === s.sci ? "" : s.sci, val: NAME_N[s.k] > 1 ? s.sci : s.name }; });
-      return [{ title: "Countries", items: cs }, { title: "Snakes", items: ss }];
+      // v6.82: places were worked out but never shown - US states first ("Florida" = the US state), then other named places
+      var us = window.STATE_NAME ? Object.keys(window.STATE_NAME).map(function (c) { return window.STATE_NAME[c]; })
+        .filter(function (n) { return fold(n).lastIndexOf(f, 0) === 0; }).slice(0, 3)
+        .map(function (n) { return { type: "state", label: n, sub: "US state · United States" }; }) : [];
+      var pl = us.concat(ps.filter(function (p) { return !us.some(function (u) { return u.label === p.label; }); })).slice(0, 4);
+      return [{ title: "Countries", items: cs }, { title: "Places", items: pl }, { title: "Snakes", items: ss }];
     }, function (it) {
       if (it.type === "place") { window.SL_PLACE_PICKED = it.p; window.SL_PLACE_FORCE = it.p.k; }
       else { window.SL_PLACE_PICKED = null; window.SL_PLACE_FORCE = null; }
@@ -29335,6 +29519,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   var VER = ((document.querySelector(".sl-ver") || {}).textContent || "").trim();
   // newest first - keep a few versions so someone who skipped some still sees what changed
   var NEWS = [
+    { v: "v6.82", d: "8 Dec 2026", items: ["Achievements are rebuilt: a cleaner panel with your trophy count, a Showcase for your 4 favourite badges, simple groups and filters, and brand-new badge art. Everything you already earned is kept.", "Event trophies: one trophy for every event you took part in - tap it to see everything you earned there.", "8 secret Easter eggs are hidden around SnakeList. Find them all for the Legendary \"Golden Egg Hunter\" award!", "Text size: Settings > Display has a slider with 5 sizes (Extra Small to Extra Large) and a live preview. It works on species pages too.", "New page: All About Snakes - 22 chapters on how snakes live, move, sense and eat, with a fang explorer, a myths quiz and sources.", "The About SnakeList page is rebuilt: the story, a timeline with pictures of old versions, what's live and what's coming.", "Small festivals for 2027, much smaller than Christmas: Three Kings Day (6 Jan), Lunar New Year - Year of the Goat (6-8 Feb), Carnival (9 Feb), St Patrick's Day (17 Mar) and Easter (26-29 Mar), each with a little quiz, a collectible and 3 achievements, plus an events calendar.", "Map search: \"Florida\" now finds the US state, places are suggested too, and pressing Enter no longer changes what you typed into a snake name."] },
     { v: "v6.81", d: "8 Dec 2026", items: ["New Year preview: the Midnight Observatory - a 3D hill-top terrace at night with a giant golden clock counting down to 2027 in Lisbon, fireworks over the lake, a telescope, a Snake Pavilion, 6 hidden golden snakes, a \"Who's that snake?\" photo quiz and 10 medals. (Preview until 31 December - nothing counts yet.)", "Festival logos: the SnakeList snake dresses up by itself on special days - a crown on Three Kings Day, a plum-blossom hairpin and lantern for Lunar New Year, a mask for Carnival, an emerald hat for St Patrick's, a flower crown for Easter, a party hat for New Year and the Anniversary (Lisbon dates).", "3D snakes: the camera no longer moves by itself when the snake moves - it stays where you put it.", "3D snakes: a light toolbar like the map's, a bigger full-screen button, fewer labels when you zoom into the anatomy, \"Head parts\" titles, and a bigger part card.", "3D snakes: pit vipers like copperheads and Malayan pit vipers now have the big head plates they really have, and Asian water snakes have keeled scales."] },
     { v: "v6.80", d: "8 Dec 2026", items: ["The Christmas Cabin is now a real 3D cabin! Walk up the snowy path, the door opens and you go inside: a tree with your decorations, a fireplace, stockings, the Advent board and your 24 presents.", "Opening a present: tap it 3 times (or pull it) - it shakes, the paper tears and the lid flies off. Opened presents stay open under the tree.", "Click the presents in the countdown window for a secret golden present in the Cabin.", "Sightings is now its own tab: My Sightings, Map, Favourites, Community (coming soon) and your Seen list. Add a sighting with photos, date, place and who can see it (private unless you choose).", "Map: sightings are pins in 3D (nearby ones join into a numbered bubble), the 3D map is lighter, the sighting card is wider on computers, and Sightings is a tab next to Habitats.", "Map: buttons have borders like Filters, more filters (new species, has photo, conservation status, native or introduced, length), \"See the spot\" flies to the exact place, and countries have a \"See more info\" button.", "Map: Near me and Sightings don't go together, so turning one on turns the other off; Near me no longer scrolls you down the page."] },
     { v: "v6.79", d: "8 Dec 2026", items: ["Snow never covers buttons any more - it leaves a little gap around every button, link and tab.", "The countdown sits on the left on bigger screens too, has Christmas lights on top, and its buttons only lift a tiny bit.", "Open the countdown: the lights move to the top, the present piles are bigger, and clicking them takes you to the Cabin for a surprise.", "The Christmas Cabin button now uses the Cabin's tree logo.", "Settings > Display: choose whether SnakeList starts from the opening or from the photo (with a Test button).", "Filter buttons always show their own colour and don't pop when you click them.", "New species say when they were described, like \"New species · described Feb 2026\".", "Bigger Bookmarks button. Search no longer changes what you typed - press Tab to accept a hint, and searching a place gives the same results as the place filter.", "Species pages: the text is centred, the info panel is next to the photo, photos open right away and you can zoom and look around, \"3D\" button, Want to see star on the photo, smaller buttons, and a \"Send a photo\" button when a species has no photo.", "A brand-new species page design for 5 example species (Inland Taipan, Green Tree Python, Gaboon Viper, California Kingsnake, Smooth Green Snake) - tell me if you like it before it goes to every species."] },
@@ -30357,7 +30542,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // ---- several SnakeList accounts on one device: each keeps its own list, notes, favourites,
   // quiz score, badges and photos. The account in use lives in localStorage as always; the
   // others are put away in IndexedDB and swapped back in (then a reload) when you switch.
-  var ACCT_KEYS = ["sl-photo-chosen", "sl-photo-sent", "sl-sx-name", /* (v6.63: the chosen card photos, photos sent, the posting nickname) */ "sl-web-state", "sl-favs", "sl-follow-meta", "sl-pinned", "sl-quiz-correct", "sl-quiz-wrong", "sl-badges", "sl-interests", "sl-ach-dates", "sl-ach-seen", "sl-ach-acts", "sl-ach-show",
+  var ACCT_KEYS = ["sl-photo-chosen", "sl-photo-sent", "sl-sx-name", /* (v6.63: the chosen card photos, photos sent, the posting nickname) */ "sl-web-state", "sl-favs", "sl-follow-meta", "sl-pinned", "sl-quiz-correct", "sl-quiz-wrong", "sl-badges", "sl-interests", "sl-ach-dates", "sl-ach-seen", "sl-ach-acts", "sl-ach-show", "sl-eggs",
     "sl-google", "sl-gtoken", "sl-sync-base", "sl-sync-photos", "sl-last-sync", "sl-nearme" /* See near me: kept per account, never synced */, "sl-map-bookmarks" /* G22: map bookmarks */, "sl-ck-bookmarks" /* v6.68: checklist bookmarks */], ACCT_PRE = ["sl-sighting-photos:", "sl-sighting-photo:", "sl-quiz-", "sl-sj-" /* v6.79: the sightings journal, its photos and favourite sightings */];
   function isAcctKey(k) { return ACCT_KEYS.indexOf(k) >= 0 || ACCT_PRE.some(function (p) { return k.indexOf(p) === 0; }); }
   function idbStore(mode, fn) {
@@ -30571,6 +30756,20 @@ window.SL_GEO_READY = new Promise(function (res) {
   // "sl-app-installs" ({ "<account>:<device>": last seen ISO }, the installed app's heartbeat):
   // both sides' devices are kept, each with its latest time; anything not seen for 90 days drops out
   var STAMPKV = { "sl-app-installs": 1 };
+  // R45/R43 (8 Dec 2026): the dates achievements were earned on and the secret eggs found follow the account: both sides are
+  // joined (nothing earned on one device is ever dropped), each keeping its earliest known date ("" = earned, date not known)
+  var UNIONKV = { "sl-ach-dates": 1, "sl-eggs": 1 };
+  KV.push("sl-ach-dates", "sl-eggs");
+  function mergeUnion(l, r) {
+    var a = {}, b = {}; try { a = JSON.parse(l || "{}") || {}; } catch (e) {} try { b = JSON.parse(r || "{}") || {}; } catch (e) {}
+    if (typeof a !== "object" || Array.isArray(a)) a = {}; if (typeof b !== "object" || Array.isArray(b)) b = {};
+    var o = {};
+    Object.keys(Object.assign({}, a, b)).forEach(function (k) {
+      var x = typeof a[k] === "string" ? a[k] : null, y = typeof b[k] === "string" ? b[k] : null;
+      o[k] = x && y ? (x < y ? x : y) : (x || y || "");
+    });
+    return Object.keys(o).length ? JSON.stringify(o) : null;
+  }
   // the Christmas Cabin (christmas/xmas.js, tools/christmas/cabin.js): finished tasks, opened presents and the rewards
   // follow the account - both sides joined, so a finished task stays "Finished - open your present" on every device and a
   // present opened anywhere is opened everywhere (never twice). The room's own choices (decorations, logs) stay this device's.
@@ -30663,6 +30862,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       var v;
       if (MAXKV[k]) v = String(Math.max(+lk[k] || 0, +rk[k] || 0));
       else if (STAMPKV[k]) v = mergeStamps(lk[k], rk[k]);
+      else if (UNIONKV[k]) v = mergeUnion(lk[k], rk[k]);
       else if (CABINKV[k]) v = mergeCabin(lk[k], rk[k]);
       else if (SJKV[k] && window.SL_SJ_MERGE) v = window.SL_SJ_MERGE(lk[k], rk[k]);
       else if (SETKV[k]) v = JSON.stringify(mergeSet(parseArr(lk[k]), rk[k] != null ? parseArr(rk[k]) : null, hb && bk[k] != null ? parseArr(bk[k]) : (hb ? [] : null)));
@@ -30697,7 +30897,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       var cur = null; try { cur = localStorage.getItem(k); } catch (e) {}
       var want = M.kv[k] != null ? M.kv[k] : null;
       if (cur !== want) {
-        if (!STAMPKV[k] && !CABINKV[k]) reload = true; try { if (want == null) localStorage.removeItem(k); else localStorage.setItem(k, want); } catch (e) {}
+        if (!STAMPKV[k] && !CABINKV[k] && !UNIONKV[k]) reload = true; try { if (want == null) localStorage.removeItem(k); else localStorage.setItem(k, want); } catch (e) {}
         if (CABINKV[k]) try { window.dispatchEvent(new Event("sl-xmas-cabin-synced")); } catch (e) {}
         if (SJKV[k]) try { window.dispatchEvent(new Event("sl-sj-synced")); } catch (e) {}
       }
@@ -37218,10 +37418,41 @@ html .globe-stage.full { border-style: solid; border-color: var(--earth-void); b
 .sl-ssel:disabled { cursor: not-allowed; }
 .sl-sfoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; font: 400 12.5px 'Inter', sans-serif; color: var(--text-muted); }
 @media (max-width: 520px) { .sl-srow { flex-wrap: wrap; } .sl-srow .sl-seg { width: 100%; } .sl-srange { flex-basis: calc(100% - 56px); margin-left: 0 !important; } .sl-ssel { max-width: 100%; width: 100%; } }
-/* text size (Default = as designed) */
-html.sl-ts .card-name, html.sl-ts .card-sci, html.sl-ts .card-tags, html.sl-ts .wish-row, html.sl-ts .card-bottom, html.sl-ts .sl-sub, html.sl-ts .sl-browse, html.sl-ts .tabs,
-html.sl-ts .result-count, html.sl-ts .fsec > summary, html.sl-ts .fsec-body, html.sl-ts .controls, html.sl-ts .sl-achrow, html.sl-ts .follow-feed, html.sl-ts .sl-achbox,
-html.sl-ts .tour-callout, html.sl-ts .sl-foot, html.sl-ts .quiz-wrap, html.sl-ts #tab-quiz-panel { zoom: var(--sl-ts, 1); }
+/* text size: no zoom any more - R61 rewrites the words' sizes only (window.SL_TS at the top of the page) */
+/* R61: Settings > Display > Text size - the slider between a small and a big "A", the five names under it (tap one too),
+   a live preview card and Reset. All of it wraps, so nothing is cut off at Extra Large on a phone. */
+.sl-tsz-box { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: 14px 14px 12px; display: grid; gap: 10px; }
+.sl-tsz-ctl { display: flex; align-items: center; gap: 12px; }
+.sl-tsz-ctl .sl-srange { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+.sl-tsz-a { flex: none; font: 700 13px/1 'Inter', sans-serif; color: var(--text-muted); width: 22px; text-align: center; }
+.sl-tsz-a.sl-tsz-big { font-size: 22px; color: var(--text); }
+.sl-tsz-ticks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 11px; background: rgba(120,130,120,.16); }
+.sl-tsz-ticks button { min-width: 0; font: 600 12px/1.2 'Inter', sans-serif; padding: 6px 2px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted);
+  cursor: pointer; text-align: center; }
+/* the five names grow with the text size, but never wider than their fifth of a phone screen (a word is never split) */
+.sl-tsz-ticks button { font-size: min(calc(12px * var(--sl-tf, 1)), 3.2vw); }
+.sl-tsz-ticks button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.sl-tsz-prev { position: relative; display: grid; gap: 3px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px dashed rgba(88,179,81,.55); }
+.sl-tsz-now { justify-self: start; font: 700 10.5px/1.3 'JetBrains Mono', monospace; letter-spacing: .05em; text-transform: uppercase; color: #3f8f3a;
+  background: rgba(88,179,81,.14); border-radius: 99px; padding: 3px 8px; margin-bottom: 4px; }
+[data-sl-theme="dark"] .sl-tsz-now { color: #9be07c; }
+.sl-tsz-h { font: 700 17px/1.25 'Fraunces', Georgia, serif; color: var(--text); }
+.sl-tsz-sci { font: italic 400 13px/1.3 'Inter', sans-serif; color: var(--text-muted); }
+.sl-tsz-p { font: 400 14px/1.45 'Inter', sans-serif; color: var(--text); }
+.sl-tsz-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; font: 400 12.5px/1.35 'Inter', sans-serif; color: var(--text-muted); }
+.sl-tsz-foot span { flex: 1 1 180px; min-width: 0; }
+.sl-tsz-foot .sl-sbtn { white-space: nowrap; }
+.sl-tsz-foot .sl-sbtn svg { flex: none; width: 15px; height: 15px; }
+/* Large / Extra Large (html.sl-ts-up): rows of buttons that only just fit at Medium wrap onto a second line instead of
+   running off the side - the tab bar on a computer and the map toolbar */
+@media (min-width: 601px) { html.sl-ts-up .sl-root .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; } }
+html.sl-ts-up #mx-bar .mx-in { flex-wrap: wrap; row-gap: 8px; overflow: visible; }
+html.sl-ts-up #mx-bar .mx-g { flex-wrap: wrap; row-gap: 6px; }
+html.sl-ts-up .sl-stabs { flex-wrap: wrap; overflow: visible; }
+/* ... and words that would be cut off with "..." on a phone get a second line instead: the line at the very top (with the
+   version) and the Christmas countdown bar's title */
+html.sl-ts-up .sl-root .eyebrow-row .eyebrow { white-space: normal; text-overflow: clip; }
+html.sl-ts-up .sl-ev-b-txt b { white-space: normal; text-overflow: clip; }
 /* reduce motion (Settings) */
 html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 /* ---- Share ---- */
@@ -37272,7 +37503,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
 // ---- v6.11: Settings (the gear at the top), Share, the "Have an idea?" tip -------------------------------------
 // Everything chosen in Settings is kept on this device (localStorage) and works at once:
 //   sl-bright-light / sl-bright-dark (50-100), snakelist.theme (light/dark), sl-open-theme (last/light/dark/device),
-//   sl-text-size (90/100/115/130), sl-calm (1 = reduce motion), sl-sounds (off/on), sl-news-off (1 = no What's new pop-ups),
+//   sl-text-size (85/90/100/115/130 - R61, window.SL_TS), sl-calm (1 = reduce motion), sl-sounds (off/on), sl-news-off (1 = no What's new pop-ups),
 //   sl-open-acct (the account to open with). Language is Google Translate's (sl-lang), location is See near me's (sl-nearme).
 (function () {
   if (window.__slV611) return; window.__slV611 = 1;
@@ -37309,8 +37540,9 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
   // brightness: a see-through dark sheet over everything (html::after, set up at the top of the page - see SL_APPLY_LOOK)
   function bright(mode) { var v = +(lg("sl-bright-" + (mode || theme())) || 100); return isFinite(v) ? Math.max(50, Math.min(100, v)) : 100; }
   function applyBright() { if (window.SL_APPLY_LOOK) window.SL_APPLY_LOOK(); }
-  var TS = [[90, "Small"], [100, "Default"], [115, "Large"], [130, "Extra large"]];
-  function textSize() { var v = +(lg("sl-text-size") || 100); return TS.some(function (t) { return t[0] === v; }) ? v : 100; }
+  // R61: five text sizes (window.SL_TS at the top of the page does the work); the old saved 90/115/130 keep their place
+  var TS = window.SL_TS ? window.SL_TS.steps : [[85, "Extra Small"], [90, "Small"], [100, "Medium"], [115, "Large"], [130, "Extra Large"]];
+  function textSize() { if (window.SL_TS) return window.SL_TS.get(); var v = +(lg("sl-text-size") || 100); return TS.some(function (t) { return t[0] === v; }) ? v : 100; }
   function applyText() { if (window.SL_APPLY_LOOK) window.SL_APPLY_LOOK(); }
   function applyCalm() { if (window.SL_APPLY_LOOK) window.SL_APPLY_LOOK(); }
   function applyAll() { applyBright(); applyText(); applyCalm(); }
@@ -37389,7 +37621,19 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
       row("bright", "Brightness (light theme)", "", range("ss-bl", "Brightness (light theme)"), " sl-col") +
       row("bright", "Brightness (dark theme)", "", range("ss-bd", "Brightness (dark theme)"), " sl-col") +
       row("fs", "Full-screen mode", canFs ? "Use the entire screen for SnakeList" : "Full-screen mode is not supported by this browser", sw("ss-fs", "Full-screen mode"), canFs ? "" : " is-off") +
-    '</div></section><section class="sl-sgrp sl-hpsec"><h3>Opening photo</h3><p class="sl-shint">The photograph shown when SnakeList opens.</p>' +
+    '</div></section>' +
+    // R61 (Eduardo, 8 Dec 2026): Text size - a slider with five named sizes, a live preview and its own Reset
+    '<section class="sl-sgrp sl-tsz" id="sl-tsz" data-section="text-size"><h3>Text size</h3>' +
+      '<p class="sl-shint">Make the words in SnakeList bigger or smaller - on every page, straight away. Your browser\'s own text size is respected.</p>' +
+      '<div class="sl-tsz-box"><div class="sl-tsz-ctl"><span class="sl-tsz-a" aria-hidden="true">A</span>' +
+        '<input type="range" class="sl-srange" id="ss-tsz" min="0" max="' + (TS.length - 1) + '" step="1" value="2" aria-label="Text size">' +
+        '<span class="sl-tsz-a sl-tsz-big" aria-hidden="true">A</span></div>' +
+      '<div class="sl-tsz-ticks" id="ss-text" role="group" aria-label="Text sizes">' + TS.map(function (t, i) { return '<button type="button" data-i="' + i + '" data-v="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + "</button>"; }).join("") + "</div>" +
+      '<div class="sl-tsz-prev" id="ss-tsz-prev" aria-hidden="true"><span class="sl-tsz-now" id="ss-tsz-now"></span>' +
+        '<b class="sl-tsz-h">Inland Taipan</b><i class="sl-tsz-sci">Oxyuranus microlepidotus</i>' +
+        '<span class="sl-tsz-p">A shy snake of the dry clay plains of central Australia. Its colour changes with the seasons - darker in winter.</span></div>' +
+      '<div class="sl-tsz-foot"><span id="ss-tsz-s" role="status" aria-live="polite">Saved on this device, and in your account when you are signed in.</span><button type="button" class="sl-sbtn" id="ss-tsz-reset">' + SVG(IC.restart) + "Reset to default</button></div></div>" +
+    '</section><section class="sl-sgrp sl-hpsec"><h3>Opening photo</h3><p class="sl-shint">The photograph shown when SnakeList opens.</p>' +
       '<div class="sl-hpick" id="ss-hero" role="radiogroup" aria-label="Opening photo">' +
         '<button type="button" role="radio" data-h="random" aria-checked="false"><span class="sl-hp-im sl-hp-rand">' + SVG('<path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="m15 15 6 6"></path><path d="M4 4l5 5"></path>') + '</span><span class="sl-hp-t">Random</span></button>' +
         HP.map(function (h) { return '<button type="button" role="radio" data-h="' + esc(h[0]) + '" aria-checked="false"><span class="sl-hp-im"><img alt="" loading="lazy" decoding="async" width="360" height="233" data-src="species-photos/hero/thumb/' + esc(h[0]) + '.webp"></span><span class="sl-hp-t">' + esc(h[1]) + "</span></button>"; }).join("") +
@@ -37408,7 +37652,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     "</div></section>") +
     tabp("access",
     '<section class="sl-sgrp"><h3>Accessibility</h3><div class="sl-sgrid">' +
-      row("text", "Text size", "Adjust the size of text throughout SnakeList", seg("ss-text", "Text size", TS.map(function (t) { return [String(t[0]), t[1]]; })), " sl-col") +
+      row("text", "Text size", { id: "ss-tsz-acc", t: "" }, '<button type="button" class="sl-sbtn" id="ss-tsz-go">Change</button>') +
       row("calm", "Reduce motion", "Minimise animations and transitions", sw("ss-calm", "Reduce motion")) +
     "</div></section>") +
     tabp("notify",
@@ -37433,7 +37677,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
   function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   function paint() {
     if (!$("ss-theme")) return;
-    setSeg("ss-theme", theme()); setSeg("ss-open", lg("sl-open-theme") || "last"); setSeg("ss-text", textSize());
+    setSeg("ss-theme", theme()); setSeg("ss-open", lg("sl-open-theme") || "last"); paintText();
     ["l", "d"].forEach(function (m) { var r = $("ss-b" + m), v = bright(m === "l" ? "light" : "dark"); r.value = v; r.style.setProperty("--v", ((v - 50) * 2) + "%"); $("ss-b" + m + "-v").textContent = v + "%"; });
     setSw("ss-fs", fsOn()); $("ss-fs").disabled = !canFs;
     $("ss-lang").innerHTML = esc(window.SL_LANG ? window.SL_LANG.name() : "English") + " &#9662;";
@@ -37455,7 +37699,21 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     if (v === "light" || v === "dark") { if (window.SL_SET_THEME) window.SL_SET_THEME(v); }
     paint(); changed("open-theme"); });
   ["l", "d"].forEach(function (m) { $("ss-b" + m).addEventListener("input", function (e) { ls("sl-bright-" + (m === "l" ? "light" : "dark"), e.target.value); applyBright(); paint(); changed("brightness"); }); });
-  $("ss-text").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; ls("sl-text-size", b.dataset.v === "100" ? null : b.dataset.v); applyText(); paint(); changed("text-size"); });
+  // R61: the Text size slider (and its five names, which can be tapped too) - applied at once, saved, synced to the account
+  function paintText() {
+    var v = textSize(), i = 0; TS.forEach(function (t, k) { if (t[0] === v) i = k; });
+    var r = $("ss-tsz"), nm = TS[i][1] + (v === 100 ? " (default)" : "");
+    r.value = i; r.style.setProperty("--v", (i * 100 / (TS.length - 1)) + "%"); r.setAttribute("aria-valuetext", nm);
+    setSeg("ss-text", v); $("ss-tsz-now").textContent = nm; $("ss-tsz-acc").textContent = "Now: " + nm + ". Change it in Display";
+    $("ss-tsz-reset").disabled = v === 100;
+  }
+  function pickText(v) { v = +v; if (v === textSize()) return; if (window.SL_TS) window.SL_TS.set(v); else { ls("sl-text-size", v === 100 ? null : v); applyText(); }
+    paintText(); $("ss-tsz-s").textContent = "Text size: " + window.SL_TS.name(v) + ". Saved."; changed("text-size"); }
+  $("ss-tsz").addEventListener("input", function (e) { var t = TS[+e.target.value]; if (t) pickText(t[0]); });
+  $("ss-text").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) pickText(b.dataset.v); });
+  $("ss-tsz-reset").addEventListener("click", function () { pickText(100); $("ss-tsz").focus(); });
+  $("ss-tsz-go").addEventListener("click", function () { selTab("display"); try { $("sl-tsz").scrollIntoView({ block: "center" }); } catch (e) {} $("ss-tsz").focus(); });
+  document.addEventListener("sl-text-size", function () { if ($("ss-tsz")) paintText(); });
   $("ss-fs").addEventListener("click", function () { var fb = document.getElementById("fs-btn"); if (fb) fb.click(); else try { if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (de.requestFullscreen || de.webkitRequestFullscreen).call(de); } catch (e) {} setTimeout(paint, 300); });
   ["fullscreenchange", "webkitfullscreenchange"].forEach(function (n) { document.addEventListener(n, paint); });
   $("ss-lang").addEventListener("click", function (e) { e.stopPropagation(); if (!window.SL_LANG) return; window.SL_LANG.open(e.currentTarget); var m = window.SL_LANG.menu; if (m) m.style.zIndex = "2300"; });
@@ -37543,7 +37801,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
   });
   $("ss-tour").addEventListener("click", function () { closeDlg(true); try { localStorage.removeItem("sl-tour-seen"); sessionStorage.removeItem("sl-tour-seen"); } catch (e) {} window.__slTourSeen = false; var t = document.getElementById("tour-replay"); if (t) setTimeout(function () { t.click(); }, 120); });
   if ($("ss-ck")) $("ss-ck").addEventListener("click", function () { window.SLC.manage(); });
-  $("ss-reset").addEventListener("click", function () { ["sl-bright-light", "sl-bright-dark", "sl-text-size", "sl-calm", "sl-sounds", "sl-open-theme"].forEach(function (k) { ls(k, null); }); ls("sl-news-off", "0"); applyAll(); paint(); changed("reset"); });
+  $("ss-reset").addEventListener("click", function () { if (window.SL_TS && textSize() !== 100) window.SL_TS.set(100); ["sl-bright-light", "sl-bright-dark", "sl-text-size", "sl-calm", "sl-sounds", "sl-open-theme"].forEach(function (k) { ls(k, null); }); ls("sl-news-off", "0"); applyAll(); paint(); changed("reset"); });
   var tab0 = null; try { tab0 = sessionStorage.getItem("sl-set-tab"); } catch (e) {} selTab(tab0 || "display");
   window.SL_OPEN_SETTINGS = function (tab) { if (typeof tab === "string") selTab(tab); paint(); showDlg(setDlg, setBtn); document.dispatchEvent(new CustomEvent("sl-settings-open", { detail: { panel: setDlg } })); };
   setBtn.addEventListener("click", window.SL_OPEN_SETTINGS);
