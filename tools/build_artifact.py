@@ -1228,6 +1228,8 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
                 # (6 Dec 2026) the rendered Santa hats (christmas/hats/*.webp, one per photo) would take the copy over its
                 # file limit: here they ride inside xmas.js instead, as data: URLs on XM_ART.hatImgs (xmas.js uses M.d first)
                 if rel.startswith("christmas/hats/"): continue
+                # (v6.98) the browser-tab icons (16/32/48 px) are never seen inside claude.ai: kept off the file limit
+                if rel in ("christmas/xmas-icon-16.png", "christmas/xmas-icon-32.png", "christmas/xmas-icon-48.png"): continue
                 if rel == "christmas/xmas.js":
                     js = open(p, encoding="utf-8").read()
                     head, rest = js.split("\n", 1)
