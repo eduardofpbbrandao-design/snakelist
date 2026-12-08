@@ -1548,12 +1548,14 @@ export function create(T, host, O) {
       showOut(false); placeCam(m); syncDraw(); await idle();
       let ms = syncDraw();
       // 6. the quality for this device: a slow frame steps the level down now (not in the middle of the walk)
-      if (!O.fixedQuality && !o.noBench) {
-        for (let i = 0; i < 3 && ms > 45 && lv > 0; i++) {
-          ceil = lv - 1; setLevel(Math.max(0, lv - (ms > 120 ? 2 : 1))); setShadows(LV[lv][1]); shadowWant = null;
-          if (renderer.shadowMap.enabled === false) await comp();
-          syncDraw(); await idle(); ms = syncDraw();
-        }
+      // (one jump to the level whose pixels should fit ~30 ms - the cost grows with the pixel ratio squared - then one check)
+      for (let i = 0; i < 2 && !O.fixedQuality && !o.noBench && ms > 45 && lv > 0; i++) {
+        const pr0 = renderer.getPixelRatio(), sh0 = renderer.shadowMap.enabled, dpr = window.devicePixelRatio || 1;
+        let t = lv - 1;
+        while (t > 0 && ms * Math.pow(Math.min(dpr, LV[t][0]) / pr0, 2) * (sh0 && !LV[t][1] ? .8 : 1) > 30) t--;
+        ceil = t; setLevel(t); setShadows(LV[t][1]); shadowWant = null;
+        if (sh0 && !renderer.shadowMap.enabled) await comp();
+        syncDraw(); await idle(); ms = syncDraw();
       }
       showOut(was);
       info.ms = Math.round(ms); info.level = lv; info.pixelRatio = renderer.getPixelRatio(); info.shadows = renderer.shadowMap.enabled;
