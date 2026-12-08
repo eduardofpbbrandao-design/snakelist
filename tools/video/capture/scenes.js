@@ -10,6 +10,9 @@ const SCENES = {
   async home(b) {
     const p = await L.home(b, { dsf: 4 / 3, settle: 4000 });
     const rec = new L.Recorder('home');
+    // v6.98: no pop-ups or to-dos in the opening shot - the SnakeList Plus card and the red "Door N is ready to open" /
+    // "Christmas tasks ... present ready" chips (the countdown banner and the Christmas Cabin chip stay)
+    await p.addStyleTag({ content: '#slp-card, .sl-ev-xn.is-hot { display: none !important; }' });
     await p.evaluate(() => window.scrollTo(0, 0));
     await rec.hold(p, 2.6);
     const y = await L.topOf(p, '#tab-guide', 470).catch(() => 700);
