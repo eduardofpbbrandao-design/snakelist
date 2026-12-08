@@ -17834,6 +17834,9 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (!provNameIndex) {
       provNameIndex = {};
       var add = function (k, v) { k = foldName(k).replace(/[^a-z0-9\s']/g, "").replace(/\s+/g, " ").trim(); if (k.length >= 3 && !provNameIndex[k]) provNameIndex[k] = v; };
+      // v6.82: US states first - when two places share a name ("Florida": the US state and a department of
+      // Uruguay) the first one added wins, and the US state is the one people mean
+      if (window.STATE_NAME) Object.keys(window.STATE_NAME).forEach(function (code) { add(window.STATE_NAME[code], ["us", code]); });
       var all = getCountryProvinces();
       Object.keys(all).forEach(function (cc) {
         if (cc === "us") return;
@@ -17845,7 +17848,6 @@ window.SL_GEO_READY = new Promise(function (res) {
           (st.also || []).forEach(function (a) { add(a, [cc, nm]); });
         });
       });
-      if (window.STATE_NAME) Object.keys(window.STATE_NAME).forEach(function (code) { add(window.STATE_NAME[code], ["us", code]); });
     }
     return provNameIndex[fq] || null;
   }
@@ -27649,7 +27651,8 @@ window.SL_GEO_READY = new Promise(function (res) {
         // Enter with nothing highlighted: take the first suggestion if it's what was typed,
         // otherwise just close the list so the search itself shows
         var tq = input.value.trim().toLowerCase();
-        if (tq && String(items[0].label || "").toLowerCase().indexOf(tq) === 0) { e.preventDefault(); choose(items[0]); }
+        // (v6.82, Eduardo: "search not auto-doing things": "Florida" + Enter used to become "Florida Brown Snake") - only an exact match
+        if (tq && String(items[0].label || "").toLowerCase() === tq) { e.preventDefault(); choose(items[0]); }
         else m.hidden = true;
       }
       else if (e.key === "Escape") m.hidden = true;
@@ -27733,7 +27736,12 @@ window.SL_GEO_READY = new Promise(function (res) {
       });
       var ss = speciesMatches(q, cs.length ? 6 : 8)
         .map(function (s) { return { type: "species", label: s.name, sub: s.name === s.sci ? "" : s.sci, val: NAME_N[s.k] > 1 ? s.sci : s.name }; });
-      return [{ title: "Countries", items: cs }, { title: "Snakes", items: ss }];
+      // v6.82: places were worked out but never shown - US states first ("Florida" = the US state), then other named places
+      var us = window.STATE_NAME ? Object.keys(window.STATE_NAME).map(function (c) { return window.STATE_NAME[c]; })
+        .filter(function (n) { return fold(n).lastIndexOf(f, 0) === 0; }).slice(0, 3)
+        .map(function (n) { return { type: "state", label: n, sub: "US state · United States" }; }) : [];
+      var pl = us.concat(ps.filter(function (p) { return !us.some(function (u) { return u.label === p.label; }); })).slice(0, 4);
+      return [{ title: "Countries", items: cs }, { title: "Places", items: pl }, { title: "Snakes", items: ss }];
     }, function (it) {
       if (it.type === "place") { window.SL_PLACE_PICKED = it.p; window.SL_PLACE_FORCE = it.p.k; }
       else { window.SL_PLACE_PICKED = null; window.SL_PLACE_FORCE = null; }
