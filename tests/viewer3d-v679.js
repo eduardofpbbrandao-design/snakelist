@@ -63,7 +63,7 @@ const bodyMoved = (pg) => pg.evaluate(() => { const r = window.__sp3d.fx.test.ri
     still('Slither', l); await btn(pg, /slither/i); await pg.waitForFunction(() => !window.__sp3d.fx.test.slither, null, { timeout: 120000 }).catch(() => {});
     const a = l[l.length - 1], b = await camNow(pg); ok('Slither: stopping it does not move the camera either', Math.max(...[0, 1, 2].map((i) => Math.abs(a.p[i] - b.p[i]))) / a.dist < 1e-6); }
   // 3. See it eat
-  { await settle(pg); ok('See it eat starts', await btn(pg, /^See it eat$/)); await pg.waitForTimeout(300);
+  { await settle(pg); ok('See it eat starts', await btn(pg, /^See it eat$/)); await pg.waitForFunction(() => !!window.__sp3d.fx.test.show, null, { timeout: 120000 }).catch(() => {}); await pg.waitForTimeout(300);
     const l = await record(pg, 10000); still('See it eat', l); ok('the show is running', await pg.evaluate(() => !!window.__sp3d.fx.test.show));
     await btn(pg, /^Stop eating$/); await pg.waitForTimeout(1200);
     const a = l[l.length - 1], b = await camNow(pg); ok('See it eat: stopping it does not move the camera', Math.max(...[0, 1, 2].map((i) => Math.abs(a.p[i] - b.p[i]))) / a.dist < 1e-6); }
@@ -72,7 +72,7 @@ const bodyMoved = (pg) => pg.evaluate(() => { const r = window.__sp3d.fx.test.ri
     await pg.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.6); await pg.mouse.down(); await pg.mouse.move(box.x + box.width * 0.62, box.y + box.height * 0.55, { steps: 6 }); await pg.waitForTimeout(200); await pg.mouse.up();
     await settle(pg); const az1 = await pg.evaluate(() => window.__sp3d.controls.st.az);
     ok('a drag still turns the camera', Math.abs(az1 - az0) > 0.03, (az1 - az0).toFixed(3));
-    await btn(pg, /^Slither$/); await pg.waitForTimeout(300); const l = await record(pg, 10000); still('after a drag: Slither', l);
+    await btn(pg, /^Slither$/); await pg.waitForTimeout(300); const l = await record(pg, 12000); still('after a drag: Slither', l);
     await btn(pg, /slither/i); await pg.waitForFunction(() => !window.__sp3d.fx.test.slither, null, { timeout: 120000 }).catch(() => {}); }
   // 5. after switching modes
   { await btn(pg, /^Anatomy$/); await pg.waitForFunction(() => window.__sp3d.fx.test.anat && window.__sp3d.fx.test.anat.on, null, { timeout: 120000 }).catch(() => {}); await settle(pg);

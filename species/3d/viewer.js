@@ -4974,7 +4974,10 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     if (camActive && !camMoving) { clearTimeout(camSettleT); camSettleT = setTimeout(() => { shadowDirty = true; kick(); }, 300); } // (once it is still: the shadows catch up)
     // (F50: while the snake moves on a device that can't keep up - frames over 24 ms - its shadow is redrawn every other frame: the
     // shadow pass draws the whole scene again, plants and all, and halving it is what lets the body itself move smoothly)
-    { ambOnly = false; const shUp = shadowDirty || (scMove && shadowAge++ >= (camActive ? 2 : dyn.ema > 24 ? 1 : 0)) || (!viaAmb && !camActive && !sceneMoving) || (!camActive && shadowAge++ > (quality === 'high' ? 4 : 12)); if (shUp) shadowAge = 0; shadowDirty = false; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = shUp; }
+    // (v6.79: the camera no longer moves along with a crawling snake, so those frames lost the "camera moving" shadow saving and
+    // a slow device redrew the shadow map every frame - 4x CPU throttle: 180 ms median frame work, was 79. A slow device now
+    // redraws it every third frame while the snake moves, as it did before)
+    { ambOnly = false; const shUp = shadowDirty || (scMove && shadowAge++ >= (camActive || dyn.ema > 24 ? 2 : dyn.ema > 18 ? 1 : 0)) || (!viaAmb && !camActive && !sceneMoving) || (!camActive && shadowAge++ > (quality === 'high' ? 4 : 12)); if (shUp) shadowAge = 0; shadowDirty = false; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = shUp; }
     dynRes(tF0, moving || camActive, amb); // (v6.20: a still frame inside a turn no longer snaps the resolution back up - that reallocated the picture every other frame)
     renderer.render(ctx.scene, cam);
     if (graveyard.length) setTimeout(freeGraveyard, 0); // (3d-speed: the old scene, now its shaders are in use again)
