@@ -1,0 +1,16 @@
+{"q":"arizona","search":4,"filter":59,"box":"arizona","note":"|","first":"arizona-elegans,crotalus-cerberus,arizona-voorhiesi,arizona-pacata"}
+{"q":"texas","search":5,"filter":87,"box":"texas","note":"|","first":"cemophora-lineri,trimorphodon-vilkinsonii,salvadora-lineata,rena-dulcis,micrurus-tener"}
+{"q":"oman","search":43,"filter":24,"box":"oman","note":"|","first":"naja-arabica,geophis-incomptus,malpolon-moilensis,echis-romani,platyceps-rhodorachis"}
+{"q":"niger","search":142,"filter":50,"box":"niger","note":"|","first":"mehelya-stenophthalmus,apostolepis-ambiniger,afrotyphlops-congestus,naja-savannula,philothamnus-carinatus"}
+{"q":"india","search":373,"filter":372,"box":"india","note":"|","first":"ahaetulla-laudankia,boiga-whitakeri,uropeltis-ocellata,coronella-brachyura,boiga-forsteni"}
+{"q":"sudan","search":146,"filter":80,"box":"sudan","note":"|","first":"mehelya-stenophthalmus,platyceps-saharicus,lycophidion-capense,grayia-ornata,philothamnus-carinatus"}
+{"q":"guinea","search":277,"filter":110,"box":"guinea","note":"|","first":"mehelya-stenophthalmus,toxicocalamus-ernstmayri,apodora-papuana,afrotyphlops-congestus,tropidonophis-novaeguineae"}
+{"q":"georgia","search":16,"filter":0,"box":"georgia","note":"|","first":"vipera-eriwanensis,vipera-transcaucasiana,elaphe-urartica,eirenis-collaris,eryx-jaculus"}
+{"q":"asia","search":1421,"filter":1420,"box":"asia","note":"|","first":"ahaetulla-laudankia,lycodon-stormi,boiga-whitakeri,ahaetulla-fasciolata,naja-arabica"}
+{"q":"houston","search":224,"filter":null,"box":"houston","note":"|","first":"sistrurus-tergeminus,thamnophis-brachystoma,liodytes-pygaea,arizona-elegans,nerodia-clarkii"}
+{"q":"lisbon","search":11,"filter":11,"box":"lisbon","note":"|","first":"natrix-astreptophora,portugalophis-lignites,vipera-seoanei,macroprotodon-brevis,coronella-austriaca"}
+{"q":"sonora","search":18,"filter":71,"box":"sonora","note":"|","first":"sonora-occipitalis,sonora-palarostris,sonora-annulata,lampropeltis-pyromelana,sonora-michoacanensis"}
+{"q":"burmse pyton","search":1,"filter":null,"box":"burmese python","note":"Closest results |","first":"python-bivittatus"}
+{"q":"king cobra","search":1,"filter":null,"box":"king cobra","note":"|","first":"ophiophagus-hannah"}
+{"q":"qwzx","search":0,"filter":null,"box":"qwzx","note":"|","first":""}
+ERRS []
