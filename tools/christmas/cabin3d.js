@@ -31,8 +31,11 @@ export function create(T, host, O) {
   // the clock: real time, or (O.step, for making recordings on a slow machine) a fixed step per drawn frame
   let simNow = performance.now();
   const clock = () => O.step ? simNow : performance.now();
-  const extPts = [], viewPlanes = [];
-  function showOut(on) { OUT.visible = on; viewPlanes.forEach((v) => { v.visible = !on; }); if (key) { key.intensity = on ? (DAY ? 1.6 : .35) : 1.5; hemi.intensity = on ? (DAY ? 1.2 : .55) : 1.35; } }
+  const extPts = [], viewPlanes = [], extLights = [];
+  // outside <-> inside. The outdoor lights are never hidden, only dimmed to 0: hiding them changed the number of lights,
+  // and three.js then rebuilt EVERY lit material's shader in the middle of the walk through the door - the entrance's
+  // freeze "halfway" (v6.98, see docs/quality/cabin.md). Same lights in the scene at all times = no recompiles.
+  function showOut(on) { OUT.visible = on; viewPlanes.forEach((v) => { v.visible = !on; }); extLights.forEach((l) => { l.intensity = on ? l.userData.i : 0; }); if (key) { key.intensity = on ? (DAY ? 1.6 : .35) : 1.5; hemi.intensity = on ? (DAY ? 1.2 : .55) : 1.35; } }
 
   /* ---------------- renderer, adaptive quality ---------------- */
   const canvas = document.createElement("canvas");
@@ -40,10 +43,16 @@ export function create(T, host, O) {
   host.appendChild(canvas);
   const coarse = matchMedia("(pointer: coarse)").matches, small = Math.min(screen.width, screen.height) < 600;
   const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4;
-  // quality levels: [pixel ratio cap, shadows, shadow map size]
-  const LV = [[.75, false, 0], [1, false, 0], [1.25, true, 1024], [1.5, true, 1024], [2, true, 2048]];
-  let lv = O.quality != null ? O.quality : (mem <= 2 || cores <= 2) ? 1 : (coarse || small) ? 2 : 3;
-  const renderer = new T.WebGLRenderer({ canvas, antialias: lv >= 2, alpha: false, powerPreference: "high-performance" });
+  // quality levels: [pixel ratio cap, shadows, shadow map size, snow flakes outside]. Phones: sharpness first, no shadow
+  // maps (the soft contact shadows under things are painted, so the room still sits on the floor). Computers: when
+  // frames get slow the pixel ratio goes down first and the shadows go last. (v6.98)
+  const phoneish = coarse || small;
+  const LV = phoneish ? [[.75, false, 0, 350], [1, false, 0, 600], [1.25, false, 0, 900], [1.5, false, 0, 1100], [2, false, 0, 1400]]
+                      : [[.75, false, 0, 350], [1, false, 0, 700], [1, true, 1024, 1000], [1.25, true, 1024, 1400], [1.5, true, 1024, 1400], [2, true, 2048, 1400]];
+  const weak = mem <= 2 || cores <= 2;
+  let lv = O.quality != null ? Math.min(O.quality, LV.length - 1) : phoneish ? (weak ? 1 : 3) : (weak ? 1 : 4);
+  let ceil = LV.length - 1;   // never step back up past a level that was too slow
+  const renderer = new T.WebGLRenderer({ canvas, antialias: !phoneish && lv >= 2, alpha: false, powerPreference: "high-performance" });
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -152,6 +161,13 @@ export function create(T, host, O) {
   function blot(parent, x, z, w, d, op, y) {
     const m = new T.Mesh(new T.PlaneGeometry(w, d), blotMat.clone()); m.material.opacity = op == null ? .8 : op;
     m.rotation.x = -PI / 2; m.position.set(x, (y || 0) + .006, z); m.renderOrder = 1; parent.add(m); return m;
+  }
+  // many copies of one shape with one material = one draw call (was: one mesh - one draw call - each)
+  function inst(geo, mat, list, o) {
+    if (!list.length) return null;
+    const im = new T.InstancedMesh(geo, mat, list.length), mm = new T.Matrix4(), q = new T.Quaternion(), sc = new T.Vector3();
+    list.forEach((L, i) => { q.setFromEuler(new T.Euler(L.rx || 0, L.ry || 0, L.rz || 0)); sc.set(L.sx || L.s || 1, L.sy || L.s || 1, L.sz || L.s || 1); mm.compose(new T.Vector3(L.x, L.y, L.z), q, sc); im.setMatrixAt(i, mm); });
+    im.castShadow = !(o && o.noCast); im.receiveShadow = !(o && o.noReceive); return im;
   }
   const glows = [];
   function glow(parent, x, y, z, s, c, op) {
@@ -366,11 +382,11 @@ export function create(T, host, O) {
     const fur = mesh(new T.TorusGeometry(1.3, .07, 10, 48), std({ color: 0xf6efe4, roughness: 1 }), 0, .07, 0); fur.rotation.x = PI / 2; tree.add(fur);
     // the boughs: hundreds of soft, flat, pointed clumps of needles laid over each tier, pointing out and a little down,
     // overlapping like the branches of a full fir (deep green inside, fresh bright green at the tips)
-    const cg = new T.SphereGeometry(1, 10, 7);
+    const cg = new T.SphereGeometry(1, 8, 5);
     { const P = cg.attributes.position, cl = [];
       for (let i = 0; i < P.count; i++) { const z = P.getZ(i), k = 1 - .75 * Math.pow(Math.max(0, z), 1.4); P.setX(i, P.getX(i) * k); P.setY(i, P.getY(i) * k); const l = .62 + .5 * (z * .5 + .5); cl.push(l, l, l * .9); }
       cg.setAttribute("color", new T.Float32BufferAttribute(cl, 3)); cg.computeVertexNormals(); cg.translate(0, 0, .55); }
-    const count = LV[lv][0] < 1 ? 900 : 1500;
+    const count = LV[lv][0] < 1 || weak ? 900 : 1500;
     const clumps = new T.InstancedMesh(cg, std({ color: 0xffffff, roughness: .72, map: needle, vertexColors: true }), count);
     const mm = new T.Matrix4(), xa = new T.Vector3(), ya = new T.Vector3(), za = new T.Vector3(), pp = new T.Vector3(), cc = new T.Color(), sc = new T.Vector3();
     const qq = new T.Quaternion();
@@ -416,11 +432,13 @@ export function create(T, host, O) {
   function ornTex(k) {
     if (ORN_CACHE[k]) return ORN_CACHE[k];
     const tex = new T.Texture(); tex.colorSpace = T.SRGBColorSpace; ORN_CACHE[k] = tex;
-    if (O.ornImage) Promise.resolve(O.ornImage(k)).then((img) => { if (img) { tex.image = img; tex.needsUpdate = true; } }).catch(() => {});
+    tex.userData.ready = O.ornImage ? Promise.resolve(O.ornImage(k)).then((img) => { if (img) { tex.image = img; tex.needsUpdate = true; } }).catch(() => {}) : Promise.resolve();
     return tex;
   }
-  let DECO = null;
+  let DECO = null, decoKey = "";
   function setDeco(d) {
+    // (the same decorations again: nothing to rebuild - rebuilding made new shapes to upload on the way in)
+    const dk = JSON.stringify(d); if (dk === decoKey) return; decoKey = dk;
     DECO = d;
     decoG.clear();
     const used = [];
@@ -460,12 +478,26 @@ export function create(T, host, O) {
       const g = new T.SphereGeometry(1, 20, 14), caps = new T.CylinderGeometry(.3, .3, .35, 10);
       const ms = d.baubles.map((c) => std({ color: col(c), roughness: d.frost ? .55 : .14, metalness: d.frost ? 0 : .35, envMapIntensity: 1.2 }));
       const capM = std({ color: 0xd8b25a, metalness: .8, roughness: .3 });
+      const byM = ms.map(() => []), capL = [];
       for (let i = 0; i < 26; i++) {
         const s = pick((x) => x.f < .92, .3); if (!s) break;
-        const r = lerp(.125, .085, s.f), b = new T.Mesh(g, ms[i % ms.length]); b.scale.setScalar(r);
-        b.position.copy(s.p).add(new T.Vector3(0, -r * .9, 0)); b.castShadow = true; decoG.add(b);
-        const cp = new T.Mesh(caps, capM); cp.scale.setScalar(r); cp.position.copy(b.position).y += r * 1.02; decoG.add(cp);
+        const r = lerp(.125, .085, s.f), y = s.p.y - r * .9;
+        byM[i % ms.length].push({ x: s.p.x, y, z: s.p.z, s: r }); capL.push({ x: s.p.x, y: y + r * 1.02, z: s.p.z, s: r });
       }
+      byM.forEach((L, i) => { const im = inst(g, ms[i], L, { noReceive: true }); if (im) decoG.add(im); });
+      const ci = inst(caps, capM, capL, { noCast: true }); if (ci) decoG.add(ci);
+    }
+    // SnakeList's own snake ornaments: glossy coiled snakes in emerald, red and gold, striped like the logo's snake,
+    // hung on the branch tips for everyone (v6.98; one instanced mesh, so one draw call for all of them)
+    {
+      const SL = [], cols = [0x1f9a5a, 0xc62b3b, 0xe2b13c, 0x1f9a5a, 0xe2b13c, 0xc62b3b];
+      for (let i = 0; i < 12; i++) {
+        const s = pick((x) => x.f < .86 && x.f > .04, .36); if (!s) break;
+        const sc = lerp(1.55, 1.15, s.f);
+        SL.push({ x: s.p.x * 1.02, y: s.p.y - .1 * sc, z: s.p.z * 1.02, ry: PI / 2 - s.a, rz: (i % 3 - 1) * .25, s: sc, c: cols[i % cols.length] });
+      }
+      const im = inst(snakeOrnGeo(), SNAKE_M, SL, { noReceive: true });
+      if (im) { SL.forEach((L, i) => im.setColorAt(i, col(L.c))); decoG.add(im); }
     }
     // the ornaments you own (their own drawings, hung on the branch tips)
     (d.orns || []).forEach((k, i) => {
@@ -488,15 +520,16 @@ export function create(T, host, O) {
     const lc = (d.lights && d.lights.length ? d.lights : ["#ffe9a8"]).map(col);
     const P = [], C = [], PH = [], bulbGeo = new T.SphereGeometry(.028, 8, 6);
     const bm = lc.map((c) => new T.MeshBasicMaterial({ color: c.clone().multiplyScalar(1.6), toneMapped: false }));
-    let n = 0;
+    let n = 0; const bl = bm.map(() => []);
     for (const s of order) {
       if (used.some((u) => u.distanceTo(s.p) < .16)) continue;
       if (n > 110) break;
       const c = lc[n % lc.length], p = s.p.clone().multiplyScalar(1.01);
       P.push(p.x, p.y, p.z); C.push(c.r, c.g, c.b); PH.push(rnd());
-      const b = new T.Mesh(bulbGeo, bm[n % bm.length]); b.position.copy(p); decoG.add(b);
+      bl[n % bm.length].push({ x: p.x, y: p.y, z: p.z });
       n++;
     }
+    bl.forEach((L, i) => { const im = inst(bulbGeo, bm[i], L, { noCast: true, noReceive: true }); if (im) decoG.add(im); });
     const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.Float32BufferAttribute(P, 3)); pg.setAttribute("c", new T.Float32BufferAttribute(C, 3)); pg.setAttribute("ph", new T.Float32BufferAttribute(PH, 1));
     bulbPts = new T.Points(pg, bulbMat); bulbPts.renderOrder = 5; decoG.add(bulbPts);
     bulbMat.uniforms.tw.value = d.twinkle && !reduced() ? 1 : 0;
@@ -504,6 +537,46 @@ export function create(T, host, O) {
     // stockings
     stockKind(d.stocking || "stock-plain");
     dirty = true;
+  }
+  // one coiled snake ornament (about 20 cm across): a tapering spiral body with darker bands, a round head with two
+  // dark eyes and a little gold hanging loop - vertex colours carry the bands, the instance colour the snake's colour
+  let SNAKE_G = null;
+  const SNAKE_M = std({ vertexColors: true, roughness: .28, metalness: .2, envMapIntensity: 1.2 });
+  function mergeGeos(list) {
+    const P = [], N = [], C = [];
+    list.forEach(([g, c]) => {
+      const q = g.index ? g.toNonIndexed() : g, pa = q.attributes.position, na = q.attributes.normal, ca = q.attributes.color;
+      for (let i = 0; i < pa.count; i++) {
+        P.push(pa.getX(i), pa.getY(i), pa.getZ(i)); N.push(na.getX(i), na.getY(i), na.getZ(i));
+        if (ca) C.push(ca.getX(i), ca.getY(i), ca.getZ(i)); else C.push(c[0], c[1], c[2]);
+      }
+    });
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(N, 3)); g.setAttribute("color", new T.Float32BufferAttribute(C, 3));
+    return g;
+  }
+  function snakeOrnGeo() {
+    if (SNAKE_G) return SNAKE_G;
+    const turns = 2.15, pts = [];
+    for (let i = 0; i <= 64; i++) { const t = i / 64, a = -t * turns * TAU + PI * .5, r = .022 + t * .068; pts.push(new T.Vector3(Math.cos(a) * r, Math.sin(a) * r, Math.sin(t * PI * 5) * .006)); }
+    const curve = new T.CatmullRomCurve3(pts), SEG = 64, RS = 6;
+    const tube = new T.TubeGeometry(curve, SEG, .016, RS, false);
+    const P = tube.attributes.position, cl = [], c0 = new T.Vector3();
+    for (let i = 0; i <= SEG; i++) {
+      const t = i / SEG; curve.getPointAt(t, c0);
+      const k = .3 + .7 * Math.min(1, t * 1.6);          // a thin tail in the middle of the coil, full body outside
+      const band = Math.floor(t * 15) % 2 ? .58 : 1;
+      for (let j = 0; j <= RS; j++) { const n = i * (RS + 1) + j; P.setXYZ(n, c0.x + (P.getX(n) - c0.x) * k, c0.y + (P.getY(n) - c0.y) * k, c0.z + (P.getZ(n) - c0.z) * k); cl.push(band, band, band); }
+    }
+    tube.setAttribute("color", new T.Float32BufferAttribute(cl, 3)); tube.computeVertexNormals();
+    const end = curve.getPointAt(1), tan = curve.getTangentAt(1);
+    const head = new T.SphereGeometry(.026, 12, 8); head.scale(1.45, 1, .85);
+    head.rotateZ(Math.atan2(tan.y, tan.x)); head.translate(end.x + tan.x * .02, end.y + tan.y * .02, end.z);
+    const nx = -tan.y, ny = tan.x;   // the head's side, for the eyes
+    const eyes = [1, -1].map((sd) => { const e = new T.SphereGeometry(.0065, 6, 4); e.translate(end.x + tan.x * .03 + nx * .012 * sd, end.y + tan.y * .03 + ny * .012 * sd, .02); return [e, [.04, .04, .04]]; });
+    const loop = new T.TorusGeometry(.014, .0035, 5, 12); loop.translate(0, .1, 0);
+    SNAKE_G = mergeGeos([[tube], [head, [1, 1, 1]], eyes[0], eyes[1], [loop, [1.6, 1.3, .6]]]);
+    return SNAKE_G;
   }
   // a full wreath: a dark ring covered in soft fir clumps with red berries
   var WG_ = null;
@@ -542,11 +615,12 @@ export function create(T, host, O) {
   let fireLight = null, emberM = null;
   (function buildFire() {
     const stoneM = std({ map: STONE, vertexColors: true, roughness: .9 });
-    const sg = new T.IcosahedronGeometry(1, 3);
+    const sg = new T.IcosahedronGeometry(1, 2);   // (v6.98: detail 2 - the same soft stones, 44% fewer triangles)
     // jitter the sphere a little so each stone is pillowy but not perfectly round
     const p = sg.attributes.position; srand(23);
     for (let i = 0; i < p.count; i++) { const k = 1 + (Math.sin(p.getX(i) * 5.1) * Math.cos(p.getY(i) * 4.3) + Math.sin(p.getZ(i) * 6.7)) * .04; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); }
-    sg.computeVertexNormals();
+    // smooth normals (pointing out from the middle): soft round stones, not facets
+    { const n = sg.attributes.normal, v = new T.Vector3(); for (let i = 0; i < p.count; i++) { v.set(p.getX(i), p.getY(i), p.getZ(i)).normalize(); n.setXYZ(i, v.x, v.y, v.z); } }
     const cg = new Float32Array(p.count * 3).fill(1); sg.setAttribute("color", new T.BufferAttribute(cg, 3));
     const STONES = [];
     const W = FIRE.w, H = 5.9, open = { w: 1.2, h: 1.05 };
@@ -940,6 +1014,7 @@ export function create(T, host, O) {
       GIFTS[g.d] = { g: made.g, parts: made.parts, st: g.st, look, slot, hero: !!g.hero, tug: 0, blot: slot.y ? null : blot(ROOM, slot.x, slot.z, slot.w * 1.9, slot.d * 1.9, .55) };
       made.g.userData.base = made.g.position.clone();
     });
+    heroSpark.visible = !!hero && hero.st === "open" && !reduced();
     rebuildPicks(); dirty = true;
   }
   function rebuildPicks() { picksAll = picks.concat(Object.keys(GIFTS).map((d) => GIFTS[d].g)); }
@@ -947,11 +1022,21 @@ export function create(T, host, O) {
   // the today's-present light: a soft warm pool on the floor under it
   const heroGlow = blot(ROOM, SLOTS[0].x, SLOTS[0].z, 1.9, 1.9, 0);
   heroGlow.material = new T.MeshBasicMaterial({ map: GLOW, color: 0xffc070, transparent: true, opacity: .32, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const heroSpark = (() => {
+    const P = [], PH = []; srand(77);
+    for (let i = 0; i < 22; i++) { const a = rnd() * TAU, r = .35 + rnd() * .35; P.push(Math.cos(a) * r, rnd(), Math.sin(a) * r); PH.push(rnd()); }
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("ph", new T.Float32BufferAttribute(PH, 1));
+    const m = new T.ShaderMaterial({ uniforms: { t: { value: 0 }, map: { value: GLOW }, px: { value: 1 } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      vertexShader: "attribute float ph; uniform float t; uniform float px; varying float va; void main(){ vec3 p=position; float k=fract(t*.18+ph); p.y=.1+k*1.25; p.x*=1.0-k*.35; p.z*=1.0-k*.35; va=sin(k*3.14159)*(.55+.45*sin(t*3.0+ph*20.0)); vec4 mv=modelViewMatrix*vec4(p,1.0); gl_PointSize=px*15.0/-mv.z; gl_Position=projectionMatrix*mv; }",
+      fragmentShader: "uniform sampler2D map; varying float va; void main(){ float a=texture2D(map,gl_PointCoord).a; gl_FragColor=vec4(vec3(1.0,.82,.45)*a*va, a*va); }" });
+    const pts = new T.Points(g, m); pts.position.set(SLOTS[0].x, SLOTS[0].y || 0, SLOTS[0].z); pts.renderOrder = 6; pts.frustumCulled = false; pts.visible = false; ROOM.add(pts); return pts;
+  })();
 
   /* ---------------- the exterior: the snowy cabin at night (or by day), pines, lanterns, a path to the door ---------------- */
   const door = new T.Group();
   const doorLeaf = new T.Group();
-  let skyMat = null, extLights = [];
+  let skyMat = null;
+  const EXTL = new T.Group(); scene.add(EXTL);   // the outdoor lights (always in the scene; see showOut)
   (function exterior() {
     // the ground: soft snow
     const gg = new T.PlaneGeometry(120, 120, 60, 60); gg.rotateX(-PI / 2);
@@ -964,10 +1049,12 @@ export function create(T, host, O) {
     // the roof: snow-covered slabs with a puffy rounded edge, and icicles
     const slope = Math.hypot(RW + .9, RIDGE - WALL_H + .25), ang = Math.atan2(RIDGE - WALL_H + .25, RW + .9);
     const roofM = std({ color: 0x6b3a26, roughness: .85 });
+    const ICG = new T.ConeGeometry(.04, .16, 6), ICM = std({ color: 0xdff1ff, roughness: .2, metalness: .1 });
     [-1, 1].forEach((sd) => {
       const sl = new T.Mesh(rbox(slope + .1, .2, RD * 2 + 1.3, .06, 6), roofM); sl.position.set(sd * (RW + .9) / 2, (WALL_H + RIDGE) / 2 + .2, 0); sl.rotation.z = -sd * ang; sl.castShadow = true; OUT.add(sl);
       const sn = new T.Mesh(rbox(slope + .25, .32, RD * 2 + 1.5, .16, 10), snowM); sn.position.set(sd * (RW + .9) / 2, (WALL_H + RIDGE) / 2 + .44, 0); sn.rotation.z = -sd * ang; sn.castShadow = true; OUT.add(sn);
-      for (let i = 0; i < 26; i++) { const z = -RD - .5 + i * (RD * 2 + 1) / 25, ic = new T.Mesh(new T.ConeGeometry(.04, .16 + (i * 37 % 7) * .04, 6), std({ color: 0xdff1ff, roughness: .2, metalness: .1 })); ic.rotation.x = PI; ic.position.set(sd * (RW + .95), WALL_H - .2, z); OUT.add(ic); }
+      const IL = []; for (let i = 0; i < 26; i++) { const z = -RD - .5 + i * (RD * 2 + 1) / 25, l = .16 + (i * 37 % 7) * .04; IL.push({ x: sd * (RW + .95), y: WALL_H - .2 - (l - .16) / 2, z, rx: PI, sy: l / .16 }); }
+      OUT.add(inst(ICG, ICM, IL, { noCast: true, noReceive: true }));
     });
     // the chimney (above the fireplace, through the back of the roof)
     const chim = new T.Mesh(rbox(1.0, 2.6, .9, .08, 6), std({ map: STONE, color: 0xa99f9a, roughness: .9 })); chim.position.set(FIRE.x, RIDGE - .2, -RD + .6); chim.castShadow = true; OUT.add(chim);
@@ -990,7 +1077,7 @@ export function create(T, host, O) {
     const ps = new T.Mesh(rbox(2.3, .2, 1.25, .1, 8), snowM); ps.position.set(0, 3.08, RD + .62); ps.rotation.x = .35; OUT.add(ps);
     const lan = new T.Mesh(rbox(.16, .26, .16, .03, 3), new T.MeshBasicMaterial({ color: 0xffd28a, toneMapped: false })); lan.position.set(.95, 2.3, RD + .3); OUT.add(lan);
     glow(OUT, .95, 2.3, RD + .35, 1.4, 0xffb860, .7);
-    const pl = new T.PointLight(0xffb060, 10, 7, 1.6); pl.position.set(.95, 2.2, RD + 1.0); OUT.add(pl); extLights.push(pl);
+    const pl = new T.PointLight(0xffb060, 10, 7, 1.6); pl.position.set(.95, 2.2, RD + 1.0); EXTL.add(pl); pl.userData.i = 10; extLights.push(pl);
     // two warm windows either side of the door (front wall)
     [-2.9, 2.9].forEach((x) => {
       const wg = new T.Mesh(new T.PlaneGeometry(1.2, 1.1), new T.MeshBasicMaterial({ color: 0xffc070, toneMapped: false })); wg.position.set(x, 1.85, RD + .3); OUT.add(wg);
@@ -998,16 +1085,18 @@ export function create(T, host, O) {
       [[0, .62, 1.45, .14], [0, -.62, 1.55, .16], [-.66, 0, .14, 1.24], [.66, 0, .14, 1.24]].forEach((b) => { const m = new T.Mesh(rbox(b[2], b[3], .2, .04, 3), fm); m.position.set(x + b[0], 1.85 + b[1], RD + .33); OUT.add(m); });
       const sn = new T.Mesh(rbox(1.5, .14, .4, .07, 6), snowM); sn.position.set(x, 1.2, RD + .42); OUT.add(sn);
       glow(OUT, x, 1.85, RD + .5, 2.2, 0xffa850, .45);
-      const l = new T.PointLight(0xffa050, 6, 5, 1.6); l.position.set(x, 1.6, RD + 1.4); OUT.add(l); extLights.push(l);
+      const l = new T.PointLight(0xffa050, 6, 5, 1.6); l.position.set(x, 1.6, RD + 1.4); EXTL.add(l); l.userData.i = 6; extLights.push(l);
     });
     // string lights along the front eave
     const P = [], C = [], PH = [], lc = [0xff5d5d, 0xffd34d, 0x5dd0ff, 0x7dff8a, 0xff8cf0].map(col);
     const bulbM = lc.map((c) => new T.MeshBasicMaterial({ color: c, toneMapped: false })), bg = new T.SphereGeometry(.05, 8, 6);
+    const EB = bulbM.map(() => []);
     for (let i = 0; i <= 40; i++) { const t = i / 40, x = -RW - .4 + t * (RW * 2 + .8), y = WALL_H + .05 - Math.abs(Math.sin(t * PI * 8)) * .18; const z = RD + .7;
       // follow the roof's front edge (a gable: the lights go up to the ridge)
       const yy = WALL_H + (1 - Math.abs(x) / (RW + .4)) * (RIDGE - WALL_H) + .1 - Math.abs(Math.sin(t * PI * 8)) * .14; void y;
       P.push(x, yy, z); const c = lc[i % lc.length]; C.push(c.r, c.g, c.b); PH.push(Math.random());
-      const b = new T.Mesh(bg, bulbM[i % bulbM.length]); b.position.set(x, yy, z); OUT.add(b); }
+      EB[i % bulbM.length].push({ x, y: yy, z }); }
+    EB.forEach((L, i) => OUT.add(inst(bg, bulbM[i], L, { noCast: true, noReceive: true })));
     const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.Float32BufferAttribute(P, 3)); pg.setAttribute("c", new T.Float32BufferAttribute(C, 3)); pg.setAttribute("ph", new T.Float32BufferAttribute(PH, 1));
     const eave = new T.Points(pg, bulbMat.clone()); eave.material.uniforms.map.value = GLOW; eave.material.uniforms.tw.value = 0; eave.userData.px = 2.4; OUT.add(eave); extPts.push(eave);
     // the front gable's face (above the wall logs is already logs) + snowy pines around
@@ -1062,7 +1151,7 @@ export function create(T, host, O) {
   const key = new T.DirectionalLight(0xffdcb0, 1.5); key.position.set(3.5, 7, 5); key.target.position.set(-1, 0, -2); scene.add(key, key.target);
   key.castShadow = LV[lv][1]; key.shadow.mapSize.set(LV[lv][2] || 1024, LV[lv][2] || 1024);
   Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -6, near: .5, far: 20 }); key.shadow.bias = -.0006; key.shadow.normalBias = .02;
-  const moonL = new T.DirectionalLight(0x9db4ff, .7); moonL.position.set(-8, 12, 10); OUT.add(moonL);
+  const moonL = new T.DirectionalLight(0x9db4ff, .7); moonL.position.set(-8, 12, 10); EXTL.add(moonL); moonL.userData.i = .7; extLights.push(moonL);
   // a hidden fill so the room's far corners never go black
   const fill = new T.PointLight(0xffd0a0, 9, 14, 1.3); fill.position.set(0, 3.4, 1.8); ROOM.add(fill);
 
@@ -1072,7 +1161,7 @@ export function create(T, host, O) {
     outsideMat.map = VIEW_TEX[DAY ? "d" : "n"] || (VIEW_TEX[DAY ? "d" : "n"] = outsidePic(DAY)); outsideMat.needsUpdate = true;
     skyMat.uniforms.top.value.set(DAY ? 0x5d97d8 : 0x0b1534); skyMat.uniforms.bot.value.set(DAY ? 0xdcebfa : 0x3e5a92);
     OUT.traverse((o) => { if (o.userData.night) o.visible = !DAY; });
-    moonL.intensity = DAY ? 2.2 : .7; moonL.color.set(DAY ? 0xfff4e0 : 0x9db4ff);
+    moonL.userData.i = DAY ? 2.2 : .7; moonL.intensity = OUT.visible ? moonL.userData.i : 0; moonL.color.set(DAY ? 0xfff4e0 : 0x9db4ff);
     VIEW_TEX.light.color.set(DAY ? 0xe8f0ff : 0x9db8ff); VIEW_TEX.light.intensity = DAY ? 10 : 6;
     scene.fog = null; dirty = true;
   }
@@ -1319,13 +1408,19 @@ export function create(T, host, O) {
   /* ---------------- frame loop, adaptive quality ---------------- */
   let cw = 0, ch = 0, running = false, raf = 0, last = 0, sm = 16, t0 = clock(), frames = [], paused = false, camMoved = true;
   const lastCam = new T.Matrix4();
+  function setShadows(sh) {
+    if (renderer.shadowMap.enabled === sh) return;
+    renderer.shadowMap.enabled = sh; key.castShadow = sh; scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); });
+  }
+  let shadowWant = null;
   function setLevel(n) {
     lv = clamp(n, 0, LV.length - 1);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, LV[lv][0]));
-    const sh = LV[lv][1];
-    if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; key.castShadow = sh; scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); }); }
+    // (turning shadows on/off swaps every lit shader: done only while the camera and the presents stand still)
+    if (renderer.shadowMap.enabled !== LV[lv][1]) { if (tween || anims.length) shadowWant = LV[lv][1]; else setShadows(LV[lv][1]); }
+    const fl = LV[lv][3]; snowOut.geometry.setDrawRange(0, fl); [snowWin, snowWin2].forEach((s) => s.geometry.setDrawRange(0, lv <= 0 ? 60 : Infinity));
     bulbMat.uniforms.px.value = renderer.getPixelRatio(); extPts.forEach((p) => { p.material.uniforms.px.value = renderer.getPixelRatio() * (p.userData.px || 1); });
-    [snowOut, snowWin, snowWin2].forEach((s) => { s.material.uniforms.px.value = renderer.getPixelRatio(); });
+    [snowOut, snowWin, snowWin2, heroSpark].forEach((s) => { s.material.uniforms.px.value = renderer.getPixelRatio(); });
     resize(); dirty = true;
   }
   function resize() {
@@ -1366,7 +1461,7 @@ export function create(T, host, O) {
       fireLight.intensity = 14 + Math.sin(t * 9) * 1.6 + Math.sin(t * 23) * 1.0 + (fireLight.userData.boost || 0);
       emberM.color.setRGB(1, .42 + Math.sin(t * 3) * .06, .14);
       [snowOut, snowWin, snowWin2].forEach((s) => { s.material.uniforms.t.value = t; });
-      bulbMat.uniforms.t.value = t;
+      bulbMat.uniforms.t.value = t; heroSpark.material.uniforms.t.value = t;
       OUT.children.forEach((o) => { if (o.userData.smoke != null) { const k = ((t * .25 + o.userData.smoke / 6) % 1); o.position.y = RIDGE + 1.3 + k * 4; o.position.x = FIRE.x + Math.sin(t * .5 + k * 3) * .3 + k * .8; o.material.opacity = .28 * (1 - k); o.scale.setScalar(.7 + k * 2.4); } });
       decoG.children.forEach((o) => { if (o.userData.spin) o.rotation.y = Math.sin(t * .6) * .35; });
     } else flames.forEach((f) => { f.material.uniforms.t.value = 1.3; f.rotation.y = Math.atan2(camera.position.x - FIRE.x, camera.position.z - FIRE.z); });
@@ -1374,43 +1469,116 @@ export function create(T, host, O) {
     renderer.render(scene, camera);
     if (camMoved || moving) O.onCamera && O.onCamera();
     dirty = false;
-    // adaptive quality: if frames are slow for a while, step down (fewer pixels, then no shadows)
-    if (!hitch) frames.push(dt); if (frames.length > 50) frames.shift();
-    // (very slow frames step down after a handful; merely slow ones after twenty)
-    if (frames.length >= 5 && !O.fixedQuality && lv > 0 && frames.slice(-5).reduce((a, b) => a + b, 0) / 5 > 120) { frames = []; setLevel(lv - 1); }
-    else if (frames.length >= 20 && !O.fixedQuality) {
-      const avg = frames.reduce((a, b) => a + b, 0) / frames.length;
-      if (avg > 36 && lv > 0) { frames = []; setLevel(lv - 1); }
-    }
+    if (shadowWant != null && !tween && !anims.length) { setShadows(shadowWant); shadowWant = null; }
+    if (ftLog.length < 4000) ftLog.push(dt);
+    // adaptive quality: if frames are slow for a while, step down (fewer pixels first, shadows last); if they are fast
+    // for a long while, step back up - never past a level that was already too slow
+    if (!hitch) frames.push(dt); if (frames.length > 90) frames.shift();
+    if (O.fixedQuality) return;
+    const avgN = (n) => { const a = frames.slice(-n); return a.reduce((x, y) => x + y, 0) / a.length; };
+    if (frames.length >= 6 && lv > 0 && avgN(6) > 90) { ceil = lv - 1; frames = []; setLevel(lv - 1); }
+    else if (frames.length >= 30 && lv > 0 && avgN(30) > 30) { ceil = lv - 1; frames = []; setLevel(lv - 1); }
+    else if (frames.length >= 90 && lv < ceil && avgN(90) < 13 && now - upAt > 8000) { upAt = now; frames = []; setLevel(lv + 1); }
   }
+  let upAt = 0;
+  const ftLog = [];
   function start() { if (running) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
   setLevel(lv);
   resize();
-  // compile the shaders up front, for the room seen from inside and from outside (their lights differ), so walking
-  // in through the door never stops to compile
-  try { const was = OUT.visible; showOut(!was); renderer.compile(scene, camera); showOut(was); renderer.compile(scene, camera); } catch (e) {}
-
-  // the room's own reflections for the glass baubles and the gold (made once from the room itself)
+  // the room's own reflections for the glass baubles and the gold (made once from the room itself). This must come
+  // BEFORE any shader is compiled: an environment map changes every standard material's shader (v6.98 - it used to be
+  // set just after the up-front compile, which made that compile useless).
   try {
     const pm = new T.PMREMGenerator(renderer), was = OUT.visible; OUT.visible = false;
     const env = pm.fromScene(scene, .04).texture; scene.environment = env; pm.dispose(); OUT.visible = was;
-    scene.traverse((o) => { if (o.material && !o.material.envMapIntensity) {} });
   } catch (e) {}
 
+  /* ---------------- prepare(): everything the entrance needs, ready BEFORE it starts (v6.98) ----------------
+     Root cause of "the entrance stops halfway" (measured, see docs/quality/cabin.md): shaders were compiled during the
+     walk - on the first frame (+10 programs: the presents and tree decorations are added after create(), the
+     environment map was set after the up-front compile) and again at the door (+9: the outdoor lights were hidden with
+     the exterior, which changes every lit shader), then once more when the automatic quality step turned the shadows
+     off (+16). Each is a frame of seconds on a phone, and the camera's clock waited through it: a stop, then a jump.
+     Now: wait for the ornament pictures, upload every texture, compile (in parallel where the browser can) for outside
+     and inside, draw one frame from each side, time a frame to pick the quality - all while "Lighting the fire..." shows.
+     Resolves { lite, ms, level, gpu }: lite = this device is too slow for 3D (or has only a software renderer). */
+  let prepP = null;
+  const gpuName = (() => { try { const gl = renderer.getContext(), x = gl.getExtension("WEBGL_debug_renderer_info"); return String(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER) || ""); } catch (e) { return ""; } })();
+  const software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpuName);
+  function syncDraw() {
+    const t = performance.now();
+    renderer.render(scene, camera);
+    try { const gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); } catch (e) {}
+    return performance.now() - t;
+  }
+  function placeCam(v) { cam.p.copy(v.p); cam.t.copy(v.t); camera.position.copy(v.p); camera.lookAt(v.t); camera.fov = v.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
+  const idle = () => new Promise((r) => setTimeout(r, 0));
+  function prepare(o) {
+    if (prepP) return prepP;
+    o = o || {};
+    prepP = (async () => {
+      const T0 = performance.now(), info = { gpu: gpuName, software };
+      // 1. the tree's ornament pictures (never wait for ever)
+      await Promise.race([Promise.all(Object.values(ORN_CACHE).map((t) => t.userData.ready)), new Promise((r) => setTimeout(r, 2500))]);
+      // (a software renderer - no usable graphics card - gets the simple Cabin straight away: nothing more to prepare)
+      if (software && !O.fixedQuality && !O.force3d) { PREP = Object.assign(info, { lite: true, totalMs: Math.round(performance.now() - T0) }); return PREP; }
+      // 2. every texture to the graphics card now
+      const texs = new Set();
+      scene.traverse((ob) => [].concat(ob.material || []).forEach((m) => {
+        for (const k in m) { const v = m[k]; if (v && v.isTexture) texs.add(v); }
+        if (m.uniforms) for (const u in m.uniforms) { const v = m.uniforms[u].value; if (v && v.isTexture) texs.add(v); }
+      }));
+      [GLOW, VIEW_TEX.d, VIEW_TEX.n].forEach((t) => t && texs.add(t));
+      texs.forEach((t) => { try { if (t.image) renderer.initTexture(t); } catch (e) {} });
+      await idle();
+      // 3. the hover outline / glow's shaders, compiled with the rest (a stand-in mesh for a moment)
+      const tmp = new T.Mesh(new T.BoxGeometry(.01, .01, .01), outlineMat); tmp.position.set(0, -50, 0); scene.add(tmp);
+      const tmpI = new T.Mesh(tmp.geometry, outlineMat); giftsG.add(tmpI);
+      // 4. compile, for outside and for inside (KHR_parallel_shader_compile keeps the page responsive where it exists)
+      const was = OUT.visible;
+      const comp = async () => { try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); else renderer.compile(scene, camera); } catch (e) { try { renderer.compile(scene, camera); } catch (e2) {} } };
+      showOut(true); await comp(); showOut(false); await comp(); showOut(was);
+      scene.remove(tmp); giftsG.remove(tmpI);
+      info.compileMs = Math.round(performance.now() - T0);
+      // 5. one real frame from outside and one from inside (uploads every shape), then time a frame inside
+      const m = fitted(VIEWS.main), out = { p: new T.Vector3(...VIEWS.out.p), t: new T.Vector3(...VIEWS.out.t), fov: VIEWS.out.fov + (aspect < 1 ? 14 : 0) };
+      showOut(true); placeCam(out); syncDraw(); await idle();
+      showOut(false); placeCam(m); syncDraw(); await idle();
+      let ms = syncDraw();
+      // 6. the quality for this device: a slow frame steps the level down now (not in the middle of the walk)
+      if (!O.fixedQuality && !o.noBench) {
+        for (let i = 0; i < 3 && ms > 45 && lv > 0; i++) {
+          ceil = lv - 1; setLevel(Math.max(0, lv - (ms > 120 ? 2 : 1))); setShadows(LV[lv][1]); shadowWant = null;
+          if (renderer.shadowMap.enabled === false) await comp();
+          syncDraw(); await idle(); ms = syncDraw();
+        }
+      }
+      showOut(was);
+      info.ms = Math.round(ms); info.level = lv; info.pixelRatio = renderer.getPixelRatio(); info.shadows = renderer.shadowMap.enabled;
+      info.lite = !O.fixedQuality && !O.force3d && (software || (lv === 0 && ms > 140));
+      info.totalMs = Math.round(performance.now() - T0);
+      PREP = info; dirty = true;
+      return info;
+    })();
+    return prepP;
+  }
+  let PREP = null;
+
   return {
-    canvas, start, stop, pause(p) { paused = !!p; }, resize, setDay, setGifts, setDeco, enter, view, tug, unwrap, flare, project, pointOf,
+    canvas, start, stop, pause(p) { paused = !!p; }, resize, setDay, setGifts, setDeco, enter, view, tug, unwrap, flare, project, pointOf, prepare,
+    prepared: () => PREP, frameTimes: (clear) => { const a = ftLog.slice(); if (clear) ftLog.length = 0; return a; },
     setAdvent(days, today) { const k = days.join() + "|" + today; if (advState.k === k) return; advState = { days: days.slice(), today, k }; drawAdvent(); },
     resetGift(d) { const G = GIFTS[d]; if (!G) return; G.reset = 1; const k = giftKey; giftKey = ""; setGifts(JSON.parse(k || "[]")); },
     size() { return [cw, ch]; },
-    stats() { const i = renderer.info; return { calls: i.render.calls, triangles: i.render.triangles, programs: (i.programs || []).length, textures: i.memory.textures, geometries: i.memory.geometries }; },
+    stats() { const i = renderer.info; return { calls: i.render.calls, triangles: i.render.triangles, points: i.render.points, programs: (i.programs || []).length, textures: i.memory.textures, geometries: i.memory.geometries }; },
     projectPoint(x, y, z) { const r = { width: cw, height: ch }; v3.set(x, y, z).project(camera); if (v3.z > 1) return null; return { x: (v3.x + 1) / 2 * r.width, y: (1 - v3.y) / 2 * r.height }; },
     skip() { tween = null; return enter(false); },
     setHover, viewName: () => viewName, look: () => ({ yaw: look.yaw, pitch: look.pitch }), lookBy(dy, dp) { look.ty = clamp(look.ty + dy, -.75, .75); look.tp = clamp(look.tp + dp, -.32, .28); },
-    busy: () => !!tween, quality: () => ({ level: lv, pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled }), setQuality: setLevel,
+    busy: () => !!tween, quality: () => ({ level: lv, levels: LV.length, pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled, gpu: gpuName, software }), setQuality: setLevel,
     camera: () => ({ p: cam.p.toArray().map((x) => +x.toFixed(2)), t: cam.t.toArray().map((x) => +x.toFixed(2)), fov: cam.fov, inside }),
-    hit: hitAt,
+    hit: hitAt, scene: () => scene,
     dispose() { stop(); if (ro) ro.disconnect(); renderer.dispose(); canvas.remove(); }
   };
 }

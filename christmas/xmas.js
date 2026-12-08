@@ -2322,6 +2322,8 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       '<div class="xc-tugbar" role="status" aria-live="polite" hidden><b></b><span class="xc-pips" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="xc-tugx" aria-label="Stop opening, back to the room">' + X_IC + "</button></div>" +
       '<p class="xc-hint3d" aria-hidden="true" hidden>Drag to look around · Tap the presents, the tree or the fire</p>' +
       '<button type="button" class="xc-skip" hidden>Skip</button>' +
+      // (v6.98) the simple 2D Cabin on a device too slow for 3D: it says so, and 3D can still be tried
+      '<p class="xc-lite" hidden><span>Simple Cabin - this device is slow for the 3D room</span><button type="button" class="xc-lite-go">Try 3D</button></p>' +
       "</div>";
   }
 
@@ -2977,11 +2979,29 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     host3()._k = ""; renderGifts();
     if (SURPRISE_NOW) { SURPRISE_NOW = false; eggFallback(); }
   }
+  // (v6.98) a device that was too slow for the 3D room (or has only a software renderer) goes straight to the simple
+  // 2D Cabin next time, where every present opens the same way; "Try 3D" (or a different device) asks again
+  var LITE_KEY = "sl-cabin-lite";
+  function liteSaved() { try { return localStorage.getItem(LITE_KEY) === "1" && !window.XM_CABIN_3D && window.XM_CABIN_QUALITY == null; } catch (e) { return false; } }
+  function liteMode(save) {
+    if (save) try { localStorage.setItem(LITE_KEY, "1"); } catch (e) {}
+    if (G3) { try { G3.dispose(); } catch (e) {} G3 = null; }
+    G3P = null; fallback2d();
+    var n = C.root && C.root.querySelector(".xc-lite"); if (n) n.hidden = false;
+  }
+  function try3d() {
+    try { localStorage.removeItem(LITE_KEY); } catch (e) {}
+    window.XM_CABIN_3D = 1; G3FAIL = false; C.lite = false; INTRO_SEEN = true;
+    var n = C.root.querySelector(".xc-lite"); if (n) n.hidden = true;
+    start3d();
+  }
   function start3d() {
-    if (G3FAIL) { fallback2d(); return; }
     var r = C.root;
+    r.querySelector(".xc-lite-go").onclick = try3d;
+    if (G3FAIL) { fallback2d(); if (liteSaved() || C.lite) { var ln = r.querySelector(".xc-lite"); if (ln) ln.hidden = false; } return; }
     if (G3) { G3.start(); G3.resize(); pauseLoop(); place3d(); if (!INTRO_SEEN) intro(); else endIntroSurprise(); return; }
     if (!glOk()) { fallback2d(); return; }
+    if (liteSaved()) { C.lite = true; liteMode(false); return; }
     r.classList.add("xc-3d", "xc-3d-wait");
     if (!G3P) {
       var imp; try { imp = new Function("u", "return import(u)"); } catch (e) { fallback2d(); return; }
@@ -2990,9 +3010,12 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
           day: isDay(), reduced: calm, ornImage: ornImage, logo: new URL("favicon.svg", location.href).href,
           quality: window.XM_CABIN_QUALITY, fixedQuality: window.XM_CABIN_QUALITY != null, step: window.XM_CABIN_STEP,
           onPick: pick3, onHover: function (k, id) { hov3(k, id); }, onCamera: place3dSoon, onView: paintViews,
-          isTugging: function (d) { return !!TUG && TUG.d === d; }
+          isTugging: function (d) { return !!TUG && TUG.d === d; }, force3d: !!window.XM_CABIN_3D
         });
-        return G3;
+        // (v6.98) the presents and the tree's decorations go in first, then everything is made ready for the
+        // entrance (shaders, textures, a timed frame) while "Lighting the fire..." shows - nothing is compiled on the way in
+        renderTree(); host3()._k = ""; renderGifts();
+        return G3.prepare().then(function (info) { window.__cabinPrep = info; if (info && info.lite) { C.lite = true; throw new Error("lite"); } return G3; });
       });
       G3P.catch(function () {});
     }
@@ -3001,7 +3024,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       renderTree(); host3()._k = ""; renderGifts(); G3.start(); pauseLoop();
       if (C.root.hidden) { G3.stop(); return; }
       if (!INTRO_SEEN) intro(); else { G3.enter(false); place3d(); endIntroSurprise(); }
-    }, function () { fallback2d(); });
+    }, function () { if (C.lite) liteMode(true); else fallback2d(); });
   }
   // the entrance (the first time the Cabin opens on this page): outside, up the path, through the door, the room
   function intro() {
