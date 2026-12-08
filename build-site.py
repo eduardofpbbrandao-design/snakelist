@@ -51,6 +51,8 @@ head = f"""<!doctype html>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="app/favicon-96-b.png">
 <link rel="icon" type="image/png" sizes="48x48" href="app/favicon-48-b.png">
+<link rel="icon" type="image/png" sizes="32x32" href="app/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="app/favicon-16.png">
 <link rel="apple-touch-icon" href="app/apple-touch-icon-b.png">
 <link rel="manifest" href="app/snakelist.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
