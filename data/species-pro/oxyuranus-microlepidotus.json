@@ -1,0 +1,96 @@
+{
+ "id": "oxyuranus-microlepidotus",
+ "reviewed": "2026-12-08",
+ "review_status": "Researched 8 Dec 2026 from the sources listed; waiting for a second check before the design goes to every species.",
+ "hero_fact": {"text": "It changes colour with the seasons: darker in winter, paler in summer.", "src": ["am"]},
+ "overview": [
+  {"text": "The Inland Taipan, also called the Fierce Snake, is a medium to large, robust elapid with a deep, rectangular head. It lives on the cracking-clay floodplains of the Channel Country in south-western Queensland and north-eastern South Australia, where it shelters in soil cracks and burrows.", "src": ["am"]},
+  {"text": "Its life follows the rats it eats: it feeds almost entirely on small to medium mammals, especially the Long-haired Rat, and becomes fat in rat 'boom' years, living on its fat reserves when the rats crash.", "src": ["am"]},
+  {"text": "Despite its fearsome name it is shy and rarely met. Very few people have ever been bitten, and all of them survived with first aid and hospital treatment.", "src": ["am"]}
+ ],
+ "quick": {
+  "typical_length": {"text": "About 2 m (average total length)", "src": ["am"]},
+  "max_length": {"text": "250 cm total length (largest recorded)", "src": ["am"]},
+  "mass": null,
+  "lifespan": null,
+  "diet": {"text": "Almost entirely small to medium mammals, especially the Long-haired Rat", "src": ["am"]},
+  "habitat": {"text": "Cracking clay and loam floodplains with sparse shrubs", "src": ["am"]},
+  "activity": {"text": "Mainly by day, most active early in the morning", "src": ["am"]},
+  "reproduction": {"text": "Lays eggs: 11-20 per clutch (average 16)", "src": ["am"]},
+  "venom": {"text": "Venomous - strongly neurotoxic; a bite is potentially life-threatening", "src": ["am"]},
+  "distribution": {"text": "Channel Country of SW Queensland and NE South Australia", "src": ["am"]}
+ },
+ "records": {
+  "largest": {"kind": "published_max", "length": "250 cm total length", "weight": null, "location": null, "year": null,
+   "circumstances": "The largest recorded total length given by the Australian Museum. The largest reliably measured female had a snout-vent length of 170 cm. No location, year or weight is published with these figures.", "src": ["am"]},
+  "smallest": {"kind": "typical", "length": "About 47 cm", "stage": "Newly hatched young", "location": null, "year": null,
+   "note": "This is a typical hatchling size, not a record for the smallest individual. No smallest-individual record is documented.", "src": ["am"]},
+  "sexual": {"text": "Mean snout-vent length shows no significant difference between males and females.", "src": ["am"]},
+  "other": [
+   {"kind": "typical", "label": "Egg size", "text": "Eggs measure about 6 x 3.5 cm and take 9-11 weeks to hatch at 27-30 °C.", "src": ["am"]}
+  ]
+ },
+ "sections": {
+  "appearance": [
+   {"label": "Body and head", "text": "Medium to large and robust, with a deep, rectangular head. The scales are in 23 rows at midbody, with 211-250 belly (ventral) scales.", "src": ["am"]},
+   {"label": "Colour and pattern", "text": "The back ranges from pale fawn to dark brown, with the head and neck several to many shades darker. Many scales have dark edges that form a broken herringbone pattern. The underside is yellowish with orange blotches.", "src": ["am"]},
+   {"label": "Seasonal change", "text": "Individuals become darker in winter and fade in summer. The Australian Museum suggests this helps them warm up in the cool months and avoid overheating in the hot ones.", "src": ["am"]},
+   {"label": "Small scales", "text": "Its scientific name means 'small-scaled': Greek mikros (small) + lepidotos (scaled), for the relatively small scales on its back.", "src": ["rdb"]}
+  ],
+  "distribution": [
+   {"label": "Where it lives now", "text": "The Channel Country of south-western Queensland and north-eastern South Australia.", "src": ["am"]},
+   {"label": "Old records", "text": "Two old records lie far to the south-east: the Murray-Darling junction in north-western Victoria (1879, the type locality) and 'Fort Bourke', New South Wales (1882). It has not been collected in either state since, and the Australian Museum lists it as presumed extinct there.", "src": ["am", "rdb"]}
+  ],
+  "habitat": [
+   {"text": "Deep cracking clays and loams of floodplains, and sometimes nearby gibber plains, dunes and rocky outcrops where there is cover. The plants are sparse: mainly chenopod shrubs, lignum and the odd eucalypt along water channels.", "src": ["am"]},
+   {"label": "Shelter", "text": "Soil cracks, crevices and burrows.", "src": ["am"]}
+  ],
+  "diet": [
+   {"text": "In the wild it feeds almost entirely on small to medium mammals, especially the Long-haired Rat, the House Mouse and small dasyurids. Prey is cornered and bitten several times.", "src": ["am"]},
+   {"label": "Boom and bust", "text": "Its activity follows rat 'boom-and-bust' cycles: snakes get fat when rats are plentiful and rely on their fat reserves when rats are scarce.", "src": ["am"]}
+  ],
+  "venom": [
+   {"label": "Venom", "text": "Strongly neurotoxic, with a spreading factor (hyaluronidase) that speeds its absorption. In laboratory tests on mice its venom was the most toxic of all snake venoms tested - a measure of toxicity in mice, not of how dangerous the snake is to people.", "src": ["am"]},
+   {"label": "Defence", "text": "Shy and rarely encountered. If provoked it gives a threat display before striking.", "src": ["am"]},
+   {"label": "Safety", "text": "A bite is potentially life-threatening: anyone who may have been bitten needs immediate medical attention. Only a handful of people are known to have been bitten, and all survived with first aid and hospital treatment.", "src": ["am"]}
+  ],
+  "reproduction": [
+   {"label": "Breeding", "text": "Male combat has been recorded in late winter, lasting about half an hour. Mating is presumed to happen in late winter; females carrying eggs are found in mid-spring (second half of November).", "src": ["am"]},
+   {"label": "Eggs", "text": "11-20 eggs per clutch (average 16), each about 6 x 3.5 cm. They take 9-11 weeks to hatch at 27-30 °C. In captivity a female can lay two clutches in one season.", "src": ["am"]},
+   {"label": "Hatchlings", "text": "Newly hatched young are about 47 cm long.", "src": ["am"]}
+  ],
+  "conservation": [
+   {"label": "Australia", "text": "Rare in Queensland, and presumed extinct in New South Wales and Victoria, according to the Australian Museum.", "src": ["am"]}
+  ],
+  "behaviour": [
+   {"label": "Daily activity", "text": "Mainly active by day, most of all in the early morning, and sometimes in the afternoon in cooler weather.", "src": ["am"]},
+   {"label": "Combat", "text": "Males wrestle each other in late winter, in bouts that have lasted about half an hour.", "src": ["am"]}
+  ],
+  "facts": [
+   {"text": "It changes colour through the year - darker in winter, paler in summer.", "src": ["am"]},
+   {"text": "Its numbers and condition rise and fall with the Long-haired Rat's boom-and-bust cycles.", "src": ["am"]},
+   {"text": "It was described in 1879 from the junction of the Murray and Darling rivers in Victoria - a place where it has never been collected again.", "src": ["am", "rdb"]},
+   {"text": "The Reptile Database lists it among the species that Lindken and colleagues (2024) called 'lost' and later 'rediscovered'.", "src": ["rdb"]}
+  ],
+  "culture": []
+ },
+ "iucn": {"code": "LC", "year": null, "src": ["gbif-iucn"]},
+ "taxonomy": {
+  "original": "Diemenia microlepidota McCoy, 1879",
+  "synonyms": [["Diemenia ferox", "Macleay, 1882"], ["Pseudechis microlepidotus", "Boulenger, 1896"], ["Parademansia microlepidota", "Kinghorn, 1955"], ["Oxyuranus scutellatus microlepidotus", "(listed as a synonym)"], ["Oxyuranus microlepidotus", "Covacevich et al., 1981"]],
+  "changes": [{"text": "First placed in the genus Diemenia, then in Pseudechis and Parademansia, it has been in the taipan genus Oxyuranus since 1981.", "src": ["rdb"]}],
+  "src": ["rdb"]
+ },
+ "naming": {"described_by": "Frederick McCoy", "author": "McCoy", "year": 1879, "type_locality": "Junction of the Murray and Darling rivers, north-western Victoria, Australia", "etymology": "microlepidotus: Greek mikros (small) + lepidotos (scaled), for the relatively small scales on its back.", "common_names": "Inland Taipan, Fierce Snake", "src": ["rdb"]},
+ "elevation": null,
+ "native": "Native to Australia only.",
+ "similar": [
+  {"id": "oxyuranus-scutellatus", "text": null, "src": []},
+  {"id": "oxyuranus-temporalis", "text": null, "src": []}
+ ],
+ "sources": {
+  "am": {"title": "Inland Taipan", "publisher": "Australian Museum", "url": "https://australian.museum/learn/animals/reptiles/inland-taipan/", "retrieved": "2026-12-08"},
+  "rdb": {"title": "Oxyuranus microlepidotus (McCoy, 1879)", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/species?genus=Oxyuranus&species=microlepidotus", "retrieved": "2026-12-08"},
+  "gbif-iucn": {"title": "IUCN Red List category for Oxyuranus microlepidotus (IUCN taxon 42493150), as published in the IUCN dataset on GBIF", "publisher": "IUCN Red List via GBIF", "url": "https://api.gbif.org/v1/species/2449963/iucnRedListCategory", "retrieved": "2026-12-08"}
+ }
+}

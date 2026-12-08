@@ -1,0 +1,19 @@
+{
+ "family": "Viperidae",
+ "common": "Vipers and pit vipers",
+ "reviewed": "2026-12-08",
+ "count": {"n": 412, "text": "412 species", "date": "2026-12-08", "src": ["rdb"], "note": "Species found in The Reptile Database for the higher taxon Viperidae on 8 Dec 2026. Counts change as species are described or split."},
+ "distinctive": {"text": "All vipers are venomous. Their long, hollow fangs sit on short, movable bones and fold back against the roof of the mouth when not in use. Pit vipers have a heat-sensitive pit between each eye and nostril; the true vipers of the Old World have none.", "src": ["ency", "nwe"]},
+ "body": {"text": "Usually stout with a roughly triangular head distinct from the neck; from about 30 cm (Dwarf Puff Adder) to about 3.6 m (bushmasters, Lachesis).", "src": ["ency"]},
+ "habitats": {"text": "Deserts, steppes, mountains, forests, meadows and savannas. Most are ground-living; a few genera live in trees.", "src": ["ency"]},
+ "distribution": {"text": "Africa, Europe, Asia and the Americas - but not Australia. True vipers live only in the Old World; pit vipers in both hemispheres.", "src": ["ency"]},
+ "feeding": {"text": "Mainly small vertebrates such as rodents and lizards. Many wait motionless in ambush; many strike, let go and then follow the prey's scent trail. Young of several species lure prey with the tail tip.", "src": ["ency"]},
+ "reproduction": {"text": "Most give birth to live young, but some lay eggs, including the bushmasters and the night adders.", "src": ["ency"]},
+ "evolution": {"text": "The earliest known viper fossils are about 20 million years old (Lower Miocene, Europe and West Asia). DNA suggests the family arose in tropical Africa, and that all New World pit vipers descend from ancestors that crossed the Bering Land Bridge.", "src": ["ency"]},
+ "not_all": "Family traits are general: not every viper has heat pits or gives birth to live young, and venom differs between species.",
+ "sources": {
+  "rdb": {"title": "Advanced search: higher taxon Viperidae", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/advanced_search?taxon=Viperidae&submit=Search", "retrieved": "2026-12-08"},
+  "ency": {"title": "Vipers and Pitvipers (Viperidae)", "publisher": "Grzimek's Animal Life Encyclopedia, via Encyclopedia.com", "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/vipers-and-pitvipers-viperidae", "retrieved": "2026-12-08"},
+  "nwe": {"title": "Viperidae", "publisher": "New World Encyclopedia", "url": "https://www.newworldencyclopedia.org/entry/Viperidae", "retrieved": "2026-11-09"}
+ }
+}

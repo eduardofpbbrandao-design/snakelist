@@ -1,0 +1,104 @@
+{
+ "id": "opheodrys-vernalis",
+ "reviewed": "2026-12-08",
+ "review_status": "Researched 8 Dec 2026 from the sources listed; waiting for a second check before the design goes to every species.",
+ "hero_fact": {"text": "A harmless, insect-eating snake whose females can keep their eggs inside the body until they are nearly ready to hatch.", "src": ["ct", "mdc", "rdb"]},
+ "overview": [
+  {"text": "The Smooth Green Snake is a small, slender, bright green snake of open, grassy places in southern Canada and the northern United States, with scattered populations further west and south. Its scales are smooth, which tells it apart from the Rough Green Snake.", "src": ["ct", "mdc", "rdb"]},
+  {"text": "It lives mainly on insects and spiders - caterpillars, crickets and grasshoppers - so it suffers where insecticides are sprayed.", "src": ["ct", "mdc"]},
+  {"text": "Its green colour and its habit of swaying with the wind make it hard to see among grasses. It is gentle, usually flees, and rarely bites even when handled.", "src": ["mdc", "ct"]}
+ ],
+ "quick": {
+  "typical_length": {"text": "30-51 cm (12-20 in)", "src": ["mdc"]},
+  "max_length": {"text": "Occasionally up to about 79 cm (31 in)", "src": ["mdc"]},
+  "mass": null,
+  "lifespan": {"text": "Just over 6 years recorded in captivity; wild lifespan not known", "src": ["mdc"]},
+  "diet": {"text": "Insects (caterpillars, crickets, grasshoppers) and spiders; also slugs, snails and worms", "src": ["mdc", "ct"]},
+  "habitat": {"text": "Moist, open grassy places: meadows, old fields, prairies, fens", "src": ["ct", "mdc"]},
+  "activity": {"text": "By day", "src": ["mdc"]},
+  "reproduction": {"text": "Lays 3-15 eggs (average 6), often after keeping them inside for weeks", "src": ["mdc", "rdb"]},
+  "venom": {"text": "Non-venomous and harmless to people", "src": ["ct"]},
+  "distribution": {"text": "Southern Canada, northern and eastern USA, scattered further west and south", "src": ["rdb", "ct"]}
+ },
+ "records": {
+  "largest": {"kind": "published_max", "length": "About 79 cm (31 in)", "weight": null, "location": null, "year": null,
+   "circumstances": "The Missouri Department of Conservation gives adults as 12-20 inches, 'occasionally up to 31 inches'. No location, year or weight is published with it.", "src": ["mdc"]},
+  "smallest": null,
+  "sexual": null,
+  "other": [
+   {"kind": "typical", "label": "Size at maturity", "text": "Becomes mature at about 28-30 cm (11-12 in), usually in its second year.", "src": ["ct"]}
+  ]
+ },
+ "sections": {
+  "appearance": [
+   {"label": "Colour", "text": "Bright green above with no markings; the belly is white or off-white, sometimes yellow along the sides.", "src": ["mdc", "ct"]},
+   {"label": "Scales", "text": "Smooth (unkeeled) scales - the Rough Green Snake's scales have ridges.", "src": ["ct", "mdc"]},
+   {"label": "Young", "text": "Juveniles look like the adults but are more olive-green.", "src": ["ct"]},
+   {"label": "Variation", "text": "Snakes in the Upper Midwest may be light tan. Scale-count differences once used to separate subspecies probably reflect a gradual change across the range, so most authors no longer recognize subspecies.", "src": ["mdc", "rdb"]},
+   {"label": "After death", "text": "Dead specimens turn pale blue.", "src": ["mdc"]}
+  ],
+  "distribution": [
+   {"label": "Range", "text": "Southern Canada (Saskatchewan to Nova Scotia and Prince Edward Island), scattered across the northern and eastern United States, with isolated populations west to Colorado, Wyoming and Utah and small patches in Texas, New Mexico and Chihuahua (Mexico). A single North Carolina record is probably an error.", "src": ["rdb", "ct"]},
+   {"label": "Patchy", "text": "Its range is patchy: populations are concentrated in New England, the southeastern Maritime Provinces and the northern Midwest.", "src": ["ct"]}
+  ],
+  "habitat": [
+   {"text": "Moist, open areas such as old fields, meadows, pastures, prairies, fens, coastal grasslands and wetland edges; sometimes lightly wooded places like mountaintop balds. In Missouri it avoids woodland.", "src": ["ct", "mdc"]},
+   {"label": "Shelter", "text": "At night it hides under logs, boards, grass mats or in animal burrows. It spends the winter underground in rodent burrows, road embankments and ant mounds, sometimes with other snake species.", "src": ["mdc", "ct"]}
+  ],
+  "diet": [
+   {"text": "Mainly insects - caterpillars, crickets and grasshoppers - and spiders, plus slugs, snails and earthworms.", "src": ["mdc", "ct"]},
+   {"label": "Hunting", "text": "Forages by day among grasses and shrubs.", "src": ["mdc"]}
+  ],
+  "venom": [
+   {"label": "Venom", "text": "Not venomous and harmless to people.", "src": ["ct"]},
+   {"label": "Defence", "text": "Relies on camouflage and usually flees. If handled it struggles and may try to bite, but rarely does.", "src": ["ct", "mdc"]}
+  ],
+  "reproduction": [
+   {"label": "Breeding", "text": "Mates in spring, with a second breeding period in early autumn in Missouri.", "src": ["mdc"]},
+   {"label": "Eggs", "text": "3 to 15 eggs (average 6), laid in rotting logs and stumps, decaying plants, leaf litter, sawdust piles or mammal burrows.", "src": ["mdc"]},
+   {"label": "Egg retention", "text": "Females often keep the eggs inside the body for a long time, so they hatch soon after laying - sometimes after only a few days. The Reptile Database notes a developmental period after laying of at most about 30 days, and some females appear to give birth to live young.", "src": ["mdc", "rdb", "ct"]},
+   {"label": "Hatching", "text": "In New England the eggs typically hatch from July to September.", "src": ["ct"]}
+  ],
+  "conservation": [
+   {"label": "Threats", "text": "Loss of open habitat to development and to forest regrowth, insecticides that contaminate its insect prey, mowing and farm machinery, roads and pet cats.", "src": ["ct"]},
+   {"label": "Missouri", "text": "Listed as extirpated: there has been no confirmed record since 1970 (Harrison County). Grassland loss and agricultural insecticides are the main causes of its decline there.", "src": ["mdc"]},
+   {"label": "Connecticut", "text": "A State Species of Special Concern.", "src": ["ct"]}
+  ],
+  "behaviour": [
+   {"label": "Daily activity", "text": "Active by day; often seen basking on rocks or logs.", "src": ["mdc", "ct"]},
+   {"label": "Climbing", "text": "A capable climber but usually on the ground - unlike the strongly tree-living Rough Green Snake.", "src": ["ct", "rdb"]},
+   {"label": "Seasons", "text": "Active from about April or May to October or November, depending on the region.", "src": ["mdc", "ct"]}
+  ],
+  "facts": [
+   {"text": "It sways with the wind among grasses, which makes it even harder to spot.", "src": ["mdc"]},
+   {"text": "Dead specimens turn pale blue.", "src": ["mdc"]},
+   {"text": "Ant mounds seem to be a favourite place to spend the winter in Missouri.", "src": ["mdc"]},
+   {"text": "Its scientific name vernalis is Latin for 'of springtime'.", "src": ["rdb"]}
+  ],
+  "culture": []
+ },
+ "iucn": {"code": "LC", "year": null, "src": ["gbif-iucn"]},
+ "taxonomy": {
+  "original": "Coluber vernalis Harlan, 1827",
+  "synonyms": [["Chlorosoma vernalis", "Baird & Girard, 1853"], ["Cyclophis vernalis", "Günther, 1858"], ["Liopeltis vernalis", "Cope, 1860"], ["Contia vernalis", "Boulenger, 1894"], ["Opheodrys vernalis", "Schmidt & Necker, 1936"], ["Liochlorophis vernalis", "Oldham & Smith, 1991"]],
+  "changes": [
+   {"text": "Current genus: Opheodrys, as listed by the Reptile Database (which counts three species in the genus: O. aestivus, O. carinatus and O. vernalis).", "src": ["rdb", "rdb-genus"]},
+   {"text": "Oldham & Smith (1991) moved it to a genus of its own, Liochlorophis ('smooth green snake'), and many sources still use that name.", "src": ["rdb"]},
+   {"text": "The subspecies blanchardi and borealis are not recognized by Walley (2003).", "src": ["rdb"]}
+  ],
+  "src": ["rdb"]
+ },
+ "naming": {"described_by": "Richard Harlan", "author": "Harlan", "year": 1827, "type_locality": "Eastern Pennsylvania or New Jersey (fide Grobman 1941)", "etymology": "vernalis: Latin for 'of springtime'. The alternative genus name Liochlorophis is from Greek roots meaning smooth, green and snake.", "common_names": "Smooth Green Snake, Smooth Greensnake", "src": ["rdb"]},
+ "elevation": {"text": "Up to at least 2,440 m (8,000 ft) in Colorado", "src": ["rdb"]},
+ "native": "Native to Canada, the USA and northern Mexico.",
+ "similar": [
+  {"id": "opheodrys-aestivus", "text": "Its scales are keeled (rough to the touch); it is slightly bigger with a proportionally longer tail and lives in trees and shrubs, usually near water.", "src": ["mdc"]}
+ ],
+ "sources": {
+  "rdb": {"title": "Opheodrys vernalis (Harlan, 1827)", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/species?genus=Opheodrys&species=vernalis", "retrieved": "2026-12-08"},
+  "rdb-genus": {"title": "Search: genus Opheodrys (3 species)", "publisher": "The Reptile Database", "url": "https://reptile-database.reptarium.cz/advanced_search?genus=Opheodrys&submit=Search", "retrieved": "2026-12-08"},
+  "mdc": {"title": "Smooth Greensnake", "publisher": "Missouri Department of Conservation", "url": "https://mdc.mo.gov/discover-nature/field-guide/smooth-greensnake", "retrieved": "2026-12-08"},
+  "ct": {"title": "Smooth Greensnake fact sheet", "publisher": "Connecticut Department of Energy and Environmental Protection", "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/smooth-greensnake", "retrieved": "2026-12-08"},
+  "gbif-iucn": {"title": "IUCN Red List category for Opheodrys vernalis (IUCN taxon 63842), as published in the IUCN dataset on GBIF", "publisher": "IUCN Red List via GBIF", "url": "https://api.gbif.org/v1/species/2458587/iucnRedListCategory", "retrieved": "2026-12-08"}
+ }
+}
