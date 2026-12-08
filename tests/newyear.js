@@ -147,47 +147,43 @@ async function manifestTests() {
       await p.clock.runFor(1200);
       // H16: the room is 3D where WebGL works (three.js fetched now); 2D otherwise - wait for whichever it is
       await p.waitForFunction(() => SL_EVENTS.lounge.ready(), null, { timeout: 60000 }); await p.clock.runFor(600);
+      // NY-rows: the Midnight Observatory - a terrace in 3D (or its still picture), a countdown over it, four viewpoints
+      await p.evaluate(() => SL_EVENTS.lounge.obs() && SL_EVENTS.lounge.obs().skipIntro()); await p.clock.runFor(400);
       const lo = await p.evaluate(() => ({ on: document.body.classList.contains('sl-lounge-on'), tab: (document.getElementById('tab-lounge') || {}).getAttribute && document.getElementById('tab-lounge').getAttribute('aria-current'),
-        url: location.search, cd: document.querySelector('#sl-lounge .nl-cd').textContent, hots: [...document.querySelectorAll('#sl-lounge .nl-hot')].map((h) => h.dataset.hot).sort().join(),
-        acts: [...document.querySelectorAll('#sl-lounge .nl-acts [data-act]')].map((h) => h.dataset.act).join(),
-        fw: !!SL_EVENTS.lounge.view().fw && (SL_EVENTS.lounge.mode() === '3d' ? !!document.querySelector('#sl-lounge .nl-scene canvas') : !!document.querySelector('#sl-lounge canvas.sl-ny-fw')), mode: SL_EVENTS.lounge.mode(), grid: getComputedStyle(document.getElementById('grid') || document.body).display, cabin: !document.getElementById('xm-cabin') || document.getElementById('xm-cabin').hidden }));
+        url: location.search, cd: [...document.querySelectorAll('#sl-lounge .nw-cd .nw-cc')].map((c) => c.textContent).join('|'),
+        dock: [...document.querySelectorAll('#sl-lounge .nw-dock [data-go]')].map((h) => h.dataset.go).join(),
+        acts: [...document.querySelectorAll('#sl-lounge .nw-below [data-a]')].map((h) => h.dataset.a).join(),
+        scene: SL_EVENTS.lounge.mode() === '3d' ? !!document.querySelector('#sl-lounge .nw-scene canvas') : !!document.querySelector('#sl-lounge .nw-poster'), mode: SL_EVENTS.lounge.mode(), cabin: !document.getElementById('xm-cabin') || document.getElementById('xm-cabin').hidden }));
       ok(lo.on && lo.tab === 'page' && /tab=lounge/.test(lo.url), 'Lounge: opens as a tab (chosen, ?tab=lounge in the address)');
-      ok(/^\d{2}:\d{2}:\d{2} to midnight$/.test(lo.cd), 'Lounge: the clock counts down to midnight (' + lo.cd + ')');
-      ok(lo.hots === 'album,cabinet,clock,display,fwmaker,species,telescope,window' && lo.acts === 'telescope,charms,fwmaker,cabinet,species,album,window,display,clock,play', 'Observatory (' + lo.mode + '): eight things in the room and one action list (' + lo.acts + ')');
-      ok(lo.fw && lo.cabin, 'Lounge: fireworks outside the window; the Christmas Cabin is closed');
+      ok(/^\d+days?\|\d{2}hours\|\d{2}min\|\d{2}sec$/.test(lo.cd), 'Observatory: the countdown shows days, hours, minutes, seconds (' + lo.cd + ')');
+      ok(lo.dock === 'clock,valley,telescope,pavilion' && lo.acts === 'id,hunt,quiz,species', 'Observatory (' + lo.mode + '): four viewpoints and four activities (' + lo.dock + ' / ' + lo.acts + ')');
+      ok(lo.scene && lo.cabin, 'Observatory: the scene is drawn; the Christmas Cabin is closed');
       await shot(p, 'ny-lounge-desktop');
       // (achievement toasts may arrive and take the focus: it is set again right before Enter)
       for (let k = 0; k < 3 && !(await p.$('#ny-info')); k++) {
-        await p.evaluate(() => document.querySelector('#sl-lounge .nl-acts [data-act="clock"]').focus());
+        await p.evaluate(() => document.querySelector('#sl-lounge .nw-card [data-x="info"]').focus());
         await p.keyboard.press('Enter'); await sleep(250);
       }
       const inf = await p.evaluate(() => { const d = document.getElementById('ny-info'); return d ? d.textContent : ''; });
-      ok(/event is open|Preview/.test(inf) && /Midnight/.test(inf) && /2026/.test(inf) && /Why Lisbon/i.test(inf), 'clock (keyboard Enter): Event info - status, midnight in Lisbon, dates, the time-zone rule' + (inf ? '' : ' (no panel)'));
+      ok(/event is open|Preview/.test(inf) && /Midnight/.test(inf) && /2026/.test(inf) && /Why Lisbon/i.test(inf), 'Time zone (keyboard Enter): Event info - status, midnight in Lisbon, dates, the time-zone rule' + (inf ? '' : ' (no panel)'));
       if (!/Midnight/.test(inf)) console.log('   info: ' + inf.slice(0, 300));
       await shot(p, 'ny-lounge-info');
       await p.keyboard.press('Escape'); await sleep(150);
       ok(!(await p.$('#ny-info')), 'Escape closes the panel');
-      await p.click('#sl-lounge .nl-acts [data-act="cabinet"]'); await sleep(200);
-      ok(await p.evaluate(() => document.querySelectorAll('#nl-col .nl-col').length === 11 && /Christmas/.test(document.getElementById('nl-col').textContent)),'Collectibles: nine New Year badges and the Christmas collection');
-      await p.click('#nl-col [data-inspect]'); await sleep(150);
-      ok(await p.evaluate(() => !!document.querySelector('#nl-col .nl-one h3') && /What to do[\s\S]*When[\s\S]*Progress[\s\S]*Award/.test(document.getElementById('nl-col').textContent)), 'Collectibles: a badge can be inspected (what to do, when, progress, award)');
-      await shot(p, 'ny-lounge-inspect');
-      await p.click('#nl-col [data-back]'); await sleep(100);
-      ok(await p.evaluate(() => document.querySelectorAll('#nl-col .nl-col').length === 11), '... and back to all collectibles');
+      await p.click('#sl-lounge .nw-dock [data-x="coll"]'); await sleep(200);
+      ok(await p.evaluate(() => document.querySelectorAll('#ny-coll .nw-coll li').length === 10 && document.querySelectorAll('#ny-coll .nw-coll svg.ny-badge-art, #ny-coll .nw-coll .ny-badge').length >= 10 && document.querySelectorAll('#ny-coll [role=progressbar]').length === 10), 'Collection: the ten New Year medals, each with its own art and progress');
+      await shot(p, 'ny-lounge-collection');
       await p.keyboard.press('Escape'); await sleep(100);
-      await p.click('#sl-lounge .nl-acts [data-act="display"]'); await sleep(200);
-      ok(await p.evaluate(() => document.querySelectorAll('#ny-rw .ny-rc').length === 11 && document.querySelectorAll('#ny-rw [role=progressbar]').length === 11), 'Rewards: the eleven achievements with progress bars');
-      await shot(p, 'ny-lounge-rewards');
+      await p.click('#sl-lounge [data-go="valley"]'); await p.clock.runFor(3500);
+      await p.click('#sl-lounge .nw-card [data-x="fw"]'); await sleep(100);
+      ok(await p.evaluate(() => JSON.parse(localStorage.getItem('sl-ny-lounge')).fw === false && /Fireworks on/.test(document.querySelector('#sl-lounge .nw-card [data-x="fw"]').textContent)), 'the Calm sky switch turns the fireworks off (remembered)');
+      await p.click('#sl-lounge .nw-card [data-x="fw"]'); await sleep(100);
+      await p.click('#sl-lounge [data-x="full"]'); await sleep(150);
+      ok(await p.evaluate(() => document.getElementById('sl-lounge').classList.contains('nw-full')), 'full screen');
       await p.keyboard.press('Escape'); await sleep(100);
-      await p.click('#sl-lounge [data-act="fw"]'); await sleep(100);
-      ok(await p.evaluate(() => document.querySelector('#sl-lounge [data-act="fw"]').getAttribute('aria-pressed') === 'false' && !document.querySelector('#sl-lounge canvas.sl-ny-fw') && JSON.parse(localStorage.getItem('sl-ny-lounge')).fw === false), 'the fireworks switch turns them off (remembered)');
-      await p.click('#sl-lounge [data-act="fw"]');
-      await p.click('#sl-lounge .nl-fs'); await sleep(150);
-      ok(await p.evaluate(() => document.getElementById('sl-lounge').classList.contains('nl-full')), 'full screen');
-      await p.keyboard.press('Escape'); await sleep(100);
-      ok(await p.evaluate(() => !document.getElementById('sl-lounge').classList.contains('nl-full')), 'Escape leaves full screen');
+      ok(await p.evaluate(() => !document.getElementById('sl-lounge').classList.contains('nw-full')), 'Escape leaves full screen');
       await p.click('#tab-guide'); await sleep(300);
-      ok(await p.evaluate(() => document.getElementById('sl-lounge').hidden && !document.body.classList.contains('sl-lounge-on') && !document.querySelector('#sl-lounge canvas.sl-ny-fw') && (!SL_EVENTS.lounge.obs() || SL_EVENTS.lounge.obs().paused())), 'another tab closes the Observatory (its fireworks stop, the 3D room is paused)');
+      ok(await p.evaluate(() => document.getElementById('sl-lounge').hidden && !document.body.classList.contains('sl-lounge-on') && (!SL_EVENTS.lounge.obs() || SL_EVENTS.lounge.obs().paused())), 'another tab closes the Observatory (its fireworks stop, the 3D room is paused)');
       if (await p.$('#tab-cabin')) {
         await p.click('#tab-lounge'); await sleep(300); await p.click('#tab-cabin'); await sleep(500);
         ok(await p.evaluate(() => document.getElementById('sl-lounge').hidden && !document.getElementById('xm-cabin').hidden), 'the Christmas Cabin and the Lounge never show together');
