@@ -2196,7 +2196,8 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   var HOT = {
     tree:   { label: "Decorate the tree" },
     fire:   { label: "Warm up the fire" },
-    advent: { label: "Open the Advent calendar" }
+    advent: { label: "Open the Advent calendar" },
+    stockings: { label: "Look at the stockings" }
   };
   function poly(pts) { return (pts || []).map(function (p) { return p[0] + "," + p[1]; }).join(" "); }
   // the fire: chunky cartoon flames (v6.76) - each tongue three bold bands of colour (red-orange, orange, yellow) with a
@@ -2225,6 +2226,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     return '<g class="xc-fire" aria-hidden="true"><ellipse class="xc-fglow" cx="' + cx + '" cy="' + (y1 - 30) + '" rx="' + (fw * .66).toFixed(1) + '" ry="70" fill="url(#xc-fglowg)"/>' +
       tongues + '<ellipse cx="' + cx + '" cy="' + (y1 + 4) + '" rx="' + (fw * .38).toFixed(1) + '" ry="7" fill="url(#xc-embg)"/><g class="xc-sparks"></g></g>';
   }
+  var VIEWS3 = [["main", "Room"], ["tree", "Tree"], ["fire", "Fireplace"], ["presents", "Presents"]];
   function scene() {
     var W = LAY.win || [189, 283, 427, 548], snow = "", i;
     for (i = 0; i < 34; i++) snow += '<i style="left:' + ((i * 37.3) % 100).toFixed(1) + "%;--d:" + (6 + (i * 7) % 6) + "s;--o:-" + ((i * 1.37) % 9).toFixed(2) + "s;--dx:" + (((i * 13) % 9) - 4) * 2 + "px;--s:" + (2 + (i % 3)) + 'px"></i>';
@@ -2238,7 +2240,8 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       '<radialGradient id="xc-embg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf6a"/><stop offset=".6" stop-color="#ff6a14" stop-opacity=".7"/><stop offset="1" stop-color="#ff6a14" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="xc-bulb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
     return '<div class="xc-scene">' +
-      '<img class="xc-pic" src="' + XM.asset("xmas-cabin.webp") + '" alt="" width="1600" height="1000" decoding="async" draggable="false">' +
+      '<div class="xc-gl" aria-hidden="true"></div><p class="xc-load" aria-hidden="true"><i></i>Lighting the fire…</p>' +
+      '<img class="xc-pic" data-src="' + XM.asset("xmas-cabin.webp") + '" alt="" width="1600" height="1000" decoding="async" draggable="false">' +
       extra("day", "xc-x-day") + '<div class="xc-wsnow" style="' + box([W[0], W[1], W[2] - W[0], W[3] - W[1]]) + '" aria-hidden="true">' + snow + "</div>" +
       extra("stock-knit", "xc-x-stock xc-x-stock-knit") + extra("stock-flake", "xc-x-stock xc-x-stock-flake") +
       glows +
@@ -2251,6 +2254,12 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       }).join("") + "</svg>" +
       '<p class="xc-prompt" aria-hidden="true"></p>' +
       '<div class="xc-hunt xt-hunt"></div>' +
+      // (8 Dec 2026, the 3D Cabin) a few good places to look from, the present-opening card, the first hint, Skip
+      '<div class="xc-views" role="group" aria-label="Look at">' + VIEWS3.map(function (v) { return '<button type="button" class="xc-vw" data-view="' + v[0] + '" aria-pressed="' + (v[0] === "main") + '">' + v[1] + "</button>"; }).join("") +
+        '<button type="button" class="xc-vw xc-ctx" hidden></button></div>' +
+      '<div class="xc-tugbar" role="status" aria-live="polite" hidden><b></b><span class="xc-pips" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="xc-tugx" aria-label="Stop opening, back to the room">' + X_IC + "</button></div>" +
+      '<p class="xc-hint3d" aria-hidden="true" hidden>Drag to look around · Tap the presents, the tree or the fire</p>' +
+      '<button type="button" class="xc-skip" hidden>Skip</button>' +
       "</div>";
   }
 
@@ -2330,6 +2339,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     q(".xc-topper").innerHTML = tk !== "top-none" ? '<g transform="translate(' + tp[0] + " " + (tp[1] + 4) + ") scale(" + (SC * 1.05).toFixed(3) + ')">' + topperG(tk) + "</g>" : "";
     // the stockings on the mantel: the kind you chose (the room picture has the classic red ones)
     [].forEach.call(C.root.querySelectorAll(".xc-x-stock"), function (el) { el.hidden = !el.classList.contains("xc-x-" + (d.stocking || "stock-plain")); });
+    if (G3) G3.setDeco(deco3d());
   }
 
   /* ---------------- the 24 Advent presents under the tree ----------------
@@ -2374,7 +2384,13 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     var others = info.list.filter(function (g) { return !g.hero; }), hero = info.list.filter(function (g) { return g.hero; })[0];
     var pairs = [[heroSpot, hero]].concat(rest.map(function (s, k) { return [s, others[k]]; })).filter(function (p) { return p[0] && p[1]; });
     pairs.sort(function (a, b) { return b[0].depth - a[0].depth; });   // the farthest first, so nearer presents sit in front
-    var key = JSON.stringify(info.list.map(function (g) { return g.st[0] + (g.hero ? "*" : ""); })) + UNWRAP;
+    if (G3) {
+      var l3 = info.list.map(function (g) { return { d: g.d, st: g.d === UNWRAP ? "open" : g.st, hero: g.hero }; });
+      var eg = eggState(); if (eg) l3.push({ d: EGG_D, st: eg === "opened" ? "claimed" : "open", egg: true });
+      G3.setGifts(l3);
+      var a3 = adv(); if (a3) { var sd = a3.A.state() || { doors: {} }; G3.setAdvent(Object.keys(sd.doors || {}).map(Number), info.today); }
+    }
+    var key = JSON.stringify(info.list.map(function (g) { return g.st[0] + (g.hero ? "*" : ""); })) + UNWRAP + "|" + eggState() + !!G3;
     if (host._k === key) return; host._k = key;
     host.innerHTML = pairs.map(function (p, z) {
       var s = p[0], g = p[1], un = g.d === UNWRAP, st = un ? "open" : g.st, opened = st === "claimed", sp = s[opened ? "o" : "w"];
@@ -2385,7 +2401,9 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
         (g.hero && st === "open" ? '<i class="xc-halo" aria-hidden="true"></i>' : "") +
         '<i class="xc-gpic" style="' + atlasBg("xmas-cabin-gifts.webp", GA, sp.a) + '"></i>' + tag +
         (g.hero ? "" : '<span class="xc-gday" aria-hidden="true">' + g.d + "</span>") + "</button>";
-    }).join("");
+    }).join("") + (G3 && eggState() ? '<button type="button" class="xc-pr is-egg' + (eggState() === "opened" ? " is-claimed" : " is-open") + '" data-egg="countdown" aria-label="' +
+      (eggState() === "opened" ? "The countdown's surprise present: opened" : "A surprise present from the countdown: open it") + '"></button>' : "");
+    if (G3) place3d();
   }
   // BUSY: a present is being opened; UNWRAP: its day, kept looking wrapped while it unwraps (the calendar may already
   // have redrawn everything: the claim is saved before the unwrapping starts)
@@ -2393,6 +2411,9 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   function giftAct(el) {
     var d = +el.getAttribute("data-day"), a = adv(); if (!a || !d) return;
     var info = giftStates(), g = info && info.list[d - 1]; if (!g) return;
+    if (g.st === "open" && G3) { tugGift(d); return; }
+    if (G3 && (g.st === "claimed" || g.st === "reserved")) { if (TUG) cancelTug(false); G3.view("gift:" + d); if (a.A.door) setTimeout(function () { a.A.door(d); }, calm() ? 0 : 650); return; }
+    if (TUG) cancelTug(false);
     if (g.st === "open") {
       if (BUSY) return; BUSY = 1;
       // the present unwraps right there under the tree, then the reward is shown (the calendar's own reveal)
@@ -2436,6 +2457,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
   /* ---------------- the Cabin: a slim bar (back to SnakeList, one progress line, "More") and the room ---------------- */
   var X_IC = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var BACK_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  var FULL_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   var MORE_IC = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
   var SPARK_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="#E4C57A"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#F3E2B6"/></svg>';
   function panel(cls, title, sub) {
@@ -2446,9 +2468,10 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     if (C.root) return C.root;
     ensureDefs();
     var r = D.createElement("section"); r.id = "xm-cabin"; r.className = "xc"; r.hidden = true; r.setAttribute("aria-label", "Christmas Cabin");
-    r.innerHTML = '<div class="xc-top"><button type="button" class="xc-back">' + BACK_IC + "<span>SnakeList</span></button>" +
+    r.innerHTML = '<div class="xc-top"><button type="button" class="xc-back">' + BACK_IC + "<span>Exit Cabin</span></button>" +
       '<h2 class="xc-title">' + treeIcon() + " Christmas Cabin</h2>" +
       '<p class="xc-prog" aria-live="polite"></p>' +
+      '<button type="button" class="xc-full" aria-pressed="false">' + FULL_IC + '<span>Full screen</span></button>' +
       '<button type="button" class="xc-more" aria-haspopup="dialog">' + MORE_IC + '<span>More</span><i class="xc-badge" hidden></i></button></div>' +
       '<div class="xc-stage" role="group" aria-label="Your Christmas Cabin: today\'s present is under the tree">' + scene() + "</div>" +
       panel("xc-dlg-more", "My Christmas", "") +
@@ -2459,10 +2482,14 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     C.root = r;
     r.querySelector(".xc-back").onclick = function () { closeCabin(); var g = D.getElementById("tab-guide"); if (g && !g.classList.contains("active")) g.click(); var t = D.querySelector(".tabs"); if (t) try { t.scrollIntoView({ block: "start" }); } catch (e) {} };
     r.querySelector(".xc-more").onclick = function () { showDlg("more"); };
+    r.querySelector(".xc-full").onclick = toggleFull;
+    r.querySelector(".xc-skip").onclick = function () { skipIntro(); };
+    r.querySelector(".xc-tugx").onclick = function () { cancelTug(true); };
     r.addEventListener("click", function (e) {
       var t = e.target;
       if (t.closest(".xc-close")) { hideDlgs(); return; }
-      var gf = t.closest(".xc-pr"); if (gf) { giftAct(gf); return; }
+      var vw = t.closest(".xc-vw"); if (vw) { if (vw.classList.contains("xc-ctx")) ctxGo(); else goView(vw.getAttribute("data-view")); return; }
+      var gf = t.closest(".xc-pr"); if (gf) { if (gf.hasAttribute("data-egg")) eggAct(); else giftAct(gf); return; }
       var ht = t.closest(".xc-hot"); if (ht) { hotAct(ht.getAttribute("data-hot")); return; }
       var mo = t.closest("[data-more]"); if (mo) { moreAct(mo.getAttribute("data-more")); return; }
       var op2 = t.closest("[data-open-present]"); if (op2) { hideDlgs(); openPresent(op2.getAttribute("data-open-present"), true); return; }
@@ -2476,12 +2503,18 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     r.addEventListener("keydown", function (e) {
       var ht = e.target.closest && e.target.closest(".xc-hot");
       if (ht && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hotAct(ht.getAttribute("data-hot")); }
-      if (e.key === "Escape") { if (!r.querySelector(".xc-open").hidden) { closeOpen(); e.stopPropagation(); } else if (r.querySelector(".xc-dlg:not([hidden])")) { hideDlgs(); e.stopPropagation(); } }
+      if (e.key === "Escape") { if (!r.querySelector(".xc-open").hidden) { closeOpen(); e.stopPropagation(); } else if (r.querySelector(".xc-dlg:not([hidden])")) { hideDlgs(); e.stopPropagation(); } else if (TUG) { cancelTug(true); e.stopPropagation(); } else if (r.classList.contains("xc-fs")) { toggleFull(); e.stopPropagation(); } }
+      // looking round with the arrow keys (the room can be explored without a mouse too)
+      if (G3 && e.target.closest && e.target.closest(".xc-stage") && !e.target.closest("input")) {
+        var lk = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key];
+        if (lk && !e.target.closest(".xc-views")) { G3.lookBy(lk[0], lk[1]); e.preventDefault(); }
+      }
     });
     // the soft glow + small label: on hover (a mouse) and on keyboard focus; a touch just acts
     var hov = function (k, on) {
       Object.keys(HOT).forEach(function (h) { r.classList.toggle("xc-h-" + h, on && h === k); });
       var p = r.querySelector(".xc-prompt"), g = (LAY.glows || {})[k];
+      if (G3) { hov3(on ? k : null); return; }
       if (!on || !g) { p.classList.remove("on"); return; }
       var gr = g.r, x = gr[0] + gr[2] / 2, y = k === "fire" ? gr[1] + gr[3] - 6 : gr[1] + 14;
       p.textContent = HOT[k].label; p.style.left = pc(x); p.style.top = pc(y, UH); p.classList.toggle("xc-pr-below", k === "fire"); p.classList.add("on");
@@ -2497,7 +2530,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     setDay();
     return r;
   }
-  function setDay(force) { if (!C.root) return; var d = force == null ? isDay() : !!force; C.root.classList.toggle("xc-daytime", d); var x = C.root.querySelector(".xc-x-day"); if (x) x.hidden = !d; }
+  function setDay(force) { if (!C.root) return; var d = force == null ? isDay() : !!force; C.root.classList.toggle("xc-daytime", d); var x = C.root.querySelector(".xc-x-day"); if (x) x.hidden = !d; if (G3) G3.setDay(d); }
   var dayT = 0;
 
   /* ---------------- the one progress line, and the "More" view (everything optional lives there) ---------------- */
@@ -2537,6 +2570,12 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     if (k === "decos") { showDlg("decos"); return; }
   }
   function hotAct(k) {
+    if (G3) {
+      if (k === "tree" || k === "stockings") { if (G3.viewName() === k) showDlg("decos"); else goView(k); return; }
+      if (k === "fire") { goView("fire"); warmFire(); return; }
+      if (k === "advent") { goView("advent"); setTimeout(function () { var a2 = adv(); if (a2) a2.A.open(); }, calm() ? 0 : 700); return; }
+    }
+    if (k === "stockings") { showDlg("decos"); return; }
     if (k === "tree") showDlg("decos");
     else if (k === "fire") warmFire();
     else if (k === "advent") { var a = adv(); if (a) a.A.open(); }
@@ -2545,6 +2584,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
      Christmas tasks that ask for it). The crackle turned on here goes off again when you leave the Cabin. */
   var FIRE_T = 0, FIRE_MINE = false;
   function warmFire() {
+    if (G3) G3.flare();
     var sv = C.root.querySelector(".xc-svg"); sv.classList.remove("xc-flare"); void sv.getBoundingClientRect(); sv.classList.add("xc-flare");
     clearTimeout(FIRE_T); FIRE_T = setTimeout(function () { sv.classList.remove("xc-flare"); }, 2200);
     bump("logs");
@@ -2836,10 +2876,265 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     XM.toast('<span aria-hidden="true">' + SPARK_IC.replace("<svg ", '<svg width="22" height="22" ') + "</span><span><b>The Christmas collection is complete!</b> The gold snake topper is yours - it is on your tree now.</span>", "", null, 8000);
   }
 
+  /* ---------------- the Cabin in real-time 3D (8 Dec 2026) ----------------
+     Eduardo: "I WANT HIGH-QUALITY, STYLIZED 3D GAME GRAPHICS ... SMOOTH CAMERA MOVEMENT ... SIMPLE INTERACTIONS".
+     The room is now a real 3D scene (tools/christmas/cabin3d.js on three.js, loaded only when the Cabin opens): you
+     arrive outside the snowy cabin, go in through its door, and can look round (drag / swipe, or the arrow keys) and
+     move between a few good places to look from (Room, Tree, Fireplace, Presents). The presents, tree, fireplace,
+     stockings and Advent board are pressed in the 3D room itself; the page's own buttons stay over them (moved with the
+     camera) for the keyboard and screen readers. Opening today's present: the camera comes close, then three taps (or
+     tugs) - each one shakes it (with a soft rattle) and tears the paper a bit more - then its lid comes off and the
+     Advent calendar shows the reward (the very same claim, events/advent.js). Without WebGL the 2D room is used. */
+  var G3 = null, G3P = null, G3FAIL = false, INTRO_SEEN = false, TUG = null, pauseT = 0, EGG_D = 99, EGG_KEY = "sl-egg-countdown-present";
+  function glOk() { try { var c = D.createElement("canvas"); return !window.XM_CABIN_2D && !!window.WebGLRenderingContext && !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+  function modUrl(n) { return new URL(n, new URL(XM.asset("cabin3d.js"), location.href)).href; }
+  // a decoration's own drawing (the same as in "Decorate the tree") as a picture for the 3D tree
+  function ornImage(k) {
+    ensureDefs();
+    var svg = thumb(k); if (!svg) return null;
+    var defs = (D.getElementById("xc-defs") || {}).innerHTML || "";
+    svg = svg.replace('<svg class="xc-th" viewBox="0 0 40 40" aria-hidden="true">', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="160" height="160">' + defs);
+    return new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+  }
+  function deco3d() {
+    var d = S.deco, lc = LIGHTC[d.lights] || LIGHTC["lights-warm"];
+    var orns = (S.orns || []).filter(function (k) { return ORN[k] && have(k); }), list = [];
+    var nO = orns.length ? Math.min(14, Math.max(orns.length * 2, 6)) : 0;
+    for (var i = 0; i < nO; i++) list.push(orns[i % orns.length]);
+    var bc = d.baubles && d.baubles !== "baubles-none" ? baubleCols(d.baubles).map(function (c) { return PAL[c] ? PAL[c][0] : c; }) : null;
+    return { lights: lc, twinkle: d.lights === "lights-gold" || d.lights === "lights-ice", baubles: bc, frost: d.baubles === "baubles-frost",
+      ribbon: d.ribbon === "ribbon-gold" ? "gold" : d.ribbon === "ribbon-red" ? "red" : null, orns: list,
+      topper: d.topper && have(d.topper) ? d.topper : "top-finial", stocking: d.stocking || "stock-plain" };
+  }
+  function host3() { return C.root.querySelector(".xc-prs"); }
+  function calm() { return RM.matches || D.documentElement.classList.contains("sl-calm"); }
+  function fallback2d() {
+    G3FAIL = true; if (!C.root) return;
+    C.root.classList.remove("xc-3d", "xc-3d-wait");
+    var img = C.root.querySelector(".xc-pic"); if (img && !img.getAttribute("src")) img.src = img.getAttribute("data-src");
+    host3()._k = ""; renderGifts();
+    if (SURPRISE_NOW) { SURPRISE_NOW = false; eggFallback(); }
+  }
+  function start3d() {
+    if (G3FAIL) { fallback2d(); return; }
+    var r = C.root;
+    if (G3) { G3.start(); G3.resize(); pauseLoop(); place3d(); if (!INTRO_SEEN) intro(); else endIntroSurprise(); return; }
+    if (!glOk()) { fallback2d(); return; }
+    r.classList.add("xc-3d", "xc-3d-wait");
+    if (!G3P) {
+      var imp; try { imp = new Function("u", "return import(u)"); } catch (e) { fallback2d(); return; }
+      G3P = Promise.all([imp(modUrl("../species/3d/three.module.min.js")), imp(modUrl("cabin3d.js"))]).then(function (m) {
+        G3 = m[1].create(m[0], r.querySelector(".xc-gl"), {
+          day: isDay(), reduced: calm, ornImage: ornImage, logo: new URL("favicon.svg", location.href).href,
+          quality: window.XM_CABIN_QUALITY, fixedQuality: window.XM_CABIN_QUALITY != null, step: window.XM_CABIN_STEP,
+          onPick: pick3, onHover: function (k, id) { hov3(k, id); }, onCamera: place3dSoon, onView: paintViews,
+          isTugging: function (d) { return !!TUG && TUG.d === d; }
+        });
+        return G3;
+      });
+      G3P.catch(function () {});
+    }
+    G3P.then(function () {
+      r.classList.remove("xc-3d-wait");
+      renderTree(); host3()._k = ""; renderGifts(); G3.start(); pauseLoop();
+      if (C.root.hidden) { G3.stop(); return; }
+      if (!INTRO_SEEN) intro(); else { G3.enter(false); place3d(); endIntroSurprise(); }
+    }, function () { fallback2d(); });
+  }
+  // the entrance (the first time the Cabin opens on this page): outside, up the path, through the door, the room
+  function intro() {
+    INTRO_SEEN = true;
+    var r = C.root, sk = r.querySelector(".xc-skip");
+    C.intro = !calm(); r.classList.toggle("xc-intro", C.intro); sk.hidden = !C.intro;
+    G3.enter(C.intro).then(endIntro);
+    if (!C.intro) endIntro(true);
+  }
+  function endIntro(force) {
+    if (!C.intro && force !== true) return; C.intro = false;
+    var r = C.root; r.classList.remove("xc-intro"); r.querySelector(".xc-skip").hidden = true; place3d();
+    var h = r.querySelector(".xc-hint3d"), seen = 0; try { seen = sessionStorage.getItem("sl-cabin-hint3d"); sessionStorage.setItem("sl-cabin-hint3d", "1"); } catch (e) {}
+    if (!seen) { h.hidden = false; h.classList.remove("off"); setTimeout(function () { h.classList.add("off"); setTimeout(function () { h.hidden = true; }, 700); }, 5200); }
+    endIntroSurprise();
+  }
+  function skipIntro() { if (!C.intro || !G3) return; G3.skip(); endIntro(); }
+  // the camera's places; a view button shows which one you are at
+  function goView(n) { if (!G3) return Promise.resolve(); if (TUG && n !== "gift:" + TUG.d) cancelTug(false); if (C.intro) skipIntro(); return G3.view(n); }
+  function paintViews(n) {
+    if (!C.root) return;
+    [].forEach.call(C.root.querySelectorAll(".xc-vw[data-view]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === n)); });
+    var cx = C.root.querySelector(".xc-ctx"), lab = n === "tree" ? "Decorate the tree" : n === "stockings" ? "Change the stockings" : "";
+    cx.hidden = !lab; cx.textContent = lab;
+  }
+  function ctxGo() { showDlg("decos"); }
+  // keep the page's own buttons over the 3D things (keyboard focus rings, labels, the "Today" tag, the mantel shelf)
+  var HUNT3 = [[-3.6, .05, -1.2], [4.5, 1.25, .6], [3.95, .5, -3.3], [-4.2, .05, .9], [-4.6, .05, -3.5], [-.6, .05, 1.6], [2.3, .7, .55], [-4.7, .1, -2.4], [1.0, .05, -3.6], [.05, 2.95, -3.85], [-1.9, .05, -3.6], [3.5, 1.0, -.3]];
+  // (while the camera moves, the page's own buttons follow a few times a second, not every frame: they are
+  // invisible in 3D, there for the keyboard and screen readers, and moving them makes the browser lay the page out)
+  var placeT = 0;
+  function place3dSoon() { if (!placeT) placeT = setTimeout(function () { placeT = 0; place3d(); }, 160); }
+  function place3d() {
+    if (!G3 || !C.root || C.root.hidden) return;
+    var r = C.root, set = function (el, b) { if (!b) { el.style.visibility = "hidden"; return; } el.style.visibility = ""; el.style.left = b.x + "px"; el.style.top = b.y + "px"; el.style.width = Math.max(8, b.w) + "px"; el.style.height = Math.max(8, b.h) + "px"; };
+    [].forEach.call(r.querySelectorAll(".xc-pr"), function (el) { set(el, G3.project("gift", el.hasAttribute("data-egg") ? EGG_D : +el.getAttribute("data-day"))); });
+    var sv = r.querySelector(".xc-hots"), W = G3.size()[0] || 1, H = G3.size()[1] || 1;
+    sv.setAttribute("viewBox", "0 0 " + W + " " + H);
+    [].forEach.call(sv.querySelectorAll(".xc-hot"), function (h) { var b = G3.project(h.getAttribute("data-hot")); h.setAttribute("points", b ? [b.x, b.y, b.x + b.w, b.y, b.x + b.w, b.y + b.h, b.x, b.y + b.h].map(function (v) { return v.toFixed(1); }).join(" ") : ""); });
+    var m = G3.project("mantel"), me = r.querySelector(".xc-mantel"); if (m) set(me, { x: m.x, y: m.y - m.h * .2, w: m.w, h: m.h }); else set(me, null);
+    [].forEach.call(r.querySelectorAll(".xc-hunt .xt-hid"), function (el, i) { var q = HUNT3[i % HUNT3.length], pt = G3.projectPoint(q[0], q[1], q[2]); if (!pt) { el.style.visibility = "hidden"; return; } el.style.visibility = ""; el.style.left = pt.x + "px"; el.style.top = pt.y + "px"; });
+    if (C.hov) hov3(C.hov[0], C.hov[1], true);
+  }
+  // the small label by the thing under the mouse (or keyboard focus); the 3D room draws its soft outline
+  function giftWord(d) {
+    if (d === EGG_D) return eggOpened() ? "Your countdown surprise" : "A surprise present!";
+    var info = giftStates(), g = info && info.list[d - 1]; if (!g) return "";
+    return g.st === "open" ? "Open today's present" : g.st === "claimed" ? "Day " + d + " · see your reward" : g.st === "missed" ? "Day " + d + " · missed" : g.st === "reserved" ? "Day " + d + " · reserved" : "Day " + d + " · opens on its day";
+  }
+  function hov3(k, id, keep) {
+    var r = C.root; if (!r) return;
+    if (!keep) C.hov = k ? [k, id] : null;
+    Object.keys(HOT).forEach(function (h) { r.classList.toggle("xc-h-" + h, !!k && h === k); });
+    var p = r.querySelector(".xc-prompt");
+    if (!k || k === "none" || C.intro || (TUG && k === "gift")) { p.classList.remove("on"); return; }
+    var b = G3 && G3.project(k, id); if (!b) { p.classList.remove("on"); return; }
+    p.textContent = k === "gift" ? giftWord(+id) : HOT[k] ? HOT[k].label : "";
+    p.classList.remove("xc-pr-below"); p.style.left = b.cx + "px"; p.style.top = Math.max(26, b.y - 4) + "px"; p.classList.add("on");
+  }
+  // something pressed in the 3D room
+  function pick3(kind, id, how) {
+    if (!C.root || C.root.hidden) return;
+    if (C.intro) { skipIntro(); return; }
+    if (kind === "gift") {
+      if (+id === EGG_D) { eggAct(); return; }
+      var el = C.root.querySelector('.xc-pr[data-day="' + id + '"]'); if (el) giftAct(el, how); return;
+    }
+    if (TUG) cancelTug(false);
+    if (HOT[kind]) hotAct(kind);
+  }
+  // the render loop rests while a panel covers the room (or the tab is hidden)
+  function pauseLoop() {
+    clearInterval(pauseT);
+    pauseT = setInterval(function () {
+      if (!G3 || !C.root) return;
+      var cover = D.hidden || C.root.hidden || !!C.root.querySelector(".xm-panel-wrap:not([hidden])") || (!!D.querySelector(".sl-ev-reveal, #sl-ev-adv") && !BUSY);
+      G3.pause(cover);
+    }, 400);
+  }
+
+  /* ---- opening a present: three taps or tugs ---- */
+  function tugGift(d, egg) {
+    if (BUSY) return;
+    var r = C.root;
+    if (!TUG || TUG.d !== d) { if (TUG) cancelTug(false); TUG = { d: d, n: 0, egg: !!egg }; G3.view("gift:" + d); }
+    TUG.n++; G3.tug(d, TUG.n); sfx(TUG.n >= 3 ? "rip" : "shake");
+    var el = egg ? r.querySelector(".xc-pr[data-egg]") : r.querySelector('.xc-pr[data-day="' + d + '"]'); if (el) el.classList.add("is-tugging");
+    paintTug();
+    if (TUG.n < 3) return;
+    var t = TUG; TUG = null; paintTug();
+    if (t.egg) { eggOpen(); return; }
+    var a = adv(); if (!a) return;
+    BUSY = 1;
+    var pre = function () {
+      UNWRAP = d; var e = r.querySelector('.xc-pr[data-day="' + d + '"]'); if (e) e.classList.add("is-unwrapping");
+      return G3.unwrap(d);
+    };
+    var done = function () { BUSY = 0; UNWRAP = 0; host3()._k = ""; renderGifts(); paint(); G3.resetGift(d); };
+    if (a.A.door) a.A.door(d, pre).then(done, done); else { a.A.open(); done(); }
+  }
+  function paintTug() {
+    var r = C.root; if (!r) return;
+    var bar = r.querySelector(".xc-tugbar"), v = r.querySelector(".xc-views");
+    bar.hidden = !TUG; v.hidden = !!TUG;
+    if (!TUG) return;
+    var left = 3 - TUG.n;
+    bar.querySelector("b").textContent = left >= 3 ? "Tap the present 3 times to open it" : left === 2 ? "Shake! 2 more taps to open it" : "One more tap!";
+    [].forEach.call(bar.querySelectorAll(".xc-pips i"), function (p, i) { p.classList.toggle("on", i < TUG.n); });
+  }
+  function cancelTug(back) {
+    if (!TUG) return; var d = TUG.d; TUG = null; paintTug();
+    if (C.root) [].forEach.call(C.root.querySelectorAll(".xc-pr.is-tugging"), function (e) { e.classList.remove("is-tugging"); });
+    if (G3) { G3.resetGift(d); if (back) G3.view("main"); }
+  }
+  // the present's sounds, made on the spot (Web Audio): a soft rattle of the box with paper rustling, and on the
+  // last tug the paper tearing. Only after a tap, never on their own, and never when SnakeList's sounds are off.
+  var ACX = null;
+  function sfx(kind) {
+    if (window.SL_SOUNDS_ON && !window.SL_SOUNDS_ON()) return;
+    try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ACX = ACX || new AC(); if (ACX.state === "suspended") ACX.resume(); } catch (e) { return; }
+    var c = ACX, t = c.currentTime + .01, out = c.createGain(); out.gain.value = .55; out.connect(c.destination);
+    var noise = function (dur) { var n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; var s = c.createBufferSource(); s.buffer = b; return s; };
+    var env = function (g, at, peak, len) { g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(peak, at + .008); g.gain.exponentialRampToValueAtTime(.001, at + len); };
+    try {
+      if (kind === "shake") {
+        for (var i = 0; i < 5; i++) {
+          var at = t + i * .085 + Math.random() * .02;
+          var o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(150 + Math.random() * 70, at); o.frequency.exponentialRampToValueAtTime(70, at + .08);
+          env(g, at, .32, .1); o.connect(g); g.connect(out); o.start(at); o.stop(at + .12);
+          var s = noise(.07), bp = c.createBiquadFilter(), g2 = c.createGain(); bp.type = "bandpass"; bp.frequency.value = 2200 + Math.random() * 1800; bp.Q.value = .8;
+          env(g2, at, .2, .07); s.connect(bp); bp.connect(g2); g2.connect(out); s.start(at); s.stop(at + .08);
+        }
+      } else {
+        var s2 = noise(.5), f = c.createBiquadFilter(), g3 = c.createGain(); f.type = "bandpass"; f.Q.value = 1.2; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(3800, t + .4);
+        g3.gain.setValueAtTime(0, t); g3.gain.linearRampToValueAtTime(.32, t + .03); g3.gain.setValueAtTime(.3, t + .3); g3.gain.exponentialRampToValueAtTime(.001, t + .5);
+        s2.connect(f); f.connect(g3); g3.connect(out); s2.start(t); s2.stop(t + .52);
+      }
+      XM.lastSfx = kind;
+    } catch (e) {}
+  }
+
+  /* ---- the countdown's surprise present (an easter egg: pressing the present piles in the Events window brings you
+     here - events/countdown.js sets sessionStorage "sl-cabin-surprise" and sends "sl:cabin-surprise"). One gold
+     present on the rug, opened like the others (three taps); inside, a little gold snake figurine that stays beside
+     its box (localStorage "sl-egg-countdown-present" = the day it was opened). Only a decoration: it never touches the
+     Advent calendar, its rewards, streaks or skips. ---- */
+  var SURPRISE = false, SURPRISE_NOW = false;
+  function eggOpened() { try { return !!localStorage.getItem(EGG_KEY); } catch (e) { return false; } }
+  function eggState() { return eggOpened() ? "opened" : SURPRISE ? "waiting" : ""; }
+  function surpriseCheck() {
+    var f = null; try { f = sessionStorage.getItem("sl-cabin-surprise"); if (f) sessionStorage.removeItem("sl-cabin-surprise"); } catch (e) {}
+    if (f !== "countdown") return;
+    if (eggOpened()) { SURPRISE_NOW = true; } else { SURPRISE = true; SURPRISE_NOW = true; }
+    if (C.root && !C.root.hidden) { host3()._k = ""; renderGifts(); if (G3 && !C.intro) endIntroSurprise(); else if (G3FAIL) fallback2d(); }
+  }
+  function endIntroSurprise() { if (SURPRISE_NOW && G3 && eggState()) { SURPRISE_NOW = false; setTimeout(function () { goView("gift:" + EGG_D); }, 250); } }
+  window.addEventListener("sl:cabin-surprise", function () { try { sessionStorage.setItem("sl-cabin-surprise", "countdown"); } catch (e) {} if (C.root && !C.root.hidden) surpriseCheck(); });
+  function eggAct() {
+    if (!G3) return;
+    if (eggOpened()) { G3.view("gift:" + EGG_D); XM.toast("<span><b>Your countdown surprise</b> - the little gold snake stays here in your Cabin.</span>", "", null, 4500); return; }
+    tugGift(EGG_D, true);
+  }
+  function eggOpen() {
+    try { localStorage.setItem(EGG_KEY, new Date().toISOString().slice(0, 10)); } catch (e) {}
+    try { if (window.SL_EGGS && typeof window.SL_EGGS.found === "function") window.SL_EGGS.found("countdown-present"); } catch (e) {}
+    SURPRISE = false;
+    var fin = function () { if (C.root) { host3()._k = ""; renderGifts(); } XM.toast('<span aria-hidden="true">' + SPARK_IC.replace("<svg ", '<svg width="22" height="22" ') + "</span><span><b>You found a secret present!</b> A little gold snake from the countdown - it stays beside its box in your Cabin.</span>", "", null, 7000); };
+    if (G3) G3.unwrap(EGG_D).then(fin); else fin();
+  }
+  function eggFallback() {
+    if (eggOpened()) return;
+    XM.toast("<span><b>A surprise present from the countdown!</b></span>", "Open it", function () { eggOpen(); }, 9000);
+  }
+  // full screen: the whole page goes full screen and the Cabin fills it (so the calendar and its reward, which open
+  // over the page, still show); where a browser can't (iPhone), the Cabin just fills the window
+  function fsOn() { return !!(D.fullscreenElement || D.webkitFullscreenElement); }
+  function toggleFull() {
+    var r = C.root; if (!r) return;
+    var on = !r.classList.contains("xc-fs");
+    r.classList.toggle("xc-fs", on); D.documentElement.classList.toggle("xc-fs-on", on);
+    var de = D.documentElement;
+    try {
+      if (on && !fsOn()) { var rq = de.requestFullscreen || de.webkitRequestFullscreen; if (rq) { var pr = rq.call(de); if (pr && pr.catch) pr.catch(function () {}); } }
+      else if (!on && fsOn()) { var ex = D.exitFullscreen || D.webkitExitFullscreen; if (ex) { var p2 = ex.call(D); if (p2 && p2.catch) p2.catch(function () {}); } }
+    } catch (e) {}
+    var b = r.querySelector(".xc-full"); b.setAttribute("aria-pressed", String(on)); b.querySelector("span").textContent = on ? "Exit full screen" : "Full screen";
+    if (G3) setTimeout(function () { G3.resize(); place3d(); }, 60);
+  }
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) { D.addEventListener(ev, function () { if (!fsOn() && C.root && C.root.classList.contains("xc-fs")) toggleFull(); }); });
+
   /* ---------------- the tab ---------------- */
   var PRE = false;
   function preload() {
     if (PRE) return; PRE = true;
+    if (glOk()) { [modUrl("../species/3d/three.module.min.js"), modUrl("cabin3d.js")].forEach(function (u) { var l = D.createElement("link"); l.rel = "modulepreload"; l.href = u; D.head.appendChild(l); }); return; }
     ["xmas-cabin.webp", "xmas-cabin-gifts.webp"].forEach(function (f) { var i = new Image(); i.decoding = "async"; i.src = XM.asset(f); });
   }
   function tabBtn() {
@@ -2876,12 +3171,13 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     // the presents follow the calendar (a door opened in the calendar panel, a new day, the server's time arriving)
     clearInterval(giftT); giftT = setInterval(function () { if (C.root && !C.root.hidden && !D.hidden) { renderGifts(); var p = C.root.querySelector(".xc-prog"), tx = progressText(); if (p.textContent !== tx) p.textContent = tx; } }, 1500);
     evaluate(true); renderTree(); renderHunt(); paint();
+    surpriseCheck(); start3d();
     // (old Advent doors' "Look around your Cabin" task: being here is enough now - there is no camera to drag)
     if (!LOOKED) { LOOKED = true; bump("look"); }
     if (fresh) {
       // on a narrow screen the room is wider than the screen: start with the presents and the tree in the middle
       var st = r.querySelector(".xc-stage");
-      requestAnimationFrame(function () { if (st.scrollWidth > st.clientWidth + 4) st.scrollLeft = Math.max(0, st.scrollWidth * (690 / UW) - st.clientWidth / 2); });
+      requestAnimationFrame(function () { if (!G3 && st.scrollWidth > st.clientWidth + 4) st.scrollLeft = Math.max(0, st.scrollWidth * (690 / UW) - st.clientWidth / 2); });
       r.classList.remove("xc-in"); void r.offsetWidth; r.classList.add("xc-in");
     }
     var tabs2 = D.querySelector(".tabs"); if (tabs2 && push) tabs2.scrollIntoView({ block: "start", behavior: RM.matches ? "auto" : "smooth" });
@@ -2890,6 +3186,8 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     if (!C.root || C.root.hidden) return;
     clearInterval(dayT); clearInterval(giftT);
     C.root.hidden = true; D.body.classList.remove("xm-cabin-on"); hideDlgs();
+    cancelTug(false); if (G3) G3.stop(); clearInterval(pauseT);
+    if (C.root.classList.contains("xc-fs")) toggleFull();
     var b = D.getElementById("tab-cabin"); if (b) { b.classList.remove("xm-active"); b.removeAttribute("aria-current"); }
     if (XM.audio && FIRE_MINE) { FIRE_MINE = false; XM.audio.setFire(false); }
   }
@@ -2901,7 +3199,9 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     cnt: cnt, mark: function (k, v) { absorb(); v = +v || 1; if (cnt(k) >= v) return false; S.cnt[k] = v; save(); setTimeout(function () { evaluate(true); }, 0); return cnt(k) >= v; },
     taskRow: taskRow, giftIcon: giftIcon,
     openPresent: function (id) { var t = task(id); if (!t) return; openCabin(true); setTimeout(function () { if (S.done[id] && !S.opened[id]) openPresent(id); else seePresent(id); }, 420); },
-    setDay: function (d) { setDay(d); }, full: function () {}, cam: function () { return null; }, resetView: function () {} };
+    setDay: function (d) { setDay(d); }, full: toggleFull, cam: function () { return G3 ? G3.camera() : null; }, resetView: function () { goView("main"); },
+    // (the 3D room, for tests and the page) a point on the screen where a thing really is on top; the 3D API once loaded
+    point: function (kind, id) { return G3 ? G3.pointOf(kind, id) : null; }, three: function () { return G3; }, ready: function () { return G3P || Promise.reject(new Error("not started")); } };
 
   function start() {
     hooks();
