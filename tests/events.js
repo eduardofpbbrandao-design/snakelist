@@ -346,18 +346,20 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     ok(again.length === 0, 'evaluating again unlocks nothing twice');
     ok(e1['x-first'].startsWith('2026-12-0'), 'unlock date comes from the server time (' + e1['x-first'] + ')');
     await p.keyboard.press('Escape');
-    await p.evaluate(() => window.SL_openAch()); await p.click('#sl-achdlg [data-atab="seasonal"]'); await p.waitForSelector('#sl-ev-ach .sl-ev-agrp');
+    // (R45, 8 Dec 2026: the rebuilt Achievements - six groups; Seasonal Events holds one section per event and year)
+    await p.evaluate(() => window.SL_openAch()); await p.waitForSelector('#sl-achdlg [data-atab="season"]', { timeout: 15000 }); await p.click('#sl-achdlg [data-atab="season"]'); await p.waitForSelector('#sl-achdlg .ac-sec[data-sec="xmas2026"]');
     await p.clock.runFor(800);
-    ok(await p.$$eval('#sl-ev-ach .sl-ev-agrp', (l) => l.map((x) => x.dataset.event).join()) === 'xmas2026,halloween2027,snakeday2027', 'Seasonal Events: one sub-group per event and year (Christmas 2026, Halloween 2027, World Snake Day 2027)');
-    // (G32: New Year 2026-2027 has its own Achievements category)
-    ok(!!(await p.$('#sl-achdlg [data-atab="newyear"]')), 'New Year 2026-2027 has its own Achievements category');
-    ok(await p.$('#sl-achdlg [data-atab="anniv"]') && await p.$('#sl-achdlg [data-atab="cabin"]'), 'SnakeList Anniversaries and Cabin & Decorations tabs are there');
-    ok(/Earned/.test(await p.textContent('#sl-ev-ach [data-ach="x-first"]')), 'First Christmas shows as earned');
+    const secs = await p.$$eval('#sl-achdlg .ac-sec[data-sec]', (l) => l.map((x) => x.dataset.sec));
+    ok(secs[0] === 'xmas2026' && ['xmas2026:cabin', 'newyear2027', 'halloween2027', 'snakeday2027'].every((k) => secs.indexOf(k) > 0), 'Seasonal Events: one section per event and year, Christmas 2026 first (' + secs.join() + ')');
+    ok(!!(await p.$('#sl-achdlg .ac-sec[data-sec="newyear2027"] .ac-sech.t-ny')), 'New Year 2026-2027 has its own section, in midnight navy');
+    ok(!!(await p.$('#sl-achdlg .ac-sec[data-sec="xmas2026"] .ac-sech.t-xmas .ac-garland')), 'Christmas 2026 has its own decorated section (garland)');
+    ok(/Earned/.test(await p.textContent('#sl-achdlg [data-ach="x-first"]')), 'First Christmas shows as earned');
     await shot(p, 'achievements-seasonal');
     await p.keyboard.press('Escape');
     await setTime(p, T('2027-01-02T12:00:00Z'));
-    await p.evaluate(() => window.SL_openAch()); await p.click('#sl-achdlg [data-atab="legacy"]'); await p.waitForSelector('#sl-achdlg [data-ach="x-perfect"]'); await p.clock.runFor(800);
-    ok(/No longer obtainable/.test(await p.textContent('#sl-achdlg [data-ach="x-perfect"]')), 'after the event: it moves to Legacy & Limited Edition and unearned ones are marked "No longer obtainable"');
+    await p.evaluate(() => window.SL_openAch('legacy')); await p.waitForSelector('#sl-achdlg [data-ach="x-perfect"]'); await p.clock.runFor(800);
+    ok(/No longer obtainable/.test(await p.textContent('#sl-achdlg [data-ach="x-perfect"]')), 'after the event: unearned ones are marked "No longer obtainable"');
+    ok(!!(await p.$('#sl-achdlg .ac-sec.is-archive[data-sec="xmas2026"]')), '...and Christmas 2026 moves to the archive');
     ok(/Earned/.test(await p.textContent('#sl-achdlg [data-ach="x-first"]')), 'earned ones are kept');
     ok((await claim(p, 6, 'skip')).reason === 'event-over', 'nothing can be claimed after the event');
     await p.keyboard.press('Escape');
