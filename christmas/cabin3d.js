@@ -134,6 +134,18 @@ export function create(T, host, O) {
     for (let y = 0; y < 128; y += 8) for (let x = 0; x < 128; x += 8) { g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.ellipse(x + 2, y + 4, 2.4, 4, .5, 0, TAU); g.ellipse(x + 6, y + 4, 2.4, 4, -.5, 0, TAU); g.fill(); }
   }, { repeat: [3, 3] });
 
+  // the sofa's woven fabric: warm cranberry with a fine basket weave and soft lighter threads (v6.98 v2)
+  const WEAVE = paint(256, 256, (g, w, h) => {
+    g.fillStyle = "#a2362f"; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) { const o = ((x + y) / 8) % 2; g.fillStyle = o ? "rgba(255,210,170,.08)" : "rgba(60,10,10,.10)"; g.fillRect(x, y, o ? 8 : 4, o ? 4 : 8); }
+    srand(12); for (let i = 0; i < 260; i++) { g.fillStyle = "rgba(255,225,190," + (rnd() * .07) + ")"; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1); }
+  }, { repeat: [3, 3] });
+  const COOKIE = paint(128, 128, (g, w, h) => {
+    g.fillStyle = "#c88a4a"; g.fillRect(0, 0, w, h); srand(19);
+    for (let i = 0; i < 60; i++) { g.fillStyle = "rgba(255,220,160," + (rnd() * .25) + ")"; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 3, 0, TAU); g.fill(); }
+    g.fillStyle = "#4a2614"; for (let i = 0; i < 14; i++) { g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 4 + rnd() * 3, 3 + rnd() * 2, rnd() * 3, 0, TAU); g.fill(); }
+  });
+
   /* ---------------- shapes ---------------- */
   // a box with round edges (smooth normals, so the light rolls over its edges like a soft game prop)
   function rbox(w, h, d, r, s) {
@@ -174,6 +186,8 @@ export function create(T, host, O) {
     const m = new T.Sprite(new T.SpriteMaterial({ map: GLOW, color: col(c), transparent: true, opacity: op == null ? .6 : op, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false }));
     m.position.set(x, y, z); m.scale.set(s, s, s); parent.add(m); glows.push(m); return m;
   }
+
+  const BERRY_G = new T.SphereGeometry(1, 8, 6), BERRY_M = std({ color: 0xd0202c, roughness: .3 });   // holly berries, bulbs
 
   /* ---------------- the world ---------------- */
   const ROOM = new T.Group(), OUT = new T.Group();
@@ -428,6 +442,7 @@ export function create(T, host, O) {
     fragmentShader: "uniform sampler2D map; varying vec3 vc; varying float va; void main(){ vec4 g=texture2D(map,gl_PointCoord); gl_FragColor=vec4(vc*g.a*va*.85, g.a*va); }",
     transparent: true, depthWrite: false, blending: T.AdditiveBlending
   });
+  const BEAD_G = new T.SphereGeometry(1, 7, 5), BEAD_M = std({ color: 0xffffff, roughness: .35 });
   const ORN_CACHE = {};
   function ornTex(k) {
     if (ORN_CACHE[k]) return ORN_CACHE[k];
@@ -516,6 +531,18 @@ export function create(T, host, O) {
       const bm = std({ color: 0xc0202f, roughness: .45 });
       for (let i = 0; i < 9; i++) { const s = pick((x) => x.f < .9, .4); if (!s) break; const b = bow3d(bm, .16); b.position.copy(s.p).multiplyScalar(1.02); b.lookAt(s.p.clone().multiplyScalar(3).setY(s.p.y)); decoG.add(b); }
     }
+    // a cranberry and popcorn bead garland draped in swags round the tree (v6.98 v2; one draw call)
+    {
+      const rad = (y) => { let m = 0; for (const s of spots) if (Math.abs(s.y - y) < .2) m = Math.max(m, Math.hypot(s.p.x, s.p.z)); return m; };
+      const BL = [];
+      for (let r = 0; r < 5; r++) {
+        const y0 = TREE.base + .62 + r * .5, R0 = rad(y0); if (!R0) continue;
+        const swags = 7 - r, N = Math.round(R0 * 85);
+        for (let i = 0; i < N; i++) { const t = i / N, a = t * TAU + r * .9, sag = Math.sin((t * swags % 1) * PI), R = R0 * (.9 + sag * .07) * (1 + .02 * r); BL.push({ x: Math.cos(a) * R, y: y0 - sag * .2, z: Math.sin(a) * R, s: i % 4 ? .021 : .028, red: i % 4 !== 0 }); }
+      }
+      const im = inst(BEAD_G, BEAD_M, BL, { noCast: true });
+      if (im) { const cr = col(0xc0202f), pc = col(0xfbf1dc); BL.forEach((L, i) => im.setColorAt(i, L.red ? cr : pc)); decoG.add(im); }
+    }
     // fairy lights: little glowing bulbs on the branch tips (one draw call for all their glows)
     const lc = (d.lights && d.lights.length ? d.lights : ["#ffe9a8"]).map(col);
     const P = [], C = [], PH = [], bulbGeo = new T.SphereGeometry(.028, 8, 6);
@@ -523,7 +550,7 @@ export function create(T, host, O) {
     let n = 0; const bl = bm.map(() => []);
     for (const s of order) {
       if (used.some((u) => u.distanceTo(s.p) < .16)) continue;
-      if (n > 110) break;
+      if (n > 150) break;
       const c = lc[n % lc.length], p = s.p.clone().multiplyScalar(1.01);
       P.push(p.x, p.y, p.z); C.push(c.r, c.g, c.b); PH.push(rnd());
       bl[n % bm.length].push({ x: p.x, y: p.y, z: p.z });
@@ -595,8 +622,8 @@ export function create(T, host, O) {
       m4.compose(cp.add(out), q, new T.Vector3(L * .32, L * .14, L)); im.setMatrixAt(i, m4); im.setColorAt(i, c.set(0x245f35).lerp(col(0x6cbc5a), rnd() * .8));
     }
     im.castShadow = true; g.add(im);
-    const bm = std({ color: 0xd0202c, roughness: .3 });
-    for (let i = 0; i < Math.round(R0 * 30); i++) { const a = rnd() * TAU, b = new T.Mesh(new T.SphereGeometry(th * .28, 8, 6), bm); b.position.set(Math.cos(a) * R0, Math.sin(a) * R0, th * .8); g.add(b); }
+    const BL = []; for (let i = 0; i < Math.round(R0 * 30); i++) { const a = rnd() * TAU; BL.push({ x: Math.cos(a) * R0, y: Math.sin(a) * R0, z: th * .8, s: th * .28 }); }
+    g.add(inst(BERRY_G, BERRY_M, BL, { noCast: true }));   // (one draw call for the berries, was one each)
     return g;
   }
   function bow3d(m, s) {
@@ -612,7 +639,7 @@ export function create(T, host, O) {
   const FIRE = { x: 2.35, z: -RD + .02, w: 2.5 };
   const fire = new T.Group(); fire.position.set(FIRE.x, 0, FIRE.z); ROOM.add(fire);
   const flames = [];
-  let fireLight = null, emberM = null;
+  let fireLight = null, emberM = null, firePool = null;
   (function buildFire() {
     const stoneM = std({ map: STONE, vertexColors: true, roughness: .9 });
     const sg = new T.IcosahedronGeometry(1, 2);   // (v6.98: detail 2 - the same soft stones, 44% fewer triangles)
@@ -654,9 +681,11 @@ export function create(T, host, O) {
     // the mantel beam
     const mantel = mesh(rbox(W + .45, .22, .5, .06, 8), std({ map: BARK, color: 0xb07a4c, roughness: .7 }), 0, 1.72, .38); fire.add(mantel); pickable(mantel, "fire", "fire");
     // logs in the grate
+    const grate = new T.Group(); fire.add(grate);
     [[-.18, .16, .4, .2], [.2, .16, .45, -.25], [0, .3, .5, .05]].forEach((L) => {
-      const lg = new T.Mesh(new T.CylinderGeometry(.09, .1, L[2], 12), [barkMat, ringMat, ringMat]); lg.rotation.z = PI / 2; lg.rotation.y = L[3]; lg.position.set(L[0], L[1], .22); fire.add(lg);
+      const lg = new T.Mesh(new T.CylinderGeometry(.09, .1, L[2], 12), [barkMat, ringMat, ringMat]); lg.rotation.z = PI / 2; lg.rotation.y = L[3]; lg.position.set(L[0], L[1], .22); grate.add(lg);
     });
+    bake(grate);
     emberM = new T.MeshBasicMaterial({ color: 0xff7a2a, toneMapped: false });
     const emb = new T.Mesh(new T.SphereGeometry(.4, 16, 8), emberM); emb.scale.set(1, .12, .5); emb.position.set(0, .1, .2); fire.add(emb);
     // the flames: billboard shader quads, three colour bands, softly swaying (no blur, no glow overload)
@@ -678,10 +707,16 @@ export function create(T, host, O) {
       q2.geometry.translate(0, F[2] / 2, 0); q2.position.set(F[0], .16, .3 - i * .01); q2.userData.h = F[2]; fire.add(q2); flames.push(q2);
     });
     glow(fire, 0, .6, .5, 2.2, 0xff8a3a, .45);
+    glow(fire, 0, .45, .7, 3.4, 0xff7a2a, .22);   // a wide soft halo round the opening (a cheap bloom)
+    // the firelight's warm pool on the floor and hearth in front of the fire (additive, no extra light)
+    const pool = blot(ROOM, FIRE.x, FIRE.z + 1.45, 3.6, 2.6, 0);
+    pool.material = new T.MeshBasicMaterial({ map: GLOW, color: 0xff9a4a, transparent: true, opacity: .3, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false }); firePool = pool;
     fireLight = new T.PointLight(0xff8b3d, 14, 9, 1.5); fireLight.position.set(0, .7, .9); fire.add(fireLight);
     // a basket of firewood beside the hearth
     const bas = mesh(new T.CylinderGeometry(.34, .28, .42, 18, 1, true), std({ map: KNIT, color: 0xc69a5e, roughness: 1, side: T.DoubleSide }), W / 2 + .45, .21, .55); fire.add(bas);
-    for (let i = 0; i < 5; i++) { const lg = new T.Mesh(new T.CylinderGeometry(.07, .07, .62, 10), [barkMat, ringMat, ringMat]); lg.rotation.z = PI / 2 + (i - 2) * .08; lg.rotation.y = .3 + i * .1; lg.position.set(W / 2 + .45 + (i % 2 ? .06 : -.06), .42 + (i > 2 ? .1 : 0), .55 + (i - 2) * .08); lg.castShadow = true; fire.add(lg); }
+    const wood = new T.Group(); fire.add(wood);
+    for (let i = 0; i < 5; i++) { const lg = new T.Mesh(new T.CylinderGeometry(.07, .07, .62, 10), [barkMat, ringMat, ringMat]); lg.rotation.z = PI / 2 + (i - 2) * .08; lg.rotation.y = .3 + i * .1; lg.position.set(W / 2 + .45 + (i % 2 ? .06 : -.06), .42 + (i > 2 ? .1 : 0), .55 + (i - 2) * .08); wood.add(lg); }
+    bake(wood);   // (5 logs x 3 materials = 15 draws -> 2)
     blot(ROOM, FIRE.x + W / 2 + .45, FIRE.z + .55, 1, 1, .6);
   })();
 
@@ -694,7 +729,11 @@ export function create(T, host, O) {
       if (kind === "stock-knit") { g.fillStyle = "#9c1f33"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(255,255,255,.18)"; g.lineWidth = 3; for (let y = 0; y < h; y += 12) for (let x = 0; x < w; x += 12) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y + 8); g.lineTo(x + 12, y); g.stroke(); }
         g.fillStyle = "#f2e6d0"; for (let x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x, 120); g.lineTo(x + 16, 104); g.lineTo(x + 32, 120); g.lineTo(x + 16, 136); g.fill(); } }
       else if (kind === "stock-flake") { g.fillStyle = "#2c5d9e"; g.fillRect(0, 0, w, h); g.strokeStyle = "#f4f8ff"; g.lineWidth = 3; for (let i = 0; i < 7; i++) { const x = 30 + (i * 73) % 220, y = 30 + (i * 59) % 210; for (let a = 0; a < 6; a++) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a * PI / 3) * 14, y + Math.sin(a * PI / 3) * 14); g.stroke(); } } }
-      else { g.fillStyle = "#c4283a"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(255,255,255,.08)"; for (let y = 0; y < h; y += 8) g.fillRect(0, y, w, 3); }
+      else { g.fillStyle = "#c4283a"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(255,255,255,.08)"; for (let y = 0; y < h; y += 8) g.fillRect(0, y, w, 3);
+        g.fillStyle = "#1f6b45"; for (let y = 40; y < h; y += 64) g.fillRect(0, y, w, 10); g.fillStyle = "#f2c94c"; for (let y = 40; y < h; y += 64) for (let x = 6; x < w; x += 22) g.fillRect(x, y + 3, 8, 4); }
+      // a cream knitted heel and toe (v6.98 v2), stitched round the edge
+      const patch = (x, y, rx, ry) => { g.fillStyle = "#f4ead6"; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill(); g.strokeStyle = "rgba(120,60,40,.45)"; g.setLineDash([6, 5]); g.lineWidth = 3; g.beginPath(); g.ellipse(x, y, rx - 7, ry - 7, 0, 0, TAU); g.stroke(); g.setLineDash([]); };
+      patch(270, 245, 80, 50); patch(70, 250, 55, 45);
     }));
   }
   const stockMeshes = [];
@@ -705,11 +744,19 @@ export function create(T, host, O) {
     const geo = new T.ExtrudeGeometry(sh, { depth: .07, bevelEnabled: true, bevelThickness: .06, bevelSize: .05, bevelSegments: 4, curveSegments: 16 });
     // uvs from x/y so the texture lies flat on the front
     const uv = geo.attributes.uv, p = geo.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) * 1.4 + .5, p.getY(i) * 1.4 + 1);
-    const cuffM = std({ color: 0xfbf5ea, roughness: 1 });
+    // a name stitched on each fluffy cuff (three snake-pet names, just for fun)
+    const NAMES = ["Noodle", "Hiss", "Ziggy"];
+    const cuffTex = (nm) => paint(256, 96, (g, w, h) => {
+      g.fillStyle = "#fbf5ea"; g.fillRect(0, 0, w, h); srand(nm.length * 7);
+      for (let i = 0; i < 300; i++) { g.fillStyle = "rgba(200,180,150," + (rnd() * .25) + ")"; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 3, 0, TAU); g.fill(); }
+      g.font = "700 54px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.lineWidth = 5; g.strokeStyle = "rgba(255,255,255,.9)"; g.strokeText(nm, w / 2, h / 2 + 3); g.fillStyle = "#a81f30"; g.fillText(nm, w / 2, h / 2 + 3);
+    });
     [-.75, 0, .75].forEach((x, i) => {
+      const cuffM = std({ map: cuffTex(NAMES[i]), roughness: 1 });
       const g = new T.Group(); g.position.set(x, 1.6, .62); g.rotation.z = (i - 1) * .04;
       const s = new T.Mesh(geo, std({ map: stockTex("stock-plain"), roughness: .9 })); s.castShadow = true; g.add(s); stockMeshes.push(s);
-      const cuff = new T.Mesh(rbox(.36, .14, .2, .06, 6), cuffM); cuff.position.set(0, -.04, .04); cuff.castShadow = true; g.add(cuff);
+      const cuff = new T.Mesh(rbox(.36, .14, .2, .06, 6), cuffM); cuff.position.set(0, -.04, .075); cuff.castShadow = true; g.add(cuff);
       if (i === 1) {   // a little green snake stitched on the middle one (SnakeList's)
         const pts = []; for (let k = 0; k <= 30; k++) { const t = k / 30; pts.push(new T.Vector3(Math.sin(t * PI * 2.2) * .07, -.18 - t * .32, .16)); }
         const sn = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 40, .018, 6), std({ color: 0x46b25a, roughness: .5 })); g.add(sn);
@@ -730,8 +777,10 @@ export function create(T, host, O) {
     for (let i = 0; i < 260; i++) { const p = curve.getPoint(i / 259); const d = new T.Vector3(rnd() - .5, rnd() - .4, rnd() - .3).normalize(); q.setFromUnitVectors(new T.Vector3(0, 0, 1), d); m4.compose(p.clone().addScaledVector(d, .04), q, new T.Vector3(1, 1, 1).multiplyScalar(.7 + rnd() * .6)); im.setMatrixAt(i, m4); im.setColorAt(i, c.set(0x2a7040).lerp(col(0x6cbc5a), rnd())); }
     im.castShadow = true; fire.add(im);
     const bm = new T.MeshBasicMaterial({ color: 0xffe2a0, toneMapped: false }), rm = std({ color: 0xd0202c, roughness: .3 });
-    for (let i = 0; i < 9; i++) { const p = curve.getPoint((i + .5) / 9); const b = new T.Mesh(new T.SphereGeometry(.035, 8, 6), bm); b.position.copy(p).add(new T.Vector3(0, -.05, .07)); fire.add(b); glow(fire, b.position.x, b.position.y, b.position.z + .02, .32, 0xffcf80, .5); }
-    for (let i = 0; i < 14; i++) { const p = curve.getPoint(rnd()); const b = new T.Mesh(new T.SphereGeometry(.028, 8, 6), rm); b.position.copy(p).add(new T.Vector3(rnd() * .06, .02, .08)); fire.add(b); }
+    const GB = [], GR = [];
+    for (let i = 0; i < 9; i++) { const p = curve.getPoint((i + .5) / 9).add(new T.Vector3(0, -.05, .07)); GB.push({ x: p.x, y: p.y, z: p.z, s: .035 }); glow(fire, p.x, p.y, p.z + .02, .32, 0xffcf80, .5); }
+    for (let i = 0; i < 14; i++) { const p = curve.getPoint(rnd()).add(new T.Vector3(rnd() * .06, .02, .08)); GR.push({ x: p.x, y: p.y, z: p.z, s: .028 }); }
+    fire.add(inst(BERRY_G, bm, GB, { noCast: true, noReceive: true }), inst(BERRY_G, rm, GR, { noCast: true }));   // (23 draws -> 2)
     // two candles in brass holders, and SnakeList's picture in a frame between them
     [-1.05, 1.05].forEach((x) => {
       fire.add(mesh(new T.CylinderGeometry(.07, .09, .06, 14), std({ color: 0xd8b25a, metalness: .7, roughness: .3 }), x, 1.86, .3));
@@ -760,17 +809,70 @@ export function create(T, host, O) {
     [[-.5, -.4], [.5, -.4], [-.5, .4], [.5, .4]].forEach((l) => ch.add(mesh(new T.CylinderGeometry(.05, .035, .3, 10), legM, l[0], .15, l[1])));
     const bl = mesh(rbox(.9, .05, 1.0, .02, 4), std({ map: PLAID, roughness: 1 }), .1, 1.25, -.3); bl.rotation.x = -.9; ch.add(bl);
     const pil = mesh(rbox(.5, .42, .16, .12, 8), std({ color: 0xf2e6d0, roughness: 1 }), -.25, 1.06, -.2); pil.rotation.z = .15; ch.add(pil);
+    bake(ch);
     blot(ROOM, 3.35, -.35, 1.9, 1.9, .55);
     // side table with a mug of cocoa
     const tb = new T.Group(); tb.position.set(2.0, 0, .55); ROOM.add(tb);
-    tb.add(mesh(new T.CylinderGeometry(.36, .36, .07, 28), std({ map: BARK, color: 0xc08a58, roughness: .6 }), 0, .66, 0));
+    tb.add(mesh(new T.CylinderGeometry(.42, .42, .07, 32), std({ map: BARK, color: 0xc08a58, roughness: .6 }), 0, .66, 0));
+    // a plate of chocolate-chip cookies beside the cocoa
+    const plate = std({ color: 0xf6f1e8, roughness: .3 });
+    tb.add(mesh(new T.CylinderGeometry(.17, .13, .025, 24), plate, -.14, .71, -.1));
+    const ck = std({ map: COOKIE, roughness: .85 });
+    [[-.19, .74, -.14, .2], [-.08, .74, -.13, -.3], [-.14, .74, -.03, .5], [-.13, .765, -.1, .9]].forEach((c, i) => { const m = mesh(new T.CylinderGeometry(.062, .066, .022, 16), ck, c[0], c[1], c[2]); m.rotation.set(i === 3 ? .25 : .05, c[3], i === 3 ? .15 : 0); tb.add(m); });
     tb.add(mesh(new T.CylinderGeometry(.06, .08, .62, 12), legM, 0, .33, 0));
     tb.add(mesh(new T.CylinderGeometry(.22, .25, .05, 20), legM, 0, .025, 0));
-    tb.add(mesh(new T.CylinderGeometry(.07, .065, .16, 18), std({ color: 0xc42638, roughness: .35 }), .05, .78, .02));
+    const mugM = std({ color: 0xc42638, roughness: .35 });   // (mug + handle share one material: one draw once baked)
+    tb.add(mesh(new T.CylinderGeometry(.07, .065, .16, 18), mugM, .05, .78, .02));
     const coco = new T.Mesh(new T.CircleGeometry(.062, 18), std({ color: 0x6b3a1f, roughness: .3 })); coco.rotation.x = -PI / 2; coco.position.set(.05, .85, .02); tb.add(coco);
-    const mh = new T.Mesh(new T.TorusGeometry(.045, .014, 8, 16), std({ color: 0xc42638, roughness: .35 })); mh.position.set(.13, .78, .02); tb.add(mh);
-    for (let i = 0; i < 3; i++) { const m = new T.Mesh(rbox(.035, .03, .035, .012, 3), std({ color: 0xffffff })); m.position.set(.03 + i * .02, .87, .02 + (i - 1) * .015); tb.add(m); }
-    blot(ROOM, 2.0, .55, .9, .9, .5);
+    const mh = new T.Mesh(new T.TorusGeometry(.045, .014, 8, 16), mugM); mh.position.set(.13, .78, .02); tb.add(mh);
+    const mm = std({ color: 0xffffff }); for (let i = 0; i < 3; i++) { const m = new T.Mesh(rbox(.035, .03, .035, .012, 3), mm); m.position.set(.03 + i * .02, .87, .02 + (i - 1) * .015); tb.add(m); }
+    // a curl of steam is a glow, not a mesh
+    glow(tb, .05, 1.0, .02, .22, 0xfff0d8, .25);
+    bake(tb);
+    blot(ROOM, 2.0, .55, 1.0, 1.0, .5);
+  })();
+  // a deep cranberry sofa facing the fire, the side table in front of it like a coffee table (v6.98 v2; baked)
+  (function sofa() {
+    const so = new T.Group(); so.position.set(1.95, 0, 1.62); so.rotation.y = PI - .2; ROOM.add(so);
+    const fab = std({ map: WEAVE, roughness: .92 }), legM = std({ color: 0x4a2a16, roughness: .6 });
+    so.add(mesh(rbox(2.1, .38, .95, .14), fab, 0, .4, 0));                                          // base
+    [-.5, .5].forEach((x) => so.add(mesh(rbox(.98, .2, .8, .1), fab, x, .68, .1)));                  // seat cushions
+    so.add(mesh(rbox(2.1, .72, .26, .13), fab, 0, .92, -.36));                                       // back
+    [-.5, .5].forEach((x) => { const c = mesh(rbox(.95, .5, .22, .11), fab, x, 1.02, -.2); c.rotation.x = -.18; so.add(c); });   // back cushions
+    [-1, 1].forEach((sd) => so.add(mesh(rbox(.26, .62, .95, .12), fab, sd * 1.06, .6, 0)));          // arms
+    [[-.95, -.38], [.95, -.38], [-.95, .38], [.95, .38]].forEach((l) => so.add(mesh(new T.CylinderGeometry(.05, .035, .22, 10), legM, l[0], .11, l[1])));
+    const p1 = mesh(rbox(.46, .4, .15, .12, 8), std({ map: PLAID, roughness: 1 }), -.72, .95, -.02); p1.rotation.set(-.2, .3, .12); so.add(p1);
+    const creamM = std({ color: 0xf2e6d0, roughness: 1 });
+    const p2 = mesh(rbox(.42, .38, .14, .12, 8), creamM, .7, .93, -.02); p2.rotation.set(-.2, -.3, -.1); so.add(p2);
+    const th = mesh(rbox(.34, .05, 1.0, .02, 4), creamM, 1.06, .93, .02); so.add(th);   // a cream throw over the arm
+    bake(so);
+    blot(ROOM, 1.95, 1.62, 2.7, 1.5, .5);
+  })();
+  // a floor lamp in the corner behind the tree: a glowing linen shade (emissive + soft halos, no extra light)
+  (function lamp() {
+    const lp = new T.Group(); lp.position.set(-4.35, 0, -3.45); ROOM.add(lp);
+    const brass = std({ color: 0xc99a4a, metalness: .75, roughness: .3 });
+    lp.add(mesh(new T.CylinderGeometry(.22, .25, .05, 24), brass, 0, .025, 0));
+    lp.add(mesh(new T.CylinderGeometry(.022, .022, 1.5, 8), brass, 0, .78, 0));
+    const pts = []; for (let i = 0; i <= 6; i++) { const t = i / 6; pts.push(new T.Vector2(lerp(.34, .22, t), t * .42)); }
+    const shade = new T.Mesh(new T.LatheGeometry(pts, 28), std({ color: 0xfff2dc, emissive: 0xffb45a, emissiveIntensity: .85, roughness: .9, side: T.DoubleSide }));
+    shade.position.y = 1.42; lp.add(shade);
+    glow(lp, 0, 1.62, 0, 1.5, 0xffc27a, .5); glow(lp, 0, 1.62, .25, 3.2, 0xffa850, .16);
+    const pool = blot(ROOM, -4.35, -3.2, 2.4, 2.0, 0);
+    pool.material = new T.MeshBasicMaterial({ map: GLOW, color: 0xffb060, transparent: true, opacity: .22, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
+  })();
+  // warm string lights swagged along the top of the back wall (bulbs: one instanced mesh; halos: one points draw)
+  const wallBulbMat = bulbMat.clone(); wallBulbMat.uniforms.tw.value = 0;
+  (function wallLights() {
+    const A = [-4.7, -2.83, -.97, .9], y0 = 3.58, z = -RD + .3, P = [], B = [], PP = [], C = [], PH = [];
+    const at = (k, t) => new T.Vector3(lerp(A[k], A[k + 1], t), y0 - Math.sin(t * PI) * .24, z);
+    for (let k = 0; k < 3; k++) for (let i = 0; i < 30; i++) P.push(at(k, i / 30)); P.push(at(2, 1));
+    const wire = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P), 180, .009, 4), std({ color: 0x1d3a26, roughness: .7 })); ROOM.add(wire);
+    const wc = col(0xffd890);
+    for (let k = 0; k < 3; k++) for (let i = 1; i < 9; i++) { const p = at(k, i / 9); p.y -= .035; B.push({ x: p.x, y: p.y, z: p.z, s: .032, sy: .045 }); PP.push(p.x, p.y, p.z + .02); C.push(wc.r, wc.g, wc.b); PH.push(0); }
+    ROOM.add(inst(BERRY_G, new T.MeshBasicMaterial({ color: col(0xffe3a8).multiplyScalar(1.5), toneMapped: false }), B, { noCast: true, noReceive: true }));
+    const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.Float32BufferAttribute(PP, 3)); pg.setAttribute("c", new T.Float32BufferAttribute(C, 3)); pg.setAttribute("ph", new T.Float32BufferAttribute(PH, 1));
+    const pts = new T.Points(pg, wallBulbMat); pts.renderOrder = 5; ROOM.add(pts);
   })();
   // the snake plush in a Santa hat, curled up by the presents (SnakeList's own mascot touch)
   const plush = new T.Group(); plush.position.set(-.35, 0, -1.35); plush.rotation.y = -.5; ROOM.add(plush);
@@ -827,10 +929,12 @@ export function create(T, host, O) {
   }
 
   /* ---------------- the presents ---------------- */
+  // wrapping papers (v6.98 v2): classic festive colours - cranberry, pine, gold, navy, cream, teal - with candy-cane
+  // stripes, polka dots, snowflakes, stars, gingham, holly, little pines and SnakeList's own wavy snakes
   const PAPERS = [
-    ["#d42a3a", "#f6e7c4", "stripe"], ["#1f7a45", "#f2c94c", "dots"], ["#2d62c4", "#ffffff", "flake"], ["#f2c94c", "#c42638", "star"],
-    ["#7442b0", "#f2c94c", "dots"], ["#e0709b", "#ffffff", "stripe"], ["#17958f", "#f6e7c4", "star"], ["#c42638", "#1f7a45", "check"],
-    ["#f6efe4", "#d42a3a", "stripe"], ["#24306e", "#f2c94c", "star"], ["#e86a2a", "#ffe9b0", "dots"], ["#2e8b57", "#ffffff", "flake"]
+    ["#fbf6ee", "#d42a3a", "candy"], ["#1f6b45", "#f2c94c", "dots"], ["#2d55a8", "#ffffff", "flake"], ["#f0c24a", "#c42638", "star"],
+    ["#8e1f30", "#f2c94c", "snake"], ["#f3ead8", "#2e7d4f", "holly", "#d0202c"], ["#17867f", "#f6e7c4", "star"], ["#c42638", "#ffffff", "gingham"],
+    ["#22306a", "#f2c94c", "pine"], ["#1e5c3a", "#f6e7c4", "snake"], ["#d9532b", "#ffe9b0", "dots"], ["#a3243a", "#ffffff", "flake"]
   ];
   const PAPER_TEX = {};
   function paperTex(i, grey) {
@@ -839,12 +943,19 @@ export function create(T, host, O) {
     const P = PAPERS[i % PAPERS.length];
     return (PAPER_TEX[key] = paint(256, 256, (g, w, h) => {
       g.fillStyle = P[0]; g.fillRect(0, 0, w, h);
-      g.fillStyle = P[1]; g.strokeStyle = P[1];
-      if (P[2] === "stripe") { g.lineWidth = 16; for (let x = -h; x < w; x += 48) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + h, 0); g.stroke(); } }
-      else if (P[2] === "dots") { for (let y = 16; y < h; y += 42) for (let x = (y / 42 % 2) * 21 + 12; x < w; x += 42) { g.beginPath(); g.arc(x, y, 8, 0, TAU); g.fill(); } }
-      else if (P[2] === "star") { for (let y = 26; y < h; y += 64) for (let x = (y / 64 % 2) * 32 + 26; x < w; x += 64) { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 6 : 15, a = -PI / 2 + k / 10 * TAU; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.fill(); } }
-      else if (P[2] === "flake") { g.lineWidth = 3.5; for (let y = 30; y < h; y += 70) for (let x = (y / 70 % 2) * 35 + 30; x < w; x += 70) for (let a = 0; a < 6; a++) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a * PI / 3) * 15, y + Math.sin(a * PI / 3) * 15); g.stroke(); } }
+      g.fillStyle = P[1]; g.strokeStyle = P[1]; g.lineCap = "round";
+      const star = (x, y, r1, r2) => { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? r2 : r1, a = -PI / 2 + k / 10 * TAU; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.fill(); };
+      if (P[2] === "candy") { for (let x = -h; x < w; x += 64) { g.lineWidth = 18; g.beginPath(); g.moveTo(x, h); g.lineTo(x + h, 0); g.stroke(); g.lineWidth = 5; g.strokeStyle = "#2e7d4f"; g.beginPath(); g.moveTo(x + 26, h); g.lineTo(x + 26 + h, 0); g.stroke(); g.strokeStyle = P[1]; } }
+      else if (P[2] === "dots") { for (let y = 16; y < h; y += 42) for (let x = (y / 42 % 2) * 21 + 12; x < w; x += 42) { g.beginPath(); g.arc(x, y, 8, 0, TAU); g.fill(); } g.globalAlpha = .35; for (let y = 37; y < h; y += 42) for (let x = (y / 42 % 2) * 21 + 33; x < w; x += 42) { g.beginPath(); g.arc(x, y, 3, 0, TAU); g.fill(); } g.globalAlpha = 1; }
+      else if (P[2] === "star") { for (let y = 26; y < h; y += 64) for (let x = (y / 64 % 2) * 32 + 26; x < w; x += 64) star(x, y, 15, 6); g.globalAlpha = .5; for (let y = 58; y < h; y += 64) for (let x = (y / 64 % 2) * 32 + 58; x < w; x += 64) star(x, y, 5, 2); g.globalAlpha = 1; }
+      else if (P[2] === "flake") { g.lineWidth = 3.5; for (let y = 30; y < h; y += 70) for (let x = (y / 70 % 2) * 35 + 30; x < w; x += 70) for (let a = 0; a < 6; a++) { const c = Math.cos(a * PI / 3), sn = Math.sin(a * PI / 3); g.beginPath(); g.moveTo(x, y); g.lineTo(x + c * 16, y + sn * 16); g.moveTo(x + c * 9, y + sn * 9); g.lineTo(x + c * 9 + Math.cos(a * PI / 3 + .8) * 6, y + sn * 9 + Math.sin(a * PI / 3 + .8) * 6); g.stroke(); } }
+      else if (P[2] === "gingham") { g.globalAlpha = .45; for (let x = 0; x < w; x += 32) { g.fillRect(x, 0, 16, h); g.fillRect(0, x, w, 16); } g.globalAlpha = 1; }
+      else if (P[2] === "holly") { for (let y = 32; y < h; y += 64) for (let x = (y / 64 % 2) * 32 + 32; x < w; x += 64) { [-.5, .5].forEach((a) => { g.save(); g.translate(x, y); g.rotate(a + PI / 2); g.beginPath(); g.ellipse(0, -13, 6, 13, 0, 0, TAU); g.fill(); g.restore(); }); g.fillStyle = P[3]; [[-3, 2], [3, 2], [0, -3]].forEach((b) => { g.beginPath(); g.arc(x + b[0], y + b[1], 4, 0, TAU); g.fill(); }); g.fillStyle = P[1]; } }
+      else if (P[2] === "pine") { for (let y = 40; y < h; y += 64) for (let x = (y / 64 % 2) * 32 + 20; x < w; x += 64) { g.beginPath(); g.moveTo(x, y - 22); g.lineTo(x + 13, y + 10); g.lineTo(x - 13, y + 10); g.fill(); g.fillRect(x - 2, y + 10, 4, 6); } }
+      else if (P[2] === "snake") { g.lineWidth = 7; for (let y = 32; y < h + 20; y += 64) { const o = (y / 64 % 2) * 40; g.beginPath(); for (let x = -20; x <= w + 20; x += 4) { const yy = y + Math.sin((x + o) * .06) * 10; x === -20 ? g.moveTo(x, yy) : g.lineTo(x, yy); } g.stroke(); for (let x = 30 + o; x < w; x += 128) { g.beginPath(); g.ellipse(x, y + Math.sin((x + o) * .06) * 10, 10, 7, 0, 0, TAU); g.fill(); } } }
       else { g.globalAlpha = .55; for (let x = 0; x < w; x += 64) { g.fillRect(x, 0, 24, h); g.fillRect(0, x, w, 24); } g.globalAlpha = 1; }
+      // a faint sheen and fine paper fibres, so the paper is not flat colour
+      const sh = g.createLinearGradient(0, 0, w, h); sh.addColorStop(0, "rgba(255,255,255,.10)"); sh.addColorStop(.5, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(0,0,0,.08)"); g.fillStyle = sh; g.fillRect(0, 0, w, h);
       if (grey) { const d = g.getImageData(0, 0, w, h), a = d.data; for (let k = 0; k < a.length; k += 4) { const l = a[k] * .3 + a[k + 1] * .59 + a[k + 2] * .11; a[k] = lerp(a[k], l, .7) * .72; a[k + 1] = lerp(a[k + 1], l, .7) * .72; a[k + 2] = lerp(a[k + 2], l, .7) * .75; } g.putImageData(d, 0, 0); }
     }, { repeat: [1, 1] }));
   }
@@ -864,8 +975,8 @@ export function create(T, host, O) {
     const cx = TREE.x, cz = TREE.z;
     // [angle (0 = towards the camera, + = right), distance, w, h, d, stackOn]
     const S = [
-      [-.95, 1.55, .5, .42, .46], [-.55, 1.6, .44, .52, .44], [-.15, 1.5, .4, .34, .48], [.18, 1.6, .52, .4, .44], [.5, 1.55, .38, .46, .38],
-      [.82, 1.5, .46, .36, .46], [1.15, 1.45, .42, .4, .4], [1.45, 1.4, .5, .44, .42], [-1.3, 1.5, .42, .38, .42], [-1.65, 1.45, .48, .4, .44],
+      [-.95, 1.55, .5, .42, .46], [-.55, 1.6, .36, .68, .36], [-.15, 1.5, .4, .34, .48], [.18, 1.6, .52, .4, .44], [.5, 1.55, .38, .46, .38],
+      [.82, 1.5, .46, .36, .46], [1.15, 1.45, .42, .4, .4], [1.45, 1.4, .62, .3, .5], [-1.3, 1.5, .42, .38, .42], [-1.65, 1.45, .48, .4, .44],
       [-.75, 2.15, .36, .3, .36], [-.3, 2.4, .4, .32, .4], [.65, 2.2, .34, .3, .34], [1.0, 2.05, .4, .3, .4], [-1.1, 2.05, .34, .36, .34],
       [-.55, 1.6, .3, .24, .3, 1], [.18, 1.6, .32, .22, .32, 3], [.82, 1.5, .28, .22, .28, 5], [-1.65, 1.45, .3, .24, .3, 9], [1.45, 1.4, .3, .22, .3, 7],
       [1.8, 1.3, .44, .36, .4], [-2.0, 1.35, .4, .34, .4], [2.15, 1.75, .36, .3, .36]
@@ -878,7 +989,7 @@ export function create(T, host, O) {
     });
     SLOTS.unshift({ x: -.98, y: 0, z: -.5, w: .72, h: .56, d: .66, ry: .35, hero: true });   // today's
     // a stacked present can't sit on an opened (lidless) box: give each one a free spot on the floor to use then
-    const taken = SLOTS.filter((o) => !o.y).concat([{ x: .55, z: .05, w: .5, d: .48 }]);   // + the countdown's gold one
+    const taken = SLOTS.filter((o) => !o.y).concat([{ x: .55, z: .05, w: .5, d: .48 }, { x: -4.35, z: -3.45, w: .6, d: .6 }]);   // + the countdown's gold one, the lamp
     const free = (x, z, rr) => Math.abs(x) < RW - .4 && Math.abs(z) < RD - .4 && Math.hypot(x - cx, z - cz) > 1.15 &&
       taken.every((o) => Math.hypot(o.x - x, o.z - z) > rr + Math.max(o.w, o.d) * .62);
     S.forEach((s, i) => {
@@ -902,7 +1013,7 @@ export function create(T, host, O) {
   function giftMesh(day, slot, st) {
     const g = new T.Group(), wrapped = st !== "claimed", grey = st === "missed" || st === "closed";
     const pi = (day * 5 + 3) % PAPERS.length, w = slot.w, h = slot.h, d = slot.d;
-    const paper = slot.egg ? std({ map: GOLD, roughness: .28, metalness: .55 }) : std({ map: paperTex(pi, grey), roughness: .55, color: st === "locked" ? 0xdedede : 0xffffff });
+    const paper = slot.egg ? std({ map: GOLD, roughness: .28, metalness: .55 }) : std({ map: paperTex(pi, grey), roughness: day % 3 ? .55 : .32, metalness: day % 3 ? 0 : .08, color: st === "locked" ? 0xdedede : 0xffffff });
     const rm = slot.egg ? ribM[2] : ribM[(day * 7) % ribM.length];
     const lidH = Math.min(.12, h * .22);
     const parts = { paper };
@@ -916,7 +1027,7 @@ export function create(T, host, O) {
       const r3 = new T.Mesh(rbox(w + .052, lidH + .006, Math.min(.09, d * .2), .01, 3), rm); r3.position.y = lidH / 2; lid.add(r3);
       const r4 = new T.Mesh(rbox(Math.min(.09, w * .2), lidH + .006, d + .052, .01, 3), rm); r4.position.y = lidH / 2; lid.add(r4);
       parts.ribbons = [r1, r2];
-      const bw = bow3d(rm, Math.min(w, d) * .42); bw.position.y = lidH + Math.min(w, d) * .1; bw.rotation.x = -.5; lid.add(bw); parts.bow = bw;
+      const bw = bow3d(rm, Math.min(w, d) * .5); bw.position.y = lidH + Math.min(w, d) * .1; bw.rotation.x = -.5; lid.add(bw); parts.bow = bw;
       // the day's paper tag on the front
       if (!slot.egg) {
         const tg = new T.Mesh(new T.PlaneGeometry(.17, .127), new T.MeshStandardMaterial({ map: dayTag(day), roughness: .8, transparent: true, alphaTest: .3 }));
@@ -1015,6 +1126,7 @@ export function create(T, host, O) {
       made.g.userData.base = made.g.position.clone();
     });
     heroSpark.visible = !!hero && hero.st === "open" && !reduced();
+    heroFx.visible = !!hero && hero.st === "open";
     rebuildPicks(); dirty = true;
   }
   function rebuildPicks() { picksAll = picks.concat(Object.keys(GIFTS).map((d) => GIFTS[d].g)); }
@@ -1022,6 +1134,9 @@ export function create(T, host, O) {
   // the today's-present light: a soft warm pool on the floor under it
   const heroGlow = blot(ROOM, SLOTS[0].x, SLOTS[0].z, 1.9, 1.9, 0);
   heroGlow.material = new T.MeshBasicMaterial({ map: GLOW, color: 0xffc070, transparent: true, opacity: .32, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const heroFx = new T.Group(); heroFx.position.set(SLOTS[0].x, SLOTS[0].y || 0, SLOTS[0].z); heroFx.visible = false; ROOM.add(heroFx);
+  const heroHalo = glow(heroFx, 0, SLOTS[0].h * .5, 0, 2.1, 0xffc46a, .3);
+  heroHalo.raycast = () => {};   // (the page puts its own "Today - Tap to open" label over it)
   const heroSpark = (() => {
     const P = [], PH = []; srand(77);
     for (let i = 0; i < 22; i++) { const a = rnd() * TAU, r = .35 + rnd() * .35; P.push(Math.cos(a) * r, rnd(), Math.sin(a) * r); PH.push(rnd()); }
@@ -1419,7 +1534,7 @@ export function create(T, host, O) {
     // (turning shadows on/off swaps every lit shader: done only while the camera and the presents stand still)
     if (renderer.shadowMap.enabled !== LV[lv][1]) { if (tween || anims.length) shadowWant = LV[lv][1]; else setShadows(LV[lv][1]); }
     const fl = LV[lv][3]; snowOut.geometry.setDrawRange(0, fl); [snowWin, snowWin2].forEach((s) => s.geometry.setDrawRange(0, lv <= 0 ? 60 : Infinity));
-    bulbMat.uniforms.px.value = renderer.getPixelRatio(); extPts.forEach((p) => { p.material.uniforms.px.value = renderer.getPixelRatio() * (p.userData.px || 1); });
+    bulbMat.uniforms.px.value = wallBulbMat.uniforms.px.value = renderer.getPixelRatio(); extPts.forEach((p) => { p.material.uniforms.px.value = renderer.getPixelRatio() * (p.userData.px || 1); });
     [snowOut, snowWin, snowWin2, heroSpark].forEach((s) => { s.material.uniforms.px.value = renderer.getPixelRatio(); });
     resize(); dirty = true;
   }

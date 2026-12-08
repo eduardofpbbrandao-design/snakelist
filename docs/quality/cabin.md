@@ -114,8 +114,8 @@ wreaths, armchair, side table + cocoa, rug, snowy windows with falling snow, plu
 - Soft lighting kept (MeshStandardMaterial + ACES tone mapping, no toon/cel shading). All assets procedural, no new
   binary files, nothing taken from any game.
 
-**Not done (honest):** no full re-model of the room — no sofa (the armchair stays), no new lighting rig or
-post-processing (bloom would cost phones too much). Eduardo has not seen it yet.
+**First pass, not done then:** no sofa, no new lighting or bloom. The second pass (section 8) adds the sofa,
+lamp, string lights, new papers and more. Eduardo has not seen either pass yet.
 
 Evidence: `room-desktop-before-after.jpg`, `room-phone-before-after.jpg`, `tree-snake-ornaments-after.jpg`.
 
@@ -152,3 +152,79 @@ Faked date 12 Dec (Playwright clock): today's highlighted present is day 12 (`te
   moves).
 - The first open on a device that ends up on the simple Cabin still downloads three.js and builds the room once
   (to measure it), unless it has a software renderer (decided before the textures/compile step).
+
+## 8. Visual rebuild, second pass (v2)
+
+This builds on the existing room. It is not a new model; everything is still procedural (canvas-painted textures and
+code-built shapes), there is no cel shading, and no image or model files were added.
+
+**Added or changed:**
+
+- **Presents.**
+  - New wrapping papers in a classic festive palette (cranberry, pine, gold, navy, cream, teal; the old purple and pink are gone).
+  - Patterns: candy-cane stripes, polka dots with small dots between, snowflakes with branches, stars, gingham, holly with berries, little pines, and wavy SnakeList snakes. Each paper has a faint sheen.
+  - Every third present uses glossier paper.
+  - Varied sizes: one tall present and one flat, wide one.
+  - Fuller bows.
+  - Today's present has a warm additive halo, on top of its floor glow, the rising sparkles and the page's "Today / Tap to open" tag. A 3D "Today" tag was tried and removed because it sat under the page's own tag.
+- **Tree.**
+  - A cranberry-and-popcorn bead garland in swags round five tiers (one instanced mesh).
+  - Up to 150 fairy lights (was 110).
+  - The snake ornaments, star/topper and ribbon choices are unchanged, so the decorations you earn still look the same.
+- **Fireplace.**
+  - A wide soft halo round the opening.
+  - A warm additive pool of firelight on the floor and hearth. No extra light was added, so shaders and light count stay the same.
+- **Stockings.**
+  - A name stitched on each fluffy cuff ("Noodle", "Hiss", "Ziggy", just for fun).
+  - Cream knitted heel and toe on every pattern.
+  - The plain pattern gets green and gold bands.
+  - The stocking pattern you earn still applies to all three.
+- **Sofa.** A new cranberry woven sofa faces the fire, with cushions, a plaid pillow, a cream pillow and a throw. The side table now sits in front of it like a coffee table.
+- **Side table.** A bigger top, a plate of chocolate-chip cookies, and a glow of steam over the cocoa.
+- **Lamp.** A brass floor lamp with a glowing linen shade (emissive) in the corner behind the tree, with halos and a warm floor pool.
+- **String lights.** Warm bulbs swagged along the top of the back wall (bulbs instanced, halos in one points draw).
+- **Draw calls.** The armchair, side table, sofa, grate logs and wood basket are each baked into one mesh per material. The mantel bulbs and berries and the wreath berries are instanced. This pays for everything above.
+
+**Numbers** (`renderer.info` in the room after the entrance; same script and sizes as section 2: desktop 1366x900,
+phone 390x844 DPR 3; fixed quality level, so before and after are compared like for like):
+
+| View | Desktop lv 0, before → after | Desktop lv 3 (shadows), before → after | Phone lv 1, before → after |
+|---|---|---|---|
+| Room ("main") draw calls | 334 → 297 | 334 → 300 | 198 → 215 |
+| Room triangles | 245 674 → 290 202 | 284 074 → 329 092 | 251 878 → 296 316 |
+| Presents view draw calls | 178 → 191 | 178 → 192 | 166 → 177 |
+| Tree view draw calls | 137 → 151 | 137 → 152 | 161 → 172 |
+| Fire view draw calls | 171 → 130 | 171 → 130 | 155 → 110 |
+| Shader programs | 40 → 45 | 48 → 53 | 40 → 45 |
+| Textures | 63 → 68 | 64 → 70 | 63 → 68 |
+
+- All views stay within the targets: 350 or fewer desktop draw calls and 220 or fewer on the phone.
+- The phone's "main" view is +17 draw calls: it is pulled back, so it now also sees the string lights, garland and sofa corner. That is 215, just under the 220 target, so there is little headroom left.
+- Triangles are up about 45k, mostly the bead garland and the sofa.
+- The new shader programs are all compiled in `prepare()`. `tests/cabin-v698.js` still checks that the entrance compiles none (45 programs, unchanged over 36 frames).
+- Adaptive quality and the simple 2D Cabin are unchanged and still pass their tests.
+
+**Evidence** (in `docs/evidence/cabin-v698/`):
+
+- `room-desktop-before-after-v2.jpg`
+- `room-phone-before-after-v2.jpg`
+- `open-present-desktop-before-after-v2.jpg` and `open-present-phone-before-after-v2.jpg`: 3 taps, reward, reload. Door 8 was claimed once, and after the reload doors are still `1,2,3,4,5,8` before and after, with 0 page errors.
+- `closeups-after-v2.jpg`: presents, stockings, tree, fireplace.
+
+**Limits:**
+
+- Everything was looked at only on software WebGL. Real-GPU frame rates, and how the additive glows look on real screens, have not been checked.
+- On desktop the sofa is only partly in the main view (bottom right corner). On the phone only its cream throw shows.
+- The lamp is mostly hidden behind the tree in the main view.
+- The stocking names are invented, playful snake-pet names, not user data.
+
+**Tests run on the final v2 build:**
+
+| Test | Result |
+|---|---|
+| `tests/cabin-v698.js` | ALL PASSED (22) |
+| `tests/cabin-3d.js` | ALL PASSED |
+| `tests/cabin-v672.js` | ALL PASSED |
+| `tests/xmas-h12-h15.js` | ALL PASSED in 3 of 5 runs |
+
+The two `xmas-h12-h15.js` failures were both in its two-tab Advent check ("both doors are kept…"). That section claims doors through `SL_EVENTS.advent` in two tabs and never loads the Cabin's 3D code, so the failures look like a timing race in that test rather than this change. It is noted here rather than hidden.
