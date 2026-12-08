@@ -573,7 +573,7 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 | R46 | About SnakeList page completely rebuilt (long spec): story, real timeline from git, before/after, features, numbers, behind the scenes, sources, mission, creator, what's next | about helper | TO DO (wave 2) |
 | R47 | A Trophies place: every event you've been in, click one -> the awards you got | achievements helper | TO DO (wave 2) |
 | R48 | New Year 2026-27 completely redesigned (stylized 3D Midnight Observatory, party hat "HAPPY NEW YEAR!" on the logo snake) | new year helper | IN PROGRESS |
-| R49 | The SnakeList video: real 60-90 s MP4 private preview; NOT published until Eduardo approves | video helper | IN PROGRESS |
+| R49 | The SnakeList video: real 60-90 s MP4 private preview; NOT published until Eduardo approves | video helper | PREVIEW READY: 74 s 1080p MP4 sent privately to Eduardo on 8 Dec; waiting for his OK (not published) |
 | R50 | One seasonal events system + an Events calendar (LIVE / COMING SOON / PREVIEW / ENDED) | events helper | TO DO (wave 2) |
 | R51 | Three Kings Day, 6 Jan 2027 (small) | events helper | TO DO (wave 2) |
 | R52 | Lunar New Year, Feb 2027 - Year of the Goat/Sheep, not the Snake (small) | events helper | TO DO (wave 2) |
@@ -617,3 +617,24 @@ Evidence: `docs/evidence/home-v679/` (cmp-*.jpg = before | after). Test: `tests/
 | HS5 | "make the new species in snakelist always say when found" | DONE: the tag says "New species · described Feb 2026" (month and year from the catalogue's `newsp` date, nothing made up), and the info panel shows the full date. Room under the tag grows when it wraps, so it no longer covers Mark Seen. hs5-new-species.jpg, cmp-new-species-*.jpg | SL_BADGES, newSpWhen |
 | HS6 | "make the bookmarks button at the top right corner ... bigger" | DONE: it is now a labelled "Bookmarks" pill, 48px tall (44px on a phone), with a gold border. hs6-bookmarks-phone.jpg, cmp-bookmarks-corner-*.jpg | #bm-corner |
 | HS7 | Search: no auto-applied suggestion; place searches = place filter; fix wrong answers | PARTLY DONE: typos are no longer rewritten (it shows "Did you mean …?"), and a faint completion is accepted only with Tab, → or a click. Countries, continents, US states and provinces, cities and habitats now return the same list as the Location filter, with a note and a one-tap "snakes named …" switch. Before/after counts: arizona 4→59, texas 5→87, oman 43→24, niger 142→50, sudan 146→80, guinea 277→110, georgia 16→62, houston 224→87, sonora 18→71 (search-answers-before/after.txt). NOT DONE: searching people's names in sightings (the sightings data is not in the checklist and belongs to another work area) | checklist search (HS7 block), qsug, sl-hs-js |
+
+## 8 Dec - SnakeList video (VID-rows)
+
+Private preview only: nothing published, nothing added to the site. Renders live outside the repo (scratchpad `video/v3/`); the project sources are in `tools/video/` (make.sh, capture/scenes.js, cards.js, music.py, edit.py, sheet.py, timeline.json, wild.json).
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| VID1 | "START ACTUAL PRODUCTION NOW" - a real playable MP4, 60-90 s, 1920x1080 | DONE (preview, awaiting approval): snakelist-preview-v1.mp4, 74.3 s, 1920x1080 30 fps H.264 High + AAC LC 48 kHz stereo, ffprobe checked; tests/video-preview.js passes (timeline, licences, labels, the rendered file) | tools/video/, scratchpad video/v3/ |
+| VID2 | Scene 1 - authentic wildlife photography, cinematic transitions | DONE: 6 photos from species-photos/hero (CC BY 2.0 / CC BY 4.0 / CC BY-SA 4.0 / CC0, no NC), slow Ken Burns + dissolves, two lines of type; each photo credited on screen and in the credits card (wild.json) | tools/video/wild.json |
+| VID3 | Scene 2 - logo reveal + DISCOVER. EXPLORE. REMEMBER. | DONE: SnakeList logo un-blurs in, then the three words one by one | cards.js, timeline "reveal" |
+| VID4 | Scene 3 - real homepage, checklist, photos, species pages | DONE: live captures of the December homepage hero, a checklist search + New species filter, the Green Mamba page down to its range map | capture/scenes.js home/checklist/species |
+| VID5 | Scene 4 - the real interactive map | DONE: Species Heatmap on the flat map, then the 3D globe flying over South America (country labels) | scenes.js map |
+| VID6 | Scene 5 - personal sightings / journal | DONE (shows only what exists): My Sightings cards with the demo profile's notes, then the Journal view (encounters, "Demo place") | scenes.js sightings |
+| VID7 | Scene 6 - best working 3D snakes, no accuracy claims | DONE: Western Diamond-backed Rattlesnake viewer, orbit + Open mouth; the lower third says "artistic models, not scans" | scenes.js viewer3d |
+| VID8 | Scene 7 - quiz, achievements | DONE: quiz menu -> "Name that snake" photo quiz answered correctly (answer matched from the quiz's own photo sheets); Achievements trophy room (15 of 162) | scenes.js quiz/achievements |
+| VID9 | Scene 8 - Christmas Cabin, Advent, New Year where ready | PARTLY: Cabin room + today's Advent present opened (Gingerbread Hognose reveal). New Year left OUT on purpose: Eduardo says the New Year preview still looks bad and it is being redesigned; it is listed under What's next instead | scenes.js cabin |
+| VID10 | Scene 9 - What's next, clearly upcoming | DONE: "What's next - Planned, not released yet" card, every item tagged UPCOMING (seasonal celebrations, more 3D snakes, SnakeList Plus) | cards.js next-* |
+| VID11 | Scene 10 - finale SNAKELIST / DISCOVER. EXPLORE. REMEMBER. / snakelist.com | DONE, then a credits card (photos, original music, Outfit OFL, demo-profile footage) | cards.js end-*, credits |
+| VID12 | Licensed audio, subtle SFX, balanced | DONE: original score synthesised in numpy (tools/video/music.py, no samples), synthesised whooshes/risers/boom; two-pass loudnorm: measured -16.0 LUFS integrated, true peak -1.5 dBFS, LRA 6 LU | music.py, edit.py |
+| VID13 | Thumbnail, preview, explanation, remaining issues | DONE: snakelist-preview-v1-thumbnail.jpg (1280x720), contact-sheet.jpg (one frame per scene, inspected), report to Eduardo | scratchpad video/v3/ |
+| VID14 | Do not publish before approval | DONE: not on the site, not in the repo, not uploaded anywhere | - |

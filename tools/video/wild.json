@@ -1,0 +1,8 @@
+[
+ {"id": "corallus-hortulana", "name": "Amazon Tree Boa", "sci": "Corallus hortulana", "author": "Geoff Gallice", "licence": "CC BY 2.0", "source": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Corallus_hortulanus_head,_Peru.jpg", "focal": [0.32, 0.27]},
+ {"id": "craspedocephalus-gramineus", "name": "Bamboo Pit Viper", "sci": "Craspedocephalus gramineus", "author": "Tejas M", "licence": "CC BY 4.0", "source": "iNaturalist", "url": "https://www.inaturalist.org/photos/403947456", "focal": [0.76, 0.3]},
+ {"id": "farancia-erytrogramma", "name": "Rainbow Snake", "sci": "Farancia erytrogramma", "author": "Joshua Liverman", "licence": "CC BY 4.0", "source": "iNaturalist", "url": "https://www.inaturalist.org/observations/19555285", "focal": [0.72, 0.42]},
+ {"id": "micrurus-tener", "name": "Texas Coral Snake", "sci": "Micrurus tener", "author": "Brady Reed", "licence": "CC0 1.0", "source": "iNaturalist", "url": "https://www.inaturalist.org/observations/11392309", "focal": [0.55, 0.45]},
+ {"id": "elaphe-quatuorlineata", "name": "Four-lined Snake", "sci": "Elaphe quatuorlineata", "author": "milan kořínek", "licence": "CC BY 4.0", "source": "iNaturalist", "url": "https://www.inaturalist.org/photos/579416696", "focal": [0.7, 0.38]},
+ {"id": "ahaetulla-prasina", "name": "Asian Vine Snake", "sci": "Ahaetulla prasina", "author": "Eric Lopes", "licence": "CC BY-SA 4.0", "source": "iNaturalist", "url": "https://www.inaturalist.org/observations/155876942", "focal": [0.74, 0.55]}
+]
