@@ -7452,7 +7452,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
           <span class="chip" id="chip-hasphoto" role="button" tabindex="0" aria-description="Species with a photo on SnakeList whose photographer and licence are recorded">Has photo</span>
           <span class="chip" id="chip-nophoto" role="button" tabindex="0" aria-description="Species without a credited, licensed photo on SnakeList yet">No photos</span>
           <span class="chip" id="chip-extinct" role="button" tabindex="0" aria-description="Snakes that have died out">Extinct</span>
-          <span class="chip" id="chip-harmful" role="button" tabindex="0" aria-description="Snakes documented as dangerous to people">Harmful</span>
+          <span class="chip" id="chip-harmful" role="button" tabindex="0" aria-description="Venomous vipers and elapids, other genera documented as dangerous, and the giant constrictors">Dangerous to people</span>
           <span class="chip" id="chip-harmless" role="button" tabindex="0" aria-description="Not venomous and not a giant constrictor - low risk to people, though any snake can bite">Low risk</span>
         </div>
 </div>
@@ -16343,7 +16343,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     document.getElementById("chip-rare").innerHTML = 'Rare <b class="chip-n">' + countTotal({ rare: true }).toLocaleString() + '</b>';
     document.getElementById("chip-rare").classList.toggle("active", rareOnly);
     [["chip-snakeeater", "Snake eater", { snakeEater: true }, snakeEaterOnly], ["chip-nophoto", "No photos", { noPhoto: true }, noPhotoOnly], ["chip-extinct", "Extinct", { extinct: true }, extinctOnly],
-      ["chip-harmful", "Harmful", { harmful: true }, harmfulOnly], ["chip-harmless", "Low risk", { harmless: true }, harmlessOnly]].forEach((x) => {
+      ["chip-harmful", "Dangerous to people", { harmful: true }, harmfulOnly], ["chip-harmless", "Low risk", { harmless: true }, harmlessOnly]].forEach((x) => {
       const el = document.getElementById(x[0]);
       el.innerHTML = x[1] + ' <b class="chip-n">' + countTotal(x[2]).toLocaleString() + "</b>";
       el.classList.toggle("active", x[3]);
@@ -22790,7 +22790,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       "<dt>Family</dt><dd>" + spEsc(fam || "Not documented") + "</dd>" +
       "<dt>Venom</dt><dd>" + (c.dataset.venomous === "1" ? (harm === "harmful" ? "Venomous" : "Mildly venomous") : "Non-venomous") + "</dd>" + /* data-seo: the species pages' words (data/venom-status.json) */
       "<dt>Constrictor</dt><dd>" + (cons === "yes" ? "Yes" : cons === "no" ? "No" : "Not documented") + "</dd>" +
-      (harm ? "<dt>Harm</dt><dd>" + (harm === "harmful" ? "Harmful" : harm === "harmless" ? "Low risk" : "Not documented") + "</dd>" : "") +
+      (harm ? "<dt>Harm</dt><dd>" + (harm === "harmful" ? "Dangerous to people" : harm === "harmless" ? "Low risk" : "Not documented") + "</dd>" : "") +
       (ext ? "<dt>Status</dt><dd>" + spEsc(ext) + "</dd>" : "") +
       (window.SL_NEWSP && window.SL_NEWSP(id) ? "<dt>Described</dt><dd>New species &middot; described " + spEsc(window.SL_NEWSP_WHEN ? window.SL_NEWSP_WHEN(id, true) : window.SL_NEWSP(id)) + "</dd>" : "") + "</dl>" +
       '<p class="sp-info-h">' + (ctry.length === 1 ? "Country with records" : "Countries with records" + (ctry.length ? " (" + ctry.length + ")" : "")) + "</p>" +
@@ -23471,7 +23471,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   var MF_IUCN_SHOW = [["CR", "Critically Endangered"], ["EN", "Endangered"], ["VU", "Vulnerable"], ["NT", "Near Threatened"], ["LC", "Least Concern"], ["DD", "Data Deficient"], ["EW", "Extinct in the Wild"], ["EX", "Extinct (Red List)"], ["NONE", "No status found"]];
   var EXTRA_LABEL = { popular: "Popular", uncommon: "Uncommon", exotic: "Exotic", constrictor: "Constrictor", nonConstrictor: "Non-constrictor",
     invasive: "Invasive", common: "Common", rare: "Rare", snakeEater: "Snake eater", noPhoto: "No photo yet", extinct: "Extinct",
-    harmful: "Harmful to people", harmless: "Low risk to people", mFollow: "Following", mWish: "Want to see", mSeen: "My sightings",
+    harmful: "Dangerous to people", harmless: "Low risk to people", mFollow: "Following", mWish: "Want to see", mSeen: "My sightings",
     newSp: "New species", hasPhoto: "Has photo", mNotSeen: "Not seen", lenOn: "Adult length" };
   function mfCount() {
     var n = MF.families.length + (MF.venom ? 1 : 0) + (MF.safe ? 1 : 0) + MF.countries.length + MF.places.length + MF.habitats.length + MF.iucn.length;
@@ -32603,7 +32603,7 @@ window.SL_welcome = function (u, back) {
       '<dl class="qp-facts"><dt>Type</dt><dd>' + esc(c.dataset.type || "") + "</dd>" + (fam ? "<dt>Family</dt><dd>" + esc(fam) + "</dd>" : "") +
       "<dt>Venom</dt><dd>" + (c.dataset.venomous === "1" ? (harm === "harmful" ? "Venomous" : "Mildly venomous") : "Non-venomous") + "</dd>" + /* data-seo: the species pages' words (data/venom-status.json) */
       "<dt>Constrictor</dt><dd>" + (cons === "yes" ? "Yes" : cons === "no" ? "No" : "Not documented") + "</dd>" +
-      "<dt>Harm</dt><dd>" + (harm === "harmful" ? "Harmful" : harm === "harmless" ? "Low risk" : "Not documented") + "</dd>" +
+      "<dt>Harm</dt><dd>" + (harm === "harmful" ? "Dangerous to people" : harm === "harmless" ? "Low risk" : "Not documented") + "</dd>" +
       (ext ? "<dt>Status</dt><dd>" + esc(ext) + "</dd>" : "") + "</dl>" +
       '<p class="qp-h">' + (ctry.length === 1 ? "Country with records" : "Countries with records (" + ctry.length + ")") + '</p><p class="qp-countries">' + (ctry.length ? esc(ctry.join(", ")) : "Not recorded") + "</p>" +
       '<div class="qp-acts">' +
@@ -32939,7 +32939,7 @@ window.SL_welcome = function (u, back) {
     if (ms) noteT = setTimeout(function () { note.innerHTML = ""; lastDeleted = null; }, ms);
   }
   // ---- the checklist: what is picked now, in words ----
-  var CK_FLAGS = [["venomousOnly", "Venomous"], ["nonVenomousOnly", "Non-venomous"], ["harmfulOnly", "Harmful"], ["harmlessOnly", "Harmless"],
+  var CK_FLAGS = [["venomousOnly", "Venomous"], ["nonVenomousOnly", "Non-venomous"], ["harmfulOnly", "Dangerous to people"], ["harmlessOnly", "Low risk"],
     ["constrictorOnly", "Constrictors"], ["nonConstrictorOnly", "Not constrictors"], ["popularOnly", "Popular"], ["uncommonOnly", "Uncommon"],
     ["exoticOnly", "Exotic"], ["commonOnly", "Common"], ["rareOnly", "Rare"], ["invasiveOnly", "Invasive"], ["snakeEaterOnly", "Snake eaters"],
     ["newSpOnly", "Newly described"], ["hasPhotoOnly", "With photos"], ["noPhotoOnly", "No photo"], ["extinctOnly", "Extinct"],
@@ -42059,6 +42059,482 @@ html.sl-calm .sl-coach { animation: none; }
 html.sl-achdlg-on { overflow: hidden; scrollbar-gutter: stable; }
 .sl-achbox, .note-card, .map-card, .wn-card, .cmp-card, .cam-card, .slx-box, .lang-menu ul { overscroll-behavior: contain; }
 </style>
+<!-- ==== v698 shell (start): app shell on phones - Filters button + bottom sheet (re-hosts the existing #fbar / #fsecs, same
+     filtering code), calm filter colours (neutral + forest, emerald when picked, IUCN dot only where it means something),
+     "?" help for the long filter notes, a bottom navigation bar on phones (Checklist / Map / Sightings / Quiz / More), a
+     collapsible map toolbar on phones, and the shared button / sheet styles these use. Nothing else on the page changes. ==== -->
+<style id="sl-shell698-css">
+/* v698 shell ---- tokens (build on SL DESIGN SYSTEM v7, #sl-ds7-css) ---- */
+:root {
+  --sl-emerald: #047857; --sl-emerald-hover: #065f46; --sl-on-emerald: #ffffff; --sl-emerald-tint: rgba(4,120,87,.10);
+  --sl-sheet-bg: #fbfdf8; --sl-sheet-r: 20px; --sl-bnav-h: 0px;
+}
+[data-sl-theme="dark"] {
+  --sl-emerald: #34d399; --sl-emerald-hover: #6ee7b7; --sl-on-emerald: #052e1f; --sl-emerald-tint: rgba(52,211,153,.16);
+  --sl-sheet-bg: #1d5a3e;
+}
+@media (max-width: 600px) { html.sl-bnav-ready { --sl-bnav-h: 62px; } }
+
+/* v698 shell ---- shared components: buttons (.sl7-btn variants exist in DS v7), sheet, help toggle ---- */
+.sl-sh-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 0 16px;
+  border-radius: var(--sl-r-md); border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 14px/1.2 var(--sl-font-ui);
+  cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease, border-color .15s ease; }
+.sl-sh-btn:hover { background: var(--surface-hover); }
+.sl-sh-btn:focus-visible, .sl-sh-icon:focus-visible, .sl-bnav button:focus-visible { outline: 3px solid var(--sl-focus); outline-offset: 2px; }
+.sl-sh-btn.is-primary { background: var(--sl-primary); border-color: var(--sl-primary); color: var(--sl-on-primary); }
+.sl-sh-btn.is-primary:hover { background: var(--sl-primary-hover); border-color: var(--sl-primary-hover); }
+.sl-sh-btn.is-secondary { background: var(--sl-primary-tint); border-color: transparent; color: var(--sl-primary-ink); }
+.sl-sh-btn.is-secondary:hover { background: var(--sl-primary-tint-hover); }
+.sl-sh-btn.is-ghost { background: transparent; border-color: transparent; }
+.sl-sh-btn.is-ghost:hover { background: var(--surface-hover); }
+.sl-sh-btn[disabled] { opacity: .5; cursor: default; }
+.sl-sh-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text);
+  cursor: pointer; flex: none; }
+.sl-sh-icon:hover { background: var(--surface-hover); }
+.sl-sh-icon svg { width: 22px; height: 22px; }
+
+/* ---- the Filters button (sheet mode only: phones and tablets) ---- */
+.sl-fbtn { display: none; }
+html.sl-fs-mode .sl-root .controls { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+html.sl-fs-mode .sl-root .controls .search-box { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; }
+html.sl-fs-mode .sl-fbtn { display: inline-flex; flex: none; min-width: 48px; justify-content: center; align-items: center; gap: 7px; min-height: 50px; padding: 0 14px; box-sizing: border-box;
+  border: 1px solid var(--border); border-radius: var(--sl-r-md); background: var(--surface); color: var(--text); box-shadow: var(--sl-sh-1);
+  font: 600 14.5px/1 var(--sl-font-ui); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html.sl-fs-mode .sl-fbtn:hover { background: var(--surface-hover); }
+html.sl-fs-mode .sl-fbtn.has-n { border-color: var(--sl-emerald); }
+.sl-fbtn svg { width: 18px; height: 18px; flex: none; }
+.sl-fbtn-n { min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: var(--sl-emerald); color: var(--sl-on-emerald);
+  font: 700 12px/20px var(--sl-font-ui); text-align: center; }
+.sl-fbtn-n[hidden] { display: none; }
+@media (max-width: 359px) { html.sl-fs-mode .sl-fbtn { padding: 0 11px; } html.sl-fs-mode .sl-fbtn .sl-fbtn-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* ---- the filter panel: on a computer it is the page's own row of filter sections (as before); on phones and tablets a bottom sheet ---- */
+html:not(.sl-fs-mode) .sl-fsheet, html:not(.sl-fs-mode) .sl-fsheet-panel, html:not(.sl-fs-mode) .sl-fsheet-body { display: contents; }
+html:not(.sl-fs-mode) :is(.sl-fsheet-scrim, .sl-fsheet-grab, .sl-fsheet-head, .sl-fsheet-find, .sl-fsheet-foot) { display: none; }
+html.sl-fs-mode .sl-fsheet { display: none; }
+html.sl-fs-mode .sl-fsheet.open { display: block; position: fixed; inset: 0; z-index: 320; }
+.sl-fsheet-scrim { position: absolute; inset: 0; background: var(--sl-scrim); animation: sl-sh-fade .2s ease-out; }
+.sl-fsheet-panel { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: 88vh; box-sizing: border-box;
+  background: var(--sl-sheet-bg); color: var(--text); border-radius: var(--sl-sheet-r) var(--sl-sheet-r) 0 0; box-shadow: var(--sl-sh-3);
+  animation: sl-sh-up .24s cubic-bezier(.2,.8,.2,1); touch-action: pan-y; }
+@supports (height: 1svh) { .sl-fsheet-panel { max-height: 88svh; } }
+@media (min-width: 601px) { .sl-fsheet-panel { left: 50%; right: auto; width: min(640px, 100vw); transform: translateX(-50%); animation-name: sl-sh-up-c; } }
+@keyframes sl-sh-fade { from { opacity: 0; } }
+@keyframes sl-sh-up { from { transform: translateY(40px); opacity: .4; } }
+@keyframes sl-sh-up-c { from { transform: translate(-50%, 40px); opacity: .4; } }
+.sl-fsheet-grab { flex: none; height: 22px; display: grid; place-items: center; cursor: grab; touch-action: none; }
+.sl-fsheet-grab::before { content: ""; width: 40px; height: 5px; border-radius: 99px; background: var(--border); }
+.sl-fsheet-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 8px 6px 20px; touch-action: none; }
+.sl-fsheet-head h2 { flex: 1; margin: 0; font: 600 var(--sl-fs-h3)/1.2 var(--sl-font-display); color: var(--text); outline: none; }
+#sl-fsheet-t:focus, #sl-bmore-t:focus { outline: none !important; box-shadow: none !important; }
+.sl-fsheet-n { margin-left: 6px; font: 600 13px/1 var(--sl-font-ui); color: var(--text-muted); }
+.sl-fsheet-find { flex: none; padding: 2px 16px 10px; }
+.sl-fsheet-find label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--sl-r-md);
+  background: var(--surface); }
+.sl-fsheet-find label:focus-within { border-color: var(--sl-primary); box-shadow: 0 0 0 3px var(--sl-primary-tint-hover); }
+.sl-fsheet-find svg { width: 17px; height: 17px; flex: none; color: var(--text-muted); }
+.sl-fsheet-find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: 400 16px/1.3 var(--sl-font-ui); min-height: 42px; }
+.sl-fsheet-find input::placeholder { color: var(--text-muted); }
+.sl-fsheet-find input::-webkit-search-cancel-button { display: none; }
+.sl-fsheet-nomatch { margin: 14px 4px; font: 400 14px/1.4 var(--sl-font-ui); color: var(--text-muted); }
+.sl-fsheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 8px; -webkit-overflow-scrolling: touch; }
+.sl-fsheet-foot { flex: none; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--sl-sheet-bg); }
+.sl-fsheet-foot .sl-sh-btn { flex: 1 1 0; min-width: 0; }
+.sl-fsheet-foot .sl-sh-btn.is-primary { flex: 1.6 1 0; }
+html.sl-fsheet-on { overflow: hidden; }
+
+/* the sections inside the sheet: one clean list of expandable rows (the same <details> the page always had) */
+html.sl-fs-mode .sl-root #sl-fsheet .fsecs { display: block; margin: 0; max-width: none; }
+html.sl-fs-mode .sl-root #sl-fsheet .fsec { display: block; width: 100%; margin: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; box-shadow: none; order: 0; }
+html.sl-fs-mode .sl-root #sl-fsheet .fsec:last-child { border-bottom: 0; }
+html.sl-fs-mode .sl-root #sl-fsheet .fsec > summary, html.sl-fs-mode .sl-root #sl-fsheet .fsec[open] > summary { min-height: 54px; padding: 0 4px; border: 0; border-radius: 0;
+  font: 600 15.5px/1.2 var(--sl-font-ui); background: transparent; }
+html.sl-fs-mode .sl-root #sl-fsheet .fsec-t { flex: 1; }
+html.sl-fs-mode .sl-root #sl-fsheet .fsec[open] .fsec-body { padding: 0 2px 16px; }
+html.sl-fs-mode .sl-root #sl-fsheet .fsec-n { background: var(--sl-emerald); color: var(--sl-on-emerald); }
+html.sl-fs-mode .sl-root #sl-fsheet .fsec.sl-fq-none { display: none; }
+html.sl-fs-mode .sl-root #sl-fsheet .fbar { margin: 0 0 6px; padding: 4px 0 10px; border-bottom: 1px solid var(--border); }
+html.sl-fs-mode .sl-root #sl-fsheet .fbar-reset { display: none; }
+html.sl-fs-mode .sl-root #sl-fsheet .loc-grid { grid-template-columns: 1fr; }
+@media (pointer: coarse) {
+  html.sl-fs-mode .sl-root #sl-fsheet .chip { display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
+  html.sl-fs-mode .sl-root #sl-fsheet .fbar-pill { min-height: 40px; }
+  html.sl-fs-mode .sl-root #sl-fsheet .see-all-btn, html.sl-fs-mode .sl-root #sl-fsheet .gx-pickbtn { min-height: 44px; }
+}
+/* the search inside the filters: chips that don't match step aside; a family search shows the families row */
+.sl-root #sl-fsheet .sl-fq-hide { display: none !important; }
+.sl-root #sl-fsheet #family-chips.sl-fq-show { display: flex !important; }
+
+/* ---- filter colours (all screens): no rainbow - neutral chips, emerald when picked; colour only where it means something:
+   the IUCN category dot and the colour of a "colour" characteristic. Photo buttons (types, continents, families, habitats)
+   keep their photos. Lifts above #sl-hs-css (HS3) with one more :not(#id). ---- */
+html body .sl-root .chip:not(#sl-zz):not(#sl-zy):not(#sl-zx):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare,
+  #chip-snakeeater, #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native,
+  #chip-introduced, #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen, [data-cons], .trait-chip) {
+  background: var(--surface); background-image: none; border-color: var(--border); color: var(--text); font-weight: 500; text-shadow: none; box-shadow: none; filter: none; }
+html body .sl-root .chip:not(#sl-zz):not(#sl-zy):not(#sl-zx):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare,
+  #chip-snakeeater, #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native,
+  #chip-introduced, #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen, [data-cons], .trait-chip):hover { border-color: var(--sl-primary); }
+html body .sl-root .chip:not(#sl-zz):not(#sl-zy):not(#sl-zx):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare,
+  #chip-snakeeater, #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native,
+  #chip-introduced, #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen, [data-cons], .trait-chip) .chip-n { color: var(--text-muted); opacity: 1; }
+/* picked: emerald, white words, the tick (HS3) kept */
+html body .sl-root .chip.active:not(#sl-zz):not(#sl-zy):not(#sl-zx):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare,
+  #chip-snakeeater, #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native,
+  #chip-introduced, #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen, [data-cons], .trait-chip) {
+  background-color: var(--sl-emerald); border-color: var(--sl-emerald); color: var(--sl-on-emerald); font-weight: 600; box-shadow: none; }
+html body .sl-root .chip.active:not(#sl-zz):not(#sl-zy):not(#sl-zx):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare,
+  #chip-snakeeater, #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native,
+  #chip-introduced, #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen, [data-cons], .trait-chip) .chip-n { color: inherit; opacity: .85; }
+/* the meaningful colour: a small dot (IUCN category; a colour characteristic). (:is() of attributes alone weighs less than the
+   :is(#ids) above - one more :not(#id) lifts it) */
+html body .sl-root .chip:not(#sl-zz):not(#sl-zy):not(#sl-zx):not(#sl-zw):is([data-cons], [data-trait="black"], [data-trait="green"], [data-trait="red"], [data-trait="yellow"], [data-trait="orange"],
+  [data-trait="brown"], [data-trait="blue"], [data-trait="grey"], [data-trait="gray"], [data-trait="silver"], [data-trait="white"], [data-trait="cream"], [data-trait="pink"], [data-trait="purple"]) {
+  background-image: radial-gradient(circle at 13px 50%, var(--cc) 4.5px, color-mix(in srgb, var(--text) 35%, transparent) 4.6px, color-mix(in srgb, var(--text) 35%, transparent) 5.3px, transparent 5.4px);
+  padding-left: 25px; }
+/* (picked: the tick takes the dot's place) */
+html body .sl-root .chip.active:not(#sl-zz):not(#sl-zy):not(#sl-zx):not(#sl-zw):is([data-cons], .trait-chip) { background-image: none; padding-left: 12px; }
+/* a filter that would show no snakes here and now: quieter (it still works) */
+html body .sl-root .chip.sl-chip-zero:not(.active):not(#sl-zz) { opacity: .55; }
+/* the place chips (picked countries / states / cities) and length chips: emerald as picked filters */
+html body .sl-root :is(#country-chips, #place-chips, #city-chips, #gx-chips, #len-active) .chip:not(#sl-zz):not(#sl-zy) { background: var(--sl-emerald); background-image: none; border-color: var(--sl-emerald); color: var(--sl-on-emerald); }
+/* the active-filter pills and section counts follow */
+html body .sl-root .fbar-pill { border-color: var(--sl-emerald); background: var(--sl-emerald-tint); color: var(--text); }
+html body .sl-root .fsec-n { background: var(--sl-emerald); color: var(--sl-on-emerald); }
+html body .sl-root .fsec:has(.fsec-n:not([hidden])) { border-color: var(--sl-emerald); }
+
+/* ---- "?" - the long notes under a filter section are behind a small help button ---- */
+.sl-fhelp { float: right; display: inline-grid; place-items: center; width: 32px; height: 32px; margin: 0 0 4px 8px; padding: 0; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-muted); font: 700 14px/1 var(--sl-font-ui); cursor: pointer; position: relative; }
+.sl-fhelp::after { content: ""; position: absolute; inset: -6px; }
+.sl-fhelp[aria-expanded="true"] { background: var(--sl-primary-tint-hover); color: var(--text); border-color: var(--sl-primary); }
+.sl-fhelp:focus-visible { outline: 3px solid var(--sl-focus); outline-offset: 2px; }
+.sl-root .fsec:not(.sl-help-open) .fsec-body .sl-fnote { display: none; }
+.sl-root .fsec.sl-help-open .fsec-body .sl-fnote { display: block; padding: 8px 12px; border-radius: var(--sl-r-sm); background: var(--sl-primary-tint); }
+
+/* ---- tablets (601-900 px): every tab on screen - icon over its name, one row (it used to scroll sideways with "Following" cut in half) ---- */
+@media (min-width: 601px) and (max-width: 900px) {
+  .sl-root .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; overflow: visible; padding-bottom: 6px; }
+  .sl-root .tabs .tab-btn, .sl-root .tabs .tab-btn:first-child { flex-direction: column; justify-content: center; gap: 4px; min-height: 58px; padding: 6px 2px; margin: 0;
+    font: 500 12.5px/1.15 var(--sl-font-ui); white-space: normal; text-align: center; border-radius: var(--sl-r-md); border-bottom: 0; position: relative; }
+  .sl-root .tabs .tab-btn.active { background: var(--sl-primary-tint-hover); box-shadow: inset 0 -3px 0 var(--sl-primary); }
+  .sl-root .tabs .tab-btn svg, .sl-root .tabs .tab-btn .ic, .sl-root .tabs .tab-star { width: 20px; height: 20px; font-size: 18px; }
+  .sl-root .tabs .tab-n { position: absolute; top: 4px; right: calc(50% - 26px); min-width: 17px; height: 17px; line-height: 17px; font-size: 10.5px; padding: 0 4px; }
+  .sl-root .tabs .tab-more { display: none !important; }
+  .sl-root .tabs .tab-btn.tab-ovf { display: flex !important; }
+  /* the header buttons wrap onto a second line instead of pushing the page 30 px wider than the screen */
+  .sl-root .eyebrow-row { flex-wrap: wrap; row-gap: 8px; }
+  .sl-root .eyebrow-row .hdr-actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: 100%; row-gap: 6px; }
+}
+
+/* ---- the bottom navigation bar (phones) ---- */
+.sl-bnav { display: none; }
+@media (max-width: 600px) {
+  html.sl-bnav-ready .sl-bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0 4px env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(10,26,16,.08); }
+  html.sl-bnav-ready body { padding-bottom: calc(var(--sl-bnav-h) + env(safe-area-inset-bottom)); }
+  html.sl-bnav-ready.sl-prompt-hold .sl-bnav, html.sl-bnav-ready.sl-achdlg-on .sl-bnav, html.sl-bnav-ready.sl-modal-on .sl-bnav, html.sl-bnav-ready.sl3d-lock .sl-bnav,
+  html.sl-bnav-ready.sl-lock .sl-bnav, html.sl-bnav-ready.sl-fsheet-on .sl-bnav, html.sl-bnav-ready.sl-kb .sl-bnav,
+  html.sl-bnav-ready body:is(.map-full, .sl-spinfo, .sl3d-on) .sl-bnav, html.sl-bnav-ready.sl-bnav-off .sl-bnav { display: none; }
+  /* things that sit at the bottom of the screen move up above the bar */
+  html.sl-bnav-ready button.sl-top#sl-top { bottom: calc(var(--sl-bnav-h) + 14px + env(safe-area-inset-bottom)); }
+  html.sl-bnav-ready .sl-tour-tip { bottom: calc(var(--sl-bnav-h) + 14px + env(safe-area-inset-bottom)); }
+  html.sl-bnav-ready :is(.ff-toast, .sl-undo) { bottom: calc(var(--sl-bnav-h) + 14px + env(safe-area-inset-bottom)); }
+  html.sl-bnav-ready .ck-bar { bottom: calc(var(--sl-bnav-h) + 10px + env(safe-area-inset-bottom)); }
+  html.sl-bnav-ready :is(.sl-nudge, .keep-nudge, .sl-offline) { bottom: calc(var(--sl-bnav-h) + 12px); }
+  html.sl-bnav-ready .sl-nudge.sl-ipc { bottom: calc(var(--sl-bnav-h) + 10px + env(safe-area-inset-bottom, 0px)); }
+}
+.sl-bnav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 60px; min-width: 0; padding: 6px 2px 5px; border: 0;
+  background: transparent; color: var(--text-muted); font: 600 11px/1.1 var(--sl-font-ui); cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
+.sl-bnav button .sl-bn-i { display: grid; place-items: center; width: 46px; height: 28px; border-radius: 999px; transition: background-color .15s ease; }
+.sl-bnav button svg { width: 21px; height: 21px; }
+.sl-bnav button[aria-current="page"] { color: var(--text); }
+.sl-bnav button[aria-current="page"] .sl-bn-i { background: var(--sl-emerald-tint); color: var(--sl-emerald); }
+[data-sl-theme="dark"] .sl-bnav button[aria-current="page"] .sl-bn-i { color: var(--sl-emerald); }
+.sl-bnav .sl-bn-l { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* More: a small sheet of the other places */
+.sl-bmore { position: fixed; inset: 0; z-index: 330; display: none; }
+.sl-bmore.open { display: block; }
+.sl-bmore-scrim { position: absolute; inset: 0; background: var(--sl-scrim); animation: sl-sh-fade .2s ease-out; }
+.sl-bmore-panel { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 12px calc(12px + env(safe-area-inset-bottom)); background: var(--sl-sheet-bg); color: var(--text);
+  border-radius: var(--sl-sheet-r) var(--sl-sheet-r) 0 0; box-shadow: var(--sl-sh-3); animation: sl-sh-up .22s cubic-bezier(.2,.8,.2,1); }
+.sl-bmore-head { display: flex; align-items: center; padding: 8px 0 4px 8px; }
+.sl-bmore-head h2 { flex: 1; margin: 0; font: 600 var(--sl-fs-h3)/1.2 var(--sl-font-display); outline: none; }
+.sl-bmore-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 4px 0 6px; }
+.sl-bmore-list button { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--sl-r-md);
+  background: var(--surface); color: var(--text); font: 600 14px/1.2 var(--sl-font-ui); text-align: left; cursor: pointer; }
+.sl-bmore-list button:hover { background: var(--surface-hover); }
+.sl-bmore-list button[aria-current="page"] { border-color: var(--sl-emerald); background: var(--sl-emerald-tint); }
+.sl-bmore-list svg { width: 20px; height: 20px; flex: none; color: var(--sl-primary); }
+
+/* ---- the map toolbar on phones: the "colour the map" choice always shows; the row of tools folds away ---- */
+.sl-mx-fold { display: none; }
+@container (max-width: 700px) {
+  #mx-bar .sl-mx-fold { order: 0; display: inline-grid; place-items: center; flex: none; width: 40px; min-height: 34px; padding: 0; margin-left: 4px; border: 1px solid var(--border);
+    border-radius: 9px; background: var(--surface); color: var(--text); cursor: pointer; position: relative; }
+  #mx-bar .sl-mx-fold svg { width: 18px; height: 18px; transition: transform .2s ease; }
+  #mx-bar .sl-mx-fold[aria-expanded="false"] svg { transform: rotate(180deg); }
+  #mx-bar .sl-mx-fold::after { content: ""; position: absolute; inset: -5px -2px; }
+  #mx-bar.sl-mx-has-fold .mx-seg { flex: 1 1 calc(100% - 50px); }
+}
+/* (a narrow phone: the four choices keep one line beside the fold button - their words stay, the small icons step aside) */
+@container (max-width: 380px) {
+  #mx-bar.sl-mx-has-fold .mx-seg .mx-b svg { display: none; }
+  #mx-bar.sl-mx-has-fold .mx-seg .mx-b { padding: 0 4px; }
+  #mx-bar .sl-mx-fold { width: 36px; margin-left: 2px; }
+}
+@container (max-width: 700px) {
+  #mx-bar.sl-mx-folded .mx-b:not(.mx-segb), #mx-bar.sl-mx-folded .layers-wrap { display: none !important; }
+  /* (a tool that is switched on while folded: a dot on the fold button) */
+  #mx-bar.sl-mx-folded:has(.mx-b:not(.mx-segb)[aria-pressed="true"], .mx-b:not(.mx-segb).on, #mf-toggle .mf-n:not([hidden])) .sl-mx-fold::before {
+    content: ""; position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--sl-emerald); }
+}
+
+/* ---- the one-time guide offer ("New to the map? ...") was squeezed to half the screen's width on phones (one word a line) ---- */
+.sl-tour-tip { width: max-content; }
+
+@media (prefers-reduced-motion: reduce) { .sl-fsheet-scrim, .sl-fsheet-panel, .sl-bmore-scrim, .sl-bmore-panel { animation: none; } #mx-bar .sl-mx-fold svg { transition: none; } }
+</style>
+<script id="sl-shell698-js">
+// v698 shell: the Filters sheet, "?" help, chips that would show nothing, the phones' bottom navigation, the map toolbar fold.
+// The filters themselves are not touched: #fbar and #fsecs (and every chip in them, with all their handlers) are moved, not
+// copied, into a panel that is the page's own filter row on a computer and a bottom sheet on phones and tablets.
+(function () {
+  var D = document, W = window, R = D.documentElement;
+  var root = D.querySelector(".sl-root"), fbar = D.getElementById("fbar"), fsecs = D.getElementById("fsecs"), controls = D.querySelector("#guide-controls .controls");
+  if (!root || !fbar || !fsecs || !controls || D.getElementById("sl-fsheet")) return;
+  var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var FUNNEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+  var LENS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  // ---------- the panel ----------
+  var sheet = D.createElement("div"); sheet.className = "sl-fsheet"; sheet.id = "sl-fsheet";
+  sheet.innerHTML = '<div class="sl-fsheet-scrim" data-fs-close></div>' +
+    '<div class="sl-fsheet-panel" id="sl-fsheet-panel" aria-labelledby="sl-fsheet-t">' +
+    '<div class="sl-fsheet-grab" aria-hidden="true"></div>' +
+    '<div class="sl-fsheet-head"><h2 id="sl-fsheet-t" tabindex="-1">Filters<span class="sl-fsheet-n" id="sl-fsheet-n"></span></h2>' +
+    '<button type="button" class="sl-sh-icon sl-fsheet-x" id="sl-fsheet-x" aria-label="Close filters">' + X + '</button></div>' +
+    '<div class="sl-fsheet-find"><label>' + LENS + '<input type="search" id="sl-fsheet-q" placeholder="Search filters - venomous, Brazil, desert..." aria-label="Search the filters" autocomplete="off" enterkeyhint="search"></label></div>' +
+    '<div class="sl-fsheet-body" id="sl-fsheet-body"><p class="sl-fsheet-nomatch" id="sl-fsheet-nomatch" hidden></p></div>' +
+    '<div class="sl-fsheet-foot"><button type="button" class="sl-sh-btn is-ghost" id="sl-fsheet-clear">Clear all</button>' +
+    '<button type="button" class="sl-sh-btn is-primary" id="sl-fsheet-done">Show results</button></div></div>';
+  fbar.parentNode.insertBefore(sheet, fbar);
+  var body = D.getElementById("sl-fsheet-body"), panel = D.getElementById("sl-fsheet-panel"), nomatch = D.getElementById("sl-fsheet-nomatch");
+  body.appendChild(fbar); body.appendChild(fsecs);
+  var home = D.createComment("sl-fsheet home"); sheet.parentNode.insertBefore(home, sheet);
+
+  // the Filters button, beside the search box
+  var btn = D.createElement("button"); btn.type = "button"; btn.className = "sl-fbtn"; btn.id = "sl-fbtn";
+  btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-controls", "sl-fsheet"); btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = FUNNEL + '<span class="sl-fbtn-l">Filters</span><span class="sl-fbtn-n" id="sl-fbtn-n" hidden></span>';
+  controls.appendChild(btn);
+  var badge = D.getElementById("sl-fbtn-n"), headN = D.getElementById("sl-fsheet-n"), done = D.getElementById("sl-fsheet-done"), q = D.getElementById("sl-fsheet-q");
+
+  var mq = W.matchMedia("(max-width: 900px)");
+  function isSheet() { return R.classList.contains("sl-fs-mode"); }
+  function mode() { var on = mq.matches; if (R.classList.contains("sl-fs-mode") !== on) { if (!on) close(true); R.classList.toggle("sl-fs-mode", on); } }
+  if (mq.addEventListener) mq.addEventListener("change", mode); else if (mq.addListener) mq.addListener(mode);
+
+  var opener = null;
+  function open() {
+    if (!isSheet() || sheet.classList.contains("open")) return;
+    opener = D.activeElement && D.activeElement !== D.body ? D.activeElement : btn;
+    root.appendChild(sheet); // (a direct child of the app: the page's layers code makes the rest inert and Back closes it)
+    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true");
+    sheet.classList.add("open"); R.classList.add("sl-fsheet-on"); btn.setAttribute("aria-expanded", "true");
+    panel.style.transform = "";
+    count();
+    setTimeout(function () { var h = D.getElementById("sl-fsheet-t"); if (h && sheet.classList.contains("open") && !sheet.contains(D.activeElement)) h.focus({ preventScroll: true }); }, 30);
+  }
+  function close(quiet) {
+    if (!sheet.classList.contains("open")) return;
+    sheet.classList.remove("open"); R.classList.remove("sl-fsheet-on"); btn.setAttribute("aria-expanded", "false");
+    panel.removeAttribute("role"); panel.removeAttribute("aria-modal"); panel.style.transform = "";
+    if (q.value) { q.value = ""; find(); }
+    if (home.parentNode) home.parentNode.insertBefore(sheet, home.nextSibling);
+    if (!quiet) { var o = opener && opener.isConnected ? opener : btn; try { o.focus({ preventScroll: true }); } catch (e) {} }
+    opener = null;
+  }
+  W.SL_FSHEET = { open: open, close: close, isOpen: function () { return sheet.classList.contains("open"); } };
+  btn.addEventListener("click", function () { if (sheet.classList.contains("open")) close(); else open(); });
+  sheet.addEventListener("click", function (e) { if (e.target.closest("[data-fs-close], #sl-fsheet-x, #sl-fsheet-done")) close(); });
+  D.getElementById("sl-fsheet-clear").addEventListener("click", function () { var r = D.getElementById("fbar-reset"); if (r) r.click(); if (q.value) { q.value = ""; find(); } });
+  D.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !sheet.classList.contains("open")) return;
+    var t = e.target; if (t && t.closest && t.closest(".country-menu:not([hidden])")) return; // (a place list open: its own Escape first)
+    e.preventDefault(); e.stopPropagation(); close();
+  }, true);
+  // a filter section's header pressed while the sheet is closed (e.g. a link that opens "Location"): the sheet opens with it
+  fsecs.addEventListener("click", function (e) { if (isSheet() && !sheet.classList.contains("open") && e.target.closest(".fsec > summary")) open(); }, true);
+  // drag the sheet down to close it
+  (function () {
+    var y0 = null, dy = 0, pid = null;
+    function down(e) { if (e.button > 0 || e.target.closest("button, input")) return; y0 = e.clientY; dy = 0; pid = e.pointerId; try { e.currentTarget.setPointerCapture(pid); } catch (x) {} }
+    function move(e) { if (y0 == null || e.pointerId !== pid) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = (innerWidth > 600 ? "translateX(-50%) " : "") + "translateY(" + dy + "px)"; }
+    function up() { if (y0 == null) return; y0 = null; if (dy > 90) close(); else panel.style.transform = ""; }
+    [panel.querySelector(".sl-fsheet-grab"), panel.querySelector(".sl-fsheet-head")].forEach(function (h) {
+      h.addEventListener("pointerdown", down); h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+    });
+  })();
+
+  // ---------- counts: active filters on the button and the sheet's title, the species count on "Show" ----------
+  var rc = D.getElementById("result-count");
+  function count() {
+    var n = fbar.querySelectorAll(".fbar-pill").length;
+    badge.hidden = !n; if (badge.textContent !== String(n)) badge.textContent = n;
+    btn.classList.toggle("has-n", n > 0);
+    btn.setAttribute("aria-label", n ? "Filters, " + n + " on" : "Filters");
+    headN.textContent = n ? "· " + n + " on" : "";
+    var m = rc ? (rc.textContent || "").match(/^([\d,.\s]+)/) : null;
+    var t = m ? "Show " + m[1].trim() + " species" : "Show results";
+    if (done.textContent !== t) done.textContent = t;
+  }
+  var ct = 0; function soon() { clearTimeout(ct); ct = setTimeout(function () { count(); zero(); }, 60); }
+  new MutationObserver(soon).observe(D.getElementById("fbar-pills"), { childList: true, subtree: true });
+  if (rc) new MutationObserver(soon).observe(rc, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(soon).observe(fsecs, { childList: true, subtree: true, characterData: true });
+  // a chip whose count is 0 here and now looks quieter (it still works)
+  function zero() {
+    [].forEach.call(fsecs.querySelectorAll(".chip"), function (c) {
+      var n = c.querySelector(".chip-n"), z = !!(n && /^0$/.test(n.textContent.trim()));
+      if (c.classList.contains("sl-chip-zero") !== z) c.classList.toggle("sl-chip-zero", z);
+    });
+  }
+
+  // ---------- search inside the filters ----------
+  function fold(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim(); }
+  function label(c) { return fold((c.textContent || "").replace(/[\d,]+\s*$/, "") + " " + (c.getAttribute("aria-description") || "") + " " + (c.getAttribute("data-type") || "")); }
+  function find() {
+    var v = fold(q.value), any = false;
+    [].forEach.call(fsecs.querySelectorAll(".sl-fq-hide"), function (e) { e.classList.remove("sl-fq-hide"); });
+    var fam = D.getElementById("family-chips"); if (fam) fam.classList.remove("sl-fq-show");
+    [].forEach.call(fsecs.querySelectorAll(".fsec"), function (d) {
+      d.classList.remove("sl-fq-none");
+      if (!v) { if (d.__fqOpened) { d.open = false; d.__fqOpened = false; } return; }
+      var title = fold((d.querySelector(".fsec-t") || {}).textContent), hit = title.indexOf(v) >= 0;
+      var chips = [].filter.call(d.querySelectorAll(".chip-row .chip"), function (c) { return !c.closest("#country-chips, #place-chips, #city-chips, #gx-chips, #len-active"); });
+      var n = 0;
+      chips.forEach(function (c) { if (label(c).indexOf(v) >= 0) { n++; if (c.closest("#family-chips") && fam) fam.classList.add("sl-fq-show"); } else if (!hit) c.classList.add("sl-fq-hide"); });
+      // labels in the section (Country, Adult length...) count too
+      var lab = [].some.call(d.querySelectorAll(".filter-label, .len-l"), function (l) { return fold(l.textContent).indexOf(v) >= 0; });
+      if (hit || lab) { [].forEach.call(d.querySelectorAll(".sl-fq-hide"), function (e) { e.classList.remove("sl-fq-hide"); }); }
+      if (!hit && !lab && !n) { d.classList.add("sl-fq-none"); return; }
+      any = true;
+      if (!d.open) { d.open = true; d.__fqOpened = true; }
+    });
+    nomatch.hidden = !v || any;
+    if (v && !any) nomatch.textContent = "No filter called “" + q.value.trim() + "”. Try a colour, a place or a habitat - or search the snakes themselves in the main search box.";
+  }
+  q.addEventListener("input", find);
+
+  // ---------- "?": the long notes of a section behind a small help button ----------
+  function helps() {
+    [].forEach.call(fsecs.querySelectorAll(".fsec"), function (d) {
+      var b = d.querySelector(".fsec-body"); if (!b || b.querySelector(".sl-fhelp")) return;
+      var notes = [].filter.call(b.querySelectorAll(".place-note"), function (p) { return !p.classList.contains("nf-hint") && !p.classList.contains("nf-cons-state") && !p.classList.contains("nf-help"); }); // (the New species / photo note stays in view - Eduardo asked for visible help there, never a hover tooltip)
+      if (!notes.length) return;
+      notes.forEach(function (p) { p.classList.add("sl-fnote"); });
+      var h = D.createElement("button"); h.type = "button"; h.className = "sl-fhelp"; h.textContent = "?";
+      var t = (d.querySelector(".fsec-t") || {}).textContent || "these filters";
+      h.setAttribute("aria-label", "About " + t); h.setAttribute("aria-expanded", "false");
+      h.addEventListener("click", function () { var on = !d.classList.contains("sl-help-open"); d.classList.toggle("sl-help-open", on); h.setAttribute("aria-expanded", String(on)); });
+      b.insertBefore(h, b.firstChild);
+    });
+  }
+  helps();
+  mode(); count(); zero();
+
+  // ---------- phones: the bottom navigation bar ----------
+  var IC = {
+    list: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    map: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.8 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.8-3.8-9S9.5 5.7 12 3z"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"/><path d="M12 17.5h.01"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+    bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+    cam: '<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/>',
+    tree: '<path d="M12 3 6.5 10h3L5 16h5v5h4v-5h5l-4.5-6h3z"/>',
+    trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5A2.5 2.5 0 0 0 7 10.5"/><path d="M17 6h2.5A2.5 2.5 0 0 1 17 10.5"/><path d="M12 14v4M8.5 21h7"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + "</svg>"; }
+  var MAIN = [["guide", "Checklist", "list"], ["map", "Map", "map"], ["sightings", "Sightings", "pin"], ["quiz", "Quiz", "quiz"]];
+  var MORE = [["wish", "Want to see", "star"], ["follow", "Following", "bell"], ["cam", "Camera", "cam"], ["cabin", "Christmas Cabin", "tree"], ["@ach", "Achievements", "trophy"], ["@set", "Settings", "gear"]];
+  var nav = D.createElement("nav"); nav.className = "sl-bnav"; nav.id = "sl-bnav"; nav.setAttribute("aria-label", "Main");
+  nav.innerHTML = MAIN.map(function (m) { return '<button type="button" data-tab="' + m[0] + '"><span class="sl-bn-i">' + svg(m[2]) + '</span><span class="sl-bn-l">' + m[1] + "</span></button>"; }).join("") +
+    '<button type="button" data-more aria-haspopup="dialog" aria-expanded="false"><span class="sl-bn-i">' + svg("more") + '</span><span class="sl-bn-l">More</span></button>';
+  D.body.appendChild(nav);
+  var more = D.createElement("div"); more.className = "sl-bmore"; more.id = "sl-bmore";
+  more.innerHTML = '<div class="sl-bmore-scrim" data-bm-close></div><div class="sl-bmore-panel" role="dialog" aria-modal="true" aria-labelledby="sl-bmore-t">' +
+    '<div class="sl-bmore-head"><h2 id="sl-bmore-t" tabindex="-1">More</h2><button type="button" class="sl-sh-icon" data-bm-close aria-label="Close menu">' + X + "</button></div>" +
+    '<div class="sl-bmore-list"></div></div>';
+  D.body.appendChild(more);
+  var list = more.querySelector(".sl-bmore-list"), moreBtn = nav.querySelector("[data-more]");
+  function tabEl(t) { return D.getElementById("tab-" + t); }
+  function fillMore() {
+    list.innerHTML = MORE.filter(function (m) { return m[0].charAt(0) === "@" || tabEl(m[0]); }).map(function (m) {
+      return '<button type="button" data-go="' + m[0] + '">' + svg(m[2]) + "<span>" + m[1] + "</span></button>"; }).join("");
+  }
+  function openMore() { fillMore(); sync(); more.classList.add("open"); moreBtn.setAttribute("aria-expanded", "true"); setTimeout(function () { var h = D.getElementById("sl-bmore-t"); if (h) h.focus({ preventScroll: true }); }, 30); }
+  function closeMore(quiet) { if (!more.classList.contains("open")) return; more.classList.remove("open"); moreBtn.setAttribute("aria-expanded", "false"); if (!quiet) moreBtn.focus({ preventScroll: true }); }
+  function toTop() {
+    var t = D.querySelector(".tabs"); if (!t) return;
+    var y = t.getBoundingClientRect().top;
+    if (y < 0 || y > innerHeight * 0.6) W.scrollTo({ top: Math.max(0, y + W.scrollY - 8), behavior: "auto" });
+  }
+  function go(t) {
+    if (t === "@ach") { var a = D.getElementById("sl-ach-btn"); if (a) a.click(); return; }
+    if (t === "@set") { if (W.SL_OPEN_SETTINGS) W.SL_OPEN_SETTINGS(); return; }
+    var b = tabEl(t); if (!b) return;
+    if (!b.classList.contains("active")) b.click();
+    if (t === "guide" && b.classList.contains("active")) { var c = D.getElementById("guide-controls"); if (c && c.getBoundingClientRect().top < 0) { W.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + W.scrollY - 8), behavior: "auto" }); return; } }
+    toTop();
+  }
+  nav.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-more")) { if (more.classList.contains("open")) closeMore(); else openMore(); return; }
+    closeMore(true); go(b.getAttribute("data-tab"));
+  });
+  more.addEventListener("click", function (e) {
+    if (e.target.closest("[data-bm-close]")) { closeMore(); return; }
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    closeMore(true); go(b.getAttribute("data-go"));
+  });
+  D.addEventListener("keydown", function (e) { if (e.key === "Escape" && more.classList.contains("open")) { e.preventDefault(); e.stopPropagation(); closeMore(); } }, true);
+  function sync() {
+    var a = D.querySelector(".tabs .tab-btn.active:not(.tab-more)"), id = a ? a.id.replace(/^tab-/, "") : "guide";
+    var inMain = MAIN.some(function (m) { return m[0] === id; });
+    [].forEach.call(nav.querySelectorAll("button"), function (b) {
+      var on = b.hasAttribute("data-more") ? !inMain : b.getAttribute("data-tab") === id;
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    [].forEach.call(list.querySelectorAll("[data-go]"), function (b) { if (b.getAttribute("data-go") === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  }
+  var tabs = D.querySelector(".tabs");
+  if (tabs) new MutationObserver(sync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  sync();
+  // the bar shows once SnakeList has opened (never over the opening or its photo - html.sl-prompt-hold hides it too)
+  function ready() { R.classList.add("sl-bnav-ready"); }
+  if (W.__introDone) ready(); else D.addEventListener("sl-intro-done", ready, { once: true });
+  setTimeout(function () { if (W.__introDone) ready(); }, 4000);
+
+  // ---------- the map toolbar on phones: fold the row of tools ----------
+  (function mx(tries) {
+    var bar = D.getElementById("mx-bar"), inner = bar && bar.querySelector(".mx-in");
+    if (!inner) { if (tries < 40) setTimeout(function () { mx(tries + 1); }, 500); return; }
+    if (bar.querySelector(".sl-mx-fold")) return;
+    var f = D.createElement("button"); f.type = "button"; f.className = "sl-mx-fold"; f.id = "sl-mx-fold";
+    f.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
+    function set(folded) { bar.classList.toggle("sl-mx-folded", folded); f.setAttribute("aria-expanded", String(!folded)); f.setAttribute("aria-label", folded ? "Show the map tools" : "Hide the map tools"); }
+    f.addEventListener("click", function () { var v = !bar.classList.contains("sl-mx-folded"); set(v); ls("sl-mx-folded", v ? "1" : null); });
+    inner.appendChild(f); bar.classList.add("sl-mx-has-fold");
+    set(ls("sl-mx-folded") === "1");
+  })(0);
+})();
+</script>
+<!-- ==== v698 shell (end) ==== -->
 <script id="sl-g-js">
 // ---- G18 (Eduardo, 4 Dec 2026): an empty Following / Want to see / My Sightings list has a button that takes you to the
 // Species Checklist and shows you the button you need there - on a real card near the top, scrolled into the middle of the

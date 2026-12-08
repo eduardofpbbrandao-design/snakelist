@@ -984,3 +984,15 @@ Details, numbers and limits: docs/quality/cabin.md. Evidence: docs/evidence/cabi
 | CV4 | Polished stylised warm cosy 3D look: tree with lights + SNAKE ornaments, fireplace, presents, stockings, furniture, warm light, snowy windows | PARTLY: kept the v6.79 procedural room (all already there) and added 12 coiled snake ornaments (emerald/red/gold, banded like the logo snake, eyes, gold loop), rising sparkles over today's present, softer stones. Soft lighting, not cel shaded. No full re-model, no sofa. Eduardo has not seen it. room-*-before-after.jpg, tree-snake-ornaments-after.jpg | cabin3d.js snakeOrnGeo, heroSpark |
 | CV5 | Enter -> presents -> today's gift highlighted -> tap to open -> reward; keep reward/progress logic and keys; progress persists after reload | FUNCTIONALLY TESTED: same 3-tap opening and EV.advent.door claim; no key renamed. Real date 8 Dec: door 8 claimed once, still opened after reload (desktop + phone, before and after); faked 12 Dec -> highlighted present is day 12. open-present-*-before-after.jpg | - |
 | CV6 | Tests | tests/cabin-v698.js (new) ALL PASSED; tests/cabin-3d.js ALL PASSED (73); tests/cabin-v672.js ALL PASSED (70); tests/xmas-h12-h15.js ALL PASSED (22); christmas-r4 stops at the known reload timeout (line 143, same as before the change, CB10) | tests/ |
+
+## 8 Dec - App shell on phones (SH rows, v698 overhaul - shell helper)
+
+Eduardo is unhappy with the design, especially on phones. Details: docs/quality/shell.md; evidence docs/evidence/shell-v698/ (before/after at 320/360/375/390/430/768/1366 + contact sheets).
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| SH1 | Phones: no sideways scroll, nothing clipped, ≥44 px taps | FUNCTIONALLY TESTED: scrollWidth ≤ width at all 7 widths (768 was 800 px wide before - header + tabs now fit); "New to the map?" offer no longer one word a line | after/*.jpg, report.json |
+| SH2 | Clear navigation (Checklist / Map / Sightings / Quiz / More) | FUNCTIONALLY TESTED: bottom bar on phones, More sheet (Want to see, Following, Camera, Cabin, Achievements, Settings); tablet tabs in one row | after/nav-*.jpg |
+| SH3 | Filters: one "Filters" button (count) + bottom sheet with sections, search, Clear, easy close | FUNCTIONALLY TESTED: open/close by X, tap outside, Esc, drag, Back; counts identical before/after for 7 combinations | after/filters-*.jpg |
+| SH4 | Filter colours: no rainbow, emerald when picked, IUCN dot only; "Harmful" → "Dangerous to people" | VISUALLY VERIFIED (all widths, light) - needs Eduardo's OK (replaces G23/HS3 coloured buttons) | after/filters2-*.jpg |
+| SH5 | Map toolbar compact: one row desktop, collapsible on phones | FUNCTIONALLY TESTED: desktop 53 px one row (already); phones fold button; Sightings button untouched | after/map-*.jpg |
