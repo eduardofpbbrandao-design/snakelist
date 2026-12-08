@@ -234,27 +234,42 @@
   function sceneSvg() {
     if (boxScene) return boxScene;
     var pile = gifts("sl-ev-b-scene-g", 120, [[2, 30, 24, 9, "r", null, 1], [6, 18, 13, 6, "o", 0], [36, 20, 16, 7, "w"], [58, 26, 30, 8, "G", null, 1], [61, 15, 11, 5, "R", 3], [88, 18, 12, 6, "o"], [96, 13, 9, 5, "g", 5], [108, 10, 8, 4, "w"]]);
-    pile = pile.replace('<svg class="sl-ev-b-scene-g"', '<svg class="sl-ev-b-scene-g" x="-4" y="40" width="146" height="66"');
-    var t = '<defs><linearGradient id="slevtr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8a55"/><stop offset=".55" stop-color="#1f6b40"/><stop offset="1" stop-color="#154f2f"/></linearGradient></defs>';
-    // the tree: trunk, three tiers, a dusting of snow on each tier, baubles, the star
-    t += '<rect x="129" y="92" width="10" height="13" rx="1.5" fill="#6b4226"/>';
-    [[134, 14, 34, 46], [134, 34, 42, 70], [134, 54, 50, 96]].forEach(function (r, i) {
-      var cx = r[0], top = r[1], hw = r[2] / 1, base = r[3];
-      t += '<path d="M' + cx + " " + top + "L" + (cx + hw) + " " + base + "Q" + cx + " " + (base + 5) + " " + (cx - hw) + " " + base + 'Z" fill="url(#slevtr)"/>';
-      t += '<path d="M' + (cx - hw * .55) + " " + (top + (base - top) * .55) + "Q" + cx + " " + (top + (base - top) * .62) + " " + (cx + hw * .55) + " " + (top + (base - top) * .55) + '" stroke="#f4f8f2" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".9"/>';
-      if (i === 0) t += '<path d="M' + (cx - 5) + " " + (top + 7) + "L" + cx + " " + top + "L" + (cx + 5) + " " + (top + 7) + 'Z" fill="#f4f8f2" opacity=".95"/>';
+    pile = pile.replace('<svg class="sl-ev-b-scene-g"', '<svg class="sl-ev-b-scene-g" x="30" y="70" width="86" height="37"');
+    // v6.91 (Eduardo: "delete the hanging thing ... make the christmas tree better and make presents smaller"): no mistletoe;
+    // a fuller tree - four tiers with soft wavy edges and light/shade, a gold garland, baubles and a glowing star - and a
+    // smaller pile of presents at its foot
+    var f = function (v) { return Math.round(v * 10) / 10; };
+    var t = '<defs><linearGradient id="slevtr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a9a5e"/><stop offset=".5" stop-color="#22713f"/><stop offset="1" stop-color="#14502c"/></linearGradient>' +
+      '<radialGradient id="slevst"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>';
+    var cx = 132;
+    t += '<ellipse cx="' + cx + '" cy="104" rx="30" ry="2.6" fill="#000" opacity=".16"/>';
+    t += '<rect x="' + (cx - 4.5) + '" y="90" width="9" height="14" rx="1.5" fill="#6b4226"/><rect x="' + (cx - 4.5) + '" y="90" width="3" height="14" fill="#8a5a36"/>';
+    // tiers: [top, bottom, half width at the bottom]
+    var tiers = [[12, 40, 17], [26, 60, 25], [42, 80, 33], [58, 96, 41]];
+    tiers.slice().reverse().forEach(function (r) {
+      var top = r[0], base = r[1], hw = r[2], n = Math.max(4, Math.round(hw / 6)), d = "M" + cx + " " + top + "L" + f(cx + hw) + " " + base;
+      // a wavy lower edge: little scallops from right to left
+      for (var k = n; k > 0; k--) { var x0 = cx - hw + 2 * hw * k / n, x1 = cx - hw + 2 * hw * (k - 1) / n; d += "Q" + f((x0 + x1) / 2) + " " + f(base + 3.4) + " " + f(x1) + " " + base; }
+      d += "Z";
+      t += '<path d="' + d + '" fill="url(#slevtr)"/>';
+      // light on the left side, shade at the foot of the tier
+      t += '<path d="M' + cx + " " + top + "L" + f(cx - hw) + " " + base + "L" + f(cx - hw * .35) + " " + base + 'Z" fill="#fff" opacity=".08"/>';
+      t += '<path d="M' + f(cx - hw * .82) + " " + f(base - 2) + "L" + f(cx + hw * .82) + " " + f(base - 2) + '" stroke="#0d3a20" stroke-width="2.2" opacity=".25"/>';
+      // snow resting on the tier's edge
+      t += '<path d="M' + f(cx - hw * .9) + " " + f(base - .4) + "Q" + f(cx - hw * .55) + " " + f(base + 1.6) + " " + f(cx - hw * .2) + " " + f(base - .2) + '" stroke="#f4f8f2" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".85"/>';
     });
-    [[124, 40, "#e5383b"], [144, 37, "#f4c247"], [116, 64, "#f4c247"], [137, 60, "#e5383b"], [153, 66, "#4b8fe8"], [110, 89, "#4b8fe8"], [128, 84, "#f4c247"], [150, 88, "#e5383b"], [168, 90, "#f4c247"]].forEach(function (o) {
-      t += '<circle cx="' + o[0] + '" cy="' + o[1] + '" r="3.1" fill="' + o[2] + '"/><circle cx="' + (o[0] - .9) + '" cy="' + (o[1] - 1) + '" r=".9" fill="#fff" opacity=".7"/>';
+    // a gold garland swinging across the tree
+    [[20, 31, 13, 36], [36, 52, 20, 56], [52, 72, 27, 76]].forEach(function (g) {
+      var y0 = g[0], y1 = g[1], hw = g[2], y2 = g[3];
+      t += '<path d="M' + f(cx - hw) + " " + y1 + "Q" + cx + " " + f(y2 + 2) + " " + f(cx + hw * .9) + " " + f(y0 + (y1 - y0) * .6) + '" stroke="#e8c46a" stroke-width="1.3" fill="none" opacity=".9" stroke-dasharray="2.2 1.4"/>';
     });
-    t += '<path d="M134 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#f4c247" stroke="#c9952a" stroke-width=".8" stroke-linejoin="round"/>';
-    // the mistletoe: a ribbon from the top, a red bow, leaves and white berries
-    var m = '<path d="M82 -6V17" stroke="#a92e3e" stroke-width="1.6"/>';
-    m += '<path d="M82 17c-4-4-10-3-9 1s6 2 9-1zM82 17c4-4 10-3 9 1s-6 2-9-1z" fill="#c23a4a" stroke="#8f2533" stroke-width=".6"/><path d="M80.5 18l-3 7M83.5 18l3 7" stroke="#a92e3e" stroke-width="1.6" stroke-linecap="round"/>';
-    [[-1, 30], [1, -30], [-1, 70], [1, -70]].forEach(function (L) {
-      m += '<ellipse cx="0" cy="-8" rx="3.3" ry="8.5" fill="' + (Math.abs(L[1]) > 50 ? "#6f9a3a" : "#86b04a") + '" stroke="#4f7428" stroke-width=".6" transform="translate(82 30) rotate(' + (L[1] + 180) + ')"/>';
+    [[126, 30, "#e5383b"], [139, 38, "#f4c247"], [120, 50, "#4b8fe8"], [143, 55, "#e5383b"], [131, 66, "#f4c247"], [112, 72, "#e5383b"], [153, 74, "#4b8fe8"], [123, 88, "#f4c247"], [142, 90, "#e5383b"], [104, 92, "#4b8fe8"], [163, 92, "#f4c247"]].forEach(function (o) {
+      t += '<circle cx="' + o[0] + '" cy="' + o[1] + '" r="2.8" fill="' + o[2] + '"/><circle cx="' + (o[0] - .8) + '" cy="' + (o[1] - .9) + '" r=".8" fill="#fff" opacity=".75"/>';
     });
-    m += '<circle cx="79.6" cy="31.5" r="2.4" fill="#f7f6ee" stroke="#c9c6b6" stroke-width=".5"/><circle cx="84.4" cy="31.5" r="2.4" fill="#f7f6ee" stroke="#c9c6b6" stroke-width=".5"/><circle cx="82" cy="34.6" r="2.4" fill="#f7f6ee" stroke="#c9c6b6" stroke-width=".5"/>';
+    // the star, with a soft glow
+    t += '<circle cx="' + cx + '" cy="10" r="11" fill="url(#slevst)"/>';
+    t += '<path d="M132 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#f4c247" stroke="#c9952a" stroke-width=".8" stroke-linejoin="round"/>';
+    var m = "";
     return (boxScene = '<svg class="sl-ev-b-scene" viewBox="0 0 180 106" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">' + t + m + pile + "</svg>");
   }
   function boxGiftsSvg() { return boxGifts || (boxGifts = gifts("sl-ev-b-gifts", 110, [[4, 26, 18, 7, "r", null, 1], [7, 15, 11, 5, "o", 0], [36, 16, 13, 5, "w"], [56, 20, 26, 7, "G"], [82, 16, 10, 5, "o"]])); }
