@@ -19,7 +19,8 @@ let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const PRO = ['inland-taipan-oxyuranus-microlepidotus', 'green-tree-python-morelia-viridis', 'gaboon-viper-bitis-gabonica',
   'california-kingsnake-lampropeltis-californiae', 'smooth-green-snake-opheodrys-vernalis'];
-const PLAIN = 'puff-adder-bitis-arietans', NOPHOTO = 'aceh-wolf-snake-lycodon-sidiki';
+// (PLAIN was the Puff Adder; its iNaturalist photo is CC BY-SA, hidden since the Dec 2026 photo licence rule - the Common Death Adder's is CC BY)
+const PLAIN = 'common-death-adder-acanthophis-antarcticus', NOPHOTO = 'aceh-wolf-snake-lycodon-sidiki';
 const EV = ['Verified individual record', 'Published maximum', 'Typical range', 'Estimated', 'Unverified claim'];
 async function open(browser, url, phone, dark) {
   const ctx = await browser.newContext(Object.assign(phone ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 900 } }, { colorScheme: dark ? 'dark' : 'light' }));

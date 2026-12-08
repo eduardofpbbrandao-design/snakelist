@@ -217,7 +217,9 @@ async function exifJpeg(p) {
     await p.click('#sj-maplist [data-open="inat:7001"]'); await p.waitForSelector('.sj-det');
     const det = await p.evaluate(() => ({ t: document.querySelector('.sj-det').textContent, href: (document.querySelector('.sj-det a[href*="inaturalist.org/observations/"]') || {}).href || '' }));
     ok(/iNaturalist observation/.test(det.t) && /iNaturalist: Needs ID/.test(det.t) && /Not a SnakeList verification/.test(det.t), 'an iNaturalist observation is labelled as such, with ITS grade, and says it is not a SnakeList verification', 13);
-    ok(/\(c\) Ana Silva/.test(det.t) && det.href === 'https://www.inaturalist.org/observations/7001', 'it keeps the photographer\'s credit and links to the original observation', 13);
+    // (photo licence rule, Dec 2026: the fixture's photo is CC BY-NC and the record has no open licence - so no photo, no
+    // photographer credit line, only basic facts, and always the link back to the original observation)
+    ok(!/\(c\) Ana Silva/.test(det.t) && /Only basic facts/.test(det.t) && det.href === 'https://www.inaturalist.org/observations/7001', 'a CC BY-NC photo is not shown, the record keeps basic facts and links to the original observation', 13);
     await shot(p, 'desk-inat');
     await p.click('.sj-favw'); await p.keyboard.press('Escape');
     // ---- favourites tab

@@ -13,6 +13,11 @@ Commercial-OK: CC0, public domain, CC BY, CC BY-SA (credit given). Not OK: any N
 (SnakeList crops every photo, so it is never used unmodified), all rights reserved, or an unknown licence -
 unless the photographer has given SnakeList permission (then "permission": "granted <date>" in
 data/photo-permissions.json makes it OK).
+
+Since Dec 2026 each record also carries the licence rule's verdict (tools/licence/policy.py: iNaturalist photos only CC0 /
+CC BY) and the fields every photo needs: photoId, sourceUrl, creator, licenceCode, licenceVersion, licenceUrl, checked,
+modifications, status, shown. Hidden photos (#photo-index "hidden") are listed too, with shown = false; also the whole
+opening-photo pool and the family chips' photos.
 """
 import json, os, re
 
@@ -50,9 +55,38 @@ def source_of(url):
 
 
 def main():
+    import datetime, sys
+    sys.path.insert(0, os.path.join(ROOT, "tools", "licence"))
+    import policy as POL
     app = open(APP, encoding="utf-8").read()
-    D = json.loads(re.search(r'<script type="application/json" id="photo-index">(.*?)</script>', app, re.S).group(1))["items"]
+    PI = json.loads(re.search(r'<script type="application/json" id="photo-index">(.*?)</script>', app, re.S).group(1))
+    D = dict(PI["items"]); D.update(PI.get("hidden", {}))
     perm = json.load(open(PERM, encoding="utf-8")) if os.path.exists(PERM) else {}
+    perm_sp, perm_ph = POL.granted_permissions()
+    # the date each photo's licence was last checked: from the audit (tools/licence/audit_photos.py) when it has one
+    AUD = os.path.join(ROOT, "docs", "licence", "photo-audit.json")
+    checked = {}
+    if os.path.exists(AUD):
+        for r in json.load(open(AUD, encoding="utf-8")).get("photos", []):
+            if r.get("checked"): checked[(r.get("kind"), r.get("species"))] = (r["checked"], r.get("checkedBy", ""))
+    today = datetime.date.today().isoformat()
+    cm = re.search(r"var CLEANED = (\{.*?\});", app)
+    cleaned = set(re.findall(r'"(\d+-\d+)": 1', cm.group(1))) if cm else set()
+
+    def fields(rec, kind, sid, src, lic, url, creator, pid="", obs="", mods=POL.MODS_TILE, perm_row=None):
+        code, ver = POL.norm(lic)
+        how = "stored"
+        if src == "iNaturalist": ver, how = POL.inat_version(code, ver)
+        elif not ver and code.startswith("cc-by"): how = "version not recorded at import - check the source"
+        st, why = POL.decide(src, code, perm_row)
+        ck = checked.get((kind, sid))
+        rec.update({"photoId": pid or None, "sourceUrl": url or None, "observationUrl": obs or None, "creator": creator or None,
+                    "licenceCode": code, "licenceVersion": ver, "versionFrom": how, "licenceLabel": POL.label(code, ver),
+                    "licenceUrl": POL.deed(code, ver) or None, "modifications": mods,
+                    "checked": ck[0] if ck else today, "checkedBy": ck[1] if ck else "stored metadata (import record)",
+                    "status": st, "statusReason": why, "shown": st.startswith("allowed")})
+        return rec
+
     photos = []
     for sid in sorted(D):
         v = D[sid]
@@ -72,32 +106,44 @@ def main():
             rec["permission"] = p.get("permission", "needed")
             if p.get("observation"): rec["observation"] = p["observation"]
             if p.get("login"): rec["login"] = p["login"]
+        fields(rec, "species", sid, rec["source"], lic, url, rec["author"], pid, p.get("observation", ""),
+               POL.MODS_CLEANED if "%d-%d" % (v[0], v[1]) in cleaned else POL.MODS_TILE, perm_ph.get(pid) or perm_sp.get(sid))
         photos.append(rec)
-    hero_src, stem = {}, None
-    cp = os.path.join(ROOT, "species-photos", "hero", "CREDITS.txt")
-    for line in open(cp, encoding="utf-8") if os.path.exists(cp) else []:
-        sm = re.match(r"^([a-z-]+)-\{", line)
-        if sm: stem = sm.group(1)
-        um = re.match(r"^\s*Source:\s*(https?://\S+)", line)
-        if um and stem: hero_src[stem] = um.group(1); stem = None
-    m = re.search(r"window\.SL_HERO_PHOTOS = (\[.*?\]);\s*\n", app)
-    for h in json.loads(m.group(1)) if m else []:
-        cr = re.sub(r"^Photo:\s*", "", h[5] or "")
-        src = re.search(r"\(([^()]*)\)\s*$", cr)
-        cr2 = cr[: src.start()].strip() if src else cr
-        lic = licence_of(cr2)
-        ok = commercial_ok(lic)
-        rec = {"species": h[2].lower().replace(" ", "-"), "kind": "opening", "file": "species-photos/hero/%s-*.webp" % h[0],
-               "source": src.group(1) if src else "unknown", "url": hero_src.get(h[0], ""), "author": author_of(cr2) if cr2 else "unknown",
-               "licence": lic or "unknown", "commercialOK": ok}
-        if not ok: rec["permission"] = (perm.get("hero:" + h[0]) or {}).get("permission", "needed")
+    # the opening photos: the whole curated pool (data/hero-pool.json) - the live rotation is the allowed part of it
+    pool = json.load(open(os.path.join(ROOT, "data", "hero-pool.json"), encoding="utf-8"))["photos"]
+    for h in pool:
+        lic = h.get("licence", "")
+        src = POL.source_of(h.get("source", ""))
+        rec = {"species": h["species"], "kind": "opening", "file": "species-photos/hero/%s-*.webp" % h["id"],
+               "source": src, "url": h.get("source", ""), "author": h.get("author", ""), "licence": lic or "unknown",
+               "commercialOK": commercial_ok(lic)}
+        om = re.search(r"/observations/(\d+)", h.get("source", "")); pm = re.search(r"/photos/(\d+)", h.get("source", ""))
+        fields(rec, "opening", h["species"], src, lic, h.get("source", ""), h.get("author", ""), pm.group(1) if pm else "",
+               h["source"] if om else "", "Cropped and resized (full-screen opening crop)", perm_sp.get("hero:" + h["id"]))
+        rec["inLiveRotation"] = bool(h.get("inLiveRotation")) and rec["shown"]
+        photos.append(rec)
+    # the family chips' small photos (#family-photos in the app; the hidden ones in data/licence/hidden-family-photos.json)
+    fam = json.loads(re.search(r'<script type="application/json" id="family-photos">(.*?)</script>', app, re.S).group(1))
+    fhp = os.path.join(ROOT, "data", "licence", "hidden-family-photos.json")
+    if os.path.exists(fhp): fam.update(json.load(open(fhp, encoding="utf-8")).get("photos", {}))
+    for f in sorted(fam):
+        bm = re.match(r"^\(c\)\s*(.*?),\s*(CC[^,]*|public domain),\s*via iNaturalist\s*$", fam[f].get("by", ""), re.I)
+        who, lic = (bm.group(1), bm.group(2)) if bm else (fam[f].get("by", ""), "")
+        rec = {"species": "family:" + f, "kind": "family-chip", "source": "iNaturalist", "url": "", "author": who,
+               "licence": lic or "unknown", "commercialOK": commercial_ok(lic)}
+        fields(rec, "family-chip", "family:" + f, "iNaturalist", lic, "", who, "", "", "Cropped and resized (chip background)", perm_sp.get("family:" + f))
         photos.append(rec)
     n_ok = sum(1 for p in photos if p["commercialOK"])
-    out = {"about": "Every photo SnakeList shows and whether its licence allows use on a site with ads. "
-                    "commercialOK: CC0 / public domain / CC BY / CC BY-SA (with credit), or the photographer's permission. "
-                    "Written by tools/photo_licences.py from the photo index; photos still waiting for permission are in "
-                    "docs/PHOTO-PERMISSIONS.md.",
-           "counts": {"photos": len(photos), "commercialOK": n_ok, "needPermission": len(photos) - n_ok},
+    n_shown = sum(1 for p in photos if p["shown"])
+    out = {"about": "Every built-in photo SnakeList has, with its licence and whether it is shown. The rule (tools/licence/policy.py): "
+                    "an iNaturalist photo is shown only when its licence is CC0 or CC BY (or a permission is recorded in "
+                    "docs/PHOTO-PERMISSIONS.md); other sources: CC0 / public domain / CC BY / CC BY-SA. status: allowed | "
+                    "allowed-permission | disallowed | review (hidden until checked); shown = status is allowed*. "
+                    "Per photo: photoId, sourceUrl, creator, licenceCode / licenceVersion / licenceUrl (deed), checked (date) + "
+                    "checkedBy, modifications. commercialOK is the older ads rule (kept for tools/add_adsense.py and others). "
+                    "Written by tools/photo_licences.py; tools/licence/apply_policy.py hides what is not shown.",
+           "counts": {"photos": len(photos), "shown": n_shown, "hidden": len(photos) - n_shown,
+                      "commercialOK": n_ok, "needPermission": len(photos) - n_ok},
            "photos": photos}
     # one photo per line: small, and easy to read and diff
     head = json.dumps({k: v for k, v in out.items() if k != "photos"}, ensure_ascii=False)[:-1]

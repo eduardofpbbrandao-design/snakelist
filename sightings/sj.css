@@ -146,6 +146,7 @@ html[data-sl-theme="dark"] .sj-mapbox:not(.sj-shared) svg path { fill: #2f6a4c; 
 .sj-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 6px; }
 .sj-credit { font-size: 12px; color: var(--text-muted); margin: 14px 2px 0; max-width: 820px; } .sj-credit a { color: inherit; }
 .sj-credit-s { font-size: 10.5px; color: var(--text-muted); }
+.sj-credit-d a, .sj-credit-s a { color: inherit; text-decoration: underline; text-underline-offset: 2px; } /* (photo licence credits: the source and the licence deed) */
 
 /* ---- favourites */
 .sj-favgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }

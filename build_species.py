@@ -4,6 +4,7 @@ file, so the pages always match the checklist. Called by build-site.py.
 """
 import json, re, html as H, os, base64, unicodedata, datetime
 import sys as _sys_e; _sys_e.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools")); import etymology as ETY  # where the names come from
+_sys_e.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "licence"))  # policy.py (photo licences)
 
 SITE = "https://snakelist.com/"
 FX_CSS = FX_JS = ""  # v5.78: filled in by build() from the app (the site-wide button hover)
@@ -140,6 +141,7 @@ def site_footer(rel, note=""):
             '<a href="%sabout-snakelist.html">About SnakeList</a><a href="%sabout.html">About creator</a><a href="%sprivacy.html">Privacy</a><a href="%sterms.html">Terms</a><a href="%sspecies/photo-credits.html">Photo credits</a></p>%s</footer>') % (
         rel, rel, rel, rel, rel, rel, rel, rel, rel, rel, ('<p class="sl-fnote">%s</p>' % note) if note else "")
 # Creative Commons licences, each linked to its official deed (the attribution the licences ask for)
+HIDDEN_PHOTOS = {}
 def lic_url(lic):
     l = (lic or "").upper().replace("CC-", "CC ").strip()
     if l == "CC0": return "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -148,6 +150,22 @@ def lic_url(lic):
 def lic_link(lic):
     l = (lic or "").replace("CC-", "CC ").strip(); u = lic_url(l)
     return ('<a href="%s" rel="license noopener">%s</a>' % (u, H.escape(l))) if u else H.escape(l)
+# photo licence rule (tools/licence/policy.py): the compact credit every shown photo carries -
+# Photo: <creator> · <source, linked> · <licence + version, linked to its deed> · <what SnakeList changed>
+import policy as LICP  # (tools/licence is on the path: see the import just below the module docstring)
+def photo_credit(p, mods="Cropped"):
+    who, _, lic = p[2].rpartition(", ")
+    if not who: who, lic = p[2], ""
+    pid = p[4].split(".")[0] if len(p) >= 5 and p[4] else ""
+    url = "https://www.inaturalist.org/photos/%s" % pid if pid.isdigit() else (p[5] if len(p) >= 6 and p[5] else "")
+    src = LICP.source_of(url) if url else "source not recorded"
+    code, ver = LICP.norm(lic)
+    if src == "iNaturalist": ver = LICP.inat_version(code, ver)[0]
+    lab, d = LICP.label(code, ver), LICP.deed(code, ver)
+    parts = ["Photo: " + H.escape(who), ('<a href="%s" rel="noopener">%s</a>' % (H.escape(url), H.escape(src))) if url else H.escape(src),
+             ('<a href="%s" rel="license noopener">%s</a>' % (d, H.escape(lab))) if d else H.escape(lab)]
+    if mods: parts.append(mods)
+    return " &middot; ".join(parts)
 def src_link(p, word):
     """the link to where a photo came from: its iNaturalist photo, or the source stored with it"""
     pid = p[4].split(".")[0] if len(p) >= 5 and p[4] else ""
@@ -389,6 +407,7 @@ def build(app):
     os.makedirs(OUT, exist_ok=True)
     jget = lambda i: json.loads(re.search(r'<script type="application/json" id="%s">(.*?)</script>' % i, app, re.S).group(1))
     photos = jget("photo-index")
+    HIDDEN_PHOTOS.clear(); HIDDEN_PHOTOS.update(photos.get("hidden", {}))  # (photos whose licence SnakeList may not use: never shown)
     rarity = jget("rarity-data")
     hab = jget("habitat-data")
     iso = json.loads(re.search(r"var ISO = (\{.*?\});", app).group(1))
@@ -1361,20 +1380,19 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             hy = HEADY.get("%d-%d" % (p[0], p[1]))
             hero_cls = "fg-wide" if wide else "fg-split"
             ph = ('<figure class="sp-photo fg-ph"><img src="%s"%s data-fb="../species-photos/t/%d-%d.webp" alt="%s" width="%d" height="%d" fetchpriority="high" decoding="async"%s>'
-                  '<figcaption>Photo &copy; %s%s%s</figcaption></figure>') % (
+                  '<figcaption>%s</figcaption></figure>') % (
                 esc(photo), (' srcset="%s 500w, %s 1024w" sizes="(min-width:1140px) 1088px, 100vw"' % (esc(photo), esc(big))) if wide else "",
                 p[0], p[1], esc("Photo of %s" % ((nm + " (" + sci + ")") if not c["is_sci"] else sci)),
                 1024 if wide else 540, 683 if wide else 360,
                 (' style="object-position:50%% %d%%"' % round(min(max(hy, 0.12), 0.88) * 100)) if hy is not None else "",
-                esc(who), (", " + lic_link(lic)) if lic else "",
-                (' &middot; cropped &middot; ' + lk) if lk else "")
+                photo_credit(p))
         elif p:
             hero_cls = "fg-split"
             ph = '<figure class="sp-photo"><div class="sp-sprite" role="img" aria-label="%s" style="%s"></div><figcaption>%s</figcaption></figure>' % (esc("Illustration of " + label), sprite(c), esc(p[2]))
         else:
             hero_cls = "fg-none"
             ph = ('<figure class="sp-photo sp-nophoto fg-noph"><div><svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M4 28c14 0 14-16 28-16s14 16 28 16 14-16 28-16 14 10 24 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="113" cy="20" r="1.6" fill="currentColor"/></svg>'
-                  '<b>No photo of this snake yet</b><span>SnakeList only shows photos it can credit to the photographer under an open licence.</span>'
+                  '<b>No openly licensed photo yet</b><span>SnakeList only shows photos it can credit to the photographer under an open licence (on iNaturalist: CC0 or CC BY).</span>'
                   # v6.79 (Eduardo, 8 Dec): a button to send a photo to the creator (the page's Report form, filled in for this snake)
                   '<button type="button" class="fg-sendph" data-name="%s">Have a photo? Send it to SnakeList</button></div></figure>') % esc(label)
         if c["fossil"]: hero_cls = "fg-fossil"
@@ -1558,8 +1576,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                     'data (names, family, venom, and the countries, states and provinces where it is recorded).</p>')
         if photo and not c["fossil"]:
             w3, _, l3 = p[2].rpartition(", ")
-            src += '<p><b>Photo:</b> &copy; %s, used under %s; cropped and resized by SnakeList. <a href="photo-credits.html#%s">All photo credits</a>.</p>' % (
-                esc(w3 or p[2]), lic_link(l3) if w3 else "its Creative Commons licence", esc(c["id"]))
+            src += '<p>%s and resized. <a href="photo-credits.html#%s">All photo credits</a>.</p>' % (photo_credit(p), esc(c["id"]))
         if not c["fossil"]:
             g0, _, s0 = sci.partition(" ")
             src += ('<h3>Look it up</h3><p class="sp-links"><a href="https://reptile-database.reptarium.cz/species?genus=%s&amp;species=%s" rel="noopener">The Reptile Database</a>'
@@ -1839,7 +1856,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                 pro_ctx = {"c": c, "kw": kw, "data": PD, "slugify": slugify, "page_name": page_name, "tile_of": tile_of, "by_id": BY_ID, "by_family": by_family,
                            "photo_html": ph, "auth_short": auth_short if auth else "", "map_q": esc(quote(sci)) if c["countries"] else "",
                            "map_html": MAP_TPL.format(**kw), "size_ruler": size_ruler(c), "m3": m3, "m3_reviewed": bool(mp and not mp.get("auto")),
-                           "photo_credit": ('&copy; %s; cropped and resized by SnakeList. <a href="photo-credits.html#%s">All photo credits</a>.' % (esc(_p[2]), c["id"])) if photo and _p else "No licensed photo yet."}
+                           "photo_credit": ('%s and resized. <a href="photo-credits.html#%s">All photo credits</a>.' % (photo_credit(_p), c["id"])) if photo and _p else "No openly licensed photo yet."}
                 page = (head + kw["site_head"] + "\n" + species_pro.render(pro_ctx) + "\n" + kw["site_foot"] +
                         '\n<script src="sp.js" defer></script><script src="wd.js" defer></script><script src="pro.js" defer></script>\n</body></html>\n')
         pd = dates.get(page_name(c), page, json.dumps([c, info, IST, FI, PB, G, AUTH.get(c["id"]), MODELS.get(c["id"]), [x["id"] for x in rel_g + rel_f], pub_missing, st_rows, cities],
@@ -1934,8 +1951,11 @@ def credits_page(cards, esc):
         who, _, lic = p[2].rpartition(", ")
         if not who: who, lic = p[2], ""
         orig = src_link(p, "original") or "&ndash;"
-        rows.append('<tr id="%s"><td><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-            esc(c["id"]), page_name(c), esc(c["name"]), esc(who), lic_link(lic), orig))
+        code, ver = LICP.norm(lic)
+        if p[4:5] and p[4]: ver = LICP.inat_version(code, ver)[0]
+        lab, d = LICP.label(code, ver), LICP.deed(code, ver)
+        rows.append('<tr id="%s"><td><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s &middot; cropped</td></tr>' % (
+            esc(c["id"]), page_name(c), esc(c["name"]), esc(who), ('<a href="%s" rel="license noopener">%s</a>' % (d, esc(lab))) if d else esc(lab), orig))
     fam = json.loads(re.search(r'<script type="application/json" id="family-photos">(.*?)</script>', APP[0], re.S).group(1))
     frows = []
     for f, v in sorted(fam.items()):
@@ -1953,7 +1973,8 @@ def credits_page(cards, esc):
 %s
 <main class="sp-main"><nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../">SnakeList</a> &rsaquo; <a href="./">All species</a> &rsaquo; <span aria-current="page">Photo credits</span></nav>
 <h1>Photo credits</h1>
-<p>Every snake photo on SnakeList was taken by the person named below and is used under the Creative Commons licence <em>they</em> chose for it. SnakeList is free, has no ads and makes no money from these photos.</p>
+<p>Every snake photo on SnakeList was taken by the person named below and is used under the Creative Commons licence <em>they</em> chose for it. SnakeList does not own these photos and is not endorsed by their photographers.</p>
+<p>Photos from iNaturalist are shown only when their photographer chose <b>CC0</b> or <b>CC BY</b> (iNaturalist links these to the CC0 1.0 and CC BY 4.0 deeds). %s other photos SnakeList had are not shown, because their licence does not allow it (for example &ldquo;non-commercial&rdquo; or &ldquo;share-alike&rdquo;); those species show &ldquo;No openly licensed photo yet&rdquo; until an openly licensed photo or the photographer&rsquo;s permission is found.</p>
 <p>To fit SnakeList, each photo is <b>cropped and resized</b>; nothing else about it is changed. The &ldquo;original&rdquo; link opens the photo as the photographer shared it (on iNaturalist, where each of these photos has its own page and licence).</p>
 <p>Photos marked &ldquo;No Derivatives&rdquo; (ND) are not used, because cropping counts as changing a photo. The %s fossil snakes are shown with SnakeList&rsquo;s own illustrations, as no photo of them can exist.</p>
 <p class="sp-note">If you took one of these photos and want the credit changed or the photo removed, contact SnakeList through the <a href="../about.html">About creator</a> page and it will be done.</p>
@@ -1967,7 +1988,7 @@ def credits_page(cards, esc):
 <script>(function(){var q=document.getElementById('pc-q'),r=[].slice.call(document.querySelectorAll('#pc-t tbody tr')),t;r.forEach(function(e){e._t=e.textContent.toLowerCase()});
 q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){var v=q.value.trim().toLowerCase();r.forEach(function(e){e.hidden=v&&e._t.indexOf(v)<0})},120)})})();</script>
 </body></html>
-""" % (SITE, site_header("../", "species"), ill, "{:,}".format(len(rows)), "".join(rows), len(frows), "".join(frows), site_footer("../"))
+""" % (SITE, site_header("../", "species"), "{:,}".format(len(HIDDEN_PHOTOS)), ill, "{:,}".format(len(rows)), "".join(rows), len(frows), "".join(frows), site_footer("../"))
     html = html.replace('<link rel="stylesheet" href="sp.css">', '<link rel="stylesheet" href="sp.css">' + DS_HEAD, 1)  # (the design preview)
     open(OUT + "/photo-credits.html", "w", encoding="utf-8").write(html)
 
@@ -2790,20 +2811,23 @@ var nf=document.querySelector('.sp-nophoto:not(.sp-fossilfig)'),sm=document.quer
 if(nf&&sm){var sci=sm.dataset.sci,API='https://api.inaturalist.org/v1/';
 function bad(u){var f='';try{f=decodeURIComponent(String(u).split('?')[0].split('/').pop())}catch(e){f=String(u)}return !u||/map|range|distrib|locat|verbreit|carte|mapa|karte|areal|zone|world|globe/i.test(f)||(/wiki(pedia|media)/.test(u)&&/\\.(svg|png|gif)\\b/i.test(f))}
 function J(u){return fetch(u).then(function(r){return r.ok?r.json():null})}
-// only photos their owners licensed for any reuse, including on a site with ads (CC0, CC BY, CC BY-SA):
-// never non-commercial (NC), no-derivatives (ND) or 'all rights reserved'
-var LIC='cc0,cc-by,cc-by-sa';
-// the credit in English whatever language the photographer uses iNaturalist in: their name and the licence
-function cred(ph,who){var l=String(ph.license_code||'').toUpperCase().replace(/^CC-/,'CC ');return (ph.attribution_name||who||'iNaturalist user')+(l?', '+l:'')}
+// photo licence rule (tools/licence/policy.py): only iNaturalist photos licensed CC0 or CC BY - never NC, SA, ND,
+// 'all rights reserved' or no licence
+var LIC='cc0,cc-by';
+function okLic(c){c=String(c||'').toLowerCase();return c==='cc0'||c==='cc-by'}
+// the credit: Photo: <creator> · iNaturalist (the observation) · CC BY 4.0 (its deed) - iNaturalist's codes are its 4.0 deeds (CC0 1.0)
+function cred(ph,who,obs){var c=String(ph.license_code||'').toLowerCase(),f=document.createDocumentFragment(),a=function(h,t,r){var e=document.createElement('a');e.href=h;e.textContent=t;e.rel=r||'noopener';return e},T=function(t){f.appendChild(document.createTextNode(t))};
+T('Photo: '+(ph.attribution_name||who||'iNaturalist user')+' · ');f.appendChild(a(obs,'iNaturalist'));T(' · ');
+f.appendChild(c==='cc0'?a('https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0','license noopener'):a('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0','license noopener'));T(' · Resized');return f}
 function show(url,credit,via){if(!url||bad(url))return false;var f=document.createElement('figure');f.className='sp-photo';
-var i=new Image();i.src=url;i.alt='Photo of '+sci;i.width=500;i.height=333;var c=document.createElement('figcaption');c.textContent='Photo: '+credit+', via '+via;
+var i=new Image();i.src=url;i.alt='Photo of '+sci;i.width=500;i.height=333;var c=document.createElement('figcaption');c.appendChild(credit);
 f.appendChild(i);f.appendChild(c);nf.replaceWith(f);return true}
 J(API+'taxa?per_page=10&is_active=true&q='+encodeURIComponent(sci)).then(function(d){
 var t=d&&(d.results||[]).filter(function(x){return (x.name||'').toLowerCase()===sci.toLowerCase()})[0];
 return (t?J(API+'observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license='+LIC+'&taxon_id='+t.id):Promise.resolve(null)).then(function(o){
 // (photos SnakeList took out on purpose - eating, dead or hurt - are never found again: NOSHOW, tools/photo-audit.md)
-var NOSHOW={"686444096": 1, "361861740": 1, "469163756": 1, "413023143": 1, "446866738": 1, "59701035": 1, "393889698": 1};var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&x.photos[0].license_code&&!NOSHOW[x.photos[0].id]})[0];
-if(r&&show(r.photos[0].url.replace('/square.','/medium.'),cred(r.photos[0],r.user&&(r.user.name||r.user.login)),'iNaturalist'))return true;
+var NOSHOW={"686444096": 1, "361861740": 1, "469163756": 1, "413023143": 1, "446866738": 1, "59701035": 1, "393889698": 1};var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&okLic(x.photos[0].license_code)&&!NOSHOW[x.photos[0].id]})[0];
+if(r&&show(r.photos[0].url.replace('/square.','/medium.'),cred(r.photos[0],r.user&&(r.user.name||r.user.login),r.uri||'https://www.inaturalist.org/observations/'+r.id),'iNaturalist'))return true;
 // photo pass (Nov 2026): no fallback to iNaturalist's species photo or Wikipedia's picture - for rare species those were
 // often a dead or preserved (museum) snake; an honest "no photo" is better than a dead snake
 return false})}).catch(function(){})}

@@ -17,10 +17,14 @@ For every row this:
   * a replacement keeps the species' photo slot; an addition takes a free slot
   * a cropped photo is added to the "cleaned" list, so SnakeList always shows its own copy (without the
     printed name), never the original
-Then run python3 build-site.py to rebuild the pages.
+A row whose licence the rule in tools/licence/policy.py does not allow (iNaturalist: only CC0 / CC BY, unless
+permission is recorded in docs/PHOTO-PERMISSIONS.md) is refused and reported, never imported.
+Then run python3 tools/photo_licences.py and python3 build-site.py to rebuild the pages.
 """
 import csv, json, os, re, subprocess, sys
 from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "licence"))
+import policy as LICP  # the photo licence rule: an iNaturalist photo must be CC0 or CC BY (or have recorded permission)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "snakelist-synced.html")
@@ -81,7 +85,9 @@ def main():
     m = re.search(r'(<script type="application/json" id="photo-index">)(.*?)(</script>)', app, re.S)
     D = json.loads(m.group(2)); items = D["items"]
     cards = set(re.findall(r'<div class="card[^"]*" data-id="([^"]+)"', app))
-    used = {(v[0], v[1]) for v in items.values()}
+    # (hidden photos keep their slots too: their files are never overwritten - see tools/licence/apply_policy.py)
+    used = {(v[0], v[1]) for v in list(items.values()) + list(D.get("hidden", {}).values())}
+    perm_sp, perm_ph = LICP.granted_permissions()
     free = [(s, n) for s in range(0, 10000) for n in range(D["cols"] * D["rows"]) if (s, n) not in used]
     cleaned_new, report, sheets = [], [], {}
     for r in rows:
@@ -103,6 +109,12 @@ def main():
             for v in [r.get(k, "") for k in r if "photo" in k.lower() and "http" in (r.get(k) or "")]: src = v.strip(); break
         ext = ext_on_inat(pm.group(1)) if pm else None
         lic = licence(r["license"])
+        # the licence rule: refuse a photo SnakeList may not show (never imported, so nothing has to be hidden later)
+        code, _ver = LICP.norm(lic)
+        srcname = "iNaturalist" if pm else LICP.source_of(src)
+        status, why = LICP.decide(srcname, code, perm_ph.get(pm.group(1)) if pm else perm_sp.get(sid))
+        if not status.startswith("allowed"):
+            report.append("REFUSED %s: %s (%s)" % (sci, why, status)); continue
         credit = "%s, %s" % (who_of(r["credit"]), lic) if lic else who_of(r["credit"])
         band = 0.2  # the card's strip sits in the middle of the photo
         entry = [sheet, n, credit, band, "%s.%s" % (pm.group(1), ext)] if ext else [sheet, n, credit, band, "", src]

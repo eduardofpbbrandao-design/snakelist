@@ -174,7 +174,7 @@ async function route(r) {
     await closeView(p);
     await cvClick(p, dot.x, dot.y); await p.waitForTimeout(700);
     const t = await panelText(p), im = await panelImgs(p);
-    const okRec = (await cardId(p)) === dot.id && t.includes('Observer ' + dot.id) && im.length === 1 && im[0].includes('/photos/' + dot.id + '-0/');
+    const okRec = (await cardId(p)) === dot.id && t.includes('Observer ' + dot.id) && im.length === 1 && im[0].includes('/photos/' + dot.id + '-1/'); // (licence rule: photo -0 is CC BY-NC, so the CC0 photo -1 is shown)
     if (okRec) good++; else console.log('   wrong panel for', dot.id, t.slice(0, 200), im);
   }
   ok(good === 3, 'each marker opens its own observation (id, observer, its own photo)');
@@ -191,8 +191,8 @@ async function route(r) {
   ok(card.links.some(l => /^See in iNaturalist/.test(l)) && await p.evaluate(() => { const a = document.querySelector('#sg-pop a.sgc-inat'); return a.target === '_blank' && /noopener/.test(a.rel) && /^https:\/\/www\.inaturalist\.org\/observations\/\d+$/.test(a.href); }),
     'card: "See in iNaturalist" opens the observation on iNaturalist in a new tab (' + card.links.join(', ') + ')');
   ok(await p.evaluate(() => !document.querySelector('#sg-pop .sgv-3d, #sg-pop .sgv-page, #sg-pop .sgv-back, #sg-undo')), 'card (L9): no Explore in 3D, no Species page, no Back button');
-  ok(/Photo © Observer \d+ · taken/.test(t1), 'card: the photo says who took it and when (A33)');
-  ok(/CC BY-NC/.test(card.shown) && /Observer/.test(card.shown) && /Place of/.test(card.shown) && /To species/.test(card.shown) && /Within about \d+ m|approximate/.test(card.shown) && /Research grade|Needs ID/.test(card.shown),
+  ok(/Photo: Observer \d+ · iNaturalist · CC0 1\.0 · taken/.test(t1), 'card: the photo says who took it, its licence and when (A33)');
+  ok(/CC0 1\.0/.test(card.shown) && !/CC BY-NC/.test(card.shown) && /Observer/.test(card.shown) && /Place of/.test(card.shown) && /To species/.test(card.shown) && /Within about \d+ m|approximate/.test(card.shown) && /Research grade|Needs ID/.test(card.shown),
     'view: photo credit, licence, place, accuracy, quality and identification shown');
   await shot(p, 'desktop-light-observation', '#globe-stage');
   // no stale record: A's full record is slow, B is quick; the view opens at once on A (from what the

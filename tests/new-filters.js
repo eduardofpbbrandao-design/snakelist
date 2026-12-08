@@ -132,7 +132,8 @@ const shownIds = (p) => p.evaluate(() => (window.SL_SHOWN_IDS || []).slice());
       await p.evaluate(() => { const sel = document.getElementById('sl-sort'); sel.value = 'default'; sel.dispatchEvent(new Event('change')); }); await p.waitForTimeout(300);
       // --- Has photo / No photos
       const hasN = await chipN(p, 'chip-hasphoto'), noN = await chipN(p, 'chip-nophoto');
-      ok(hasN > 2500 && hasN + noN === TOTAL, 'Has photo ' + hasN + ' + No photos ' + noN + ' = ' + TOTAL);
+      ok(hasN > 1500 && hasN + noN === TOTAL, // (Dec 2026 photo licence rule: only CC0 / CC BY iNaturalist photos count - about 1,780)
+         'Has photo ' + hasN + ' + No photos ' + noN + ' = ' + TOTAL);
       await tap(p, '#chip-hasphoto'); ok(await count(p) === hasN, 'Has photo filter: ' + hasN);
       await tap(p, '#chip-nophoto');
       ok(await p.evaluate(() => document.getElementById('chip-nophoto').classList.contains('active') && !document.getElementById('chip-hasphoto').classList.contains('active')), 'Has photo / No photos can\'t both be on');

@@ -132,24 +132,27 @@ def main():
         return a
 
     def fig(i, cls):
-        ok = [p for p in photos.get(i, []) if p.get("commercialOK")]
+        # photo licence rule (tools/licence/policy.py): only a photo that is shown on SnakeList (iNaturalist: CC0 / CC BY)
+        ok = [p for p in photos.get(i, []) if p.get("kind", "species") == "species" and p.get("shown", p.get("commercialOK"))]
         if not ok:
-            errors.append("no photo with a commercial-use licence for: " + i); return ""
+            # (the figure is left out rather than showing a photo SnakeList may not use; see docs/licence/PHOTO-AUDIT.md)
+            print("build_about_snakes: no openly licensed photo for %s - its figure is left out" % i); return ""
         p = ok[0]
         if not os.path.exists(os.path.join(ROOT, p["tile"])):
             errors.append("photo file missing: " + p["tile"]); return ""
         pg = page_of(i)
         name = html.escape(cards.get(i, {}).get("name") or sci(i))
-        lic = p.get("licence", "")
+        lic = p.get("licenceLabel") or p.get("licence", "")
         base = re.sub(r"\s*[\d.]+$", "", lic)
-        lic_html = '<a href="%s" rel="license noopener">%s</a>' % (LIC_URL[base], html.escape(lic)) if base in LIC_URL else html.escape(lic)
+        lic_url = p.get("licenceUrl") or LIC_URL.get(base)
+        lic_html = '<a href="%s" rel="license noopener">%s</a>' % (lic_url, html.escape(lic)) if lic_url else html.escape(lic)
         src_name = "iNaturalist" if "inaturalist" in p.get("url", "") else ("Wikimedia Commons" if "wikimedia" in p.get("url", "") else "source")
         used_photos.append((i, name, p))
         alt = "%s (%s)" % (cards.get(i, {}).get("name") or sci(i), sci(i))
         return ('<figure class="as-ph %s"><img src="../%s" alt="%s" width="540" height="360" loading="lazy" decoding="async">'
                 '<figcaption><a class="as-ph-name" href="../species/%s"><b>%s</b> <i>%s</i></a>'
-                '<span class="as-cr">Photo: %s, %s, <a href="%s" rel="noopener">%s</a></span></figcaption></figure>') % (
-            cls, p["tile"], html.escape(alt), pg, name, sci(i), html.escape(p.get("author") or "unknown"), lic_html, html.escape(p.get("url", "")), src_name)
+                '<span class="as-cr">Photo: %s · <a href="%s" rel="noopener">%s</a> · %s · Cropped</span></figcaption></figure>') % (
+            cls, p["tile"], html.escape(alt), pg, name, sci(i), html.escape(p.get("creator") or p.get("author") or "unknown"), html.escape(p.get("url", "")), src_name, lic_html)
 
     def ref(key):
         if key not in SOURCES:

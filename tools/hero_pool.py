@@ -12,6 +12,8 @@ PAGE = "snakelist-synced.html"
 pool = json.load(open(POOL, encoding="utf-8"))["photos"]
 rows = []
 for p in pool:
+    # photo licence rule (tools/licence/apply_policy.py writes licenceStatus): a photo that is not allowed stays out
+    if not str(p.get("licenceStatus", "allowed")).startswith("allowed"): continue
     o = {"pm": p["crop"]["phone"], "fo": p["focal"]}
     if "logo" in p: o["lg"] = p["logo"]
     if "logoUpright" in p: o["lgm"] = p["logoUpright"]

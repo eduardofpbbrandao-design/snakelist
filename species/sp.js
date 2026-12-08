@@ -131,20 +131,23 @@ var nf=document.querySelector('.sp-nophoto:not(.sp-fossilfig)'),sm=document.quer
 if(nf&&sm){var sci=sm.dataset.sci,API='https://api.inaturalist.org/v1/';
 function bad(u){var f='';try{f=decodeURIComponent(String(u).split('?')[0].split('/').pop())}catch(e){f=String(u)}return !u||/map|range|distrib|locat|verbreit|carte|mapa|karte|areal|zone|world|globe/i.test(f)||(/wiki(pedia|media)/.test(u)&&/\.(svg|png|gif)\b/i.test(f))}
 function J(u){return fetch(u).then(function(r){return r.ok?r.json():null})}
-// only photos their owners licensed for any reuse, including on a site with ads (CC0, CC BY, CC BY-SA):
-// never non-commercial (NC), no-derivatives (ND) or 'all rights reserved'
-var LIC='cc0,cc-by,cc-by-sa';
-// the credit in English whatever language the photographer uses iNaturalist in: their name and the licence
-function cred(ph,who){var l=String(ph.license_code||'').toUpperCase().replace(/^CC-/,'CC ');return (ph.attribution_name||who||'iNaturalist user')+(l?', '+l:'')}
+// photo licence rule (tools/licence/policy.py): only iNaturalist photos licensed CC0 or CC BY - never NC, SA, ND,
+// 'all rights reserved' or no licence
+var LIC='cc0,cc-by';
+function okLic(c){c=String(c||'').toLowerCase();return c==='cc0'||c==='cc-by'}
+// the credit: Photo: <creator> · iNaturalist (the observation) · CC BY 4.0 (its deed) - iNaturalist's codes are its 4.0 deeds (CC0 1.0)
+function cred(ph,who,obs){var c=String(ph.license_code||'').toLowerCase(),f=document.createDocumentFragment(),a=function(h,t,r){var e=document.createElement('a');e.href=h;e.textContent=t;e.rel=r||'noopener';return e},T=function(t){f.appendChild(document.createTextNode(t))};
+T('Photo: '+(ph.attribution_name||who||'iNaturalist user')+' · ');f.appendChild(a(obs,'iNaturalist'));T(' · ');
+f.appendChild(c==='cc0'?a('https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0','license noopener'):a('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0','license noopener'));T(' · Resized');return f}
 function show(url,credit,via){if(!url||bad(url))return false;var f=document.createElement('figure');f.className='sp-photo';
-var i=new Image();i.src=url;i.alt='Photo of '+sci;i.width=500;i.height=333;var c=document.createElement('figcaption');c.textContent='Photo: '+credit+', via '+via;
+var i=new Image();i.src=url;i.alt='Photo of '+sci;i.width=500;i.height=333;var c=document.createElement('figcaption');c.appendChild(credit);
 f.appendChild(i);f.appendChild(c);nf.replaceWith(f);return true}
 J(API+'taxa?per_page=10&is_active=true&q='+encodeURIComponent(sci)).then(function(d){
 var t=d&&(d.results||[]).filter(function(x){return (x.name||'').toLowerCase()===sci.toLowerCase()})[0];
 return (t?J(API+'observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license='+LIC+'&taxon_id='+t.id):Promise.resolve(null)).then(function(o){
 // (photos SnakeList took out on purpose - eating, dead or hurt - are never found again: NOSHOW, tools/photo-audit.md)
-var NOSHOW={"686444096": 1, "361861740": 1, "469163756": 1, "413023143": 1, "446866738": 1, "59701035": 1, "393889698": 1};var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&x.photos[0].license_code&&!NOSHOW[x.photos[0].id]})[0];
-if(r&&show(r.photos[0].url.replace('/square.','/medium.'),cred(r.photos[0],r.user&&(r.user.name||r.user.login)),'iNaturalist'))return true;
+var NOSHOW={"686444096": 1, "361861740": 1, "469163756": 1, "413023143": 1, "446866738": 1, "59701035": 1, "393889698": 1};var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&okLic(x.photos[0].license_code)&&!NOSHOW[x.photos[0].id]})[0];
+if(r&&show(r.photos[0].url.replace('/square.','/medium.'),cred(r.photos[0],r.user&&(r.user.name||r.user.login),r.uri||'https://www.inaturalist.org/observations/'+r.id),'iNaturalist'))return true;
 // photo pass (Nov 2026): no fallback to iNaturalist's species photo or Wikipedia's picture - for rare species those were
 // often a dead or preserved (museum) snake; an honest "no photo" is better than a dead snake
 return false})}).catch(function(){})}

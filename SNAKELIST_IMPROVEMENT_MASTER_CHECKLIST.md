@@ -951,3 +951,13 @@ So this work stays on branch `claude/bold-ramanujan-io9p7a` (not `main`) and is 
 | OV8 | Species pages redesign + sourced content | to do (after first wave) | |
 | OV9 | All other pages inspected + fixed | to do (after first wave) | |
 | OV10 | 3D accuracy | to do (later) | |
+
+## 8 Dec - Photo licences (LC rows, overhaul helper; not yet merged / versioned)
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| LC1 | iNaturalist photos only when CC0 or CC BY (unless documented permission); hide others without deleting | FUNCTIONALLY TESTED: tools/licence/policy.py + apply_policy.py; 1,269 species photos moved to "hidden" (files kept), 1,780 shown; 3 opening photos and 22 family chips out; mastigodryas-bruesi restored (now CC0 on iNaturalist) | tests/licence-photos.js all passed (desk + phone 390); docs/evidence/licence-v698 |
+| LC2 | Compact credit with source + deed links on every shown photo, no ownership/endorsement implied | FUNCTIONALLY TESTED: viewer, species pages, credits page, All About Snakes, Following, map panel, sightings preview, Sightings journal, sp.js live photo | after-*-species-credit / viewer-credit / feed-credit.jpg |
+| LC3 | Per-photo metadata (id, source, creator, licence + URL, date checked, modifications) in metadata + import scripts | DONE: data/photo-licences.json fields; tools/import_photo_batch.py refuses disallowed rows (dry-run checked) | data/photo-licences.json |
+| LC4 | Observation licence separate (non-CC0/CC BY record = minimal facts); obscured/private never precise | FUNCTIONALLY TESTED: notes hidden, coarse place, positions rounded to 0.1 deg with a note | after-*-feed-hidden.jpg |
+| LC5 | Audit script + report; API limits (1 req/s, cache, User-Agent) | DONE: tools/licence/audit_photos.py -> docs/licence/photo-audit.json + PHOTO-AUDIT.md | docs/licence/PHOTO-AUDIT.md |
+| LC6 | Quality doc incl. uncertainties | DONE | docs/quality/licence.md (24 app-style pictures of unknown origin kept for Eduardo's decision; ~1,900 iNaturalist photos verifiable only by taxon search) |
