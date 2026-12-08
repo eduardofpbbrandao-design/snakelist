@@ -773,6 +773,9 @@
      The light or the dark one is picked from the colour really behind the logo (a page in night mode, or not), and again
      when the device changes between day and night. The link, its address and its words for screen readers stay. */
   function bgDark(el) {
+    // the app says which it is (Settings > Appearance): that decides; elsewhere the colour behind the logo does
+    var th = D.documentElement.getAttribute("data-sl-theme"); if (th === "dark" || th === "light") return th === "dark";
+    if (XM.kind === "xm-app") return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);   // (its page colour is a picture over a dark base)
     for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
       var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(e).backgroundColor || "");
       if (m && (m[4] == null || +m[4] > .5)) return (.2126 * m[1] + .7152 * m[2] + .0722 * m[3]) / 255 < .45;
@@ -781,9 +784,15 @@
   }
   function wmPick(a) { var im = a.querySelector("img.xm-wm"); if (!im) return; var want = asset(bgDark(a) ? "xmas-logo-dark.svg" : "xmas-logo-light.svg"); if (im.getAttribute("src") !== want) im.src = want; }
   var wmWatch = false;
+  // (a footer comes at the very end of the page: looked at again once the page has been read in)
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { try { wordmarks(); } catch (e) {} });
+  window.addEventListener("load", function () { try { wordmarks(); } catch (e) {} });
   function wordmarks() {
-    if (XM.kind === "xm-app") return;   // the app's own big title is dressed with snow, a hat and a stocking already
-    [].slice.call(D.querySelectorAll(".site-logo, .sl-brand, .as-brand")).forEach(function (a) {
+    // (the app's own big title is dressed with snow, a hat and a stocking already: there only its footer's "SnakeList")
+    var app = XM.kind === "xm-app";
+    // (and the footers' "SnakeList · made by ..." - Eduardo: "this logo of snakelist isn't the current one")
+    [].slice.call(D.querySelectorAll(app ? "#sl-foot > a:first-child" : ".site-logo, .sl-brand, .as-brand, .sl-flogo, .as-flogo, .site-foot a.brand")).forEach(function (a) {
+      if (app || /flogo|brand/.test(a.className) && !/sl-brand|as-brand/.test(a.className)) a.classList.add("xm-wm-sm");
       if (a.querySelector("img.xm-wm")) return wmPick(a);
       [].slice.call(a.childNodes).forEach(function (n) {
         if (n.nodeType === 1) n.classList.add("xm-wm-was");

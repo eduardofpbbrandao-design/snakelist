@@ -226,6 +226,37 @@
       '<div class="sl-ev-giftrow">' + btn("l", gifts("sl-ev-gifts", 140, L)) + btn("r", gifts("sl-ev-gifts", 140, R.map(function (g) { var c = g.slice(); c[0] -= 266; return c; }))) + "</div>" +
       '<div class="sl-ev-giftrow sl-ev-giftrow-n">' + btn("l", gifts("sl-ev-gifts", 80, Ln)) + btn("r", gifts("sl-ev-gifts", 80, Rn.map(function (g) { var c = g.slice(); c[0] -= 187; return c; }))) + "</div>");
   }
+  /* v6.85 (Eduardo: "delete the festival lights on the countdown. make the presents bigger in the countdown and add more.
+     make there be a christmas tree next to the presents with a mistletoe in the countdown"): one drawing for the box's
+     bottom-right corner - a snowy Christmas tree with a gold star and baubles, a sprig of mistletoe (two pairs of leaves,
+     white berries, a red bow) hanging on a ribbon beside it, and a bigger pile of eight presents in front. */
+  var boxScene = null;
+  function sceneSvg() {
+    if (boxScene) return boxScene;
+    var pile = gifts("sl-ev-b-scene-g", 120, [[2, 30, 24, 9, "r", null, 1], [6, 18, 13, 6, "o", 0], [36, 20, 16, 7, "w"], [58, 26, 30, 8, "G", null, 1], [61, 15, 11, 5, "R", 3], [88, 18, 12, 6, "o"], [96, 13, 9, 5, "g", 5], [108, 10, 8, 4, "w"]]);
+    pile = pile.replace('<svg class="sl-ev-b-scene-g"', '<svg class="sl-ev-b-scene-g" x="-4" y="40" width="146" height="66"');
+    var t = '<defs><linearGradient id="slevtr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8a55"/><stop offset=".55" stop-color="#1f6b40"/><stop offset="1" stop-color="#154f2f"/></linearGradient></defs>';
+    // the tree: trunk, three tiers, a dusting of snow on each tier, baubles, the star
+    t += '<rect x="129" y="92" width="10" height="13" rx="1.5" fill="#6b4226"/>';
+    [[134, 14, 34, 46], [134, 34, 42, 70], [134, 54, 50, 96]].forEach(function (r, i) {
+      var cx = r[0], top = r[1], hw = r[2] / 1, base = r[3];
+      t += '<path d="M' + cx + " " + top + "L" + (cx + hw) + " " + base + "Q" + cx + " " + (base + 5) + " " + (cx - hw) + " " + base + 'Z" fill="url(#slevtr)"/>';
+      t += '<path d="M' + (cx - hw * .55) + " " + (top + (base - top) * .55) + "Q" + cx + " " + (top + (base - top) * .62) + " " + (cx + hw * .55) + " " + (top + (base - top) * .55) + '" stroke="#f4f8f2" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".9"/>';
+      if (i === 0) t += '<path d="M' + (cx - 5) + " " + (top + 7) + "L" + cx + " " + top + "L" + (cx + 5) + " " + (top + 7) + 'Z" fill="#f4f8f2" opacity=".95"/>';
+    });
+    [[124, 40, "#e5383b"], [144, 37, "#f4c247"], [116, 64, "#f4c247"], [137, 60, "#e5383b"], [153, 66, "#4b8fe8"], [110, 89, "#4b8fe8"], [128, 84, "#f4c247"], [150, 88, "#e5383b"], [168, 90, "#f4c247"]].forEach(function (o) {
+      t += '<circle cx="' + o[0] + '" cy="' + o[1] + '" r="3.1" fill="' + o[2] + '"/><circle cx="' + (o[0] - .9) + '" cy="' + (o[1] - 1) + '" r=".9" fill="#fff" opacity=".7"/>';
+    });
+    t += '<path d="M134 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#f4c247" stroke="#c9952a" stroke-width=".8" stroke-linejoin="round"/>';
+    // the mistletoe: a ribbon from the top, a red bow, leaves and white berries
+    var m = '<path d="M82 -6V17" stroke="#a92e3e" stroke-width="1.6"/>';
+    m += '<path d="M82 17c-4-4-10-3-9 1s6 2 9-1zM82 17c4-4 10-3 9 1s-6 2-9-1z" fill="#c23a4a" stroke="#8f2533" stroke-width=".6"/><path d="M80.5 18l-3 7M83.5 18l3 7" stroke="#a92e3e" stroke-width="1.6" stroke-linecap="round"/>';
+    [[-1, 30], [1, -30], [-1, 70], [1, -70]].forEach(function (L) {
+      m += '<ellipse cx="0" cy="-8" rx="3.3" ry="8.5" fill="' + (Math.abs(L[1]) > 50 ? "#6f9a3a" : "#86b04a") + '" stroke="#4f7428" stroke-width=".6" transform="translate(82 30) rotate(' + (L[1] + 180) + ')"/>';
+    });
+    m += '<circle cx="79.6" cy="31.5" r="2.4" fill="#f7f6ee" stroke="#c9c6b6" stroke-width=".5"/><circle cx="84.4" cy="31.5" r="2.4" fill="#f7f6ee" stroke="#c9c6b6" stroke-width=".5"/><circle cx="82" cy="34.6" r="2.4" fill="#f7f6ee" stroke="#c9c6b6" stroke-width=".5"/>';
+    return (boxScene = '<svg class="sl-ev-b-scene" viewBox="0 0 180 106" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">' + t + m + pile + "</svg>");
+  }
   function boxGiftsSvg() { return boxGifts || (boxGifts = gifts("sl-ev-b-gifts", 110, [[4, 26, 18, 7, "r", null, 1], [7, 15, 11, 5, "o", 0], [36, 16, 13, 5, "w"], [56, 20, 26, 7, "G"], [82, 16, 10, 5, "o"]])); }
   function frame() {
     if (!frameSvg) frameSvg = [false, true].map(function (f) {
@@ -257,7 +288,7 @@
       '<span class="sl-ev-b-right"><span class="sl-ev-b-lab">' + esc(st.label) + "</span>" + clockHtml(st.left, "sl-ev-mini") +
       '<span class="sl-ev-b-when">' + esc(whenShort(st.target)) + "</span>" +
       '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>" +
-      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (ev.theme === "xmas" ? boxGiftsSvg() + (bannerBulbs || (bannerBulbs = bulbs("sl-ev-bulbs", 1000, 96))) : "");  // (v6.55) no red dot in the corner - Eduardo asked to delete it
+      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (ev.theme === "xmas" ? sceneSvg() : "");   // (v6.85: no lights on the box; the tree, mistletoe and presents instead of the small pile)  // (v6.55) no red dot in the corner - Eduardo asked to delete it
   }
   // v6.50 (Eduardo: "the filter buttons are in the sky"): the box goes into the page only once events.css has arrived. The
   // scripts can run before it, and the box was then put in unstyled for a moment and grew to its real size afterwards - the

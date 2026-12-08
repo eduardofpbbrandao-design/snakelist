@@ -1284,15 +1284,7 @@ html.sl-calm .sl-ev-rv-card > .sl-ev-rv-rays::before { animation: none; }
    - "the presents should be bigger with more presents too and if you click them it sends you to the cabin": bigger
      present piles in the Events window, each a button to a surprise present in the Christmas Cabin.
    =================================================================================================================== */
-@media (min-width: 761px) {
-  .sl-ev-banner:not(.sl-ev-dense) { flex-wrap: wrap; align-items: flex-start; row-gap: 6px; padding-right: 64px; }
-  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-txt { flex: 1 1 calc(100% - 72px); max-width: none; }
-  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-right { flex: 1 1 100%; margin-left: 72px; padding-left: 0; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 12px; }
-  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-lab { flex: 1 1 100%; padding-left: 0; text-align: left; }
-  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-when { padding-left: 0; align-self: flex-end; }
-  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-go { position: absolute; right: 16px; top: 50%; margin: -17px 0 0; }
-}
-.sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) { padding-top: 26px; }
+/* (v6.85: the v6.79 rearrangement of the numbers is undone - Eduardo: "make the numbers part of the countdown back to how it was") */
 .sl-ev-bulbs { position: absolute; left: 0; top: 0; width: 100%; height: 30px; pointer-events: none; z-index: 2; overflow: visible; }
 .sl-ev-dense .sl-ev-bulbs { display: none; }
 .sl-ev-bulbs-top { position: absolute; left: 0; top: 0; width: 100%; height: 34px; overflow: visible; }
@@ -1315,4 +1307,32 @@ html.sl-calm .sl-ev-bulbs .tw, html.sl-calm .sl-ev-bulbs-top .tw { animation: no
   .sl-ev-giftrow.sl-ev-giftrow-n { display: flex; height: 60px; padding: 0 8px; }
   .sl-ev-hero:has(.sl-ev-giftrow) .sl-ev-hx-in { padding-bottom: 66px; }
 }
-@media (min-width: 761px) { .sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) { padding-top: 34px; } }
+
+
+/* ===================================================================================================================
+   v6.85 (8 Dec 2026, Eduardo: "MAKE THE COUNTDOWN WHOLE THING ON THE LEFT SIDE NOT THE ACTUAL NUMBERS PART OF THE COUNTDOWN
+   AND MAKE THE NUMBERS PART OF THE COUNTDOWN BACK TO HOW IT WAS. delete the festival lights on the countdown. make the
+   presents bigger in the countdown and add more. make there be a christmas tree next to the presents with a mistletoe")
+   - the whole box is narrower and sits on the left, lined up with the title above it (wider screens); the numbers are
+     laid out as before v6.79 (right after the title)
+   - no string of lights on the box any more (the Events window keeps its own)
+   - in the box's bottom-right corner, by the arrow: a Christmas tree with a mistletoe sprig hanging beside it and a
+     bigger pile of more presents in front of it (one drawing: events/countdown.js sceneSvg)
+   =================================================================================================================== */
+@media (min-width: 761px) {
+  .sl-ev-pubwrap .sl-ev-banner:not(.sl-ev-dense), .sl-body > .sl-ev-banner:not(.sl-ev-dense) { max-width: 900px; margin-left: 0; margin-right: auto; }
+  .sl-body > .sl-ev-banner:not(.sl-ev-dense) { margin-left: max(0px, calc((100% - 1280px) / 2)); }
+  .sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) { min-height: 112px; padding-right: 228px; }
+  .sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) .sl-ev-b-go { position: absolute; right: 14px; top: 50%; margin: -17px 0 0; }
+}
+.sl-ev-b-scene { position: absolute; right: 54px; bottom: 0; width: 172px; height: 106px; pointer-events: none; z-index: 0; overflow: visible; }
+.sl-ev-banner.sl-ev-dense .sl-ev-b-scene { display: none; }
+@media (max-width: 760px) {
+  .sl-ev-b-scene { right: 6px; width: 112px; height: 69px; }
+  .sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) { padding-bottom: 30px; }
+}
+@media (max-width: 400px) { .sl-ev-b-scene { width: 100px; height: 62px; } }
+@media (min-width: 761px) and (max-width: 959px) {
+  .sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) { padding-right: 170px; }
+  .sl-ev-b-scene { right: 52px; width: 120px; height: 74px; }
+}

@@ -90,7 +90,7 @@ html.ab-js:not(.sl-calm) .ab-reveal.ab-in { opacity: 1; transform: none; }
 
 /* ---------- story ---------- */
 .ab-story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
-.ab-story-side { position: sticky; top: 84px; }
+.ab-story-side { position: static; } /* (8 Dec 2026, Eduardo: the photo at the start stays in its place - it no longer comes down the page with you) */
 .ab-story-photo { margin: 26px 0 0; }
 .ab-story-photo img { border-radius: 18px; box-shadow: var(--ab-shot-sh); aspect-ratio: 4 / 3; object-fit: cover; object-position: 70% 45%; width: 100%; }
 .ab-story-photo figcaption, .ab-tl-shot figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.45; }

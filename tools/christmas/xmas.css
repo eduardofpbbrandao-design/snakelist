@@ -242,3 +242,5 @@ html.xm .empty-state .sl-empty-s svg { width: 100%; height: 100%; display: block
 .xm-wm-on { gap: 0 !important; }
 .xm-wm-on > img.xm-wm { display: block; height: 44px; width: auto; max-width: min(190px, 46vw); object-fit: contain; border-radius: 0 !important; margin: -6px 0 -4px -4px; }
 @media (max-width: 560px) { .xm-wm-on > img.xm-wm { height: 38px; } }
+.xm-wm-on.xm-wm-sm { display: inline-block; vertical-align: middle; }
+.xm-wm-on.xm-wm-sm > img.xm-wm { display: inline-block; height: 32px; max-width: none; margin: -10px 0 -6px; vertical-align: middle; }
