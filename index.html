@@ -51,6 +51,9 @@ var DEFS=[
   live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
  {key:"newyear",label:"New Year 2026–27",about:"New Year theme, countdown to midnight in your time zone, fireworks, the midnight moment",
   live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
+ // events/festivals.js: the 2027 small festivals before their dates (PREVIEW labels, nothing awarded) + the events calendar
+ {key:"festivals",label:"2027 festivals",about:"Three Kings Day, Lunar New Year (Year of the Goat), Carnival, St Patrick's Day and Easter: each festival's banner and panel before its dates (labelled PREVIEW, nothing is awarded) and the events calendar",
+  live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
  {key:"opening",label:"New opening",about:"The opening as a poster collage",
   apply:function(v){try{var ss=W.sessionStorage;if(v){if(!/[?&]opening=/.test(L.search)&&!ss.getItem("sl-opening-style"))ss.setItem("sl-opening-style","collage")}else if(ss.getItem("sl-opening-style")==="collage")ss.removeItem("sl-opening-style")}catch(e){}},
   live:function(){return true}},
@@ -119,12 +122,12 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 <script>(function(){try{var K="sl-art-preview-events",L=location,S=window.localStorage,m=/[?&]preview=([^&#]*)/.exec(L.search),on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
-on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"3731a5b2de",p=d.head||h;
+on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"d09378741f",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
-["config","advent-logic","core","art","countdown","advent","achievements","subscribe","cursor","newyear"].forEach(function(n){js(n)})}
+["config","advent-logic","core","art","countdown","advent","achievements","subscribe","cursor","newyear","festival-dates","festivals"].forEach(function(n){js(n)})}
 window.SL_EV_PREVIEW_LOAD=function(){if(window.SL_EV)return!!window.SL_EV.on;full();return true};
 if(on){full();return}
 // someone who took part in the Christmas event (progress kept in this browser): its modules keep loading after it ends -
@@ -136,8 +139,9 @@ var ran=0;function start(){if(ran)return;ran=1;
 try{t+=+S.getItem("sl-ev-skew")||0}catch(e){}
 if(!C||!C.publicCountdown||window.SL_EV)return;
 x=C.xmasPublic&&(C.events||[]).filter(function(e){return e.id==="xmas2026"})[0];
-if(!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M})&&!(x&&t>=Date.parse(x.start)-M&&had()))return;
-window.SL_EV={on:false,pub:true,root:root,js:js};h.classList.add("sl-ev-pub");css();["core","art","countdown"].forEach(function(n){js(n)})})})()}
+var fw=C.festivalsPublic!==false&&(C.events||[]).some(function(e){return e.festival&&t>=Date.parse(e.start)-7*864e5&&t<Date.parse(e.end)+M/2});
+if(!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M})&&!(x&&t>=Date.parse(x.start)-M&&had())&&!fw)return;
+window.SL_EV={on:false,pub:true,root:root,js:js};h.classList.add("sl-ev-pub");css();["core","art","countdown"].concat(fw?["festival-dates","festivals"]:[]).forEach(function(n){js(n)})})})()}
 start()}catch(e){}})();</script>
 <script>
   // installable app: the offline helper, and the browser's install prompt kept for the Install button

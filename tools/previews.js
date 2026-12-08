@@ -24,6 +24,9 @@ var DEFS=[
   live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
  {key:"newyear",label:"New Year 2026–27",about:"New Year theme, countdown to midnight in your time zone, fireworks, the midnight moment",
   live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
+ // events/festivals.js: the 2027 small festivals before their dates (PREVIEW labels, nothing awarded) + the events calendar
+ {key:"festivals",label:"2027 festivals",about:"Three Kings Day, Lunar New Year (Year of the Goat), Carnival, St Patrick's Day and Easter: each festival's banner and panel before its dates (labelled PREVIEW, nothing is awarded) and the events calendar",
+  live:function(){return W.SL_EV_PREVIEW_LOAD?W.SL_EV_PREVIEW_LOAD():false}},
  {key:"opening",label:"New opening",about:"The opening as a poster collage",
   apply:function(v){try{var ss=W.sessionStorage;if(v){if(!/[?&]opening=/.test(L.search)&&!ss.getItem("sl-opening-style"))ss.setItem("sl-opening-style","collage")}else if(ss.getItem("sl-opening-style")==="collage")ss.removeItem("sl-opening-style")}catch(e){}},
   live:function(){return true}},

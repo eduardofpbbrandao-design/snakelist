@@ -116,12 +116,20 @@ service cloud.firestore {
     function eventStart(ev) {
       return ev == 'xmas2026' ? timestamp.date(2026, 12, 1) : ev == 'newyear2027' ? timestamp.date(2026, 12, 31)
         : ev == 'snakeday2027' ? timestamp.date(2027, 7, 16) : ev == 'anniversary2027' ? timestamp.date(2027, 8, 21)
-        : ev == 'halloween2027' ? timestamp.date(2027, 10, 24) : timestamp.date(2100, 1, 1);
+        : ev == 'halloween2027' ? timestamp.date(2027, 10, 24)
+        // the 2027 small festivals (events/festival-dates.js, Lisbon calendar days: Lisbon is UTC+0 until 28 March 2027)
+        : ev == 'kings2027' ? timestamp.date(2027, 1, 6) : ev == 'lunar2027' ? timestamp.date(2027, 2, 6)
+        : ev == 'carnival2027' ? timestamp.date(2027, 2, 6) : ev == 'stpatrick2027' ? timestamp.date(2027, 3, 17)
+        : ev == 'easter2027' ? timestamp.date(2027, 3, 26) : timestamp.date(2100, 1, 1);
     }
     function eventEnd(ev) {
       return ev == 'xmas2026' ? timestamp.date(2027, 1, 1) : ev == 'newyear2027' ? timestamp.date(2027, 1, 8)
         : ev == 'snakeday2027' ? timestamp.date(2027, 7, 17) : ev == 'anniversary2027' ? timestamp.date(2027, 8, 28)
-        : ev == 'halloween2027' ? timestamp.date(2027, 11, 1) : timestamp.date(2000, 1, 1);
+        : ev == 'halloween2027' ? timestamp.date(2027, 11, 1)
+        : ev == 'kings2027' ? timestamp.date(2027, 1, 7) : ev == 'lunar2027' ? timestamp.date(2027, 2, 9)
+        : ev == 'carnival2027' ? timestamp.date(2027, 2, 10) : ev == 'stpatrick2027' ? timestamp.date(2027, 3, 18)
+        // Easter Monday ends at midnight in Lisbon, which is on summer time (UTC+1) by then: 23:00 UTC
+        : ev == 'easter2027' ? timestamp.date(2027, 3, 29) + duration.value(23, 'h') : timestamp.date(2000, 1, 1);
     }
     // an unknown event is never open (its start is in 2100 and its end in 2000)
     function eventOpen(ev) { return request.time >= eventStart(ev) - zoneEarly() && request.time < eventEnd(ev) + zoneLate(); }
@@ -130,7 +138,11 @@ service cloud.firestore {
     function achievementEvent(id) {
       return id.matches('^[xcf]-[a-z0-9-]+$') ? 'xmas2026' : id.matches('^n-[a-z0-9-]+$') ? 'newyear2027'
         : id.matches('^a-[a-z0-9-]+$') ? 'anniversary2027' : id.matches('^h-[a-z0-9-]+$') ? 'halloween2027'
-        : id.matches('^s-[a-z0-9-]+$') ? 'snakeday2027' : '';
+        : id.matches('^s-[a-z0-9-]+$') ? 'snakeday2027'
+        // the 2027 small festivals: k- Three Kings, l- Lunar New Year, cv- Carnival, sp- St Patrick's Day, e- Easter
+        : id.matches('^k-[a-z0-9-]+$') ? 'kings2027' : id.matches('^l-[a-z0-9-]+$') ? 'lunar2027'
+        : id.matches('^cv-[a-z0-9-]+$') ? 'carnival2027' : id.matches('^sp-[a-z0-9-]+$') ? 'stpatrick2027'
+        : id.matches('^e-[a-z0-9-]+$') ? 'easter2027' : '';
     }
 
     match /eventProgress/{uid} {

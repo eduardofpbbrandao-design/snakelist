@@ -30,6 +30,12 @@
     // window.SL_XMAS_OPEN(). The website's builds read this value and the xmas2026 dates (build-site.py,
     // build_species.py, tools/build_artifact.py via tools/xmas_live.py) - rebuild after changing them.
     xmasPublic: "auto",
+    // the 2027 small festivals (events/festivals.js: Three Kings Day, Lunar New Year, Carnival, St Patrick's Day, Easter) for
+    // everyone: "auto" - each one switches itself on for its own dates (Lisbon calendar days, events/festival-dates.js) judged by the
+    // TRUSTED server time; a slim banner shows from 3 days before (COMING SOON) and on the days (LIVE), and the page loader only
+    // fetches events/festivals.js from 7 days before a festival to 1 day after it. false - never for the public (the "festivals"
+    // preview still shows everything, labelled PREVIEW, and never awards anything).
+    festivalsPublic: "auto",
     // where the trusted clock comes from: a HEAD request to this page; the server's Date header is the time
     timeProbe: "",              // "" = this page's own address
     timeResync: 10 * 60 * 1000, // ms between re-checks while the page stays open
@@ -150,6 +156,55 @@
         promo: { kind: "price", label: "New Year promotion", note: "Proposed: first month free (see pricing note)" },
         free: ["Eleven New Year achievements", "The Midnight Observatory to explore", "The telescope quiz: snakes in the stars", "Seven lucky charms to find", "The firework maker", "Your year in review", "Three window decorations"], subscriber: []
       },
+      /* ---- the 2027 small festivals (Eduardo, 8 Dec 2026: "make the small festivals like st patrick, three kings, lunar new year,
+         carnival and easter SMALLER than christmas"): one compact panel each (events/festivals.js) - artwork, a short learning
+         section, one or two small activities, a collectible and three achievements. No 3D world, nothing that pops up by itself.
+         DATES: events/festival-dates.js (window.SL_FESTIVALS, Europe/Lisbon calendar days) is the ONE source - festivals.js works
+         start/end out from it at run time and replaces these. The instants written here are the same ones, spelled out for the
+         page loader, the Firestore rules and Node; tests/festivals-2027.js fails if they ever disagree.
+         festival: the SL_FESTIVALS id; collect: what the collectible needs (activity -> how many).
+         Nothing is awarded outside start..end by the trusted time (events/festivals.js, events/achievements.js, firestore.rules). */
+      {
+        id: "kings2027", festival: "kings", year: 2027, name: "Three Kings Day 2027", short: "Three Kings Day 2027", theme: "kings",
+        description: "Dia de Reis, 6 January: stars, gold and three gifts to open - with a short quiz and the Star-Gold Ball Python to collect.",
+        start: "2027-01-06T00:00:00Z", end: "2027-01-07T00:00:00Z", earlyAccess: null,
+        collect: { gifts: 3, quiz: 1 },
+        collectible: { id: "fc-kings-python", name: "Star-Gold Ball Python", kind: "Collectible", desc: "A ball python curled up like a Bolo-Rei, with a gold star on top. Only on Three Kings Day 2027." },
+        free: ["Three gifts to open", "The Three Kings quiz", "The Star-Gold Ball Python collectible", "Three achievements"], subscriber: []
+      },
+      {
+        id: "lunar2027", festival: "lunar", year: 2027, name: "Lunar New Year 2027", short: "Lunar New Year 2027", theme: "lunar", animal: "Goat",
+        description: "The Year of the Goat begins on 6 February 2027: light six lanterns, learn the zodiac and collect the Golden Lantern Serpent.",
+        start: "2027-02-06T00:00:00Z", end: "2027-02-09T00:00:00Z", earlyAccess: null,
+        collect: { lanterns: 6, quiz: 1 },
+        collectible: { id: "fc-lunar-lantern", name: "Golden Lantern Serpent", kind: "Collectible", desc: "A red-and-gold lantern with a little snake curled round its top. Only during Lunar New Year 2027 (Year of the Goat)." },
+        free: ["Six lanterns to light", "The zodiac quiz", "The Golden Lantern Serpent collectible", "Three achievements"], subscriber: []
+      },
+      {
+        id: "carnival2027", festival: "carnival", year: 2027, name: "SnakeList Carnival 2027", short: "Carnival 2027", theme: "carnival",
+        description: "Carnival, Saturday 6 to Carnival Tuesday 9 February 2027: four snake masks, a hidden snake and a costume quiz.",
+        start: "2027-02-06T00:00:00Z", end: "2027-02-10T00:00:00Z", earlyAccess: null,
+        collect: { masks: 4, hidden: 1, quiz: 1 },
+        collectible: { id: "fc-carnival-mask", name: "Carnival Serpent Mask", kind: "Collectible", desc: "A feathered mask with a coral-banded snake curling round its edge. Only during Carnival 2027." },
+        free: ["Four masks to collect", "Find the hidden snake", "The costume quiz", "The Carnival Serpent Mask collectible", "Three achievements"], subscriber: []
+      },
+      {
+        id: "stpatrick2027", festival: "stpatrick", year: 2027, name: "St Patrick's Day 2027", short: "St Patrick's Day 2027", theme: "stpatrick",
+        description: "17 March: the legend of St Patrick and the snakes - and the science of why Ireland has no native snakes.",
+        start: "2027-03-17T00:00:00Z", end: "2027-03-18T00:00:00Z", earlyAccess: null,
+        collect: { quiz: 1, regions: 5 },
+        collectible: { id: "fc-stpat-badge", name: "Emerald-and-Gold Snake Badge", kind: "Badge", desc: "A green-and-gold snake badge with a shamrock. Only on St Patrick's Day 2027." },
+        free: ["Legend or science? quiz", "Five snake-free places to explore", "The Emerald-and-Gold Snake Badge", "Three achievements"], subscriber: []
+      },
+      {
+        id: "easter2027", festival: "easter", year: 2027, name: "Easter 2027", short: "Easter 2027", theme: "easter",
+        description: "Good Friday 26 March to Easter Monday 29 March 2027: snake eggs and hatchlings, five hidden eggs and the Spring Serpent.",
+        // (Portugal moves to summer time on 28 March, so Easter Monday ends at 23:00 UTC)
+        start: "2027-03-26T00:00:00Z", end: "2027-03-29T23:00:00Z", earlyAccess: null,
+        collect: { eggs: 5, quiz: 1 },
+        collectible: { id: "fc-easter-serpent", name: "Spring Serpent", kind: "Collectible", desc: "A hatchling snake peeking out of a painted egg among spring flowers. Only at Easter 2027." },
+        free: ["Five hidden eggs", "Eggs or live young? hatchling challenge", "The Spring Serpent collectible", "Three achievements"], subscriber: []
+      },
       {
         id: "firstever", name: "First Ever SnakeList Event", short: "First Ever Event", theme: "xmas", meta: true, inside: "xmas2026", local: true,
         description: "A badge for everyone who took part in SnakeList's very first event, Christmas 2026. It can never be earned again.",
@@ -170,7 +225,13 @@
           label: "Free 30-day subscription",
           disclosure: "Claim once per account between 21 and 27 August 2027. Gives 30 days of subscriber benefits for free. It ends by itself - it never turns into a paid subscription unless you choose to subscribe yourself."
         },
-        free: ["A free 30-day subscription (once per account)", "Anniversary achievement"], subscriber: []
+        free: ["A free 30-day subscription (once per account)", "Anniversary achievement"], subscriber: [],
+        // PLAN ONLY for now (Eduardo, 8 Dec 2026: "create the initial concept, event configuration, and planning documents now"):
+        // events/ANNIVERSARY-2027-PLAN.md. The founding date is TO CONFIRM: the project's own history page (about-snakelist.html,
+        // "21 August 2026 - the first SnakeList") says 21 August 2026, but the git history kept here only starts on 26 Nov 2026,
+        // so nothing else backs it up yet. Change start/end (and firestore.rules) if Eduardo gives another date.
+        founding: { date: "2026-08-21", status: "to confirm", evidence: "about-snakelist.html timeline: '21 August 2026 - the first SnakeList'" },
+        plan: "events/ANNIVERSARY-2027-PLAN.md"
       },
       {
         id: "halloween2027", name: "SnakeList Halloween 2027", short: "Halloween", theme: "halloween",
@@ -312,6 +373,24 @@
       { id: "n-charms",    event: "newyear2027", cat: "newyear", icon: "gem",     rar: "rare",     name: "Lucky Charm Hunter",   desc: "Find all 7 lucky charms hidden around the Midnight Observatory (look up, down and behind things; each one found during the event counts).", goal: 7, stat: "nyCharms", reward: "Lucky charm badge" },
       { id: "n-fwmaker",   event: "newyear2027", cat: "newyear", icon: "spark",   rar: "uncommon", name: "Firework Maker",       desc: "Design your own firework in the Observatory's firework workshop (a shape and its colours) and launch it from the window.", goal: 1, stat: "nyFw", reward: "Firework designer badge" },
       { id: "n-complete",  event: "newyear2027", cat: "newyear", icon: "crown",   rar: "epic",     name: "New Year Completionist", desc: "Earn every other New Year achievement (10 of them).", goal: 10, stat: "nyAll", reward: "Celebration crown", cursor: "colour:silver" },
+      // 2027 small festivals (events/festivals.js) - stat "fest:<activity>": counted by festivals.js (EV.festStat), noted only with
+      // the trusted time inside the festival's own dates; a preview or practice run never counts. The id prefixes k- l- cv- sp- e-
+      // are tied to their event in firebase/firestore.rules (achievementEvent).
+      { id: "k-gifts",     event: "kings2027", icon: "gift",  rar: "uncommon", name: "Three Gifts",        desc: "Open all three gift boxes in the Three Kings Day panel on 6 January 2027.", goal: 3, stat: "fest:gifts", reward: "Gold ribbon badge" },
+      { id: "k-quiz",      event: "kings2027", icon: "star",  rar: "common",   name: "Follow the Star",    desc: "Finish the Three Kings quiz on 6 January 2027 (any score).", goal: 1, stat: "fest:quiz", reward: "Guiding star badge" },
+      { id: "k-collect",   event: "kings2027", icon: "crown", rar: "rare",     name: "Kings' Collector",   desc: "Collect the Star-Gold Ball Python: open the three gifts and finish the quiz on Three Kings Day.", goal: 1, stat: "fest:coll", reward: "Star-Gold Ball Python collectible" },
+      { id: "l-lanterns",  event: "lunar2027", icon: "spark", rar: "uncommon", name: "Lantern Lighter",    desc: "Light all six lanterns during Lunar New Year 2027 (6-8 February).", goal: 6, stat: "fest:lanterns", reward: "Red lantern badge" },
+      { id: "l-zodiac",    event: "lunar2027", icon: "compass", rar: "common", name: "Zodiac Scholar",     desc: "Finish the zodiac quiz during Lunar New Year 2027 (any score).", goal: 1, stat: "fest:quiz", reward: "Zodiac wheel badge" },
+      { id: "l-collect",   event: "lunar2027", icon: "crown", rar: "rare",     name: "Year of the Goat",   desc: "Collect the Golden Lantern Serpent: light the six lanterns and finish the quiz during Lunar New Year 2027.", goal: 1, stat: "fest:coll", reward: "Golden Lantern Serpent collectible" },
+      { id: "cv-masks",    event: "carnival2027", icon: "gem", rar: "uncommon", name: "Mask Collector",    desc: "Collect all four snake masks during Carnival 2027 (6-9 February).", goal: 4, stat: "fest:masks", reward: "Feathered mask badge" },
+      { id: "cv-hidden",   event: "carnival2027", icon: "eye", rar: "common",   name: "Hidden Snake Spotter", desc: "Find the snake hiding in the Carnival confetti during Carnival 2027.", goal: 1, stat: "fest:hidden", reward: "Confetti badge" },
+      { id: "cv-collect",  event: "carnival2027", icon: "crown", rar: "rare",   name: "Carnival Star",     desc: "Collect the Carnival Serpent Mask: the four masks, the hidden snake and the costume quiz during Carnival 2027.", goal: 1, stat: "fest:coll", reward: "Carnival Serpent Mask collectible" },
+      { id: "sp-quiz",     event: "stpatrick2027", icon: "quiz", rar: "uncommon", name: "Legend or Science?", desc: "Finish the legend-or-science quiz on St Patrick's Day 2027 (any score).", goal: 1, stat: "fest:quiz", reward: "Shamrock badge" },
+      { id: "sp-regions",  event: "stpatrick2027", icon: "globe", rar: "common", name: "Snake-Free Explorer", desc: "Explore the five snake-free places on St Patrick's Day 2027.", goal: 5, stat: "fest:regions", reward: "Explorer's map badge" },
+      { id: "sp-collect",  event: "stpatrick2027", icon: "crown", rar: "rare",  name: "Emerald and Gold",   desc: "Unlock the Emerald-and-Gold Snake Badge: finish the quiz and explore the five places on St Patrick's Day 2027.", goal: 1, stat: "fest:coll", reward: "Emerald-and-Gold Snake Badge" },
+      { id: "e-eggs",      event: "easter2027", icon: "egg",   rar: "uncommon", name: "Egg Hunter",         desc: "Find the five eggs hidden in the Easter meadow (26-29 March 2027).", goal: 5, stat: "fest:eggs", reward: "Painted egg badge" },
+      { id: "e-sort",      event: "easter2027", icon: "sprout", rar: "common",  name: "Eggs or Live Young?", desc: "Finish the hatchling challenge at Easter 2027: does each snake lay eggs or give birth? (any score)", goal: 1, stat: "fest:quiz", reward: "Hatchling badge" },
+      { id: "e-collect",   event: "easter2027", icon: "crown", rar: "rare",     name: "Spring Serpent",     desc: "Collect the Spring Serpent: find the five eggs and finish the hatchling challenge at Easter 2027.", goal: 1, stat: "fest:coll", reward: "Spring Serpent collectible" },
       // later events
       { id: "s-day",       event: "snakeday2027",   icon: "globe", rar: "uncommon", name: "Snake Day Champion", desc: "Visit SnakeList on World Snake Day (16 July 2027).", goal: 1, stat: "visit", reward: "World Snake Day badge" },
       { id: "h-spooky",    event: "halloween2027",  icon: "moon",  rar: "uncommon", name: "Spooky Spotter",     desc: "Visit SnakeList during Halloween 2027.", goal: 1, stat: "visit", reward: "Glowing-eyes badge", cursor: "trail:ember" },

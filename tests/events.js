@@ -348,7 +348,7 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     await p.keyboard.press('Escape');
     await p.evaluate(() => window.SL_openAch()); await p.click('#sl-achdlg [data-atab="seasonal"]'); await p.waitForSelector('#sl-ev-ach .sl-ev-agrp');
     await p.clock.runFor(800);
-    ok(await p.$$eval('#sl-ev-ach .sl-ev-agrp', (l) => l.map((x) => x.dataset.event).join()) === 'xmas2026,halloween2027,snakeday2027', 'Seasonal Events: one sub-group per event and year (Christmas 2026, Halloween 2027, World Snake Day 2027)');
+    ok(await p.$$eval('#sl-ev-ach .sl-ev-agrp', (l) => l.map((x) => x.dataset.event).join()) === 'xmas2026,kings2027,lunar2027,carnival2027,stpatrick2027,easter2027,halloween2027,snakeday2027', 'Seasonal Events: one sub-group per event and year (Christmas 2026, the five 2027 festivals, Halloween 2027, World Snake Day 2027)');
     // (G32: New Year 2026-2027 has its own Achievements category)
     ok(!!(await p.$('#sl-achdlg [data-atab="newyear"]')), 'New Year 2026-2027 has its own Achievements category');
     ok(await p.$('#sl-achdlg [data-atab="anniv"]') && await p.$('#sl-achdlg [data-atab="cabin"]'), 'SnakeList Anniversaries and Cabin & Decorations tabs are there');
