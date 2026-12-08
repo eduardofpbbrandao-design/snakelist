@@ -70,6 +70,7 @@ const idOf = (x) => (typeof x === "string" ? x : x && x.id ? x.id : null);
  *   serverTime()        -> FieldValue.serverTimestamp()
  *   config()            -> { priceId, allowLocalhost, automaticTax, allowLive, salesOpen, checkoutOpenTo, secretKey, webhookSecret }
  *   log                 -> { info, warn, error }
+ *   support             -> optional: support.js makeSupport(...) - its checkout events are handed to it after the signature check
  * }
  */
 function makePayments(deps) {
@@ -237,6 +238,8 @@ function makePayments(deps) {
       return { status: 400, body: "Bad signature" };
     }
     if (event.livemode && !cfg.allowLive) { log.warn("live event ignored (live mode is off)", { id: event.id }); return { status: 200, body: "ignored (live mode off)" }; }
+    // Support SnakeList (voluntary contributions, support.js): same signature check, its own records - never Plus
+    if (deps.support && deps.support.isSupportEvent(event)) return deps.support.handleSupportEvent(event);
     if (!SUB_EVENTS.has(event.type)) return { status: 200, body: "ignored" };
     const done = deps.db.collection("stripeEvents").doc(event.id);
     if ((await done.get()).exists) return { status: 200, body: "duplicate" };

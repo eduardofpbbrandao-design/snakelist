@@ -1040,6 +1040,19 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         for f in sorted(os.listdir(os.path.join(ROOT, "achievements"))):
             if f.endswith((".js", ".css")):
                 put("achievements/" + f, src=os.path.join(ROOT, "achievements", f))
+    # Support SnakeList (support/ - voluntary contributions): its page and thank-you page come with this copy, ALWAYS as
+    # "Coming soon" - the copy's support/config.js has SUPPORT_LIVE false and no functions address, whatever the website's
+    # says, so nothing here can ever start a payment. Settings > About & Help and the footer open the local page.
+    if os.path.isfile(os.path.join(ROOT, "support", "index.html")):
+        for rel in ("support/index.html", "support/thanks/index.html", "support/support.css", "support/support.js"):
+            put(rel, src=os.path.join(ROOT, rel))
+        put("support/config.js", data="/* claude.ai artifact copy: Support SnakeList is always Coming soon here (tools/build_artifact.py) */\n"
+            "window.SL_SUPPORT_CONFIG = { SUPPORT_LIVE: false, functionsBase: \"\" };\nwindow.SL_SUPPORT_FORCE_SOON = true;\n")
+        for rel in ("species/sl-fx.css", "species/sl-fx.js"):  # the shared page look + the Christmas switch the page uses
+            if os.path.isfile(os.path.join(ROOT, rel)) and rel not in files:
+                put(rel, src=os.path.join(ROOT, rel))
+        html, k = re.subn(r'href="(?:https://snakelist\.com/)?support/"', 'href="support/index.html"', html)
+        log("  Support SnakeList page (Coming soon): %d link(s)" % k)
     # the events preview (events/ - countdown, Advent Calendar, seasonal achievements, subscription page, cursor)
     if os.path.isfile(os.path.join(ROOT, "events", "core.js")):
         for f in sorted(os.listdir(os.path.join(ROOT, "events"))):

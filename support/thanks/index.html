@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Support SnakeList - thank you</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://snakelist.com/support/">
+<meta name="theme-color" content="#1F5A3A">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../app/apple-touch-icon-b.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('sl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../../species/sl-fx.css">
+<link rel="stylesheet" href="../support.css">
+<script src="../../species/sl-fx.js" defer></script>
+<script src="../config.js"></script>
+<script src="../support.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header class="site-top"><div class="site-wrap"><a class="site-logo" href="../../" aria-label="SnakeList - go to the app"><img src="../../app/icon-192-b.png" alt="" width="32" height="32"><span>SnakeList</span></a><nav aria-label="Site"><a href="../../">Open SnakeList</a><a href="../../species/">Species</a><a href="../../install.html">Install</a><a href="../../about-snakelist.html">About</a><a href="../">Support</a></nav></div></header>
+<main id="main" class="sp">
+<section class="sp-ty" id="sp-ty" aria-live="polite">
+  <div class="sp-wrap">
+    <svg class="sp-snake" id="sp-snake" viewBox="0 0 260 150" role="img" aria-label="A small green snake">
+      <path class="leaf" d="M20 128c18-22 46-26 66-12-20 14-46 20-66 12z"/>
+      <path class="body" d="M40 118c30 18 70 14 86-6s4-44 26-52 40 10 52 4"/>
+      <path class="belly" d="M40 118c30 18 70 14 86-6s4-44 26-52 40 10 52 4"/>
+      <g class="headg">
+        <ellipse class="head" cx="210" cy="62" rx="17" ry="12"/>
+        <circle class="eye" cx="215" cy="58" r="2.6"/>
+        <path class="tongue" d="M226 64l10 2m-10-2l9 6"/>
+      </g>
+    </svg>
+    <div class="sp-ty-state" data-state="checking"><h1>Checking your payment&hellip;</h1><p>One moment while we confirm it with Stripe.</p></div>
+    <div class="sp-ty-state" data-state="paid" hidden>
+      <h1>Thank you for supporting SnakeList!</h1>
+      <p>Your contribution helps support the continued development of the project.</p>
+      <div class="sp-ty-actions"><a class="sp-btn sp-btn-ghost" href="../../">Back to SnakeList</a></div>
+    </div>
+    <div class="sp-ty-state" data-state="unpaid" hidden>
+      <h1>This payment isn't complete</h1>
+      <p>Stripe hasn't confirmed this payment, so nothing has been charged for it. If you paid by bank transfer it can take a little longer to go through.</p>
+      <div class="sp-ty-actions"><a class="sp-btn sp-btn-ghost" href="../">Back to Support SnakeList</a><a class="sp-btn sp-btn-ghost" href="../../">Open SnakeList</a></div>
+    </div>
+    <div class="sp-ty-state" data-state="cancelled" hidden>
+      <h1>The payment was cancelled</h1>
+      <p>Nothing was charged. Thank you for thinking of SnakeList all the same.</p>
+      <div class="sp-ty-actions"><a class="sp-btn sp-btn-ghost" href="../">Back to Support SnakeList</a><a class="sp-btn sp-btn-ghost" href="../../">Open SnakeList</a></div>
+    </div>
+    <div class="sp-ty-state" data-state="unknown" hidden>
+      <h1>We can't confirm this payment</h1>
+      <p>The status of this payment can't be confirmed right now, or it was cancelled. If you were charged, you will get a receipt from Stripe by email.</p>
+      <div class="sp-ty-actions"><a class="sp-btn sp-btn-ghost" href="../">Back to Support SnakeList</a><a class="sp-btn sp-btn-ghost" href="../../">Open SnakeList</a></div>
+    </div>
+    <div class="sp-ty-state" data-state="missing" hidden>
+      <h1>No payment to show</h1>
+      <p>This page appears after a payment on Stripe's checkout page. There is no payment to confirm here.</p>
+      <div class="sp-ty-actions"><a class="sp-btn sp-btn-ghost" href="../">Support SnakeList</a><a class="sp-btn sp-btn-ghost" href="../../">Open SnakeList</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot"><p><a class="brand" href="../../about-snakelist.html">SnakeList</a> &middot; made by <a href="../../about.html">Eduardo Brandao</a></p><p class="links"><a href="../../">Open SnakeList</a> &middot; <a href="../../species/">All species</a> &middot; <a href="../../about-snakelist.html">About SnakeList</a> &middot; <a href="../">Support SnakeList</a> &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></p></footer>
+</body>
+</html>

@@ -14,6 +14,8 @@ rules_version = '2';
 //   sightingReports/{id}       reports of a posted sighting (create-only; admins read them and decide)
 //   customers/{uid}/...        SnakeList Plus: written ONLY by our Cloud Functions (firebase/functions, Admin SDK)
 //   stripeEvents/{id}          webhook events already handled (server only, nobody can read or write it)
+//   supportPayments/{id}       Support SnakeList (voluntary contributions): status only, server only (firebase/SUPPORT-PAYMENTS.md)
+//   supportLimits/{key}        Support SnakeList checkout rate limit (server only)
 //
 // The Advent dates below must match events/config.js (xmas2026: door N opens 2026-12-01 00:00 local time + N-1 days
 // (checked here as 00:00Z +- the time-zone margins, zoneEarly/zoneLate),
@@ -274,5 +276,8 @@ service cloud.firestore {
       match /subscriptions/{id} { allow read: if isUser(uid); allow write: if false; }
     }
     match /stripeEvents/{id} { allow read, write: if false; }
+    // Support SnakeList (voluntary contributions, never Plus): written only by the functions, read by nobody in the app
+    match /supportPayments/{id} { allow read, write: if false; }
+    match /supportLimits/{id} { allow read, write: if false; }
   }
 }

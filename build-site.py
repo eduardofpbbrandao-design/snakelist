@@ -310,6 +310,7 @@ The app itself is one large interactive page. Every species also has its own sma
 - [About SnakeList]({SITE}about-snakelist.html) - what it is, why and when it was made, and who made it
 - [Install SnakeList]({SITE}install.html) - how to install SnakeList on Android, iPhone, iPad, Windows and Mac
 - [About the creator]({SITE}about.html)
+- [Support SnakeList]({SITE}support/) - voluntary contributions towards SnakeList's costs (coming soon; SnakeList stays free)
 - [Privacy]({SITE}privacy.html) - lists are kept on the visitor's own device or their own Google Drive; there is no user database
 - Each photo belongs to its photographer and is used under the Creative Commons licence they chose; full list: {SITE}species/photo-credits.html
 """)
@@ -340,7 +341,7 @@ def lastmod(u):
     old = DATES.get(u)
     if not old or old[0] != h: DATES[u] = [h, TODAY]
     return DATES[u][1]
-ALL_URLS = [SITE, SITE + "install.html", SITE + "about-snakelist.html", SITE + "about.html", SITE + "privacy.html", SITE + "terms.html", SITE + "about-snakes/"] + SPECIES_URLS
+ALL_URLS = [SITE, SITE + "install.html", SITE + "about-snakelist.html", SITE + "about.html", SITE + "privacy.html", SITE + "terms.html", SITE + "about-snakes/", SITE + "support/"] + SPECIES_URLS
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, lastmod(u)) for u in ALL_URLS) + "</urlset>\n")
 json.dump(DATES, open(DATES_FILE, "w"), separators=(",", ":"), sort_keys=True)

@@ -31112,7 +31112,7 @@ window.SL_welcome = function (u, back) {
   @media (min-width: 1500px) and (min-height: 850px) { .signin-card { zoom: 1.1; } }
   @media (min-width: 2000px) and (min-height: 1100px) { .signin-card { zoom: 1.2; } }
 </style>
-<footer class="sl-foot" id="sl-foot"><a href="https://snakelist.com/about-snakelist.html"><b>SnakeList</b></a> &middot; made by <a href="https://snakelist.com/about.html"><b>Eduardo Brandao</b></a> &middot; &copy; 2026 &middot; <a href="https://snakelist.com/species/">All <span data-sl-total>4,273</span> species</a> &middot; <a href="https://snakelist.com/about-snakes/">All about snakes</a> &middot; <span class="sl-foot-ins"><a href="https://snakelist.com/install.html">Install app</a> &middot; </span><a href="https://snakelist.com/about.html">About me</a> &middot; <a href="https://snakelist.com/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://snakelist.com/terms.html" target="_blank" rel="noopener">Terms</a><span id="sl-foot-ck" hidden> &middot; <a href="#cookie-choices" data-slc-open>Cookie choices</a></span></footer>
+<footer class="sl-foot" id="sl-foot"><a href="https://snakelist.com/about-snakelist.html"><b>SnakeList</b></a> &middot; made by <a href="https://snakelist.com/about.html"><b>Eduardo Brandao</b></a> &middot; &copy; 2026 &middot; <a href="https://snakelist.com/species/">All <span data-sl-total>4,273</span> species</a> &middot; <a href="https://snakelist.com/about-snakes/">All about snakes</a> &middot; <span class="sl-foot-ins"><a href="https://snakelist.com/install.html">Install app</a> &middot; </span><a href="https://snakelist.com/about.html">About me</a> &middot; <a href="https://snakelist.com/support/" id="sl-foot-support">Support SnakeList</a> &middot; <a href="https://snakelist.com/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://snakelist.com/terms.html" target="_blank" rel="noopener">Terms</a><span id="sl-foot-ck" hidden> &middot; <a href="#cookie-choices" data-slc-open>Cookie choices</a></span></footer>
 <script>if (window.SLC && window.SL_PV_ON && window.SL_PV_ON("cookies")) document.getElementById("sl-foot-ck").hidden = false;</script>
 <style>
   /* eight tabs now (Camera joined) - on wider screens they share the row instead of scrolling */
@@ -37722,6 +37722,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     x: '<path d="M6 6l12 12M18 6 6 18"></path>',
     link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path>',
     restart: '<path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 3v6h6"></path>',
+    heart: '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"></path>',
     cookie: '<path d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3.5-3A3 3 0 0 1 14 5.5 3 3 0 0 1 12 3Z"></path><path d="M8.5 10.5h.01M12 15h.01M15.5 13.5h.01M8 15.5h.01"></path>'
   };
   window.SL_ICON = function (k) { return SVG(IC[k] || ""); };
@@ -37860,6 +37861,8 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
       // (cookies preview) Cookie choices: Analytics and ad personalisation - only with the new cookie bar (Settings > Previews)
       (window.SLC && window.SL_PV_ON && window.SL_PV_ON("cookies") ? row("cookie", "Cookie choices", "Analytics and ads on snakelist.com", '<button type="button" class="sl-sbtn" id="ss-ck">Change</button>') : "") +
       row("calm", "Report a problem or suggest an idea", "Send a message to SnakeList's developer", '<button type="button" class="sl-sbtn" id="ss-report">Report</button>') +
+      // Support SnakeList (voluntary contributions - support/, its own page; payments "Coming soon" until support/config.js says otherwise)
+      row("heart", "Support SnakeList", "Voluntary contributions towards its costs - coming soon. SnakeList stays free", '<a class="sl-sbtn" id="ss-support" href="support/">Open</a>') +
     "</div></section>") +
     '<div class="sl-sfoot"><span>Settings are saved on this device only.</span><button type="button" class="sl-sbtn" id="ss-reset">Reset to defaults</button></div>';
   var $ = function (id) { return document.getElementById(id); };
