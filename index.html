@@ -7378,6 +7378,13 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
           <p class="place-note">A city shows the species recorded in its state or province &mdash; or its country, where there's no finer data.</p>
         </div>
           </div>
+          <div class="loc-part gx-loc"><p class="filter-label">County, district or municipality</p>
+        <div class="country-picker">
+          <div class="chip-row" id="gx-chips"></div>
+          <button type="button" class="gx-pickbtn" id="gx-pickbtn">Choose a smaller area&hellip;</button>
+          <p class="place-note" id="gx-note">Any of a country's own divisions, down to parishes and municipalities &mdash; using expert range maps, not just the whole state.</p>
+        </div>
+          </div>
         </div>
         <div class="filter-group nf-origin" id="nf-origin"><p class="filter-label">Native or introduced here</p>
         <div class="chip-row" id="origin-chips" hidden>
@@ -15677,6 +15684,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     if (st.type !== "All" && !expandTypeGroup(st.type).includes(card.dataset.type)) return false;
     if (st.families.length && !st.families.includes(familyOf(card))) return false;
     if (st.continents.length && !card._continents.some((k) => st.continents.includes(k))) return false;
+    // v6.94: a county, district, municipality or parish picked in the Places browser (geo/explorer.js): only the species its
+    // data supports there (recorded in its state, or on an expert range map over it) - the set comes with the pick
+    if (st.gx && window.SL_GEOX_FILT && window.SL_GEOX_FILT.key === st.gx && !window.SL_GEOX_FILT.ids.has(card.dataset.id)) return false;
     const locOn = st.countries.length || st.places.length || (st.cities && st.cities.length);
     if (st.origin === "introduced" && locOn) { if (!introducedIn(card, st)) return false; } // (an introduced population is often outside the native-range lists)
     else {
@@ -15801,6 +15811,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     newSp: newSpOnly, hasPhoto: hasPhotoOnly, mNotSeen: mineNotSeen, cons: consFilters, origin: originFilter,
     lenOn: lenMin != null || lenMax != null, lenMin: lenMin, lenMax: lenMax, lenUnk: lenUnknown,
     pq: placeOfQuery(query),
+    gx: window.SL_GEOX_FILT ? window.SL_GEOX_FILT.key : "",
   });
 
   // ---- HS7 (8 Dec 2026, Eduardo: "if you put a filter of snakes only in arizona and then you go to search bar and write arizona
@@ -15902,7 +15913,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   function matches(card) { return passes(card, filterState()); }
   // is any filter (not the search) switched on?
   const anyFilterOn = () => { const st = filterState(); return Object.keys(st).some((k) => k !== "tab" && k !== "q" && k !== "lenUnk" &&
-    (Array.isArray(st[k]) ? st[k].length > 0 : typeof st[k] === "boolean" ? st[k] : k === "type" ? st[k] !== "All" : k === "origin" ? !!st[k] : false)); };
+    (Array.isArray(st[k]) ? st[k].length > 0 : typeof st[k] === "boolean" ? st[k] : k === "type" ? st[k] !== "All" : k === "origin" || k === "gx" ? !!st[k] : false)); };
   window.SL_ANY_FILTER = anyFilterOn;
   (() => {
     const em = document.getElementById("empty"); if (!em || document.getElementById("nf-empty-acts")) return;
@@ -15927,7 +15938,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   const blankState = () => {
     const s0 = filterState(), b0 = {};
     Object.keys(s0).forEach((k) => { const v = s0[k]; b0[k] = Array.isArray(v) ? [] : typeof v === "boolean" ? false : v; });
-    b0.tab = "guide"; b0.type = "All"; b0.q = ""; b0.origin = ""; b0.lenMin = null; b0.lenMax = null;
+    b0.tab = "guide"; b0.type = "All"; b0.q = ""; b0.origin = ""; b0.lenMin = null; b0.lenMax = null; b0.gx = "";
     return b0;
   };
   let CK_BY_ID = null;
@@ -20175,6 +20186,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     lyrEnd();
     if (areaShow) placeAreaKey();
     drawContinentShow(toFlat);
+    if (window.SL_GEOX_DRAW) try { window.SL_GEOX_DRAW(ctx, b, w, h); } catch (e) {} // v6.94: the Places browser's outlines (geo/explorer.js)
     // the close-up's town names and its credit - and with land coloured in (heatmap, habitats, a range, a picked
     // country: 1:10m shapes) its water again on top, so the colours stop at the real coast
     // v6.28: the sightings (and other overlay dots) go UNDER the names - country, state and town names stay on top of
@@ -20217,6 +20229,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (statesMode && !areaShow) drawCountryProvinces(to, statesMode);
       lyrEnd();
       drawContinentShow(to);
+      if (window.SL_GEOX_DRAW) try { window.SL_GEOX_DRAW(ctx, b, W, H); } catch (e) {}
       ctx.restore();
       drawPins();
       if (window.SL_OVERLAY_DRAW) window.SL_OVERLAY_DRAW(ctx, b, W, H);
@@ -21676,6 +21689,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   window.SL_MAP_CAN_ZOOM = function () { return fz < zoomCap() * 0.999; };
   // the exact camera (for the Sightings view's Back button): get it, and put it back - eased,
   // with the zoom eased on a log scale so a street-level-to-country jump doesn't swoop sideways
+  // v6.94 (the Places browser): fit a lon/lat box into the map's free area (eased), and a screen point's lon/lat
+  window.SL_MAP_FLYBOX = function (w, e, s, n) { if (window.SL_MAP_UNDO_PUSH) window.SL_MAP_UNDO_PUSH(); flyToLonLatBox(w, e, s, n, true); };
+  window.SL_MAP_LL = function (x, y) { var b = flatBox(); return [(x - b[0]) / b[2] * 360 - 180, 90 - (y - b[1]) / b[3] * 180]; };
+  window.SL_MAP_REDRAW = function () { invalidate(); };
   window.SL_MAP_CAM = {
     get: function () { return { fx: fx, fy: fy, fz: fz }; },
     set: function (c, ms) {
@@ -21799,11 +21816,11 @@ window.SL_GEO_READY = new Promise(function (res) {
   function zoomCap() {
     var cap = MAXZOOM;
     // (and on Satellite: real imagery tiles hold detail much further in than the plain map)
-    if (statesMode || islandsOn || multiOn() || areaShow || window.SL_MAP_SAT || (window.SL_SG_ON && window.SL_SG_ON()) || PINS.some(function (p) { return p.cityPick || p.cityDot; })) cap = CLOSEZOOM;
+    if (statesMode || islandsOn || multiOn() || areaShow || window.SL_MAP_SAT || (window.SL_SG_ON && window.SL_SG_ON()) || (window.SL_GEOX_ON && window.SL_GEOX_ON()) || PINS.some(function (p) { return p.cityPick || p.cityDot; })) cap = CLOSEZOOM;
     if (selected && POLY) cap = Math.max(cap, tinyZoom(selected));
     // Sightings on: right down to street level - about tile zoom 19 (the real-map tiles are
     // overzoomed past what they hold), so a single observation's spot can be seen up close
-    if (window.SL_SG_ON && window.SL_SG_ON()) { var bsc = baseSize(cv.clientWidth || sizeW || 900, cv.clientHeight || sizeH || 450); cap = Math.max(cap, 256 * Math.pow(2, 19) / Math.max(200, bsc[0])); }
+    if ((window.SL_SG_ON && window.SL_SG_ON()) || (window.SL_GEOX_ON && window.SL_GEOX_ON())) { var bsc = baseSize(cv.clientWidth || sizeW || 900, cv.clientHeight || sizeH || 450); cap = Math.max(cap, 256 * Math.pow(2, 19) / Math.max(200, bsc[0])); }
     // a small island on screen (v4.50): let the map go in close enough to see it properly
     if (cap < CLOSEZOOM && POLY && fz > MAXZOOM * 0.5) {
       var v = viewLL();
@@ -21834,7 +21851,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // v5.68: the part of the map that is really in view - the panels over it (the species strip along the bottom
   // of the full screen map, a list or filters panel down one side...) left out. For each panel the side it
   // is cut from is the one that leaves the most map. Canvas pixels: [left, top, right, bottom].
-  var COVER_SEL = "#country-panel, .hm-panel, .hab-panel, .mf-panel, .nm-how-wrap:not([hidden]) .nm-how-box, #area-key"; // (v5.78: and the Show colours key - the range was fitted under it on a phone)
+  var COVER_SEL = "#gx-panel, #country-panel, .hm-panel, .hab-panel, .mf-panel, .nm-how-wrap:not([hidden]) .nm-how-box, #area-key"; // (v5.78: and the Show colours key - the range was fitted under it on a phone)
   function visibleArea(cw, ch) {
     var a = [0, 0, cw, ch], cr = cv.getBoundingClientRect();
     if (!cr.width || !cr.height) return a;
@@ -23917,6 +23934,10 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   window.SL_MAP_ZOOM_TO_LL = zoomToLL;
   function tapAt(mx, my) {
+    { // v6.94: the Places browser open - a tap on one of its places opens that place
+      var gb = flatBox();
+      if (window.SL_GEOX_TAP && window.SL_GEOX_TAP((mx - gb[0]) / gb[2] * 360 - 180, 90 - (my - gb[1]) / gb[3] * 180)) return;
+    }
     {
       var lh = labelHit(mx, my);
       if (lh) { zoomToLL(lh.lon, lh.lat); return; }
@@ -26844,7 +26865,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   window.SL_MAP_DETAIL = function (ctx, b, w, h) {
     vtLab = null;
     var off = function () { window.SL_DETAIL_Z = 0; VR = null; };
-    if (!(window.SL_SG_ON && window.SL_SG_ON()) || st.style !== "classic" || vtOff()) return off();
+    if (!((window.SL_SG_ON && window.SL_SG_ON()) || (window.SL_GEOX_ON && window.SL_GEOX_ON())) || st.style !== "classic" || vtOff()) return off();
     var Zc = Math.log(b[2] / 512) / Math.LN2; // the zoom this view is at (512px tiles' terms)
     var alpha = Math.max(0, Math.min(1, (Zc - 6.2) / 1.6)); // fades in from about a region to a town
     if (alpha <= 0) return off();
@@ -36015,6 +36036,42 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 @keyframes bmHintIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bm-hint { animation: none; } }
 </style>
+<script id="sl-geox-loader">
+/* v6.94 Places (Eduardo, 8 Dec 2026: "BUILD A GENUINE WORLDWIDE GEOGRAPHIC EXPLORATION SYSTEM FOR SNAKELIST"): every country's own
+   divisions - states, provinces, districts, counties, municipalities, parishes... - in a searchable browser on the map and as a
+   checklist filter. The browser (geo/explorer.js + .css) and its data (geo/admin/, tools/build_admin.py) load only when first used. */
+(function () {
+  var P = null;
+  window.SL_GEOX_LOAD = function () {
+    if (P) return P;
+    P = new Promise(function (res, rej) {
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "geo/explorer.css?v=1"; document.head.appendChild(l);
+      var s = document.createElement("script"); s.src = "geo/explorer.js?v=1";
+      s.onload = function () { window.SL_GEOX ? res(window.SL_GEOX) : rej(new Error("Places did not start")); };
+      s.onerror = function () { P = null; rej(new Error("Places could not load")); };
+      document.head.appendChild(s);
+    });
+    return P;
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#gx-pickbtn"); if (!b) return;
+    window.SL_GEOX_LOAD().then(function (g) { g.picker(); });
+  });
+  // a link to a place (#place=PRT/lisboa/cascais): the map opens on it
+  function fromHash() {
+    var m = /[#&]place=([^&]+)/.exec(location.hash || ""); if (!m) return;
+    var id = decodeURIComponent(m[1]);
+    var go = function () { window.SL_GEOX_LOAD().then(function (g) { g.open(id); }); };
+    if (window.SL_WHEN_DRAWN) window.SL_WHEN_DRAWN(function () { setTimeout(go, 600); }); else setTimeout(go, 2500);
+  }
+  window.addEventListener("hashchange", fromHash);
+  // a place kept as a checklist filter from last time: Places loads to put it back (only for those who used it)
+  var kept = null; try { kept = localStorage.getItem("sl-gx-filter"); } catch (e) {}
+  if (kept) { var later = function () { setTimeout(function () { window.SL_GEOX_LOAD().catch(function () {}); }, 1500); };
+    if (window.SL_WHEN_DRAWN) window.SL_WHEN_DRAWN(later); else window.addEventListener("load", later); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fromHash); else fromHash();
+})();
+</script>
 <script id="sl-mx-js">
 (function () {
   var D = document, stage = D.getElementById("globe-stage"), row = D.getElementById("globe-row");
@@ -36027,7 +36084,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   // laid over any of them; "My lists" (the same as Filters > My lists) is no longer a second button; no group captions.
   // v6.79 (Eduardo: "make the sighting button switch in map not have a SWITCH SO MAKE IT JUST A BUTTON" / "instead of sightings
   // being a button make it a tab"): Sightings is the fourth tab of the same choice - Plain | Species Heatmap | Habitats | Sightings
-  var WANT = { seg: ["mx-plain", "hm-toggle", "hab-toggle", "sg-toggle"], explore: ["cam-toggle"], filter: ["mf-toggle"], mine: ["nm-toggle", "globe-bm"], view: [".layers-wrap", "td-toggle", "globe-full"] };
+  var WANT = { seg: ["mx-plain", "hm-toggle", "hab-toggle", "sg-toggle"], explore: ["cam-toggle"], filter: ["mf-toggle", "gx-toggle"], mine: ["nm-toggle", "globe-bm"], view: [".layers-wrap", "td-toggle", "globe-full"] };
   var bar = D.createElement("div"); bar.className = "mx-bar"; bar.id = "mx-bar";
   bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Map tools");
   var rows = {}, inner = D.createElement("div"); inner.className = "mx-in"; bar.appendChild(inner);
@@ -36063,7 +36120,13 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       if (s.scrollIntoView) s.scrollIntoView({ block: "nearest" });
     }, 60);
   });
-  function el(k) { return k.charAt(0) === "." ? D.querySelector("#globe-stage " + k + ", #mx-bar " + k) : k === "mx-mine" ? mine : k === "mx-plain" ? plain : D.getElementById(k); }
+  // v6.94 Places: the worldwide places browser (countries > states, provinces, districts > counties, municipalities, parishes...):
+  // geo/explorer.js, loaded the first time it is opened
+  var gxb = D.createElement("button"); gxb.type = "button"; gxb.id = "gx-toggle"; gxb.className = "mx-gx"; gxb.setAttribute("aria-pressed", "false");
+  gxb.setAttribute("aria-label", "Places: explore states, provinces, counties, districts, municipalities and parishes");
+  gxb.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg><span>Places</span>';
+  gxb.addEventListener("click", function () { if (window.SL_GEOX_LOAD) window.SL_GEOX_LOAD().then(function (g) { g.toggle(); }); });
+  function el(k) { return k.charAt(0) === "." ? D.querySelector("#globe-stage " + k + ", #mx-bar " + k) : k === "mx-mine" ? mine : k === "mx-plain" ? plain : k === "gx-toggle" ? gxb : D.getElementById(k); }
   function home() { // the toolbar: right above the map, or over it in full screen
     var full = stage.classList.contains("full");
     if (full) { if (bar.parentNode !== stage) stage.appendChild(bar); }

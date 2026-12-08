@@ -202,6 +202,8 @@ SHIM_JS = r"""
       if (n == null) return Promise.resolve(text("", 404));
       return load(CFG.ranges.shard.replace("%d", n)).then(function (d) { return json(d[id]); });
     }
+    m = /(?:^|\/)geo\/admin\/(.+)$/.exec(path);
+    if (m) { var gp = decodeURIComponent(m[1]); return load(CFG.geo).then(function (d) { return d[gp] ? json(d[gp]) : text("", 404); }); }
     m = /(?:^|\/)data\/species-info\/([^\/]+)\.json$/.exec(path);
     if (m) { var id2 = decodeURIComponent(m[1]); return load(CFG.info).then(function (d) { return d[id2] ? json(d[id2]) : text("", 404); }); }
     m = /(?:^|\/)species\/([a-z0-9-]+)\.html$/.exec(path);
@@ -758,6 +760,54 @@ def compact(o):
     return json.dumps(o, separators=(",", ":"), ensure_ascii=False)
 
 
+def geo_admin_pack():
+    """geo/admin/ for this copy: index, gbif, every country's root (outlines thinned), all of Portugal, a matching search"""
+    import math
+    d = os.path.join(ROOT, "geo", "admin")
+    def thin(u, f=150):
+        b = u.get("b"); k = u.get("k", 100)
+        if not b or not u.get("g"): return u
+        tol = max(math.hypot(b[1] - b[0], b[3] - b[2]) / f, 0.002) * k
+        out = []
+        for r in u["g"]:
+            o = 1 if r and r[0] == "h" else 0
+            x = y = 0; pts = []
+            for i in range(o, len(r) - 1, 2):
+                x += r[i]; y += r[i + 1]
+                if not pts or abs(x - pts[-1][0]) + abs(y - pts[-1][1]) >= tol: pts.append((x, y))
+            if len(pts) < 4: continue
+            flat = ["h"] if o else []; px = py = 0
+            for j, (x, y) in enumerate(pts):
+                flat += [x, y] if j == 0 else [x - px, y - py]; px, py = x, y
+            out.append(flat)
+        u = dict(u); u["g"] = out
+        return u
+    pack, rows = {}, []
+    idx = json.load(open(os.path.join(d, "index.json"), encoding="utf-8")); idx["split"] = []; idx["lite"] = True
+    pack["index.json"] = idx
+    pack["gbif.json"] = json.load(open(os.path.join(d, "gbif.json"), encoding="utf-8"))
+    for iso3 in sorted(idx["countries"]):
+        p = os.path.join(d, iso3, "root.json")
+        if not os.path.exists(p): continue
+        r = json.load(open(p, encoding="utf-8"))
+        full = iso3 == "PRT"
+        r = thin(r, 120)
+        r["kids"] = [k if full else dict(thin(k, 90), h=0) for k in r["kids"]]
+        pack[iso3 + "/root.json"] = r
+        for k in r["kids"]: rows.append([k["n"], iso3, k["i"], 1, ""])
+        if full:
+            for f in os.listdir(os.path.join(d, iso3)):
+                if f != "root.json": pack[iso3 + "/" + f] = json.load(open(os.path.join(d, iso3, f), encoding="utf-8"))
+    for f in os.listdir(os.path.join(d, "s")):
+        for row in json.load(open(os.path.join(d, "s", f), encoding="utf-8")):
+            if row[1] == "PRT" and row[3] > 1: rows.append(row)
+    fold = lambda t: re.sub(r"[^a-z0-9]+", "", __import__("unicodedata").normalize("NFKD", t).encode("ascii", "ignore").decode().lower())
+    for row in rows:
+        f = fold(row[0]); key = (f + "__")[:2]
+        pack.setdefault("s/" + key + ".json", []).append(row)
+    return pack
+
+
 def shard_dict(items, limit):
     """[(key, json text)] -> [[(key, text)...]] each under `limit` bytes"""
     shards, cur, size = [], [], 0
@@ -941,6 +991,11 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
             import html as _h
             lens[f[:-5]] = [_h.unescape(a.get(k, "")) for k in ("lenlo", "lenhi", "lentxt", "lensrc", "sci")]
     put("ad/lens.json", compact(lens))
+    # v6.94 Places: the whole of geo/admin/ is ~145 MB in 11,000 files - far over this copy's room. It gets every country with
+    # its first-level divisions (outlines thinned) and all of Portugal, in one packed file; finer places open on snakelist.com
+    for f in ("geo/explorer.js", "geo/explorer.css"):
+        put(f, src=os.path.join(ROOT, f))
+    put("ad/geo-admin.json", compact(geo_admin_pack()))
     # mapOf (3D's "Where it lives") would frame a snakelist.com page, which this sandbox blocks; pageLenOf reads the local table
     html = sub_once(html, 'return u + (u.indexOf("?") < 0 ? "?" : "&") + "embed=map";', 'return ""; // (artifact copy: no framed pages)', "3D map url")
     i = html.index("function pageLenOf(id, p) {")
@@ -1008,7 +1063,7 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     html, n = patch_claude_checks(html)
     log("  claude.ai checks answered: %d" % n)
     cfg = {"version": ver, "photos": {"full": "ap/p%d.webp", "cols": cols, "rows": rows, "w": W, "h": H},
-           "ranges": {"shard": "ad/ranges-%d.json", "idx": ridx}, "info": "ad/species-info.json", "lens": "ad/lens.json",
+           "ranges": {"shard": "ad/ranges-%d.json", "idx": ridx}, "geo": "ad/geo-admin.json", "info": "ad/species-info.json", "lens": "ad/lens.json",
            "wiki": "ad/wiki.json", "obsPhotos": obs_photos, "sight": {"date": snap_date, "taxa": "ad/inat-taxa.json",
                                               "shards": ["ad/inat-obs-%d.json" % i for i in range(len(sh_paths))]}}
     inject = "<script>" + SHIM_JS.replace("__CFG__", compact(cfg).replace("</", "<\\/")) + "</script>\n<style>" + SHIM_CSS + "</style>\n"
