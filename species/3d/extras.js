@@ -52,7 +52,7 @@ const CSS = `
 .sp3d-b.sp3d-hb{min-height:32px;padding:4px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:5px}
 .sp3d-hb svg,.sp3d-fs svg{width:15px;height:15px;flex:none}
 .sp3d-fs{display:inline-flex;align-items:center;gap:6px}
-.sp3d-fsc{position:absolute;right:10px;bottom:10px;z-index:3;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:10px;background:rgba(12,26,18,.72);color:#fff;cursor:pointer}.sp3d-fsc:hover{background:rgba(12,26,18,.9)}.sp3d-fsc svg{width:22px;height:22px}.sp3d-fsc:focus-visible{outline:3px solid #9be07c;outline-offset:2px}
+.sp3d-fsc{position:absolute;right:10px;bottom:10px;z-index:3;width:52px;height:52px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:12px;background:rgba(12,26,18,.72);color:#fff;cursor:pointer}.sp3d-fsc:hover{background:rgba(12,26,18,.9)}.sp3d-fsc svg{width:28px;height:28px}.sp3d-fsc:focus-visible{outline:3px solid #9be07c;outline-offset:2px}
 .sl3d-hd h2{flex:0 1 auto}
 @media (max-width:640px){.sp-rl-hd,.sl3d-hd{flex-wrap:wrap}.sp-rl-hd .sp3d-hdb,.sl3d-hd .sp3d-hdb{order:3;flex-basis:100%}}
 .sp3d-b:disabled{opacity:.6;cursor:default}
@@ -84,9 +84,9 @@ const CSS = `
 .sp3d-step{position:absolute;right:10px;top:10px;padding:3px 10px;border-radius:999px;background:rgba(12,26,18,.8);color:#fff;font:600 12px/1.5 Inter,system-ui,sans-serif;pointer-events:none}
 .sp3d-step[hidden]{display:none}
 .sp3d-info[hidden],.sp3d-reg[hidden],.sp3d-list[hidden]{display:none}
-.sp3d-info{position:absolute;left:0;top:0;width:min(270px,70%);padding:9px 12px 10px;border-radius:12px;background:rgba(12,26,18,.92);color:#fff;font:13px/1.45 Inter,system-ui,sans-serif;pointer-events:auto;border:2px solid #9be07c;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.sp3d-info h4{margin:0 26px 3px 0;font:700 14.5px/1.3 Inter,system-ui,sans-serif;color:#9be07c}.sp3d-info p{margin:0}
-.sp3d-info .sp3d-ix,.sp3d-list .sp3d-ix{position:absolute;right:5px;top:5px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.sp3d-info{position:absolute;left:0;top:0;width:min(380px,74%);padding:13px 16px 15px;border-radius:14px;background:rgba(12,26,18,.93);color:#fff;font:15.5px/1.55 Inter,system-ui,sans-serif;pointer-events:auto;border:2px solid #9be07c;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sp3d-info h4{margin:0 34px 6px 0;font:700 18px/1.3 Inter,system-ui,sans-serif;color:#9be07c}.sp3d-info p{margin:0}
+.sp3d-info .sp3d-ix,.sp3d-list .sp3d-ix{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:19px;line-height:1;cursor:pointer}
 .sp3d-reg{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:999px;background:rgba(12,26,18,.86);border:2px solid #9be07c;color:#fff;font:700 12.5px/1.3 Inter,system-ui,sans-serif;pointer-events:auto;white-space:nowrap;transform:translate(-50%,-100%)}
 .sp3d-reg button{font:600 11.5px/1.2 Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:0;background:#9be07c;color:#10261a;cursor:pointer}
 .sp3d-reg.sp3d-lab{transform:none;cursor:pointer;z-index:2}.sp3d-reg.sp3d-lab[hidden]{display:none}
@@ -100,7 +100,7 @@ const CSS = `
 .sp3d-list button.sp3d-li:hover,.sp3d-list button.sp3d-li[aria-current=true]{border-color:#9be07c;background:rgba(155,224,124,.18)}
 .sp3d-tip{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:4px 10px;border-radius:999px;background:rgba(12,26,18,.8);color:#fff;font:500 12px/1.4 Inter,system-ui,sans-serif;pointer-events:none}
 .sp3d-tip[hidden]{display:none}
-@media (max-width:560px){.sp3d-list{width:min(175px,46%);max-height:calc(52% - 12px);font-size:12px}.sp3d-list button.sp3d-li{font-size:11.5px;padding:4px 6px}.sp3d-capt{font-size:12.5px;padding:6px 10px;bottom:8px}.sp3d-info{font-size:12px;width:min(230px,78%)}}
+@media (max-width:560px){.sp3d-list{width:min(175px,46%);max-height:calc(52% - 12px);font-size:12px}.sp3d-list button.sp3d-li{font-size:11.5px;padding:4px 6px}.sp3d-capt{font-size:12.5px;padding:6px 10px;bottom:8px}.sp3d-info{font-size:14px;width:min(330px,calc(100% - 78px));padding:11px 13px 12px}.sp3d-info h4{font-size:16px}}
 `;
 // v6.35: the preview switch of "See the spot" (tools/previews.js; its own key where that isn't loaded) and touch screens
 const spotPv = () => { try { const P = window.SL_PREVIEWS; if (P && typeof P.on === 'function') return !!P.on('spot'); return localStorage.getItem('sl-art-preview-spot') === '1'; } catch (e) { return false; } };
@@ -775,7 +775,7 @@ export function create(V) {
   function buttonRects() {
     const t = now(); if (t - btnT < 300 && btnR.length) return btnR; btnT = t; btnR = [];
     const sr = stage.getBoundingClientRect();
-    stage.querySelectorAll('.sp3d-bar .sp3d-b, .sp3d-hdb .sp3d-b, .sp3d-fsc').forEach((e) => {
+    stage.querySelectorAll('.sp3d-bar .sp3d-b, .sp3d-hdb .sp3d-b, .sp3d-fsc' + (stage.closest('.sl3d-ov') ? ', .sp3d-stage>.sp3d-bar, .sp3d-stage>.sp3d-hdb' : '')).forEach((e) => { // (v6.79: the app's toolbar panels too)
       if (e.hidden || e.closest('[hidden]')) return; const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
       btnR.push({ x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height });
     });
@@ -1169,7 +1169,7 @@ export function create(V) {
   }
   function camera0() {
     const cam = V.cam; let want = null;
-    if (show && show.cam) want = show.cam(show.time);
+    if (show && show.cam && fx.autoCam) want = show.cam(show.time); // (v6.79: off - a show no longer moves the camera; you turn and zoom yourself)
     { const U = V.NATURE && V.NATURE.AMB && V.NATURE.AMB.uClr && V.NATURE.AMB.uClr.value; if (U) { if (want && show.clrR && show.cLast) U.set(show.cLast.tgt.x, show.cLast.tgt.y, show.cLast.tgt.z, show.clrR); else U.w = 0; } }
     if (want) {
       // v5.78: the show keeps the head, the prey and their contact framed (gliding smoothly), and you can still turn round
@@ -1223,7 +1223,7 @@ export function create(V) {
     if (rig && rig.active && !quiet && !V.reduce()) { const p0 = rig.cur(), r0 = rig.rest(); settle = { p0, A0: rig.ang3(p0), r0, A1: rig.ang3(r0), t0: now() }; } else if (rig) rig.release();
     if (V.extras && V.extras.mouth) { V.extras.mouth.set(V.extras.mouth.t); V.mouthGoal = s.mouth0 || 0; flick(0); }
     say(''); stepTag.hidden = true; bPause.hidden = bReplay.hidden = true; setPaused(false, true);
-    if (s.orbit0) { const st = V.controls.st, o = s.orbit0; st.az = o.az; st.el = o.el; st.d = o.d; st.px = o.px; st.pz = o.pz; st.goal = null; st.vaz = st.vel = st.vpx = st.vpz = 0; } // (back to the view you had; the glide below)
+    if (s.orbit0 && s.cLast) { const st = V.controls.st, o = s.orbit0; st.az = o.az; st.el = o.el; st.d = o.d; st.px = o.px; st.pz = o.pz; st.goal = null; st.vaz = st.vel = st.vpx = st.vpz = 0; } // (back to the view you had; the glide below)
     for (const b of [bEat]) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); if (b.dataset.lbl) { b.textContent = b.dataset.lbl; delete b.dataset.lbl; } }
     if (s.cLast && !quiet) camBlend = { t0: now(), pos: s.cLast.pos.clone(), tgt: s.cLast.tgt.clone() };
     if (anat) anat.refresh();
@@ -1988,7 +1988,10 @@ export function create(V) {
       if (circ) { const c = info.center; for (const p of cpts) span = Math.max(span, Math.hypot(p.x - c.x, p.z - c.z)); }
       fx.reach = span + F.w0 * 4; // (the camera may follow it that far)
       const need = (L * 0.36 + F.w0 * 4) / Math.tan(Math.min(info.hf, info.vf)) + info.hMax;
-      if (need > g.d && !circ) { fx.zoomOut = Math.max(1, need * 1.05 / info.dMax); V.controls.setGoal({ el: Math.max(g.el, 0.62), d: need }); } } // (up in a tree it only goes a little way: the camera stays as it is, following it)
+      // v6.79 (Eduardo, again: "when the snake moves the user is moved too despite if he doesn't move"): the camera no longer
+      // draws back by itself as it sets off, nor follows it, nor comes back afterwards - it stays exactly where you left it.
+      // You may zoom out further than usual while it slithers, to see the whole track (only if you want to).
+      if (need > g.d && !circ) fx.zoomOut = Math.max(1, need * 1.05 / info.dMax); S.cam0 = null; } // (up in a tree it only goes a little way: the camera stays as it is, following it)
     S.p0 = p0; S.t0 = S.tl = now(); // (the clock starts once the way is worked out: it starts off from exactly where it lies)
     slither = S;
     bSlither.setAttribute('aria-pressed', 'true'); bSlither.textContent = 'Stop slithering';
@@ -2172,21 +2175,14 @@ export function create(V) {
     if (kW > 0 && !S.circ) steadyHead(pose, R, kW);
     if (!S.circ) smoothHead(pose, R, Math.min(1, kW * 3), S.sh || (S.sh = {}), dt);
     if (S.p0) { const e = ease(t / 0.6); if (e >= 1) S.p0 = null; else for (let i = 0; i < pose.length; i++) pose[i] = lerp(S.p0[i], pose[i], e); }
-    { // the camera glides along after the middle of the body (until you move it yourself)
-      let mx = 0, mz = 0, n = 0; for (let j = 0; j < N; j += 24) { mx += pose[j * 3]; mz += pose[j * 3 + 2]; n++; }
-      const st = V.controls.st, c = V.info.center, k = 1 - Math.exp(-dt * 1.6), tx = (mx / n - c.x) * kW, tz = (mz / n - c.z) * kW;
-      if (!st.dragging) { st.px += (tx - st.px) * k; st.pz += (tz - st.pz) * k; if (st.goal) { st.goal.px = st.px; st.goal.pz = st.pz; } }
-    }
+    // (v6.79: the camera no longer glides along after the body - it moves only when you move it)
     { const ph = S.ret || V.reduce() ? 1 : S.circ ? (S.ph === 'wait' && S.h > S.h0 ? clamp(1 - S.wait / 0.9, 0, 0.999) : 1) : ((t + 0.8) % 2.8) / 0.9; flick(ph < 1 ? ph : 0); } // v5.53: it flicks its tongue now and then as it goes
     if (S.stout) { for (let i = 0; i < N; i++) R.bul[i] = 1 + 0.03 * kW * Math.sin(TAU * (i * R.dx / (R.L * 0.1) - t * 1.4)) * sstep(R.ih, R.ih + 30, i); }
     if (S.ret && (S.circ ? S.ph === 'back' && Math.abs(S.h - S.h0) < 1e-7 : S.target - S.h < 1e-7)) { endSlither(S); return false; } // home: exactly its resting pose
     R.setPose(pose); R.apply();
     if (S.parked) { // F54: it has stopped where it can be seen well
       bSlither.setAttribute('aria-pressed', 'false'); bSlither.textContent = 'Slither'; tip.hidden = true; flick(0);
-      let mx = 0, mz = 0, n = 0; for (let j = 0; j < N; j += 24) { mx += pose[j * 3]; mz += pose[j * 3 + 2]; n++; }
-      const st = V.controls.st, c = V.info.center, info = V.info; mx /= n; mz /= n; let rr = 0; for (let j = 0; j < N; j += 12) rr = Math.max(rr, Math.hypot(pose[j * 3] - mx, pose[j * 3 + 2] - mz));
-      // (the view glides in so the whole snake fills it, a little from above)
-      if (!st.dragging) V.controls.setGoal({ px: mx - c.x, pz: mz - c.z, d: Math.max(info.dMin, (rr + info.F.w0 * 3) * 1.08 / Math.tan(info.portrait ? info.hf : info.hf * 0.9)), el: clamp(st.el, 0.5, 0.8) });
+      // (v6.79: the view no longer glides in to frame it where it stopped - the camera stays where you left it)
       V.kick(); return false;
     }
     // swimming leaves rings on the water behind its head
@@ -2596,7 +2592,7 @@ export function create(V) {
       V.focus(p, d, 0.6);
       if (st.list) st.list.remove();
       const ls = el('div', 'sp3d-list'); ls.setAttribute('role', 'dialog'); ls.setAttribute('aria-label', k + ' parts');
-      ls.appendChild(el('h4', '', { head: 'Head', ribs: 'Ribs and backbone', body: 'Body', tail: 'Tail' }[k] + ': its parts'));
+      ls.appendChild(el('h4', '', { head: 'Head', ribs: 'Ribs and backbone', body: 'Body', tail: 'Tail' }[k] + ' parts')); // (v6.79, Eduardo: "Head parts", not "Head: its parts")
       const x2 = el('button', 'sp3d-ix', '×'); x2.type = 'button'; x2.setAttribute('aria-label', 'Close'); on(x2, 'click', () => { ls.remove(); st.list = null; }); ls.appendChild(x2);
       for (const p2 of st.data.parts.filter((q) => q.region === k)) { const b = el('button', 'sp3d-li', p2.name); b.type = 'button'; on(b, 'click', () => select(p2)); ls.appendChild(b); p2.li = b; }
       labels.appendChild(ls); st.list = ls; st.listK = k;
@@ -2678,7 +2674,7 @@ export function create(V) {
     let obst = [], obstT = 0;
     function obstacles() { // the buttons and notes laid over the 3D view (looked up a few times a second, not every frame)
       const t = now(); if (t - obstT < 400) return obst; obstT = t; const sr = stage.getBoundingClientRect(); obst = [];
-      stage.querySelectorAll('.sp3d-bar .sp3d-b, .sp3d-bar .sp3d-morebtn, .sp3d-hdb .sp3d-b, .sp3d-fsc, .sp3d-tip, .sp3d-capt, .sp3d-list, .sp3d-info').forEach((e) => {
+      stage.querySelectorAll('.sp3d-bar .sp3d-b, .sp3d-bar .sp3d-morebtn, .sp3d-hdb .sp3d-b, .sp3d-fsc, .sp3d-tip, .sp3d-capt, .sp3d-list, .sp3d-info' + (stage.closest('.sl3d-ov') ? ', .sp3d-stage>.sp3d-bar, .sp3d-stage>.sp3d-hdb' : '')).forEach((e) => { // (v6.79: in the app's 3D panel the toolbar is one solid panel)
         if (e.hidden || e.closest('[hidden]')) return; const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
         obst.push({ x: r.left - sr.left - 4, y: r.top - sr.top - 4, w: r.width + 8, h: r.height + 8 });
       });
@@ -2760,8 +2756,12 @@ export function create(V) {
       // side by side: the part, the more exact one, wins)
       { const pn = new Set(cand.filter((r) => r.part).map((r) => r.part.name)); for (let i = cand.length - 1; i >= 0; i--) if (cand[i].region && pn.has(cand[i].rname)) { cand[i].want = false; cand.splice(i, 1); } }
       // the most relevant (then the nearest the middle of the view) first, fewer on a phone; labels already showing first
-      const most = w < 520 ? 7 : 12;
-      cand.sort((p, q) => (q.shown - p.shown) || (q.lr - p.lr) || (Math.abs(p.sx - w / 2) + Math.abs(p.sy - h / 2)) - (Math.abs(q.sx - w / 2) + Math.abs(q.sy - h / 2)));
+      // v6.79 (Eduardo: "when you click anatomy it should show less stuff when you zoom in instead of a bunch"): the closer
+      // you zoom, the fewer labels - right up close only the few parts nearest the middle of the view (3 on a phone, 5 wide)
+      const zk = 1 - sstep(Math.max(st.data.svl * 0.12, F.Hl * 3), Math.max(st.data.svl * 0.4, F.Hl * 9), d), diag = Math.hypot(w, h) / 2 || 1;
+      const most = Math.round(lerp(w < 520 ? 7 : 12, w < 520 ? 3 : 5, zk));
+      const score = (r) => (r.shown ? 0.25 : 0) + r.lr * (1 - zk) + (1 - Math.hypot(r.sx - w / 2, r.sy - h / 2) / diag) * (0.4 + 1.6 * zk);
+      cand.forEach((r) => { r.sc = score(r); }); cand.sort((p, q) => q.sc - p.sc);
       cand.slice(most).forEach((r) => { r.want = false; });
       const list = cand.slice(0, most);
       const boxes = obstacles().slice(), gap = 6;
@@ -3196,10 +3196,11 @@ export function create(V) {
     get locked() { return false; }, // (v5.78: you can turn and zoom during See it eat too)
     // v5.05: zooming in goes towards the part picked in Anatomy (or the head where it now is), and the camera keeps
     // clear of the body as it is posed now (stretched out, slithering), not only of the coiled rest pose
-    focusPoint() { if (anat && anat.on && anat.selCenter) return anat.selCenter; if (rig && rig.active) return rig.point(V.info.F.Hl * 0.45); return null; },
+    focusPoint() { if (anat && anat.on && anat.selCenter) return anat.selCenter; return null; }, // (v6.79: never the moving head - the point you orbit round no longer drifts with the snake's own movements)
     collide() { if (!rig || !rig.active) return null; const F = V.info.F, out = []; for (let i = 0; i <= 120; i++) { const x = (i / 120) * F.L; out.push({ p: rig.point(x), r: Math.max(F.W(x), F.Hh(x)) * 1.05 }); } return out; },
     reach: 0,
     resetView: () => !!(anat && anat.resetView()),
+    autoCam: false, // v6.79: true would let See it eat frame the action by itself again (Eduardo asked for the camera never to move unless he moves it)
     zoomOut: 1, // > 1 while slithering: the camera may go further out to see the whole track
     anatOn: () => !!(anat && anat.on),
     leaveModes: () => leaveModes(), // v5.68: a click on empty space around the view

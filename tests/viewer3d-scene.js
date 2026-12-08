@@ -42,12 +42,13 @@ const res = []; const ok = (n, c, i) => { res.push((c ? 'PASS ' : 'FAIL ') + n +
   await pg.evaluate(() => { const f = window.__sp3d.fx; const s = f.test.show; f.test.freeze(s.dur - 0.3); });
   await pg.evaluate(() => { const f = window.__sp3d.fx; f.test.freeze(null); });
   await pg.evaluate(() => { const fx = window.__sp3d.fx; });
+  const stB = await pg.evaluate(() => { const s = window.__sp3d.controls.st; return { az: s.az, el: s.el, d: s.d }; }); // (v6.79: the camera is yours throughout - stopping must not move it)
   await pg.evaluate(() => { const b = [...document.querySelectorAll('.sp3d-stage .sp3d-b')].find((x) => x.textContent.trim() === 'Stop eating'); if (b) b.click(); });
   await pg.waitForTimeout(1800);
   ok('after stopping: no show, Pause hidden', !(await pg.evaluate(() => !!window.__sp3d.fx.test.show)) && !(await vis('Pause')));
   ok('See it eat back, not pressed', await pg.evaluate(() => { const b = [...document.querySelectorAll('.sp3d-stage .sp3d-b')].find((x) => x.textContent.trim() === 'See it eat'); return !!b && b.getAttribute('aria-pressed') === 'false'; }));
   const st1 = await pg.evaluate(() => { const s = window.__sp3d.controls.st; return { az: s.az, el: s.el, d: s.d }; });
-  ok('camera back to the view you had', Math.abs(st1.d - st0.d) / st0.d < 0.05 && Math.abs(Math.atan2(Math.sin(st1.az - st0.az), Math.cos(st1.az - st0.az))) < 0.05, JSON.stringify(st0) + ' / ' + JSON.stringify(st1));
+  ok('camera stays where you left it (v6.79: no jump back, no framing by the show)', Math.abs(st1.d - stB.d) / stB.d < 1e-6 && Math.abs(Math.atan2(Math.sin(st1.az - stB.az), Math.cos(st1.az - stB.az))) < 1e-6, JSON.stringify(stB) + ' / ' + JSON.stringify(st1));
   ok('Normal pressed', await pg.evaluate(() => { const b = [...document.querySelectorAll('.sp3d-stage .sp3d-b')].find((x) => x.textContent.trim() === 'Normal'); return b && b.getAttribute('aria-pressed') === 'true'; }));
   // Size vs person and back
   await click('Size vs person'); await pg.waitForFunction(() => { const p = window.__sp3d.scene.getObjectByName('sizePerson'); let r = false; if (p) p.traverse((o) => { if (o.name === 'person-skin') r = true; }); return r; }, null, { timeout: 30000 }).catch(() => {});

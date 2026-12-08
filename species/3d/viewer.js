@@ -8,7 +8,7 @@
 let THREE = null;
 // v4.80: the realistic scenery (trees, 3D leaf litter, rocks, sky) lives in nature.js
 import * as NATURE from './nature.js?r=630'; // (a new name whenever these change, so no browser keeps an old copy)
-import * as EXTRA from './extras.js?r=667'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
+import * as EXTRA from './extras.js?r=679'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
 import * as DAYNIGHT from './daynight.js?r=652'; // v6.14: Day / Night (and the plugin hooks "See the spot", spot.js, uses)
 export function useThree(t) { THREE = t; }
 // v6.13: Array .at() for iPads on iPadOS 15.0-15.3 (it came in 15.4); the species pages load this without SnakeList's own copy
@@ -314,6 +314,14 @@ for (const [k, l] of Object.entries({
   krait: 'bungarus gonionotophis mehelya limaformosa gracililima', // (H11: the African file snakes are triangular in section, with a raised spine)
 })) for (const g of l.split(' ')) BUILD_GENUS[g] = { arboreal: { tri: 0.55, xs: 0.88 }, arborealHeavy: { tri: 0.4, xs: 0.95 }, krait: { tri: 0.75, xs: 1.0, ridge: 0.05 } }[k];
 BUILD_GENUS.morelia = { tri: 0.25, xs: 1.05 }; // (only the green tree python is arboreal; carpet pythons a little)
+// v6.79 (Eduardo: "if the head shape is different then the head shape should be different, if the scales are bigger or smaller
+// then it should be bigger or smaller"): two head and scale traits by genus that the family defaults got wrong.
+// - Nine large crown shields in these vipers (field-guide diagnostic traits: copperheads and cottonmouths, pygmy and massasauga
+//   rattlesnakes - unlike Crotalus -, Asian moccasins, the Malayan pit viper, the hundred-pacer, night adders and Fea's
+//   viper); every other viper keeps the small, keeled head scales of its plan.
+// - Keeled dorsal scales in two homalopsid genera the generator made smooth (puff-faced and dog-faced water snakes).
+const PLATE_VIPERS = new Set('agkistrodon sistrurus gloydius calloselasma deinagkistrodon causus azemiops'.split(' '));
+const KEEL_GENUS = { homalopsis: 0.7, cerberus: 0.85 };
 function headForm(plan, id) {
   const k = HF_GENUS[String(id || '').split('-')[0]];
   if (k) return HEAD_FORM[k];
@@ -520,6 +528,9 @@ function normProfile(p, id) {
   // small-scale relief is left off it
   // v5.53: the plates are now real scales in the head's own textures (headData), not painted lines
   if ((q.plan === 'colubrid' || q.plan === 'elapid' || q.plan === 'sea' || !PLANS[q.plan]) && q.head.plates == null) q.head = Object.assign({}, q.head, { plates: true });
+  { const g = String(id || p.id || '').split('-')[0];
+    if (PLATE_VIPERS.has(g) && (q.plan === 'viper' || q.plan === 'pitviper') && q.head.plates == null) q.head = Object.assign({}, q.head, { plates: true });
+    if (KEEL_GENUS[g] && !(p.scales && p.scales.keel)) q.scales = Object.assign({}, q.scales, { keel: Math.max(q.scales.keel || 0, KEEL_GENUS[g]) }); }
   // v5.83: blind snakes' head shields are smooth and glassy, the sutures between them faint (they read as tiles)
   if (q.plan === 'blind') q.head = Object.assign({ groove: 0.14, headRelief: 0.3 }, q.head);
   // ---- v5.62 (model accuracy) ----
@@ -3851,7 +3862,7 @@ const UI_CSS = `
 .sp3d-stage .sp3d-b.sp3d-morebtn,.sp3d-stage .sp3d-b.sp3d-morebtn[aria-expanded=true]{padding:0 14px;font-size:12.5px}
 .sp3d-stage>.sp3d-bar>.sp3d-seg{padding:0}
 .sp3d-stage>.sp3d-bar{gap:8px 10px}
-.sp3d-stage .sp3d-fsc{width:44px;height:44px}
+.sp3d-stage .sp3d-fsc{width:52px;height:52px}
 .sp3d-vmi{min-height:44px}
 }
 `;
@@ -4908,12 +4919,15 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     for (const c of list) { rsV.subVectors(c.p, r.origin); const tc = rsV.dot(r.direction), d2 = rsV.lengthSq() - tc * tc, rr = c.r * k * 0.95; if (d2 > rr * rr) continue; const t = tc - Math.sqrt(rr * rr - d2); if (t > 0 && t < best) best = t; }
     return best < Infinity ? r.origin.clone().addScaledVector(r.direction, best) : null;
   }
-  function placeCamera() {
+  function placeCamera(camMoved) {
     const st = controls.st;
     let t = targetFor(st.d);
     const put = () => cam.position.set(t.x + st.d * Math.cos(st.el) * Math.sin(st.az), t.y + st.d * Math.sin(st.el), t.z + st.d * Math.cos(st.el) * Math.cos(st.az));
     put();
-    for (let k = 0; k < 40 && bodyClearance(cam.position) < Math.min(st.d * 0.06, info.F.w0 * 0.25); k++) { st.d = Math.min(st.d * 1.05, info.dMax); if (st.goal && st.goal.d < st.d) st.goal.d = st.d; t = targetFor(st.d); put(); if (st.d >= info.dMax) break; }
+    // v6.79 (Eduardo: "when the snake moves the user is moved too despite if he doesn't move"): the camera backs away from the
+    // body only when the camera itself moves (you, or a glide you asked for) - never because the snake crawled up to it
+    const cl = colList || (colList = (fx.collide && fx.collide()) || info.collide), snakeMovedOnly = camMoved === false && cl !== info.collide;
+    for (let k = 0; k < 40 && !snakeMovedOnly && bodyClearance(cam.position) < Math.min(st.d * 0.06, info.F.w0 * 0.25); k++) { st.d = Math.min(st.d * 1.05, info.dMax); if (st.goal && st.goal.d < st.d) st.goal.d = st.d; t = targetFor(st.d); put(); if (st.d >= info.dMax) break; }
     if (NATURE.AMB && NATURE.AMB.uNear) NATURE.AMB.uNear.value = clamp(st.d * 0.55, 0.04, 1.4); // (v6.00: grass in the first half of the way to the snake bows down out of the lens's way, smoothly by its distance from it: no blade fills the view, none pops)
     cam.near = Math.max(Math.min(st.d * 0.02, Math.max(1e-4, bodyClearance(cam.position) * 0.5)), 1e-4); cam.far = Math.max(info.Rb * 40, 300); cam.updateProjectionMatrix(); cam.lookAt(t);
     // v4.72: the haze begins beyond the snake from wherever you look, never on it
@@ -4940,7 +4954,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     if (fx.step()) moving = true; // v4.81: slithering, the shows (they may move the jaw and bend the body)
     if (sizeStep()) moving = true; // v5.74: Size vs person: the snake's scale, the person fading in or out
     const sceneMoving = moving; moving = moving || camMoving; // (anything but the camera moved: the shadows must follow)
-    placeCamera();
+    placeCamera(camMoving);
     if (plugRun('frame')) moving = true; // v6.14: Day / Night's blend, See the spot
     if (fx.camera()) moving = true; // a show moves the camera by itself
     if (opts.testing && window.__sp3dCam) { const o = window.__sp3dCam; cam.position.copy(o.pos); cam.near = o.near || cam.near; cam.updateProjectionMatrix(); cam.lookAt(o.tgt); } // (tests: a fixed camera)
@@ -4960,7 +4974,10 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     if (camActive && !camMoving) { clearTimeout(camSettleT); camSettleT = setTimeout(() => { shadowDirty = true; kick(); }, 300); } // (once it is still: the shadows catch up)
     // (F50: while the snake moves on a device that can't keep up - frames over 24 ms - its shadow is redrawn every other frame: the
     // shadow pass draws the whole scene again, plants and all, and halving it is what lets the body itself move smoothly)
-    { ambOnly = false; const shUp = shadowDirty || (scMove && shadowAge++ >= (camActive ? 2 : dyn.ema > 24 ? 1 : 0)) || (!viaAmb && !camActive && !sceneMoving) || (!camActive && shadowAge++ > (quality === 'high' ? 4 : 12)); if (shUp) shadowAge = 0; shadowDirty = false; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = shUp; }
+    // (v6.79: the camera no longer moves along with a crawling snake, so those frames lost the "camera moving" shadow saving and
+    // a slow device redrew the shadow map every frame - 4x CPU throttle: 180 ms median frame work, was 79. A slow device now
+    // redraws it every third frame while the snake moves, as it did before)
+    { ambOnly = false; const shUp = shadowDirty || (scMove && shadowAge++ >= (camActive || dyn.ema > 24 ? 2 : dyn.ema > 18 ? 1 : 0)) || (!viaAmb && !camActive && !sceneMoving) || (!camActive && shadowAge++ > (quality === 'high' ? 4 : 12)); if (shUp) shadowAge = 0; shadowDirty = false; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = shUp; }
     dynRes(tF0, moving || camActive, amb); // (v6.20: a still frame inside a turn no longer snaps the resolution back up - that reallocated the picture every other frame)
     renderer.render(ctx.scene, cam);
     if (graveyard.length) setTimeout(freeGraveyard, 0); // (3d-speed: the old scene, now its shaders are in use again)
@@ -5475,4 +5492,4 @@ export function adultLength(p, page, id) {
   return out(+p.length || 1, 'genus', '', null);
 }
 export function webglAvailable() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
-export const _internals = { realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
+export const _internals = { PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
