@@ -333,7 +333,8 @@
     if (!what.length) what.push("Edited");
     n.audit = r.audit.concat(what.map(function (w) { return { at: now(), what: w }; })).slice(-40);
     n.id = r.id; n.createdAt = r.createdAt; n.updatedAt = now(); n.edited = true; n.legacy = r.legacy; n.photos = r.photos; n.owner = r.owner;
-    var s = state(); s.recs[s.recs.indexOf(r)] = n; persist();
+    var s = state(), at = s.recs.indexOf(r); s.recs[at] = n;
+    if (!persist()) { s.recs[at] = r; return { ok: false, why: "storage" }; }
     return { ok: true, rec: n, refused: refused };
   }
   function setRecPhotos(id, arr) {
@@ -401,11 +402,13 @@
   // the three sections (#sj-nav) and My Sightings' chips (#sj-subnav)
   var SUBS = ["journal", "map", "favs", "seen", "community", "discovered"], MINE = ["journal", "map", "favs", "seen"], SECS = ["mine", "community", "discovered"];
   function secOf(s) { return MINE.indexOf(s) >= 0 ? "mine" : s; }
-  function show(which) {
+  function show(which, how) {
     host = D.getElementById("sj-host"); root = D.getElementById("sj-root");
     if (!root) return;
     if (which === "mine") which = lsGet("sl-sj-mine") || "journal";
     if (SUBS.indexOf(which) >= 0) sub = which;
+    if (sub !== "map") fromMap = false;
+    if (!(how && how.pop)) setUrl(sub, !!(how && how.push));
     lsSet(SUBKEY, sub); if (MINE.indexOf(sub) >= 0) lsSet("sl-sj-mine", sub);
     var de = D.documentElement, sec = secOf(sub);
     SUBS.forEach(function (s) { de.classList.toggle("sj-sub-" + s, s === sub); });
@@ -417,8 +420,41 @@
     root.hidden = false;
     render();
   }
+  // v6.98: ?tab=sightings&sj=<part> - Back / Forward step through the parts of Sightings you opened (only your own taps
+  // add a step; arriving on the tab only names the part). The tab's own Back handling is in snakelist-synced.html.
+  function urlSub() { try { return new URLSearchParams(location.search).get("sj") || ""; } catch (e) { return ""; } }
+  function setUrl(s, push) {
+    try {
+      var u = new URL(location.href); if (u.searchParams.get("tab") !== "sightings" || u.searchParams.get("sj") === s) return;
+      u.searchParams.set("sj", s);
+      history[push ? "pushState" : "replaceState"]({ slTab: "sightings", slSj: s, slFromMap: !push && history.state && history.state.slFromMap ? 1 : undefined }, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  W.addEventListener("popstate", function () {
+    if (!D.documentElement.classList.contains("sl-in-sightings")) return;
+    var s = urlSub(); if (s && SUBS.indexOf(s) >= 0 && s !== sub) show(s, { pop: true });
+  });
+  // from the main map (its Sightings view): the sightings map, on the same map at the same place
+  var fromMap = false;
+  function goSightingsMap() {
+    try {
+      var u = new URL(location.href); ["map", "f", "hab", "type", "fam", "q", "tab", "sj"].forEach(function (k) { u.searchParams.delete(k); });
+      u.searchParams.set("tab", "sightings"); u.searchParams.set("sj", "map");
+      history.pushState({ slTab: "sightings", slSj: "map", slFromMap: 1 }, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+    lsSet(SUBKEY, "map"); lsSet("sl-sj-mine", "map");
+    var t = D.getElementById("tab-sightings"); if (t && !D.documentElement.classList.contains("sl-in-sightings")) t.click();
+    fromMap = true; show("map", { pop: true });
+    // (the tab change scrolls the page itself first): then the map in view
+    [0, 250, 700].forEach(function (ms) { setTimeout(function () { var f = D.querySelector("#sj-root .sj-frommap") || D.getElementById("sj-big-map"); if (f && fromMap) try { f.scrollIntoView({ block: "start" }); } catch (e) {} }, ms); });
+  }
+  function backToMap() {
+    if (history.state && history.state.slFromMap) { try { history.back(); return; } catch (e) {} }
+    var t = D.getElementById("tab-map"); if (t) t.click();
+  }
   function render() {
     if (!root) return;
+    smRelease("map"); // (a view about to be drawn again gives the map back first)
     if (sub === "journal") renderJournal();
     else if (sub === "map") renderMap();
     else if (sub === "favs") renderFavs();
@@ -447,7 +483,10 @@
   function rerenderIfOpen() { if (root && !root.hidden && D.documentElement.classList.contains("sl-in-sightings")) render(); }
 
   // ------------------------------------------------------------------ My Sightings (the journal)
-  var jf = { status: "all", q: "", sort: "new" };
+  var jf = { status: "all", q: "", sort: "new", view: "" };
+  // v6.98: the journal as cards (big photos) or as a list (a small photo, the snake, when, where, status, Edit / Delete);
+  // a phone starts with the list
+  function jview() { if (!jf.view) jf.view = lsGet("sl-sj-jview") === "cards" || lsGet("sl-sj-jview") === "list" ? lsGet("sl-sj-jview") : (W.innerWidth < 600 ? "list" : "cards"); return jf.view; }
   function chip(cls, text, icon) { return '<span class="sj-chip ' + cls + '">' + (icon || "") + esc(text) + "</span>"; }
   function statusChip(r) { var s = statusOf(r); return chip("st-" + s, STATUS[s].label); }
   function privChip(r) { return r.privacy === "private" ? chip("pv", "Private", IC.lock) : chip("pb", r.privacy === "public-exact" ? "Public · precise" : "Public · approx.", IC.globe); }
@@ -468,6 +507,8 @@
       '<span class="sj-meta">' + IC.pin + "<span>" + esc((r.loc.approx ? "≈ " : "") + place) + "</span></span>" +
       (r.notes ? '<span class="sj-notes">' + esc(r.notes.slice(0, 110)) + (r.notes.length > 110 ? "…" : "") + "</span>" : "") +
       '<span class="sj-chips">' + statusChip(r) + privChip(r) + (r.flags.indexOf("outside-range") >= 0 ? chip("fl", "Outside listed range") : "") + (r.cond === "dead" ? chip("g", "Found dead") : "") + "</span></span></button>" +
+      '<span class="sj-card-acts"><button type="button" class="sj-btn sj-sm" data-act="edit" data-id="' + esc(r.id) + '" aria-label="Edit your sighting of ' + esc(r.species ? r.name : "an unknown snake") + '">Edit</button>' +
+      '<button type="button" class="sj-btn sj-sm sj-danger" data-act="del" data-id="' + esc(r.id) + '" aria-label="Delete your sighting of ' + esc(r.species ? r.name : "an unknown snake") + '">Delete</button></span>' +
       heartBtn("rec:" + r.id, r.species ? r.name : "this sighting") + "</article>";
   }
   function heartBtn(k, label) { var on = isFavS(k); return '<button type="button" class="sj-heart' + (on ? " on" : "") + '" data-act="fav" data-fav="' + esc(k) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove " : "Add ") + esc(label) + (on ? " from" : " to") + ' favourite sightings">' + IC.heart + "</button>"; }
@@ -506,12 +547,13 @@
         (recent ? "<span>Latest added <b>" + esc(recent.species ? recent.name : "Unknown snake") + "</b></span>" : "") +
         (S.countryList.length ? "<span>Countries <b>" + esc(S.countryList.slice(0, 4).join(", ")) + (S.countryList.length > 4 ? " +" + (S.countryList.length - 4) : "") + "</b></span>" : "") +
         "<span>Status <b>" + S.unverified + "</b> unverified · <b>" + S.photoSupported + "</b> photo-supported · <b>" + S.needsId + "</b> needs ID</span></p>";
-      h += '<section class="sj-mapcard" aria-label="Map of your sightings"><div class="sj-mapcard-h"><h3>Your sightings on the map</h3><button type="button" class="sj-link" data-sub-go="map">Open the big sightings map</button></div><div class="sj-mapbox sj-mini" id="sj-mini-map"></div><p class="sj-maphint" id="sj-mini-hint"></p></section>';
+      h += '<section class="sj-mapcard sj-mapcard-s" aria-label="Your sightings on the map"><div class="sj-mapcard-h"><h3>' + IC.map + 'Your sightings on the map</h3><button type="button" class="sj-btn" data-sub-go="map">Open the map</button></div><p class="sj-maphint" id="sj-mini-hint"></p></section>';
       var F = [["all", "All"], ["unverified", "Unverified"], ["photo", "Photo-supported"], ["needs-id", "Needs ID"], ["private", "Private"], ["public", "Public"]];
       h += '<div class="sj-tools"><div class="sj-seg" role="group" aria-label="Show">' + F.map(function (f) { return '<button type="button" data-jf="' + f[0] + '" aria-pressed="' + (jf.status === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>" +
         '<div class="sj-tools-r"><label class="sj-search">' + IC.search + '<input type="search" id="sj-q" placeholder="Search your journal" aria-label="Search your journal" value="' + esc(jf.q) + '"></label>' +
-        '<select id="sj-sort" aria-label="Sort"><option value="new"' + (jf.sort === "new" ? " selected" : "") + '>Newest first</option><option value="old"' + (jf.sort === "old" ? " selected" : "") + '>Oldest first</option><option value="name"' + (jf.sort === "name" ? " selected" : "") + ">By name</option></select></div></div>";
-      h += '<div class="sj-gallery" id="sj-gallery"></div>';
+        '<select id="sj-sort" aria-label="Sort"><option value="new"' + (jf.sort === "new" ? " selected" : "") + '>Newest first</option><option value="old"' + (jf.sort === "old" ? " selected" : "") + '>Oldest first</option><option value="name"' + (jf.sort === "name" ? " selected" : "") + ">By name</option></select>" +
+        '<div class="sj-seg sj-jv" role="group" aria-label="Show as"><button type="button" data-jv="list" aria-pressed="' + (jview() === "list") + '">List</button><button type="button" data-jv="cards" aria-pressed="' + (jview() === "cards") + '">Cards</button></div></div></div>';
+      h += '<div class="sj-gallery' + (jview() === "list" ? " sj-list" : "") + '" id="sj-gallery"></div>';
     }
     if (seenOnly) h += '<p class="sj-seenhint">You also marked <b>' + seenOnly + "</b> snake" + (seenOnly === 1 ? "" : "s") + ' Seen without adding when or where. <button type="button" class="sj-link" data-sub-go="seen">Open your Seen list</button></p>';
     h += helpHTML() + "</div>";
@@ -534,55 +576,134 @@
       "<p><b>Safety.</b> Never touch or go close to a snake to get a photo - a zoomed photo from a safe distance is plenty.</p></div></details>";
   }
 
-  // ------------------------------------------------------------------ maps (the SnakeList world map: species/world.svg)
-  function xy(lat, lng) { return [(lng + 180) * 4, (90 - lat) * 4]; }
-  // box: an element; pts(): [{ key, lat, lng, kind: "sl" | "inat", label }]; onOpen(list of points)
-  function worldMap(box, pts, onOpen, start) {
-    if (!W.SL_buildPicker) { box.innerHTML = '<p class="sj-mapfail">The map isn\'t available here.</p>'; return Promise.reject(0); }
-    box.classList.add("sj-mapbox");
-    var NS = "http://www.w3.org/2000/svg", svg = null, g = null, last = [];
-    function scale() { var vb = (svg.getAttribute("viewBox") || "0 0 1440 720").split(/\s+/).map(Number), r = svg.getBoundingClientRect(); return Math.max(vb[2] / Math.max(1, r.width), vb[3] / Math.max(1, r.height)); }
-    function draw() {
-      if (!svg) return;
-      var k = scale(), P = pts(), cell = 26 * k, cl = {};
-      P.forEach(function (p) { var c = xy(p.lat, p.lng), key = Math.floor(c[0] / cell) + ":" + Math.floor(c[1] / cell); (cl[key] = cl[key] || { x: 0, y: 0, l: [] }).l.push(p); cl[key].x += c[0]; cl[key].y += c[1]; });
-      last = Object.keys(cl).map(function (key) { var c = cl[key]; c.x /= c.l.length; c.y /= c.l.length; return c; });
-      var h = "";
-      last.forEach(function (c) {
-        var sl = c.l.filter(function (p) { return p.kind === "sl"; }).length, n = c.l.length;
+  // ------------------------------------------------------------------ the map: ONE map for all of SnakeList (v6.98)
+  // Eduardo: "one shared map system with two views". The Map tab's own map (#globe-stage - the canvas map with its zoom
+  // buttons, its colours and the place it is showing) is LENT to the Sightings views - the sightings map, the location
+  // picker of Add sighting - and goes back to the Map tab afterwards. It is the same map, so the place you were looking
+  // at comes along both ways. (Before, Sightings drew its own second map from species/world.svg.)
+  // Your sightings are drawn over it as buttons (.sj-pins): on the sightings map, and on the main map while its Sightings
+  // view is on. The map's own code gives: SL_MAP_LL (screen -> lon/lat), SL_MAP_CAM (the camera), SL_MAP_RELAYOUT,
+  // SL_MAP_SIZE_HOOK (the height a view wants) and SL_MAP_BORROW_TAP (a tap belongs to the view, not a country pick).
+  var SM = { stack: [], home: null, pinsEl: null, key: "", pts: null, open: null };
+  function smStage() { return SM.st || (SM.st = D.getElementById("globe-stage")); } // (kept: while lent inside a closing panel it is out of the page)
+  function smOk() { return !!(smStage() && W.SL_MAP_LL && W.SL_MAP_CAM && W.SL_MAP_RELAYOUT); }
+  function smTop() { for (var i = SM.stack.length - 1; i >= 0; i--) { if (SM.stack[i].box.isConnected) return SM.stack[i]; SM.stack.splice(i, 1); } return null; }
+  function smPlace() {
+    var st = smStage(); if (!st) return;
+    if (!SM.home) SM.home = { p: st.parentNode, n: st.nextSibling };
+    var top = smTop();
+    if (top) {
+      if (st.classList.contains("full")) { var gf = D.getElementById("globe-full"); if (gf) gf.click(); }
+      try { if (W.SL_MAP3D && W.SL_MAP3D.on && W.SL_MAP3D.on() && W.SL_MAP3D.set) W.SL_MAP3D.set(false); } catch (e) {}
+      if (st.parentNode !== top.box) top.box.insertBefore(st, top.box.firstChild);
+      st.classList.add("sj-lent"); st.setAttribute("data-sj-view", top.view);
+    } else {
+      st.classList.remove("sj-lent"); st.removeAttribute("data-sj-view");
+      if (st.parentNode !== SM.home.p) SM.home.p.insertBefore(st, SM.home.n && SM.home.n.parentNode === SM.home.p ? SM.home.n : null);
+    }
+    W.SL_MAP_SIZE_HOOK = top ? top.size : null;
+    W.SL_MAP_BORROW_TAP = top ? top.tap : null;
+    SM.key = ""; smPins();
+    try { W.SL_MAP_RELAYOUT(); } catch (e) {}
+  }
+  // the map built and drawn at least once (it is built the first time it is wanted)
+  function smReady(fn, tries) {
+    if (W.SL_MAP_GEO_DONE) { setTimeout(fn, 60); return; }
+    if ((tries || 0) > 300) return;
+    setTimeout(function () { smReady(fn, (tries || 0) + 1); }, 200);
+  }
+  // box: where the map goes; o: { view: "map" | "pick", size(w, h) -> height, tap(mx, my) -> true, pts() -> points, open(list), keepCam }
+  function smLend(box, o) {
+    if (!smOk()) return null;
+    var h = { box: box, view: o.view, size: o.size, tap: o.tap || function () { return true; }, pts: o.pts || function () { return []; }, open: o.open || function () {}, done: false,
+      cam: o.keepCam ? W.SL_MAP_CAM.get() : null };
+    box.classList.add("sj-mapbox", "sj-shared");
+    SM.stack.push(h); smPlace();
+    h.release = function () {
+      if (h.done) return; h.done = true;
+      var i = SM.stack.indexOf(h); if (i >= 0) SM.stack.splice(i, 1);
+      if (h.cam) try { W.SL_MAP_CAM.set(h.cam, 0); } catch (e) {} // (the picker never moves the main map)
+      smPlace();
+    };
+    h.redraw = function () { SM.key = ""; smPins(); };
+    h.centre = function (lat, lng, z) { smReady(function () { if (!h.done) W.SL_MAP_CAM.centre(lng, lat, z || 6, 0); }); };
+    h.zoomTo = function (P) {
+      if (!P.length || !W.SL_FLY_BOX) return;
+      var la = P.map(function (p) { return p.lat; }), ln = P.map(function (p) { return p.lng; });
+      var s = Math.min.apply(null, la), n = Math.max.apply(null, la), w = Math.min.apply(null, ln), e = Math.max.apply(null, ln), pad = Math.max(3, (e - w) * 0.25, (n - s) * 0.25);
+      smReady(function () { if (!h.done) { W.SL_FLY_BOX(Math.max(-180, w - pad), Math.min(180, e + pad), Math.max(-80, s - pad), Math.min(84, n + pad)); h.redraw(); } });
+    };
+    smReady(function () { if (!h.done) { try { W.SL_MAP_RELAYOUT(); } catch (e) {} h.redraw(); } });
+    return h;
+  }
+  function smRelease(view) { SM.stack.slice().forEach(function (h) { if (!view || h.view === view) h.release(); }); }
+  // the projection, read off the map itself: lon/lat -> screen point on the map's canvas
+  function smProj() {
+    if (!W.SL_MAP_LL) return null;
+    var a = W.SL_MAP_LL(0, 0), b = W.SL_MAP_LL(1000, 1000); if (!a || !b || b[0] === a[0] || b[1] === a[1]) return null;
+    var bw = 360 * 1000 / (b[0] - a[0]), bh = 180 * 1000 / (a[1] - b[1]);
+    return { x0: -(a[0] + 180) / 360 * bw, y0: -(90 - a[1]) / 180 * bh, w: bw, h: bh };
+  }
+  // which points show now: the top view's, or (the map at home in the Map tab with its Sightings view on) your own sightings
+  function smWhich() {
+    var top = smTop(), st = smStage();
+    if (top) return { pts: top.pts(), open: top.open };
+    var sg = D.getElementById("sg-toggle");
+    if (st && sg && sg.getAttribute("aria-pressed") === "true" && D.body.classList.contains("tab-map")) return { pts: mapPoints(), open: function (L) { if (L.length === 1) openDetail(L[0].id); else if (L.length) popList(st, L); } };
+    return null;
+  }
+  var smRaf = 0;
+  function smPins() { if (!smRaf) smRaf = requestAnimationFrame(function () { smRaf = 0; smPaint(); }); }
+  function smPaint() {
+    var st = smStage(); if (!st) return;
+    var el = SM.pinsEl;
+    if (!el) {
+      el = SM.pinsEl = D.createElement("div"); el.className = "sj-pins"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Your sightings on the map");
+      el.innerHTML = '<div class="sj-pins-in"></div>';
+      el.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ck]"); if (!b || !SM.open) return;
+        var c = SM.clusters && SM.clusters[+b.getAttribute("data-ck")]; if (c) SM.open(c.l);
+      });
+      ["pointerdown", "pointerup", "dblclick", "wheel"].forEach(function (t) { el.addEventListener(t, function (e) { if (e.target.closest("[data-ck]")) e.stopPropagation(); }, { passive: true }); });
+    }
+    if (el.parentNode !== st) st.appendChild(el);
+    var w = smWhich(), cv = D.getElementById("globe"), pr = smProj(), three = W.SL_MAP3D && W.SL_MAP3D.on && W.SL_MAP3D.on();
+    if (!w || !pr || !cv || three || !W.SL_MAP_GEO_DONE) { el.hidden = true; SM.key = ""; return; }
+    el.hidden = false; SM.open = w.open;
+    var inner = el.firstChild, P = w.pts, cell = 30;
+    el.style.left = cv.offsetLeft + "px"; el.style.top = cv.offsetTop + "px"; el.style.width = cv.clientWidth + "px"; el.style.height = cv.clientHeight + "px";
+    // grouped in the world's own pixels, so a drag only slides them (they are only made again after a zoom)
+    var key = Math.round(pr.w) + "|" + P.length + "|" + P.map(function (p) { return p.key; }).join(",").length;
+    if (key !== SM.key) {
+      SM.key = key;
+      var cl = {}, order = [];
+      P.forEach(function (p) {
+        var X = (p.lng + 180) / 360 * pr.w, Y = (90 - p.lat) / 180 * pr.h, k = Math.floor(X / cell) + ":" + Math.floor(Y / cell);
+        if (!cl[k]) { cl[k] = { x: 0, y: 0, l: [] }; order.push(k); }
+        cl[k].x += X; cl[k].y += Y; cl[k].l.push(p);
+      });
+      SM.clusters = order.map(function (k) { var c = cl[k]; c.x /= c.l.length; c.y /= c.l.length; return c; });
+      inner.innerHTML = SM.clusters.map(function (c, i) {
+        var n = c.l.length, sl = c.l.filter(function (p) { return p.kind === "sl"; }).length, pos = "left:" + c.x.toFixed(1) + "px;top:" + c.y.toFixed(1) + "px";
         if (n === 1) {
           var p = c.l[0];
-          h += '<circle class="sj-mk ' + (p.kind === "sl" ? "sl" : "in") + (p.status === "needs-id" ? " nid" : "") + '" cx="' + c.x.toFixed(2) + '" cy="' + c.y.toFixed(2) + '" r="' + (6.5 * k).toFixed(3) + '" stroke-width="' + (2.2 * k).toFixed(3) + '"></circle>';
-        } else {
-          var r = (9 + Math.min(8, Math.log(n) * 2.4)) * k;
-          h += '<g class="sj-cl ' + (sl === n ? "sl" : sl ? "mix" : "in") + '"><circle cx="' + c.x.toFixed(2) + '" cy="' + c.y.toFixed(2) + '" r="' + r.toFixed(3) + '" stroke-width="' + (2.2 * k).toFixed(3) + '"></circle>' +
-            '<text x="' + c.x.toFixed(2) + '" y="' + (c.y + 3.8 * k).toFixed(2) + '" font-size="' + (10.5 * k).toFixed(3) + '">' + n + "</text></g>";
+          if (p.kind === "pick") return '<span class="sj-mk pick" style="' + pos + '" aria-hidden="true"></span>';
+          return '<button type="button" class="sj-mk ' + (p.kind === "sl" ? "sl" : "in") + (p.status === "needs-id" ? " nid" : "") + '" data-ck="' + i + '" style="' + pos + '" aria-label="' + esc(p.name + (p.kind === "sl" ? ", your sighting" : ", iNaturalist observation")) + '"></button>';
         }
-      });
-      g.innerHTML = h;
+        return '<button type="button" class="sj-cl ' + (sl === n ? "sl" : sl ? "mix" : "in") + '" data-ck="' + i + '" style="' + pos + '" aria-label="' + n + ' sightings here - show them"><span>' + n + "</span></button>";
+      }).join("");
     }
-    function nearest(lat, lng) {
-      var k = scale(), m = xy(lat, lng), best = null, bd = 18 * k;
-      last.forEach(function (c) { var d = Math.hypot(c.x - m[0], c.y - m[1]); if (d < bd) { bd = d; best = c; } });
-      return best;
-    }
-    return W.SL_buildPicker(box, function (lat, lng) { var c = nearest(lat, lng); onOpen(c ? c.l : []); }, start || null).then(function () {
-      svg = box.querySelector("svg"); if (!svg) throw 0;
-      g = D.createElementNS(NS, "g"); g.setAttribute("class", "sj-mks"); svg.appendChild(g);
-      new MutationObserver(function () { requestAnimationFrame(draw); }).observe(svg, { attributes: true, attributeFilter: ["viewBox"] });
-      draw();
-      return { redraw: draw, svg: svg, zoomTo: function (P) {
-        if (!P.length) return;
-        var xs = P.map(function (p) { return xy(p.lat, p.lng)[0]; }), ys = P.map(function (p) { return xy(p.lat, p.lng)[1]; });
-        var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-        var w = Math.max(260, (x1 - x0) * 1.6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-        // the picker keeps its own view: step its zoom buttons until about the right width (simple and safe)
-        var zin = box.querySelector('.cam-zoom [data-z="1.6"]'), vb = function () { return +(svg.getAttribute("viewBox") || "0 0 1440").split(/\s+/)[2]; };
-        for (var i = 0; i < 8 && zin && vb() / 1.6 > w; i++) zin.click();
-        var v = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
-        if (v.length === 4) svg.setAttribute("viewBox", Math.max(0, cx - v[2] / 2) + " " + Math.max(0, cy - v[3] / 2) + " " + v[2] + " " + v[3]);
-      } };
-    });
+    inner.style.transform = "translate(" + pr.x0.toFixed(1) + "px," + pr.y0.toFixed(1) + "px)";
+  }
+  // every time the map draws (a drag, a zoom): the pins follow
+  (function () { var prev = W.SL_MAP_DREW; W.SL_MAP_DREW = function () { if (prev) try { prev(); } catch (e) {} if (SM.pinsEl || smWhich()) smPins(); if (!bcT) bcT = setTimeout(function () { bcT = 0; bridgeCount(); }, 250); }; })();
+  // the sightings map in a Sightings view. box: an element; pts(): [{ key, lat, lng, kind: "sl" | "inat", ... }]; onOpen(list)
+  function worldMap(box, pts, onOpen) {
+    var h = smLend(box, { view: "map", pts: pts, open: onOpen,
+      size: function (w) { return Math.round(Math.max(280, Math.min(W.innerHeight * (w < 700 ? 0.6 : 0.66), w < 700 ? w * 1.4 : 620))); },
+      tap: function () { return true; } }); // (a tap between the pins does nothing here: no country panels in Sightings)
+    if (!h) { box.innerHTML = '<p class="sj-mapfail">The map isn\'t available here.</p>'; return Promise.reject(0); }
+    return Promise.resolve(h);
   }
   // a place typed as words ("Accra, Ghana"): the town's spot from SnakeList's list of cities - only to draw it on YOUR map
   // (never saved as the sighting's position, never used for anything public)
@@ -606,11 +727,12 @@
     });
     return out;
   }
+  // v6.98: the journal no longer draws a second small map - it says how many of your sightings have a spot, and its
+  // button opens the sightings map (the one shared map)
   function miniMap() {
-    var box = D.getElementById("sj-mini-map"), hint = D.getElementById("sj-mini-hint"); if (!box) return;
+    var hint = D.getElementById("sj-mini-hint"); if (!hint) return;
     var P = mapPoints(), noLL = all().length - P.length, nG = P.filter(function (p) { return p.guess; }).length;
-    if (hint) hint.textContent = (P.length ? P.length + " on the map" + (nG ? " (" + nG + " placed by their town's name)" : "") : "None of your sightings has a map position yet") + (noLL ? " · " + noLL + " with a place name only - add a spot with Edit > Pick on map" : "") + ". Only you can see this map.";
-    worldMap(box, function () { return P; }, function (L) { if (L.length === 1) openDetail(L[0].id); else if (L.length) popList(box, L); }).then(function (m) { if (P.length) m.zoomTo(P); }, function () {});
+    hint.textContent = (P.length ? P.length + " of your sightings can go on the map" + (nG ? " (" + nG + " placed by their town's name)" : "") : "None of your sightings has a map position yet") + (noLL ? " · " + noLL + " with a place name only - add a spot with Edit > Pick on map" : "") + ". Only you can see them.";
   }
   function popList(box, L) {
     var old = box.querySelector(".sj-pop"); if (old) old.remove();
@@ -681,6 +803,7 @@
       '<div class="sj-fl"><span class="sj-fl-l">SnakeList status</span>' + seg("st", { label: "SnakeList status", items: [["any", "Any"], ["unverified", "Unverified"], ["photo", "Photo-supported"], ["needs-id", "Needs ID"], ["verified", "Verified"]] }) + "</div>" +
       '<div class="sj-fl"><span class="sj-fl-l">iNaturalist grade</span>' + seg("grade", { label: "iNaturalist grade", items: [["any", "Any"], ["research", "Research Grade"], ["needs_id", "Needs ID"]] }) + "</div>" +
       '<label class="sj-search sj-fl-q">' + IC.search + '<input type="search" id="sj-mq" placeholder="Species or place" aria-label="Filter the map by species or place" value="' + esc(mf.q) + '"></label></div>' +
+      (fromMap ? '<p class="sj-frommap">' + IC.map + '<span>The same map as the Map tab, at the place you were looking at.</span><button type="button" class="sj-btn" data-act="tomap">Back to the main map</button></p>' : "") +
       '<div class="sj-mapbox sj-big" id="sj-big-map"></div>' +
       '<div class="sj-legend"><span><span class="sj-dot sl"></span>SnakeList observation (yours)</span><span><span class="sj-dot in"></span>iNaturalist observation</span><span><span class="sj-dot cl"></span>Several - tap to list</span><span class="sj-legend-r" id="sj-inat-status" role="status"></span></div>' +
       '<p class="sj-note-s">Filters: a SnakeList status hides iNaturalist observations (they have iNaturalist grades instead), and an iNaturalist grade hides SnakeList ones. No sighting is "Verified" yet - SnakeList reviewers come in a later stage.</p>' +
@@ -689,7 +812,7 @@
     root.innerHTML = h;
     var box = D.getElementById("sj-big-map");
     bigMap = null;
-    worldMap(box, mapList, function (L) { if (L.length) popList(box, L); }).then(function (m) { bigMap = m; var P = mapList().filter(function (p) { return p.kind === "sl"; }); if (P.length && mf.src === "sl") m.zoomTo(P); }, function () {});
+    worldMap(box, mapList, function (L) { if (L.length === 1 && L[0].kind === "sl") openDetail(L[0].id); else if (L.length) popList(box, L); }).then(function (m) { bigMap = m; var P = mapList().filter(function (p) { return p.kind === "sl"; }); if (P.length && mf.src === "sl") m.zoomTo(P); }, function () {});
     paintMapList();
     if (mf.src !== "sl") {
       inatStatus();
@@ -749,7 +872,7 @@
   function sheet(title, html, opts) {
     opts = opts || {};
     var wrap = D.createElement("div"); wrap.className = "sj-sheet-wrap"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", title);
-    wrap.innerHTML = '<div class="sj-sheet' + (opts.wide ? " wide" : "") + '"><div class="sj-sheet-h"><h2>' + esc(title) + '</h2><button type="button" class="sj-x" data-close aria-label="Close">' + IC.x + '</button></div><div class="sj-sheet-b">' + html + "</div>" + (opts.foot ? '<div class="sj-sheet-f">' + opts.foot + "</div>" : "") + "</div>";
+    wrap.innerHTML = '<div class="sj-sheet' + (opts.wide ? " wide" : "") + (opts.cls ? " " + opts.cls : "") + '"><div class="sj-sheet-h"><h2>' + esc(title) + '</h2><button type="button" class="sj-x" data-close aria-label="Close">' + IC.x + '</button></div><div class="sj-sheet-b">' + html + "</div>" + (opts.foot ? '<div class="sj-sheet-f">' + opts.foot + "</div>" : "") + "</div>";
     D.body.appendChild(wrap);
     var prevFocus = D.activeElement;
     D.documentElement.classList.add("sj-locked");
@@ -808,9 +931,10 @@
         update(r.id, { privacy: v }); S.close(true); rerenderIfOpen(); openDetail(r.id); toast("Privacy: " + PRIV_L[v]); return;
       }
       var d = b.getAttribute("data-d");
-      if (d === "edit") { S.close(true); openForm(get(r.id)); }
-      else if (d === "id") { S.close(true); openCorrect(get(r.id)); }
-      else if (d === "del") confirmDelete(r, S);
+      var back = function () { if (get(r.id)) openDetail(r.id); };
+      if (d === "edit") { S.close(true); openForm(get(r.id), null, { back: back }); }
+      else if (d === "id") { S.close(true); openCorrect(get(r.id), back); }
+      else if (d === "del") doDelete(r.id, S);
     });
   }
   // snakes of the same genus that SnakeList lists in that country (e.g. a Grass Snake in Portugal -> the Iberian Grass Snake)
@@ -819,24 +943,23 @@
     var L = species().filter(function (s) { return s.id !== r.species && s.id.split("-")[0] === g && s.countries.indexOf(r.loc.country) >= 0; }).slice(0, 3);
     return L.length ? " Similar snakes listed there: " + L.map(function (s) { return "<b>" + esc(s.name) + "</b>" + (s.sci !== s.name ? " (<i>" + esc(s.sci) + "</i>)" : ""); }).join(", ") + " - use Correct ID if it was one of these." : " Worth double-checking the identification.";
   }
-  function confirmDelete(r, S) {
-    var c = sheet("Delete this sighting?", '<p>Your sighting of <b>' + esc(r.species ? r.name : "an unknown snake") + "</b> (" + esc(dateLabel(r.date)) + ") and its photos will be deleted from your journal." + (r.legacy ? " It was copied from your Seen list: the snake stays marked Seen there." : "") + "</p>",
-      { foot: '<button type="button" class="sj-btn" data-close>Keep it</button><button type="button" class="sj-btn sj-danger" id="sj-del-go">Delete sighting</button>' });
-    c.el.querySelector("#sj-del-go").addEventListener("click", function () {
-      var undo = remove(r.id); c.close(true); if (S) S.close(true); rerenderIfOpen();
-      toast("Sighting deleted.", function () { if (undo) undo(); rerenderIfOpen(); });
-    });
+  // v6.98: one step, and undo-able - no "are you sure?" dialog (the Undo bar brings it back with its photos)
+  function doDelete(id, S) {
+    var r = get(id); if (!r) return;
+    var undo = remove(id); if (S) S.close(true); rerenderIfOpen();
+    toast("Deleted your sighting of " + (r.species ? r.name : "an unknown snake") + "." + (r.legacy ? " It stays marked Seen in your checklist." : ""), function () { if (undo) undo(); rerenderIfOpen(); });
   }
-  function openCorrect(r) {
+  function openCorrect(r, back) {
     var h = '<p class="sj-muted">Now: <b>' + esc(r.species ? r.name : "Unknown snake") + '</b>. Your earlier identification is kept in the history.</p><div class="sj-field"><label for="sj-c-sp">Which snake was it?</label>' + speciesPickerHTML("sj-c") + "</div>" +
       '<div class="sj-field"><label for="sj-c-why">Why the change? <span class="sj-opt">optional</span></label><input type="text" id="sj-c-why" maxlength="200" placeholder="e.g. compared the head pattern"></div>';
-    var S = sheet("Correct the identification", h, { foot: '<button type="button" class="sj-btn" data-close>Cancel</button><button type="button" class="sj-btn sj-primary" id="sj-c-go">Save identification</button>' });
+    var S = sheet("Correct the identification", h, { foot: '<button type="button" class="sj-btn" data-close>Cancel</button><button type="button" class="sj-btn sj-primary" id="sj-c-go">Save identification</button>' }), done = false;
+    S.onClose = function () { if (!done && back) back(); };
     var P = speciesPicker(S.el, "sj-c", "", false);
     setTimeout(function () { try { S.el.querySelector("#sj-c-sp").focus({ preventScroll: true }); } catch (e) {} }, 60);
     S.el.querySelector("#sj-c-go").addEventListener("click", function () {
       var v = P.value(); if (!v.ok) { P.err("Choose a snake, or tick \"I don't know which snake\"."); return; }
       var res = update(r.id, { species: v.species, conf: v.unknown ? "unsure" : (r.conf === "unsure" ? "" : r.conf) }, S.el.querySelector("#sj-c-why").value.trim() || "Identification corrected");
-      S.close(true); rerenderIfOpen(); openDetail(r.id); toast(res.rec.species ? "Now: " + res.rec.name : "Marked as Unknown snake (Needs ID)");
+      done = true; S.close(true); rerenderIfOpen(); openDetail(r.id); toast(res.rec.species ? "Now: " + res.rec.name : "Marked as Unknown snake (Needs ID)");
     });
   }
 
@@ -893,51 +1016,92 @@
 
   // ------------------------------------------------------------------ Add / Edit sighting
   function sel(id, label, list, v) { return '<div class="sj-field sj-half"><label for="' + id + '">' + label + ' <span class="sj-opt">optional</span></label><select id="' + id + '"><option value="">-</option>' + list.map(function (x) { return '<option' + (x === v ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select></div>"; }
-  function openForm(r, preset) {
-    var edit = !!r; r = r || null; preset = preset || {};
-    var d = r ? r.date : { prec: preset.prec || "day", iso: preset.iso || todayIso() }, L = r ? r.loc : (preset.loc || null);
-    var ph0 = r ? photosOf(r.id) : [];
-    var hasMore = r && (r.count || r.cond || r.behaviour || r.habitat || r.weather || r.size || r.conf);
+
+  // ---- the location picker (v6.98): the SAME map as the Map tab, lent to this panel. Drag / zoom it, tap the place.
+  // start: { lat, lng } (the sighting's spot) or null (the map stays where the main map was - so a sighting added from
+  // the main map's Sightings view starts at the place you were looking at). The main map is put back as it was.
+  function openPicker(start, onUse) {
+    var spot = start && start.lat != null ? { lat: start.lat, lng: start.lng } : null;
+    var S = sheet("Pick the place on the map", '<div class="sj-mp"><p class="sj-mp-hint" id="sj-mp-hint">Drag and zoom the map, then <b>tap where you saw the snake</b>.</p><div class="sj-mp-box" id="sj-mp-box"></div><p class="sj-mp-now" id="sj-mp-now" role="status"></p></div>',
+      { cls: "sj-pick-sheet", foot: '<button type="button" class="sj-btn" data-close>Cancel</button><span class="sj-grow"></span><button type="button" class="sj-btn sj-primary" id="sj-mp-use" disabled>Use this place</button>' });
+    var box = S.el.querySelector("#sj-mp-box"), now = S.el.querySelector("#sj-mp-now"), use = S.el.querySelector("#sj-mp-use");
+    function say() {
+      use.disabled = !spot;
+      now.innerHTML = spot ? IC.pin + " <b>" + esc(placeLabel(spot.lat, spot.lng)) + '</b> <span class="sj-muted">· tap again to move it</span>' : '<span class="sj-muted">Nothing picked yet.</span>';
+    }
+    var h = smLend(box, { view: "pick", keepCam: true,
+      size: function () { return Math.max(220, box.clientHeight || 0); },
+      pts: function () { return spot ? [{ key: "pick", kind: "pick", lat: spot.lat, lng: spot.lng }] : []; },
+      tap: function (mx, my) { var ll = W.SL_MAP_LL(mx, my); if (ll && Math.abs(ll[1]) <= 90) { spot = { lat: ll[1], lng: ((ll[0] + 540) % 360) - 180 }; say(); h.redraw(); } return true; } });
+    if (!h) { S.close(true); return null; }
+    if (spot) h.centre(spot.lat, spot.lng, 8);
+    say();
+    S.onClose = function () { h.release(); };
+    use.addEventListener("click", function () { if (!spot) return; var p = spot; S.close(true); onUse(p.lat, p.lng); });
+    // the panel's own height changes (a phone turned, the keyboard): the map follows
+    var ro = W.ResizeObserver ? new ResizeObserver(function () { try { W.SL_MAP_RELAYOUT(); } catch (e) {} h.redraw(); }) : null; if (ro) ro.observe(box);
+    var oc = S.onClose; S.onClose = function () { if (ro) ro.disconnect(); oc(); };
+    return S;
+  }
+
+  // ---- the draft (v6.98): what you typed in Add sighting is kept on this device until it is saved - closing the panel,
+  // a failed save or a closed tab never loses it. Only Add (not Edit); photos only while they are small enough.
+  var DKEY = "sl-sj-draft";
+  function draftGet() { var d = jget(DKEY, null); return d && typeof d === "object" && d.v === 1 && now() - (+d.at || 0) < 30 * 864e5 ? d : null; }
+  function draftSet(d) { if (!d) { lsSet(DKEY, null); return; } d.v = 1; d.at = now(); var j = JSON.stringify(d); if (j.length > 1.4e6) { d.photos = []; d.photosDropped = true; j = JSON.stringify(d); } lsSet(DKEY, j); }
+
+  function openForm(r, preset, opts) {
+    var edit = !!r; r = r || null; preset = preset || {}; opts = opts || {};
+    var dr = !edit && !preset.species && !preset.noDraft ? draftGet() : null; // what you typed last time, not saved yet
+    var d = r ? r.date : dr ? { prec: dr.prec || "day", iso: dr.iso || "" } : { prec: preset.prec || "day", iso: preset.iso || todayIso() }, L = r ? r.loc : dr ? dr.loc : (preset.loc || null);
+    var X = r || dr || {}; // where the extra details come from
+    var ph0 = r ? photosOf(r.id) : dr && Array.isArray(dr.photos) ? dr.photos.filter(function (u) { return typeof u === "string" && u.indexOf("data:image/") === 0; }).slice(0, MAX_PHOTOS) : [];
+    var hasMore = edit || !!(dr && (dr.count || dr.cond || dr.behaviour || dr.habitat || dr.weather || dr.size || dr.conf || dr.notes || dr.time || ph0.length || (dr.privacy && dr.privacy !== "private")));
     var h = '<form class="sj-form" novalidate>' +
+      (dr ? '<p class="sj-draftbar" id="sj-f-draftbar">' + IC.cal + '<span>We kept what you typed last time' + (dr.photosDropped ? " (without the photos - they were too big to keep)" : "") + '.</span><button type="button" class="sj-link" id="sj-f-fresh">Start over</button></p>' : "") +
       '<div class="sj-field"><label for="sj-f-sp">Which snake? <span class="sj-req">required</span></label>' + speciesPickerHTML("sj-f") + "</div>" +
-      '<div class="sj-field"><span class="sj-lab" id="sj-f-dl">When? <span class="sj-req">required</span></span><div class="sj-seg sj-prec" role="radiogroup" aria-labelledby="sj-f-dl">' +
-      [["day", "Exact date"], ["month", "Month & year"], ["year", "Year"], ["unknown", "Don't know"]].map(function (x) { return '<button type="button" role="radio" data-prec="' + x[0] + '" aria-checked="' + (d.prec === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="sj-field"><span class="sj-lab" id="sj-f-dl">When? <span class="sj-req">required</span></span>' +
       '<div class="sj-daterow"><input type="date" id="sj-f-day" aria-label="Date" max="' + todayIso() + '" value="' + (d.prec === "day" ? esc(d.iso) : "") + '"><input type="month" id="sj-f-month" aria-label="Month and year" max="' + todayIso().slice(0, 7) + '" value="' + (d.prec === "month" ? esc(d.iso) : "") + '">' +
       '<input type="number" id="sj-f-year" aria-label="Year" min="1900" max="' + new Date().getFullYear() + '" placeholder="e.g. 2023" value="' + (d.prec === "year" ? esc(d.iso) : "") + '">' +
       '<span class="sj-quick"><button type="button" class="sj-link" data-q="0">Today</button><button type="button" class="sj-link" data-q="1">Yesterday</button></span></div>' +
-      '<div class="sj-timerow"><label for="sj-f-time">Time <span class="sj-opt">optional</span></label><input type="time" id="sj-f-time" value="' + esc(r ? r.time : "") + '"></div></div>' +
+      '<div class="sj-seg sj-prec sj-prec-s" role="radiogroup" aria-labelledby="sj-f-dl">' +
+      [["day", "Exact day"], ["month", "Month"], ["year", "Year"], ["unknown", "Don't know"]].map(function (x) { return '<button type="button" role="radio" data-prec="' + x[0] + '" aria-checked="' + (d.prec === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+      '<p class="sj-err" id="sj-f-derr" role="alert" hidden></p></div>' +
       '<div class="sj-field"><span class="sj-lab">Where? <span class="sj-req">required</span></span>' +
-      '<div class="sj-locbtns"><button type="button" class="sj-btn" data-loc="gps">' + IC.loc + 'Use my location</button><button type="button" class="sj-btn" data-loc="map">' + IC.map + "Pick on map</button></div>" +
+      '<div class="sj-locbtns"><button type="button" class="sj-btn sj-locmain" data-loc="map">' + IC.map + 'Pick on map</button><button type="button" class="sj-btn" data-loc="gps">' + IC.loc + "Use my location</button></div>" +
       '<div class="sj-pick" id="sj-f-pick" hidden></div>' +
-      '<div class="sj-placein"><span class="sj-spk-ic">' + IC.search + '</span><input type="text" id="sj-f-where" maxlength="140" autocomplete="off" placeholder="Search a place, or type roughly where (e.g. near Sintra, Portugal)" aria-label="Place" value="' + esc(L ? L.text : "") + '"></div>' +
+      '<div class="sj-placein"><span class="sj-spk-ic">' + IC.search + '</span><input type="text" id="sj-f-where" maxlength="140" autocomplete="off" placeholder="…or search a place / type roughly where" aria-label="Place" value="' + esc(L ? L.text : "") + '"></div>' +
       '<ul class="sj-spk-list" id="sj-f-plist" role="listbox" hidden></ul>' +
       '<p class="sj-locmsg" id="sj-f-locmsg" role="status"></p>' +
-      '<label class="sj-check"><input type="checkbox" id="sj-f-nowhere"' + (L && L.method === "none" && !L.text ? " checked" : "") + "> I don't remember where</label></div>" +
+      '<label class="sj-check"><input type="checkbox" id="sj-f-nowhere"' + (L && L.method === "none" && !L.text ? " checked" : "") + "> I don't remember where</label>" +
+      '<p class="sj-err" id="sj-f-lerr" role="alert" hidden></p></div>' +
+      '<p class="sj-privline" id="sj-f-privline"></p>' +
+      (edit ? "" : '<label class="sj-check" id="sj-f-seenrow" hidden><input type="checkbox" id="sj-f-seen" checked> Also mark it <b>Seen</b> in my Species Checklist</label>') +
+      '<details class="sj-more" id="sj-f-more"' + (hasMore ? " open" : "") + '><summary><span>More details</span> <span class="sj-opt">photo, notes, how many, behaviour, who can see it…</span><span class="sj-chev" aria-hidden="true"></span></summary><div class="sj-more-b">' +
+      '<div class="sj-field"><span class="sj-lab">Photos <span class="sj-opt">optional</span></span><div class="sj-photos" id="sj-f-photos"></div>' +
+      '<input type="file" id="sj-f-file" accept="image/*" multiple hidden><button type="button" class="sj-btn" id="sj-f-addph">' + IC.cam + "Add photos</button>" +
+      '<p class="sj-muted sj-small">From your gallery, Google Photos, files or camera. We remove the hidden GPS position and camera details from photos and make them smaller. Kept on this device.</p><p class="sj-err" id="sj-f-pherr" hidden></p></div>' +
+      '<div class="sj-field"><label for="sj-f-notes">Notes <span class="sj-opt">optional</span></label><textarea id="sj-f-notes" rows="3" maxlength="2000" placeholder="What was it doing? What did you notice?">' + esc(X.notes || "") + "</textarea></div>" +
+      '<div class="sj-field sj-half"><label for="sj-f-time">Time <span class="sj-opt">optional</span></label><input type="time" id="sj-f-time" value="' + esc(X.time || "") + '"></div>' +
+      '<div class="sj-field sj-half"><label for="sj-f-count">How many snakes <span class="sj-opt">optional</span></label><input type="number" id="sj-f-count" min="1" max="999" value="' + (X.count ? esc(X.count) : "") + '"></div>' +
+      '<div class="sj-field sj-half"><span class="sj-lab" id="sj-f-cl">Alive or dead</span><div class="sj-seg" role="radiogroup" aria-labelledby="sj-f-cl"><button type="button" role="radio" data-cond="alive" aria-checked="' + (X.cond === "alive") + '">Alive</button><button type="button" role="radio" data-cond="dead" aria-checked="' + (X.cond === "dead") + '">Dead</button></div></div>' +
+      sel("sj-f-beh", "Behaviour", OPT.behaviour, X.behaviour) + sel("sj-f-hab", "Habitat", OPT.habitat, X.habitat) + sel("sj-f-wea", "Weather", OPT.weather, X.weather) + sel("sj-f-size", "Approximate size", OPT.size, X.size) +
+      '<div class="sj-field"><span class="sj-lab" id="sj-f-cfl">How sure are you of the identification?</span><div class="sj-seg" role="radiogroup" aria-labelledby="sj-f-cfl">' + Object.keys(OPT.conf).map(function (k) { return '<button type="button" role="radio" data-conf="' + k + '" aria-checked="' + (X.conf === k) + '">' + OPT.conf[k] + "</button>"; }).join("") + "</div></div>" +
       '<div class="sj-field"><span class="sj-lab" id="sj-f-pl">Who can see it?</span><div class="sj-privcards" role="radiogroup" aria-labelledby="sj-f-pl">' +
       '<button type="button" role="radio" data-p="private" aria-checked="true"><b>' + IC.lock + 'Private</b><span>Only you. Recommended.</span></button>' +
       '<button type="button" role="radio" data-p="public-approx" aria-checked="false"><b>' + IC.globe + 'Public · approximate</b><span>Shared only if you switch on community sharing - others see the country (and region) and month, never the spot.</span></button>' +
       '<button type="button" role="radio" data-p="public-exact" aria-checked="false"><b>' + IC.globe + 'Public · precise</b><span id="sj-f-exact-why">Keeps your map spot. Others still see only the country (and region). Never for venomous or rare snakes.</span></button></div></div>' +
-      '<div class="sj-field"><span class="sj-lab">Photos <span class="sj-opt">optional</span></span><div class="sj-photos" id="sj-f-photos"></div>' +
-      '<input type="file" id="sj-f-file" accept="image/*" multiple hidden><button type="button" class="sj-btn" id="sj-f-addph">' + IC.cam + "Add photos</button>" +
-      '<p class="sj-muted sj-small">From your gallery, Google Photos, files or camera. We remove the hidden GPS position and camera details from photos and make them smaller. Kept on this device.</p><p class="sj-err" id="sj-f-pherr" hidden></p></div>' +
-      '<details class="sj-more"' + (hasMore ? " open" : "") + '><summary>More details <span class="sj-opt">optional</span></summary><div class="sj-more-b">' +
-      '<div class="sj-field sj-half"><label for="sj-f-count">How many snakes <span class="sj-opt">optional</span></label><input type="number" id="sj-f-count" min="1" max="999" value="' + (r && r.count ? r.count : "") + '"></div>' +
-      '<div class="sj-field sj-half"><span class="sj-lab" id="sj-f-cl">Alive or dead</span><div class="sj-seg" role="radiogroup" aria-labelledby="sj-f-cl"><button type="button" role="radio" data-cond="alive" aria-checked="' + (r && r.cond === "alive") + '">Alive</button><button type="button" role="radio" data-cond="dead" aria-checked="' + (r && r.cond === "dead") + '">Dead</button></div></div>' +
-      sel("sj-f-beh", "Behaviour", OPT.behaviour, r && r.behaviour) + sel("sj-f-hab", "Habitat", OPT.habitat, r && r.habitat) + sel("sj-f-wea", "Weather", OPT.weather, r && r.weather) + sel("sj-f-size", "Approximate size", OPT.size, r && r.size) +
-      '<div class="sj-field"><span class="sj-lab" id="sj-f-cfl">How sure are you of the identification?</span><div class="sj-seg" role="radiogroup" aria-labelledby="sj-f-cfl">' + Object.keys(OPT.conf).map(function (k) { return '<button type="button" role="radio" data-conf="' + k + '" aria-checked="' + (r && r.conf === k) + '">' + OPT.conf[k] + "</button>"; }).join("") + "</div></div>" +
       "</div></details>" +
-      '<div class="sj-field"><label for="sj-f-notes">Notes <span class="sj-opt">optional</span></label><textarea id="sj-f-notes" rows="3" maxlength="2000" placeholder="What was it doing? What did you notice?">' + esc(r ? r.notes : "") + "</textarea></div>" +
-      (edit ? "" : '<label class="sj-check" id="sj-f-seenrow" hidden><input type="checkbox" id="sj-f-seen" checked> Also mark it <b>Seen</b> in my Species Checklist</label>') +
-      '<p class="sj-err" id="sj-f-err" role="alert" hidden></p><p class="sj-safety">Stay safe: never touch or go close to a snake to record it.</p></form>';
+      '<div class="sj-savefail" id="sj-f-gerr" role="alert" hidden></div><p class="sj-safety">Stay safe: never touch or go close to a snake to record it.</p></form>';
     var foot = '<button type="button" class="sj-btn" data-close>Cancel</button><span class="sj-grow"></span>' + (edit ? "" : '<button type="button" class="sj-btn" id="sj-f-another">Save &amp; add another</button>') + '<button type="button" class="sj-btn sj-primary" id="sj-f-save">' + (edit ? "Save changes" : "Save sighting") + "</button>";
     var S = sheet(edit ? "Edit sighting" : "Add a sighting", h, { foot: foot, wide: true });
     var el = S.el, $ = function (s) { return el.querySelector(s); };
-    var P = speciesPicker(el, "sj-f", r ? r.species : preset.species || "", r ? !r.species : false);
-    var F = { prec: d.prec, priv: r ? r.privacy : "private", cond: r ? r.cond : "", conf: r ? r.conf : "", photos: ph0.slice(), loc: L ? { lat: L.lat, lng: L.lng, method: L.method, approx: L.approx, text: L.text } : { method: "none" }, dirty: false };
-    var picker = null;
+    var P = speciesPicker(el, "sj-f", r ? r.species : dr ? dr.species : preset.species || "", r ? !r.species : dr ? !!dr.unknown : false);
+    var F = { prec: d.prec, priv: r ? r.privacy : dr && PRIV.indexOf(dr.privacy) >= 0 ? dr.privacy : "private", cond: X.cond || "", conf: X.conf || "", photos: ph0.slice(), loc: L ? { lat: L.lat, lng: L.lng, method: L.method, approx: L.approx, text: L.text } : { method: "none" }, dirty: false, saved: false };
     function paintPrec() {
       [].forEach.call(el.querySelectorAll("[data-prec]"), function (b) { b.setAttribute("aria-checked", String(b.getAttribute("data-prec") === F.prec)); });
       $("#sj-f-day").hidden = F.prec !== "day"; $("#sj-f-month").hidden = F.prec !== "month"; $("#sj-f-year").hidden = F.prec !== "year"; $(".sj-quick").hidden = F.prec !== "day";
+      $(".sj-daterow").hidden = F.prec === "unknown";
     }
     function speciesNow() { var v = P.value(); return v.ok ? v.species : ""; }
     function paintPriv() {
@@ -945,6 +1109,7 @@
       ex.disabled = sens || noLL; $("#sj-f-exact-why").textContent = sens ? "Not available: " + ((sp(spNow) || {}).name || "this snake") + " is venomous or rare, so its place is always blurred." : noLL ? "Needs a map spot (use your location or pick on the map)." : "Keeps your map spot. Others still see only the country (and region). Never for venomous or rare snakes.";
       if (ex.disabled && F.priv === "public-exact") F.priv = "public-approx";
       [].forEach.call(el.querySelectorAll("[data-p]"), function (b) { b.setAttribute("aria-checked", String(b.getAttribute("data-p") === F.priv)); });
+      $("#sj-f-privline").innerHTML = F.priv === "private" ? IC.lock + " <b>Private</b> - only you can see it. <span class=\"sj-muted\">(You can change this under More details.)</span>" : IC.globe + " <b>" + esc(PRIV_L[F.priv]) + "</b> - shared only while your community sharing is on.";
       var row = $("#sj-f-seenrow"); if (row) { var c = cardOf(spNow); row.hidden = !c || c.classList.contains("done"); }
     }
     function paintPhotos() {
@@ -952,26 +1117,41 @@
       $("#sj-f-addph").hidden = F.photos.length >= MAX_PHOTOS;
     }
     function locMsg(t) { $("#sj-f-locmsg").innerHTML = t || ""; }
+    function fieldErr(id, t) { var e = $("#" + id); if (!e) return; e.textContent = t || ""; e.hidden = !t; }
     function setPlace(lat, lng, method, label) {
       F.loc = { lat: lat, lng: lng, method: method, approx: false, text: label || placeLabel(lat, lng) };
-      $("#sj-f-where").value = F.loc.text; $("#sj-f-nowhere").checked = false;
-      locMsg(IC.pin + " <b>" + esc(F.loc.text) + "</b> · " + (method === "gps" ? "from your location" : method === "map" ? "picked on the map" : "found by search") + ' · <span class="sj-muted">stored privately, to about 100 m</span>');
-      paintPriv(); F.dirty = true;
+      $("#sj-f-where").value = F.loc.text; $("#sj-f-nowhere").checked = false; fieldErr("sj-f-lerr", "");
+      locMsg(IC.pin + " <b>" + esc(F.loc.text) + "</b> · " + (method === "gps" ? "from your location" : method === "map" ? "picked on the map" : "found by search") + ' · <span class="sj-muted">stored privately, to about 100 m</span>' + (method === "map" ? ' <button type="button" class="sj-link" data-loc="map">Move it</button>' : ""));
+      paintPriv(); touch();
       // the country outlines may still be loading: name the spot again once they are there
       if (!label && /^-?[\d.]+, -?[\d.]+$/.test(F.loc.text)) setTimeout(function () { if (F.loc.lat === lat && $("#sj-f-where").value === F.loc.text) { var t = placeLabel(lat, lng); if (t !== F.loc.text) setPlace(lat, lng, method, t); } }, 1500);
     }
-    if (L && L.lat != null) locMsg(IC.pin + " <b>" + esc(L.text || "Map spot") + '</b> · <span class="sj-muted">map position saved</span>');
+    // what is typed, as a draft (Add only) - kept a moment after each change
+    var dT = 0;
+    function collect() {
+      var v = P.value();
+      return { species: v.ok ? v.species : "", unknown: !!(v.ok && v.unknown), prec: F.prec, iso: F.prec === "day" ? $("#sj-f-day").value : F.prec === "month" ? $("#sj-f-month").value : F.prec === "year" ? String($("#sj-f-year").value || "") : "",
+        loc: $("#sj-f-nowhere").checked ? { method: "none", text: "" } : F.loc.lat != null && $("#sj-f-where").value.trim() === F.loc.text ? F.loc : { method: $("#sj-f-where").value.trim() ? "text" : "none", text: $("#sj-f-where").value, approx: true },
+        time: $("#sj-f-time").value, privacy: F.priv, count: $("#sj-f-count").value, cond: F.cond, behaviour: $("#sj-f-beh").value, habitat: $("#sj-f-hab").value, weather: $("#sj-f-wea").value, size: $("#sj-f-size").value, conf: F.conf, notes: $("#sj-f-notes").value, photos: F.photos.slice() };
+    }
+    function keepDraft() { if (edit || F.saved || !F.dirty) return; clearTimeout(dT); draftSet(collect()); }
+    function touch() { F.dirty = true; if (edit) return; clearTimeout(dT); dT = setTimeout(keepDraft, 400); }
+    if (L && L.lat != null) locMsg(IC.pin + " <b>" + esc(L.text || "Map spot") + '</b> · <span class="sj-muted">map position saved</span> <button type="button" class="sj-link" data-loc="map">Move it</button>');
+    else if (opts.fromMap) locMsg('<span class="sj-muted">Pick on map opens where you were looking on the main map.</span>');
     paintPrec(); paintPriv(); paintPhotos();
-    el.addEventListener("sj-species", function () { paintPriv(); F.dirty = true; });
-    el.addEventListener("input", function () { F.dirty = true; });
+    if (dr) F.dirty = true; // (a kept draft stays kept until it is saved or you start over)
+    var fr = $("#sj-f-fresh"); if (fr) fr.addEventListener("click", function () { draftSet(null); F.dirty = false; F.saved = true; S.close(true); openForm(null, Object.assign({}, preset, { noDraft: true }), opts); });
+    el.addEventListener("sj-species", function () { paintPriv(); touch(); });
+    el.addEventListener("input", function (e) { touch(); if (e.target.id === "sj-f-day" || e.target.id === "sj-f-month" || e.target.id === "sj-f-year") fieldErr("sj-f-derr", ""); });
+    el.addEventListener("change", touch);
     el.addEventListener("click", function (e) {
       var b;
-      if ((b = e.target.closest("[data-prec]"))) { F.prec = b.getAttribute("data-prec"); paintPrec(); F.dirty = true; return; }
-      if ((b = e.target.closest("[data-q]"))) { $("#sj-f-day").value = todayIso(+b.getAttribute("data-q")); F.dirty = true; return; }
-      if ((b = e.target.closest("[data-p]"))) { if (!b.disabled) { F.priv = b.getAttribute("data-p"); paintPriv(); F.dirty = true; } return; }
-      if ((b = e.target.closest("[data-cond]"))) { var c = b.getAttribute("data-cond"); F.cond = F.cond === c ? "" : c; [].forEach.call(el.querySelectorAll("[data-cond]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-cond") === F.cond)); }); return; }
-      if ((b = e.target.closest("[data-conf]"))) { var k = b.getAttribute("data-conf"); F.conf = F.conf === k ? "" : k; [].forEach.call(el.querySelectorAll("[data-conf]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-conf") === F.conf)); }); return; }
-      if ((b = e.target.closest("[data-rmph]"))) { F.photos.splice(+b.getAttribute("data-rmph"), 1); paintPhotos(); F.dirty = true; return; }
+      if ((b = e.target.closest("[data-prec]"))) { F.prec = b.getAttribute("data-prec"); paintPrec(); fieldErr("sj-f-derr", ""); touch(); return; }
+      if ((b = e.target.closest("[data-q]"))) { $("#sj-f-day").value = todayIso(+b.getAttribute("data-q")); fieldErr("sj-f-derr", ""); touch(); return; }
+      if ((b = e.target.closest("[data-p]"))) { if (!b.disabled) { F.priv = b.getAttribute("data-p"); paintPriv(); touch(); } return; }
+      if ((b = e.target.closest("[data-cond]"))) { var c = b.getAttribute("data-cond"); F.cond = F.cond === c ? "" : c; [].forEach.call(el.querySelectorAll("[data-cond]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-cond") === F.cond)); }); touch(); return; }
+      if ((b = e.target.closest("[data-conf]"))) { var k = b.getAttribute("data-conf"); F.conf = F.conf === k ? "" : k; [].forEach.call(el.querySelectorAll("[data-conf]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-conf") === F.conf)); }); touch(); return; }
+      if ((b = e.target.closest("[data-rmph]"))) { F.photos.splice(+b.getAttribute("data-rmph"), 1); paintPhotos(); touch(); return; }
       if ((b = e.target.closest("[data-loc]"))) {
         var how = b.getAttribute("data-loc");
         if (W.SL_MAP_GEO_WARM) W.SL_MAP_GEO_WARM();
@@ -981,18 +1161,23 @@
           navigator.geolocation.getCurrentPosition(function (p) { setPlace(p.coords.latitude, p.coords.longitude, "gps"); },
             function (er) { locMsg(er && er.code === 1 ? "Location is blocked - allow it in your browser or phone settings, or pick on the map." : "Couldn't find your location - try the map or type the place."); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
         } else {
-          var box = $("#sj-f-pick"); box.hidden = !box.hidden;
-          if (!box.hidden && !picker && W.SL_buildPicker) picker = W.SL_buildPicker(box, function (lat, lng) { setPlace(lat, lng, "map"); }, F.loc.lat != null ? { lat: F.loc.lat, lon: F.loc.lng } : null).catch(function () { picker = null; box.hidden = true; locMsg("Couldn't load the map - type the place instead."); });
-          if (!W.SL_buildPicker) { box.hidden = true; locMsg("The map isn't available here - type the place instead."); }
+          // the shared map (the Map tab's own); only if it is missing here, the small built-in one as before
+          var pk = openPicker(F.loc.lat != null ? { lat: F.loc.lat, lng: F.loc.lng } : null, function (lat, lng) { setPlace(lat, lng, "map"); });
+          if (!pk) {
+            var box = $("#sj-f-pick"); box.hidden = !box.hidden;
+            if (!box.hidden && !box.firstChild && W.SL_buildPicker) W.SL_buildPicker(box, function (lat, lng) { setPlace(lat, lng, "map"); }, F.loc.lat != null ? { lat: F.loc.lat, lon: F.loc.lng } : null).catch(function () { box.hidden = true; locMsg("Couldn't load the map - type the place instead."); });
+            if (!W.SL_buildPicker) { box.hidden = true; locMsg("The map isn't available here - type the place instead."); }
+          }
         }
         return;
       }
       if (e.target.closest("#sj-f-addph")) { $("#sj-f-file").click(); return; }
+      if (e.target.closest("[data-retry]")) { save(e.target.closest("[data-retry]").getAttribute("data-retry") === "another"); return; }
     });
     // place search (cities and countries SnakeList knows) or free text
     var pin = $("#sj-f-where"), plist = $("#sj-f-plist"), pItems = [];
     pin.addEventListener("input", function () {
-      F.loc = { method: pin.value.trim() ? "text" : "none", text: pin.value, approx: true }; locMsg(""); paintPriv();
+      F.loc = { method: pin.value.trim() ? "text" : "none", text: pin.value, approx: true }; locMsg(""); fieldErr("sj-f-lerr", ""); paintPriv();
       pItems = placeSearch(pin.value); plist.hidden = !pItems.length;
       plist.innerHTML = pItems.map(function (p, i) { return '<li role="option" data-pi="' + i + '">' + IC.pin + "<span>" + esc(p.label) + (p.kind === "country" ? ' <small class="sj-muted">country</small>' : "") + "</span></li>"; }).join("");
       if (pin.value.trim()) $("#sj-f-nowhere").checked = false;
@@ -1002,62 +1187,84 @@
       var li = e.target.closest("[data-pi]"); if (!li) return; var p = pItems[+li.getAttribute("data-pi")];
       plist.hidden = true;
       if (p.lat != null) setPlace(p.lat, p.lng, "search", p.label);
-      else { F.loc = { method: "text", text: p.label, approx: true }; pin.value = p.label; locMsg(IC.pin + " <b>" + esc(p.label) + "</b> · a country (no map spot)"); paintPriv(); }
+      else { F.loc = { method: "text", text: p.label, approx: true }; pin.value = p.label; locMsg(IC.pin + " <b>" + esc(p.label) + "</b> · a country (no map spot)"); paintPriv(); touch(); }
     });
     pin.addEventListener("blur", function () { setTimeout(function () { plist.hidden = true; }, 150); });
-    $("#sj-f-nowhere").addEventListener("change", function (e) { if (e.target.checked) { F.loc = { method: "none", text: "" }; pin.value = ""; locMsg(""); paintPriv(); } });
+    $("#sj-f-nowhere").addEventListener("change", function (e) { if (e.target.checked) { F.loc = { method: "none", text: "" }; pin.value = ""; locMsg(""); fieldErr("sj-f-lerr", ""); paintPriv(); } });
     $("#sj-f-file").addEventListener("change", function (e) {
       var files = [].slice.call(e.target.files || []).slice(0, MAX_PHOTOS - F.photos.length), errEl = $("#sj-f-pherr"); errEl.hidden = true;
       e.target.value = "";
       if (!files.length) return;
+      $("#sj-f-more").open = true;
       $("#sj-f-addph").disabled = true; $("#sj-f-addph").lastChild.textContent = "Preparing photo…";
       Promise.all(files.map(function (f) { return processPhoto(f).catch(function (er) { errEl.textContent = er.message; errEl.hidden = false; return null; }); })).then(function (list) {
         list.forEach(function (u) { if (u && F.photos.length < MAX_PHOTOS) F.photos.push(u); });
-        $("#sj-f-addph").disabled = false; $("#sj-f-addph").lastChild.textContent = "Add photos"; paintPhotos(); F.dirty = true;
+        $("#sj-f-addph").disabled = false; $("#sj-f-addph").lastChild.textContent = "Add photos"; paintPhotos(); touch();
       });
     });
-    S.guard = function () {
-      if (!F.dirty) return true;
-      var e = $("#sj-f-err"); if (e.getAttribute("data-warned")) return true;
-      e.textContent = "You haven't saved this. Press Save, or close again to throw it away."; e.hidden = false; e.setAttribute("data-warned", "1"); return false;
+    // closing never asks "are you sure?": an Add sighting you didn't save is kept as a draft (Start over throws it away)
+    S.onClose = function () {
+      clearTimeout(dT);
+      if (!edit && !F.saved && F.dirty) { draftSet(collect()); toast("Not saved yet - what you typed is kept. Press Add sighting to carry on."); }
+      else if (!edit && !F.saved && !F.dirty && !dr) draftSet(null);
+      if (!F.saved && opts.back) opts.back();
     };
     function read() {
-      var err = $("#sj-f-err"); err.hidden = true; err.removeAttribute("data-warned");
-      var v = P.value(); if (!v.ok) { P.err("Choose the snake - or tick \"I don't know which snake it is\"."); return null; }
+      var gerr = $("#sj-f-gerr"); gerr.hidden = true;
+      var bad = null;
+      var v = P.value(); if (!v.ok) { P.err("Choose the snake - or tick \"I don't know which snake it is\"."); bad = bad || $("#sj-f-sp"); }
       var iso = "";
       if (F.prec === "day") iso = $("#sj-f-day").value; else if (F.prec === "month") iso = $("#sj-f-month").value; else if (F.prec === "year") iso = String($("#sj-f-year").value || "").trim();
-      if (F.prec !== "unknown" && !iso) { err.textContent = F.prec === "day" ? "Add the date - or pick Month & year, Year or Don't know." : F.prec === "month" ? "Choose the month - or pick Year or Don't know." : "Type the year - or pick Don't know."; err.hidden = false; return null; }
-      if (F.prec === "year" && !(+iso >= 1900 && +iso <= new Date().getFullYear())) { err.textContent = "That year doesn't look right."; err.hidden = false; return null; }
-      if (iso && iso > todayIso().slice(0, iso.length)) { err.textContent = "That date is in the future."; err.hidden = false; return null; }
+      var dErr = "";
+      if (F.prec !== "unknown" && !iso) dErr = F.prec === "day" ? "Add the date - or pick Month, Year or Don't know." : F.prec === "month" ? "Choose the month - or pick Year or Don't know." : "Type the year - or pick Don't know.";
+      else if (F.prec === "year" && !(+iso >= 1900 && +iso <= new Date().getFullYear())) dErr = "That year doesn't look right.";
+      else if (iso && iso > todayIso().slice(0, iso.length)) dErr = "That date is in the future.";
+      fieldErr("sj-f-derr", dErr); if (dErr) bad = bad || $("#sj-f-derr");
       var nowhere = $("#sj-f-nowhere").checked, text = pin.value.trim();
-      if (!nowhere && !text && F.loc.lat == null) { err.textContent = "Add where it was - your location, the map, a place, a few words - or tick \"I don't remember where\"."; err.hidden = false; return null; }
+      var lErr = !nowhere && !text && F.loc.lat == null ? "Add where it was - pick on the map, your location or a few words - or tick \"I don't remember where\"." : "";
+      fieldErr("sj-f-lerr", lErr); if (lErr) bad = bad || $("#sj-f-lerr");
+      if (bad) { try { bad.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} return null; }
       var loc = nowhere ? { method: "none", text: "" } : F.loc.lat != null && text === F.loc.text ? F.loc : { method: "text", text: text, approx: true };
       if (nowhere && F.priv !== "private") F.priv = "private";
       return { species: v.species, conf: v.unknown ? "unsure" : F.conf, date: { prec: F.prec, iso: iso }, time: $("#sj-f-time").value, loc: loc, privacy: F.priv,
         count: $("#sj-f-count").value, cond: F.cond, behaviour: $("#sj-f-beh").value, habitat: $("#sj-f-hab").value, weather: $("#sj-f-wea").value, size: $("#sj-f-size").value, notes: $("#sj-f-notes").value.trim() };
     }
+    // a save that didn't work: say why, keep everything typed (and the draft), offer to try again
+    function saveFailed(why, another) {
+      if (!edit) draftSet(collect());
+      var g = $("#sj-f-gerr");
+      g.innerHTML = "<b>Couldn't save this sighting.</b> " + esc(why) + " " + (edit ? "Your changes are still here." : "What you typed is kept on this device as a draft, so nothing is lost.") +
+        ' <button type="button" class="sj-btn sj-primary" data-retry="' + (another ? "another" : "one") + '">Try again</button>';
+      g.hidden = false; try { g.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+    }
     function save(another) {
       var data = read(); if (!data) return;
       var res;
-      if (edit) {
-        res = update(r.id, data, data.species !== r.species ? "Changed while editing" : "");
-        var same = JSON.stringify(ph0) === JSON.stringify(F.photos);
-        if (!same && !setRecPhotos(r.id, F.photos)) toast("Saved - but storage is full, so the photo changes weren't kept.");
-      } else {
-        res = create(data, F.photos);
-        if (!res.ok) { var e = $("#sj-f-err"); e.textContent = "Couldn't save - this device's storage is full. Try removing a photo."; e.hidden = false; return; }
-        if (res.photoFail) toast("Saved - but storage is full, so the photo wasn't kept.");
-        var cb = $("#sj-f-seen"), c = cardOf(data.species);
-        if (cb && cb.checked && c && !c.classList.contains("done")) { c.classList.add("done"); if (W.SL_REFRESH) setTimeout(W.SL_REFRESH, 50); }
-      }
-      F.dirty = false; S.close(true); rerenderIfOpen();
-      if (another) { toast("Saved. Add the next one."); openForm(null, { prec: data.date.prec, iso: data.date.iso, loc: data.loc.lat != null || data.loc.text ? data.loc : null }); }
-      else { toast(edit ? "Sighting updated." : "Sighting saved to your journal."); if (!edit && res.rec) flash(res.rec.id); }
+      try {
+        if (edit) {
+          res = update(r.id, data, data.species !== r.species ? "Changed while editing" : "");
+          if (!res.ok) { saveFailed(res.why === "missing" ? "This sighting isn't in your journal any more (deleted on another device?)." : "This device's storage is full or blocked - remove a photo or free some space, then try again.", false); return; }
+          var same = JSON.stringify(ph0) === JSON.stringify(F.photos);
+          if (!same && !setRecPhotos(r.id, F.photos)) toast("Saved - but storage is full, so the photo changes weren't kept.");
+        } else {
+          res = create(data, F.photos);
+          if (!res.ok) { saveFailed("This device's storage is full or blocked" + (F.photos.length ? " - removing a photo may help." : "."), another); return; }
+          if (res.photoFail) toast("Saved - but storage is full, so the photo wasn't kept.");
+          var cb = $("#sj-f-seen"), c = cardOf(data.species);
+          if (cb && cb.checked && c && !c.classList.contains("done")) { c.classList.add("done"); if (W.SL_REFRESH) setTimeout(W.SL_REFRESH, 50); }
+        }
+      } catch (er) { saveFailed("Something went wrong (" + String(er && er.message || er).slice(0, 80) + ").", another); return; }
+      F.saved = true; F.dirty = false; clearTimeout(dT); if (!edit) draftSet(null);
+      S.close(true); rerenderIfOpen();
+      var off = navigator.onLine === false ? " (on this device - you're offline; it goes to your account when you're back online)" : "";
+      if (another) { toast("Saved" + off + ". Add the next one."); openForm(null, { prec: data.date.prec, iso: data.date.iso, loc: data.loc.lat != null || data.loc.text ? data.loc : null, noDraft: true }, opts); }
+      else if (edit && opts.back) { toast("Sighting updated."); opts.back(); }
+      else { toast(edit ? "Sighting updated." : "Sighting saved to your journal" + off + "."); if (!edit && res.rec) flash(res.rec.id); }
     }
     $("#sj-f-save").addEventListener("click", function () { save(false); });
     var an = $("#sj-f-another"); if (an) an.addEventListener("click", function () { save(true); });
     el.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); });
-    if (!edit && !preset.species) setTimeout(function () { try { $("#sj-f-sp").focus({ preventScroll: true }); } catch (e) {} }, 60);
+    if (!edit && !preset.species && !(dr && (dr.species || dr.unknown))) setTimeout(function () { try { $("#sj-f-sp").focus({ preventScroll: true }); } catch (e) {} }, 60);
     return S;
   }
   function flash(id) {
@@ -1071,14 +1278,18 @@
   // ------------------------------------------------------------------ events
   function onRootClick(e) {
     if (e.target.closest(".sj-pop")) return; // (the map's own list of what was tapped handles itself)
-    var b = e.target.closest("[data-act], [data-sub-go], [data-jf], [data-mf], [data-open]"); if (!b || !root || !root.contains(b)) return;
+    var b = e.target.closest("[data-act], [data-sub-go], [data-jf], [data-mf], [data-open], [data-jv]"); if (!b || !root || !root.contains(b)) return;
+    if (b.hasAttribute("data-jv")) { jf.view = b.getAttribute("data-jv"); lsSet("sl-sj-jview", jf.view); [].forEach.call(root.querySelectorAll("[data-jv]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); }); var gl = D.getElementById("sj-gallery"); if (gl) gl.classList.toggle("sj-list", jf.view === "list"); return; }
     if (b.hasAttribute("data-open")) { var ko = b.getAttribute("data-open"); if (ko.indexOf("rec:") === 0) openDetail(ko.slice(4)); else openInat(ko.slice(5)); return; }
-    if (b.hasAttribute("data-sub-go")) { show(b.getAttribute("data-sub-go")); try { D.getElementById("sj-nav").scrollIntoView({ block: "nearest" }); } catch (er) {} return; }
+    if (b.hasAttribute("data-sub-go")) { show(b.getAttribute("data-sub-go"), { push: true }); try { D.getElementById("sj-nav").scrollIntoView({ block: "nearest" }); } catch (er) {} return; }
     if (b.hasAttribute("data-jf")) { jf.status = b.getAttribute("data-jf"); [].forEach.call(root.querySelectorAll("[data-jf]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); }); paintGallery(); return; }
     if (b.hasAttribute("data-mf")) { var k = b.getAttribute("data-mf"); mf[k] = b.getAttribute("data-v"); if (k === "st" && mf.st !== "any") { mf.grade = "any"; } if (k === "grade" && mf.grade !== "any") { mf.st = "any"; } renderMap(); return; }
     var a = b.getAttribute("data-act");
     if (a === "add") openForm(null);
     else if (a === "open") openDetail(b.getAttribute("data-id"));
+    else if (a === "edit") { var re = get(b.getAttribute("data-id")); if (re) openForm(re); }
+    else if (a === "del") doDelete(b.getAttribute("data-id"));
+    else if (a === "tomap") backToMap();
     else if (a === "inat") openInat(b.getAttribute("data-id"));
     else if (a === "fav") { var on = favToggle(b.getAttribute("data-fav")); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (sub === "favs" && !on) renderFavs(); }
     else if (a === "spfav") { if (W.SL_toggleFav) W.SL_toggleFav(b.getAttribute("data-id")); renderFavs(); }
@@ -1107,12 +1318,47 @@
   W.addEventListener("sl-kv-synced", function () { ST = null; rerenderIfOpen(); announce(); });
   W.addEventListener("sl-sj-synced", function () { ST = null; rerenderIfOpen(); announce(); });
 
+  // ------------------------------------------------------------------ the main map's Sightings view (v6.98)
+  // With Sightings on in the Map tab, your own sightings are on that map too (the same pins as the sightings map), and a
+  // small bar takes you on from the place you are looking at: Add a sighting here (the picker starts at this place) or
+  // Open in My Sightings (the sightings map - the same map, at the same place). The Sightings button itself (#sg-toggle,
+  // in the map's toolbar) is unchanged: it still switches the map's iNaturalist sightings on and off.
+  function bridgeInit() {
+    var sg = D.getElementById("sg-toggle"), st = smStage(); if (!sg || !st || D.getElementById("sj-bridge")) return;
+    var el = D.createElement("div"); el.id = "sj-bridge"; el.className = "sj-bridge"; el.hidden = true; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Your sightings here");
+    el.innerHTML = '<span class="sj-bridge-t" id="sj-bridge-t"></span><span class="sj-bridge-bs"><button type="button" class="sj-btn sj-sm sj-primary" data-bridge="add">' + IC.plus + '<span class="sj-lw">Add a sighting here</span><span class="sj-ls">Add here</span></button><button type="button" class="sj-btn sj-sm" data-bridge="open">' + IC.map + '<span class="sj-lw">Open in My Sightings</span><span class="sj-ls">My Sightings</span></button></span>';
+    st.appendChild(el);
+    ["pointerdown", "pointerup", "dblclick", "wheel", "touchstart"].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-bridge]"); if (!b) return;
+      if (b.getAttribute("data-bridge") === "add") openForm(null, null, { fromMap: true }); else goSightingsMap();
+    });
+    new MutationObserver(bridgeSync).observe(sg, { attributes: true, attributeFilter: ["aria-pressed"] });
+    W.addEventListener("sl-sightings-changed", bridgeSync);
+    bridgeSync();
+  }
+  function bridgeSync() {
+    var sg = D.getElementById("sg-toggle"), el = D.getElementById("sj-bridge"); if (!sg || !el) return;
+    var on = sg.getAttribute("aria-pressed") === "true";
+    el.hidden = !on;
+    if (on) bridgeCount();
+    SM.key = ""; smPins();
+  }
+  // how many of your sightings are in view (said again a moment after the map moves)
+  var bcT = 0;
+  function bridgeCount() {
+    var t = D.getElementById("sj-bridge-t"), el = D.getElementById("sj-bridge"); if (!t || !el || el.hidden) return;
+    var P = mapPoints(), v = W.SL_MAP_VIEW ? W.SL_MAP_VIEW() : null, n = v ? P.filter(function (p) { return p.lat <= v.n && p.lat >= v.s && p.lng >= v.w && p.lng <= v.e; }).length : P.length;
+    var txt = !P.length ? "Your own sightings show here too" : n ? n + " of your sightings in view" : "None of your sightings in view (" + P.length + " elsewhere)";
+    if (t.textContent !== txt) t.innerHTML = '<span class="sj-dot sl"></span>' + esc(txt);
+  }
+
   function init() {
     root = D.getElementById("sj-root");
     if (root) root.addEventListener("click", onRootClick);
     var nav = D.getElementById("sj-nav");
     if (nav) {
-      nav.addEventListener("click", function (e) { var b = e.target.closest("[data-sec]"); if (b) show(b.getAttribute("data-sec")); });
+      nav.addEventListener("click", function (e) { var b = e.target.closest("[data-sec]"); if (b) show(b.getAttribute("data-sec"), { push: true }); });
       nav.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         var i = SECS.indexOf(secOf(sub)) + (e.key === "ArrowRight" ? 1 : -1); i = (i + SECS.length) % SECS.length; show(SECS[i]);
@@ -1120,7 +1366,17 @@
       });
     }
     var subnav = D.getElementById("sj-subnav");
-    if (subnav) subnav.addEventListener("click", function (e) { var b = e.target.closest("[data-sub]"); if (b) show(b.getAttribute("data-sub")); });
+    if (subnav) subnav.addEventListener("click", function (e) { var b = e.target.closest("[data-sub]"); if (b) show(b.getAttribute("data-sub"), { push: true }); });
+    // leaving the Sightings tab: the map goes home to the Map tab (at the place it was showing)
+    new MutationObserver(function () { if (!D.documentElement.classList.contains("sl-in-sightings")) { smRelease("map"); fromMap = false; } }).observe(D.documentElement, { attributes: true, attributeFilter: ["class"] });
+    // Escape on the sightings map you came to from the main map: back to the main map (a panel open closes first)
+    D.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || e.defaultPrevented || openSheets.length || !fromMap || sub !== "map" || !D.documentElement.classList.contains("sl-in-sightings")) return;
+      var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      if (root && root.querySelector(".sj-pop")) { root.querySelector(".sj-pop").remove(); return; }
+      backToMap();
+    });
+    bridgeInit();
     var s0 = lsGet(SUBKEY); if (SUBS.indexOf(s0) >= 0) sub = s0;
     state(); announce();
   }
@@ -1131,6 +1387,8 @@
     statusOf: function (r) { return statusOf(typeof r === "string" ? get(r) : r); }, publicView: publicView, stats: stats, mapPoints: mapPoints,
     processPhoto: processPhoto, sensitive: sensitive, favs: favs, favToggle: favToggle, reload: function () { ST = null; state(); rerenderIfOpen(); },
     importLegacy: function () { state(); return importLegacy(); }, inatLoad: inatLoad, sub: function () { return sub; }, COMMUNITY_LIVE: COMMUNITY_LIVE,
+    // v6.98: the one shared map (tests, and the Map tab)
+    goMap: goSightingsMap, picker: openPicker, mapView: function () { var t = smTop(); return t ? t.view : ""; }, draft: draftGet,
     // (for sightings/community.js)
     _k: { esc: esc, IC: IC, sp: sp, species: species, tile: tile, openSpecies: openSpecies, sheet: sheet, toast: toast, statusOf: statusOf, stats: stats, all: all,
       photosOf: photosOf, displayName: displayName, root: function () { return root; }, sub: function () { return sub; }, show: show }

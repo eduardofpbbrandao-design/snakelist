@@ -4596,7 +4596,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "694a", P = null;
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "698s", P = null;
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
@@ -18128,6 +18128,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     // batch110 (mobile): on a touch screen the map is never taller than the screen. A finger on the map moves the map, so a
     // map taller than the screen (a phone on its side: half of 804 px is more than 390) left no page to scroll with
     if (!full && window.matchMedia && matchMedia("(pointer: coarse)").matches) h = Math.min(h, Math.max(200, window.innerHeight - 56));
+    // v6.98: the map lent to a Sightings view (the location picker, the sightings map) gets the height that view asks for
+    if (window.SL_MAP_SIZE_HOOK) { var hk = +window.SL_MAP_SIZE_HOOK(w, h); if (hk > 0) h = Math.round(hk); }
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     // v6.50: never more than ~4.2 million pixels (a full-screen map on a big Retina screen was ~15 MB for this canvas and as
     // much again for each of its drawing layers) - a little softer on a giant screen, the same everywhere else
@@ -19747,6 +19749,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   window.SL_MAP_FLYBOX = function (w, e, s, n) { if (window.SL_MAP_UNDO_PUSH) window.SL_MAP_UNDO_PUSH(); flyToLonLatBox(w, e, s, n, true); };
   window.SL_MAP_LL = function (x, y) { var b = flatBox(); return [(x - b[0]) / b[2] * 360 - 180, 90 - (y - b[1]) / b[3] * 180]; };
   window.SL_MAP_REDRAW = function () { invalidate(); };
+  // v6.98: size and draw the map again where it now is (lent to a Sightings view, or back home) - built first if it never was
+  window.SL_MAP_RELAYOUT = function () { if (!ready) { if (!building) start(); return; } dirty = true; invalidate(); };
   window.SL_MAP_CAM = {
     get: function () { return { fx: fx, fy: fy, fz: fz }; },
     set: function (c, ms) {
@@ -21988,6 +21992,8 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   window.SL_MAP_ZOOM_TO_LL = zoomToLL;
   function tapAt(mx, my) {
+    // v6.98: lent to a Sightings view, a tap is that view's (place the sighting there / nothing) - never a country pick
+    if (window.SL_MAP_BORROW_TAP && window.SL_MAP_BORROW_TAP(mx, my)) return;
     { // v6.94: the Places browser open - a tap on one of its places opens that place
       var gb = flatBox();
       if (window.SL_GEOX_TAP && window.SL_GEOX_TAP((mx - gb[0]) / gb[2] * 360 - 180, 90 - (my - gb[1]) / gb[3] * 180)) return;
@@ -23835,7 +23841,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (!t || fromPop || !e.isTrusted) return;
     var name = t.id.slice(4); if (name === cur()) return;
     var u = new URL(location.href);
-    ["map", "f", "hab", "type", "fam", "q", "tab"].forEach(function (k) { u.searchParams.delete(k); });
+    ["map", "f", "hab", "type", "fam", "q", "tab", "sj"].forEach(function (k) { u.searchParams.delete(k); });
     if (name !== "guide") u.searchParams.set("tab", name);
     try { history.pushState({ slTab: name }, "", u.pathname + u.search + u.hash); } catch (er) {}
   }, true);
