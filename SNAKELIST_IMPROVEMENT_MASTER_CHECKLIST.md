@@ -934,3 +934,15 @@ Eduardo: "The Santa hats for snakelist should always look like the one on the s 
 | HT2 | Never cel shaded (STANDING RULE) | DONE: the three.js toon-rendered webp hats (v6.71, hat-render.html) are gone; soft gradient light and shade only. hat-render.html / render_hats.mjs are no longer used | christmas/hats/*.svg |
 | HT3 | Never cover the snakes' faces (STANDING RULE) | VISUALLY VERIFIED on all 23 photos (sheet with close-ups, docs/evidence/hats-v697/before/after-photo-hats.jpg): no shadow under the brim, nothing hangs below it; the 2 snakes facing the camera (Gaboon viper wall tile, Trimeresurus insularis) had hats over their faces - now smaller (k 1.0) on the crown above the eyes | tools/christmas/photo-hats.json |
 | HT4 | Tests | christmas-r4 ALL PASSED, xmas-h12-h15 ALL PASSED; live page cover + name icons checked light/dark | docs/evidence/hats-v697 |
+
+## 8 Dec - App shell on phones (SH rows, v698 overhaul - shell helper)
+
+Eduardo is unhappy with the design, especially on phones. Details: docs/quality/shell.md; evidence docs/evidence/shell-v698/ (before/after at 320/360/375/390/430/768/1366 + contact sheets).
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| SH1 | Phones: no sideways scroll, nothing clipped, ≥44 px taps | FUNCTIONALLY TESTED: scrollWidth ≤ width at all 7 widths (768 was 800 px wide before - header + tabs now fit); "New to the map?" offer no longer one word a line | after/*.jpg, report.json |
+| SH2 | Clear navigation (Checklist / Map / Sightings / Quiz / More) | FUNCTIONALLY TESTED: bottom bar on phones, More sheet (Want to see, Following, Camera, Cabin, Achievements, Settings); tablet tabs in one row | after/nav-*.jpg |
+| SH3 | Filters: one "Filters" button (count) + bottom sheet with sections, search, Clear, easy close | FUNCTIONALLY TESTED: open/close by X, tap outside, Esc, drag, Back; counts identical before/after for 7 combinations | after/filters-*.jpg |
+| SH4 | Filter colours: no rainbow, emerald when picked, IUCN dot only; "Harmful" → "Dangerous to people" | VISUALLY VERIFIED (all widths, light) - needs Eduardo's OK (replaces G23/HS3 coloured buttons) | after/filters2-*.jpg |
+| SH5 | Map toolbar compact: one row desktop, collapsible on phones | FUNCTIONALLY TESTED: desktop 53 px one row (already); phones fold button; Sightings button untouched | after/map-*.jpg |
