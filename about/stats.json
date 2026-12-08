@@ -1,7 +1,7 @@
 {
  "about": "Counted from the SnakeList app by tools/build_about_stats.py - see that file for how each number is counted.",
  "built": "2026-12-08",
- "version": "v6.82",
+ "version": "v6.84",
  "species": 4273,
  "living": 4098,
  "fossilExtinct": 175,
@@ -9,10 +9,10 @@
  "countries": 188,
  "territories": 22,
  "photos": 3049,
- "updates": 524,
+ "updates": 526,
  "firstVersion": {
   "v": "v0.43",
   "date": "2026-08-21"
  },
- "tests": 77
+ "tests": 76
 }

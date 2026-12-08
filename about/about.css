@@ -119,7 +119,7 @@ html.ab-js:not(.sl-calm) .ab-reveal.ab-in { opacity: 1; transform: none; }
 .ab-tl-item.ab-major::before { left: 188px; top: 4px; width: 18px; height: 18px; background: var(--accent); border: 4px solid var(--bg2); box-shadow: 0 0 0 2px var(--accent); }
 .ab-tl-when { text-align: right; padding-top: 2px; }
 .ab-tl-when time, .ab-tl-date { display: block; font: 600 15px/1.3 Inter, system-ui, sans-serif; color: var(--sl-h); }
-.ab-ver { display: inline-block; margin-top: 6px; font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; }
+.ab-ver { display: inline-block; margin-top: 6px; font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ab-live-fg); background: var(--ab-live-bg); border: 1px solid color-mix(in srgb, var(--ab-live-fg) 22%, transparent); border-radius: 6px; padding: 4px 7px; } /* (8 Dec 2026, Eduardo: the version in green) */
 .ab-tl-body h3 { font-size: clamp(19px, 2vw, 23px); line-height: 1.25; margin: 0 0 6px; }
 .ab-tl-body p { color: var(--text); font-size: 16px; line-height: 1.6; max-width: 40em; }
 .ab-tl-shot { margin: 14px 0 4px; max-width: 440px; }

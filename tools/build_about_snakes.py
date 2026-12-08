@@ -215,6 +215,12 @@ def main():
     out = out.replace("[[refs]]", "".join(refs)).replace("[[credits]]", "".join(cred))
     if errors:
         sys.exit("build_about_snakes: " + "; ".join(sorted(set(errors))))
+    # the Christmas decorations switch (tools/xmas_loader.js, the same as every other page of the site): during the event
+    # the page gets the Christmas icon and the snowy SnakeList logo (christmas/xmas.js), like the app
+    sys.path.insert(0, os.path.join(ROOT, "tools")); import xmas_live
+    xl = open(os.path.join(ROOT, "tools", "xmas_loader.js"), encoding="utf-8").read().split("*/", 1)[1].strip()
+    xl = xl.replace("__XMLIVE__", xmas_live.window_js(ROOT)).replace("__ROOT__", 'new URL("../",L.href).href').replace("__KIND__", '"xm-site"')
+    out = out.replace("</head>", "<script>" + xl + "</script>\n</head>", 1)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     # keep the consent script tools/add_adsense.py put into the page last time, so a rebuild changes nothing else
     try:

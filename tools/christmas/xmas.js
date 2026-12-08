@@ -764,6 +764,38 @@
       if (/logo/i.test(src)) return;
       im.dataset.xm = "1"; im.src = asset("xmas-icon.svg");
     });
+    wordmarks();
+  }
+  /* (8 Dec 2026, Eduardo: "make the snakelist logo of the snow and christmas theme be the logo for everywhere of snakelist
+     so pages, everything") every page's header logo - the little square icon + the word "SnakeList" (About, Install,
+     Privacy, Terms, the species / country / family pages, All about snakes) - becomes the app's snowy Christmas wordmark
+     (christmas/xmas-logo-light.svg / -dark.svg: the snake S in its Santa hat, the snow on the letters, the stocking).
+     The light or the dark one is picked from the colour really behind the logo (a page in night mode, or not), and again
+     when the device changes between day and night. The link, its address and its words for screen readers stay. */
+  function bgDark(el) {
+    for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
+      var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(e).backgroundColor || "");
+      if (m && (m[4] == null || +m[4] > .5)) return (.2126 * m[1] + .7152 * m[2] + .0722 * m[3]) / 255 < .45;
+    }
+    return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function wmPick(a) { var im = a.querySelector("img.xm-wm"); if (!im) return; var want = asset(bgDark(a) ? "xmas-logo-dark.svg" : "xmas-logo-light.svg"); if (im.getAttribute("src") !== want) im.src = want; }
+  var wmWatch = false;
+  function wordmarks() {
+    if (XM.kind === "xm-app") return;   // the app's own big title is dressed with snow, a hat and a stocking already
+    [].slice.call(D.querySelectorAll(".site-logo, .sl-brand, .as-brand")).forEach(function (a) {
+      if (a.querySelector("img.xm-wm")) return wmPick(a);
+      [].slice.call(a.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) n.classList.add("xm-wm-was");
+        else if (n.nodeType === 3 && n.nodeValue.trim()) { var w = D.createElement("span"); w.className = "xm-wm-was"; a.insertBefore(w, n); w.appendChild(n); }
+      });
+      var im = D.createElement("img"); im.className = "xm-wm"; im.dataset.xm = "1"; im.alt = "SnakeList"; im.width = 553; im.height = 136; im.decoding = "async";
+      a.insertBefore(im, a.firstChild); a.classList.add("xm-wm-on"); wmPick(a);
+    });
+    if (!wmWatch && window.matchMedia) {
+      wmWatch = true; var mq = matchMedia("(prefers-color-scheme: dark)"), re = function () { setTimeout(function () { [].forEach.call(D.querySelectorAll(".xm-wm-on"), wmPick); }, 60); };
+      if (mq.addEventListener) mq.addEventListener("change", re); else if (mq.addListener) mq.addListener(re);
+    }
   }
 
   /* ================= a Santa hat on the cover photo's snake =================
