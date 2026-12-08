@@ -50,12 +50,37 @@ New Year rewards stay free - the rule doesn't look at subscriptions at all.
 `cd firebase && firebase deploy --only firestore:rules`. When a new event is added to `events/config.js`, add its
 dates to `eventStart` / `eventEnd` in `firestore.rules` too (otherwise its achievements are refused).
 
+## 3d. Community sharing (v6.94) - deploy the rules AND two functions
+
+The Sightings tab now has **Community Sightings** and **Species Discovered**. They stay on an honest "Community
+sharing opens soon" screen (nothing uploaded, no made-up members) until this is deployed - the app detects the
+refused reads by itself, so nothing in the app needs changing afterwards.
+
+1. Rules (adds `communitySettings`, `publicProfiles`, `publicCollections`, `publicSightings`, `speciesCounts`,
+   `reviewers`; every older rule is unchanged): `cd firebase && firebase deploy --only firestore:rules`.
+2. Functions: `cd firebase && firebase deploy --only functions:speciesCounts,functions:communityCleanup`
+   (`speciesCounts` keeps the number of DIFFERENT members per species; `communityCleanup` deletes an account's public
+   sightings when it switches sharing off). They run in `europe-west1`, like the payment functions; if Firebase says the
+   Firestore database is in another region, deploy them to that region instead. Until they are deployed, Species
+   Discovered counts members from the public collections in the browser (one collection per member, so it can't double
+   count either).
+3. Indexes: none needed (the app only uses `public == true` and `uid == X` filters and sorts in the browser).
+4. Reviewers (later): a member who may verify shared sightings gets a document `reviewers/{their uid}` created by hand
+   in the console (like `admins/`). Nobody can verify their own sighting, and the app can never write "verified".
+
+What the server enforces: sharing is off until the account turns it on; public documents can't hold coordinates,
+notes, times, towns, e-mails or photos of people (fixed field lists); place = country (+ region only if the account
+turned Extra-safe off); date = a month at most; hidden species can't be public; species counts are written only by
+the function. Tests: `node ../tests/firestore-community-rules.test.js` in the emulator (see 4) - 56 checks passed on
+2026-12-08 - and `cd functions && node --test test/community.test.js` (8 tests, no emulator needed).
+
 ## 4. Optional: run the rules tests first (needs Java 11+)
 
 ```bash
 mkdir -p /tmp/fbtest && cd /tmp/fbtest && npm i firebase-tools @firebase/rules-unit-testing firebase@10
 cd <repo>/firebase
 NODE_PATH=/tmp/fbtest/node_modules npx firebase emulators:exec --only firestore --project demo-snakelist "node ../tests/firestore-rules.test.js"
+NODE_PATH=/tmp/fbtest/node_modules npx firebase emulators:exec --only firestore --project demo-snakelist "node ../tests/firestore-community-rules.test.js"
 ```
 79 checks; all passed on 2026-11-30 (Firestore emulator, firebase-tools 13).
 

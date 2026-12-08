@@ -12,6 +12,12 @@ rules_version = '2';
 //   photoSubmissions/{id}      "Send to creator": a photo someone sends in (create-only; nobody but admins reads it)
 //   sightings/{id}             "Post sighting" (sightings preview): public posts, read by everyone unless hidden after a report
 //   sightingReports/{id}       reports of a posted sighting (create-only; admins read them and decide)
+//   communitySettings/{uid}    Community sharing (v6.94): the owner's PRIVATE switches (share, extra-safe, hidden species)
+//   publicProfiles/{uid}       a nickname + avatar choice + species count - exists only while sharing is on
+//   publicCollections/{uid}    the species the owner chose to share (ids only) - exists only while sharing is on
+//   publicSightings/{id}       one shared sighting: species, country/region, month, status, optional photo - no coordinates
+//   speciesCounts/{sp}         how many different members shared a species - written ONLY by the speciesCounts function
+//   reviewers/{uid}            who may verify a shared sighting - created by hand in the console, never by the app
 //   customers/{uid}/...        SnakeList Plus: written ONLY by our Cloud Functions (firebase/functions, Admin SDK)
 //   stripeEvents/{id}          webhook events already handled (server only, nobody can read or write it)
 //   supportPayments/{id}       Support SnakeList (voluntary contributions): status only, server only (firebase/SUPPORT-PAYMENTS.md)
@@ -265,6 +271,121 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
       allow update: if false;
     }
+
+    // ---------------------------------------------------------------- Community sharing (v6.94, sightings/community.js)
+    // Everything is PRIVATE by default: nothing exists in the public collections until the owner switches sharing on.
+    //   * communitySettings/{uid} is private (only its owner reads it). share=false is only accepted when the public profile
+    //     and collection are deleted in the same write, so switching sharing off can't leave a public profile behind.
+    //   * a direct read of a profile / collection / sighting is refused unless its owner's sharing is on right now;
+    //     listing only works for documents marked public == true (the app always asks for exactly that).
+    //   * no coordinates of any kind are accepted (the keys are fixed: no lat / lng), no notes, no times, no e-mail:
+    //     the place is a country and (unless extra-safe is on) a region; the date is a month at most.
+    //   * extra-safe (on unless the owner turns it off - for younger members): no region at all, only the country.
+    //   * hidden species can't be in the public collection, and their sightings can't be shared.
+    //   * "verified" can never be set by the owner - only by a reviewer (reviewers/{uid}), never on their own sighting.
+    //   * speciesCounts (the number of different members per species) is written only by the Cloud Function.
+    //   * nothing here is read by the official range maps.
+    function csPath(uid) { return /databases/$(database)/documents/communitySettings/$(uid); }
+    function ppPath(uid) { return /databases/$(database)/documents/publicProfiles/$(uid); }
+    function pcPath(uid) { return /databases/$(database)/documents/publicCollections/$(uid); }
+    function sharingOn(uid) { return exists(csPath(uid)) && get(csPath(uid)).data.share == true; }
+    function sharingOnAfter(uid) { return existsAfter(csPath(uid)) && getAfter(csPath(uid)).data.share == true; }
+    function isReviewer() { return signedIn() && exists(/databases/$(database)/documents/reviewers/$(request.auth.uid)); }
+    function nickname(n) { return n is string && n.matches('^[A-Za-z0-9 _.-]{2,24}$'); }
+    function speciesId(s) { return s is string && s.size() <= 80 && s.matches('^[a-z0-9]+(-[a-z0-9]+)*$'); }
+    function selfStatus() { return ['unverified', 'photo', 'needs-id']; }
+
+    match /communitySettings/{uid} {
+      allow read: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && request.resource.data.keys().hasOnly(['share', 'young', 'hidden', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['share', 'young', 'hidden', 'updatedAt'])
+        && request.resource.data.share is bool && request.resource.data.young is bool
+        && request.resource.data.hidden is list && request.resource.data.hidden.size() <= 1000
+        && request.resource.data.updatedAt == request.time
+        && (request.resource.data.share == true || (!existsAfter(ppPath(uid)) && !existsAfter(pcPath(uid))));
+      allow delete: if isUser(uid) && !existsAfter(ppPath(uid)) && !existsAfter(pcPath(uid));
+    }
+
+    match /publicProfiles/{uid} {
+      allow get: if isUser(uid) || sharingOn(uid);
+      allow list: if resource.data.public == true;
+      allow create, update: if isUser(uid) && sharingOnAfter(uid)
+        && request.resource.data.keys().hasOnly(['uid', 'public', 'name', 'avatar', 'color', 'species', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['uid', 'public', 'name', 'avatar', 'color', 'species', 'updatedAt'])
+        && request.resource.data.uid == uid && request.resource.data.public == true
+        && nickname(request.resource.data.name)
+        && request.resource.data.avatar in ['initial', 'snake']
+        && request.resource.data.color is int && request.resource.data.color >= 0 && request.resource.data.color <= 5
+        // the species count shown on the account card is the real size of the public collection (written together)
+        && existsAfter(pcPath(uid)) && request.resource.data.species == getAfter(pcPath(uid)).data.count
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isUser(uid);
+    }
+
+    match /publicCollections/{uid} {
+      allow get: if isUser(uid) || sharingOn(uid);
+      allow list: if resource.data.public == true;
+      // ids: the shared species' ids joined with "," - nothing else can be in them; no repeats; never a hidden one
+      allow create, update: if isUser(uid) && sharingOnAfter(uid)
+        && request.resource.data.keys().hasOnly(['uid', 'public', 'ids', 'count', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['uid', 'public', 'ids', 'count', 'updatedAt'])
+        && request.resource.data.uid == uid && request.resource.data.public == true
+        && request.resource.data.ids is string && request.resource.data.ids.size() <= 200000
+        && request.resource.data.count is int
+        && ((request.resource.data.ids == '' && request.resource.data.count == 0)
+            || (request.resource.data.ids.matches('^[a-z0-9]+(-[a-z0-9]+)*(,[a-z0-9]+(-[a-z0-9]+)*)*$')
+                && request.resource.data.ids.split(',').size() == request.resource.data.count
+                && request.resource.data.ids.split(',').toSet().size() == request.resource.data.count
+                && !request.resource.data.ids.split(',').hasAny(getAfter(csPath(uid)).data.hidden)))
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isUser(uid);
+    }
+
+    function validPublicSighting(d, uid) {
+      let cs = getAfter(csPath(uid)).data;
+      return d.keys().hasOnly(['uid', 'public', 'species', 'name', 'sci', 'family', 'country', 'region', 'month', 'status', 'photo', 'at', 'reviewedBy', 'reviewedAt'])
+        && d.keys().hasAll(['uid', 'public', 'species', 'name', 'sci', 'family', 'country', 'region', 'month', 'status', 'photo', 'at'])
+        && d.uid == uid && d.public == true
+        && speciesId(d.species) && !(d.species in cs.hidden)
+        && d.name is string && d.name.size() <= 120 && d.sci is string && d.sci.size() <= 120 && d.family is string && d.family.size() <= 60
+        // a country and maybe a region - never a town, a street or coordinates
+        && d.country is string && d.country.size() <= 60 && d.region is string && d.region.size() <= 60
+        && (cs.young == false || d.region == '')
+        // a month at most ("2026-11"), or a year, or "" - never a day or a time
+        && d.month is string && (d.month == '' || d.month.matches('^[0-9]{4}(-(0[1-9]|1[0-2]))?$'))
+        // a wildlife photo the app re-encoded (no EXIF / GPS), at most ~300 KB, or "" for none
+        && validJpeg(d.photo, 300000, true)
+        && d.at == request.time;
+    }
+    match /publicSightings/{id} {
+      allow get: if isUser(resource.data.uid) || isReviewer() || (resource.data.public == true && sharingOn(resource.data.uid));
+      allow list: if resource.data.public == true;
+      // the owner shares one of their own sightings (the id starts with their uid) while sharing is on - never verified
+      allow create: if signedIn() && id.size() <= 160 && id.split('_')[0] == request.auth.uid && sharingOnAfter(request.auth.uid)
+        && request.resource.data.status in selfStatus()
+        && validPublicSighting(request.resource.data, request.auth.uid);
+      allow update: if
+        // the owner updates it: never the owner, never the review; a verified status stays only while the species is the same
+        (isUser(resource.data.uid) && sharingOnAfter(resource.data.uid)
+           && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'reviewedBy', 'reviewedAt'])
+           && (request.resource.data.status in selfStatus()
+               || (request.resource.data.status == resource.data.status && request.resource.data.species == resource.data.species))
+           && validPublicSighting(request.resource.data, resource.data.uid))
+        // a reviewer verifies (or takes it back) - never their own sighting
+        || (isReviewer() && !isUser(resource.data.uid)
+           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedBy', 'reviewedAt'])
+           && request.resource.data.status in ['verified', 'unverified', 'photo', 'needs-id']
+           && request.resource.data.reviewedBy == request.auth.uid && request.resource.data.reviewedAt == request.time);
+      allow delete: if isUser(resource.data.uid) || isAdmin();
+    }
+
+    match /speciesCounts/{sp} {
+      allow read: if true;
+      allow write: if false;
+      match /members/{uid} { allow read, write: if false; }
+    }
+    match /reviewers/{uid} { allow read: if isUser(uid); allow write: if false; }
 
     // ---------------------------------------------------------------- payments (Cloud Functions + Stripe)
     // Only the functions in firebase/functions (Admin SDK, which ignores these rules) write here: the Stripe

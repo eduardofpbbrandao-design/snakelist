@@ -1,12 +1,12 @@
 {
   "name": "snakelist-functions",
   "private": true,
-  "description": "SnakeList Plus payments: Stripe Checkout, customer portal and webhook (Cloud Functions for Firebase, 2nd gen). Replaces the Firebase extension \"Run Payments with Stripe\".",
+  "description": "SnakeList Plus payments (Stripe Checkout, customer portal, webhook) and Community sharing species counts (Cloud Functions for Firebase, 2nd gen).",
   "main": "index.js",
   "engines": { "node": "22" },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "test:emulator": "cd .. && firebase emulators:exec --only firestore --project demo-snakelist \"node functions/test/emulator.itest.js\"",
+    "test:emulator": "cd .. && firebase emulators:exec --only firestore --project demo-snakelist \"node functions/test/emulator.itest.js && node functions/test/community.itest.js\"",
     "deploy": "firebase deploy --only functions"
   },
   "dependencies": {
