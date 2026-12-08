@@ -146,8 +146,8 @@ async function measure(ctx, frames) {
         seq.push(r.h); list = r.list; retired = r.retired; await p.close();
       }
       ok(seq.every((h, i) => i === 0 || h !== seq[i - 1]), 'no photo twice in a row across 7 visits: ' + seq.join(', '));
-      ok(seq[0] === 'ahaetulla-prasina', 'the very first visit opens on the Asian Vine Snake');
-      ok(list.indexOf('rough-green-hq') < 0 && retired.indexOf('rough-green-hq') >= 0, 'the photo with no recorded licence is out of the rotation and of Settings');
+      ok(seq[0] === 'corallus-hortulana', 'the very first visit opens on the Amazon Tree Boa (the Asian Vine Snake photo is not CC0 / CC BY, v6.98 licence rule)');
+      ok(list.indexOf('rough-green-hq') < 0 && list.indexOf('ahaetulla-prasina') < 0 && list.indexOf('natrix-natrix') < 0, 'photos with no CC0 / CC BY licence are out of the rotation and of Settings');
       const p = await ctx.newPage();
       await p.addInitScript(() => localStorage.setItem('sl-hero-pick', 'micrurus-tener'));
       await p.goto(BASE + '?sp=x', { waitUntil: 'commit' }); await p.waitForFunction(() => window.SL_HERO, null, { timeout: 30000 });
