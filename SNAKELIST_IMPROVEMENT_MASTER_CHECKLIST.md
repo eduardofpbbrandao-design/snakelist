@@ -934,3 +934,20 @@ Eduardo: "The Santa hats for snakelist should always look like the one on the s 
 | HT2 | Never cel shaded (STANDING RULE) | DONE: the three.js toon-rendered webp hats (v6.71, hat-render.html) are gone; soft gradient light and shade only. hat-render.html / render_hats.mjs are no longer used | christmas/hats/*.svg |
 | HT3 | Never cover the snakes' faces (STANDING RULE) | VISUALLY VERIFIED on all 23 photos (sheet with close-ups, docs/evidence/hats-v697/before/after-photo-hats.jpg): no shadow under the brim, nothing hangs below it; the 2 snakes facing the camera (Gaboon viper wall tile, Trimeresurus insularis) had hats over their faces - now smaller (k 1.0) on the crown above the eyes | tools/christmas/photo-hats.json |
 | HT4 | Tests | christmas-r4 ALL PASSED, xmas-h12-h15 ALL PASSED; live page cover + name icons checked light/dark | docs/evidence/hats-v697 |
+
+## 8 Dec - Emergency quality overhaul + iNaturalist licences (OV rows; TEST BUILD ONLY - not published to snakelist.com)
+Eduardo: "DO NOT PUBLISH ANYTHING OF THIS INSTEAD MAKE THE TEST VERSION OF SNAKELIST IN CLAUDE SNAKELIST JUST WITH PREVIEWS".
+So this work stays on branch `claude/bold-ramanujan-io9p7a` (not `main`) and is shown only in the claude.ai artifact. Per-area notes: `docs/quality/<area>.md`; screenshots: `docs/evidence/<area>-v698/`.
+
+| # | Area | Status | Evidence |
+|---|------|--------|----------|
+| OV1 | Loading speed + opening (lag, refresh, CLS, no popups in opening) | in progress | baseline `docs/evidence/perf-v698/before.json` (phone usable 24.9 s, CLS 9.69, TBT 4.4 s) |
+| OV2 | Cabin: entrance freeze root cause, FPS, adaptive quality, new cosy look, presents | in progress | |
+| OV3 | Opening video private preview (control in the test build only) | in progress | |
+| OV4 | Mobile layouts 320-430/tablet, Filters bottom sheet, calm filter colours, design system, compact map panel | in progress | |
+| OV5 | Favicon set (16-512, SVG master, Christmas variant) + Santa hat redesign | in progress | |
+| OV6 | Sightings: triangle removed, simple Add Sighting, journal, shared map, map Sightings button | in progress | |
+| OV7 | iNaturalist licences: only CC0 / CC BY, credits, audit, obscured locations | in progress | |
+| OV8 | Species pages redesign + sourced content | to do (after first wave) | |
+| OV9 | All other pages inspected + fixed | to do (after first wave) | |
+| OV10 | 3D accuracy | to do (later) | |
