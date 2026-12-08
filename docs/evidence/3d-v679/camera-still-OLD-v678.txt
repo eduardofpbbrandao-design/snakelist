@@ -1,0 +1,14 @@
+FAIL resting (breathing, tongue, head turns): camera and its target unchanged with no input :: max move 0.00e+0 m (0.00e+0 of the distance), 7 samples, 3 frames drawn
+PASS Slither starts
+PASS the snake really moved meanwhile
+FAIL Slither: camera and its target unchanged with no input :: max move 5.11e-1 m (9.88e-1 of the distance), 7 samples, 7 frames drawn
+FAIL Slither: stopping it does not move the camera either
+PASS See it eat starts
+FAIL See it eat: camera and its target unchanged with no input :: max move 6.08e-1 m (6.63e-1 of the distance), 5 samples, 6 frames drawn
+FAIL the show is running
+FAIL See it eat: stopping it does not move the camera
+PASS a drag still turns the camera :: -0.919
+FAIL after a drag: Slither: camera and its target unchanged with no input :: max move 9.40e-1 m (1.82e+0 of the distance), 10 samples, 11 frames drawn
+FAIL after Anatomy and Size vs person: resting: camera and its target unchanged with no input :: max move 0.00e+0 m (0.00e+0 of the distance), 3 samples, 1 frames drawn
+FAIL after switching modes: Slither: camera and its target unchanged with no input :: max move 9.98e-1 m (1.76e+0 of the distance), 13 samples, 19 frames drawn
+PASS no page errors
