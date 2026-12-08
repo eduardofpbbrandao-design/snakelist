@@ -168,14 +168,30 @@ app = re.sub(r"^<title>[^<]*</title>", f"<title>{title}</title>", app, count=1)
 # sooner), and the page gets its explicit </head><body> where the browser would start the body anyway
 import hashlib, base64, os
 os.makedirs("data/ui", exist_ok=True)
-def _pic(m):
-    q, mime, b64 = m.group(1), m.group(2), m.group(3)
+def _pic_file(mime, b64):
     raw = base64.b64decode(b64)
     ext = {"jpeg": "jpg", "svg+xml": "svg"}.get(mime, mime)
     name = "data/ui/%s.%s" % (hashlib.sha1(raw).hexdigest()[:14], ext)
     if not os.path.exists(name): open(name, "wb").write(raw)
-    return "url(%s%s%s)" % (q, name, q)
+    return name
+def _pic(m):
+    q = m.group(1)
+    return "url(%s%s%s)" % (q, _pic_file(m.group(2), m.group(3)), q)
 site_app = re.sub(r"url\((['\"]?)data:image/([a-z+]+);base64,([A-Za-z0-9+/=]+)\1\)", _pic, app)
+# v6.98 (perf): the families row's 25 photos (#family-photos, ~230 KB of pictures written out as text, which doesn't
+# compress - 160 KB of every first download, on the page's critical path) become data/ui/ files like the pictures above.
+# The row is hidden until "See all families" is pressed, so they are only downloaded then.
+def _family_photos(html):
+    m = re.search(r'(<script type="application/json" id="family-photos">)(.*?)(</script>)', html, re.S)
+    if not m: return html
+    import json as _jf
+    try: d = _jf.loads(m.group(2))
+    except ValueError: return html
+    for v in d.values():
+        mm = re.match(r"data:image/([a-z+]+);base64,([A-Za-z0-9+/=]+)$", v.get("url", "")) if isinstance(v, dict) else None
+        if mm: v["url"] = _pic_file(mm.group(1), mm.group(2))
+    return html[:m.start(2)] + _jf.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + html[m.end(2):]
+site_app = _family_photos(site_app)
 # the big data files get a version tag from their contents, so a device that saved an older copy
 # (the offline helper keeps data/ files) fetches the new one the moment it changes
 for _f in ("data/geo.js", "data/places.js", "data/islands.js", "data/cities-more.js"):

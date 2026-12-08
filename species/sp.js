@@ -264,7 +264,11 @@ document.addEventListener('click',function(e){if(!d.classList.contains('sl-new-'
       var D = document, de = D.documentElement, KEY = "sl-text-size", on = false, seen = typeof WeakSet == "function" ? new WeakSet() : null, tf = 1;
       var STEPS = [[85, "Extra Small"], [90, "Small"], [100, "Medium"], [115, "Large"], [130, "Extra Large"]];
       function get() { var v = 100; try { v = +(localStorage.getItem(KEY) || 100); } catch (e) {} return STEPS.some(function (s) { return s[0] === v; }) ? v : 100; }
-      function browserBase() {   // the browser's own default text size (its Settings > Appearance > Font size), 16px unless changed
+      // v6.98 (perf): measured once - the browser's default text size doesn't change while a page is open, and every measuring
+      // made the browser work out the styles of the whole (half-arrived) page again (SL_APPLY_LOOK runs several times as it opens)
+      var bb0 = 0;
+      function browserBase() { return bb0 || (bb0 = browserBase0()); }
+      function browserBase0() {   // the browser's own default text size (its Settings > Appearance > Font size), 16px unless changed
         try { var p = D.createElement("i"); p.style.cssText = "position:absolute;visibility:hidden;font-family:serif;font-size:medium"; (D.body || de).appendChild(p);
           var b = parseFloat(getComputedStyle(p).fontSize); p.parentNode.removeChild(p); return b >= 6 && b <= 72 ? b : 16; } catch (e) { return 16; }
       }

@@ -1,0 +1,84 @@
+{
+ "note": "main-thread CPU time (ThreadTime, threadTicks) and style/layout work until usable; phone 390x844, slow 4G, no CPU throttling; alternating builds",
+ "rounds": 3,
+ "runs": {
+  "before": [
+   {
+    "threadTime": 2660,
+    "scriptMs": 845,
+    "styleMs": 792,
+    "layoutMs": 150,
+    "styleCount": 457,
+    "layoutCount": 135,
+    "docBytes": 1620316
+   },
+   {
+    "threadTime": 2558,
+    "scriptMs": 724,
+    "styleMs": 804,
+    "layoutMs": 120,
+    "styleCount": 466,
+    "layoutCount": 128,
+    "docBytes": 1620316
+   },
+   {
+    "threadTime": 2429,
+    "scriptMs": 690,
+    "styleMs": 765,
+    "layoutMs": 128,
+    "styleCount": 475,
+    "layoutCount": 127,
+    "docBytes": 1620316
+   }
+  ],
+  "after": [
+   {
+    "threadTime": 2399,
+    "scriptMs": 733,
+    "styleMs": 711,
+    "layoutMs": 138,
+    "styleCount": 409,
+    "layoutCount": 104,
+    "docBytes": 1459517
+   },
+   {
+    "threadTime": 2437,
+    "scriptMs": 740,
+    "styleMs": 657,
+    "layoutMs": 120,
+    "styleCount": 423,
+    "layoutCount": 99,
+    "docBytes": 1459517
+   },
+   {
+    "threadTime": 2184,
+    "scriptMs": 624,
+    "styleMs": 652,
+    "layoutMs": 107,
+    "styleCount": 447,
+    "layoutCount": 103,
+    "docBytes": 1459517
+   }
+  ]
+ },
+ "median": {
+  "before": {
+   "threadTime": 2558,
+   "scriptMs": 724,
+   "styleMs": 792,
+   "layoutMs": 128,
+   "styleCount": 466,
+   "layoutCount": 128,
+   "docBytes": 1620316
+  },
+  "after": {
+   "threadTime": 2399,
+   "scriptMs": 733,
+   "styleMs": 657,
+   "layoutMs": 120,
+   "styleCount": 423,
+   "layoutCount": 103,
+   "docBytes": 1459517
+  }
+ }
+}
