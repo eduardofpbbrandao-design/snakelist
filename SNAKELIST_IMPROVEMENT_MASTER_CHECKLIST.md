@@ -584,3 +584,5 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 | R57 | The small festivals smaller than Christmas | events helper | TO DO (wave 2) |
 | R58 | A special logo for EVERY festival (Christmas, New Year, Three Kings, Lunar New Year, Carnival, St Patrick's, Easter, Anniversary), one reusable logo system, auto dates (Europe/Lisbon), previews, keep the S + check + name | logo helper | TO DO (wave 2) |
 | R59 | "Make a checklist to not forget what I send" | main | DONE: this table |
+| R60 | Improve ALL species photos across the whole catalog (sharp, correct species, good crop, credits kept, fill missing; a system to find bad photos and track replacements; never replace a good one with worse; before/after) | photo helper | TO DO (wave 2) |
+| R61 | Text Size in Settings: 5 sizes + slider + live preview, instant, saved + synced when signed in, Reset, whole site, no broken layouts at the largest size | text-size helper | TO DO (wave 2) |
