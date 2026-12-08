@@ -6,6 +6,10 @@
    createPortalSession    callable, signed in: Stripe's customer portal (cancel, card, invoices) for that account
    stripeWebhook          HTTPS: Stripe tells us about payments; signature checked; writes
                           customers/{uid}/subscriptions/{id} and the stripeRole custom claim
+                          (Support SnakeList events go to support.js instead: supportPayments/{id}, never Plus)
+   createSupportCheckout  callable, no sign-in needed: Stripe Checkout (one-off payment) for a voluntary contribution,
+                          EUR 1-500 - closed until SUPPORT_PAYMENTS_OPEN is true (firebase/SUPPORT-PAYMENTS.md)
+   getSupportSession      callable: paid / unpaid / cancelled for one checkout session id (the thank-you page)
 
    Secrets live in Google Secret Manager, never in this repo:
      firebase functions:secrets:set STRIPE_SECRET_KEY
@@ -21,6 +25,7 @@ const { getFirestore, Timestamp, FieldValue } = require("firebase-admin/firestor
 const { getAuth } = require("firebase-admin/auth");
 const Stripe = require("stripe");
 const { makePayments, PaymentError } = require("./payments");
+const { makeSupport } = require("./support");
 
 // keep in step with events/config.js subscription.stripe.region
 const REGION = "europe-west1";
@@ -43,8 +48,28 @@ const ALLOW_LIVE_MODE = defineBoolean("ALLOW_LIVE_MODE", { default: false, descr
 // to everyone except the tester path (admins/{uid}, never a live key). Set to true ONLY when going live (DEPLOY.md).
 const PLUS_SALES_OPEN = defineBoolean("PLUS_SALES_OPEN", { default: false, description: "true opens SnakeList Plus checkout to the public (only after Stripe live verification); false = testers (admins) only, sandbox only" });
 
+// Support SnakeList (voluntary contributions - not Plus, not a charity): "Coming soon" until the account holder has done
+// everything in firebase/SUPPORT-PAYMENTS.md. false (the default) = createSupportCheckout refuses everyone.
+const SUPPORT_PAYMENTS_OPEN = defineBoolean("SUPPORT_PAYMENTS_OPEN", { default: false, description: "true opens Support SnakeList checkout (only after Stripe live verification and the SUPPORT-PAYMENTS.md checklist)" });
+const SITE_URL = defineString("SITE_URL", { default: "https://snakelist.com/", description: "Where Stripe Checkout returns to after a Support SnakeList payment" });
+
 initializeApp();
 let client = null;
+// Support SnakeList: its own module (support.js); the webhook hands it its checkout events after the signature check
+const support = makeSupport({
+  stripe: () => client || (client = new Stripe(STRIPE_SECRET_KEY.value())),
+  db: getFirestore(),
+  serverTime: () => FieldValue.serverTimestamp(),
+  config: () => ({
+    open: SUPPORT_PAYMENTS_OPEN.value(),
+    allowLive: ALLOW_LIVE_MODE.value(),
+    allowLocalhost: ALLOW_LOCALHOST_URLS.value(),
+    automaticTax: STRIPE_AUTOMATIC_TAX.value(),
+    secretKey: STRIPE_SECRET_KEY.value(),
+    siteUrl: SITE_URL.value()
+  }),
+  log: logger
+});
 const payments = makePayments({
   stripe: () => client || (client = new Stripe(STRIPE_SECRET_KEY.value())),
   db: getFirestore(),
@@ -61,7 +86,8 @@ const payments = makePayments({
     secretKey: STRIPE_SECRET_KEY.value(),
     webhookSecret: STRIPE_WEBHOOK_SECRET.value()
   }),
-  log: logger
+  log: logger,
+  support
 });
 
 // a callable's errors reach the app as { code, message }; anything unexpected is logged and stays vague
@@ -75,6 +101,10 @@ const callable = (fn) => async (request) => {
 
 exports.createCheckoutSession = onCall({ secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET] }, callable(payments.createCheckoutSession));
 exports.createPortalSession = onCall({ secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET] }, callable(payments.createPortalSession));
+
+// Support SnakeList: anyone may call these (no sign-in), so both validate everything and the checkout is rate-limited
+exports.createSupportCheckout = onCall({ secrets: [STRIPE_SECRET_KEY] }, callable(support.createSupportCheckout));
+exports.getSupportSession = onCall({ secrets: [STRIPE_SECRET_KEY] }, callable(support.getSupportSession));
 
 exports.stripeWebhook = onRequest({ secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET] }, async (req, res) => {
   if (req.method !== "POST") { res.status(405).send("POST only"); return; }

@@ -706,6 +706,7 @@ Helper branch work (not released yet: no version bump, NEWS, push or artifact fr
 | v6.83-v6.90 | snowy Christmas wordmark on every page header + every footer (light/dark picked from the colour behind it; All about snakes now gets the Christmas switch); green version chips (About SnakeList); countdown box on the left (900px, left-aligned) with the numbers back as before v6.79; no lights on the countdown; tree + mistletoe + 8 bigger presents (events/countdown.js sceneSvg); About SnakeList story photo no longer sticky (measured: same page position after scrolling) | events (2 old fails only), christmas-r4, cabin-v672, xmas-h12-h15, about-snakelist, about-snakes 90/0, festivals-2027 176/0, click-effects. Artifact version 337. LIVE on main. |
 | v6.91-v6.93 | no mistletoe on the countdown, a better tree, smaller presents (see NEWS v6.91-v6.93) | christmas tests 8 Dec |
 | v6.94 | Places: every country's own divisions (234 countries, 165,811 places) on the map + a checklist area filter (GX rows) | places-v694 (104/104), map-v679, home-search-v679, mobile; artifact copy tested (Places, range maps, species info, sightings snapshot) |
+| v6.95 | Support SnakeList page (/support/, /donate/ redirects), Coming soon - no live payments; backend written + tested, not deployed (SU rows) | support-page (68/68), functions npm test (39/39), home-search-v679, mobile |
 ## 8 Dec - New Year redesign (NY-rows)
 
 Worktree branch, not yet versioned / deployed. Evidence: docs/evidence/newyear-v679/ (before-*.jpg = the old 3D room, after-*.jpg = the new Observatory, entrance.webm (frames 0.5 s apart, 2 fps), entrance-frame-*.jpg, after-entrance-frames-sheet.jpg). Tests: tests/newyear-observatory.js (new; supersedes the removed tests/newyear-h16.js), tests/newyear.js and tests/newyear-g32.js updated for the new Observatory.
@@ -886,3 +887,15 @@ Code: `tools/build_admin.py` (builder), `tools/admin_sources/caop_pt.py` (Portug
 | GX10 | Regional pages | NOT DONE (honest): no separate county pages; places are deep-linkable with `#place=<id>` | |
 | GX11 | Sightings filtered by area | WAITING: needs the community backend (Firestore rules not yet deployed) | |
 | GX12 | Data limits | NOTED: Czech parishes left out (source names corrupted); ITA/GBR and others skip a level where geoBoundaries duplicates it; the claude.ai copy has countries + first level + all of Portugal only | build_admin.py SKIP |
+
+## 8 Dec - Support SnakeList page (SU rows; live as Coming soon in v6.95)
+| # | Request | Status | Evidence |
+|---|---|---|---|
+| SU1 | Permanent `/support/` page, `/donate/` redirects to it | FUNCTIONALLY TESTED | support/index.html, donate/index.html; tests/support-page.js "/donate/ -> /support/"; in sitemap.xml + llms.txt |
+| SU2 | Links: Settings (About & Help), About SnakeList, footer, menu | FUNCTIONALLY TESTED | Settings row "Support SnakeList" -> support/; About SnakeList header menu + ending + footer; app footer; header menu + footer of about/install/privacy/terms. No pop-ups, nothing near the opening, Cabin or quizzes. (Species pages' footer not changed: it would rewrite every species page) |
+| SU3 | House style: forest green, real licensed photos (Emerald Tree Boa CC BY 4.0, Grass Snake CC BY-SA 4.0), light/dark, Christmas wordmark | VISUALLY VERIFIED (by the helper; Eduardo has not seen it) | docs/evidence/support-v694/support-{desktop,phone}-{light,dark}.png |
+| SU4 | Sections: explanation, real costs (domain, Firebase, map/data work, features; GitHub Pages free), amounts 1/3/5/10/20 + custom EUR 1-500, stays free / Plus separate, FAQ (refund, privacy, who receives: the account holder via Stripe) | FUNCTIONALLY TESTED | tests/support-page.js |
+| SU5 | COMING SOON: pay button disabled, "Payments are not open yet", never a checkout; one switch support/config.js SUPPORT_LIVE | FUNCTIONALLY TESTED | tests: no request / navigation on submit; switch on without functionsBase, offline or artifact copy = still Coming soon |
+| SU6 | Thank-you page only after the backend confirms paid | FUNCTIONALLY TESTED | support/thanks/: paid / unpaid / cancelled / error / bad id / no id / no backend (mocked fetch); reduced motion = still snake |
+| SU7 | Backend createSupportCheckout / getSupportSession / webhook (kind=support, once per event, never Plus) | FUNCTIONALLY TESTED (unit, Stripe mocked) - NOT DEPLOYED | firebase/functions/support.js + test/support.test.js; npm test 39/39 |
+| SU8 | Stripe eligibility notes + account holder checklist | DONE | firebase/SUPPORT-PAYMENTS.md (Stripe pages read 8 Dec 2026). Account holder must get Stripe's OK for tips, set refund policy/tax, then flip SUPPORT_PAYMENTS_OPEN + SUPPORT_LIVE |

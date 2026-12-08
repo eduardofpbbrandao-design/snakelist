@@ -196,3 +196,11 @@ Our functions replace it completely, so remove it - **after** step 9 works:
 Still to build: a server function that starts a Stripe subscription with a 30-day trial and **no card**, set to
 cancel (not charge) when the trial ends. The rules already allow each account to claim it once
 (`promoClaims/{uid}/promos/anniv2027-free`, `paidAfter` must be `false`).
+
+## Support SnakeList (voluntary contributions) - closed until you open it
+
+The same deploy also adds `createSupportCheckout` and `getSupportSession` (firebase/functions/support.js). They stay
+**closed** (`SUPPORT_PAYMENTS_OPEN=false`, and `support/config.js` `SUPPORT_LIVE: false` on the website) until the
+checklist in **firebase/SUPPORT-PAYMENTS.md** is done: Stripe live verification, an accurate business description,
+Stripe's OK for tips, a refund policy, tax, and the webhook's two extra events. A contribution never gives Plus.
+Deploy the rules again too (`supportPayments` / `supportLimits` are server-only).

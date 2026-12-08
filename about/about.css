@@ -249,6 +249,8 @@ html.ab-js:not(.sl-calm) .ab-reveal.ab-in { opacity: 1; transform: none; }
 .ab .ab-end h2 { color: #f3fbef; font-size: clamp(36px, 5.6vw, 68px); margin-bottom: 18px; }
 .ab-end-in p { color: var(--ab-cream2); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; }
 .ab-end-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px !important; }
+.ab-end-in .ab-end-support { font-size: 15.5px; margin-top: 22px !important; color: rgba(243, 251, 239, .78); }
+.ab-end-support .ab-link { padding: 2px 0; }
 body .site-foot { margin-top: 0; }
 
 /* ---------- tablets ---------- */
