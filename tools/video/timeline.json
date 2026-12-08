@@ -1,0 +1,55 @@
+{
+ "about": "SnakeList preview film v1 (the 10-scene brief of 8 Dec 2026). Scenes overlap by xfade s. kind: photos = licensed wildlife photos (wild.json) with a Ken Burns move and two lines of text; layers = typography from PNG layers made by cards.js (t fade-in time, d fade length, dy rise px, blur start blur, z [start, end] scale); clip = captured app frames: parts [{src, start s, dur s (last part fills the rest), zoom [z0, z1], focus [[x0,y0],[x1,y1]]}]. DSF=2 clips (2880 px) stay sharp up to 1.5x; 1920-px clips are kept at <= 1.12x. eyebrow/label/sub/badge = the lower third.",
+ "out": "snakelist-preview-v1.mp4",
+ "fps": 30,
+ "xfade": 0.5,
+ "lufs": -16,
+ "scenes": [
+  {"id": "wild", "dur": 11.0, "kind": "photos", "lines": [["wild-1", 0.7, 4.6], ["wild-2", 6.0, 10.2]]},
+  {"id": "reveal", "dur": 5.0, "kind": "layers", "bg": "bg", "trans": "fadeblack", "push": 0.03,
+   "layers": [
+    {"card": "logo", "t": 0.25, "d": 1.1, "blur": 12, "z": [1.07, 1.0]},
+    {"card": "word-0", "t": 1.25, "d": 0.5, "dy": 12},
+    {"card": "word-1", "t": 1.75, "d": 0.5, "dy": 12},
+    {"card": "word-2", "t": 2.25, "d": 0.5, "dy": 12}
+   ]},
+  {"id": "home", "dur": 4.6, "kind": "clip", "eyebrow": "EXPLORE SPECIES", "label": "4,273 snake species", "sub": "One list for every snake on Earth",
+   "parts": [{"src": "home", "start": 0.6, "zoom": [1.03, 1.08], "focus": [[0.5, 0.45], [0.5, 0.5]]}]},
+  {"id": "checklist", "dur": 4.6, "kind": "clip", "eyebrow": "EXPLORE SPECIES", "label": "The species checklist", "sub": "Search, filter, and mark what you've seen",
+   "parts": [{"src": "checklist", "start": 0.4, "zoom": [1.03, 1.08], "focus": [[0.5, 0.42], [0.5, 0.52]]}]},
+  {"id": "species", "dur": 4.4, "kind": "clip", "eyebrow": "EXPLORE SPECIES", "label": "A page for every species", "sub": "Photos, facts, sources and range maps",
+   "parts": [{"src": "species", "start": 0.6, "zoom": [1.04, 1.1], "focus": [[0.5, 0.42], [0.5, 0.5]]}]},
+  {"id": "map", "dur": 7.0, "kind": "clip", "eyebrow": "EXPLORE THE WORLD", "label": "The interactive map", "sub": "Countries, species richness and a 3D globe",
+   "parts": [
+    {"src": "map", "start": 0.4, "dur": 3.0, "zoom": [1.03, 1.08], "focus": [[0.5, 0.45], [0.5, 0.45]]},
+    {"src": "map3d", "start": 0.8, "zoom": [1.03, 1.1], "focus": [[0.55, 0.5], [0.55, 0.5]]}
+   ]},
+  {"id": "sightings", "dur": 5.2, "kind": "clip", "eyebrow": "RECORD DISCOVERIES", "label": "Your own sightings", "sub": "Every snake you've seen, and your field journal",
+   "parts": [{"src": "sightings", "start": 0.3, "zoom": [1.05, 1.12], "focus": [[0.5, 0.4], [0.5, 0.42]]}]},
+  {"id": "viewer3d", "dur": 5.8, "kind": "clip", "eyebrow": "EXPLORE IN 3D", "label": "Snakes in 3D", "sub": "Orbit, zoom, open the mouth · artistic models, not scans",
+   "parts": [
+    {"src": "3d", "start": 0.1, "dur": 1.3, "zoom": [1.03, 1.08], "focus": [[0.5, 0.45], [0.5, 0.45]]},
+    {"src": "3d-b", "start": 0.3, "zoom": [1.1, 1.16], "focus": [[0.5, 0.5], [0.5, 0.53]]}
+   ]},
+  {"id": "quiz", "dur": 4.6, "kind": "clip", "eyebrow": "LEARN AND ACHIEVE", "label": "Quiz yourself", "sub": "From Easy to Impossible",
+   "lt_out": 2.1, "parts": [{"src": "quiz", "start": 0.4, "dur": 1.55, "zoom": [1.3, 1.34], "focus": [[0.5, 0.4], [0.5, 0.4]]}, {"src": "quiz", "start": 3.55, "zoom": [1.1, 1.14], "focus": [[0.5, 0.58], [0.5, 0.6]]}]},
+  {"id": "achievements", "dur": 4.0, "kind": "clip", "eyebrow": "LEARN AND ACHIEVE", "label": "Achievements", "sub": "162 badges to collect",
+   "parts": [{"src": "achievements", "start": 0.15, "zoom": [1.22, 1.3], "focus": [[0.5, 0.42], [0.5, 0.45]]}]},
+  {"id": "cabin", "dur": 7.6, "kind": "clip", "eyebrow": "SEASONAL EVENTS", "label": "The Christmas Cabin", "sub": "An Advent present to open every day in December", "lt_out": 3.8,
+   "parts": [{"src": "cabin", "start": 0.1, "zoom": [1.2, 1.3], "focus": [[0.49, 0.46], [0.5, 0.5]]}]},
+  {"id": "next", "dur": 6.0, "kind": "layers", "bg": "bg", "trans": "fadeblack", "push": 0.025,
+   "layers": [
+    {"card": "next-a", "t": 0.3, "d": 0.8, "dy": 14},
+    {"card": "next-1", "t": 1.0, "d": 0.6, "dy": 18},
+    {"card": "next-2", "t": 1.4, "d": 0.6, "dy": 18},
+    {"card": "next-3", "t": 1.8, "d": 0.6, "dy": 18}
+   ]},
+  {"id": "end", "dur": 5.6, "kind": "layers", "bg": "bg", "trans": "fadeblack", "push": 0.025,
+   "layers": [
+    {"card": "end-title", "t": 0.3, "d": 1.2, "blur": 12, "z": [1.06, 1.0]},
+    {"card": "end-words", "t": 1.3, "d": 0.8, "dy": 12},
+    {"card": "end-url", "t": 2.0, "d": 0.8, "dy": 10}
+   ]},
+  {"id": "credits", "dur": 5.4, "kind": "layers", "bg": "credits", "layers": [], "push": 0.015}
+ ]
+}

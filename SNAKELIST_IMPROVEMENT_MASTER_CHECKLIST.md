@@ -517,3 +517,24 @@ Eduardo: "the cabin is too realistic and 3d should look good so the cabin should
 |---|---|---|---|
 | X1 | "Snakelist should snow everywhere so on the left and right, top all except the actual panels and buttons" | DONE v6.78: the two side strips became one fixed whole-screen snow canvas behind the page content (z-index -1), so flakes fall in every gap (left, right, top) and never over panels or buttons. Light mode keeps the green rim on flakes (pre-rendered, no CSS filter). Perf (emulated iPad Pro, CPU x4, A/B vs v6.77, noisy): first try was heavier (idle ~43 vs ~36 ms); after fewer flakes on touch (.45), half-resolution canvas on touch, 30fps and pausing while scrolling it measured on par (idle 32.1/37.0 vs 32.5/38.5; scroll 33.4/50.5 vs 41.3/39.5). Screenshots desktop light/dark + phone checked; tests/mobile.js ALL PASSED on the new build. | tools/christmas/xmas.js, xmas.css |
 | X2 | v6.78 release (map M10-M11, click effect S1-S4, poor connection S5-S6, snow X1) | version + NEWS + version.json updated; see test results in the commit / reply | snakelist-synced.html, index.html |
+
+## 8 Dec - SnakeList video (VID-rows)
+
+Private preview only: nothing published, nothing added to the site. Renders live outside the repo (scratchpad `video/v3/`); the project sources are in `tools/video/` (make.sh, capture/scenes.js, cards.js, music.py, edit.py, sheet.py, timeline.json, wild.json).
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| VID1 | "START ACTUAL PRODUCTION NOW" - a real playable MP4, 60-90 s, 1920x1080 | DONE (preview, awaiting approval): snakelist-preview-v1.mp4, 74.3 s, 1920x1080 30 fps H.264 High + AAC LC 48 kHz stereo, ffprobe checked; tests/video-preview.js passes (timeline, licences, labels, the rendered file) | tools/video/, scratchpad video/v3/ |
+| VID2 | Scene 1 - authentic wildlife photography, cinematic transitions | DONE: 6 photos from species-photos/hero (CC BY 2.0 / CC BY 4.0 / CC BY-SA 4.0 / CC0, no NC), slow Ken Burns + dissolves, two lines of type; each photo credited on screen and in the credits card (wild.json) | tools/video/wild.json |
+| VID3 | Scene 2 - logo reveal + DISCOVER. EXPLORE. REMEMBER. | DONE: SnakeList logo un-blurs in, then the three words one by one | cards.js, timeline "reveal" |
+| VID4 | Scene 3 - real homepage, checklist, photos, species pages | DONE: live captures of the December homepage hero, a checklist search + New species filter, the Green Mamba page down to its range map | capture/scenes.js home/checklist/species |
+| VID5 | Scene 4 - the real interactive map | DONE: Species Heatmap on the flat map, then the 3D globe flying over South America (country labels) | scenes.js map |
+| VID6 | Scene 5 - personal sightings / journal | DONE (shows only what exists): My Sightings cards with the demo profile's notes, then the Journal view (encounters, "Demo place") | scenes.js sightings |
+| VID7 | Scene 6 - best working 3D snakes, no accuracy claims | DONE: Western Diamond-backed Rattlesnake viewer, orbit + Open mouth; the lower third says "artistic models, not scans" | scenes.js viewer3d |
+| VID8 | Scene 7 - quiz, achievements | DONE: quiz menu -> "Name that snake" photo quiz answered correctly (answer matched from the quiz's own photo sheets); Achievements trophy room (15 of 162) | scenes.js quiz/achievements |
+| VID9 | Scene 8 - Christmas Cabin, Advent, New Year where ready | PARTLY: Cabin room + today's Advent present opened (Gingerbread Hognose reveal). New Year left OUT on purpose: Eduardo says the New Year preview still looks bad and it is being redesigned; it is listed under What's next instead | scenes.js cabin |
+| VID10 | Scene 9 - What's next, clearly upcoming | DONE: "What's next - Planned, not released yet" card, every item tagged UPCOMING (seasonal celebrations, more 3D snakes, SnakeList Plus) | cards.js next-* |
+| VID11 | Scene 10 - finale SNAKELIST / DISCOVER. EXPLORE. REMEMBER. / snakelist.com | DONE, then a credits card (photos, original music, Outfit OFL, demo-profile footage) | cards.js end-*, credits |
+| VID12 | Licensed audio, subtle SFX, balanced | DONE: original score synthesised in numpy (tools/video/music.py, no samples), synthesised whooshes/risers/boom; two-pass loudnorm: measured -16.0 LUFS integrated, true peak -1.5 dBFS, LRA 6 LU | music.py, edit.py |
+| VID13 | Thumbnail, preview, explanation, remaining issues | DONE: snakelist-preview-v1-thumbnail.jpg (1280x720), contact-sheet.jpg (one frame per scene, inspected), report to Eduardo | scratchpad video/v3/ |
+| VID14 | Do not publish before approval | DONE: not on the site, not in the repo, not uploaded anywhere | - |
