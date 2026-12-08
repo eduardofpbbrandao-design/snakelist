@@ -4360,25 +4360,42 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     if (!g.querySelector(".sl-mark-ph")) { var t = D.createElementNS(NS, "g"); t.innerHTML = HAT; g.appendChild(t.firstChild); }
     return true;
   }
-  function season() { return forced != null ? forced : H.classList.contains("sl-ny") ? "newyear" : H.classList.contains("xm") ? "xmas" : ""; }
+  // R58 (8 Dec 2026): the festival logos (events/festival-logos.js, dates in events/festival-dates.js). Order: a fixed
+  // season (SL_MARK.set) > a ?logo= preview > the New Year look (html.sl-ny) > today's festival (Lisbon date) > the
+  // Christmas look (html.xm, e.g. the ?christmas preview) > the normal logo
+  function season() {
+    if (forced != null) return forced;
+    var L = window.SL_LOGO, pv = null, td = "";
+    try { pv = L && L.preview ? L.preview() : null; td = L && L.today ? L.today() : ""; } catch (e) {}
+    return pv != null ? pv : H.classList.contains("sl-ny") ? "newyear" : td ? td : H.classList.contains("xm") ? "xmas" : "";
+  }
   function sync() {
     var s = season();
     if (s === "newyear") put();
+    if (s && window.SL_LOGO && SL_LOGO.dress) SL_LOGO.dress(s);
     if (s) { if (H.getAttribute("data-sl-mark") !== s) H.setAttribute("data-sl-mark", s); } else if (H.hasAttribute("data-sl-mark")) H.removeAttribute("data-sl-mark");
   }
   window.SL_MARK = {
-    season: season,                                         // "" | "xmas" | "newyear"
+    season: season,                                         // "" | "xmas" | "newyear" | a festival id (events/festival-dates.js)
     set: function (s) { forced = s == null ? null : String(s); sync(); },   // a fixed season (null = follow the page)
+    refresh: sync,
     ready: put,                                             // puts the party hat into the symbol; false if there is none
     // the little snake on its own, e.g. SL_MARK.svg({ hat: "newyear", cls: "x" }); hat "" = plain, null = the season's
     svg: function (o) {
       o = o || {}; var h = o.hat == null ? season() : o.hat; put();
+      if (window.SL_LOGO && SL_LOGO.vars) return '<svg class="snake-s sl-mark ' + (o.cls || "") + '" viewBox="-23.5 2 156 145.5" style="overflow:visible;' + SL_LOGO.vars(h, o) + '" aria-hidden="true"><use href="#mark-snake"></use></svg>';
       var st = h === "newyear" ? "--sl-ph-o:1;--xm-hat-o:0;--sl-ph-w:" + (o.words ? 1 : 0) : h === "xmas" ? "--sl-ph-o:0;--xm-hat-o:1" : "--sl-ph-o:0;--xm-hat-o:0";
       return '<svg class="snake-s sl-mark ' + (o.cls || "") + '" viewBox="-23.5 2 156 145.5" style="overflow:visible;' + st + '" aria-hidden="true"><use href="#mark-snake"></use></svg>';
     }
   };
   new MutationObserver(sync).observe(H, { attributes: true, attributeFilter: ["class"] });
   sync();
+  // the festival logos: their date table, then the component (small; the plain logo shows until they arrive - they
+  // only add to the snake inside its own box, so nothing on the page moves)
+  try {
+    var v = ((D.querySelector(".sl-ver") || {}).textContent || "").replace(/[^\w.]/g, ""), base = new URL("events/", location.href).href;
+    ["festival-dates", "festival-logos"].forEach(function (n) { var s = D.createElement("script"); s.src = base + n + ".js?v=" + v; s.async = false; (D.head || H).appendChild(s); });
+  } catch (e) {}
 })();
 </script>
 <script>
