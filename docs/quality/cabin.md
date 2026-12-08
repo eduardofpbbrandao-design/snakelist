@@ -132,11 +132,14 @@ Faked date 12 Dec (Playwright clock): today's highlighted present is day 12 (`te
 
 ## 6. Tests run
 
+(cabin-v698, cabin-3d and xmas-h12-h15 were re-run on the final build.)
+
 | Test | Result |
 |---|---|
 | `tests/cabin-v698.js` (new: no compile during the entrance, lights kept, faked date, sparkles, quality API, simple Cabin + remembered + no 3D download + claim once + reload kept + Try 3D) | 22 PASS, ALL PASSED |
 | `tests/cabin-3d.js` (desktop + phone + reduced motion: lazy load, entrance + skip, views, 3 taps + claim once, opened present, sound gated, surprise present, full screen, saved state, exit) | 73 PASS, ALL PASSED |
 | `tests/cabin-v672.js` (the 2D room = the simple Cabin) | 70 PASS, ALL PASSED |
+| `tests/xmas-h12-h15.js` (Christmas tasks + Cabin state, account switch) | 22 PASS, ALL PASSED |
 | `tests/christmas-r4.js` | stops with a reload timeout at line 143-144 (33 PASS before it) — the same stop is recorded for the pre-change bundle in the checklist (CB10), not caused by this change |
 
 ## 7. Limitations / unfinished
