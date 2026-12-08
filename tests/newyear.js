@@ -260,7 +260,7 @@ async function manifestTests() {
       await p.waitForFunction(() => document.getElementById('tab-lounge'), null, { timeout: 20000 });
       await p.evaluate(() => { if (window.SL_PREVIEWS && SL_PREVIEWS.set) SL_PREVIEWS.set('newyear', false); else localStorage.setItem('sl-art-preview-newyear', '0'); document.dispatchEvent(new CustomEvent('sl-previews-changed')); });
       await p.clock.runFor(1000); await sleep(100);
-      ok(await p.evaluate(() => !document.getElementById('tab-lounge') && !document.querySelector('.sl-ny-card') && !document.documentElement.classList.contains('sl-ny') && SL_MARK.season() !== 'newyear'), 'preview off: the Lounge tab, the card and the party hat all go');
+      ok(await p.evaluate(() => !document.getElementById('tab-lounge') && !document.querySelector('.sl-ny-card') && !document.documentElement.classList.contains('sl-ny') && (window.SL_LOGO ? SL_MARK.season() === SL_LOGO.today() : SL_MARK.season() !== 'newyear'))  /* (R58: on 31 Dec the New Year LOGO now shows by date for everyone - events/festival-dates.js - only the preview's look goes) */, 'preview off: the Lounge tab, the card and the party hat all go');
       await ctx.close();
     }
   } finally { await b.close(); }
