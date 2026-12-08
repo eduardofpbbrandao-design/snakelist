@@ -199,9 +199,10 @@ function logicTests() {
           prs: document.querySelectorAll('#xm-cabin .xc-pr').length, hero: [...document.querySelectorAll('#xm-cabin .xc-pr.is-hero')].map((x) => x.getAttribute('data-day') + ' ' + x.className).join('') }; });
       ok(!m.over, vp + ': the Cabin causes no sideways scrolling');
       if (vp === 'desktop') ok(m.bottom <= m.vh, 'desktop: the bar and the whole room fit on one screen (' + Math.round(m.bottom) + 'px of ' + m.vh + ')');
-      ok(m.bar === 'SnakeList|More' && m.old === 0, vp + ': one slim bar (back to SnakeList, More) and none of the old control groups (' + m.bar + ')');
+      // (v6.80, Eduardo 8 Dec: "Exit Cabin", "you should be able to fullscreen in the cabin") the bar is Exit Cabin, Full screen, More
+      ok(/^Exit Cabin\|(Full screen\|)?More$/.test(m.bar) && m.old === 0, vp + ': one slim bar (Exit Cabin, Full screen, More) and none of the old control groups (' + m.bar + ')');
       ok(/^Today's present is waiting · 0 of 24 opened$/.test(m.prog), vp + ': one progress line (' + m.prog + ')');
-      ok(m.hot === 'tree,fire,advent', vp + ': the tree, the fire and the Advent board can be focused and pressed (' + m.hot + ')');
+      ok(m.hot === 'tree,fire,advent,stockings', vp + ': the tree, the fire, the Advent board and the stockings can be focused and pressed (' + m.hot + ')');
       ok(m.prs === 24 && /^5 .*is-open/.test(m.hero), vp + ': 24 presents under the tree, today\'s (5) the one in front and ready to open (' + m.hero + ')');
       if (vp === 'desktop') {
         const c0 = await p.evaluate(() => XM.cabin.cnt('logs'));
