@@ -18,7 +18,7 @@ const STATE = { done: ['natrix-natrix', 'vipera-berus'], wish: [], follow: [], n
 const OBS = HERO.map((h, i) => ({ id: 9100 + i, uri: 'https://www.inaturalist.org/observations/' + (9100 + i), quality_grade: i % 3 ? 'research' : 'needs_id',
   observed_on: '2025-0' + (9 - i) + '-1' + i, user: { login: 'naturalist_' + (i + 1), name: null }, place_guess: ['Sintra, Portugal', 'Gerês, Portugal', 'Picos de Europa, Spain', 'Camargue, France'][i % 4],
   taxon: { id: 26089, name: 'Natrix natrix', preferred_common_name: 'Grass Snake' }, license_code: 'cc-by-nc',
-  photos: [{ id: 91000 + i, url: 'https://static.inaturalist.org/photos/' + h + '-' + i + '/square.jpg', attribution: '(c) naturalist_' + (i + 1) + ', some rights reserved (CC BY-NC)', license_code: 'cc-by-nc' }] }));
+  photos: [{ id: 91000 + i, url: 'https://static.inaturalist.org/photos/' + h + '-' + i + '/square.jpg', attribution: '(c) naturalist_' + (i + 1) + ', some rights reserved (CC BY)', license_code: 'cc-by' }] // (photo licence rule: iNaturalist is asked for CC0 / CC BY photos only) }));
 const urls = [];
 async function route(r) {
   const u = r.request().url(); urls.push(u);
@@ -184,8 +184,8 @@ const search = async (p, q) => { await p.evaluate((q) => { const s = document.ge
       const g = await p.evaluate(() => [...document.querySelectorAll('#slx-grid .slx-card')].map(c => c.querySelector('.slx-src').textContent));
       ok(g.filter(x => x === 'iNaturalist').length === 8 && g.filter(x => x === 'SnakeList').length === 1, label + ': See other photos: 8 iNaturalist + 1 SnakeList, each labelled (' + g.join(',') + ')');
       ok(await p.evaluate(() => [...document.querySelectorAll('#slx-grid .slx-card')].every(c => /Posted on (iNaturalist|SnakeList)/.test(c.querySelector('.slx-label').textContent))), label + ': under each: Posted on iNaturalist / SnakeList');
-      ok(await p.evaluate(() => { const a = document.querySelector('#slx-grid .slx-card a[href*="inaturalist.org/observations/"]'); return !!a && /CC-BY-NC/.test(a.closest('.slx-card').textContent) && /naturalist_/.test(a.closest('.slx-card').textContent); }), label + ': an iNaturalist card: observer, licence, link');
-      ok(urls.some(u => /observations\?.*taxon_name=Natrix%20natrix/.test(u) && /photo_license=/.test(u)), label + ': iNaturalist asked for this species, CC-licensed photos');
+      ok(await p.evaluate(() => { const a = document.querySelector('#slx-grid .slx-card a[href*="inaturalist.org/observations/"]'); return !!a && /CC BY 4\.0/.test(a.closest('.slx-card').textContent) && /naturalist_/.test(a.closest('.slx-card').textContent); }), label + ': an iNaturalist card: observer, licence, link');
+      ok(urls.some(u => /observations\?.*taxon_name=Natrix%20natrix/.test(u) && /photo_license=cc0,cc-by(&|$)/.test(u)), label + ': iNaturalist asked for this species, CC-licensed photos');
       await shot(p, label + '-pv-4-other-photos');
       // filters
       await p.click('#slx-explore [data-src="sl"]'); await p.waitForTimeout(300);

@@ -1,14 +1,16 @@
-# Photos that still need the photographer's permission
+# Photos that need the photographer's permission
 
-SnakeList shows ads, so every photo on it must allow commercial use: CC0, public domain, CC BY or CC BY-SA (always with credit). Photos under a "non-commercial" licence (CC BY-NC, CC BY-NC-SA) or with no licence can only stay if the photographer says yes.
+**The rule (December 2026, `tools/licence/policy.py`).** A photo from iNaturalist is shown on SnakeList only when its licence is exactly **CC0** or **CC BY** (any version), or when the photographer's permission is recorded in the "Granted permissions" table at the end of this file. Every other iNaturalist photo (CC BY-NC, CC BY-SA, CC BY-NC-SA, CC BY-ND, all rights reserved, no licence) is hidden: its file stays in the repo, and the species shows "No openly licensed photo yet" (or another photo of it that is allowed). Photos from elsewhere (Wikimedia Commons, journals) are kept when they are CC0, public domain, CC BY or CC BY-SA. Every shown photo carries a credit: "Photo: name · source · licence · Cropped", linking the source and the licence. Run `python3 tools/licence/apply_policy.py` after any change here, then `python3 build-site.py`; `python3 tools/licence/audit_photos.py` checks everything against iNaturalist (`docs/licence/PHOTO-AUDIT.md`).
 
-In November 2026 every SnakeList species photo was checked. Where a good, correctly identified, openly licensed photo of the same species existed (iNaturalist research-grade sightings, Wikimedia Commons), it replaced the old one. The photos below had no such replacement, so they are still on SnakeList with their old licence. For each one, ask the photographer (message below). If they say yes, write `"permission": "granted <date>"` for that species in `data/photo-permissions.json` and run `python3 tools/photo_licences.py`. If they say no, the photo has to come off (the species then shows "no photo yet").
+**Asking for permission.** For each photo listed below, ask the photographer (message below). If they say yes, add a row to "Granted permissions" with the date and where the yes is kept (for example "iNaturalist message, 2026-12-10"), and run the two commands above. If they change the photo's licence to CC0 or CC BY on iNaturalist instead, nothing needs recording: the audit sees the new licence. If they say no, nothing changes - the photo stays hidden.
+
+Older history (November 2026): every SnakeList species photo was checked. Where a good, correctly identified, openly licensed photo of the same species existed (iNaturalist research-grade sightings, Wikimedia Commons), it replaced the old one; the photos listed below had no such replacement. Since December 2026 they are no longer shown (before, they were shown on pages built without ads). The list was made under the older rule, so it does not include the iNaturalist CC BY-SA photos that are now hidden too; `docs/licence/PHOTO-AUDIT.md` lists every hidden photo.
 
 **1028 photos** (47 fewer after the 30 Nov 2026 dead/eating photo pass, and 21 more replaced in the second search the same day, see below) still need permission (plus the first opening photo, see the end).
 
 **Ready-to-send messages:** `docs/photo-permission-messages.md` has one message per photographer listing all of their photos (written by `python3 tools/permission_messages.py`; run it again after any change).
 
-**No ads next to these photos:** every website page that shows one of these photos (its species page, and the genus, family, country and region pages that show its picture) is built without ads (`tools/add_adsense.py` adds `data-noads`, see `docs/ADS-CONSENT-SETUP.md`). When a permission is granted or a photo replaced, the next `python3 build-site.py` puts the ads back on those pages. The app itself (snakelist.com/) still shows these photos in its grid; how it should show them is Eduardo's decision.
+**No ads next to these photos (until December 2026):** while these photos were shown, every website page showing one was built without ads (`tools/add_adsense.py`, see `docs/ADS-CONSENT-SETUP.md`). Since the December 2026 rule they are not shown at all, in the app or on the website.
 
 Tip: one message per photographer, listing all of their photos, is quicker for them. On iNaturalist, open the photographer's profile (`https://www.inaturalist.org/people/<username>`) and use **Message**.
 
@@ -1094,3 +1096,9 @@ For a photographer with several photos, replace the second paragraph's photo wit
 
 The Smooth Green Snake opening photo (`species-photos/hero/rough-green-hq-*.webp`, shown on a first visit) was supplied without a photographer's name or licence. Find out where it came from and ask that photographer too, or replace it with one of the other (credited, openly licensed) opening photos. It also has a Christmas photo-hat entry (`tools/christmas/photo-hats.json`), which would need redoing for a replacement.
 
+## Granted permissions
+
+Only a row with a permission date (YYYY-MM-DD) and evidence counts; `tools/licence/policy.py` reads this table. The photo can be its iNaturalist photo id or its URL. No permission has been granted so far (8 Dec 2026), so the table is empty.
+
+| species id | photo | photographer | licence | date | evidence |
+|---|---|---|---|---|---|

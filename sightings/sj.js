@@ -629,7 +629,7 @@
   function popRow(p) {
     if (p.kind === "sl") { var r = p.rec, ph = photoStyle(r); return '<button type="button" class="sj-pop-row" data-open="' + esc(p.key) + '"><span class="sj-pop-ph ' + ph.cls + '" style="' + ph.style + '"></span><span><b>' + esc(p.name) + '</b><small><span class="sj-dot sl"></span>SnakeList observation · ' + esc(dateLabel(r.date)) + " · " + esc(STATUS[statusOf(r)].label) + (r.privacy === "private" ? " · private" : "") + (p.guess ? " · placed by town name" : "") + "</small></span></button>"; }
     var o = p.obs;
-    return '<button type="button" class="sj-pop-row" data-open="' + esc(p.key) + '"><span class="sj-pop-ph" style="' + (o.photo && o.license ? "background-image:url('" + esc(o.photo) + "')" : "") + '"></span><span><b>' + esc(o.name) + '</b><small><span class="sj-dot in"></span>iNaturalist observation · ' + esc(o.date || "date unknown") + " · iNaturalist: " + esc(GRADE[o.grade] || o.grade) + "</small></span></button>";
+    return '<button type="button" class="sj-pop-row" data-open="' + esc(p.key) + '"><span class="sj-pop-ph" style="' + (o.photo && licOk(o.license) ? "background-image:url('" + esc(o.photo) + "')" : "") + '"></span><span><b>' + esc(o.name) + '</b><small><span class="sj-dot in"></span>iNaturalist observation · ' + esc(o.date || "date unknown") + " · iNaturalist: " + esc(GRADE[o.grade] || o.grade) + "</small></span></button>";
   }
 
   // ------------------------------------------------------------------ the Map tab: SnakeList + iNaturalist
@@ -637,23 +637,41 @@
   var mf = { src: "all", st: "any", grade: "any", q: "" }, INATS = null, inatState = "", inatErr = "";
   function inatLoad(force) {
     if (INATS && !force) return Promise.resolve(INATS);
-    try { var c = JSON.parse(sessionStorage.getItem("sl-sj-inat") || "null"); if (c && c.t > now() - 30 * 60e3 && !force) { INATS = c.l; return Promise.resolve(INATS); } } catch (e) {}
+    // (cached 30 minutes - one request per visit, well inside iNaturalist's 1 request a second. "sl-sj-inat2": the licence rule's
+    // version - an older cache could hold photos that are not CC0 / CC BY)
+    try { var c = JSON.parse(sessionStorage.getItem("sl-sj-inat2") || "null"); if (c && c.t > now() - 30 * 60e3 && !force) { INATS = c.l; return Promise.resolve(INATS); } } catch (e) {}
     inatState = "loading"; inatErr = "";
     var url = INAT + "observations?taxon_id=" + SNAKES + "&geo=true&verifiable=true&order_by=observed_on&order=desc&per_page=120";
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw new Error("iNaturalist answered " + r.status); return r.json(); }).then(function (d) {
       INATS = (d.results || []).map(inatObs).filter(Boolean); inatState = "ok";
-      try { sessionStorage.setItem("sl-sj-inat", JSON.stringify({ t: now(), l: INATS })); } catch (e) {}
+      try { sessionStorage.setItem("sl-sj-inat2", JSON.stringify({ t: now(), l: INATS })); } catch (e) {}
       return INATS;
     }, function (e) { inatState = "fail"; inatErr = e && e.message || "network"; INATS = null; throw e; });
   }
+  // Photo licence rule (Dec 2026, W.SL_LIC in the app): a photo only when ITS licence is CC0 or CC BY. The observation's own
+  // licence is separate: a record that is not CC0 / CC BY (most are CC BY-NC, iNaturalist's default) gives only minimal
+  // facts - species, date, grade, a coarse place (the last two parts of iNaturalist's place name), the observer's name and the
+  // link back - never its notes or the full place text. Obscured / private positions are rounded to 0.1 degree (~11 km).
+  function licOk(c) { c = String(c || "").toLowerCase(); return c === "cc0" || c === "cc-by"; }
+  function licLabel(c) { c = String(c || "").toLowerCase(); return c === "cc0" ? "CC0 1.0" : c === "cc-by" ? "CC BY 4.0" : c ? c.toUpperCase().replace(/^CC-/, "CC ") : "All rights reserved"; }
+  function photoCredit(o) { // Photo: <creator> · iNaturalist (linked) · CC BY 4.0 (its deed) · Cropped
+    if (W.SL_LIC) return W.SL_LIC.html({ who: o.who || W.SL_LIC.who(o.attribution, o.user), src: "iNaturalist", url: o.url, lic: o.license, inat: true, mods: "Cropped" });
+    return esc("Photo: " + (o.who || o.user || "the observer") + " · iNaturalist · " + licLabel(o.license));
+  }
   function inatObs(o) {
     if (!o || !o.id) return null;
-    var c = o.geojson && o.geojson.coordinates, t = o.taxon || {}, ph = (o.photos || [])[0] || null;
+    var c = o.geojson && o.geojson.coordinates, t = o.taxon || {}, ph = (o.photos || []).filter(function (x) { return x && x.url && licOk(x.license_code); })[0] || null;
     var mine = t.name && species().filter(function (s) { return s.sci === t.name; })[0];
+    var open = licOk(o.license_code), hidden = !!(o.obscured || (o.geoprivacy && o.geoprivacy !== "open") || (o.taxon_geoprivacy && o.taxon_geoprivacy !== "open"));
+    var parts = String(o.place_guess || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    var rnd = function (x) { return Math.round(x * 10) / 10; }, lat = c ? +c[1] : null, lng = c ? +c[0] : null;
+    if (hidden && lat != null) { lat = rnd(lat); lng = rnd(lng); }
+    var by = o.user ? (o.user.name || o.user.login || "") : "";
     return { id: o.id, url: o.uri || "https://www.inaturalist.org/observations/" + o.id, name: t.preferred_common_name || t.name || "Snake", sci: t.name || "", species: mine ? mine.id : "",
-      date: o.observed_on || (o.observed_on_details && o.observed_on_details.date) || "", grade: o.quality_grade || "", place: o.place_guess || "",
-      lat: c ? +c[1] : null, lng: c ? +c[0] : null, obscured: !!(o.obscured || o.geoprivacy === "obscured" || o.taxon_geoprivacy === "obscured"),
-      photo: ph && ph.url ? ph.url.replace("/square.", "/medium.") : "", license: ph && ph.license_code ? ph.license_code : "", attribution: ph && ph.attribution ? ph.attribution : "",
+      date: o.observed_on || (o.observed_on_details && o.observed_on_details.date) || "", grade: o.quality_grade || "", place: open ? o.place_guess || "" : parts.slice(-2).join(", "),
+      lat: lat, lng: lng, obscured: hidden, minimal: !open, obsLicense: o.license_code || "",
+      photo: ph ? ph.url.replace("/square.", "/medium.") : "", license: ph ? ph.license_code : "", attribution: ph && ph.attribution ? ph.attribution : "",
+      who: ph && W.SL_LIC ? W.SL_LIC.who(ph.attribution, by) : by,
       user: o.user && o.user.login ? o.user.login : "" };
   }
   function mapList() {
@@ -685,7 +703,7 @@
       '<div class="sj-legend"><span><span class="sj-dot sl"></span>SnakeList observation (yours)</span><span><span class="sj-dot in"></span>iNaturalist observation</span><span><span class="sj-dot cl"></span>Several - tap to list</span><span class="sj-legend-r" id="sj-inat-status" role="status"></span></div>' +
       '<p class="sj-note-s">Filters: a SnakeList status hides iNaturalist observations (they have iNaturalist grades instead), and an iNaturalist grade hides SnakeList ones. No sighting is "Verified" yet - SnakeList reviewers come in a later stage.</p>' +
       '<div class="sj-maplist" id="sj-maplist"></div>' +
-      '<p class="sj-credit">iNaturalist observations: data from <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>, used with permission; each photo belongs to its photographer and is shown only with its licence and credit. SnakeList is not an official iNaturalist product or partner.</p></div>';
+      '<p class="sj-credit">iNaturalist observations: data from <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>. Each photo belongs to its photographer and is shown only when its licence is CC0 or CC BY, with its credit; a record that is not CC0 / CC BY shows only basic facts and a link to it; hidden positions are shown only roughly. SnakeList is not an official iNaturalist product or partner.</p></div>';
     root.innerHTML = h;
     var box = D.getElementById("sj-big-map");
     bigMap = null;
@@ -711,13 +729,14 @@
     var o = (INATS || []).filter(function (x) { return String(x.id) === String(id); })[0];
     if (!o) { var m = (jget(FMETA, {}) || {})["inat:" + id]; o = m || null; }
     if (!o) return;
-    var canShow = o.photo && o.license;
+    var canShow = o.photo && licOk(o.license);
     var h = '<div class="sj-det"><div class="sj-det-ph' + (canShow ? "" : " none") + '"' + (canShow ? ' style="background-image:url(\'' + esc(o.photo) + "')\"" : "") + ">" + (canShow ? "" : '<span class="sj-ph-q">' + (o.photo ? "Photo on iNaturalist" : "No photo") + "</span>") + "</div>" +
       '<p class="sj-src in">iNaturalist observation</p><h2 class="sj-det-n">' + esc(o.name) + "</h2>" + (o.sci && o.sci !== o.name ? '<p class="sj-sci">' + esc(o.sci) + "</p>" : "") +
       '<div class="sj-chips"><span class="sj-chip in">iNaturalist: ' + esc(GRADE[o.grade] || o.grade || "no grade") + '</span><span class="sj-chip g">Not a SnakeList verification</span></div>' +
       '<dl class="sj-dl"><dt>Observed</dt><dd>' + esc(o.date || "Date unknown") + "</dd><dt>Place</dt><dd>" + esc(o.place || "Not given") + (o.obscured ? ' <span class="sj-muted">(position hidden by iNaturalist)</span>' : "") + "</dd>" +
-      "<dt>Observer</dt><dd>" + esc(o.user || "iNaturalist user") + "</dd><dt>Observation ID</dt><dd>" + esc(o.id) + "</dd>" + (canShow ? "<dt>Photo</dt><dd>" + esc(o.attribution || "") + "</dd>" : "") + "</dl>" +
-      '<div class="sj-det-acts"><a class="sj-btn sj-primary" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + IC.ext + "View on iNaturalist</a>" + favBtnWide("inat:" + o.id, { id: o.id, url: o.url, name: o.name, sci: o.sci, date: o.date, grade: o.grade, place: o.place, photo: canShow ? o.photo : "", license: o.license, attribution: o.attribution, user: o.user }) + "</div></div>";
+      (o.minimal ? '<dt>Record</dt><dd class="sj-muted">Only basic facts: this iNaturalist record\'s licence (' + esc(licLabel(o.obsLicense)) + ") doesn't let SnakeList show more. See everything on iNaturalist.</dd>" : "") +
+      "<dt>Observer</dt><dd>" + esc(o.user || "iNaturalist user") + "</dd><dt>Observation ID</dt><dd>" + esc(o.id) + "</dd>" + (canShow ? '<dt>Photo</dt><dd class="sj-credit-d">' + photoCredit(o) + "</dd>" : "") + "</dl>" +
+      '<div class="sj-det-acts"><a class="sj-btn sj-primary" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + IC.ext + "View on iNaturalist</a>" + favBtnWide("inat:" + o.id, { id: o.id, url: o.url, name: o.name, sci: o.sci, date: o.date, grade: o.grade, place: o.place, photo: canShow ? o.photo : "", license: o.license, attribution: o.attribution, who: o.who, minimal: o.minimal, obsLicense: o.obsLicense, user: o.user }) + "</div></div>";
     sheet("iNaturalist observation", h);
   }
   function favBtnWide(k, meta) { var on = isFavS(k); return '<button type="button" class="sj-btn sj-favw' + (on ? " on" : "") + '" data-act="favw" data-fav="' + esc(k) + '" data-meta="' + esc(JSON.stringify(meta || null)) + '" aria-pressed="' + on + '">' + IC.heart + (on ? "Favourite" : "Add to favourites") + "</button>"; }
@@ -736,8 +755,9 @@
     h += '<section class="sj-sec"><h3 class="sj-h3">Favourite sightings <small>' + (recs.length + obs.length) + "</small></h3>";
     if (recs.length || obs.length) {
       h += '<div class="sj-gallery">' + recs.map(cardHTML).join("") + obs.map(function (o) {
+        if (o.photo && !licOk(o.license)) o = Object.assign({}, o, { photo: "" }); // (licence rule)
         return '<article class="sj-card"><button type="button" class="sj-card-open" data-act="inat" data-id="' + esc(o.id) + '"><span class="sj-ph' + (o.photo ? "" : " none") + '" style="' + (o.photo ? "background-image:url('" + esc(o.photo) + "')" : "") + '">' + (o.photo ? "" : '<span class="sj-ph-q">?</span>') + '</span><span class="sj-cb"><span class="sj-src in">iNaturalist observation</span><span class="sj-name">' + esc(o.name) + "</span>" + (o.sci && o.sci !== o.name ? '<i class="sj-sci">' + esc(o.sci) + "</i>" : "") +
-          '<span class="sj-meta">' + IC.cal + "<span>" + esc(o.date || "Date unknown") + '</span></span><span class="sj-meta">' + IC.pin + "<span>" + esc(o.place || "") + '</span></span><span class="sj-chips"><span class="sj-chip in">iNaturalist: ' + esc(GRADE[o.grade] || o.grade || "") + "</span></span>" + (o.photo ? '<span class="sj-credit-s">' + esc(o.attribution || "") + "</span>" : "") + "</span></button>" + heartBtn("inat:" + o.id, o.name) + "</article>";
+          '<span class="sj-meta">' + IC.cal + "<span>" + esc(o.date || "Date unknown") + '</span></span><span class="sj-meta">' + IC.pin + "<span>" + esc(o.place || "") + '</span></span><span class="sj-chips"><span class="sj-chip in">iNaturalist: ' + esc(GRADE[o.grade] || o.grade || "") + "</span></span>" + (o.photo ? '<span class="sj-credit-s">' + esc(W.SL_LIC ? W.SL_LIC.text({ who: o.who || W.SL_LIC.who(o.attribution, o.user), src: "iNaturalist", lic: o.license, inat: true, mods: "Cropped" }) : o.attribution || "") + "</span>" : "") + "</span></button>" + heartBtn("inat:" + o.id, o.name) + "</article>";
       }).join("") + "</div>";
     } else h += '<p class="sj-none">No favourite sightings yet. Press the heart on one of your sightings, or on an iNaturalist observation in the Map.</p>';
     h += "</section></div>";
@@ -1128,7 +1148,7 @@
   W.SL_SJ = {
     ready: true, show: show, render: render, add: function (preset) { return openForm(null, preset); }, open: openDetail, edit: function (id) { return openForm(get(id)); },
     all: all, get: get, create: create, update: update, remove: remove, setPhotos: setRecPhotos, photos: photosOf,
-    statusOf: function (r) { return statusOf(typeof r === "string" ? get(r) : r); }, publicView: publicView, stats: stats, mapPoints: mapPoints,
+    statusOf: function (r) { return statusOf(typeof r === "string" ? get(r) : r); }, publicView: publicView, stats: stats, mapPoints: mapPoints, inatList: function () { return INATS || []; },
     processPhoto: processPhoto, sensitive: sensitive, favs: favs, favToggle: favToggle, reload: function () { ST = null; state(); rerenderIfOpen(); },
     importLegacy: function () { state(); return importLegacy(); }, inatLoad: inatLoad, sub: function () { return sub; }, COMMUNITY_LIVE: COMMUNITY_LIVE,
     // (for sightings/community.js)

@@ -8,11 +8,11 @@
  "families": 37,
  "countries": 188,
  "territories": 22,
- "photos": 3049,
+ "photos": 1780,
  "updates": 539,
  "firstVersion": {
   "v": "v0.43",
   "date": "2026-08-21"
  },
- "tests": 80
+ "tests": 81
 }

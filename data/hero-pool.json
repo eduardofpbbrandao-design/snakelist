@@ -34,7 +34,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Geoff Gallice, CC BY 2.0 (Wikimedia Commons)",
+   "credit": "Photo: Geoff Gallice · Wikimedia Commons · CC BY 2.0 · Cropped",
    "licence": "CC BY 2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Corallus_hortulanus_head,_Peru.jpg",
    "author": "Geoff Gallice",
@@ -47,7 +47,8 @@
     "desktop": "50% 50%",
     "phone": "0% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "dendroaspis-angusticeps",
@@ -60,7 +61,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Holger Krisp, CC BY 3.0 (Wikimedia Commons)",
+   "credit": "Photo: Holger Krisp · Wikimedia Commons · CC BY 3.0 · Cropped",
    "licence": "CC BY 3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Mamba_Dendroaspis_angusticeps.jpg",
    "author": "Holger Krisp",
@@ -73,7 +74,8 @@
     "desktop": "50% 50%",
     "phone": "29% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "naja-kaouthia",
@@ -86,7 +88,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Charles J. Sharp, CC BY-SA 4.0 (Wikimedia Commons)",
+   "credit": "Photo: Charles J. Sharp · Wikimedia Commons · CC BY-SA 4.0 · Cropped",
    "licence": "CC BY-SA 4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Monocled_cobra_(Naja_kaouthia)_Bach_Ma_2.jpg",
    "author": "Charles J. Sharp",
@@ -99,7 +101,8 @@
     "desktop": "50% 50%",
     "phone": "24% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "oxybelis-aeneus",
@@ -112,7 +115,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Brian Gratwicke, CC BY 2.0 (Wikimedia Commons)",
+   "credit": "Photo: Brian Gratwicke · Wikimedia Commons · CC BY 2.0 · Cropped",
    "licence": "CC BY 2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Oxybelis_aeneus_01.jpg",
    "author": "Brian Gratwicke",
@@ -125,7 +128,8 @@
     "desktop": "50% 50%",
     "phone": "14% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "zamenis-scalaris",
@@ -138,7 +142,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Benny Trapp (crop: Papa Lima Whiskey 2), CC BY 3.0 (Wikimedia Commons)",
+   "credit": "Photo: Benny Trapp (crop: Papa Lima Whiskey 2) · Wikimedia Commons · CC BY 3.0 · Cropped",
    "licence": "CC BY 3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Rhinechis_scalaris_cropped.jpg",
    "author": "Benny Trapp (crop: Papa Lima Whiskey 2)",
@@ -151,7 +155,8 @@
     "desktop": "50% 50%",
     "phone": "24% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "farancia-erytrogramma",
@@ -164,7 +169,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Joshua Liverman, CC BY 4.0 (iNaturalist)",
+   "credit": "Photo: Joshua Liverman · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/observations/19555285",
    "author": "Joshua Liverman",
@@ -177,7 +182,8 @@
     "desktop": "50% 50%",
     "phone": "76% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "agkistrodon-contortrix",
@@ -190,7 +196,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Alan Rockefeller, CC BY 4.0 (iNaturalist)",
+   "credit": "Photo: Alan Rockefeller · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/observations/141425644",
    "author": "Alan Rockefeller",
@@ -203,7 +209,8 @@
     "desktop": "50% 50%",
     "phone": "76% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "ahaetulla-prasina",
@@ -216,7 +223,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Eric Lopes, CC BY-SA 4.0 (iNaturalist)",
+   "credit": "Photo: Eric Lopes · iNaturalist · CC BY-SA 4.0 · Cropped",
    "licence": "CC BY-SA 4.0",
    "source": "https://www.inaturalist.org/observations/155876942",
    "author": "Eric Lopes",
@@ -234,7 +241,8 @@
     0.9,
     0.42
    ],
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "disallowed: iNaturalist CC BY-SA is not CC0 or CC BY"
   },
   {
    "id": "corallus-caninus",
@@ -247,7 +255,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: eloise kerroux, CC BY 4.0 (iNaturalist)",
+   "credit": "Photo: eloise kerroux · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/observations/138380737",
    "author": "eloise kerroux",
@@ -260,7 +268,8 @@
     "desktop": "50% 50%",
     "phone": "37% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "trimeresurus-insularis",
@@ -273,7 +282,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: James Hunt, CC BY 4.0 (iNaturalist)",
+   "credit": "Photo: James Hunt · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/observations/167155675",
    "author": "James Hunt",
@@ -286,7 +295,8 @@
     "desktop": "50% 50%",
     "phone": "71% 50%"
    },
-   "inLiveRotation": true
+   "inLiveRotation": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "bothriechis-schlegelii",
@@ -299,7 +309,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Daniel Mesa, CC BY (iNaturalist)",
+   "credit": "Photo: Daniel Mesa · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY",
    "source": "https://www.inaturalist.org/photos/84758579",
    "author": "Daniel Mesa",
@@ -326,7 +336,8 @@
     ]
    },
    "inLiveRotation": false,
-   "new": true
+   "new": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "bungarus-fasciatus",
@@ -338,7 +349,7 @@
     900,
     1200
    ],
-   "credit": "Photo: Ramit Singal, CC BY (iNaturalist)",
+   "credit": "Photo: Ramit Singal · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY",
    "source": "https://www.inaturalist.org/photos/469687991",
    "author": "Ramit Singal",
@@ -365,7 +376,8 @@
     ]
    },
    "inLiveRotation": false,
-   "new": true
+   "new": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "craspedocephalus-gramineus",
@@ -378,7 +390,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Tejas M, CC BY 4.0 (iNaturalist)",
+   "credit": "Photo: Tejas M · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/photos/403947456",
    "author": "Tejas M",
@@ -416,7 +428,8 @@
     0.9,
     1.2,
     0.5
-   ]
+   ],
+   "licenceStatus": "allowed"
   },
   {
    "id": "dispholidus-typus",
@@ -428,7 +441,7 @@
     900,
     1177
    ],
-   "credit": "Photo: Wynand Uys, CC BY (iNaturalist)",
+   "credit": "Photo: Wynand Uys · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY",
    "source": "https://www.inaturalist.org/photos/15165535",
    "author": "Wynand Uys",
@@ -455,7 +468,8 @@
     ]
    },
    "inLiveRotation": false,
-   "new": true
+   "new": true,
+   "licenceStatus": "allowed"
   },
   {
    "id": "elaphe-quatuorlineata",
@@ -468,7 +482,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: milan kořínek, CC BY 4.0 (iNaturalist)",
+   "credit": "Photo: milan kořínek · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/photos/579416696",
    "author": "milan kořínek",
@@ -506,7 +520,8 @@
     0.9,
     1.2,
     0.5
-   ]
+   ],
+   "licenceStatus": "allowed"
   },
   {
    "id": "gonyosoma-oxycephalum",
@@ -519,7 +534,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Bernard DUPONT, CC BY 4.0 (iNaturalist)",
+   "credit": "Photo: Bernard DUPONT · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/photos/140167081",
    "author": "Bernard DUPONT",
@@ -552,7 +567,8 @@
     0.9,
     1.2,
     0.5
-   ]
+   ],
+   "licenceStatus": "allowed"
   },
   {
    "id": "natrix-natrix",
@@ -565,7 +581,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Andreas Eichler, CC BY-SA 4.0 (iNaturalist)",
+   "credit": "Photo: Andreas Eichler · iNaturalist · CC BY-SA 4.0 · Cropped",
    "licence": "CC BY-SA 4.0",
    "source": "https://www.inaturalist.org/photos/349334990",
    "author": "Andreas Eichler",
@@ -598,7 +614,8 @@
     0.9,
     1.2,
     0.5
-   ]
+   ],
+   "licenceStatus": "disallowed: iNaturalist CC BY-SA is not CC0 or CC BY"
   },
   {
    "id": "pseudechis-porphyriacus",
@@ -611,7 +628,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Richard Fuller, CC0 1.0 (iNaturalist)",
+   "credit": "Photo: Richard Fuller · iNaturalist · CC0 1.0 · Cropped",
    "licence": "CC0 1.0",
    "source": "https://www.inaturalist.org/photos/78061047",
    "author": "Richard Fuller",
@@ -649,7 +666,8 @@
     0.9,
     1.2,
     0.5
-   ]
+   ],
+   "licenceStatus": "allowed"
   },
   {
    "id": "tropidolaemus-wagleri",
@@ -662,7 +680,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: diego_cue, CC BY-SA (iNaturalist)",
+   "credit": "Photo: diego_cue · iNaturalist · CC BY-SA 4.0 · Cropped",
    "licence": "CC BY-SA",
    "source": "https://www.inaturalist.org/photos/70494942",
    "author": "diego_cue",
@@ -689,7 +707,8 @@
     ]
    },
    "inLiveRotation": false,
-   "new": true
+   "new": true,
+   "licenceStatus": "disallowed: iNaturalist CC BY-SA is not CC0 or CC BY"
   },
   {
    "id": "vipera-berus",
@@ -702,7 +721,7 @@
     1400,
     1920
    ],
-   "credit": "Photo: Johan Kjær Prehn, CC BY 4.0 (iNaturalist)",
+   "credit": "Photo: Johan Kjær Prehn · iNaturalist · CC BY 4.0 · Cropped",
    "licence": "CC BY 4.0",
    "source": "https://www.inaturalist.org/photos/261912341",
    "author": "Johan Kjær Prehn",
@@ -740,7 +759,8 @@
     0.9,
     1.2,
     0.5
-   ]
+   ],
+   "licenceStatus": "allowed"
   }
  ]
 }

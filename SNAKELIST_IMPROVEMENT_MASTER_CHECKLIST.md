@@ -934,3 +934,13 @@ Eduardo: "The Santa hats for snakelist should always look like the one on the s 
 | HT2 | Never cel shaded (STANDING RULE) | DONE: the three.js toon-rendered webp hats (v6.71, hat-render.html) are gone; soft gradient light and shade only. hat-render.html / render_hats.mjs are no longer used | christmas/hats/*.svg |
 | HT3 | Never cover the snakes' faces (STANDING RULE) | VISUALLY VERIFIED on all 23 photos (sheet with close-ups, docs/evidence/hats-v697/before/after-photo-hats.jpg): no shadow under the brim, nothing hangs below it; the 2 snakes facing the camera (Gaboon viper wall tile, Trimeresurus insularis) had hats over their faces - now smaller (k 1.0) on the crown above the eyes | tools/christmas/photo-hats.json |
 | HT4 | Tests | christmas-r4 ALL PASSED, xmas-h12-h15 ALL PASSED; live page cover + name icons checked light/dark | docs/evidence/hats-v697 |
+
+## 8 Dec - Photo licences (LC rows, overhaul helper; not yet merged / versioned)
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| LC1 | iNaturalist photos only when CC0 or CC BY (unless documented permission); hide others without deleting | FUNCTIONALLY TESTED: tools/licence/policy.py + apply_policy.py; 1,269 species photos moved to "hidden" (files kept), 1,780 shown; 3 opening photos and 22 family chips out; mastigodryas-bruesi restored (now CC0 on iNaturalist) | tests/licence-photos.js all passed (desk + phone 390); docs/evidence/licence-v698 |
+| LC2 | Compact credit with source + deed links on every shown photo, no ownership/endorsement implied | FUNCTIONALLY TESTED: viewer, species pages, credits page, All About Snakes, Following, map panel, sightings preview, Sightings journal, sp.js live photo | after-*-species-credit / viewer-credit / feed-credit.jpg |
+| LC3 | Per-photo metadata (id, source, creator, licence + URL, date checked, modifications) in metadata + import scripts | DONE: data/photo-licences.json fields; tools/import_photo_batch.py refuses disallowed rows (dry-run checked) | data/photo-licences.json |
+| LC4 | Observation licence separate (non-CC0/CC BY record = minimal facts); obscured/private never precise | FUNCTIONALLY TESTED: notes hidden, coarse place, positions rounded to 0.1 deg with a note | after-*-feed-hidden.jpg |
+| LC5 | Audit script + report; API limits (1 req/s, cache, User-Agent) | DONE: tools/licence/audit_photos.py -> docs/licence/photo-audit.json + PHOTO-AUDIT.md | docs/licence/PHOTO-AUDIT.md |
+| LC6 | Quality doc incl. uncertainties | DONE | docs/quality/licence.md (24 app-style pictures of unknown origin kept for Eduardo's decision; ~1,900 iNaturalist photos verifiable only by taxon search) |
