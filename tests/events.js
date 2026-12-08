@@ -556,7 +556,9 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
 
   console.log('--- inside the Christmas Cabin (both previews on)');
   {
-    const { ctx, p, errs } = await open(b, { time: T('2026-12-05T10:00:00Z'), query: '?christmas&preview=events' });
+    // (v6.79: the Cabin is a 3D room where WebGL works - tests/cabin-3d.js covers it; here the 2D room, which shares
+    // the same presents, states and mantel, keeps this check about the calendar <-> Cabin link quick under the fake clock)
+    const { ctx, p, errs } = await open(b, { time: T('2026-12-05T10:00:00Z'), query: '?christmas&preview=events', initScript: () => { window.XM_CABIN_2D = true; } });
     await p.waitForSelector('#tab-cabin', { timeout: 30000 });
     await p.evaluate(() => document.getElementById('tab-cabin').click());
     // (v6.72: the Cabin's own "Advent Calendar" button and its dot were removed on purpose - the 24 presents under the

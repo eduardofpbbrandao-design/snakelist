@@ -876,9 +876,40 @@ export function create(T, host, O) {
         glow(fig, 0, .12, 0, .5, 0xffd27a, .35);
       }
     }
+    // a present that won't move (not today's, not the surprise) is baked into one mesh per material: ~4 draws, not ~15-35
+    if (st !== "open" && !slot.egg) { bake(g); for (const k in parts) if (k !== "paper") delete parts[k]; }
     g.position.set(slot.x, slot.y, slot.z); g.rotation.y = slot.ry;
     g.traverse((o) => { if (o.isMesh) o.userData.pick = ["gift", day]; });
     return { g, parts };
+  }
+  function bake(g) {
+    g.updateMatrixWorld(true);
+    const inv = new T.Matrix4().copy(g.matrixWorld).invert(), by = new Map(), drop = [];
+    const shown = (o) => { for (let p = o; p && p !== g; p = p.parent) if (!p.visible) return false; return true; };
+    const take = (mat, geo, a, n) => {
+      if (!by.has(mat)) by.set(mat, { p: [], n: [], u: [] });
+      const B = by.get(mat), P = geo.attributes.position, N = geo.attributes.normal, U = geo.attributes.uv;
+      for (let i = a; i < a + n; i++) { B.p.push(P.getX(i), P.getY(i), P.getZ(i)); B.n.push(N.getX(i), N.getY(i), N.getZ(i)); B.u.push(U ? U.getX(i) : 0, U ? U.getY(i) : 0); }
+    };
+    g.traverse((o) => {
+      if (o === g) return;
+      if (!o.isMesh || o.isInstancedMesh) { if (o.isSprite || o.isPoints) drop.push(o); return; }
+      if (!shown(o)) return;
+      let geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      if (!geo.attributes.normal) geo.computeVertexNormals();
+      geo.applyMatrix4(new T.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+      const n = geo.attributes.position.count;
+      if (Array.isArray(o.material)) (geo.groups.length ? geo.groups : [{ start: 0, count: n, materialIndex: 0 }]).forEach((gr) => take(o.material[gr.materialIndex], geo, gr.start, Math.min(gr.count, n - gr.start)));
+      else take(o.material, geo, 0, n);
+      geo.dispose();
+    });
+    const keep = drop.filter((o) => shown(o)); keep.forEach((o) => g.attach(o));
+    [...g.children].forEach((c) => { if (keep.indexOf(c) < 0) { g.remove(c); c.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); } });
+    by.forEach((B, mat) => {
+      const geo = new T.BufferGeometry();
+      geo.setAttribute("position", new T.Float32BufferAttribute(B.p, 3)); geo.setAttribute("normal", new T.Float32BufferAttribute(B.n, 3)); geo.setAttribute("uv", new T.Float32BufferAttribute(B.u, 2));
+      const m = new T.Mesh(geo, mat); m.castShadow = !mat.transparent; m.receiveShadow = true; g.add(m);
+    });
   }
   const TEAR = paint(128, 128, (g, w, h) => {
     // a jagged hole in wrapping paper: cardboard inside, a curled white paper edge
@@ -1279,6 +1310,7 @@ export function create(T, host, O) {
     const r = canvas.getBoundingClientRect();
     for (const fy of [.55, .45, .65, .35, .75, .25]) for (const fx of [.5, .4, .6, .3, .7]) {
       const x = r.left + b.x + b.w * fx, y = r.top + b.y + b.h * fy, h = hitAt(x, y);
+      if (document.elementFromPoint(x, y) !== canvas) continue;   // a label or a button of the page is on top there
       if (h && h.kind === kind && String(h.id) === String(id)) return [x, y];
     }
     return null;
@@ -1372,6 +1404,7 @@ export function create(T, host, O) {
     setAdvent(days, today) { const k = days.join() + "|" + today; if (advState.k === k) return; advState = { days: days.slice(), today, k }; drawAdvent(); },
     resetGift(d) { const G = GIFTS[d]; if (!G) return; G.reset = 1; const k = giftKey; giftKey = ""; setGifts(JSON.parse(k || "[]")); },
     size() { return [cw, ch]; },
+    stats() { const i = renderer.info; return { calls: i.render.calls, triangles: i.render.triangles, programs: (i.programs || []).length, textures: i.memory.textures, geometries: i.memory.geometries }; },
     projectPoint(x, y, z) { const r = { width: cw, height: ch }; v3.set(x, y, z).project(camera); if (v3.z > 1) return null; return { x: (v3.x + 1) / 2 * r.width, y: (1 - v3.y) / 2 * r.height }; },
     skip() { tween = null; return enter(false); },
     setHover, viewName: () => viewName, look: () => ({ yaw: look.yaw, pitch: look.pitch }), lookBy(dy, dp) { look.ty = clamp(look.ty + dy, -.75, .75); look.tp = clamp(look.tp + dp, -.32, .28); },

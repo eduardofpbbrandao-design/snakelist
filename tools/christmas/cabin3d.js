@@ -1310,6 +1310,7 @@ export function create(T, host, O) {
     const r = canvas.getBoundingClientRect();
     for (const fy of [.55, .45, .65, .35, .75, .25]) for (const fx of [.5, .4, .6, .3, .7]) {
       const x = r.left + b.x + b.w * fx, y = r.top + b.y + b.h * fy, h = hitAt(x, y);
+      if (document.elementFromPoint(x, y) !== canvas) continue;   // a label or a button of the page is on top there
       if (h && h.kind === kind && String(h.id) === String(id)) return [x, y];
     }
     return null;
@@ -1402,7 +1403,7 @@ export function create(T, host, O) {
     canvas, start, stop, pause(p) { paused = !!p; }, resize, setDay, setGifts, setDeco, enter, view, tug, unwrap, flare, project, pointOf,
     setAdvent(days, today) { const k = days.join() + "|" + today; if (advState.k === k) return; advState = { days: days.slice(), today, k }; drawAdvent(); },
     resetGift(d) { const G = GIFTS[d]; if (!G) return; G.reset = 1; const k = giftKey; giftKey = ""; setGifts(JSON.parse(k || "[]")); },
-    size() { return [cw, ch]; }, _dbg: scene,
+    size() { return [cw, ch]; },
     stats() { const i = renderer.info; return { calls: i.render.calls, triangles: i.render.triangles, programs: (i.programs || []).length, textures: i.memory.textures, geometries: i.memory.geometries }; },
     projectPoint(x, y, z) { const r = { width: cw, height: ch }; v3.set(x, y, z).project(camera); if (v3.z > 1) return null; return { x: (v3.x + 1) / 2 * r.width, y: (1 - v3.y) / 2 * r.height }; },
     skip() { tween = null; return enter(false); },

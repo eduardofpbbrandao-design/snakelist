@@ -378,7 +378,7 @@ html.sl-calm .xc-shake .xc-gift, html.sl-calm .xc-reveal, html.sl-calm .xc-ritem
 .xc.xc-3d .xc-hot:focus-visible { stroke: #ffe9a8; stroke-width: 2; stroke-dasharray: 6 5; }
 .xc.xc-3d .xc-hunt .xt-hid { width: 30px; transform: translate(-50%, -50%); pointer-events: auto; }
 .xc.xc-3d .xc-pr.is-tugging .xc-tag, .xc.xc-3d .xc-pr.is-unwrapping .xc-tag { opacity: 0; }
-.xc.xc-3d.xc-intro .xc-tag, .xc.xc-3d.xc-intro .xc-mantel, .xc.xc-3d.xc-intro .xc-views { opacity: 0; pointer-events: none; }
+.xc.xc-3d.xc-intro .xc-tag, .xc.xc-3d.xc-intro .xc-mantel, .xc.xc-3d.xc-intro .xc-views, .xc.xc-3d.xc-intro .xc-hunt { opacity: 0; pointer-events: none; }
 .xc.xc-3d .xc-tag { transition: opacity .3s ease; }
 /* waiting for the 3D room (a second or two the first time) */
 .xc.xc-3d-wait .xc-load { display: flex; position: absolute; inset: 0; z-index: 40; margin: 0; align-items: center; justify-content: center; gap: 10px; color: #F6E7C4; font: 600 15px Inter, sans-serif;
