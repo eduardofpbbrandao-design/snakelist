@@ -57,6 +57,14 @@
     for (var i = 0; i < P.length; i++) { el.setAttribute("data-pos", P[i]); var n = covers(); if (!n) return; if (!best || n < best[1]) best = [P[i], n]; }
     el.setAttribute("data-pos", best ? best[0] : "b");
   }
+  function netFine() {
+    try {
+      var n = performance.getEntriesByType("navigation")[0]; if (!n || !(n.responseEnd > 0)) return false;   // still downloading the page
+      var ms = n.responseEnd - n.responseStart, sz = n.transferSize || 0;
+      if (sz < 2000) return true;                                     // came from the cache / service worker
+      return ms < 4000 && sz / Math.max(ms, 1) > 300;                // arrived in under 4 s at > ~300 KB/s
+    } catch (e) { return false; }
+  }
   function show(kind) {
     if (el || done || ss()) return;
     if (D.hidden) { D.addEventListener("visibilitychange", function v() { if (D.hidden) return; D.removeEventListener("visibilitychange", v); if (kind === "offline" ? !navigator.onLine : !loaded()) show(kind); }); return; }
@@ -90,7 +98,9 @@
     if (navigator.onLine === false) { later(function () { if (navigator.onLine === false) show("offline"); }, 600 - t()); }
     else {
       if (slowNet()) later(function () { if (!loaded() && slowNet()) show("slow:" + slowNet()); }, 1500 - t());
-      later(function () { if (!loaded()) show("slow:time"); }, 7000 - t());
+      // v6.79: at 7 s, only when the connection itself looks slow - if the page's own file already arrived quickly (or from the
+      // cache) the network is fine and it is just a busy device still drawing photos, so no notice then
+      later(function () { if (!loaded() && !netFine()) show("slow:time"); }, 7000 - t());
     }
   } catch (e) {}
 })();
