@@ -68,11 +68,14 @@ const vis = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s);
   await p.keyboard.press('ArrowRight'); await p.waitForTimeout(100);
   ok(await p.evaluate(() => document.activeElement.id === 'sst-display'), 'ArrowRight on the last tab wraps to the first');
   ok(await p.evaluate(() => !document.querySelector('#ss-open [data-v="device"]') && document.querySelectorAll('#ss-open button').length === 3), '"Open SnakeList in" has no "Follow device" (Last used, Light, Dark)');
-  await p.click('#sst-access'); await p.waitForTimeout(100);
+  // R61: Text size is in Display now (a slider with five names); Large makes the words (not the whole page) bigger at once
+  const fs0 = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#grid .card .card-name')).fontSize));
+  await p.click('#sst-display'); await p.waitForTimeout(100);
   await p.click('#ss-text [data-v="115"]'); await p.waitForTimeout(200);
-  ok(await p.evaluate(() => document.documentElement.classList.contains('sl-ts') && Math.abs(parseFloat(getComputedStyle(document.querySelector('#grid .card .card-name')).zoom) - 1.15) < 0.01), 'text size Large: the words grow at once');
+  ok(await p.evaluate((f) => document.documentElement.getAttribute('data-sl-ts') === '115' && Math.abs(parseFloat(getComputedStyle(document.querySelector('#grid .card .card-name')).fontSize) - f * 1.15) < 0.6, fs0), 'text size Large: the words grow at once');
   await p.click('#ss-text [data-v="100"]'); await p.waitForTimeout(100);
-  ok(await p.evaluate(() => !document.documentElement.classList.contains('sl-ts') && !localStorage.getItem('sl-text-size')), 'Default puts the text size back');
+  ok(await p.evaluate((f) => !document.documentElement.hasAttribute('data-sl-ts') && !localStorage.getItem('sl-text-size') && parseFloat(getComputedStyle(document.querySelector('#grid .card .card-name')).fontSize) === f, fs0), 'Medium (the default) puts the text size back');
+  await p.click('#sst-access'); await p.waitForTimeout(100);
   await p.click('#ss-calm'); await p.click('#sst-display'); await p.click('#ss-open [data-v="dark"]'); await p.click('#sst-notify'); await p.waitForTimeout(100);
   ok(await p.evaluate(() => localStorage.getItem('sl-open-theme') === 'dark' && document.documentElement.classList.contains('sl-calm') && !!document.getElementById('ss-allupd-n') && !!document.getElementById('ss-allupd') && !document.getElementById('ss-news')), 'Open in Dark and reduce motion are remembered; no "What\'s new" pop-up switch (it never pops up), "All SnakeList updates" instead');
   ok(await p.evaluate(() => document.getElementById('ss-acct').disabled && document.getElementById('ss-acct').closest('.sl-srow').classList.contains('is-off')), 'Account to open with is greyed out with only one account');
@@ -139,6 +142,8 @@ const vis = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s);
   await p.click('#set-btn'); await p.click('#sst-display'); await p.waitForTimeout(400);
   const nPh = await p.evaluate(() => (window.SL_HERO_PHOTOS || []).length);
   ok(await p.evaluate((n) => document.querySelectorAll('#ss-hero [role="radio"]').length === n + 2 && document.querySelector('#ss-hero [data-h="random"]').getAttribute('aria-checked') === 'true', nPh), 'opening photo: Random (chosen), all ' + nPh + ' photos and "Your own photo"');
+  // (R61: the Text size section now sits above the photos, so they are scrolled to first - they load as they come into view)
+  await p.evaluate(() => document.getElementById('ss-hero').scrollIntoView({ block: 'start' }));
   await p.waitForTimeout(600);
   ok(await p.evaluate(() => [...document.querySelectorAll('#ss-hero img')].every((im) => im.complete && im.naturalWidth > 0)), 'every opening photo has its thumbnail');
   await p.click('#ss-hero [data-h="naja-kaouthia"]'); await p.waitForTimeout(200);

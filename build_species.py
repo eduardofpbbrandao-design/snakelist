@@ -478,6 +478,11 @@ def build(app):
               ds_scope.scope("@media (prefers-color-scheme:dark){:root{--ds-primary:#8fd46c;--ds-primary-hover:#a5e486;--ds-primary-press:#7cc35a;--ds-on-primary:#0e2f1e;--ds-focus:#b8f09f}}")) if _ds else ""
     FX_CSS += DS_WORDS_CSS + DS_OVR_SEEMORE + DS_CSS
     FX_JS = DS_PAGE_JS + FX_JS
+    # R61: the app's Text size (Settings > Display) on every page that loads sp.js, country.js or sl-fx.js - the same code (its
+    # "sl-ts shared" part), reading the same saved choice (localStorage sl-text-size); Medium changes nothing
+    _ts = re.search(r"/\* ---- sl-ts shared start ---- \*/(.*?)/\* ---- sl-ts shared end ---- \*/", app, re.S)
+    if _ts:
+        FX_JS = "// Text size (copied from the app by build_species.py)\n" + _ts.group(1).strip() + "\n" + FX_JS
     open(OUT + "/sl-fx.css", "w", encoding="utf-8").write(FX_CSS)
     open(OUT + "/sl-fx.js", "w", encoding="utf-8").write(FX_JS)
     # every plain text link (in a sentence, a list, a table, the breadcrumbs, the footer) changes colour when pointed at
@@ -492,7 +497,11 @@ def build(app):
         _dk = re.search(r'\[data-sl-theme="dark"\] \{([^}]*)\}', _cbt)
         CB_CSS = ("/* the checklist cards' buttons (copied from the app's sl-cardbtn block by build_species.py) */\n" +
                   _cbt.replace(_dk.group(0), "@media (prefers-color-scheme:dark){:root{" + _dk.group(1).strip() + "}}") + "\n")
-    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS)
+    # R61: Large / Extra Large text (html.sl-ts-up, set by the Text size code above): the photo credit over the big photo stays
+    # in the space to the right of the name card instead of sliding under it
+    TS_CSS = ("/* Text size Large / Extra Large (R61) */\n"
+              "@media (min-width:900px){html.sl-ts-up body.sp-fg .fg-hero .sp-photo figcaption{max-width:min(340px,calc(100% - 24px))}}\n")
+    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TS_CSS)
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)

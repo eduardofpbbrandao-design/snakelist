@@ -2415,6 +2415,99 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       } catch (e) {}
     })();
     window.SL_TOUCHED = false;
+    // R61 (8 Dec 2026, Eduardo): Text size - Extra Small / Small / Medium / Large / Extra Large (Settings > Display > Text size).
+    // Only the WORDS change size, not the whole interface (no zoom): every "font-size" (and a line-height in px) in SnakeList's own
+    // style sheets is rewritten once, in the browser, to follow --sl-tf. Small words grow the most, big headings (22-35px) half as
+    // much, big display titles (36px+, and sizes that follow the screen width) stay as designed. The smallest size never takes text
+    // below 10px. --sl-tf also follows the browser's own default text size (16px = 1). At Medium with the usual 16px nothing is
+    // rewritten at all, so SnakeList looks exactly as before. Saved in localStorage "sl-text-size" (85/90/100/115/130; Medium =
+    // no key, as before) and, when signed in, in the account (events/cursor.js keeps it in prefs/{uid}.cursor.p as "ts").
+    // The species, country and About pages run this same code (build_species.py copies the "sl-ts shared" part).
+    // window.SL_TS: { get(), set(v, {fromAccount}), steps, apply(), factor(), name(v) }; fires the document event "sl-text-size".
+    /* ---- sl-ts shared start ---- */
+    (function () {
+      if (window.SL_TS) return;
+      var D = document, de = D.documentElement, KEY = "sl-text-size", on = false, seen = typeof WeakSet == "function" ? new WeakSet() : null, tf = 1;
+      var STEPS = [[85, "Extra Small"], [90, "Small"], [100, "Medium"], [115, "Large"], [130, "Extra Large"]];
+      function get() { var v = 100; try { v = +(localStorage.getItem(KEY) || 100); } catch (e) {} return STEPS.some(function (s) { return s[0] === v; }) ? v : 100; }
+      function browserBase() {   // the browser's own default text size (its Settings > Appearance > Font size), 16px unless changed
+        try { var p = D.createElement("i"); p.style.cssText = "position:absolute;visibility:hidden;font-family:serif;font-size:medium"; (D.body || de).appendChild(p);
+          var b = parseFloat(getComputedStyle(p).fontSize); p.parentNode.removeChild(p); return b >= 6 && b <= 72 ? b : 16; } catch (e) { return 16; }
+      }
+      function fsVal(v) {
+        if (!v || v.indexOf("--sl-tf") >= 0) return "";
+        var m = /^\s*([\d.]+)px\s*$/.exec(v), n;
+        if (m) { n = +m[1]; if (!(n > 0) || n >= 36) return "";
+          return n >= 22 ? "calc(" + n + "px * (1 + (var(--sl-tf, 1) - 1) * .5))" : "max(" + Math.min(n, 10) + "px, " + n + "px * var(--sl-tf, 1))"; }
+        if (/rem/.test(v) && !/v(w|h|min|max)|%|var\(/.test(v)) return "calc(" + v + " * var(--sl-tfs, 1))";   // rem already follows the browser
+        return "";
+      }
+      function fix(rules) {
+        for (var i = 0; i < rules.length; i++) {
+          var r = rules[i], s = r.style;
+          if (s) {
+            var f = s.getPropertyValue("font-size"), nv = f && fsVal(f);
+            if (nv) s.setProperty("font-size", nv, s.getPropertyPriority("font-size"));
+            // a "font" shorthand with a variable in it (font: 600 18px/1.25 var(--sl-font-display)) keeps its size inside the shorthand
+            var sh = !f && s.getPropertyValue("font");
+            if (sh && sh.indexOf("var(") >= 0 && sh.indexOf("--sl-tf") < 0) {
+              var nsh = sh.replace(/(^|\s)([\d.]+px)(?:\/([\d.]+)px)?(?=[\s\/]|$)/, function (all, sp, sz, lhp) {
+                var z = fsVal(sz); return sp + (z || sz) + (lhp ? "/calc(" + lhp + "px * var(--sl-tf, 1))" : ""); });
+              if (nsh !== sh) s.setProperty("font", nsh, s.getPropertyPriority("font"));
+            }
+            var lh = s.getPropertyValue("line-height"), m = lh && /^\s*([\d.]+)px\s*$/.exec(lh);
+            if (m && +m[1] > 0 && +m[1] < 60) s.setProperty("line-height", "calc(" + m[1] + "px * var(--sl-tf, 1))", s.getPropertyPriority("line-height"));
+            // the design system's text sizes are variables (--ds-fs-ui: 14.5px, --sl-fs-body: 15px ...), used as font: 600 var(--ds-fs-ui) ...
+            for (var k = 0; k < s.length; k++) { var pn = s[k];
+              if (pn.charAt(0) === "-" && /^--(.*-)?fs(-|$)/.test(pn)) { var cv = fsVal(s.getPropertyValue(pn)); if (cv) s.setProperty(pn, cv, s.getPropertyPriority(pn)); } }
+          }
+          try { if (r.cssRules && r.cssRules.length) fix(r.cssRules); } catch (e) {}
+        }
+      }
+      function scan() {
+        var ss = D.styleSheets;
+        for (var i = 0; i < ss.length; i++) {
+          var sh = ss[i], rs = null;
+          if (seen && seen.has(sh)) continue;
+          try { rs = sh.cssRules; } catch (e) { if (seen) seen.add(sh); continue; }   // another site's sheet (fonts): nothing to do
+          if (!rs) continue;
+          if (seen) seen.add(sh);
+          fix(rs);
+        }
+      }
+      function start() {   // from now on every style sheet added later (lazy panels, events, Christmas) is rewritten as it arrives
+        if (on) return; on = true; scan();
+        if (window.MutationObserver) new MutationObserver(function (ms) {
+          for (var i = 0; i < ms.length; i++) { var t = ms[i].target, a = ms[i].addedNodes;
+            if (t.nodeName === "STYLE") return scan();
+            for (var j = 0; j < a.length; j++) if (a[j].nodeName === "STYLE" || a[j].nodeName === "LINK") return scan(); }
+        }).observe(de, { childList: true, subtree: true });
+        D.addEventListener("load", function (e) { if (e.target && e.target.nodeName === "LINK") scan(); }, true);
+        D.addEventListener("DOMContentLoaded", scan);
+        window.addEventListener("load", scan);
+      }
+      function apply() {
+        var v = get(), step = v / 100, base = browserBase();
+        tf = Math.max(.7, Math.min(3, step * base / 16));
+        de.style.setProperty("--sl-tf", String(+tf.toFixed(4))); de.style.setProperty("--sl-tfs", String(step));
+        if (v === 100) de.removeAttribute("data-sl-ts"); else de.setAttribute("data-sl-ts", String(v));
+        de.classList.toggle("sl-ts-up", v > 100);   // Large and Extra Large: rows that would scroll sideways wrap instead
+        if (Math.abs(tf - 1) > .001) start();
+      }
+      function name(v) { v = v == null ? get() : +v; for (var i = 0; i < STEPS.length; i++) if (STEPS[i][0] === v) return STEPS[i][1]; return "Medium"; }
+      function set(v, o) {
+        v = +v; if (!STEPS.some(function (s) { return s[0] === v; })) v = 100;
+        try { if (v === 100) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(v)); } catch (e) {}
+        apply();
+        try { D.dispatchEvent(new CustomEvent("sl-text-size", { detail: { size: v, fromAccount: !!(o && o.fromAccount) } })); } catch (e) {}
+        if (!(o && o.fromAccount)) { try { var C = window.SL_EVENTS && window.SL_EVENTS.cursor; if (C && C.syncTap) C.syncTap(); } catch (e) {} }
+        return v;
+      }
+      window.SL_TS = { get: get, set: set, steps: STEPS, apply: apply, name: name, factor: function () { return tf; } };
+      window.addEventListener("storage", function (e) { if (e.key === KEY) apply(); });   // changed in another tab
+      apply();
+    })();
+    /* ---- sl-ts shared end ---- */
     // v6.11 Settings that must hold from the very first frame (so nothing changes on screen later): brightness for light and
     // for dark (a see-through dark sheet, html::after), text size and reduce motion. The Settings panel (end of the page) changes them.
     (function () {
@@ -2424,7 +2517,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       var de = document.documentElement, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
       window.SL_APPLY_LOOK = function () {
         ["l", "d"].forEach(function (m) { var v = +(g("sl-bright-" + (m === "l" ? "light" : "dark")) || 100); v = isFinite(v) ? Math.max(50, Math.min(100, v)) : 100; de.style.setProperty("--sl-dim-" + m, ((100 - v) / 100).toFixed(3)); });
-        var t = +(g("sl-text-size") || 100); if ([90, 115, 130].indexOf(t) < 0) t = 100; de.classList.toggle("sl-ts", t !== 100); de.style.setProperty("--sl-ts", String(t / 100));
+        if (window.SL_TS) window.SL_TS.apply();   // text size (R61, just above)
         de.classList.toggle("sl-calm", g("sl-calm") === "1");
       };
       window.SL_APPLY_LOOK();
@@ -36841,10 +36934,41 @@ html .globe-stage.full { border-style: solid; border-color: var(--earth-void); b
 .sl-ssel:disabled { cursor: not-allowed; }
 .sl-sfoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; font: 400 12.5px 'Inter', sans-serif; color: var(--text-muted); }
 @media (max-width: 520px) { .sl-srow { flex-wrap: wrap; } .sl-srow .sl-seg { width: 100%; } .sl-srange { flex-basis: calc(100% - 56px); margin-left: 0 !important; } .sl-ssel { max-width: 100%; width: 100%; } }
-/* text size (Default = as designed) */
-html.sl-ts .card-name, html.sl-ts .card-sci, html.sl-ts .card-tags, html.sl-ts .wish-row, html.sl-ts .card-bottom, html.sl-ts .sl-sub, html.sl-ts .sl-browse, html.sl-ts .tabs,
-html.sl-ts .result-count, html.sl-ts .fsec > summary, html.sl-ts .fsec-body, html.sl-ts .controls, html.sl-ts .sl-achrow, html.sl-ts .follow-feed, html.sl-ts .sl-achbox,
-html.sl-ts .tour-callout, html.sl-ts .sl-foot, html.sl-ts .quiz-wrap, html.sl-ts #tab-quiz-panel { zoom: var(--sl-ts, 1); }
+/* text size: no zoom any more - R61 rewrites the words' sizes only (window.SL_TS at the top of the page) */
+/* R61: Settings > Display > Text size - the slider between a small and a big "A", the five names under it (tap one too),
+   a live preview card and Reset. All of it wraps, so nothing is cut off at Extra Large on a phone. */
+.sl-tsz-box { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: 14px 14px 12px; display: grid; gap: 10px; }
+.sl-tsz-ctl { display: flex; align-items: center; gap: 12px; }
+.sl-tsz-ctl .sl-srange { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+.sl-tsz-a { flex: none; font: 700 13px/1 'Inter', sans-serif; color: var(--text-muted); width: 22px; text-align: center; }
+.sl-tsz-a.sl-tsz-big { font-size: 22px; color: var(--text); }
+.sl-tsz-ticks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 11px; background: rgba(120,130,120,.16); }
+.sl-tsz-ticks button { min-width: 0; font: 600 12px/1.2 'Inter', sans-serif; padding: 6px 2px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted);
+  cursor: pointer; text-align: center; }
+/* the five names grow with the text size, but never wider than their fifth of a phone screen (a word is never split) */
+.sl-tsz-ticks button { font-size: min(calc(12px * var(--sl-tf, 1)), 3.2vw); }
+.sl-tsz-ticks button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.sl-tsz-prev { position: relative; display: grid; gap: 3px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px dashed rgba(88,179,81,.55); }
+.sl-tsz-now { justify-self: start; font: 700 10.5px/1.3 'JetBrains Mono', monospace; letter-spacing: .05em; text-transform: uppercase; color: #3f8f3a;
+  background: rgba(88,179,81,.14); border-radius: 99px; padding: 3px 8px; margin-bottom: 4px; }
+[data-sl-theme="dark"] .sl-tsz-now { color: #9be07c; }
+.sl-tsz-h { font: 700 17px/1.25 'Fraunces', Georgia, serif; color: var(--text); }
+.sl-tsz-sci { font: italic 400 13px/1.3 'Inter', sans-serif; color: var(--text-muted); }
+.sl-tsz-p { font: 400 14px/1.45 'Inter', sans-serif; color: var(--text); }
+.sl-tsz-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; font: 400 12.5px/1.35 'Inter', sans-serif; color: var(--text-muted); }
+.sl-tsz-foot span { flex: 1 1 180px; min-width: 0; }
+.sl-tsz-foot .sl-sbtn { white-space: nowrap; }
+.sl-tsz-foot .sl-sbtn svg { flex: none; width: 15px; height: 15px; }
+/* Large / Extra Large (html.sl-ts-up): rows of buttons that only just fit at Medium wrap onto a second line instead of
+   running off the side - the tab bar on a computer and the map toolbar */
+@media (min-width: 601px) { html.sl-ts-up .sl-root .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; } }
+html.sl-ts-up #mx-bar .mx-in { flex-wrap: wrap; row-gap: 8px; overflow: visible; }
+html.sl-ts-up #mx-bar .mx-g { flex-wrap: wrap; row-gap: 6px; }
+html.sl-ts-up .sl-stabs { flex-wrap: wrap; overflow: visible; }
+/* ... and words that would be cut off with "..." on a phone get a second line instead: the line at the very top (with the
+   version) and the Christmas countdown bar's title */
+html.sl-ts-up .sl-root .eyebrow-row .eyebrow { white-space: normal; text-overflow: clip; }
+html.sl-ts-up .sl-ev-b-txt b { white-space: normal; text-overflow: clip; }
 /* reduce motion (Settings) */
 html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 /* ---- Share ---- */
@@ -36895,7 +37019,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
 // ---- v6.11: Settings (the gear at the top), Share, the "Have an idea?" tip -------------------------------------
 // Everything chosen in Settings is kept on this device (localStorage) and works at once:
 //   sl-bright-light / sl-bright-dark (50-100), snakelist.theme (light/dark), sl-open-theme (last/light/dark/device),
-//   sl-text-size (90/100/115/130), sl-calm (1 = reduce motion), sl-sounds (off/on), sl-news-off (1 = no What's new pop-ups),
+//   sl-text-size (85/90/100/115/130 - R61, window.SL_TS), sl-calm (1 = reduce motion), sl-sounds (off/on), sl-news-off (1 = no What's new pop-ups),
 //   sl-open-acct (the account to open with). Language is Google Translate's (sl-lang), location is See near me's (sl-nearme).
 (function () {
   if (window.__slV611) return; window.__slV611 = 1;
@@ -36932,8 +37056,9 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
   // brightness: a see-through dark sheet over everything (html::after, set up at the top of the page - see SL_APPLY_LOOK)
   function bright(mode) { var v = +(lg("sl-bright-" + (mode || theme())) || 100); return isFinite(v) ? Math.max(50, Math.min(100, v)) : 100; }
   function applyBright() { if (window.SL_APPLY_LOOK) window.SL_APPLY_LOOK(); }
-  var TS = [[90, "Small"], [100, "Default"], [115, "Large"], [130, "Extra large"]];
-  function textSize() { var v = +(lg("sl-text-size") || 100); return TS.some(function (t) { return t[0] === v; }) ? v : 100; }
+  // R61: five text sizes (window.SL_TS at the top of the page does the work); the old saved 90/115/130 keep their place
+  var TS = window.SL_TS ? window.SL_TS.steps : [[85, "Extra Small"], [90, "Small"], [100, "Medium"], [115, "Large"], [130, "Extra Large"]];
+  function textSize() { if (window.SL_TS) return window.SL_TS.get(); var v = +(lg("sl-text-size") || 100); return TS.some(function (t) { return t[0] === v; }) ? v : 100; }
   function applyText() { if (window.SL_APPLY_LOOK) window.SL_APPLY_LOOK(); }
   function applyCalm() { if (window.SL_APPLY_LOOK) window.SL_APPLY_LOOK(); }
   function applyAll() { applyBright(); applyText(); applyCalm(); }
@@ -37012,7 +37137,19 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
       row("bright", "Brightness (light theme)", "", range("ss-bl", "Brightness (light theme)"), " sl-col") +
       row("bright", "Brightness (dark theme)", "", range("ss-bd", "Brightness (dark theme)"), " sl-col") +
       row("fs", "Full-screen mode", canFs ? "Use the entire screen for SnakeList" : "Full-screen mode is not supported by this browser", sw("ss-fs", "Full-screen mode"), canFs ? "" : " is-off") +
-    '</div></section><section class="sl-sgrp sl-hpsec"><h3>Opening photo</h3><p class="sl-shint">The photograph shown when SnakeList opens.</p>' +
+    '</div></section>' +
+    // R61 (Eduardo, 8 Dec 2026): Text size - a slider with five named sizes, a live preview and its own Reset
+    '<section class="sl-sgrp sl-tsz" id="sl-tsz" data-section="text-size"><h3>Text size</h3>' +
+      '<p class="sl-shint">Make the words in SnakeList bigger or smaller - on every page, straight away. Your browser\'s own text size is respected.</p>' +
+      '<div class="sl-tsz-box"><div class="sl-tsz-ctl"><span class="sl-tsz-a" aria-hidden="true">A</span>' +
+        '<input type="range" class="sl-srange" id="ss-tsz" min="0" max="' + (TS.length - 1) + '" step="1" value="2" aria-label="Text size">' +
+        '<span class="sl-tsz-a sl-tsz-big" aria-hidden="true">A</span></div>' +
+      '<div class="sl-tsz-ticks" id="ss-text" role="group" aria-label="Text sizes">' + TS.map(function (t, i) { return '<button type="button" data-i="' + i + '" data-v="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + "</button>"; }).join("") + "</div>" +
+      '<div class="sl-tsz-prev" id="ss-tsz-prev" aria-hidden="true"><span class="sl-tsz-now" id="ss-tsz-now"></span>' +
+        '<b class="sl-tsz-h">Inland Taipan</b><i class="sl-tsz-sci">Oxyuranus microlepidotus</i>' +
+        '<span class="sl-tsz-p">A shy snake of the dry clay plains of central Australia. Its colour changes with the seasons - darker in winter.</span></div>' +
+      '<div class="sl-tsz-foot"><span id="ss-tsz-s" role="status" aria-live="polite">Saved on this device, and in your account when you are signed in.</span><button type="button" class="sl-sbtn" id="ss-tsz-reset">' + SVG(IC.restart) + "Reset to default</button></div></div>" +
+    '</section><section class="sl-sgrp sl-hpsec"><h3>Opening photo</h3><p class="sl-shint">The photograph shown when SnakeList opens.</p>' +
       '<div class="sl-hpick" id="ss-hero" role="radiogroup" aria-label="Opening photo">' +
         '<button type="button" role="radio" data-h="random" aria-checked="false"><span class="sl-hp-im sl-hp-rand">' + SVG('<path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="m15 15 6 6"></path><path d="M4 4l5 5"></path>') + '</span><span class="sl-hp-t">Random</span></button>' +
         HP.map(function (h) { return '<button type="button" role="radio" data-h="' + esc(h[0]) + '" aria-checked="false"><span class="sl-hp-im"><img alt="" loading="lazy" decoding="async" width="360" height="233" data-src="species-photos/hero/thumb/' + esc(h[0]) + '.webp"></span><span class="sl-hp-t">' + esc(h[1]) + "</span></button>"; }).join("") +
@@ -37031,7 +37168,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     "</div></section>") +
     tabp("access",
     '<section class="sl-sgrp"><h3>Accessibility</h3><div class="sl-sgrid">' +
-      row("text", "Text size", "Adjust the size of text throughout SnakeList", seg("ss-text", "Text size", TS.map(function (t) { return [String(t[0]), t[1]]; })), " sl-col") +
+      row("text", "Text size", { id: "ss-tsz-acc", t: "" }, '<button type="button" class="sl-sbtn" id="ss-tsz-go">Change</button>') +
       row("calm", "Reduce motion", "Minimise animations and transitions", sw("ss-calm", "Reduce motion")) +
     "</div></section>") +
     tabp("notify",
@@ -37056,7 +37193,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
   function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   function paint() {
     if (!$("ss-theme")) return;
-    setSeg("ss-theme", theme()); setSeg("ss-open", lg("sl-open-theme") || "last"); setSeg("ss-text", textSize());
+    setSeg("ss-theme", theme()); setSeg("ss-open", lg("sl-open-theme") || "last"); paintText();
     ["l", "d"].forEach(function (m) { var r = $("ss-b" + m), v = bright(m === "l" ? "light" : "dark"); r.value = v; r.style.setProperty("--v", ((v - 50) * 2) + "%"); $("ss-b" + m + "-v").textContent = v + "%"; });
     setSw("ss-fs", fsOn()); $("ss-fs").disabled = !canFs;
     $("ss-lang").innerHTML = esc(window.SL_LANG ? window.SL_LANG.name() : "English") + " &#9662;";
@@ -37078,7 +37215,21 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     if (v === "light" || v === "dark") { if (window.SL_SET_THEME) window.SL_SET_THEME(v); }
     paint(); changed("open-theme"); });
   ["l", "d"].forEach(function (m) { $("ss-b" + m).addEventListener("input", function (e) { ls("sl-bright-" + (m === "l" ? "light" : "dark"), e.target.value); applyBright(); paint(); changed("brightness"); }); });
-  $("ss-text").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; ls("sl-text-size", b.dataset.v === "100" ? null : b.dataset.v); applyText(); paint(); changed("text-size"); });
+  // R61: the Text size slider (and its five names, which can be tapped too) - applied at once, saved, synced to the account
+  function paintText() {
+    var v = textSize(), i = 0; TS.forEach(function (t, k) { if (t[0] === v) i = k; });
+    var r = $("ss-tsz"), nm = TS[i][1] + (v === 100 ? " (default)" : "");
+    r.value = i; r.style.setProperty("--v", (i * 100 / (TS.length - 1)) + "%"); r.setAttribute("aria-valuetext", nm);
+    setSeg("ss-text", v); $("ss-tsz-now").textContent = nm; $("ss-tsz-acc").textContent = "Now: " + nm + ". Change it in Display";
+    $("ss-tsz-reset").disabled = v === 100;
+  }
+  function pickText(v) { v = +v; if (v === textSize()) return; if (window.SL_TS) window.SL_TS.set(v); else { ls("sl-text-size", v === 100 ? null : v); applyText(); }
+    paintText(); $("ss-tsz-s").textContent = "Text size: " + window.SL_TS.name(v) + ". Saved."; changed("text-size"); }
+  $("ss-tsz").addEventListener("input", function (e) { var t = TS[+e.target.value]; if (t) pickText(t[0]); });
+  $("ss-text").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) pickText(b.dataset.v); });
+  $("ss-tsz-reset").addEventListener("click", function () { pickText(100); $("ss-tsz").focus(); });
+  $("ss-tsz-go").addEventListener("click", function () { selTab("display"); try { $("sl-tsz").scrollIntoView({ block: "center" }); } catch (e) {} $("ss-tsz").focus(); });
+  document.addEventListener("sl-text-size", function () { if ($("ss-tsz")) paintText(); });
   $("ss-fs").addEventListener("click", function () { var fb = document.getElementById("fs-btn"); if (fb) fb.click(); else try { if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (de.requestFullscreen || de.webkitRequestFullscreen).call(de); } catch (e) {} setTimeout(paint, 300); });
   ["fullscreenchange", "webkitfullscreenchange"].forEach(function (n) { document.addEventListener(n, paint); });
   $("ss-lang").addEventListener("click", function (e) { e.stopPropagation(); if (!window.SL_LANG) return; window.SL_LANG.open(e.currentTarget); var m = window.SL_LANG.menu; if (m) m.style.zIndex = "2300"; });
@@ -37166,7 +37317,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
   });
   $("ss-tour").addEventListener("click", function () { closeDlg(true); try { localStorage.removeItem("sl-tour-seen"); sessionStorage.removeItem("sl-tour-seen"); } catch (e) {} window.__slTourSeen = false; var t = document.getElementById("tour-replay"); if (t) setTimeout(function () { t.click(); }, 120); });
   if ($("ss-ck")) $("ss-ck").addEventListener("click", function () { window.SLC.manage(); });
-  $("ss-reset").addEventListener("click", function () { ["sl-bright-light", "sl-bright-dark", "sl-text-size", "sl-calm", "sl-sounds", "sl-open-theme"].forEach(function (k) { ls(k, null); }); ls("sl-news-off", "0"); applyAll(); paint(); changed("reset"); });
+  $("ss-reset").addEventListener("click", function () { if (window.SL_TS && textSize() !== 100) window.SL_TS.set(100); ["sl-bright-light", "sl-bright-dark", "sl-text-size", "sl-calm", "sl-sounds", "sl-open-theme"].forEach(function (k) { ls(k, null); }); ls("sl-news-off", "0"); applyAll(); paint(); changed("reset"); });
   var tab0 = null; try { tab0 = sessionStorage.getItem("sl-set-tab"); } catch (e) {} selTab(tab0 || "display");
   window.SL_OPEN_SETTINGS = function (tab) { if (typeof tab === "string") selTab(tab); paint(); showDlg(setDlg, setBtn); document.dispatchEvent(new CustomEvent("sl-settings-open", { detail: { panel: setDlg } })); };
   setBtn.addEventListener("click", window.SL_OPEN_SETTINGS);

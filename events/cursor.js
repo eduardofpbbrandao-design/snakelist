@@ -17,7 +17,7 @@
    moving and stops by itself (and when the tab is hidden). With "reduce motion" on, moving trails become a still glow
    and click effects a quick fade.
    Saved in this browser and, when signed in, in the account (prefs/{uid}.cursor, as 4 short strings - the Firestore
-   rule allows a map of at most 4 keys; the app's Click effect for everyone, window.SL_CLICKFX, is kept in p as "tap"). If a subscription ends, the normal pointer comes back; choices are kept.
+   rule allows a map of at most 4 keys; the app's Click effect for everyone, window.SL_CLICKFX, is kept in p as "tap", and its Text size, window.SL_TS, as "ts"). If a subscription ends, the normal pointer comes back; choices are kept.
    Christmas items stay hidden while the Christmas event isn't public (config.js xmasPublic). */
 (function () {
   "use strict";
@@ -658,6 +658,8 @@
   function saveAccount() {
     var u = EV.user(); if (!u || EV.testMode()) return;
     var tp = tapNow(); if (tp) pref.tap = tp;
+    // R61: the app's Text size (window.SL_TS, Settings > Display) rides along the same way, as "ts" (85/90/100/115/130)
+    try { if (window.SL_TS) pref.ts = String(window.SL_TS.get()); } catch (e) {}
     var data = { cursor: { v: 2, p: JSON.stringify(pref), presets: JSON.stringify(presets), u: JSON.stringify(unlocks) }, updated: EV.serverTimestamp() };
     EV.db().then(function (db) { return db.collection("prefs").doc(u.uid).set(data); }).catch(function () {});
   }
@@ -670,6 +672,7 @@
         if (c.v === 2) {
           pref = norm(JSON.parse(c.p || "{}"));
           if (typeof pref.tap === "string" && window.SL_CLICKFX) window.SL_CLICKFX.set(pref.tap, { fromAccount: true });
+          if (typeof pref.ts === "string" && window.SL_TS && +pref.ts !== window.SL_TS.get()) window.SL_TS.set(+pref.ts, { fromAccount: true });
           var ps = JSON.parse(c.presets || "[]"); if (Array.isArray(ps)) { var have = {}; presets.forEach(function (x) { have[x.name] = 1; }); ps.forEach(function (x) { if (x && x.name && !have[x.name]) presets.push(x); }); presets = presets.slice(0, MAXP); }
           var uu = JSON.parse(c.u || "{}"); Object.keys(uu || {}).forEach(function (k) { if (unlocks[k] == null) unlocks[k] = uu[k]; });
         } else if (c.colour) pref = norm({ colour: c.colour, effect: c.effect || "none" });
