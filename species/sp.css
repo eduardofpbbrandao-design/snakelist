@@ -503,3 +503,5 @@ body.sp-fg .fg-noph div,body.sp-fg .fg-fossil .sp-fossilfig div{padding-bottom:2
 body.sp-fg .sp-sec{padding-left:max(28px,calc((100% - 760px) / 2));padding-right:max(28px,calc((100% - 760px) / 2))}
 body.sp-fg .sp-sec p,body.sp-fg .sp-sec .sp-rcg,body.sp-fg .sp-sec .sp-sim,body.sp-fg .sp-fun,body.sp-fg .fg-gap,body.sp-fg .fg-size{max-width:none}
 }
+/* Text size Large / Extra Large (R61) */
+@media (min-width:900px){html.sl-ts-up body.sp-fg .fg-hero .sp-photo figcaption{max-width:min(340px,calc(100% - 24px))}}

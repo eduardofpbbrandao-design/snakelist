@@ -255,6 +255,89 @@ b.addEventListener('click',open);var ab=document.querySelector('.sp-anatbtn'),wa
 Object.keys(T).forEach(function(k){var seen=0;try{seen=localStorage.getItem('sl-new-seen-'+k)}catch(e){}if(V&&V<T[k].v+20&&!seen)d.classList.add('sl-new-'+k);
 document.addEventListener('click',function(e){if(!d.classList.contains('sl-new-'+k)||!e.target.closest||!e.target.closest(T[k].sel))return;try{localStorage.setItem('sl-new-seen-'+k,'1')}catch(x){}d.classList.remove('sl-new-'+k)},true)})})();
 
+// Text size (copied from the app by build_species.py)
+(function () {
+      if (window.SL_TS) return;
+      var D = document, de = D.documentElement, KEY = "sl-text-size", on = false, seen = typeof WeakSet == "function" ? new WeakSet() : null, tf = 1;
+      var STEPS = [[85, "Extra Small"], [90, "Small"], [100, "Medium"], [115, "Large"], [130, "Extra Large"]];
+      function get() { var v = 100; try { v = +(localStorage.getItem(KEY) || 100); } catch (e) {} return STEPS.some(function (s) { return s[0] === v; }) ? v : 100; }
+      function browserBase() {   // the browser's own default text size (its Settings > Appearance > Font size), 16px unless changed
+        try { var p = D.createElement("i"); p.style.cssText = "position:absolute;visibility:hidden;font-family:serif;font-size:medium"; (D.body || de).appendChild(p);
+          var b = parseFloat(getComputedStyle(p).fontSize); p.parentNode.removeChild(p); return b >= 6 && b <= 72 ? b : 16; } catch (e) { return 16; }
+      }
+      function fsVal(v) {
+        if (!v || v.indexOf("--sl-tf") >= 0) return "";
+        var m = /^\s*([\d.]+)px\s*$/.exec(v), n;
+        if (m) { n = +m[1]; if (!(n > 0) || n >= 36) return "";
+          return n >= 22 ? "calc(" + n + "px * (1 + (var(--sl-tf, 1) - 1) * .5))" : "max(" + Math.min(n, 10) + "px, " + n + "px * var(--sl-tf, 1))"; }
+        if (/rem/.test(v) && !/v(w|h|min|max)|%|var\(/.test(v)) return "calc(" + v + " * var(--sl-tfs, 1))";   // rem already follows the browser
+        return "";
+      }
+      function fix(rules) {
+        for (var i = 0; i < rules.length; i++) {
+          var r = rules[i], s = r.style;
+          if (s) {
+            var f = s.getPropertyValue("font-size"), nv = f && fsVal(f);
+            if (nv) s.setProperty("font-size", nv, s.getPropertyPriority("font-size"));
+            // a "font" shorthand with a variable in it (font: 600 18px/1.25 var(--sl-font-display)) keeps its size inside the shorthand
+            var sh = !f && s.getPropertyValue("font");
+            if (sh && sh.indexOf("var(") >= 0 && sh.indexOf("--sl-tf") < 0) {
+              var nsh = sh.replace(/(^|\s)([\d.]+px)(?:\/([\d.]+)px)?(?=[\s\/]|$)/, function (all, sp, sz, lhp) {
+                var z = fsVal(sz); return sp + (z || sz) + (lhp ? "/calc(" + lhp + "px * var(--sl-tf, 1))" : ""); });
+              if (nsh !== sh) s.setProperty("font", nsh, s.getPropertyPriority("font"));
+            }
+            var lh = s.getPropertyValue("line-height"), m = lh && /^\s*([\d.]+)px\s*$/.exec(lh);
+            if (m && +m[1] > 0 && +m[1] < 60) s.setProperty("line-height", "calc(" + m[1] + "px * var(--sl-tf, 1))", s.getPropertyPriority("line-height"));
+            // the design system's text sizes are variables (--ds-fs-ui: 14.5px, --sl-fs-body: 15px ...), used as font: 600 var(--ds-fs-ui) ...
+            for (var k = 0; k < s.length; k++) { var pn = s[k];
+              if (pn.charAt(0) === "-" && /^--(.*-)?fs(-|$)/.test(pn)) { var cv = fsVal(s.getPropertyValue(pn)); if (cv) s.setProperty(pn, cv, s.getPropertyPriority(pn)); } }
+          }
+          try { if (r.cssRules && r.cssRules.length) fix(r.cssRules); } catch (e) {}
+        }
+      }
+      function scan() {
+        var ss = D.styleSheets;
+        for (var i = 0; i < ss.length; i++) {
+          var sh = ss[i], rs = null;
+          if (seen && seen.has(sh)) continue;
+          try { rs = sh.cssRules; } catch (e) { if (seen) seen.add(sh); continue; }   // another site's sheet (fonts): nothing to do
+          if (!rs) continue;
+          if (seen) seen.add(sh);
+          fix(rs);
+        }
+      }
+      function start() {   // from now on every style sheet added later (lazy panels, events, Christmas) is rewritten as it arrives
+        if (on) return; on = true; scan();
+        if (window.MutationObserver) new MutationObserver(function (ms) {
+          for (var i = 0; i < ms.length; i++) { var t = ms[i].target, a = ms[i].addedNodes;
+            if (t.nodeName === "STYLE") return scan();
+            for (var j = 0; j < a.length; j++) if (a[j].nodeName === "STYLE" || a[j].nodeName === "LINK") return scan(); }
+        }).observe(de, { childList: true, subtree: true });
+        D.addEventListener("load", function (e) { if (e.target && e.target.nodeName === "LINK") scan(); }, true);
+        D.addEventListener("DOMContentLoaded", scan);
+        window.addEventListener("load", scan);
+      }
+      function apply() {
+        var v = get(), step = v / 100, base = browserBase();
+        tf = Math.max(.7, Math.min(3, step * base / 16));
+        de.style.setProperty("--sl-tf", String(+tf.toFixed(4))); de.style.setProperty("--sl-tfs", String(step));
+        if (v === 100) de.removeAttribute("data-sl-ts"); else de.setAttribute("data-sl-ts", String(v));
+        de.classList.toggle("sl-ts-up", v > 100);   // Large and Extra Large: rows that would scroll sideways wrap instead
+        if (Math.abs(tf - 1) > .001) start();
+      }
+      function name(v) { v = v == null ? get() : +v; for (var i = 0; i < STEPS.length; i++) if (STEPS[i][0] === v) return STEPS[i][1]; return "Medium"; }
+      function set(v, o) {
+        v = +v; if (!STEPS.some(function (s) { return s[0] === v; })) v = 100;
+        try { if (v === 100) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(v)); } catch (e) {}
+        apply();
+        try { D.dispatchEvent(new CustomEvent("sl-text-size", { detail: { size: v, fromAccount: !!(o && o.fromAccount) } })); } catch (e) {}
+        if (!(o && o.fromAccount)) { try { var C = window.SL_EVENTS && window.SL_EVENTS.cursor; if (C && C.syncTap) C.syncTap(); } catch (e) {} }
+        return v;
+      }
+      window.SL_TS = { get: get, set: set, steps: STEPS, apply: apply, name: name, factor: function () { return tf; } };
+      window.addEventListener("storage", function (e) { if (e.key === KEY) apply(); });   // changed in another tab
+      apply();
+    })();
 (function(){if(!document.documentElement.classList.contains('sl-pv-design'))return;[].forEach.call(document.querySelectorAll('#cy-v option[value=hl]'),function(o){o.textContent=o.textContent.replace(/^Harmless/,'Low risk')});var q=document.getElementById('cy-jq');if(q){q.type='search';q.placeholder='Go to another country\u2026'}})();
 // v5.78: the button under the mouse gets the class sl-hov (no look of its own any more - each button keeps its own hover). v5.93: the thin
 // light mint line that travels once round the border over 1.5 s, then fades (on hover, a tap and keyboard focus) is only on .sl-trace-on.
