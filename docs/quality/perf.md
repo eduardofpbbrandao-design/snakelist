@@ -123,3 +123,21 @@ compete with the page on a slow connection, and the main thread does less style/
   3. Split the DOMContentLoaded work (xmas `start()` and checklist `refresh()`) into separate tasks.
 - The `.tabs` 0.0486 shift remains.
 - I did not change the opening's design, its clip, or the hero's non-passive swipe handling.
+
+## Final measurement after all merges (8 Dec, quiet machine, same method: tools/perf/measure.js, median of 3)
+
+| | before (v6.97) | after (v6.98 test build) |
+|---|---|---|
+| phone FCP | 1972 ms | 2020 ms |
+| phone LCP | 3508 ms | 7544 ms |
+| phone usable | 24941 ms | 18773 ms |
+| phone CLS | 9.689 | 0.049 |
+| phone TBT | 4439 ms | 4758 ms |
+| desktop usable | 3012 ms | 3219 ms |
+| desktop CLS | 0.004 | 0.004 |
+
+Phone LCP got worse because of the licence rule, not the code: the LCP element is the opening photo, and the
+old first-visit photo (Asian Vine Snake, 45 KB at 1920 px) is hidden because it isn't CC0 / CC BY. Its replacement
+(Amazon Tree Boa, a detailed close-up) was 317 KB -> LCP 10.4 s. Re-encoded at WebP quality 55 (no visible
+difference at 1:1, `docs/evidence/perf-v698/hero-q55-compare.jpg`): 182 KB -> LCP 7.5 s. A lighter CC0 / CC BY
+opening photo would bring it lower. It downloads alongside the opening's 8 photo-wall pictures (~620 KB).
