@@ -33,6 +33,11 @@ Artifact tool's `files` maps ({published path: source path}), at most 250 files 
     more entry in `previews` (plus whatever its own files and head script need). Second: the events preview
     (events/ - countdown, Advent Calendar, seasonal achievements, subscription page, cursor), on unless --events off;
     tools/events_loader.js reads its switch through window.SL_PREVIEW_ON("events").
+  * --video-preview <mp4> [--video-poster <jpg>] (v6.98): Eduardo's PRIVATE preview of the SnakeList video, only in this
+    testing copy and only when the option is given ("DO NOT PUBLISH THE VIDEO BEFORE I APPROVE IT"). The mp4 (<= 15 MB, the
+    per-file limit) and poster are published as vp/ files; a labelled pill "Opening video preview (private)" (bottom
+    left) and a row in the Previews panel open a player (poster, controls, close, "Private preview - not published").
+    It never autoplays and does not touch the real opening. The website and the repo never get the video.
 """
 import base64, io, json, os, re, shutil, sys, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor
@@ -587,6 +592,124 @@ PREVIEWS_UI_JS = r"""
 })();
 """
 
+VIDEO_PREVIEW_JS = r"""
+(function () {
+  "use strict";
+  // Eduardo's private preview of the SnakeList video - this testing copy only (build_artifact.py --video-preview)
+  var V = __VP__;
+  var pill, box, vid, last, started = false, fromMemory;
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  var PLAY = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+  function build() {
+    box = el("div", "sl-vp-back"); box.hidden = true;
+    box.innerHTML = '<div class="sl-vp-box" role="dialog" aria-modal="true" aria-labelledby="sl-vp-t">' +
+      '<div class="sl-vp-top"><div><div class="sl-vp-t" id="sl-vp-t">SnakeList video &middot; preview</div>' +
+      '<div class="sl-vp-s"><span class="sl-vp-tag">Private preview &mdash; not published</span> ' + V.meta + '</div></div>' +
+      '<button type="button" class="sl-vp-x" aria-label="Close the video preview">&times;</button></div>' +
+      '<video class="sl-vp-v" controls playsinline preload="metadata"' + (V.poster ? ' poster="' + V.poster + '"' : "") + '></video>' +
+      '<p class="sl-vp-n">Only in this testing copy. It is not on snakelist.com and is not public until you approve it.</p></div>';
+    document.body.appendChild(box);
+    vid = box.querySelector("video");
+    var tried = false;
+    fromMemory = function (err) {
+      // the host won't stream the published file to a video element (error), or serves it without byte ranges so it
+      // can't be seeked: load it whole through fetch and play it from memory, keeping the place and play state
+      if (tried) return; tried = true;
+      var note = box.querySelector(".sl-vp-n"), was = note.textContent; note.textContent = "Loading the video (" + (V.mb || "a few") + " MB)...";
+      fetch(V.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+        var t = err ? 0 : vid.currentTime, play = !err && !vid.paused;
+        vid.src = URL.createObjectURL(b.type === "video/mp4" ? b : new Blob([b], { type: "video/mp4" }));
+        vid.addEventListener("loadedmetadata", function f() { vid.removeEventListener("loadedmetadata", f); try { if (t) vid.currentTime = t; } catch (e) {} if (play) vid.play().catch(function () {}); });
+        vid.load(); note.textContent = was;
+      }).catch(function () { note.textContent = err ? "The video could not be loaded here." : was; });
+    };
+    vid.addEventListener("error", function () { if (!/^blob:/.test(vid.currentSrc || "")) fromMemory(true); });
+    box.querySelector(".sl-vp-x").addEventListener("click", shut);
+    box.addEventListener("click", function (e) { if (e.target === box) shut(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box && !box.hidden) shut(); });
+  }
+  function open() {
+    if (!box) build();
+    last = document.activeElement;
+    if (!started) {
+      started = true;
+      // stream the file if the host answers byte ranges (seeking works); otherwise play it from memory
+      fetch(V.src, { headers: { Range: "bytes=0-1" } }).then(function (r) {
+        try { if (r.body && r.body.cancel) r.body.cancel(); } catch (e) {}
+        if (r.status === 206) vid.src = V.src; else fromMemory(true);
+      }, function () { vid.src = V.src; });
+    }
+    box.hidden = false; document.documentElement.classList.add("sl-vp-on");
+    if (pill) pill.hidden = true;
+    box.querySelector(".sl-vp-x").focus();
+  }
+  function shut() {
+    if (!box || box.hidden) return;
+    try { vid.pause(); } catch (e) {}
+    box.hidden = true; document.documentElement.classList.remove("sl-vp-on");
+    if (pill) pill.hidden = false;
+    if (last && last.focus) try { last.focus(); } catch (e) {}
+  }
+  window.SL_VIDEO_PREVIEW = { open: open, close: shut };
+  function go() {
+    if (document.getElementById("sl-vp-pill")) return;
+    pill = el("button", "sl-vp-pill", PLAY + "<span>Opening video preview <b>(private)</b></span>");
+    pill.type = "button"; pill.id = "sl-vp-pill"; pill.setAttribute("aria-haspopup", "dialog");
+    pill.addEventListener("click", open);
+    document.body.appendChild(pill);
+    // only on the first screen (the homepage hero), so it never sits over the checklist, bottom sheets or toasts further
+    // down (the Previews panel row is always there); and never over the hero photo's credit: just above it
+    var lift = function () {
+      var vh = window.innerHeight, b = window.innerWidth <= 600 ? 10 : 14, c = document.querySelector(".hero-sp");
+      var hm = document.querySelector(".hero-media"), hr = hm && hm.parentElement ? hm.parentElement.getBoundingClientRect() : null;
+      pill.classList.toggle("sl-vp-away", hr ? !(hr.height > 0 && hr.bottom > vh * 0.55) : (window.scrollY || 0) > vh * 0.45);
+      if (c && c.offsetParent !== null) {
+        var r = c.getBoundingClientRect(), pw = pill.getBoundingClientRect().width || 250;
+        if (r.top < vh && r.bottom > vh - 160 && r.left < b + pw + 8) b = Math.max(b, vh - r.top + 10);
+      }
+      pill.style.bottom = b + "px";
+    };
+    lift(); window.addEventListener("scroll", lift, { passive: true }); window.addEventListener("resize", lift); setInterval(lift, 1500);
+    // ...and a row in the Previews panel (made by the previews script)
+    var n = 0, t = setInterval(function () {
+      var pop = document.querySelector(".sl-art-prev-pop");
+      if (pop && !pop.querySelector(".sl-vp-row")) {
+        var r = el("div", "sl-art-prev-row sl-vp-row", '<div><b>Opening video (private)</b><small>The SnakeList video, for you to check - not published</small></div>' +
+          '<button type="button" class="sl-art-prev-sw sl-vp-play">Play</button>');
+        var h = pop.querySelectorAll(".sl-art-prev-h")[1]; pop.insertBefore(r, h || pop.lastChild);
+        r.querySelector("button").addEventListener("click", function (e) { e.stopPropagation(); pop.hidden = true; open(); });
+      }
+      if (pop || ++n > 40) clearInterval(t);
+    }, 250);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+"""
+
+VIDEO_PREVIEW_CSS = """
+.sl-vp-pill { position: fixed; left: 14px; bottom: 14px; z-index: 9300; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 11px;
+  border-radius: 999px; border: 1px dashed rgba(255, 255, 255, .55); background: rgba(20, 52, 34, .92); color: #fff; font: 500 13px/1.2 'Inter', sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25); cursor: pointer; max-width: calc(100vw - 28px); }
+.sl-vp-pill b { font-weight: 600; color: #f3d27a; }
+.sl-vp-pill svg { flex: none; }
+.sl-vp-pill[hidden], .sl-vp-back[hidden] { display: none; }
+.sl-vp-pill { transition: opacity .2s; }
+.sl-vp-pill.sl-vp-away { opacity: 0; pointer-events: none; visibility: hidden; }
+.sl-vp-pill:focus-visible, .sl-vp-x:focus-visible { outline: 2px solid #f3d27a; outline-offset: 2px; }
+.sl-vp-back { position: fixed; inset: 0; z-index: 9600; background: rgba(6, 16, 10, .78); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.sl-vp-box { width: min(960px, 100%); max-height: 100%; overflow: auto; background: #10261a; color: #eef4ef; border-radius: 16px; padding: 14px; box-sizing: border-box;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5); font: 14px/1.4 'Inter', sans-serif; }
+.sl-vp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sl-vp-t { font-weight: 700; font-size: 16px; }
+.sl-vp-s { font-size: 12px; opacity: .85; margin-top: 4px; }
+.sl-vp-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #f3d27a; color: #2b2410; font-weight: 700; margin-right: 6px; }
+.sl-vp-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.sl-vp-v { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; background: #000; border-radius: 10px; }
+.sl-vp-n { margin: 10px 2px 0; font-size: 12px; opacity: .7; }
+html.sl-vp-on { overflow: hidden; }
+@media (max-width: 600px) { .sl-vp-pill { left: 10px; bottom: 10px; font-size: 12px; padding: 8px 12px 8px 10px; } .sl-vp-box { padding: 10px; } .sl-vp-t { font-size: 15px; } }
+"""
+
 PREVIEWS_CSS = """
 .sl-art-prev-btn { display: inline-flex; align-items: center; gap: 7px; font: 500 13px 'Inter', sans-serif; padding: 8px 13px; border-radius: 8px;
   border: 1px dashed var(--border, #c9d6c6); background: var(--surface, #fff); color: var(--text, #1d2b22); cursor: pointer; white-space: nowrap; }
@@ -909,7 +1032,7 @@ def pack_obs_photos(cache, out, obs, rows_, put, log):
 
 
 
-def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE, offline=False, log=print):
+def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE, offline=False, log=print, video_preview=None, video_poster=None):
     t0 = time.time()
     src_path = os.path.join(ROOT, "snakelist-synced.html")
     html = open(src_path, encoding="utf-8").read()
@@ -1184,6 +1307,25 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         inject += "<script>" + loader.replace("__ROOT__", 'new URL("./",location.href).href').replace("__EVV__", '"%s"' % evv) + "</script>\n"
     if previews:
         inject += "<script>" + PREVIEWS_UI_JS + "</script>\n<style>" + PREVIEWS_CSS + "</style>\n"
+    if video_preview:
+        # Eduardo's PRIVATE video preview: only when --video-preview is given (never on the website / in the repo)
+        vb = os.path.getsize(video_preview)
+        assert video_preview.lower().endswith(".mp4") and vb <= 15_000_000, ("video preview must be an .mp4 of at most 15 MB", vb)
+        put("vp/snakelist-video-preview.mp4", src=video_preview)
+        vp = {"src": "vp/snakelist-video-preview.mp4", "poster": None, "meta": ""}
+        if video_poster:
+            put("vp/snakelist-video-poster.jpg", src=video_poster)
+            vp["poster"] = "vp/snakelist-video-poster.jpg"
+        try:
+            import subprocess
+            d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video_preview],
+                                     capture_output=True, text=True).stdout.strip())
+            vp["meta"] = "%d:%02d &middot; %.1f MB" % (int(round(d)) // 60, int(round(d)) % 60, vb / 1e6)
+            vp["mb"] = "%.1f" % (vb / 1e6)
+        except Exception:  # noqa: BLE001 - the length label is optional
+            pass
+        inject += "<script>" + VIDEO_PREVIEW_JS.replace("__VP__", compact(vp)) + "</script>\n<style>" + VIDEO_PREVIEW_CSS + "</style>\n"
+        log("  video preview (private): %s, %.1f MB" % (vp["src"], vb / 1e6))
     m = re.match(r"\s*<title>[^<]*</title>\n?", html)
     at = m.end() if m else 0
     html = html[:at] + inject + html[at:]
@@ -1229,8 +1371,11 @@ if __name__ == "__main__" and "--fetch-only" not in sys.argv:
     ap.add_argument("--events", choices=("on", "off"), default="on", help="the events preview's starting state (the viewer can switch it)")
     ap.add_argument("--cache", default=DEFAULT_CACHE)
     ap.add_argument("--offline", action="store_true", help="use only what's in the download cache")
+    ap.add_argument("--video-preview", help="PRIVATE: an .mp4 (<= 15 MB) shown behind an 'Opening video preview (private)' button in this testing copy only")
+    ap.add_argument("--video-poster", help="poster .jpg for --video-preview")
     a = ap.parse_args()
-    build(os.path.abspath(a.out), christmas_default=a.christmas == "on", events_default=a.events == "on", cache=a.cache, offline=a.offline)
+    build(os.path.abspath(a.out), christmas_default=a.christmas == "on", events_default=a.events == "on", cache=a.cache, offline=a.offline,
+          video_preview=a.video_preview and os.path.abspath(a.video_preview), video_poster=a.video_poster and os.path.abspath(a.video_poster))
 
 
 if __name__ == "__main__" and "--fetch-only" in sys.argv:
