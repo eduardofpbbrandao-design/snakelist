@@ -517,3 +517,70 @@ Eduardo: "the cabin is too realistic and 3d should look good so the cabin should
 |---|---|---|---|
 | X1 | "Snakelist should snow everywhere so on the left and right, top all except the actual panels and buttons" | DONE v6.78: the two side strips became one fixed whole-screen snow canvas behind the page content (z-index -1), so flakes fall in every gap (left, right, top) and never over panels or buttons. Light mode keeps the green rim on flakes (pre-rendered, no CSS filter). Perf (emulated iPad Pro, CPU x4, A/B vs v6.77, noisy): first try was heavier (idle ~43 vs ~36 ms); after fewer flakes on touch (.45), half-resolution canvas on touch, 30fps and pausing while scrolling it measured on par (idle 32.1/37.0 vs 32.5/38.5; scroll 33.4/50.5 vs 41.3/39.5). Screenshots desktop light/dark + phone checked; tests/mobile.js ALL PASSED on the new build. | tools/christmas/xmas.js, xmas.css |
 | X2 | v6.78 release (map M10-M11, click effect S1-S4, poor connection S5-S6, snow X1) | version + NEWS + version.json updated; see test results in the commit / reply | snakelist-synced.html, index.html |
+
+## 8 Dec 2026 - REQUEST INBOX (every item Eduardo sent on 8 Dec, so nothing is forgotten)
+
+Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, Cabin, species pages, sightings, All About Snakes, achievements / About SnakeList, New Year, video, events / seasonal logos).
+"Who" = the helper doing it (each helper also writes its own detailed rows in its section below). Status words: TO DO, IN PROGRESS, BUILT (not live yet), LIVE vX, PARTLY, NOT DONE (reason).
+
+| # | Request (Eduardo's words, shortened) | Who | Status |
+|---|---|---|---|
+| R1 | "don't let the snow ever go on top of buttons covering them" | main | BUILT: the whole-page snow leaves a gap behind every button/link/tab (measured: 0 snow pixels behind buttons at 1400/1024/390 px) |
+| R2 | "make the opening not refresh during it" | home helper | IN PROGRESS |
+| R3 | Settings: always start from the opening or from the photo, with a test | home helper | IN PROGRESS |
+| R4 | A filter button's clicked colour should be its colour always | home helper | IN PROGRESS |
+| R5 | New species always say when found | home helper | IN PROGRESS |
+| R6 | No pop-up effect on species filters / filter buttons | home helper | IN PROGRESS |
+| R7 | Species photos open right away when clicked | species helper | IN PROGRESS |
+| R8 | Species page panel: "3D" not "Explore in 3D"; Want to see as a star on the picture like the homepage | species helper | IN PROGRESS |
+| R9 | Species pages: sentences centred; the info panel next to the image, not on top | species helper | IN PROGRESS |
+| R10 | No photo -> button to send a photo to the creator | species helper | IN PROGRESS |
+| R11 | Opening a present: shaking sound, then click/drag 3 times | cabin helper | IN PROGRESS |
+| R12 | Christmas Cabin rebuilt in a stylized 3D game look (long spec) | cabin helper | IN PROGRESS |
+| R13 | Fullscreen in the Cabin | cabin helper | IN PROGRESS |
+| R14 | 3D map: sightings as markers, not dots; 3D map less laggy | map helper | IN PROGRESS |
+| R15 | Look around (zoom/pan) when you click a species photo | species helper | IN PROGRESS |
+| R16 | Sighting panel wider/bigger on laptops and computers (keep phone one) | map helper | IN PROGRESS |
+| R17 | Sightings a tab instead of a button | sightings helper (+ map) | TO DO (wave 2) |
+| R18 | "countdown on the left side not center" | main | BUILT: on wider screens the clock now sits under the title on the left (like phones) |
+| R19 | Species pages completely redesigned (long spec) - 5 example species first, then all | species helper | IN PROGRESS (5 examples) |
+| R20 | Pop-up effect of the buttons below the countdown much smaller | main | BUILT: 1 px lift, no growing |
+| R21 | Map sightings switch -> just a button | map helper | IN PROGRESS |
+| R22 | Map buttons (Bookmarks etc.) with a border like the Filters button | map helper | IN PROGRESS |
+| R23 | Map Filters = the new homepage filters; "See it in spot" shows exactly where the photo was taken | map helper | IN PROGRESS |
+| R24 | Favourite button on sighting cards (and homepage) -> Favourite sightings in the Sightings tab | sightings helper | TO DO (wave 2) |
+| R25 | Sightings tab with its own tabs: map sightings, favourites, SnakeList community sightings, My sightings with a posting form + photo from gallery | sightings helper | TO DO (wave 2) |
+| R26 | Mark seen / See more info / 3D buttons less tall | species helper | IN PROGRESS |
+| R27 | 3D: the view must not move with the snake when the user doesn't move ("told you 5 times") | 3D helper | TO DO (wave 2) |
+| R28 | 3D snakes more realistic per species: head shape, scale size... | 3D helper | TO DO (wave 2) |
+| R29 | 3D fullscreen button bigger | 3D helper | TO DO (wave 2) |
+| R30 | The panel at the top of the map also in the 3D panel | map / 3D helper | IN PROGRESS (map helper checks meaning) |
+| R31 | 3D anatomy: fewer labels when zoomed in; "Head parts" not "Head: its parts"; bigger explanation panel | 3D helper | TO DO (wave 2) |
+| R32 | A page about snakes and everything about snakes: "ALL ABOUT SNAKES" (long spec) | encyclopedia helper | TO DO (wave 2) |
+| R33 | Complete sightings system: own SnakeList sightings + iNaturalist, verification states, journal, privacy, community map (long spec, phases 1-4) | sightings helper | TO DO (wave 2) |
+| R34 | Map country click -> "See more info" button -> that country's page | map helper | IN PROGRESS |
+| R35 | Modes that don't go together hide each other (e.g. Sightings vs Near me), everywhere | map helper | IN PROGRESS |
+| R36 | Map "See near me" doesn't scroll you down to the panel | map helper | IN PROGRESS |
+| R37 | Bookmark in the map with the checklist -> say "go to the checklist to add" instead of nothing | map helper | IN PROGRESS |
+| R38 | Bookmarks button at the top right bigger in the checklist | home helper | IN PROGRESS |
+| R39 | Search: no auto-doing things (Tab hint like Google); search countries/states/cities/people/places = same results as filters; truer answers | home helper | IN PROGRESS |
+| R40 | Christmas Cabin button below the countdown uses the Cabin's tree logo | main | BUILT |
+| R41 | Christmas lights on top of the countdown | main | BUILT: coloured bulb string, a few twinkle (still with reduced motion) |
+| R42 | Clicking the countdown: those lights replace the top lights; presents bigger and more; clicking them -> Cabin to open an Easter-egg present | main + cabin helper | BUILT (Events window part); Cabin surprise present: cabin helper |
+| R43 | Secret SnakeList Easter eggs around the site; find them all -> a really good award | achievements helper | TO DO (wave 2) |
+| R44 | Opened presents appear unwrapped | cabin helper | IN PROGRESS |
+| R45 | Achievements rebuilt from scratch (long spec), keep all earned data | achievements helper | TO DO (wave 2) |
+| R46 | About SnakeList page completely rebuilt (long spec): story, real timeline from git, before/after, features, numbers, behind the scenes, sources, mission, creator, what's next | about helper | TO DO (wave 2) |
+| R47 | A Trophies place: every event you've been in, click one -> the awards you got | achievements helper | TO DO (wave 2) |
+| R48 | New Year 2026-27 completely redesigned (stylized 3D Midnight Observatory, party hat "HAPPY NEW YEAR!" on the logo snake) | new year helper | IN PROGRESS |
+| R49 | The SnakeList video: real 60-90 s MP4 private preview; NOT published until Eduardo approves | video helper | IN PROGRESS |
+| R50 | One seasonal events system + an Events calendar (LIVE / COMING SOON / PREVIEW / ENDED) | events helper | TO DO (wave 2) |
+| R51 | Three Kings Day, 6 Jan 2027 (small) | events helper | TO DO (wave 2) |
+| R52 | Lunar New Year, Feb 2027 - Year of the Goat/Sheep, not the Snake (small) | events helper | TO DO (wave 2) |
+| R53 | Carnival 2027 (real dates; small) | events helper | TO DO (wave 2) |
+| R54 | St. Patrick's Day, 17 Mar 2027 - legend vs no native snakes in Ireland (small) | events helper | TO DO (wave 2) |
+| R55 | Easter 2027 (real date; spring / egg-laying snakes; small) | events helper | TO DO (wave 2) |
+| R56 | SnakeList Anniversary: plan + config only (verify the real launch date from git) | events helper | TO DO (wave 2) |
+| R57 | The small festivals smaller than Christmas | events helper | TO DO (wave 2) |
+| R58 | A special logo for EVERY festival (Christmas, New Year, Three Kings, Lunar New Year, Carnival, St Patrick's, Easter, Anniversary), one reusable logo system, auto dates (Europe/Lisbon), previews, keep the S + check + name | logo helper | TO DO (wave 2) |
+| R59 | "Make a checklist to not forget what I send" | main | DONE: this table |

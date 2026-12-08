@@ -952,8 +952,23 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       g.globalAlpha = f.a; g.drawImage(im.c, x - im.s, f.y - im.s);
     }
     g.globalAlpha = 1;
+    // (v6.79, Eduardo: "don't let the snow ever go on top of buttons covering them") the whole-screen snow is behind the page,
+    // but it showed through see-through buttons (tabs, chips, filter buttons): no snow is left where a button, link or box
+    // you can press is - their places are kept in page coordinates, so they follow the page while it scrolls
+    if (S.holes) { var hs = S.holes, sy = window.scrollY - S.holesY;
+      for (var j = 0; j < hs.length; j += 4) { var hy = hs[j + 1] - sy; if (hy > h || hy + hs[j + 3] < 0) continue; g.clearRect(hs[j], hy, hs[j + 2], hs[j + 3]); } }
   }
-  // (v6.78) the whole-screen snow holds still while the page scrolls, so the scroll gets the device's full attention
+  var HOLES = 'button, a[href], input, select, textarea, summary, label, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [tabindex="0"]';
+  function measureHoles(S) {
+    var out = [], els = D.querySelectorAll(HOLES), vh = S.h, vw = S.w;
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.width < 1 || r.height < 1 || r.bottom < -40 || r.top > vh + 40 || r.right < 0 || r.left > vw) continue;
+      out.push(r.left - 3, r.top - 3, r.width + 6, r.height + 6);
+    }
+    S.holes = out; S.holesY = window.scrollY; S.holesAt = performance.now();
+  }
+  // (v6.78) the whole-screen snow holds still while the page scrolls (v6.79: only its button gaps move with the page)
   var lastScrollAt = -1e9;
   function frame(now) {
     raf = 0;
@@ -967,10 +982,15 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       if (!S.w) size(S); any = true;
       // (v6.78) the snow over the whole screen is drawn every other frame (30 a second is plenty for falling snow, and halves
       // what it costs a tablet); its flakes still move by all the time that has passed
-      if (S.fixed) { S.acc = (S.acc || 0) + dt; if ((S.k = !S.k) || now - lastScrollAt < 180) continue; draw(S, S.acc); S.acc = 0; } else draw(S, dt); }
+      if (S.fixed) { S.acc = (S.acc || 0) + dt; if ((S.k = !S.k)) continue;
+        // (v6.79) while the page scrolls the flakes hold still but the gaps for the buttons move with the page; the buttons'
+        // places are measured again a few times a second (and right after a scroll), never on every frame
+        var scrolling = now - lastScrollAt < 180;
+        if (!S.holesAt || now - S.holesAt > (scrolling ? 300 : 1000) || (!scrolling && S.holesAt < lastScrollAt)) measureHoles(S);
+        if (scrolling) draw(S, 0); else { draw(S, S.acc); S.acc = 0; } } else draw(S, dt); }
     if (any && !D.hidden && !still()) raf = requestAnimationFrame(frame); else last = 0;
   }
-  function kick() { if (!raf && !still() && !D.hidden) { last = 0; raf = requestAnimationFrame(frame); } else if (still()) snows.forEach(function (S) { draw(S, 0); }); }
+  function kick() { if (!raf && !still() && !D.hidden) { last = 0; raf = requestAnimationFrame(frame); } else if (still()) snows.forEach(function (S) { if (S.fixed && S.w) measureHoles(S); draw(S, 0); }); }
   XM.kickSnow = kick;
   D.addEventListener("visibilitychange", kick);
   if (RM.addEventListener) RM.addEventListener("change", kick);
@@ -1047,7 +1067,7 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
     sideH.forEach(function (h) {
       var S = h.__S; if (!S || !S.w || S.off) return; var H = S.h + 24;
       for (var i = 0; i < S.fl.length; i++) { var f = S.fl[i]; f.y -= d * (0.8 + 0.2 * f.z); f.y = ((f.y + 12) % H + H) % H - 12; }
-      if (still()) draw(S, 0);
+      if (still()) { if (!S.holesAt || performance.now() - S.holesAt > 300) measureHoles(S); draw(S, 0); }
     });
   }
   var sideT = 0; window.addEventListener("resize", function () { clearTimeout(sideT); sideT = setTimeout(sideMeasure, 250); });

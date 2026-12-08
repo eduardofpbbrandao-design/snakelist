@@ -132,7 +132,7 @@
     [[14, 31], [40, 38], [64, 35], [92, 27], [118, 22], [142, 16]].forEach(function (p) {
       lights += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="url(#sl-ev-glow)"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.1" fill="#fff3cf"/>';
     });
-    return '<g' + (flip ? ' transform="translate(1000 0) scale(-1 1)"' : "") + ">" + g + lights + "</g>";
+    return '<g' + (flip ? ' transform="translate(1000 0) scale(-1 1)"' : "") + ">" + g + "</g>";   // v6.79: its fairy lights gave way to the bulb string
   }
   /* small wrapped presents resting on a bottom edge (Eduardo, 1 Dec 2026: "presents along the bottom of the countdown";
      F30, 2 Dec 2026: "make the presents on the countdown look better"). Each present is a little box seen a touch from
@@ -189,17 +189,42 @@
     });
     return '<svg class="' + cls + '" viewBox="0 0 ' + w + ' 40" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">' + svg + "</svg>";
   }
-  var heroGifts = null, boxGifts = null;
+  /* v6.79 (Eduardo: "there should be festival lights of christmas lights on top of the countdown. and when you click the
+     countdown the lights at the top should be replaced with those lights"): a string of big old-fashioned coloured
+     Christmas bulbs on a dark wire, sagging between hooks along the top edge. One drawing, used on the countdown box and
+     across the top of the Events window; a few bulbs softly twinkle (CSS opacity only; still with reduced motion / Calm). */
+  var BULBC = ["#E5383B", "#F4C247", "#3DBE6E", "#4B8FE8", "#F08A2E"];
+  function bulbs(cls, w, gap) {
+    var f = function (v) { return Math.round(v * 10) / 10; }, sag = 9, d = "M0 3", b = "", n = 0, id = cls.replace(/[^a-z]/g, "");
+    for (var x = 0; x < w; x += gap) d += "Q" + f(x + gap / 2) + " " + (3 + sag * 2) + " " + f(x + gap) + " 3";
+    for (var x2 = gap / 4; x2 < w; x2 += gap / 2) {
+      var t = ((x2 % gap) / gap), y = 3 + sag * 2 * 2 * t * (1 - t) * 1, c = BULBC[n % BULBC.length], tw = n % 3 === 1 ? " tw" : n % 3 === 2 ? " tw tw2" : "";
+      var a = (t - .5) * 26;   // each bulb hangs square to the wire
+      b += '<g transform="translate(' + f(x2) + " " + f(y) + ") rotate(" + f(a) + ')">' +
+        '<circle class="gl' + tw + '" cx="0" cy="8" r="9" fill="url(#' + id + "g" + (n % BULBC.length) + ')"/>' +
+        '<rect x="-2" y="-1" width="4" height="4" rx="1" fill="#3b3a2c"/>' +
+        '<path d="M0 2.6c3.1 0 4.2 3.6 4.2 6.2S2.2 14 0 14-4.2 11.4-4.2 8.8 -3.1 2.6 0 2.6z" fill="' + c + '"/>' +
+        '<path d="M-1.6 5.2c-.9 1-1.2 2.6-1 4" stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none" stroke-linecap="round"/></g>';
+      n++;
+    }
+    var defs = "<defs>" + BULBC.map(function (c, i) { return '<radialGradient id="' + id + "g" + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".75"/><stop offset=".45" stop-color="' + c + '" stop-opacity=".25"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'; }).join("") + "</defs>";
+    return '<svg class="' + cls + '" viewBox="0 -2 ' + w + ' 34" preserveAspectRatio="xMinYMin slice" aria-hidden="true" focusable="false">' + defs +
+      '<path d="' + d + '" stroke="#1d2a1f" stroke-width="1.3" fill="none" opacity=".85"/>' + b + "</svg>";
+  }
+  var heroGifts = null, boxGifts = null, bannerBulbs = null, topBulbs = null;
   // [x, width, height, depth, colour, rests on, no bow (something rests on it)]
   function heroGiftsSvg() {
-    return heroGifts || (heroGifts = gifts("sl-ev-gifts", 600, [
-      // the left pile
-      [10, 30, 20, 8, "r", null, 1], [12, 18, 12, 6, "o", 0], [44, 18, 13, 6, "w"], [64, 22, 25, 7, "G"], [90, 14, 10, 5, "o"],
-      // the right pile
-      [488, 14, 10, 5, "w"], [505, 24, 17, 7, "o", null, 1], [507, 15, 11, 5, "R", 6], [533, 30, 22, 8, "g"], [567, 18, 14, 6, "R"]]) +
-      // (narrow screens: smaller piles in a narrower row, so they keep their size)
-      gifts("sl-ev-gifts sl-ev-gifts-n", 320, [[6, 26, 17, 7, "r", null, 1], [8, 16, 11, 5, "o", 0], [36, 16, 12, 5, "w"], [56, 18, 22, 6, "G"],
-        [242, 14, 10, 5, "w"], [259, 26, 19, 7, "o", null, 1], [262, 15, 11, 5, "R", 5], [290, 20, 14, 6, "g"]]));
+    // v6.79 (Eduardo: "the presents should be bigger with more presents too and if you click them it sends you to the cabin
+    // where you could open a present"): bigger piles with more presents (a narrower drawing shown taller), and each pile is
+    // a button that takes you to the Christmas Cabin, where a surprise present waits (cabin.js: "countdown" surprise)
+    var L = [[4, 34, 26, 9, "r", null, 1], [8, 20, 14, 7, "o", 0], [44, 22, 18, 7, "G", null, 1], [47, 13, 9, 5, "w", 2], [72, 26, 22, 8, "w"], [104, 17, 12, 6, "R"], [124, 12, 8, 5, "g"]],
+        R = [[268, 12, 8, 5, "o"], [284, 18, 13, 6, "g"], [306, 28, 24, 9, "R", null, 1], [310, 16, 11, 6, "o", 2], [342, 20, 15, 7, "w"], [366, 32, 21, 8, "G", null, 1], [372, 18, 12, 6, "r", 5]];
+    var Ln = [[2, 26, 20, 7, "r", null, 1], [5, 15, 11, 5, "o", 0], [32, 18, 14, 6, "G"], [54, 12, 8, 4, "w"]],
+        Rn = [[188, 12, 8, 4, "o"], [203, 18, 13, 6, "g"], [224, 26, 20, 7, "R", null, 1], [228, 14, 10, 5, "w", 2]];
+    var btn = function (side, html) { return '<button type="button" class="sl-ev-giftpile sl-ev-gp-' + side + '" data-go="cabin-surprise" aria-label="Presents - open a surprise present in the Christmas Cabin">' + html + "</button>"; };
+    return heroGifts || (heroGifts =
+      '<div class="sl-ev-giftrow">' + btn("l", gifts("sl-ev-gifts", 140, L)) + btn("r", gifts("sl-ev-gifts", 140, R.map(function (g) { var c = g.slice(); c[0] -= 266; return c; }))) + "</div>" +
+      '<div class="sl-ev-giftrow sl-ev-giftrow-n">' + btn("l", gifts("sl-ev-gifts", 80, Ln)) + btn("r", gifts("sl-ev-gifts", 80, Rn.map(function (g) { var c = g.slice(); c[0] -= 187; return c; }))) + "</div>");
   }
   function boxGiftsSvg() { return boxGifts || (boxGifts = gifts("sl-ev-b-gifts", 110, [[4, 26, 18, 7, "r", null, 1], [7, 15, 11, 5, "o", 0], [36, 16, 13, 5, "w"], [56, 20, 26, 7, "G"], [82, 16, 10, 5, "o"]])); }
   function frame() {
@@ -210,7 +235,7 @@
     var flakes = "", r = 3;
     for (var i = 0; i < 14; i++) { r = (r * 9301 + 49297) % 233280; var q = r / 233280;
       flakes += '<i style="left:' + (4 + q * 92).toFixed(1) + "%;animation-duration:" + (11 + (i % 5) * 2.3).toFixed(1) + "s;animation-delay:-" + (q * 14).toFixed(1) + "s;--z:" + (.5 + (i % 3) * .25) + '"></i>'; }
-    return '<div class="sl-ev-fx" aria-hidden="true">' + frameSvg + '<div class="sl-ev-flakes">' + flakes + "</div></div>";
+    return '<div class="sl-ev-fx" aria-hidden="true">' + frameSvg + (topBulbs || (topBulbs = bulbs("sl-ev-bulbs-top", 1000, 110))) + '<div class="sl-ev-flakes">' + flakes + "</div></div>";
   }
 
   /* ---------------- the homepage banner ---------------- */
@@ -232,7 +257,7 @@
       '<span class="sl-ev-b-right"><span class="sl-ev-b-lab">' + esc(st.label) + "</span>" + clockHtml(st.left, "sl-ev-mini") +
       '<span class="sl-ev-b-when">' + esc(whenShort(st.target)) + "</span>" +
       '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>" +
-      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (ev.theme === "xmas" ? boxGiftsSvg() : "");  // (v6.55) no red dot in the corner - Eduardo asked to delete it
+      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (ev.theme === "xmas" ? boxGiftsSvg() + (bannerBulbs || (bannerBulbs = bulbs("sl-ev-bulbs", 1000, 96))) : "");  // (v6.55) no red dot in the corner - Eduardo asked to delete it
   }
   // v6.50 (Eduardo: "the filter buttons are in the sky"): the box goes into the page only once events.css has arrived. The
   // scripts can run before it, and the box was then put in unstyled for a moment and grew to its real size afterwards - the
@@ -301,7 +326,7 @@
     if (key === xnKey) return; xnKey = key;
     XN.innerHTML = '<button type="button" class="sl-ev-xn' + (ready ? " is-hot" : "") + '" data-xnav="advent">' + ic("door", 15) + '<span class="xn-l">' + esc(adv) + '</span><span class="xn-s">' + esc(advS) + "</span></button>" +
       (T ? '<button type="button" class="sl-ev-xn' + (T.ready ? " is-hot" : "") + '" data-xnav="tasks">' + ic("gift", 15) + "<span><i class=\"xn-l\">Christmas t</i><i class=\"xn-s\">T</i>asks <b>" + esc(tk).replace(" to play", "<i class=\"xn-l\"> to play</i>") + "</b></span></button>" : "") +
-      (window.XM && XM.cabin ? '<button type="button" class="sl-ev-xn" data-xnav="cabin">' + ic("flame", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>" : "");
+      (window.XM && XM.cabin ? '<button type="button" class="sl-ev-xn" data-xnav="cabin">' + ic("cabintree", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>" : "");
   }
   // returns true when minimised (the banner itself needn't be drawn)
   function pubWrap(tabs, st) {
@@ -385,7 +410,7 @@
     var h = '<section class="sl-ev-inside" aria-label="Inside the event"><h3 class="sl-ev-h3 sl-ev-inside-h">Inside the event</h3><div class="sl-ev-tiles">' +
       '<button type="button" class="sl-ev-tile is-advent" data-go="advent"><span class="sl-ev-tile-ic">' + ic("door", 22) + "</span>" +
       "<span class=\"sl-ev-tile-t\"><b>Advent Calendar</b><small>" + N + " doors, one a day · " + n + " of " + N + " covered</small><em>" + esc(aSub) + "</em></span>" + ic("arrow", 16) + "</button>" +
-      (cabin ? '<button type="button" class="sl-ev-tile is-cabin" data-go="cabin"><span class="sl-ev-tile-ic">' + ic("flame", 22) + "</span>" +
+      (cabin ? '<button type="button" class="sl-ev-tile is-cabin" data-go="cabin"><span class="sl-ev-tile-ic">' + ic("cabintree", 22) + "</span>" +
         "<span class=\"sl-ev-tile-t\"><b>Christmas Cabin</b><small>Decorate the tree, keep the fire going, open task presents</small><em>Your cosy room</em></span>" + ic("arrow", 16) + "</button>" : "") +
       "</div>";
     if (gp) h += '<button type="button" class="sl-ev-rbox sl-ev-legendary sl-ev-gpmini ' + (s.complete ? "is-done" : n ? "is-progress" : "is-locked") + '" data-go="advent">' +
@@ -426,6 +451,9 @@
       var w = g.getAttribute("data-go");
       if (w === "advent") { var go = EV.xmasOpener(); if (go) go(); }
       if (w === "cabin" && window.XM && XM.cabin) { P.close(); XM.cabin.open(true); }
+      // v6.79: the presents in the Events window lead to a surprise present in the Cabin (an Easter egg; the Cabin shows it)
+      if (w === "cabin-surprise" && window.XM && XM.cabin) { try { sessionStorage.setItem("sl-cabin-surprise", "countdown"); } catch (er) {} P.close(); XM.cabin.open(true);
+        try { window.dispatchEvent(new CustomEvent("sl:cabin-surprise", { detail: { from: "countdown" } })); } catch (er) {} }
       if (w === "subscribe" && EV.subscribe) EV.subscribe.open();
       if (w === "cursor" && EV.cursor) EV.cursor.open();
       if (w === "ach") { P.close(); if (window.SL_openAch) window.SL_openAch(); setTimeout(function () { var s = D.getElementById("sl-ev-ach"); if (s) s.scrollIntoView({ block: "start" }); }, 80); }

@@ -382,6 +382,8 @@
   var I = {
     door: '<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14 12h.01"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    // v6.79: the Christmas Cabin's own logo (the same tree as its tab), for the Cabin button below the countdown
+    cabintree: '<path d="M12 2.5l3.6 5.2h-2.1l3.9 5.3h-2.3l4.4 5.8H4.5l4.4-5.8H6.6l3.9-5.3H8.4z" fill="currentColor" stroke="none"/><rect x="10.7" y="18.8" width="2.6" height="3" rx=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="2.4" r="1.3" fill="#D8B76A" stroke="none"/>',
     flame: '<path d="M12 3c2 3 6 5.5 6 10a6 6 0 0 1-12 0c0-2.5 1.2-4 2.5-5 0 2 1 3 2.2 3.2C10 8.5 11 5.5 12 3z"/>',
     gift: '<rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S12 8 12 8zm0 0c2-4 6-4 6-1.5S12 8 12 8z"/>',
     gem: '<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M12 20 8 9l4-5 4 5z"/>',

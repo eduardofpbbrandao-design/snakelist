@@ -1252,10 +1252,12 @@ html.sl-calm .sl-ev-dlg .sl-achbox, html.sl-calm .xm-panel, html.sl-calm #xm-toa
    none with reduced motion or calm mode */
 .sl-ev-xn { transition: transform .2s cubic-bezier(.2,.7,.3,1), box-shadow .2s ease, background-color .15s ease; will-change: auto; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .sl-ev-xn:hover { transform: translateY(-3px) scale(1.035); box-shadow: inset 0 0 0 1px rgba(23,64,42,.3), 0 10px 24px rgba(20,50,25,.22), 0 3px 8px rgba(20,50,25,.12); }
-  :root[data-sl-theme="dark"] .sl-ev-xn:hover { box-shadow: inset 0 0 0 1px rgba(241,221,168,.35), 0 10px 24px rgba(0,0,0,.35), 0 3px 8px rgba(0,0,0,.2); }
-  .sl-ev-xn.is-hot:hover { box-shadow: inset 0 0 0 1px rgba(255,231,168,.6), 0 10px 24px rgba(120,20,35,.3), 0 3px 8px rgba(0,0,0,.15); }
-  .sl-ev-xn:active { transform: translateY(-1px) scale(1.01); transition-duration: .08s; }
+  /* v6.79 (Eduardo: "make the pop up effect for the advent calendar and other buttons below the countdown not pop out so much"):
+     a 1 px lift and a light shadow instead of 3 px + growing 3.5 % */
+  .sl-ev-xn:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(23,64,42,.3), 0 3px 8px rgba(20,50,25,.14); }
+  :root[data-sl-theme="dark"] .sl-ev-xn:hover { box-shadow: inset 0 0 0 1px rgba(241,221,168,.35), 0 3px 8px rgba(0,0,0,.3); }
+  .sl-ev-xn.is-hot:hover { box-shadow: inset 0 0 0 1px rgba(255,231,168,.6), 0 3px 8px rgba(120,20,35,.22); }
+  .sl-ev-xn:active { transform: none; transition-duration: .08s; }
 }
 html.sl-calm .sl-ev-xn:hover { transform: none; }
 
@@ -1271,3 +1273,46 @@ html.sl-calm .sl-ev-xn:hover { transform: none; }
   -webkit-mask: radial-gradient(circle, #000 20%, transparent 65%); mask: radial-gradient(circle, #000 20%, transparent 65%); }
 @media (prefers-reduced-motion: reduce) { .sl-ev-rv-card > .sl-ev-rv-rays::before { animation: none; } }
 html.sl-calm .sl-ev-rv-card > .sl-ev-rv-rays::before { animation: none; }
+
+/* ===================================================================================================================
+   v6.79 (8 Dec 2026, Eduardo)
+   - "im telling you once again to make the countdown on the left side not center of screen": on wider screens the clock
+     no longer sits out in the middle of the box - it goes under the title on the left, like on phones; the arrow stays
+     on the right, in the middle.
+   - "there should be festival lights of christmas lights on top of the countdown": a string of coloured bulbs along the
+     top of the Christmas countdown box (and across the top of the Events window, in place of the old fairy lights).
+   - "the presents should be bigger with more presents too and if you click them it sends you to the cabin": bigger
+     present piles in the Events window, each a button to a surprise present in the Christmas Cabin.
+   =================================================================================================================== */
+@media (min-width: 761px) {
+  .sl-ev-banner:not(.sl-ev-dense) { flex-wrap: wrap; align-items: flex-start; row-gap: 6px; padding-right: 64px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-txt { flex: 1 1 calc(100% - 72px); max-width: none; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-right { flex: 1 1 100%; margin-left: 72px; padding-left: 0; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 12px; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-lab { flex: 1 1 100%; padding-left: 0; text-align: left; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-when { padding-left: 0; align-self: flex-end; }
+  .sl-ev-banner:not(.sl-ev-dense) .sl-ev-b-go { position: absolute; right: 16px; top: 50%; margin: -17px 0 0; }
+}
+.sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) { padding-top: 26px; }
+.sl-ev-bulbs { position: absolute; left: 0; top: 0; width: 100%; height: 30px; pointer-events: none; z-index: 2; overflow: visible; }
+.sl-ev-dense .sl-ev-bulbs { display: none; }
+.sl-ev-bulbs-top { position: absolute; left: 0; top: 0; width: 100%; height: 34px; overflow: visible; }
+.sl-ev-bulbs .tw, .sl-ev-bulbs-top .tw { animation: sl-ev-twinkle 2.8s ease-in-out infinite; }
+.sl-ev-bulbs .tw2, .sl-ev-bulbs-top .tw2 { animation-delay: -1.4s; animation-duration: 3.4s; }
+@keyframes sl-ev-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .sl-ev-bulbs .tw, .sl-ev-bulbs-top .tw { animation: none; } }
+html.sl-calm .sl-ev-bulbs .tw, html.sl-calm .sl-ev-bulbs-top .tw { animation: none; }
+.sl-ev-hero.sl-ev-t-xmas .sl-ev-hx-in { padding-top: 26px; }
+
+.sl-ev-giftrow { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 12px; z-index: 2; pointer-events: none; }
+.sl-ev-giftrow-n { display: none; }
+.sl-ev-giftpile { all: unset; box-sizing: border-box; pointer-events: auto; cursor: pointer; height: 100%; display: block; border-radius: 10px; transition: filter .15s ease; }
+.sl-ev-hero .sl-ev-giftrow .sl-ev-gifts { position: static; display: block; width: auto; height: 100%; pointer-events: none; }
+.sl-ev-giftpile:focus-visible { outline: 3px solid #F1DDA8; outline-offset: 2px; }
+@media (hover: hover) { .sl-ev-giftpile:hover { filter: brightness(1.08) drop-shadow(0 0 6px rgba(255,214,130,.45)); } }
+.sl-ev-hero:has(.sl-ev-giftrow) .sl-ev-hx-in { padding-bottom: 82px; }
+@media (max-width: 560px) {
+  .sl-ev-giftrow { display: none; }
+  .sl-ev-giftrow.sl-ev-giftrow-n { display: flex; height: 60px; padding: 0 8px; }
+  .sl-ev-hero:has(.sl-ev-giftrow) .sl-ev-hx-in { padding-bottom: 66px; }
+}
+@media (min-width: 761px) { .sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) { padding-top: 34px; } }
