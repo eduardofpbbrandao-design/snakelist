@@ -188,8 +188,15 @@ SHIM_JS = r"""
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var once = {};
   function load(p) {
-    return once[p] || (once[p] = realFetch(p).then(function (r) { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); })
+    return once[p] || (once[p] = realFetch(p).then(function (r) { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }).then(unz)
       .catch(function (e) { delete once[p]; throw e; }));
+  }
+  // the big packed files are gzipped inside {"__gz": base64} (this copy's room is limited)
+  function unz(d) {
+    if (!d || typeof d.__gz !== "string") return d;
+    var s = atob(d.__gz), u = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
   }
   function own(u) { return u.origin === location.origin || u.protocol === "blob:"; }
   function fontHost(h) { return /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(h); }
@@ -210,7 +217,7 @@ SHIM_JS = r"""
     if (m) { // a species page, read only for its adult length (Size vs person in 3D)
       var stem = m[1];
       return load(CFG.lens).then(function (d) {
-        var a = d[stem] || null;
+        var a = d.lens[stem] || null;
         return text('<!doctype html><main class="sp-main"' + (a ? ' data-sci="' + esc(a[4]) + '" data-lenlo="' + esc(a[0]) + '" data-lenhi="' + esc(a[1]) +
           '" data-lentxt="' + esc(a[2]) + '" data-lensrc="' + esc(a[3]) + '"' : "") + "></main>", 200, "text/html");
       });
@@ -380,6 +387,7 @@ SHIM_JS = r"""
   // ---- Wikipedia: the intro of each species' article, saved when this copy was built ----
   function wiki(u) {
     return load(CFG.wiki).then(function (W) {
+      W = W.wiki;
       function find(t) { t = String(t || "").replace(/_/g, " ").trim(); return W[t] || W[t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()] || null; }
       var m = /\/api\/rest_v1\/page\/summary\/(.+)$/.exec(u.pathname);
       if (m) {
@@ -820,9 +828,16 @@ def shard_dict(items, limit):
     return shards
 
 
+def gz_text(t):
+    """a big JSON text, gzipped and wrapped as {"__gz": base64} - about a third of the size; the page's load() unwraps it
+    (DecompressionStream). mtime=0 keeps the bytes identical between builds, so unchanged shards aren't re-published."""
+    import gzip, base64
+    return compact({"__gz": base64.b64encode(gzip.compress(t.encode("utf-8"), 9, mtime=0)).decode("ascii")})
+
+
 def write_shard(path, pairs):
     with open(path, "w", encoding="utf-8") as f:
-        f.write("{" + ",".join(json.dumps(k) + ":" + t for k, t in pairs) + "}")
+        f.write(gz_text("{" + ",".join(json.dumps(k) + ":" + t for k, t in pairs) + "}"))
 
 
 OBS_PHOTO_CELL, OBS_PHOTO_COLS, OBS_PHOTO_Q = 240, 10, 70
@@ -969,7 +984,7 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
             items.append((f[:-5], compact(json.load(open(os.path.join(rdir, f), encoding="utf-8")))))
     ridx = {}
     os.makedirs(os.path.join(out, "ad"), exist_ok=True)
-    for i, sh in enumerate(shard_dict(items, 4_500_000)):
+    for i, sh in enumerate(shard_dict(items, 9_000_000)):
         write_shard(os.path.join(out, "ad", "ranges-%d.json" % i), sh)
         files["ad/ranges-%d.json" % i] = os.path.join(out, "ad", "ranges-%d.json" % i)
         for k, _ in sh:
@@ -990,12 +1005,17 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
             a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', m.group(1)))
             import html as _h
             lens[f[:-5]] = [_h.unescape(a.get(k, "")) for k in ("lenlo", "lenhi", "lentxt", "lensrc", "sci")]
-    put("ad/lens.json", compact(lens))
+    # (lens and the Wikipedia intros share one file: ad/small.json, written with the intros below - this copy is at its file limit)
     # v6.94 Places: the whole of geo/admin/ is ~145 MB in 11,000 files - far over this copy's room. It gets every country with
     # its first-level divisions (outlines thinned) and all of Portugal, in one packed file; finer places open on snakelist.com
-    for f in ("geo/explorer.js", "geo/explorer.css"):
-        put(f, src=os.path.join(ROOT, f))
-    put("ad/geo-admin.json", compact(geo_admin_pack()))
+    # the browser's code and styles go into the page itself (two files fewer)
+    gx_js = json.dumps(open(os.path.join(ROOT, "geo/explorer.js"), encoding="utf-8").read()).replace("</", "<\\/")
+    gx_css = json.dumps(open(os.path.join(ROOT, "geo/explorer.css"), encoding="utf-8").read()).replace("</", "<\\/")
+    html = sub_once(html, r'var l = document\.createElement\("link"\); l\.rel = "stylesheet"; l\.href = "geo/explorer\.css\?v=\d+"; document\.head\.appendChild\(l\);',
+                    'var l = document.createElement("style"); l.textContent = ' + gx_css + '; document.head.appendChild(l);', "Places css inline", regex=True)
+    html = sub_once(html, r'var s = document\.createElement\("script"\); s\.src = "geo/explorer\.js\?v=\d+";\s*s\.onload = function \(\) \{ window\.SL_GEOX \? res\(window\.SL_GEOX\) : rej\(new Error\("Places did not start"\)\); \};\s*s\.onerror = function \(\) \{ P = null; rej\(new Error\("Places could not load"\)\); \};\s*document\.head\.appendChild\(s\);',
+                    'var s = document.createElement("script"); s.text = ' + gx_js + '; document.head.appendChild(s); window.SL_GEOX ? res(window.SL_GEOX) : rej(new Error("Places did not start"));', "Places js inline", regex=True)
+    put("ad/geo-admin.json", gz_text(compact(geo_admin_pack())))
     # mapOf (3D's "Where it lives") would frame a snakelist.com page, which this sandbox blocks; pageLenOf reads the local table
     html = sub_once(html, 'return u + (u.indexOf("?") < 0 ? "?" : "&") + "embed=map";', 'return ""; // (artifact copy: no framed pages)', "3D map url")
     i = html.index("function pageLenOf(id, p) {")
@@ -1046,16 +1066,16 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     size = 0
     for r in rows_:
         s = compact(r)
-        if chunk and size + len(s) > 3_500_000:
+        if chunk and size + len(s) > 8_000_000:
             sh_paths.append(chunk); chunk, size = [], 0
         chunk.append(s); size += len(s) + 1
     if chunk:
         sh_paths.append(chunk)
     for i, ch in enumerate(sh_paths):
-        put("ad/inat-obs-%d.json" % i, "[" + ",".join(ch) + "]")
+        put("ad/inat-obs-%d.json" % i, gz_text("[" + ",".join(ch) + "]"))
     log("  sightings snapshot: %d observations of %d species, %d shard(s)" % (len(rows_), len({r[1] for r in rows_}), len(sh_paths)))
     wk = fetch_wiki(cache, [s for _, s in species], log=log)
-    put("ad/wiki.json", compact({k: [v["title"], v["extract"][:2500]] for k, v in sorted(wk.items())}))
+    put("ad/small.json", compact({"lens": lens, "wiki": {k: [v["title"], v["extract"][:2500]] for k, v in sorted(wk.items())}}))
     log("  wikipedia intros: %d" % len(wk))
 
     # ---- 4. the app's own checks + the stand-ins ----
@@ -1063,8 +1083,8 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     html, n = patch_claude_checks(html)
     log("  claude.ai checks answered: %d" % n)
     cfg = {"version": ver, "photos": {"full": "ap/p%d.webp", "cols": cols, "rows": rows, "w": W, "h": H},
-           "ranges": {"shard": "ad/ranges-%d.json", "idx": ridx}, "geo": "ad/geo-admin.json", "info": "ad/species-info.json", "lens": "ad/lens.json",
-           "wiki": "ad/wiki.json", "obsPhotos": obs_photos, "sight": {"date": snap_date, "taxa": "ad/inat-taxa.json",
+           "ranges": {"shard": "ad/ranges-%d.json", "idx": ridx}, "geo": "ad/geo-admin.json", "info": "ad/species-info.json", "lens": "ad/small.json",
+           "wiki": "ad/small.json", "obsPhotos": obs_photos, "sight": {"date": snap_date, "taxa": "ad/inat-taxa.json",
                                               "shards": ["ad/inat-obs-%d.json" % i for i in range(len(sh_paths))]}}
     inject = "<script>" + SHIM_JS.replace("__CFG__", compact(cfg).replace("</", "<\\/")) + "</script>\n<style>" + SHIM_CSS + "</style>\n"
     # previews: features being tried out on the testing copy, each with its own On / Off switch

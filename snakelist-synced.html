@@ -36184,8 +36184,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   window.SL_GEOX_LOAD = function () {
     if (P) return P;
     P = new Promise(function (res, rej) {
-      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "geo/explorer.css?v=1"; document.head.appendChild(l);
-      var s = document.createElement("script"); s.src = "geo/explorer.js?v=1";
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "geo/explorer.css?v=3"; document.head.appendChild(l);
+      var s = document.createElement("script"); s.src = "geo/explorer.js?v=3";
       s.onload = function () { window.SL_GEOX ? res(window.SL_GEOX) : rej(new Error("Places did not start")); };
       s.onerror = function () { P = null; rej(new Error("Places could not load")); };
       document.head.appendChild(s);

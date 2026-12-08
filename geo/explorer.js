@@ -288,7 +288,7 @@
     if (!tip) { tip = D.createElement("div"); tip.className = "gx-tip"; tip.setAttribute("aria-hidden", "true"); D.body.appendChild(tip); }
     if (k) {
       var n = supported(k);
-      tip.innerHTML = "<b>" + esc(k.n) + "</b><span>" + esc(typeOf(k)) + (IDX ? " · " + (n ? plural(n, "species", "species") + " on record or range maps" : "no snake on record or range maps") : "") + "</span>";
+      tip.innerHTML = "<b>" + esc(k.n) + "</b><span>" + esc(typeOf(k)) + (IDX ? " \u00b7 " + (n ? plural(n, "species", "species") + " on record or range maps" : "no snake on record or range maps") : "") + "</span>";
       tip.style.left = Math.min(W.innerWidth - 240, ev.clientX + 14) + "px"; tip.style.top = (ev.clientY + 16) + "px"; tip.hidden = false;
     } else tip.hidden = true;
   }
@@ -384,9 +384,9 @@
     var c = S.cur ? chainOf(S.cur) : [];
     var parts = ['<button type="button" data-a="home" class="gx-cr' + (c.length ? "" : " on") + '">' + ICON.globe + "<span>World</span></button>"];
     c.forEach(function (u, i) {
-      parts.push('<span class="gx-sep" aria-hidden="true">›</span><button type="button" class="gx-cr' + (i === c.length - 1 && !S.loc ? " on" : "") + '" data-id="' + esc(u.i) + '"' + (i === c.length - 1 && !S.loc ? ' aria-current="page"' : "") + ">" + esc(u.n) + "</button>");
+      parts.push('<span class="gx-sep" aria-hidden="true">\u203a</span><button type="button" class="gx-cr' + (i === c.length - 1 && !S.loc ? " on" : "") + '" data-id="' + esc(u.i) + '"' + (i === c.length - 1 && !S.loc ? ' aria-current="page"' : "") + ">" + esc(u.n) + "</button>");
     });
-    if (S.loc) parts.push('<span class="gx-sep" aria-hidden="true">›</span><span class="gx-cr on" aria-current="page">' + esc(S.loc.n) + "</span>");
+    if (S.loc) parts.push('<span class="gx-sep" aria-hidden="true">\u203a</span><span class="gx-cr on" aria-current="page">' + esc(S.loc.n) + "</span>");
     crumbs.innerHTML = parts.join("");
     var last = crumbs.lastElementChild; if (last && last.scrollIntoView) crumbs.scrollLeft = crumbs.scrollWidth;
   }
@@ -398,11 +398,11 @@
     var nUnits = 0; cs.forEach(function (c) { c.lv.forEach(function (l) { nUnits += l.n; }); });
     body.innerHTML =
       '<div class="gx-intro"><h2>Explore by place</h2><p>Every country\'s own divisions &mdash; states, provinces, districts, counties, municipalities, parishes and more. ' +
-      'Search above, or start with a country.</p><p class="gx-mute">' + nf(cs.length) + " countries and territories · " + nf(nUnits) + " divisions</p></div>" +
+      'Search above, or start with a country.</p><p class="gx-mute">' + nf(cs.length) + " countries and territories \u00b7 " + nf(nUnits) + " divisions</p></div>" +
       '<h3 class="gx-h">Countries and territories</h3><ul class="gx-list" role="list">' + cs.map(function (c) {
         var l = c.lv[0];
         return '<li><button type="button" class="gx-row" data-go="' + esc(c.k) + '"><span class="gx-rn"><b>' + esc(c.n) + "</b>" +
-          (l ? '<small>' + esc(c.lv.map(function (x) { return x.tp; }).join(" › ")) + "</small>" : '<small>No divisions in the data</small>') + "</span>" + ICON.chev + "</button></li>";
+          (l ? '<small>' + esc(c.lv.map(function (x) { return x.tp; }).join(" \u203a ")) + "</small>" : '<small>No divisions in the data</small>') + "</span>" + ICON.chev + "</button></li>";
       }).join("") + "</ul>" + footHtml(null);
     body.scrollTop = 0;
   }
@@ -422,10 +422,10 @@
     var cty = countryOf(u), lv = levelOf(u), c = counts(u), sup = c[4] + c[3] + c[2];
     var nextLv = cty && cty.levels[u.l] ? cty.levels[u.l] : null;
     var kids = KIDS[u.i];
-    var sub = u.l ? esc(typeOf(u)) + (u.p ? " in " + esc(placeLine(u)) : "") : esc(cty && cty.levels.length ? cty.levels.map(function (x) { return x.tp; }).join(" › ") : "Country");
+    var sub = u.l ? esc(typeOf(u)) + (u.p ? " in " + esc(placeLine(u)) : "") : esc(cty && cty.levels.length ? cty.levels.map(function (x) { return x.tp; }).join(" \u203a ") : "Country");
     var h = '<div class="gx-place"><p class="gx-type">' + sub + "</p><h2>" + esc(displayName(u)) + "</h2>" +
       (u.o ? '<p class="gx-off">Official name: ' + esc(u.o) + "</p>" : "") +
-      '<p class="gx-facts">' + (u.c ? '<span class="gx-code">' + esc(u.c) + "</span>" : "") + (u.a ? "<span>" + nf(Math.round(u.a)) + " km²</span>" : "") + "</p>" +
+      '<p class="gx-facts">' + (u.c ? '<span class="gx-code">' + esc(u.c) + "</span>" : "") + (u.a ? "<span>" + nf(Math.round(u.a)) + " km\u00b2</span>" : "") + "</p>" +
       '<div class="gx-acts">' +
         (S.mode === "map" ? '<button type="button" class="gx-btn" data-a="zoom">' + ICON.zoom + "<span>Zoom to</span></button>" : "") +
         (u.l ? '<button type="button" class="gx-btn gx-primary" data-a="filter">' + ICON.filt + "<span>" + (S.mode === "pick" ? "Use this area" : "Show these snakes in the checklist") + "</span></button>" : "") +
@@ -498,7 +498,7 @@
     var ph = W.SL_CARD_PHOTO_OF ? W.SL_CARD_PHOTO_OF(sp.id) : null;
     var img = ph ? '<span class="gx-ph" style="background-image:url(\'' + esc(ph.src) + '\');background-position:50% ' + (ph.y * 100).toFixed(1) + '%"></span>' : '<span class="gx-ph gx-noph"></span>';
     return '<li><button type="button" class="gx-sprow" data-sp="' + esc(sp.id) + '">' + img + '<span class="gx-rn"><b>' + esc(sp.name) + "</b>" +
-      (sp.sci ? "<i>" + esc(sp.sci) + "</i>" : "") + (sp.fam ? "<small>" + esc(sp.fam) + (sp.ven ? " · venomous" : "") + "</small>" : "") + "</span>" + ICON.chev + "</button></li>";
+      (sp.sci ? "<i>" + esc(sp.sci) + "</i>" : "") + (sp.fam ? "<small>" + esc(sp.fam) + (sp.ven ? " \u00b7 venomous" : "") + "</small>" : "") + "</span>" + ICON.chev + "</button></li>";
   }
   function aboutHtml(u) {
     var cty = countryOf(u), lv = levelOf(u), src = lv || (cty && cty.levels[0]);
@@ -510,23 +510,23 @@
       if (u.c) h += "<dt>ISO 3166-2</dt><dd>" + esc(u.c) + "</dd>";
       if (u.s) h += "<dt>ID in source</dt><dd><code>" + esc(u.s) + "</code></dd>";
     } else if (cty) {
-      h += "<dt>Divisions</dt><dd>" + (cty.levels.length ? cty.levels.map(function (x) { return esc(x.tp) + " (" + nf(x.n) + ")"; }).join(" › ") : "None in the data") + "</dd>";
-      cty.levels.forEach(function (x) { h += "<dt>" + esc(x.tp) + "</dt><dd>" + esc(x.src || "") + (x.year ? ", " + esc(x.year) : "") + " · " + esc(x.lic || "") + "</dd>"; });
+      h += "<dt>Divisions</dt><dd>" + (cty.levels.length ? cty.levels.map(function (x) { return esc(x.tp) + " (" + nf(x.n) + ")"; }).join(" \u203a ") : "None in the data") + "</dd>";
+      cty.levels.forEach(function (x) { h += "<dt>" + esc(x.tp) + "</dt><dd>" + esc(x.src || "") + (x.year ? ", " + esc(x.year) : "") + " \u00b7 " + esc(x.lic || "") + "</dd>"; });
     }
     h += "</dl>";
     h += '<h3 class="gx-h">How the snakes are worked out</h3><ul class="gx-how">' +
       "<li><b>Recorded here</b>: the state or province is listed for the species in SnakeList's checklist.</li>" +
-      "<li><b>Expected here</b>: the species' expert range map (GARD 1.7, Roll et al. 2017) covers at least 3% of the place, or 20 km² of it, and it is recorded in the state, province or country around it.</li>" +
+      "<li><b>Expected here</b>: the species' expert range map (GARD 1.7, Roll et al. 2017) covers at least 3% of the place, or 20 km\u00b2 of it, and it is recorded in the state, province or country around it.</li>" +
       "<li><b>Range map only</b>: the range map covers it, but the checklist does not list it in the state - range maps are drawn broadly, so treat these with care.</li>" +
       "<li><b>Possible</b>: recorded in the state or province, but no detailed range map exists, so it can't be narrowed further.</li>" +
       "<li><b>Records</b>: real observation and museum records from GBIF inside this place's outline. Not finding a species doesn't mean it is absent.</li></ul>";
-    if (u.a && u.a < 150 && u.l > 1) h += '<p class="gx-note">This place is small (' + nf(Math.round(u.a)) + " km²). Range maps are drawn at a broad scale, so for a place this size the lists mean \"in the area\" rather than \"seen in this exact place\".</p>";
+    if (u.a && u.a < 150 && u.l > 1) h += '<p class="gx-note">This place is small (' + nf(Math.round(u.a)) + " km\u00b2). Range maps are drawn at a broad scale, so for a place this size the lists mean \"in the area\" rather than \"seen in this exact place\".</p>";
     return h;
   }
   function footHtml(u) {
     var lv = u && u.l ? levelOf(u) : null;
     return '<footer class="gx-foot">Boundaries: ' + (lv ? esc(String(lv.src || "").split(" - ")[0] || "geoBoundaries") + (lv.lic ? ", " + esc(lv.lic.replace(/ \(.*$/, "")) : "") : 'geoBoundaries (gbOpen) and official sources') +
-      ' · Ranges: GARD 1.7 (CC0) · Records: GBIF.org</footer>';
+      ' \u00b7 Ranges: GARD 1.7 (CC0) \u00b7 Records: GBIF.org</footer>';
   }
 
   // ---- records (GBIF, live) -----------------------------------------------------------------------------------------
@@ -535,6 +535,7 @@
   function recHtml(u) {
     var r = S.gbif[u.i] || S.gbif[(S.loc && S.loc.key) || ""];
     if (!r || r.busy) return '<div class="gx-rec" aria-busy="true"><p class="gx-mute">Asking GBIF for snake records inside this outline...</p><div class="gx-skel big"></div><div class="gx-skel"></div><div class="gx-skel"></div></div>';
+    if (r.err && IDX && IDX.lite) return '<p class="gx-empty">Records are asked live from GBIF, which this copy of SnakeList cannot reach. Open this place on snakelist.com to see them.</p>';
     if (r.err) return '<p class="gx-empty">GBIF could not be reached just now. <button type="button" class="gx-link" data-a="retry-rec">Try again</button></p>';
     var h = '<div class="gx-rec">';
     h += '<div class="gx-stats">' +
@@ -568,7 +569,7 @@
   }
   function loadRecords(u) {
     var key = S.loc ? S.loc.key : u.i;
-    if (S.gbif[key] && !S.gbif[key].err) return;
+    if (S.gbif[key]) return; // asked already (or failed: only "Try again" asks again - a re-render must not loop)
     var rings = S.loc ? (S.loc.g ? ringsOf(S.loc) : [circleRing(S.loc.lon, S.loc.lat, S.loc.km)]) : ringsOf(u);
     if (!rings.length) { S.gbif[key] = { err: 1 }; return; }
     S.gbif[key] = { busy: 1 };
@@ -623,11 +624,11 @@
       if (all.length) h += '<ul class="gx-list" role="list">' + all.map(function (r) {
         var c = IDX.countries[r[1]], lv = c && r[3] ? c.levels[r[3] - 1] : null;
         return '<li><button type="button" class="gx-row" data-go="' + esc(r[2]) + '"><span class="gx-rn"><b>' + esc(r[0]) + "</b><small>" +
-          esc(r[3] ? (lv ? lv.t : "Division") + " · " + (r[4] ? r[4] + ", " : "") + (c ? c.name : r[1]) : "Country or territory") + "</small></span>" + ICON.chev + "</button></li>";
+          esc(r[3] ? (lv ? lv.t : "Division") + " \u00b7 " + (r[4] ? r[4] + ", " : "") + (c ? c.name : r[1]) : "Country or territory") + "</small></span>" + ICON.chev + "</button></li>";
       }).join("") + "</ul>";
       else if (!key) h += '<p class="gx-empty">Type one more letter to search every division.</p>';
       else h += '<p class="gx-empty">No division by that name. Try a town below.</p>';
-      h += '<div class="gx-osm"><p>Looking for a town, city or village?</p><button type="button" class="gx-btn" data-a="osm">' + ICON.pin + "<span>Find “" + esc(S.q.trim()) + "” on OpenStreetMap</span></button>" +
+      h += '<div class="gx-osm"><p>Looking for a town, city or village?</p><button type="button" class="gx-btn" data-a="osm">' + ICON.pin + "<span>Find \u201c" + esc(S.q.trim()) + "\u201d on OpenStreetMap</span></button>" +
         '<p class="gx-mute">Towns are looked up only when you press this.</p></div>';
       body.innerHTML = h; body.scrollTop = 0;
     };
@@ -638,20 +639,20 @@
   // ---- towns and localities (OpenStreetMap Nominatim, on request) ------------------------------------------------------------
   function osm() {
     var q = S.q.trim(); if (!q) return;
-    body.innerHTML = '<p class="gx-mute" aria-busy="true">Looking up “' + esc(q) + "” on OpenStreetMap...</p>";
+    body.innerHTML = '<p class="gx-mute" aria-busy="true">Looking up \u201c' + esc(q) + "\u201d on OpenStreetMap...</p>";
     var url = NOMI + "?format=jsonv2&limit=6&polygon_geojson=1&polygon_threshold=0.0005&addressdetails=1&accept-language=en&q=" + encodeURIComponent(q);
     fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rows) {
       if (fold(S.q) !== fold(q)) return;
       rows = rows.filter(function (r) { return r.lat && r.lon; });
-      if (!rows.length) { body.innerHTML = '<p class="gx-empty">OpenStreetMap has no place called “' + esc(q) + "”.</p>"; return; }
+      if (!rows.length) { body.innerHTML = '<p class="gx-empty">OpenStreetMap has no place called \u201c' + esc(q) + "\u201d.</p>"; return; }
       S.osmRows = rows;
       body.innerHTML = '<h3 class="gx-h">Towns and localities <small>' + rows.length + "</small></h3>" +
         '<p class="gx-mute">From OpenStreetMap. A name can belong to several places - check the country and region.</p><ul class="gx-list" role="list">' +
         rows.map(function (r, i) {
           var gt = r.geojson && /Polygon/.test(r.geojson.type);
           return '<li><button type="button" class="gx-row" data-osm="' + i + '"><span class="gx-rn"><b>' + esc(r.name || r.display_name.split(",")[0]) + "</b><small>" +
-            esc(r.display_name.split(",").slice(1, 4).join(",").trim()) + " · " + (gt ? "has a boundary" : "a point only") + "</small></span>" + ICON.chev + "</button></li>";
-        }).join("") + '</ul><p class="gx-mute">© OpenStreetMap contributors (ODbL).</p>';
+            esc(r.display_name.split(",").slice(1, 4).join(",").trim()) + " \u00b7 " + (gt ? "has a boundary" : "a point only") + "</small></span>" + ICON.chev + "</button></li>";
+        }).join("") + '</ul><p class="gx-mute">\u00a9 OpenStreetMap contributors (ODbL).</p>';
     }).catch(function () { body.innerHTML = '<p class="gx-empty">OpenStreetMap could not be reached just now.</p>'; });
   }
   function openLoc(r) {
@@ -687,7 +688,7 @@
   function renderLoc() {
     var loc = S.loc, u = loc.unit;
     crumbsHtml();
-    var h = '<div class="gx-place"><p class="gx-type">' + esc(lower1(loc.cls).replace(/^./, function (c) { return c.toUpperCase(); })) + " · OpenStreetMap</p><h2>" + esc(loc.n) + "</h2>" +
+    var h = '<div class="gx-place"><p class="gx-type">' + esc(lower1(loc.cls).replace(/^./, function (c) { return c.toUpperCase(); })) + " \u00b7 OpenStreetMap</p><h2>" + esc(loc.n) + "</h2>" +
       '<p class="gx-off">' + esc(loc.full) + "</p>" +
       '<div class="gx-acts">' + (S.mode === "map" ? '<button type="button" class="gx-btn" data-a="zoom">' + ICON.zoom + "<span>Zoom to</span></button>" : "") +
       (u && u.l ? '<button type="button" class="gx-btn gx-primary" data-a="filter">' + ICON.filt + "<span>" + (S.mode === "pick" ? "Use " + esc(u.n) : "Show " + esc(u.n) + "'s snakes in the checklist") + "</span></button>" : "") + "</div></div>";
@@ -696,7 +697,7 @@
     var tabs = [["sp", "Snakes"], ["rec", "Records"]];
     h += '<div class="gx-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
     h += '<div class="gx-pane" role="tabpanel">' + (S.tab === "rec" ? recHtml(u || { i: loc.key }) : u ? spHtml(u) : '<p class="gx-mute" aria-busy="true">Finding the division it lies in...</p>') + "</div>";
-    h += '<footer class="gx-foot">Town: © OpenStreetMap contributors (ODbL) · Ranges: GARD 1.7 · Records: GBIF.org</footer>';
+    h += '<footer class="gx-foot">Town: \u00a9 OpenStreetMap contributors (ODbL) \u00b7 Ranges: GARD 1.7 \u00b7 Records: GBIF.org</footer>';
     body.innerHTML = h;
     if (S.tab === "rec") loadRecords(u || { i: loc.key });
   }
@@ -719,7 +720,7 @@
     var row = D.getElementById("gx-chips"); if (!row) return;
     var f = W.SL_GEOX_FILT;
     var tw = f ? f.type.toLowerCase().split(/[ ,(]/)[0] : "";
-    row.innerHTML = f ? '<span class="chip on gx-chip">' + esc(f.label) + (f.label.toLowerCase().indexOf(tw) >= 0 ? "" : ' <small>' + esc(f.type) + '</small>') + <button type="button" class="gx-chipx" aria-label="Remove ' + esc(f.label) + '">' + ICON.x + "</button></span>" : "";
+    row.innerHTML = f ? '<span class="chip on gx-chip">' + esc(f.label) + (f.label.toLowerCase().indexOf(tw) >= 0 ? "" : ' <small>' + esc(f.type) + '</small>') + ' <button type="button" class="gx-chipx" aria-label="Remove ' + esc(f.label) + '">' + ICON.x + "</button></span>" : "";
     var b = D.getElementById("gx-pickbtn"); if (b) b.textContent = f ? "Choose another area..." : "Choose a smaller area...";
     var note = D.getElementById("gx-note");
     if (note) note.textContent = f ? "Snakes recorded in " + f.label + " or on expert range maps over it (" + f.ids.size + "). Possible ones without a detailed map are left out." :
