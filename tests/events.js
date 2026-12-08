@@ -70,7 +70,7 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
   // ---------------------------------------------------------------- the PUBLIC countdown (every visitor, no preview switch)
   // Only config.js, core.js, art.js, countdown.js, events.css and the fonts may be fetched, never during the opening,
   // and nothing about subscriptions, early access, Advent, achievements or cursor is shown.
-  const PUB_OK = /^\/events\/(config\.js|core\.js|art\.js|countdown\.js|events\.css|fonts\/outfit-latin-(500|800)\.woff2)$/;
+  const PUB_OK = /^\/events\/(config\.js|core\.js|art\.js|countdown\.js|events\.css|festival-dates\.js|festival-logos\.js|fonts\/outfit-latin-(500|800)\.woff2)$/;  // (v6.81: + the two small festival-logo files, loaded on every page)
   const watchAdds = () => {   // every events/ file the page asks for, and whether the opening had finished by then
     window.__evAdds = [];
     new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
@@ -125,7 +125,7 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     const { ctx, p, errs, evFetches } = await pubOpen({ time: T('2026-10-20T10:00:00Z') });
     await p.waitForTimeout(8000);
     ok(await p.evaluate(() => !window.SL_EVENTS && !document.getElementById('sl-ev-banner') && !document.querySelector('link[href*="events/"]')), 'no countdown, no events code');
-    ok(evFetches.every((f) => f === '/events/config.js'), 'at most config.js is fetched (' + evFetches.join(', ') + ')');
+    ok(evFetches.every((f) => /^\/events\/(config|festival-dates|festival-logos)\.js$/.test(f)), 'at most config.js (+ the festival-logo files) is fetched (' + evFetches.join(', ') + ')');
     ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
     await ctx.close();
   }
