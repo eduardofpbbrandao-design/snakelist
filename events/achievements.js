@@ -58,7 +58,11 @@
     s.now = now;
     return s;
   }
-  function value(a, s) { return a.stat === "visit" ? s.visit[a.event] || 0 : s[a.stat] || 0; }
+  function value(a, s) {
+    // the 2027 small festivals (stat "fest:<activity>"): counted by events/festivals.js, from the trusted time inside their dates only
+    if (/^fest:/.test(a.stat)) return EV.festStat ? EV.festStat(a) || 0 : 0;
+    return a.stat === "visit" ? s.visit[a.event] || 0 : s[a.stat] || 0;
+  }
   // remember visits, judged by the trusted clock only
   function noteVisit() {
     var now = EV.time.now(); if (now == null) return;
@@ -134,7 +138,7 @@
     return EV.localTime(EV.evMs(ev, "start"), o) + " – " + EV.localTime(EV.evMs(ev, "end") - 1, o);
   }
   var SUB = { xmas2026: "Christmas 2026", newyear2027: "New Year 2026–2027", anniversary2027: "Anniversary 2027", halloween2027: "Halloween 2027", snakeday2027: "World Snake Day 2027" };
-  var ORDER = ["xmas2026", "newyear2027", "anniversary2027", "halloween2027", "snakeday2027"];
+  var ORDER = ["xmas2026", "newyear2027", "kings2027", "lunar2027", "carnival2027", "stpatrick2027", "easter2027", "anniversary2027", "halloween2027", "snakeday2027"];
   function item(a, s) {
     var ev = EV.event(a.event), now = s.now, got = earned[a.id] != null;
     var ended = now != null && now >= EV.evMs(ev, "end"), before = now == null || now < EV.evMs(ev, "start"), have = Math.min(value(a, s), a.goal);

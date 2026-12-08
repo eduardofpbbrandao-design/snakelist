@@ -95,7 +95,7 @@
     var asked = /[?&]countdown-finale-preview=1(&|$)/.test(location.search) || /cd-finale-preview/.test(location.hash), played = false;
     try { played = sessionStorage.getItem("sl-cd-fin-played") === "1"; } catch (e) {}
     if (asked || (window.__slCdFinPv && !played)) {
-      var fe = CFG.events.filter(function (e) { return !e.meta && shown(e); })[0];
+      var fe = CFG.events.filter(function (e) { return !e.meta && !e.festival && shown(e); })[0];
       if (fe) FP = { at: Date.parse(fe.start) - 70000, p0: performance.now(), tgt: Date.parse(fe.start) };
     }
   } catch (e) { FP = null; }
@@ -154,15 +154,16 @@
   };
   EV.isOpen = function (id) { var p = EV.phase(id, EV.time.now(), EV.isSubscriber()); return p === "live" || p === "early"; };
   // the event the homepage countdown is about: the soonest one (not a meta badge) that hasn't ended and whose countdown has begun
+  // (the 2027 small festivals - config.js events with festival: - have their own slim banner in events/festivals.js, not this countdown)
   EV.featured = function (now) {
     if (now == null) now = EV.time.display();
-    var list = CFG.events.filter(function (e) { return !e.meta && shown(e) && now < EV.evMs(e, "end") && now >= EV.evMs(e, e.countdownFrom ? "countdownFrom" : "start"); });
+    var list = CFG.events.filter(function (e) { return !e.meta && !e.festival && shown(e) && now < EV.evMs(e, "end") && now >= EV.evMs(e, e.countdownFrom ? "countdownFrom" : "start"); });
     list.sort(function (a, b) { return EV.evMs(a, "start") - EV.evMs(b, "start"); });
     return list[0] || null;
   };
   EV.upcoming = function (now) {
     if (now == null) now = EV.time.display();
-    return CFG.events.filter(function (e) { return !e.meta && shown(e) && now < EV.evMs(e, "end"); }).sort(function (a, b) { return EV.evMs(a, "start") - EV.evMs(b, "start"); });
+    return CFG.events.filter(function (e) { return !e.meta && !e.festival && shown(e) && now < EV.evMs(e, "end"); }).sort(function (a, b) { return EV.evMs(a, "start") - EV.evMs(b, "start"); });
   };
   // the time zone every event and door time is shown in: the one chosen in Settings (window.SL_TZ in the app,
   // localStorage sl-tz), else "Automatic" = this device's own. Said in words next to a time ("your local time, Europe/Lisbon")
