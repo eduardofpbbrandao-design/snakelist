@@ -526,11 +526,11 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 | # | Request (Eduardo's words, shortened) | Who | Status |
 |---|---|---|---|
 | R1 | "don't let the snow ever go on top of buttons covering them" | main | BUILT: the whole-page snow leaves a gap behind every button/link/tab (measured: 0 snow pixels behind buttons at 1400/1024/390 px) |
-| R2 | "make the opening not refresh during it" | home helper | IN PROGRESS |
-| R3 | Settings: always start from the opening or from the photo, with a test | home helper | IN PROGRESS |
-| R4 | A filter button's clicked colour should be its colour always | home helper | IN PROGRESS |
-| R5 | New species always say when found | home helper | IN PROGRESS |
-| R6 | No pop-up effect on species filters / filter buttons | home helper | IN PROGRESS |
+| R2 | "make the opening not refresh during it" | home helper | BUILT: decorations stay above the opening clip (it looked like a reload) |
+| R3 | Settings: always start from the opening or from the photo, with a test | home helper | BUILT: Settings > Display "When SnakeList opens" + Test |
+| R4 | A filter button's clicked colour should be its colour always | home helper | BUILT: every filter chip always shows its own colour; active = tick + ring |
+| R5 | New species always say when found | home helper | BUILT: "New species · described Feb 2026" |
+| R6 | No pop-up effect on species filters / filter buttons | home helper | BUILT: no lift/pop on chips |
 | R7 | Species photos open right away when clicked | species helper | BUILT: opens instantly with zoom + pan (SP rows) |
 | R8 | Species page panel: "3D" not "Explore in 3D"; Want to see as a star on the picture like the homepage | species helper | BUILT |
 | R9 | Species pages: sentences centred; the info panel next to the image, not on top | species helper | BUILT |
@@ -562,8 +562,8 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 | R35 | Modes that don't go together hide each other (e.g. Sightings vs Near me), everywhere | map helper | IN PROGRESS |
 | R36 | Map "See near me" doesn't scroll you down to the panel | map helper | IN PROGRESS |
 | R37 | Bookmark in the map with the checklist -> say "go to the checklist to add" instead of nothing | map helper | IN PROGRESS |
-| R38 | Bookmarks button at the top right bigger in the checklist | home helper | IN PROGRESS |
-| R39 | Search: no auto-doing things (Tab hint like Google); search countries/states/cities/people/places = same results as filters; truer answers | home helper | IN PROGRESS |
+| R38 | Bookmarks button at the top right bigger in the checklist | home helper | BUILT: labelled 48 px Bookmarks pill |
+| R39 | Search: no auto-doing things (Tab hint like Google); search countries/states/cities/people/places = same results as filters; truer answers | home helper | PARTLY: no auto-rewrite, Tab hint, places = same as filters; people names in sightings waits for the sightings system |
 | R40 | Christmas Cabin button below the countdown uses the Cabin's tree logo | main | BUILT |
 | R41 | Christmas lights on top of the countdown | main | BUILT: coloured bulb string, a few twinkle (still with reduced motion) |
 | R42 | Clicking the countdown: those lights replace the top lights; presents bigger and more; clicking them -> Cabin to open an Easter-egg present | main + cabin helper | BUILT (Events window part); Cabin surprise present: cabin helper |
@@ -603,3 +603,17 @@ Full texts kept for the helpers: the 3 long messages of 8 Dec (short requests, C
 | SP10 | Comparison tool (spec #5), photo gallery | NOT DONE: there is no compare tool yet. The gallery is still the single existing photo, because SnakeList has no extra credited photos for these species | - |
 | SP11 | Tests | tests/species-v679.js: 247 PASS, 0 FAIL. tests/data-seo.js ALL PASSED. tests/previews.js 3 FAIL and tests/consent.js (Christmas welcome covers a button) fail identically on the HEAD build, so they are pre-existing. tests/mobile.js: 1 FAIL ("an hour later: the opening plays as usual"), an opening-timing check; this area was not touched, and the HEAD build also failed in mobile.js. tests/viewer3d.js was not re-run (the container restarted) | tests/ |
 | SP12 | Version bump, NEWS, deploy, artifact | NOT DONE (on purpose): left for the coordinator | - |
+
+## 8 Dec - Home, search, settings (HS-rows)
+
+Evidence: `docs/evidence/home-v679/` (cmp-*.jpg = before | after). Test: `tests/home-search-v679.js` (ALL PASS; HS1 overlay check skips when the headless browser cannot play the clip).
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| HS1 | "make the opening not refresh during it" | DONE: the page loads once and `sl-intro-done` fires once. What looked like a refresh: at Christmas the pine corners, lights and snow showed, the opening clip then covered them, and they came back afterwards. They now stay above the clip for the whole opening (`intro-hasclip`). opening-frames-before.jpg / opening-frames-after.jpg; tests/opening-final.js all passed | snakelist-synced.html (intro clip + CSS) |
+| HS2 | Settings: "When SnakeList opens: Play the opening / Start from the photo" with a Test button | DONE: added to Settings > Display. The default is "Play the opening" (same as before). The choice is saved in `sl-start-from`, and Test reloads once to show the chosen start. hs2-settings.jpg, cmp-settings-start-*.jpg | sl-hs-js block, head script |
+| HS3 | "when you click a filter button the colour changes, that colour should be the colour for the filter button always" | DONE: every filter chip now always shows its own colour. Active chips get a tick and a ring. Photo filter chips are no longer greyed out when another one is active. cmp-filters-*.jpg, cmp-photo-filters-*.jpg (desktop, dark, phone) | sl-hs-css |
+| HS4 | "Don't make snakelist have pop up effects for filter buttons" | DONE: removed the hover lift/shadow on chips and filter sections and the scale pop on card tags. The pulse ring is now a short outline flash (off under reduced motion/Calm). Test checks that the transform is "none" on hover | sl-hs-css |
+| HS5 | "make the new species in snakelist always say when found" | DONE: the tag says "New species · described Feb 2026" (month and year from the catalogue's `newsp` date, nothing made up), and the info panel shows the full date. Room under the tag grows when it wraps, so it no longer covers Mark Seen. hs5-new-species.jpg, cmp-new-species-*.jpg | SL_BADGES, newSpWhen |
+| HS6 | "make the bookmarks button at the top right corner ... bigger" | DONE: it is now a labelled "Bookmarks" pill, 48px tall (44px on a phone), with a gold border. hs6-bookmarks-phone.jpg, cmp-bookmarks-corner-*.jpg | #bm-corner |
+| HS7 | Search: no auto-applied suggestion; place searches = place filter; fix wrong answers | PARTLY DONE: typos are no longer rewritten (it shows "Did you mean …?"), and a faint completion is accepted only with Tab, → or a click. Countries, continents, US states and provinces, cities and habitats now return the same list as the Location filter, with a note and a one-tap "snakes named …" switch. Before/after counts: arizona 4→59, texas 5→87, oman 43→24, niger 142→50, sudan 146→80, guinea 277→110, georgia 16→62, houston 224→87, sonora 18→71 (search-answers-before/after.txt). NOT DONE: searching people's names in sightings (the sightings data is not in the checklist and belongs to another work area) | checklist search (HS7 block), qsug, sl-hs-js |
