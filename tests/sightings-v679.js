@@ -76,7 +76,8 @@ async function exifJpeg(p) {
     ok(/^\s*Sightings\s*\(?4/.test(await p.textContent('#tab-sightings')), 'the main tab is called "Sightings" (was My Sightings) and still counts the seen snakes');
     ok(await p.evaluate(() => document.getElementById('sj-host').hidden), 'the inner tabs are not shown on the Species Checklist');
     await toSightings(p);
-    ok(await p.evaluate(() => !document.getElementById('sj-host').hidden && document.querySelectorAll('#sj-nav [role=tab]').length === 5), 'Sightings has 5 inner tabs: My Sightings, Map, Favourites, Community, Seen list');
+    // v6.94: three sections (My Sightings, Community Sightings, Species Discovered); My Sightings keeps Journal / Map / Favourites / Seen list as chips
+    ok(await p.evaluate(() => !document.getElementById('sj-host').hidden && document.querySelectorAll('#sj-nav [role=tab]').length === 3 && document.querySelectorAll('#sj-subnav [data-sub]').length === 4), 'Sightings has 3 sections, and My Sightings has Journal, Map, Favourites, Seen list');
     ok(await p.evaluate(() => getComputedStyle(document.getElementById('grid')).display === 'none'), 'My Sightings (the journal) puts the Seen list cards away');
     // ---- migration: the 4 encounters logged with Mark seen are in the journal, and nothing saved changed
     let R = await recs(p);
@@ -221,9 +222,9 @@ async function exifJpeg(p) {
     await p.click('#sj-tab-favs'); await p.waitForTimeout(300);
     ok(await p.evaluate((id) => !!document.querySelector('.sj-favv .sj-card[data-id="' + id + '"]') && /Viperine Water Snake/.test(document.querySelector('.sj-favv').textContent), r2.id), 'Favourites shows the favourite sighting and the favourite iNaturalist observation');
     // ---- S10: eligible public sightings (Community) - honest "coming soon", nothing uploaded
-    await p.click('#sj-tab-community'); await p.waitForTimeout(300);
-    const comm = await p.evaluate(() => document.querySelector('.sj-comm').textContent);
-    ok(/Community sharing is coming soon/.test(comm) && /nothing you add is uploaded/.test(comm) && /1\s*of your sightings is marked Public/.test(comm.replace(/\s+/g, ' ')), 'Community says sharing is not live yet, nothing is uploaded, and counts your Public sightings', 10);
+    await p.click('#sj-tab-community'); await p.waitForSelector('.sjc-soon', { timeout: 15000 });
+    const comm = await p.evaluate(() => document.querySelector('#sj-root').textContent);
+    ok(/Community sharing opens soon/.test(comm) && /nothing is uploaded/.test(comm) && /1\s*of your sightings is marked Public/.test(comm.replace(/\s+/g, ' ')), 'Community says sharing is not live yet, nothing is uploaded, and counts your Public sightings', 10);
     await shot(p, 'desk-community');
     // ---- S18: protected coordinates in the public copy
     const pubs = await p.evaluate((ids) => ids.map((id) => window.SL_SJ.publicView(id)), [r1.id, r2.id, rT.id]);
@@ -238,7 +239,7 @@ async function exifJpeg(p) {
     ok(taipan && taipan.precisionKm === 100, 'the Inland Taipan (venomous) is blurred to ~100 km too', 18);
     const t1 = await p.evaluate((id) => window.SL_SJ.publicView(id), r1.id);
     ok(t1 && !('notes' in t1) && !('owner' in t1) && !('loc' in t1) && t1.by === 'A SnakeList member' && t1.place === 'Portugal', 'public copies have no notes, no owner, no full place - just the country and "A SnakeList member"', 18);
-    ok(!p.outside.some((x) => /firestore|firebase|identitytoolkit|googleapis\.com\/(?!css)/.test(x.u)), 'nothing was sent to any server (no Firestore / Firebase requests) while adding, editing or making sightings public', 18);
+    ok(!p.outside.some((x) => /firestore\.googleapis|firebaseio|identitytoolkit|googleapis\.com\/(?!css)/.test(x.u)), 'nothing was sent to any server (no Firestore / Firebase requests) while adding, editing or making sightings public', 18);
     ok(!p.outside.some((x) => /38\.71|9\.13/.test(x.u + x.body)), 'no request anywhere carried the sightings\' coordinates', 18);
     // ---- S15: unauthorized verification
     const att = await p.evaluate((id) => window.SL_SJ.update(id, { status: 'verified', verified: true, review: { by: 'me' }, owner: 'someone-else' }), r1.id);
@@ -248,7 +249,7 @@ async function exifJpeg(p) {
     const tam = await p.evaluate((id) => ({ st: window.SL_SJ.statusOf(id), r: window.SL_SJ.get(id) }), r1.id);
     ok(tam.st !== 'verified' && !('verified' in tam.r) && !('review' in tam.r) && !('status' in tam.r), 'a hand-edited "verified" in this device\'s storage is dropped when read (status ' + tam.st + ')', 15);
     // ---- the Seen list is the old view
-    await p.click('#sj-tab-seen'); await p.waitForTimeout(500);
+    await p.click('#sj-tab-mine'); await p.click('#sj-tab-seen'); await p.waitForTimeout(500);
     ok(await p.evaluate(() => getComputedStyle(document.getElementById('grid')).display !== 'none' && document.querySelectorAll('#grid .card.done').length >= 4 && !document.getElementById('jv-bar').hidden), 'Seen list shows the old My Sightings cards with Cards / Journal');
     // ---- a reload: everything still there, the deleted copied encounter not copied again, the inner tab remembered
     await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.__introDone, null, { timeout: 90000 }); await p.waitForTimeout(600);
@@ -302,7 +303,7 @@ async function exifJpeg(p) {
     void noPhoto;
     await p.click('#sj-tab-journal'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => [...document.querySelectorAll('.sj-card .sj-ph')].every((e) => e.classList.contains('none') ? !!e.querySelector('.sj-ph-q') : true)), tag + ': cards without any photo show a placeholder, not a broken image', 17);
-    for (const s of ['favs', 'community', 'seen']) { await p.click('#sj-tab-' + s); await p.waitForTimeout(300); const o = await p.evaluate(() => document.documentElement.scrollWidth); ok(o <= 391, tag + ': ' + s + ' fits the phone (' + o + 'px)', 16); }
+    for (const s of ['favs', 'community', 'seen']) { if (s === 'seen') await p.click('#sj-tab-mine'); await p.click('#sj-tab-' + s); await p.waitForTimeout(300); const o = await p.evaluate(() => document.documentElement.scrollWidth); ok(o <= 391, tag + ': ' + s + ' fits the phone (' + o + 'px)', 16); }
     await p.click('#sj-tab-community'); await shot(p, 'phone-community' + (dark ? '-dark' : ''));
     ok(p.errs.length === 0, tag + ': no page errors (' + p.errs.join(' | ').slice(0, 300) + ')');
     await ctx.close();

@@ -1,5 +1,11 @@
 // PROPOSAL - NOT DEPLOYED, NOT PART OF firestore.rules YET (v6.79, 8 Dec 2026).
 //
+// v6.94 UPDATE: Community sharing (opt-in public profiles, collections and coarse public sightings - no coordinates at
+// all) is now IN firebase/firestore.rules ("Community sharing" block, with reviewers/{uid} and isReviewer()), tested in
+// tests/firestore-community-rules.test.js. What is left here is the later, richer "observations" design (rounded
+// coordinates, ID suggestions, reports, audit trail). If it is ever merged, DROP its isReviewer() and reviewers/{uid}
+// (firestore.rules already has them) and reuse validJpeg().
+//
 // Community sightings for the Sightings tab (sightings/sj.js). The app keeps COMMUNITY_LIVE = false and shows
 // "Community sharing is coming soon" until these blocks are reviewed, tested in the emulator, copied INTO the
 // `match /databases/{database}/documents { ... }` block of firebase/firestore.rules and deployed

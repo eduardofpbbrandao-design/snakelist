@@ -7,6 +7,11 @@
    stripeWebhook          HTTPS: Stripe tells us about payments; signature checked; writes
                           customers/{uid}/subscriptions/{id} and the stripeRole custom claim
 
+   speciesCounts          Firestore trigger on publicCollections/{uid}: speciesCounts/{sp}.users = the number of DIFFERENT
+                          members sharing each species (community.js; the app can't write these counts)
+   communityCleanup       Firestore trigger on communitySettings/{uid}: sharing switched off -> that account's
+                          publicSightings are deleted
+
    Secrets live in Google Secret Manager, never in this repo:
      firebase functions:secrets:set STRIPE_SECRET_KEY
      firebase functions:secrets:set STRIPE_WEBHOOK_SECRET
@@ -21,6 +26,8 @@ const { getFirestore, Timestamp, FieldValue } = require("firebase-admin/firestor
 const { getAuth } = require("firebase-admin/auth");
 const Stripe = require("stripe");
 const { makePayments, PaymentError } = require("./payments");
+const { onDocumentWritten } = require("firebase-functions/v2/firestore");
+const community = require("./community");
 
 // keep in step with events/config.js subscription.stripe.region
 const REGION = "europe-west1";
@@ -86,4 +93,16 @@ exports.stripeWebhook = onRequest({ secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_
     logger.error("webhook failed", { message: e && e.message });
     res.status(500).send("error");
   }
+});
+
+// ---------------------------------------------------------------- Community sharing (v6.94, community.js)
+exports.speciesCounts = onDocumentWritten("publicCollections/{uid}", async (event) => {
+  const before = event.data && event.data.before && event.data.before.exists ? event.data.before.data() : null;
+  const after = event.data && event.data.after && event.data.after.exists ? event.data.after.data() : null;
+  const r = await community.applyCollectionChange(getFirestore(), event.params.uid, before, after, { now: () => FieldValue.serverTimestamp() });
+  logger.info("speciesCounts", { added: r.added, removed: r.removed });
+});
+exports.communityCleanup = onDocumentWritten("communitySettings/{uid}", async (event) => {
+  const after = event.data && event.data.after && event.data.after.exists ? event.data.after.data() : null;
+  await community.cleanupOnSharingOff(getFirestore(), event.params.uid, after);
 });

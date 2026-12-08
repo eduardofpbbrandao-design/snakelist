@@ -1,12 +1,13 @@
 /* SnakeList Sightings (v6.79, 8 Dec 2026 - Eduardo's "COMPLETELY IMPROVE THE SIGHTINGS SYSTEM", phases 1 and 2).
  *
- * The Sightings tab (the old "My Sightings" tab) with its own tabs inside it:
- *   My Sightings  your own field journal: Add sighting, a gallery, your map, your numbers, the detail view (edit, delete,
- *                 correct the identification with its history, privacy, photos)
- *   Map           your SnakeList sightings and iNaturalist observations, with source / status / grade filters
- *   Favourites    favourite snakes (the same list as the stars in Want to see: sl-favs) and favourite sightings (sl-sj-favs)
- *   Community     honest "coming soon": nothing is uploaded until the server rules are deployed (COMMUNITY_LIVE)
- *   Seen list     the old My Sightings cards, untouched
+ * The Sightings tab (the old "My Sightings" tab) has three sections (v6.94), and My Sightings has its own chips:
+ *   My Sightings   Journal    your own field journal: Add sighting, a gallery, your map, your numbers, the detail view
+ *                             (edit, delete, correct the identification with its history, privacy, photos)
+ *                  Map        your SnakeList sightings and iNaturalist observations, with source / status / grade filters
+ *                  Favourites favourite snakes (the same list as the stars in Want to see: sl-favs) and favourite sightings
+ *                  Seen list  the old My Sightings cards, untouched
+ *   Community Sightings, Species Discovered - sightings/community.js (loaded when opened): members' shared sightings,
+ *                  public profiles, the sharing settings. Opt-in, enforced by the server rules; "opens soon" until deployed
  *
  * Saved data (all per account: ACCT_PRE "sl-sj-"):
  *   sl-sj-records   { v: 1, recs: [record], tomb: { legacyKey: ms }, del: { id: ms } }   (synced with the account, no photos)
@@ -28,8 +29,8 @@
   var D = document, W = window;
   if (W.SL_SJ && W.SL_SJ.ready) return;
   var KEY = "sl-sj-records", FKEY = "sl-sj-favs", FMETA = "sl-sj-fav-meta", PKEY = "sl-sj-photo:", SUBKEY = "sl-sj-sub";
-  // Community sharing goes live only once firebase/sightings-community.rules.proposal is reviewed and deployed (see that file)
-  var COMMUNITY_LIVE = false;
+  // Community sharing (v6.94) is in sightings/community.js; it shows "opens soon" by itself until the rules are deployed
+  var COMMUNITY_LIVE = false, CV = "694a";
   var MAX_PHOTOS = 4, PHOTO_PX = 1280, PHOTO_Q = 0.8;
   var INAT = "https://api.inaturalist.org/v1/", SNAKES = 85553;
 
@@ -397,16 +398,21 @@
 
   // ------------------------------------------------------------------ UI: the inner tabs
   var root = null, sub = "journal", host = null;
-  var SUBS = ["journal", "map", "favs", "community", "seen"];
+  // the three sections (#sj-nav) and My Sightings' chips (#sj-subnav)
+  var SUBS = ["journal", "map", "favs", "seen", "community", "discovered"], MINE = ["journal", "map", "favs", "seen"], SECS = ["mine", "community", "discovered"];
+  function secOf(s) { return MINE.indexOf(s) >= 0 ? "mine" : s; }
   function show(which) {
     host = D.getElementById("sj-host"); root = D.getElementById("sj-root");
     if (!root) return;
+    if (which === "mine") which = lsGet("sl-sj-mine") || "journal";
     if (SUBS.indexOf(which) >= 0) sub = which;
-    lsSet(SUBKEY, sub);
-    var de = D.documentElement;
+    lsSet(SUBKEY, sub); if (MINE.indexOf(sub) >= 0) lsSet("sl-sj-mine", sub);
+    var de = D.documentElement, sec = secOf(sub);
     SUBS.forEach(function (s) { de.classList.toggle("sj-sub-" + s, s === sub); });
     de.classList.toggle("sj-panel", sub !== "seen");
-    [].forEach.call(D.querySelectorAll("#sj-nav [data-sub]"), function (b) { var on = b.getAttribute("data-sub") === sub; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+    [].forEach.call(D.querySelectorAll("#sj-nav [data-sec]"), function (b) { var on = b.getAttribute("data-sec") === sec; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+    [].forEach.call(D.querySelectorAll("#sj-subnav [data-sub]"), function (b) { var on = b.getAttribute("data-sub") === sub; b.setAttribute("aria-pressed", String(on)); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    var sn = D.getElementById("sj-subnav"); if (sn) sn.hidden = sec !== "mine";
     if (sub === "seen") { root.innerHTML = ""; root.hidden = true; if (W.SL_REFRESH) W.SL_REFRESH(); return; }
     root.hidden = false;
     render();
@@ -416,7 +422,27 @@
     if (sub === "journal") renderJournal();
     else if (sub === "map") renderMap();
     else if (sub === "favs") renderFavs();
-    else if (sub === "community") renderCommunity();
+    else if (sub === "community" || sub === "discovered") renderComm();
+  }
+  // Community Sightings / Species Discovered: sightings/community.js, loaded the first time
+  var commP = null;
+  function loadComm() {
+    if (W.SL_SJC) return Promise.resolve(W.SL_SJC);
+    if (commP) return commP;
+    commP = new Promise(function (res, rej) {
+      var sc = D.createElement("script"); sc.src = "sightings/community.js?v=" + CV; sc.async = true;
+      sc.onload = function () { W.SL_SJC ? res(W.SL_SJC) : rej(new Error("community")); };
+      sc.onerror = function () { commP = null; sc.remove(); rej(new Error("community")); };
+      D.head.appendChild(sc);
+    });
+    return commP;
+  }
+  function renderComm() {
+    var want = sub;
+    if (!W.SL_SJC) root.innerHTML = '<div class="sj-wrap"><p class="sjc-loading" role="status">Loading…</p></div>';
+    loadComm().then(function (C) { if (sub === want && root && !root.hidden) C.render(root, want); }, function () {
+      if (sub === want) root.innerHTML = '<div class="sj-wrap"><p class="sj-none">This part of Sightings couldn\'t load - check your connection and try again.</p></div>';
+    });
   }
   function rerenderIfOpen() { if (root && !root.hidden && D.documentElement.classList.contains("sl-in-sightings")) render(); }
 
@@ -501,7 +527,7 @@
     return '<details class="sj-help"><summary>How sightings work</summary><div class="sj-help-b">' +
       "<p><b>What is a sighting?</b> A record of a snake you found: which snake (or \"Unknown snake\"), when, and roughly where. Add as much or as little as you like.</p>" +
       "<p><b>Adding one.</b> Press <i>Add sighting</i>. Pick the snake, the date (exact, month, year or \"don't know\") and the place - your location, a tap on the map, a place you search for, or just a few words.</p>" +
-      "<p><b>Privacy.</b> New sightings are <b>Private</b>: only you see them, on your devices. Public sightings will only ever show an approximate place (about 10 km; venomous and rare snakes about 100 km). Photos have their hidden GPS and camera data removed. Community sharing isn't switched on yet - nothing is uploaded.</p>" +
+      "<p><b>Privacy.</b> New sightings are <b>Private</b>: only you see them, on your devices. A Public sighting is shared only if you also switch on <i>Share my collection</i> (Community Sightings &gt; Sharing settings) - and then others see only the snake, the country (and region, unless Extra-safe is on) and the month: never the exact place, the time or your notes. Photos have their hidden GPS and camera data removed and are shared only if you choose.</p>" +
       "<p><b>Statuses.</b> <i>Unverified</i>: your own record, not checked. <i>Photo-supported</i>: it has a photo (supporting evidence, not proof). <i>Needs ID</i>: you're not sure which snake. <i>Verified</i>: only a SnakeList reviewer can give it, never the person who posted it.</p>" +
       "<p><b>SnakeList vs iNaturalist.</b> <i>SnakeList observations</i> are the ones you add here. <i>iNaturalist observations</i> come from iNaturalist, with the photographer's credit, a link to the original and iNaturalist's own grade (Research Grade, Needs ID, Casual) - that grade is iNaturalist's, not a SnakeList verification. SnakeList never sends your sightings to iNaturalist.</p>" +
       "<p><b>Range maps.</b> Sightings never change a species' range on SnakeList. One far outside its known countries gets an \"Outside listed range\" note so it can be checked.</p>" +
@@ -718,25 +744,6 @@
     root.innerHTML = h;
   }
 
-  // ------------------------------------------------------------------ Community (honest: not live yet)
-  function renderCommunity() {
-    var S = stats(), pv = !!W.SL_SIGHTINGS2;
-    var h = '<div class="sj-wrap sj-comm"><header class="sj-head"><div class="sj-head-t"><h2 class="sj-h">Community sightings</h2><p class="sj-lead">Sightings other SnakeList members choose to share - with safe, approximate places.</p></div></header>' +
-      '<div class="sj-soon">' + IC.snake + "<h3>Community sharing is coming soon</h3>" +
-      "<p>Sharing sightings with everyone needs safety rules on SnakeList's server first (who can change what, how places are blurred, reports). They're written but not switched on yet, so <b>nothing you add is uploaded</b> - your sightings stay in your journal.</p>" +
-      (S.publicCount ? '<p class="sj-soon-n"><b>' + S.publicCount + "</b> of your sightings " + (S.publicCount === 1 ? "is" : "are") + " marked Public. They'll only be shared once community sharing opens - and only with an approximate place.</p>" : "") +
-      "</div>" +
-      '<section class="sj-sec"><h3 class="sj-h3">How it will work</h3><ul class="sj-howlist">' +
-      "<li><b>Your choice.</b> Every sighting starts Private. You decide which ones to share.</li>" +
-      "<li><b>Safe places.</b> Public sightings show an approximate place (about 10 km). Venomous and rare snakes are blurred to about 100 km, and no exact spots or photo GPS data are ever published.</li>" +
-      "<li><b>No names, no messages.</b> Only a nickname you choose (or \"A SnakeList member\"). No chat, no comments - just structured ID suggestions and a Report button, checked by moderators.</li>" +
-      "<li><b>Clear labels.</b> SnakeList observations and iNaturalist observations are always labelled. Unverified sightings never change a species' official range.</li>" +
-      "<li><b>Real verification.</b> \"Verified\" will only come from a SnakeList reviewer - nobody can verify their own sighting.</li></ul></section>" +
-      (pv ? '<section class="sj-sec"><h3 class="sj-h3">Sightings preview</h3><p class="sj-muted">You have the Sightings preview switched on (Settings &gt; Previews). Its test feed is here now instead of on the home screen.</p><button type="button" class="sj-btn" data-act="pvfeed">Open the preview feed</button></section>' : "") +
-      '<section class="sj-sec"><h3 class="sj-h3">Explore observations now</h3><p class="sj-muted">Recent iNaturalist observations of snakes are already on the Sightings map, with their photographers\' credits and links.</p><button type="button" class="sj-btn" data-sub-go="map">' + IC.map + "Open the sightings map</button></section></div>";
-    root.innerHTML = h;
-  }
-
   // ------------------------------------------------------------------ sheets (panels)
   var openSheets = [];
   function sheet(title, html, opts) {
@@ -787,7 +794,7 @@
       (r.notes ? '<div class="sj-det-notes"><h3>Notes</h3><p>' + esc(r.notes).replace(/\n/g, "<br>") + "</p></div>" : "") +
       '<div class="sj-det-priv"><h3>Who can see it</h3><div class="sj-seg sj-privseg" role="radiogroup" aria-label="Privacy">' +
       PRIV.map(function (v) { var dis = v === "public-exact" && (sens || r.loc.lat == null); return '<button type="button" role="radio" data-priv="' + v + '" aria-checked="' + (r.privacy === v) + '"' + (dis ? " disabled" : "") + ">" + esc(PRIV_L[v]) + "</button>"; }).join("") + "</div>" +
-      '<p class="sj-muted">' + (r.privacy === "private" ? "Only you, on your own devices." : "Will be shared only once community sharing opens - nothing is uploaded now.") + "</p></div>" +
+      '<p class="sj-muted">' + (r.privacy === "private" ? "Only you, on your own devices." : "Shared only while your community sharing is on (Community Sightings > Sharing settings). Others see the country (and region) and month - never the place, time or notes.") + "</p></div>" +
       '<details class="sj-hist"><summary>Identification history (' + r.idHistory.length + ")</summary><ol>" + r.idHistory.map(function (x) { return "<li><b>" + esc(x.name || (x.species ? x.species : "Unknown snake")) + "</b> <span class=\"sj-muted\">· " + esc(when(x.at)) + " · by you" + (x.why ? " · " + esc(x.why) : "") + "</span></li>"; }).join("") + "</ol>" +
       '<h4>Changes</h4><ol class="sj-audit">' + r.audit.slice().reverse().map(function (a) { return "<li>" + esc(a.what) + ' <span class="sj-muted">· ' + esc(when(a.at)) + "</span></li>"; }).join("") + "</ol></details>" +
       '<p class="sj-muted sj-small">Added ' + esc(when(r.createdAt)) + (r.updatedAt !== r.createdAt ? " · updated " + esc(when(r.updatedAt)) : "") + (r.legacy ? " · copied from your Seen list" : "") + "</p></div>";
@@ -908,8 +915,8 @@
       '<label class="sj-check"><input type="checkbox" id="sj-f-nowhere"' + (L && L.method === "none" && !L.text ? " checked" : "") + "> I don't remember where</label></div>" +
       '<div class="sj-field"><span class="sj-lab" id="sj-f-pl">Who can see it?</span><div class="sj-privcards" role="radiogroup" aria-labelledby="sj-f-pl">' +
       '<button type="button" role="radio" data-p="private" aria-checked="true"><b>' + IC.lock + 'Private</b><span>Only you. Recommended.</span></button>' +
-      '<button type="button" role="radio" data-p="public-approx" aria-checked="false"><b>' + IC.globe + 'Public · approximate</b><span>When community sharing opens: about 10 km off (venomous and rare snakes ~100 km).</span></button>' +
-      '<button type="button" role="radio" data-p="public-exact" aria-checked="false"><b>' + IC.globe + 'Public · precise</b><span id="sj-f-exact-why">About 1 km. Needs a map spot; never for venomous or rare snakes.</span></button></div></div>' +
+      '<button type="button" role="radio" data-p="public-approx" aria-checked="false"><b>' + IC.globe + 'Public · approximate</b><span>Shared only if you switch on community sharing - others see the country (and region) and month, never the spot.</span></button>' +
+      '<button type="button" role="radio" data-p="public-exact" aria-checked="false"><b>' + IC.globe + 'Public · precise</b><span id="sj-f-exact-why">Keeps your map spot. Others still see only the country (and region). Never for venomous or rare snakes.</span></button></div></div>' +
       '<div class="sj-field"><span class="sj-lab">Photos <span class="sj-opt">optional</span></span><div class="sj-photos" id="sj-f-photos"></div>' +
       '<input type="file" id="sj-f-file" accept="image/*" multiple hidden><button type="button" class="sj-btn" id="sj-f-addph">' + IC.cam + "Add photos</button>" +
       '<p class="sj-muted sj-small">From your gallery, Google Photos, files or camera. We remove the hidden GPS position and camera details from photos and make them smaller. Kept on this device.</p><p class="sj-err" id="sj-f-pherr" hidden></p></div>' +
@@ -935,7 +942,7 @@
     function speciesNow() { var v = P.value(); return v.ok ? v.species : ""; }
     function paintPriv() {
       var spNow = speciesNow(), sens = sensitive(spNow), noLL = F.loc.lat == null, ex = el.querySelector('[data-p="public-exact"]');
-      ex.disabled = sens || noLL; $("#sj-f-exact-why").textContent = sens ? "Not available: " + ((sp(spNow) || {}).name || "this snake") + " is venomous or rare, so its place is always blurred." : noLL ? "Needs a map spot (use your location or pick on the map)." : "About 1 km. Never offered for venomous or rare snakes.";
+      ex.disabled = sens || noLL; $("#sj-f-exact-why").textContent = sens ? "Not available: " + ((sp(spNow) || {}).name || "this snake") + " is venomous or rare, so its place is always blurred." : noLL ? "Needs a map spot (use your location or pick on the map)." : "Keeps your map spot. Others still see only the country (and region). Never for venomous or rare snakes.";
       if (ex.disabled && F.priv === "public-exact") F.priv = "public-approx";
       [].forEach.call(el.querySelectorAll("[data-p]"), function (b) { b.setAttribute("aria-checked", String(b.getAttribute("data-p") === F.priv)); });
       var row = $("#sj-f-seenrow"); if (row) { var c = cardOf(spNow); row.hidden = !c || c.classList.contains("done"); }
@@ -1105,13 +1112,15 @@
     if (root) root.addEventListener("click", onRootClick);
     var nav = D.getElementById("sj-nav");
     if (nav) {
-      nav.addEventListener("click", function (e) { var b = e.target.closest("[data-sub]"); if (b) show(b.getAttribute("data-sub")); });
+      nav.addEventListener("click", function (e) { var b = e.target.closest("[data-sec]"); if (b) show(b.getAttribute("data-sec")); });
       nav.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        var i = SUBS.indexOf(sub) + (e.key === "ArrowRight" ? 1 : -1); i = (i + SUBS.length) % SUBS.length; show(SUBS[i]);
-        var b = nav.querySelector('[data-sub="' + SUBS[i] + '"]'); if (b) b.focus();
+        var i = SECS.indexOf(secOf(sub)) + (e.key === "ArrowRight" ? 1 : -1); i = (i + SECS.length) % SECS.length; show(SECS[i]);
+        var b = nav.querySelector('[data-sec="' + SECS[i] + '"]'); if (b) b.focus();
       });
     }
+    var subnav = D.getElementById("sj-subnav");
+    if (subnav) subnav.addEventListener("click", function (e) { var b = e.target.closest("[data-sub]"); if (b) show(b.getAttribute("data-sub")); });
     var s0 = lsGet(SUBKEY); if (SUBS.indexOf(s0) >= 0) sub = s0;
     state(); announce();
   }
@@ -1121,7 +1130,10 @@
     all: all, get: get, create: create, update: update, remove: remove, setPhotos: setRecPhotos, photos: photosOf,
     statusOf: function (r) { return statusOf(typeof r === "string" ? get(r) : r); }, publicView: publicView, stats: stats, mapPoints: mapPoints,
     processPhoto: processPhoto, sensitive: sensitive, favs: favs, favToggle: favToggle, reload: function () { ST = null; state(); rerenderIfOpen(); },
-    importLegacy: function () { state(); return importLegacy(); }, inatLoad: inatLoad, sub: function () { return sub; }, COMMUNITY_LIVE: COMMUNITY_LIVE
+    importLegacy: function () { state(); return importLegacy(); }, inatLoad: inatLoad, sub: function () { return sub; }, COMMUNITY_LIVE: COMMUNITY_LIVE,
+    // (for sightings/community.js)
+    _k: { esc: esc, IC: IC, sp: sp, species: species, tile: tile, openSpecies: openSpecies, sheet: sheet, toast: toast, statusOf: statusOf, stats: stats, all: all,
+      photosOf: photosOf, displayName: displayName, root: function () { return root; }, sub: function () { return sub; }, show: show }
   };
   init();
   // the boot script may have asked for an inner tab before this file arrived

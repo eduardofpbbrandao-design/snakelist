@@ -4565,16 +4565,21 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       <button class="tab-btn" id="tab-cam" type="button"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="4"></circle></svg> Camera</button>
     </div>
 
-    <!-- ==== v6.79 Sightings tab (start): the inner tabs of the Sightings tab - My Sightings (field journal), Map, Favourites,
-         Community, Seen list (the old My Sightings cards). The journal itself is sightings/sj.js + sj.css, loaded when needed. ==== -->
+    <!-- ==== v6.79 Sightings tab (start): the inner tabs of the Sightings tab - v6.94: three sections, My Sightings (chips:
+         Journal, Map, Favourites, Seen list - the old My Sightings cards), Community Sightings, Species Discovered. The journal itself is sightings/sj.js + sj.css, loaded when needed. ==== -->
     <div class="sj-host" id="sj-host" hidden>
       <nav id="sj-nav" role="tablist" aria-label="Sightings">
-        <button type="button" role="tab" id="sj-tab-journal" data-sub="journal" aria-selected="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M8 7h8M8 11h6"></path></svg>My Sightings <span class="sj-nav-n" id="sj-nav-n" hidden></span></button>
-        <button type="button" role="tab" id="sj-tab-map" data-sub="map" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"></path><path d="M9 4v13.5M15 6.5V20"></path></svg>Map</button>
-        <button type="button" role="tab" id="sj-tab-favs" data-sub="favs" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"></path></svg>Favourites</button>
-        <button type="button" role="tab" id="sj-tab-community" data-sub="community" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M15.5 14.2c2.6-.4 4.6 1.2 5 4.3"></path></svg>Community</button>
-        <button type="button" role="tab" id="sj-tab-seen" data-sub="seen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Seen list</button>
+        <button type="button" role="tab" id="sj-tab-mine" data-sec="mine" aria-selected="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M8 7h8M8 11h6"></path></svg>My Sightings <span class="sj-nav-n" id="sj-nav-n" hidden></span></button>
+        <button type="button" role="tab" id="sj-tab-community" data-sec="community" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M15.5 14.2c2.6-.4 4.6 1.2 5 4.3"></path></svg>Community Sightings</button>
+        <button type="button" role="tab" id="sj-tab-discovered" data-sec="discovered" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>Species Discovered</button>
       </nav>
+      <!-- v6.94: My Sightings' own parts - chips under the three sections instead of more tabs -->
+      <div id="sj-subnav" class="sj-subnav" role="group" aria-label="My Sightings">
+        <button type="button" id="sj-tab-journal" data-sub="journal" aria-pressed="true">Journal</button>
+        <button type="button" id="sj-tab-map" data-sub="map" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"></path><path d="M9 4v13.5M15 6.5V20"></path></svg>Map</button>
+        <button type="button" id="sj-tab-favs" data-sub="favs" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"></path></svg>Favourites</button>
+        <button type="button" id="sj-tab-seen" data-sub="seen" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Seen list</button>
+      </div>
       <section id="sj-root" aria-label="Sightings" hidden></section>
     </div>
     <style id="sl-sj-boot-css">
@@ -4591,7 +4596,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "679a", P = null;
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "694a", P = null;
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
