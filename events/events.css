@@ -1336,3 +1336,18 @@ html.sl-calm .sl-ev-bulbs .tw, html.sl-calm .sl-ev-bulbs-top .tw { animation: no
   .sl-ev-banner.sl-ev-t-xmas:not(.sl-ev-dense) { padding-right: 170px; }
   .sl-ev-b-scene { right: 52px; width: 120px; height: 74px; }
 }
+
+/* ===== v6.99 (9 Dec 2026) - one Christmas design system for the Advent calendar (docs/quality/xmas-v699.md) =====
+   Eduardo: the Christmas look was "terrible and inconsistent". The doors were five different colours (cranberry,
+   evergreen, slate blue, cream, dark green) with diagonal stripes - a pile of generic UI cards. Now ONE material:
+   evergreen felt panels with a champagne hairline and a brass knob, two close evergreen tones for a quiet rhythm,
+   champagne numbers; only TODAY'S door is cranberry (so it is found at a glance); a coming door says only its
+   weekday under its number (the number already is the date). Claimed doors keep their reward on the evergreen. */
+.sl-ev-doors > .sl-ev-door, .sl-ev-doors > .sl-ev-door:nth-child(n) { --da: #24613F; --db: #11392A; --dn: var(--x5-champ); }
+.sl-ev-doors > .sl-ev-door:nth-child(2n) { --da: #1E5739; --db: #0F3222; }
+.sl-ev-doors > .sl-ev-door .leaf, .sl-ev-doors > .sl-ev-door:nth-child(n) .leaf {
+  background: radial-gradient(90% 70% at 28% 16%, rgba(255,244,214,.14), transparent 62%), linear-gradient(160deg, var(--da), var(--db)); }
+.sl-ev-doors > .sl-ev-door:nth-child(n) .leaf::before { border-color: rgba(241,221,168,.4); }
+.sl-ev-doors > .sl-ev-door:nth-child(n) .leaf b { text-shadow: 0 1px 0 rgba(0,0,0,.3), 0 0 12px rgba(0,0,0,.18); }
+.sl-ev-doors > .sl-ev-door.is-open, .sl-ev-doors > .sl-ev-door.is-open:nth-child(n) { --da: #C23A4C; --db: #7E1526; --dn: #FFE7A8; }
+.sl-ev-doors > .sl-ev-door.is-locked .leaf { filter: saturate(.8) brightness(.86); }
