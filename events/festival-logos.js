@@ -112,19 +112,18 @@
     /* ---- Christmas: the Santa hat, snow and stocking of christmas/xmas.js (the existing Christmas logo) ---- */
     xmas: { christmas: true },
 
-    /* ---- New Year: the champagne-gold party hat SL_MARK already draws, plus a little celebration around it:
-       a curled gold-and-silver streamer and a few twinkles ---- */
+    /* ---- New Year: the champagne-gold party hat SL_MARK already draws (snakelist-synced.html, sized to the head in
+       v6.99); nothing floats around it ---- */
     newyear: {
       party: true,
       defs: '<linearGradient id="slf-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd6e0"/><stop offset="1" stop-color="#8e9bae"/></linearGradient>',
-      mark: '<path d="M58 6C52 2 47 6 50 10C53 14 59 11 56 6C54 2 47-1 42 3" fill="none" stroke="url(#slf-goldx)" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M108 6C112 1 118 3 116 8C114 12 109 10 111 6C113 2 120 1 124 5" fill="none" stroke="url(#slf-silver)" stroke-width="1.8" stroke-linecap="round"/>' +
-        '<circle cx="104" cy="-22" r="7" fill="url(#slf-glow)"/>' + star4(104, -22, 5.2, "#f6dc8b", "#8c6c38") + star4(121, 18, 3.4, "#e9edf3", "#8e9bae") +
-        star4(47, -9, 3, "#f3e2b3", "#8c6c38") + '<circle cx="60" cy="-14" r="1.3" fill="#dce2ea"/><circle cx="117" cy="-6" r="1.1" fill="#f3e2b3"/><rect x="40" y="14" width="2.6" height="1.6" rx=".4" transform="rotate(30 41 15)" fill="#e7c766"/>'
+      // v6.99: the floating streamers and twinkles that used to sit around the hat were removed (Eduardo: no floating
+      // decorations) - the party hat on the head is the whole New Year look
+      mark: ''
     },
 
     /* ---- Three Kings Day: a golden crown with pearls, a ruby, sapphire and emerald, and red velvet inside, set on
-       the crown of the head with a soft gold star above (the star of the Kings) ---- */
+       the crown of the head (v6.99: the floating star above it was removed) ---- */
     kings: {
       defs: '<linearGradient id="slf-velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b52a3e"/><stop offset="1" stop-color="#5c0d1c"/></linearGradient>' +
         '<radialGradient id="slf-ruby" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a95"/><stop offset=".45" stop-color="#d01f36"/><stop offset="1" stop-color="#6d0716"/></radialGradient>' +
@@ -151,8 +150,8 @@
         '<circle cx="-8.6" cy="-2.6" r="1.55" fill="url(#slf-sapph)" stroke="#5a3a0b" stroke-width=".4"/><circle cx="8.6" cy="-2.6" r="1.55" fill="url(#slf-emer)" stroke="#5a3a0b" stroke-width=".4"/>' +
         '<circle cx="-12.8" cy="-3.2" r=".75" fill="url(#slf-pearl)"/><circle cx="12.8" cy="-3.2" r=".75" fill="url(#slf-pearl)"/><circle cx="-4.4" cy="-1.6" r=".6" fill="url(#slf-pearl)"/><circle cx="4.4" cy="-1.6" r=".6" fill="url(#slf-pearl)"/>' +
         '</g>',
-      mark: '<circle cx="114" cy="-8" r="11" fill="url(#slf-glow)"/>' + star4(114, -8, 7.5, "#ffe48a", "#a8781c") + '<circle cx="114" cy="-8" r="1.3" fill="#fffbe6"/>' +
-        star4(126, 14, 2.8, "#fff1b8", "#a8781c") + star4(52, -6, 2.4, "#fff1b8", "#a8781c")
+      // v6.99: no floating star / twinkles any more - the crown on the head is the Kings' sign
+      mark: ''
     },
 
     /* ---- Lunar New Year: red and gold - a gold hairpin with red plum blossoms on the head and a red silk lantern
@@ -181,11 +180,11 @@
         '<rect x="-4.6" y="7.6" width="9.2" height="2.6" rx=".8" fill="url(#slf-gold)" stroke="#7a4f10" stroke-width=".45"/>' +
         '<path d="M0 10.2V12.4" stroke="#c99a2e" stroke-width="1"/><path d="M-1.9 12.2H1.9L2.5 20.4H-2.5Z" fill="#d81f26" stroke="#8a0c14" stroke-width=".35"/>' +
         '<path d="M-1.2 13.2V20M0 13.2V20.3M1.2 13.2V20" stroke="#ff7b6e" stroke-width=".3" opacity=".8"/><rect x="-2.1" y="12.1" width="4.2" height="1.4" rx=".5" fill="url(#slf-gold)"/>' +
-        '</g>' + star4(122, 12, 2.6, "#ffd966", "#a3640c")
+        '</g>'
     },
 
     /* ---- Carnival: a Venetian half-mask over the eye (the eye still shows through it), in violet and teal with gold
-       filigree, two plumes and a ribbon tail - plus a few flecks of confetti ---- */
+       filigree, two plumes and a ribbon tail ---- */
     carnival: {
       defs: '<linearGradient id="slf-mask" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#3b1a78"/><stop offset=".45" stop-color="#7a2fb0"/><stop offset="1" stop-color="#d0388f"/></linearGradient>' +
         '<linearGradient id="slf-plume1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0d6c78"/><stop offset=".6" stop-color="#1fb5b0"/><stop offset="1" stop-color="#8ff0d8"/></linearGradient>' +
@@ -209,8 +208,8 @@
         // the gold clasp where the plumes meet the mask
         '<ellipse cx="-1.6" cy="-12.6" rx="2.4" ry="1.8" fill="url(#slf-gold)" stroke="#7a4f10" stroke-width=".4"/><circle cx="-1.6" cy="-12.6" r=".8" fill="#1fb5b0"/>' +
         '</g>',
-      mark: '<g opacity=".95"><rect x="112" y="2" width="3.2" height="1.8" rx=".5" transform="rotate(-24 113 3)" fill="#e2457f"/><rect x="124" y="20" width="3" height="1.7" rx=".5" transform="rotate(32 125 21)" fill="#1fb5b0"/>' +
-        '<rect x="54" y="-4" width="3" height="1.7" rx=".5" transform="rotate(14 55 -3)" fill="#f2c94c"/><circle cx="104" cy="-7" r="1.2" fill="#7a2fb0"/><circle cx="120" cy="34" r="1" fill="#f2c94c"/><circle cx="46" cy="6" r="1" fill="#1fb5b0"/></g>'
+      // v6.99: the confetti flecks floating round the logo were removed - the mask and plumes are the costume
+      mark: ''
     },
 
     /* ---- St Patrick's Day: a short emerald top hat with a black band, a gold buckle and a shamrock tucked in ---- */
@@ -238,7 +237,7 @@
         '<g fill="url(#slf-sham)" stroke="#1d6a26" stroke-width=".35"><path d="M0 0C-1.4-1.4-3.6-1.4-3.8-3.4C-4-5.2-1.6-5.6-1.2-4C-1.6-5.8.6-6.6 1-4.8C1.2-3 .4-1.4 0 0Z"/>' +
         '<path d="M0 0C1.8-.6 3-2.6 4.8-1.8C6.4-1 5.4 1.2 3.8 .8C5.4 1.8 4.4 4 2.8 3.4C1.2 2.8 .6 1.2 0 0Z"/><path d="M0 0C-1.6.8-2.4 2.8-4.2 2.4C-5.8 2-5.2-.4-3.6-.2C-5.2-1.4-3.6-3.2-2.2-2.4C-1 -1.8-.4-.8 0 0Z"/></g></g>' +
         '</g>',
-      mark: star4(118, 4, 2.6, "#f2c94c", "#8a5a12") + '<circle cx="124" cy="16" r="1.1" fill="#f2c94c"/>'
+      mark: ''   // (v6.99: no floating star / dot)
     },
 
     /* ---- Easter: a spring flower crown (pink, yellow, lilac, white and peach flowers on a ring of leaves) and two

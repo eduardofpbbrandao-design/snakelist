@@ -1,0 +1,24 @@
+{
+ "desktop": {
+  "fps": 2.5,
+  "p95ms": 802,
+  "stats": {
+   "calls": 351,
+   "tris": 321749,
+   "q": 2,
+   "pr": 1,
+   "sparks": 412
+  }
+ },
+ "phone": {
+  "fps": 7.4,
+  "p95ms": 270,
+  "stats": {
+   "calls": 153,
+   "tris": 179382,
+   "q": 1,
+   "pr": 1,
+   "sparks": 1065
+  }
+ }
+}

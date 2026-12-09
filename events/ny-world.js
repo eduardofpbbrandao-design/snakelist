@@ -68,7 +68,7 @@ export function create(THREE, o) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const FOG = new THREE.Color(0x45457E);
+  const FOG = new THREE.Color(0x2B3560);   // v6.99: a deep night blue (was a lilac haze)
   scene.fog = new THREE.FogExp2(FOG, 0.0021);
   const camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.1, 3000);
   const disposables = [];
@@ -98,15 +98,15 @@ export function create(THREE, o) {
     gold: std({ color: 0xE9C77E, metalness: 1, roughness: .26, emissive: 0x2a1a04, emissiveIntensity: .6 }),
     goldDim: std({ color: 0xB08A4A, metalness: 1, roughness: .4 }),
     silver: std({ color: 0xE4E9F2, metalness: 1, roughness: .2 }),
-    stone: std({ color: 0x8C8FB8, metalness: 0, roughness: .78 }),
-    stoneL: std({ color: 0xA9AACF, metalness: 0, roughness: .72 }),
-    stoneD: std({ color: 0x4E527E, metalness: 0, roughness: .85 }),
+    stone: std({ color: 0x9E9C9A, metalness: 0, roughness: .78 }),     // v6.99: moonlit limestone, not lilac plastic
+    stoneL: std({ color: 0xBCB8B0, metalness: 0, roughness: .72 }),
+    stoneD: std({ color: 0x54576A, metalness: 0, roughness: .85 }),
     navy: std({ color: 0x18224F, metalness: .35, roughness: .38 }),
     lacquer: std({ color: 0x0F2A3C, metalness: .5, roughness: .25 }),
     emerald: std({ color: 0x1F8A5E, metalness: .2, roughness: .35, emissive: 0x062a1b, emissiveIntensity: .7 }),
     velvet: std({ color: 0x17694A, metalness: 0, roughness: .9 }),
     ivory: std({ color: 0xF2E8D0, metalness: 0, roughness: .6 }),
-    dome: std({ color: 0x9FB0D6, metalness: .85, roughness: .32 }),
+    dome: std({ color: 0xBAC4D2, metalness: .85, roughness: .32 }),
     bulb: keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(0xFFD996).multiplyScalar(3.2), toneMapped: true })),
     warmWin: keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(0xFFB868).multiplyScalar(1.6) })),
     pine: std({ color: 0x1B3B4A, metalness: 0, roughness: .9 }),
@@ -117,7 +117,7 @@ export function create(THREE, o) {
 
   /* ================= light ================= */
   const MOON_DIR = new THREE.Vector3(-.42, .52, -1).normalize();
-  const hemi = new THREE.HemisphereLight(0x8C9CF0, 0x24183A, .85); scene.add(hemi);
+  const hemi = new THREE.HemisphereLight(0x7E90CE, 0x1C1A26, .8); scene.add(hemi);
   const moon = new THREE.DirectionalLight(0xB8C6FF, 1.15); moon.position.copy(MOON_DIR).multiplyScalar(60); moon.target.position.set(0, 0, -2); scene.add(moon, moon.target);
   moon.castShadow = true; moon.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
   Object.assign(moon.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 10, far: 140 }); moon.shadow.bias = -.0004; moon.shadow.normalBias = .03;
@@ -459,9 +459,9 @@ export function create(THREE, o) {
       mesh(new THREE.CylinderGeometry(.05, .05, .6, 8), M.gold, 0, 1.15, -.06, MG);
       // the bulbs
       const FONT = { "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"], "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"], "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"], "6": ["00110", "01000", "10000", "11110", "10001", "10001", "01110"], "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"] };
-      const N = 4 * 35, bg = new THREE.SphereGeometry(.068, 10, 8);
-      const onM = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(0xFFD27A).multiplyScalar(2.1) }));
-      const offM = keep(new THREE.MeshStandardMaterial({ color: 0x2A2D44, metalness: .6, roughness: .3 }));
+      const N = 4 * 35, bg = new THREE.SphereGeometry(.058, 10, 8);   // (v6.99: smaller, softer bulbs - the year reads instead of blooming into one glow)
+      const onM = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(0xFFD27A).multiplyScalar(1.45) }));
+      const offM = keep(new THREE.MeshStandardMaterial({ color: 0x1A1D2C, metalness: .15, roughness: .6 }));   // (v6.99: dark, so the lit year stands out)
       const imOn = new THREE.InstancedMesh(keep(bg), onM, N), imOff = new THREE.InstancedMesh(bg, offM, N);
       MG.add(imOn, imOff); CLOCK.bulbs = { on: imOn, off: imOff, FONT, N, text: "" };
     })();
@@ -695,10 +695,55 @@ export function create(THREE, o) {
   }
   function collectAnim(id) { const h = HID[id]; if (!h) return; h.found = true; h.t = 0; h.pr.userData.hot = null; const wp = new THREE.Vector3(); h.g.getWorldPosition(wp); FW.sparkle(wp); }
 
+  /* ================= the New Year snake (v6.99): SnakeList's own green snake, coiled on the clock's plinth in a party hat =================
+     A believable snake, not a cartoon: a tapering body with the logo's dark blotches, a flat wedge of a head, small eyes
+     and a champagne-gold party hat (the logo's own, with its navy and emerald bands) sitting on the crown of the head. */
+  (function partySnake() {
+    const g = new THREE.Group(); g.position.set(-1.05, 1.1, -4.95); g.rotation.y = .25; g.scale.setScalar(1.6); root.add(g);
+    // the body: a flat coil of about one and a half turns (tail outside), then the neck rising from the middle
+    const pts = [];
+    for (let k = 0; k <= 60; k++) { const u = k / 60, a = .4 + u * TAU * 1.45, r = .3 - .17 * u; pts.push(new THREE.Vector3(Math.cos(a) * r, .045 + u * .05, Math.sin(a) * r)); }
+    const e = pts[pts.length - 1];
+    pts.push(new THREE.Vector3(e.x * .4, .17, e.z * .4 + .02), new THREE.Vector3(0, .27, .07), new THREE.Vector3(.01, .33, .15));
+    const cv = new THREE.CatmullRomCurve3(pts);
+    const tex = canvasTex(512, 32, (gg, w, h) => {
+      gg.fillStyle = "#56B34E"; gg.fillRect(0, 0, w, h);
+      gg.fillStyle = "#7BCB63"; gg.fillRect(0, h * .42, w, h * .16);                       // a lighter line along the side
+      gg.fillStyle = "#1E5A33"; for (let x = 6; x < w; x += 30) { gg.beginPath(); gg.ellipse(x, h * .25, 8, 6, 0, 0, TAU); gg.fill(); gg.beginPath(); gg.ellipse(x + 15, h * .75, 8, 6, 0, 0, TAU); gg.fill(); }
+    });
+    tex.wrapS = THREE.RepeatWrapping; tex.repeat.set(5, 1);
+    const skin = keep(new THREE.MeshStandardMaterial({ map: tex, roughness: .42, metalness: .05 }));
+    const tg = keep(new THREE.TubeGeometry(cv, 150, .05, 10, false)); const pp = tg.attributes.position, uv = tg.attributes.uv;
+    for (let i = 0; i < pp.count; i++) {   // taper: a fine tail tip, a slightly slimmer neck
+      const t = uv.getX(i), k = Math.min(1, .15 + t * 6) * (t > .86 ? 1 - (t - .86) * 1.6 : 1), c = cv.getPointAt(t);
+      pp.setXYZ(i, c.x + (pp.getX(i) - c.x) * k, c.y + (pp.getY(i) - c.y) * k, c.z + (pp.getZ(i) - c.z) * k);
+    }
+    tg.computeVertexNormals();
+    const body = new THREE.Mesh(tg, skin); body.castShadow = true; g.add(body);
+    // the head: a slightly flattened wedge, pointing along the end of the neck
+    const end = cv.getPointAt(1), dir = cv.getTangentAt(1);
+    const H = new THREE.Group(); H.position.copy(end).addScaledVector(dir, .035); H.lookAt(H.position.clone().add(dir)); g.add(H);
+    const hm = keep(new THREE.MeshStandardMaterial({ color: 0x56B34E, roughness: .4, metalness: .05 }));
+    const head = new THREE.Mesh(keep(new THREE.SphereGeometry(.06, 18, 12)), hm); head.scale.set(1.05, .62, 1.6); head.position.z = .04; H.add(head);
+    const eyeM = keep(new THREE.MeshStandardMaterial({ color: 0x0E2016, roughness: .15, metalness: .2 }));
+    [-1, 1].forEach((s) => { const ey = new THREE.Mesh(keep(new THREE.SphereGeometry(.0125, 10, 8)), eyeM); ey.position.set(s * .052, .018, .06); H.add(ey); });
+    // the party hat on the crown of the head, tilted back a little
+    const ht = canvasTex(256, 128, (gg, w, h) => {
+      const gr = gg.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "#C9A866"); gr.addColorStop(.5, "#F4E3B2"); gr.addColorStop(1, "#C9A866");
+      gg.fillStyle = gr; gg.fillRect(0, 0, w, h);
+      gg.fillStyle = "#14224A"; gg.fillRect(0, h * .62, w, h * .12); gg.fillStyle = "#1F7A55"; gg.fillRect(0, h * .3, w, h * .09);
+      gg.strokeStyle = "rgba(255,250,235,.7)"; gg.lineWidth = 2; for (let y = 8; y < h; y += 16) { gg.beginPath(); gg.moveTo(0, y); gg.lineTo(w, y); gg.stroke(); }
+    });
+    const hat = new THREE.Group(); hat.position.set(0, .046, .005); hat.rotation.x = -.22; hat.scale.setScalar(1.3); H.add(hat);   // (big enough to read from the clock view)
+    const cone = new THREE.Mesh(keep(new THREE.ConeGeometry(.042, .13, 24, 1, true)), keep(new THREE.MeshStandardMaterial({ map: ht, roughness: .5, metalness: .15, side: THREE.DoubleSide }))); cone.position.y = .065; hat.add(cone);
+    const brim = new THREE.Mesh(keep(new THREE.TorusGeometry(.042, .007, 6, 24)), M.silver); brim.rotation.x = Math.PI / 2; brim.position.y = .002; hat.add(brim);
+    const top = new THREE.Mesh(keep(new THREE.SphereGeometry(.012, 10, 8)), M.gold); top.position.y = .133; hat.add(top);
+  })();
+
   /* ================= bloom (a small hand-made one: bright pass, blur, add) ================= */
   const POST = (function () {
     const rtT = { type: THREE.HalfFloatType, depthBuffer: true };
-    const sceneRT = new THREE.WebGLRenderTarget(4, 4, Object.assign({ samples: GL2 ? 4 : 0 }, rtT));
+    const sceneRT = new THREE.WebGLRenderTarget(4, 4, Object.assign({ samples: GL2 ? (phone ? 2 : 4) : 0 }, rtT));   // (v6.99: 2x MSAA on phones - cheaper)
     const a1 = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false }), b1 = a1.clone(), a2 = a1.clone(), b2 = a1.clone();
     const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); const sc = new THREE.Scene(); sc.add(quad);
     const VS = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy,0.,1.); }";
