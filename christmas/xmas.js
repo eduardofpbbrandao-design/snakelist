@@ -3124,7 +3124,13 @@ window.XM_ART={"bulbs":{"l":[[0.0963,0.3342],[0.1879,0.395],[0.2935,0.4074],[0.4
       UNWRAP = d; var e = r.querySelector('.xc-pr[data-day="' + d + '"]'); if (e) e.classList.add("is-unwrapping");
       return G3.unwrap(d);
     };
-    var done = function () { BUSY = 0; UNWRAP = 0; host3()._k = ""; renderGifts(); paint(); G3.resetGift(d); };
+    var done = function () { BUSY = 0; UNWRAP = 0; host3()._k = ""; renderGifts(); paint(); G3.resetGift(d); setTimeout(easeBack, 700); };
+    // (v6.99) once the reward has been looked at and closed, the camera eases back to the room's view
+    var easeBack = function () {
+      if (!G3 || !C.root || C.root.hidden) return;
+      if (document.querySelector(".sl-ev-reveal") || BUSY) { setTimeout(easeBack, 400); return; }
+      if (!TUG && G3.viewName() === "gift:" + d) G3.view("main");
+    };
     if (a.A.door) a.A.door(d, pre).then(done, done); else { a.A.open(); done(); }
   }
   function paintTug() {
