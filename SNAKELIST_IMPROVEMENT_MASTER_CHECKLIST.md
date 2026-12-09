@@ -938,7 +938,7 @@ Eduardo: "The Santa hats for snakelist should always look like the one on the s 
 
 ## 8 Dec - Emergency quality overhaul + iNaturalist licences (OV rows; TEST BUILD ONLY - not published to snakelist.com)
 
-Test build v6.98 = claude.ai artifact version 343 (8 Dec). Tests after all merges: licence-photos, opening-final, shell-v698, sightings-v698, favicons-v698 (31), cabin-v698, tutorial - all pass.
+Test build v6.99 = claude.ai artifact version 344 (9 Dec); video v3 preview = artifact M4FjU7yvDP8B8vqCYcXUtL version 2. Earlier: test build v6.98 = version 343 (8 Dec). Tests after all merges: licence-photos, opening-final, shell-v698, sightings-v698, favicons-v698 (31), cabin-v698, tutorial - all pass.
 Eduardo: "DO NOT PUBLISH ANYTHING OF THIS INSTEAD MAKE THE TEST VERSION OF SNAKELIST IN CLAUDE SNAKELIST JUST WITH PREVIEWS".
 So this work stays on branch `claude/bold-ramanujan-io9p7a` (not `main`) and is shown only in the claude.ai artifact. Per-area notes: `docs/quality/<area>.md`; screenshots: `docs/evidence/<area>-v698/`.
 
