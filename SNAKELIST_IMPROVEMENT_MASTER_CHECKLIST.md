@@ -1010,3 +1010,16 @@ Eduardo is unhappy with the design, especially on phones. Details: docs/quality/
 | PG5 | Live Christmas panel said "Starts" with a past date | VISUALLY VERIFIED ("Started") | events/countdown.js; xmas-hub-after-phone |
 | PG6 | All About Snakes menu missing Install + Support | VISUALLY VERIFIED; link crawl 0 dead | tools/about-snakes/page.src.html |
 | PG7 | Inspected with no problem found: quiz, achievements, settings (persist), Plus (Coming soon), Support (Coming soon), About SnakeList, About creator, Install page + prompt, privacy, terms, news popup (never during opening), tutorial skip, advent/hub | FUNCTIONALLY TESTED | docs/quality/pages.md |
+
+## 9 Dec - Professional design correction + video remake + Christmas rebuild (DS rows; preview only, nothing published until Eduardo reviews)
+
+Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIFY / REMOVE / REBUILD before touching it; keep a change only if the after-shot is genuinely better.
+
+| # | Request | Status | Evidence |
+|---|---|---|---|
+| DS1 | Video remake: new story, new licensed music, cropped real-app footage, typography, ending "DISCOVER. EXPLORE. REMEMBER." + private preview + old/new comparison | in progress | |
+| DS2 | Christmas Cabin rebuild (Winterfest-style stylized, cozy lighting, tree, presents, fireplace, architecture, smooth entrance, simple interactions, performance) | in progress | |
+| DS3 | Christmas site-wide: one art style, decorations, fabric Santa hats, Christmas logo, Advent calendar, tasks, achievements + Legendary Serpent | in progress | |
+| DS4 | Batch 1: KEEP/POLISH audit table, Favourite decision (+ safe data migration), button colour + hierarchy system, Sightings navigation, layout bugs, logo audit | in progress | |
+| DS5 | Event previews (New Year rebuild in stylized 3D, Anniversary, smaller festivals) + seasonal logos | in progress | |
+| DS6 | Batch 3: species pages (records, facts, photos), main map, mobile, remaining pages, 3D accuracy, performance | to do (after batch 1-2 merge) | |
