@@ -492,3 +492,32 @@ html[data-sl-theme="dark"] .sjc-avs button[aria-checked="true"] { border-color: 
 /* cards: Edit / Delete line up at the bottom of each card */
 .sj-gallery:not(.sj-list) > .sj-card { display: flex; flex-direction: column; }
 .sj-gallery:not(.sj-list) > .sj-card > .sj-card-open { flex: 1 1 auto; }
+
+/* ==== v6.99 ui (docs/quality/ui-v699.md) ================================================================================ */
+/* 1. contrast: SnakeList's bright green keeps its deep-green words (5.5:1) - white on #58b351 was 2.6:1 (fails WCAG AA) */
+.sj-primary, .sj-primary:hover, .sj-seg button[aria-pressed="true"], .sj-seg button[aria-checked="true"], .sj-chip.st-verified { color: #0e2f1e; }
+html[data-sl-theme="dark"] .sj-primary, html[data-sl-theme="dark"] .sj-seg button[aria-pressed="true"], html[data-sl-theme="dark"] .sj-seg button[aria-checked="true"] { color: #0e2f1e; }
+/* 2. the three sections are navigation, not a second green button above "Add sighting": the open one is a raised segment
+   with green words (like the open tab above it says so in green) */
+#sj-nav { background: rgba(63,125,67,.07); }
+#sj-nav button[aria-selected="true"] { background: var(--surface); color: var(--sl-primary-ink, #2f6b33); font-weight: 700; box-shadow: 0 1px 3px rgba(24,48,28,.16), inset 0 0 0 1px rgba(63,125,67,.35); }
+#sj-nav button[aria-selected="true"] .sj-nav-n { background: rgba(88,179,81,.2); }
+html[data-sl-theme="dark"] #sj-nav { background: rgba(0,0,0,.14); }
+html[data-sl-theme="dark"] #sj-nav button[aria-selected="true"] { background: var(--surface-hover, #2c7a57); color: #e6f8dc; box-shadow: 0 1px 3px rgba(0,0,0,.3), inset 0 0 0 1px rgba(184,238,176,.45); }
+/* 3. phones: My Sightings' four chips (Journal / Map / Favourites / Seen list) all fit - "Seen list" was cut off at the edge */
+@media (max-width: 560px) {
+  .sj-subnav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; overflow: visible; }
+  .sj-subnav[hidden] { display: none; }
+  .sj-subnav button { justify-content: center; padding: 6px 4px; gap: 5px; font-size: 12.5px; min-height: 40px; min-width: 0; white-space: nowrap; }
+  .sj-subnav button svg { width: 12px; height: 12px; }
+}
+@media (max-width: 360px) { .sj-subnav button svg { display: none; } .sj-subnav button { font-size: 12px; } }
+/* 4. phones: the journal's numbers in one row (Sightings, Species, Countries); "with photos" and "needs ID" are in the
+   Status line under them (they were two more tiles that left a gap in a 3 + 2 grid) */
+@media (max-width: 760px) { .sj-stats .sj-stat:nth-child(n+4) { display: none; } }
+.sj-narrow { display: none; } @media (max-width: 760px) { .sj-narrow { display: inline; } }
+/* 5. Add sighting: "(it will say Needs ID)" stays with its words instead of becoming a second column */
+.sj-check > .sj-check-t { flex: 1 1 auto; min-width: 0; }
+/* 6. cards in a row: a shorter card's photo started lower (a <button> centres what it holds when the row stretches it) */
+.sj-gallery:not(.sj-list) > .sj-card > .sj-card-open { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+.sj-gallery:not(.sj-list) > .sj-card > .sj-card-open > .sj-ph { flex: none; }

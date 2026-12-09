@@ -4625,7 +4625,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "698s", P = null;
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "699u", P = null;
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
@@ -24084,7 +24084,7 @@ window.SL_LIC = (function () {
   function followed() { return [].slice.call(grid.querySelectorAll(".card.follow")).map(info); }
   // favourites among the snakes you follow - shown first in Following, and a strong hint for "Picked for you"
   function isFav(id) { return window.SL_isFav(id); }
-  var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"></path></svg>';
+  var STAR = /* v6.99: a favourite is a heart everywhere (the star means Want to see) */ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"></path></svg>';
   // one quiet retry: a free public API sometimes drops a request when it's busy (HTTP 429)
   // each request gives up after 25 s (a stalled connection used to leave "Loading sightings..." up for minutes) and is not
   // tried again then - the usual "didn't answer - tap Retry" line shows instead
@@ -24233,7 +24233,7 @@ window.SL_LIC = (function () {
           (s.countries.length === 1 ? esc(s.countries[0]) : s.countries.length + " countries") + '</button>' : "") + '</div>' +
         '<ul class="fp-facts"><li class="fp-wait">Loading facts&hellip;</li></ul>' +
         '<div class="fp-sight"><h4>Latest sightings</h4><div class="fp-obs"><span class="fp-wait">Checking iNaturalist&hellip;</span></div></div>' +
-        '<div class="fp-actions"><button type="button" class="fp-fav' + (fav ? " on" : "") + '">' + STAR + (fav ? "Favourite" : "Mark as favourite") + '</button>' +
+        '<div class="fp-actions"><button type="button" class="fp-fav' + (fav ? " on" : "") + '" aria-pressed="' + fav + '">' + STAR + (fav ? "Favourite" : "Mark as favourite") + '</button>' +
         '<button type="button" class="fp-countries">' + SL_DSW("See countries", "See more info") + '</button><button type="button" class="fp-unfollow">Unfollow</button></div></div></article>';
     }).join("");
     var cards = feed.querySelectorAll(".fp");
@@ -24245,7 +24245,7 @@ window.SL_LIC = (function () {
         window.SL_toggleFav(s.id);
         // updated in place (no reloading its facts and sightings); it moves to the top next visit
         var on = isFav(s.id), fb = e.target.closest(".fp-fav"), chips = art.querySelector(".fp-chips"), tag = chips.querySelector(".fp-favtag");
-        art.classList.toggle("fav", on); fb.classList.toggle("on", on); fb.innerHTML = STAR + (on ? "Favourite" : "Mark as favourite");
+        art.classList.toggle("fav", on); fb.classList.toggle("on", on); fb.setAttribute("aria-pressed", String(on)); fb.innerHTML = STAR + (on ? "Favourite" : "Mark as favourite");
         if (on && !tag) chips.insertAdjacentHTML("afterbegin", '<span class="fp-favtag">Favourite</span>'); else if (!on && tag) tag.remove();
         return;
       }
@@ -30667,7 +30667,7 @@ window.SL_welcome = function (u, back) {
   var layer = document.createElement("div"); layer.id = "fav-layer"; document.body.appendChild(layer);
   var st = document.createElement("style"); st.id = "fav-style"; document.head.appendChild(st);
   var room = document.createElement("style"); room.id = "tag-room"; document.head.appendChild(room); var roomKey = "";
-  var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"></path></svg>';
+  var STAR = /* v6.99: a favourite is a heart everywhere (the star means Want to see) */ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"></path></svg>';
   var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"></path></svg>'; // v6.79
   var raf = 0, cardById = null;
   function paint() {
@@ -30675,7 +30675,7 @@ window.SL_welcome = function (u, back) {
     if (window.SL_WHEN_DRAWN && document.querySelector(".sl-root.intro-on")) { window.SL_WHEN_DRAWN(paint); return; } // v6.11: not during the opening
     popHold(); // measure the cards at their normal size (not popped out under the mouse)
     var favs = window.SL_FAVS();
-    st.textContent = favs.length ? favs.map(function (id) { return 'body.tab-wish #grid .card[data-id="' + id + '"]'; }).join(",") + "{order:-2000;box-shadow:0 0 0 2px #e0a526}" : "";
+    st.textContent = favs.length ? favs.map(function (id) { return 'body.tab-wish #grid .card[data-id="' + id + '"]'; }).join(",") + "{order:-2000;box-shadow:0 0 0 2px var(--slb-fav, #d4475b)}" : ""; // v6.99: favourites wear the heart's rose
     var html = "", wish = document.body.classList.contains("tab-wish");
     // only the cards on screen (the list shows a page at a time): checking the layout of all
     // 4,000+ cards here was one of the slowest parts of opening SnakeList
@@ -30688,7 +30688,7 @@ window.SL_welcome = function (u, back) {
       var r = c.getBoundingClientRect(), x0 = r.left + window.scrollX, y0 = r.top + window.scrollY;
       if (wish && c.classList.contains("wish")) {
         var on = window.SL_isFav(c.dataset.id);
-        html += '<button type="button" class="fav-btn' + (on ? " on" : "") + '" data-id="' + c.dataset.id + '" style="left:' + (x0 + 9) + "px;top:" + (y0 + 9) + 'px">' +
+        html += '<button type="button" class="fav-btn' + (on ? " on" : "") + '" data-id="' + c.dataset.id + '" aria-pressed="' + on + '" style="left:' + (x0 + 9) + "px;top:" + (y0 + 9) + 'px">' +
           STAR + (on ? "Favourite" : "Mark as favourite") + "</button>";
       } else if (!document.body.classList.contains("sl-editing") && window.SL_PHOTOS && window.SL_PHOTOS.items && window.SL_PHOTOS.items[c.dataset.id]) {
         // v6.79 (Eduardo: "you could do this button too in the homepage"): a heart on every card's photo - the snake goes to
@@ -43103,6 +43103,66 @@ html.sl-web .sl-root .hdr-actions .install-btn svg { color: currentColor; }
 /* the report box doesn't open looking like an error (thick ring before you typed anything) */
 #report-text:focus { outline: 2px solid var(--sl-primary); outline-offset: 0; }
 </style>
+<!-- ==== v6.99 ui (start): one button system - roles, contrast, favourites as a heart (docs/quality/ui-v699.md) ==== -->
+<style id="sl-ui699-css">
+/* SnakeList buttons (v6.99). One role each, told apart by fill, border, icon, size and place - not by colour alone:
+     primary    SnakeList's bright green #58b351 (Eduardo's colour, v6.68) with deep-green words #0e2f1e: 5.5:1.
+                Before, every --gold-fill button (Start Quick Tour, Show me, Add sighting, Save, Mark Seen when seen,
+                "Now on v6.98", ...) had white words on it: 2.6:1, below WCAG AA. Install already used the deep words.
+     secondary  surface + hairline border + ink (Sign in, Mark Seen, 3D, icon buttons) - unchanged
+     navigation green words + underline (tabs) or a raised segment (Sightings) - never a filled green block
+     selected   filter chips: emerald #047857 + tick (v6.98) - unchanged, deliberately darker than primary
+     danger     red-brown #a24b34 + white, 5.9:1 - unchanged
+     premium    gold, only for SnakeList Plus: "Learn more" #8a6508 + white 5.3:1 (was #b7860b, 3.3:1)
+     favourite  a heart in rose (was a gold star - and a gold star also meant Want to see, on the same card)
+     disabled   faded, no pointer - unchanged (each control's own :disabled rule)
+   Dark theme: primary is already #8fd46c with the same deep words (ds7 tokens). */
+:root { --slb-pri: #58b351; --slb-pri-ink: #0e2f1e; --slb-gold: #8a6508; --slb-gold-hover: #735405; --slb-link: #2f6a33;
+  --slb-fav: #d4475b; --slb-fav-ink: #9f2a40; --slb-fav-tint: #fbe7ea; --slb-fav-line: #e8a3af; }
+:root[data-sl-theme="dark"] { --slb-link: #b8f09f; --slb-fav: #ff8fa3; --slb-fav-ink: #ffd6dd; --slb-fav-tint: rgba(255,143,163,.16); --slb-fav-line: rgba(255,143,163,.55); }
+/* primary: deep-green words on every bright green fill (the token, and the rules that wrote white by hand) */
+:root:not([data-sl-theme="dark"]) { --on-fill: var(--slb-pri-ink); }
+:root:not([data-sl-theme="dark"]) :is(.is-earned .sl-aic, .sl-asteprow li.on, .sl-mtoast-ic, .note-cond-b[aria-checked="true"], .jv-seg button[aria-pressed="true"],
+  .pq-choice.right, .pq-btn, .pq-seg button[aria-pressed="true"], .fsec-n, .fsec-adv .fa-n, .hab-opt.on, .mf-foot .mf-done, .hm-seg button.on, .wn-ver, .wn-ok,
+  .keep-go, .ps-close, .ed-stay, .ed-bar-btns .edb-done, .pin-btn.on, .ins-ok, .ck-yes, .g-acct .g-init, #signin-page .signin-primary, .qp-acts button.on, .qp-open,
+  .sl-nudge .nd-go, .lang-menu li[aria-selected="true"], .hm-toggle.sg-toggle.on, .sgv-q-research, .slcc-pin, .slcc-b.slcc-pri, .sl-ipc .ipc-pin, .sl-lv-btns .sl-lv-go,
+  .fp-countries, .tour-demo .tour-pills span.on, .len-units button[aria-checked="true"], .sl3d-seen.on, #cam-results .cam-res .cam-btn:first-child) { color: var(--slb-pri-ink); text-shadow: none; }
+:root:not([data-sl-theme="dark"]) .hm-toggle.sg-toggle.on svg { color: currentColor; }
+/* premium: the Plus card's gold "Learn more" (Eduardo, v6.68) in a gold that white words can be read on */
+.slp-card .slp-btn[data-slp="open"] { background: var(--slb-gold); border-color: var(--slb-gold); color: #fff; }
+.slp-card .slp-btn[data-slp="open"]:hover { background: var(--slb-gold-hover); border-color: var(--slb-gold-hover); }
+/* small green words on the page's green background: 3.8:1 -> 5:1 (All about snakes, About creator, Achievements, Share my sightings, the version) */
+:root:not([data-sl-theme="dark"]) :is(.sl-me a, .sl-ach-btn, .sl-ver) { color: var(--slb-link); }
+/* favourite: one heart everywhere - the checklist cards (already a heart), Want to see, Following and Sightings > Favourites */
+.fav-btn.on:not(.fav-heart) { background: #fff; border-color: #fff; color: var(--slb-fav-ink, #9f2a40); }
+:root[data-sl-theme="dark"] .fav-btn.on:not(.fav-heart) { color: #9f2a40; }
+.fav-btn.on:not(.fav-heart) svg { fill: var(--slb-fav); stroke: var(--slb-fav); }
+.fav-btn.fav-heart.on { color: var(--slb-fav); }
+:root[data-sl-theme="dark"] .fav-btn.fav-heart.on { color: #d4475b; }
+.fp-fav { border-color: var(--border); }
+.fp-fav.on { background: var(--slb-fav-tint); border-color: var(--slb-fav-line); color: var(--slb-fav-ink); }
+.fp-fav.on svg { fill: var(--slb-fav); stroke: var(--slb-fav); }
+.fp-favtag { background: var(--slb-fav-tint); color: var(--slb-fav-ink); box-shadow: inset 0 0 0 1px var(--slb-fav-line); }
+.fp.fav, article.fp.fav { box-shadow: 0 0 0 2px var(--slb-fav); }
+article.fp.fav:hover { box-shadow: 0 0 0 2px var(--slb-fav), 0 10px 24px rgba(20,50,25,0.22); }
+</style>
+<script id="sl-ui699-js">
+// v6.99 ui: the checklist search's hint fits a phone's box ("Search snakes, families c" was cut off at 390 px)
+(function () {
+  var inp = document.getElementById("search"); if (!inp || !window.matchMedia) return;
+  var full = "", mq = window.matchMedia("(max-width: 480px)"), tiny = window.matchMedia("(max-width: 360px)");
+  function fit() {
+    var cur = inp.getAttribute("placeholder") || "";
+    if (!/^Search snakes(, places)?…$/.test(cur)) full = cur; // whatever the page set last (it can change it)
+    if (!full) return;
+    var want = tiny.matches ? "Search snakes…" : mq.matches ? "Search snakes, places…" : full;
+    if (cur !== want) inp.setAttribute("placeholder", want);
+  }
+  fit(); setTimeout(fit, 0); window.addEventListener("load", fit);
+  [mq, tiny].forEach(function (m) { if (m.addEventListener) m.addEventListener("change", fit); });
+})();
+</script>
+<!-- ==== v6.99 ui (end) ==== -->
 <style id="sl-phone668-css">
 /* (v6.68 review: on a phone the header filled the whole first screen - the tabs started at y=740 of 844) */
 @media (max-width: 600px) {
