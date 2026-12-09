@@ -244,3 +244,5 @@ html.xm .empty-state .sl-empty-s svg { width: 100%; height: 100%; display: block
 @media (max-width: 560px) { .xm-wm-on > img.xm-wm { height: 38px; } }
 .xm-wm-on.xm-wm-sm { display: inline-block; vertical-align: middle; }
 .xm-wm-on.xm-wm-sm > img.xm-wm { display: inline-block; height: 32px; max-width: none; margin: -10px 0 -6px; vertical-align: middle; }
+/* v6.99: decorations off screen hold their animations still (xmas.js offPause) */
+html.xm .xm-off, html.xm .xm-off * { animation-play-state: paused !important; }

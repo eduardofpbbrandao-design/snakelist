@@ -150,3 +150,8 @@
 .xt-hs:focus-visible { outline: 2px solid #F0CC7A; outline-offset: 2px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { .xt-game, .xt-fb, .xt-clues li, .xt-win-art, .xt-hid::after, .xt-hid.is-found, .xt-hs.is-found, .xt-flash.on { animation: none !important; } .xt-vf { transition: none; } }
 html.sl-calm .xt-game, html.sl-calm .xt-hid::after { animation: none !important; }
+/* v6.99: the games beyond the first few, folded (same look as "Done") */
+.xt-more { margin: 4px 0 10px; }
+.xt-more summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.xt-more summary span { font-weight: 500; color: var(--xt-mute); margin-left: 6px; }
+.xt-more .xt-cards { margin-top: 6px; }
