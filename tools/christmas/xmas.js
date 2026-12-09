@@ -11,14 +11,9 @@
   "use strict";
   var XM = window.XM || (window.XM = { forced: !!window.SL_XMAS_FORCE });
   var ART = window.XM_ART || {};
-  /* F38 (3 Dec 2026, Eduardo: "don't make all the santa hats on the snakes the same"): a family of hats (XM_ART.hatSvgs for
-     the photos, hatMinis for the little species snakes - F65: always a classic red Santa hat - only its size, tilt, droop, pompom and
-     fur-trim thickness change). Each snake always gets the same one, picked from its id (a photo-hats.json entry may name one with "v"). */
+  /* (v6.99) the old F38 inline hat families (ART.hatSvgs / hatMinis) and ART.hatFor are gone - nothing used them since every
+     hat became a file (christmas/hats/*.svg, ART.hatImgs). hatIx still picks each snake's own little hat. */
   function hatIx(id, n) { var h = 2166136261; id = String(id || ""); for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return n ? (h >>> 0) % n : 0; }
-  ART.hatFor = function (id, P) {
-    var L = ART.hatSvgs; if (!L || !L.length) return ART.hatSvg || "";
-    return L[(P && P.v != null ? +P.v : hatIx(id, L.length)) % L.length];
-  };
   var D = document, me = D.currentScript && D.currentScript.src;
   if (!XM.root) XM.root = me ? new URL("./", me).href : new URL("christmas/", location.href).href;
   if (!XM.kind) XM.kind = D.querySelector(".sp-main, .sl-top") ? "xm-sp" : "xm-app";
@@ -840,7 +835,9 @@
   function putHat(im2, M, P, cw, ch, ox, oy) {
     // (6 Dec 2026, Eduardo: "the hat is too small") every photo's hat 1.4 times as big as it was placed - except where the
     // photo says otherwise (k: a snake looking straight at you keeps a smaller hat on its crown, above its eyes)
-    var w = P.w * (P.k || 1.4) * cw * M.iw, h = w * M.ar;
+    // (9 Dec 2026, v6.99: the redrawn hat is a taller, slimmer fabric cone, so 1.1x now gives the same brim on the head
+    // without the hat swallowing it - Eduardo: "red plastic lumps")
+    var w = P.w * (P.k || 1.1) * cw * M.iw, h = w * M.ar;
     im2.style.width = w + "px"; im2.style.height = h + "px";
     im2.style.left = (ox + P.x * cw - M.ax * w) + "px"; im2.style.top = (oy + P.y * ch - M.ay * h) + "px";
   }
@@ -1115,6 +1112,17 @@
   }
   var sideT = 0; window.addEventListener("resize", function () { clearTimeout(sideT); sideT = setTimeout(sideMeasure, 250); });
 
+  /* (v6.99, measured: with the cover scrolled away its 22 twinkling fairy lights and the glinting snow on the logos kept the
+     page busy painting) decorations that are off screen hold their animations still - they go on the moment they are
+     seen again. Nothing else changes. */
+  function offPause() {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("xm-off", !e.isIntersecting); }); });
+    var seen = typeof WeakSet === "function" ? new WeakSet() : null;
+    function scan() { if (!seen) return; [].forEach.call(D.querySelectorAll(".xm-deco, .xm-snowcap"), function (el) { if (!seen.has(el)) { seen.add(el); io.observe(el); } }); }
+    scan(); [1500, 4000, 9000].forEach(function (t) { setTimeout(scan, t); });
+    D.addEventListener("sl-intro-done", function () { setTimeout(scan, 300); });
+  }
   /* ================= the "Christmas preview" pill ================= */
   function exitUrl() { var u = new URL(location.href); u.searchParams.set("christmas", "off"); return u.pathname + u.search + u.hash; }
   function pill() {
@@ -1244,7 +1252,7 @@
       // (6 Dec 2026) the same real velvet-and-fur hat as on the photos, small (christmas/hats/mini-<n>.webp): placed by its
       // brim's underside, 100 units wide, where the drawn hat's brim was
       var M = (ART.hatImgs || {})["mini/" + n];
-      var g = M ? '<image href="' + (M.d || XM.asset("hats/" + M.f)) + '" width="' + (100 * M.iw).toFixed(1) + '" height="' + (100 * M.iw * M.ar).toFixed(1) + '" x="' + (-M.ax * 100 * M.iw).toFixed(1) + '" y="' + (8 - M.ay * 100 * M.iw * M.ar).toFixed(1) + '"/>' : ((ART.hatMinis || [])[n] || "");
+      var g = M ? '<image href="' + (M.d || XM.asset("hats/" + M.f)) + '" width="' + (100 * M.iw).toFixed(1) + '" height="' + (100 * M.iw * M.ar).toFixed(1) + '" x="' + (-M.ax * 100 * M.iw).toFixed(1) + '" y="' + (8 - M.ay * 100 * M.iw * M.ar).toFixed(1) + '"/>' : "";
       sv.innerHTML = '<defs><g id="' + id + '">' + g + "</g></defs>";
       hatDone[id] = 1;
     }
@@ -1260,7 +1268,7 @@
     var k = F[2] * 1.3 * (1 + .12 * j()), r = F[3] + 6 * j(), x = F[0] + .3 * j(), y = F[1] + .12 * j();
     return "translate(13.7 8.3) rotate(-14) scale(1.22) translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") rotate(" + r.toFixed(1) + ") scale(" + k.toFixed(4) + ")";
   }
-  function miniCount() { var n = 0; while ((ART.hatImgs || {})["mini/" + n]) n++; return n || (ART.hatMinis || []).length; }
+  function miniCount() { var n = 0; while ((ART.hatImgs || {})["mini/" + n]) n++; return n; }
   var DEF_CODE = "6b5142edboc";   // SnakeList's own green S when a species has no colours yet
   function slug(s) { return String(s || "").trim().toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-+|-+$/g, ""); }
   function addIcon(el, id) {
@@ -1678,7 +1686,7 @@
 
   function start() {
     dressCover(); logo(); photoHat();
-    accents(); pill(); spIcons(); welcome(); sideSoon(); // (v6.51: no festiveHover() - Eduardo asked for no rising colour on hover)
+    accents(); pill(); spIcons(); welcome(); sideSoon(); offPause(); // (v6.51: no festiveHover() - Eduardo asked for no rising colour on hover)
     if (XM.kind === "xm-app") { var n = 0; (function m() { if (!musicBtn() && n++ < 40) setTimeout(m, 250); })(); settingsHook(); }
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();

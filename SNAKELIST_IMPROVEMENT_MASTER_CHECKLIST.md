@@ -989,6 +989,22 @@ Details, numbers and limits: docs/quality/cabin.md. Evidence: docs/evidence/cabi
 | CV6 | Tests | tests/cabin-v698.js (new) ALL PASSED; tests/cabin-3d.js ALL PASSED (73); tests/cabin-v672.js ALL PASSED (70); tests/xmas-h12-h15.js ALL PASSED (22); christmas-r4 stops at the known reload timeout (line 143, same as before the change, CB10) | tests/ |
 | CV7 | Full visual rebuild (second pass): richer tree, glowing fireplace + named stockings, beautiful patterned presents, sofa + armchair, rug, side table with mug + cookies, warm wood, snowy windows, warm lamps / glow, no cel shading; keep draw calls <= 350 desktop / <= 220 phone, no compiles in the entrance, adaptive + 2D fallback, rewards untouched | DONE (software WebGL only, Eduardo has not seen it): new papers (candy cane, dots, flakes, stars, gingham, holly, pines, snakes; festive palette), varied sizes, fuller bows, halo on today's present; cranberry/popcorn bead garland + 150 fairy lights; fire halo + floor pool; named cuffs (Noodle/Hiss/Ziggy) + cream heel/toe; new sofa facing the fire; cookies on the side table; floor lamp with glowing shade; string lights on the back wall. Draw calls (main view) desktop 334 -> 297 (lv0) / 300 (lv3), phone 198 -> 215; every view within target. No compile in the entrance (test: 45 programs over 36 frames). Door 8 claimed once and kept after reload, desktop + phone, 0 page errors. Tests: cabin-v698 ALL PASSED (22), cabin-3d ALL PASSED, cabin-v672 ALL PASSED, xmas-h12-h15 ALL PASSED in 3 of 5 runs; the 2 failures were in its two-tab Advent race check, which does not load the Cabin 3D code. Evidence: docs/evidence/cabin-v698/*-v2.jpg; numbers: docs/quality/cabin.md section 8 | tools/christmas/cabin3d.js |
 
+## 9 Dec - Cabin art direction rebuild v6.99 (CA rows, cabin helper branch; not versioned / deployed)
+
+Eduardo: the Cabin is "ugly, not cozy, resembles a poorly made clay project". Details, classification table, numbers and limits: docs/quality/cabin-v699.md. Evidence: docs/evidence/cabin-v699/. All checks were run on headless software WebGL; the look on real phones has not been seen yet.
+
+| # | Request | Status + evidence | Where |
+|---|---|---|---|
+| CA1 | Lighting first: warm firelight, soft tree lights, cool moonlight through the windows | VISUALLY VERIFIED (night, desktop + phone): firelight key with shadows, cool sky, tree glow, moon spot + light shafts at the windows, ACES 0.95, rim light, warm fog, vignette. Same light count outside and inside (no recompiles) | desktop-main.jpg, phone-main.jpg |
+| CA2 | Rebuild logs, beams, windows, floor, rug, furniture | VISUALLY VERIFIED: walnut logs with chinking, oak planks, dark ceiling + oak beams, cream windows, Nordic-border rug, plaid on the sofa | desktop-main.jpg, desktop-exterior.jpg |
+| CA3 | Tree: layered foliage, trunk + stand, lights, ornaments on branches incl. snakes, garland, topper | VISUALLY VERIFIED: 7 lobed drooping tiers (one merged mesh), tub with brass bands, baubles on threads under branch tips, snake ornaments, gold/cranberry garland, warm bulbs; topper unchanged | desktop-tree.jpg, phone-tree.jpg |
+| CA4 | Presents: bevelled boxes, patterned papers incl. snake/scale, real ribbons + bows | VISUALLY VERIFIED: 9 papers (scales, little snakes, tartan, holly...), box-projected UVs, satin ribbons, modelled bows, tissue paper inside opened ones | desktop-presents.jpg, phone-presents.jpg |
+| CA5 | Opening: select -> camera in -> highlight -> smooth opening -> reward -> camera back; no bounce/spin | FUNCTIONALLY TESTED: settling sway per tap, lid lifts/glides with warm glow, reward, camera eases back to the room 0.7 s after the reward closes; door 9 claimed once (doors 1-5 -> 1-5,9) | opening-after.jpg, opening-unwrap-after.jpg, phone-open2.jpg, phone-open5-after.jpg |
+| CA6 | Fireplace: stone, mantel, logs, layered animated flames, flicker, stockings, decorations | VISUALLY VERIFIED: cut stones + lintel, brick firebox with ember glow, flagstones, oak mantel with corbels, fire-dog, 6-sheet noise flames + sparks, knitted stockings | desktop-fire.jpg, desktop-stockings.jpg |
+| CA7 | Entrance exterior -> door -> room, continuous, preloaded; simpler on weak devices | FUNCTIONALLY TESTED: smooth look blend, door opens in the walk, 0 programs compiled during the entrance (cabin-v698 test); weak devices get a 3.2 s porch path | entrance-strip.jpg |
+| CA8 | Performance not worse; FPS + draw calls desktop and phone CPU 4x, before/after | DONE (software WebGL, busy machine): draw calls unchanged (main 297 -> 295 desktop, 215 -> 211 phone), triangles -28 to -36 %, prepare()'s main-view draw 1028/961 -> 537/622 ms on phone; shader programs 53 -> 65 (all compiled before the entrance) | docs/quality/cabin-v699.md |
+| CA9 | Keep v6.98 entrance fix, adaptive quality, 2D fallback, Advent rules, rewards/progress | FUNCTIONALLY TESTED: cabin-v698 22/0, cabin-3d 72/0, cabin-v672 69/0, xmas-h12-h15 22/0, christmas-r4 77/0; no storage key touched | tests/ |
+
 ## 8 Dec - App shell on phones (SH rows, v698 overhaul - shell helper)
 
 Eduardo is unhappy with the design, especially on phones. Details: docs/quality/shell.md; evidence docs/evidence/shell-v698/ (before/after at 320/360/375/390/430/768/1366 + contact sheets).
@@ -1010,3 +1026,16 @@ Eduardo is unhappy with the design, especially on phones. Details: docs/quality/
 | PG5 | Live Christmas panel said "Starts" with a past date | VISUALLY VERIFIED ("Started") | events/countdown.js; xmas-hub-after-phone |
 | PG6 | All About Snakes menu missing Install + Support | VISUALLY VERIFIED; link crawl 0 dead | tools/about-snakes/page.src.html |
 | PG7 | Inspected with no problem found: quiz, achievements, settings (persist), Plus (Coming soon), Support (Coming soon), About SnakeList, About creator, Install page + prompt, privacy, terms, news popup (never during opening), tutorial skip, advent/hub | FUNCTIONALLY TESTED | docs/quality/pages.md |
+
+## 9 Dec - Professional design correction + video remake + Christmas rebuild (DS rows; preview only, nothing published until Eduardo reviews)
+
+Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIFY / REMOVE / REBUILD before touching it; keep a change only if the after-shot is genuinely better.
+
+| # | Request | Status | Evidence |
+|---|---|---|---|
+| DS1 | Video remake: new story, new licensed music, cropped real-app footage, typography, ending "DISCOVER. EXPLORE. REMEMBER." + private preview + old/new comparison | in progress | |
+| DS2 | Christmas Cabin rebuild (Winterfest-style stylized, cozy lighting, tree, presents, fireplace, architecture, smooth entrance, simple interactions, performance) | in progress | |
+| DS3 | Christmas site-wide: one art style, decorations, fabric Santa hats, Christmas logo, Advent calendar, tasks, achievements + Legendary Serpent | in progress | |
+| DS4 | Batch 1: KEEP/POLISH audit table, Favourite decision (+ safe data migration), button colour + hierarchy system, Sightings navigation, layout bugs, logo audit | in progress | |
+| DS5 | Event previews (New Year rebuild in stylized 3D, Anniversary, smaller festivals) + seasonal logos | in progress | |
+| DS6 | Batch 3: species pages (records, facts, photos), main map, mobile, remaining pages, 3D accuracy, performance | to do (after batch 1-2 merge) | |

@@ -112,15 +112,11 @@ def write_art():
         "snakeBody": "",
         "snakeShade": art.snake_head_shade(),
         "snakeFace": art.snake_face(),
-        # the photo hat: its own ids (never the same as the logo hat's)
-        "hatSvg": art.hat_at(0, 0, 100, 0, prefix="xmp"),
         # (F29, 2 Dec 2026: the S's snow settles like the letters' - its body, sunlit top and the shadow under it)
         "ssnow": list(art.logo_snow3(mark_body)) if mark_body else "",
         "stocking": art.STOCKING,
-        # F38 (3 Dec 2026): not one identical hat on every snake - a family of hats (xmas.js picks one per species /
-        # photo from its id): the photo hats (with fur filters) and the species icons' light versions
-        "hatSvgs": [art.hat_variant(i, "xmp%d" % i) for i in range(len(art.HAT_VARIANTS))],
-        "hatMinis": [art.hat_variant(i, "xmi%d" % i, detail=False) for i in range(len(art.HAT_VARIANTS))],
+        # (v6.99, 9 Dec 2026: the old F38 families "hatSvgs" / "hatMinis" - 12 + 12 inline hats in the OLD drawing, about 170 KB
+        # of every Christmas page - are gone: nothing drew them since the hats became files, christmas/hats/*.svg via hatImgs)
         # (6 Dec 2026) the photo hats are real rendered hats now: tools/christmas/hats/<key>.webp (copied to christmas/hats/), made by tools/render_hats.mjs
         "hatImgs": json.load(open(os.path.join(SRC_THEME, "hats", "hats.json"), encoding="utf-8")),
         "photoHats": {k: v for k, v in json.load(open(os.path.join(SRC_THEME, "photo-hats.json"), encoding="utf-8")).items() if not k.startswith("_")},

@@ -25,8 +25,9 @@ def _f1(v): return ("%.1f" % v).rstrip("0").rstrip(".")
 
 class Pine:
     """needles collected per colour, so a whole corner is a handful of <path> elements"""
-    def __init__(self, seed):
+    def __init__(self, seed, density=1.0, thick=1.0):
         self.r = random.Random(seed)
+        self.density, self.thick = density, thick
         self.layers = {}            # (depth, colour, width) -> [subpaths]
         self.stems = []
         self.pts = []               # (x, y, depth, size) along every stem, for hanging things on
@@ -39,7 +40,7 @@ class Pine:
         self.layers.setdefault((depth, col, w), []).append("M%s %sQ%s %s %s %s" % (_f(x), _f(y), _f(mx), _f(my), _f(ex), _f(ey)))
     def branch(self, p0, p1, p2, p3, depth=0, size=1.0, twigs=True, frost=0.0):
         r = self.r
-        n = max(8, int(52 * size))
+        n = max(8, int(52 * size * self.density))
         self.stems.append((depth, "M%s %sC%s %s %s %s %s %s" % tuple(_f(v) for v in (*p0, *p1, *p2, *p3)), 2.6 * size + 0.6))
         prev = p0
         for i in range(1, n + 1):
@@ -54,11 +55,11 @@ class Pine:
                     ang = a + side * r.uniform(0.75, 1.25) + r.uniform(-0.1, 0.1)
                     ln = r.uniform(16, 26) * size * taper
                     shade = PINE[min(len(PINE) - 1, max(0, int(r.gauss(2.3 + depth * 0.7 + side * 0.35, 1.0))))]
-                    self.needle(depth, x, y, ang, ln, shade, round(r.uniform(2.0, 2.9) * (0.75 + 0.25 * size), 1))
+                    self.needle(depth, x, y, ang, ln, shade, round(r.uniform(2.0, 2.9) * (0.75 + 0.25 * size) * self.thick, 1))
             # needles lying over the stem (the side facing us), lighter
             if r.random() < 0.7:
                 ang = a + r.uniform(-0.5, 0.5) + (r.choice((-1, 1)) * 0.55)
-                self.needle(depth + 0.5, x, y, ang, r.uniform(12, 19) * size * taper, r.choice(PINE[3:]), 2.2)
+                self.needle(depth + 0.5, x, y, ang, r.uniform(12, 19) * size * taper, r.choice(PINE[3:]), round(2.2 * self.thick, 1))
             if r.random() < 0.10 * (1 - t):
                 self.needle(depth + 0.6, x, y, a + r.uniform(-0.3, 0.3), r.uniform(6, 9) * size, r.choice(TIP), 1.5)
             if frost and r.random() < frost:
@@ -96,7 +97,7 @@ def _bauble(x, y, r, kind, hang, uid, ax=None, ay=None):
         s.append('<path d="M%s %sQ%s %s %s %s" stroke="#d8b76a" stroke-width="%s" fill="none" opacity=".75"/>' % (_f1(x - r * .92), _f1(y + r * .1), _f1(x), _f1(y + r * .45), _f1(x + r * .92), _f1(y + r * .1), _f1(r * .12)))
     else:
         s.append('<path d="M%s %sQ%s %s %s %s" stroke="#fff4cf" stroke-width="%s" fill="none" opacity=".5"/>' % (_f1(x - r * .95), _f1(y), _f1(x), _f1(y + r * .3), _f1(x + r * .95), _f1(y), _f1(r * .06)))
-    s.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#fff" opacity=".55" transform="rotate(-35 %s %s)"/>' % (_f1(x - r * .38), _f1(y - r * .42), _f1(r * .28), _f1(r * .16), _f1(x - r * .38), _f1(y - r * .42)))
+    s.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#fff" opacity=".28" transform="rotate(-35 %s %s)"/>' % (_f1(x - r * .38), _f1(y - r * .42), _f1(r * .28), _f1(r * .16), _f1(x - r * .38), _f1(y - r * .42)))
     s.append('<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="url(#xm-cap)"/>' % (_f1(x - r * .28), _f1(top), _f1(r * .56), _f1(r * .3), _f1(r * .08)))
     s.append('<circle cx="%s" cy="%s" r="%s" fill="none" stroke="#b8963f" stroke-width=".9"/>' % (_f1(x), _f1(top - .6), _f1(1.3)))
     return "".join(s)
@@ -129,8 +130,8 @@ def _lights(points, cls_base="xm-l"):
     return "".join(s), [(round(x, 1), round(y + 0.0, 1)) for x, y, k in bulbs]
 
 DEFS = ('<defs>'
-        '<radialGradient id="xm-b-red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e06070"/><stop offset=".45" stop-color="#a92e3e"/><stop offset="1" stop-color="#5a1220"/></radialGradient>'
-        '<radialGradient id="xm-b-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fbeab8"/><stop offset=".45" stop-color="#d8b76a"/><stop offset="1" stop-color="#7a5a22"/></radialGradient>'
+        '<radialGradient id="xm-b-red" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#c94656"/><stop offset=".5" stop-color="#a3253a"/><stop offset="1" stop-color="#5f1020"/></radialGradient>'
+        '<radialGradient id="xm-b-gold" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#f1dca4"/><stop offset=".5" stop-color="#c9a55a"/><stop offset="1" stop-color="#7a5a22"/></radialGradient>'
         '<linearGradient id="xm-cap" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".5" stop-color="#f0d897"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient>'
         '<radialGradient id="xm-glow"><stop offset="0" stop-color="#fff3d0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient>'
         '<filter id="xm-soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".35"/></filter>'
@@ -140,7 +141,9 @@ def corner(side="l"):
     """an upper-left corner (side 'l'); 'r' is drawn separately (a different tree, not a mirror),
     then flipped so it hangs from the upper-right corner"""
     W, H = 520, 380
-    p = Pine(11 if side == "l" else 23)
+    # (v6.99) less photo-real: fewer needles, each a little thicker, no white frost flecks - a soft
+    # painted pine in the evergreen tones (and half the bytes: the two corners were 525 KB)
+    p = Pine(11 if side == "l" else 23, density=.72, thick=1.3)
     rnd = random.Random(7 if side == "l" else 9)
     # a fan of branches from just outside the corner: along the top, across, and down the side,
     # the ones behind darker and shorter; horizontal ones sag a little under their own weight
@@ -154,13 +157,13 @@ def corner(side="l"):
         sag = math.cos(a0) * ln * 0.16
         p1 = (x0 + math.cos(a0) * ln * .33, y0 + math.sin(a0) * ln * .33 + sag * .4)
         p2 = (x0 + math.cos(a0) * ln * .66, y0 + math.sin(a0) * ln * .66 + sag)
-        p.branch((x0, y0), p1, p2, (x3, y3 + sag * .8), depth=depth, size=size, frost=.05)
+        p.branch((x0, y0), p1, p2, (x3, y3 + sag * .8), depth=depth, size=size, frost=0)
     if side == "l":
         lights = [(6, 92), (66, 124), (130, 140), (196, 134), (262, 112), (326, 84), (384, 52)]
-        ball = [(170, 196, 21, "red", 34), (92, 250, 16, "gold", 26), (300, 140, 15, "red", 20)]
+        ball = [(170, 196, 19, "red", 34), (92, 250, 14, "gold", 26)]
     else:
         lights = [(4, 84), (62, 118), (128, 138), (198, 138), (266, 118), (332, 88), (390, 56)]
-        ball = [(150, 206, 20, "gold", 38), (244, 160, 16, "red", 24), (70, 262, 14, "red", 20)]
+        ball = [(150, 206, 18, "gold", 38), (244, 160, 14, "red", 24)]
     # the light string is draped from twig to twig; every bauble hangs from a twig above it
     lights = [_snap(p, x, y) for (x, y) in lights]
     hung = []
@@ -226,19 +229,68 @@ def mini_sprig():
 #   - the fur: a thick rounded band, fluffy edges (displacement), a soft pile, lit on top, shaded underneath, a few tufts
 #   - the pompom is drawn over the end of the tip (the tip runs into it), fluffy, a little shade where it joins
 
-_SH_PIVOT = (-16.0, -64.0)       # the tip turns about here for more or less droop
+_SH_PIVOT = (-20.0, -76.0)       # the tip turns about here for more or less droop
+# (v6.99, 9 Dec 2026, Eduardo: the photo hats look like "red plastic lumps") the crown is no longer a wide dome: it
+# rises out of the fur narrower than the brim, leans back as a soft cone and its top third folds over and hangs down
+# the back to the pompom - a slouchy fabric hat. Same frame as before (brim 100 wide, centred on 0, 0, its underside's
+# middle at y 15), so every placement, the logo and the icons keep their fit.
 # (point, is it part of the tip?)
 _SH_SEGS = [
-    ("M", [((-44.0, -2.0), 0)]),
-    ("C", [((-43.0, -20.0), 0), ((-37.0, -36.0), 0), ((-25.0, -50.0), 0)]),       # the crown's back, up to the fold
-    ("C", [((-33.0, -46.5), 1), ((-40.5, -39.5), 1), ((-46.0, -31.0), 1)]),       # the tip's underside, drooping down
-    ("C", [((-50.0, -32.5), 1), ((-55.0, -35.5), 1), ((-58.5, -39.5), 1)]),       # the tip's end (inside the pompom)
-    ("C", [((-57.0, -56.0), 1), ((-44.0, -70.5), 1), ((-22.0, -77.0), 1)]),       # the tip's top, up to the bend
-    ("C", [((-6.0, -81.5), 0), ((12.0, -74.0), 0), ((22.0, -62.0), 0)]),          # over the top of the bend
-    ("C", [((34.0, -46.0), 0), ((44.5, -24.0), 0), ((46.0, -2.0), 0)]),           # the crown's front, down into the fur
+    ("M", [((-39.0, -3.0), 0)]),
+    ("C", [((-38.0, -24.0), 0), ((-32.0, -44.0), 0), ((-22.0, -60.0), 0)]),       # the crown's back, up to the fold
+    ("C", [((-30.0, -57.5), 1), ((-42.0, -51.0), 1), ((-51.0, -41.0), 1)]),       # the tip's underside, hanging down
+    ("C", [((-55.0, -40.5), 1), ((-60.0, -42.5), 1), ((-63.0, -46.5), 1)]),       # the tip's end (inside the pompom)
+    ("C", [((-62.0, -64.0), 1), ((-47.0, -83.0), 1), ((-27.0, -91.0), 1)]),       # the tip's top, up to the bend
+    ("C", [((-12.0, -96.5), 0), ((6.0, -93.5), 0), ((14.5, -83.0), 0)]),          # over the top of the bend
+    ("C", [((27.0, -66.0), 0), ((38.5, -34.0), 0), ((41.0, -3.0), 0)]),           # the crown's front, down into the fur
 ]
-_SH_POM = (-55.5, -31.5)
-SOFT_BRIM = "M-50-9C-30 0 30 0 50-9C57.5-10.5 59.5 4 51 7.5C31 17.5-31 17.5-51 7.5C-59.5 4-57.5-10.5-50-9Z"
+_SH_POM = (-59.0, -42.0)
+
+
+def _blob(cx, cy, rx, ry, n, amp, seed, flat_bottom=None):
+    """a soft, lumpy closed outline (the fur's tufts): n bumps round an ellipse, smooth quadratic joins"""
+    import random
+    rnd = random.Random(seed)
+    pts = []
+    for i in range(n * 2):
+        a = math.pi * 2 * i / (n * 2)
+        r = 1 + (amp * (0.6 + 0.8 * rnd.random()) if i % 2 == 0 else -amp * 0.35)
+        pts.append((cx + math.cos(a) * rx * r, cy + math.sin(a) * ry * r))
+    mid = lambda p, q: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+    m0 = mid(pts[-1], pts[0])
+    d = "M%s %s" % (_f1(m0[0]), _f1(m0[1]))
+    for i, p in enumerate(pts):
+        m = mid(p, pts[(i + 1) % len(pts)])
+        d += "Q%s %s %s %s" % (_f1(p[0]), _f1(p[1]), _f1(m[0]), _f1(m[1]))
+    return d + "Z"
+
+
+def _fur_band(seed=5):
+    """the fur brim: a thick band that curves down round the front of the head (we see it a little from above), its
+    top and bottom edges made of soft tufts, rounded ends"""
+    import random
+    rnd = random.Random(seed)
+    top = lambda t: (-50 + 100 * t, -9 + 28 * t * (1 - t))           # the top edge, lowest in the middle
+    bot = lambda t: (52 - 104 * t, 8 + 30 * t * (1 - t))              # the underside, back the other way
+    d, n = "", 14
+    def edge(fn, out, start):
+        s = ""
+        prev = fn(0)
+        if start: s += "M%s %s" % (_f1(prev[0]), _f1(prev[1]))
+        for i in range(1, n + 1):
+            p = fn(i / n)
+            mx, my = (prev[0] + p[0]) / 2, (prev[1] + p[1]) / 2
+            h = 2.2 + 1.6 * rnd.random()
+            s += "Q%s %s %s %s" % (_f1(mx), _f1(my + out * h), _f1(p[0]), _f1(p[1]))
+            prev = p
+        return s
+    d += edge(top, -1, True)
+    d += "C57.5 -10.5 60 1 52 8"                                       # the right end, round
+    d += edge(bot, 1, False)
+    d += "C-60 1 -57.5 -10.5 -50 -9Z"                                  # the left end
+    return d
+
+SOFT_BRIM = _fur_band()
 
 
 def _rot(pt, a, c=_SH_PIVOT):
@@ -259,29 +311,29 @@ def soft_hat_silhouette(droop=0.0):
 def soft_hat_defs(p, droop=0.0, detail=True):
     """the hat's gradients, its fabric clip (for this droop) and - with detail - its fur, cloth and blur filters"""
     d = ('<clipPath id="%(p)s-c"><path d="' + soft_hat_silhouette(droop) + '"/></clipPath>'
-         # red velvet, lit from the upper left; the tip a little lighter where it faces the light
-         '<linearGradient id="%(p)s-r" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" stop-color="#cf3a4a"/><stop offset=".42" stop-color="#b0263a"/><stop offset=".8" stop-color="#86172b"/><stop offset="1" stop-color="#6a1120"/></linearGradient>'
-         '<linearGradient id="%(p)s-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#3a0510" stop-opacity=".0"/><stop offset="1" stop-color="#3a0510" stop-opacity=".35"/></linearGradient>'
-         '<radialGradient id="%(p)s-s" cx=".28" cy=".3" r=".6"><stop offset="0" stop-color="#ff9aa6" stop-opacity=".22"/><stop offset="1" stop-color="#ff9aa6" stop-opacity="0"/></radialGradient>'
+         # cranberry felt, lit from the upper left: a lit front-left plane, the far side in shade
+         '<linearGradient id="%(p)s-r" x1="0" y1=".1" x2="1" y2=".5"><stop offset="0" stop-color="#c8384a"/><stop offset=".38" stop-color="#ad2a3d"/><stop offset=".72" stop-color="#871b2e"/><stop offset="1" stop-color="#5f1020"/></linearGradient>'
+         '<linearGradient id="%(p)s-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#3a0510" stop-opacity="0"/><stop offset="1" stop-color="#3a0510" stop-opacity=".4"/></linearGradient>'
+         '<radialGradient id="%(p)s-s" cx=".3" cy=".32" r=".55"><stop offset="0" stop-color="#ffb0b8" stop-opacity=".2"/><stop offset="1" stop-color="#ffb0b8" stop-opacity="0"/></radialGradient>'
          # fur: lit on top, warm grey underneath; its ends a little in shade (it curves away round the head)
-         '<linearGradient id="%(p)s-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f6f2ea"/><stop offset="1" stop-color="#d3c8b6"/></linearGradient>'
-         '<linearGradient id="%(p)s-e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a6c58" stop-opacity=".42"/><stop offset=".18" stop-color="#7a6c58" stop-opacity="0"/><stop offset=".8" stop-color="#7a6c58" stop-opacity="0"/><stop offset="1" stop-color="#66594a" stop-opacity=".48"/></linearGradient>'
-         '<radialGradient id="%(p)s-p" cx=".38" cy=".32" r=".72"><stop offset="0" stop-color="#ffffff"/><stop offset=".52" stop-color="#f3eee5"/><stop offset="1" stop-color="#c2b5a1"/></radialGradient>') % {"p": p}
+         '<linearGradient id="%(p)s-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#f7f2e8"/><stop offset=".8" stop-color="#ddd2bf"/><stop offset="1" stop-color="#c4b69f"/></linearGradient>'
+         '<linearGradient id="%(p)s-e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e604d" stop-opacity=".45"/><stop offset=".2" stop-color="#6e604d" stop-opacity="0"/><stop offset=".78" stop-color="#6e604d" stop-opacity="0"/><stop offset="1" stop-color="#5c4f40" stop-opacity=".5"/></linearGradient>'
+         '<radialGradient id="%(p)s-p" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f3eee5"/><stop offset="1" stop-color="#bfb19b"/></radialGradient>') % {"p": p}
     if detail:
         d += ('<filter id="%(p)s-z" x="-14%%" y="-40%%" width="128%%" height="180%%" color-interpolation-filters="sRGB">'
-              '<feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="2" seed="7" result="n"/>'
-              '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.3" xChannelSelector="R" yChannelSelector="G" result="g"/>'
-              '<feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3"/><feGaussianBlur stdDeviation=".55" result="t"/>'
-              '<feColorMatrix in="t" type="matrix" values="0 0 0 0 .52  0 0 0 0 .48  0 0 0 0 .42  1.25 0 0 0 -.62" result="k"/>'
+              '<feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="7" result="n"/>'
+              '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="g"/>'
+              '<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/><feGaussianBlur stdDeviation=".5" result="t"/>'
+              '<feColorMatrix in="t" type="matrix" values="0 0 0 0 .5  0 0 0 0 .46  0 0 0 0 .4  1.35 0 0 0 -.64" result="k"/>'
               '<feComposite in="k" in2="g" operator="in" result="k2"/>'
               '<feMerge><feMergeNode in="g"/><feMergeNode in="k2"/></feMerge></filter>'
-              # the cloth's faint texture (a fine, soft noise - matte, not shiny)
+              # the cloth's faint texture (a fine, soft noise - matte felt, not shiny)
               '<filter id="%(p)s-n" x="0" y="0" width="100%%" height="100%%" color-interpolation-filters="sRGB">'
               '<feTurbulence type="fractalNoise" baseFrequency=".9 .55" numOctaves="2" seed="11"/>'
               '<feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .02  0 0 0 0 .05  0 0 0 -1.4 1.05"/></filter>'
               '<filter id="%(p)s-o" x="-30%%" y="-60%%" width="160%%" height="220%%"><feGaussianBlur stdDeviation="1.6"/></filter>'
-              '<filter id="%(p)s-v" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="1.5"/></filter>'
-              '<filter id="%(p)s-w" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="2.6"/></filter>') % {"p": p}
+              '<filter id="%(p)s-v" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="1.4"/></filter>'
+              '<filter id="%(p)s-w" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="2.8"/></filter>') % {"p": p}
     return d
 
 
@@ -308,45 +360,54 @@ def soft_hat(p, sy=1.0, droop=0.0, pom=1.0, brim=1.0, detail=True, shadow=False)
     s.append('<g clip-path="url(#%s-c)">' % p)
     s.append('<path d="%s" fill="url(#%s-s)"/>' % (sil, p))
     if detail is True:
-        s.append('<rect x="-70" y="-90" width="125" height="95" filter="url(#%s-n)" opacity=".16"/>' % p)
+        s.append('<rect x="-75" y="-100" width="125" height="105" filter="url(#%s-n)" opacity=".14"/>' % p)
     if folds: s += [
-        # the shade side (away from the light), wide and soft
-        stroke("M26-58C38-43 44.5-23 45.5-3", "#3e0610", 9, ".28", "w"),
-        # a long soft fold down the crown: its crease and the light ridge beside it
-        stroke("M20-6C22-22 21-38 14-52", "#4a0712", 5.5, ".22", "w"),
-        stroke("M11-8C13.5-22 12-36 5-48", "#ffb4bc", 4, ".1", "w"),
-        stroke("M-24-6C-24-18-20-30-13-40", "#4a0712", 4, ".18", "w"),
-        # the shade on the crown under the tip's overhang, and the creases where the fabric bends over
-        stroke(tipd([(-25, -46), (-10, -54), (4, -59), (15, -61)]), "#3a0510", 6, ".42", "w"),
-        stroke(tipd([(-27, -54), (-14, -62), (-1, -67), (11, -69)]), "#ff9fab", 2.4, ".3"),
-        stroke("M-10-70C-2-73 8-72 16-68", "#4a0712", 2.4, ".28"),
-        stroke("M-8-74.5C0-77 10-76 18-72", "#ff9fab", 1.8, ".2"),
-        # the tip is a soft tube: light along its top, its underside in shade
-        stroke(tipd([(-20, -74), (-36, -69), (-48, -59), (-54, -46)]), "#ff96a2", 3.2, ".4"),
-        stroke(tipd([(-26, -48), (-33, -44.5), (-39, -39), (-44, -32)]), "#3a0510", 3.2, ".38"),
+        # the far side (away from the light), wide and soft
+        stroke("M20-74C32-56 40-30 41.5-4", "#3e0610", 11, ".3", "w"),
+        # the lit plane of the cone facing the light
+        stroke("M-24-8C-22-28-16-46-8-60", "#ff9aa6", 9, ".13", "w"),
+        # drape folds running down the cone from the bend: each a soft crease with a light ridge beside it
+        stroke("M17-6C18-26 14-46 4-64", "#4a0712", 6, ".42", "w"),
+        stroke("M8-7C9.5-26 6-44-3-60", "#ffb4bc", 4, ".2", "w"),
+        stroke("M-8-6C-8-22-6-36-1-50", "#4a0712", 4, ".3", "w"),
+        stroke("M28-8C29-22 26-36 20-50", "#4a0712", 3.4, ".3", "w"),
+        # the shade on the crown under the tip's overhang, and the creases where the cloth bends over
+        stroke(tipd([(-24, -56), (-12, -64), (0, -72), (10, -80)]), "#3a0510", 7, ".48", "w"),
+        stroke(tipd([(-26, -66), (-14, -73), (-3, -80), (7, -86)]), "#ff9fab", 2.6, ".34"),
+        stroke("M-14-84C-5-87 5-87 12-82", "#4a0712", 2.4, ".3"),
+        stroke("M-12-89C-3-92 6-91 12-87", "#ff9fab", 1.8, ".22"),
+        # the hanging tip is a soft tube: light along its top, its underside in shade, a crease at the bend
+        stroke(tipd([(-24, -88), (-40, -82), (-53, -70), (-59, -54)]), "#ff96a2", 3.4, ".42"),
+        stroke(tipd([(-25, -58), (-35, -54), (-43, -48), (-50, -41)]), "#3a0510", 3.6, ".42"),
+        stroke(tipd([(-36, -72), (-40, -66), (-43, -60), (-45, -55)]), "#4a0712", 2.2, ".26"),
     ]
     s += [
-        # velvet: a soft sheen all along the silhouette's edge
-        ('<path d="%s" stroke="#ff8d9a" stroke-width="4" fill="none" opacity=".22"%s/>' % (sil, f("v"))) if folds else "",
-        # where the fabric goes down into the fur
-        '<path d="M-45-5C-20-1 20-1 47-5L47-14C20-8-20-8-45-14Z" fill="#3a0510" opacity=".34"%s/>' % f("v"),
+        # felt: a soft sheen all along the silhouette's edge
+        ('<path d="%s" stroke="#ff8d9a" stroke-width="4" fill="none" opacity=".18"%s/>' % (sil, f("v"))) if folds else "",
+        # where the cloth goes down into the fur
+        '<path d="M-40-5C-20-1 20-1 42-5L42-14C20-8-20-8-40-14Z" fill="#3a0510" opacity=".36"%s/>' % f("v"),
         '<path d="%s" fill="url(#%s-d)"/>' % (sil, p),
     ]
     s.append('</g></g>')
-    # the pompom, over the end of the tip (the tip runs into it)
+    # the pompom, over the end of the tip (the tip runs into it): fluffy tufts, shaded underneath
     px, py = R(_SH_POM); py *= sy
     pr = 10.5 * pom
-    ex, ey = R((-51, -33.5)); ey *= sy
+    ex, ey = R((-54, -42)); ey *= sy
     s += ['<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#3a0510" opacity=".35"%s/>' % (_f1(ex + 1.5), _f1(ey + 1), _f1(pr * .62), _f1(pr * .5), f("v")),
-          '<g%s><circle cx="%s" cy="%s" r="%s" fill="url(#%s-p)"/></g>' % (f("z"), _f1(px), _f1(py), _f1(pr), p),
-          '<circle cx="%s" cy="%s" r="%s" fill="#fff" opacity=".7"%s/>' % (_f1(px - pr * .3), _f1(py - pr * .34), _f1(pr * .36), f("v")),
-          '<path d="M%s %sA%s %s 0 0 0 %s %s" stroke="#8f816c" stroke-width="%s" fill="none" opacity=".35" stroke-linecap="round"%s/>'
+          '<g%s><path d="%s" fill="url(#%s-p)"/></g>' % (f("z"), _blob(px, py, pr, pr, 9, .09 if detail else .04, 3), p),
+          '<circle cx="%s" cy="%s" r="%s" fill="#fff" opacity=".65"%s/>' % (_f1(px - pr * .3), _f1(py - pr * .34), _f1(pr * .38), f("v")),
+          '<path d="M%s %sA%s %s 0 0 0 %s %s" stroke="#8f816c" stroke-width="%s" fill="none" opacity=".38" stroke-linecap="round"%s/>'
           % (_f1(px - pr * .8), _f1(py + pr * .35), _f1(pr * .85), _f1(pr * .85), _f1(px + pr * .55), _f1(py + pr * .62), _f1(pr * .22), f("v"))]
     # the fur brim (fuller or slimmer about its top edge), lit on top, shaded underneath, a few tufts
     s.append('<g transform="translate(0 -4) scale(1 %.3f) translate(0 4)">' % brim)
     s.append('<g%s><path d="%s" fill="url(#%s-f)"/><path d="%s" fill="url(#%s-e)"/></g>' % (f("z"), SOFT_BRIM, p, SOFT_BRIM, p))
-    s.append(stroke("M-46-3.5C-26 4.5 26 4.5 46-3.5", "#fff", 2.6, ".85"))
-    s.append(stroke("M-48 8C-28 15.5 28 15.5 48 8", "#94877a", 2.8, ".42"))
+    if folds:
+        # the pile: soft lit tufts along the top, shaded hollows between them along the bottom
+        s.append(stroke("M-44-3C-26 5 26 5 45-3", "#fff", 3, ".8"))
+        s.append(stroke("M-36 7C-34 4-31 4-29 7M-14 11C-12 8-9 8-7 11M8 11C10 8 13 8 15 11M28 8C30 5 33 5 35 8", "#9a8b78", 1.6, ".35"))
+    else:
+        s.append(stroke("M-46-3.5C-26 4.5 26 4.5 46-3.5", "#fff", 2.6, ".85"))
+    s.append(stroke("M-48 9C-28 17 28 17 48 9", "#8c7f70", 3, ".42"))
     s.append('</g></g>')
     return "".join(s)
 

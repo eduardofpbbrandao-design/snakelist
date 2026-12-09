@@ -17,7 +17,7 @@ import christmas_art as art
 OUT = os.path.join(HERE, "hats")
 # the hat's outline in its own units (brim 100 wide, centred on 0, 0), with room for every variant's taller crown / drooping
 # tip / bigger pompom and the fur filter's fluffy edge
-BOX = (-78.0, -96.0, 60.0, 26.0)
+BOX = (-82.0, -114.0, 60.0, 26.0)
 
 
 def variant(key):

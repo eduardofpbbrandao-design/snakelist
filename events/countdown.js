@@ -193,7 +193,9 @@
      countdown the lights at the top should be replaced with those lights"): a string of big old-fashioned coloured
      Christmas bulbs on a dark wire, sagging between hooks along the top edge. One drawing, used on the countdown box and
      across the top of the Events window; a few bulbs softly twinkle (CSS opacity only; still with reduced motion / Calm). */
-  var BULBC = ["#E5383B", "#F4C247", "#3DBE6E", "#4B8FE8", "#F08A2E"];
+  // (v6.99 Christmas design system: the same old-fashioned coloured bulbs, in the Christmas palette - cranberry, warm
+  // gold, evergreen, deep blue and a warm white in place of the orange - instead of saturated rainbow colours)
+  var BULBC = ["#CF3F4E", "#E6BD57", "#4FA56F", "#4677B8", "#F3E3BC"];
   function bulbs(cls, w, gap) {
     var f = function (v) { return Math.round(v * 10) / 10; }, sag = 9, d = "M0 3", b = "", n = 0, id = cls.replace(/[^a-z]/g, "");
     for (var x = 0; x < w; x += gap) d += "Q" + f(x + gap / 2) + " " + (3 + sag * 2) + " " + f(x + gap) + " 3";
@@ -263,12 +265,12 @@
       var y0 = g[0], y1 = g[1], hw = g[2], y2 = g[3];
       t += '<path d="M' + f(cx - hw) + " " + y1 + "Q" + cx + " " + f(y2 + 2) + " " + f(cx + hw * .9) + " " + f(y0 + (y1 - y0) * .6) + '" stroke="#e8c46a" stroke-width="1.3" fill="none" opacity=".9" stroke-dasharray="2.2 1.4"/>';
     });
-    [[126, 30, "#e5383b"], [139, 38, "#f4c247"], [120, 50, "#4b8fe8"], [143, 55, "#e5383b"], [131, 66, "#f4c247"], [112, 72, "#e5383b"], [153, 74, "#4b8fe8"], [123, 88, "#f4c247"], [142, 90, "#e5383b"], [104, 92, "#4b8fe8"], [163, 92, "#f4c247"]].forEach(function (o) {
+    [[126, 30, "#C8364A"], [139, 38, "#E2B857"], [120, 50, "#4677B8"], [143, 55, "#C8364A"], [131, 66, "#E2B857"], [112, 72, "#C8364A"], [153, 74, "#4677B8"], [123, 88, "#E2B857"], [142, 90, "#C8364A"], [104, 92, "#4677B8"], [163, 92, "#E2B857"]].forEach(function (o) {
       t += '<circle cx="' + o[0] + '" cy="' + o[1] + '" r="2.8" fill="' + o[2] + '"/><circle cx="' + (o[0] - .8) + '" cy="' + (o[1] - .9) + '" r=".8" fill="#fff" opacity=".75"/>';
     });
     // the star, with a soft glow
     t += '<circle cx="' + cx + '" cy="10" r="11" fill="url(#slevst)"/>';
-    t += '<path d="M132 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#f4c247" stroke="#c9952a" stroke-width=".8" stroke-linejoin="round"/>';
+    t += '<path d="M132 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#E6BD57" stroke="#B8913F" stroke-width=".8" stroke-linejoin="round"/>';
     var m = "";
     return (boxScene = '<svg class="sl-ev-b-scene" viewBox="0 0 180 106" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">' + t + m + pile + "</svg>");
   }

@@ -253,7 +253,7 @@
         (showInside ? '<span class="inside">' + EV.art.item(r) + "</span>" : "") +
         // F45 (3 Dec 2026, Eduardo: "delete the door opened when opened a door"): an opened door shows only its reward -
         // no swung-open door leaf left standing at its side
-        (showInside ? "" : '<span class="leaf"><b>' + d + "</b>" + (st === "locked" ? '<span class="ic">' + ic("lock", 12) + '</span><span class="when" aria-hidden="true">' + esc(EV.localTime(L.unlockAt(E, d), { weekday: "short", day: "numeric" })) + "</span>" : "") + "</span>") +
+        (showInside ? "" : '<span class="leaf"><b>' + d + "</b>" + (st === "locked" ? '<span class="ic">' + ic("lock", 12) + '</span><span class="when" aria-hidden="true">' + esc(EV.localTime(L.unlockAt(E, d), { weekday: "short" })) + "</span>" : "") + "</span>") +
         (rsv || rdy ? '<span class="bow" aria-hidden="true"></span>' : "") +
         (showInside ? '<span class="tag">' + d + "</span>" : "") +
         // the Plus bonus this door gave (a little gold crown in its corner)

@@ -210,6 +210,7 @@
       (s === "todo" ? '<span class="xt-cbar" aria-hidden="true"><i style="width:' + Math.round(n / t.goal * 100) + '%"></i></span>' : "") + "</button>" +
       (s === "ready" ? '<button type="button" class="xt-open" data-open-present="' + t.id + '">' + ic("gift", 16) + "Open present</button>" : "") + "</li>";
   }
+  var FEW = 4;
   function listHtml(hi) {
     var c = C(), S = st(), ts = all(), sm = summary();
     var games = ts.filter(function (t) { return t.play; }), other = ts.filter(function (t) { return !t.play; });
@@ -225,7 +226,10 @@
     var adv = advLine();
     var h = (hi && hi.html ? '<p class="xt-hint">' + hi.html + "</p>" : "") + head + adv +
       '<h3 class="xt-h">' + ic("snake", 16) + "Christmas games</h3>" +
-      (gNow.length ? '<ul class="xt-cards">' + gNow.map(function (t) { return card(t, hi && hi.task); }).join("") + "</ul>" : '<p class="xt-muted">Every game is finished - open tomorrow\'s Advent door for two new ones.</p>') +
+      // (v6.99, Eduardo: "a few fun tasks, simple instructions") the first few games are shown; the rest - often the same kinds of
+      // game again from earlier doors - wait folded under "More games", so the panel is not a long wall of cards
+      (gNow.length ? '<ul class="xt-cards">' + gNow.filter(function (t, i) { return i < FEW || (hi && hi.task === t.id); }).map(function (t) { return card(t, hi && hi.task); }).join("") + "</ul>" +
+        (gNow.length > FEW ? (function () { var more = gNow.filter(function (t, i) { return i >= FEW && !(hi && hi.task === t.id); }); return more.length ? '<details class="xt-more"><summary>More games <span>' + more.length + "</span></summary><ul class=\"xt-cards\">" + more.map(function (t) { return card(t); }).join("") + "</ul></details>" : ""; })() : "") : '<p class="xt-muted">Every game is finished - open tomorrow\'s Advent door for two new ones.</p>') +
       (oNow.length ? '<h3 class="xt-h">' + ic("search", 16) + "Explore SnakeList</h3><p class=\"xt-muted xt-sub\">These count by themselves while you use SnakeList.</p>" +
         '<ol class="xc-tlist xt-tlist">' + oNow.map(function (t) { return c.taskRow ? c.taskRow(t, hi) : ""; }).join("") + "</ol>" : "") +
       (gDone.length || other.length - oNow.length ? '<details class="xt-done"><summary>Done <span>' + (gDone.length + other.length - oNow.length) + " presents opened</span></summary>" +

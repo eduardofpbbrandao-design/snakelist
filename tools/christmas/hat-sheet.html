@@ -23,7 +23,7 @@
   const q = new URLSearchParams(location.search), dir = (q.get("dir") || "/tools/christmas/hats/").replace(/\/?$/, "/");
   const P = await (await fetch("/tools/christmas/photo-hats.json")).json();
   const H = await (await fetch(dir + "hats.json")).json();
-  const big = +(q.get("k") || 1.4); // xmas.js putHat makes every hat 1.4x its entry's width
+  const big = +(q.get("k") || 1.1); // xmas.js putHat makes every hat 1.1x its entry's width
   const g = document.getElementById("g");
   for (const [key, p] of Object.entries(P)) {
     if (key[0] === "_" || !H[key]) continue;
