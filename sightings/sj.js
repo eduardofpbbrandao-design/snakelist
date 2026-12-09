@@ -546,7 +546,7 @@
       h += '<p class="sj-facts">' + (S.mostObserved && S.mostObserved.count > 1 ? "<span>Most observed <b>" + esc(S.mostObserved.name) + "</b> (" + S.mostObserved.count + ")</span>" : "") +
         (recent ? "<span>Latest added <b>" + esc(recent.species ? recent.name : "Unknown snake") + "</b></span>" : "") +
         (S.countryList.length ? "<span>Countries <b>" + esc(S.countryList.slice(0, 4).join(", ")) + (S.countryList.length > 4 ? " +" + (S.countryList.length - 4) : "") + "</b></span>" : "") +
-        "<span>Status <b>" + S.unverified + "</b> unverified · <b>" + S.photoSupported + "</b> photo-supported · <b>" + S.needsId + "</b> needs ID</span></p>";
+        "<span>Status <b>" + S.unverified + "</b> unverified · <b>" + S.photoSupported + "</b> photo-supported · <b>" + S.needsId + "</b> needs ID<span class=\"sj-narrow\"> · <b>" + S.withPhoto + "</b> with photos</span></span></p>"; // (v6.99: phones show 3 tiles; the other two are here)
       h += '<section class="sj-mapcard sj-mapcard-s" aria-label="Your sightings on the map"><div class="sj-mapcard-h"><h3>' + IC.map + 'Your sightings on the map</h3><button type="button" class="sj-btn" data-sub-go="map">Open the map</button></div><p class="sj-maphint" id="sj-mini-hint"></p></section>';
       var F = [["all", "All"], ["unverified", "Unverified"], ["photo", "Photo-supported"], ["needs-id", "Needs ID"], ["private", "Private"], ["public", "Public"]];
       h += '<div class="sj-tools"><div class="sj-seg" role="group" aria-label="Show">' + F.map(function (f) { return '<button type="button" data-jf="' + f[0] + '" aria-pressed="' + (jf.status === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>" +
@@ -987,7 +987,7 @@
   function speciesPickerHTML(px) {
     return '<div class="sj-spk" id="' + px + '-spk"><div class="sj-spk-sel" id="' + px + '-sel" hidden></div><div class="sj-spk-in"><span class="sj-spk-ic">' + IC.search + '</span><input type="text" id="' + px + '-sp" autocomplete="off" placeholder="Type a snake\'s name, e.g. Grass Snake" role="combobox" aria-expanded="false" aria-controls="' + px + '-list" aria-autocomplete="list"></div>' +
       '<ul class="sj-spk-list" id="' + px + '-list" role="listbox" hidden></ul>' +
-      '<label class="sj-check"><input type="checkbox" id="' + px + '-unk"> I don\'t know which snake it is <span class="sj-muted">(it will say Needs ID)</span></label><p class="sj-err" id="' + px + '-err" hidden></p></div>';
+      '<label class="sj-check"><input type="checkbox" id="' + px + '-unk"> <span class="sj-check-t">I don\'t know which snake it is <span class="sj-muted">(it will say Needs ID)</span></span></label><p class="sj-err" id="' + px + '-err" hidden></p></div>';
   }
   function speciesPicker(scope, px, initial, unknown) {
     var inp = scope.querySelector("#" + px + "-sp"), list = scope.querySelector("#" + px + "-list"), sel = scope.querySelector("#" + px + "-sel"), unk = scope.querySelector("#" + px + "-unk"), err = scope.querySelector("#" + px + "-err");
@@ -1097,7 +1097,7 @@
       '<p class="sj-err" id="sj-f-lerr" role="alert" hidden></p></div>' +
       '<p class="sj-privline" id="sj-f-privline"></p>' +
       (edit ? "" : '<label class="sj-check" id="sj-f-seenrow" hidden><input type="checkbox" id="sj-f-seen" checked> Also mark it <b>Seen</b> in my Species Checklist</label>') +
-      '<details class="sj-more" id="sj-f-more"' + (hasMore ? " open" : "") + '><summary><span>More details</span> <span class="sj-opt">photo, notes, how many, behaviour, who can see it…</span><span class="sj-chev" aria-hidden="true"></span></summary><div class="sj-more-b">' +
+      '<details class="sj-more" id="sj-f-more"' + (hasMore ? " open" : "") + '><summary><span>More details <span class="sj-muted">(optional)</span></span> <span class="sj-opt">photo, notes, how many, behaviour, who can see it…</span><span class="sj-chev" aria-hidden="true"></span></summary><div class="sj-more-b">' +
       '<div class="sj-field"><span class="sj-lab">Photos <span class="sj-opt">optional</span></span><div class="sj-photos" id="sj-f-photos"></div>' +
       '<input type="file" id="sj-f-file" accept="image/*" multiple hidden><button type="button" class="sj-btn" id="sj-f-addph">' + IC.cam + "Add photos</button>" +
       '<p class="sj-muted sj-small">From your gallery, Google Photos, files or camera. We remove the hidden GPS position and camera details from photos and make them smaller. Kept on this device.</p><p class="sj-err" id="sj-f-pherr" hidden></p></div>' +
