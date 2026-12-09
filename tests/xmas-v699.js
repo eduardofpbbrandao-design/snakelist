@@ -82,7 +82,11 @@ async function context(b, opt) {
   const paused = await p.evaluate(() => { const b = [...document.querySelectorAll('.xm-bulb')]; return { n: b.length, off: b.filter((x) => x.closest('.xm-off') && getComputedStyle(x).animationPlayState === 'paused').length }; });
   ok(paused.n > 0 && paused.off === paused.n, 'the cover\'s fairy lights pause while the cover is off screen (' + paused.off + '/' + paused.n + ')');
   await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(1500);
-  ok(await p.evaluate(() => getComputedStyle(document.querySelector('.xm-bulb')).animationPlayState === 'running' || matchMedia('(prefers-reduced-motion: reduce)').matches), '...and twinkle again when it is back');
+  const back = await p.evaluate(() => {
+    const vis = [...document.querySelectorAll('.xm-bulb')].filter((x) => { const r = x.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; });
+    return { n: vis.length, run: vis.filter((x) => getComputedStyle(x).animationPlayState === 'running').length, rm: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  });
+  ok(back.rm || (back.n > 0 && back.run === back.n), '...and twinkle again when it is back (' + back.run + '/' + back.n + ' on screen)');
   // tasks panel: a few games, the rest folded
   await p.evaluate(() => window.SL_XMAS_TASKS && SL_XMAS_TASKS.open()); await p.waitForTimeout(1200);
   const tk = await p.evaluate(() => ({ shown: document.querySelectorAll('.xt-root > .xt-cards > .xt-card').length, more: document.querySelectorAll('.xt-more .xt-card').length }));
@@ -96,11 +100,20 @@ async function context(b, opt) {
     p = await ctx.newPage();
     await p.addInitScript(() => {
       localStorage.setItem('sl-consent', 'essential'); window.__pops = [];
-      new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
-        if (n.nodeType !== 1 || window.__introDone) return;
-        const k = ((typeof n.className === 'string' ? n.className : '') + ' ' + n.id + ' ' + (n.getAttribute('role') || ''));
-        if (/toast|dialog|xm-panel|xt-|reveal|sl-ev-panel/i.test(k) && !/sl-ev-pub/.test(k)) window.__pops.push(k.slice(0, 80) + ': ' + (n.textContent || '').slice(0, 60));
-      }))).observe(document, { childList: true, subtree: true });
+      // sample what is actually on screen (hidden dialogs that sit in the page do not count)
+      const seen = new Set();
+      const look = () => {
+        if (window.__introDone) return;
+        document.querySelectorAll('[role=dialog],[role=alertdialog],[class*=toast],.xm-panel,.xt-root,.sl-ev-panel,[class*=reveal]').forEach((n) => {
+          const k = ((typeof n.className === 'string' ? n.className : '') + ' ' + n.id).trim();
+          if (/sl-ev-pub|sl-hero/.test(k) || seen.has(n)) return; // the countdown banner and the opening photo itself are allowed
+          const r = n.getBoundingClientRect(), cs = getComputedStyle(n);
+          if (r.width < 8 || r.height < 8 || cs.visibility === 'hidden' || +cs.opacity < 0.05 || r.bottom <= 0 || r.top >= innerHeight || !(n.textContent || '').trim()) return;
+          seen.add(n); window.__pops.push(k.slice(0, 60) + ': ' + (n.textContent || '').trim().slice(0, 60));
+        });
+        setTimeout(look, 200);
+      };
+      addEventListener('DOMContentLoaded', look);
     });
     await p.clock.install({ time: NOW });
     await p.goto(HOST + 'index.html', { waitUntil: 'load', timeout: 180000 });

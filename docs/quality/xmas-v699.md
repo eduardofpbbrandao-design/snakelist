@@ -41,7 +41,20 @@ this pass (another helper). Evidence: `docs/evidence/xmas-v699/` (before-* / aft
 
 ## Tests
 
-Run after the changes (results in the lead report). Scratch scripts (not in the repo): before/after shots `home.js`,
+Run on 9 Dec 2026 on a shared machine with a load average of about 22:
+
+| Test | Result |
+|---|---|
+| `tests/xmas-v699.js` (new) | ALL PASSED (20) |
+| `tests/christmas-r4.js` | 77 / 0 |
+| `tests/xmas-h12-h15.js` | 22 / 0. The first run had 2 two-tab claim failures. They passed on the rerun and on the old build, so they come from timing under load. `advent.js` claim code is not changed. |
+| `tests/festival-logos.js` | 55 / 0 |
+| `tests/signin-advent.js` | 16 / 0 |
+| `tests/favicons-v698.js` | ALL PASSED (31) |
+| `tests/events.js` | 157 / 2. Both failures are cursor-trail long-task checks in `cursor.js`, which this work did not touch. |
+| `tests/achievements-v680.js` | 81 / 1, with the reload timeout raised for the load. The failure is the "hiss" search critter check, which waits only 300 ms. That code is not touched here. |
+
+Scratch scripts (not in the repo): before/after shots `home.js`,
 `panels.js`, `hatsheet.js`, `rewards.js`, `serp.js`, opening check `opening.js`, CPU `cpu.js` / `cpu2.js`, bytes `bytes.js`
 (all in the helper's scratchpad).
 
