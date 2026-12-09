@@ -1,0 +1,957 @@
+{
+ "about": "SnakeList launch film v3 (Dec 2026). 100 BPM, one bar = 2.4 s: every cut and title lands on a bar line of the score (score.py). Shots: photo = a licensed photograph (species-photos/hero, CC BY 4.0) with a slow push (z zoom, c focal centre from -> to); app = captured footage (capture/film3.js) as a floating panel [x, y, width] on the backdrop or full frame (full), src_t = clip time at the shot start (negative = hold the first frame), cam = [t, w, x, y]: show the fraction w of the footage's width centred on (x, y), null = the whole panel; layers = typography (cards3.js) with t / d / out / dy / blur / z. in = how the shot enters (cut or dissolve d s; a dissolve starts at t0). captions_on = caption layers (fade + 14 px rise). sfx = [time, kind] for the few UI sounds.",
+ "out": "snakelist-preview-v3-master-1080p.mp4",
+ "fps": 30,
+ "dur": 74.0,
+ "fade_in": 1.4,
+ "fade_out": 0.6,
+ "thumbnail": "craspedocephalus-gramineus",
+ "photos": [
+  {
+   "id": "craspedocephalus-gramineus",
+   "name": "Common Bamboo Viper",
+   "sci": "Craspedocephalus gramineus",
+   "author": "Tejas M",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/photos/403947456",
+   "thumb_pos": "62% 30%"
+  },
+  {
+   "id": "bothriechis-schlegelii",
+   "name": "Eyelash Viper",
+   "sci": "Bothriechis schlegelii",
+   "author": "Daniel Mesa",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/photos/84758579"
+  },
+  {
+   "id": "farancia-erytrogramma",
+   "name": "Rainbow Snake",
+   "sci": "Farancia erytrogramma",
+   "author": "Joshua Liverman",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/observations/19555285"
+  },
+  {
+   "id": "gonyosoma-oxycephalum",
+   "name": "Red-tailed Racer",
+   "sci": "Gonyosoma oxycephalum",
+   "author": "Bernard Dupont",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/photos/140167081"
+  },
+  {
+   "id": "trimeresurus-insularis",
+   "name": "White-lipped Island Pitviper",
+   "sci": "Trimeresurus insularis",
+   "author": "James Hunt",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/observations/167155675"
+  }
+ ],
+ "lines": {
+  "1": "4,273 kinds of snake.",
+  "2": "Each one worth knowing."
+ },
+ "title_sub": "Every snake on Earth, in one place.",
+ "captions": {
+  "find": [
+   "Discover",
+   "Find any snake.<br>Mark it seen."
+  ],
+  "explore": [
+   "Explore",
+   "See where<br>it lives."
+  ],
+  "page": [
+   "Explore",
+   "Learn<br>its story."
+  ],
+  "log": [
+   "Remember",
+   "Record every<br>sighting."
+  ],
+  "journal": [
+   "Remember",
+   "Your own<br>field journal."
+  ],
+  "quiz": [
+   "Learn",
+   "Test what<br>you know."
+  ],
+  "td": [
+   "In 3D",
+   "Every scale,<br>up close."
+  ],
+  "cabin": [
+   "This December",
+   "The Christmas<br>Cabin",
+   "24 Advent doors,<br>a present behind each."
+  ]
+ },
+ "soon": [
+  [
+   "New Year celebration",
+   "31 December to 7 January"
+  ],
+  [
+   "More seasonal events",
+   "Three Kings Day, Lunar New Year, Carnival and more"
+  ],
+  [
+   "SnakeList Plus",
+   "Optional extras for supporters. SnakeList stays free."
+  ]
+ ],
+ "billing": [
+  "Photography (CC BY 4.0, via iNaturalist): Tejas M &middot; Daniel Mesa &middot; Joshua Liverman &middot; Bernard Dupont &middot; James Hunt",
+  "Photos inside the app are credited on their SnakeList pages &middot; App recorded live with a demo profile",
+  "Globe imagery &copy; Esri, Maxar, Earthstar Geographics &middot; Map data &copy; OpenMapTiles &copy; OpenStreetMap contributors",
+  "Original music performed with VSCO 2 Community Edition samples (Versilian Studios, CC0) &middot; Type: Outfit (SIL Open Font License)"
+ ],
+ "shots": [
+  {
+   "kind": "photo",
+   "id": "craspedocephalus-gramineus",
+   "t0": 0.0,
+   "t1": 2.65,
+   "z": [
+    1.03,
+    1.12
+   ],
+   "c": [
+    [
+     0.5,
+     0.42
+    ],
+    [
+     0.56,
+     0.32
+    ]
+   ],
+   "credit": true
+  },
+  {
+   "kind": "photo",
+   "id": "bothriechis-schlegelii",
+   "t0": 2.15,
+   "t1": 5.05,
+   "z": [
+    1.1,
+    1.02
+   ],
+   "c": [
+    [
+     0.66,
+     0.3
+    ],
+    [
+     0.6,
+     0.38
+    ]
+   ],
+   "credit": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   }
+  },
+  {
+   "kind": "photo",
+   "id": "farancia-erytrogramma",
+   "t0": 4.55,
+   "t1": 7.45,
+   "z": [
+    1.02,
+    1.1
+   ],
+   "c": [
+    [
+     0.45,
+     0.5
+    ],
+    [
+     0.62,
+     0.46
+    ]
+   ],
+   "credit": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   }
+  },
+  {
+   "kind": "photo",
+   "id": "gonyosoma-oxycephalum",
+   "t0": 6.95,
+   "t1": 9.85,
+   "z": [
+    1.1,
+    1.02
+   ],
+   "c": [
+    [
+     0.7,
+     0.44
+    ],
+    [
+     0.6,
+     0.46
+    ]
+   ],
+   "credit": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   }
+  },
+  {
+   "kind": "photo",
+   "id": "trimeresurus-insularis",
+   "t0": 9.35,
+   "t1": 12.25,
+   "z": [
+    1.02,
+    1.12
+   ],
+   "c": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.36
+    ]
+   ],
+   "credit": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   }
+  },
+  {
+   "kind": "layers",
+   "id": "title",
+   "t0": 11.75,
+   "t1": 17.3,
+   "push": 0.015,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "layers": [
+    {
+     "card": "title-logo",
+     "t": 0.25,
+     "d": 1.3,
+     "blur": 14,
+     "z": [
+      1.06,
+      1.0
+     ],
+     "out": 4.4,
+     "d_out": 0.6
+    },
+    {
+     "card": "title-sub",
+     "t": 1.45,
+     "d": 0.9,
+     "dy": 14,
+     "out": 4.3,
+     "d_out": 0.6
+    }
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "find",
+   "src": "find",
+   "src_t": -0.47,
+   "t0": 16.8,
+   "t1": 21.6,
+   "panel": [
+    640,
+    214,
+    1160
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     2.4,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     3.7,
+     0.56,
+     0.29,
+     0.33
+    ],
+    [
+     4.8,
+     0.54,
+     0.29,
+     0.34
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "seen",
+   "src": "find",
+   "src_t": 4.33,
+   "t0": 21.6,
+   "t1": 26.7,
+   "panel": [
+    640,
+    214,
+    1160
+   ],
+   "in": {
+    "type": "cut"
+   },
+   "cam": [
+    [
+     0,
+     0.52,
+     0.26,
+     0.66
+    ],
+    [
+     1.2,
+     0.52,
+     0.26,
+     0.64
+    ],
+    [
+     2.5,
+     0.64,
+     0.34,
+     0.37
+    ],
+    [
+     5.1,
+     0.62,
+     0.34,
+     0.36
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "range",
+   "src": "range",
+   "src_t": 0.0,
+   "t0": 26.4,
+   "t1": 29.1,
+   "panel": [
+    640,
+    214,
+    1160
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.6
+   },
+   "cam": [
+    [
+     0,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     0.7,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     2.7,
+     0.45,
+     0.56,
+     0.48
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "globe",
+   "src": "globe",
+   "src_t": 0.2,
+   "t0": 28.8,
+   "t1": 33.6,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     0.66,
+     0.5,
+     0.62
+    ],
+    [
+     4.8,
+     0.58,
+     0.53,
+     0.66
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "page",
+   "src": "page",
+   "src_t": 0.0,
+   "t0": 33.6,
+   "t1": 38.4,
+   "panel": [
+    640,
+    214,
+    1160
+   ],
+   "in": {
+    "type": "cut"
+   },
+   "cam": [
+    [
+     0,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     1.7,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     4.4,
+     0.6,
+     0.43,
+     0.42
+    ],
+    [
+     4.8,
+     0.59,
+     0.43,
+     0.42
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "log",
+   "src": "log",
+   "src_t": 1.4,
+   "rate": 1.35,
+   "t0": 38.4,
+   "t1": 43.2,
+   "panel": [
+    640,
+    214,
+    1160
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     2.1,
+     0.46,
+     0.49,
+     0.5
+    ],
+    [
+     3.3,
+     0.46,
+     0.49,
+     0.52
+    ],
+    [
+     3.9,
+     0.46,
+     0.55,
+     0.72
+    ],
+    [
+     4.25,
+     0.46,
+     0.55,
+     0.72
+    ],
+    [
+     4.6,
+     0.62,
+     0.31,
+     0.69
+    ],
+    [
+     4.8,
+     0.6,
+     0.31,
+     0.69
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "journal",
+   "src": "journal",
+   "src_t": 1.6,
+   "t0": 43.2,
+   "t1": 45.6,
+   "panel": [
+    640,
+    214,
+    1160
+   ],
+   "in": {
+    "type": "cut"
+   },
+   "cam": [
+    [
+     0,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     0.9,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     2.4,
+     0.6,
+     0.3,
+     0.34
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "quiz",
+   "src": "quiz",
+   "src_t": 2.9,
+   "t0": 45.6,
+   "t1": 48.0,
+   "panel": [
+    640,
+    214,
+    1160
+   ],
+   "in": {
+    "type": "cut"
+   },
+   "cam": [
+    [
+     0,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     0.7,
+     null,
+     0.5,
+     0.5
+    ],
+    [
+     2.4,
+     0.62,
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "td-wide",
+   "src": "td-wide",
+   "src_t": 0.0,
+   "t0": 48.0,
+   "t1": 52.8,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     0.92,
+     0.5,
+     0.52
+    ],
+    [
+     4.8,
+     0.82,
+     0.52,
+     0.55
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "td-close",
+   "src": "td-close",
+   "src_t": 1.3,
+   "t0": 52.5,
+   "t1": 55.5,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.6
+   },
+   "cam": [
+    [
+     0,
+     0.94,
+     0.5,
+     0.5
+    ],
+    [
+     3.0,
+     0.86,
+     0.52,
+     0.5
+    ]
+   ],
+   "rate": 0.72
+  },
+  {
+   "kind": "app",
+   "id": "xmas",
+   "src": "xmas",
+   "src_t": 0.0,
+   "t0": 55.2,
+   "t1": 57.9,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.6
+   },
+   "cam": [
+    [
+     0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     2.7,
+     0.9,
+     0.48,
+     0.44
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "cabin",
+   "src": "cabin",
+   "src_t": 1.4,
+   "t0": 57.6,
+   "t1": 60.6,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     0.62,
+     0.47,
+     0.46
+    ],
+    [
+     0.85,
+     0.36,
+     0.345,
+     0.615
+    ],
+    [
+     1.3,
+     0.36,
+     0.35,
+     0.6
+    ],
+    [
+     1.95,
+     0.4,
+     0.5,
+     0.33
+    ],
+    [
+     3.0,
+     0.38,
+     0.5,
+     0.33
+    ]
+   ],
+   "rate": 1.6,
+   "full": true
+  },
+  {
+   "kind": "layers",
+   "id": "soon",
+   "t0": 60.0,
+   "t1": 64.9,
+   "push": 0.012,
+   "in": {
+    "type": "dissolve",
+    "d": 0.6
+   },
+   "layers": [
+    {
+     "card": "soon-head",
+     "t": 0.3,
+     "d": 0.7,
+     "dy": 14,
+     "out": 4.2,
+     "d_out": 0.5
+    },
+    {
+     "card": "soon-0",
+     "t": 0.75,
+     "d": 0.6,
+     "dy": 16,
+     "out": 4.2,
+     "d_out": 0.5
+    },
+    {
+     "card": "soon-1",
+     "t": 1.0,
+     "d": 0.6,
+     "dy": 16,
+     "out": 4.2,
+     "d_out": 0.5
+    },
+    {
+     "card": "soon-2",
+     "t": 1.25,
+     "d": 0.6,
+     "dy": 16,
+     "out": 4.2,
+     "d_out": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "layers",
+   "id": "end",
+   "t0": 64.8,
+   "t1": 74.0,
+   "push": 0.012,
+   "in": {
+    "type": "cut"
+   },
+   "layers": [
+    {
+     "card": "end-mark",
+     "t": 0.0,
+     "d": 1.3,
+     "blur": 16,
+     "z": [
+      1.07,
+      1.0
+     ]
+    },
+    {
+     "card": "end-words",
+     "t": 1.2,
+     "d": 0.9,
+     "dy": 12
+    },
+    {
+     "card": "end-url",
+     "t": 2.4,
+     "d": 0.9,
+     "dy": 10
+    },
+    {
+     "card": "end-billing",
+     "t": 4.2,
+     "d": 1.2
+    }
+   ]
+  }
+ ],
+ "captions_on": [
+  {
+   "card": "line-1",
+   "t0": 1.0,
+   "t1": 4.7
+  },
+  {
+   "card": "line-2",
+   "t0": 6.2,
+   "t1": 10.5
+  },
+  {
+   "card": "cap-side-find",
+   "t0": 17.1,
+   "t1": 19.6
+  },
+  {
+   "card": "cap-side-explore",
+   "t0": 26.7,
+   "t1": 28.2
+  },
+  {
+   "card": "cap-side-page",
+   "t0": 33.8,
+   "t1": 35.6
+  },
+  {
+   "card": "cap-side-log",
+   "t0": 38.7,
+   "t1": 39.9
+  },
+  {
+   "card": "cap-side-journal",
+   "t0": 43.3,
+   "t1": 45.2
+  },
+  {
+   "card": "cap-side-quiz",
+   "t0": 45.7,
+   "t1": 46.6
+  },
+  {
+   "card": "cap-plate-td",
+   "t0": 48.5,
+   "t1": 51.0
+  },
+  {
+   "card": "cap-plate-cabin",
+   "t0": 57.7,
+   "t1": 59.15
+  }
+ ],
+ "sfx": [
+  [
+   18.47,
+   "click"
+  ],
+  [
+   18.74,
+   "type"
+  ],
+  [
+   18.84,
+   "type"
+  ],
+  [
+   18.94,
+   "type"
+  ],
+  [
+   19.04,
+   "type"
+  ],
+  [
+   19.14,
+   "type"
+  ],
+  [
+   19.24,
+   "type"
+  ],
+  [
+   19.34,
+   "type"
+  ],
+  [
+   19.44,
+   "type"
+  ],
+  [
+   19.54,
+   "type"
+  ],
+  [
+   19.64,
+   "type"
+  ],
+  [
+   19.74,
+   "type"
+  ],
+  [
+   22.2,
+   "click"
+  ],
+  [
+   22.3,
+   "chime"
+  ],
+  [
+   38.99,
+   "click"
+  ],
+  [
+   39.7,
+   "click"
+  ],
+  [
+   40.4,
+   "click"
+  ],
+  [
+   42.67,
+   "click"
+  ],
+  [
+   42.75,
+   "chime"
+  ],
+  [
+   46.65,
+   "click"
+  ],
+  [
+   46.75,
+   "chime"
+  ],
+  [
+   58.66,
+   "click"
+  ],
+  [
+   59.6,
+   "chime"
+  ]
+ ]
+}
