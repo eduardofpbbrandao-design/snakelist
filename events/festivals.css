@@ -72,7 +72,7 @@
 .slf-hero { position: relative; height: 210px; border-radius: 16px; overflow: hidden; margin: 0 0 12px; color: var(--fink); background: var(--fa); isolation: isolate; }
 .slf-hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .slf-hero-t { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 16px 12px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.5)); }
-.slf-t-easter .slf-hero-t { background: linear-gradient(180deg, transparent, rgba(255,255,255,.85)); }
+.slf-t-easter .slf-hero-t { background: linear-gradient(90deg, rgba(255,255,255,.82) 0, rgba(255,255,255,.6) 38%, rgba(255,255,255,0) 62%); }   /* v6.99: only behind the title, so the eggs on the right keep their colours */
 .slf-hero-t h3 { margin: 6px 0 2px; font: 800 26px/1.1 "SL Outfit", "Inter", sans-serif; letter-spacing: .005em; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
 .slf-t-easter .slf-hero-t h3 { text-shadow: none; }
 .slf-hero-t h3 span { font-weight: 600; font-size: 16px; opacity: .9; }
@@ -203,3 +203,31 @@
 html.slf-nofx .slf-tw, html.slf-nofx .slf-glow, html.slf-nofx .slf-sway, html.slf-nofx .slf-fall, html.slf-nofx .slf-banner, html.slf-nofx .slf-fact { animation: none !important; }
 html.sl-calm .slf-tw, html.sl-calm .slf-glow, html.sl-calm .slf-sway, html.sl-calm .slf-fall { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .slf-tw, .slf-glow, .slf-sway, .slf-fall, .slf-banner, .slf-fact, .slf-ri { animation: none !important; transition: none !important; } }
+
+/* v6.99: each festival's own little garland along the top of its homepage banner (inside the banner, so it never covers the
+   page's buttons, text or photos); the banner lines up with the page column like the tabs under it; "All events" reads as
+   a quiet link, not a heading */
+.slf-banner { width: calc(100% - 36px); max-width: none; margin: 8px auto 10px; }
+.slf-banner:not(.slf-t-cal) { padding-top: 18px; }
+.slf-banner::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; z-index: -1; pointer-events: none; background-repeat: repeat-x; background-position: 10px 0; }
+.slf-banner.slf-t-carnival::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2266%22 height=%2216%22 viewBox=%220 0 66 16%22%3E%3Cpath d=%22M0 2.5Q16.5 5.5 33 2.5T66 2.5%22 fill=%22none%22 stroke=%22%23F2C94C%22 stroke-width=%221%22 opacity=%22.8%22/%3E%3Cpath d=%22M4 3.6L10 13.5L16 4.2Z%22 fill=%22%23E0457B%22/%3E%3Cpath d=%22M26 3.2L32 13L38 3.2Z%22 fill=%22%231FB5B0%22/%3E%3Cpath d=%22M48 3.8L54 13.5L60 3.6Z%22 fill=%22%23F2B53A%22/%3E%3C/svg%3E"); }
+.slf-banner.slf-t-kings::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2216%22 viewBox=%220 0 56 16%22%3E%3Cpath d=%22M0 3H56%22 stroke=%22%23E4C57A%22 stroke-width=%22.8%22 opacity=%22.6%22/%3E%3Cpath d=%22M12 3.2V6%22 stroke=%22%23E4C57A%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M12 6.5L13.3 9.6L16.6 10L14.1 12.2L14.8 15.4L12 13.7L9.2 15.4L9.9 12.2L7.4 10L10.7 9.6Z%22 fill=%22%23F4D58A%22/%3E%3Cpath d=%22M40 3.2V5%22 stroke=%22%23E4C57A%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M40 5.5L40.9 7.6L43.1 7.9L41.4 9.4L41.9 11.6L40 10.4L38.1 11.6L38.6 9.4L36.9 7.9L39.1 7.6Z%22 fill=%22%23FFF1C2%22 opacity=%22.85%22/%3E%3C/svg%3E"); }
+.slf-banner.slf-t-lunar::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2218%22 viewBox=%220 0 60 18%22%3E%3Cpath d=%22M0 2Q15 5 30 2T60 2%22 fill=%22none%22 stroke=%22%23E9B949%22 stroke-width=%22.9%22/%3E%3Cpath d=%22M15 3.2V5%22 stroke=%22%23E9B949%22 stroke-width=%22.8%22/%3E%3Crect x=%2211.5%22 y=%225%22 width=%227%22 height=%221.6%22 rx=%22.6%22 fill=%22%23E9B949%22/%3E%3Cellipse cx=%2215%22 cy=%2210%22 rx=%226%22 ry=%224.6%22 fill=%22%23E2352F%22/%3E%3Cpath d=%22M12.6 6.6Q11 10 12.6 13.4M17.4 6.6Q19 10 17.4 13.4%22 stroke=%22%23F6C453%22 stroke-width=%22.5%22 fill=%22none%22/%3E%3Crect x=%2211.5%22 y=%2213.6%22 width=%227%22 height=%221.6%22 rx=%22.6%22 fill=%22%23E9B949%22/%3E%3Cpath d=%22M15 15.2V17.6%22 stroke=%22%23E2352F%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2245%22 cy=%223.6%22 r=%221.6%22 fill=%22%23F7B9C0%22/%3E%3Ccircle cx=%2245%22 cy=%223.6%22 r=%22.6%22 fill=%22%23F6C453%22/%3E%3C/svg%3E"); }
+.slf-banner.slf-t-stpatrick::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2252%22 height=%2216%22 viewBox=%220 0 52 16%22%3E%3Cpath d=%22M0 3H52%22 stroke=%22%23E4C57A%22 stroke-width=%22.8%22 opacity=%22.55%22/%3E%3Cg transform=%22translate%2813 9%29%22 fill=%22%235CC46A%22%3E%3Ccircle cx=%220%22 cy=%22-2.6%22 r=%222.4%22/%3E%3Ccircle cx=%22-2.5%22 cy=%22.9%22 r=%222.4%22/%3E%3Ccircle cx=%222.5%22 cy=%22.9%22 r=%222.4%22/%3E%3Cpath d=%22M0 1.5Q.6 4.5 2 6%22 stroke=%22%232F8F45%22 stroke-width=%22.8%22 fill=%22none%22/%3E%3C/g%3E%3Ccircle cx=%2239%22 cy=%226%22 r=%221.4%22 fill=%22%23E4C57A%22/%3E%3C/svg%3E"); }
+.slf-banner.slf-t-easter::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2218%22 viewBox=%220 0 60 18%22%3E%3Cpath d=%22M0 2.5Q15 5 30 2.5T60 2.5%22 fill=%22none%22 stroke=%22%237BB661%22 stroke-width=%22.9%22/%3E%3Cpath d=%22M12 4C9.4 4 8 8 8 10.6C8 13.4 9.8 15.4 12 15.4S16 13.4 16 10.6C16 8 14.6 4 12 4Z%22 fill=%22%23F7C6DA%22/%3E%3Cpath d=%22M8.3 9.6L10 8.4L12 9.6L14 8.4L15.7 9.6%22 stroke=%22%23fff%22 stroke-width=%22.9%22 fill=%22none%22/%3E%3Cg transform=%22translate%2836 8%29%22%3E%3Ccircle cx=%220%22 cy=%22-2.4%22 r=%222%22 fill=%22%23FFE07A%22/%3E%3Ccircle cx=%222.3%22 cy=%22-.7%22 r=%222%22 fill=%22%23FFE07A%22/%3E%3Ccircle cx=%221.4%22 cy=%222%22 r=%222%22 fill=%22%23FFE07A%22/%3E%3Ccircle cx=%22-1.4%22 cy=%222%22 r=%222%22 fill=%22%23FFE07A%22/%3E%3Ccircle cx=%22-2.3%22 cy=%22-.7%22 r=%222%22 fill=%22%23FFE07A%22/%3E%3Ccircle r=%221.3%22 fill=%22%23F29A3A%22/%3E%3C/g%3E%3Cpath d=%22M48 4C46 4 45 7 45 9C45 11 46.4 12.6 48 12.6S51 11 51 9C51 7 50 4 48 4Z%22 fill=%22%23BFE3F5%22/%3E%3C/svg%3E"); }
+.slf-banner .slf-link { font-size: 13.5px; font-weight: 600; color: var(--fsub); text-decoration: underline; }
+.slf-banner .slf-link:hover { color: var(--fink); }
+@media (max-width: 640px) { .slf-banner { width: 100%; margin: 8px 0 10px; } }
+
+/* v6.99: the SnakeList Anniversary preview page - the first year as a timeline (real dates only) */
+.slf-t-anniversary .slf-hero-t p { color: #E9DDB8; }
+.slf-tl { list-style: none; margin: 6px 0 8px; padding: 0 0 0 4px; position: relative; }
+.slf-tl::before { content: ""; position: absolute; left: 98px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: linear-gradient(var(--fk), rgba(201,154,46,.7)); }
+.slf-tl li { display: grid; grid-template-columns: 90px 1fr; gap: 18px; padding: 6px 0; position: relative; }
+.slf-tl li::before { content: ""; position: absolute; left: 89px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: #E4C57A; border: 2px solid var(--fk); box-sizing: border-box; }
+.slf-tl-d { font: 700 13px/1.25 "SL Outfit", "Inter", sans-serif; color: var(--fk); text-align: right; padding-right: 4px; }
+.slf-tl-d small { display: block; font-weight: 600; font-size: 11px; color: var(--text-muted); }
+.slf-tl-t { font-size: 13.5px; line-height: 1.4; color: var(--text); }
+.slf-tl-t b { display: block; font-size: 14px; }
+.slf-story .slf-src a { color: var(--fk); font-weight: 600; font-style: normal; }
+@media (max-width: 560px) { .slf-tl::before { left: 80px; } .slf-tl li { grid-template-columns: 72px 1fr; gap: 16px; } .slf-tl li::before { left: 71px; } .slf-tl-d { font-size: 12px; } }

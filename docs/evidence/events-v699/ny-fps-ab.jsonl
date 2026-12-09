@@ -1,0 +1,25 @@
+load 15.23
+{"v":"before","phone":true,"fps":3.18,"stats":{"calls":153,"tris":179382,"q":1,"pr":1,"sparks":1457}}
+load 17.27
+{"v":"after","phone":true,"fps":5.18,"stats":{"calls":160,"tris":183534,"q":1,"pr":1,"sparks":236}}
+load 17.08
+{"v":"before","phone":false,"fps":0.69,"stats":{"calls":351,"tris":321749,"q":2,"pr":1,"sparks":752}}
+load 24.73
+{"v":"after","phone":false,"fps":0.78,"stats":{"calls":359,"tris":328901,"q":2,"pr":1,"sparks":519}}
+load 20.80
+{"v":"before","phone":true,"fps":3.17,"stats":{"calls":153,"tris":179382,"q":1,"pr":1,"sparks":228}}
+load 21.34
+{"v":"after","phone":true,"fps":3.48,"stats":{"calls":160,"tris":183534,"q":1,"pr":1,"sparks":154}}
+load 22.70
+{"v":"before","phone":false,"fps":0.81,"stats":{"calls":351,"tris":321749,"q":2,"pr":1,"sparks":1089}}
+load 23.36
+{"v":"after","phone":false,"fps":0.87,"stats":{"calls":359,"tris":328901,"q":2,"pr":1,"sparks":330}}
+load 24.49
+{"v":"before","phone":true,"fps":2.29,"stats":{"calls":153,"tris":179382,"q":1,"pr":1,"sparks":171}}
+load 24.98
+{"v":"after","phone":true,"fps":3.22,"stats":{"calls":160,"tris":183534,"q":1,"pr":1,"sparks":1769}}
+load 23.62
+{"v":"before","phone":false,"fps":0.94,"stats":{"calls":351,"tris":321749,"q":2,"pr":1,"sparks":2420}}
+load 20.91
+{"v":"after","phone":false,"fps":0.79,"stats":{"calls":359,"tris":328901,"q":2,"pr":1,"sparks":290}}
+done

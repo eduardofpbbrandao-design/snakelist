@@ -101,7 +101,7 @@
   }
   function status(ev, t) { if (!ev.dated) return "tbc"; if (t >= eMs(ev)) return "ended"; if (t >= sMs(ev)) return "live"; return "soon"; }
   // really live: the TRUSTED time is inside its dates (the only thing that lets anything be recorded)
-  function live(ev) { var n = EV.time.now(); return !!ev && ev.dated && n != null && n >= sMs(ev) && n < eMs(ev); }
+  function live(ev) { var n = EV.time.now(); return !!ev && !ev.noRecord && ev.dated && n != null && n >= sMs(ev) && n < eMs(ev); }
   F.live = live; F.status = function (id, t) { var ev = byId(id) || byTheme(id); return ev ? status(ev, t == null ? dnow() : t) : "unknown"; };
 
   /* ---------------- formatting ---------------- */
@@ -330,31 +330,51 @@
       '<ellipse cx="534" cy="162" rx="10" ry="7" transform="rotate(-20 534 162)" fill="#2FA56A"/><circle cx="537" cy="159" r="1.7" fill="#0A2A1C"/>' +
       '<circle cx="320" cy="92" r="52" fill="none" stroke="url(#' + id + 'g)" stroke-width="3"/>' + shamrock(320, 98, 2.1, 0, "#4CB878", "#DDF5E5") + knot + "</svg>";
   };
+  // v6.99: redrawn - a clearer spring sky and meadow, the painted eggs moved out from under the title, and the hatchling
+  // is now a real snake hatching: a corn snake (a common egg-laying snake) slipping out of the slit it cut in its
+  // leathery, oval egg, next to the rest of its clutch
   ART.easter = function () {
     var id = uid("e"), R = rnd(53), gr = "", fl = "";
-    for (var i = 0; i < 90; i++) { var x = i * 7.3 + R() * 4, h = 12 + R() * 22; gr += '<path d="M' + x.toFixed(1) + " 220L" + (x + 2 + R() * 4).toFixed(1) + " " + (220 - h).toFixed(1) + "L" + (x + 6).toFixed(1) + ' 220Z" fill="' + (i % 3 ? "#5FA552" : "#86C46E") + '"/>'; }
-    [[60, 176, "#FFFFFF"], [150, 186, "#F7C8D6"], [500, 182, "#FFFFFF"], [590, 172, "#D8C7F2"], [430, 196, "#FFF2B8"]].forEach(function (f, k) {
-      var p = ""; for (var j = 0; j < 8; j++) { var a = j * Math.PI / 4; p += '<ellipse cx="' + (f[0] + Math.cos(a) * 7).toFixed(1) + '" cy="' + (f[1] + Math.sin(a) * 7).toFixed(1) + '" rx="5" ry="2.6" transform="rotate(' + (j * 45) + " " + (f[0] + Math.cos(a) * 7).toFixed(1) + " " + (f[1] + Math.sin(a) * 7).toFixed(1) + ')" fill="' + f[2] + '"/>'; }
-      fl += '<path d="M' + f[0] + " " + (f[1] + 6) + "V220" + '" stroke="#4E9346" stroke-width="2"/>' + p + '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="4" fill="#F2C14E"/>';
+    for (var i = 0; i < 90; i++) { var x = i * 7.3 + R() * 4, h = 12 + R() * 22; gr += '<path d="M' + x.toFixed(1) + " 220L" + (x + 2 + R() * 4).toFixed(1) + " " + (220 - h).toFixed(1) + "L" + (x + 6).toFixed(1) + ' 220Z" fill="' + (i % 3 ? "#4E9A45" : "#7DC062") + '"/>'; }
+    [[46, 190, "#FFFFFF"], [128, 198, "#F7C8D6"], [262, 194, "#FFF2B8"], [508, 196, "#FFFFFF"], [606, 186, "#D8C7F2"]].forEach(function (f) {
+      var p = ""; for (var j = 0; j < 8; j++) { var a = j * Math.PI / 4; p += '<ellipse cx="' + (f[0] + Math.cos(a) * 6).toFixed(1) + '" cy="' + (f[1] + Math.sin(a) * 6).toFixed(1) + '" rx="4.4" ry="2.3" transform="rotate(' + (j * 45) + " " + (f[0] + Math.cos(a) * 6).toFixed(1) + " " + (f[1] + Math.sin(a) * 6).toFixed(1) + ')" fill="' + f[2] + '"/>'; }
+      fl += '<path d="M' + f[0] + " " + (f[1] + 5) + "V220" + '" stroke="#3F8A3C" stroke-width="2"/>' + p + '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="3.4" fill="#F2C14E"/>';
     });
-    function decEgg(cx, cy, w, h, base, deco, kind) {
+    function decEgg(cx, cy, w, h, base, deco, kind, rot) {
       var cid = uid("ec"), d = "";
-      if (kind === "zig") for (var q = -3; q < 4; q++) d += '<path d="M' + (cx - w) + " " + (cy + q * 9) + "l8 -5l8 5l8 -5l8 5l8 -5l8 5l8 -5l8 5" + '" stroke="' + deco + '" stroke-width="2.4" fill="none"/>';
-      if (kind === "dot") for (var a2 = 0; a2 < 14; a2++) d += '<circle cx="' + (cx - w / 2 + (a2 % 4) * w / 3.2 + 4).toFixed(1) + '" cy="' + (cy - h / 2 + Math.floor(a2 / 4) * h / 3.6 + 6).toFixed(1) + '" r="2.4" fill="' + deco + '"/>';
-      if (kind === "band") d += '<rect x="' + (cx - w) + '" y="' + (cy - 6) + '" width="' + (2 * w) + '" height="6" fill="' + deco + '"/><rect x="' + (cx - w) + '" y="' + (cy + 6) + '" width="' + (2 * w) + '" height="3" fill="' + deco + '"/><rect x="' + (cx - w) + '" y="' + (cy - 15) + '" width="' + (2 * w) + '" height="3" fill="' + deco + '"/>';
-      return '<clipPath id="' + cid + '"><path d="' + egg(cx, cy, w, h) + '"/></clipPath><path d="' + egg(cx, cy, w, h) + '" fill="' + base + '"/><g clip-path="url(#' + cid + ')">' + d + '</g><path d="' + egg(cx, cy, w, h) + '" fill="url(#' + id + 's)" opacity=".8"/>';
+      if (kind === "zig") for (var q = -3; q < 4; q++) d += '<path d="M' + (cx - w) + " " + (cy + q * 8) + "l7 -4.5l7 4.5l7 -4.5l7 4.5l7 -4.5l7 4.5l7 -4.5l7 4.5" + '" stroke="' + deco + '" stroke-width="2.2" fill="none"/>';
+      if (kind === "dot") for (var a2 = 0; a2 < 14; a2++) d += '<circle cx="' + (cx - w / 2 + (a2 % 4) * w / 3.2 + 4).toFixed(1) + '" cy="' + (cy - h / 2 + Math.floor(a2 / 4) * h / 3.6 + 6).toFixed(1) + '" r="2.2" fill="' + deco + '"/>';
+      if (kind === "band") d += '<rect x="' + (cx - w) + '" y="' + (cy - 5) + '" width="' + (2 * w) + '" height="5" fill="' + deco + '"/><rect x="' + (cx - w) + '" y="' + (cy + 5) + '" width="' + (2 * w) + '" height="2.6" fill="' + deco + '"/><rect x="' + (cx - w) + '" y="' + (cy - 13) + '" width="' + (2 * w) + '" height="2.6" fill="' + deco + '"/>';
+      return '<g transform="rotate(' + (rot || 0) + " " + cx + " " + (cy + h * .4) + ')"><clipPath id="' + cid + '"><path d="' + egg(cx, cy, w, h) + '"/></clipPath><path d="' + egg(cx, cy, w, h) + '" fill="' + base + '"/><g clip-path="url(#' + cid + ')">' + d + '</g><path d="' + egg(cx, cy, w, h) + '" fill="url(#' + id + 'v)"/></g>';
     }
+    // an oval, leathery snake egg lying on its side
+    function snakeEgg(cx, cy, rx, ry, rot) { return '<g transform="rotate(' + rot + " " + cx + " " + cy + ')"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#F6F1E4" stroke="#CFC4A6" stroke-width="1"/><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#' + id + 'v)"/><path d="M' + (cx - rx * .55) + " " + (cy - ry * .45) + "Q" + cx + " " + (cy - ry * .8) + " " + (cx + rx * .5) + " " + (cy - ry * .5) + '" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7" stroke-linecap="round"/></g>'; }
     return '<svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' + defsBase(id) +
-      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE7F2"/><stop offset=".7" stop-color="#F3EFDC"/><stop offset="1" stop-color="#F7F1DE"/></linearGradient>' +
-      '<radialGradient id="' + id + 'u"><stop offset="0" stop-color="#FFF6CF"/><stop offset=".4" stop-color="#FFEDB0" stop-opacity=".6"/><stop offset="1" stop-color="#FFEDB0" stop-opacity="0"/></radialGradient></defs>' +
-      '<rect width="640" height="220" fill="url(#' + id + 'b)"/><circle cx="548" cy="44" r="90" fill="url(#' + id + 'u)"/>' +
-      '<path d="M0 160C110 128 230 150 330 138S530 120 640 146V220H0Z" fill="#BFE0B0"/><path d="M0 186C120 170 260 190 380 176S560 168 640 182V220H0Z" fill="#9ED08A"/>' + fl +
-      decEgg(120, 168, 40, 52, "#BFE3F5", "#FFFFFF", "zig") + decEgg(212, 178, 34, 44, "#FBE7A6", "#E59A5C", "dot") + decEgg(470, 172, 38, 50, "#DCCBF4", "#8A6BC8", "band") +
-      // the hatchling: a cream egg, cracked open, and a little green snake looking out
-      '<g transform="translate(330 166)"><path d="M-30 -2L-22 -12L-14 -4L-6 -14L2 -5L10 -15L18 -6L26 -13L31 -2C33 22 18 38 0 38C-18 38 -33 22 -30 -2Z" fill="#FBF4E2"/><path d="M-30 -2L-22 -12L-14 -4L-6 -14L2 -5L10 -15L18 -6L26 -13L31 -2C33 22 18 38 0 38C-18 38 -33 22 -30 -2Z" fill="url(#' + id + 's)" opacity=".7"/>' +
-      '<path d="M-4 -6C-10 -26 6 -40 18 -44" stroke="#6DAA5C" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-4 -6C-10 -26 6 -40 18 -44" stroke="#3F7A3A" stroke-width="11" fill="none" stroke-dasharray="3 9" opacity=".5"/>' +
-      '<ellipse cx="22" cy="-47" rx="11" ry="8" transform="rotate(-15 22 -47)" fill="#6DAA5C"/><circle cx="25" cy="-50" r="2.2" fill="#1E2A16"/><circle cx="25.7" cy="-50.7" r=".7" fill="#fff"/>' +
-      '<path d="M32 -46l8 -2m-8 2l7 3" stroke="#D8413A" stroke-width="1.4" stroke-linecap="round"/></g>' + gr + "</svg>";
+      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC8EA"/><stop offset=".55" stop-color="#CFE9F3"/><stop offset="1" stop-color="#FFF3D6"/></linearGradient>' +
+      '<radialGradient id="' + id + 'u"><stop offset="0" stop-color="#FFF8DC"/><stop offset=".35" stop-color="#FFEDB0" stop-opacity=".7"/><stop offset="1" stop-color="#FFEDB0" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + id + 'v" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a4a2a" stop-opacity=".22"/></radialGradient>' +
+      '<linearGradient id="' + id + 'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F29A55"/><stop offset="1" stop-color="#D9652E"/></linearGradient></defs>' +
+      '<rect width="640" height="220" fill="url(#' + id + 'b)"/><circle cx="560" cy="40" r="96" fill="url(#' + id + 'u)"/>' +
+      // soft clouds
+      '<g fill="#fff" opacity=".75"><ellipse cx="420" cy="46" rx="34" ry="9"/><ellipse cx="440" cy="40" rx="20" ry="10"/><ellipse cx="150" cy="30" rx="28" ry="7"/><ellipse cx="166" cy="25" rx="15" ry="8"/></g>' +
+      '<path d="M0 150C110 122 230 142 330 132S530 114 640 138V220H0Z" fill="#A9D88E"/><path d="M0 178C120 162 260 182 380 170S560 160 640 174V220H0Z" fill="#82C268"/>' + fl +
+      // the painted eggs, on the right, nestled in the grass
+      '<ellipse cx="540" cy="203" rx="70" ry="7" fill="#3E7A35" opacity=".25"/>' +
+      decEgg(490, 186, 30, 38, "#BFE3F5", "#FFFFFF", "zig", -8) + decEgg(556, 190, 26, 33, "#FBE7A6", "#E59A5C", "dot", 6) + decEgg(600, 184, 32, 41, "#DCCBF4", "#8A6BC8", "band", 4) +
+      // the snake clutch: two whole eggs and the one the hatchling is leaving
+      '<ellipse cx="392" cy="197" rx="54" ry="6" fill="#3E7A35" opacity=".28"/>' +
+      snakeEgg(360, 186, 21, 12.5, -6) + snakeEgg(420, 189, 20, 12, 8) +
+      '<g transform="rotate(-4 388 178)">' + snakeEgg(388, 178, 22, 13, 0) +
+      '<path d="M396 168.5Q404 166 409 170" stroke="#8A7A5A" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>' +
+      // the hatchling corn snake: dark edge, orange body with red saddles, then the head
+      '<path d="M402 171C399 161 404 152 413 148C421 144.5 425 139 424 132" fill="none" stroke="#5A2814" stroke-width="11" stroke-linecap="round"/>' +
+      '<path d="M402 171C399 161 404 152 413 148C421 144.5 425 139 424 132" fill="none" stroke="url(#' + id + 'c)" stroke-width="9.2" stroke-linecap="round"/>' +
+      '<path d="M402 171C399 161 404 152 413 148C421 144.5 425 139 424 132" fill="none" stroke="#B3322A" stroke-width="6.4" stroke-dasharray="5 6.5" stroke-dashoffset="3"/>' +
+      '<path d="M400.6 165C399.6 158 402.6 153 408 150" fill="none" stroke="#FFD9A8" stroke-width="1.4" opacity=".6" stroke-linecap="round"/>' +
+      '<g transform="translate(423.6 129) rotate(-72) scale(1.45)"><path d="M-4 -4.6C2 -5.6 8.6 -4.4 12 -1.6C13.4 -.4 13.4 1.2 12 2.2C8.4 4.8 2 5.8 -4 4.6Z" fill="#E8853F" stroke="#5A2814" stroke-width="1"/>' +
+      '<path d="M0 -2.6C3 -3.2 6 -2.8 8.4 -1.6" stroke="#B3322A" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="6.4" cy="-1.9" r="1.55" fill="#2A140A"/><circle cx="6.8" cy="-2.3" r=".5" fill="#fff"/>' +
+      '<path d="M13 .4l5 -1.2m-5 1.2l4.6 2" stroke="#D8413A" stroke-width="1" stroke-linecap="round"/></g>' + gr + "</svg>";
   };
   // the small round emblems (banner, calendar, collectibles)
   var EMB = {
@@ -480,13 +500,92 @@
     ]
   };
 
+  /* ---------------- SnakeList Anniversary 2027: a preview page (v6.99) ----------------
+     Not a festival in the framework (config.js anniversary2027 stays a plan, with its own countdown, promotion and
+     achievements wiring for later): one panel opened from the events calendar, in SnakeList's own emerald and gold.
+     It shows the real first year (only dates from SnakeList's own history page, about-snakelist.html), a short history
+     quiz to play, and what is planned for the week. It NEVER records or awards anything (noRecord: live() is always
+     false for it), whatever the date - rewards get wired when the full week is built (events/ANNIVERSARY-2027-PLAN.md). */
+  C.anniversary = {
+    title: "SnakeList's 1st birthday", tag: "One year of SnakeList",
+    // the real milestones (about-snakelist.html, "Development timeline" - every date there comes from the project's history)
+    story: [
+      ["21 Aug 2026", "v0.43", "The first saved SnakeList", "A checklist of the world's snakes to search, filter and tick off with Mark Seen."],
+      ["23 Aug 2026", "v0.95", "A map, achievements and sign-in", "Two days later: a Map tab with a globe, an Achievements tab and a Sign in button."],
+      ["1 Sep 2026", "v1.48", "The quiz arrives", "A Quiz tab next to the checklist."],
+      ["7 Oct 2026", "v2.45", "Photos on the cards", "Species photos from iNaturalist's open data, hand-picked and re-cropped."],
+      ["9 Oct 2026", "", "snakelist.com", "SnakeList became a website with its own address."],
+      ["26 Oct 2026", "v3.29", "The Camera and a page for every species", "Photo suggestions from the snakes recorded near you, and a page with facts and a range map for every snake."],
+      ["11 Nov 2026", "v4.63", "A 3D model for every snake", "Every species on the list got a 3D model coloured from its own photo."],
+      ["1 Dec 2026", "", "Christmas 2026, the first event", "A 24-door Advent Calendar in the Christmas Cabin, free for everyone."]
+    ],
+    acts: [
+      { key: "quiz", type: "quiz", title: "How well do you know SnakeList?", hint: "Four questions about SnakeList's first year.", qs: [
+        { q: "When was the first SnakeList saved?", o: ["21 August 2026", "1 December 2026", "1 January 2027"], a: 0, why: "Version 0.43, saved on 21 August 2026, is the oldest one kept in SnakeList's history." },
+        { q: "What arrived on 1 September 2026?", o: ["The Camera", "The quiz", "The 3D snakes"], a: 1, why: "A Quiz tab appeared next to the checklist." },
+        { q: "What did every snake get on 11 November 2026?", o: ["A Santa hat", "A sound", "A 3D model"], a: 2, why: "A 3D model, coloured from the snake's own photo." },
+        { q: "What was SnakeList's first ever event?", o: ["Halloween 2026", "Christmas 2026", "Easter 2027"], a: 1, why: "Christmas 2026 opened by itself at midnight on 1 December." }
+      ] }
+    ]
+  };
+  var AEV = (function () {
+    var e = byId("anniversary2027"); if (!e) return null;
+    var a = {}; for (var k in e) a[k] = e[k];
+    var d = days({ from: "08-21", to: "08-27" }, 2027), en = entry("anniv"); if (en && en.from) d = days(en, 2027) || d;
+    a.theme = "anniversary"; a.noRecord = true; a.dated = !!d; a.days = d;
+    if (d) { a.start = new Date(lisMid(d[0])).toISOString(); a.end = new Date(lisMid(d[1] + DAY)).toISOString(); }
+    a.collectible = { id: "fc-anniv-serpent", name: "First Anniversary Serpent", kind: "Collectible", desc: "An emerald-and-gold snake curled round the number 1. Planned for SnakeList's first birthday week only." };
+    a.collect = { quiz: 1 };
+    return a;
+  })();
+  ART.anniversary = function () {
+    var id = uid("a"), cx = 500, cy = 108, R = 70, P = function (deg) { var r = deg * Math.PI / 180; return (cx + Math.cos(r) * R).toFixed(1) + " " + (cy + Math.sin(r) * R).toFixed(1); };
+    var body = "M" + P(-62) + "A" + R + " " + R + " 0 1 1 " + P(-110), tail = "M" + P(-80) + "A" + R + " " + R + " 0 0 1 " + P(-61);
+    var sc = "";   // the scale pattern of the background: rows of overlapping arcs, very faint
+    for (var y = 0; y < 230; y += 14) for (var x = 300 + (y / 14 % 2) * 11; x < 660; x += 22) sc += "M" + (x - 11) + " " + y + "a11 11 0 0 0 22 0";
+    return '<svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' + defsBase(id) +
+      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3325"/><stop offset=".6" stop-color="#145F44"/><stop offset="1" stop-color="#1D7A55"/></linearGradient>' +
+      '<radialGradient id="' + id + 'h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6DC8B" stop-opacity=".35"/><stop offset="1" stop-color="#F6DC8B" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="640" height="220" fill="url(#' + id + 'b)"/><path d="' + sc + '" fill="none" stroke="#E4C57A" stroke-width="1" opacity=".1"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="118" fill="url(#' + id + 'h)"/>' +
+      // the golden snake curled into a ring, its head coming round to its tail
+      '<path d="' + body + '" fill="none" stroke="#6E4A10" stroke-width="15" stroke-linecap="round"/>' +
+      '<path d="' + body + '" fill="none" stroke="url(#' + id + 'g)" stroke-width="12.5" stroke-linecap="round"/>' +
+      '<path d="' + body + '" fill="none" stroke="#A97C2A" stroke-width="7" stroke-dasharray="2.5 6" opacity=".55"/>' +
+      '<path d="' + tail + '" fill="none" stroke="#6E4A10" stroke-width="7.5" stroke-linecap="round"/><path d="' + tail + '" fill="none" stroke="url(#' + id + 'g)" stroke-width="5.4" stroke-linecap="round"/>' +
+      '<g transform="translate(' + P(-110) + ') rotate(-20)"><path d="M-3 -8.6C6 -9.6 15 -6.8 19.6 -1.8C21 -.4 21 1.4 19.6 2.8C15 7.6 6 9.8 -3 8.6Z" fill="url(#' + id + 'g)" stroke="#6E4A10" stroke-width="1.4"/>' +
+      '<path d="M2 -5.4C7 -6 12 -4.6 15 -2.4" stroke="#FFF3C4" stroke-width="1.2" fill="none" opacity=".7" stroke-linecap="round"/><circle cx="11.6" cy="-2.6" r="2.1" fill="#0E3B2A"/><circle cx="12.2" cy="-3.2" r=".7" fill="#fff"/></g>' +
+      // the number of years
+      '<text x="' + cx + '" y="' + (cy + 30) + '" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-weight="700" font-size="88" fill="#FFF6DF" stroke="#C99A2E" stroke-width="1.2">1</text>' +
+      '<text x="' + cx + '" y="' + (cy + 50) + '" text-anchor="middle" font-family="SL Outfit, Inter, sans-serif" font-weight="800" font-size="12" letter-spacing="4" fill="#E4C57A">YEAR</text>' +
+      '<path class="slf-tw" d="' + star(592, 44, 7, 2.6, 4) + '" fill="#F6DC8B"/><path class="slf-tw" style="animation-delay:-1.2s" d="' + star(404, 176, 5, 2, 4) + '" fill="#F6DC8B"/>' +
+      "</svg>";
+  };
+  function annivHtml(ev) {
+    var c = C.anniversary, m = pvOn() ? "preview" : "plan";
+    return '<div class="slf-hero">' + ART.anniversary() + '<div class="slf-hero-t">' + pill(m) + "<h3>" + esc(c.title) + " <span>2027</span></h3><p>" + esc(dayRange(ev)) + " · Lisbon time</p></div></div>" +
+      '<div class="slf-banner-note is-pv" role="note"><b>' + (m === "preview" ? "PREVIEW" : "PLANNED") + "</b> - SnakeList's first anniversary week. This is an early look: the founding date (21 August 2026, from SnakeList's own history) is still to be confirmed, and <b>nothing here is saved or awarded</b>.</div>" +
+      '<section class="slf-learn slf-story"><h4>One year of SnakeList</h4><ol class="slf-tl">' + c.story.map(function (s) {
+        return '<li><span class="slf-tl-d">' + esc(s[0]) + (s[1] ? "<small>" + esc(s[1]) + "</small>" : "") + '</span><span class="slf-tl-t"><b>' + esc(s[2]) + "</b>" + esc(s[3]) + "</span></li>";
+      }).join("") + '</ol><p class="slf-src">From SnakeList\'s own update history. <a href="about-snakelist.html#timeline">The whole timeline</a></p></section>' +
+      c.acts.map(function (a) { return actHtml(ev, a, "preview"); }).join("") +
+      '<section class="slf-rew"><h4>Planned for the week</h4>' + collectHtml(ev) + achList(ev) +
+      '<p class="slf-rule">' + EV.art.icon("clock", 13) + " Nothing can be earned yet. When the week is built, rewards will count only " + esc(dayRange(ev)) + " (Lisbon time), checked with SnakeList's server clock.</p></section>" +
+      '<div class="slf-foot"><button type="button" class="slf-btn2" data-cal="1">' + EV.art.icon("flag", 14) + " Events calendar</button></div>";
+  }
+
   /* ================================================================ the activities ===== */
   function revealItem(look, it, done, ev) {
     var id = uid("r"), art = "";
     if (look === "gift") art = '<svg viewBox="0 0 90 96" aria-hidden="true"><defs>' + defsBase(id) + "</defs>" + gift(14, 46, 62, 46, it.col, "#E3BF68", done, id) + "</svg>";
     else if (look === "lantern") art = '<svg viewBox="0 0 80 110" aria-hidden="true"><defs>' + defsBase(id) + "</defs>" + lantern(40, 40, 1, done, id) + "</svg>";
     else if (look === "mask") art = done ? '<svg viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="' + id + 'm" x1="0" x2="1"><stop offset="0" stop-color="' + it.a + '"/><stop offset="1" stop-color="' + it.b + '"/></linearGradient><pattern id="' + id + 'p" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 8Q6 0 12 8" fill="none" stroke="#fff" stroke-width="1.1" opacity=".6"/></pattern></defs>' + mask(60, 38, 0.5, 0, 0, "#F2C94C", id, "#1A1238") + "</svg>"
-      : '<svg viewBox="0 0 120 70" aria-hidden="true"><rect x="14" y="10" width="92" height="50" rx="12" fill="currentColor" opacity=".12"/><text x="60" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor" opacity=".55">?</text></svg>';
+      // still wrapped (v6.99: was a grey box with a "?"): the mask's own shape in tissue paper, tied with a ribbon in its colour
+      : '<svg viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="' + id + 'm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDFB"/><stop offset="1" stop-color="#EBDDE6"/></linearGradient><pattern id="' + id + 'p" width="18" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 5Q4.5 1 9 5T18 5" fill="none" stroke="#B9A2B3" stroke-width="1.2" opacity=".55"/></pattern></defs>' +
+        mask(60, 38, 0.5, 0, 0, "#D8C3D1", id, "#F1E6EE") +
+        '<path d="M55.5 21.5H64.5V48.5H55.5Z" fill="' + it.a + '"/><path d="M57 21.5V48.5" stroke="#fff" stroke-width="1" opacity=".45"/>' +
+        '<path d="M60 20C52 9 43 12 46 18C48 22 55 21 60 20ZM60 20C68 9 77 12 74 18C72 22 65 21 60 20Z" fill="' + it.a + '" stroke="' + it.b + '" stroke-width="1"/><circle cx="60" cy="20" r="3.4" fill="' + it.b + '"/>' +
+        '<path d="M58 22L53 31M62 22L67 31" stroke="' + it.a + '" stroke-width="3" stroke-linecap="round"/></svg>';
     else if (look === "region") art = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>' + (done ? '<path d="M8 12.5l3 3 5-6" stroke-width="2.4"/>' : "") + "</svg>";
     return '<button type="button" class="slf-ri slf-ri-' + look + (done ? " is-done" : "") + '" data-ri="' + it.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
       '<span class="slf-ri-art">' + art + '</span><b>' + esc(it.name) + "</b>" + (done ? "" : '<small>' + (look === "lantern" ? "Light it" : look === "gift" ? "Open" : look === "region" ? "Explore" : "Unwrap") + "</small>") + "</button>";
@@ -584,6 +683,7 @@
     return '<div class="slf-banner-note is-live" role="note"><b>Live now</b> - ends in <span class="slf-left" data-to="' + eMs(ev) + '">' + esc(left(l2)) + "</span> (" + esc(fmt(eMs(ev) - 1, { weekday: "long", day: "numeric", month: "long" }, LIS)) + ", 23:59 Lisbon time).</div>";
   }
   function panelHtml(ev) {
+    if (ev === AEV) return annivHtml(ev);
     var c = C[ev.theme], m = mode(ev), t = EV.time.now() == null ? dnow() : EV.time.now(), st = m === "preview" ? "preview" : status(ev, t);
     var also = LIST.filter(function (x) { return x !== ev && status(x, t) === "live" && status(ev, t) === "live"; });
     var ln = localNote(ev);
@@ -598,7 +698,7 @@
   }
   function fxBtn() { var on = fxOn(); return '<button type="button" class="slf-btn2" data-fx="1" aria-pressed="' + (on ? "true" : "false") + '"' + (EV.reducedMotion() ? " disabled" : "") + ">" + EV.art.icon("spark", 14) + " Moving decorations: " + (EV.reducedMotion() ? "off (reduce motion)" : on ? "on" : "off") + "</button>"; }
   function openFest(id) {
-    var ev = byTheme(id) || byId(id); if (!ev || !C[ev.theme]) return null;
+    var ev = byTheme(id) || byId(id) || (AEV && (id === "anniversary" || id === AEV.id) ? AEV : null); if (!ev || !C[ev.theme]) return null;
     ensureCss();
     PEV = ev;
     var dlg = EV.panel("sl-fest", "", panelHtml(ev), { cls: "slf-dlg slf-t-" + ev.theme, onClose: function () { PANEL = null; PEV = null; } });
@@ -660,10 +760,11 @@
     });
     function row(x, showLeft) {
       var ev = x[0], s = x[1], th = ev.festival ? ev.theme : ev.theme === "xmas" || ev.theme === "newyear" || ev.theme === "anniversary" ? ev.theme : "other";
-      var desc = ev.festival ? C[ev.theme].tag : ev.id === "anniversary2027" ? "Plans only for now. SnakeList's founding date is to be confirmed (our history page says 21 August 2026)." : s === "plan" ? "Planned for later in 2027 - not being built yet." : "";
+      var desc = ev.festival ? C[ev.theme].tag : ev.id === "anniversary2027" ? "SnakeList's first birthday week - planned. Founding date to be confirmed (our history page says 21 August 2026)." : s === "plan" ? "Planned for later in 2027 - not being built yet." : "";
       var btn = "";
       if (ev.festival) btn = '<button type="button" class="slf-btn2" data-open="' + ev.theme + '">' + (s === "live" ? "Explore" : s === "preview" ? "Preview" : s === "ended" ? "Look back" : "Details") + "</button>";
       else if (ev.id === "xmas2026" && s === "live" && EV.xmasOpener && EV.xmasOpener()) btn = '<button type="button" class="slf-btn2" data-xmas="1">Explore</button>';
+      else if (ev.id === "anniversary2027" && AEV) btn = '<button type="button" class="slf-btn2" data-open="anniversary">Take a look</button>';
       else if (ev.id === "newyear2027" && EV.newYear && EV.newYear.openInfo) btn = '<button type="button" class="slf-btn2" data-ny="1">' + (s === "live" ? "Explore" : "Details") + "</button>";
       var lf = showLeft && (s === "soon" || s === "preview") ? '<span class="slf-cd">Starts in <b class="slf-left" data-to="' + EV.ms(ev.start) + '">' + esc(left(EV.ms(ev.start) - t)) + "</b></span>" : "";
       return '<li class="slf-row slf-t-' + th + '">' + emblem(th, 40) + '<div class="slf-row-t"><b>' + esc(ev.name) + "</b> " + pill(s) + "<small>" + esc(calRange(ev)) + (ev.festival ? " · Lisbon time" : "") + "</small>" + (desc ? "<em>" + esc(desc) + "</em>" : "") + lf + "</div>" + btn + "</li>";
