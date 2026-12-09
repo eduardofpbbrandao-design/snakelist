@@ -63,14 +63,40 @@ saved data is involved in either, so nothing needed migrating.
 
 ## Tests
 
-RESULTS_PLACEHOLDER
+"Before" ran on a copy of the unchanged base; "after" ran on this branch. Same machine, same fake-clock tests.
+
+| Test | Before | After |
+|---|---|---|
+| `tests/festival-logos.js` | 55 pass / 0 fail | 55 / 0 |
+| `tests/festivals-2027.js` | 176 / 0 | 176 / 0 |
+| `tests/newyear-observatory.js` | 59 / 0 | 59 / 0 |
+| `tests/newyear.js` | 64 / 0 | 64 / 0 |
+| `tests/newyear-g32.js` | 50 / 0 | 50 / 0 |
+| `tests/events.js` | 157 / 2 | 157 / 2 |
+
+The 2 `events.js` failures appear both before and after: "snake trail follows the pointer" and "no long tasks
+during 200 pointer moves with Sparkling Particles". They are cursor-timing checks that fail when the shared machine
+is busy, and this pass did not change them. Screenshot runs showed no console errors apart from `net::ERR_FAILED`
+for outside resources that the offline test server does not serve. Those errors also appeared before the changes.
 
 ## FPS
 
-FPS_PLACEHOLDER
+Measured in headless Chromium with software WebGL (SwiftShader) on a shared machine (load average 15-25), so the
+absolute numbers are far below a real phone/PC and only the before/after comparison means anything. Runs were
+interleaved (before, after, before, after ...), 3 rounds, 6 s each, clock view, `?christmas` preview. Raw:
+`docs/evidence/events-v699/ny-fps-ab.jsonl`.
+
+| | before (median of 3) | after (median of 3) | draw calls | triangles |
+|---|---|---|---|---|
+| phone 390 (quality 1) | 3.17 fps (3.18, 3.17, 2.29) | 3.48 fps (5.18, 3.48, 3.22) | 153 -> 160 | 179k -> 184k |
+| desktop 1366 (quality 2) | 0.81 fps (0.69, 0.81, 0.94) | 0.79 fps (0.78, 0.87, 0.79) | 351 -> 359 | 322k -> 329k |
+
+Conclusion: no measurable slow-down from the party-hat snake (+7 draw calls); phone MSAA 4 -> 2 may help a little on
+real GPUs, but this measurement cannot prove that. Real-device FPS was not measured.
 
 ## Limitations / not done
 - The New Year world was polished, not rebuilt; the phone place card still covers the lower half of the scene (existing layout).
 - On phones the site-wide floating "Bookmarks" pill can overlap the New Year title (not part of this area).
 - Lunar panel title slightly overlaps the goat on phones (left as is - minor).
-- No new no-WebGL poster (render failed in the headless renderer); old poster kept.
+- No new no-WebGL poster: the headless renderer produced an empty frame, so the old poster was kept. It still shows the older, more lilac colours.
+- The party-hat snake is a small detail by the clock. From the default clock view the hat is only a few pixels tall (`after-ny-clock-desktop.jpg`).
