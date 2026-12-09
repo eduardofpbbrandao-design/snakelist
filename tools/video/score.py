@@ -15,9 +15,9 @@ bells. No synthesised instruments, no third-party music.
   bars 11-15 explore            cellos take the theme, horns, timpani on the downbeats
   bars 16-19 remember           piano melody, warmer, lighter percussion
   bars 20-22 3D                 the climax: full strings + horns theme, snare taps, bass drum; a roll into bar 23
-  bars 23-24 Christmas          sleigh bells and glockenspiel over pizzicato
-  bars 25-26 coming soon        pulled back to harp and strings; a long cymbal swell and timpani roll
-  bars 27-29 finale             D major hit, plagal cadence (D - G/D - D), the theme resolves 5-3-1, ring-out
+  bars 23-25 Christmas          sleigh bells and glockenspiel over pizzicato (homepage, Cabin entrance, a present)
+  bars 26-27 coming soon        pulled back to harp and strings; a long cymbal swell and timpani roll
+  bars 28-30 finale             D major hit, plagal cadence (D - G/D - D), the theme resolves 5-3-1, ring-out
 """
 import json, os, sys
 import numpy as np
@@ -27,7 +27,7 @@ import orch as O
 from orch import note, perc, Bus, SR
 
 BPM = 100; BEAT = 60 / BPM; BAR = 4 * BEAT
-TOTAL = 74.0
+TOTAL = 76.4
 N = {'C': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3, 'E': 4, 'F': 5, 'F#': 6, 'Gb': 6, 'G': 7, 'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11}
 
 
@@ -53,9 +53,9 @@ PROG = ['Bm', 'G', 'D', 'A', 'Em',        # 0-4 photos
         'G', 'D', 'Em', 'A', 'Bm',         # 11-15 explore
         'D', 'A', 'Bm', 'G',               # 16-19 remember
         'Em7', 'G', 'A',                   # 20-22 3D
-        'D', 'G',                          # 23-24 Christmas
-        'Bm9', 'Gmaj7',                    # 25-26 coming soon
-        'D', 'G/D', 'D']                   # 27-29 finale
+        'D', 'G', 'A',                     # 23-25 Christmas
+        'Bm9', 'Gmaj7',                    # 26-27 coming soon
+        'D', 'G/D', 'D']                   # 28-30 finale
 
 
 def build(out):
@@ -69,7 +69,7 @@ def build(out):
         'glk': Bus(S, pan=0.25, width=0.8, send=0.4), 'timp': Bus(S, pan=0.0, width=0.6, send=0.28, hp=30),
         'perc': Bus(S, pan=0.0, width=0.8, send=0.25), 'cym': Bus(S, pan=0.0, width=1.0, send=0.3, hp=200),
     }
-    vel_curve = lambda b: float(np.interp(b, [0, 4, 5, 7, 11, 16, 20, 22, 23, 25, 26.9, 27, 30],
+    vel_curve = lambda b: float(np.interp(b, [0, 4, 5, 7, 11, 16, 20, 22, 23, 26, 27.9, 28, 31],
                                              [0.45, 0.6, 0.72, 0.55, 0.62, 0.48, 0.8, 0.9, 0.6, 0.5, 0.6, 0.85, 0.6]))
 
     # ------------------------------------------------------------ string pads (whole film, density by section)
@@ -99,10 +99,10 @@ def build(out):
             bb = m(root)
             while bb < 30: bb += 12
             bus['cb'].add(note('basses', bb, d, v, att, rel), t0, 0.55)
-        if b >= 2 and not 23 <= b <= 24:   # violins high, an octave above the voicing's top
+        if b >= 2 and not 23 <= b <= 25:   # violins high, an octave above the voicing's top
             top = m(voic[-1]) + 12
             bus['vln'].add(note('violins', top, d, v * 0.9, att * 1.4, rel), t0, 0.32 if b < 5 else 0.38)
-            if b >= 20 or b >= 27:
+            if b >= 20 or b >= 28:
                 bus['vln'].add(note('violins', m(voic[-2]) + 12, d, v * 0.85, att, rel), t0, 0.3)
 
     # ------------------------------------------------------------ harp: flowing arpeggios (photos, remember, coming soon, finale)
@@ -117,10 +117,10 @@ def build(out):
             bus['harp'].add(note('harp', tones[min(k, len(tones) - 1)], 1.6, 0.45 + 0.1 * (i == 0), 0.002, 1.2), t, gain)
     for b in range(0, 5): harp_bar(b, gain=0.7 + 0.05 * b)
     for b in range(16, 20): harp_bar(b, pattern=(0, 2, 3, 4, 3, 2, 3, 4), gain=0.38)
-    for b in (25, 26): harp_bar(b, pattern=(0, 2, 3, 4, 5, 4, 3, 2), gain=0.5)
+    for b in (26, 27): harp_bar(b, pattern=(0, 2, 3, 4, 5, 4, 3, 2), gain=0.5)
     # finale: a rising D major glissando-like run into the last chord
     run = [m(x) for x in ['D4', 'E4', 'F#4', 'A4', 'B4', 'D5', 'E5', 'F#5', 'A5', 'D6']]
-    for i, x in enumerate(run): bus['harp'].add(note('harp', x, 2.5, 0.5, 0.002, 2.0), T(29) - 0.62 + i * 0.062, 0.5)
+    for i, x in enumerate(run): bus['harp'].add(note('harp', x, 2.5, 0.5, 0.002, 2.0), T(30) - 0.62 + i * 0.062, 0.5)
 
     # ------------------------------------------------------------ piano motif (photos) and melody (remember)
     motif = [(0, 'F#5', 1.5), (1.5, 'E5', 0.5), (2, 'D5', 2.0)]
@@ -153,12 +153,12 @@ def build(out):
     play_theme(20, 'horn', 'hn', oct_=-1, gain=0.55, vel=0.85, notes=climax)
     # finale: 5 - 3 - 1 resolution
     fin = [(0, 0, 'A4', 2), (0, 2, 'F#4', 2), (1, 0, 'G4', 1.5), (1, 1.5, 'F#4', 0.5), (1, 2, 'E4', 2), (2, 0, 'D4', 7.5)]
-    play_theme(27, 'violins', 'vln', oct_=1, gain=0.36, vel=0.75, notes=fin)
-    play_theme(27, 'horn', 'hn', oct_=0, gain=0.45, vel=0.7, notes=[(o, b_, x, d) for o, b_, x, d in fin])
+    play_theme(28, 'violins', 'vln', oct_=1, gain=0.36, vel=0.75, notes=fin)
+    play_theme(28, 'horn', 'hn', oct_=0, gain=0.45, vel=0.7, notes=[(o, b_, x, d) for o, b_, x, d in fin])
     # horns sustain the harmony at the title and the finale
-    for b, chs in ((5, ['G3', 'B3', 'D4']), (27, ['D3', 'F#3', 'A3']), (28, ['D3', 'G3', 'B3'])):
+    for b, chs in ((5, ['G3', 'B3', 'D4']), (28, ['D3', 'F#3', 'A3']), (29, ['D3', 'G3', 'B3'])):
         for x in chs: bus['hn'].add(note('horn', m(x), BAR + 0.2, 0.65, 0.12, 0.8), T(b), 0.32)
-    for x in ['D3', 'F#3', 'A3']: bus['hn'].add(note('horn', m(x), TOTAL - T(29) - 0.4, 0.55, 0.15, 1.6), T(29), 0.32)
+    for x in ['D3', 'F#3', 'A3']: bus['hn'].add(note('horn', m(x), TOTAL - T(30) - 0.4, 0.55, 0.15, 1.6), T(30), 0.32)
 
     # ------------------------------------------------------------ pulse: spiccato ostinato + pizzicato (discover .. 3D)
     for b in range(7, 23):
@@ -178,7 +178,7 @@ def build(out):
         for be in (0, 2, 2.5) if b >= 11 else (0, 2):
             bus['pizz'].add(note('vc_pizz', bb, 0.5, 0.75, 0.002, 0.4), T(b, be), 0.65)
     # Christmas: light pizzicato on the off-beats + violins pizz
-    for b in (23, 24):
+    for b in (23, 24, 25):
         root, voic = CH[PROG[b]]
         for i in range(8):
             x = m(voic[i % 3]) + 12
@@ -187,12 +187,14 @@ def build(out):
         bus['pizz'].add(note('vc_pizz', m(root) + 12, 0.5, 0.6, 0.002, 0.4), T(b, 2), 0.5)
 
     # ------------------------------------------------------------ glockenspiel + flute (Christmas, finale sparkle)
-    glk = [(23, 0, 'A5'), (23, 1, 'F#5'), (23, 2, 'D6'), (23, 3, 'A5'), (24, 0, 'B5'), (24, 1, 'G5'), (24, 2, 'D6'), (24, 2.5, 'E6'), (24, 3, 'F#6')]
+    glk = [(23, 0, 'A5'), (23, 1, 'F#5'), (23, 2, 'D6'), (23, 3, 'A5'), (24, 0, 'B5'), (24, 1, 'G5'), (24, 2, 'D6'), (24, 2.5, 'E6'), (24, 3, 'F#6'),
+           (25, 0, 'C#6'), (25, 1, 'A5'), (25, 2, 'E6'), (25, 3, 'A6')]
     for b, be, x in glk: bus['glk'].add(note('glock', m(x), 0.8, 0.6, 0.001, 1.5), T(b, be), 0.32)
-    for b, be, x in [(27, 0, 'A6'), (27, 0.5, 'D7'), (29, 0, 'F#6'), (29, 0.5, 'A6'), (29, 1.0, 'D7')]:
+    for b, be, x in [(28, 0, 'A6'), (28, 0.5, 'D7'), (30, 0, 'F#6'), (30, 0.5, 'A6'), (30, 1.0, 'D7')]:
         bus['glk'].add(note('glock', m(x), 1.0, 0.5, 0.001, 2.5), T(b, be), 0.22)
-    for b in (23, 24):
-        fl = [('F#5', 0, 1.5), ('E5', 1.5, 0.5), ('D5', 2, 2)] if b == 23 else [('B5', 0, 1.5), ('A5', 1.5, 0.5), ('A5', 2, 2)]
+    for b in (23, 24, 25):
+        fl = {23: [('F#5', 0, 1.5), ('E5', 1.5, 0.5), ('D5', 2, 2)], 24: [('B5', 0, 1.5), ('A5', 1.5, 0.5), ('A5', 2, 2)],
+              25: [('C#6', 0, 1.5), ('B5', 1.5, 0.5), ('A5', 2, 2)]}[b]
         for x, be, du in fl: bus['fl'].add(note('flute', m(x), du * BEAT + 0.1, 0.55, 0.05, 0.5), T(b, be), 0.4)
 
     # ------------------------------------------------------------ percussion
@@ -235,14 +237,14 @@ def build(out):
     swell(T(23), 'Short', 0.3)
     bus['cym'].add(perc('crash', v='mp', r=1), T(23), 0.22)
     # Christmas: sleigh bells
-    for b in (23, 24):
+    for b in (23, 24, 25):
         for i in range(8): bus['perc'].add(perc('sleigh', r=1 + i % 2), T(b, i * 0.5), 0.25 if i % 2 == 0 else 0.16)
     # into the finale
-    roll(T(27), 3.6, 0.55); swell(T(27), 'Long', 0.45)
-    hit(T(27), True, 1.1); timp(T(27), m('D2'), 4, 0.9)
-    bus['perc'].add(perc('gong', v='mf'), T(27), 0.25)
-    timp(T(28), m('D2'), 3, 0.45); timp(T(29), m('D2'), 3, 0.55)
-    bus['cym'].add(perc('crash', v='pp', r=2), T(29), 0.2)
+    roll(T(28), 3.6, 0.55); swell(T(28), 'Long', 0.45)
+    hit(T(28), True, 1.1); timp(T(28), m('D2'), 4, 0.9)
+    bus['perc'].add(perc('gong', v='mf'), T(28), 0.25)
+    timp(T(29), m('D2'), 3, 0.45); timp(T(30), m('D2'), 3, 0.55)
+    bus['cym'].add(perc('crash', v='pp', r=2), T(30), 0.2)
 
     # ------------------------------------------------------------ mix
     ir = O.hall_ir()

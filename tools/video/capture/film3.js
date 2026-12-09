@@ -171,25 +171,61 @@ const SCENES = {
     await rec.hold(p, 3.4);
     return rec.n;
   },
-  // Christmas Cabin, then today's Advent present opened (the reward reveal)
+  // the Christmas Cabin (v6.99, 3D): the entrance (outside -> path -> door -> room), the room settling, then today's
+  // present (door 9) tapped three times, unwrapped, and its reward. At night (19:30) - the look the Cabin was designed
+  // for. The capture machine only has software WebGL, where the app would choose the simple 2D Cabin, so the 3D room
+  // is forced (XM_CABIN_3D, the same switch the Cabin's own tests use) at a fixed quality level, and its animation
+  // clock advances a fixed 1/60 s per drawn frame (XM_CABIN_STEP) - two drawn frames per 1/30 s video frame - so the
+  // recording runs at the speed a real device shows it, however slowly each frame renders here.
   async cabin(b) {
-    const p = await open(b, { dsf: 2, settle: 3000,
-      waitFor: () => window.__introDone && document.querySelectorAll('#grid .card').length > 8 && window.SL_EVENTS && document.getElementById('tab-cabin'),
-      prep: async (p) => { await p.evaluate(() => document.getElementById('tab-cabin').click()); await p.waitForTimeout(4000); } });
-    await L.jumpTo(p, '#xm-cabin', 10).catch(() => {});
-    const rec = new L.Recorder('cabin');
-    await rec.hold(p, 2.4);
-    const today = '.xc-pr.is-hero';
-    if (await p.locator(today).count()) {
-      const d = await L.center(p, today);
-      await L.cursorAt(p, d.x + 220, d.y - 100);
-      await L.moveTo(p, rec, today, 0.7); await L.ripple(p);
-      await p.locator(today).first().click();
-      await rec.hold(p, 0.15);
-      await L.hideCursor(p);
-      await rec.hold(p, 4.0);
-    } else { console.log('  no present for today'); await rec.hold(p, 3); }
-    return rec.n;
+    const p = await open(b, { dsf: 2, settle: 3000, time: Date.parse('2026-12-09T19:30:00Z'),
+      waitFor: () => window.__introDone && document.querySelectorAll('#grid .card').length > 8 && window.SL_EVENTS && document.getElementById('tab-cabin') });
+    await p.evaluate(() => {
+      window.XM_CABIN_3D = 1; window.XM_CABIN_QUALITY = 4; window.XM_CABIN_STEP = 1000 / 60;
+      try { localStorage.removeItem('sl-cabin-lite'); sessionStorage.setItem('sl-cabin-hint3d', '1'); } catch (e) {}
+    });
+    await p.addStyleTag({ content: '.xc-skip, .xc-hint3d { visibility: hidden !important; }' });
+    await L.hideCursor(p);
+    await p.evaluate(() => document.getElementById('tab-cabin').click());
+    // the Cabin's own full-window mode (its "Full screen" button, without the browser's fullscreen request)
+    await p.waitForFunction(() => document.getElementById('xm-cabin'), null, { timeout: 60000 });
+    await p.evaluate(() => { const r = document.getElementById('xm-cabin'); r.classList.add('xc-fs'); document.documentElement.classList.add('xc-fs-on'); window.scrollTo(0, 0); });
+    // loading + prepare() ("Lighting the fire...") with the clock stepped; filming starts on the entrance's first frame
+    const t0 = Date.now();
+    for (;;) {
+      await L.step(p);
+      const st = await p.evaluate(() => { const r = document.getElementById('xm-cabin'); return { wait: r.classList.contains('xc-3d-wait'), d3: r.classList.contains('xc-3d'), intro: r.classList.contains('xc-intro'), g: !!(window.XM && XM.cabin.three && XM.cabin.three()) }; });
+      if (st.d3 && !st.wait && st.g) break;
+      if (!st.d3 && Date.now() - t0 > 20000) throw new Error('no 3D cabin ' + JSON.stringify(st));
+      if (Date.now() - t0 > 900000) throw new Error('cabin never ready');
+    }
+    console.log('  cabin ready after', ((Date.now() - t0) / 1000).toFixed(0), 's; prep', JSON.stringify(await p.evaluate(() => window.__cabinPrep && { ms: window.__cabinPrep.ms, level: window.__cabinPrep.level })));
+    const rec = new L.Recorder('cabin-in');
+    let n = 0;
+    while (n < 30 * 12) {   // the entrance (5.6 s on a normal device), then 1.5 s in the room
+      await rec.frames(p, 15); n += 15;
+      const done = await p.evaluate(() => !document.getElementById('xm-cabin').classList.contains('xc-intro') && XM.cabin.three().viewName() === 'main' && !XM.cabin.three().busy());
+      if (done) break;
+    }
+    console.log('  entrance', n, 'frames');
+    await rec.hold(p, 1.5);
+    // today's present: three taps (the first brings the camera to it), then the unwrap and the reward
+    const rec2 = new L.Recorder('cabin');
+    await rec2.hold(p, 0.3);
+    const today = '#xm-cabin .xc-pr.is-hero';
+    if (!(await p.locator(today).count())) throw new Error('no present for today');
+    let c = await L.center(p, today);
+    await L.cursorAt(p, c.x + 240, c.y + 160);
+    for (let k = 0; k < 3; k++) {
+      c = await L.center(p, today);
+      await L.moveTo(p, rec2, c, k ? 0.35 : 0.7); await L.ripple(p);
+      await p.mouse.click(c.x, c.y);
+      console.log('  tap', k + 1, 'at frame', rec2.n);
+      await rec2.hold(p, k ? 0.55 : 1.1);
+    }
+    await L.hideCursor(p);
+    await rec2.hold(p, 5.0);
+    return rec.n + '+' + rec2.n;
   },
 };
 

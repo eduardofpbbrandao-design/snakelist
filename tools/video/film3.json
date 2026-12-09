@@ -2,7 +2,7 @@
  "about": "SnakeList launch film v3 (Dec 2026). 100 BPM, one bar = 2.4 s: every cut and title lands on a bar line of the score (score.py). Shots: photo = a licensed photograph (species-photos/hero, CC BY 4.0) with a slow push (z zoom, c focal centre from -> to); app = captured footage (capture/film3.js) as a floating panel [x, y, width] on the backdrop or full frame (full), src_t = clip time at the shot start (negative = hold the first frame), cam = [t, w, x, y]: show the fraction w of the footage's width centred on (x, y), null = the whole panel; layers = typography (cards3.js) with t / d / out / dy / blur / z. in = how the shot enters (cut or dissolve d s; a dissolve starts at t0). captions_on = caption layers (fade + 14 px rise). sfx = [time, kind] for the few UI sounds.",
  "out": "snakelist-preview-v3-master-1080p.mp4",
  "fps": 30,
- "dur": 74.0,
+ "dur": 76.4,
  "fade_in": 1.4,
  "fade_out": 0.6,
  "thumbnail": "craspedocephalus-gramineus",
@@ -679,11 +679,13 @@
   },
   {
    "kind": "app",
-   "id": "cabin",
-   "src": "cabin",
-   "src_t": 1.4,
+   "id": "cabin-in",
+   "src": "cabin-in",
+   "src_t": 0.0,
+   "rate": 1.65,
    "t0": 57.6,
-   "t1": 60.6,
+   "t1": 60.3,
+   "full": true,
    "in": {
     "type": "dissolve",
     "d": 0.5
@@ -691,32 +693,52 @@
    "cam": [
     [
      0,
-     0.62,
-     0.47,
-     0.46
-    ],
-    [
-     0.85,
-     0.36,
-     0.345,
-     0.615
-    ],
-    [
-     1.3,
-     0.36,
-     0.35,
-     0.6
-    ],
-    [
-     1.95,
-     0.4,
+     0.86,
      0.5,
+     0.535
+    ],
+    [
+     2.7,
+     0.86,
+     0.5,
+     0.535
+    ]
+   ]
+  },
+  {
+   "kind": "app",
+   "id": "cabin",
+   "src": "cabin",
+   "src_t": 0.6,
+   "t0": 60.0,
+   "t1": 62.9,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     0.86,
+     0.5,
+     0.535
+    ],
+    [
+     1.85,
+     0.86,
+     0.5,
+     0.535
+    ],
+    [
+     2.35,
+     0.42,
+     0.49,
      0.33
     ],
     [
-     3.0,
-     0.38,
-     0.5,
+     2.9,
+     0.41,
+     0.49,
      0.33
     ]
    ],
@@ -726,8 +748,8 @@
   {
    "kind": "layers",
    "id": "soon",
-   "t0": 60.0,
-   "t1": 64.9,
+   "t0": 62.4,
+   "t1": 67.3,
    "push": 0.012,
    "in": {
     "type": "dissolve",
@@ -771,8 +793,8 @@
   {
    "kind": "layers",
    "id": "end",
-   "t0": 64.8,
-   "t1": 74.0,
+   "t0": 67.2,
+   "t1": 76.4,
    "push": 0.012,
    "in": {
     "type": "cut"
@@ -856,8 +878,8 @@
   },
   {
    "card": "cap-plate-cabin",
-   "t0": 57.7,
-   "t1": 59.15
+   "t0": 58.0,
+   "t1": 59.9
   }
  ],
  "sfx": [
@@ -946,11 +968,19 @@
    "chime"
   ],
   [
-   58.66,
+   60.25,
    "click"
   ],
   [
-   59.6,
+   61.17,
+   "click"
+  ],
+  [
+   61.75,
+   "click"
+  ],
+  [
+   61.95,
    "chime"
   ]
  ]

@@ -53,8 +53,9 @@ def contact(master, out, step=1.0, cols=8, w=320):
 # the same beat of the story in the v2 film (old) and in v3 (new): (label, old t, new t)
 PAIRS = [('Opening photo', 3.0, 3.0), ('Title', 13.0, 14.6), ('Checklist / search', 20.5, 20.6),
          ('Mark seen', 22.0, 23.6), ('Map / globe', 31.5, 31.8), ('Species page', 25.0, 36.6),
-         ('Sightings', 35.0, 42.0), ('3D', 41.0, 50.0), ('Quiz', 46.5, 47.4), ('Christmas', 53.0, 59.0),
-         ('Coming soon', 61.0, 63.0), ('Last frame', 73.5, 73.5)]
+         ('Sightings', 35.0, 42.0), ('3D', 41.0, 50.0), ('Quiz', 46.5, 47.4), ('Christmas', 15.5, 56.4),
+         ('Christmas Cabin', 53.0, 59.3), ('Advent present', 57.0, 61.6), ('Coming soon', 61.0, 65.4),
+         ('Last frame', 73.5, 75.9)]
 
 
 def compare(old, new, out, w=560):
