@@ -895,6 +895,13 @@
     new MutationObserver(phLater).observe(im, { attributes: true, attributeFilter: ["src", "srcset", "style", "class", "data-photo-id"] });
     // (its first placing comes from the ResizeObserver's first report - no measuring at once, while the page loads)
     if ("ResizeObserver" in window) { phRO = new ResizeObserver(placePhotoHat); phRO.observe(im); } else { placePhotoHat(); setTimeout(placePhotoHat, 1200); }
+    // (11 Dec 2026, Eduardo: "the hat is flying") on a phone the screen gets taller or shorter after the page has opened (the
+    // address bar slides away, or a link opened from WhatsApp) - the cover then moves the photo up or down without changing its
+    // size, so the photo's own ResizeObserver never reported and the hat stayed where it was, off the snake's head. The cover's
+    // box is watched too, and the window's size, so the hat is placed again whenever the photo can have moved.
+    if (phRO && im.parentNode) phRO.observe(im.parentNode);
+    var phRaf = 0;
+    window.addEventListener("resize", function () { if (phRaf) return; phRaf = requestAnimationFrame(function () { phRaf = 0; placePhotoHat(); }); }, { passive: true });
   }
 
   /* ================= snow: real falling snow, drawn on one canvas per cover =================
