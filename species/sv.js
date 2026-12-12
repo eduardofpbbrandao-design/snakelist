@@ -23,3 +23,9 @@ var y=document.querySelector('.sv-yours'),st=null;if(y){try{st=JSON.parse(localS
 if(st){var id=y.getAttribute('data-sp'),p=y.querySelector('.sv-ystate'),t=(st.done||[]).indexOf(id)>=0?'You have marked it Seen. ':(st.wish||[]).indexOf(id)>=0?'It is on your Want to see list. ':'';
 if(p&&t){var b=document.createElement('b');b.textContent=t;p.insertBefore(b,p.firstChild)}}}
 })();
+
+(function(){var L=document.querySelector('.sx-toc .sv-toclist');if(!L||!window.MutationObserver)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+new MutationObserver(function(){var a=L.querySelector('a[aria-current]');if(!a||L.scrollWidth<=L.clientWidth+2)return;
+var r=a.getBoundingClientRect(),t=L.getBoundingClientRect();if(r.left<t.left+12||r.right>t.right-12){var x=L.scrollLeft+r.left-t.left-(t.width-r.width)/2;try{L.scrollTo({left:x,behavior:rm?'auto':'smooth'})}catch(e){L.scrollLeft=x}}})
+.observe(L,{subtree:true,attributes:true,attributeFilter:['aria-current']})})();

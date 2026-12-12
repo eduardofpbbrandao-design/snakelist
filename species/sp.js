@@ -525,3 +525,48 @@ var D={},W={};(st.done||[]).forEach(function(i){D[i]=1});(st.wish||[]).forEach(f
 [].forEach.call(document.querySelectorAll('.sl-cb-want[data-sp]'),function(b){var on=!!W[b.getAttribute('data-sp')];b.classList.toggle('is-on',on)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
 window.addEventListener('storage',function(e){if(e.key==='sl-web-state')paint()});window.addEventListener('pageshow',paint)})();
+
+(function(){var K='sl-web-state',FK='sl-favs',MK='sl-follow-meta';
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function wr(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var CAN=false;try{localStorage.setItem('sl-sx-t','1');localStorage.removeItem('sl-sx-t');CAN=true}catch(e){}
+function S(){var st=rd(K);if(!st||typeof st!=='object'||Array.isArray(st))st={};['done','wish','follow'].forEach(function(k){if(!Array.isArray(st[k]))st[k]=[]});if(!st.notes||typeof st.notes!=='object')st.notes={};return st}
+function favs(){var f=rd(FK);return Array.isArray(f)?f:[]}
+function has(a,id){return a.indexOf(id)>=0}
+function state(id){var st=S(),m=rd(MK)||{};return{seen:has(st.done,id),want:has(st.wish,id),follow:has(st.follow,id),fav:has(favs(),id)||!!(m[id]&&m[id].fav),note:!!st.notes[id]}}
+function setList(id,key,on){var st=S(),a=st[key].filter(function(x){return x!==id});if(on)a.push(id);st[key]=a;wr(K,st)}
+function setFav(id,on){var f=favs().filter(function(x){return x!==id});if(on)f.push(id);wr(FK,f);
+if(!on){var m=rd(MK);if(m&&m[id]&&m[id].fav){delete m[id].fav;wr(MK,m)}}}
+function setFollow(id,on){setList(id,'follow',on);if(on){var m=rd(MK);if(!m||typeof m!=='object')m={};if(!m[id]||!m[id].since){var t=new Date().toISOString();m[id]=Object.assign(m[id]||{},{since:t,last:t})}wr(MK,m)}}
+var LAB={seen:['Mark Seen','Seen'],want:['Want to see','On your Want to see list'],fav:['Favourite','Favourite'],follow:['Follow','Following']};
+function paint(){[].forEach.call(document.querySelectorAll('.sx-act[data-sp],.sl-cb-want[data-sp],.sl-cb-seen[data-sp]'),function(b){var id=b.getAttribute('data-sp'),k=b.getAttribute('data-act')||(b.classList.contains('sl-cb-want')?'want':'seen'),on=!!state(id)[k];
+b.classList.toggle('is-on',on);if(CAN){b.setAttribute('role','button');b.setAttribute('aria-pressed',String(on))}});
+[].forEach.call(document.querySelectorAll('.sx-yours[data-sp]'),function(y){var s=state(y.getAttribute('data-sp')),p=y.querySelector('.sx-ystate'),L=[];if(!p)return;
+if(s.seen)L.push('✓ Seen'+(s.note?' (with your sightings)':''));if(s.want)L.push('★ Want to see');if(s.fav)L.push('♥ Favourite');if(s.follow)L.push('Following');
+p.textContent=L.length?'On your SnakeList on this device: '+L.join(' · ')+'.':'Not on any of your lists on this device yet.'})}
+var say=null,undoT=0;
+function tell(box,msg,undo){var p=box&&box.querySelector('.sx-say');if(!p){p=document.querySelector('.sx-acts .sx-say')}if(!p)return;clearTimeout(undoT);p.textContent=msg+' ';
+if(undo){var u=document.createElement('button');u.type='button';u.className='sx-undo';u.textContent='Undo';u.addEventListener('click',function(){undo();p.textContent='Undone.';paint()});p.appendChild(u)}
+p.classList.add('on');undoT=setTimeout(function(){p.textContent='';p.classList.remove('on')},7000)}
+function nm(){var h=document.querySelector('h1');return h?h.textContent.replace(/^\s+|\s+$/g,''):'This snake'}
+function act(b){var id=b.getAttribute('data-sp'),k=b.getAttribute('data-act')||(b.classList.contains('sl-cb-want')?'want':'seen'),s=state(id),box=b.closest('.sx-acts')||document.querySelector('.sx-acts');
+try{
+if(k==='seen'){if(s.seen&&s.note){tell(box,'You have logged sightings of it, so it is unmarked in SnakeList itself, which asks what to keep.');var a=document.createElement('a');a.href='../?sp='+encodeURIComponent(id);a.textContent='Open it in SnakeList';box&&box.querySelector('.sx-say')&&box.querySelector('.sx-say').appendChild(a);return}
+setList(id,'done',!s.seen);tell(box,s.seen?nm()+' is no longer marked as seen.':nm()+' is marked as seen. Add where and when with Add sighting.',function(){setList(id,'done',s.seen)})}
+else if(k==='want'){setList(id,'wish',!s.want);tell(box,s.want?'Taken off your Want to see list.':'Added to your Want to see list.',function(){setList(id,'wish',s.want)})}
+else if(k==='fav'){setFav(id,!s.fav);tell(box,s.fav?'Taken out of your favourites.':nm()+' is one of your favourites.',function(){setFav(id,s.fav)})}
+else if(k==='follow'){setFollow(id,!s.follow);tell(box,s.follow?'You no longer follow it.':'You follow '+nm()+'. Its news shows in SnakeList’s Following tab.',function(){setFollow(id,s.follow)})}
+}catch(e){location.href=b.href;return}paint()}
+document.addEventListener('click',function(e){if(!CAN||e.ctrlKey||e.metaKey||e.shiftKey||e.button>0)return;var b=e.target.closest&&e.target.closest('.sx-act[data-sp],.fg-want[data-sp]');if(!b)return;e.preventDefault();act(b)});
+document.addEventListener('keydown',function(e){if(!CAN||e.key!==' ')return;var b=e.target.closest&&e.target.closest('.sx-act[data-sp],.fg-want[data-sp]');if(!b)return;e.preventDefault();act(b)});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+window.addEventListener('storage',function(e){if(!e.key||e.key===K||e.key===FK||e.key===MK)paint()});window.addEventListener('pageshow',paint);
+// the video: fetched only when Play is pressed (never plays by itself), sound off at first, with the browser's own controls
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.sx-vplay');if(!b)return;var L=[];try{L=JSON.parse(b.getAttribute('data-src')||'[]')}catch(x){}
+var v=document.createElement('video');v.controls=true;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';var im=b.querySelector('img');if(im)v.poster=im.currentSrc||im.src;
+L.forEach(function(x){var s=document.createElement('source');s.src=x[0];s.type=x[1];v.appendChild(s)});v.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^Play the video/,'Video'));
+var pg=b.getAttribute('data-page');function fail(){if(!v.parentNode)return;var q=document.createElement('p');q.className='sx-vfail';q.innerHTML='This video could not be played here. ';var a=document.createElement('a');a.href=pg;a.rel='noopener';a.textContent='Watch it on Wikimedia Commons';q.appendChild(a);v.replaceWith(q)}
+var ss=v.querySelectorAll('source');if(ss.length)ss[ss.length-1].addEventListener('error',fail);v.addEventListener('error',fail);
+b.replaceWith(v);var p=v.play();if(p&&p.catch)p.catch(function(){});try{v.focus()}catch(x){}});
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.sx-vplay'))t.remove()},true);[].forEach.call(document.querySelectorAll('.sx-vplay img'),function(i){if(i.complete&&!i.naturalWidth)i.remove()});
+})();

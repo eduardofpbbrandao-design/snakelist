@@ -98,6 +98,59 @@ var D={},W={};(st.done||[]).forEach(function(i){D[i]=1});(st.wish||[]).forEach(f
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
 window.addEventListener('storage',function(e){if(e.key==='sl-web-state')paint()});window.addEventListener('pageshow',paint)})();
 """
+# v7.04 pages: the species page's Mark Seen / Want to see / Favourite / Follow really save, into the SAME lists the app keeps on
+# this device: localStorage "sl-web-state" {done, wish, follow, notes} (the checklist's Seen / Want to see / Following - the app reads
+# it when it opens, and its account sync merges it three-way, so a change here is kept and synced like one made on a card),
+# "sl-favs" (an array of ids) and "sl-follow-meta" ({id: {since, last}} - the Following tab's dates). Every write reads the
+# lists again first and changes only that one snake's entry, keeping everything else (and any key it does not know) as it was.
+# Unmarking Seen when sightings are logged for it is left to the app, which asks what to do with them (nothing is deleted here).
+# With no storage (private mode, blocked) the buttons stay links that open the snake in the app.
+SX_ACT_JS = r"""
+(function(){var K='sl-web-state',FK='sl-favs',MK='sl-follow-meta';
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function wr(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var CAN=false;try{localStorage.setItem('sl-sx-t','1');localStorage.removeItem('sl-sx-t');CAN=true}catch(e){}
+function S(){var st=rd(K);if(!st||typeof st!=='object'||Array.isArray(st))st={};['done','wish','follow'].forEach(function(k){if(!Array.isArray(st[k]))st[k]=[]});if(!st.notes||typeof st.notes!=='object')st.notes={};return st}
+function favs(){var f=rd(FK);return Array.isArray(f)?f:[]}
+function has(a,id){return a.indexOf(id)>=0}
+function state(id){var st=S(),m=rd(MK)||{};return{seen:has(st.done,id),want:has(st.wish,id),follow:has(st.follow,id),fav:has(favs(),id)||!!(m[id]&&m[id].fav),note:!!st.notes[id]}}
+function setList(id,key,on){var st=S(),a=st[key].filter(function(x){return x!==id});if(on)a.push(id);st[key]=a;wr(K,st)}
+function setFav(id,on){var f=favs().filter(function(x){return x!==id});if(on)f.push(id);wr(FK,f);
+if(!on){var m=rd(MK);if(m&&m[id]&&m[id].fav){delete m[id].fav;wr(MK,m)}}}
+function setFollow(id,on){setList(id,'follow',on);if(on){var m=rd(MK);if(!m||typeof m!=='object')m={};if(!m[id]||!m[id].since){var t=new Date().toISOString();m[id]=Object.assign(m[id]||{},{since:t,last:t})}wr(MK,m)}}
+var LAB={seen:['Mark Seen','Seen'],want:['Want to see','On your Want to see list'],fav:['Favourite','Favourite'],follow:['Follow','Following']};
+function paint(){[].forEach.call(document.querySelectorAll('.sx-act[data-sp],.sl-cb-want[data-sp],.sl-cb-seen[data-sp]'),function(b){var id=b.getAttribute('data-sp'),k=b.getAttribute('data-act')||(b.classList.contains('sl-cb-want')?'want':'seen'),on=!!state(id)[k];
+b.classList.toggle('is-on',on);if(CAN){b.setAttribute('role','button');b.setAttribute('aria-pressed',String(on))}});
+[].forEach.call(document.querySelectorAll('.sx-yours[data-sp]'),function(y){var s=state(y.getAttribute('data-sp')),p=y.querySelector('.sx-ystate'),L=[];if(!p)return;
+if(s.seen)L.push('✓ Seen'+(s.note?' (with your sightings)':''));if(s.want)L.push('★ Want to see');if(s.fav)L.push('♥ Favourite');if(s.follow)L.push('Following');
+p.textContent=L.length?'On your SnakeList on this device: '+L.join(' · ')+'.':'Not on any of your lists on this device yet.'})}
+var say=null,undoT=0;
+function tell(box,msg,undo){var p=box&&box.querySelector('.sx-say');if(!p){p=document.querySelector('.sx-acts .sx-say')}if(!p)return;clearTimeout(undoT);p.textContent=msg+' ';
+if(undo){var u=document.createElement('button');u.type='button';u.className='sx-undo';u.textContent='Undo';u.addEventListener('click',function(){undo();p.textContent='Undone.';paint()});p.appendChild(u)}
+p.classList.add('on');undoT=setTimeout(function(){p.textContent='';p.classList.remove('on')},7000)}
+function nm(){var h=document.querySelector('h1');return h?h.textContent.replace(/^\s+|\s+$/g,''):'This snake'}
+function act(b){var id=b.getAttribute('data-sp'),k=b.getAttribute('data-act')||(b.classList.contains('sl-cb-want')?'want':'seen'),s=state(id),box=b.closest('.sx-acts')||document.querySelector('.sx-acts');
+try{
+if(k==='seen'){if(s.seen&&s.note){tell(box,'You have logged sightings of it, so it is unmarked in SnakeList itself, which asks what to keep.');var a=document.createElement('a');a.href='../?sp='+encodeURIComponent(id);a.textContent='Open it in SnakeList';box&&box.querySelector('.sx-say')&&box.querySelector('.sx-say').appendChild(a);return}
+setList(id,'done',!s.seen);tell(box,s.seen?nm()+' is no longer marked as seen.':nm()+' is marked as seen. Add where and when with Add sighting.',function(){setList(id,'done',s.seen)})}
+else if(k==='want'){setList(id,'wish',!s.want);tell(box,s.want?'Taken off your Want to see list.':'Added to your Want to see list.',function(){setList(id,'wish',s.want)})}
+else if(k==='fav'){setFav(id,!s.fav);tell(box,s.fav?'Taken out of your favourites.':nm()+' is one of your favourites.',function(){setFav(id,s.fav)})}
+else if(k==='follow'){setFollow(id,!s.follow);tell(box,s.follow?'You no longer follow it.':'You follow '+nm()+'. Its news shows in SnakeList’s Following tab.',function(){setFollow(id,s.follow)})}
+}catch(e){location.href=b.href;return}paint()}
+document.addEventListener('click',function(e){if(!CAN||e.ctrlKey||e.metaKey||e.shiftKey||e.button>0)return;var b=e.target.closest&&e.target.closest('.sx-act[data-sp],.fg-want[data-sp]');if(!b)return;e.preventDefault();act(b)});
+document.addEventListener('keydown',function(e){if(!CAN||e.key!==' ')return;var b=e.target.closest&&e.target.closest('.sx-act[data-sp],.fg-want[data-sp]');if(!b)return;e.preventDefault();act(b)});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+window.addEventListener('storage',function(e){if(!e.key||e.key===K||e.key===FK||e.key===MK)paint()});window.addEventListener('pageshow',paint);
+// the video: fetched only when Play is pressed (never plays by itself), sound off at first, with the browser's own controls
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.sx-vplay');if(!b)return;var L=[];try{L=JSON.parse(b.getAttribute('data-src')||'[]')}catch(x){}
+var v=document.createElement('video');v.controls=true;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';var im=b.querySelector('img');if(im)v.poster=im.currentSrc||im.src;
+L.forEach(function(x){var s=document.createElement('source');s.src=x[0];s.type=x[1];v.appendChild(s)});v.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^Play the video/,'Video'));
+var pg=b.getAttribute('data-page');function fail(){if(!v.parentNode)return;var q=document.createElement('p');q.className='sx-vfail';q.innerHTML='This video could not be played here. ';var a=document.createElement('a');a.href=pg;a.rel='noopener';a.textContent='Watch it on Wikimedia Commons';q.appendChild(a);v.replaceWith(q)}
+var ss=v.querySelectorAll('source');if(ss.length)ss[ss.length-1].addEventListener('error',fail);v.addEventListener('error',fail);
+b.replaceWith(v);var p=v.play();if(p&&p.catch)p.catch(function(){});try{v.focus()}catch(x){}});
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.sx-vplay'))t.remove()},true);[].forEach.call(document.querySelectorAll('.sx-vplay img'),function(i){if(i.complete&&!i.naturalWidth)i.remove()});
+})();
+"""
 PAGE_REPORT_JS = r"""
 // v5.93: the Report button (the same as the app's): a short form that opens a pre-filled email to the creator
 (function(){if(!document.querySelector||document.querySelector('.sl-report,#report-btn'))return;
@@ -545,10 +598,10 @@ def build(app):
                ".sp-istat .sp-ip{font-weight:700}.sp-istat .sp-iw{display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 2px}"
                ".sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}"
                ".sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}\n")
-    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS)
-    open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS)
-    open(OUT + "/sv.css", "w").write(SV_CSS)  # v6.98 species page layout (cards + contents list)
-    open(OUT + "/sv.js", "w").write(SV_JS)
+    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS)
+    open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS)  # v7.04 pages: the list buttons + video
+    open(OUT + "/sv.css", "w").write(SV_CSS + SX_SV_CSS)  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
+    open(OUT + "/sv.js", "w").write(SV_JS + SX_SV_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
     # v4.63: every other species (living, extinct and fossil) gets a generated profile (tools/auto_models.py)
@@ -1015,6 +1068,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     HEADY = load_json("data/photo-head.json")                      # how far down each photo tile the snake's head is (0-1)
     ADULT_LEN = (load_json("data/adult-length.json") or {}).get("species", {})   # sourced typical adult length (cm)
     GROWTH = (load_json("data/growth-sizes.json") or {}).get("species", {})      # sourced hatchling / newborn length (cm)
+    VIDEOS = (load_json("data/species-videos.json") or {}).get("videos", {}) if os.path.exists("data/species-videos.json") else {}  # v7.04 pages: real videos (tools/species_videos.py)
     def tile_of(x):
         """SnakeList's own 540 x 360 copy of a species' photo (species-photos/t), else iNaturalist's small size, else None"""
         p = x["photo"]
@@ -1608,6 +1662,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # list (sticky beside the cards on a computer, a compact jump menu on a phone). Only local, sourced data; a topic with
         # no checked source is not padded out - it is named once in the "Not yet documented" card.
         NS, GAPS = [], []  # NS: (id, contents label, heading, html); GAPS: (contents label, what is missing)
+        hero_fact = ""
         def svs(i, toc, h2, body): NS.append((i, toc, h2, body))
         def sv_dl(rows):
             rows = [(a, b) for a, b in rows if b]
@@ -1796,13 +1851,16 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                     "Not checked against this species by an expert, so details may be wrong.")
             else:
                 x3 = '<p class="sp-note">No 3D model of this species yet.</p>'
-            x3 += ('<h3>Sightings</h3><div class="sv-yours" data-sp="%s"><p class="sv-ystate" aria-live="polite">Your sightings are private: they are kept in SnakeList on this device '
-                   '(or in your account when you are signed in) and are never shown on this page.</p>'
-                   '<p class="sv-acts"><a class="sl-cb" href="../?sp=%s&amp;do=sighting">Add a sighting</a><a class="sl-cb" href="../?sp=%s">Your sightings in SnakeList</a>'
-                   '<a class="sl-cb" href="https://www.inaturalist.org/taxa/search?q=%s" rel="noopener">Public records on iNaturalist</a></p></div>') % (c["id"], c["id"], c["id"], quote(sci))
-            svs("explore", "3D & sightings", "3D model and sightings", x3)
+            # v7.04 pages: the 3D model goes with the video (Photos, video & 3D); the person's own lists and sightings get their
+            # own block (My sightings & lists) with the same buttons as the hero, which really save here (sp.js, SX_ACT_JS)
+            svs("explore", "3D model", "3D model", x3)
+            vid = VIDEOS.get(c["id"])
+            if vid: svs("video", "Video", "Video", video_html(vid, label))
+            svs("sightings", "My sightings & lists", "My sightings & lists", yours_html(c["id"], sci, bool(c["extinct"])))
             # Did you know?
-            if _fun: svs("facts", "Did you know?", "Did you know?", '<ul class="sv-fun">%s</ul>' % "".join("<li>%s%s</li>" % (R.rich(x["text"]), R.cite(x.get("src"))) for x in _fun))
+            # v7.04 pages: the first sourced fact is the hero's "intro fact"; the rest are the Interesting facts
+            hero_fact = ('<p class="sx-fact">%s%s</p>' % (R.rich(_fun[0]["text"]), R.cite(_fun[0].get("src")))) if _fun else ""
+            if _fun[1:]: svs("facts", "Interesting facts", "Interesting facts", '<ul class="sv-fun">%s</ul>' % "".join("<li>%s%s</li>" % (R.rich(x["text"]), R.cite(x.get("src"))) for x in _fun[1:]))
             # Related snakes, Compare with... and the app's filters
             rel2 = rel_html(c, rel_g, rel_f)
             _cand, _seen = [], {c["id"]}
@@ -2039,16 +2097,13 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             actions = '<a class="sl-cb sl-cb-more" href="../?sp=%s">Open in the SnakeList app</a>' % c["id"]
             actnote = "Fossil snakes are in SnakeList&rsquo;s checklist too, but there is nothing alive to see."
         else:
-            # F6: the same buttons as the snake's card in the checklist, showing whether it is already on your lists (sl-web-state)
-            actions = ('<a class="sl-cb sl-cb-seen" data-sp="%s" href="../?sp=%s&amp;do=seen"><span class="lbl-mark">Mark Seen</span><span class="lbl-seen"><span aria-hidden="true">&#10003;</span> Seen</span></a>') % (c["id"], c["id"])
-            # v6.79 (Eduardo, 8 Dec): "make the want to see a star on the picture that is like the want to see in snakelist homepage" -
-            # the card's dark Want to see pill now sits on the photo's top right corner (fg-want), not in the row of buttons
+            # v7.04 pages (Eduardo: "in the pages it should let you do the same stuff for the species like want to see, favourite,
+            # etc that you could do in the checklist homepage"): Mark Seen, Want to see (the pill on the photo), Favourite, Follow
+            # and Add sighting, saved straight into the same lists the app keeps on this device (sp.js SX_ACT_JS: sl-web-state,
+            # sl-favs, sl-follow-meta); each is also a link into the app, which is what happens when the page cannot save
             ph = ph.replace("</figure>", WANT_PILL % (c["id"], c["id"]) + "</figure>", 1)
-            if c["countries"]: actions += '<a class="sl-cb sl-cb-more" href="../?map=%s">View on map</a>' % esc(quote(sci))
-            # (design preview: the app then saves it straight away, with Undo - both wordings, one shown)
-            actnote = ('<span class="ds-o">&ldquo;Mark Seen&rdquo; and &ldquo;Want to see&rdquo; open this snake in the SnakeList app, where your lists are kept on your device &ndash; '
-                       'tap the highlighted button on its card.</span><span class="ds-n">&ldquo;Mark Seen&rdquo; and &ldquo;Want to see&rdquo; open SnakeList and save this snake to that list straight away (on this device, '
-                       'or in your account if you are signed in) &ndash; with Undo if it was a slip.</span> &ldquo;View on map&rdquo; opens SnakeList&rsquo;s map on it.')
+            actions = sx_actions(c["id"], esc(quote(sci)) if c["countries"] else "", gone=bool(c["extinct"]))
+            actnote = ""
         # AdSense review (Dec 2026): a living species page with no reviewed account AND no photo (or a fossil with no account and
         # no fossil-record source) is only SnakeList's checklist data in a template. It stays a page (the app and the lists link
         # to it) but is kept out of search results and the sitemap ("noindex,follow"), and tools/add_adsense.py shows no ads on it.
@@ -2062,11 +2117,18 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             hero_badges = '<p class="fg-badges"><span class="fg-b fg-b-%s">%s</span>%s%s</p>' % (
                 "danger" if hm2 == "harmful" else "mild" if c["venom"] else "safe", esc(vl),
                 ('<span class="fg-b">%s</span>' % esc(c["type"])) if c["type"] and c["type"] != "Other" else "",
-                ('<span class="fg-b fg-b-iucn cat-%s">IUCN: %s</span>' % (esc(IU["code"]), esc(IU["text"]))) if IU else "")
+                "")  # v7.04 pages: the IUCN status is in the hero's own facts below the name (sx-meta), not a third badge
         fi0 = FAMILY_INFO.get(c["family"], {}) if c["family"] else {}
         famline = ('<p class="fg-fam">%s%s</p>' % (
             ('Family <a href="family/%s">%s</a>%s' % (slugify(c["family"]), esc(c["family"]), (' <small>(%s)</small>' % esc(fi0["common"])) if fi0.get("common") else "")) if c["family"] else "",
             (' <span aria-hidden="true">&middot;</span> Genus <a href="genus/%s"><i>%s</i></a>' % (slugify(c["genus"]), esc(c["genus"]))) if c["genus"] else "")) if c["family"] or c["genus"] else ""
+        if not c["fossil"]:
+            # v7.04 pages: the hero says where it lives (recorded countries), its conservation status and one sourced intro fact
+            _rng = ('<a href="#range">%s</a>%s' % (("Formerly recorded in " if gone else "Recorded in ") + places_txt(c["countries"]),
+                    (' <small>&middot; %s</small>' % esc(", ".join(c["continents"]))) if c["continents"] else "")) if c["countries"] else '<span class="sv-nd">Not yet documented</span>'
+            _st = ('<span class="sp-cat cat-%s">%s</span> %s%s' % (esc(IU["code"]), esc(IU["code"]), esc(IU["text"]), R.cite(IU.get("src")))) if IU else (
+                esc(c["extinct"].split(" - ")[0]) if c["extinct"] else '<a href="#conservation">Not evaluated in our data</a>')
+            famline += '<dl class="sx-meta"><div><dt>Range</dt><dd>%s</dd></div><div><dt>Status</dt><dd>%s</dd></div></dl>%s' % (_rng, _st, hero_fact)
         kw = dict(
             robots="noindex,follow" if thin else "index,follow,max-image-preview:large,max-snippet:-1",
             title=esc(title), desc=esc(mdesc), url=url, img=esc(img), img_alt=esc(img_alt), info_json=info_json, ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
@@ -2106,14 +2168,24 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                     if codes or icodes or ishapes or dots else '<p class="sp-muted">No range data for this snake yet.</p>')
         # v6.98: the cards and their contents list (sticky beside them on a computer, a jump menu on a phone - sv.js)
         _cards, _toc = [], []
-        for _k, _tl, _h2, _b in NS:
-            if _b is None: _b = pub_html + RANGE_TPL.format(**kw)
+        # ==== v7.04 pages: STATUS SLOT ====
+        # "Where it lives" = the published distribution (pub_html, with its invasive/introduced block from intro_status()/IST)
+        # + the map (RANGE_TPL). The status helper is rebuilding that wording/logic: these two calls are kept exactly as they
+        # were, only wrapped, so the merge is easy.
+        _range_body = '<!-- status-slot:start -->' + pub_html + RANGE_TPL.format(**kw) + '<!-- status-slot:end -->'
+        # ==== v7.04 pages: STATUS SLOT end ====
+        if not c["fossil"]:
+            NS = [(_k, _tl, _h2, (_b if _b is not None else _range_body).replace("@@SV-M3@@", esc(m3 or ""))) for _k, _tl, _h2, _b in NS]
+            kw["layout"] = sx_layout(NS, GAPS, rdb_url)
+        for _k, _tl, _h2, _b in ([] if not c["fossil"] else NS):
+            if _b is None: _b = _range_body
             _b = _b.replace("@@SV-M3@@", esc(m3 or ""))
             _cards.append('<section id="%s" class="sp-sec sv-sec sv-s-%s" aria-labelledby="h-%s"><h2 id="h-%s">%s</h2>%s</section>' % (_k, _k, _k, _k, _h2, _b))
             _toc.append('<li><a href="#%s">%s</a></li>' % (_k, _tl))
-        kw["layout"] = ('<div class="sv-layout"><nav class="sv-toc" aria-label="On this page"><button type="button" class="sv-tocbtn" aria-expanded="false" aria-controls="sv-toclist">'
+        if c["fossil"]: kw["layout"] = ('<div class="sv-layout sx-layout"><nav class="sv-toc sx-toc" aria-label="On this page"><button type="button" class="sv-tocbtn" aria-expanded="false" aria-controls="sv-toclist">'
                         '<span class="sv-toch">On this page</span><span class="sv-tocnow"></span></button><ol class="sv-toclist" id="sv-toclist">%s</ol></nav>'
                         '<div class="sv-secs">%s</div></div>') % ("".join(_toc), "".join(_cards))
+        if "@@REAL@@" in kw["actions"]: kw["actions"], kw["realbtn"] = kw["actions"].replace("@@REAL@@", kw["realbtn"]), ""
         page = PAGE.format(**kw)
         # v6.79 (8 Dec 2026): the new species page design (tools/species_pro.py) - only for the species in
         # data/species-pro/enabled.json for now (Eduardo: show five examples before it goes to every species)
@@ -2127,6 +2199,12 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                 pro_ctx = {"c": c, "kw": kw, "data": PD, "slugify": slugify, "page_name": page_name, "tile_of": tile_of, "by_id": BY_ID, "by_family": by_family,
                            "photo_html": ph, "auth_short": auth_short if auth else "", "map_q": esc(quote(sci)) if c["countries"] else "",
                            "map_html": MAP_TPL.format(**kw), "size_ruler": size_ruler(c), "m3": m3, "m3_reviewed": bool(mp and not mp.get("auto")),
+                           # v7.04 pages: the shared list buttons (with Compare), the video and My sightings & lists
+                           "actions_html": sx_actions(c["id"], esc(quote(sci)) if c["countries"] else "", gone=bool(c["extinct"]), real=(
+                               '<button type="button" class="sl-cb sl-cb-3d sp-realbtn" aria-haspopup="dialog" aria-label="See it in 3D">3D</button>'
+                               '<button type="button" class="sl-cb sl-cb-3d sp-anatbtn" aria-haspopup="dialog" aria-description="See its fangs, teeth, tongue, scales and more, labelled on the 3D model">Anatomy</button>')),
+                           "video_html": video_html(VIDEOS[c["id"]], label) if VIDEOS.get(c["id"]) else "",
+                           "yours_html": yours_html(c["id"], sci, bool(c["extinct"])),
                            "photo_credit": ('%s and resized. <a href="photo-credits.html#%s">All photo credits</a>.' % (photo_credit(_p), c["id"])) if photo and _p else "No openly licensed photo yet."}
                 page = (head + kw["site_head"] + "\n" + species_pro.render(pro_ctx) + "\n" + kw["site_foot"] +
                         '\n<script src="sp.js" defer></script><script src="wd.js" defer></script><script src="pro.js" defer></script>\n</body></html>\n')
@@ -2503,6 +2581,144 @@ def hubs(cards, esc, img_of, invasive=None):
 
 
 import species_pro  # (tools/species_pro.py: the new species page design, v6.79)
+# ==== v7.04 pages: species page actions, video, "My sightings & lists" and the grouped layout ====
+# (12 Dec 2026, Eduardo: "in the pages it should let you do the same stuff for the species like want to see, favourite, etc",
+# "make there be in pages to see a video of that snake (a real video)", professional species pages). Used by pages() for every
+# living species and by tools/species_pro.py for the "pro" examples. The buttons are links into the app (what happens when the
+# page cannot save) that sp.js (SX_ACT_JS) turns into real toggles of the app's own lists on this device.
+from urllib.parse import quote as _sx_quote
+SX_ICON = {
+    "fav": '<svg class="sx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13A4.7 4.7 0 0 1 11.3 6.4l.7.7.7-.7A4.7 4.7 0 0 1 19.4 13Z"/></svg>',
+    "follow": '<svg class="sx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4ZM10 20.5a2.2 2.2 0 0 0 4 0"/></svg>',
+    "sight": '<svg class="sx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+    "cmp": '<svg class="sx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h4M16 16h4"/></svg>',
+}
+
+
+def sx_actions(sid, map_q, gone=False, real="@@REAL@@"):
+    """the hero's buttons: what you do with this snake (main row) and where you can go with it (second row)"""
+    e = H.escape(sid, quote=True)
+    main = ""
+    if not gone:
+        main += ('<a class="sl-cb sl-cb-seen sx-act" data-act="seen" data-sp="%s" href="../?sp=%s&amp;do=seen" role="button" aria-pressed="false">'
+                 '<span class="lbl-mark">Mark Seen</span><span class="lbl-seen"><span aria-hidden="true">&#10003;</span> Seen</span></a>') % (e, e)
+    main += ('<a class="sx-tog sx-act" data-act="fav" data-sp="%s" href="../?sp=%s" role="button" aria-pressed="false">%s<span class="sx-off">Favourite</span><span class="sx-on">Favourite</span></a>'
+             '<a class="sx-tog sx-act" data-act="follow" data-sp="%s" href="../?sp=%s&amp;do=follow" role="button" aria-pressed="false">%s<span class="sx-off">Follow</span><span class="sx-on">Following</span></a>') % (
+        e, e, SX_ICON["fav"], e, e, SX_ICON["follow"])
+    if not gone:
+        main += '<a class="sx-tog sx-sight" href="../?sp=%s&amp;do=sighting">%s<span>Add sighting</span></a>' % (e, SX_ICON["sight"])
+    sub = ('<a class="sl-cb sl-cb-more" href="../?map=%s">View on map</a>' % map_q) if map_q else ""
+    sub += real
+    sub += '<a class="sx-cmp" href="../?vs=%s">%s<span>Compare</span></a>' % (e, SX_ICON["cmp"])
+    return ('<div class="sx-acts" data-sp="%s"><div class="sx-acts-main" role="group" aria-label="Your lists">%s</div>'
+            '<div class="sx-acts-sub">%s</div><p class="sx-say" role="status" aria-live="polite"></p></div>') % (e, main, sub)
+
+
+def yours_html(sid, sci, gone=False):
+    """My sightings & lists: what this device's SnakeList has for it (filled in by sp.js), the same toggles, and the private sightings"""
+    e = H.escape(sid, quote=True)
+    want = ('<a class="sl-cb sl-cb-want sx-act" data-act="want" data-sp="%s" href="../?sp=%s&amp;do=want" role="button" aria-pressed="false">'
+            '<span class="wish-off"><span aria-hidden="true">&#9734;</span> Want to see</span><span class="wish-on"><span aria-hidden="true">&#9733;</span> Want to see</span></a>') % (e, e)
+    return ('<div class="sx-yours" data-sp="%s"><p class="sx-ystate" aria-live="polite">Open this page in the browser where you use SnakeList to see your lists here.</p>'
+            '<div class="sx-acts-main sx-yacts">%s%s%s</div>'
+            '<p class="sv-acts">%s<a class="sl-cb" href="../?sp=%s">Your sightings in SnakeList</a>'
+            '<a class="sl-cb" href="https://www.inaturalist.org/taxa/search?q=%s" rel="noopener">Public records on iNaturalist</a></p>'
+            '<p class="sp-note">Your lists and sightings are private: they are kept in SnakeList on this device (or in your account when you are signed in), '
+            'and this page only reads them on your screen &ndash; they are never shown to anyone else.</p></div>') % (
+        e, "" if gone else ('<a class="sl-cb sl-cb-seen sx-act" data-act="seen" data-sp="%s" href="../?sp=%s&amp;do=seen" role="button" aria-pressed="false">'
+                            '<span class="lbl-mark">Mark Seen</span><span class="lbl-seen"><span aria-hidden="true">&#10003;</span> Seen</span></a>') % (e, e),
+        "" if gone else want,
+        ('<a class="sx-tog sx-act" data-act="fav" data-sp="%s" href="../?sp=%s" role="button" aria-pressed="false">%s<span class="sx-off">Favourite</span><span class="sx-on">Favourite</span></a>'
+         '<a class="sx-tog sx-act" data-act="follow" data-sp="%s" href="../?sp=%s&amp;do=follow" role="button" aria-pressed="false">%s<span class="sx-off">Follow</span><span class="sx-on">Following</span></a>') % (
+            e, e, SX_ICON["fav"], e, e, SX_ICON["follow"]),
+        "" if gone else '<a class="sl-cb" href="../?sp=%s&amp;do=sighting">Add a sighting</a>' % e, e, _sx_quote(sci))
+
+
+def video_html(v, label):
+    """a real video from Wikimedia Commons (data/species-videos.json): a still with a Play button; the video itself is only
+    fetched when it is played, never plays by itself, and starts with the sound off"""
+    esc = lambda t: H.escape(str(t), quote=True)
+    src = [x for x in v.get("sources") or [] if x.get("src", "").startswith("https://upload.wikimedia.org/")]
+    if not src or not v.get("page", "").startswith("https://commons.wikimedia.org/"): return ""
+    d = int(round(v.get("duration") or 0))
+    dur = "%d:%02d" % (d // 60, d % 60) if d else ""
+    w, h = v.get("w") or 16, v.get("h") or 9
+    author = v.get("author") or "Unknown"
+    author = author if len(author) <= 80 else author[:77].rsplit(" ", 1)[0] + "..."
+    lic = esc(v.get("licence", ""))
+    lic_h = ('<a href="%s" rel="noopener license">%s</a>' % (esc(v["licence_url"]), lic)) if v.get("licence_url", "").startswith("http") else lic
+    poster = v.get("poster", "")
+    return ('<figure class="sx-video" style="--ar:%d/%d"><button type="button" class="sx-vplay" data-src="%s" data-page="%s" aria-label="Play the video of %s (%s)">'
+            '%s<span class="sx-vbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>Play video%s</span></button>'
+            '<noscript><p><a href="%s" rel="noopener">Watch it on Wikimedia Commons</a></p></noscript>'
+            '<figcaption><span class="sx-vt">%s</span> Video: %s &middot; <a href="%s" rel="noopener">Wikimedia Commons</a> &middot; %s. '
+            'Plays only when you press Play, with the sound off.</figcaption></figure>') % (
+        w, h, esc(json.dumps([[x["src"], x["type"]] for x in src], separators=(",", ":"))), esc(v["page"]), esc(label), dur or "video",
+        ('<img src="%s" alt="" loading="lazy" decoding="async" data-nf="1" width="%d" height="%d">' % (esc(poster), 640, round(640 * h / w))) if poster.startswith("https://") else "",
+        (" &middot; " + dur) if dur else "", esc(v["page"]), esc(v.get("title", "")), esc(author), esc(v["page"]), lic_h)
+
+
+SX_GROUPS = [  # (id, contents label, heading, the v6.98 topic cards it holds; the first one is its main topic, shown untitled)
+    ("overview", "Overview", "Overview &amp; identification", ["identification"]),
+    ("where", "Distribution", "Distribution &amp; habitat", ["range", "habitat"]),
+    ("size", "Size", "Size &amp; records", ["size"]),
+    ("taxonomy", "Family &amp; taxonomy", "Family &amp; taxonomy", ["@", "names", "classification", "family", "evolution", "discovery"]),
+    ("diet-behaviour", "Diet &amp; behaviour", "Diet &amp; behaviour", ["@", "diet", "behaviour", "predators"]),
+    ("life-cycle", "Life cycle", "Reproduction &amp; life cycle", ["@", "reproduction", "lifespan"]),
+    ("conservation", "Conservation", "Conservation", ["conservation"]),
+    ("venom", "Venom &amp; safety", "Venom &amp; safety", ["venom"]),
+    ("facts", "Facts", "Interesting facts", ["facts"]),
+    ("similar", "Similar species", "Similar species", ["related"]),
+    ("media", "Video &amp; 3D", "Video &amp; 3D model", ["@", "video", "explore"]),
+    ("yours", "My sightings", "My sightings &amp; lists", ["sightings"]),
+    ("sources", "References", "References &amp; sources", ["sources"]),
+]
+SX_SUBH = {"habitat": "Habitat", "names": "Names", "family": "Family", "classification": "Classification", "evolution": "Evolution", "discovery": "Discovery",
+           "diet": "Diet", "behaviour": "Behaviour", "predators": "Predators", "reproduction": "Reproduction", "lifespan": "Lifespan",
+           "video": "Video", "explore": "3D model"}
+
+
+def sx_layout(NS, GAPS, rdb_url):
+    """v7.04 pages: the topic cards (NS) grouped into the sections of a field guide, in reading order, with the contents list
+    (sticky beside them on a computer, a scrolling row on a phone). A topic with no checked source gets one plain line in its
+    section; a section with nothing at all is left out and named in "Not yet documented" (nothing is guessed)."""
+    by = {k: (tl, h2, b) for k, tl, h2, b in NS}
+    gap_of = {g[0].lower(): g[1] for g in GAPS}
+    toc, out, missing = [], [], []
+    for gid, tl, h2, subs in SX_GROUPS:
+        titled = subs[0] == "@"
+        subs = subs[1:] if titled else subs
+        have = [k for k in subs if by.get(k) and by[k][2]]
+        gaps = [gap_of[k] for k in subs if k in gap_of and k not in have]
+        if not have:
+            missing += [(SX_SUBH.get(k, by.get(k, (k.title(),))[0]), gap_of[k]) for k in subs if k in gap_of]
+            continue
+        if gid == "media":
+            tl, h2 = ("Video &amp; 3D", "Video &amp; 3D model") if "video" in have else ("3D model", "3D model")
+            titled = len(have) > 1
+        body = ""
+        for i, k in enumerate(have):
+            b = by[k][2]
+            show_h = (titled or i > 0) and k in SX_SUBH
+            if show_h and k != "range": b = re.sub(r"<h3(\b[^>]*)>", r"<h4\1>", b).replace("</h3>", "</h4>")
+            hd = ('<h3 class="sx-h3">%s</h3>' % (by[k][1] if k == "family" else SX_SUBH[k])) if show_h else ""
+            body += ('<div class="sx-sub sx-sub-%s" id="%s">%s%s</div>' % (k, k, hd, b)) if k != gid else (hd + b)
+        if gaps:
+            body += '<p class="sx-nd"><b>Not yet documented:</b> %s.</p>' % "; ".join(gaps)
+        if gid == "sources" and missing:
+            out.append('<section id="gaps" class="sp-sec sv-sec sv-s-gaps" aria-labelledby="h-gaps"><h2 id="h-gaps">Not yet documented</h2>'
+                       '<p>SnakeList has no checked source yet for these topics, so it says nothing about them rather than guess:</p><ul class="sv-gaps">%s</ul>'
+                       '<p class="sp-note">Information unavailable here is not necessarily unknown to science &ndash; <a href="%s" rel="noopener">The Reptile Database</a> '
+                       'lists the published literature on it.</p></section>' % ("".join("<li><b>%s</b> &ndash; %s</li>" % (a, b) for a, b in missing), rdb_url))
+            toc.append('<li><a href="#gaps">Not yet documented</a></li>')
+        out.append('<section id="%s" class="sp-sec sv-sec sx-g sv-s-%s" aria-labelledby="h-%s"><h2 id="h-%s">%s</h2>%s</section>' % (gid, gid, gid, gid, h2, body))
+        toc.append('<li><a href="#%s">%s</a></li>' % (gid, tl))
+    return ('<div class="sv-layout sx-layout"><nav class="sv-toc sx-toc" aria-label="On this page"><button type="button" class="sv-tocbtn" aria-expanded="false" aria-controls="sv-toclist">'
+            '<span class="sv-toch">On this page</span><span class="sv-tocnow"></span></button><ol class="sv-toclist" id="sv-toclist">%s</ol></nav>'
+            '<div class="sv-secs">%s</div></div>') % ("".join(toc), "".join(out))
+# ==== v7.04 pages (end of the shared helpers) ====
+
+
 PRO_ON = set(species_pro.enabled())
 BY_ID = {}  # every card by id (filled in by pages())
 PAGE = """<!doctype html>
@@ -2886,6 +3102,85 @@ body.sp-fg .sp-sec{padding-left:max(28px,calc((100% - 760px) / 2));padding-right
 body.sp-fg .sp-sec p,body.sp-fg .sp-sec .sp-rcg,body.sp-fg .sp-sec .sp-sim,body.sp-fg .sp-fun,body.sp-fg .fg-gap,body.sp-fg .fg-size{max-width:none}
 }
 """
+# v7.04 pages: the hero's list buttons (Favourite / Follow / Add sighting / Compare), its range + status + intro fact, the
+# "My sightings & lists" block and the video. Last in sp.css, so the generic pages and the pro examples look the same.
+SX_CSS = """/* ---- v7.04 pages: species actions, hero facts, video ---- */
+body.sp-fg{--sx-amber:#9a6408;--sx-amber-bg:rgba(242,179,61,.16);--sx-amber-line:rgba(201,138,18,.55)}
+@media (prefers-color-scheme:dark){body.sp-fg{--sx-amber:#ffcf6e;--sx-amber-bg:rgba(242,179,61,.18);--sx-amber-line:rgba(242,179,61,.55)}}
+.sx-acts{margin:0}
+.sx-acts-main,.sx-acts-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sx-acts-sub{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+body.sp-fg .fg-card .sp-actions{display:block}
+body.sp-fg .sx-acts .sl-cb{padding:6px 11px;min-height:32px;font-size:13px;line-height:1.2}
+.sx-tog,.sx-cmp{display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;min-height:32px;padding:6px 11px 6px 9px;border-radius:999px;border:1px solid var(--cb-line);background:transparent;color:var(--cb-text);
+font:600 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+.sx-tog:hover,.sx-cmp:hover{border-color:var(--cb-line-hover);color:var(--cb-text)}
+.sx-tog:focus-visible,.sx-cmp:focus-visible,.sx-act:focus-visible,.sx-vplay:focus-visible,.sx-undo:focus-visible{outline:3px solid #58b351;outline-offset:2px}
+.sx-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sx-tog .sx-on,.sx-tog.is-on .sx-off{display:none}.sx-tog.is-on .sx-on{display:inline}
+.sx-tog.is-on{background:var(--sx-amber-bg);border-color:var(--sx-amber-line);color:var(--sx-amber)}
+.sx-tog.is-on .sx-ic{fill:currentColor}
+.sx-cmp{border-style:dashed;font-weight:500;color:var(--muted)}
+body.sp-fg .sx-acts a.sl-cb.sl-cb-more,body.sp-fg .sx-acts a.sl-cb.sl-cb-more:hover{color:#fff}
+body.sp-fg :is(.sx-acts,.sx-yours) a.sx-tog{color:var(--cb-text)}
+body.sp-fg :is(.sx-acts,.sx-yours) a.sx-tog.is-on{color:var(--sx-amber)}
+body.sp-fg .sx-acts a.sx-cmp{color:var(--muted)}
+.sx-say{min-height:0;margin:8px 0 0;font:500 13px/1.45 Inter,system-ui,sans-serif;color:var(--muted)}
+.sx-say:empty{display:none}
+.sx-say a{margin-left:4px;font-weight:600}
+.sx-undo{margin-left:4px;padding:2px 10px;border:1px solid var(--cb-line);border-radius:999px;background:transparent;color:var(--cb-text);font:600 12.5px/1.5 Inter,system-ui,sans-serif;cursor:pointer}
+.sx-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.sx-meta>div{display:contents}
+.sx-meta dt{margin:0;padding-top:2px;font:700 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.sx-meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.sx-meta .sp-cat{display:inline-block;width:auto;height:auto;padding:1px 6px;border-radius:6px;font-size:11px;line-height:1.5;vertical-align:1px}
+body.sp-fg .sx-fact{margin:12px 0 2px;padding:2px 0 2px 12px;border-left:3px solid #58b351;font:italic 400 16px/1.5 Fraunces,Georgia,serif;color:var(--text)}
+body.sp-fg .fg-card .sx-meta+.sx-fact{margin-top:12px}
+.sx-yours .sx-ystate{font-weight:600}
+.sx-yacts{margin:4px 0 4px}
+body.sp-fg .sx-yours .sl-cb-want{background:transparent;color:var(--cb-text);border-color:var(--cb-line);border-radius:8px;padding:6px 12px;font-size:13px}
+body.sp-fg .sx-yours .sl-cb-want.is-on{background:var(--cb-wish-on);border-color:var(--cb-wish-on);color:var(--cb-wish-on-text)}
+.sx-video{margin:4px 0 6px}
+.sx-vplay{position:relative;display:block;width:100%;max-width:720px;aspect-ratio:var(--ar,16/9);padding:0;border:0;border-radius:14px;overflow:hidden;background:#123526;cursor:pointer}
+.sx-vplay img{display:block;width:100%;height:100%;object-fit:cover}
+.sx-vbtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(10,22,14,.78);color:#fff;font:600 14px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;transition:background-color .15s ease}
+.sx-vbtn svg{width:20px;height:20px;fill:#fff}
+.sx-vplay:hover .sx-vbtn{background:#256846}
+.sx-video video{display:block;width:100%;max-width:720px;aspect-ratio:var(--ar,16/9);border-radius:14px;background:#000}
+.sx-video figcaption{max-width:720px;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.sx-vt{display:block;color:var(--text);font-weight:600}
+.sx-vfail{margin:0;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.sp-actnote:empty{display:none}
+@media (max-width:760px){.sx-acts-main{gap:7px}.sx-tog,.sx-cmp,body.sp-fg .sx-acts .sl-cb{min-height:36px}}
+@media (max-width:560px){.sx-acts-main{display:grid;grid-template-columns:1fr 1fr}.sx-acts-main>*{justify-content:center;width:100%;min-width:0}body.sp-fg .sx-acts-main .sl-cb{min-height:36px}}
+"""
+# v7.04 pages: the topic cards grouped into field-guide sections (sx_layout), and the contents list as a compact scrolling row of
+# chips on phones and tablets (it was a jump menu) - appended to sv.css
+SX_SV_CSS = """/* ---- v7.04 pages: grouped sections; on phones the contents list is one scrolling row ---- */
+body.sp-fg .sv-secs .sx-g{padding-bottom:20px}
+body.sp-fg .sx-sub+.sx-sub,body.sp-fg .sx-g>h2+.sx-sub+.sx-sub{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+body.sp-fg .sx-h3{margin:0 0 8px;font:700 19px/1.25 Fraunces,Georgia,serif;color:var(--text)}
+body.sp-fg .sx-sub h4{margin:14px 0 4px;font:700 14.5px/1.35 Inter,system-ui,sans-serif;color:var(--text)}
+body.sp-fg .sx-sub .sx-h3+h4{margin-top:4px}
+body.sp-fg .sx-nd{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px;line-height:1.5;max-width:none}
+body.sp-fg .sx-nd b{color:var(--text)}
+body.sp-fg .sx-sub-explore .sv-3d{margin-top:4px}
+body.sp-fg .sv-3d .sl-cb.sv-open3d{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+body.sp-fg .sv-3d .sl-cb.sv-open3d:hover{color:#fff;border-color:#fff;background:rgba(255,255,255,.16)}
+body.sp-fg .sv-3d .sl-cb.sv-open3d:focus-visible{outline:3px solid #9be07c;outline-offset:2px}
+@media (max-width:999px){
+.sx-toc.sv-toc{position:sticky;top:0;z-index:30;margin:0 -16px 14px;padding:6px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);box-shadow:none}
+html.js .sx-toc .sv-tocbtn{display:none}
+html.js .sx-toc .sv-toclist,html:not(.js) .sx-toc .sv-toclist{position:static;display:flex;flex-wrap:nowrap;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 16px;border:0;border-radius:0;background:none;box-shadow:none;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
+.sx-toc .sv-toclist::-webkit-scrollbar{display:none}
+.sx-toc .sv-toclist li{flex:none}
+.sx-toc .sv-toclist a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 13px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+.sx-toc .sv-toclist a[aria-current]{background:var(--sv-em);border-color:var(--sv-em);color:#fff}
+body.sp-fg .sx-layout .sv-secs .sp-sec{scroll-margin-top:58px}
+}
+@media (max-width:999px) and (prefers-color-scheme:dark){.sx-toc .sv-toclist a[aria-current]{color:#0e2f1e}}
+@media (min-width:640px) and (max-width:999px){.sx-toc.sv-toc{margin:0 0 14px}}
+"""
 # v6.98 (species page redesign, docs/quality/species.md): every species page's topics are cards in reading order, with a
 # contents list - sticky beside the cards on a computer, a compact "On this page" jump menu at the top of the screen on a phone.
 # Written to species/sv.css and species/sv.js; loaded after sp.css / sp.js, so the hero, key facts, map and buttons are unchanged.
@@ -2982,6 +3277,14 @@ var y=document.querySelector('.sv-yours'),st=null;if(y){try{st=JSON.parse(localS
 if(st){var id=y.getAttribute('data-sp'),p=y.querySelector('.sv-ystate'),t=(st.done||[]).indexOf(id)>=0?'You have marked it Seen. ':(st.wish||[]).indexOf(id)>=0?'It is on your Want to see list. ':'';
 if(p&&t){var b=document.createElement('b');b.textContent=t;p.insertBefore(b,p.firstChild)}}}
 })();
+"""
+# v7.04 pages: on a phone the contents list is a row of chips; the chip of the section you are reading scrolls into view
+SX_SV_JS = r"""
+(function(){var L=document.querySelector('.sx-toc .sv-toclist');if(!L||!window.MutationObserver)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+new MutationObserver(function(){var a=L.querySelector('a[aria-current]');if(!a||L.scrollWidth<=L.clientWidth+2)return;
+var r=a.getBoundingClientRect(),t=L.getBoundingClientRect();if(r.left<t.left+12||r.right>t.right-12){var x=L.scrollLeft+r.left-t.left-(t.width-r.width)/2;try{L.scrollTo({left:x,behavior:rm?'auto':'smooth'})}catch(e){L.scrollLeft=x}}})
+.observe(L,{subtree:true,attributes:true,attributeFilter:['aria-current']})})();
 """
 APP_BACK_JS = r"""// v5.68 (Eduardo): no text pops up when you rest the mouse on a button or link, on any SnakeList page. A title on a
 // button, link or other control (in the page or added later, e.g. by the 3D viewer) is taken off; when the control has

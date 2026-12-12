@@ -65,3 +65,27 @@ body.sp-fg .sv-secs .sp-sec>h2{font-size:21px}
 .sv-3d{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
+/* ---- v7.04 pages: grouped sections; on phones the contents list is one scrolling row ---- */
+body.sp-fg .sv-secs .sx-g{padding-bottom:20px}
+body.sp-fg .sx-sub+.sx-sub,body.sp-fg .sx-g>h2+.sx-sub+.sx-sub{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+body.sp-fg .sx-h3{margin:0 0 8px;font:700 19px/1.25 Fraunces,Georgia,serif;color:var(--text)}
+body.sp-fg .sx-sub h4{margin:14px 0 4px;font:700 14.5px/1.35 Inter,system-ui,sans-serif;color:var(--text)}
+body.sp-fg .sx-sub .sx-h3+h4{margin-top:4px}
+body.sp-fg .sx-nd{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px;line-height:1.5;max-width:none}
+body.sp-fg .sx-nd b{color:var(--text)}
+body.sp-fg .sx-sub-explore .sv-3d{margin-top:4px}
+body.sp-fg .sv-3d .sl-cb.sv-open3d{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+body.sp-fg .sv-3d .sl-cb.sv-open3d:hover{color:#fff;border-color:#fff;background:rgba(255,255,255,.16)}
+body.sp-fg .sv-3d .sl-cb.sv-open3d:focus-visible{outline:3px solid #9be07c;outline-offset:2px}
+@media (max-width:999px){
+.sx-toc.sv-toc{position:sticky;top:0;z-index:30;margin:0 -16px 14px;padding:6px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);box-shadow:none}
+html.js .sx-toc .sv-tocbtn{display:none}
+html.js .sx-toc .sv-toclist,html:not(.js) .sx-toc .sv-toclist{position:static;display:flex;flex-wrap:nowrap;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 16px;border:0;border-radius:0;background:none;box-shadow:none;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
+.sx-toc .sv-toclist::-webkit-scrollbar{display:none}
+.sx-toc .sv-toclist li{flex:none}
+.sx-toc .sv-toclist a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 13px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+.sx-toc .sv-toclist a[aria-current]{background:var(--sv-em);border-color:var(--sv-em);color:#fff}
+body.sp-fg .sx-layout .sv-secs .sp-sec{scroll-margin-top:58px}
+}
+@media (max-width:999px) and (prefers-color-scheme:dark){.sx-toc .sv-toclist a[aria-current]{color:#0e2f1e}}
+@media (min-width:640px) and (max-width:999px){.sx-toc.sv-toc{margin:0 0 14px}}

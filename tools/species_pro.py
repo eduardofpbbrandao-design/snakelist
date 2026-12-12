@@ -141,6 +141,8 @@ def render(ctx):
             '<a class="pro-link" href="../?sp=%(id)s&amp;do=sighting">Add sighting</a>'
             '<a class="pro-link" href="#yours">Your sightings</a>'
             '</div></div>') % {"id": sid, "map": ('<a class="sl-cb pro-mapbtn" href="../?map=%s">View on map</a>' % mapq) if mapq else ""}
+    if ctx.get("actions_html"):  # v7.04 pages: the same list buttons as every species page (they save here)
+        acts = '<div class="pro-acts">%s</div>' % ctx["actions_html"].replace('class="sx-acts-main"', 'class="sx-acts-main pro-acts-main"', 1)
     hero = ('<header class="pro-hero">%s<div class="pro-id">'
             '<p class="pro-eyebrow">%s%s</p><h1>%s</h1><p class="pro-sci"><i>%s</i> <span class="sp-auth">%s</span></p>'
             '%s<dl class="pro-meta">%s</dl>%s</div></header>') % (
@@ -306,8 +308,12 @@ def render(ctx):
         "Built by SnakeList from published descriptions and photos; it has been reviewed for this species, but it is a reconstruction, not a scan of a real snake."
         if verified else "Not yet scientifically verified: the shape and colours come from SnakeList&rsquo;s general model for its group, so details may be wrong."))
 
+    # ---------- video (v7.04 pages: a real, openly licensed video from Wikimedia Commons, data/species-videos.json) ----------
+    if ctx.get("video_html"): sec("video", "Video", "Video", ctx["video_html"])
+
     # ---------- yours ----------
-    sec("yours", "Your sightings", "Your SnakeList", (
+    if ctx.get("yours_html"): sec("yours", "My sightings & lists", "My sightings &amp; lists", ctx["yours_html"])
+    else: sec("yours", "Your sightings", "Your SnakeList", (
         '<div class="pro-yours" data-sp="%s"><p class="pro-ystate" aria-live="polite">Open SnakeList on this device to see whether you have seen it.</p>'
         '<div class="pro-acts-main"><a class="sl-cb sl-cb-seen" data-sp="%s" href="../?sp=%s&amp;do=seen"><span class="lbl-mark">Mark Seen</span><span class="lbl-seen"><span aria-hidden="true">&#10003;</span> Seen</span></a>'
         '<a class="sl-cb sl-cb-want pro-wantrow" data-sp="%s" href="../?sp=%s&amp;do=want"><span class="wish-off"><span aria-hidden="true">&#9734;</span> Want to see</span><span class="wish-on"><span aria-hidden="true">&#9733;</span> Want to see</span></a>'

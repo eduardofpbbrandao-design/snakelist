@@ -1488,6 +1488,13 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .photo-lightbox .pl-real { display: inline-block; text-decoration: none; text-align: center; }
   .sp-info-real { margin-left: 0; margin-right: 12px; }
   .photo-lightbox .pl-compare { display: block; margin: 8px 0 4px; font: 600 13px 'Inter', sans-serif; padding: 7px 14px; border-radius: 99px; border: 1px solid #9be07c; background: transparent; color: #fff; cursor: pointer; }
+  /* v7.04 pages: See more info (going to its page: a filled forest-green pill) beside Explore in 3D (exploring: the outlined pill) */
+  .photo-lightbox .pl-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 4px; }
+  .photo-lightbox .pl-acts .pl-compare { margin: 0; }
+  .photo-lightbox .pl-compare.pl-more { display: inline-block; text-decoration: none; text-align: center; background: #2e7d4f; border-color: #2e7d4f; }
+  .photo-lightbox .pl-compare.pl-more:hover { background: #3b9461; border-color: #9be07c; }
+  .photo-lightbox .pl-compare.pl-real:hover { background: rgba(155, 224, 124, 0.14); }
+  .photo-lightbox .pl-acts .pl-compare:focus-visible { outline: 3px solid #9be07c; outline-offset: 2px; }
   .cmp-sheet { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(6,20,12,0.72); }
   .cmp-sheet.open { display: flex; }
   .cmp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; width: min(980px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 18px 20px; color: var(--text); }
@@ -28266,7 +28273,7 @@ window.SL_LIC = (function () {
     if (!box.classList.contains("open")) return;
     if (e.key === "Escape") { close(); return; }
     if (e.key === "Tab") { // the keyboard stays inside the photo while it's open
-      var f = [].slice.call(box.querySelectorAll("button")).filter(function (x) { return x.offsetParent !== null; });
+      var f = [].slice.call(box.querySelectorAll("button, a[href]")).filter(function (x) { return x.offsetParent !== null; }); // (v7.04 pages: its links too - See more info, Explore in 3D, the credits)
       if (!f.length) return;
       var i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -28319,6 +28326,16 @@ window.SL_LIC = (function () {
       if (!key) return;
       ev.preventDefault(); ev.stopPropagation(); var back = plOpener; close(); window.SL_3D.panel(key, back, sci && name && name !== sci ? name : "");
     });
+    // ==== v7.04 pages: "See more info" beside "Explore in 3D" (Eduardo: "ADD A SEE MORE INFO BUTTON WHEN CLICKING A SNAKE
+    // PHOTOGRAPH. PLACE IT ALONGSIDE EXPLORE IN 3D") - every species photo opens here (cards, search results, map lists and
+    // previews, the quiz), so this one place covers them all. It opens that snake's own page, the same address as the card's
+    // See more info button; the photo viewer itself is unchanged. ====
+    var plActs = document.createElement("div"); plActs.className = "pl-acts"; cap.insertBefore(plActs, rl);
+    var plMore = document.createElement("a"); plMore.className = "pl-compare pl-more"; plMore.textContent = "See more info";
+    plMore.href = (window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id)) || "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");
+    if (window.claude && window.claude.use) { plMore.target = "_blank"; plMore.rel = "noopener"; }
+    plActs.appendChild(plMore); plActs.appendChild(rl);
+    // ==== v7.04 pages (end) ====
     // (licence rule) Photo: creator · source · licence + version (linked to its deed) · what SnakeList changed
     var sm = document.createElement("small"), L = window.SL_LIC;
     if (L) sm.innerHTML = xp ? L.html({ who: xp.who || L.who(xp.credit), src: "iNaturalist", url: xp.link, lic: xp.lic, inat: true }) : L.item(it);
@@ -28406,6 +28423,30 @@ window.SL_LIC = (function () {
 })();
 </script>
 
+<script>
+// ==== v7.04 pages: a species page (same site, another tab) can now mark a snake Seen / Want to see / Following / Favourite
+// itself (species/sp.js writes the same localStorage lists). If SnakeList is open in another tab at that moment, its cards
+// take the change too - otherwise the next save from this tab would write its older copy back over it. Only the three card
+// classes are set (never notes or photos), and favourites are read again like after a sync. ====
+(function () {
+  var t = 0;
+  window.addEventListener("storage", function (e) {
+    if (e.key === "sl-favs" || e.key === "sl-follow-meta") { clearTimeout(t); t = setTimeout(function () { window.dispatchEvent(new Event("sl-kv-synced")); }, 60); return; }
+    if (e.key !== "sl-web-state" || e.newValue == null || window.SL_SWITCHING) return;
+    var st = null; try { st = JSON.parse(e.newValue); } catch (x) {}
+    var grid = document.getElementById("grid");
+    if (!st || !grid) return;
+    if (window.SL_UNALIAS) try { window.SL_UNALIAS(st); } catch (x) {}
+    var on = { done: {}, wish: {}, follow: {} };
+    ["done", "wish", "follow"].forEach(function (k) { (st[k] || []).forEach(function (id) { on[k][id] = 1; }); });
+    grid.querySelectorAll(".card").forEach(function (c) {
+      ["done", "wish", "follow"].forEach(function (k) { var v = !!on[k][c.dataset.id]; if (v !== c.classList.contains(k)) c.classList.toggle(k, v); });
+      var fb = c.querySelector(".follow-btn"); if (fb) fb.setAttribute("aria-pressed", String(c.classList.contains("follow")));
+    });
+  });
+})();
+// ==== v7.04 pages (end) ====
+</script>
 <script>
 // a species page's "Open in SnakeList" (snakelist.com/?sp=<id>): the checklist, searched for it
 (function () {

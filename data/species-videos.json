@@ -1,0 +1,1242 @@
+{
+ "_about": "Openly licensed videos of SnakeList species on Wikimedia Commons, one per species, written by tools/species_videos.py (rules in its header: CC0 / public domain / CC BY / CC BY-SA only, read from each file's own page; exactly one SnakeList species named in the file's categories, title or description; no dead, injured or prey-eating animals). The species page shows it in its Video block with the title, author, licence and a link to the file's Commons page. Checked 2026-12-12.",
+ "counts": {
+  "candidates": 129,
+  "species_with_video": 43,
+  "rejected": {
+   "licence": 7,
+   "ambiguous": 5,
+   "nomatch": 24,
+   "content": 27,
+   "format": 0,
+   "author": 0,
+   "review": 3
+  },
+  "licences": {
+   "CC BY-SA 4.0": 9,
+   "CC BY 3.0": 10,
+   "CC BY 2.0": 10,
+   "Public domain": 2,
+   "CC0": 2,
+   "CC BY-SA 3.0": 3,
+   "CC BY-SA 2.5": 1,
+   "CC BY-SA 2.0": 3,
+   "CC BY 4.0": 3
+  }
+ },
+ "videos": {
+  "ahaetulla-borealis": {
+   "title": "Green vine snake",
+   "file": "File:Green vine snake.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AGreen_vine_snake.webm",
+   "author": "Shiv's fotografia",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "A curious Green Vine Snake inspects the camera, as if on its own survey mission. This video was captured at Kerala, India",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Green_vine_snake.webm/960px-Green_vine_snake.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Green_vine_snake.webm/Green_vine_snake.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Ahaetulla borealis",
+    "Uploads by Shiv's fotografia"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "ahaetulla-nasuta": {
+   "title": "Green vine snake (Ahaetulla nasuta)",
+   "file": "File:Green vine snake (Ahaetulla nasuta).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AGreen_vine_snake_%28Ahaetulla_nasuta%29.webm",
+   "author": "rnjacobs",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Green vine snake (Ahaetulla nasuta) in Woodland Park Zoo, Seattle, USA",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Green_vine_snake_%28Ahaetulla_nasuta%29.webm/960px-Green_vine_snake_%28Ahaetulla_nasuta%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/74/Green_vine_snake_%28Ahaetulla_nasuta%29.webm/Green_vine_snake_%28Ahaetulla_nasuta%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Ahaetulla nasuta in zoos",
+    "Video display resolution 1920 x 1080",
+    "WebM videos",
+    "Videos of Colubridae"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "bitis-arietans": {
+   "title": "Puff adder puffing",
+   "file": "File:Puff adder puffing.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File%3APuff_adder_puffing.ogv",
+   "author": "Gouldingken",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description": "An African puff adder (Bitis arietans) demonstrates the characteristic puffing behavior for which it is named",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Puff_adder_puffing.ogv/960px-Puff_adder_puffing.ogv.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Puff_adder_puffing.ogv/Puff_adder_puffing.ogv.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Bitis arietans (video)",
+    "Videos of 2014",
+    "Animals of Greyton",
+    "Snakes of the Western Cape"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "boa-constrictor": {
+   "title": "Boa constrictor scondi den troncon seco, Parke Arikok, Santa Cruz Aruba 04",
+   "file": "File:Boa constrictor scondi den troncon seco, Parke Arikok, Santa Cruz Aruba 04.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABoa_constrictor_scondi_den_troncon_seco%2C_Parke_Arikok%2C_Santa_Cruz_Aruba_04.webm",
+   "author": "Ginelly.Q",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "description": "Boa constrictor hidden in the dry tree trunk, Arikok Park, Santa Cruz Aruba Boa constrictor verstopt in de droge boomstam, Arikok Park, Santa Cruz Aruba Boa constrictor escondida en el tronco seco, Parque Arikok, Santa Cruz Aruba",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Boa_constrictor_scondi_den_troncon_seco%2C_Parke_Arikok%2C_Santa_Cruz_Aruba_04.webm/960px-Boa_constrictor_scondi_den_troncon_seco%2C_Parke_Arikok%2C_Santa_Cruz_Aruba_04.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b5/Boa_constrictor_scondi_den_troncon_seco%2C_Parke_Arikok%2C_Santa_Cruz_Aruba_04.webm/Boa_constrictor_scondi_den_troncon_seco%2C_Parke_Arikok%2C_Santa_Cruz_Aruba_04.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Boa constrictor",
+    "Arikok National Park, Aruba",
+    "Reptiles of Aruba",
+    "Wikipedia on Aruba"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "boiga-cynodon": {
+   "title": "Dog-toothed cat snake (Boiga cynodon)",
+   "file": "File:Dog-toothed cat snake (Boiga cynodon).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADog-toothed_cat_snake_%28Boiga_cynodon%29.webm",
+   "author": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description": "Dog-toothed cat snake (Boiga cynodon) that is well over 2 m long, probably close to 2.5 m. Filmed in Mulu National Park, Sarawak, MALAYSIA",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Dog-toothed_cat_snake_%28Boiga_cynodon%29.webm/960px-Dog-toothed_cat_snake_%28Boiga_cynodon%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e7/Dog-toothed_cat_snake_%28Boiga_cynodon%29.webm/Dog-toothed_cat_snake_%28Boiga_cynodon%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Boiga cynodon",
+    "Video display resolution 1280 x 720",
+    "WebM videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "bungarus-fasciatus": {
+   "title": "Milking Banded Krait (Bungarus fasciatus) Venom, in Slow Motion",
+   "file": "File:Milking Banded Krait (Bungarus fasciatus) Venom, in Slow Motion.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMilking_Banded_Krait_%28Bungarus_fasciatus%29_Venom%2C_in_Slow_Motion.webm",
+   "author": "Joaquim Baeta",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "description": "A snake milker demonstrates the correct procedure of milking a banded krait (Bungarus fasciatus), with the process filmed in slow motion for better perspective of each step. This footage was shot for our documentary, \"Snake Milking: The Most Nerve-racking Aspect of Producing Antivenom,\" which is vie",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Milking_Banded_Krait_%28Bungarus_fasciatus%29_Venom%2C_in_Slow_Motion.webm/960px-Milking_Banded_Krait_%28Bungarus_fasciatus%29_Venom%2C_in_Slow_Motion.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/Milking_Banded_Krait_%28Bungarus_fasciatus%29_Venom%2C_in_Slow_Motion.webm/Milking_Banded_Krait_%28Bungarus_fasciatus%29_Venom%2C_in_Slow_Motion.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Serpentes",
+    "Snake milking",
+    "Slow motion videos of animals",
+    "Bungarus fasciatus"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "calloselasma-rhodostoma": {
+   "title": "Milking Adult Malayan Pit Viper (Calloselasma rhodostoma) Venom, in Slow Motion",
+   "file": "File:Milking Adult Malayan Pit Viper (Calloselasma rhodostoma) Venom, in Slow Motion.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMilking_Adult_Malayan_Pit_Viper_%28Calloselasma_rhodostoma%29_Venom%2C_in_Slow_Motion.webm",
+   "author": "Joaquim Baeta",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "description": "A snake milker demonstrates the correct procedure of milking a Malayan pit viper (Calloselasma rhodostoma), with the process filmed in slow motion for better perspective of each step. This footage was shot for our documentary, \"Snake Milking: The Most Nerve-racking Aspect of Producing Antivenom,\" wh",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Milking_Adult_Malayan_Pit_Viper_%28Calloselasma_rhodostoma%29_Venom%2C_in_Slow_Motion.webm/960px-Milking_Adult_Malayan_Pit_Viper_%28Calloselasma_rhodostoma%29_Venom%2C_in_Slow_Motion.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/Milking_Adult_Malayan_Pit_Viper_%28Calloselasma_rhodostoma%29_Venom%2C_in_Slow_Motion.webm/Milking_Adult_Malayan_Pit_Viper_%28Calloselasma_rhodostoma%29_Venom%2C_in_Slow_Motion.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Serpentes",
+    "Snake milking",
+    "Calloselasma",
+    "Calloselasma rhodostoma",
+    "Slow motion videos of animals"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "cerastes-vipera": {
+   "title": "Cerastes vipera",
+   "file": "File:Cerastes vipera.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACerastes_vipera.ogv",
+   "author": "User:Dawson",
+   "licence": "CC BY-SA 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "description": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Cerastes_vipera.ogv/960px-Cerastes_vipera.ogv.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Cerastes_vipera.ogv/Cerastes_vipera.ogv.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Cerastes vipera",
+    "Videos of Viperidae",
+    "Video display resolution 384 x 288"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "crotalus-horridus": {
+   "title": "Timber rattlesnake (Crotalus horridus) in Pennsylvania",
+   "file": "File:Timber rattlesnake (Crotalus horridus) in Pennsylvania.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATimber_rattlesnake_%28Crotalus_horridus%29_in_Pennsylvania.webm",
+   "author": "Richard Bonnett",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Timber rattlesnake (Crotalus horridus) in Pennsylvania, USA",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Timber_rattlesnake_%28Crotalus_horridus%29_in_Pennsylvania.webm/960px-Timber_rattlesnake_%28Crotalus_horridus%29_in_Pennsylvania.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/Timber_rattlesnake_%28Crotalus_horridus%29_in_Pennsylvania.webm/Timber_rattlesnake_%28Crotalus_horridus%29_in_Pennsylvania.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Crotalus horridus",
+    "Videos of animals of the United States",
+    "Videos of Viperidae"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "crotalus-oreganus": {
+   "title": "Snake on Yosemite Falls Trail",
+   "file": "File:Snake on Yosemite Falls Trail.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASnake_on_Yosemite_Falls_Trail.ogv",
+   "author": "mjmonty (Matt Montagne)",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Fantastic video of a particularly handsome Western Rattlesnake (Crotalus oreganus)! Location of sighting is on the Yosemite Falls Trail in Yosemite National Park, California. Grzechotnik z gatunku Crotalus oreganus sfilmowany na szlaku przy wodospadach Yosemite w Parku Narodowym Yosemite w Kaliforni",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Snake_on_Yosemite_Falls_Trail.ogv/960px-Snake_on_Yosemite_Falls_Trail.ogv.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/Snake_on_Yosemite_Falls_Trail.ogv/Snake_on_Yosemite_Falls_Trail.ogv.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Crotalus oreganus",
+    "Videos of Viperidae",
+    "Videos from California",
+    "Videos of 2010 from the United States",
+    "Yosemite Falls Trail"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "crotalus-ruber": {
+   "title": "Crotalus ruber male video",
+   "file": "File:Crotalus ruber male video.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACrotalus_ruber_male_video.ogv",
+   "author": "NickW557",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "Male Crotalus ruber rattling",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Crotalus_ruber_male_video.ogv/960px-Crotalus_ruber_male_video.ogv.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/Crotalus_ruber_male_video.ogv/Crotalus_ruber_male_video.ogv.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Crotalus ruber"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "elaphe-climacophora": {
+   "title": "Japanese rat snakes (Elaphe climacophora) mating",
+   "file": "File:Japanese rat snakes (Elaphe climacophora) mating.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJapanese_rat_snakes_%28Elaphe_climacophora%29_mating.webm",
+   "author": "The Nature Box",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "description": "Japanese rat snakes (Elaphe climacophora) mating. Filmed in The Institute for Nature Study, Shirokane-dai, Minato-ku, Tokyo, Japan, on 29 May 2016. 交尾を行っているアオダイショウ。東京都港区白金台の国立科学博物館附属自然教育園で撮影。2016年5月29日。 Kopulujące połozy japońskie (Elaphe climacophora) w Instytucie Badań nad Przyrodą (The Institute ",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Japanese_rat_snakes_%28Elaphe_climacophora%29_mating.webm/960px-Japanese_rat_snakes_%28Elaphe_climacophora%29_mating.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Japanese_rat_snakes_%28Elaphe_climacophora%29_mating.webm/Japanese_rat_snakes_%28Elaphe_climacophora%29_mating.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Elaphe climacophora in trees",
+    "Videos of Colubridae",
+    "Videos of 2016 from Japan",
+    "Video display resolution 1920 x 1080",
+    "WebM videos",
+    "2 snakes",
+    "Videos of nature of Tokyo",
+    "Videos of reptiles of Japan"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "elaphe-quatuorlineata": {
+   "title": "2023-08-18 ZOO LJUBLJANA SERPENTES Elaphe quatuorlineata PROGASTI GOŽ",
+   "file": "File:2023-08-18 ZOO LJUBLJANA SERPENTES Elaphe quatuorlineata PROGASTI GOŽ.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2023-08-18_ZOO_LJUBLJANA_SERPENTES_Elaphe_quatuorlineata_PROGASTI_GO%C5%BD.webm",
+   "author": "NaIzletuSi ™",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "2023-08-18 ZOO LJUBLJANA SERPENTES Elaphe quatuorlineata PROGASTI GOŽ",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Elaphe_quatuorlineata_PROGASTI_GO%C5%BD.webm/960px-2023-08-18_ZOO_LJUBLJANA_SERPENTES_Elaphe_quatuorlineata_PROGASTI_GO%C5%BD.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/31/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Elaphe_quatuorlineata_PROGASTI_GO%C5%BD.webm/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Elaphe_quatuorlineata_PROGASTI_GO%C5%BD.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Elaphe quatuorlineata",
+    "Reptiles in Ljubljana Zoo",
+    "Videos of reptiles of Ljubljana",
+    "Videos of 2023 from Slovenia",
+    "Videos of Ljubljana Zoo",
+    "Videos by NaIzletuSi",
+    "Uploaded with video2commons"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "gonyosoma-oxycephalum": {
+   "title": "Red-tailed green ratsnake (Gonyosoma oxycephalum)",
+   "file": "File:Red-tailed green ratsnake (Gonyosoma oxycephalum).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARed-tailed_green_ratsnake_%28Gonyosoma_oxycephalum%29.webm",
+   "author": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description": "Red-tailed green ratsnake (Gonyosoma oxycephalum) on the handrail. Filmed in Mulu National Park, Sarawak, MALAYSIA",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Red-tailed_green_ratsnake_%28Gonyosoma_oxycephalum%29.webm/960px-Red-tailed_green_ratsnake_%28Gonyosoma_oxycephalum%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/Red-tailed_green_ratsnake_%28Gonyosoma_oxycephalum%29.webm/Red-tailed_green_ratsnake_%28Gonyosoma_oxycephalum%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Gonyosoma oxycephalum"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "hemorrhois-nummifer": {
+   "title": "SnakeMovement",
+   "file": "File:SnakeMovement.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASnakeMovement.ogv",
+   "author": "יעקב",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "Snake movement in Jerusalem area, Israel. זעמן מטבעות, Asian racer (Hemorrhois nummifer or Coluber nummifer)",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SnakeMovement.ogv/960px-SnakeMovement.ogv.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/SnakeMovement.ogv/SnakeMovement.ogv.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "description",
+   "categories": [
+    "Coluber nummifer in Palestine",
+    "Videos of 2007",
+    "Videos from Israel",
+    "Videos of Colubridae",
+    "Video display resolution 640 x 480",
+    "Ogv videos",
+    "Snakes of Israel"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "heterodon-nasicus": {
+   "title": "2023-08-18 ZOO LJUBLJANA SERPENTES Heterodon nasicus ZAHODNI ŠILONOSI GOŽ 2",
+   "file": "File:2023-08-18 ZOO LJUBLJANA SERPENTES Heterodon nasicus ZAHODNI ŠILONOSI GOŽ 2.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2023-08-18_ZOO_LJUBLJANA_SERPENTES_Heterodon_nasicus_ZAHODNI_%C5%A0ILONOSI_GO%C5%BD_2.webm",
+   "author": "NaIzletuSi ™",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "2023-08-18 ZOO LJUBLJANA SERPENTES Heterodon nasicus ZAHODNI ŠILONOSI GOŽ",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Heterodon_nasicus_ZAHODNI_%C5%A0ILONOSI_GO%C5%BD_2.webm/960px-2023-08-18_ZOO_LJUBLJANA_SERPENTES_Heterodon_nasicus_ZAHODNI_%C5%A0ILONOSI_GO%C5%BD_2.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/37/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Heterodon_nasicus_ZAHODNI_%C5%A0ILONOSI_GO%C5%BD_2.webm/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Heterodon_nasicus_ZAHODNI_%C5%A0ILONOSI_GO%C5%BD_2.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Heterodon nasicus in zoos",
+    "Reptiles in Ljubljana Zoo",
+    "Videos of reptiles of Ljubljana",
+    "Videos of 2023 from Slovenia",
+    "Videos of Ljubljana Zoo",
+    "Videos by NaIzletuSi",
+    "Uploaded with video2commons"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "hierophis-viridiflavus": {
+   "title": "Hierophis viridiflavus-2012-10-16",
+   "file": "File:Hierophis viridiflavus-2012-10-16.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AHierophis_viridiflavus-2012-10-16.webm",
+   "author": "Pristurus",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description": "Green whip snake or western whip snake (Hierophis viridiflavus) filmed at San Vincenzo, Tuscany, Italy. Hierophis viridiflavus gefilmt bei San Vincenzo, Toskana, Italien",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Hierophis_viridiflavus-2012-10-16.webm/960px-Hierophis_viridiflavus-2012-10-16.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/00/Hierophis_viridiflavus-2012-10-16.webm/Hierophis_viridiflavus-2012-10-16.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Video display resolution 1280 x 720",
+    "Videos created by User:Pristurus",
+    "Videos of 2012 from Italy",
+    "Videos of Colubridae",
+    "Hierophis viridiflavus in Italy",
+    "WebM videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "lampropeltis-ruthveni": {
+   "title": "Lampropeltis ruthveni - Ruthvens Königsnatter Paarungsvorspiel",
+   "file": "File:Lampropeltis ruthveni - Ruthvens Königsnatter Paarungsvorspiel.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File%3ALampropeltis_ruthveni_-_Ruthvens_K%C3%B6nigsnatter_Paarungsvorspiel.ogv",
+   "author": "5snake5",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "description": "Ruthvens Königsnatter (Lampropeltis ruthveni) beim Paarungsvorspiel. The mating foreplay of Ruthven's kingsnake (Lampropeltis ruthveni)",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Lampropeltis_ruthveni_-_Ruthvens_K%C3%B6nigsnatter_Paarungsvorspiel.ogv/960px-Lampropeltis_ruthveni_-_Ruthvens_K%C3%B6nigsnatter_Paarungsvorspiel.ogv.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6a/Lampropeltis_ruthveni_-_Ruthvens_K%C3%B6nigsnatter_Paarungsvorspiel.ogv/Lampropeltis_ruthveni_-_Ruthvens_K%C3%B6nigsnatter_Paarungsvorspiel.ogv.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Lampropeltis ruthveni"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "laticauda-colubrina": {
+   "title": "Colubrine sea krait (Laticauda colubrina)",
+   "file": "File:Colubrine sea krait (Laticauda colubrina).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AColubrine_sea_krait_%28Laticauda_colubrina%29.webm",
+   "author": "operation blue",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "Colubrine sea krait (Laticauda colubrina) filmed on Samal Island in Davao, Philippines. In this video, the original material has been stabilised",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Colubrine_sea_krait_%28Laticauda_colubrina%29.webm/960px-Colubrine_sea_krait_%28Laticauda_colubrina%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Colubrine_sea_krait_%28Laticauda_colubrina%29.webm/Colubrine_sea_krait_%28Laticauda_colubrina%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Laticauda colubrina",
+    "Video display resolution 1920 x 1080",
+    "WebM videos",
+    "Videos of Elapidae",
+    "Laticauda colubrina in the Philippines"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "malpolon-insignitus": {
+   "title": "Eastern Montpellier Snake (Malpolon insignitus fuscus) probably",
+   "file": "File:Eastern Montpellier Snake (Malpolon insignitus fuscus) probably.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AEastern_Montpellier_Snake_%28Malpolon_insignitus_fuscus%29_probably.webm",
+   "author": "https://www.flickr.com/photos/gails_pictures/",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Hacavan Garni Campo. Armenia",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Eastern_Montpellier_Snake_%28Malpolon_insignitus_fuscus%29_probably.webm/960px-Eastern_Montpellier_Snake_%28Malpolon_insignitus_fuscus%29_probably.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/74/Eastern_Montpellier_Snake_%28Malpolon_insignitus_fuscus%29_probably.webm/Eastern_Montpellier_Snake_%28Malpolon_insignitus_fuscus%29_probably.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Uploaded with video2commons",
+    "Malpolon insignitus",
+    "Nature of Armenia",
+    "Videos by Gailhampshire"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "morelia-spilota": {
+   "title": "2023-08-18 ZOO LJUBLJANA SERPENTES Morelia spilota AVSTRALSKI PITON",
+   "file": "File:2023-08-18 ZOO LJUBLJANA SERPENTES Morelia spilota AVSTRALSKI PITON.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2023-08-18_ZOO_LJUBLJANA_SERPENTES_Morelia_spilota_AVSTRALSKI_PITON.webm",
+   "author": "NaIzletuSi ™",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "2023-08-18 ZOO LJUBLJANA SERPENTES Morelia spilota AVSTRALSKI PITON",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Morelia_spilota_AVSTRALSKI_PITON.webm/960px-2023-08-18_ZOO_LJUBLJANA_SERPENTES_Morelia_spilota_AVSTRALSKI_PITON.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4d/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Morelia_spilota_AVSTRALSKI_PITON.webm/2023-08-18_ZOO_LJUBLJANA_SERPENTES_Morelia_spilota_AVSTRALSKI_PITON.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Morelia spilota",
+    "Reptiles in Ljubljana Zoo",
+    "Videos of reptiles of Ljubljana",
+    "Videos of 2023 from Slovenia",
+    "Videos of Ljubljana Zoo",
+    "Videos by NaIzletuSi",
+    "Uploaded with video2commons"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "naja-sputatrix": {
+   "title": "Demonstration of how to respond to an encounter with a spitting cobra (Naja sputatrix)",
+   "file": "File:Demonstration of how to respond to an encounter with a spitting cobra (Naja sputatrix).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADemonstration_of_how_to_respond_to_an_encounter_with_a_spitting_cobra_%28Naja_sputatrix%29.webm",
+   "author": "Joaquim Baeta",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "A professional snake handler demonstrates how to behave when you encounter an aggressive Javan spitting cobra (Naja sputatrix), or any snake in general. One must stay as calm as possible, protect their eyes and face at all times, and then encourage the snake to move into any type of lidded container",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Demonstration_of_how_to_respond_to_an_encounter_with_a_spitting_cobra_%28Naja_sputatrix%29.webm/960px-Demonstration_of_how_to_respond_to_an_encounter_with_a_spitting_cobra_%28Naja_sputatrix%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/Demonstration_of_how_to_respond_to_an_encounter_with_a_spitting_cobra_%28Naja_sputatrix%29.webm/Demonstration_of_how_to_respond_to_an_encounter_with_a_spitting_cobra_%28Naja_sputatrix%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Naja sputatrix"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "natrix-helvetica": {
+   "title": "16-Barred grass snake-nX-a61",
+   "file": "File:16-Barred grass snake-nX-a61.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3A16-Barred_grass_snake-nX-a61.webm",
+   "author": "PsamatheM",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "Barred grass snake (Natrix helvetica) in East Anglia, UK. Recorded in dry ditch with hedgerow either side",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/16-Barred_grass_snake-nX-a61.webm/960px-16-Barred_grass_snake-nX-a61.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/37/16-Barred_grass_snake-nX-a61.webm/16-Barred_grass_snake-nX-a61.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Natrix helvetica in England",
+    "Videos of Colubridae",
+    "Videos of reptiles of the United Kingdom",
+    "Videos by No(0)GoodNamesLeft"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "natrix-maura": {
+   "title": "Viperine snake (Natrix maura) in Spain",
+   "file": "File:Viperine snake (Natrix maura) in Spain.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AViperine_snake_%28Natrix_maura%29_in_Spain.webm",
+   "author": "gailhampshire",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Viperine snake (Natrix maura) in Aljipe, Cadiz Province, Andalucia, Spain",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Viperine_snake_%28Natrix_maura%29_in_Spain.webm/960px-Viperine_snake_%28Natrix_maura%29_in_Spain.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/Viperine_snake_%28Natrix_maura%29_in_Spain.webm/Viperine_snake_%28Natrix_maura%29_in_Spain.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Uploaded with video2commons",
+    "Natrix maura",
+    "Reptiles of Andalusia",
+    "Videos by Gailhampshire"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "natrix-natrix": {
+   "title": "Grass snake (Natrix natrix) swimming",
+   "file": "File:Grass snake (Natrix natrix) swimming.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AGrass_snake_%28Natrix_natrix%29_swimming.webm",
+   "author": "Bernhard Thiel",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "Grass snake (Natrix natrix) swimming in May 2012 in Lake Neusiedl (Neusiedlersee) in Austria In this video, sections of the original material have been removed and it has been stabilised",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Grass_snake_%28Natrix_natrix%29_swimming.webm/960px-Grass_snake_%28Natrix_natrix%29_swimming.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Grass_snake_%28Natrix_natrix%29_swimming.webm/Grass_snake_%28Natrix_natrix%29_swimming.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Videos of Natrix natrix",
+    "Natrix natrix swimming",
+    "Video display resolution 1920 x 1080",
+    "WebM videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "natrix-tessellata": {
+   "title": "Dice snake (Natrix tessellata) hiding beneath a rock underwater",
+   "file": "File:Dice snake (Natrix tessellata) hiding beneath a rock underwater.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADice_snake_%28Natrix_tessellata%29_hiding_beneath_a_rock_underwater.webm",
+   "author": "Liquid Art",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "Dice snake (Natrix tessellata) hiding beneath a rock underwater at the confluence of Tara and Piva rivers in Montenegro",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Dice_snake_%28Natrix_tessellata%29_hiding_beneath_a_rock_underwater.webm/960px-Dice_snake_%28Natrix_tessellata%29_hiding_beneath_a_rock_underwater.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/Dice_snake_%28Natrix_tessellata%29_hiding_beneath_a_rock_underwater.webm/Dice_snake_%28Natrix_tessellata%29_hiding_beneath_a_rock_underwater.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Tara River",
+    "Piva River",
+    "Drina River",
+    "Natrix tessellata",
+    "Animals in water",
+    "Freshwater underwater photographs of nature",
+    "Video display resolution 1920 x 1080",
+    "WebM videos",
+    "Underwater images of the Drina river",
+    "Videos of Colubridae",
+    "Videos without audio",
+    "Underwater videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "nerodia-erythrogaster": {
+   "title": "Copper-bellied Water Snake (Nerodia erythrogaster)",
+   "file": "File:Copper-bellied Water Snake (Nerodia erythrogaster).ogv",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACopper-bellied_Water_Snake_%28Nerodia_erythrogaster%29.ogv",
+   "author": "U.S. Fish and Wildlife Service National Conservation Training Center",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "description": "Copper-bellied Water Snake (Nerodia erythrogaster) filmed in Muscatatuck National Wildlife Refuge, Indiana, USA",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Copper-bellied_Water_Snake_%28Nerodia_erythrogaster%29.ogv/960px-Copper-bellied_Water_Snake_%28Nerodia_erythrogaster%29.ogv.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/49/Copper-bellied_Water_Snake_%28Nerodia_erythrogaster%29.ogv/Copper-bellied_Water_Snake_%28Nerodia_erythrogaster%29.ogv.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Nerodia erythrogaster",
+    "National Conservation Training Center videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "nerodia-sipedon": {
+   "title": "Northern water snake (Nerodia sipedon) in June",
+   "file": "File:Northern water snake (Nerodia sipedon) in June.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ANorthern_water_snake_%28Nerodia_sipedon%29_in_June.webm",
+   "author": "The_Gut",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Northern water snake (Nerodia sipedon)",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Northern_water_snake_%28Nerodia_sipedon%29_in_June.webm/960px-Northern_water_snake_%28Nerodia_sipedon%29_in_June.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bd/Northern_water_snake_%28Nerodia_sipedon%29_in_June.webm/Northern_water_snake_%28Nerodia_sipedon%29_in_June.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Nerodia sipedon",
+    "Video display resolution 640 x 480",
+    "WebM videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "ophiophagus-hannah": {
+   "title": "King Cobra (Ophiophagus hannah) crossing a path in the afternoon in Singapore's Sungei Buloh Wetland Reserve (May 27, 2023)",
+   "file": "File:King Cobra (Ophiophagus hannah) crossing a path in the afternoon in Singapore's Sungei Buloh Wetland Reserve (May 27, 2023).ogg",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKing_Cobra_%28Ophiophagus_hannah%29_crossing_a_path_in_the_afternoon_in_Singapore%27s_Sungei_Buloh_Wetland_Reserve_%28May_27%2C_2023%29.ogg",
+   "author": "Jason Quinn",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "A King Cobra (Ophiophagus hannah) crossing a path in the afternoon in Singapore's Sungei Buloh Wetland Reserve (May 27, 2023). The snake is about 2.3 meters long",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/King_Cobra_%28Ophiophagus_hannah%29_crossing_a_path_in_the_afternoon_in_Singapore%27s_Sungei_Buloh_Wetland_Reserve_%28May_27%2C_2023%29.ogg/960px-King_Cobra_%28Ophiophagus_hannah%29_crossing_a_path_in_the_afternoon_in_Singapore%27s_Sungei_Buloh_Wetland_Reserve_%28May_27%2C_2023%29.ogg.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/69/King_Cobra_%28Ophiophagus_hannah%29_crossing_a_path_in_the_afternoon_in_Singapore%27s_Sungei_Buloh_Wetland_Reserve_%28May_27%2C_2023%29.ogg/King_Cobra_%28Ophiophagus_hannah%29_crossing_a_path_in_the_afternoon_in_Singapore%27s_Sungei_Buloh_Wetland_Reserve_%28May_27%2C_2023%29.ogg.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Ophiophagus hannah"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "pantherophis-alleghaniensis": {
+   "title": "Eastern ratsnake (Pantherophis alleghaniensis)",
+   "file": "File:Eastern ratsnake (Pantherophis alleghaniensis).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AEastern_ratsnake_%28Pantherophis_alleghaniensis%29.webm",
+   "author": "Kid Cowboy",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description": "Eastern ratsnake (Pantherophis alleghaniensis) in Graham, North Carolina, United States",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Eastern_ratsnake_%28Pantherophis_alleghaniensis%29.webm/960px-Eastern_ratsnake_%28Pantherophis_alleghaniensis%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d9/Eastern_ratsnake_%28Pantherophis_alleghaniensis%29.webm/Eastern_ratsnake_%28Pantherophis_alleghaniensis%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Pantherophis alleghaniensis",
+    "Video display resolution 640 x 480",
+    "WebM videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "pantherophis-obsoletus": {
+   "title": "Black Rat Snake (Elaphe obsoleta)",
+   "file": "File:Black Rat Snake (Elaphe obsoleta).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABlack_Rat_Snake_%28Elaphe_obsoleta%29.webm",
+   "author": "U.S. Fish and Wildlife Service, National Conservation Training Center (USFWS/NCTC)",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "description": "Black Rat Snake (Elaphe obsoleta). Filmed in the U.S.A. No audio",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Black_Rat_Snake_%28Elaphe_obsoleta%29.webm/960px-Black_Rat_Snake_%28Elaphe_obsoleta%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/68/Black_Rat_Snake_%28Elaphe_obsoleta%29.webm/Black_Rat_Snake_%28Elaphe_obsoleta%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Pantherophis obsoletus",
+    "Video display resolution 1920 x 1080",
+    "WebM videos",
+    "National Conservation Training Center videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "pituophis-catenifer": {
+   "title": "Pacific gopher snake (Pituophis catenifer catenifer)",
+   "file": "File:Pacific gopher snake (Pituophis catenifer catenifer).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3APacific_gopher_snake_%28Pituophis_catenifer_catenifer%29.webm",
+   "author": "Martin Jambon",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Pacific gopher snake (Pituophis catenifer catenifer) in Pearson-Arastradero Preserve, Palo Alto, California, USA",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Pacific_gopher_snake_%28Pituophis_catenifer_catenifer%29.webm/960px-Pacific_gopher_snake_%28Pituophis_catenifer_catenifer%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a2/Pacific_gopher_snake_%28Pituophis_catenifer_catenifer%29.webm/Pacific_gopher_snake_%28Pituophis_catenifer_catenifer%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Pituophis catenifer catenifer",
+    "Video display resolution 1280 x 720",
+    "WebM videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "pseudonaja-textilis": {
+   "title": "Eastern Brown Snake (Pseudonaja textilis) compilation",
+   "file": "File:Eastern Brown Snake (Pseudonaja textilis) compilation.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AEastern_Brown_Snake_%28Pseudonaja_textilis%29_compilation.webm",
+   "author": "victoriannatives7558",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "Eastern Brown Snake (Pseudonaja textilis) compilation",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Eastern_Brown_Snake_%28Pseudonaja_textilis%29_compilation.webm/960px-Eastern_Brown_Snake_%28Pseudonaja_textilis%29_compilation.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dd/Eastern_Brown_Snake_%28Pseudonaja_textilis%29_compilation.webm/Eastern_Brown_Snake_%28Pseudonaja_textilis%29_compilation.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Pseudonaja textilis"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "ptyas-mucosa": {
+   "title": "Rat snake swimming",
+   "file": "File:Rat snake swimming.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARat_snake_swimming.webm",
+   "author": "Vis M",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "rat snake swimming",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Rat_snake_swimming.webm/960px-Rat_snake_swimming.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/Rat_snake_swimming.webm/Rat_snake_swimming.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Uploaded with video2commons",
+    "Videos of Serpentes",
+    "Ptyas mucosa"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "python-bivittatus": {
+   "title": "Burmesepython-tobudobutsuen-2012",
+   "file": "File:Burmesepython-tobudobutsuen-2012.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABurmesepython-tobudobutsuen-2012.ogv",
+   "author": "Nesnad",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description": "ビルマニシキヘビ （学名: Python molurus bivittatus） Burmese python (Python bivittatus) (in Japan)",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Burmesepython-tobudobutsuen-2012.ogv/960px-Burmesepython-tobudobutsuen-2012.ogv.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Burmesepython-tobudobutsuen-2012.ogv/Burmesepython-tobudobutsuen-2012.ogv.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Python bivittatus",
+    "Video display resolution 1920 x 1080",
+    "Ogv videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "python-regius": {
+   "title": "Ball python (Python regius) in a zoo",
+   "file": "File:Ball python (Python regius) in a zoo.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABall_python_%28Python_regius%29_in_a_zoo.webm",
+   "author": "Trevor Zoo at Millbrook School",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "Ball python (Python regius Shaw, 1802) at Trevor Zoo, Millbrook School, Millbrook, New York, USA. In this video, the original material has been muted and trimmed",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Ball_python_%28Python_regius%29_in_a_zoo.webm/960px-Ball_python_%28Python_regius%29_in_a_zoo.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/Ball_python_%28Python_regius%29_in_a_zoo.webm/Ball_python_%28Python_regius%29_in_a_zoo.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Python regius",
+    "Python in zoos",
+    "Snakes of the United States",
+    "Reptiles in zoos in the United States",
+    "Millbrook, New York",
+    "Videos of Pythonidae",
+    "Video display resolution 1920 x 1080",
+    "WebM videos"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "salvadora-hexalepis": {
+   "title": "Western patch-nosed snake",
+   "file": "File:Western patch-nosed snake.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AWestern_patch-nosed_snake.webm",
+   "author": "Grand Canyon National Park",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Western patch-nosed snake (Salvadora hexalepis) feeling threatened",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Western_patch-nosed_snake.webm/960px-Western_patch-nosed_snake.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d3/Western_patch-nosed_snake.webm/Western_patch-nosed_snake.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Salvadora hexalepis",
+    "Files from Grand Canyon NPS Flickr stream"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "thamnophis-cyrtopsis": {
+   "title": "Blackneck garter snake (Thamnophis cyrtopsis)",
+   "file": "File:Blackneck garter snake (Thamnophis cyrtopsis).webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABlackneck_garter_snake_%28Thamnophis_cyrtopsis%29.webm",
+   "author": "Katja Schulz",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Blackneck garter snake (Thamnophis cyrtopsis) filmed in Molino Basin, Santa Catalina Mountains, Pima County, Arizona, USA. 20 September 2008",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Blackneck_garter_snake_%28Thamnophis_cyrtopsis%29.webm/960px-Blackneck_garter_snake_%28Thamnophis_cyrtopsis%29.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/Blackneck_garter_snake_%28Thamnophis_cyrtopsis%29.webm/Blackneck_garter_snake_%28Thamnophis_cyrtopsis%29.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Thamnophis cyrtopsis",
+    "Photographs by Katja Schulz",
+    "Videos from Flickr",
+    "Video display resolution 640 x 480",
+    "WebM videos",
+    "Animals of Molino Basin",
+    "Reptiles of Coronado National Forest",
+    "Videos of animals of the United States",
+    "Videos of Colubridae"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "thamnophis-sirtalis": {
+   "title": "Angry Eastern Garter Snake",
+   "file": "File:Angry Eastern Garter Snake.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAngry_Eastern_Garter_Snake.webm",
+   "author": "Roger McKee",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "Angry Eastern Garter Snake (Thamnophis sirtalis sirtalis) filmed in Lion's Head, Salisbury, Connecticut, USA. In this video, the audio has been removed from the original material and it has been stabilised",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Angry_Eastern_Garter_Snake.webm/960px-Angry_Eastern_Garter_Snake.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e5/Angry_Eastern_Garter_Snake.webm/Angry_Eastern_Garter_Snake.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Thamnophis sirtalis sirtalis",
+    "Thamnophis sirtalis in the United States",
+    "Video display resolution 1920 x 1080",
+    "Videos of Serpentes",
+    "WebM videos",
+    "Videos without audio"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "vipera-ammodytes": {
+   "title": "2023-02-17 ZOO LJUBLJANA SERPENTES Vipera ammodytes MODRAS 2",
+   "file": "File:2023-02-17 ZOO LJUBLJANA SERPENTES Vipera ammodytes MODRAS 2.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2023-02-17_ZOO_LJUBLJANA_SERPENTES_Vipera_ammodytes_MODRAS_2.webm",
+   "author": "NaIzletuSi ™",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "description": "2023-02-17 ZOO LJUBLJANA SERPENTES Vipera ammodytes MODRAS",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/2023-02-17_ZOO_LJUBLJANA_SERPENTES_Vipera_ammodytes_MODRAS_2.webm/960px-2023-02-17_ZOO_LJUBLJANA_SERPENTES_Vipera_ammodytes_MODRAS_2.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dc/2023-02-17_ZOO_LJUBLJANA_SERPENTES_Vipera_ammodytes_MODRAS_2.webm/2023-02-17_ZOO_LJUBLJANA_SERPENTES_Vipera_ammodytes_MODRAS_2.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Vipera ammodytes in Slovenia",
+    "Reptiles in Ljubljana Zoo",
+    "Videos of reptiles of Ljubljana",
+    "Videos of 2023 from Slovenia",
+    "Videos of Ljubljana Zoo",
+    "Videos by NaIzletuSi",
+    "Uploaded with video2commons"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "vipera-berus": {
+   "title": "Adder . Hen snake. Vipera berus video",
+   "file": "File:Adder . Hen snake. Vipera berus video.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAdder_._Hen_snake._Vipera_berus_video.webm",
+   "author": "https://www.flickr.com/photos/gails_pictures/",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description": "Biggest Adder I have ever seen, I just avoided stepping backwards on to it, Cors Caron NNR, Tregaron, Wales, SN691624",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Adder_._Hen_snake._Vipera_berus_video.webm/960px-Adder_._Hen_snake._Vipera_berus_video.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/Adder_._Hen_snake._Vipera_berus_video.webm/Adder_._Hen_snake._Vipera_berus_video.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Uploaded with video2commons",
+    "Videos of Vipera berus",
+    "Videos by Gailhampshire"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "vipera-renardi": {
+   "title": "Гадюка",
+   "file": "File:Гадюка.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3A%D0%93%D0%B0%D0%B4%D1%8E%D0%BA%D0%B0.webm",
+   "author": "Сергій Марков",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "Vipera renardi in the Samara forest, Dnipropetrovsk Oblast, Ukraine Víbora renardi (Vipera renardi) en el bosque de Samara, Óblast de Dnipropetrovsk, Ucrania. Гадюка степова (Vipera renardi) в Самарському лісі krainianNaturalHeritageSite Une Vipère des steppes (Vipera renardi) dans la forêt de Samar",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/%D0%93%D0%B0%D0%B4%D1%8E%D0%BA%D0%B0.webm/960px-%D0%93%D0%B0%D0%B4%D1%8E%D0%BA%D0%B0.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/%D0%93%D0%B0%D0%B4%D1%8E%D0%BA%D0%B0.webm/%D0%93%D0%B0%D0%B4%D1%8E%D0%BA%D0%B0.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Wiki Loves Earth Ukraine 2020 - Quality",
+    "Videos from Dnipropetrovsk Oblast",
+    "Uploaded via Campaign:wle-ua",
+    "Vipera renardi in Ukraine",
+    "Reptiles of Dnipropetrovsk Oblast",
+    "Files with Ukrainian file names"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  },
+  "xenochrophis-vittatus": {
+   "title": "\"+arya+\" Xenochrophis vittatus - Pilangsari 2019",
+   "file": "File:\"+arya+\" Xenochrophis vittatus - Pilangsari 2019.webm",
+   "page": "https://commons.wikimedia.org/wiki/File%3A%22%2Barya%2B%22_Xenochrophis_vittatus_-_Pilangsari_2019.webm",
+   "author": "Aris riyanto",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "description": "Xenochrophis vittatus",
+   "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/%22%2Barya%2B%22_Xenochrophis_vittatus_-_Pilangsari_2019.webm/960px-%22%2Barya%2B%22_Xenochrophis_vittatus_-_Pilangsari_2019.webm.jpg",
+   "w": 16,
+   "h": 9,
+   "sources": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/%22%2Barya%2B%22_Xenochrophis_vittatus_-_Pilangsari_2019.webm/%22%2Barya%2B%22_Xenochrophis_vittatus_-_Pilangsari_2019.webm.360p.vp9.webm",
+     "type": "video/webm",
+     "h": 360
+    }
+   ],
+   "matched_by": "category",
+   "categories": [
+    "Xenochrophis vittatus"
+   ],
+   "media_checked": false,
+   "checked": "2026-12-12"
+  }
+ }
+}
