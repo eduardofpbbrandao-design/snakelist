@@ -55,7 +55,8 @@ const CR = (p, sel) => p.evaluate((sel) => {
     ok(tops.length === 2 && tops.every((x) => x === tops[0]), t + 'every journal card\'s photo starts at the top of its card ' + JSON.stringify(tops));
     const tiles = await p.evaluate(() => [...document.querySelectorAll('.sj-stats .sj-stat')].filter((e) => e.offsetParent).length);
     ok(tiles === (w <= 760 ? 3 : 5), t + tiles + ' number tiles in one row');
-    ok(/with photos/.test(await p.evaluate(() => [...document.querySelectorAll('.sj-facts span')].filter((e) => e.offsetParent).map((e) => e.innerText).join(' '))) === (w <= 760), t + '"with photos" is in the Status line only where its tile is hidden');
+    { const fx = await p.evaluate(() => [...document.querySelectorAll('.sj-facts span')].filter((e) => e.offsetParent).map((e) => e.innerText).join(' ')); // (v7.02: the tiles are Outings, Snakes, Species, Countries, Need an ID - phones show the first 3)
+      ok(/needs ID/.test(fx) && /countr/i.test(fx), t + 'the numbers of the hidden tiles (countries, needs ID) are still in the lines under the tiles'); }
     await p.evaluate(() => window.SL_SJ.add()); await p.waitForTimeout(800);
     const save = await CR(p, '#sj-f-save');
     ok(save >= 4.5, t + 'Save sighting words ' + save + ':1');
