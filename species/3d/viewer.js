@@ -8,7 +8,7 @@
 let THREE = null;
 // v4.80: the realistic scenery (trees, 3D leaf litter, rocks, sky) lives in nature.js
 import * as NATURE from './nature.js?r=630'; // (a new name whenever these change, so no browser keeps an old copy)
-import * as EXTRA from './extras.js?r=679'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
+import * as EXTRA from './extras.js?r=705'; // v4.81: Slither, See it eat, See eye shield, Anatomy, photo/map beside the model
 import * as DAYNIGHT from './daynight.js?r=652'; // v6.14: Day / Night (and the plugin hooks "See the spot", spot.js, uses)
 export function useThree(t) { THREE = t; }
 // v6.13: Array .at() for iPads on iPadOS 15.0-15.3 (it came in 15.4); the species pages load this without SnakeList's own copy
@@ -3318,13 +3318,21 @@ function buildScene(ctx, P, F, body, poseInfo, seed, quality) {
     ctx.natureReady = typeof requestAnimationFrame === 'function' ? new Promise((res) => requestAnimationFrame(() => setTimeout(() => { try { runNature(); } finally { res(); } }, 0))) : (runNature(), Promise.resolve());
   }
   if (S.water === 'sea') {
-    const wm = new THREE.MeshPhysicalMaterial({ color: '#1f4e63', roughness: 0.12, metalness: 0, transparent: true, opacity: 0.82, normalMap: waterNormal(seed), normalScale: new THREE.Vector2(0.35, 0.35) });
-    wm.normalMap.repeat.set(groundR * 2 / 2.4, groundR * 2 / 2.4); // v5.50: ripples at their real size (repeating every 2.4 m)
-    const wg = new THREE.RingGeometry(0, groundR, 96, quality === 'low' ? 18 : 40); wg.rotateX(-Math.PI / 2);
+    // v7.05 3d-scene: the yellow-bellied sea snake lives far out at sea (pelagic), drifting in the slicks where currents gather
+    // floating weed and debris (Kropach 1975, in Dunson ed. "The Biology of Sea Snakes"; Reptile Database: Hydrophis platurus):
+    // deep blue open water with no sea floor in sight - not the shallow reef the coastal sea snakes get
+    const pel = P.scene.flavor === 'pelagic';
+    const wm = new THREE.MeshPhysicalMaterial({ color: pel ? '#123f5a' : '#1f4e63', roughness: 0.12, metalness: 0, transparent: true, opacity: 0.82, normalMap: waterNormal(seed), normalScale: new THREE.Vector2(0.35, 0.35) });
+    { const wR = pel ? farR * 0.95 : groundR; wm.normalMap.repeat.set(wR * 2 / 2.4, wR * 2 / 2.4); } // (v7.05 3d-scene: the ripples keep their real size on the wider open sea) // v5.50: ripples at their real size (repeating every 2.4 m)
+    const wg = new THREE.RingGeometry(0, pel ? farR * 0.95 : groundR, 96, quality === 'low' ? 18 : 40); wg.rotateX(-Math.PI / 2); /* v7.05 3d-scene: the open sea runs to the horizon */
     const water = new THREE.Mesh(wg, wm); water.position.y = poseInfo.seaLevel; water.receiveShadow = true; water.renderOrder = 2; scene.add(water);
     if (NATURE.water) NATURE.water(THREE, water, { swell: 0.006, calmR: Rb * 1.1, drift: 0.035 }); // v5.73: a gentle swell and moving ripples on the sea
     // v5.93: the sea floor shows through the clear water: pale sand about 1.3 m down with heads of coral and rock, blue-green
     // with depth (it used to be one flat dark disc)
+    if (pel) { // (v7.05 3d-scene) the deep: a dark blue floor far below gives the water its colour; no sand, no coral
+      const dG = new THREE.CircleGeometry(farR, 48); dG.rotateX(-Math.PI / 2); const dM = new THREE.MeshBasicMaterial({ color: '#0b2f45' });
+      const dp = new THREE.Mesh(dG, dM); dp.position.y = -9; scene.add(dp); ctx.track(dG); ctx.track(dM); wm.opacity = 0.9;
+    } else {
     const bedT = groundTexture('sand', seed + 5, quality !== 'low'); bedT.repeat.set((groundR * 2) / 1.0, (groundR * 2) / 1.0);
     const bedM = new THREE.MeshStandardMaterial({ map: bedT, color: '#8f9c8e', roughness: 1, metalness: 0 }); // (tinted blue-green: the water over it takes the red out of the light; v6.26: less - the water above already tints it, and twice over it came out a flat cartoon blue)
     const bedG = new THREE.CircleGeometry(groundR, 64); bedG.rotateX(-Math.PI / 2);
@@ -3334,13 +3342,14 @@ function buildScene(ctx, P, F, body, poseInfo, seed, quality) {
     if (NATURE.groundDetail) { NATURE.groundDetail(THREE, bedM, 'sand', ctx, { near: 2.5, far: 14 }); if (bedM.userData.caustics) bedM.userData.caustics(water.position.y, 1.3); }
     // (v6.26: real reef colours - pale coral heads, ochre and grey rubble, dark rock with a little green growth - only slightly
     // shaded by the water, and lying flatter: they were all mixed 40% with blue, a scatter of cartoon-blue pebbles)
-    const corals = ['#b3a283', '#9c8b6c', '#857659', '#6c6452', '#a89a7c', '#5f5d4c', '#8d8a6a', '#c2b394'], blue = new THREE.Color('#566f68'), cg = [rockGeometry(seed + 41, 3), rockGeometry(seed + 42, 3)], cm = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, color: '#ffffff' });
+    const corals = ['#b3a283', '#9c8b6c', '#857659', '#6c6452', '#a89a7c', '#5f5d4c', '#8d8a6a', '#c2b394', '#a2806a', '#8a7a86', '#6f7a5a', '#b08f6a'], /* v7.05 3d-scene: + tan brain coral, muted purple, olive-green growth */ blue = new THREE.Color('#566f68'), cg = [rockGeometry(seed + 41, 3), rockGeometry(seed + 42, 3)], cm = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, color: '#ffffff' });
     const cM = new THREE.Matrix4(), cQ = new THREE.Quaternion(), cE = new THREE.Euler(), cS = new THREE.Vector3(), cP = new THREE.Vector3();
     cg.forEach((g) => { const n = quality === 'low' ? 18 : 40, im = new THREE.InstancedMesh(g, cm, n), cc = new THREE.Color();
-      for (let i = 0; i < n; i++) { const a = R() * TAU, r = Math.max(Rb * 1.5, 1) + R() * groundR * 0.4, s = 0.08 + R() ** 2 * 0.3; cE.set(R() * 0.3, R() * TAU, R() * 0.3); cQ.setFromEuler(cE); cS.set(s * (1 + R() * 0.6), s * (0.35 + R() * 0.45), s * (1 + R() * 0.6)); cP.set(Math.cos(a) * r, -1.7 - 0.05 + s * 0.2, Math.sin(a) * r); cM.compose(cP, cQ, cS); im.setMatrixAt(i, cM); im.setColorAt(i, cc.set(corals[(R() * corals.length) | 0]).lerp(blue, 0.12).multiplyScalar(0.85 + R() * 0.25)); }
+      for (let i = 0; i < n; i++) { const a = R() * TAU, r = Math.max(Rb * 1.5, 1) + R() * groundR * 0.4, s = 0.1 + R() ** 2 * 0.42; cE.set(R() * 0.3, R() * TAU, R() * 0.3); cQ.setFromEuler(cE); cS.set(s * (1 + R() * 0.5), s * (0.6 + R() * 0.45), s * (1 + R() * 0.5)); cP.set(Math.cos(a) * r, -1.7 - 0.05 + s * 0.25, Math.sin(a) * r); /* v7.05 3d-scene: rounded mounds, 10-50 cm, not flat pads */ cM.compose(cP, cQ, cS); im.setMatrixAt(i, cM); im.setColorAt(i, cc.set(corals[(R() * corals.length) | 0]).lerp(blue, 0.08).multiplyScalar(0.8 + R() * 0.3)); }
       im.receiveShadow = true; scene.add(im); });
     if (NATURE.groundDetail) { NATURE.groundDetail(THREE, cm, 'rock', ctx, { tri: true, near: 2.5, far: 14 }); if (cm.userData.caustics) cm.userData.caustics(water.position.y, 1.3); }
     wm.opacity = 0.8; // (v6.26: a little less clear, so the body under the surface reads as under it)
+    } // (v7.05 3d-scene: end of the reef floor)
   }
 
   // props: placed around the snake, never touching it, denser near it and fading out with distance
@@ -3426,14 +3435,17 @@ function buildScene(ctx, P, F, body, poseInfo, seed, quality) {
     scene.add(im);
   }
   if (PR.heather) { const hh = 0.28; grassTuft(perM2(4 * PR.heather, Rb * 0.9, Rb * 4.2, 160), hh, '#4f5a33', '#6f6a45', Rb * 0.9, Rb * 4.2, F.w0 * 4 + hh * 0.6, hh * 0.55, { blades: lowQ ? 90 : 160, lean: 0.8, w: 0.012, tip: '#9a6f8c', green: '#5f7036', rough: 0.95, sy: [0.7, 1.2] }); } // v4.80: living heather green with purple tips, not black
+  // v7.05 3d-scene: on a forest floor the fallen leaves cover all the ground in view (round a small snake, or one up in a
+  // tree, they stopped about half a metre out and the bare floor beyond read as gravel); one instanced draw, capped as before
+  const leafR = Math.max(Rb * 4.5, PR.leaves && /^(rainforest|forest|litter)$/.test(P.scene.kind || '') ? 1.6 : 0);
   if (PR.leaves || PR.drift) {
-    const drift = !!PR.drift, n = drift ? Math.round(60 * PR.drift * (lowQ ? 0.6 : 1)) : perM2(70 * PR.leaves, Rb * 0.25, Rb * 4.5, 3500);
-    const spots = drift ? [] : placeN(n, Rb * 0.25, Rb * 4.5, F.w0 * 1.2, { tries: 6, dry: true });
+    const drift = !!PR.drift, pelD = drift && P.scene.flavor === 'pelagic', n = drift ? Math.round((pelD ? 170 : 60) * PR.drift * (lowQ ? 0.6 : 1)) /* v7.05 3d-scene: a real drift line out at sea */ : perM2(70 * PR.leaves, Rb * 0.25, leafR, 3500);
+    const spots = drift ? [] : placeN(n, Rb * 0.25, leafR, F.w0 * 1.2, { tries: 6, dry: true });
     if (drift) { const ang = R() * TAU, dx = Math.cos(ang), dz = Math.sin(ang), off = Math.max(Rb * 1.4, 0.3); for (let i = 0; i < n; i++) { const s = (R() - 0.5) * Math.max(Rb * 8, 2), w = (R() - 0.5) * Math.max(Rb * 0.5, 0.15); spots.push([-dz * off + dx * s + -dz * w, dx * off + dz * s + dx * w]); } }
     const lt = canvasTex(128, (x, s) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, s, s); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, s / 2); x.lineTo(s, s / 2); x.stroke(); x.lineWidth = 1; for (let i = 1; i < 7; i++) { x.beginPath(); x.moveTo(i * s / 7, s / 2); x.lineTo(i * s / 7 + 12, s / 2 - 22); x.moveTo(i * s / 7, s / 2); x.lineTo(i * s / 7 + 12, s / 2 + 22); x.stroke(); } });
     const lg = leafGeometry(), lm = new THREE.MeshStandardMaterial({ map: lt, side: THREE.DoubleSide, roughness: 0.85 });
     const im = new THREE.InstancedMesh(lg, lm, spots.length); im.castShadow = !drift; im.receiveShadow = true;
-    const lc = new THREE.Color(), lsize = drift ? 0.04 : 0.075 * (P.scene.leafSize || S.leafSize || 1); // v5.50: real leaves, 4-11 cm (bits of weed on the sea, about 4 cm)
+    const lc = new THREE.Color(), lsize = drift ? (pelD ? 0.055 : 0.04) : 0.075 * (P.scene.leafSize || S.leafSize || 1); // v5.50: real leaves, 4-11 cm (bits of weed on the sea, about 4 cm)
     const pal = drift ? ['#5d4a2a', '#6b5a32', '#4a5a2a', '#7a6a3a'] : (P.scene.leafCols || S.leafCols || ['#7a5532', '#94683a', '#a8804a', '#5e4128', '#6f4f2c', '#b08850', '#4f3a22']);
     spots.forEach(([x, z], i) => { const s = lsize * (0.6 + R() * 0.8); e.set((R() - 0.5) * 0.4, R() * TAU, (R() - 0.5) * 0.4); q.setFromEuler(e); sv.set(s, s * (0.6 + R() * 0.8), s * (0.45 + R() * 0.3)); pv.set(x, drift ? poseInfo.seaLevel + 0.002 : groundH(x, z) + s * 0.02, z); m4.compose(pv, q, sv); im.setMatrixAt(i, m4); lc.set(pal[(R() * pal.length) | 0]); im.setColorAt(i, lc); });
     scene.add(im);
@@ -3865,6 +3877,79 @@ const UI_CSS = `
 .sp3d-stage .sp3d-fsc{width:52px;height:52px}
 .sp3d-vmi{min-height:44px}
 }
+/* ===== v7.05 3d-scene: control dock (BEGIN) =====
+   The buttons sit in one light dock directly under the 3D view (they used to float over it in dark pills - on a phone they
+   covered about three quarters of the snake). Look of the map's toolbar (light bar, thin border, outlined buttons, the chosen
+   one filled forest green #2c7a57), with a clear hierarchy: the View switch is a segmented control, actions are outlined
+   buttons, the helpers (Habitats, Reset, Night, Show more) are quieter text buttons. Labels always centred vertically. */
+.sp3d-dockwrap{--d3-surface:var(--card,#fff);--d3-line:var(--line,#dbe3d8);--d3-text:var(--text,#1d2b22);--d3-muted:var(--muted,#5b6b60);--d3-tint:var(--tag,#eef4ec);--d3-g:#2c7a57;--d3-gh:#57ab45;padding-bottom:var(--sp3d-dockH,58px)}
+.sp3d-wrap.sp3d-dockwrap:fullscreen,.sp3d-wrap.sp3d-dockwrap.sp3d-max{padding-bottom:calc(var(--sp3d-dockH,58px) + 10px)}
+.sl3d-ov .sp3d-wrap.sp3d-dockwrap:not(.sp3d-max):not(:fullscreen){padding-bottom:calc(var(--sp3d-dockH,58px) + 4px)}
+.sp3d-stage.sp3d-docked{overflow:visible;border-radius:14px 14px 0 0}
+.sp3d-stage.sp3d-docked>.sp3d-canvas{border-radius:14px 14px 0 0}
+.sp3d-stage.sp3d-docked>.sp3d-busy{border-radius:14px 14px 0 0}
+.sp3d-stage.sp3d-docked>.sp3d-bar.sp3d-dock,.sp3d-stage.sp3d-docked.sp3d-lay>.sp3d-bar.sp3d-dock,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-bar.sp3d-dock,.sl3d-ov .sp3d-stage.sp3d-docked.sp3d-lay>.sp3d-bar.sp3d-dock{position:absolute;left:0;right:0 !important;top:100%;bottom:auto;z-index:4;box-sizing:border-box;margin:0;padding:8px 10px 9px !important;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px !important;background:var(--d3-surface);border:1px solid var(--d3-line);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 6px 14px -10px rgba(0,0,0,.25);pointer-events:auto}
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-grp{gap:6px}
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-br{display:none}
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-hdb{order:5;flex:0 0 auto;margin:0 0 0 auto;gap:6px}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b,.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-hb,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-hb{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-height:36px;margin:0;padding:0 13px;border-radius:10px;border:1px solid var(--d3-line);background:var(--d3-surface);color:var(--d3-text);font:600 13px/1 Inter,system-ui,sans-serif;text-align:center;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b:hover,.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-hb:hover,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b:hover{background:var(--d3-tint);border-color:var(--d3-gh);color:var(--d3-text)}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b[aria-pressed=true],.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-hb[aria-pressed=true],.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b[aria-pressed=true],.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-grp .sp3d-b[aria-pressed=true],.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b[aria-pressed=true]{background:var(--d3-g);border-color:var(--d3-g);color:#fff;box-shadow:none}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-wait{background:var(--d3-gh);border-color:var(--d3-gh);color:#fff}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b:focus-visible{outline:3px solid var(--d3-gh);outline-offset:2px}
+/* the View switch: one segmented control on a soft tint */
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg{gap:2px;padding:2px;border-radius:12px;background:var(--d3-tint);border:1px solid var(--d3-line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b{min-height:32px;border-color:transparent;background:transparent;border-radius:9px}
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b:hover{background:rgba(255,255,255,.55);border-color:transparent}
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b[aria-pressed=true]{box-shadow:0 1px 3px rgba(0,0,0,.18)}
+/* quieter helpers: Habitats, Reset, Night and Show more are text buttons (no frame until hovered or on) */
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-habbtn,.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-dn,.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-grp[aria-label^="Habitats"]>.sp3d-b:not(.sp3d-habopt),.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-grp[aria-label=Reset]>.sp3d-b,.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-morebtn,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-morebtn,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-habbtn,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-dn,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-grp[aria-label^="Habitats"]>.sp3d-b:not(.sp3d-habopt){border-color:transparent;background:transparent;color:var(--d3-muted)}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-morebtn,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-morebtn{order:4;padding:0 10px;font:600 13px/1 Inter,system-ui,sans-serif}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-morebtn[aria-expanded=true],.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-habbtn[aria-expanded=true],.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-vmore[aria-expanded=true],.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-morebtn[aria-expanded=true],.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-habbtn[aria-expanded=true]{background:var(--d3-tint);border-color:var(--d3-line);color:var(--d3-text)}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b.sp3d-dn[aria-pressed=true]{background:#24324a;border-color:#24324a;color:#fff}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-more{order:7}
+.sp3d-stage.sp3d-docked>.sp3d-dock:not(.sp3d-few)>.sp3d-br.sp3d-br2{display:block;order:6;flex:0 0 100%;height:0;margin:-4px 0}
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-vmenu{top:auto;bottom:calc(100% + 10px)}
+.sp3d-stage.sp3d-docked .sp3d-backchip{background:var(--d3-surface);color:var(--d3-text);border:1px solid var(--d3-line)}
+/* a species page (not the app's panel, not fullscreen): with nothing over the view, a phone gets a taller view */
+@media (min-width:561px){.sp3d-host .sp3d-wrap:not(.sp3d-max):not(:fullscreen) .sp3d-stage.sp3d-docked{height:min(calc(64vh - 64px),540px)}} /* (a computer: the view plus its dock take about the room the view alone took) */
+@media (max-width:560px){.sp3d-host .sp3d-wrap:not(.sp3d-max):not(:fullscreen) .sp3d-stage.sp3d-docked{height:min(56vh,480px)}}
+@media (max-width:820px),(pointer:coarse){
+.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b,.sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-hb,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-b,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock .sp3d-hb{min-height:42px;padding:0 12px;font-size:13px}
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b{min-height:38px}
+.sp3d-stage.sp3d-docked>.sp3d-bar.sp3d-dock,.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-bar.sp3d-dock{gap:6px 8px !important;padding:8px !important}
+}
+/* (a hidden button stays hidden - the dock's display:inline-flex must not show Pause / Replay before See it eat runs) */
+.sp3d-stage.sp3d-docked>.sp3d-dock [hidden],.sl3d-ov .sp3d-stage.sp3d-docked>.sp3d-dock [hidden]{display:none !important}
+.sp3d-stage.sp3d-docked>.sp3d-dock.sp3d-few .sp3d-more:not([aria-pressed=true]){display:none !important}
+/* the chosen View in the See more menu is shown by its green fill only - no tick (Eduardo: a chosen button never becomes a check) */
+.sp3d-docked .sp3d-vmi[aria-checked=true] .sp3d-vmk::before{content:none}.sp3d-docked .sp3d-vmi>.sp3d-vmk{display:none}.sp3d-docked .sp3d-vmi{padding-left:14px}
+/* a narrow view (phones): View / actions first, the helpers and Show more next, Compare photo / See countries last */
+.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-bar.sp3d-dock,.sl3d-ov .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-bar.sp3d-dock{gap:6px !important}
+.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-grp:not(.sp3d-more):not(.sp3d-seg):not(.sp3d-vgrp){display:contents}
+.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b.sp3d-morebtn{order:1}
+.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-grp[aria-label^="Habitats"]>*,.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-grp[aria-label=Reset]>*{order:2}
+.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-hdb{order:3;flex:1 1 auto;margin:0}
+.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-hdb{flex-wrap:nowrap}
+.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-hdb>.sp3d-hb,.sl3d-ov .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-hdb>.sp3d-hb{flex:1 1 0;min-width:0;white-space:nowrap;padding:0 8px}
+.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b.sp3d-habbtn,.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b.sp3d-dn,.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-grp[aria-label^="Habitats"]>.sp3d-b:not(.sp3d-habopt),.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-grp[aria-label=Reset]>.sp3d-b,.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b.sp3d-morebtn{padding:0 9px}
+@media (max-width:820px),(pointer:coarse){.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b,.sl3d-ov .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b,.sl3d-ov .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-hb{padding:0 10px;min-height:40px}}
+/* a wide view: two calm rows - the View switch and the actions first; the helpers, Show more and Compare photo / See countries
+   (right-aligned) under them */
+.sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock>.sp3d-br.sp3d-br1{display:block;order:1;flex:0 0 100%;height:0;margin:-4px 0}
+.sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock>.sp3d-grp[aria-label^="Habitats"],.sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock>.sp3d-grp[aria-label=Reset],.sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock>.sp3d-habgrp{order:2}
+.sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock .sp3d-b.sp3d-morebtn{order:3}
+.sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b[aria-pressed=true]{background:var(--d3-g);border-color:var(--d3-g);color:#fff}
+/* dark: the chosen button a brighter green, so it stands out from the dark green panel */
+@media (prefers-color-scheme:dark){.sp3d-host .sp3d-dockwrap{--d3-g:#3f9a4f}}
+[data-sl-theme="dark"] .sp3d-dockwrap{--d3-g:#3f9a4f}
+@media (max-width:420px){.sp3d-stage.sp3d-docked .sp3d-hint{font-size:12px;padding:4px 9px}}
+/* ===== v7.05 3d-scene: control dock (END) ===== */
+/* v7.05 3d-scene: the habitat / model note in the view's top-left corner - small and quiet, never a panel */
+.sp3d-habchip{position:absolute;left:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:1px;max-width:calc(100% - 20px);padding:5px 10px;border-radius:10px;background:rgba(12,26,18,.55);color:#fff;font:600 12px/1.35 Inter,system-ui,sans-serif;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sp3d-habchip[hidden],.sp3d-habchip-r:empty,.sp3d-habchip-t:empty{display:none}
+.sp3d-habchip-r{font-weight:500;font-size:11.5px;color:rgba(255,255,255,.82)}.sp3d-habchip-r.sp3d-rv-ok{color:#b8f0a0}
+.sp3d-stage:has(.spot-card) .sp3d-habchip,.sp3d-stage.sp3d-sizing .sp3d-habchip,.sp3d-stage:not(.sp3d-docked) .sp3d-habchip{display:none}
 `;
 function uiCSSInject() {
   if (typeof document === 'undefined' || document.getElementById('sp3d-ui-css')) return;
@@ -4262,6 +4347,7 @@ function mountOne(host, opts) {
   if (habList) habChoose();
   else if (want) P.scene = lookOf(want);
   else { const one = HAB_LOOKS && HAB_LOOKS.sp && HAB_LOOKS.sp[opts.id]; if (Array.isArray(one) && one.length === 1) P.scene = lookOf(one[0]); } // (v6.02: one habitat, but its own look - e.g. eucalypt woodland)
+  if (opts.id === 'hydrophis-platurus' && P.scene && P.scene.kind === 'sea' && !P.scene.flavor) P.scene = Object.assign({}, P.scene, { flavor: 'pelagic' }); // v7.05 3d-scene: open ocean
   const disposables = new Set(), cleanups = [];
   const track = (o) => { disposables.add(o); return o; };
   const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); cleanups.push(() => t.removeEventListener(ev, fn, o)); };
@@ -4271,7 +4357,7 @@ function mountOne(host, opts) {
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const wrap = el('div', 'sp3d-wrap'), stage = el('div', 'sp3d-stage'), labels = el('div', 'sp3d-labels'), status = el('div', 'sp3d-status');
   const touchUI = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches); // v6.35: a touch screen gets touch instructions (not W A S D), at any width
-  const hint = el('p', 'sp3d-hint', (window.innerWidth < 520 || touchUI ? 'Drag to go round it · two fingers to move · pinch or double-tap to zoom' : 'Drag to go round the snake · W A S D or right-drag to move around it · scroll or double-click to zoom'));
+  const hint = el('p', 'sp3d-hint', (window.innerWidth < 480 ? 'Drag to turn · pinch to zoom' /* v7.05 3d-scene: one line on a phone (it took two) */ : window.innerWidth < 520 || touchUI ? 'Drag to turn · pinch to zoom · two fingers to move' : 'Drag to go round the snake · W A S D or right-drag to move around it · scroll or double-click to zoom'));
   status.setAttribute('role', 'status'); status.hidden = true;
   const reuse = opts.reuse || null; // 3d-speed (Quality): the previous view's canvas, renderer and its old scene's clean-up
   const canvas = reuse ? reuse.canvas : document.createElement('canvas'); canvas.className = 'sp3d-canvas'; canvas.tabIndex = 0;
@@ -4391,7 +4477,7 @@ function mountOne(host, opts) {
     for (const [m, b] of vItems) { m.hidden = b.hidden; m.setAttribute('aria-checked', String(b.getAttribute('aria-pressed') === 'true')); }
     stageRefresh();
     vMenu.hidden = false; bVMore.setAttribute('aria-expanded', 'true');
-    { const sr = stage.getBoundingClientRect(), mr = vMenu.getBoundingClientRect(); vMenu.style.maxHeight = Math.max(120, sr.bottom - mr.top - 8) + 'px'; } // (G31: never cut off by the bottom of the view - it scrolls)
+    { const sr = stage.getBoundingClientRect(), mr = vMenu.getBoundingClientRect(); vMenu.style.maxHeight = Math.max(120, docked ? mr.bottom - sr.top - 8 : sr.bottom - mr.top - 8) + 'px'; } // (v7.05 3d-scene: in the dock it opens upward over the view) // (G31: never cut off by the bottom of the view - it scrolls)
     const sh = vShown(); (sh.find((m) => m.getAttribute('aria-checked') === 'true') || sh[0]).focus({ preventScroll: true });
   });
   on(vMenu, 'keydown', (e) => {
@@ -4454,10 +4540,44 @@ function mountOne(host, opts) {
     else { sizeSt.stage = k; fx.exclusive('scale'); toggleScale(true); }
     stageSync();
   }
+  // ===== v7.05 3d-scene: control dock (BEGIN) =====
+  // Eduardo (12 Dec): "Do not cover the snake with giant ugly buttons or panels" (on a phone the buttons covered about three
+  // quarters of the view). The buttons now sit in a light dock directly UNDER the 3D view: the bar is still a child of
+  // .sp3d-stage (every selector, test and plugin keeps finding it), laid just below the stage's box (top:100%), and the
+  // wrap keeps room for it (--sp3d-dockH, measured). The view itself only keeps the fullscreen button and the short hint.
+  // opts.dock === false keeps the old over-the-view buttons (nothing uses that today).
+  const docked = opts.dock !== false;
+  if (docked) {
+    stage.classList.add('sp3d-docked'); wrap.classList.add('sp3d-dockwrap'); bar.classList.add('sp3d-dock'); br1.classList.add('sp3d-br1'); br2.classList.add('sp3d-br2');
+    const dockFit = () => { const h = bar.offsetHeight; if (h) wrap.style.setProperty('--sp3d-dockH', h + 'px'); };
+    if (window.ResizeObserver) { const roDock = new ResizeObserver(dockFit); roDock.observe(bar); cleanups.push(() => roDock.disconnect()); } else on(window, 'resize', dockFit);
+    setTimeout(dockFit, 0);
+  }
+  // ===== v7.05 3d-scene: control dock (END) =====
+  // ===== v7.05 3d-scene: habitat + model note (BEGIN) =====
+  // A small, quiet note in the view's top-left corner (now free of buttons): which habitat the scene shows (the same plain
+  // labels as tools/habitat_looks.py) and, when the model profile carries a review (MODELS[id].review = {status:
+  // 'reviewed'|'approximate'}), whether the model was checked against sources. Hidden in See the spot (a real place).
+  const HAB_LABEL = { rainforest: 'Rainforest', forest: 'Woodland', litter: 'Forest floor', soil: 'Soil and leaf litter', grass: 'Grassland', heath: 'Scrub and heath', arid: 'Rocky desert', sand: 'Sand dunes', gibber: 'Gibber plain', clay: 'Cracking-clay floodplain', riverbank: 'Riverbank', swamp: 'Swamp', sea: 'Warm shallow sea', shore: 'Rocky shore',
+    'swamp:cypress': 'Cypress swamp', 'swamp:reed': 'Reed swamp', 'swamp:tropic': 'Flooded forest', 'swamp:mangrove': 'Mangroves', 'forest:savanna': 'Savanna woodland', 'forest:eucalypt': 'Eucalypt woodland', 'sea:pelagic': 'Open ocean drift line' };
+  const habChip = el('div', 'sp3d-habchip'); habChip.setAttribute('aria-live', 'polite');
+  const habChipT = el('span', 'sp3d-habchip-t'), habChipR = el('span', 'sp3d-habchip-r'); habChip.append(habChipT, habChipR); stage.appendChild(habChip);
+  const habChipSync = () => {
+    const sc = P.scene || {}, cur = habList && habList[habI], lab = (cur && cur.l) || HAB_LABEL[sc.kind + ':' + (sc.flavor || '')] || HAB_LABEL[sc.kind] || '';
+    habChipT.textContent = lab ? 'Habitat: ' + lab : '';
+    const rv = (opts.profile && opts.profile.review) || null, st = rv && rv.status;
+    habChipR.textContent = st === 'reviewed' ? 'Scientifically reviewed model' : st === 'approximate' ? 'Approximate model' : '';
+    habChipR.className = 'sp3d-habchip-r' + (st === 'reviewed' ? ' sp3d-rv-ok' : '');
+    habChip.hidden = !lab && !habChipR.textContent;
+  };
+  habChipSync();
+  on(bar, 'click', (e) => { if (e.target && e.target.closest && e.target.closest('.sp3d-habopt')) setTimeout(habChipSync, 0); });
+  HAB_P.then(() => setTimeout(() => { if (alive) habChipSync(); }, 0)).catch(() => {});
+  // ===== v7.05 3d-scene: habitat + model note (END) =====
   const hdbEl = stage.querySelector(':scope>.sp3d-hdb');
   const barFit = () => {
     const w = stage.clientWidth; if (!w) return;
-    const tight = w < 760, narrow = w <= 560; // (tight: Compare photo / See countries no longer fit beside the first line)
+    const tight = w < 760 || docked, narrow = w <= 560; // (v7.05 3d-scene: docked - Compare photo / See countries always live in the dock) // (tight: Compare photo / See countries no longer fit beside the first line)
     stage.classList.add('sp3d-lay'); stage.classList.toggle('sp3d-tight', tight); stage.classList.toggle('sp3d-narrow', narrow);
     if (hdbEl) { if (tight && hdbEl.parentNode !== bar) bar.prepend(hdbEl); else if (!tight && hdbEl.parentNode !== stage) stage.appendChild(hdbEl); }
     stage.style.setProperty('--sp3d-barR', (!tight && hdbEl ? hdbEl.offsetWidth + 20 : 10) + 'px');
