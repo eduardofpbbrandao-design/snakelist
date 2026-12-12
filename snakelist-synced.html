@@ -973,6 +973,8 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .photo-lightbox.open { display: flex; }
   .photo-lightbox .pl-real { display: inline-block; text-decoration: none; text-align: center; }
   .sp-info-real { margin-left: 0; margin-right: 12px; }
+  .photo-lightbox .pl-vs { display: inline-block; margin: 2px 0 4px; font: 500 12.5px 'Inter', sans-serif; padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.32); background: transparent; color: rgba(255,255,255,0.92); cursor: pointer; } /* v7.04 feat1 */
+  .photo-lightbox .pl-vs:hover { border-color: #9be07c; color: #fff; }
   .photo-lightbox .pl-compare { display: block; margin: 8px 0 4px; font: 600 13px 'Inter', sans-serif; padding: 7px 14px; border-radius: 99px; border: 1px solid #9be07c; background: transparent; color: #fff; cursor: pointer; }
   /* v7.04 pages: See more info (going to its page: a filled forest-green pill) beside Explore in 3D (exploring: the outlined pill) */
   .photo-lightbox .pl-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 4px; }
@@ -1210,6 +1212,8 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.25);
     font-size: 13.5px; color: var(--text); transform: translate(-50%, 140%); opacity: 0; transition: transform .35s cubic-bezier(.2,.9,.3,1), opacity .25s; }
   .ff-toast.show { transform: translate(-50%, 0); opacity: 1; }
+  /* v7.04 feat1: the hidden toast sits just above the bottom bar and was swallowing taps there (e.g. the quiz "Next photo" button) */
+  .ff-toast:not(.show) { pointer-events: none; }
   .ff-tmsg { flex: 1; line-height: 1.4; }
   .ff-bell { flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #c98a12; background: rgba(242,179,61,0.16); border: 1px solid rgba(242,179,61,0.5); }
   .ff-go { flex: 0 0 auto; font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 0; background: var(--map-on); color: #fff; cursor: pointer; }
@@ -10317,6 +10321,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .pq-photo { position: relative; aspect-ratio: 3 / 2; width: 100%; border-radius: 16px; background-color: var(--border); background-repeat: no-repeat; box-shadow: 0 8px 26px rgba(10,30,15,.16); overflow: hidden; }
   .pq-photo button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: none; cursor: zoom-in; }
   .pq-credit { font-size: 11px; color: var(--text-muted); margin: 5px 2px 0; min-height: 14px; }
+  .pq-credit a { color: inherit; } /* v7.04 feat1: the credit's source and licence links */
   .pq-q { font: 600 clamp(19px, 3.4vw, 23px) 'Fraunces', serif; margin: 12px 0 10px; text-align: center; }
   .pq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .pq-choice { display: flex; flex-direction: row; align-items: center; gap: 12px; text-align: left; min-height: 56px; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--border);
@@ -10345,6 +10350,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .pq-seg button { font: 500 13px 'Inter', sans-serif; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
   .pq-seg button[aria-pressed="true"] { background: #58b351; border-color: #58b351; color: #fff; }
   .pq-note { font-size: 12.5px; color: var(--text-muted); }
+  .pq-safe { font-size: 12.5px; line-height: 1.45; color: var(--text-muted); padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); margin: 0; } /* v7.04 feat1 */
   .pq-res { text-align: center; padding: 22px 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
   .pq-ring { --p: 0; width: 132px; height: 132px; margin: 4px auto 10px; border-radius: 50%; display: grid; place-items: center;
     background: conic-gradient(#58b351 calc(var(--p) * 1%), var(--border) 0); transition: --p 1s; }
@@ -10378,11 +10384,18 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var bump = function (k) { LS.set(k, (+LS.get(k) || 0) + 1); };
   var MODES = {
-    name: { title: "Name that snake", tag: "Photo ID", blurb: "See a photo, pick its name from four.", q: "Which snake is this?" },
+    // v7.04 (feat1): "Name that snake" became the Snake ID Challenge - Beginner / Intermediate / Expert, optional hints, why each
+    // answer is right (from the sourced accounts), streaks; its data parts are in features/idquiz.js, loaded when it starts
+    name: { title: "Snake ID Challenge", tag: "Snake ID", blurb: "Real photos: which snake is it? Learn how to tell it apart.", q: "Which snake is this?" },
     venom: { title: "Venomous or harmless?", tag: "Venom check", blurb: "Look at the snake and decide: can it seriously hurt people?", q: "Can this snake seriously hurt people?" }
   };
   var REGIONS = ["Anywhere", "Africa", "Asia", "Europe", "North America", "South America", "Oceania"];
   var ROUND = 10, TIME = 12;
+  // v7.04 (feat1): the ID challenge's levels have names that say who they are for (the saved keys stay easy/medium/hard)
+  var LVL = { easy: "Beginner", medium: "Intermediate", hard: "Expert" };
+  function lvName(l) { return opts.mode === "name" ? LVL[l] || l : l; }
+  var IDQ = null; function idq() { if (!IDQ && window.SL_FEAT_LOAD) IDQ = window.SL_FEAT_LOAD("idquiz").then(function () { return window.SL_IDQ; }, function () { IDQ = null; return null; }); return IDQ || Promise.resolve(null); }
+  var SAFE = "You can't reliably tell a dangerous snake from a harmless one from a single photo or colour pattern - in the wild, watch snakes from a safe distance and never handle one.";
   // the two buttons on the quiz's start screen
   var sec = document.createElement("section"); sec.className = "pq-modes"; sec.setAttribute("aria-labelledby", "pq-h");
   sec.innerHTML = '<h3 class="pq-h" id="pq-h">More ways to play &middot; with photos</h3><div class="pq-mode-row">' + Object.keys(MODES).map(function (m) {
@@ -10443,6 +10456,10 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       var nv = Math.min(v.length, Math.max(ROUND - h.length, Math.round(ROUND / 2 + (Math.random() - 0.5) * 2)));
       return shuffle(v.slice(0, nv).concat(h.slice(0, ROUND - nv)));
     }
+    // v7.04 (Snake ID Challenge): most questions about snakes with a sourced account, so "why" has real identification notes
+    var Q = window.SL_IDQ;
+    if (Q && Q.hasInfo) { var withI = c.filter(function (x) { return Q.hasInfo(x.id); }), rest = c.filter(function (x) { return !Q.hasInfo(x.id); }), k = Math.min(withI.length, 7);
+      return shuffle(withI.slice(0, k).concat(rest.slice(0, ROUND - k), withI.slice(k)).slice(0, ROUND)); }
     return c.slice(0, ROUND);
   }
   // three wrong names: easy = any other well-known snake; medium = the same part of the world; hard = look-alikes (same family or kind)
@@ -10452,6 +10469,9 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       : opts.level === "medium" ? [function (y) { return y.spots >= 20 && y.cont.some(function (k) { return x.cont.indexOf(k) >= 0; }); }, function (y) { return y.spots >= 20; }, function () { return true; }]
       : [function (y) { return (y.type === x.type || y.fam === x.fam) && y.cont.some(function (k) { return x.cont.indexOf(k) >= 0; }); }, function (y) { return y.fam === x.fam; }, function () { return true; }];
     var out = [];
+    if (opts.level === "hard" && window.SL_IDQ) { // v7.04: Expert - documented look-alikes first (data/species-info "similar")
+      window.SL_IDQ.similarOf(x.id).forEach(function (sid) { var y = all.filter(function (z) { return z.id === sid; })[0]; if (y && out.length < 3 && !used[y.name]) { used[y.name] = 1; out.push(y); } });
+    }
     tiers.forEach(function (f) { if (out.length >= 3) return; shuffle(all.filter(function (y) { return y.id !== x.id && !used[y.name] && f(y); })).slice(0, 3 - out.length).forEach(function (y) { used[y.name] = 1; out.push(y); }); });
     return out;
   }
@@ -10468,12 +10488,13 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     opts.mode = mode; show(true); st = null; stopClock();
     var seg = function (key, vals, labels) { return '<div class="pq-seg" role="group" data-k="' + key + '">' + vals.map(function (v, i) { return '<button type="button" data-v="' + esc(v) + '" aria-pressed="' + (opts[key] === v) + '">' + esc(labels ? labels[i] : v) + "</button>"; }).join("") + "</div>"; };
     box.innerHTML = '<div class="pq-set"><div class="pq-top"><span class="pq-tag">' + MODES[mode].tag + '</span><button type="button" class="pq-quit" data-act="back">Back to the quiz menu</button></div>' +
-      "<h3>" + MODES[mode].title + "</h3><p>" + (mode === "name" ? "Ten photos. For each one, choose the right snake from four names. Harder levels ask about rarer snakes and use look-alikes from the same family." :
+      "<h3>" + MODES[mode].title + "</h3><p>" + (mode === "name" ? "Ten real photos. Pick the right snake from four names, then see how to tell it apart. Expert uses rarer snakes and look-alikes. Hints are optional - a right answer with a hint counts half." :
         "Ten photos. For each snake, decide: is it dangerously venomous, or harmless to people? Snakes that are only mildly venomous are left out.") + "</p>" +
-      '<div class="pq-row"><span>Difficulty</span>' + seg("level", ["easy", "medium", "hard"], ["Easy", "Medium", "Hard"]) + "</div>" +
+      '<div class="pq-row"><span>' + (mode === "name" ? "Level" : "Difficulty") + "</span>" + seg("level", ["easy", "medium", "hard"], mode === "name" ? ["Beginner", "Intermediate", "Expert"] : ["Easy", "Medium", "Hard"]) + "</div>" +
       '<div class="pq-row"><span>Snakes from</span>' + seg("region", REGIONS) + "</div>" +
       '<div class="pq-row"><span>Clock</span>' + seg("timed", ["off", "on"], ["No clock", "Beat the clock (" + TIME + " s each)"]) + "</div>" +
-      '<p class="pq-note" id="pq-n"></p><div class="pq-acts" style="justify-content:flex-start;margin:0"><button type="button" class="pq-btn" data-act="start">Start ' + ROUND + " questions</button></div></div>";
+      '<p class="pq-note" id="pq-n"></p>' + (mode === "name" ? '<p class="pq-safe">' + SAFE + "</p>" : "") + '<div class="pq-acts" style="justify-content:flex-start;margin:0"><button type="button" class="pq-btn" data-act="start">Start ' + ROUND + " questions</button></div></div>";
+    if (mode === "name") idq(); // (the hints and answers' data part - fetched while the settings are read)
     box.querySelector('[data-k="timed"] [data-v="' + (opts.timed ? "on" : "off") + '"]').setAttribute("aria-pressed", "true");
     box.querySelector('[data-k="timed"] [data-v="' + (opts.timed ? "off" : "on") + '"]').setAttribute("aria-pressed", "false");
     count();
@@ -10486,16 +10507,20 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   function ask() {
     var x = st.qs[st.i]; st.answered = false;
     var D = opts.mode === "name" ? shuffle([x].concat(decoys(x))) : null, t = tile(x.id);
+    st.opts = D; st.hinted = false;
     var dots = st.qs.map(function (q, k) { return '<i class="' + (k < st.i ? (st.res[k] ? "ok" : "no") : k === st.i ? "now" : "") + '"></i>'; }).join("");
-    box.innerHTML = '<div class="pq-top"><span class="pq-tag">' + MODES[opts.mode].tag + " &middot; " + opts.level + '</span><span class="pq-count">Question ' + (st.i + 1) + " of " + st.qs.length + " &middot; " + st.right + " right</span>" +
+    box.innerHTML = '<div class="pq-top"><span class="pq-tag">' + MODES[opts.mode].tag + " &middot; " + lvName(opts.level) + '</span><span class="pq-count">Question ' + (st.i + 1) + " of " + st.qs.length + " &middot; " + st.right + " right</span>" +
+      (opts.mode === "name" && st.streak > 1 ? '<span class="pq-streak">Streak ' + st.streak + "</span>" : "") +
       '<button type="button" class="pq-quit" data-act="setup">Change settings</button><button type="button" class="pq-quit" data-act="back" style="margin-left:0">Quiz menu</button></div>' +
       '<div class="pq-dots" aria-hidden="true">' + dots + "</div>" + (opts.timed ? '<div class="pq-clock" aria-hidden="true"><i id="pq-clk"></i></div>' : "") +
       '<div class="pq-photo" style="' + t.css + '" role="img" aria-label="Photo of the snake in this question"></div>' +
-      '<p class="pq-credit">' + (t.by ? "Photo &copy; " + esc(t.by) : "") + "</p>" +
+      '<p class="pq-credit">' + (window.SL_LIC && photos() && photos().items[x.id] ? window.SL_LIC.item(photos().items[x.id]) : t.by ? "Photo &copy; " + esc(t.by) : "") + "</p>" +
       '<h3 class="pq-q">' + MODES[opts.mode].q + "</h3>" +
       (D ? '<div class="pq-choices">' + D.map(function (y, k) { return '<button type="button" class="pq-choice" data-id="' + esc(y.id) + '"><kbd>' + (k + 1) + "</kbd><span>" + esc(y.name) + (opts.level !== "easy" && !y.isSci ? "<small>" + esc(y.sci) + "</small>" : "") + "</span></button>"; }).join("") + "</div>"
         : '<div class="pq-choices yn"><button type="button" class="pq-choice" data-v="harmful"><kbd>1</kbd>Venomous</button><button type="button" class="pq-choice" data-v="none"><kbd>2</kbd>Harmless</button></div>') +
+      (opts.mode === "name" ? '<div class="pq-hintrow"><button type="button" class="pq-hint" data-act="hint">Hint</button><span class="pq-hintnote">Optional - a right answer with a hint counts half</span></div><ul class="pq-hints" id="pq-hints" aria-live="polite"></ul>' : "") +
       '<div id="pq-fb" aria-live="polite"></div>';
+    if (opts.mode === "name") idq().then(function (Q) { if (Q && st && st.qs) Q.prefetch([x.id].concat(D.map(function (y) { return y.id; }), st.qs[st.i + 1] ? [st.qs[st.i + 1].id] : [])); });
     st.t0 = Date.now(); startClock();
   }
   function answer(btn, timeout) {
@@ -10510,7 +10535,14 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       all.forEach(function (b) { b.disabled = true; if (b.getAttribute("data-v") === x.harm) b.classList.add("right"); else if (b === btn) b.classList.add("wrong"); });
     }
     st.res[st.i] = ok; if (ok) st.right++; else st.miss.push(x);
-    if (ok) bump(opts.mode === "name" ? "sl-quiz-photo-ok" : "sl-quiz-venom-ok");
+    if (opts.mode === "name") {
+      // v7.04: streaks and points (a hint halves the point); Sharp Eyes only counts a snake named without a hint for the first
+      // time - repeating easy photos can't farm it
+      st.streak = ok ? (st.streak || 0) + 1 : 0; st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+      if (ok) st.pts = (st.pts || 0) + (st.hinted ? 0.5 : 1); if (st.hinted) st.hints = (st.hints || 0) + 1;
+      if (st.streak > (+LS.get("sl-quiz-id-best-streak") || 0)) LS.set("sl-quiz-id-best-streak", String(st.streak));
+      if (ok && !st.hinted) { var kn = []; try { kn = JSON.parse(LS.get("sl-quiz-id-known") || "[]"); } catch (e) {} if (kn.indexOf(x.id) < 0) { kn.push(x.id); LS.set("sl-quiz-id-known", JSON.stringify(kn.slice(-3000))); bump("sl-quiz-photo-ok"); } }
+    } else if (ok) bump("sl-quiz-venom-ok");
     var who = "<b>" + esc(x.name) + "</b>" + (x.isSci ? "" : " <i>" + esc(x.sci) + "</i>");
     var fact = opts.mode === "venom" ? (x.harm === "harmful" ? " is <b>venomous</b> and can seriously hurt people" + (x.fam ? " (" + esc(x.fam) + ")" : "") + "." : " is <b>harmless</b> - not venomous" + (x.type ? " (" + esc(x.type.toLowerCase()) + ")" : "") + ".")
       : (x.fam ? " - family " + esc(x.fam) + (x.cont.filter(Boolean).length ? ", " + esc(x.cont.filter(Boolean).join(", ")) : "") + "." : ".");
@@ -10518,6 +10550,14 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     $("pq-fb").innerHTML = '<div class="pq-fb ' + (ok ? "ok" : "no") + '"><p>' + lead + who + fact + ' <a href="' + pageLink(x) + '" target="_blank" rel="noopener">About this snake</a></p>' +
       '<button type="button" class="pq-btn" data-act="next">' + (st.i + 1 < st.qs.length ? "Next photo" : "See my score") + "</button></div>";
     var ph = box.querySelector(".pq-photo"); if (ph && window.SL_openPhoto) ph.insertAdjacentHTML("beforeend", '<button type="button" data-act="zoom" aria-label="See the photo bigger"></button>');
+    if (opts.mode === "name") { var hb = box.querySelector(".pq-hint"); if (hb) hb.disabled = true; // (stays in place: nothing above the answer moves)
+      $("pq-fb").insertAdjacentHTML("beforeend", '<div class="idq-why" id="pq-why"></div><p class="pq-safe" style="margin-top:8px">' + SAFE + "</p>");
+      var chosen = btn && btn.getAttribute("data-id"), optsNow = st.opts || [];
+      idq().then(function (Q) { var el = $("pq-why"); if (Q && el) Q.explain(x, optsNow, chosen, el, pageLink(x)); else if (el) el.remove(); });
+      // the answer and Next stay in sight above a phone's bottom bar (the hints can push them down)
+      var keepFb = function () { var fbx = box.querySelector(".pq-fb"), bar = document.getElementById("sl-bnav"); if (!fbx || !fbx.isConnected) return;
+        var bR = bar && bar.getBoundingClientRect(), lim = bR && bR.height && bR.top < innerHeight ? bR.top : innerHeight, rb = fbx.getBoundingClientRect().bottom; if (rb > lim - 8) window.scrollBy(0, rb - lim + 16); };
+      keepFb(); requestAnimationFrame(keepFb); setTimeout(keepFb, 450); }
     var nb = box.querySelector('[data-act="next"]'); if (nb) nb.focus({ preventScroll: true });
     var dot = box.querySelectorAll(".pq-dots i")[st.i]; if (dot) dot.className = ok ? "ok" : "no";
     var cnt = box.querySelector(".pq-count"); if (cnt) cnt.textContent = "Question " + (st.i + 1) + " of " + st.qs.length + " · " + st.right + " right";
@@ -10527,13 +10567,14 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     var n = st.qs.length, r = st.right, pct = Math.round(r / n * 100), mode = opts.mode, k = bestKey(mode, opts.level), old = +LS.get(k) || 0;
     if (r > old) LS.set(k, String(r));
     bump("sl-quiz-rounds"); // a finished round counts for the Achievements like the other quizzes
-    if (r === n) bump(mode === "name" ? "sl-quiz-photo-perfect" : "sl-quiz-venom-perfect");
+    if (r === n && !(mode === "name" && st.hints)) bump(mode === "name" ? "sl-quiz-photo-perfect" : "sl-quiz-venom-perfect"); // (v7.04: a round with hints isn't "perfect" for the achievement)
     if (window.SL_checkAch) try { window.SL_checkAch(); } catch (e) {}
     var verdict = r === n ? "Perfect round!" : r >= 8 ? "Excellent eye." : r >= 6 ? "Good work." : r >= 4 ? "Getting there." : "Keep practising.";
-    var tip = mode === "venom" ? "In real life, treat any snake you can't name for certain as venomous - colour rules and head shape often fool people." : "";
-    box.innerHTML = '<div class="pq-res"><div class="pq-top" style="justify-content:center"><span class="pq-tag">' + MODES[mode].tag + " &middot; " + opts.level + (opts.region !== "Anywhere" ? " &middot; " + esc(opts.region) : "") + "</span></div>" +
+    var tip = mode === "venom" ? "In real life, treat any snake you can't name for certain as venomous - colour rules and head shape often fool people." : SAFE;
+    box.innerHTML = '<div class="pq-res"><div class="pq-top" style="justify-content:center"><span class="pq-tag">' + MODES[mode].tag + " &middot; " + lvName(opts.level) + (opts.region !== "Anywhere" ? " &middot; " + esc(opts.region) : "") + "</span></div>" +
       '<div class="pq-ring" style="--p:' + pct + '"><div><span>' + r + "<small>of " + n + "</small></span></div></div>" +
       "<h3>" + verdict + "</h3><p>" + (r > old && old ? "New best - up from " + old + "." : r > old ? "Your first score on this level." : "Your best here: " + old + " of " + n + ".") + "</p>" +
+      (mode === "name" ? '<p class="pq-stats"><span>Accuracy <b>' + pct + "%</b></span><span>Points <b>" + (st.pts || 0) + "</b></span><span>Hints <b>" + (st.hints || 0) + "</b></span><span>Best streak <b>" + (st.bestStreak || 0) + "</b> (ever " + (+LS.get("sl-quiz-id-best-streak") || 0) + ")</span></p>" : "") +
       (tip ? '<p class="pq-note" style="margin-top:8px">' + tip + "</p>" : "") +
       (st.miss.length ? '<div class="pq-miss"><h4>Snakes to look at again</h4><ul>' + st.miss.map(function (x) { var t = tile(x.id); return '<li><i style="' + (t ? t.css : "") + '"></i><span><a href="' + pageLink(x) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a>" + (x.isSci ? "" : "<small>" + esc(x.sci) + "</small>") + "</span></li>"; }).join("") + "</ul></div>" : "") +
       '<div class="pq-acts"><button type="button" class="pq-btn" data-act="start">Play again</button><button type="button" class="pq-btn ghost" data-act="setup">Change settings</button><button type="button" class="pq-btn ghost" data-act="back">Quiz menu</button></div></div>';
@@ -10567,8 +10608,17 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     var act = a.getAttribute("data-act");
     if (act === "back") show(false);
     else if (act === "setup") setup(opts.mode);
-    else if (act === "start") { var qs = pickQuestions(); if (qs.length < ROUND) { count(); return; } st = { qs: qs, i: 0, right: 0, res: [], miss: [] }; ask(); }
+    else if (act === "start") { var qs = pickQuestions(); if (qs.length < ROUND) { count(); return; } st = { qs: qs, i: 0, right: 0, res: [], miss: [], streak: 0, bestStreak: 0, pts: 0, hints: 0 }; ask(); }
     else if (act === "next") { if (st.i + 1 < st.qs.length) { st.i++; ask(); box.scrollIntoView({ block: "nearest" }); } else results(); }
+    else if (act === "hint" && st && !st.answered) { // v7.04: one more documented hint each tap (region, habitat, family, pattern)
+      a.disabled = true;
+      idq().then(function (Q) { if (!Q || !st || st.answered) { a.disabled = false; return; } var x = st.qs[st.i];
+        Q.hints(x).then(function (H) { if (!st || st.answered || st.qs[st.i] !== x) return; var ul = $("pq-hints"); if (!ul) return; var k = ul.children.length;
+          if (H[k]) { st.hinted = true; ul.insertAdjacentHTML("beforeend", "<li><b>" + esc(H[k].k) + "</b>" + (H[k].html || esc(H[k].t)) + "</li>"); }
+          a.disabled = k + 1 >= H.length; if (a.disabled) a.textContent = H.length ? "No more hints" : "No hints for this snake"; });
+      });
+    }
+    else if (act === "vs" && window.SL_VS_OPEN) window.SL_VS_OPEN([a.getAttribute("data-a"), a.getAttribute("data-b")], a);
     else if (act === "zoom" && window.SL_openPhoto && st) { var x = st.qs[st.i]; if (st.answered) window.SL_openPhoto(x.id, x.name, x.isSci ? "" : x.sci); }
   });
   document.addEventListener("keydown", function (e) {
@@ -13259,8 +13309,8 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     A("qf", "quiz", "factOk", 10, "Snake Facts", "Get 10 correct answers across snake-fact questions.", "common", "journal"),
     A("qKnow", "quiz", "knowMin", 50, "Knowledge Specialist", "Get 50 correct answers about where snakes live AND 50 about snake facts.", "epic", "journal"),
     // H20: the photo quizzes (Name that snake, Venomous or harmless?)
-    A("qPhoto25", "quiz", "photoOk", 25, "Sharp Eyes", "Name 25 snakes from their photos in Name that snake.", "common", "camera"),
-    A("qPhotoPerf", "quiz", "photoPerf", 1, "Photo Detective", "Get all 10 right in a round of Name that snake.", "uncommon", "star"),
+    A("qPhoto25", "quiz", "photoOk", 25, "Sharp Eyes", "Name 25 different snakes from their photos in the Snake ID Challenge, without hints.", "common", "camera"),
+    A("qPhotoPerf", "quiz", "photoPerf", 1, "Photo Detective", "Get all 10 right in a round of the Snake ID Challenge, without hints.", "uncommon", "star"),
     A("qVenomPerf", "quiz", "venomPerf", 1, "Venom Spotter", "Get all 10 right in a round of Venomous or harmless?", "uncommon", "star"),
     A("qMaster", "quiz", "perfKinds", 3, "Quiz Master", "Get a perfect round on Easy, Medium and Hard.", "epic", "crown", { reward: { text: "Star Flash click effect", cursor: "click:star" } }),
     // --- 3D Exploration (only what the 3D viewer can tell: which models you opened and what you did with them)
@@ -23788,6 +23838,9 @@ window.SL_LIC = (function () {
     var i = document.createElement("i"); i.textContent = sci && sci !== name ? sci : ""; cap.appendChild(i);
     var rl = document.createElement("a"); rl.className = "pl-compare pl-real"; rl.textContent = "Explore in 3D";
     rl.href = ((window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id)) || "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html")) + "#real"; cap.appendChild(rl);
+    // v7.04 (feat1): Snake vs Snake from the photo - a small secondary pill under Explore in 3D (no button on every card)
+    if (window.SL_VS_OPEN && id) { var vsb = document.createElement("button"); vsb.type = "button"; vsb.className = "pl-vs"; vsb.textContent = "Compare with another snake";
+      vsb.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); var back = plOpener; close(); window.SL_VS_OPEN([id], back); }); cap.appendChild(vsb); }
     // v4.71: the 3D model opens in a panel right here in SnakeList (the page link stays for a new tab)
     rl.addEventListener("click", function (ev) {
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button > 0 || !window.SL_3D || !window.SL_3D.panel) return;
@@ -33105,6 +33158,44 @@ window.SL_welcome = function (u, back) {
   window.SL_similar = similar;
 })();
 </script>
+<!-- ==== v7.04 feat1: Snake vs Snake + Snake ID Challenge - lazy loaders (start) ==== -->
+<script id="sl-feat1-boot">
+// v7.04 (Eduardo: "BUILD ALL FIVE FEATURES ... DO NOT MAKE NAVIGATION MORE COMPLICATED"): the two features' code lives in
+// features/<name>.js + .css and is fetched the first time it is used - nothing extra loads with the homepage.
+//   window.SL_FEAT_LOAD(name)       -> a promise (the files, once)
+//   window.SL_VS_OPEN(ids, opener)  -> Snake vs Snake with 1-3 snakes (one: its documented look-alike or closest relative joins it)
+//   window.SL_compare(id)           -> now Snake vs Snake too (the Map list's "Compare side by side"); the older sheet stays as
+//                                      the fallback if the file can't load (offline and never opened before)
+//   ?vs=<id>[,<id>[,<id>]]          -> opens it once SnakeList is drawn (species pages link here with ../?vs=<id>)
+(function () {
+  var D = document, W = window, V = "704a", P = {};
+  function load(name) {
+    if (P[name]) return P[name];
+    P[name] = new Promise(function (res, rej) {
+      var l = D.createElement("link"); l.rel = "stylesheet"; l.href = "features/" + name + ".css?v=" + V;
+      var sc = D.createElement("script"); sc.src = "features/" + name + ".js?v=" + V; sc.async = true;
+      var n = 0, done = function () { if (++n === 2) res(); };
+      l.onload = done; l.onerror = done; // (without its stylesheet it still works)
+      sc.onload = done; sc.onerror = function () { P[name] = null; l.remove(); sc.remove(); rej(new Error(name)); };
+      D.head.appendChild(l); D.head.appendChild(sc);
+    });
+    return P[name];
+  }
+  W.SL_FEAT_LOAD = load;
+  var oldCmp = W.SL_compare;
+  W.SL_VS_OPEN = function (ids, from) {
+    return load("vs").then(function () { return W.SL_VS && W.SL_VS.open(ids, from); }, function () { if (oldCmp && ids && ids[0]) oldCmp(ids[0]); });
+  };
+  W.SL_compare = function (id) { W.SL_VS_OPEN([id], D.activeElement); };
+  var m = /[?&]vs=([^&#]*)/.exec(location.search);
+  if (m) {
+    var A = W.SL_ALIAS || {}, ids = decodeURIComponent(m[1]).split(",").map(function (x) { x = x.trim().toLowerCase(); return A[x] || x; }).filter(Boolean).slice(0, 3);
+    var go = function () { if (W.__introDone) W.SL_VS_OPEN(ids); else setTimeout(go, 300); };
+    if (ids.length) { if (W.SL_WHEN_DRAWN) W.SL_WHEN_DRAWN(go); else setTimeout(go, 600); }
+  }
+})();
+</script>
+<!-- ==== v7.04 feat1 lazy loaders (end) ==== -->
 <style>
 /* v4.46: while a panel or pop-up is open the page behind it stays still (no scrolling it by
    accident), and the panels are bigger and easier to read */

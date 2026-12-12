@@ -1298,6 +1298,18 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         for f in sorted(os.listdir(os.path.join(ROOT, "sightings"))):
             if f.endswith((".js", ".css")):
                 put("sightings/" + f, src=os.path.join(ROOT, "sightings", f))
+    # v7.04 feat1: Snake vs Snake + the Snake ID Challenge (script#sl-feat1-boot loads features/<name>.js + .css when first used)
+    # and the small data files they read (species-info and ranges come from the shards above)
+    if os.path.isdir(os.path.join(ROOT, "features")):
+        for f in sorted(os.listdir(os.path.join(ROOT, "features"))):
+            if f.endswith((".js", ".css")):
+                put("features/" + f, src=os.path.join(ROOT, "features", f))
+        for f in ("data/adult-length.json", "data/growth-sizes.json", "data/family-info.json", "data/genus-info.json", "data/species-pro/enabled.json"):
+            if os.path.isfile(os.path.join(ROOT, f)):
+                put(f, src=os.path.join(ROOT, f))
+        for f in sorted(os.listdir(os.path.join(ROOT, "data", "species-pro"))):
+            if f.endswith(".json") and f != "enabled.json":
+                put("data/species-pro/" + f, src=os.path.join(ROOT, "data", "species-pro", f))
     # v6.63 the sightings preview (snakelist-synced.html script#sl-sightings2): See other photos, Post sighting, the Sightings feed
     previews.append({"key": "sightings2", "label": "Sightings preview", "about": "Mark seen: See other photos (iNaturalist + SnakeList) and Post sighting; a Sightings button on the home screen with filters", "on": False})
     inject += "<script>" + PREVIEWS_HEAD_JS.replace("__PREVIEWS__", compact(previews)) + "</script>\n"
