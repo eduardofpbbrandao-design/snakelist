@@ -746,6 +746,8 @@ CLAUDE_CHECKS = [
     ("b", "a.hidden = true;", True),                                    # links to place pages: not in this copy
     ("a", ') return "https://snakelist.com/species/" + id;', True),     # species pages open on snakelist.com
     ("a", " ? ' target=\"_blank\" rel=\"noopener\"' : \"\") + \">View full species page", True),
+    ("a", " ? ' target=\"_blank\" rel=\"noopener\"' : \"\") + \">See more info", True),
+    ("a", ') { plMore.target = "_blank"; plMore.rel = "noopener"; }', True),  # v7.04 photo viewer See more info   # v7.04 map popups: species pages open on snakelist.com
     ("a", ') window.open(url, "_blank", "noopener");', True),
     ("a", ') { IUCN_STATE = "off";', True),
     ("a", ') { CONS_STATE = "off"; refresh(); return; }', True),         # checklist Conservation status: live only, like the map                             # IUCN list per country: live only
@@ -1006,7 +1008,7 @@ def pack_obs_photos(cache, out, obs, rows_, put, log):
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=6) as ex:
             list(ex.map(_photo_dl, todo))
-    per = OBS_PHOTO_COLS * OBS_PHOTO_COLS
+    per = OBS_PHOTO_COLS * OBS_PHOTO_COLS * 3  # v7.04: 3x taller sheets (7200 px) - 10 files instead of 30, to stay under the 511-file limit
     cells, sheet_imgs = [], []
     for (r, ph), (_, path) in zip(picked, jobs):
         if not os.path.exists(path):

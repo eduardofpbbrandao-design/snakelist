@@ -115,7 +115,7 @@ const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.joi
       await shot(p, 'm-safe-' + w + 'x' + h + '-3d');
       await p.keyboard.press('Escape'); await p.waitForTimeout(800);
       await p.click('#tab-map'); await p.waitForTimeout(1500); await p.click('#globe-full'); await p.waitForTimeout(1800);
-      const q = await p.evaluate(() => { const e = document.querySelector('.globe-stage.full .heat-search'); const r = e && e.getBoundingClientRect(); return r && { t: r.top, l: r.left, r: r.right }; });
+      const q = await p.evaluate(() => { const e = document.querySelector('#mx-fhead .heat-search, .globe-stage.full .heat-search') /* v7.04: the search sits in the bar above the map */; const r = e && e.getBoundingClientRect(); return r && { t: r.top, l: r.left, r: r.right }; });
       ok(q && q.t >= ins.top && q.l >= ins.left && q.r <= w - ins.right, L + ': the full-screen map\'s search is clear of them ' + JSON.stringify(q));
       ok(errs.length === 0, L + ': no page errors ' + JSON.stringify(errs.slice(0, 2)));
       await ctx.close();

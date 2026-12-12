@@ -2169,7 +2169,7 @@
     $("#sj-f-save").addEventListener("click", function () { save(false); });
     var an = $("#sj-f-another"); if (an) an.addEventListener("click", function () { save(true); });
     el.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); });
-    if (!edit && !preset.species && !(dr && (dr.species || dr.unknown)) && !opts.addRow) setTimeout(function () { try { $("#sj-f-sp").focus({ preventScroll: true }); } catch (e) {} }, 60);
+    if (!edit && !preset.species && !(dr && (dr.species || dr.unknown)) && !opts.addRow) setTimeout(function () { try { var a = D.activeElement; if (a && a !== D.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; /* (v7.04: already typing elsewhere - leave the cursor there) */ $("#sj-f-sp").focus({ preventScroll: true }); } catch (e) {} }, 60);
     return S;
   }
   function flash(id) {

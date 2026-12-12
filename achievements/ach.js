@@ -421,7 +421,9 @@
     var close = function () { if (fin) return; fin = true; el.classList.add("out"); setTimeout(function () { el.remove(); if (done) done(); }, calm() ? 0 : 240); };
     el.addEventListener("click", function (e) { var c = e.target.closest("[data-c]"); if (e.target === el || (c && c.dataset.c === "ok")) close(); else if (c && c.dataset.c === "view") { close(); window.SL_openAch && window.SL_openAch(it.id); } });
     el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); } });
-    setTimeout(function () { var f = el.querySelector('[data-c="ok"]'); if (f) try { f.focus({ preventScroll: true }); } catch (x) {} }, 60);
+    // v7.04: never pull the keyboard away from a box the person is typing in (it closed the Sightings place list mid-typing)
+    setTimeout(function () { var a = D.activeElement, typing = a && a !== D.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable);
+      var f = !typing && el.querySelector('[data-c="ok"]'); if (f) try { f.focus({ preventScroll: true }); } catch (x) {} }, 60);
     setTimeout(close, big ? 9000 : 6500);
   }
   function eggToast(id, n, total) {
