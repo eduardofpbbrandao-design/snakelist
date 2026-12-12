@@ -6613,6 +6613,9 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
 .sl-tour-help .sl-th-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sl-tour-help .sl-th-row > b { flex: 1 1 100%; font: 600 14px 'Inter', sans-serif; color: var(--text); }
 .sl-tour-help .sl-th-row > small { flex: 1 1 100%; margin-top: -6px; font: 400 12.5px 'Inter', sans-serif; color: var(--text-muted); }
+/* v7.05 audit: on a computer the photo credit sat bottom-right on top of the SnakeList wordmark (bottom-left) and was cut off -
+   it goes to the top right of the photo at every width, as it already did on phones */
+.tour-media .tour-photo small { top: 6px; bottom: auto; right: 8px; max-width: calc(100% - 16px); box-sizing: border-box; }
 </style>
 <style id="sl-tz-css">
 /* Settings > Time zone (see the script below). The list reuses the language menu's look (.lang-menu). */
