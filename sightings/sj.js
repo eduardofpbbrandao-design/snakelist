@@ -952,10 +952,13 @@
     }
     if (el.parentNode !== st) st.appendChild(el);
     var w = smWhich(), cv = D.getElementById("globe"), pr = smProj(), three = W.SL_MAP3D && W.SL_MAP3D.on && W.SL_MAP3D.on();
-    if (!w || !pr || !cv || three || !W.SL_MAP_GEO_DONE) { el.hidden = true; SM.key = ""; return; }
-    el.hidden = false; SM.open = w.open;
+    // (v7.04 map: written only when it changes - "hidden" written again on every frame of a drag woke the map's observers,
+    // which laid out the whole page each time: the main map stuttered while dragged even with Sightings off)
+    if (!w || !pr || !cv || three || !W.SL_MAP_GEO_DONE) { if (!el.hidden) el.hidden = true; SM.key = ""; return; }
+    if (el.hidden) el.hidden = false; SM.open = w.open;
     var inner = el.firstChild, P = w.pts, cell = 30;
-    el.style.left = cv.offsetLeft + "px"; el.style.top = cv.offsetTop + "px"; el.style.width = cv.clientWidth + "px"; el.style.height = cv.clientHeight + "px";
+    var box = cv.offsetLeft + "|" + cv.offsetTop + "|" + cv.clientWidth + "|" + cv.clientHeight;
+    if (box !== SM.box) { SM.box = box; el.style.left = cv.offsetLeft + "px"; el.style.top = cv.offsetTop + "px"; el.style.width = cv.clientWidth + "px"; el.style.height = cv.clientHeight + "px"; }
     // grouped in the world's own pixels, so a drag only slides them (they are only made again after a zoom)
     var LN = w.line && w.line.length > 1 ? w.line : null; // (v7.02 trips: encounters joined in time order - drawn dashed, never called a route)
     var key = Math.round(pr.w) + "|" + P.length + "|" + P.map(function (p) { return p.key; }).join(",").length + "|" + (LN ? LN.length : 0);
@@ -982,7 +985,11 @@
     inner.style.transform = "translate(" + pr.x0.toFixed(1) + "px," + pr.y0.toFixed(1) + "px)";
   }
   // every time the map draws (a drag, a zoom): the pins follow
-  (function () { var prev = W.SL_MAP_DREW; W.SL_MAP_DREW = function () { if (prev) try { prev(); } catch (e) {} if (SM.pinsEl || smWhich()) smPins(); if (!bcT) bcT = setTimeout(function () { bcT = 0; bridgeCount(); }, 250); }; })();
+  (function () { var prev = W.SL_MAP_DREW; W.SL_MAP_DREW = function () { if (prev) try { prev(); } catch (e) {}
+    // (v7.04 map: the pins move in the SAME frame as the map - they were moved one frame later, so they trailed behind a drag -
+    // and the "N of your sightings in view" count waits until the map stops, instead of every 250 ms all through a drag)
+    if (SM.pinsEl || smWhich()) { if (smRaf) { cancelAnimationFrame(smRaf); smRaf = 0; } smPaint(); }
+    clearTimeout(bcT); bcT = setTimeout(function () { bcT = 0; bridgeCount(); }, 250); }; })();
   // the sightings map in a Sightings view. box: an element; pts(): [{ key, lat, lng, kind: "sl" | "inat", ... }]; onOpen(list)
   function worldMap(box, pts, onOpen) {
     var h = smLend(box, { view: "map", pts: pts, open: onOpen,

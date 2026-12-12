@@ -107,12 +107,14 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     // full screen
     await p.click('#globe-full'); await p.waitForTimeout(1200);
     const F = await p.evaluate(() => {
-      const bar = document.getElementById('mx-bar'), s = document.querySelector('#globe-stage .heat-search'), br = bar.getBoundingClientRect(), sr = s.getBoundingClientRect();
-      const btns = document.getElementById('globe-btns').getBoundingClientRect();
-      return { inside: bar.parentNode.id === 'globe-stage', vis: br.width > 200 && br.top >= 0 && br.bottom < innerHeight, underSearch: br.top >= sr.bottom - 1,
+      // v7.04 (Eduardo: "the panel to choose stuff in map ... should be on top of map never inside the map"): in full screen the
+      // toolbar is in the bar ABOVE the map (#mx-fhead), under the search - it used to float over the map (this check changed on purpose)
+      const bar = document.getElementById('mx-bar'), s = document.querySelector('.heat-search'), br = bar.getBoundingClientRect(), sr = s.getBoundingClientRect();
+      const btns = document.getElementById('globe-btns').getBoundingClientRect(), cv = document.getElementById('globe').getBoundingClientRect();
+      return { above: bar.parentNode.id === 'mx-fhead' && br.bottom <= cv.top + 1 && sr.bottom <= cv.top + 1, vis: br.width > 200 && br.top >= 0 && br.bottom < innerHeight, underSearch: br.top >= sr.bottom - 1,
         btnsClear: !btns.height || btns.top >= br.bottom - 1 || btns.bottom <= br.top + 1 };
     });
-    ok(F.inside && F.vis && F.underSearch && F.btnsClear, 'full screen: the toolbar floats over the map under the search, nothing under it ' + JSON.stringify(F));
+    ok(F.above && F.vis && F.underSearch && F.btnsClear, 'full screen: the toolbar is above the map (not over it), under the search, nothing under it ' + JSON.stringify(F));
     await shot(p, 'desktop-full');
     await p.click('#globe-full'); await p.waitForTimeout(900);
     ok(await p.evaluate(() => document.getElementById('mx-bar').nextElementSibling === document.getElementById('globe-row')), 'out of full screen: the toolbar is back above the map');
@@ -143,9 +145,11 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     await p.evaluate(() => document.getElementById('globe-full').scrollIntoView({ inline: 'center', block: 'nearest' }));
     await p.click('#globe-full'); await p.waitForTimeout(1200);
     const F = await p.evaluate(() => { const b = document.getElementById('mx-bar').getBoundingClientRect(), z = document.querySelector('#globe-stage .globe-zoom').getBoundingClientRect();
-      const x = document.getElementById('globe-full').getBoundingClientRect();
-      return { h: Math.round(b.height), left: Math.round(b.left), right: Math.round(innerWidth - b.right), zoomClear: z.top >= b.bottom - 1 || z.bottom <= b.top + 1, exitShown: x.left >= b.left && x.right <= b.right }; });
-    ok(F.h <= (w < 340 ? 160 : 112) && F.left >= 0 && F.right >= 0 && F.zoomClear, w + ' px, full screen: the toolbar across the top, clear of the zoom group ' + JSON.stringify(F));
+      const x = document.getElementById('globe-full').getBoundingClientRect(), cv = document.getElementById('globe').getBoundingClientRect();
+      return { h: Math.round(b.height), left: Math.round(b.left), right: Math.round(innerWidth - b.right), zoomClear: z.top >= b.bottom - 1 || z.bottom <= b.top + 1, exitShown: x.left >= b.left && x.right <= b.right && x.bottom <= innerHeight,
+        above: b.bottom <= cv.top + 1 }; });
+    // (v7.04: and above the map, not over it - changed on purpose)
+    ok(F.h <= (w < 340 ? 160 : 112) && F.left >= 0 && F.right >= 0 && F.zoomClear && F.above, w + ' px, full screen: the toolbar across the top above the map, clear of the zoom group ' + JSON.stringify(F));
     ok(F.exitShown, w + ' px, full screen: Exit is in sight without scrolling the row');
     await shot(p, 'phone' + w + '-full');
     await p.click('#globe-full'); await p.waitForTimeout(800);

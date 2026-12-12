@@ -1034,7 +1034,8 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
         // (v6.79) while the page scrolls the flakes hold still but the gaps for the buttons move with the page; the buttons'
         // places are measured again a few times a second (and right after a scroll), never on every frame
         var scrolling = now - lastScrollAt < 180;
-        if (!S.holesAt || now - S.holesAt > (scrolling ? 300 : 1000) || (!scrolling && S.holesAt < lastScrollAt)) measureHoles(S);
+        // (v7.04 map: not while the map is being dragged - measuring every button on the page there made the drag hitch once a second)
+        if ((!S.holesAt || now - S.holesAt > (scrolling ? 300 : 1000) || (!scrolling && S.holesAt < lastScrollAt)) && !(Date.now() - (window.SL_MAP_MOVING || 0) < 400)) measureHoles(S);
         if (scrolling) draw(S, 0); else { draw(S, S.acc); S.acc = 0; } } else draw(S, dt); }
     if (any && !D.hidden && !still()) raf = requestAnimationFrame(frame); else last = 0;
   }
