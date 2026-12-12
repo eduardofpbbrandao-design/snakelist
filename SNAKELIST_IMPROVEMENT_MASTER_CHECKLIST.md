@@ -1118,3 +1118,32 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 | V704-8 | Invasive vs non-established correction | Done (v7.04) | invasive-status 41/0; docs/quality/status-v703.md |
 | V704-9 | Found while testing: achievement pop-up and the Sightings form took the cursor away while typing a place (the place list closed) | Fixed (v7.04) | trips 44/0, mobile ALL PASSED after the fix |
 | V704-10 | Video remake v5 | Rendered, private preview only - waiting for Eduardo's approval | https://claude.ai/artifact/M4FjU7yvDP8B8vqCYcXUtL; tests/video-film5.js 83/0 |
+
+## HONEST TRACKER (from 12 Dec 2026, evening) - statuses: NOT STARTED / IN PROGRESS / IMPLEMENTED - NOT TESTED / TESTED - NOT DEPLOYED / DEPLOYED - NOT VISUALLY VERIFIED / VERIFIED / BLOCKED
+Eduardo: "Only mark a task VERIFIED after confirming its actual behavior and visual result. If something looks bad or doesn't meet the requested quality, it is not complete." Older rows above that say "Done" are NOT proof of quality; these are re-judged here.
+
+| Area | Status | Honest note |
+|---|---|---|
+| Christmas Cabin 3D interior + entrance freeze | IN PROGRESS | v7.02 rebuild did not satisfy Eduardo; full art-direction rebuild + freeze root cause in progress (cabin helper) |
+| 3D snakes scientific accuracy | NOT STARTED | Western Diamond-backed model found inaccurate (head, tail rings) during video work |
+| Website colours (site-wide) | NOT STARTED | waits for filter direction choice |
+| Filter button design + panels (desktop + mobile) | IN PROGRESS | three real options A/B/C being built; Eduardo chooses |
+| Filter: no checkmark on selected buttons | IN PROGRESS | quick helper |
+| Characteristics checkbox styled | IN PROGRESS | quick helper |
+| Button labels vertically centred | IN PROGRESS | quick helper, measured |
+| Photo viewer long buttons (as before v7.04) | IN PROGRESS | quick helper |
+| Species pages | DEPLOYED - NOT VISUALLY VERIFIED by Eduardo | v7.04: buttons, 43 videos (video links not yet checked), grouped sections; content still thin for many species |
+| Map | DEPLOYED - NOT VISUALLY VERIFIED by Eduardo | v7.04 smoother drag, toolbar above map; full map improvement list not done |
+| Mobile UX | NOT STARTED (as a whole) | audit helper is measuring every page |
+| Install App button + page | IN PROGRESS | install helper |
+| Glitchy opening | IN PROGRESS | audit helper finding root causes |
+| Events (New Year, others) + seasonal logos | NOT STARTED | |
+| Santa hats (fabric look) | NOT STARTED | v7.02 hats exist; Eduardo still unhappy |
+| Advent calendar polish | NOT STARTED | |
+| SnakeList video | IN PROGRESS | v5 rejected (wrong logo/colours, didn't start on opening photo); 3 short previews in the real brand being made |
+| Sightings core | VERIFIED | 22/22 live test on snakelist.com (v7.03) |
+| Sightings Community sharing | BLOCKED | needs Eduardo to run firebase deploy (firebase/DEPLOY.md 3d) |
+| Sightings music, all regions | IN PROGRESS | only 1 of 18 regions live |
+| Loading performance | IN PROGRESS | audit helper measuring; first load still slow (7.5 MB page) |
+| Achievements | NOT STARTED (review) | |
+| Overall design consistency | IN PROGRESS | audit helper |
