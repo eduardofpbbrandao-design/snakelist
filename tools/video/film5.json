@@ -1,0 +1,1023 @@
+{
+ "about": "SnakeList launch film v5 (v7.04, 12 Dec 2026). Music: 'Rites of Passage' by Scott Buckley (CC BY 4.0), 88 BPM, three passages joined on bar lines (mix5.py); one bar = 2.7273 s, film bar k = k x 2.7273 s, the last chord (track bar 120) lands at film 79.09 s on the SNAKELIST reveal. Shot kinds as v4 (edit4.py): photo, win (app footage through a window, or full frame; cam = [t, w, x, y]), layers (typography, cards5.js); 'parts' = several stretches of one capture inside one shot (jump cuts hidden by a 0.25 s dissolve), 'chips' and 'captions_on' are timed layers.",
+ "out": "snakelist-preview-v5-master-1080p.mp4",
+ "fps": 30,
+ "dur": 87.318,
+ "fade_in": 0.8,
+ "fade_out": 1.0,
+ "lufs": -14.0,
+ "audio_fade_out": 1.0,
+ "thumbnail": "bothriechis-schlegelii",
+ "music": {
+  "title": "Rites of Passage",
+  "author": "Scott Buckley",
+  "site": "www.scottbuckley.com.au",
+  "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2023/11/RitesOfPassage.mp3",
+  "page": "https://www.scottbuckley.com.au/library/rites-of-passage/",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "'Rites of Passage' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+  "bpm": 88,
+  "bar0": 0.536,
+  "bar": 2.727273,
+  "start": 1.218,
+  "passages": [
+   [
+    0,
+    8
+   ],
+   [
+    59,
+    68
+   ],
+   [
+    108,
+    null
+   ]
+  ],
+  "xfade": 0.06,
+  "gain_env": [
+   [
+    0,
+    5.0
+   ],
+   [
+    9.6,
+    5.0
+   ],
+   [
+    10.1,
+    0.5
+   ],
+   [
+    10.8,
+    3.5
+   ],
+   [
+    18.0,
+    3.5
+   ],
+   [
+    21.0,
+    0.0
+   ]
+  ]
+ },
+ "photos": [
+  {
+   "id": "craspedocephalus-gramineus",
+   "name": "Common Bamboo Viper",
+   "sci": "Craspedocephalus gramineus",
+   "author": "Tejas M",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/photos/403947456"
+  },
+  {
+   "id": "bothriechis-schlegelii",
+   "name": "Eyelash Viper",
+   "sci": "Bothriechis schlegelii",
+   "author": "Daniel Mesa",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/photos/84758579",
+   "thumb_pos": "62% 40%"
+  },
+  {
+   "id": "farancia-erytrogramma",
+   "name": "Rainbow Snake",
+   "sci": "Farancia erytrogramma",
+   "author": "Joshua Liverman",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/observations/19555285"
+  },
+  {
+   "id": "trimeresurus-insularis",
+   "name": "White-lipped Island Pitviper",
+   "sci": "Trimeresurus insularis",
+   "author": "James Hunt",
+   "licence": "CC BY 4.0",
+   "source": "https://www.inaturalist.org/observations/167155675"
+  },
+  {
+   "id": "dendroaspis-angusticeps",
+   "name": "Green Mamba",
+   "sci": "Dendroaspis angusticeps",
+   "author": "Holger Krisp",
+   "licence": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mamba_Dendroaspis_angusticeps.jpg"
+  }
+ ],
+ "lines": {
+  "1": "4,273 kinds of snake.",
+  "2": "Each one worth knowing."
+ },
+ "title_sub": "Every snake on Earth, in one place.",
+ "captions": {
+  "find": [
+   "Discover",
+   "Find any<br>snake."
+  ],
+  "page": [
+   "Learn",
+   "Meet every<br>species."
+  ],
+  "heat": [
+   "Explore",
+   "See where snakes live."
+  ],
+  "globe": [
+   "Explore",
+   "Fly the 3D globe."
+  ],
+  "sj": [
+   "Remember",
+   "Log every<br>outing.",
+   "Several species in one trip. Private unless you choose."
+  ],
+  "quiz": [
+   "Learn",
+   "Test what<br>you know."
+  ],
+  "td": [
+   "In 3D &middot; Corn Snake",
+   "Turn it. Look closer."
+  ],
+  "cabin": [
+   "December &middot; The Christmas Cabin",
+   "A present behind every door."
+  ]
+ },
+ "chips": [
+  {
+   "id": "bothriechis-schlegelii",
+   "region": "South America",
+   "where": "Colombia, Ecuador",
+   "pos": "60% 40%"
+  },
+  {
+   "id": "dendroaspis-angusticeps",
+   "region": "Africa",
+   "where": "recorded in 7 countries",
+   "pos": "50% 40%"
+  },
+  {
+   "id": "craspedocephalus-gramineus",
+   "region": "Asia",
+   "where": "recorded in 7 countries",
+   "pos": "55% 35%"
+  },
+  {
+   "id": "trimeresurus-insularis",
+   "region": "Indonesia &amp; Timor-Leste",
+   "where": "Lesser Sunda Islands",
+   "pos": "50% 45%"
+  }
+ ],
+ "next": [
+  [
+   "Available now",
+   "Checklist, Sightings, Quiz and 3D",
+   "Free at snakelist.com"
+  ],
+  [
+   "Coming soon",
+   "New Year at SnakeList",
+   "From 31 December"
+  ],
+  [
+   "Coming soon",
+   "SnakeList Plus",
+   "Optional extras for supporters"
+  ],
+  [
+   "In development",
+   "Community sharing",
+   "Share sightings with others, only if you choose"
+  ]
+ ],
+ "credits": [
+  [
+   "Music",
+   "&ldquo;Rites of Passage&rdquo; by Scott Buckley &ndash; released under CC-BY 4.0. www.scottbuckley.com.au"
+  ],
+  [
+   "Photographs",
+   "Tejas M &middot; Daniel Mesa &middot; Joshua Liverman &middot; James Hunt (CC BY 4.0, iNaturalist) &middot; Holger Krisp (CC BY 3.0, Wikimedia Commons)<br>Photos inside SnakeList are credited on their own pages"
+  ],
+  [
+   "Maps",
+   "Globe imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community &middot; Country outlines: Natural Earth"
+  ],
+  [
+   "Footage",
+   "Recorded in SnakeList with a made-up demo profile; Sightings recorded on snakelist.com in a new, empty browser"
+  ],
+  [
+   "Type",
+   "Outfit (SIL Open Font License)"
+  ]
+ ],
+ "shots": [
+  {
+   "kind": "photo",
+   "id": "craspedocephalus-gramineus",
+   "t0": 0.0,
+   "t1": 2.345,
+   "z": [
+    1.0,
+    1.07
+   ],
+   "c": [
+    [
+     0.5,
+     0.42
+    ],
+    [
+     0.52,
+     0.4
+    ]
+   ],
+   "credit": true
+  },
+  {
+   "kind": "photo",
+   "id": "bothriechis-schlegelii",
+   "t0": 1.745,
+   "t1": 5.073,
+   "z": [
+    1.1,
+    1.02
+   ],
+   "c": [
+    [
+     0.55,
+     0.45
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "credit": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.6
+   }
+  },
+  {
+   "kind": "photo",
+   "id": "farancia-erytrogramma",
+   "t0": 4.473,
+   "t1": 7.8,
+   "z": [
+    1.0,
+    1.08
+   ],
+   "c": [
+    [
+     0.45,
+     0.5
+    ],
+    [
+     0.55,
+     0.5
+    ]
+   ],
+   "credit": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.6
+   }
+  },
+  {
+   "kind": "photo",
+   "id": "trimeresurus-insularis",
+   "t0": 7.2,
+   "t1": 10.227,
+   "z": [
+    1.0,
+    1.07
+   ],
+   "c": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "credit": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.6
+   }
+  },
+  {
+   "kind": "layers",
+   "id": "title",
+   "bg": "stage_c",
+   "t0": 10.227,
+   "t1": 15.682,
+   "in": {
+    "type": "cut"
+   },
+   "push": 0.07,
+   "layers": [
+    {
+     "card": "title-logo",
+     "t": 0.0,
+     "d": 0.9,
+     "z": [
+      1.05,
+      1.0
+     ],
+     "blur": 10
+    },
+    {
+     "card": "title-sub",
+     "t": 0.9,
+     "d": 0.8,
+     "dy": 16
+    }
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "find",
+   "src": "find",
+   "src_t": 0.05,
+   "rate": 0.9,
+   "t0": 15.682,
+   "t1": 21.136,
+   "rect": [
+    680,
+    150,
+    1120,
+    780
+   ],
+   "in": {
+    "type": "cut"
+   },
+   "cam": [
+    [
+     0,
+     0.48,
+     0.42,
+     0.16
+    ],
+    [
+     1.9,
+     0.48,
+     0.42,
+     0.17
+    ],
+    [
+     2.9,
+     0.4,
+     0.375,
+     0.7
+    ],
+    [
+     5.45,
+     0.38,
+     0.375,
+     0.71
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "page",
+   "src": "page",
+   "src_t": 0.2,
+   "t0": 21.136,
+   "t1": 25.227,
+   "rect": [
+    680,
+    150,
+    1120,
+    780
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.35
+   },
+   "cam": [
+    [
+     0,
+     0.62,
+     0.42,
+     0.36
+    ],
+    [
+     4.09,
+     0.55,
+     0.44,
+     0.38
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "heat",
+   "src": "heat",
+   "src_t": 0.0,
+   "t0": 25.227,
+   "t1": 28.636,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     0.92,
+     0.5,
+     0.6
+    ],
+    [
+     3.41,
+     0.78,
+     0.47,
+     0.6
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "globe",
+   "src": "globe",
+   "src_t": 0.0,
+   "rate": 1.18,
+   "t0": 28.636,
+   "t1": 37.5,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.45
+   },
+   "cam": [
+    [
+     0,
+     0.84,
+     0.5,
+     0.6
+    ],
+    [
+     8.86,
+     0.78,
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "sj-place",
+   "src": "sightings",
+   "src_t": 1.0,
+   "rate": 0.911,
+   "t0": 37.5,
+   "t1": 40.72,
+   "rect": [
+    680,
+    150,
+    1120,
+    780
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.45
+   },
+   "cam": [
+    [
+     0,
+     0.54,
+     0.495,
+     0.27
+    ],
+    [
+     3.22,
+     0.54,
+     0.495,
+     0.3
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "sj-sp1",
+   "src": "sightings",
+   "src_t": 4.833,
+   "rate": 0.881,
+   "t0": 40.47,
+   "t1": 43.12,
+   "rect": [
+    680,
+    150,
+    1120,
+    780
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.25
+   },
+   "cam": [
+    [
+     0,
+     0.54,
+     0.495,
+     0.47
+    ],
+    [
+     2.65,
+     0.54,
+     0.495,
+     0.5
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "sj-sp2",
+   "src": "sightings",
+   "src_t": 9.6,
+   "rate": 0.957,
+   "t0": 42.87,
+   "t1": 46.77,
+   "rect": [
+    680,
+    150,
+    1120,
+    780
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.25
+   },
+   "cam": [
+    [
+     0,
+     0.54,
+     0.495,
+     0.47
+    ],
+    [
+     3.9,
+     0.54,
+     0.495,
+     0.53
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "sj-saved",
+   "src": "sightings",
+   "src_t": 13.267,
+   "rate": 0.906,
+   "t0": 46.52,
+   "t1": 49.17,
+   "rect": [
+    680,
+    150,
+    1120,
+    780
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.25
+   },
+   "cam": [
+    [
+     0,
+     0.54,
+     0.495,
+     0.45
+    ],
+    [
+     2.65,
+     0.54,
+     0.495,
+     0.47
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "sj-map",
+   "src": "sightings",
+   "src_t": 20.0,
+   "rate": 0.971,
+   "t0": 48.92,
+   "t1": 53.863,
+   "rect": [
+    680,
+    150,
+    1120,
+    780
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.25
+   },
+   "cam": [
+    [
+     0,
+     0.92,
+     0.5,
+     0.66
+    ],
+    [
+     1.3,
+     0.92,
+     0.5,
+     0.66
+    ],
+    [
+     4.95,
+     0.6,
+     0.46,
+     0.7
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "quiz",
+   "src": "quiz",
+   "src_t": 0.3,
+   "rate": 0.95,
+   "t0": 53.863,
+   "t1": 58.636,
+   "rect": [
+    680,
+    150,
+    1120,
+    780
+   ],
+   "in": {
+    "type": "dissolve",
+    "d": 0.45
+   },
+   "cam": [
+    [
+     0,
+     0.78,
+     0.5,
+     0.48
+    ],
+    [
+     1.6,
+     0.76,
+     0.5,
+     0.49
+    ],
+    [
+     3.0,
+     0.7,
+     0.5,
+     0.555
+    ],
+    [
+     4.77,
+     0.68,
+     0.5,
+     0.56
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "td",
+   "src": "td",
+   "src_t": 0.0,
+   "rate": 0.85,
+   "t0": 58.636,
+   "t1": 63.909,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     0.96,
+     0.5,
+     0.52
+    ],
+    [
+     4.6,
+     0.84,
+     0.52,
+     0.56
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "c-ext",
+   "src": "cabin",
+   "src_t": 0.3,
+   "rate": 1.0,
+   "t0": 63.409,
+   "t1": 66.659,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "cam": [
+    [
+     0,
+     0.74,
+     0.5,
+     0.585
+    ],
+    [
+     3.25,
+     0.74,
+     0.5,
+     0.585
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "c-room",
+   "src": "cabin",
+   "src_t": 7.3,
+   "rate": 1.0,
+   "t0": 66.409,
+   "t1": 69.359,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.25
+   },
+   "cam": [
+    [
+     0,
+     0.74,
+     0.5,
+     0.585
+    ],
+    [
+     2.95,
+     0.74,
+     0.5,
+     0.585
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "c-gift",
+   "src": "cabin",
+   "src_t": 10.5,
+   "rate": 1.0,
+   "t0": 69.109,
+   "t1": 71.809,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.25
+   },
+   "cam": [
+    [
+     0,
+     0.74,
+     0.5,
+     0.585
+    ],
+    [
+     2.7,
+     0.7,
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "kind": "win",
+   "id": "c-reveal",
+   "src": "reveal",
+   "src_t": 0.0,
+   "rate": 1.0,
+   "t0": 71.559,
+   "t1": 72.954,
+   "full": true,
+   "in": {
+    "type": "dissolve",
+    "d": 0.3
+   },
+   "cam": [
+    [
+     0,
+     0.7,
+     0.5,
+     0.5
+    ],
+    [
+     1.4,
+     0.66,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "kind": "layers",
+   "id": "next",
+   "bg": "stage_c",
+   "t0": 72.954,
+   "t1": 78.409,
+   "in": {
+    "type": "cut"
+   },
+   "push": 0.02,
+   "layers": [
+    {
+     "card": "next-head",
+     "t": 0.0,
+     "d": 0.7,
+     "dy": 14
+    },
+    {
+     "card": "next-0",
+     "t": 0.45,
+     "d": 0.6,
+     "dy": 18
+    },
+    {
+     "card": "next-1",
+     "t": 0.8500000000000001,
+     "d": 0.6,
+     "dy": 18
+    },
+    {
+     "card": "next-2",
+     "t": 1.25,
+     "d": 0.6,
+     "dy": 18
+    },
+    {
+     "card": "next-3",
+     "t": 1.6500000000000001,
+     "d": 0.6,
+     "dy": 18
+    }
+   ]
+  },
+  {
+   "kind": "layers",
+   "id": "end",
+   "bg": "stage_c",
+   "t0": 78.409,
+   "t1": 83.918,
+   "in": {
+    "type": "dissolve",
+    "d": 0.5
+   },
+   "push": 0.02,
+   "layers": [
+    {
+     "card": "end-mark",
+     "t": 0.0,
+     "d": 1.1,
+     "z": [
+      1.07,
+      1.0
+     ],
+     "blur": 12
+    },
+    {
+     "card": "end-words",
+     "t": 0.8,
+     "d": 0.9,
+     "dy": 16
+    },
+    {
+     "card": "end-url",
+     "t": 1.5,
+     "d": 0.8,
+     "dy": 12
+    }
+   ]
+  },
+  {
+   "kind": "layers",
+   "id": "credits",
+   "bg": "stage_c",
+   "t0": 83.318,
+   "t1": 87.318,
+   "in": {
+    "type": "dissolve",
+    "d": 0.6
+   },
+   "layers": [
+    {
+     "card": "credits",
+     "t": 0.0,
+     "d": 0.01
+    }
+   ],
+   "push": 0.025
+  }
+ ],
+ "captions_on": [
+  {
+   "card": "line-1",
+   "t0": 0.6,
+   "t1": 4.318
+  },
+  {
+   "card": "line-2",
+   "t0": 5.118,
+   "t1": 9.818
+  },
+  {
+   "card": "side-find",
+   "t0": 15.932,
+   "t1": 20.636
+  },
+  {
+   "card": "side-page",
+   "t0": 21.536,
+   "t1": 24.777
+  },
+  {
+   "card": "low-heat",
+   "t0": 25.727,
+   "t1": 28.436
+  },
+  {
+   "card": "chip-bothriechis-schlegelii",
+   "t0": 29.036,
+   "t1": 30.586,
+   "dy": -14
+  },
+  {
+   "card": "low-globe",
+   "t0": 29.136,
+   "t1": 30.236
+  },
+  {
+   "card": "chip-dendroaspis-angusticeps",
+   "t0": 31.536,
+   "t1": 33.136,
+   "dy": -14
+  },
+  {
+   "card": "chip-craspedocephalus-gramineus",
+   "t0": 33.736,
+   "t1": 35.386,
+   "dy": -14
+  },
+  {
+   "card": "chip-trimeresurus-insularis",
+   "t0": 35.936,
+   "t1": 36.95,
+   "dy": -14
+  },
+  {
+   "card": "side-sj",
+   "t0": 37.8,
+   "t1": 53.413
+  },
+  {
+   "card": "side-quiz",
+   "t0": 54.163,
+   "t1": 58.218
+  },
+  {
+   "card": "top-td",
+   "t0": 58.936,
+   "t1": 63.0
+  },
+  {
+   "card": "low-cabin",
+   "t0": 63.909,
+   "t1": 70.6
+  }
+ ],
+ "sfx": [
+  [
+   20.498,
+   "click"
+  ],
+  [
+   46.738,
+   "click"
+  ],
+  [
+   55.512,
+   "click"
+  ]
+ ],
+ "sfx_db": -32,
+ "tp_ceiling": -3.0
+}
