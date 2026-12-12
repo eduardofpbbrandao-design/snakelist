@@ -10087,7 +10087,7 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { 
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "702t", P = null;
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "703a", P = null;
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
@@ -10096,6 +10096,21 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { 
         var del = Object.assign({}, B.del || {}, A.del || {}), tomb = Object.assign({}, B.tomb || {}, A.tomb || {}), by = {};
         A.recs.concat(B.recs).forEach(function (r) { if (!r || !r.id || del[r.id]) return; var o = by[r.id]; if (!o || (+r.updatedAt || 0) > (+o.updatedAt || 0)) by[r.id] = r; });
         return JSON.stringify({ v: 1, recs: Object.keys(by).map(function (k) { return by[k]; }), tomb: tomb, del: del });
+      };
+      // v7.02: sl-sj-sessions (outings, trips and each observation's extras): both sides joined - every outing and trip
+      // from both, the newer copy of one changed on both, deletions kept. (A device with an older SnakeList leaves this key
+      // out of what it sends; this join never treats "missing" as "deleted", so nothing is lost.)
+      var SL_SJ_MERGE1 = W.SL_SJ_MERGE;
+      W.SL_SJ_MERGE = function (a, b, key) {
+        var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
+        var isX = function (o) { return o && typeof o === "object" && (o.ses || o.trips || o.ox) && !Array.isArray(o.recs); };
+        if (key !== "sl-sj-sessions" && !isX(A) && !isX(B)) return SL_SJ_MERGE1(a, b);
+        if (!isX(A)) return isX(B) ? JSON.stringify(B) : null;
+        if (!isX(B)) return JSON.stringify(A);
+        var del = Object.assign({}, B.del || {}, A.del || {}), out = { v: 1, ses: {}, trips: {}, ox: {}, del: del };
+        ["ses", "trips"].forEach(function (k) { [A[k] || {}, B[k] || {}].forEach(function (m) { Object.keys(m).forEach(function (id) { var x = m[id], o = out[k][id]; if (!x || del[id]) return; if (!o || (+x.updatedAt || 0) > (+o.updatedAt || 0)) out[k][id] = x; }); }); });
+        [A.ox || {}, B.ox || {}].forEach(function (m) { Object.keys(m).forEach(function (id) { var x = m[id], o = out.ox[id]; if (!x) return; if (!o || (+x.at || 0) > (+o.at || 0)) out.ox[id] = x; }); });
+        return JSON.stringify(out);
       };
       W.SL_SJ_LOAD = function () {
         if (P) return P;
@@ -10110,7 +10125,7 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { 
       };
       function count() {
         var n = D.getElementById("sj-nav-n"); if (!n || !W.SL_SIGHT_STATS) return;
-        var t = W.SL_SIGHT_STATS().total; n.hidden = !t; n.textContent = t;
+        var s = W.SL_SIGHT_STATS(), t = s.sessions != null ? s.sessions : s.total; n.hidden = !t; n.textContent = t; // (v7.02: outings)
       }
       W.addEventListener("sl-sightings-changed", count);
       var was = null;
@@ -17704,6 +17719,14 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { 
     A("sRepeat5", "sight", "maxRepeat", 5, "Old Friends", "Log the same species on 5 different sightings.", "rare", "heart"),
     A("days5", "sight", "days", 5, "Field Journal", "Save personal sightings on 5 different dates. This can be at your own pace.", "uncommon", "calendar"),
     A("days10", "sight", "days", 10, "Ten Field Days", "Save personal sightings on 10 different dates.", "rare", "calendar"),
+    // v7.02: My Sightings' outings (sessions), species and snakes counted - worked out from what is saved there (sightings/sj.js
+    // window.SL_SIGHT_STATS().ach). Each observation counts for at most 5 snakes, so typing one big number can't earn them.
+    A("sjSes1", "sight", "sjSessions", 1, "First Outing", "Save your first outing in My Sightings (a single sighting is an outing too).", "common", "journal"),
+    A("sjMix", "sight", "sjMulti", 1, "Mixed Bag", "Record 2 different species on one outing in My Sightings.", "common", "binoc"),
+    A("sjSp5", "sight", "sjSpecies", 5, "Five in the Journal", "Record 5 different species in My Sightings.", "uncommon", "binoc"),
+    A("sjSn10", "sight", "sjSnakes", 10, "Ten Snakes Counted", "Count 10 snakes in My Sightings (each sighting counts for up to 5 here).", "uncommon", "eye"),
+    A("sjSes10", "sight", "sjSessions", 10, "Field Journal Keeper", "Save 10 outings in My Sightings.", "rare", "journal"),
+    A("sjTrip", "sight", "sjTrips", 1, "First Wildlife Trip", "Make a trip in My Sightings with at least 2 encounters.", "uncommon", "compass"),
     // --- Geography & Exploration: real places (from your own sightings) and the places you explore on the map
     A("cty1", "geo", "countries", 1, "First Country", "Log a personal sighting with a place in a country (the place you write on your own sighting).", "common", "flag"),
     A("cty2", "geo", "countries", 2, "Two Countries", "Log personal sightings in 2 different countries (the places you enter on your own sightings).", "uncommon", "flag"),
@@ -17956,6 +17979,8 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { 
     s.camTries = +a.cam || 0;
     s.secSerp = a.serp ? 1 : 0; s.secVer = a.ver ? 1 : 0; s.tabsAll = nKeys(a.tabs);
     s.eggs = window.SL_EGGS ? window.SL_EGGS.count() : 0; // (R43)
+    let sj = {}; try { sj = (window.SL_SIGHT_STATS && window.SL_SIGHT_STATS().ach) || {}; } catch (err) {} // (v7.02: My Sightings, once sightings/sj.js is loaded)
+    s.sjSessions = sj.sessions || 0; s.sjMulti = sj.multi || 0; s.sjSpecies = sj.species || 0; s.sjSnakes = sj.snakes || 0; s.sjTrips = sj.trips || 0;
     return s;
   }
   const achHave = (b, s, d) => b.stat === "secAll" ? ["xSerp", "xCurious", "xChamber"].filter((k) => d[k] != null).length : +s[b.stat] || 0;
@@ -18026,6 +18051,7 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { 
   let achT = 0;
   const achSoon = () => { clearTimeout(achT); achT = setTimeout(checkAch, Math.max(350, (window.SL_FLASH_UNTIL || 0) - performance.now() + 60)); }; // (Mark Seen smooth: not in the middle of its animation)
   window.SL_checkAch = achSoon;
+  window.addEventListener("sl-sightings-changed", achSoon); // (v7.02: outings saved, changed or deleted in My Sightings)
   const ACH_SMALL_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>';
   const ACH_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>';
   const achBar = (have, goal) => '<span class="sl-abar" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(have, goal) + '"><i style="width:' + Math.round(Math.min(have, goal) / goal * 100) + '%"></i></span>';
@@ -33591,6 +33617,8 @@ window.SL_LIC = (function () {
   KV.push("sl-ck-bookmarks"); // v6.68: the checklist bookmarks (Bookmarks > Checklist) too
   // v6.79: the sightings journal (without its photos - those stay on the device), favourite sightings: both sides joined
   KV.push("sl-sj-records", "sl-sj-favs", "sl-sj-fav-meta"); SETKV["sl-sj-favs"] = 1; var SJKV = { "sl-sj-records": 1 };
+  // v7.02: outings, trips and each observation's extras (how many, estimates, individual snakes) - joined like the journal
+  KV.push("sl-sj-sessions"); SJKV["sl-sj-sessions"] = 1;
   function mergeCabin(l, r) {
     var a = null, b = null; try { a = JSON.parse(l || "null"); } catch (e) {} try { b = JSON.parse(r || "null"); } catch (e) {}
     if (!a || typeof a !== "object") return b ? JSON.stringify(b) : null;
@@ -33676,7 +33704,7 @@ window.SL_LIC = (function () {
       else if (STAMPKV[k]) v = mergeStamps(lk[k], rk[k]);
       else if (UNIONKV[k]) v = mergeUnion(lk[k], rk[k]);
       else if (CABINKV[k]) v = mergeCabin(lk[k], rk[k]);
-      else if (SJKV[k] && window.SL_SJ_MERGE) v = window.SL_SJ_MERGE(lk[k], rk[k]);
+      else if (SJKV[k] && window.SL_SJ_MERGE) v = window.SL_SJ_MERGE(lk[k], rk[k], k);
       else if (SETKV[k]) v = JSON.stringify(mergeSet(parseArr(lk[k]), rk[k] != null ? parseArr(rk[k]) : null, hb && bk[k] != null ? parseArr(bk[k]) : (hb ? [] : null)));
       else v = pickVal(lk[k], rk[k], bk[k], hb);
       if (v != null && v !== "0" && v !== "[]") M.kv[k] = v; else if (v === "0" || v === "[]") { if (lk[k] != null || rk[k] != null) M.kv[k] = v; }

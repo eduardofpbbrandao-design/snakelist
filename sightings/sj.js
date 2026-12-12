@@ -40,7 +40,7 @@
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function jget(k, d) { try { var v = JSON.parse(lsGet(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
   function now() { return Date.now(); }
-  function newId() { return "SLO-" + now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+  function newId(pre) { return (pre || "SLO") + "-" + now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); }
   function round(x, d) { var k = Math.pow(10, d); return Math.round(x * k) / k; }
   function cssEsc(s) { return W.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"'); }
   var IC = {
@@ -56,6 +56,8 @@
     map: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"></path><path d="M9 4v13.5M15 6.5V20"></path></svg>',
     search: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>',
     snake: '<svg class="snake-s" viewBox="-23.5 2 156 145.5" width="40" height="40" aria-hidden="true"><use href="#mark-snake"></use></svg>',
+    check: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>',
+    route: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"></path></svg>',
     ext: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>'
   };
 
@@ -87,8 +89,18 @@
   var RAR = null;
   function rare(id) { if (!RAR) { try { RAR = W.SL_RAR || (W.SL_RAR = JSON.parse(D.getElementById("rarity-data").textContent)); } catch (e) { RAR = {}; } } return !!(id && RAR[id] != null); }
   function harmful(id) { var s = sp(id); if (!s) return false; try { if (W.SL_HARM) return W.SL_HARM(id) === "harmful"; } catch (e) {} return s.venom; }
-  // sensitive: venomous / harmful snakes (people would go and find - or kill - them) and rare ones (few known records)
-  function sensitive(id) { return !!id && (harmful(id) || rare(id)); }
+  // sensitive: venomous / harmful snakes (people would go and find - or kill - them), rare ones (few known records) and
+  // (v7.02) threatened ones: IUCN Vulnerable, Endangered or Critically Endangered - the Red List category SnakeList's
+  // conservation filter already reads from iNaturalist (window.SL_CONS, cached in sl-iucn2). Only known once that list has
+  // been loaded on this device; until then venomous and rare snakes are still protected.
+  var IUCN = null;
+  function threatened(id) {
+    var c = null;
+    try { if (W.SL_CONS && W.SL_CONS.state() === "ready") c = W.SL_CONS.of(id); } catch (e) {}
+    if (!c) { if (!IUCN) { var x = jget("sl-iucn2", null); IUCN = x && x.m && typeof x.m === "object" ? x.m : {}; } c = IUCN[id]; }
+    return c === "VU" || c === "EN" || c === "CR";
+  }
+  function sensitive(id) { return !!id && (harmful(id) || rare(id) || threatened(id)); }
   function tile(id) {
     var P = W.SL_PHOTOS, it = P && P.items && P.items[id]; if (!it) return "";
     var col = it[1] % P.cols, row = Math.floor(it[1] / P.cols);
@@ -203,8 +215,8 @@
   var STATUS = {
     "needs-id": { label: "Needs ID", about: "You weren't sure which snake it was. Once community identification opens, others will be able to suggest one." },
     photo: { label: "Photo-supported", about: "Has your photo. A photo supports a sighting but doesn't prove the identification - it isn't verified." },
-    unverified: { label: "Unverified", about: "Your own record. It may well be right, but nobody at SnakeList has checked it." },
-    verified: { label: "Verified", about: "Checked by a SnakeList reviewer against the evidence. Only reviewers can give this - never the person who posted it." }
+    unverified: { label: "User-reported", about: "Your own record. It may well be right, but nobody at SnakeList has checked it." },
+    verified: { label: "Expert-reviewed", about: "Checked by a SnakeList reviewer against the evidence. Only reviewers can give this - never the person who posted it." }
   };
   var PRIV_L = { private: "Private", "public-approx": "Public · approximate", "public-exact": "Public · precise (~1 km)" };
 
@@ -351,6 +363,284 @@
   }
   // (the account sync joins two devices' journals with window.SL_SJ_MERGE - in snakelist-synced.html script#sl-sj-boot)
 
+  // ================================================================== v7.02 SESSIONS, SPECIES OBSERVATIONS, INDIVIDUALS, TRIPS
+  // Eduardo (12 Dec): one outing can hold several snakes and several species; trips group outings. The data model:
+  //   observation = a record in sl-sj-records exactly as before (v1: one species or "Unknown snake", count, date, place,
+  //                 photos, notes...). count: a whole number 1-999, or null = "count not known" (older records that never
+  //                 said how many - nothing is invented for them).
+  //   session     = an outing (date, general place, start / end time, notes, weather, the trip it belongs to). Older
+  //                 records and one-species sightings need no session object: each is its own one-observation session.
+  //   extras (ox) = what a v1 record can't hold: which session it is in, whether its count is an estimate, whether it has
+  //                 its own time / place, and optional individual snakes (alive/dead, age, size, sex, behaviour, habitat,
+  //                 photo, notes, "maybe the same snake as an earlier one").
+  //   trip        = name, dates, place, description, privacy, live state (live / paused / done). Encounters are sessions
+  //                 with trip = its id - trip numbers are always worked out from them, never stored twice.
+  // All of it is in ONE new key, sl-sj-sessions { v: 1, ses: {id: session}, trips: {id: trip}, ox: {recordId: extras},
+  // del: {id: ms} }, synced with the account (joined by window.SL_SJ_MERGE, like the records). Keeping the records in
+  // the v1 format means an older SnakeList (another device not yet updated) still shows every observation as a normal
+  // sighting - with its count - and never crashes; it simply doesn't know about sessions or trips.
+  var XKEY = "sl-sj-sessions", XS = null;
+  var AGE = { adult: "Adult", juvenile: "Juvenile" }, SEX = { male: "Male", female: "Female" };
+  function hhmm(t) { return /^\d\d:\d\d$/.test(t || "") ? t : ""; }
+  function isoDay(t) { return /^\d{4}-\d\d-\d\d$/.test(t || "") ? t : ""; }
+  function normSes(s, id) {
+    s = s || {};
+    return { id: id, date: normDate(s.date), start: hhmm(s.start), end: hhmm(s.end), loc: normLoc(s.loc), notes: String(s.notes || "").slice(0, 2000),
+      weather: pickOpt(OPT.weather, s.weather), trip: /^SLT-[A-Z0-9-]{4,40}$/.test(String(s.trip || "")) ? String(s.trip) : "",
+      createdAt: +s.createdAt || now(), updatedAt: +s.updatedAt || now() };
+  }
+  var TRIP_PRIV = { "private": "Private", "public": "Public", summary: "Public summary only" };
+  function normTrip(t, id) {
+    t = t || {};
+    var o = { id: id, name: String(t.name || "").trim().slice(0, 80) || "My trip", from: isoDay(t.from), to: isoDay(t.to), place: String(t.place || "").slice(0, 100), desc: String(t.desc || "").slice(0, 1000),
+      privacy: TRIP_PRIV[t.privacy] ? t.privacy : "private", state: ["live", "paused", "done"].indexOf(t.state) >= 0 ? t.state : "done", cover: String(t.cover || "").slice(0, 60),
+      createdAt: +t.createdAt || now(), updatedAt: +t.updatedAt || now(), finishedAt: +t.finishedAt || 0 };
+    if (o.to && o.from && o.to < o.from) o.to = o.from;
+    return o;
+  }
+  function normInd(x, i) {
+    x = x || {};
+    return { id: /^i[a-z0-9]{1,12}$/.test(x.id || "") ? x.id : "i" + (i + 1) + Math.random().toString(36).slice(2, 5), cond: x.cond === "alive" || x.cond === "dead" ? x.cond : "",
+      age: AGE[x.age] ? x.age : "", size: pickOpt(OPT.size, x.size), sex: SEX[x.sex] ? x.sex : "", beh: pickOpt(OPT.behaviour, x.beh), hab: pickOpt(OPT.habitat, x.hab),
+      ph: parseInt(x.ph, 10) >= 0 && parseInt(x.ph, 10) < MAX_PHOTOS ? parseInt(x.ph, 10) : -1,
+      notes: String(x.notes || "").slice(0, 500), same: /^SLO-[A-Z0-9-]{4,40}(\/i[a-z0-9]{1,12})?$/.test(x.same || "") ? x.same : "" };
+  }
+  function normOx(o) {
+    o = o || {};
+    return { s: /^SLS-[A-Z0-9-]{4,40}$/.test(String(o.s || "")) ? String(o.s) : "", est: !!o.est, ol: !!o.ol, ot: !!o.ot,
+      ind: (Array.isArray(o.ind) ? o.ind : []).slice(0, 50).map(normInd), at: +o.at || now() };
+  }
+  function xload() {
+    var raw = jget(XKEY, null), st = { v: 1, ses: {}, trips: {}, ox: {}, del: {} };
+    if (raw && typeof raw === "object") {
+      st.del = raw.del && typeof raw.del === "object" ? raw.del : {};
+      Object.keys(raw.ses || {}).forEach(function (k) { if (/^SLS-/.test(k) && !st.del[k]) st.ses[k] = normSes(raw.ses[k], k); });
+      Object.keys(raw.trips || {}).forEach(function (k) { if (/^SLT-/.test(k) && !st.del[k]) st.trips[k] = normTrip(raw.trips[k], k); });
+      Object.keys(raw.ox || {}).forEach(function (k) { if (/^SLO-/.test(k)) st.ox[k] = normOx(raw.ox[k]); });
+    }
+    return st;
+  }
+  function xstate() { if (!XS) XS = xload(); return XS; }
+  function xpersist() { var ok = lsSet(XKEY, JSON.stringify(XS)); clearTimeout(saveT); saveT = setTimeout(announce, 30); return ok; }
+  function oxOf(id) { return xstate().ox[id] || null; }
+  function oxSet(id, patch) { var X = xstate(), o = normOx(Object.assign({}, X.ox[id] || {}, patch, { at: now() })); if (!o.s && !o.est && !o.ol && !o.ot && !o.ind.length) delete X.ox[id]; else X.ox[id] = o; return o; }
+  function sesObj(id) { var X = xstate(); return id && X.ses[id] && !X.del[id] ? X.ses[id] : null; }
+  function tripObj(id) { var X = xstate(); return id && X.trips[id] && !X.del[id] ? X.trips[id] : null; }
+  function tripsAll() { var X = xstate(); return Object.keys(X.trips).map(function (k) { return X.trips[k]; }).filter(function (t) { return !X.del[t.id]; }); }
+
+  // ---- the sessions, as shown: an explicit session, or one older / one-species record on its own ("R:<record id>")
+  function shortPlace(loc) { var t = String(loc && loc.text || "").replace(/^≈\s*/, "").split(",")[0].trim(); return t && !/^-?[\d.]+$/.test(t) ? t : (loc && loc.country) || ""; }
+  function countOf(r) { return r.count ? r.count : null; }
+  function sesViews() {
+    var X = xstate(), by = {}, out = [];
+    all().forEach(function (r) {
+      var o = X.ox[r.id], sid = o && sesObj(o.s) ? o.s : "", k = sid || "R:" + r.id;
+      if (!by[k]) { by[k] = { id: k, s: sid ? X.ses[sid] : null, recs: [] }; out.push(by[k]); }
+      by[k].recs.push(r);
+    });
+    out.forEach(fillView);
+    return out.sort(function (a, b) { return (b.date.iso || "").localeCompare(a.date.iso || "") || (b.start || "").localeCompare(a.start || "") || b.createdAt - a.createdAt; });
+  }
+  function fillView(v) {
+    var s = v.s, r0, spc = {}, ph = 0;
+    v.recs.sort(function (a, b) { return a.createdAt - b.createdAt; });
+    r0 = v.recs[0];
+    v.date = s ? s.date : r0.date; v.loc = s ? s.loc : r0.loc; v.start = s ? s.start : r0.time; v.end = s ? s.end : ""; v.notes = s ? s.notes : "";
+    v.trip = s && tripObj(s.trip) ? s.trip : ""; v.createdAt = s ? s.createdAt : r0.createdAt; v.single = v.recs.length === 1;
+    v.total = 0; v.unknownN = 0; v.est = false; v.needsId = 0;
+    v.recs.forEach(function (r) {
+      var o = oxOf(r.id), n = countOf(r);
+      if (n) v.total += n; else { v.unknownN++; if (o && o.ind.length) v.total += o.ind.length; }
+      if (o && o.est) v.est = true;
+      if (r.species) spc[r.species] = (spc[r.species] || 0) + (n || 1); else v.needsId++;
+      if (r.photos) ph++;
+    });
+    v.species = Object.keys(spc); v.spCount = spc; v.photos = ph;
+    v.privacy = v.recs.every(function (r) { return r.privacy === "private"; }) ? "private" : "public";
+    v.title = v.single && !s ? (r0.species ? r0.name : "Unknown snake") : shortPlace(v.loc) || (r0.species ? r0.name : "Your outing");
+    return v;
+  }
+  function viewOf(id) { if (!id) return null; var L = sesViews(); for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+  function viewOfRec(rid) { var o = oxOf(rid), sid = o && sesObj(o.s) ? o.s : ""; return viewOf(sid || "R:" + rid); }
+  // "8 snakes · 3 species" - counted snakes and different species, never mixed up
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function countLine(v) {
+    var sp = v.species.length, parts = [];
+    if (sp || !v.needsId) parts.push(plural(sp, "species", "species"));
+    if (v.needsId) parts.push(plural(v.needsId, "unknown snake", "unknown snakes").replace(/^1 unknown snakes?/, "1 unknown"));
+    parts.push(v.total ? (v.est ? "≈ " : "") + plural(v.total, "snake", "snakes") + (v.unknownN ? "+" : "") : "count not known");
+    return parts.join(" · ");
+  }
+
+  // ---- saving a session (Add sighting with one or more species, a trip encounter, Edit)
+  // meta: { date, start, end, loc, notes, weather, trip, privacy }; rows: [{ id?, species, conf, count, est, photos?, time?, loc?, cond, behaviour, habitat, size, notes }]
+  function needsSessionObj(meta, rows, sid) { return !!(sid || rows.length > 1 || meta.end || (meta.notes && rows.length > 1) || meta.trip); }
+  function rowRecord(meta, row) {
+    var ownLoc = !!(row.loc && (row.loc.text || row.loc.lat != null));
+    return { species: row.species, conf: row.conf || "", date: meta.date, time: hhmm(row.time) || meta.start || "", loc: ownLoc ? row.loc : meta.loc, privacy: meta.privacy,
+      count: row.count, cond: row.cond, behaviour: row.behaviour, habitat: row.habitat, weather: meta.weather, size: row.size, notes: rows1Notes(meta, row) };
+  }
+  // with one species and no session object, the outing's notes and the snake's notes are the same thing
+  function rows1Notes(meta, row) { return String(row.notes || (meta._single ? meta.notes || "" : "")).trim(); }
+  function saveSession(meta, rows, sid) {
+    var X = xstate(), made = [], i, res;
+    meta._single = rows.length === 1 && !needsSessionObj(meta, rows, sid);
+    var keepS = sid && sesObj(sid) ? JSON.parse(JSON.stringify(X.ses[sid])) : null;
+    if (needsSessionObj(meta, rows, sid)) {
+      sid = sid && sesObj(sid) ? sid : newId("SLS");
+      X.ses[sid] = normSes({ date: meta.date, start: meta.start, end: meta.end, loc: meta.loc, notes: rows.length > 1 || meta.end || meta.trip ? meta.notes : "", weather: meta.weather, trip: meta.trip,
+        createdAt: keepS ? keepS.createdAt : now(), updatedAt: now() }, sid);
+    } else sid = "";
+    var oxBefore = JSON.stringify(X.ox);
+    for (i = 0; i < rows.length; i++) {
+      var row = rows[i], data = rowRecord(meta, row);
+      if (row.id && get(row.id)) {
+        res = update(row.id, data, data.species !== get(row.id).species ? "Changed while editing" : "");
+        if (res.ok && row.photos && JSON.stringify(row.photos) !== JSON.stringify(photosOf(row.id))) { if (!setRecPhotos(row.id, row.photos)) res.photoFail = true; }
+      } else res = create(data, row.photos || []);
+      if (!res.ok) { made.forEach(function (id) { var s = state(), r = get(id); if (r) s.recs.splice(s.recs.indexOf(r), 1); setPhotos(id, []); }); if (made.length) persist(); XS = null; return { ok: false, why: res.why }; }
+      if (!row.id) made.push(res.rec.id);
+      var o = oxOf(res.rec.id) || {};
+      oxSet(res.rec.id, { s: sid, est: !!row.est && !!res.rec.count, ol: !!(row.loc && (row.loc.text || row.loc.lat != null)), ot: !!hhmm(row.time), ind: (o.ind || []).slice(0, res.rec.count || 50) });
+      row._rec = res.rec; if (res.photoFail) row._photoFail = true;
+    }
+    var xfail = !xpersist(); // (the records are saved; only the grouping couldn't be - they show as separate sightings)
+    if (xfail) { XS = null; void oxBefore; }
+    return { ok: true, xfail: xfail, sid: sid, recs: rows.map(function (r) { return r._rec; }), photoFail: rows.some(function (r) { return r._photoFail; }) };
+  }
+  // a whole session (or a one-record one) away, with Undo
+  function removeSession(id) {
+    var v = viewOf(id); if (!v) return null;
+    var X = xstate(), undos = v.recs.map(function (r) { return remove(r.id); }), so = v.s ? JSON.parse(JSON.stringify(v.s)) : null;
+    if (so) { delete X.ses[so.id]; X.del[so.id] = now(); xpersist(); }
+    return function undo() { undos.forEach(function (u) { if (u) u(); }); if (so) { delete X.del[so.id]; X.ses[so.id] = so; so.updatedAt = now(); xpersist(); } };
+  }
+  // a one-record "session" gets a session object when it needs one (joining a trip, a second species added later)
+  function ensureSession(id) {
+    var v = viewOf(id); if (!v) return "";
+    if (v.s) return v.s.id;
+    var r = v.recs[0], X = xstate(), sid = newId("SLS");
+    X.ses[sid] = normSes({ date: r.date, start: r.time, loc: r.loc, weather: r.weather, createdAt: r.createdAt, updatedAt: now() }, sid);
+    oxSet(r.id, { s: sid }); xpersist();
+    return sid;
+  }
+  function setSessionTrip(id, tid) {
+    var sid = tid ? ensureSession(id) : (viewOf(id) || {}).s ? viewOf(id).s.id : ""; if (!sid) return false;
+    var s = xstate().ses[sid]; s.trip = tid && tripObj(tid) ? tid : ""; s.updatedAt = now(); return xpersist();
+  }
+  function setSessionPrivacy(id, priv) { var v = viewOf(id); if (!v) return; v.recs.forEach(function (r) { if (r.privacy !== priv) update(r.id, { privacy: priv }); }); }
+  // individual snakes of one observation (never more than its count, when the count is known)
+  function setIndividuals(rid, list) { var r = get(rid); if (!r) return false; list = (list || []).slice(0, r.count || 50); oxSet(rid, { ind: list }); r.updatedAt = now(); persist(); return xpersist(); }
+
+  // ---- trips
+  function tripSave(data, id) {
+    var X = xstate(), old = id && tripObj(id), tid = old ? id : newId("SLT");
+    var t = normTrip(Object.assign({}, old || {}, data, { createdAt: old ? old.createdAt : now(), updatedAt: now() }), tid);
+    if (t.state === "done" && !t.finishedAt && (!old || old.state !== "done")) t.finishedAt = now();
+    X.trips[tid] = t; return xpersist() ? t : null;
+  }
+  function tripRemove(id) {
+    var X = xstate(), t = tripObj(id); if (!t) return null;
+    var copy = JSON.parse(JSON.stringify(t)); delete X.trips[id]; X.del[id] = now(); xpersist(); // (its encounters stay sightings; they just aren't in a trip any more)
+    return function undo() { delete X.del[id]; copy.updatedAt = now(); X.trips[id] = copy; xpersist(); };
+  }
+  function tripSessions(id) { return sesViews().filter(function (v) { return v.trip === id; }).sort(function (a, b) { return (a.date.iso || "").localeCompare(b.date.iso || "") || (a.start || "").localeCompare(b.start || "") || a.createdAt - b.createdAt; }); }
+  function liveTrip() { return tripsAll().filter(function (t) { return t.state === "live" || t.state === "paused"; }).sort(function (a, b) { return b.updatedAt - a.updatedAt; })[0] || null; }
+  // when each species was first recorded by you (its earliest observation) - a species is "new" only once, ever
+  function firstOfSpecies() {
+    var f = {};
+    sesViews().forEach(function (v) { v.recs.forEach(function (r) { if (!r.species) return; var k = (v.date.iso || "9999") + "|" + String(v.createdAt).padStart(15, "0"); if (!f[r.species] || k < f[r.species].k) f[r.species] = { k: k, view: v.id, iso: v.date.iso }; }); });
+    return f;
+  }
+  // a "maybe the same snake" link that points at another observation lowers the number of different snakes by one
+  function sameLinks(recs) {
+    var ids = {}; all().forEach(function (r) { ids[r.id] = 1; });
+    var n = 0; recs.forEach(function (r) { var o = oxOf(r.id); if (o) o.ind.forEach(function (x) { if (x.same && x.same.split("/")[0] !== r.id && ids[x.same.split("/")[0]]) n++; }); });
+    return n;
+  }
+  function tripStats(id) {
+    var V = tripSessions(id), spc = {}, ctry = {}, reg = {}, recs = [], first = firstOfSpecies(), mine = {}, o = { encounters: V.length, observations: 0, snakes: 0, unknownCounts: 0, est: false, species: 0, newSpecies: 0, needsId: 0, countries: [], regions: [], most: null, photos: 0 };
+    V.forEach(function (v) {
+      mine[v.id] = 1; o.snakes += v.total; o.unknownCounts += v.unknownN; if (v.est) o.est = true; o.needsId += v.needsId; o.photos += v.photos;
+      v.recs.forEach(function (r) { recs.push(r); o.observations++; if (r.species) { spc[r.species] = spc[r.species] || { n: 0, snakes: 0 }; spc[r.species].n++; spc[r.species].snakes += countOf(r) || 0; } if (r.loc.country) ctry[r.loc.country] = 1; var rg = regionOfLoc(r.loc); if (rg) reg[rg] = 1; });
+    });
+    o.species = Object.keys(spc).length;
+    o.newSpecies = Object.keys(spc).filter(function (k) { return first[k] && mine[first[k].view]; }).length;
+    o.links = sameLinks(recs); o.distinctMin = Math.max(0, o.snakes - o.links);
+    o.countries = Object.keys(ctry).sort(); o.regions = Object.keys(reg).sort();
+    var best = Object.keys(spc).sort(function (a, b) { return spc[b].n - spc[a].n || spc[b].snakes - spc[a].snakes; })[0];
+    if (best) o.most = { species: best, name: (sp(best) || {}).name || best, encounters: spc[best].n, snakes: spc[best].snakes };
+    o.spList = Object.keys(spc).map(function (k) { return { species: k, name: (sp(k) || {}).name || k, n: spc[k].n, snakes: spc[k].snakes, isNew: !!(first[k] && mine[first[k].view]) }; }).sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name); });
+    return o;
+  }
+  // "Town, Region, Country" -> the region (the middle part); never the town
+  function regionOfLoc(l) {
+    var parts = String(l && l.text || "").replace(/^≈\s*/, "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!l || !l.country || parts.length < 3 || parts[parts.length - 1].toLowerCase() !== l.country.toLowerCase()) return "";
+    var g = parts[parts.length - 2]; return /\d/.test(g) ? "" : g.slice(0, 60);
+  }
+
+  // ---- what a SHARED session or trip may show (once sharing is live): general place, never coordinates, routes, times or notes
+  // Verification is per species observation and honest: one photo of one snake doesn't make ten snakes "photo-supported".
+  function verifOf(r) {
+    var o = oxOf(r.id), s = statusOf(r), n = countOf(r);
+    var basis = !n ? "unknown" : o && o.est ? "estimated" : "counted";
+    return { status: s === "verified" ? "expert-reviewed" : s === "photo" ? "photo-supported" : s === "needs-id" ? "needs-id" : "user-reported", count: basis,
+      photoCovers: r.photos ? (n && n > 1 ? "some" : "all") : "none", officialMaps: false };
+  }
+  function publicSession(id, opt) {
+    var v = typeof id === "string" ? viewOf(id) : id; if (!v) return null;
+    opt = opt || {};
+    var shared = v.recs.filter(function (r) { return r.privacy !== "private"; });
+    if (!shared.length && !opt.ignorePrivacy) return null;
+    var L = opt.ignorePrivacy ? v.recs : shared, sens = L.some(function (r) { return sensitive(r.species); });
+    var obs = L.map(function (r) { return { species: r.species, name: r.species ? r.name : "Unknown snake", count: countOf(r), verification: verifOf(r), photos: r.photos }; });
+    var tot = 0, unk = 0; obs.forEach(function (x) { if (x.count) tot += x.count; else unk++; });
+    var d = v.date; if (sens && d.prec === "day") d = { prec: "month", iso: d.iso.slice(0, 7) };
+    return { kind: "session", date: d, place: { country: v.loc.country || "", region: opt.young ? "" : regionOfLoc(v.loc) }, species: obs, total: tot, unknownCounts: unk,
+      speciesCount: uniqArr(obs.map(function (x) { return x.species; }).filter(Boolean)).length };
+  }
+  function publicTrip(id, opt) {
+    var t = typeof id === "string" ? tripObj(id) : id; if (!t) return null;
+    opt = opt || {};
+    if (t.privacy === "private" && !opt.ignorePrivacy) return null;
+    var st = tripStats(t.id), V = tripSessions(t.id);
+    var o = { kind: "trip", name: t.name, from: t.from.slice(0, 7), to: (t.to || "").slice(0, 7), place: t.place, desc: t.desc, countries: st.countries, regions: opt.young ? [] : st.regions,
+      stats: { encounters: st.encounters, species: st.species, snakes: st.snakes, unknownCounts: st.unknownCounts },
+      species: st.spList.map(function (x) { return { species: x.species, name: x.name, encounters: x.n, snakes: x.snakes }; }) };
+    // "summary only": no encounters at all. Otherwise each encounter with its general place and (for sensitive snakes) the month only
+    if (t.privacy !== "summary") o.encounters = V.map(function (v) { return publicSession(v, { ignorePrivacy: true, young: opt.young }); });
+    return o;
+  }
+  function uniqArr(a) { var o = {}; return a.filter(function (x) { if (o[x]) return false; o[x] = 1; return true; }); }
+
+  // ---- personal numbers (v7.02): sessions, snakes counted and different species are three separate numbers
+  function sesStats(o) {
+    var V = sesViews(), first = firstOfSpecies(), yr = {}, mon = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], spSes = {}, spSn = {}, ach = 0;
+    o.sessions = V.length; o.observations = o.total; o.snakes = 0; o.unknownCounts = 0; o.estimates = 0; o.multiSessions = 0; o.maxInSession = null;
+    V.forEach(function (v) {
+      o.snakes += v.total; o.unknownCounts += v.unknownN;
+      if (v.species.length >= 2) o.multiSessions++; // (two different known species - an unknown one might be the same)
+      if (v.total && (!o.maxInSession || v.total > o.maxInSession.n)) o.maxInSession = { n: v.total, id: v.id, title: v.title, iso: v.date.iso, est: v.est };
+      v.species.forEach(function (k) { spSes[k] = (spSes[k] || 0) + 1; spSn[k] = (spSn[k] || 0) + v.spCount[k]; });
+      var y = (v.date.iso || "").slice(0, 4);
+      if (y) { var Y = yr[y] = yr[y] || { year: y, sessions: 0, snakes: 0, sp: {} }; Y.sessions++; Y.snakes += v.total; v.species.forEach(function (k) { Y.sp[k] = 1; }); }
+      if (v.date.prec === "day" || v.date.prec === "month") mon[+v.date.iso.slice(5, 7) - 1]++;
+      v.recs.forEach(function (r) { var ox = oxOf(r.id), n = countOf(r); if (ox && ox.est) o.estimates++; ach += Math.min(5, n || (ox ? ox.ind.length : 0)); });
+    });
+    o.byYear = Object.keys(yr).sort().reverse().map(function (y) { var Y = yr[y]; return { year: y, sessions: Y.sessions, snakes: Y.snakes, species: Object.keys(Y.sp).length }; });
+    o.byMonth = mon;
+    var best = Object.keys(spSes).sort(function (a, b) { return spSes[b] - spSes[a] || spSn[b] - spSn[a]; })[0];
+    o.mostFrequent = best ? { species: best, name: (sp(best) || {}).name || best, sessions: spSes[best], snakes: spSn[best] } : null;
+    o.links = sameLinks(all()); o.distinctMin = Math.max(0, o.snakes - o.links);
+    var order = Object.keys(first).sort(function (a, b) { return first[a].k < first[b].k ? -1 : first[a].k > first[b].k ? 1 : 0; });
+    o.milestones = [1, 5, 10, 25, 50, 100, 250, 500, 1000].filter(function (n) { return n <= order.length; }).map(function (n) { var k = order[n - 1]; return { n: n, species: k, name: (sp(k) || {}).name || k, iso: first[k].iso || "" }; });
+    o.trips = tripsAll().length;
+    // for the achievements: each observation counts for at most 5 snakes there, so one big typed number can't earn them
+    o.ach = { sessions: o.sessions, multi: o.multiSessions, species: o.species, snakes: ach, trips: tripsAll().filter(function (t) { return tripSessions(t.id).length >= 2; }).length };
+    return o;
+  }
+
   // ---- favourites: snakes (sl-favs, shared with Want to see) and sightings (sl-sj-favs)
   function favs() { var a = jget(FKEY, []); return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string"; }) : []; }
   function isFavS(k) { return favs().indexOf(k) >= 0; }
@@ -380,7 +670,7 @@
     var best = Object.keys(spc).sort(function (a, b) { return spc[b] - spc[a]; })[0];
     if (best && spc[best] > 0) o.mostObserved = { species: best, name: (sp(best) || {}).name || best, count: spc[best] };
     o.countryList = Object.keys(ctry).sort();
-    return o;
+    return sesStats(o);
   }
   W.SL_SIGHT_STATS = function () { return stats(); };
 
@@ -497,8 +787,9 @@
     if (r.species && tile(r.species)) return { cls: "tile", style: tile(r.species) };
     return { cls: "none", style: "" };
   }
-  function cardHTML(r) {
+  function cardHTML(r, v) {
     var p = photoStyle(r), place = r.loc.text || r.loc.country || "Place not recorded";
+    v = v || null;
     return '<article class="sj-card" data-id="' + esc(r.id) + '">' +
       '<button type="button" class="sj-card-open" data-act="open" data-id="' + esc(r.id) + '" aria-label="Open your sighting of ' + esc(r.species ? r.name : "an unknown snake") + '">' +
       '<span class="sj-ph ' + p.cls + '" style="' + p.style + '">' + (p.cls === "none" ? '<span class="sj-ph-q">?</span>' : "") + (p.cls === "tile" ? '<span class="sj-ph-tag">Species photo</span>' : p.cls === "own sp" ? '<span class="sj-ph-tag">Your photo of this snake</span>' : "") + "</span>" +
@@ -506,71 +797,52 @@
       '<span class="sj-meta">' + IC.cal + "<span>" + esc(dateLabel(r.date)) + (r.time ? " · " + esc(r.time) : "") + "</span></span>" +
       '<span class="sj-meta">' + IC.pin + "<span>" + esc((r.loc.approx ? "≈ " : "") + place) + "</span></span>" +
       (r.notes ? '<span class="sj-notes">' + esc(r.notes.slice(0, 110)) + (r.notes.length > 110 ? "…" : "") + "</span>" : "") +
-      '<span class="sj-chips">' + statusChip(r) + privChip(r) + (r.flags.indexOf("outside-range") >= 0 ? chip("fl", "Outside listed range") : "") + (r.cond === "dead" ? chip("g", "Found dead") : "") + "</span></span></button>" +
+      '<span class="sj-chips">' + (r.count ? countChip(r) : "") + statusChip(r) + privChip(r) + (r.flags.indexOf("outside-range") >= 0 ? chip("fl", "Outside listed range") : "") + (r.cond === "dead" ? chip("g", "Found dead") : "") + (v ? tripChip(v) : "") + "</span></span></button>" +
       '<span class="sj-card-acts"><button type="button" class="sj-btn sj-sm" data-act="edit" data-id="' + esc(r.id) + '" aria-label="Edit your sighting of ' + esc(r.species ? r.name : "an unknown snake") + '">Edit</button>' +
       '<button type="button" class="sj-btn sj-sm sj-danger" data-act="del" data-id="' + esc(r.id) + '" aria-label="Delete your sighting of ' + esc(r.species ? r.name : "an unknown snake") + '">Delete</button></span>' +
       heartBtn("rec:" + r.id, r.species ? r.name : "this sighting") + "</article>";
   }
   function heartBtn(k, label) { var on = isFavS(k); return '<button type="button" class="sj-heart' + (on ? " on" : "") + '" data-act="fav" data-fav="' + esc(k) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove " : "Add ") + esc(label) + (on ? " from" : " to") + ' favourite sightings">' + IC.heart + "</button>"; }
-  function filtered() {
-    var q = jf.q.trim().toLowerCase();
-    return all().filter(function (r) {
-      var s = statusOf(r);
-      if (jf.status === "needs-id" && s !== "needs-id") return false;
-      if (jf.status === "photo" && s !== "photo") return false;
-      if (jf.status === "unverified" && s !== "unverified") return false;
-      if (jf.status === "private" && r.privacy !== "private") return false;
-      if (jf.status === "public" && r.privacy === "private") return false;
-      if (q && (r.name + " " + r.sci + " " + r.loc.text + " " + r.loc.country + " " + r.notes + " " + (r.species ? "" : "unknown")).toLowerCase().indexOf(q) < 0) return false;
-      return true;
-    }).sort(function (a, b) {
-      if (jf.sort === "old") return (a.date.iso || "9999").localeCompare(b.date.iso || "9999") || a.createdAt - b.createdAt;
-      if (jf.sort === "name") return (a.name || "~").localeCompare(b.name || "~");
-      return (b.date.iso || "").localeCompare(a.date.iso || "") || b.createdAt - a.createdAt;
-    });
-  }
   function renderJournal() {
     importLegacy();
     var S = stats(), R = all();
     var seenOnly = 0; try { var g = grid(); if (g) { var withRec = {}; R.forEach(function (r) { withRec[r.species] = 1; }); [].forEach.call(g.querySelectorAll(".card.done"), function (c) { if (!withRec[c.getAttribute("data-id")]) seenOnly++; }); } } catch (e) {}
     var h = '<div class="sj-wrap sj-journal">' +
       '<header class="sj-head"><div class="sj-head-t"><h2 class="sj-h">My field journal</h2><p class="sj-lead">Every snake you find, in one place. Your sightings are <b>private</b> unless you choose otherwise - no iNaturalist account, photo or expert check needed.</p></div>' +
-      '<button type="button" class="sj-btn sj-primary sj-add" data-act="add">' + IC.plus + "Add sighting</button></header>";
-    if (!R.length) {
-      h += '<div class="sj-empty">' + IC.snake + "<h3>No sightings yet</h3><p>Seen a snake - in the wild, in your garden, on a walk? Add it here with when and roughly where. A photo is nice, but you don't need one.</p>" +
-        '<button type="button" class="sj-btn sj-primary" data-act="add">' + IC.plus + "Add your first sighting</button></div>";
+      '<button type="button" class="sj-btn sj-primary sj-add" data-act="add">' + IC.plus + "Add sighting</button></header>" + liveBarHTML();
+    if (!R.length && !tripsAll().length) {
+      h += '<div class="sj-empty">' + IC.snake + "<h3>No sightings yet</h3><p>Seen a snake - in the wild, in your garden, on a walk? Add it here with when and roughly where - one snake or many, of one species or several. A photo is nice, but you don't need one.</p>" +
+        '<button type="button" class="sj-btn sj-primary" data-act="add">' + IC.plus + 'Add your first sighting</button><p class="sj-muted sj-small">Going on a trip? <button type="button" class="sj-link" data-act="trip-new" data-live="1">Start a trip</button></p></div>';
     } else {
-      var tiles = [[S.total, S.total === 1 ? "Sighting" : "Sightings"], [S.species, S.species === 1 ? "Species" : "Species"], [S.countries, S.countries === 1 ? "Country" : "Countries"], [S.withPhoto, "With photos"], [S.needsId, "Need an ID"]];
-      h += '<div class="sj-stats">' + tiles.map(function (t) { return '<div class="sj-stat"><b>' + Number(t[0]).toLocaleString() + "</b><span>" + t[1] + "</span></div>"; }).join("") + "</div>";
-      var recent = R.slice().sort(function (a, b) { return b.createdAt - a.createdAt; })[0];
-      h += '<p class="sj-facts">' + (S.mostObserved && S.mostObserved.count > 1 ? "<span>Most observed <b>" + esc(S.mostObserved.name) + "</b> (" + S.mostObserved.count + ")</span>" : "") +
-        (recent ? "<span>Latest added <b>" + esc(recent.species ? recent.name : "Unknown snake") + "</b></span>" : "") +
+      // (v7.02) outings, snakes and species are three different numbers
+      var tiles = [[S.sessions, S.sessions === 1 ? "Outing" : "Outings"], [S.snakes, S.snakes === 1 ? "Snake" : "Snakes", S.unknownCounts ? "+" : ""], [S.species, "Species"], [S.countries, S.countries === 1 ? "Country" : "Countries"], [S.needsId, "Need an ID"]];
+      h += '<div class="sj-stats">' + tiles.map(function (t) { return '<div class="sj-stat"><b>' + Number(t[0]).toLocaleString() + (t[2] ? '<sup aria-label="plus older sightings without a count">+</sup>' : "") + "</b><span>" + t[1] + "</span></div>"; }).join("") + "</div>";
+      h += '<p class="sj-facts">' + (S.mostFrequent && S.mostFrequent.sessions > 1 ? "<span>Most frequent <b>" + esc(S.mostFrequent.name) + "</b> (" + plural(S.mostFrequent.sessions, "outing", "outings") + ")</span>" : "") +
+        (S.maxInSession && S.maxInSession.n > 1 && S.sessions > 1 ? "<span>Most in one outing <b>" + (S.maxInSession.est ? "≈ " : "") + S.maxInSession.n + "</b></span>" : "") +
         (S.countryList.length ? "<span>Countries <b>" + esc(S.countryList.slice(0, 4).join(", ")) + (S.countryList.length > 4 ? " +" + (S.countryList.length - 4) : "") + "</b></span>" : "") +
-        "<span>Status <b>" + S.unverified + "</b> unverified · <b>" + S.photoSupported + "</b> photo-supported · <b>" + S.needsId + "</b> needs ID<span class=\"sj-narrow\"> · <b>" + S.withPhoto + "</b> with photos</span></span></p>"; // (v6.99: phones show 3 tiles; the other two are here)
+        "<span>Status <b>" + S.unverified + "</b> user-reported · <b>" + S.photoSupported + "</b> photo-supported · <b>" + S.needsId + "</b> needs ID" + (S.countryList.length ? "" : "<span class=\"sj-narrow\"> · <b>" + S.countries + "</b> " + (S.countries === 1 ? "country" : "countries") + "</span>") + "</span></p>"; // (phones show 3 tiles; the countries are in the line above)
+      h += numbersHTML(S);
       h += '<section class="sj-mapcard sj-mapcard-s" aria-label="Your sightings on the map"><div class="sj-mapcard-h"><h3>' + IC.map + 'Your sightings on the map</h3><button type="button" class="sj-btn" data-sub-go="map">Open the map</button></div><p class="sj-maphint" id="sj-mini-hint"></p></section>';
-      var F = [["all", "All"], ["unverified", "Unverified"], ["photo", "Photo-supported"], ["needs-id", "Needs ID"], ["private", "Private"], ["public", "Public"]];
-      h += '<div class="sj-tools"><div class="sj-seg" role="group" aria-label="Show">' + F.map(function (f) { return '<button type="button" data-jf="' + f[0] + '" aria-pressed="' + (jf.status === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>" +
-        '<div class="sj-tools-r"><label class="sj-search">' + IC.search + '<input type="search" id="sj-q" placeholder="Search your journal" aria-label="Search your journal" value="' + esc(jf.q) + '"></label>' +
-        '<select id="sj-sort" aria-label="Sort"><option value="new"' + (jf.sort === "new" ? " selected" : "") + '>Newest first</option><option value="old"' + (jf.sort === "old" ? " selected" : "") + '>Oldest first</option><option value="name"' + (jf.sort === "name" ? " selected" : "") + ">By name</option></select>" +
-        '<div class="sj-seg sj-jv" role="group" aria-label="Show as"><button type="button" data-jv="list" aria-pressed="' + (jview() === "list") + '">List</button><button type="button" data-jv="cards" aria-pressed="' + (jview() === "cards") + '">Cards</button></div></div></div>';
-      h += '<div class="sj-gallery' + (jview() === "list" ? " sj-list" : "") + '" id="sj-gallery"></div>';
+      h += modesHTML() + '<div id="sj-jbody"></div>';
     }
     if (seenOnly) h += '<p class="sj-seenhint">You also marked <b>' + seenOnly + "</b> snake" + (seenOnly === 1 ? "" : "s") + ' Seen without adding when or where. <button type="button" class="sj-link" data-sub-go="seen">Open your Seen list</button></p>';
     h += helpHTML() + "</div>";
     root.innerHTML = h;
-    if (R.length) { paintGallery(); miniMap(); }
+    if (R.length || tripsAll().length) { paintMode(); miniMap(); }
   }
   function paintGallery() {
     var gEl = D.getElementById("sj-gallery"); if (!gEl) return;
-    var L = filtered();
-    gEl.innerHTML = L.length ? L.map(cardHTML).join("") : '<p class="sj-none">No sightings match' + (jf.q ? " “" + esc(jf.q) + "”" : " this filter") + ".</p>";
+    var L = filteredViews();
+    gEl.innerHTML = L.length ? L.map(sesCardHTML).join("") : '<p class="sj-none">' + (all().length ? "No sightings match" + (jf.q ? " “" + esc(jf.q) + "”" : " this filter") + "." : "No sightings yet - press Add sighting.") + "</p>";
   }
   function helpHTML() {
     return '<details class="sj-help"><summary>How sightings work</summary><div class="sj-help-b">' +
       "<p><b>What is a sighting?</b> A record of a snake you found: which snake (or \"Unknown snake\"), when, and roughly where. Add as much or as little as you like.</p>" +
       "<p><b>Adding one.</b> Press <i>Add sighting</i>. Pick the snake, the date (exact, month, year or \"don't know\") and the place - your location, a tap on the map, a place you search for, or just a few words.</p>" +
       "<p><b>Privacy.</b> New sightings are <b>Private</b>: only you see them, on your devices. A Public sighting is shared only if you also switch on <i>Share my collection</i> (Community Sightings &gt; Sharing settings) - and then others see only the snake, the country (and region, unless Extra-safe is on) and the month: never the exact place, the time or your notes. Photos have their hidden GPS and camera data removed and are shared only if you choose.</p>" +
-      "<p><b>Statuses.</b> <i>Unverified</i>: your own record, not checked. <i>Photo-supported</i>: it has a photo (supporting evidence, not proof). <i>Needs ID</i>: you're not sure which snake. <i>Verified</i>: only a SnakeList reviewer can give it, never the person who posted it.</p>" +
+      "<p><b>Several snakes at once.</b> One outing (a walk, a visit) can hold several species, each with how many you saw - tick <i>About</i> when it's an estimate. Under <i>Photo &amp; details</i> and later in each sighting you can describe each snake, and mark one that may be a snake you saw before (it stays counted in both; your numbers say it may be the same snake).</p>" +
+      "<p><b>Trips.</b> A trip groups the outings of one journey. Start it when you set off, add encounters as you go (no GPS tracking; it's saved on this device at once and works offline), pause and finish it. You can also add sightings you already saved - nothing is copied, so nothing is counted twice.</p>" +
+      "<p><b>Labels.</b> <i>User-reported</i>: your own record, not checked. <i>Estimated</i>: the count is your estimate. <i>Photo-supported</i>: it has a photo (supporting evidence, not proof - a photo of one snake doesn't show ten). <i>Needs ID</i>: you're not sure which snake. <i>Expert-reviewed</i>: only a SnakeList reviewer can give it, never the person who posted it.</p>" +
       "<p><b>SnakeList vs iNaturalist.</b> <i>SnakeList observations</i> are the ones you add here. <i>iNaturalist observations</i> come from iNaturalist, with the photographer's credit, a link to the original and iNaturalist's own grade (Research Grade, Needs ID, Casual) - that grade is iNaturalist's, not a SnakeList verification. SnakeList never sends your sightings to iNaturalist.</p>" +
       "<p><b>Range maps.</b> Sightings never change a species' range on SnakeList. One far outside its known countries gets an \"Outside listed range\" note so it can be checked.</p>" +
       "<p><b>Safety.</b> Never touch or go close to a snake to get a photo - a zoomed photo from a safe distance is plenty.</p></div></details>";
@@ -615,7 +887,7 @@
   // box: where the map goes; o: { view: "map" | "pick", size(w, h) -> height, tap(mx, my) -> true, pts() -> points, open(list), keepCam }
   function smLend(box, o) {
     if (!smOk()) return null;
-    var h = { box: box, view: o.view, size: o.size, tap: o.tap || function () { return true; }, pts: o.pts || function () { return []; }, open: o.open || function () {}, done: false,
+    var h = { box: box, view: o.view, size: o.size, tap: o.tap || function () { return true; }, pts: o.pts || function () { return []; }, open: o.open || function () {}, line: o.line || null, done: false,
       cam: o.keepCam ? W.SL_MAP_CAM.get() : null };
     box.classList.add("sj-mapbox", "sj-shared");
     SM.stack.push(h); smPlace();
@@ -647,7 +919,7 @@
   // which points show now: the top view's, or (the map at home in the Map tab with its Sightings view on) your own sightings
   function smWhich() {
     var top = smTop(), st = smStage();
-    if (top) return { pts: top.pts(), open: top.open };
+    if (top) return { pts: top.pts(), open: top.open, line: top.line ? top.line() : null };
     var sg = D.getElementById("sg-toggle");
     if (st && sg && sg.getAttribute("aria-pressed") === "true" && D.body.classList.contains("tab-map")) return { pts: mapPoints(), open: function (L) { if (L.length === 1) openDetail(L[0].id); else if (L.length) popList(st, L); } };
     return null;
@@ -673,7 +945,8 @@
     var inner = el.firstChild, P = w.pts, cell = 30;
     el.style.left = cv.offsetLeft + "px"; el.style.top = cv.offsetTop + "px"; el.style.width = cv.clientWidth + "px"; el.style.height = cv.clientHeight + "px";
     // grouped in the world's own pixels, so a drag only slides them (they are only made again after a zoom)
-    var key = Math.round(pr.w) + "|" + P.length + "|" + P.map(function (p) { return p.key; }).join(",").length;
+    var LN = w.line && w.line.length > 1 ? w.line : null; // (v7.02 trips: encounters joined in time order - drawn dashed, never called a route)
+    var key = Math.round(pr.w) + "|" + P.length + "|" + P.map(function (p) { return p.key; }).join(",").length + "|" + (LN ? LN.length : 0);
     if (key !== SM.key) {
       SM.key = key;
       var cl = {}, order = [];
@@ -692,6 +965,7 @@
         }
         return '<button type="button" class="sj-cl ' + (sl === n ? "sl" : sl ? "mix" : "in") + '" data-ck="' + i + '" style="' + pos + '" aria-label="' + n + ' sightings here - show them"><span>' + n + "</span></button>";
       }).join("");
+      if (LN) inner.insertAdjacentHTML("afterbegin", '<svg class="sj-order" width="' + Math.round(pr.w) + '" height="' + Math.round(pr.h) + '" aria-hidden="true"><polyline points="' + LN.map(function (p) { return ((p.lng + 180) / 360 * pr.w).toFixed(1) + "," + ((90 - p.lat) / 180 * pr.h).toFixed(1); }).join(" ") + '"></polyline></svg>');
     }
     inner.style.transform = "translate(" + pr.x0.toFixed(1) + "px," + pr.y0.toFixed(1) + "px)";
   }
@@ -887,6 +1161,428 @@
     root.innerHTML = h;
   }
 
+
+  // ================================================================== v7.02 UI: outings (sessions), species, numbers, trips
+  function sesDateLine(v) { return dateLabel(v.date) + (v.start ? " · " + v.start + (v.end ? "–" + v.end : "") : ""); }
+  function sesTitle(v) { return v.single && !v.s ? v.title : v.title + " — " + dateLabel(v.date); }
+  function spCountsText(v, max) {
+    var L = v.recs.map(function (r) { var o = oxOf(r.id); return (r.species ? r.name : "Unknown snake") + (r.count ? " ×" + (o && o.est ? "≈" : "") + r.count : ""); });
+    return L.slice(0, max || 3).join(", ") + (L.length > (max || 3) ? " +" + (L.length - (max || 3)) : "");
+  }
+  // the photo for a session: your own first photo, else the species photo of its most numerous snake
+  function sesPhoto(v) {
+    for (var i = 0; i < v.recs.length; i++) if (v.recs[i].photos) return photoStyle(v.recs[i]);
+    var best = v.recs.slice().sort(function (a, b) { return (countOf(b) || 0) - (countOf(a) || 0); })[0];
+    return photoStyle(best);
+  }
+  function countChip(r) { var o = oxOf(r.id); return r.count ? chip("ct", (o && o.est ? "About " : "") + plural(r.count, "snake", "snakes")) : chip("ct q", "Count not known"); }
+  function tripChip(v) { var t = tripObj(v.trip); return t ? '<span class="sj-chip tr">' + IC.route + esc(t.name) + "</span>" : ""; }
+  function sesCardHTML(v) {
+    if (v.recs.length === 1) return cardHTML(v.recs[0], v);
+    var p = sesPhoto(v), place = v.loc.text || v.loc.country || "Place not recorded";
+    return '<article class="sj-card sj-ses" data-sid="' + esc(v.id) + '">' +
+      '<button type="button" class="sj-card-open" data-act="ses" data-sid="' + esc(v.id) + '" aria-label="Open your outing: ' + esc(sesTitle(v)) + ", " + esc(countLine(v)) + '">' +
+      '<span class="sj-ph ' + p.cls + '" style="' + p.style + '">' + (p.cls === "none" ? '<span class="sj-ph-q">?</span>' : "") + "</span>" +
+      '<span class="sj-cb"><span class="sj-src">' + (v.trip ? "Trip encounter" : "Outing") + '</span><span class="sj-name">' + esc(v.title) + "</span>" +
+      '<span class="sj-meta">' + IC.cal + "<span>" + esc(sesDateLine(v)) + "</span></span>" +
+      '<span class="sj-meta">' + IC.pin + "<span>" + esc((v.loc.approx ? "≈ " : "") + place) + "</span></span>" +
+      '<span class="sj-sescount">' + esc(countLine(v)) + "</span>" +
+      '<span class="sj-spl">' + esc(spCountsText(v, 3)) + "</span>" +
+      '<span class="sj-chips">' + (v.needsId ? chip("st-needs-id", v.needsId + " Needs ID") : "") + (v.privacy === "private" ? chip("pv", "Private", IC.lock) : chip("pb", "Public", IC.globe)) + tripChip(v) + "</span></span></button>" +
+      '<span class="sj-card-acts"><button type="button" class="sj-btn sj-sm" data-act="ses-edit" data-sid="' + esc(v.id) + '" aria-label="Edit your outing ' + esc(v.title) + '">Edit</button>' +
+      '<button type="button" class="sj-btn sj-sm sj-danger" data-act="ses-del" data-sid="' + esc(v.id) + '" aria-label="Delete your outing ' + esc(v.title) + '">Delete</button></span></article>';
+  }
+  function viewMatches(v, q) {
+    var ok = v.recs.some(function (r) {
+      var s = statusOf(r);
+      if (jf.status === "needs-id" && s !== "needs-id") return false;
+      if (jf.status === "photo" && s !== "photo") return false;
+      if (jf.status === "unverified" && s !== "unverified") return false;
+      if (jf.status === "private" && r.privacy !== "private") return false;
+      if (jf.status === "public" && r.privacy === "private") return false;
+      return true;
+    });
+    if (!ok) return false;
+    if (!q) return true;
+    var t = tripObj(v.trip), text = v.title + " " + v.notes + " " + (t ? t.name : "") + " " + v.recs.map(function (r) { return r.name + " " + r.sci + " " + r.loc.text + " " + r.loc.country + " " + r.notes + " " + (r.species ? "" : "unknown"); }).join(" ");
+    return text.toLowerCase().indexOf(q) >= 0;
+  }
+  function filteredViews() {
+    var q = jf.q.trim().toLowerCase();
+    return sesViews().filter(function (v) { return viewMatches(v, q); }).sort(function (a, b) {
+      if (jf.sort === "old") return (a.date.iso || "9999").localeCompare(b.date.iso || "9999") || a.createdAt - b.createdAt;
+      if (jf.sort === "name") return (a.title || "~").localeCompare(b.title || "~");
+      return (b.date.iso || "").localeCompare(a.date.iso || "") || (b.start || "").localeCompare(a.start || "") || b.createdAt - a.createdAt;
+    });
+  }
+
+  // ---- "Your numbers": everything counted from what is saved, each number saying what it counts
+  function numbersHTML(S) {
+    if (!S.sessions) return "";
+    var M = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"], mx = Math.max.apply(null, S.byMonth.concat([1]));
+    var row = function (t, v) { return "<div><dt>" + t + "</dt><dd>" + v + "</dd></div>"; };
+    var snk = "<b>" + S.snakes.toLocaleString() + "</b>" + (S.unknownCounts ? ' <span class="sj-muted">+ ' + plural(S.unknownCounts, "older sighting", "older sightings") + " without a count</span>" : "") + (S.estimates ? ' <span class="sj-muted">· ' + plural(S.estimates, "count is an estimate", "counts are estimates").replace(/^1 count is/, "1 count is") + "</span>" : "");
+    return '<details class="sj-help sj-numbers" id="sj-numbers"><summary>Your numbers</summary><div class="sj-help-b"><dl class="sj-nums">' +
+      row("Outings", "<b>" + S.sessions + '</b> <span class="sj-muted">(each visit or walk, with all it found)</span>') +
+      row("Snakes counted", snk) +
+      row("Different species", "<b>" + S.species + "</b>" + (S.needsId ? ' <span class="sj-muted">+ ' + S.needsId + " still to identify</span>" : "")) +
+      row("Species observations", "<b>" + S.observations + '</b> <span class="sj-muted">(one per species per outing)</span>') +
+      (S.links ? row("Maybe seen twice", "<b>" + S.links + '</b> <span class="sj-muted">snake' + (S.links === 1 ? " is" : "s are") + ' marked "maybe the same snake" - so at least ' + S.distinctMin + " different snakes</span>") : "") +
+      (S.mostFrequent ? row("Most frequent", "<b>" + esc(S.mostFrequent.name) + '</b> <span class="sj-muted">· in ' + plural(S.mostFrequent.sessions, "outing", "outings") + "</span>") : "") +
+      (S.maxInSession ? row("Most in one outing", "<b>" + (S.maxInSession.est ? "≈ " : "") + S.maxInSession.n + '</b> <span class="sj-muted">· ' + esc(S.maxInSession.title) + (S.maxInSession.iso ? ", " + esc(dateLabel({ iso: S.maxInSession.iso })) : "") + "</span>") : "") +
+      (S.countryList.length ? row("Countries", "<b>" + S.countries + '</b> <span class="sj-muted">· ' + esc(S.countryList.join(", ")) + "</span>") : "") +
+      "</dl>" +
+      (S.byYear.length ? '<h4 class="sj-h4">By year</h4><table class="sj-yr"><thead><tr><th scope="col">Year</th><th scope="col">Outings</th><th scope="col">Snakes</th><th scope="col">Species</th></tr></thead><tbody>' + S.byYear.map(function (y) { return "<tr><th scope=\"row\">" + y.year + "</th><td>" + y.sessions + "</td><td>" + y.snakes + "</td><td>" + y.species + "</td></tr>"; }).join("") + "</tbody></table>" : "") +
+      '<h4 class="sj-h4">By month <span class="sj-muted">(outings, all years)</span></h4><div class="sj-months" role="img" aria-label="Outings by month: ' + S.byMonth.map(function (n, i) { return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i] + " " + n; }).join(", ") + '">' +
+      S.byMonth.map(function (n, i) { return '<span><i style="height:' + Math.round(n / mx * 100) + '%"></i><b>' + (n || "") + "</b><small>" + M[i] + "</small></span>"; }).join("") + "</div>" +
+      (S.milestones.length ? '<h4 class="sj-h4">Discoveries</h4><ol class="sj-miles">' + S.milestones.map(function (m) { return "<li><b>" + ordinal(m.n) + " species</b> · " + esc(m.name) + (m.iso ? ' <span class="sj-muted">· ' + esc(dateLabel({ iso: m.iso })) + "</span>" : "") + "</li>"; }).join("") + "</ol>" : "") +
+      '<p class="sj-muted sj-small">Outings, snakes and species are counted separately: 3 Grass Snakes on one walk are 1 outing, 3 snakes and 1 species. Estimates are marked ≈. A snake you marked "maybe the same snake" stays in each sighting.</p></div></details>';
+  }
+  function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+  // ---- the journal's three views: Outings (sessions), Species, Trips - one small switch, no more tabs
+  function jmode() { if (!jf.mode) { var m = lsGet("sl-sj-jmode"); jf.mode = m === "species" || m === "trips" ? m : "sessions"; } return jf.mode; }
+  function modesHTML() {
+    var M = [["sessions", "Outings"], ["species", "Species"], ["trips", "Trips"]];
+    return '<div class="sj-seg sj-modes" role="group" aria-label="Show your journal by">' + M.map(function (m) { return '<button type="button" data-jm="' + m[0] + '" aria-pressed="' + (jmode() === m[0]) + '">' + m[1] + "</button>"; }).join("") + "</div>";
+  }
+  function liveBarHTML() {
+    var t = liveTrip(); if (!t) return "";
+    var n = tripSessions(t.id).length, live = t.state === "live";
+    return '<div class="sj-live' + (live ? "" : " paused") + '" role="region" aria-label="Trip in progress"><span class="sj-live-t"><span class="sj-live-dot" aria-hidden="true"></span><span><b>' + (live ? "Trip in progress" : "Trip paused") + "</b> · " + esc(t.name) + " · " + plural(n, "encounter", "encounters") + "</span></span>" +
+      '<span class="sj-live-bs">' + (live ? '<button type="button" class="sj-btn sj-sm sj-primary" data-act="trip-add" data-tid="' + esc(t.id) + '">' + IC.plus + "Add encounter</button>" : "") +
+      '<button type="button" class="sj-btn sj-sm" data-act="' + (live ? "trip-pause" : "trip-resume") + '" data-tid="' + esc(t.id) + '">' + (live ? "Pause" : "Resume") + "</button>" +
+      '<button type="button" class="sj-btn sj-sm" data-act="trip-finish" data-tid="' + esc(t.id) + '">Finish</button><button type="button" class="sj-link" data-act="trip" data-tid="' + esc(t.id) + '">Open</button></span></div>';
+  }
+  function paintMode() {
+    var box = D.getElementById("sj-jbody"); if (!box) return;
+    [].forEach.call(root.querySelectorAll("[data-jm]"), function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-jm") === jmode())); });
+    if (jmode() === "species") { box.innerHTML = speciesViewHTML(); return; }
+    if (jmode() === "trips") { box.innerHTML = tripsViewHTML(); return; }
+    var F = [["all", "All"], ["unverified", "User-reported"], ["photo", "Photo-supported"], ["needs-id", "Needs ID"], ["private", "Private"], ["public", "Public"]];
+    box.innerHTML = '<div class="sj-tools"><div class="sj-seg" role="group" aria-label="Show">' + F.map(function (f) { return '<button type="button" data-jf="' + f[0] + '" aria-pressed="' + (jf.status === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="sj-tools-r"><label class="sj-search">' + IC.search + '<input type="search" id="sj-q" placeholder="Search your journal" aria-label="Search your journal" value="' + esc(jf.q) + '"></label>' +
+      '<select id="sj-sort" aria-label="Sort"><option value="new"' + (jf.sort === "new" ? " selected" : "") + '>Newest first</option><option value="old"' + (jf.sort === "old" ? " selected" : "") + '>Oldest first</option><option value="name"' + (jf.sort === "name" ? " selected" : "") + ">By name</option></select>" +
+      '<div class="sj-seg sj-jv" role="group" aria-label="Show as"><button type="button" data-jv="list" aria-pressed="' + (jview() === "list") + '">List</button><button type="button" data-jv="cards" aria-pressed="' + (jview() === "cards") + '">Cards</button></div></div></div>' +
+      '<div class="sj-gallery' + (jview() === "list" ? " sj-list" : "") + '" id="sj-gallery"></div>';
+    paintGallery();
+  }
+
+  // ---- Species: every species in your journal once, with how often and how many
+  function speciesViewHTML() {
+    var by = {}, unk = 0, first = firstOfSpecies();
+    sesViews().forEach(function (v) { v.recs.forEach(function (r) { if (!r.species) { unk++; return; } var x = by[r.species] = by[r.species] || { id: r.species, name: r.name, sci: r.sci, ses: {}, snakes: 0, unknownN: 0, ph: null }; x.ses[v.id] = 1; if (r.count) x.snakes += r.count; else x.unknownN++; if (!x.ph && r.photos) x.ph = r; }); });
+    var L = Object.keys(by).map(function (k) { var x = by[k]; x.n = Object.keys(x.ses).length; x.first = first[k] ? first[k].iso : ""; return x; }).sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name); });
+    if (!L.length && !unk) return '<p class="sj-none">Your species show here once you add a sighting.</p>';
+    return '<p class="sj-muted sj-small sj-modehint">' + plural(L.length, "species", "species") + " in your journal" + (unk ? " · " + plural(unk, "unknown snake", "unknown snakes") + " to identify" : "") + "</p>" +
+      '<div class="sj-spgrid">' + L.map(function (x) {
+        var p = x.ph ? photoStyle(x.ph) : { cls: "tile", style: tile(x.id) };
+        return '<button type="button" class="sj-spcard" data-act="spv" data-id="' + esc(x.id) + '"><span class="sj-ph ' + p.cls + '" style="' + p.style + '"></span><span class="sj-spcard-b"><b>' + esc(x.name) + "</b>" + (x.sci && x.sci !== x.name ? "<i>" + esc(x.sci) + "</i>" : "") +
+          "<small>" + plural(x.n, "outing", "outings") + " · " + (x.snakes ? plural(x.snakes, "snake", "snakes") + (x.unknownN ? "+" : "") : "count not known") + (x.first ? " · first " + esc(dateLabel({ iso: x.first })) : "") + "</small></span></button>";
+      }).join("") +
+      (unk ? '<button type="button" class="sj-spcard sj-spunk" data-act="spv" data-id=""><span class="sj-ph none"><span class="sj-ph-q">?</span></span><span class="sj-spcard-b"><b>Unknown snakes</b><small>' + unk + " to identify · Needs ID</small></span></button>" : "") + "</div>";
+  }
+  function openSpeciesSheet(id) {
+    var V = sesViews().filter(function (v) { return v.recs.some(function (r) { return id ? r.species === id : !r.species; }); }), s = sp(id);
+    var h = '<div class="sj-det">' + (id ? '<div class="sj-det-ph tile" style="' + tile(id) + '"><span class="sj-ph-tag">Species photo</span></div>' : "") +
+      '<p class="sj-muted">' + plural(V.length, "outing", "outings") + "</p><div class=\"sj-poplist\">" + V.map(function (v) { var r = v.recs.filter(function (x) { return id ? x.species === id : !x.species; })[0]; return sesRow(v, r); }).join("") + "</div></div>";
+    var S = sheet(id ? (s ? s.name : id) : "Unknown snakes", h, { foot: id ? '<span class="sj-grow"></span><button type="button" class="sj-btn" data-d="info">About this snake</button>' : "" });
+    S.el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sesrow], [data-d]"); if (!b) return;
+      if (b.hasAttribute("data-d")) { S.close(true); openSpecies(id); return; }
+      var v = viewOf(b.getAttribute("data-sesrow")), rr = b.getAttribute("data-rec");
+      S.close(true); if (v && v.recs.length === 1) openDetail(v.recs[0].id); else if (rr && !v) openDetail(rr); else openSession(v.id);
+    });
+  }
+  // a compact row for a session (in lists, popups, the timeline)
+  function sesRow(v, r) {
+    var p = r ? photoStyle(r) : sesPhoto(v);
+    return '<button type="button" class="sj-pop-row" data-sesrow="' + esc(v.id) + '"' + (r ? ' data-rec="' + esc(r.id) + '"' : "") + '><span class="sj-pop-ph ' + p.cls + '" style="' + p.style + '"></span><span><b>' + esc(v.single && !v.s ? v.title : v.title) + "</b><small>" + esc(sesDateLine(v)) + " · " + esc(countLine(v)) + "</small>" +
+      (v.recs.length > 1 ? "<small>" + esc(spCountsText(v, 4)) + "</small>" : "") + "</span></button>";
+  }
+
+  // ---- an outing (session): its summary - what was found, how many, photos - and everything editable
+  function openSession(id, opts) {
+    opts = opts || {};
+    var v = viewOf(id); if (!v) return;
+    var ph = []; v.recs.forEach(function (r) { photosOf(r.id).forEach(function (u) { if (ph.length < 8) ph.push({ u: u, r: r }); }); });
+    var t = tripObj(v.trip), sens = v.recs.some(function (r) { return sensitive(r.species); });
+    var gal = ph.length ? '<div class="sj-ses-gal">' + ph.map(function (x, i) { return '<img src="' + esc(x.u) + '" alt="Your photo ' + (i + 1) + ": " + esc(x.r.species ? x.r.name : "unknown snake") + '">'; }).join("") + "</div>"
+      : '<div class="sj-ses-tiles">' + v.recs.slice(0, 4).map(function (r) { var p = photoStyle(r); return '<span class="sj-ph ' + p.cls + '" style="' + p.style + '">' + (p.cls === "none" ? '<span class="sj-ph-q">?</span>' : "") + "</span>"; }).join("") + '<span class="sj-ph-tag">Species photos - not yours</span></div>';
+    var h = '<div class="sj-det sj-ses-d">' + (opts.justSaved ? '<p class="sj-saved">' + IC.check + " Saved. You can change anything later with Edit.</p>" : "") + gal +
+      '<p class="sj-src">' + (t ? "Trip encounter · " + esc(t.name) : "Outing") + "</p>" +
+      '<h2 class="sj-det-n">' + esc(v.title) + ' <span class="sj-det-d">— ' + esc(dateLabel(v.date)) + "</span></h2>" +
+      '<p class="sj-ses-sum"><b>' + esc(countLine(v)) + "</b>" + (v.est ? ' <span class="sj-muted">(≈ includes an estimate)</span>' : "") + "</p>" +
+      '<dl class="sj-dl">' + [["Time", v.start ? v.start + (v.end ? " – " + v.end : "") : ""], ["Place", (v.loc.approx ? "≈ " : "") + (v.loc.text || v.loc.country || "Not recorded")], ["Weather", v.s ? v.s.weather : v.recs[0].weather]].filter(function (x) { return x[1]; }).map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl>" +
+      '<h3 class="sj-h4">What you found</h3><ul class="sj-obslist">' + v.recs.map(function (r) {
+        var p = photoStyle(r), o = oxOf(r.id);
+        return '<li><button type="button" class="sj-obsrow" data-rec="' + esc(r.id) + '"><span class="sj-pop-ph ' + p.cls + '" style="' + p.style + '"></span><span class="sj-obsrow-t"><b>' + esc(r.species ? r.name : "Unknown snake") + "</b>" +
+          '<span class="sj-chips">' + countChip(r) + statusChip(r) + (r.photos && r.count > 1 ? chip("g", "Photo of " + (r.photos >= r.count ? "each" : "some")) : "") + (o && o.ind.length ? chip("g", plural(o.ind.length, "snake described", "snakes described")) : "") + "</span>" +
+          (o && (o.ot || o.ol) ? '<small class="sj-muted">' + esc([o.ot ? r.time : "", o.ol ? r.loc.text : ""].filter(Boolean).join(" · ")) + "</small>" : "") + "</span></button></li>";
+      }).join("") + "</ul>" +
+      '<button type="button" class="sj-link sj-addsp" data-d="addsp">' + IC.plus + " Add another species</button>" +
+      (v.notes ? '<div class="sj-det-notes"><h3>Notes</h3><p>' + esc(v.notes).replace(/\n/g, "<br>") + "</p></div>" : "") +
+      '<div class="sj-det-priv"><h3>Who can see it</h3><div class="sj-seg sj-privseg" role="radiogroup" aria-label="Privacy of the whole outing">' +
+      ["private", "public-approx"].map(function (p) { return '<button type="button" role="radio" data-spriv="' + p + '" aria-checked="' + (p === "private" ? v.privacy === "private" : v.privacy !== "private") + '">' + esc(PRIV_L[p]) + "</button>"; }).join("") + "</div>" +
+      '<p class="sj-muted">' + (v.privacy === "private" ? "Only you, on your own devices." : "Shared only while your community sharing is on. Others would see the snakes and how many, the country (and region) and the " + (sens ? "month (a venomous, rare or threatened snake is in it)" : "date") + " - never the spot, the time or your notes. Counts show as you reported them, never as verified.") + "</p></div>" +
+      "</div>";
+    var foot = '<button type="button" class="sj-btn sj-danger" data-d="del">Delete outing</button><span class="sj-grow"></span>' +
+      (t ? '<button type="button" class="sj-btn" data-d="untrip">Remove from trip</button>' : tripsAll().length ? '<button type="button" class="sj-btn" data-d="trip">Add to a trip</button>' : "") +
+      '<button type="button" class="sj-btn sj-primary" data-d="edit">Edit</button>';
+    var S = sheet(v.recs.length > 1 ? "Your outing" : "Your sighting", h, { foot: foot, wide: true });
+    var back = function () { if (viewOf(id) || viewOf(v.id)) openSession(viewOf(id) ? id : v.id, { back: opts.back }); };
+    S.onClose = function () { if (opts.back && !S.moved) opts.back(); };
+    S.el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-d], [data-rec], [data-spriv]"); if (!b) return;
+      if (b.hasAttribute("data-spriv")) { setSessionPrivacy(v.id, b.getAttribute("data-spriv")); S.moved = true; S.close(true); rerenderIfOpen(); openSession(v.id, { back: opts.back }); toast("Privacy: " + PRIV_L[b.getAttribute("data-spriv")]); return; }
+      if (b.hasAttribute("data-rec")) { S.moved = true; S.close(true); openDetail(b.getAttribute("data-rec"), { back: back }); return; }
+      var d = b.getAttribute("data-d");
+      if (d === "edit") { S.moved = true; S.close(true); openForm(null, null, { session: v.id, back: back }); }
+      else if (d === "addsp") { S.moved = true; S.close(true); openForm(null, null, { session: v.id, back: back, addRow: true }); }
+      else if (d === "del") { var undo = removeSession(v.id); S.moved = true; S.close(true); rerenderIfOpen(); if (opts.back) opts.back(); toast("Deleted the outing (" + countLine(v) + ").", function () { if (undo) undo(); rerenderIfOpen(); }); }
+      else if (d === "untrip") { setSessionTrip(v.id, ""); S.moved = true; S.close(true); rerenderIfOpen(); toast("Removed from " + t.name + " - it stays in My Sightings."); if (opts.back) opts.back(); else openSession(v.s ? v.s.id : v.id); }
+      else if (d === "trip") { S.moved = true; S.close(true); pickTrip(function (tid) { setSessionTrip(v.id, tid); rerenderIfOpen(); var nv = viewOfRec(v.recs[0].id); toast("Added to " + tripObj(tid).name + "."); if (nv) openSession(nv.id); }, back); }
+    });
+  }
+  function pickTrip(onPick, back) {
+    var T = tripsAll().sort(function (a, b) { return (b.from || "").localeCompare(a.from || ""); });
+    var S = sheet("Add to a trip", '<div class="sj-poplist">' + T.map(function (t) { return '<button type="button" class="sj-pop-row" data-tid="' + esc(t.id) + '"><span class="sj-pop-ph">' + IC.route + "</span><span><b>" + esc(t.name) + "</b><small>" + esc(tripDates(t)) + " · " + esc(tripStateLabel(t)) + "</small></span></button>"; }).join("") + "</div>", { foot: '<button type="button" class="sj-btn" data-close>Cancel</button>' }), done = false;
+    S.onClose = function () { if (!done && back) back(); };
+    S.el.addEventListener("click", function (e) { var b = e.target.closest("[data-tid]"); if (!b) return; done = true; S.close(true); onPick(b.getAttribute("data-tid")); });
+  }
+
+  // ---- individual snakes of one observation (optional): what each looked like, and "maybe the same snake as an earlier one"
+  function indLine(x) { return [x.cond === "dead" ? "Dead" : x.cond === "alive" ? "Alive" : "", AGE[x.age] || "", x.size, SEX[x.sex] || "", x.beh, x.hab].filter(Boolean).join(" · ") || "No details yet"; }
+  function indHTML(r) {
+    var o = oxOf(r.id), L = o ? o.ind : [], full = r.count && L.length >= r.count;
+    return '<div class="sj-inds"><h3>Each snake <span class="sj-opt">optional</span></h3>' +
+      (L.length ? '<ol class="sj-indlist">' + L.map(function (x, i) {
+        var same = x.same ? sameLabel(x.same) : "";
+        return '<li><button type="button" class="sj-indrow" data-ind="' + i + '"><b>Snake ' + (i + 1) + "</b><span>" + esc(indLine(x)) + "</span>" + (same ? '<small class="sj-muted">Maybe the same snake as ' + esc(same) + " - not confirmed</small>" : "") + "</button></li>";
+      }).join("") + "</ol>" : '<p class="sj-muted sj-small">Describe one or more of the snakes - alive or dead, adult or young, size, behaviour, or whether it may be one you saw before.</p>') +
+      (full ? '<p class="sj-muted sj-small">All ' + r.count + " snakes are described. To add another, change How many with Edit.</p>" : '<button type="button" class="sj-btn sj-sm" data-d="ind-add">' + IC.plus + "Describe " + (L.length ? "another" : "one") + " snake</button>") + "</div>";
+  }
+  function sameLabel(k) {
+    var p = k.split("/"), r = get(p[0]); if (!r) return "";
+    var o = oxOf(r.id), i = -1; if (p[1] && o) o.ind.forEach(function (x, j) { if (x.id === p[1]) i = j; });
+    return (r.species ? r.name : "an unknown snake") + " on " + dateLabel(r.date) + (r.loc.text ? " (" + shortPlace(r.loc) + ")" : "") + (i >= 0 ? ", snake " + (i + 1) : "");
+  }
+  // earlier sightings of the same species (or any, for an unknown snake) a snake could be "the same as"
+  function sameChoices(r) {
+    var out = [];
+    all().filter(function (x) { return x.id !== r.id && (!r.species || !x.species || x.species === r.species) && (x.date.iso || "") <= (r.date.iso || "9999"); }).sort(function (a, b) { return (b.date.iso || "").localeCompare(a.date.iso || ""); }).slice(0, 40).forEach(function (x) {
+      var o = oxOf(x.id);
+      if (o && o.ind.length) o.ind.forEach(function (y, j) { out.push({ k: x.id + "/" + y.id, t: sameLabel(x.id + "/" + y.id) }); });
+      else out.push({ k: x.id, t: sameLabel(x.id) });
+    });
+    return out;
+  }
+  function openInd(rid, i, back) {
+    var r = get(rid); if (!r) return;
+    var o = oxOf(rid) || { ind: [] }, L = o.ind.slice(), x = i >= 0 && L[i] ? L[i] : normInd({}, L.length), isNew = !(i >= 0 && L[i]), n = isNew ? L.length + 1 : i + 1, ph = photosOf(rid), ch = sameChoices(r);
+    var seg = function (key, opts2, v) { return '<div class="sj-seg" role="radiogroup" aria-label="' + key + '">' + opts2.map(function (z) { return '<button type="button" role="radio" data-k="' + key + '" data-v="' + z[0] + '" aria-checked="' + (v === z[0]) + '">' + z[1] + "</button>"; }).join("") + "</div>"; };
+    var h = '<form class="sj-form" novalidate><p class="sj-muted">' + esc(r.species ? r.name : "Unknown snake") + " · " + esc(dateLabel(r.date)) + (r.count ? " · snake " + n + " of " + r.count : "") + "</p>" +
+      '<div class="sj-field sj-half"><span class="sj-lab">Alive or dead</span>' + seg("cond", [["alive", "Alive"], ["dead", "Dead"]], x.cond) + "</div>" +
+      '<div class="sj-field sj-half"><span class="sj-lab">Age</span>' + seg("age", [["adult", "Adult"], ["juvenile", "Juvenile"]], x.age) + "</div>" +
+      sel("sj-i-size", "Approximate size", OPT.size, x.size) +
+      '<div class="sj-field sj-half"><span class="sj-lab">Sex <span class="sj-opt">only if you are sure</span></span>' + seg("sex", [["male", "Male"], ["female", "Female"]], x.sex) + "</div>" +
+      sel("sj-i-beh", "Behaviour", OPT.behaviour, x.beh) + sel("sj-i-hab", "Habitat", OPT.habitat, x.hab) +
+      (ph.length ? '<div class="sj-field"><span class="sj-lab">Which photo shows this snake? <span class="sj-opt">optional</span></span><div class="sj-photos sj-phpick" role="radiogroup" aria-label="Photo of this snake">' + ph.map(function (u, j) { return '<button type="button" role="radio" data-ph="' + j + '" aria-checked="' + (x.ph === j) + '"><img src="' + esc(u) + '" alt="Photo ' + (j + 1) + '"></button>'; }).join("") + "</div></div>" : "") +
+      '<div class="sj-field"><label for="sj-i-notes">Notes <span class="sj-opt">optional</span></label><textarea id="sj-i-notes" rows="2" maxlength="500">' + esc(x.notes) + "</textarea></div>" +
+      (ch.length ? '<div class="sj-field"><label for="sj-i-same">Could it be a snake you saw before? <span class="sj-opt">optional</span></label><select id="sj-i-same"><option value="">No / I don\'t know</option>' + ch.map(function (c) { return '<option value="' + esc(c.k) + '"' + (c.k === x.same ? " selected" : "") + ">Maybe the same as " + esc(c.t) + "</option>"; }).join("") + "</select>" +
+        '<p class="sj-muted sj-small">It stays counted in both sightings; your numbers then say it may be the same snake (it can\'t be confirmed).</p></div>' : "") + "</form>";
+    var S = sheet(isNew ? "Describe a snake" : "Snake " + n, h, { foot: (isNew ? "" : '<button type="button" class="sj-btn sj-danger" data-d="idel">Remove</button>') + '<span class="sj-grow"></span><button type="button" class="sj-btn" data-close>Cancel</button><button type="button" class="sj-btn sj-primary" data-d="isave">Save</button>' }), done = false;
+    S.onClose = function () { if (back) back(); };
+    S.el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-k], [data-ph], [data-d]"); if (!b) return;
+      if (b.hasAttribute("data-k")) { var k = b.getAttribute("data-k"), vv = b.getAttribute("data-v"); x[k] = x[k] === vv ? "" : vv; [].forEach.call(S.el.querySelectorAll('[data-k="' + k + '"]'), function (z) { z.setAttribute("aria-checked", String(z.getAttribute("data-v") === x[k])); }); return; }
+      if (b.hasAttribute("data-ph")) { var j = +b.getAttribute("data-ph"); x.ph = x.ph === j ? -1 : j; [].forEach.call(S.el.querySelectorAll("[data-ph]"), function (z) { z.setAttribute("aria-checked", String(+z.getAttribute("data-ph") === x.ph)); }); return; }
+      var d = b.getAttribute("data-d");
+      if (d === "isave") {
+        x.size = S.el.querySelector("#sj-i-size").value; x.beh = S.el.querySelector("#sj-i-beh").value; x.hab = S.el.querySelector("#sj-i-hab").value; x.notes = S.el.querySelector("#sj-i-notes").value.trim();
+        var sm = S.el.querySelector("#sj-i-same"); x.same = sm ? sm.value : "";
+        if (isNew) L.push(x); else L[i] = x;
+        if (!setIndividuals(rid, L)) { toast("Couldn't save - this device's storage is full."); return; }
+        done = true; S.close(true); rerenderIfOpen(); toast(isNew ? "Snake " + n + " described." : "Saved.");
+      } else if (d === "idel") { var keep = L.slice(); L.splice(i, 1); setIndividuals(rid, L); done = true; S.close(true); rerenderIfOpen(); toast("Removed snake " + n + "'s details.", function () { setIndividuals(rid, keep); rerenderIfOpen(); }); }
+      void done;
+    });
+  }
+
+  // ================================================================== TRIPS
+  function tripDates(t) {
+    if (!t.from) return "Dates not set";
+    var a = dateLabel({ iso: t.from }); if (!t.to || t.to === t.from) return a;
+    return a + " – " + dateLabel({ iso: t.to });
+  }
+  function tripStateLabel(t) { return t.state === "live" ? "In progress" : t.state === "paused" ? "Paused" : "Finished"; }
+  function tripCover(t) {
+    var V = tripSessions(t.id), c = t.cover && get(t.cover);
+    if (c && c.photos) return photoStyle(c);
+    for (var i = 0; i < V.length; i++) for (var j = 0; j < V[i].recs.length; j++) if (V[i].recs[j].photos) return photoStyle(V[i].recs[j]);
+    if (V.length) return sesPhoto(V[0]);
+    return { cls: "none", style: "" };
+  }
+  function tripsViewHTML() {
+    var T = tripsAll().sort(function (a, b) { return (b.state !== "done") - (a.state !== "done") || (b.from || "").localeCompare(a.from || "") || b.createdAt - a.createdAt; }), live = liveTrip();
+    var h = '<div class="sj-trips-h"><p class="sj-muted">A trip groups the outings of one journey - a holiday, a weekend, an expedition. Your sightings stay in My Sightings too.</p><span class="sj-trips-bs">' +
+      (live ? "" : '<button type="button" class="sj-btn sj-primary" data-act="trip-new" data-live="1">' + IC.route + "Start a trip</button>") + '<button type="button" class="sj-btn" data-act="trip-new">Add a past trip</button></span></div>';
+    if (!T.length) return h + '<p class="sj-none">No trips yet. Start one when you set off - you can add encounters as you go, even offline.</p>';
+    return h + '<div class="sj-gallery sj-trips">' + T.map(function (t) {
+      var st = tripStats(t.id), p = tripCover(t);
+      return '<article class="sj-card sj-trip" data-tid="' + esc(t.id) + '"><button type="button" class="sj-card-open" data-act="trip" data-tid="' + esc(t.id) + '" aria-label="Open your trip ' + esc(t.name) + '">' +
+        '<span class="sj-ph ' + p.cls + '" style="' + p.style + '">' + (p.cls === "none" ? '<span class="sj-ph-q">' + IC.route + "</span>" : "") + (t.state !== "done" ? '<span class="sj-ph-live' + (t.state === "paused" ? " paused" : "") + '">' + tripStateLabel(t) + "</span>" : "") + "</span>" +
+        '<span class="sj-cb"><span class="sj-src">Trip</span><span class="sj-name">' + esc(t.name) + "</span>" +
+        '<span class="sj-meta">' + IC.cal + "<span>" + esc(tripDates(t)) + "</span></span>" + (t.place || st.countries.length ? '<span class="sj-meta">' + IC.pin + "<span>" + esc(t.place || st.countries.join(", ")) + "</span></span>" : "") +
+        '<span class="sj-sescount">' + plural(st.species, "species", "species") + " · " + plural(st.encounters, "encounter", "encounters") + "</span>" +
+        '<span class="sj-chips">' + (t.privacy === "private" ? chip("pv", "Private", IC.lock) : chip("pb", TRIP_PRIV[t.privacy], IC.globe)) + "</span></span></button></article>";
+    }).join("") + "</div>";
+  }
+  function tripStatsLine(st) {
+    return '<p class="sj-trip-stats"><span><b>' + st.species + "</b> species" + (st.newSpecies ? ' <small>(' + st.newSpecies + " new for you)</small>" : "") + "</span><span><b>" + (st.est ? "≈ " : "") + st.snakes + (st.unknownCounts ? "+" : "") + "</b> snake observations</span><span><b>" + st.encounters + "</b> encounter" + (st.encounters === 1 ? "" : "s") + "</span></p>";
+  }
+  function openTrip(id) {
+    var t = tripObj(id); if (!t) return;
+    var st = tripStats(id), V = tripSessions(id), ph = [];
+    V.forEach(function (v) { v.recs.forEach(function (r) { photosOf(r.id).forEach(function (u) { if (ph.length < 12) ph.push({ u: u, r: r, v: v }); }); }); });
+    var live = t.state === "live", paused = t.state === "paused";
+    var days = {}; V.forEach(function (v) { var k = v.date.iso || "?"; (days[k] = days[k] || []).push(v); });
+    var h = '<div class="sj-det sj-trip-d">' +
+      (ph.length ? '<div class="sj-ses-gal">' + ph.map(function (x, i) { return '<img src="' + esc(x.u) + '" alt="Trip photo ' + (i + 1) + ": " + esc(x.r.species ? x.r.name : "unknown snake") + '">'; }).join("") + "</div>" : "") +
+      '<p class="sj-src">Trip · ' + tripStateLabel(t) + " · " + esc(TRIP_PRIV[t.privacy]) + "</p>" +
+      '<h2 class="sj-det-n">' + esc(t.name) + "</h2>" +
+      '<p class="sj-muted">' + esc(tripDates(t)) + (t.place ? " · " + esc(t.place) : st.countries.length ? " · " + esc(st.countries.join(", ")) : "") + "</p>" +
+      tripStatsLine(st) +
+      (live || paused ? '<div class="sj-trip-live">' + (live ? '<button type="button" class="sj-btn sj-primary" data-d="t-add">' + IC.plus + "Add encounter</button>" : "") +
+        '<button type="button" class="sj-btn" data-d="' + (live ? "t-pause" : "t-resume") + '">' + (live ? "Pause" : "Resume") + '</button><button type="button" class="sj-btn" data-d="t-finish">Finish trip</button></div>' : "") +
+      (t.desc ? '<p class="sj-trip-desc">' + esc(t.desc).replace(/\n/g, "<br>") + "</p>" : "") +
+      (st.most ? '<p class="sj-muted sj-small">Most frequent: <b>' + esc(st.most.name) + "</b> (" + plural(st.most.encounters, "encounter", "encounters") + ")" + (st.links ? " · at least " + st.distinctMin + ' different snakes (some marked "maybe the same snake")' : "") + "</p>" : "") +
+      (V.length ? '<div class="sj-tripmap-h"><h3 class="sj-h4">Map</h3><label class="sj-check sj-small"><input type="checkbox" id="sj-tm-line"> Connect in time order <span class="sj-muted">(not your real route)</span></label></div><div class="sj-tripmap" id="sj-tm-box"></div><p class="sj-muted sj-small" id="sj-tm-note"></p>' : "") +
+      '<h3 class="sj-h4">Timeline</h3>' +
+      (V.length ? '<ol class="sj-tl">' + Object.keys(days).sort().map(function (k) { return '<li><span class="sj-tl-d">' + esc(k === "?" ? "Date not known" : dateLabel({ iso: k, prec: "day" })) + '</span><div class="sj-poplist">' + days[k].map(function (v) { return sesRow(v); }).join("") + "</div></li>"; }).join("") + "</ol>"
+        : '<p class="sj-none">No encounters yet. ' + (live ? "Press <b>Add encounter</b> each time you find snakes." : "Add an encounter, or add sightings you already saved.") + "</p>") +
+      '<div class="sj-trip-more"><button type="button" class="sj-btn sj-sm" data-d="t-attach">Add sightings you already saved</button>' + (!live ? '<button type="button" class="sj-btn sj-sm" data-d="t-add">' + IC.plus + "Add encounter</button>" : "") + "</div>" +
+      '<p class="sj-muted sj-small">' + (t.privacy === "private" ? "Private: only you see this trip." : t.privacy === "summary" ? "Public summary only: once trip sharing opens, others would see the trip's name, dates, countries and species totals - no encounters, places or routes. Nothing is uploaded yet." : "Public: once trip sharing opens, others would see each encounter's snakes, counts, country (and region) and date - never map spots, routes, times or notes. Nothing is uploaded yet.") + "</p></div>";
+    var foot = '<button type="button" class="sj-btn sj-danger" data-d="t-del">Delete trip</button><span class="sj-grow"></span><button type="button" class="sj-btn sj-primary" data-d="t-edit">Edit trip</button>';
+    var S = sheet(t.name, h, { foot: foot, wide: true, cls: "sj-tripsheet" }), mh = null;
+    var again = function () { if (tripObj(id)) openTrip(id); };
+    // the trip's map: the main SnakeList map, lent here, one marker per encounter with a position
+    var box = S.el.querySelector("#sj-tm-box");
+    if (box) {
+      var pts = tripPoints(id), note = S.el.querySelector("#sj-tm-note"), lineOn = false;
+      if (!pts.length) { box.hidden = true; note.textContent = "None of these encounters has a map spot or a town SnakeList knows - add one with Edit > Pick on map."; S.el.querySelector("#sj-tm-line").parentNode.hidden = true; }
+      else {
+        note.textContent = plural(pts.length, "encounter", "encounters") + " on the map" + (V.length > pts.length ? " · " + (V.length - pts.length) + " without a position" : "") + ". Only you see this map.";
+        mh = smLend(box, { view: "trip", pts: function () { return pts; }, open: function (L) { tripPop(box, L, S); }, line: function () { return lineOn ? pts : null; },
+          size: function (w) { return Math.round(Math.max(240, Math.min(W.innerHeight * 0.45, w * 0.75, 420))); }, keepCam: true });
+        if (mh) { mh.zoomTo(pts); S.el.querySelector("#sj-tm-line").addEventListener("change", function (e) { lineOn = e.target.checked; mh.redraw(); }); }
+        else { box.innerHTML = '<p class="sj-mapfail">The map isn\'t available here.</p>'; }
+      }
+    }
+    S.onClose = function () { if (mh) mh.release(); };
+    S.el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-d], [data-sesrow]"); if (!b || b.closest(".sj-pop")) return;
+      if (b.hasAttribute("data-sesrow")) { var v = viewOf(b.getAttribute("data-sesrow")); S.close(true); if (v) openSession(v.id, { back: again }); return; }
+      var d = b.getAttribute("data-d");
+      if (d === "t-add") { S.close(true); if (t.state === "paused") tripSave({ state: "live" }, id); openForm(null, { trip: id, iso: todayIso() }, { back: again }); }
+      else if (d === "t-pause" || d === "t-resume" || d === "t-finish") { tripAct(d.slice(2), id); S.close(true); again(); }
+      else if (d === "t-edit") { S.close(true); openTripForm(t, { back: again }); }
+      else if (d === "t-attach") { S.close(true); openAttach(id, again); }
+      else if (d === "t-del") { var undo = tripRemove(id); S.close(true); rerenderIfOpen(); toast("Deleted the trip " + t.name + ". Its sightings stay in My Sightings.", function () { if (undo) undo(); rerenderIfOpen(); }); }
+    });
+  }
+  function tripAct(a, id) {
+    var t = tripObj(id); if (!t) return;
+    if (a === "pause") { tripSave({ state: "paused" }, id); toast("Trip paused - it's saved. Resume any time."); }
+    else if (a === "resume") { tripSave({ state: "live" }, id); toast("Trip resumed."); }
+    else if (a === "finish") { var V = tripSessions(id), last = V.length ? V[V.length - 1].date.iso : ""; tripSave({ state: "done", to: t.to || (isoDay(last) && last >= t.from ? last : t.from) }, id); toast("Trip finished: " + t.name + ". You can still edit it."); }
+    rerenderIfOpen();
+  }
+  // one point per encounter: its own map spot, else the first observation's, else its town's spot (display only)
+  function tripPoints(id) {
+    var out = [];
+    tripSessions(id).forEach(function (v, i) {
+      var ll = v.loc.lat != null ? [v.loc.lat, v.loc.lng] : null;
+      if (!ll) v.recs.some(function (r) { ll = r.loc.lat != null ? [r.loc.lat, r.loc.lng] : guessLL(r); return !!ll; });
+      if (ll) out.push({ key: "ses:" + v.id, kind: "sl", lat: ll[0], lng: ll[1], name: (i + 1) + ". " + v.title + ", " + countLine(v), status: v.needsId ? "needs-id" : "", view: v, n: i + 1 });
+    });
+    return out;
+  }
+  function tripPop(box, L, S) {
+    var old = box.querySelector(".sj-pop"); if (old) old.remove();
+    var el = D.createElement("div"); el.className = "sj-pop";
+    el.innerHTML = '<button type="button" class="sj-pop-x" aria-label="Close">' + IC.x + "</button>" + L.slice(0, 20).map(function (p) {
+      var v = p.view, notes = v.notes || v.recs.map(function (r) { return r.notes; }).filter(Boolean)[0] || "";
+      return sesRow(v).replace("<b>", "<b>" + p.n + ". ").replace("</span></button>", (notes ? "<small>" + esc(notes.slice(0, 90)) + (notes.length > 90 ? "…" : "") + "</small>" : "") + "</span></button>");
+    }).join("");
+    box.appendChild(el);
+    el.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (e.target.closest(".sj-pop-x")) { el.remove(); return; }
+      var b = e.target.closest("[data-sesrow]"); if (!b) return;
+      var tid = (viewOf(b.getAttribute("data-sesrow")) || {}).trip;
+      S.close(true); openSession(b.getAttribute("data-sesrow"), { back: function () { if (tid) openTrip(tid); } });
+    });
+    ["pointerdown", "pointerup"].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }); });
+  }
+  // a new trip (live now, or a past one) and editing a trip
+  function openTripForm(t, opts) {
+    opts = opts || {};
+    var edit = !!t, live = !edit && !!opts.live; t = t || { name: "", from: todayIso(), to: "", place: "", desc: "", privacy: "private" };
+    var pv = function (k, title, txt) { return '<button type="button" role="radio" data-tp="' + k + '" aria-checked="' + (t.privacy === k) + '"><b>' + (k === "private" ? IC.lock : IC.globe) + title + "</b><span>" + txt + "</span></button>"; };
+    var h = '<form class="sj-form" novalidate>' +
+      '<div class="sj-field"><label for="sj-t-name">Name <span class="sj-req">required</span></label><input type="text" id="sj-t-name" maxlength="80" placeholder="e.g. Everglades weekend" value="' + esc(t.name) + '"><p class="sj-err" id="sj-t-nerr" role="alert" hidden></p></div>' +
+      '<div class="sj-field sj-half"><label for="sj-t-from">' + (live ? "Starts" : "From") + '</label><input type="date" id="sj-t-from" max="' + todayIso() + '" value="' + esc(t.from) + '"></div>' +
+      (live ? "" : '<div class="sj-field sj-half"><label for="sj-t-to">To <span class="sj-opt">optional</span></label><input type="date" id="sj-t-to" value="' + esc(t.to) + '"></div>') +
+      '<p class="sj-err" id="sj-t-derr" role="alert" hidden></p>' +
+      '<div class="sj-field"><label for="sj-t-place">Where <span class="sj-opt">country or region</span></label><input type="text" id="sj-t-place" maxlength="100" placeholder="e.g. Florida, United States" value="' + esc(t.place) + '"></div>' +
+      '<div class="sj-field"><label for="sj-t-desc">Description <span class="sj-opt">optional</span></label><textarea id="sj-t-desc" rows="2" maxlength="1000">' + esc(t.desc) + "</textarea></div>" +
+      '<details class="sj-more"' + (edit ? " open" : "") + '><summary><span>Who can see it</span> <span class="sj-opt">' + esc(TRIP_PRIV[t.privacy]) + '</span><span class="sj-chev" aria-hidden="true"></span></summary><div class="sj-more-b"><div class="sj-privcards" role="radiogroup" aria-label="Who can see the trip">' +
+      pv("private", "Private", "Only you. Recommended.") + pv("summary", "Public summary only", "The name, dates, countries and species totals - no encounters, places or routes.") +
+      pv("public", "Public", "Also each encounter's snakes, counts, country (and region) and date - never map spots, routes, times or notes.") +
+      '</div><p class="sj-muted sj-small">Trip sharing isn\'t open yet: nothing is uploaded. Venomous, rare and threatened snakes only ever show the month.</p></div></details>' +
+      (live ? '<p class="sj-info">No GPS tracking: you add encounters when you find snakes. Everything is saved on this device straight away - closing the browser loses nothing - and goes to your account when you are online.</p>' : "") + "</form>";
+    var S = sheet(edit ? "Edit trip" : live ? "Start a trip" : "Add a past trip", h, { foot: '<button type="button" class="sj-btn" data-close>Cancel</button><span class="sj-grow"></span><button type="button" class="sj-btn sj-primary" id="sj-t-save">' + (edit ? "Save trip" : live ? "Start trip" : "Save trip") + "</button>" }), saved = false, priv = t.privacy;
+    S.onClose = function () { if (!saved && opts.back) opts.back(); };
+    setTimeout(function () { try { S.el.querySelector("#sj-t-name").focus({ preventScroll: true }); } catch (e) {} }, 60);
+    S.el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-tp]"); if (b) { priv = b.getAttribute("data-tp"); [].forEach.call(S.el.querySelectorAll("[data-tp]"), function (x) { x.setAttribute("aria-checked", String(x === b)); }); S.el.querySelector(".sj-more summary .sj-opt").textContent = TRIP_PRIV[priv]; return; }
+      if (!e.target.closest("#sj-t-save")) return;
+      var g = function (s) { var x = S.el.querySelector(s); return x ? x.value.trim() : ""; }, name = g("#sj-t-name"), from = g("#sj-t-from"), to = g("#sj-t-to");
+      var ne = name ? "" : "Give the trip a name.", de = from && to && to < from ? "The end is before the start." : from > todayIso() && live ? "A trip you start now can't start in the future." : "";
+      S.el.querySelector("#sj-t-nerr").textContent = ne; S.el.querySelector("#sj-t-nerr").hidden = !ne; S.el.querySelector("#sj-t-derr").textContent = de; S.el.querySelector("#sj-t-derr").hidden = !de;
+      if (ne || de) return;
+      if (live) { var cur = liveTrip(); if (cur) tripSave({ state: "paused" }, cur.id); }
+      var nt = tripSave({ name: name, from: from || todayIso(), to: live ? "" : to, place: g("#sj-t-place"), desc: g("#sj-t-desc"), privacy: priv, state: edit ? t.state : live ? "live" : "done" }, edit ? t.id : null);
+      if (!nt) { toast("Couldn't save - this device's storage is full."); return; }
+      saved = true; S.close(true); rerenderIfOpen();
+      if (edit && opts.back) { toast("Trip saved."); opts.back(); }
+      else if (live) { toast("Trip started: " + nt.name + ". Add an encounter whenever you find snakes."); jf.mode = "trips"; lsSet("sl-sj-jmode", "trips"); rerenderIfOpen(); openTrip(nt.id); }
+      else { toast("Trip saved. Add encounters, or sightings you already saved."); openTrip(nt.id); }
+    });
+  }
+  // link sightings you already saved to a trip (they stay where they are - nothing is copied)
+  function openAttach(id, back) {
+    var t = tripObj(id); if (!t) return;
+    var inRange = function (v) { var d = v.date.iso || ""; return d && t.from && d >= t.from && (!t.to || d <= t.to); };
+    var V = sesViews().filter(function (v) { return v.trip !== id; }).sort(function (a, b) { return inRange(b) - inRange(a) || (b.date.iso || "").localeCompare(a.date.iso || ""); });
+    var h = V.length ? '<p class="sj-muted sj-small">Tick the outings to add to <b>' + esc(t.name) + "</b>. They stay in My Sightings; the trip's numbers count them once.</p><ul class=\"sj-attach\">" + V.map(function (v) {
+      var ot = tripObj(v.trip);
+      return '<li><label class="sj-check"><input type="checkbox" value="' + esc(v.id) + '"' + (inRange(v) && !v.trip ? " checked" : "") + '><span class="sj-check-t"><b>' + esc(v.title) + "</b> " + '<span class="sj-muted">' + esc(sesDateLine(v)) + " · " + esc(countLine(v)) + (ot ? " · now in " + esc(ot.name) : "") + "</span></span></label></li>";
+    }).join("") + "</ul>" : '<p class="sj-none">All your sightings are already in this trip.</p>';
+    var S = sheet("Add saved sightings", h, { foot: '<button type="button" class="sj-btn" data-close>Cancel</button><span class="sj-grow"></span>' + (V.length ? '<button type="button" class="sj-btn sj-primary" id="sj-at-go">Add to trip</button>' : "") });
+    S.onClose = function () { if (back) back(); };
+    var go = S.el.querySelector("#sj-at-go");
+    if (go) go.addEventListener("click", function () {
+      var ids = [].map.call(S.el.querySelectorAll(".sj-attach input:checked"), function (x) { return x.value; });
+      // (ids of one-sighting outings change when they get a session object: find each by its first record)
+      var firsts = ids.map(function (k) { var v = viewOf(k); return v ? v.recs[0].id : ""; }).filter(Boolean);
+      firsts.forEach(function (rid) { var v = viewOfRec(rid); if (v) setSessionTrip(v.id, id); });
+      rerenderIfOpen(); toast(firsts.length ? "Added " + plural(firsts.length, "outing", "outings") + " to " + t.name + "." : "Nothing ticked.");
+      S.close(true);
+    });
+  }
+
   // ------------------------------------------------------------------ sheets (panels)
   var openSheets = [];
   function sheet(title, html, opts) {
@@ -917,24 +1613,29 @@
   }
 
   // ------------------------------------------------------------------ the detail view
-  function openDetail(id) {
+  function openDetail(id, dopts) {
+    dopts = dopts || {};
     var r = get(id); if (!r) return;
+    var V = viewOfRec(id), O = oxOf(id), inSes = V && (V.s || V.recs.length > 1), T = V && tripObj(V.trip);
     var ph = photosOf(id), p = photoStyle(r), s = statusOf(r), sens = sensitive(r.species);
     var gal = ph.length ? '<div class="sj-det-gal">' + ph.map(function (u, i) { return '<img src="' + esc(u) + '" alt="Your photo ' + (i + 1) + ' of this sighting">'; }).join("") + "</div>"
       : '<div class="sj-det-ph ' + p.cls + '" style="' + p.style + '">' + (p.cls === "none" ? '<span class="sj-ph-q">No photo</span>' : '<span class="sj-ph-tag">' + (p.cls === "tile" ? "Species photo - not yours" : "Your photo of this snake") + "</span>") + "</div>";
     var det = [["Date", dateLabel(r.date) + (r.date.prec === "month" ? " (month)" : r.date.prec === "year" ? " (year only)" : "")], ["Time", r.time], ["Place", (r.loc.approx ? "≈ " : "") + (r.loc.text || r.loc.country || "Not recorded")],
-      ["Map position", r.loc.lat != null ? r.loc.lat.toFixed(3) + ", " + r.loc.lng.toFixed(3) + " (only you see this)" : ""], ["Country", r.loc.country], ["How many", r.count ? String(r.count) : ""], ["Alive or dead", r.cond === "alive" ? "Alive" : r.cond === "dead" ? "Found dead" : ""],
+      ["Map position", r.loc.lat != null ? r.loc.lat.toFixed(3) + ", " + r.loc.lng.toFixed(3) + " (only you see this)" : ""], ["Country", r.loc.country], ["How many", r.count ? (O && O.est ? "About " + r.count + " (an estimate)" : String(r.count)) : "Not recorded"], ["Alive or dead", r.cond === "alive" ? "Alive" : r.cond === "dead" ? "Found dead" : ""],
       ["Behaviour", r.behaviour], ["Habitat", r.habitat], ["Weather", r.weather], ["Size", r.size], ["Your confidence", OPT.conf[r.conf] || ""]].filter(function (x) { return x[1]; });
     var h = '<div class="sj-det">' + gal +
       '<p class="sj-src">SnakeList observation <span class="sj-muted">· ' + esc(r.id) + "</span></p>" +
+      (inSes ? '<p class="sj-partof">' + IC.route + 'Part of <button type="button" class="sj-link" data-d="ses">' + esc(sesTitle(V)) + "</button> " + '<span class="sj-muted">(' + esc(countLine(V)) + ")" + (T ? " · trip " + esc(T.name) : "") + "</span></p>" : "") +
       '<h2 class="sj-det-n">' + esc(r.species ? r.name : "Unknown snake") + "</h2>" + (r.species && r.sci && r.sci !== r.name ? '<p class="sj-sci">' + esc(r.sci) + "</p>" : "") +
       '<div class="sj-chips">' + statusChip(r) + privChip(r) + (r.flags.indexOf("outside-range") >= 0 ? chip("fl", "Outside listed range") : "") + "</div>" +
       '<p class="sj-status-about">' + esc(STATUS[s].about) + "</p>" +
       (r.flags.indexOf("outside-range") >= 0 ? '<p class="sj-warn">SnakeList doesn\'t list ' + esc(r.name) + ' from ' + esc(r.loc.country) + '. Your sighting stays in your journal, but it won\'t change the range map - if it is ever shared it will be checked first.' + lookAlikes(r) + '</p>' : "") +
-      (!r.species ? '<p class="sj-info">Not sure which snake it is? When community identification opens, others will be able to suggest one. Until then, the <b>Camera</b> tab can suggest matches from a photo (a suggestion, never a guarantee). Don\'t go close to an unknown snake.</p>' : "") +
-      (sens && r.species ? '<p class="sj-info">This is a venomous or rare snake, so if it is ever shared its place is blurred to about 100 km - whatever you choose.</p>' : "") +
+      (!r.species ? '<p class="sj-info">Not sure which snake it is? It stays <b>Needs ID</b> until you identify it with <b>Correct ID</b>. SnakeList has no identification service yet - when community identification opens, others will be able to suggest one. ' + (r.photos ? "Meanwhile the <b>Camera</b> tab can suggest matches from your photo (a suggestion, never a guarantee)." : "The <b>Camera</b> tab can suggest matches from a photo (a suggestion, never a guarantee).") + " Don\'t go close to an unknown snake." + (D.getElementById("tab-camera") ? ' <button type="button" class="sj-link" data-d="cam">Open the Camera</button>' : "") + "</p>" : "") +
+      (r.photos && r.count > 1 ? '<p class="sj-muted sj-small">Your photo supports this sighting, but a photo of one snake doesn\'t show all ' + r.count + " - the count is as you reported it.</p>" : "") +
+      (sens && r.species ? '<p class="sj-info">This is a venomous, rare or threatened snake, so if it is ever shared its place is blurred to about 100 km and its date to the month - whatever you choose.</p>' : "") +
       '<dl class="sj-dl">' + det.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl>" +
       (r.notes ? '<div class="sj-det-notes"><h3>Notes</h3><p>' + esc(r.notes).replace(/\n/g, "<br>") + "</p></div>" : "") +
+      indHTML(r) +
       '<div class="sj-det-priv"><h3>Who can see it</h3><div class="sj-seg sj-privseg" role="radiogroup" aria-label="Privacy">' +
       PRIV.map(function (v) { var dis = v === "public-exact" && (sens || r.loc.lat == null); return '<button type="button" role="radio" data-priv="' + v + '" aria-checked="' + (r.privacy === v) + '"' + (dis ? " disabled" : "") + ">" + esc(PRIV_L[v]) + "</button>"; }).join("") + "</div>" +
       '<p class="sj-muted">' + (r.privacy === "private" ? "Only you, on your own devices." : "Shared only while your community sharing is on (Community Sightings > Sharing settings). Others see the country (and region) and month - never the place, time or notes.") + "</p></div>" +
@@ -944,17 +1645,24 @@
     var foot = '<button type="button" class="sj-btn sj-danger" data-d="del">Delete</button><span class="sj-grow"></span>' + favBtnWide("rec:" + r.id) +
       '<button type="button" class="sj-btn" data-d="id">Correct ID</button><button type="button" class="sj-btn sj-primary" data-d="edit">Edit</button>';
     var S = sheet(r.species ? r.name : "Unknown snake", h, { foot: foot });
+    var moved = false; S.onClose = function () { if (!moved && dopts.back) dopts.back(); };
+    var self = function () { if (get(r.id)) openDetail(r.id, dopts); };
     S.el.addEventListener("click", function (e) {
+      var bi = e.target.closest("[data-ind]"); if (bi) { moved = true; S.close(true); openInd(r.id, +bi.getAttribute("data-ind"), self); return; }
       var b = e.target.closest("[data-d], [data-priv]"); if (!b) return;
+      if (b.getAttribute("data-d") === "ind-add") { moved = true; S.close(true); openInd(r.id, -1, self); return; }
+      if (b.getAttribute("data-d") === "ses") { moved = true; S.close(true); openSession(V.id, { back: dopts.back }); return; }
+      if (b.getAttribute("data-d") === "cam") { moved = true; S.close(true); var tc = D.getElementById("tab-camera"); if (tc) tc.click(); return; }
+      moved = true;
       if (b.hasAttribute("data-priv")) {
         var v = b.getAttribute("data-priv"); if (v === r.privacy) return;
-        update(r.id, { privacy: v }); S.close(true); rerenderIfOpen(); openDetail(r.id); toast("Privacy: " + PRIV_L[v]); return;
+        update(r.id, { privacy: v }); S.close(true); rerenderIfOpen(); openDetail(r.id, dopts); toast("Privacy: " + PRIV_L[v]); return;
       }
       var d = b.getAttribute("data-d");
-      var back = function () { if (get(r.id)) openDetail(r.id); };
+      var back = self;
       if (d === "edit") { S.close(true); openForm(get(r.id), null, { back: back }); }
       else if (d === "id") { S.close(true); openCorrect(get(r.id), back); }
-      else if (d === "del") doDelete(r.id, S);
+      else if (d === "del") { doDelete(r.id, S); if (inSes && dopts.back) dopts.back(); }
     });
   }
   // snakes of the same genus that SnakeList lists in that country (e.g. a Grass Snake in Portugal -> the Iberian Grass Snake)
@@ -995,6 +1703,7 @@
     function paintSel() {
       var s = sp(cur);
       sel.hidden = !s; inp.parentNode.hidden = !!s || unk.checked;
+      unk.closest(".sj-check").hidden = !!s; // (v7.02: once a snake is chosen, "I don't know" steps aside; Change brings it back)
       if (s) sel.innerHTML = '<span class="sj-ph tile" style="' + tile(s.id) + '"></span><span class="sj-spk-t"><b>' + esc(s.name) + "</b>" + (s.sci !== s.name ? "<i>" + esc(s.sci) + "</i>" : "") + '</span><button type="button" class="sj-link" data-spk="change">Change</button>';
       if (unk.checked) { sel.hidden = true; }
     }
@@ -1070,16 +1779,34 @@
   function draftGet() { var d = jget(DKEY, null); return d && typeof d === "object" && d.v === 1 && now() - (+d.at || 0) < 30 * 864e5 ? d : null; }
   function draftSet(d) { if (!d) { lsSet(DKEY, null); return; } d.v = 1; d.at = now(); var j = JSON.stringify(d); if (j.length > 1.4e6) { d.photos = []; d.photosDropped = true; j = JSON.stringify(d); } lsSet(DKEY, j); }
 
+  // ---- Add sighting / Edit (v7.02): one outing - When, Where, then the snakes: one row per species with How many.
+  // Everything else is optional and folded away: a row's "Photo & details", and the outing's "More details".
+  // r: a record to edit (its whole session opens when it is in one); preset: { species, prec, iso, loc, trip, noDraft };
+  // opts: { back, fromMap, session: a session view id to edit, addRow: open with a new empty species row }
+  var MAX_ROWS = 30;
   function openForm(r, preset, opts) {
-    var edit = !!r; r = r || null; preset = preset || {}; opts = opts || {};
-    var dr = !edit && !preset.species && !preset.noDraft ? draftGet() : null; // what you typed last time, not saved yet
-    var d = r ? r.date : dr ? { prec: dr.prec || "day", iso: dr.iso || "" } : { prec: preset.prec || "day", iso: preset.iso || todayIso() }, L = r ? r.loc : dr ? dr.loc : (preset.loc || null);
-    var X = r || dr || {}; // where the extra details come from
-    var ph0 = r ? photosOf(r.id) : dr && Array.isArray(dr.photos) ? dr.photos.filter(function (u) { return typeof u === "string" && u.indexOf("data:image/") === 0; }).slice(0, MAX_PHOTOS) : [];
-    var hasMore = edit || !!(dr && (dr.count || dr.cond || dr.behaviour || dr.habitat || dr.weather || dr.size || dr.conf || dr.notes || dr.time || ph0.length || (dr.privacy && dr.privacy !== "private")));
+    preset = preset || {}; opts = opts || {};
+    var V = opts.session ? viewOf(opts.session) : r ? viewOfRec(r.id) : null;
+    var edit = !!V; r = V ? V.recs[0] : null;
+    var dr = !edit && !preset.species && !preset.noDraft && !preset.trip ? draftGet() : null; // what you typed last time, not saved yet
+    var S0 = V && V.s;
+    var d = V ? V.date : dr ? { prec: dr.prec || "day", iso: dr.iso || "" } : { prec: preset.prec || "day", iso: preset.iso || todayIso() };
+    var L = V ? V.loc : dr ? dr.loc : (preset.loc || null);
+    var M0 = V ? { start: V.start || "", end: V.end || "", weather: S0 ? S0.weather : r.weather, notes: S0 ? S0.notes : "", trip: V.trip } :
+      dr ? { start: dr.time || "", end: dr.end || "", weather: dr.weather || "", notes: dr.onotes || "", trip: tripObj(dr.trip) ? dr.trip : "" } : { start: "", end: "", weather: "", notes: "", trip: tripObj(preset.trip) ? preset.trip : "" };
+    // the species rows
+    var rows0;
+    if (V) rows0 = V.recs.map(function (x) { var o = oxOf(x.id) || {}; return { id: x.id, species: x.species, unknown: !x.species, count: x.count, est: !!o.est, cond: x.cond, behaviour: x.behaviour, habitat: x.habitat, size: x.size, conf: x.conf, notes: x.notes, time: o.ot ? x.time : "", place: o.ol ? x.loc.text : "", placeLoc: o.ol ? x.loc : null, photos: photosOf(x.id) }; });
+    else if (dr) rows0 = [{ species: dr.species || "", unknown: !!dr.unknown, count: dr.count === "" || dr.count == null ? 1 : dr.count, est: !!dr.est, cond: dr.cond, behaviour: dr.behaviour, habitat: dr.habitat, size: dr.size, conf: dr.conf, notes: dr.notes, time: dr.otime || "", place: dr.oplace || "",
+      photos: Array.isArray(dr.photos) ? dr.photos.filter(function (u) { return typeof u === "string" && u.indexOf("data:image/") === 0; }).slice(0, MAX_PHOTOS) : [] }].concat((Array.isArray(dr.rows) ? dr.rows : []).slice(0, MAX_ROWS - 1).map(function (x) { return Object.assign({}, x, { photos: [] }); }));
+    else rows0 = [{ species: preset.species || "", unknown: false, count: 1, photos: [] }];
+    if (opts.addRow) rows0.push({ species: "", count: 1, photos: [], fresh: true });
+    var trips = tripsAll().filter(function (t) { return t.state !== "done" || t.id === M0.trip; }).concat(tripsAll().filter(function (t) { return t.state === "done" && t.id !== M0.trip; }));
+    var hasMore = edit || !!(dr && (dr.time || dr.end || dr.weather || dr.onotes || (dr.privacy && dr.privacy !== "private")));
+    var tripNow = tripObj(M0.trip);
     var h = '<form class="sj-form" novalidate>' +
       (dr ? '<p class="sj-draftbar" id="sj-f-draftbar">' + IC.cal + '<span>We kept what you typed last time' + (dr.photosDropped ? " (without the photos - they were too big to keep)" : "") + '.</span><button type="button" class="sj-link" id="sj-f-fresh">Start over</button></p>' : "") +
-      '<div class="sj-field"><label for="sj-f-sp">Which snake? <span class="sj-req">required</span></label>' + speciesPickerHTML("sj-f") + "</div>" +
+      (tripNow && !edit ? '<p class="sj-tripbar">' + IC.route + "<span>Adding an encounter to <b>" + esc(tripNow.name) + "</b></span></p>" : "") +
       '<div class="sj-field"><span class="sj-lab" id="sj-f-dl">When? <span class="sj-req">required</span></span>' +
       '<div class="sj-daterow"><input type="date" id="sj-f-day" aria-label="Date" max="' + todayIso() + '" value="' + (d.prec === "day" ? esc(d.iso) : "") + '"><input type="month" id="sj-f-month" aria-label="Month and year" max="' + todayIso().slice(0, 7) + '" value="' + (d.prec === "month" ? esc(d.iso) : "") + '">' +
       '<input type="number" id="sj-f-year" aria-label="Year" min="1900" max="' + new Date().getFullYear() + '" placeholder="e.g. 2023" value="' + (d.prec === "year" ? esc(d.iso) : "") + '">' +
@@ -1095,46 +1822,95 @@
       '<p class="sj-locmsg" id="sj-f-locmsg" role="status"></p>' +
       '<label class="sj-check"><input type="checkbox" id="sj-f-nowhere"' + (L && L.method === "none" && !L.text ? " checked" : "") + "> I don't remember where</label>" +
       '<p class="sj-err" id="sj-f-lerr" role="alert" hidden></p></div>' +
+      '<div class="sj-field sj-snakes"><span class="sj-lab">Which snakes? <span class="sj-req">required</span></span><div class="sj-obsrows" id="sj-f-rows"></div>' +
+      '<div class="sj-rowsfoot"><button type="button" class="sj-btn sj-sm sj-addrow" id="sj-f-addrow">' + IC.plus + 'Add another species</button><p class="sj-total" id="sj-f-total" aria-live="polite"></p></div></div>' +
       '<p class="sj-privline" id="sj-f-privline"></p>' +
-      (edit ? "" : '<label class="sj-check" id="sj-f-seenrow" hidden><input type="checkbox" id="sj-f-seen" checked> Also mark it <b>Seen</b> in my Species Checklist</label>') +
-      '<details class="sj-more" id="sj-f-more"' + (hasMore ? " open" : "") + '><summary><span>More details <span class="sj-muted">(optional)</span></span> <span class="sj-opt">photo, notes, how many, behaviour, who can see it…</span><span class="sj-chev" aria-hidden="true"></span></summary><div class="sj-more-b">' +
-      '<div class="sj-field"><span class="sj-lab">Photos <span class="sj-opt">optional</span></span><div class="sj-photos" id="sj-f-photos"></div>' +
-      '<input type="file" id="sj-f-file" accept="image/*" multiple hidden><button type="button" class="sj-btn" id="sj-f-addph">' + IC.cam + "Add photos</button>" +
-      '<p class="sj-muted sj-small">From your gallery, Google Photos, files or camera. We remove the hidden GPS position and camera details from photos and make them smaller. Kept on this device.</p><p class="sj-err" id="sj-f-pherr" hidden></p></div>' +
-      '<div class="sj-field"><label for="sj-f-notes">Notes <span class="sj-opt">optional</span></label><textarea id="sj-f-notes" rows="3" maxlength="2000" placeholder="What was it doing? What did you notice?">' + esc(X.notes || "") + "</textarea></div>" +
-      '<div class="sj-field sj-half"><label for="sj-f-time">Time <span class="sj-opt">optional</span></label><input type="time" id="sj-f-time" value="' + esc(X.time || "") + '"></div>' +
-      '<div class="sj-field sj-half"><label for="sj-f-count">How many snakes <span class="sj-opt">optional</span></label><input type="number" id="sj-f-count" min="1" max="999" value="' + (X.count ? esc(X.count) : "") + '"></div>' +
-      '<div class="sj-field sj-half"><span class="sj-lab" id="sj-f-cl">Alive or dead</span><div class="sj-seg" role="radiogroup" aria-labelledby="sj-f-cl"><button type="button" role="radio" data-cond="alive" aria-checked="' + (X.cond === "alive") + '">Alive</button><button type="button" role="radio" data-cond="dead" aria-checked="' + (X.cond === "dead") + '">Dead</button></div></div>' +
-      sel("sj-f-beh", "Behaviour", OPT.behaviour, X.behaviour) + sel("sj-f-hab", "Habitat", OPT.habitat, X.habitat) + sel("sj-f-wea", "Weather", OPT.weather, X.weather) + sel("sj-f-size", "Approximate size", OPT.size, X.size) +
-      '<div class="sj-field"><span class="sj-lab" id="sj-f-cfl">How sure are you of the identification?</span><div class="sj-seg" role="radiogroup" aria-labelledby="sj-f-cfl">' + Object.keys(OPT.conf).map(function (k) { return '<button type="button" role="radio" data-conf="' + k + '" aria-checked="' + (X.conf === k) + '">' + OPT.conf[k] + "</button>"; }).join("") + "</div></div>" +
+      (edit ? "" : '<label class="sj-check" id="sj-f-seenrow" hidden><input type="checkbox" id="sj-f-seen" checked> <span class="sj-check-t" id="sj-f-seent">Also mark it <b>Seen</b> in my Species Checklist</span></label>') +
+      '<details class="sj-more" id="sj-f-more"' + (hasMore ? " open" : "") + '><summary><span>More details <span class="sj-muted">(optional)</span></span> <span class="sj-opt">time, weather, ' + (trips.length ? "trip, " : "") + 'who can see it…</span><span class="sj-chev" aria-hidden="true"></span></summary><div class="sj-more-b">' +
+      '<div class="sj-field sj-half"><label for="sj-f-time">Time <span class="sj-opt">optional</span></label><input type="time" id="sj-f-time" value="' + esc(M0.start) + '"></div>' +
+      '<div class="sj-field sj-half"><label for="sj-f-end">Until <span class="sj-opt">optional</span></label><input type="time" id="sj-f-end" value="' + esc(M0.end) + '"></div>' +
+      sel("sj-f-wea", "Weather", OPT.weather, M0.weather) +
+      (trips.length ? '<div class="sj-field sj-half"><label for="sj-f-trip">Part of a trip <span class="sj-opt">optional</span></label><select id="sj-f-trip"><option value="">No trip</option>' + trips.map(function (t) { return '<option value="' + esc(t.id) + '"' + (t.id === M0.trip ? " selected" : "") + ">" + esc(t.name) + (t.state !== "done" ? " (now)" : "") + "</option>"; }).join("") + "</select></div>" : "") +
+      '<div class="sj-field" id="sj-f-onotes-f" hidden><label for="sj-f-onotes">Notes about the outing <span class="sj-opt">optional</span></label><textarea id="sj-f-onotes" rows="2" maxlength="2000" placeholder="The walk, the weather, anything about the day">' + esc(M0.notes) + "</textarea></div>" +
       '<div class="sj-field"><span class="sj-lab" id="sj-f-pl">Who can see it?</span><div class="sj-privcards" role="radiogroup" aria-labelledby="sj-f-pl">' +
       '<button type="button" role="radio" data-p="private" aria-checked="true"><b>' + IC.lock + 'Private</b><span>Only you. Recommended.</span></button>' +
-      '<button type="button" role="radio" data-p="public-approx" aria-checked="false"><b>' + IC.globe + 'Public · approximate</b><span>Shared only if you switch on community sharing - others see the country (and region) and month, never the spot.</span></button>' +
-      '<button type="button" role="radio" data-p="public-exact" aria-checked="false"><b>' + IC.globe + 'Public · precise</b><span id="sj-f-exact-why">Keeps your map spot. Others still see only the country (and region). Never for venomous or rare snakes.</span></button></div></div>' +
+      '<button type="button" role="radio" data-p="public-approx" aria-checked="false"><b>' + IC.globe + 'Public · approximate</b><span>Shared only if you switch on community sharing - others see the snakes, how many, the country (and region) and month, never the spot.</span></button>' +
+      '<button type="button" role="radio" data-p="public-exact" aria-checked="false"><b>' + IC.globe + 'Public · precise</b><span id="sj-f-exact-why">Keeps your map spot. Others still see only the country (and region). Never for venomous, rare or threatened snakes.</span></button></div></div>' +
       "</div></details>" +
       '<div class="sj-savefail" id="sj-f-gerr" role="alert" hidden></div><p class="sj-safety">Stay safe: never touch or go close to a snake to record it.</p></form>';
-    var foot = '<button type="button" class="sj-btn" data-close>Cancel</button><span class="sj-grow"></span>' + (edit ? "" : '<button type="button" class="sj-btn" id="sj-f-another">Save &amp; add another</button>') + '<button type="button" class="sj-btn sj-primary" id="sj-f-save">' + (edit ? "Save changes" : "Save sighting") + "</button>";
-    var S = sheet(edit ? "Edit sighting" : "Add a sighting", h, { foot: foot, wide: true });
+    var foot = '<button type="button" class="sj-btn" data-close>Cancel</button><span class="sj-grow"></span>' + (edit || tripNow ? "" : '<button type="button" class="sj-btn" id="sj-f-another">Save &amp; add another</button>') + '<button type="button" class="sj-btn sj-primary" id="sj-f-save">' + (edit ? "Save changes" : tripNow ? "Save encounter" : "Save sighting") + "</button>";
+    var S = sheet(edit ? (V.recs.length > 1 || S0 ? "Edit outing" : "Edit sighting") : tripNow ? "Add an encounter" : "Add a sighting", h, { foot: foot, wide: true });
     var el = S.el, $ = function (s) { return el.querySelector(s); };
-    var P = speciesPicker(el, "sj-f", r ? r.species : dr ? dr.species : preset.species || "", r ? !r.species : dr ? !!dr.unknown : false);
-    var F = { prec: d.prec, priv: r ? r.privacy : dr && PRIV.indexOf(dr.privacy) >= 0 ? dr.privacy : "private", cond: X.cond || "", conf: X.conf || "", photos: ph0.slice(), loc: L ? { lat: L.lat, lng: L.lng, method: L.method, approx: L.approx, text: L.text } : { method: "none" }, dirty: false, saved: false };
+    var F = { prec: d.prec, priv: V ? V.recs[0].privacy : dr && PRIV.indexOf(dr.privacy) >= 0 ? dr.privacy : "private", loc: L ? { lat: L.lat, lng: L.lng, method: L.method, approx: L.approx, text: L.text } : { method: "none" }, dirty: false, saved: false, rows: [], removed: [] };
+    if (V && V.recs.some(function (x) { return x.privacy !== V.recs[0].privacy; })) F.priv = V.recs.some(function (x) { return x.privacy === "public-exact"; }) ? "public-exact" : "public-approx";
+
+    // ---- one species row: the snake, How many (+ "about": an estimate), and its own folded details
+    function rowPx(k) { return k === 0 ? "sj-f" : "sj-fr" + k; }
+    function rowHTML(k, x) {
+      var px = rowPx(k), old = x.id && !x.count; // an older sighting that never said how many
+      var more = edit && (V.recs.length === 1 || x.photos.length || x.cond || x.behaviour || x.habitat || x.size || x.conf || x.notes || x.time || x.place) || (k === 0 && dr && (dr.cond || dr.behaviour || dr.habitat || dr.size || dr.conf || dr.notes || x.photos.length));
+      return '<div class="sj-obs" data-row="' + k + '">' +
+        '<div class="sj-obs-h"><span class="sj-obs-n">' + (k + 1) + '</span>' + (k > 0 ? '<button type="button" class="sj-obs-x" data-rmrow="' + k + '" aria-label="Remove this species from the outing">' + IC.x + "</button>" : "") + "</div>" +
+        speciesPickerHTML(px) +
+        '<div class="sj-qty"><label class="sj-lab" for="' + px + '-qty">How many?</label><div class="sj-step"><button type="button" data-step="-1" aria-label="One fewer">−</button>' +
+        '<input type="number" inputmode="numeric" id="' + px + '-qty" min="1" max="999" step="1" value="' + (x.count ? esc(x.count) : "") + '"' + (old ? ' placeholder="?"' : "") + '><button type="button" data-step="1" aria-label="One more">' + IC.plus + "</button></div>" +
+        '<label class="sj-check sj-est"><input type="checkbox" id="' + px + '-est"' + (x.est ? " checked" : "") + "> About <span class=\"sj-muted\">(an estimate)</span></label>" +
+        (old ? '<p class="sj-muted sj-small sj-qold">This older sighting never said how many - leave it empty if you don\'t know.</p>' : "") +
+        '<p class="sj-err" id="' + px + '-qerr" role="alert" hidden></p></div>' +
+        '<details class="sj-rowmore" id="' + px + '-rmore"' + (more ? " open" : "") + '><summary>' + IC.cam + '<span>Photo &amp; details <span class="sj-muted">(optional)</span></span><span class="sj-chev" aria-hidden="true"></span></summary><div class="sj-more-b">' +
+        '<div class="sj-field"><span class="sj-lab">Photos <span class="sj-opt">optional</span></span><div class="sj-photos" id="' + (k ? px + "-photos" : "sj-f-photos") + '"></div>' +
+        '<input type="file" id="' + (k ? px + "-file" : "sj-f-file") + '" data-file="' + k + '" accept="image/*" multiple hidden><button type="button" class="sj-btn" id="' + (k ? px + "-addph" : "sj-f-addph") + '" data-addph="' + k + '">' + IC.cam + "Add photos</button>" +
+        '<p class="sj-muted sj-small">We remove the hidden GPS position and camera details and make photos smaller. Kept on this device.</p><p class="sj-err" id="' + (k ? px + "-pherr" : "sj-f-pherr") + '" hidden></p></div>' +
+        '<div class="sj-field sj-half"><span class="sj-lab" id="' + px + '-cl">Alive or dead</span><div class="sj-seg" role="radiogroup" aria-labelledby="' + px + '-cl"><button type="button" role="radio" data-cond="alive" aria-checked="' + (x.cond === "alive") + '">Alive</button><button type="button" role="radio" data-cond="dead" aria-checked="' + (x.cond === "dead") + '">Dead</button></div></div>' +
+        sel(k ? px + "-beh" : "sj-f-beh", "Behaviour", OPT.behaviour, x.behaviour) + sel(k ? px + "-hab" : "sj-f-hab", "Habitat", OPT.habitat, x.habitat) + sel(k ? px + "-size" : "sj-f-size", "Approximate size", OPT.size, x.size) +
+        '<div class="sj-field"><span class="sj-lab" id="' + px + '-cfl">How sure are you of the identification?</span><div class="sj-seg" role="radiogroup" aria-labelledby="' + px + '-cfl">' + Object.keys(OPT.conf).map(function (c) { return '<button type="button" role="radio" data-conf="' + c + '" aria-checked="' + (x.conf === c) + '">' + OPT.conf[c] + "</button>"; }).join("") + "</div></div>" +
+        '<div class="sj-field"><label for="' + (k ? px + "-notes" : "sj-f-notes") + '">Notes <span class="sj-opt">optional</span></label><textarea id="' + (k ? px + "-notes" : "sj-f-notes") + '" rows="2" maxlength="2000" placeholder="What was it doing? What did you notice?">' + esc(x.notes || "") + "</textarea></div>" +
+        '<div class="sj-field sj-half"><label for="' + px + '-otime">Its own time <span class="sj-opt">if different</span></label><input type="time" id="' + px + '-otime" value="' + esc(x.time || "") + '"></div>' +
+        '<div class="sj-field sj-half"><label for="' + px + '-oplace">Its own place <span class="sj-opt">if different</span></label><input type="text" id="' + px + '-oplace" maxlength="140" placeholder="e.g. the second pond" value="' + esc(x.place || "") + '"></div>' +
+        "</div></details></div>";
+    }
+    function addRow(x, focus) {
+      var k = F.rows.length; if (k >= MAX_ROWS) return;
+      x = Object.assign({ species: "", unknown: false, count: 1, photos: [] }, x || {});
+      var box = D.createElement("div"); box.innerHTML = rowHTML(k, x); var rowEl = box.firstChild; $("#sj-f-rows").appendChild(rowEl);
+      var R = { k: k, el: rowEl, px: rowPx(k), id: x.id || "", photos: (x.photos || []).slice(0, MAX_PHOTOS), cond: x.cond || "", conf: x.conf || "", placeLoc: x.placeLoc || null, placeText: x.place || "", gone: false };
+      R.P = speciesPicker(el, R.px, x.species || "", !!x.unknown);
+      F.rows.push(R); paintPhotos(R); paintTotal();
+      if (focus) setTimeout(function () { try { rowEl.scrollIntoView({ block: "center", behavior: "smooth" }); rowEl.querySelector("#" + R.px + "-sp").focus({ preventScroll: true }); } catch (e) {} }, 60);
+      return R;
+    }
+    function liveRows() { return F.rows.filter(function (R) { return !R.gone; }); }
+    function rowOf(t) { var e = t.closest && t.closest("[data-row]"); return e ? F.rows[+e.getAttribute("data-row")] : null; }
+    function qtyVal(R) { return String(R.el.querySelector("#" + R.px + "-qty").value || "").trim(); }
+    // "8 snakes · 3 species" while you type (different species and snakes counted are never mixed up)
+    function paintTotal() {
+      var L = liveRows(), spc = {}, unk = 0, n = 0, est = false, q = false;
+      L.forEach(function (R) { var v = R.P.value(); if (v.ok && v.species) spc[v.species] = 1; else if (v.ok && v.unknown) unk++; var t = qtyVal(R); if (/^\d+$/.test(t) && +t >= 1) n += +t; else if (!t) q = true; if (R.el.querySelector("#" + R.px + "-est").checked) est = true; });
+      var ns = Object.keys(spc).length;
+      $("#sj-f-total").innerHTML = !n ? "" : "<b>" + (est ? "≈ " : "") + plural(n, "snake", "snakes") + (q ? "+" : "") + "</b>" + (ns ? " · " + plural(ns, "species", "species") : "") + (unk ? " · " + unk + " unknown" : "");
+      $("#sj-f-onotes-f").hidden = L.length < 2 && !$("#sj-f-onotes").value;
+      [].forEach.call(el.querySelectorAll(".sj-obs-n"), function (x) { x.hidden = L.length < 2; });
+      $("#sj-f-addrow").hidden = L.length >= MAX_ROWS;
+      var sr = $("#sj-f-seenrow"); if (sr) { var nd = Object.keys(spc).filter(function (id) { var c = cardOf(id); return c && !c.classList.contains("done"); }); sr.hidden = !nd.length; $("#sj-f-seent").innerHTML = nd.length > 1 ? "Also mark these <b>" + nd.length + " Seen</b> in my Species Checklist" : "Also mark it <b>Seen</b> in my Species Checklist"; }
+    }
     function paintPrec() {
       [].forEach.call(el.querySelectorAll("[data-prec]"), function (b) { b.setAttribute("aria-checked", String(b.getAttribute("data-prec") === F.prec)); });
       $("#sj-f-day").hidden = F.prec !== "day"; $("#sj-f-month").hidden = F.prec !== "month"; $("#sj-f-year").hidden = F.prec !== "year"; $(".sj-quick").hidden = F.prec !== "day";
       $(".sj-daterow").hidden = F.prec === "unknown";
     }
-    function speciesNow() { var v = P.value(); return v.ok ? v.species : ""; }
+    function speciesNow() { return liveRows().map(function (R) { var v = R.P.value(); return v.ok ? v.species : ""; }).filter(Boolean); }
     function paintPriv() {
-      var spNow = speciesNow(), sens = sensitive(spNow), noLL = F.loc.lat == null, ex = el.querySelector('[data-p="public-exact"]');
-      ex.disabled = sens || noLL; $("#sj-f-exact-why").textContent = sens ? "Not available: " + ((sp(spNow) || {}).name || "this snake") + " is venomous or rare, so its place is always blurred." : noLL ? "Needs a map spot (use your location or pick on the map)." : "Keeps your map spot. Others still see only the country (and region). Never for venomous or rare snakes.";
+      var spNow = speciesNow(), sensOne = spNow.filter(sensitive)[0], noLL = F.loc.lat == null, ex = el.querySelector('[data-p="public-exact"]');
+      ex.disabled = !!sensOne || noLL; $("#sj-f-exact-why").textContent = sensOne ? "Not available: " + ((sp(sensOne) || {}).name || "this snake") + " is venomous, rare or threatened, so its place is always blurred." : noLL ? "Needs a map spot (use your location or pick on the map)." : "Keeps your map spot. Others still see only the country (and region). Never for venomous, rare or threatened snakes.";
       if (ex.disabled && F.priv === "public-exact") F.priv = "public-approx";
       [].forEach.call(el.querySelectorAll("[data-p]"), function (b) { b.setAttribute("aria-checked", String(b.getAttribute("data-p") === F.priv)); });
       $("#sj-f-privline").innerHTML = F.priv === "private" ? IC.lock + " <b>Private</b> - only you can see it. <span class=\"sj-muted\">(You can change this under More details.)</span>" : IC.globe + " <b>" + esc(PRIV_L[F.priv]) + "</b> - shared only while your community sharing is on.";
-      var row = $("#sj-f-seenrow"); if (row) { var c = cardOf(spNow); row.hidden = !c || c.classList.contains("done"); }
+      paintTotal();
     }
-    function paintPhotos() {
-      $("#sj-f-photos").innerHTML = F.photos.map(function (u, i) { return '<span class="sj-th"><img src="' + esc(u) + '" alt="Photo ' + (i + 1) + '"><button type="button" data-rmph="' + i + '" aria-label="Remove photo ' + (i + 1) + '">' + IC.x + "</button></span>"; }).join("");
-      $("#sj-f-addph").hidden = F.photos.length >= MAX_PHOTOS;
+    function paintPhotos(R) {
+      var k = R.k, box = el.querySelector("#" + (k ? R.px + "-photos" : "sj-f-photos")), add = el.querySelector("#" + (k ? R.px + "-addph" : "sj-f-addph"));
+      box.innerHTML = R.photos.map(function (u, i) { return '<span class="sj-th"><img src="' + esc(u) + '" alt="Photo ' + (i + 1) + '"><button type="button" data-rmph="' + i + '" aria-label="Remove photo ' + (i + 1) + '">' + IC.x + "</button></span>"; }).join("");
+      add.hidden = R.photos.length >= MAX_PHOTOS;
     }
     function locMsg(t) { $("#sj-f-locmsg").innerHTML = t || ""; }
     function fieldErr(id, t) { var e = $("#" + id); if (!e) return; e.textContent = t || ""; e.hidden = !t; }
@@ -1146,32 +1922,51 @@
       // the country outlines may still be loading: name the spot again once they are there
       if (!label && /^-?[\d.]+, -?[\d.]+$/.test(F.loc.text)) setTimeout(function () { if (F.loc.lat === lat && $("#sj-f-where").value === F.loc.text) { var t = placeLabel(lat, lng); if (t !== F.loc.text) setPlace(lat, lng, method, t); } }, 1500);
     }
-    // what is typed, as a draft (Add only) - kept a moment after each change
+    function rowData(R) {
+      var v = R.P.value(), g = function (s) { var e = R.el.querySelector("#" + (R.k ? R.px + "-" + s : "sj-f-" + s)); return e ? e.value : ""; };
+      return { id: R.id, species: v.ok ? v.species : "", unknown: !!(v.ok && v.unknown), qty: qtyVal(R), est: R.el.querySelector("#" + R.px + "-est").checked, cond: R.cond, conf: R.conf,
+        behaviour: g("beh"), habitat: g("hab"), size: g("size"), notes: g("notes"), otime: R.el.querySelector("#" + R.px + "-otime").value, oplace: R.el.querySelector("#" + R.px + "-oplace").value.trim(), photos: R.photos.slice() };
+    }
+    // what is typed, as a draft (Add only) - kept a moment after each change. Row 1 at the top level (as before v7.02).
     var dT = 0;
     function collect() {
-      var v = P.value();
-      return { species: v.ok ? v.species : "", unknown: !!(v.ok && v.unknown), prec: F.prec, iso: F.prec === "day" ? $("#sj-f-day").value : F.prec === "month" ? $("#sj-f-month").value : F.prec === "year" ? String($("#sj-f-year").value || "") : "",
+      var L = liveRows().map(rowData), a = L[0] || {};
+      return { species: a.species || "", unknown: !!a.unknown, count: a.qty, est: a.est, cond: a.cond, behaviour: a.behaviour, habitat: a.habitat, size: a.size, conf: a.conf, notes: a.notes, otime: a.otime, oplace: a.oplace, photos: a.photos || [],
+        rows: L.slice(1).map(function (x) { return { species: x.species, unknown: x.unknown, count: x.qty, est: x.est, cond: x.cond, behaviour: x.behaviour, habitat: x.habitat, size: x.size, conf: x.conf, notes: x.notes, time: x.otime, place: x.oplace }; }),
+        prec: F.prec, iso: F.prec === "day" ? $("#sj-f-day").value : F.prec === "month" ? $("#sj-f-month").value : F.prec === "year" ? String($("#sj-f-year").value || "") : "",
         loc: $("#sj-f-nowhere").checked ? { method: "none", text: "" } : F.loc.lat != null && $("#sj-f-where").value.trim() === F.loc.text ? F.loc : { method: $("#sj-f-where").value.trim() ? "text" : "none", text: $("#sj-f-where").value, approx: true },
-        time: $("#sj-f-time").value, privacy: F.priv, count: $("#sj-f-count").value, cond: F.cond, behaviour: $("#sj-f-beh").value, habitat: $("#sj-f-hab").value, weather: $("#sj-f-wea").value, size: $("#sj-f-size").value, conf: F.conf, notes: $("#sj-f-notes").value, photos: F.photos.slice() };
+        time: $("#sj-f-time").value, end: $("#sj-f-end").value, weather: $("#sj-f-wea").value, onotes: $("#sj-f-onotes").value, trip: $("#sj-f-trip") ? $("#sj-f-trip").value : "", privacy: F.priv };
     }
-    function keepDraft() { if (edit || F.saved || !F.dirty) return; clearTimeout(dT); draftSet(collect()); }
+    function keepDraft() { if (edit || F.saved || !F.dirty || tripNow) return; clearTimeout(dT); draftSet(collect()); }
     function touch() { F.dirty = true; if (edit) return; clearTimeout(dT); dT = setTimeout(keepDraft, 400); }
+    rows0.forEach(function (x, i) { addRow(x, opts.addRow && i === rows0.length - 1); });
     if (L && L.lat != null) locMsg(IC.pin + " <b>" + esc(L.text || "Map spot") + '</b> · <span class="sj-muted">map position saved</span> <button type="button" class="sj-link" data-loc="map">Move it</button>');
     else if (opts.fromMap) locMsg('<span class="sj-muted">Pick on map opens where you were looking on the main map.</span>');
-    paintPrec(); paintPriv(); paintPhotos();
+    paintPrec(); paintPriv();
     if (dr) F.dirty = true; // (a kept draft stays kept until it is saved or you start over)
     var fr = $("#sj-f-fresh"); if (fr) fr.addEventListener("click", function () { draftSet(null); F.dirty = false; F.saved = true; S.close(true); openForm(null, Object.assign({}, preset, { noDraft: true }), opts); });
     el.addEventListener("sj-species", function () { paintPriv(); touch(); });
-    el.addEventListener("input", function (e) { touch(); if (e.target.id === "sj-f-day" || e.target.id === "sj-f-month" || e.target.id === "sj-f-year") fieldErr("sj-f-derr", ""); });
-    el.addEventListener("change", touch);
+    el.addEventListener("input", function (e) {
+      touch();
+      if (e.target.id === "sj-f-day" || e.target.id === "sj-f-month" || e.target.id === "sj-f-year") fieldErr("sj-f-derr", "");
+      if (/-qty$/.test(e.target.id)) { var R = rowOf(e.target); if (R) fieldErr(R.px + "-qerr", ""); paintTotal(); }
+    });
+    el.addEventListener("change", function (e) { touch(); if (/-est$/.test(e.target.id)) paintTotal(); });
     el.addEventListener("click", function (e) {
-      var b;
+      var b, R;
       if ((b = e.target.closest("[data-prec]"))) { F.prec = b.getAttribute("data-prec"); paintPrec(); fieldErr("sj-f-derr", ""); touch(); return; }
       if ((b = e.target.closest("[data-q]"))) { $("#sj-f-day").value = todayIso(+b.getAttribute("data-q")); fieldErr("sj-f-derr", ""); touch(); return; }
       if ((b = e.target.closest("[data-p]"))) { if (!b.disabled) { F.priv = b.getAttribute("data-p"); paintPriv(); touch(); } return; }
-      if ((b = e.target.closest("[data-cond]"))) { var c = b.getAttribute("data-cond"); F.cond = F.cond === c ? "" : c; [].forEach.call(el.querySelectorAll("[data-cond]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-cond") === F.cond)); }); touch(); return; }
-      if ((b = e.target.closest("[data-conf]"))) { var k = b.getAttribute("data-conf"); F.conf = F.conf === k ? "" : k; [].forEach.call(el.querySelectorAll("[data-conf]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-conf") === F.conf)); }); touch(); return; }
-      if ((b = e.target.closest("[data-rmph]"))) { F.photos.splice(+b.getAttribute("data-rmph"), 1); paintPhotos(); touch(); return; }
+      if ((b = e.target.closest("[data-step]"))) {
+        R = rowOf(b); var inp = R.el.querySelector("#" + R.px + "-qty"), cur = /^\d+$/.test(inp.value) ? +inp.value : 0;
+        inp.value = Math.max(1, Math.min(999, cur + +b.getAttribute("data-step"))); fieldErr(R.px + "-qerr", ""); paintTotal(); touch(); return;
+      }
+      if ((b = e.target.closest("[data-rmrow]"))) { R = F.rows[+b.getAttribute("data-rmrow")]; R.gone = true; R.el.remove(); if (R.id) F.removed.push(R.id); paintPriv(); touch(); return; }
+      if (e.target.closest("#sj-f-addrow")) { addRow(null, true); paintPriv(); touch(); return; }
+      if ((b = e.target.closest("[data-cond]"))) { R = rowOf(b); var c = b.getAttribute("data-cond"); R.cond = R.cond === c ? "" : c; [].forEach.call(R.el.querySelectorAll("[data-cond]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-cond") === R.cond)); }); touch(); return; }
+      if ((b = e.target.closest("[data-conf]"))) { R = rowOf(b); var k = b.getAttribute("data-conf"); R.conf = R.conf === k ? "" : k; [].forEach.call(R.el.querySelectorAll("[data-conf]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-conf") === R.conf)); }); touch(); return; }
+      if ((b = e.target.closest("[data-rmph]"))) { R = rowOf(b); R.photos.splice(+b.getAttribute("data-rmph"), 1); paintPhotos(R); touch(); return; }
+      if ((b = e.target.closest("[data-addph]"))) { R = rowOf(b); R.el.querySelector("[data-file]").click(); return; }
       if ((b = e.target.closest("[data-loc]"))) {
         var how = b.getAttribute("data-loc");
         if (W.SL_MAP_GEO_WARM) W.SL_MAP_GEO_WARM();
@@ -1191,7 +1986,6 @@
         }
         return;
       }
-      if (e.target.closest("#sj-f-addph")) { $("#sj-f-file").click(); return; }
       if (e.target.closest("[data-retry]")) { save(e.target.closest("[data-retry]").getAttribute("data-retry") === "another"); return; }
     });
     // place search (cities and countries SnakeList knows) or free text
@@ -1211,28 +2005,41 @@
     });
     pin.addEventListener("blur", function () { setTimeout(function () { plist.hidden = true; }, 150); });
     $("#sj-f-nowhere").addEventListener("change", function (e) { if (e.target.checked) { F.loc = { method: "none", text: "" }; pin.value = ""; locMsg(""); fieldErr("sj-f-lerr", ""); paintPriv(); } });
-    $("#sj-f-file").addEventListener("change", function (e) {
-      var files = [].slice.call(e.target.files || []).slice(0, MAX_PHOTOS - F.photos.length), errEl = $("#sj-f-pherr"); errEl.hidden = true;
-      e.target.value = "";
+    el.addEventListener("change", function (e) {
+      if (!e.target.hasAttribute("data-file")) return;
+      var R = F.rows[+e.target.getAttribute("data-file")], files = [].slice.call(e.target.files || []).slice(0, MAX_PHOTOS - R.photos.length), errEl = el.querySelector("#" + (R.k ? R.px + "-pherr" : "sj-f-pherr")), add = el.querySelector("#" + (R.k ? R.px + "-addph" : "sj-f-addph"));
+      errEl.hidden = true; e.target.value = "";
       if (!files.length) return;
-      $("#sj-f-more").open = true;
-      $("#sj-f-addph").disabled = true; $("#sj-f-addph").lastChild.textContent = "Preparing photo…";
+      R.el.querySelector(".sj-rowmore").open = true;
+      add.disabled = true; add.lastChild.textContent = "Preparing photo…";
       Promise.all(files.map(function (f) { return processPhoto(f).catch(function (er) { errEl.textContent = er.message; errEl.hidden = false; return null; }); })).then(function (list) {
-        list.forEach(function (u) { if (u && F.photos.length < MAX_PHOTOS) F.photos.push(u); });
-        $("#sj-f-addph").disabled = false; $("#sj-f-addph").lastChild.textContent = "Add photos"; paintPhotos(); touch();
+        list.forEach(function (u) { if (u && R.photos.length < MAX_PHOTOS) R.photos.push(u); });
+        add.disabled = false; add.lastChild.textContent = "Add photos"; paintPhotos(R); touch();
       });
     });
     // closing never asks "are you sure?": an Add sighting you didn't save is kept as a draft (Start over throws it away)
     S.onClose = function () {
       clearTimeout(dT);
-      if (!edit && !F.saved && F.dirty) { draftSet(collect()); toast("Not saved yet - what you typed is kept. Press Add sighting to carry on."); }
-      else if (!edit && !F.saved && !F.dirty && !dr) draftSet(null);
+      if (!edit && !tripNow && !F.saved && F.dirty) { draftSet(collect()); toast("Not saved yet - what you typed is kept. Press Add sighting to carry on."); }
+      else if (!edit && !tripNow && !F.saved && !F.dirty && !dr) draftSet(null);
       if (!F.saved && opts.back) opts.back();
     };
     function read() {
       var gerr = $("#sj-f-gerr"); gerr.hidden = true;
-      var bad = null;
-      var v = P.value(); if (!v.ok) { P.err("Choose the snake - or tick \"I don't know which snake it is\"."); bad = bad || $("#sj-f-sp"); }
+      var bad = null, rows = [];
+      liveRows().forEach(function (R) {
+        var v = R.P.value(), t = qtyVal(R), oldUnknown = R.id && !(get(R.id) || {}).count;
+        if (!v.ok) { R.P.err(liveRows().length > 1 ? "Choose the snake - or tick \"I don't know which snake it is\" (or remove this row)." : "Choose the snake - or tick \"I don't know which snake it is\"."); bad = bad || R.el.querySelector("#" + R.px + "-sp"); }
+        var qe = "";
+        if (!t) { if (!oldUnknown) qe = "How many? At least 1."; }
+        else if (!/^\d+$/.test(t)) qe = /^-/.test(t) ? "It can't be below 1 - a sighting is at least one snake." : "Use a whole number, like 1, 2 or 15.";
+        else if (+t < 1) qe = "At least 1 - a sighting is at least one snake.";
+        else if (+t > 999) qe = "Up to 999 - for more, put 999 and tick About.";
+        fieldErr(R.px + "-qerr", qe); if (qe) bad = bad || R.el.querySelector("#" + R.px + "-qty");
+        var x = rowData(R);
+        var own = x.oplace ? (R.placeLoc && R.placeLoc.text === x.oplace ? R.placeLoc : { method: "text", text: x.oplace, approx: true }) : null;
+        rows.push({ id: R.id, species: v.species, conf: v.unknown ? "unsure" : x.conf, count: t && /^\d+$/.test(t) ? +t : null, est: x.est && !!t, cond: x.cond, behaviour: x.behaviour, habitat: x.habitat, size: x.size, notes: x.notes.trim(), time: x.otime, loc: own, photos: x.photos });
+      });
       var iso = "";
       if (F.prec === "day") iso = $("#sj-f-day").value; else if (F.prec === "month") iso = $("#sj-f-month").value; else if (F.prec === "year") iso = String($("#sj-f-year").value || "").trim();
       var dErr = "";
@@ -1243,48 +2050,47 @@
       var nowhere = $("#sj-f-nowhere").checked, text = pin.value.trim();
       var lErr = !nowhere && !text && F.loc.lat == null ? "Add where it was - pick on the map, your location or a few words - or tick \"I don't remember where\"." : "";
       fieldErr("sj-f-lerr", lErr); if (lErr) bad = bad || $("#sj-f-lerr");
+      var st = $("#sj-f-time").value, en = $("#sj-f-end").value;
+      if (st && en && en < st) { gerr.innerHTML = "<b>Until</b> is before the start time - check the times under More details."; gerr.hidden = false; $("#sj-f-more").open = true; bad = bad || $("#sj-f-end"); }
       if (bad) { try { bad.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} return null; }
       var loc = nowhere ? { method: "none", text: "" } : F.loc.lat != null && text === F.loc.text ? F.loc : { method: "text", text: text, approx: true };
       if (nowhere && F.priv !== "private") F.priv = "private";
-      return { species: v.species, conf: v.unknown ? "unsure" : F.conf, date: { prec: F.prec, iso: iso }, time: $("#sj-f-time").value, loc: loc, privacy: F.priv,
-        count: $("#sj-f-count").value, cond: F.cond, behaviour: $("#sj-f-beh").value, habitat: $("#sj-f-hab").value, weather: $("#sj-f-wea").value, size: $("#sj-f-size").value, notes: $("#sj-f-notes").value.trim() };
+      return { meta: { date: { prec: F.prec, iso: iso }, start: st, end: en, loc: loc, notes: $("#sj-f-onotes").value.trim(), weather: $("#sj-f-wea").value, trip: $("#sj-f-trip") ? $("#sj-f-trip").value : tripNow ? tripNow.id : "", privacy: F.priv }, rows: rows };
     }
     // a save that didn't work: say why, keep everything typed (and the draft), offer to try again
     function saveFailed(why, another) {
-      if (!edit) draftSet(collect());
+      if (!edit && !tripNow) draftSet(collect());
       var g = $("#sj-f-gerr");
-      g.innerHTML = "<b>Couldn't save this sighting.</b> " + esc(why) + " " + (edit ? "Your changes are still here." : "What you typed is kept on this device as a draft, so nothing is lost.") +
+      g.innerHTML = "<b>Couldn't save this sighting.</b> " + esc(why) + " " + (edit ? "Your changes are still here." : tripNow ? "What you typed is still here." : "What you typed is kept on this device as a draft, so nothing is lost.") +
         ' <button type="button" class="sj-btn sj-primary" data-retry="' + (another ? "another" : "one") + '">Try again</button>';
       g.hidden = false; try { g.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
     }
     function save(another) {
       var data = read(); if (!data) return;
-      var res;
+      var res, undos = [];
       try {
-        if (edit) {
-          res = update(r.id, data, data.species !== r.species ? "Changed while editing" : "");
-          if (!res.ok) { saveFailed(res.why === "missing" ? "This sighting isn't in your journal any more (deleted on another device?)." : "This device's storage is full or blocked - remove a photo or free some space, then try again.", false); return; }
-          var same = JSON.stringify(ph0) === JSON.stringify(F.photos);
-          if (!same && !setRecPhotos(r.id, F.photos)) toast("Saved - but storage is full, so the photo changes weren't kept.");
-        } else {
-          res = create(data, F.photos);
-          if (!res.ok) { saveFailed("This device's storage is full or blocked" + (F.photos.length ? " - removing a photo may help." : "."), another); return; }
-          if (res.photoFail) toast("Saved - but storage is full, so the photo wasn't kept.");
-          var cb = $("#sj-f-seen"), c = cardOf(data.species);
-          if (cb && cb.checked && c && !c.classList.contains("done")) { c.classList.add("done"); if (W.SL_REFRESH) setTimeout(W.SL_REFRESH, 50); }
-        }
+        if (edit && data.rows.some(function (x) { return x.id && !get(x.id); })) { saveFailed("This sighting isn't in your journal any more (deleted on another device?).", false); return; }
+        res = saveSession(data.meta, data.rows, V && V.s ? V.s.id : "");
+        if (!res.ok) { saveFailed("This device's storage is full or blocked" + (data.rows.some(function (x) { return x.photos.length; }) ? " - removing a photo may help." : "."), another); return; }
+        if (res.photoFail) toast("Saved - but storage is full, so a photo wasn't kept.");
+        F.removed.forEach(function (id) { var u = remove(id); if (u) undos.push(u); });
+        if (!edit) { var cb = $("#sj-f-seen"), marked = 0; if (cb && cb.checked) data.rows.forEach(function (x) { var c = cardOf(x.species); if (c && !c.classList.contains("done")) { c.classList.add("done"); marked++; } }); if (marked && W.SL_REFRESH) setTimeout(W.SL_REFRESH, 50); }
       } catch (er) { saveFailed("Something went wrong (" + String(er && er.message || er).slice(0, 80) + ").", another); return; }
-      F.saved = true; F.dirty = false; clearTimeout(dT); if (!edit) draftSet(null);
+      F.saved = true; F.dirty = false; clearTimeout(dT); if (!edit && !tripNow) draftSet(null);
       S.close(true); rerenderIfOpen();
       var off = navigator.onLine === false ? " (on this device - you're offline; it goes to your account when you're back online)" : "";
-      if (another) { toast("Saved" + off + ". Add the next one."); openForm(null, { prec: data.date.prec, iso: data.date.iso, loc: data.loc.lat != null || data.loc.text ? data.loc : null, noDraft: true }, opts); }
-      else if (edit && opts.back) { toast("Sighting updated."); opts.back(); }
-      else { toast(edit ? "Sighting updated." : "Sighting saved to your journal" + off + "."); if (!edit && res.rec) flash(res.rec.id); }
+      var nv = res.sid ? viewOf(res.sid) : viewOfRec(res.recs[0].id);
+      if (undos.length) toast("Saved. Removed " + plural(undos.length, "species entry", "species entries") + " from this outing.", function () { undos.forEach(function (u) { u(); }); rerenderIfOpen(); });
+      if (another) { toast("Saved" + off + ". Add the next one."); openForm(null, { prec: data.meta.date.prec, iso: data.meta.date.iso, loc: data.meta.loc.lat != null || data.meta.loc.text ? data.meta.loc : null, noDraft: true }, opts); }
+      else if (edit && opts.back) { if (!undos.length) toast("Saved."); opts.back(); }
+      else if (!edit && nv && (nv.recs.length > 1 || tripNow)) { toast((tripNow ? "Encounter saved to " + tripNow.name : "Outing saved to your journal") + off + "."); openSession(nv.id, { justSaved: true, back: opts.back }); }
+      else if (!undos.length) { toast(edit ? "Saved." : "Sighting saved to your journal" + off + "."); if (!edit && res.recs[0]) flash(res.recs[0].id); }
+      if (res.xfail) toast("Saved - but this device couldn't keep the grouping, so each species shows as its own sighting.");
     }
     $("#sj-f-save").addEventListener("click", function () { save(false); });
     var an = $("#sj-f-another"); if (an) an.addEventListener("click", function () { save(true); });
     el.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); });
-    if (!edit && !preset.species && !(dr && (dr.species || dr.unknown))) setTimeout(function () { try { $("#sj-f-sp").focus({ preventScroll: true }); } catch (e) {} }, 60);
+    if (!edit && !preset.species && !(dr && (dr.species || dr.unknown)) && !opts.addRow) setTimeout(function () { try { $("#sj-f-sp").focus({ preventScroll: true }); } catch (e) {} }, 60);
     return S;
   }
   function flash(id) {
@@ -1298,7 +2104,8 @@
   // ------------------------------------------------------------------ events
   function onRootClick(e) {
     if (e.target.closest(".sj-pop")) return; // (the map's own list of what was tapped handles itself)
-    var b = e.target.closest("[data-act], [data-sub-go], [data-jf], [data-mf], [data-open], [data-jv]"); if (!b || !root || !root.contains(b)) return;
+    var b = e.target.closest("[data-act], [data-sub-go], [data-jf], [data-mf], [data-open], [data-jv], [data-jm]"); if (!b || !root || !root.contains(b)) return;
+    if (b.hasAttribute("data-jm")) { jf.mode = b.getAttribute("data-jm"); lsSet("sl-sj-jmode", jf.mode); paintMode(); return; }
     if (b.hasAttribute("data-jv")) { jf.view = b.getAttribute("data-jv"); lsSet("sl-sj-jview", jf.view); [].forEach.call(root.querySelectorAll("[data-jv]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); }); var gl = D.getElementById("sj-gallery"); if (gl) gl.classList.toggle("sj-list", jf.view === "list"); return; }
     if (b.hasAttribute("data-open")) { var ko = b.getAttribute("data-open"); if (ko.indexOf("rec:") === 0) openDetail(ko.slice(4)); else openInat(ko.slice(5)); return; }
     if (b.hasAttribute("data-sub-go")) { show(b.getAttribute("data-sub-go"), { push: true }); try { D.getElementById("sj-nav").scrollIntoView({ block: "nearest" }); } catch (er) {} return; }
@@ -1309,6 +2116,15 @@
     else if (a === "open") openDetail(b.getAttribute("data-id"));
     else if (a === "edit") { var re = get(b.getAttribute("data-id")); if (re) openForm(re); }
     else if (a === "del") doDelete(b.getAttribute("data-id"));
+    // (v7.02) outings, species, trips
+    else if (a === "ses") openSession(b.getAttribute("data-sid"));
+    else if (a === "ses-edit") openForm(null, null, { session: b.getAttribute("data-sid") });
+    else if (a === "ses-del") { var sv = viewOf(b.getAttribute("data-sid")), su = removeSession(b.getAttribute("data-sid")); rerenderIfOpen(); if (sv) toast("Deleted the outing (" + countLine(sv) + ").", function () { if (su) su(); rerenderIfOpen(); }); }
+    else if (a === "spv") openSpeciesSheet(b.getAttribute("data-id"));
+    else if (a === "trip") openTrip(b.getAttribute("data-tid"));
+    else if (a === "trip-new") openTripForm(null, { live: b.getAttribute("data-live") === "1" });
+    else if (a === "trip-add") openForm(null, { trip: b.getAttribute("data-tid"), iso: todayIso() });
+    else if (a === "trip-pause" || a === "trip-resume" || a === "trip-finish") tripAct(a.slice(5), b.getAttribute("data-tid"));
     else if (a === "tomap") backToMap();
     else if (a === "inat") openInat(b.getAttribute("data-id"));
     else if (a === "fav") { var on = favToggle(b.getAttribute("data-fav")); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (sub === "favs" && !on) renderFavs(); }
@@ -1335,8 +2151,10 @@
   });
   D.addEventListener("change", function (e) { if (e.target.id === "sj-sort") { jf.sort = e.target.value; paintGallery(); } });
   W.addEventListener("sl-favs", function () { if (sub === "favs") rerenderIfOpen(); });
-  W.addEventListener("sl-kv-synced", function () { ST = null; rerenderIfOpen(); announce(); });
-  W.addEventListener("sl-sj-synced", function () { ST = null; rerenderIfOpen(); announce(); });
+  W.addEventListener("sl-kv-synced", function () { ST = null; XS = null; rerenderIfOpen(); announce(); });
+  W.addEventListener("sl-sj-synced", function () { ST = null; XS = null; rerenderIfOpen(); announce(); });
+  // (another tab of SnakeList on this device saved something: read it again - a trip in progress stays the same everywhere)
+  W.addEventListener("storage", function (e) { if (e.key === KEY || e.key === XKEY) { ST = null; XS = null; rerenderIfOpen(); } });
 
   // ------------------------------------------------------------------ the main map's Sightings view (v6.98)
   // With Sightings on in the Map tab, your own sightings are on that map too (the same pins as the sightings map), and a
@@ -1405,7 +2223,12 @@
     ready: true, show: show, render: render, add: function (preset) { return openForm(null, preset); }, open: openDetail, edit: function (id) { return openForm(get(id)); },
     all: all, get: get, create: create, update: update, remove: remove, setPhotos: setRecPhotos, photos: photosOf,
     statusOf: function (r) { return statusOf(typeof r === "string" ? get(r) : r); }, publicView: publicView, stats: stats, mapPoints: mapPoints, inatList: function () { return INATS || []; },
-    processPhoto: processPhoto, sensitive: sensitive, favs: favs, favToggle: favToggle, reload: function () { ST = null; state(); rerenderIfOpen(); },
+    processPhoto: processPhoto, sensitive: sensitive, favs: favs, favToggle: favToggle, reload: function () { ST = null; XS = null; state(); rerenderIfOpen(); },
+    // v7.02: outings (sessions), individual snakes and trips
+    sessions: sesViews, session: viewOf, sessionOf: viewOfRec, saveSession: saveSession, removeSession: removeSession, openSession: openSession,
+    setIndividuals: setIndividuals, individuals: function (id) { var o = oxOf(id); return o ? o.ind.slice() : []; }, extras: function (id) { var o = oxOf(id); return o ? JSON.parse(JSON.stringify(o)) : null; },
+    trips: tripsAll, trip: tripObj, tripSave: tripSave, tripRemove: tripRemove, tripStats: tripStats, tripSessions: tripSessions, tripPoints: tripPoints, liveTrip: liveTrip, tripAct: tripAct,
+    setSessionTrip: setSessionTrip, openTrip: openTrip, startTrip: function () { return openTripForm(null, { live: true }); }, publicSession: publicSession, publicTrip: publicTrip, verification: function (id) { var r = get(id); return r ? verifOf(r) : null; },
     importLegacy: function () { state(); return importLegacy(); }, inatLoad: inatLoad, sub: function () { return sub; }, COMMUNITY_LIVE: COMMUNITY_LIVE,
     // v6.98: the one shared map (tests, and the Map tab)
     goMap: goSightingsMap, picker: openPicker, mapView: function () { var t = smTop(); return t ? t.view : ""; }, draft: draftGet,
