@@ -3934,9 +3934,8 @@ const UI_CSS = `
 .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-hdb>.sp3d-hb,.sl3d-ov .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-hdb>.sp3d-hb{flex:1 1 0;min-width:0;white-space:nowrap;padding:0 8px}
 .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b.sp3d-habbtn,.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b.sp3d-dn,.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-grp[aria-label^="Habitats"]>.sp3d-b:not(.sp3d-habopt),.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock>.sp3d-grp[aria-label=Reset]>.sp3d-b,.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b.sp3d-morebtn{padding:0 9px}
 @media (max-width:820px),(pointer:coarse){.sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b,.sl3d-ov .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-b,.sl3d-ov .sp3d-stage.sp3d-docked.sp3d-narrow>.sp3d-dock .sp3d-hb{padding:0 10px;min-height:40px}}
-/* a wide view: two calm rows - the View switch and the actions first; the helpers, Show more and Compare photo / See countries
-   (right-aligned) under them */
-.sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock>.sp3d-br.sp3d-br1{display:block;order:1;flex:0 0 100%;height:0;margin:-4px 0}
+/* a wide view: one row when everything fits (the app's panel on a computer), else Compare photo / See countries wrap to a
+   second row on the right; the View switch and actions first, then the quieter helpers */
 .sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock>.sp3d-grp[aria-label^="Habitats"],.sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock>.sp3d-grp[aria-label=Reset],.sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock>.sp3d-habgrp{order:2}
 .sp3d-stage.sp3d-docked:not(.sp3d-narrow)>.sp3d-dock .sp3d-b.sp3d-morebtn{order:3}
 .sp3d-stage.sp3d-docked>.sp3d-dock>.sp3d-seg>.sp3d-b[aria-pressed=true]{background:var(--d3-g);border-color:var(--d3-g);color:#fff}
@@ -4549,7 +4548,7 @@ function mountOne(host, opts) {
   const docked = opts.dock !== false;
   if (docked) {
     stage.classList.add('sp3d-docked'); wrap.classList.add('sp3d-dockwrap'); bar.classList.add('sp3d-dock'); br1.classList.add('sp3d-br1'); br2.classList.add('sp3d-br2');
-    const dockFit = () => { const h = bar.offsetHeight; if (h) wrap.style.setProperty('--sp3d-dockH', h + 'px'); };
+    const dockFit = () => { wrap.style.setProperty('--sp3d-dockH', bar.offsetHeight + 'px'); }; // (0 when the page hides the bar, e.g. See the spot)
     if (window.ResizeObserver) { const roDock = new ResizeObserver(dockFit); roDock.observe(bar); cleanups.push(() => roDock.disconnect()); } else on(window, 'resize', dockFit);
     setTimeout(dockFit, 0);
   }
