@@ -21,10 +21,14 @@ const OUT = process.argv[4] || null;
 const PROF = process.argv[5] || null;
 
 // (PROFILES=phone or PROFILES=desktop runs only that one)
+// (PROFILES=phone, ipad or desktop - comma-separated - runs only those)
+const IPAD = { viewport: { width: 834, height: 1194 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+  userAgent: 'Mozilla/5.0 (iPad; CPU OS 12_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1' }; // Playwright devices['iPad Pro 11'] (in Chromium)
 const PROFILES = [
-  ['phone (4x CPU, fast 4G)', true],
-  ['desktop', false],
-].filter(([n, ph]) => !process.env.PROFILES || process.env.PROFILES === (ph ? 'phone' : 'desktop'));
+  ['phone (4x CPU, fast 4G)', 'phone'],
+  ['iPad Pro 11 (4x CPU, fast 4G)', 'ipad'],
+  ['desktop', 'desktop'],
+].filter(([n, k]) => !process.env.PROFILES || process.env.PROFILES.split(',').includes(k));
 
 function init() {
   window.__pm = { lcp: 0, cls: 0, lt: [] };
@@ -88,7 +92,7 @@ async function load(p, cdp, nav) {
 }
 
 async function session(browser, phone, profileTo) {
-  const ctx = await browser.newContext(phone
+  const ctx = await browser.newContext(phone === 'ipad' ? IPAD : phone
     ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }
     : { viewport: { width: 1366, height: 860 } });
   const p = await ctx.newPage();
@@ -145,7 +149,8 @@ const medObj = rs => Object.fromEntries(Object.keys(rs[0]).map(k => [k, typeof r
   const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1,localhost' } });
   const out = { runs: RUNS, when: new Date().toISOString(), results: {} };
   for (const u of URLS) out.results[u] = { url: u, profiles: {} };
-  for (const [name, phone] of PROFILES) {
+  for (const [name, kind] of PROFILES) {
+    const phone = kind === 'desktop' ? false : kind;
     const rs = Object.fromEntries(URLS.map(u => [u, []]));
     for (let i = 0; i < RUNS; i++) for (const u of (i % 2 ? URLS.slice().reverse() : URLS)) {
       URL0 = u; const r = await session(browser, phone, null); rs[u].push(r);
@@ -154,7 +159,7 @@ const medObj = rs => Object.fromEntries(Object.keys(rs[0]).map(k => [k, typeof r
     for (const u of URLS) out.results[u].profiles[name] = { first: medObj(rs[u].map(r => r.first)), refresh: medObj(rs[u].map(r => r.refresh)), all: rs[u].map(r => ({ first: r.first, refresh: r.refresh })) };
     if (PROF) for (const u of URLS) {
       URL0 = u; const r = await session(browser, phone, true);
-      const t = topSelf(r.prof, 40), tag = (phone ? 'phone' : 'desktop') + (URLS.length > 1 ? '-' + new URL(u).port : '');
+      const t = topSelf(r.prof, 40), tag = kind + (URLS.length > 1 ? '-' + new URL(u).port : '');
       fs.mkdirSync(PROF, { recursive: true });
       fs.writeFileSync(PROF + '/profile-' + tag + '.json', JSON.stringify(t, null, 1));
       fs.writeFileSync(PROF + '/raw-' + tag + '.cpuprofile', JSON.stringify(r.prof));

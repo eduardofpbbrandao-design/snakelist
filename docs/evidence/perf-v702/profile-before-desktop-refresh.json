@@ -1,0 +1,165 @@
+{
+ "totalMs": 7904,
+ "top": [
+  [
+   "(program) :0",
+   2835
+  ],
+  [
+   "get offsetHeight :0 <- window.__introUnhide:6168",
+   695
+  ],
+  [
+   "(anon) /:16063",
+   576
+  ],
+  [
+   "(garbage collector) :0",
+   329
+  ],
+  [
+   "countTotal /:15936",
+   132
+  ],
+  [
+   "querySelectorAll :0 <- EP.querySelectorAll:12242",
+   113
+  ],
+  [
+   "passes /:15721",
+   113
+  ],
+  [
+   "get offsetWidth :0 <- window.__sizeIntroLogo:6830",
+   102
+  ],
+  [
+   "get offsetWidth :0 <- fadePhoto:6883",
+   94
+  ],
+  [
+   "stub /:12109",
+   82
+  ],
+  [
+   "getBoundingClientRect :0 <- syncButtons:33290",
+   81
+  ],
+  [
+   "drawImage :0 <- draw:989",
+   77
+  ],
+  [
+   "(idle) :0",
+   74
+  ],
+  [
+   "simBuild /christmas/xmas.js:415",
+   72
+  ],
+  [
+   "removeChild :0 <- stub:12109",
+   64
+  ],
+  [
+   "(anon) /:13526",
+   63
+  ],
+  [
+   "getBoundingClientRect :0 <- nearFull:12255",
+   61
+  ],
+  [
+   "(anon) /:36329",
+   57
+  ],
+  [
+   "(anon) /:0",
+   56
+  ],
+  [
+   "familyOf /:13796",
+   43
+  ],
+  [
+   "get offsetWidth :0 <- placeLogo:6797",
+   41
+  ],
+  [
+   "spotsOf /:13599",
+   41
+  ],
+  [
+   "get ready :0 <- logo:734",
+   41
+  ],
+  [
+   "plainPhoto /:12104",
+   40
+  ],
+  [
+   "previewNode :7805",
+   39
+  ],
+  [
+   "drawImage :0 <- fillAround:6848",
+   37
+  ],
+  [
+   "hatImg /christmas/xmas.js:831",
+   36
+  ],
+  [
+   "(anon) /:13415",
+   35
+  ],
+  [
+   "nameText /:12153",
+   33
+  ],
+  [
+   "setTransform :0 <- draw:989",
+   32
+  ],
+  [
+   "renderChips /:16311",
+   31
+  ],
+  [
+   "(anon) /:17377",
+   29
+  ],
+  [
+   "isPopular /:17382",
+   27
+  ],
+  [
+   "(anon) /:13839",
+   27
+  ],
+  [
+   "(anon) /:43300",
+   26
+  ],
+  [
+   "covers /:37248",
+   26
+  ],
+  [
+   "refresh /:16150",
+   26
+  ],
+  [
+   "getBoundingClientRect :0 <- placeFamilyToggle:16837",
+   23
+  ],
+  [
+   "inHabitat /:13778",
+   23
+  ],
+  [
+   "unstub /:12128",
+   23
+  ]
+ ]
+}

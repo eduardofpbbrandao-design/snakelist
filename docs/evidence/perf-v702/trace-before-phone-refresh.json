@@ -1,0 +1,631 @@
+{
+ "url": "http://127.0.0.1:9291/",
+ "profile": "phone 4x CPU",
+ "usableMs": 9869,
+ "kindsMs": {
+  "script": 3472,
+  "style": 2582,
+  "layout": 1357,
+  "parse HTML": 792,
+  "paint": 518,
+  "GC": 197,
+  "compile": 15,
+  "parse CSS": 8
+ },
+ "topScripts": [
+  [
+   "eval /:13404",
+   1344
+  ],
+  [
+   "fn init /:33313",
+   1044
+  ],
+  [
+   "fn paint /:31855",
+   932
+  ],
+  [
+   "fn ? /:16063",
+   733
+  ],
+  [
+   "eval /:12053",
+   462
+  ],
+  [
+   "fn window.__introUnhide /:6168",
+   316
+  ],
+  [
+   "fn start /christmas/xmas.js:1695",
+   237
+  ],
+  [
+   "fn ? /:15970",
+   236
+  ],
+  [
+   "fn MutationObserver.observe.subtree /:7024",
+   157
+  ],
+  [
+   "eval /:6635",
+   154
+  ],
+  [
+   "eval /:36236",
+   138
+  ],
+  [
+   "fn ? /:6335",
+   81
+  ],
+  [
+   "fn ? /christmas/xmas.js:1689",
+   75
+  ],
+  [
+   "eval :undefined",
+   72
+  ],
+  [
+   "eval /:43297",
+   70
+  ],
+  [
+   "fn ? /:37322",
+   68
+  ],
+  [
+   "fn frame /christmas/xmas.js:1021",
+   64
+  ],
+  [
+   "fn all /:42881",
+   60
+  ],
+  [
+   "fn tick /events/countdown.js?v=79b0fa64ac:652",
+   57
+  ],
+  [
+   "fn ? /:33655",
+   55
+  ],
+  [
+   "fn ? /:33306",
+   54
+  ],
+  [
+   "eval /:26356",
+   51
+  ],
+  [
+   "eval /:29434",
+   47
+  ],
+  [
+   "fn ? /:7002",
+   45
+  ],
+  [
+   "fn ? /:36342",
+   45
+  ],
+  [
+   "eval /:32166",
+   44
+  ],
+  [
+   "eval /:25430",
+   43
+  ],
+  [
+   "eval /:32",
+   40
+  ],
+  [
+   "fn check /:37292",
+   37
+  ],
+  [
+   "eval /:37763",
+   31
+  ]
+ ],
+ "longTasks": [
+  {
+   "at": 8762,
+   "ms": 857,
+   "what": [
+    "EventDispatch pagehide 737",
+    "fn ? /:16063 733",
+    "Layout 449"
+   ]
+  },
+  {
+   "at": 8762,
+   "ms": 855,
+   "what": [
+    "EventDispatch pagehide 737",
+    "fn ? /:16063 733",
+    "Layout 449"
+   ]
+  },
+  {
+   "at": 9649,
+   "ms": 137,
+   "what": [
+    "ParseHTML  128",
+    "eval /:32 40",
+    "ParseHTML  22"
+   ]
+  },
+  {
+   "at": 9649,
+   "ms": 129,
+   "what": [
+    "ParseHTML  128",
+    "eval /:32 40",
+    "ParseHTML  22"
+   ]
+  },
+  {
+   "at": 9820,
+   "ms": 85,
+   "what": [
+    "eval :undefined 72"
+   ]
+  },
+  {
+   "at": 9820,
+   "ms": 85,
+   "what": [
+    "eval :undefined 72"
+   ]
+  },
+  {
+   "at": 10025,
+   "ms": 60,
+   "what": [
+    "ParseHTML  59",
+    "RunMicrotasks 58",
+    "fn ? /christmas/xmas.js:1689 56"
+   ]
+  },
+  {
+   "at": 10025,
+   "ms": 59,
+   "what": [
+    "ParseHTML  59",
+    "RunMicrotasks 58",
+    "fn ? /christmas/xmas.js:1689 56"
+   ]
+  },
+  {
+   "at": 10104,
+   "ms": 73,
+   "what": [
+    "Paint 27",
+    "Paint 27",
+    "fn wallHats /christmas/xmas.js:869 15"
+   ]
+  },
+  {
+   "at": 10104,
+   "ms": 73,
+   "what": [
+    "Paint 27",
+    "Paint 27",
+    "fn wallHats /christmas/xmas.js:869 15"
+   ]
+  },
+  {
+   "at": 10184,
+   "ms": 165,
+   "what": [
+    "ParseHTML  161",
+    "eval /:6635 154",
+    "RunMicrotasks 87"
+   ]
+  },
+  {
+   "at": 10184,
+   "ms": 161,
+   "what": [
+    "ParseHTML  161",
+    "eval /:6635 154",
+    "RunMicrotasks 87"
+   ]
+  },
+  {
+   "at": 10428,
+   "ms": 56,
+   "what": [
+    "RunMicrotasks 56",
+    "Layout 10",
+    "Layout 7"
+   ]
+  },
+  {
+   "at": 10503,
+   "ms": 104,
+   "what": [
+    "UpdateLayoutTree 42",
+    "Paint 6",
+    "PrePaint 5"
+   ]
+  },
+  {
+   "at": 10503,
+   "ms": 103,
+   "what": [
+    "UpdateLayoutTree 42",
+    "Paint 6",
+    "PrePaint 5"
+   ]
+  },
+  {
+   "at": 10655,
+   "ms": 128,
+   "what": [
+    "FireAnimationFrame 82",
+    "fn ? /:6335 81",
+    "UpdateLayoutTree 15"
+   ]
+  },
+  {
+   "at": 10655,
+   "ms": 127,
+   "what": [
+    "FireAnimationFrame 82",
+    "fn ? /:6335 81",
+    "UpdateLayoutTree 15"
+   ]
+  },
+  {
+   "at": 10782,
+   "ms": 118,
+   "what": []
+  },
+  {
+   "at": 10782,
+   "ms": 118,
+   "what": []
+  },
+  {
+   "at": 10963,
+   "ms": 147,
+   "what": [
+    "RunMicrotasks 125",
+    "fn MutationObserver.observe.subtree /:7024 125",
+    "MajorGC 124"
+   ]
+  },
+  {
+   "at": 11142,
+   "ms": 749,
+   "what": [
+    "ParseHTML  747",
+    "eval /:12053 462",
+    "RunMicrotasks 55"
+   ]
+  },
+  {
+   "at": 11142,
+   "ms": 747,
+   "what": [
+    "ParseHTML  747",
+    "eval /:12053 462",
+    "RunMicrotasks 55"
+   ]
+  },
+  {
+   "at": 12013,
+   "ms": 1362,
+   "what": [
+    "ParseHTML  1362",
+    "eval /:13404 1344",
+    "MinorGC 24"
+   ]
+  },
+  {
+   "at": 12013,
+   "ms": 1362,
+   "what": [
+    "ParseHTML  1362",
+    "eval /:13404 1344",
+    "MinorGC 24"
+   ]
+  },
+  {
+   "at": 13537,
+   "ms": 57,
+   "what": [
+    "ParseHTML  57",
+    "eval /:25430 43",
+    "MinorGC 19"
+   ]
+  },
+  {
+   "at": 13537,
+   "ms": 57,
+   "what": [
+    "ParseHTML  57",
+    "eval /:25430 43",
+    "MinorGC 19"
+   ]
+  },
+  {
+   "at": 13621,
+   "ms": 94,
+   "what": [
+    "ParseHTML  94",
+    "eval /:26356 51",
+    "eval /:25970 29"
+   ]
+  },
+  {
+   "at": 13621,
+   "ms": 94,
+   "what": [
+    "ParseHTML  94",
+    "eval /:26356 51",
+    "eval /:25970 29"
+   ]
+  },
+  {
+   "at": 13733,
+   "ms": 63,
+   "what": [
+    "ParseHTML  62",
+    "eval /:29434 47",
+    "eval /:29688 2"
+   ]
+  },
+  {
+   "at": 13733,
+   "ms": 62,
+   "what": [
+    "ParseHTML  62",
+    "eval /:29434 47",
+    "eval /:29688 2"
+   ]
+  },
+  {
+   "at": 13820,
+   "ms": 62,
+   "what": [
+    "ParseHTML  62",
+    "eval /:32166 44",
+    "eval /:30482 9"
+   ]
+  },
+  {
+   "at": 13820,
+   "ms": 62,
+   "what": [
+    "ParseHTML  62",
+    "eval /:32166 44",
+    "eval /:30482 9"
+   ]
+  },
+  {
+   "at": 14076,
+   "ms": 145,
+   "what": [
+    "ParseHTML  145",
+    "eval /:36236 138",
+    "UpdateLayoutTree 122"
+   ]
+  },
+  {
+   "at": 14076,
+   "ms": 145,
+   "what": [
+    "ParseHTML  145",
+    "eval /:36236 138",
+    "UpdateLayoutTree 122"
+   ]
+  },
+  {
+   "at": 14382,
+   "ms": 317,
+   "what": [
+    "fn window.__introUnhide /:6168 316",
+    "Layout 168",
+    "UpdateLayoutTree 110"
+   ]
+  },
+  {
+   "at": 14382,
+   "ms": 317,
+   "what": [
+    "fn window.__introUnhide /:6168 316",
+    "Layout 168",
+    "UpdateLayoutTree 110"
+   ]
+  },
+  {
+   "at": 14710,
+   "ms": 135,
+   "what": [
+    "FireAnimationFrame 63",
+    "fn paint /:31855 63",
+    "UpdateLayoutTree 25"
+   ]
+  },
+  {
+   "at": 14710,
+   "ms": 134,
+   "what": [
+    "FireAnimationFrame 63",
+    "fn paint /:31855 63",
+    "UpdateLayoutTree 25"
+   ]
+  },
+  {
+   "at": 14945,
+   "ms": 78,
+   "what": [
+    "PrePaint 19",
+    "FireAnimationFrame 17",
+    "fn paint /:31855 17"
+   ]
+  },
+  {
+   "at": 14945,
+   "ms": 78,
+   "what": [
+    "PrePaint 19",
+    "FireAnimationFrame 17",
+    "fn paint /:31855 17"
+   ]
+  },
+  {
+   "at": 15055,
+   "ms": 357,
+   "what": [
+    "FireAnimationFrame 296",
+    "fn paint /:31855 296",
+    "UpdateLayoutTree 268"
+   ]
+  },
+  {
+   "at": 15055,
+   "ms": 356,
+   "what": [
+    "FireAnimationFrame 296",
+    "fn paint /:31855 296",
+    "UpdateLayoutTree 268"
+   ]
+  },
+  {
+   "at": 15463,
+   "ms": 564,
+   "what": [
+    "FireAnimationFrame 459",
+    "fn paint /:31855 459",
+    "UpdateLayoutTree 240"
+   ]
+  },
+  {
+   "at": 15463,
+   "ms": 564,
+   "what": [
+    "FireAnimationFrame 459",
+    "fn paint /:31855 459",
+    "UpdateLayoutTree 240"
+   ]
+  },
+  {
+   "at": 16049,
+   "ms": 411,
+   "what": [
+    "TimerFire 65 411",
+    "fn init /:33313 405",
+    "UpdateLayoutTree 379"
+   ]
+  },
+  {
+   "at": 16049,
+   "ms": 411,
+   "what": [
+    "TimerFire 65 411",
+    "fn init /:33313 405",
+    "UpdateLayoutTree 379"
+   ]
+  },
+  {
+   "at": 16460,
+   "ms": 160,
+   "what": [
+    "Paint 34",
+    "PrePaint 32",
+    "FireAnimationFrame 22"
+   ]
+  },
+  {
+   "at": 16460,
+   "ms": 159,
+   "what": [
+    "Paint 34",
+    "PrePaint 32",
+    "FireAnimationFrame 22"
+   ]
+  },
+  {
+   "at": 16692,
+   "ms": 1338,
+   "what": [
+    "EventDispatch DOMContentLoaded 1264",
+    "fn init /:33313 639",
+    "UpdateLayoutTree 410"
+   ]
+  },
+  {
+   "at": 16692,
+   "ms": 1338,
+   "what": [
+    "EventDispatch DOMContentLoaded 1264",
+    "fn init /:33313 639",
+    "UpdateLayoutTree 410"
+   ]
+  },
+  {
+   "at": 18208,
+   "ms": 348,
+   "what": [
+    "FireAnimationFrame 65",
+    "FireAnimationFrame 64",
+    "fn ? /:37322 63"
+   ]
+  },
+  {
+   "at": 18208,
+   "ms": 348,
+   "what": [
+    "FireAnimationFrame 65",
+    "FireAnimationFrame 64",
+    "fn ? /:37322 63"
+   ]
+  },
+  {
+   "at": 18656,
+   "ms": 140,
+   "what": [
+    "FireAnimationFrame 54",
+    "fn ? /:33306 54",
+    "UpdateLayoutTree 27"
+   ]
+  },
+  {
+   "at": 18656,
+   "ms": 140,
+   "what": [
+    "FireAnimationFrame 54",
+    "fn ? /:33306 54",
+    "UpdateLayoutTree 27"
+   ]
+  },
+  {
+   "at": 18797,
+   "ms": 117,
+   "what": [
+    "EventDispatch load 55",
+    "fn all /:42881 35",
+    "MinorGC 30"
+   ]
+  },
+  {
+   "at": 18797,
+   "ms": 116,
+   "what": [
+    "EventDispatch load 55",
+    "fn all /:42881 35",
+    "MinorGC 30"
+   ]
+  }
+ ]
+}

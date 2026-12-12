@@ -1,0 +1,572 @@
+{
+ "url": "http://127.0.0.1:9201/",
+ "profile": "phone 4x CPU",
+ "usableMs": 6550,
+ "kindsMs": {
+  "script": 2331,
+  "style": 1887,
+  "layout": 818,
+  "parse HTML": 502,
+  "paint": 397,
+  "GC": 167,
+  "compile": 3,
+  "parse CSS": 3
+ },
+ "topScripts": [
+  [
+   "eval /:13416",
+   662
+  ],
+  [
+   "fn paint /:31876",
+   592
+  ],
+  [
+   "fn later /:34875",
+   397
+  ],
+  [
+   "fn ? /:37525",
+   366
+  ],
+  [
+   "fn showActive /:32784",
+   294
+  ],
+  [
+   "fn ? /:37360",
+   292
+  ],
+  [
+   "fn window.__introUnhide /:6174",
+   290
+  ],
+  [
+   "eval /:12065",
+   277
+  ],
+  [
+   "fn ? /:15984",
+   136
+  ],
+  [
+   "fn frame /christmas/xmas.js:1021",
+   136
+  ],
+  [
+   "fn ? /christmas/xmas.js:384",
+   122
+  ],
+  [
+   "fn MutationObserver.observe.subtree /:7036",
+   112
+  ],
+  [
+   "fn endFade /:36403",
+   103
+  ],
+  [
+   "eval /:26377",
+   66
+  ],
+  [
+   "eval /:29455",
+   63
+  ],
+  [
+   "fn all /:42919",
+   60
+  ],
+  [
+   "fn tick /events/countdown.js?v=79b0fa64ac:652",
+   59
+  ],
+  [
+   "fn ? /:33330",
+   44
+  ],
+  [
+   "eval /:6647",
+   43
+  ],
+  [
+   "eval /:43335",
+   42
+  ],
+  [
+   "fn ? /:16251",
+   40
+  ],
+  [
+   "fn ? /christmas/xmas.js:1689",
+   38
+  ],
+  [
+   "eval /:32187",
+   37
+  ],
+  [
+   "eval /christmas/xmas.js:1",
+   32
+  ],
+  [
+   "fn start /christmas/xmas.js:1695",
+   32
+  ],
+  [
+   "fn ? /:7014",
+   29
+  ],
+  [
+   "fn sideMeasure /christmas/xmas.js:1077",
+   26
+  ],
+  [
+   "eval :undefined",
+   23
+  ],
+  [
+   "eval /:36265",
+   23
+  ],
+  [
+   "eval /:25991",
+   22
+  ]
+ ],
+ "longTasks": [
+  {
+   "at": 1207,
+   "ms": 90,
+   "what": [
+    "EventDispatch pagehide 4",
+    "EventDispatch visibilitychange 2",
+    "fn away /:37470 1"
+   ]
+  },
+  {
+   "at": 1207,
+   "ms": 90,
+   "what": [
+    "EventDispatch pagehide 4",
+    "EventDispatch visibilitychange 2",
+    "fn away /:37470 1"
+   ]
+  },
+  {
+   "at": 1307,
+   "ms": 126,
+   "what": [
+    "ParseHTML  125",
+    "eval /christmas/xmas.js:1 32",
+    "eval /:32 15"
+   ]
+  },
+  {
+   "at": 1307,
+   "ms": 125,
+   "what": [
+    "ParseHTML  125",
+    "eval /christmas/xmas.js:1 32",
+    "eval /:32 15"
+   ]
+  },
+  {
+   "at": 1649,
+   "ms": 53,
+   "what": [
+    "ParseHTML  52",
+    "eval /:6647 43",
+    "RunMicrotasks 12"
+   ]
+  },
+  {
+   "at": 1649,
+   "ms": 52,
+   "what": [
+    "ParseHTML  52",
+    "eval /:6647 43",
+    "RunMicrotasks 12"
+   ]
+  },
+  {
+   "at": 1716,
+   "ms": 53,
+   "what": [
+    "FireAnimationFrame 12",
+    "fn ? /:6653 12",
+    "UpdateLayoutTree 11"
+   ]
+  },
+  {
+   "at": 1716,
+   "ms": 53,
+   "what": [
+    "FireAnimationFrame 12",
+    "fn ? /:6653 12",
+    "UpdateLayoutTree 11"
+   ]
+  },
+  {
+   "at": 1860,
+   "ms": 65,
+   "what": []
+  },
+  {
+   "at": 1860,
+   "ms": 65,
+   "what": []
+  },
+  {
+   "at": 1925,
+   "ms": 132,
+   "what": [
+    "FireAnimationFrame 118",
+    "fn frame /christmas/xmas.js:1021 118",
+    "UpdateLayoutTree 22"
+   ]
+  },
+  {
+   "at": 1925,
+   "ms": 132,
+   "what": [
+    "FireAnimationFrame 118",
+    "fn frame /christmas/xmas.js:1021 118",
+    "UpdateLayoutTree 22"
+   ]
+  },
+  {
+   "at": 2094,
+   "ms": 576,
+   "what": [
+    "ParseHTML  575",
+    "eval /:12065 277",
+    "RunMicrotasks 120"
+   ]
+  },
+  {
+   "at": 2094,
+   "ms": 576,
+   "what": [
+    "ParseHTML  575",
+    "eval /:12065 277",
+    "RunMicrotasks 120"
+   ]
+  },
+  {
+   "at": 2729,
+   "ms": 683,
+   "what": [
+    "ParseHTML  682",
+    "eval /:13416 662",
+    "MinorGC 29"
+   ]
+  },
+  {
+   "at": 2729,
+   "ms": 682,
+   "what": [
+    "ParseHTML  682",
+    "eval /:13416 662",
+    "MinorGC 29"
+   ]
+  },
+  {
+   "at": 3412,
+   "ms": 68,
+   "what": [
+    "UpdateLayoutTree 48",
+    "FireAnimationFrame 4",
+    "fn ? /:16251 4"
+   ]
+  },
+  {
+   "at": 3412,
+   "ms": 68,
+   "what": [
+    "UpdateLayoutTree 48",
+    "FireAnimationFrame 4",
+    "fn ? /:16251 4"
+   ]
+  },
+  {
+   "at": 3623,
+   "ms": 131,
+   "what": [
+    "ParseHTML  131",
+    "eval /:26377 66",
+    "eval /:29455 63"
+   ]
+  },
+  {
+   "at": 3623,
+   "ms": 131,
+   "what": [
+    "ParseHTML  131",
+    "eval /:26377 66",
+    "eval /:29455 63"
+   ]
+  },
+  {
+   "at": 3845,
+   "ms": 51,
+   "what": [
+    "ParseHTML  49",
+    "eval /:32187 37",
+    "RunMicrotasks 6"
+   ]
+  },
+  {
+   "at": 4093,
+   "ms": 103,
+   "what": [
+    "TimerFire 63 103",
+    "fn endFade /:36403 103",
+    "UpdateLayoutTree 94"
+   ]
+  },
+  {
+   "at": 4093,
+   "ms": 103,
+   "what": [
+    "TimerFire 63 103",
+    "fn endFade /:36403 103",
+    "UpdateLayoutTree 94"
+   ]
+  },
+  {
+   "at": 4341,
+   "ms": 292,
+   "what": [
+    "fn window.__introUnhide /:6174 290",
+    "Layout 127",
+    "UpdateLayoutTree 115"
+   ]
+  },
+  {
+   "at": 4341,
+   "ms": 292,
+   "what": [
+    "fn window.__introUnhide /:6174 290",
+    "Layout 127",
+    "UpdateLayoutTree 115"
+   ]
+  },
+  {
+   "at": 4640,
+   "ms": 145,
+   "what": [
+    "FireAnimationFrame 47",
+    "fn paint /:31876 47",
+    "UpdateLayoutTree 27"
+   ]
+  },
+  {
+   "at": 4640,
+   "ms": 145,
+   "what": [
+    "FireAnimationFrame 47",
+    "fn paint /:31876 47",
+    "UpdateLayoutTree 27"
+   ]
+  },
+  {
+   "at": 4817,
+   "ms": 295,
+   "what": [
+    "TimerFire 53 294",
+    "fn showActive /:32784 294",
+    "UpdateLayoutTree 157"
+   ]
+  },
+  {
+   "at": 4817,
+   "ms": 294,
+   "what": [
+    "TimerFire 53 294",
+    "fn showActive /:32784 294",
+    "UpdateLayoutTree 157"
+   ]
+  },
+  {
+   "at": 5112,
+   "ms": 91,
+   "what": [
+    "PrePaint 23",
+    "Paint 20",
+    "FireAnimationFrame 14"
+   ]
+  },
+  {
+   "at": 5112,
+   "ms": 90,
+   "what": [
+    "PrePaint 23",
+    "Paint 20",
+    "FireAnimationFrame 14"
+   ]
+  },
+  {
+   "at": 5352,
+   "ms": 341,
+   "what": [
+    "FireAnimationFrame 291",
+    "fn ? /:37360 291",
+    "UpdateLayoutTree 282"
+   ]
+  },
+  {
+   "at": 5352,
+   "ms": 341,
+   "what": [
+    "FireAnimationFrame 291",
+    "fn ? /:37360 291",
+    "UpdateLayoutTree 282"
+   ]
+  },
+  {
+   "at": 5747,
+   "ms": 573,
+   "what": [
+    "FireAnimationFrame 445",
+    "fn paint /:31876 445",
+    "UpdateLayoutTree 230"
+   ]
+  },
+  {
+   "at": 5747,
+   "ms": 573,
+   "what": [
+    "FireAnimationFrame 445",
+    "fn paint /:31876 445",
+    "UpdateLayoutTree 230"
+   ]
+  },
+  {
+   "at": 6400,
+   "ms": 366,
+   "what": [
+    "TimerFire 69 365",
+    "fn ? /:37525 365",
+    "UpdateLayoutTree 319"
+   ]
+  },
+  {
+   "at": 6400,
+   "ms": 365,
+   "what": [
+    "TimerFire 69 365",
+    "fn ? /:37525 365",
+    "UpdateLayoutTree 319"
+   ]
+  },
+  {
+   "at": 6766,
+   "ms": 92,
+   "what": [
+    "FireAnimationFrame 17",
+    "fn paint /:31876 17",
+    "PrePaint 16"
+   ]
+  },
+  {
+   "at": 6766,
+   "ms": 92,
+   "what": [
+    "FireAnimationFrame 17",
+    "fn paint /:31876 17",
+    "PrePaint 16"
+   ]
+  },
+  {
+   "at": 6858,
+   "ms": 644,
+   "what": [
+    "EventDispatch DOMContentLoaded 643",
+    "fn later /:34875 397",
+    "UpdateLayoutTree 202"
+   ]
+  },
+  {
+   "at": 6858,
+   "ms": 644,
+   "what": [
+    "EventDispatch DOMContentLoaded 643",
+    "fn later /:34875 397",
+    "UpdateLayoutTree 202"
+   ]
+  },
+  {
+   "at": 7556,
+   "ms": 136,
+   "what": [
+    "FireAnimationFrame 38",
+    "fn ? /:16251 36",
+    "FireAnimationFrame 35"
+   ]
+  },
+  {
+   "at": 7556,
+   "ms": 136,
+   "what": [
+    "FireAnimationFrame 38",
+    "fn ? /:16251 36",
+    "FireAnimationFrame 35"
+   ]
+  },
+  {
+   "at": 7745,
+   "ms": 95,
+   "what": [
+    "EventDispatch load 44",
+    "fn all /:42919 34",
+    "UpdateLayoutTree 15"
+   ]
+  },
+  {
+   "at": 7745,
+   "ms": 95,
+   "what": [
+    "EventDispatch load 44",
+    "fn all /:42919 34",
+    "UpdateLayoutTree 15"
+   ]
+  },
+  {
+   "at": 7840,
+   "ms": 56,
+   "what": [
+    "FireAnimationFrame 18",
+    "fn paint /:31876 18",
+    "Paint 11"
+   ]
+  },
+  {
+   "at": 7840,
+   "ms": 56,
+   "what": [
+    "FireAnimationFrame 18",
+    "fn paint /:31876 18",
+    "Paint 11"
+   ]
+  },
+  {
+   "at": 8009,
+   "ms": 138,
+   "what": [
+    "TimerFire 135 130",
+    "fn ? /christmas/xmas.js:384 122",
+    "MinorGC 19"
+   ]
+  },
+  {
+   "at": 8009,
+   "ms": 130,
+   "what": [
+    "TimerFire 135 130",
+    "fn ? /christmas/xmas.js:384 122",
+    "MinorGC 19"
+   ]
+  }
+ ]
+}
