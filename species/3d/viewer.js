@@ -4948,7 +4948,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     if (!controls) {
       controls = Controls(canvas, cam, {
         reduce, maxEl: (80 * Math.PI) / 180,
-        minEl: (d) => { const near = sstep(info.dFit * 0.6, Math.max(info.dMin * 2, info.F.Hl * 4), d); return Math.max(lerp(8, 2, near) * Math.PI / 180, Math.asin(clamp((lerp(info.hMax * 1.3, info.F.w0 * 0.6, near) - targetFor(d).y) / d, 0, 0.95))); }, // v5.05: close up you can look from the side (at the eyes, the mouth, the organs)
+        minEl: (d) => { const nE = Math.max(info.dMin * 2, info.F.Hl * 4), near = sstep(Math.max(info.dFit * 0.6, nE * 1.2), nE, d); /* (v7.05 snakes: the far edge kept beyond the near one - a big head on a small coil (the reworked western diamondback) swapped them, so the default view counted as close up and could orbit down to 2 degrees) */ return Math.max(lerp(8, 2, near) * Math.PI / 180, Math.asin(clamp((lerp(info.hMax * 1.3, info.F.w0 * 0.6, near) - targetFor(d).y) / d, 0, 0.95))); }, // v5.05: close up you can look from the side (at the eyes, the mouth, the organs)
         dMin: () => info.dMin, dMax: () => info.dMax * Math.max(sizeBusy() ? info.scaleK : 1, fx.zoomOut), kick: () => kick(), reset: () => { if (fx.slitherHome) fx.slitherHome(true); setCamBtn(null); if (sizeSt.on) sizeFrame(); else resetView(); }, // (R: like Reset)
         panMax: () => Math.max(info.Rb * 1.4, (fx.reach || 0) * 1.1), // you can fly around the snake, never away from it
         locked: () => fx.locked,

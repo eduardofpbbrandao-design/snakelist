@@ -29,7 +29,10 @@ lighting belong to the "3d-scene" helper and were not touched.
   It runs last, on the finished profile (after `normProfile` and `realism`), so earlier tables (HEAD_SET, SPECIES_LOOK,
   REAL...) are untouched. Values are final ones: head.w = head width / body width, head.len = head length / total length.
 * Shared lines touched (surgical): `mountOne` (the `P = ...` line now wraps `v705Snake(...)`), `makeBodyFns` (rattle tail
-  outline reads optional `B.rtMid` / `B.rtEnd`, defaults unchanged), `_internals` export (adds `v705Snake`).
+  outline reads optional `B.rtMid` / `B.rtEnd`, defaults unchanged), `_internals` export (adds `v705Snake`),
+  and `minEl` in the `mountOne` controls options (camera floor). The bigger rattlesnake head made `dFit*0.6` smaller than
+  `Hl*4`, so the two `sstep` edges swapped and the camera could orbit to 2 degrees. The far edge is now kept beyond the
+  near edge. The result is the same as before for every model where the edges were already in order.
 * `tools/auto_models.py`: `apply_review_705()` at the end of `build()` copies status / checked / limits from
   `data/3d-review.json` into the profile (`review`) of each reviewed species. Nothing else in the generator changed.
 * `data/3d-review.json` (new, hand-edited): per reviewed species - status, date, checked aspects, notes (what was found /
@@ -91,7 +94,10 @@ lighting belong to the "3d-scene" helper and were not touched.
   viewer it cannot run (no v705Snake) - expected.
 * `node tests/viewer3d-morph.mjs`: **all passed** (51) - unchanged.
 * `python3 tools/3d_review.py`: table valid.
-* Browser tests: see the final report (viewer3d-realism.js / viewer3d.js on PAGE=index.html, port 9227).
+* Browser tests (PAGE=index.html, port 9227): `tests/viewer3d-realism.js` 46 PASS / 0 FAIL; `tests/viewer3d.js`
+  46 PASS / 1 FAIL ("one-finger touch orbits"). The base commit 71080a0f3 gives the same FAIL, so it was already there.
+  The first run on this branch also failed "cannot orbit below 8 degrees" (el 2.0 degrees). That was the `minEl` edge swap above; it passes after the fix.
+* Offline: `tests/viewer3d-v705-snakes.mjs` 24 PASS; `tests/viewer3d-morph.mjs` all passed.
 * Renders: `tools/3d_render_views.js` (headless, software GL) for 26 species before (base viewer, served from a copy)
   and after; no page errors in any run.
 
