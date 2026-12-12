@@ -4673,7 +4673,8 @@ function mountOne(host, opts) {
   // .sp3d-stage (every selector, test and plugin keeps finding it), laid just below the stage's box (top:100%), and the
   // wrap keeps room for it (--sp3d-dockH, measured). The view itself only keeps the fullscreen button and the short hint.
   // opts.dock === false keeps the old over-the-view buttons (nothing uses that today).
-  const docked = opts.dock !== false;
+  // (lead, v7.05: the app's 3D panel on a computer keeps its map-style bar along the top - Eduardo's V3-4 request; phones and species pages get the dock)
+  const docked = opts.dock !== false && !(host.closest && host.closest('.sl3d-ov') && innerWidth >= 760);
   if (docked) {
     stage.classList.add('sp3d-docked'); wrap.classList.add('sp3d-dockwrap'); bar.classList.add('sp3d-dock'); br1.classList.add('sp3d-br1'); br2.classList.add('sp3d-br2');
     const dockFit = () => { wrap.style.setProperty('--sp3d-dockH', bar.offsetHeight + 'px'); }; // (0 when the page hides the bar, e.g. See the spot)
@@ -4692,7 +4693,7 @@ function mountOne(host, opts) {
   const habChipSync = () => {
     const sc = P.scene || {}, cur = habList && habList[habI], lab = (cur && cur.l) || HAB_LABEL[sc.kind + ':' + (sc.flavor || '')] || HAB_LABEL[sc.kind] || '';
     habChipT.textContent = lab ? 'Habitat: ' + lab : '';
-    const rv = (opts.profile && opts.profile.review) || null, st = rv && rv.status;
+    const rv = (P && P.review) || (opts.profile && opts.profile.review) || null, st = rv && rv.status;
     habChipR.textContent = st === 'reviewed' ? 'Scientifically reviewed model' : st === 'approximate' ? 'Approximate model' : '';
     habChipR.className = 'sp3d-habchip-r' + (st === 'reviewed' ? ' sp3d-rv-ok' : '');
     habChip.hidden = !lab && !habChipR.textContent;
