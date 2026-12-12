@@ -1079,3 +1079,11 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 | SL-PUB2 | Community Sightings | BLOCKED on Firebase deploy | needs the Firebase project owner: firebase/DEPLOY.md section 3d (rules + 2 functions). App switches on by itself after. |
 | SL-PUB3 | Sync to another device when signed in | not testable here | uses the existing account sync (sl-sj-records + sl-sj-sessions); tested with a fake Drive only - needs a real two-device check by Eduardo. |
 | SL-PUB4 | Species search should accept "banded water snake" for "Banded Watersnake" | todo | found in live test |
+| V703-6 | Invasive vs Non-established correction | in progress (status helper) | |
+
+## 12 Dec - v7.04 helper feat2 (helper branch, not merged, not live)
+| # | Request | Status | Evidence |
+|---|---|---|---|
+| F704-1 | Habitat Explorer in All About Snakes > Where snakes live (14 habitats, licensed photos, gallery with See more info / Explore in 3D, map link with estimated-not-confirmed note, 6 adaptations with sources) | done in test (helper) | docs/quality/feat2-v704.md; tests/habitat-explorer.js 107/0; docs/evidence/feat2-v704/after/hx-* |
+| F704-2 | My Wildlife Year in My Sightings > Journal (per-year stats from the same counting code, 7 pages, favourite moments, optional private share picture) | done in test (helper) | docs/quality/feat2-v704.md; tests/wildlife-year.js 43/0; after/year-* |
+| F704-3 | Interactive Snake Anatomy in All About Snakes > Snake anatomy (generalised colubroid SVG, 6 layers, 50 parts with sources and scope badges, 4 fang types, zoom/pan, keyboard + screen reader) | done in test (helper) | docs/quality/feat2-v704.md; tests/anatomy-explorer.js 69/0; tests/about-snakes.js 90/0; after/ax-* |

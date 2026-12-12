@@ -359,6 +359,36 @@
     tabs(root, "data-hab", function (h) { $$("[data-hab-p]", root).forEach(function (p) { p.hidden = p.getAttribute("data-hab-p") !== h; }); });
   })();
 
+  /* ---------- v7.04: explorers in their own files, fetched only when their chapter comes near the screen ---------- */
+  // .hx-mount (Where snakes live): habitat-explorer.css + .js; .ax-mount (Snake anatomy): anatomy.css + .js.
+  // A link straight to one of them (#habitat-desert, #anatomy-...) loads it at once.
+  function lazyMod(sel, pre, hashRe) {
+    var m = $(sel); if (!m) return;
+    var go = function () {
+      if (m.getAttribute("data-loading")) return; m.setAttribute("data-loading", "1");
+      var l = D.createElement("link"); l.rel = "stylesheet"; l.href = m.getAttribute("data-" + pre + "-css"); D.head.appendChild(l);
+      var s = D.createElement("script"); s.src = m.getAttribute("data-" + pre + "-js"); s.async = true; D.body.appendChild(s);
+    };
+    if (hashRe.test(location.hash)) go(); else whenNear(m.parentNode, go);
+    window.addEventListener("hashchange", function () { if (hashRe.test(location.hash)) go(); });
+  }
+  // An explorer that loads while the page glides to a chapter further down makes the page taller on the way, so the
+  // glide could stop short. Check again once it has settled, unless the reader has started scrolling themselves.
+  (function () {
+    var t1 = 0, t2 = 0, own = false;
+    ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { own = true; }, { passive: true }); });
+    D.addEventListener("click", function (e) {
+      if (e.defaultPrevented) return; // e.g. back to top, family cards: they move the page themselves
+      var a = e.target.closest && e.target.closest('a[href^="#"]'), id = a && a.getAttribute("href").slice(1);
+      var el = id && D.getElementById(id); if (!el) return;
+      own = false; clearTimeout(t1); clearTimeout(t2);
+      var fix = function () { if (!own && Math.abs(el.getBoundingClientRect().top - 16) > 40) el.scrollIntoView({ block: "start", behavior: "auto" }); };
+      t1 = setTimeout(fix, 900); t2 = setTimeout(fix, 1800);
+    });
+  })();
+  lazyMod(".hx-mount", "hx", /^#habitat-/);
+  lazyMod(".ax-mount", "ax", /^#anatomy-/);
+
   /* ---------- families ---------- */
   var fam = { open: function () {} };
   (function () {

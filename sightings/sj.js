@@ -615,8 +615,9 @@
   function uniqArr(a) { var o = {}; return a.filter(function (x) { if (o[x]) return false; o[x] = 1; return true; }); }
 
   // ---- personal numbers (v7.02): sessions, snakes counted and different species are three separate numbers
-  function sesStats(o) {
-    var V = sesViews(), first = firstOfSpecies(), yr = {}, mon = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], spSes = {}, spSn = {}, ach = 0;
+  // (v7.04 My Wildlife Year) VY: only these outings (one year's) - the same counting, never a second copy of it
+  function sesStats(o, VY, RY) {
+    var V = VY || sesViews(), first = firstOfSpecies(), yr = {}, mon = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], spSes = {}, spSn = {}, ach = 0;
     o.sessions = V.length; o.observations = o.total; o.snakes = 0; o.unknownCounts = 0; o.estimates = 0; o.multiSessions = 0; o.maxInSession = null;
     V.forEach(function (v) {
       o.snakes += v.total; o.unknownCounts += v.unknownN;
@@ -632,10 +633,17 @@
     o.byMonth = mon;
     var best = Object.keys(spSes).sort(function (a, b) { return spSes[b] - spSes[a] || spSn[b] - spSn[a]; })[0];
     o.mostFrequent = best ? { species: best, name: (sp(best) || {}).name || best, sessions: spSes[best], snakes: spSn[best] } : null;
-    o.links = sameLinks(all()); o.distinctMin = Math.max(0, o.snakes - o.links);
+    o.links = sameLinks(RY || all()); o.distinctMin = Math.max(0, o.snakes - o.links);
     var order = Object.keys(first).sort(function (a, b) { return first[a].k < first[b].k ? -1 : first[a].k > first[b].k ? 1 : 0; });
     o.milestones = [1, 5, 10, 25, 50, 100, 250, 500, 1000].filter(function (n) { return n <= order.length; }).map(function (n) { var k = order[n - 1]; return { n: n, species: k, name: (sp(k) || {}).name || k, iso: first[k].iso || "" }; });
     o.trips = tripsAll().length;
+    if (VY) { // one year: its discoveries (numbered over all time), and the trips that had an outing in it
+      var yy = o.year;
+      o.milestones = o.milestones.filter(function (m) { return String(m.iso).slice(0, 4) === yy; });
+      o.newSpecies = Object.keys(first).filter(function (k) { return String(first[k].iso || "").slice(0, 4) === yy; }).length;
+      o.tripList = tripsAll().filter(function (t) { return V.some(function (v) { return v.trip === t.id; }); });
+      o.trips = o.tripList.length;
+    }
     // for the achievements: each observation counts for at most 5 snakes there, so one big typed number can't earn them
     o.ach = { sessions: o.sessions, multi: o.multiSessions, species: o.species, snakes: ach, trips: tripsAll().filter(function (t) { return tripSessions(t.id).length >= 2; }).length };
     return o;
@@ -654,13 +662,17 @@
   function favDrop(k) { if (isFavS(k)) favToggle(k); }
 
   // ---- numbers (for the journal, achievements and the profile)
-  function stats() {
-    var R = state().recs, spc = {}, ctry = {}, hab = {}, o = { total: R.length, species: 0, countries: 0, withPhoto: 0, needsId: 0, unverified: 0, photoSupported: 0, verified: 0, habitats: 0, publicCount: 0, outsideRange: 0, firstDate: "", lastDate: "", mostObserved: null };
+  // opt.year (v7.04, My Wildlife Year): only the outings of that year ("2026"), counted exactly the same way
+  function stats(opt) {
+    var yr = opt && /^\d{4}$/.test(String(opt.year || "")) ? String(opt.year) : "";
+    var VY = yr ? sesViews().filter(function (v) { return String(v.date.iso || "").slice(0, 4) === yr; }) : null;
+    var R = VY ? [].concat.apply([], VY.map(function (v) { return v.recs; })) : state().recs, spc = {}, ctry = {}, hab = {}, reg = {}, o = { year: yr, photoCount: 0, total: R.length, species: 0, countries: 0, withPhoto: 0, needsId: 0, unverified: 0, photoSupported: 0, verified: 0, habitats: 0, publicCount: 0, outsideRange: 0, firstDate: "", lastDate: "", mostObserved: null };
     R.forEach(function (r) {
       if (r.species) spc[r.species] = (spc[r.species] || 0) + 1;
       if (r.loc.country) ctry[r.loc.country] = 1;
       if (r.habitat) hab[r.habitat] = 1;
-      if (r.photos) o.withPhoto++;
+      if (r.photos) { o.withPhoto++; o.photoCount += r.photos; }
+      var rg = regionOfLoc(r.loc); if (rg) reg[rg + ", " + r.loc.country] = 1;
       var s = statusOf(r); if (s === "needs-id") o.needsId++; else if (s === "photo") o.photoSupported++; else o.unverified++;
       if (r.privacy !== "private") o.publicCount++;
       if (r.flags.length) o.outsideRange++;
@@ -669,10 +681,10 @@
     o.species = Object.keys(spc).length; o.countries = Object.keys(ctry).length; o.habitats = Object.keys(hab).length;
     var best = Object.keys(spc).sort(function (a, b) { return spc[b] - spc[a]; })[0];
     if (best && spc[best] > 0) o.mostObserved = { species: best, name: (sp(best) || {}).name || best, count: spc[best] };
-    o.countryList = Object.keys(ctry).sort();
-    return sesStats(o);
+    o.countryList = Object.keys(ctry).sort(); o.regionList = Object.keys(reg).sort();
+    return sesStats(o, VY, VY ? R : null);
   }
-  W.SL_SIGHT_STATS = function () { return stats(); };
+  W.SL_SIGHT_STATS = function (opt) { return stats(opt); };
 
   // ------------------------------------------------------------------ dates
   function dateLabel(d) {
@@ -821,7 +833,7 @@
         (S.maxInSession && S.maxInSession.n > 1 && S.sessions > 1 ? "<span>Most in one outing <b>" + (S.maxInSession.est ? "≈ " : "") + S.maxInSession.n + "</b></span>" : "") +
         (S.countryList.length ? "<span>Countries <b>" + esc(S.countryList.slice(0, 4).join(", ")) + (S.countryList.length > 4 ? " +" + (S.countryList.length - 4) : "") + "</b></span>" : "") +
         "<span>Status <b>" + S.unverified + "</b> user-reported · <b>" + S.photoSupported + "</b> photo-supported · <b>" + S.needsId + "</b> needs ID" + (S.countryList.length ? "" : "<span class=\"sj-narrow\"> · <b>" + S.countries + "</b> " + (S.countries === 1 ? "country" : "countries") + "</span>") + "</span></p>"; // (phones show 3 tiles; the countries are in the line above)
-      h += numbersHTML(S);
+      h += numbersHTML(S) + yearCardHTML();
       h += '<section class="sj-mapcard sj-mapcard-s" aria-label="Your sightings on the map"><div class="sj-mapcard-h"><h3>' + IC.map + 'Your sightings on the map</h3><button type="button" class="sj-btn" data-sub-go="map">Open the map</button></div><p class="sj-maphint" id="sj-mini-hint"></p></section>';
       h += modesHTML() + '<div id="sj-jbody"></div>';
     }
@@ -1237,6 +1249,26 @@
       S.byMonth.map(function (n, i) { return '<span><i style="height:' + Math.round(n / mx * 100) + '%"></i><b>' + (n || "") + "</b><small>" + M[i] + "</small></span>"; }).join("") + "</div>" +
       (S.milestones.length ? '<h4 class="sj-h4">Discoveries</h4><ol class="sj-miles">' + S.milestones.map(function (m) { return "<li><b>" + ordinal(m.n) + " species</b> · " + esc(m.name) + (m.iso ? ' <span class="sj-muted">· ' + esc(dateLabel({ iso: m.iso })) + "</span>" : "") + "</li>"; }).join("") + "</ol>" : "") +
       '<p class="sj-muted sj-small">Outings, snakes and species are counted separately: 3 Grass Snakes on one walk are 1 outing, 3 snakes and 1 species. Estimates are marked ≈. A snake you marked "maybe the same snake" stays in each sighting.</p></div></details>';
+  }
+  // ---- v7.04 My Wildlife Year: one small card under "Your numbers"; the year story itself is sightings/year.js (+ year.css),
+  // loaded the first time it is opened. Only shown when at least one outing has a date.
+  function yearsWithData() { var y = {}; sesViews().forEach(function (v) { var k = String(v.date.iso || "").slice(0, 4); if (k) y[k] = 1; }); return Object.keys(y).sort().reverse(); }
+  function yearCardHTML() {
+    var Y = yearsWithData(); if (!Y.length) return "";
+    return '<section class="sj-yearcard" aria-label="My Wildlife Year"><div><h3>My Wildlife Year</h3><p class="sj-muted">Your ' + esc(Y[0]) + " in snakes: outings, species, trips, photos and favourite moments, month by month.</p></div>" +
+      '<button type="button" class="sj-btn" data-act="year" data-year="' + esc(Y[0]) + '">See your ' + esc(Y[0]) + "</button></section>";
+  }
+  var yearP = null;
+  function openYear(y) {
+    if (!yearP) yearP = new Promise(function (res, rej) {
+      if (W.SL_SJ_YEAR) return res(W.SL_SJ_YEAR);
+      var l = D.createElement("link"); l.rel = "stylesheet"; l.href = "sightings/year.css?v=" + CV; D.head.appendChild(l);
+      var sc = D.createElement("script"); sc.src = "sightings/year.js?v=" + CV; sc.async = true;
+      sc.onload = function () { W.SL_SJ_YEAR ? res(W.SL_SJ_YEAR) : rej(new Error("year")); };
+      sc.onerror = function () { yearP = null; sc.remove(); rej(new Error("year")); };
+      D.head.appendChild(sc);
+    });
+    return yearP.then(function (Yr) { Yr.open(y); }, function () { toast("My Wildlife Year couldn't load. Check your connection and try again."); });
   }
   function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 
@@ -2123,6 +2155,7 @@
     else if (a === "spv") openSpeciesSheet(b.getAttribute("data-id"));
     else if (a === "trip") openTrip(b.getAttribute("data-tid"));
     else if (a === "trip-new") openTripForm(null, { live: b.getAttribute("data-live") === "1" });
+    else if (a === "year") openYear(b.getAttribute("data-year"));
     else if (a === "trip-add") openForm(null, { trip: b.getAttribute("data-tid"), iso: todayIso() });
     else if (a === "trip-pause" || a === "trip-resume" || a === "trip-finish") tripAct(a.slice(5), b.getAttribute("data-tid"));
     else if (a === "tomap") backToMap();
@@ -2239,7 +2272,9 @@
     mapShow: worldMap, mapPopList: popList,
     // (for sightings/community.js)
     _k: { esc: esc, IC: IC, sp: sp, species: species, tile: tile, openSpecies: openSpecies, sheet: sheet, toast: toast, statusOf: statusOf, stats: stats, all: all,
-      photosOf: photosOf, displayName: displayName, root: function () { return root; }, sub: function () { return sub; }, show: show }
+      photosOf: photosOf, displayName: displayName, root: function () { return root; }, sub: function () { return sub; }, show: show,
+      // (for sightings/year.js, v7.04)
+      dateLabel: dateLabel, countLine: countLine, years: yearsWithData, isFavS: isFavS, favToggle: favToggle, plural: plural, openSession: openSession }
   };
   init();
   // the boot script may have asked for an inner tab before this file arrived
