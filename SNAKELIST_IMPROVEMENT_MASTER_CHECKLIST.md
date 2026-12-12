@@ -1070,3 +1070,10 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 | V703-4 | Sightings sessions/counts + Wildlife Trips | merged in test | docs/quality/sessions-v702.md; sightings-sessions 74/0, trips 44/0 |
 | V703-5 | Sightings + main map review | merged in test | docs/quality/sightmap-v702.md |
 | V703-6 | Invasive vs Non-established correction | in progress (status helper) | |
+
+## 12 Dec - v7.04 helper `feat1`: Snake vs Snake + Snake ID Challenge (worktree branch, not released)
+| # | Request | Status | Evidence |
+|---|---|---|---|
+| FT1-1 | (G16 / H24 / SP10) Compare snakes: 2 or 3, search/replace/remove/swap, real photos + credits, sourced rows with "Not documented", differences marked, true-scale size with a person, look-alikes with sources, range map comparison, `?vs=` link, phones 320-430 + desktop, dark, text size, reduced motion | FUNCTIONALLY TESTED in worktree (tests/feat1-vs-idquiz.js ALL PASS 122) - waiting for merge/review | docs/quality/feat1-v704.md, docs/evidence/feat1-v704/ (before/after-compare, after-vs-*) |
+| FT1-2 | Snake Identification Challenge inside the existing Quiz: credited photos, explanation after each answer, Beginner/Intermediate/Expert, optional hints, score/accuracy/streaks, non-farmable achievement, safety note | FUNCTIONALLY TESTED in worktree (same test; existing feat-journal-quiz-cam.js quiz checks pass at 1280 and 390) - waiting for merge/review. Daily and Similar-species modes not built | docs/quality/feat1-v704.md, docs/evidence/feat1-v704/ (before/after-quiz-menu, idq-*) |
+| FT1-3 | Hidden toast swallowed taps above the phone bottom bar (found while testing the quiz) | FIXED in worktree | docs/quality/feat1-v704.md (classification table) |
