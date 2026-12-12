@@ -41,8 +41,9 @@ export function create(T, host, O) {
   function showOut(on) {
     OUT.visible = on; viewPlanes.forEach((v) => { v.visible = !on; }); extLights.forEach((l) => { l.intensity = on ? l.userData.i : 0; });
     if (!key) return;
+    ROOM.updateMatrixWorld(true); lightRoles(on ? 1 : 0);
     if (on) {
-      key.position.set(-6, 11, 12); key.target.position.set(0, 0, 0); key.color.set(DAY ? 0xfff1dc : 0x8fa8f0); key.intensity = DAY ? 1.9 : .55;
+      key.position.set(-6, 11, 12); key.target.position.set(0, 0, 0); key.color.set(DAY ? 0xfff4e4 : 0x96aef6); key.intensity = DAY ? 3.6 : 1.2;   // (v7.02) the moon (or sun) alone
       hemi.color.set(DAY ? 0xcfe0ff : 0x6c84c4); hemi.groundColor.set(DAY ? 0xb8c4d8 : 0x2a3350); hemi.intensity = DAY ? 1.3 : .75; amb.intensity = DAY ? .3 : .12;
       RIM.c.value.set(DAY ? 0x9fb8e8 : 0x6f8ee0); RIM.k.value = .3;
       scene.fog.color.set(DAY ? 0xc9d8ee : 0x14203e); scene.fog.density = DAY ? .012 : .02;
@@ -172,11 +173,15 @@ export function create(T, host, O) {
     srand(21); for (let k = 0; k < 5000; k++) { g.fillStyle = "rgba(" + (rnd() < .5 ? "255,240,220" : "20,8,4") + "," + (rnd() * .07) + ")"; g.fillRect(rnd() * w, rnd() * h, 2, 1 + rnd() * 2); }
   });
   // (v6.99) stone: warm grey grain with darker pits, pale chips and a few hairline cracks; also used as a bump map
+  // (v7.02) quieter stone: soft large mottling and a fine grain, only a few small pits (the old dense pits read as
+  // sponge cake under the firelight), and a couple of faint veins
   const stonePaint = (g) => {
-    g.fillStyle = "#b5aca2"; g.fillRect(0, 0, 256, 256); srand(44);
-    for (let i = 0; i < 2600; i++) { g.fillStyle = "rgba(" + (rnd() < .5 ? "60,52,48" : "255,250,240") + "," + (rnd() * .13) + ")"; g.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 2.5, 1 + rnd() * 2.5); }
-    for (let i = 0; i < 60; i++) { g.fillStyle = "rgba(70,60,54," + (.1 + rnd() * .18) + ")"; g.beginPath(); g.arc(rnd() * 256, rnd() * 256, 2 + rnd() * 6, 0, TAU); g.fill(); }
-    for (let i = 0; i < 8; i++) { g.strokeStyle = "rgba(50,42,38,.35)"; g.lineWidth = 1; let x = rnd() * 256, y = rnd() * 256; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += rnd() * 20 - 10; y += rnd() * 20 - 4; g.lineTo(x, y); } g.stroke(); }
+    g.fillStyle = "#a29d97"; g.fillRect(0, 0, 256, 256); srand(44);
+    for (let i = 0; i < 14; i++) { const x = rnd() * 256, y = rnd() * 256, r = 30 + rnd() * 50, cc = rnd() < .5 ? "rgba(70,66,64,.18)" : "rgba(214,206,194,.18)";
+      for (let ox = -256; ox <= 256; ox += 256) for (let oy = -256; oy <= 256; oy += 256) { const X = x + ox, Y = y + oy; if (X + r < 0 || Y + r < 0 || X - r > 256 || Y - r > 256) continue; g.fillStyle = radial(g, X, Y, r, [[0, cc], [1, "rgba(0,0,0,0)"]]); g.fillRect(X - r, Y - r, 2 * r, 2 * r); } }   // wrapped: no seams
+    for (let i = 0; i < 3200; i++) { g.fillStyle = "rgba(" + (rnd() < .5 ? "60,56,54" : "245,240,232") + "," + (rnd() * .1) + ")"; g.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 1.5, 1 + rnd() * 1.5); }
+    for (let i = 0; i < 14; i++) { g.fillStyle = "rgba(60,54,50," + (.08 + rnd() * .12) + ")"; g.beginPath(); g.arc(rnd() * 256, rnd() * 256, 1 + rnd() * 2.5, 0, TAU); g.fill(); }
+    for (let i = 0; i < 4; i++) { g.strokeStyle = "rgba(60,54,50,.18)"; g.lineWidth = 1; let x = rnd() * 256, y = rnd() * 256; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += rnd() * 24 - 12; y += rnd() * 16 - 4; g.lineTo(x, y); } g.stroke(); }
   };
   const STONE = paint(256, 256, stonePaint, { repeat: [1, 1] });
   const STONE_B = paint(256, 256, stonePaint, { repeat: [1, 1], linear: true });
@@ -274,7 +279,8 @@ export function create(T, host, O) {
   /* ---------------- the world ---------------- */
   const ROOM = new T.Group(), OUT = new T.Group();
   scene.add(ROOM, OUT);
-  const RW = 5, RD = 4, WALL_H = 3.7, RIDGE = 6.3;   // the room: x -5..5, z -4..4 (back wall z = -4, the door in z = 4)
+  const RW = 5, RD = 4, WALL_H = 3.7, RIDGE = 6.3;
+  const COLLAR = 4.55, ARCH = [];   // (v7.02) the collar ties' height; ARCH: the roof's beams (for the topper's fit check)   // the room: x -5..5, z -4..4 (back wall z = -4, the door in z = 4)
   const picks = [];   // what can be pressed: meshes with userData.pick = [kind, id]
   function pickable(obj, kind, id) { obj.userData.pick = [kind, id]; picks.push(obj); return obj; }
 
@@ -348,13 +354,19 @@ export function create(T, host, O) {
       p.position.set(sd * (RW + .6) / 2, (WALL_H + RIDGE) / 2 + .02, 0); ROOM.add(p);
     });
     const beamM = std({ color: 0x5a331c, roughness: .8 });
-    const ridge = mesh(rbox(.34, .38, RD * 2 + .9, .06, 6), beamM, 0, RIDGE - .14, 0); ROOM.add(ridge);
+    const ridge = mesh(rbox(.34, .38, RD * 2 + .9, .06, 6), beamM, 0, RIDGE - .14, 0); ROOM.add(ridge); ARCH.push(ridge);
+    // (v7.02) the trusses: rafters every 1.6 m as before, but the cross ties are COLLAR ties up under the roof (y = COLLAR)
+    // instead of tie beams at the top of the walls (y = 3.75). The old tie beam ran 0.5 m in front of the tree's top
+    // at exactly the topper's height, so from the room every topper looked jammed into it. Up here they clear the tree
+    // and its topper by ~0.4 m (checked with bounding boxes: fit() below) and the vaulted ceiling opens up.
     for (let z = -RD + .6; z <= RD - .5; z += 1.6) {
       [-1, 1].forEach((sd) => {
         const b = mesh(rbox(slope, .26, .24, .05, 6), beamM, sd * (RW + .6) / 2, (WALL_H + RIDGE) / 2 - .16, z);
-        b.rotation.z = -sd * ang; ROOM.add(b);
+        b.rotation.z = -sd * ang; ROOM.add(b); ARCH.push(b);
       });
-      const tie = mesh(rbox(RW * 2, .3, .28, .06, 6), beamM, 0, WALL_H + .05, z); ROOM.add(tie);
+      const half = (RW + .6) * (1 - (COLLAR + .15 - WALL_H) / (RIDGE - WALL_H)) - .05;
+      // (no collar tie in the last truss by the back wall: from the room it would sit right behind the topper)
+      if (z > -RD + 1) { const tie = mesh(rbox(half * 2, .26, .24, .06, 6), beamM, 0, COLLAR, z); ROOM.add(tie); ARCH.push(tie); }
     }
   })();
 
@@ -463,12 +475,12 @@ export function create(T, host, O) {
     // needles: a herringbone along the middle of each lobe (u = across the lobe, v = from the trunk to the tip)
     const needleCv = document.createElement("canvas"); needleCv.width = 128; needleCv.height = 256;
     { const g = needleCv.getContext("2d"); g.fillStyle = "#c8c8c8"; g.fillRect(0, 0, 128, 256); srand(3);
-      for (let i = 0; i < 420; i++) {
-        const y = rnd() * 280 - 12, side = rnd() < .5 ? -1 : 1, x0 = 64 + side * rnd() * 46, l = 10 + rnd() * 16, an = .5 + rnd() * .35;
-        const lt = rnd() < .45; g.strokeStyle = lt ? "rgba(255,255,255," + (.2 + rnd() * .3) + ")" : "rgba(60,60,60," + (.2 + rnd() * .3) + ")"; g.lineWidth = 2.2 + rnd() * 1.6; g.lineCap = "round";
+      // (v7.02) many short, fine needles in tufts (no dark middle vein: the branches read as fir, not as big leaves)
+      for (let i = 0; i < 1500; i++) {
+        const y = rnd() * 272 - 8, side = rnd() < .5 ? -1 : 1, x0 = 64 + side * rnd() * 56, l = 6 + rnd() * 9, an = .45 + rnd() * .5;
+        const lt = rnd() < .5; g.strokeStyle = lt ? "rgba(255,255,255," + (.18 + rnd() * .3) + ")" : "rgba(50,50,50," + (.18 + rnd() * .3) + ")"; g.lineWidth = 1.2 + rnd() * 1.1; g.lineCap = "round";
         g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + side * Math.sin(an) * l, y + Math.cos(an) * l); g.stroke();
-      }
-      g.strokeStyle = "rgba(30,30,30,.5)"; g.lineWidth = 4; g.beginPath(); g.moveTo(64, 0); g.lineTo(64, 256); g.stroke(); }
+      } }
     const needle = new T.CanvasTexture(needleCv); needle.colorSpace = T.SRGBColorSpace; needle.wrapS = needle.wrapT = T.RepeatWrapping; needle.anisotropy = maxAniso;
     const needleB = new T.CanvasTexture(needleCv); needleB.colorSpace = T.NoColorSpace; needleB.wrapS = needleB.wrapT = T.RepeatWrapping;
     const pos = [], cols = [], uv = [], idx = [];
@@ -483,11 +495,12 @@ export function create(T, host, O) {
       for (let j = 0; j < rows; j++) {
         const t = prof[j][0], outer = prof[j][1];
         for (let i = 0; i <= NA; i++) {
-          const a = i / NA * TAU + off, u = (i / 10) % 1, lob = Math.pow(.5 + .5 * Math.cos((u - .5) * TAU), .8);
+          const a = i / NA * TAU + off, u = (i / 10) % 1, lob = Math.pow(.5 + .5 * Math.cos((u - .5) * TAU), .8), li = Math.floor(i / 10) % L;
+          const lenK = 1 + .09 * Math.sin(li * 12.9898 + R * 78.233 + (upper ? 3 : 0));   // (v7.02) every branch a little different
           const sub = .035 * Math.sin(u * TAU * 3) * t;
-          const rr = R * t * (.62 + .38 * lob + sub) * (outer ? 1 : .96);
+          const rr = R * t * (.62 + .38 * lob + sub) * (outer ? 1 : .96) * lerp(1, lenK, t);
           let y = yRim + hgt * Math.pow(1 - t, 1.7) - droop * t * t * t * (.4 + .6 * lob);
-          if (outer) y += .06 * t * (1 - t * .6) * Math.pow(lob, 2);                  // the branch's raised rib
+          if (outer) y += .03 * t * (1 - t * .6) * Math.pow(lob, 2);                  // the branch's raised rib
           else y = yRim - droop * (.6 + .4 * lob) * (t > .9 ? 1 : 0) - .05 + (1 - t) * hgt * .35;   // underneath
           pos.push(Math.cos(a) * rr, y, Math.sin(a) * rr);
           uv.push(i / 10, t * 2.2);
@@ -513,7 +526,7 @@ export function create(T, host, O) {
     for (let k = 0; k < tiers; k++) {
       const f = k / (tiers - 1);
       const R = lerp(1.42, .36, Math.pow(f, .9)), yRim = TREE.base + .2 + f * (TREE.h - 1.05), hgt = lerp(.82, .6, f);
-      const L = Math.round(lerp(12, 6, f)), droop = lerp(.26, .12, f), off = k * .9;
+      const L = Math.round(lerp(17, 8, f)), droop = lerp(.26, .12, f), off = k * .9;
       shell(R, yRim, hgt, L, off, droop, f, false);
       shell(R * .8, yRim + hgt * .28, hgt * .82, L, off + PI / L, droop * .8, f, true);
     }
@@ -572,6 +585,14 @@ export function create(T, host, O) {
     tex.userData.ready = O.ornImage ? Promise.resolve(O.ornImage(k)).then((img) => { if (img) { tex.image = img; tex.needsUpdate = true; } }).catch(() => {}) : Promise.resolve();
     return tex;
   }
+  // (v7.02) a faceted five-point star: every point is two flat facets meeting along a sharp ridge, front and back (like
+  // a real glass or gilt tree star) - it catches the light facet by facet instead of looking like a puffy extrusion
+  function starGeo(R, r, dz) {
+    const P = [], rim = []; for (let i = 0; i < 10; i++) { const a = PI / 2 + i / 10 * TAU, rr = i % 2 ? r : R; rim.push([Math.cos(a) * rr, Math.sin(a) * rr]); }
+    [1, -1].forEach((sd) => { for (let i = 0; i < 10; i++) { const A = rim[i], B = rim[(i + 1) % 10];
+      if (sd > 0) P.push(0, 0, dz, A[0], A[1], 0, B[0], B[1], 0); else P.push(0, 0, -dz, B[0], B[1], 0, A[0], A[1], 0); } });
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g;
+  }
   let DECO = null, decoKey = "";
   function setDeco(d) {
     // (the same decorations again: nothing to rebuild - rebuilding made new shapes to upload on the way in)
@@ -591,23 +612,36 @@ export function create(T, host, O) {
     srand(41); const order = spots.map((s, i) => [rnd(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     const pick = (pred, minD) => { for (const s of order) { if (!pred(s)) continue; if (used.some((u) => u.distanceTo(s.p) < minD)) continue; used.push(s.p); return s; } return null; };
     void take;
-    // the topper
-    const top = TREE.base + TREE.h + .05, tk = d.topper || "top-finial";
+    // the topper (v7.02): every topper now sits ON the leader's tip - its foot fits over the tip - sized to the tree
+    // (about a sixth of the tree's width), turned to face the room's main view, never spinning. Its box is checked
+    // against the roof's beams in fit().
+    const lead = TREE.base + TREE.h + .03, tk = d.topper || "top-finial";
+    const faceRoom = Math.atan2(VIEWS.main.p[0] - TREE.x, VIEWS.main.p[2] - TREE.z);
+    const tag = (o) => { o.userData.topper = 1; o.raycast = () => {}; return o; };
     if (tk !== "top-none") {
       if (tk === "top-star" || tk === "top-aurora") {
-        const sh = new T.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .13 : .3, a = PI / 2 + i / 10 * TAU; i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
-        const g = new T.ExtrudeGeometry(sh, { depth: .06, bevelEnabled: true, bevelThickness: .045, bevelSize: .035, bevelSegments: 3 }); g.center();
-        const aur = tk === "top-aurora";
-        const st = new T.Mesh(g, std({ color: aur ? 0x8ff0d8 : 0xffcf4a, metalness: .55, roughness: .25, emissive: aur ? 0x2fbfa0 : 0xffa514, emissiveIntensity: .55 }));
-        st.position.set(0, top + .2, 0); st.castShadow = true; decoG.add(st); st.userData.spin = 1;
-        glow(decoG, 0, top + .2, .05, 1.1, aur ? 0x7fffe0 : 0xffd27a, .55);
+        const aur = tk === "top-aurora", R = .19, r = .082, dz = .06;
+        const st = new T.Group(); st.rotation.y = faceRoom; decoG.add(tag(st));
+        st.add(tag(new T.Mesh(starGeo(R, r, dz), std({ color: aur ? 0x9cf2dc : 0xffd25c, metalness: .65, roughness: .24, emissive: aur ? 0x2fbfa0 : 0xff9a10, emissiveIntensity: .5 }))));   // (non-indexed: every facet is flat already)
+        st.children[0].userData.twinkle = .5;
+        // the foot: a short gold collar that slips over the tip of the leader
+        const foot = tag(mesh(new T.CylinderGeometry(.028, .04, .14, 12), std({ color: 0xd9a93c, metalness: .7, roughness: .3 }), 0, -R * .81 - .045, 0, { noCast: true })); st.add(foot);
+        st.position.set(0, lead + R * .81 + .06, 0); st.children[0].castShadow = true;
+        glow(decoG, 0, st.position.y, .05, .95, aur ? 0x7fffe0 : 0xffd27a, .5).userData.topper = 1;
       } else if (tk === "top-finial") {
-        const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(new T.Vector2(.02 + .12 * Math.sin(t * PI) * (t < .5 ? 1.2 : .6) * (1 - t * .5), t * .62)); }
-        const fm = new T.Mesh(new T.LatheGeometry(pts, 20), std({ color: 0xf0c050, metalness: .8, roughness: .2, emissive: 0x6a4000, emissiveIntensity: .3 }));
-        fm.position.y = top - .12; decoG.add(fm); glow(decoG, 0, top + .2, .05, .6, 0xffd27a, .35);
+        const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(new T.Vector2(.02 + .11 * Math.sin(t * PI) * (t < .5 ? 1.2 : .6) * (1 - t * .5), t * .56)); }
+        const fm = tag(new T.Mesh(new T.LatheGeometry(pts, 20), std({ color: 0xf0c050, metalness: .8, roughness: .2, emissive: 0x6a4000, emissiveIntensity: .3 })));
+        fm.position.y = lead - .1; decoG.add(fm); glow(decoG, 0, lead + .2, .05, .55, 0xffd27a, .35).userData.topper = 1;
+      } else if (tk === "top-snake") {
+        // the gold snake topper, modelled: the ornament snake made big and gold, coiled upright on a small gold foot
+        const sg = new T.Group(); sg.rotation.y = faceRoom; sg.position.set(0, lead + .27, 0); decoG.add(tag(sg));
+        const gm = std({ vertexColors: true, color: 0xf2c24e, metalness: .7, roughness: .26, emissive: 0x6a4300, emissiveIntensity: .35 });
+        const sm = tag(new T.Mesh(snakeOrnGeo(), gm)); sm.scale.setScalar(3.2); sm.position.y = -.02; sg.add(sm);
+        sg.add(tag(mesh(new T.CylinderGeometry(.026, .04, .14, 12), std({ color: 0xd9a93c, metalness: .7, roughness: .3 }), 0, -.24, 0, { noCast: true })));
+        glow(decoG, 0, lead + .27, .05, .8, 0xffd27a, .4).userData.topper = 1;
       } else {
-        const sp = new T.Sprite(new T.SpriteMaterial({ map: ornTex(tk), transparent: true })); sp.scale.set(.62, .62, .62); sp.position.set(0, top + .2, 0); decoG.add(sp);
-        glow(decoG, 0, top + .2, .05, .9, 0xffd27a, .4);
+        const sp = tag(new T.Sprite(new T.SpriteMaterial({ map: ornTex(tk), transparent: true }))); sp.scale.set(.5, .5, .5); sp.position.set(0, lead + .24, 0); decoG.add(sp);
+        glow(decoG, 0, lead + .24, .05, .8, 0xffd27a, .4).userData.topper = 1;
       }
     }
     // baubles: glossy glass balls in the chosen two colours
@@ -637,6 +671,8 @@ export function create(T, host, O) {
         SL.push({ x: s.p.x * 1.02, y: s.p.y - .1 * sc, z: s.p.z * 1.02, ry: PI / 2 - s.a, rz: (i % 3 - 1) * .25, s: sc, c: cols[i % cols.length] });
       }
       const im = inst(snakeOrnGeo(), SNAKE_M, SL, { noReceive: true });
+      // (v7.02) a close-up spot on the first one (for checking the look; not one of the page's views)
+      if (SL[0]) { const L = SL[0], o = new T.Vector3(L.x, 0, L.z).normalize(), w = new T.Vector3(L.x + TREE.x, L.y, L.z + TREE.z); VIEWS.orn = { p: w.clone().addScaledVector(o, .5).add(new T.Vector3(0, .06, 0)).toArray(), t: w.toArray(), fov: 40 }; }
       if (im) { SL.forEach((L, i) => im.setColorAt(i, col(L.c))); decoG.add(im); }
     }
     // the ornaments you own (their own drawings, hung on the branch tips)
@@ -685,49 +721,198 @@ export function create(T, host, O) {
     const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.Float32BufferAttribute(P, 3)); pg.setAttribute("c", new T.Float32BufferAttribute(C, 3)); pg.setAttribute("ph", new T.Float32BufferAttribute(PH, 1));
     bulbPts = new T.Points(pg, bulbMat); bulbPts.renderOrder = 5; decoG.add(bulbPts);
     bulbMat.uniforms.tw.value = d.twinkle && !reduced() ? 1 : 0;
-    treeLight.color.copy(lc[0]).lerp(col(0xffc27a), .5);
+    { const tc = lc[0].clone().lerp(col(0xffc27a), .5); if (treeLight.userData.in) treeLight.userData.in.c = tc.getHex(); if (!OUT.visible) treeLight.color.copy(tc); }
     // stockings
     stockKind(d.stocking || "stock-plain");
     dirty = true;
   }
-  // one coiled snake ornament (about 20 cm across): a tapering spiral body with darker bands, a round head with two
-  // dark eyes and a little gold hanging loop - vertex colours carry the bands, the instance colour the snake's colour
+  /* ---------------- (v7.02) SnakeList's snakes: ONE proper snake model, used for the decor snake and the ornaments ----------------
+     Eduardo (12 Dec): "the snake looks horrible ... an attractive, recognizable snake, not a toy worm". The old ones were a
+     round tube with a ball stuck on the end. Now every snake is one continuous sweep along its pose: a tail that tapers
+     to a point, a body with a rounded back and a flatter belly, a NECK that is narrower than the head, and a head shaped
+     like a real one (after the Emerald Tree Boa, Corallus caninus, in species-photos/hero): widest at the angle of the
+     jaws, flatter than the body, a rounded snout. The colours are painted per vertex (emerald back, white vertebral bars,
+     yellow lips and belly), a fine overlapping-scale texture with its own bump sits on top, the eyes have a pale iris,
+     a vertical slit pupil and a highlight, a dark mouth line runs from the snout to the jaw angle, two nostrils. */
+  const sm3 = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+  // the head's profile from the snout tip, in body radii (q): [q, width, height]
+  const HEADK = [[0, 0, 0], [.35, .56, .42], [.9, .82, .58], [1.7, 1.05, .7], [2.55, 1.24, .8], [3.05, 1.16, .8], [3.8, .84, .74], [4.8, .86, .84], [6.2, 1, 1]];
+  function headAt(q) {
+    if (q >= 6.2) return [1, 1];
+    if (q < .35) { const k = Math.sqrt(q / .35); return [.56 * k, .42 * k]; }   // a rounded snout, not a point
+    for (let i = 1; i < HEADK.length; i++) if (q <= HEADK[i][0]) { const A = HEADK[i - 1], B = HEADK[i], u = sm3(A[0], B[0], q); return [lerp(A[1], B[1], u), lerp(A[2], B[2], u)]; }
+    return [1, 1];
+  }
+  // the scales: rows of overlapping, rounded diamond scales, each a little lighter in the middle (grey, multiplied by the
+  // painted colours) - and the same picture as a bump map, so the light catches the scale edges
+  let SCALE_T = null;
+  function scaleTex() {
+    if (SCALE_T) return SCALE_T;
+    const draw = (g, w, h) => {
+      g.fillStyle = "#9c9c9c"; g.fillRect(0, 0, w, h);
+      // shingles: rounded scales with their free edge towards the tail (v runs tail -> head, the canvas top is the head
+      // side); each row is drawn after the one behind it, so a scale lies over the base of the one behind, as on a
+      // real snake. Lit in the middle, a darker rim along the free edge - the scales read one by one.
+      const cols = 6, cw = w / cols, rs = cw * .62, rows = Math.round(h / rs);
+      for (let r = rows + 1; r >= -1; r--) for (let c = -1; c <= cols; c++) {
+        const x = (c + (r % 2 ? .5 : 0)) * cw, y = r * (h / rows);
+        const gr = g.createRadialGradient(x, y - rs * .35, 1, x, y - rs * .1, cw * .62);
+        gr.addColorStop(0, "#ffffff"); gr.addColorStop(.55, "#ededed"); gr.addColorStop(.85, "#c2c2c2"); gr.addColorStop(1, "#8c8c8c");
+        g.fillStyle = gr; g.beginPath(); g.moveTo(x - cw * .5, y - rs * 1.2); g.lineTo(x - cw * .5, y - rs * .05);
+        g.bezierCurveTo(x - cw * .48, y + rs * .55, x + cw * .48, y + rs * .55, x + cw * .5, y - rs * .05); g.lineTo(x + cw * .5, y - rs * 1.2); g.closePath(); g.fill();
+        g.strokeStyle = "rgba(70,70,70,.4)"; g.lineWidth = 2; g.beginPath(); g.moveTo(x - cw * .5, y - rs * .05);
+        g.bezierCurveTo(x - cw * .48, y + rs * .55, x + cw * .48, y + rs * .55, x + cw * .5, y - rs * .05); g.stroke();
+      }
+    };
+    const a = paint(256, 256, draw, { repeat: [1, 1] }), b = paint(256, 256, draw, { repeat: [1, 1], linear: true });
+    SCALE_T = [a, b]; return SCALE_T;
+  }
+  // the sweep. pts: the spine; o: { rb, segs, rad, up, tail (length of the taper, in m), paint(c, u, th, q, side) }
+  // returns { geo, at(q, th, k) -> point on the surface q body radii from the snout (k = radius factor), frame(q) }
+  function snakeSweep(pts, o) {
+    const curve = new T.CatmullRomCurve3(pts, false, "centripetal"), L = curve.getLength(), rb = o.rb, RS = o.rad;
+    const upW = o.up || new T.Vector3(0, 1, 0);
+    // samples: even along the body, four times denser over the head and neck
+    const us = [], headLen = 7 * rb, step = L / o.segs;
+    for (let s = 0; s < L - headLen; s += step) us.push(s / L);
+    for (let s = L - headLen; s < L; s += step / 4) us.push(s / L);
+    us.push(1);
+    const P = [], N = [], B = [], Tn = [], W = [], H = [];
+    const pnt = new T.Vector3(), tan = new T.Vector3(), nn = new T.Vector3(), prevN = new T.Vector3().copy(upW);
+    us.forEach((u) => {
+      curve.getPointAt(u, pnt); curve.getTangentAt(u, tan);
+      nn.copy(upW).addScaledVector(tan, -upW.dot(tan));
+      if (nn.lengthSq() < .02) nn.copy(prevN).addScaledVector(tan, -prevN.dot(tan));
+      nn.normalize(); prevN.copy(nn);
+      const q = (1 - u) * L / rb, hw = headAt(q), tk = Math.pow(clamp(u * L / o.tail, 0, 1), .62);
+      P.push(pnt.clone()); Tn.push(tan.clone()); N.push(nn.clone()); B.push(new T.Vector3().crossVectors(tan, nn).normalize());
+      const mid = 1 + (o.girth || 0) * Math.sin(clamp(u * 1.15, 0, 1) * PI);   // a little fuller mid-body
+      W.push(hw[0] * Math.max(tk, .02) * mid); H.push(hw[1] * Math.max(tk, .02) * mid);
+    });
+    const n = us.length, pos = [], cl = [], uv = [], bw = [], idx = [], c = new T.Color();
+    const shape = (th, w, h) => { const cs = Math.cos(th), sn = Math.sin(th);
+      if (sn >= 0) return [cs * w, sn * h];
+      return [Math.sign(cs) * Math.pow(Math.abs(cs), .82) * w, -Math.pow(-sn, .55) * h * .8]; };   // a flatter belly
+    const circ = TAU * rb, around = o.around || 3;
+    for (let i = 0; i < n; i++) {
+      const q = (1 - us[i]) * L / rb;
+      for (let j = 0; j <= RS; j++) {
+        const th = j / RS * TAU, xy = shape(th, W[i] * rb, H[i] * rb);
+        pos.push(P[i].x + B[i].x * xy[0] + N[i].x * xy[1], P[i].y + B[i].y * xy[0] + N[i].y * xy[1], P[i].z + B[i].z * xy[0] + N[i].z * xy[1]);
+        o.paint(c, us[i], th, q, us[i] * L / rb); cl.push(c.r, c.g, c.b);
+        uv.push(j / RS * around, us[i] * L / (circ / around));
+        bw.push(o.bend ? sm3(o.bend[0], o.bend[1], q) : 0);
+      }
+    }
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < RS; j++) { const a = i * (RS + 1) + j, b2 = a + RS + 1; idx.push(a, b2, a + 1, a + 1, b2, b2 + 1); }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new T.Float32BufferAttribute(cl, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+    if (o.bend) g.setAttribute("bw", new T.Float32BufferAttribute(bw, 1));
+    g.setIndex(idx); g.computeVertexNormals();
+    // close the seam (the first and last vertex of every ring are the same point: share their normal)
+    const nm = g.attributes.normal, tv = new T.Vector3();
+    for (let i = 0; i < n; i++) { const a = i * (RS + 1), b2 = a + RS; tv.set(nm.getX(a) + nm.getX(b2), nm.getY(a) + nm.getY(b2), nm.getZ(a) + nm.getZ(b2)).normalize(); nm.setXYZ(a, tv.x, tv.y, tv.z); nm.setXYZ(b2, tv.x, tv.y, tv.z); }
+    // a point on the surface: q body radii back from the snout tip, at angle th round the body (0 = side, PI/2 = top)
+    const iq = (q) => { let best = 0, bd = 1e9; for (let i = 0; i < n; i++) { const d = Math.abs((1 - us[i]) * L / rb - q); if (d < bd) { bd = d; best = i; } } return best; };
+    const at = (q, th, k) => { const i = iq(q), xy = shape(th, W[i] * rb * (k || 1), H[i] * rb * (k || 1)); return P[i].clone().addScaledVector(B[i], xy[0]).addScaledVector(N[i], xy[1]); };
+    const frame = (q) => { const i = iq(q); return { p: P[i].clone(), t: Tn[i].clone(), n: N[i].clone(), b: B[i].clone(), w: W[i] * rb, h: H[i] * rb }; };
+    return { geo: g, at, frame, len: L };
+  }
+  // the emerald boa's colours: emerald back, a row of white bars across the spine, yellow-green flanks, a pale yellow
+  // belly; on the head yellow lips under the mouth line and a darker crown
+  const SN_COL = { back: col(0x177a3c), flank: col(0x3fae4a), belly: col(0xe6d675), bar: col(0xf4f6e8), crown: col(0x116232), lip: col(0xe9df7a) };
+  function emeraldPaint(c, u, th, q, s) {
+    const sn = Math.sin(th), cs = Math.cos(th);
+    c.copy(SN_COL.flank).lerp(SN_COL.back, sm3(.15, .75, sn));
+    c.lerp(SN_COL.belly, sm3(-.35, -.7, sn));
+    if (q > 4.2) {
+      // white bars across the back, slightly irregular (each one a little different), every ~3.4 body radii
+      const ph = s / 3.8, k = ph - Math.floor(ph), id = Math.floor(ph), wob = .06 * Math.sin(id * 2.7);
+      const e = Math.pow((k - .5 + wob) / .1, 2) + Math.pow(cs / (.5 + .12 * Math.sin(id * 1.9)), 2);   // an oval spot across the spine
+      const bar = (1 - sm3(.55, 1.05, e)) * sm3(.35, .7, sn) * (id % 5 === 4 ? .5 : 1);
+      c.lerp(SN_COL.bar, bar * sm3(4.2, 6, q));
+    } else {
+      // head: darker crown, yellow lips below the mouth line
+      c.lerp(SN_COL.crown, sm3(.55, .95, sn) * .45);
+      const mouth = -.2 - .12 * sm3(1, 2.8, q);
+      c.lerp(SN_COL.lip, sm3(mouth - .02, mouth - .14, sn) * (1 - sm3(2.7, 3.6, q)));
+    }
+    // a soft darkening along the edge where the belly meets the floor (contact shade), very slight
+    c.multiplyScalar(1 - .2 * sm3(-.85, -1, sn));
+  }
+  // the eye: pale silver-green iris, a vertical slit pupil, a thin dark rim and a bright highlight (painted where the
+  // sphere's +Z points, u = .25, v = .5, so lookAt() aims the eye)
+  let EYE_T = null;
+  function eyeTex() {
+    if (EYE_T) return EYE_T;
+    EYE_T = paint(256, 128, (g, w, h) => {
+      g.fillStyle = "#1a2a16"; g.fillRect(0, 0, w, h);
+      const cx = w * .25, cy = h * .5, R = 34;
+      g.save(); g.translate(cx, cy);
+      g.fillStyle = radial(g, 0, 0, R, [[0, "#e9eccf"], [.55, "#c4cfa4"], [.85, "#8ea06a"], [1, "#2c3a22"]]); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+      for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; g.strokeStyle = i % 2 ? "rgba(120,110,40,.35)" : "rgba(255,255,230,.25)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(Math.cos(a) * 9, Math.sin(a) * 9); g.lineTo(Math.cos(a) * R * .9, Math.sin(a) * R * .9); g.stroke(); }
+      g.fillStyle = "#050505"; g.beginPath(); g.ellipse(0, 0, 4.6, 27, 0, 0, TAU); g.fill();
+      g.fillStyle = "rgba(255,255,255,.95)"; g.beginPath(); g.ellipse(-11, -12, 6, 5, -.5, 0, TAU); g.fill();
+      g.fillStyle = "rgba(255,255,255,.5)"; g.beginPath(); g.arc(9, 11, 2.5, 0, TAU); g.fill();
+      g.restore();
+    });
+    return EYE_T;
+  }
+  // the decor snake bends its neck: the body's vertices with a "bw" weight turn round a pivot (one small vertex-shader
+  // addition, compiled up front with the rest); the eyes, mouth, tongue and hat ride on a group turned the same way
+  const SNB = { piv: { value: new T.Vector3() }, yaw: { value: 0 }, lift: { value: 0 } };
+  let SNAKE_BODY_M = null;
+  function snakeBodyMat() {
+    if (SNAKE_BODY_M) return SNAKE_BODY_M;
+    const st = scaleTex();
+    SNAKE_BODY_M = std({ vertexColors: true, map: st[0], bumpMap: st[1], bumpScale: .45, roughness: .4, envMapIntensity: .8 });
+    SNAKE_BODY_M.onBeforeCompile = bendHook; return SNAKE_BODY_M;
+  }
+  const bendHook = (sh) => {
+    rimHook(sh);
+    sh.uniforms.sPiv = SNB.piv; sh.uniforms.sYaw = SNB.yaw; sh.uniforms.sLift = SNB.lift;
+    sh.vertexShader = "attribute float bw; uniform vec3 sPiv; uniform float sYaw; uniform float sLift;\n" + sh.vertexShader
+      .replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\n float sA = sYaw * bw; float sC = cos(sA), sS = sin(sA); objectNormal = vec3(sC * objectNormal.x + sS * objectNormal.z, objectNormal.y, -sS * objectNormal.x + sC * objectNormal.z);")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\n { vec3 d = transformed - sPiv; transformed = sPiv + vec3(sC * d.x + sS * d.z, d.y + sLift * bw, -sS * d.x + sC * d.z); }");
+  };
+  // one coiled snake ornament (about 20 cm across), v7.02: the same snake model as the decor snake - a body coiled flat
+  // from the tapering tail in the middle out to the head, which rests on the outer turn looking forward, two glossy
+  // eyes with a highlight, darker bands across the back, and a little gold hanging loop. The vertex colours carry the
+  // bands, the instance colour the snake's colour (emerald, cranberry or gold).
   let SNAKE_G = null;
-  const SNAKE_M = std({ vertexColors: true, roughness: .28, metalness: .2, envMapIntensity: 1.2 });
+  const SNAKE_M = std({ vertexColors: true, roughness: .26, metalness: .25, envMapIntensity: 1.3 });
   function mergeGeos(list) {
-    const P = [], N = [], C = [];
+    const P = [], N = [], C = [], U = [];
     list.forEach(([g, c]) => {
-      const q = g.index ? g.toNonIndexed() : g, pa = q.attributes.position, na = q.attributes.normal, ca = q.attributes.color;
+      const q = g.index ? g.toNonIndexed() : g, pa = q.attributes.position, na = q.attributes.normal, ca = q.attributes.color, ua = q.attributes.uv;
       for (let i = 0; i < pa.count; i++) {
         P.push(pa.getX(i), pa.getY(i), pa.getZ(i)); N.push(na.getX(i), na.getY(i), na.getZ(i));
         if (ca) C.push(ca.getX(i), ca.getY(i), ca.getZ(i)); else C.push(c[0], c[1], c[2]);
+        if (ua && ca) U.push(ua.getX(i), ua.getY(i)); else U.push(.5, .5);   // (scales on the snake's skin, plain elsewhere)
       }
     });
     const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(N, 3)); g.setAttribute("color", new T.Float32BufferAttribute(C, 3));
+    g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(N, 3)); g.setAttribute("color", new T.Float32BufferAttribute(C, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2));
     return g;
   }
   function snakeOrnGeo() {
     if (SNAKE_G) return SNAKE_G;
-    const turns = 2.15, pts = [];
-    for (let i = 0; i <= 64; i++) { const t = i / 64, a = -t * turns * TAU + PI * .5, r = .022 + t * .068; pts.push(new T.Vector3(Math.cos(a) * r, Math.sin(a) * r, Math.sin(t * PI * 5) * .006)); }
-    const curve = new T.CatmullRomCurve3(pts), SEG = 64, RS = 6;
-    const tube = new T.TubeGeometry(curve, SEG, .016, RS, false);
-    const P = tube.attributes.position, cl = [], c0 = new T.Vector3();
-    for (let i = 0; i <= SEG; i++) {
-      const t = i / SEG; curve.getPointAt(t, c0);
-      const k = .3 + .7 * Math.min(1, t * 1.6);          // a thin tail in the middle of the coil, full body outside
-      const band = Math.floor(t * 15) % 2 ? .58 : 1;
-      for (let j = 0; j <= RS; j++) { const n = i * (RS + 1) + j; P.setXYZ(n, c0.x + (P.getX(n) - c0.x) * k, c0.y + (P.getY(n) - c0.y) * k, c0.z + (P.getZ(n) - c0.z) * k); cl.push(band, band, band); }
-    }
-    tube.setAttribute("color", new T.Float32BufferAttribute(cl, 3)); tube.computeVertexNormals();
-    const end = curve.getPointAt(1), tan = curve.getTangentAt(1);
-    const head = new T.SphereGeometry(.026, 12, 8); head.scale(1.45, 1, .85);
-    head.rotateZ(Math.atan2(tan.y, tan.x)); head.translate(end.x + tan.x * .02, end.y + tan.y * .02, end.z);
-    const nx = -tan.y, ny = tan.x;   // the head's side, for the eyes
-    const eyes = [1, -1].map((sd) => { const e = new T.SphereGeometry(.0065, 6, 4); e.translate(end.x + tan.x * .03 + nx * .012 * sd, end.y + tan.y * .03 + ny * .012 * sd, .02); return [e, [.04, .04, .04]]; });
-    const loop = new T.TorusGeometry(.014, .0035, 5, 12); loop.translate(0, .1, 0);
-    SNAKE_G = mergeGeos([[tube], [head, [1, 1, 1]], eyes[0], eyes[1], [loop, [1.6, 1.3, .6]]]);
+    const rb = .0135, pts = [];
+    // a flat spiral in the ornament's plane (x, y), facing +z; the head ends at the top right, looking out sideways
+    for (let i = 0; i <= 26; i++) { const t = i / 26, a = -PI * .5 - t * TAU * 1.55, r = .012 + t * .056; pts.push(new T.Vector3(Math.cos(a) * r, Math.sin(a) * r, .004 * Math.sin(t * PI))); }
+    const last = pts[pts.length - 1], dir = last.clone().sub(pts[pts.length - 2]).setZ(0).normalize();
+    pts.push(last.clone().addScaledVector(dir, .03).add(new T.Vector3(0, 0, .008)), last.clone().addScaledVector(dir, .055).add(new T.Vector3(0, 0, .012)));
+    const sw = snakeSweep(pts, { rb, segs: 70, rad: 10, tail: .06, up: new T.Vector3(0, 0, 1), around: 2,
+      paint: (c, u, th, q, s) => { const band = q > 5 && (s / 2.6) % 1 < .32 ? .62 : 1; const v = band * (Math.sin(th) < -.3 ? .8 : 1); c.setRGB(v, v, v); } });
+    const parts = [[sw.geo]];
+    [1, -1].forEach((sd) => {
+      const p = sw.at(1.4, sd > 0 ? .55 : PI - .55, .78);
+      const e = new T.SphereGeometry(rb * .3, 8, 6); e.translate(p.x, p.y, p.z); parts.push([e, [.03, .03, .03]]);
+      const f = sw.frame(1.4), hp = p.clone().addScaledVector(p.clone().sub(f.p).normalize(), rb * .22).addScaledVector(f.n, rb * .08);
+      const h = new T.SphereGeometry(rb * .09, 5, 4); h.translate(hp.x, hp.y, hp.z); parts.push([h, [3, 3, 3]]);
+    });
+    const loop = new T.TorusGeometry(.012, .003, 5, 12); loop.translate(0, .078, 0); parts.push([loop, [1.6, 1.3, .6]]);
+    SNAKE_G = mergeGeos(parts);
     return SNAKE_G;
   }
   // a full wreath: a dark ring covered in soft fir clumps with red berries
@@ -807,7 +992,7 @@ export function create(T, host, O) {
     // (v6.99) cut fieldstone instead of pillowy round stones: chunky blocks with small bevelled edges, a little
     // irregular, in warm greys and sandstone, set in dark mortar; a dark oak mantel beam on corbels; a sooty brick
     // firebox lit from below; flagstone hearth; layered noise flames, glowing embers and rising sparks.
-    const stoneM = std({ map: STONE, roughness: .92, bumpMap: STONE_B, bumpScale: 2 });
+    const stoneM = std({ map: STONE, roughness: .88, bumpMap: STONE_B, bumpScale: .9 });
     const sg = boxUV(rbox(2, 2, 2, .3, 3), .45);
     { const p = sg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .07 * Math.sin(x * 3.1 + y * 1.7) * Math.cos(y * 2.3 - z) + (z > .5 ? -.05 * (x * x) : 0); p.setXYZ(i, x * k, y * (1 + .05 * Math.sin(x * 4.3)), z * k); } sg.computeVertexNormals(); }
     const STONES = [];
@@ -830,7 +1015,7 @@ export function create(T, host, O) {
     for (let y = .18; y < open.h; y += .27) [-1, 1].forEach((sd) => STONES.push([sd * (open.w / 2 + .1), y + .12, .24, .1, .12, .1]));
     const im = new T.InstancedMesh(sg, stoneM, STONES.length);
     const m4 = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color();
-    const tones = [0x85817c, 0x77736f, 0x918a80, 0x6a6764, 0x9a9286, 0x807b78, 0x736b62];
+    const tones = [0x7d7a78, 0x6f6c6b, 0x8a837a, 0x625f5e, 0x928a7e, 0x77737a, 0x6c645c];   // (v7.02) a touch cooler: grey, slate and a few sandstones
     STONES.forEach((s, i) => {
       q.setFromEuler(new T.Euler(0, rnd() < .5 ? 0 : PI, (s[6] || 0) + (rnd() < .5 ? 0 : PI) + (rnd() - .5) * .08));
       m4.compose(new T.Vector3(s[0], s[1], s[2]), q, new T.Vector3(s[3], s[4], s[5])); im.setMatrixAt(i, m4);
@@ -934,11 +1119,13 @@ export function create(T, host, O) {
   }
   const stockMeshes = [];
   (function buildStockings() {
-    const sh = new T.Shape();
-    sh.moveTo(-.13, 0); sh.lineTo(.13, 0); sh.lineTo(.13, -.36); sh.bezierCurveTo(.14, -.48, .2, -.52, .3, -.53); sh.bezierCurveTo(.4, -.54, .42, -.66, .32, -.7);
-    sh.lineTo(.02, -.71); sh.bezierCurveTo(-.12, -.71, -.16, -.6, -.14, -.5); sh.lineTo(-.13, 0);
-    const geo = new T.ExtrudeGeometry(sh, { depth: .06, bevelEnabled: true, bevelThickness: .035, bevelSize: .03, bevelSegments: 3, curveSegments: 16 });
-    // uvs from x/y so the texture lies flat on the front
+    // (v7.02) a soft, round knitted stocking (a leg, a heel and a foot, slightly flattened) instead of a flat
+    // cookie-cutter shape with bevelled edges
+    const leg = new T.CylinderGeometry(.148, .138, .48, 24, 8, true); leg.translate(0, -.24, 0);
+    const heel = new T.SphereGeometry(.139, 24, 14); heel.translate(0, -.48, 0);
+    const foot = new T.CapsuleGeometry(.12, .2, 8, 24); foot.rotateZ(PI / 2); foot.translate(.14, -.56, 0);
+    const geo = mergeIndexed([leg, heel, foot]); geo.scale(1, 1, .56); geo.translate(0, 0, .04);
+    // uvs from x/y so the knit pattern lies flat on the front (heel and toe patches where they were)
     const uv = geo.attributes.uv, p = geo.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) * 1.4 + .5, p.getY(i) * 1.4 + 1);
     // a name stitched on each fluffy cuff (three snake-pet names, just for fun)
     const NAMES = ["Noodle", "Hiss", "Ziggy"];
@@ -953,10 +1140,12 @@ export function create(T, host, O) {
       const g = new T.Group(); g.position.set(x, 1.6, .62); g.rotation.z = (i - 1) * .04;
       const s = new T.Mesh(geo, std({ map: stockTex("stock-plain"), roughness: .9 })); s.castShadow = true; g.add(s); stockMeshes.push(s);
       const cuff = new T.Mesh(rbox(.36, .14, .2, .06, 6), cuffM); cuff.position.set(0, -.04, .075); cuff.castShadow = true; g.add(cuff);
-      if (i === 1) {   // a little green snake stitched on the middle one (SnakeList's)
-        const pts = []; for (let k = 0; k <= 30; k++) { const t = k / 30; pts.push(new T.Vector3(Math.sin(t * PI * 2.2) * .07, -.18 - t * .32, .16)); }
-        const sn = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 40, .018, 6), std({ color: 0x46b25a, roughness: .5 })); g.add(sn);
-        const hd = new T.Mesh(new T.SphereGeometry(.03, 10, 8), std({ color: 0x46b25a, roughness: .5 })); hd.position.copy(pts[0]); hd.scale.set(1.2, 1, .8); g.add(hd);
+      if (i === 1) {   // (v7.02) SnakeList's emerald snake winding down the middle one - the same snake model as the rest
+        const pts = []; for (let k = 0; k <= 24; k++) { const t = 1 - k / 24; pts.push(new T.Vector3(Math.sin(t * PI * 2.1 + .3) * .06, -.15 - t * .36, .128)); }
+        const sw = snakeSweep(pts, { rb: .016, segs: 60, rad: 10, tail: .12, up: new T.Vector3(0, 0, 1), paint: emeraldPaint });
+        const parts = [[sw.geo]];
+        [1, -1].forEach((sd) => { const q = sw.at(1.35, sd > 0 ? .55 : PI - .55, .8); const e = new T.SphereGeometry(.016 * .3, 8, 6); e.translate(q.x, q.y, q.z); parts.push([e, [.03, .03, .03]]); });
+        g.add(new T.Mesh(mergeGeos(parts), snakeBodyMat()));   // (the decor snake's own material: no extra shader to compile)
       }
       const hook = new T.Mesh(new T.TorusGeometry(.03, .008, 6, 12), std({ color: 0xd8b25a, metalness: .8, roughness: .3 })); hook.position.set(0, .06, .02); g.add(hook);
       stockG.add(g); pickable(g, "stockings", "stockings"); g.traverse((o) => { if (o.isMesh) o.userData.pick = ["stockings", "stockings"]; });
@@ -967,10 +1156,11 @@ export function create(T, host, O) {
   (function garland() {
     const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push(new T.Vector3(-FIRE.w / 2 - .15 + t * (FIRE.w + .3), 1.86 - Math.sin(t * PI * 3) * .02 - (t < .1 || t > .9 ? (Math.abs(t - .5) - .4) * 2.2 : 0), .58)); }
     const curve = new T.CatmullRomCurve3(pts);
-    const tg = new T.ConeGeometry(.05, .22, 5); tg.rotateX(PI / 2);
-    const im = new T.InstancedMesh(tg, std({ color: 0xffffff, roughness: .8 }), 260), m4 = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color();
+    // (v7.02) a fuller rope of slimmer fir sprigs in deeper, varied greens (was fewer, fat five-sided spikes)
+    const tg = new T.ConeGeometry(.026, .17, 6); tg.scale(1, .55, 1); tg.rotateX(PI / 2);
+    const im = new T.InstancedMesh(tg, std({ color: 0xffffff, roughness: .8 }), 460), m4 = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color();
     srand(5);
-    for (let i = 0; i < 260; i++) { const p = curve.getPoint(i / 259); const d = new T.Vector3(rnd() - .5, rnd() - .4, rnd() - .3).normalize(); q.setFromUnitVectors(new T.Vector3(0, 0, 1), d); m4.compose(p.clone().addScaledVector(d, .04), q, new T.Vector3(1, 1, 1).multiplyScalar(.7 + rnd() * .6)); im.setMatrixAt(i, m4); im.setColorAt(i, c.set(0x2a7040).lerp(col(0x6cbc5a), rnd())); }
+    for (let i = 0; i < 460; i++) { const p = curve.getPoint(i / 459); const d = new T.Vector3(rnd() - .5, rnd() - .4, rnd() - .3).normalize(); q.setFromUnitVectors(new T.Vector3(0, 0, 1), d); m4.compose(p.clone().addScaledVector(d, .04), q, new T.Vector3(1, 1, 1).multiplyScalar(.7 + rnd() * .6)); im.setMatrixAt(i, m4); im.setColorAt(i, c.set(0x173f26).lerp(col(0x4f9a4a), Math.pow(rnd(), 1.4))); }
     im.castShadow = true; fire.add(im);
     const bm = new T.MeshBasicMaterial({ color: 0xffe2a0, toneMapped: false }), rm = std({ color: 0xd0202c, roughness: .3 });
     const GB = [], GR = [];
@@ -1073,27 +1263,76 @@ export function create(T, host, O) {
     const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.Float32BufferAttribute(PP, 3)); pg.setAttribute("c", new T.Float32BufferAttribute(C, 3)); pg.setAttribute("ph", new T.Float32BufferAttribute(PH, 1));
     const pts = new T.Points(pg, wallBulbMat); pts.renderOrder = 5; ROOM.add(pts);
   })();
-  // the snake plush in a Santa hat, curled up by the presents (SnakeList's own mascot touch)
-  const plush = new T.Group(); plush.position.set(-.35, 0, -1.35); plush.rotation.y = -.5; ROOM.add(plush);
-  (function buildPlush() {
-    const pts = []; for (let i = 0; i <= 60; i++) { const t = i / 60, a = t * TAU * 1.6, r = .34 - t * .16; pts.push(new T.Vector3(Math.cos(a) * r, .09 + t * .2, Math.sin(a) * r)); }
-    const curve = new T.CatmullRomCurve3(pts), tg = new T.TubeGeometry(curve, 120, .085, 14);
-    // taper the tail
-    const p = tg.attributes.position, c = new T.Vector3();
-    for (let i = 0; i < p.count; i++) { const seg = Math.floor(i / 15) / 120; const base = curve.getPoint(Math.min(1, seg)); c.set(p.getX(i), p.getY(i), p.getZ(i)).sub(base); const k = seg < .25 ? .35 + seg / .25 * .65 : 1; c.multiplyScalar(k).add(base); p.setXYZ(i, c.x, c.y, c.z); }
-    tg.computeVertexNormals();
-    const skin = paint(256, 64, (g, w, h) => { g.fillStyle = "#348f57"; g.fillRect(0, 0, w, h); g.fillStyle = "#d9b866"; for (let x = 0; x < w; x += 22) { g.beginPath(); g.ellipse(x, h / 2, 6, 14, 0, 0, TAU); g.fill(); } g.fillStyle = "#2f7d3a"; g.fillRect(0, 0, w, 8); g.fillRect(0, h - 8, w, 8); });
-    const sm = std({ map: skin, roughness: .75 });
-    const body = new T.Mesh(tg, sm); body.castShadow = true; plush.add(body);
-    const end = curve.getPoint(1), hd = new T.Mesh(new T.SphereGeometry(.13, 20, 14), std({ color: 0x348f57, roughness: .8 }));
-    hd.scale.set(1.25, .85, 1); hd.position.copy(end).add(new T.Vector3(0, .06, 0)); hd.castShadow = true; plush.add(hd);
-    // (v6.99) small black button eyes with a tiny shine (the big googly eyes looked like a cartoon)
-    const eyeB = std({ color: 0x14100e, roughness: .15, metalness: .2 });
-    [-1, 1].forEach((sd) => { const e = new T.Mesh(new T.SphereGeometry(.022, 12, 8), eyeB); e.position.copy(hd.position).add(new T.Vector3(.1, .045, sd * .062)); e.scale.set(.7, 1, 1); plush.add(e); });
-    const hat = new T.Mesh(new T.ConeGeometry(.11, .26, 18), std({ color: 0xd42a3a, roughness: .7 })); hat.position.copy(hd.position).add(new T.Vector3(-.02, .2, 0)); hat.rotation.z = .45; plush.add(hat);
-    const rim = new T.Mesh(new T.TorusGeometry(.11, .035, 8, 18), std({ color: 0xffffff, roughness: 1 })); rim.position.copy(hd.position).add(new T.Vector3(0, .09, 0)); rim.rotation.x = PI / 2; rim.rotation.y = .45; plush.add(rim);
-    const pom = new T.Mesh(new T.SphereGeometry(.045, 10, 8), std({ color: 0xffffff, roughness: 1 })); pom.position.copy(hat.position).add(new T.Vector3(-.11, .07, 0)); plush.add(pom);
-    blot(plush, 0, 0, 1.1, 1.1, .5);
+  // (v7.02) SnakeList's snake, curled up by the presents: an emerald boa in a resting coil - two turns lying on the rug,
+  // the inner turn riding up on the outer one, the tail tucked round the outside - with the neck lifted in a gentle S
+  // and the head held level, looking out into the room. A small Santa hat sits on the crown. It breathes, turns its
+  // head a little now and then, and flicks its tongue. (It is decor: not clickable.)
+  // (it lies on the open floor in front of the Advent board, clear of every present - the old plush overlapped day 14's box)
+  const plush = new T.Group(); plush.position.set(.3, 0, -2.0); ROOM.add(plush);
+  const SNAKE = { headG: null, tongue: null, next: 4 };
+  (function buildSnake() {
+    const rb = .057, pts = [];
+    // the head looks out towards the room's middle, turned a little so we see it in three-quarter view
+    const hA = 2.15, D = new T.Vector3(Math.cos(hA), 0, Math.sin(hA));
+    const aE = hA + PI * .92, a0 = aE - TAU * 2;
+    // the tail: lying loose on the rug, then into the coil
+    pts.push(new T.Vector3(Math.cos(a0 - 1.25) * .5, rb * .72, Math.sin(a0 - 1.25) * .5));
+    pts.push(new T.Vector3(Math.cos(a0 - .6) * .45, rb * .76, Math.sin(a0 - .6) * .45));
+    for (let a = a0; a <= aE + 1e-6; a += .35) {
+      const k = (a - a0) / TAU;          // 0 .. 2 turns
+      const r = (k < 1 ? lerp(.42, .3, k) : lerp(.29, .2, k - 1)) * (1 + .06 * Math.sin(a * 1.0 + .7));   // not a perfect ring
+      const y = rb * (.78 + (k < 1 ? 0 : sm3(0, .7, k - 1) * 1.45));
+      pts.push(new T.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+    }
+    // the neck rises over the middle of the coil in a gentle S, then the head reaches out, level
+    const pc = (a, r, y) => new T.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+    pts.push(pc(aE + .55, .14, rb * 2.9), pc(aE + 1.2, .08, rb * 4.6), pc(aE + 1.7, .02, rb * 6.0));
+    pts.push(D.clone().multiplyScalar(.05).setY(rb * 6.9), D.clone().multiplyScalar(.15).setY(rb * 7.2), D.clone().multiplyScalar(.27).setY(rb * 6.95), D.clone().multiplyScalar(.37).setY(rb * 6.55));
+    const sw = snakeSweep(pts, { rb, segs: 180, rad: 28, tail: .55, paint: emeraldPaint, bend: [10, 4.5], around: 3, girth: .1 });
+    const mat = snakeBodyMat();
+    const body = new T.Mesh(sw.geo, mat); body.castShadow = true; body.receiveShadow = true; plush.add(body);
+    SNB.piv.value.copy(sw.frame(10).p);
+    // everything rigid on the head turns with it (a group pivoting where the bend starts)
+    const hg = new T.Group(); hg.position.copy(SNB.piv.value); plush.add(hg); SNAKE.headG = hg;
+    const hc = new T.Group(); hc.position.copy(SNB.piv.value).multiplyScalar(-1); hg.add(hc);
+    // eyes: set into the head's sides a third of the way back from the snout, looking out and a little forward
+    const eyeM = std({ map: eyeTex(), roughness: .06, metalness: 0, envMapIntensity: 1.6 });
+    const er = rb * .27;
+    [1, -1].forEach((sd) => {
+      const f = sw.frame(1.35), th = sd > 0 ? .5 : PI - .5;
+      const p = sw.at(1.35, th, .8);
+      const out = p.clone().sub(f.p).normalize().addScaledVector(f.t, .45).normalize();
+      const e = new T.Mesh(new T.SphereGeometry(er, 20, 14), eyeM); e.position.copy(p); e.lookAt(p.clone().add(out)); hc.add(e);
+    });
+    // the mouth line (from the snout round the side to the angle of the jaw, curving up a touch at the back) and nostrils
+    const darkM = std({ color: 0x13241a, roughness: .6 });
+    [1, -1].forEach((sd) => {
+      const mp = []; for (let i = 0; i <= 14; i++) { const q = lerp(.18, 2.75, i / 14), y = -.2 - .12 * sm3(1, 2.8, q) + .06 * sm3(2.2, 2.75, q); mp.push(sw.at(q, sd > 0 ? Math.asin(clamp(y, -1, 1)) : PI - Math.asin(clamp(y, -1, 1)), .985)); }
+      hc.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(mp), 28, rb * .022, 4, false), darkM));
+      const ns = new T.Mesh(new T.SphereGeometry(rb * .055, 6, 4), darkM); ns.position.copy(sw.at(.32, sd > 0 ? 1.05 : PI - 1.05, .96)); hc.add(ns);
+    });
+    // the forked tongue (hidden until it flicks)
+    { const tip = sw.frame(0), base = sw.at(.05, -PI / 2, .55);
+      const tm = std({ color: 0x5a0f1c, roughness: .4 });
+      const tg = new T.Group(); tg.position.copy(base); tg.lookAt(base.clone().add(tip.t)); hc.add(tg);
+      const stem = new T.Mesh(new T.CylinderGeometry(rb * .03, rb * .055, rb * 1.2, 5), tm); stem.rotation.x = PI / 2; stem.position.z = rb * .6; tg.add(stem);
+      [1, -1].forEach((sd) => { const f = new T.Mesh(new T.CylinderGeometry(rb * .008, rb * .03, rb * .6, 4), tm); f.rotation.set(PI / 2, 0, 0); f.rotateZ(sd * .45); f.position.set(sd * rb * .12, 0, rb * 1.42); tg.add(f); });
+      tg.scale.set(1, 1, .001); tg.visible = false; SNAKE.tongue = tg; }
+    // a small Santa hat on the crown, tipped back, its tip flopping over (SnakeList's festive touch)
+    { const f = sw.frame(2.6), crown = sw.at(2.6, PI / 2, .92);
+      const hat = new T.Group(); hat.position.copy(crown); hc.add(hat);
+      hat.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), f.n.clone().addScaledVector(f.t, -.5).normalize());
+      const hp = []; for (let i = 0; i <= 14; i++) { const t = i / 14; hp.push(new T.Vector2(rb * .7 * (1 - t) * (1 - .25 * t) + .0001, t * rb * 2.1)); }
+      const hgeo = new T.LatheGeometry(hp, 18), P = hgeo.attributes.position;
+      for (let i = 0; i < P.count; i++) { const y = P.getY(i), t = y / (rb * 2.1); P.setZ(i, P.getZ(i) - Math.pow(t, 2.2) * rb * 1.3); P.setY(i, y - Math.pow(t, 3) * rb * .55); }
+      hgeo.computeVertexNormals();
+      const red = std({ color: 0xb81d2c, roughness: .85 }), fur = std({ color: 0xf6f1e6, roughness: 1 });
+      const cone = new T.Mesh(hgeo, red); cone.position.y = rb * .12; cone.castShadow = true; hat.add(cone);
+      const rim = new T.Mesh(new T.TorusGeometry(rb * .7, rb * .18, 8, 22), fur); rim.rotation.x = PI / 2; rim.position.y = rb * .12; rim.scale.set(1, 1.08, 1); hat.add(rim);
+      const pom = new T.Mesh(new T.IcosahedronGeometry(rb * .26, 1), fur); pom.position.set(0, rb * 1.62, -rb * 1.35); hat.add(pom); }
+    blot(plush, 0, 0, 1.15, 1.15, .55);
+    SNAKE.sweep = sw;
+    const hp = sw.frame(1.6).p.add(plush.position); SNAKE.head = hp; SNAKE.dir = D;
   })();
 
   /* ---------------- the Advent board (left of the fireplace) ---------------- */
@@ -1438,7 +1677,7 @@ export function create(T, host, O) {
     const ps = new T.Mesh(rbox(2.3, .2, 1.25, .1, 8), snowM); ps.position.set(0, 3.08, RD + .62); ps.rotation.x = .35; OUT.add(ps);
     const lan = new T.Mesh(rbox(.16, .26, .16, .03, 3), new T.MeshBasicMaterial({ color: 0xffd28a, toneMapped: false })); lan.position.set(.95, 2.3, RD + .3); OUT.add(lan);
     glow(OUT, .95, 2.3, RD + .35, 1.4, 0xffb860, .7);
-    const pl = new T.PointLight(0xffb060, 7, 7, 1.6); pl.position.set(.95, 2.2, RD + 1.0); EXTL.add(pl); pl.userData.i = 7; extLights.push(pl);
+    // (v7.02) the lantern's light: lent by the fire's light while we are outside (see LIGHT_ROLES)
     // two warm windows either side of the door (front wall)
     [-2.9, 2.9].forEach((x) => {
       const wg = new T.Mesh(new T.PlaneGeometry(1.2, 1.1), new T.MeshBasicMaterial({ color: 0xffc070, toneMapped: false })); wg.position.set(x, 1.85, RD + .3); OUT.add(wg);
@@ -1446,7 +1685,7 @@ export function create(T, host, O) {
       [[0, .62, 1.45, .14], [0, -.62, 1.55, .16], [-.66, 0, .14, 1.24], [.66, 0, .14, 1.24]].forEach((b) => { const m = new T.Mesh(rbox(b[2], b[3], .2, .04, 3), fm); m.position.set(x + b[0], 1.85 + b[1], RD + .33); OUT.add(m); });
       const sn = new T.Mesh(rbox(1.5, .14, .4, .07, 6), snowM); sn.position.set(x, 1.2, RD + .42); OUT.add(sn);
       glow(OUT, x, 1.85, RD + .5, 2.2, 0xffa850, .45);
-      const l = new T.PointLight(0xffa050, 6, 5, 1.6); l.position.set(x, 1.6, RD + 1.4); EXTL.add(l); l.userData.i = 6; extLights.push(l);
+      // (v7.02) its warm light on the snow: lent by the tree's light / the room's fill while outside (LIGHT_ROLES)
     });
     // string lights along the front eave
     const P = [], C = [], PH = [], lc = [0xff5d5d, 0xffd34d, 0x5dd0ff, 0x7dff8a, 0xff8cf0].map(col);
@@ -1517,9 +1756,32 @@ export function create(T, host, O) {
   key.castShadow = LV[lv][1]; key.shadow.mapSize.set(LV[lv][2] || 1024, LV[lv][2] || 1024);
   Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -5, near: .3, far: 24 }); key.shadow.bias = -.0005; key.shadow.normalBias = .03; key.shadow.radius = 3;
   scene.fog = new T.FogExp2(0x24160f, .03);   // (one fog for the whole visit: only its colour and density change)
-  const moonL = new T.DirectionalLight(0x9db4ff, .7); moonL.position.set(-8, 12, 10); EXTL.add(moonL); moonL.userData.i = .7; extLights.push(moonL);
   // a hidden fill so the room's far corners never go black
   const fill = new T.PointLight(0xffcf9e, 3.2, 12, 1.4); fill.position.set(.4, 3.0, 2.6); ROOM.add(fill);
+  // (v7.02) fewer lights for every pixel: the outdoor lights (the porch lantern, the two lit windows and a second moon)
+  // used to be separate lights, kept in the scene at intensity 0 indoors so the shaders never rebuild - but every
+  // lit pixel of the room still paid for them. Now the same three point lights play both parts: indoors the fire, the
+  // tree and the fill; outdoors the lantern and the two windows. The number of lights never changes (no rebuilds),
+  // the room's pixels light 3 point lights instead of 6, and the moon is the key light itself (one directional, not two).
+  const LIGHT_ROLES = [
+    [() => fireLight, { c: 0xffb060, i: 7, d: 7, k: 1.6, p: [.95, 2.2, RD + 1.0] }],
+    [() => treeLight, { c: 0xffa050, i: 6, d: 5, k: 1.6, p: [-2.9, 1.6, RD + 1.4] }],
+    [() => fill, { c: 0xffa050, i: 6, d: 5, k: 1.6, p: [2.9, 1.6, RD + 1.4] }]
+  ];
+  // k = 1: the outdoor parts, 0: the indoor ones; in between (the walk up to the door) they blend, so the room seen
+  // through the opening door is already warmly lit and nothing pops when we step in
+  const _lc = new T.Color(), _lv = new T.Vector3();
+  function lightRoles(k) {
+    k = +k;
+    LIGHT_ROLES.forEach(([get, o]) => {
+      const l = get(); if (!l) return;
+      if (!l.userData.in) l.userData.in = { c: l.color.getHex(), i: l.intensity, d: l.distance, k: l.decay, p: l.position.clone() };
+      const v = l.userData.in;
+      _lv.set(...o.p); l.parent.worldToLocal(_lv);
+      l.color.set(v.c).lerp(_lc.set(o.c), k); l.intensity = lerp(v.i, o.i, k); l.distance = lerp(v.d, o.d, k); l.decay = lerp(v.k, o.k, k);
+      l.position.copy(v.p).lerp(_lv, k);
+    });
+  }
 
   let DAY = !!O.day;
   function setDay(day) {
@@ -1527,7 +1789,6 @@ export function create(T, host, O) {
     outsideMat.map = VIEW_TEX[DAY ? "d" : "n"] || (VIEW_TEX[DAY ? "d" : "n"] = outsidePic(DAY)); outsideMat.needsUpdate = true;
     skyMat.uniforms.top.value.set(DAY ? 0x5d97d8 : 0x0b1534); skyMat.uniforms.bot.value.set(DAY ? 0xdcebfa : 0x3e5a92);
     OUT.traverse((o) => { if (o.userData.night) o.visible = !DAY; });
-    moonL.userData.i = DAY ? 2.2 : .7; moonL.intensity = OUT.visible ? moonL.userData.i : 0; moonL.color.set(DAY ? 0xfff4e0 : 0x9db4ff);
     VIEW_TEX.light.color.set(DAY ? 0xe8f0ff : 0x8fb0ff); VIEW_TEX.light.intensity = DAY ? 16 : 14;
     shaftMat.color.set(DAY ? 0xfff6e6 : 0x9fbcff); shaftMat.opacity = DAY ? .1 : .14;
     showOut(OUT.visible); dirty = true;
@@ -1536,14 +1797,18 @@ export function create(T, host, O) {
 
   /* ---------------- the camera: viewing spots, smooth moves, gentle look-around ---------------- */
   const VIEWS = {
-    main:      { p: [.55, 2.05, 3.35], t: [-.35, 1.3, -2.6], fov: 50, wide: [-1.2, 1.4, -2.2] },
+    main:      { p: [.55, 2.05, 3.35], t: [-.35, 1.38, -2.6], fov: 52, wide: [-1.2, 1.45, -2.2] },
     tree:      { p: [-1.15, 1.85, .95], t: [-2.6, 1.65, -2.25], fov: 50 },
     fire:      { p: [1.75, 1.55, .9], t: [2.35, 1.35, -3.6], fov: 50 },
     stockings: { p: [2.0, 1.65, -1.1], t: [2.35, 1.4, -3.6], fov: 48 },
     advent:    { p: [.2, 1.95, -.6], t: [.05, 2.05, -4], fov: 48 },
     presents:  { p: [-.4, 1.35, 1.0], t: [-1.9, .45, -1.6], fov: 50 },
     out:       { p: [0, 3.4, 19], t: [0, 2.4, 0], fov: 46 },
-    porch:     { p: [0, 1.75, RD + 2.4], t: [0, 1.5, 0], fov: 52 }
+    porch:     { p: [0, 1.75, RD + 2.4], t: [0, 1.5, 0], fov: 52 },
+    // (v7.02) close-ups used for checking the look (not offered in the page's own buttons)
+    snake:     { p: [1.25, .95, -.55], t: [.2, .28, -2.0], fov: 42 },
+    star:      { p: [-1.2, 2.9, .2], t: [-2.55, 3.55, -2.3], fov: 44 },
+    snakehead: { p: SNAKE.head.toArray().map((v, i) => v + [-.32 * SNAKE.dir.z + .25 * SNAKE.dir.x, .1, .32 * SNAKE.dir.x + .25 * SNAKE.dir.z][i]), t: SNAKE.head.toArray(), fov: 40 }
   };
   const cam = { p: new T.Vector3(...VIEWS.main.p), t: new T.Vector3(...VIEWS.main.t), fov: 50 };
   let tween = null, viewName = "main", look = { yaw: 0, pitch: 0, ty: 0, tp: 0 };
@@ -1624,6 +1889,7 @@ export function create(T, host, O) {
       cam.fov = lerp(tween.from.fov, tween.to.fov, e);
       // the door: swings open as you reach the porch
       doorLeaf.rotation.y = -ease(clamp((e - (tween.path.short ? .05 : .28) ) / .27, 0, 1)) * 1.75;
+      if (OUT.visible) lightRoles(clamp((cam.p.z - RD) / 3, 0, 1));   // (v7.02) the lights turn indoor as we near the door
       if (cam.p.z < RD + .2 && OUT.visible) showOut(false);
     } else {
       cam.p.lerpVectors(tween.from.p, tween.to.p, e); cam.t.lerpVectors(tween.from.t, tween.to.t, e); cam.fov = lerp(tween.from.fov, tween.to.fov, e);
@@ -1836,12 +2102,20 @@ export function create(T, host, O) {
     if (!rm) {
       flames.forEach((f, i) => { f.material.uniforms.t.value = t; f.rotation.y = Math.atan2(camera.position.x - (FIRE.x + f.position.x), camera.position.z - (FIRE.z + f.position.z)); void i; });
       if (sparks) sparks.material.uniforms.t.value = t;
-      fireLight.intensity = 17 + Math.sin(t * 9) * 1.4 + Math.sin(t * 23.7) * .9 + Math.sin(t * 3.1) * 1.2 + (fireLight.userData.boost || 0);
+      if (!OUT.visible || tween) fireLight.intensity = (OUT.visible ? lerp(17, 7, clamp((cam.p.z - RD) / 3, 0, 1)) : 17) + Math.sin(t * 9) * 1.4 + Math.sin(t * 23.7) * .9 + Math.sin(t * 3.1) * 1.2 + (fireLight.userData.boost || 0);
       emberM.color.setRGB(1, .86 + Math.sin(t * 2.3) * .1, .8 + Math.sin(t * 3.7) * .1);
       [snowOut, snowWin, snowWin2].forEach((s) => { s.material.uniforms.t.value = t; });
       bulbMat.uniforms.t.value = t; heroSpark.material.uniforms.t.value = t;
       OUT.children.forEach((o) => { if (o.userData.smoke != null) { const k = ((t * .25 + o.userData.smoke / 6) % 1); o.position.y = RIDGE + 1.3 + k * 4; o.position.x = FIRE.x + Math.sin(t * .5 + k * 3) * .3 + k * .8; o.material.opacity = .28 * (1 - k); o.scale.setScalar(.7 + k * 2.4); } });
-      decoG.children.forEach((o) => { if (o.userData.spin) o.rotation.y = Math.sin(t * .6) * .35; });
+      decoG.children.forEach((o) => { if (o.userData.twinkle) o.material.emissiveIntensity = o.userData.twinkle * (1 + .12 * Math.sin(t * 1.7) + .06 * Math.sin(t * 4.3)); });
+      // (v7.02) the snake: a slow look round, a gentle breath, now and then a flick of the tongue
+      if (SNAKE.headG && inside) {
+        const yaw = .17 * Math.sin(t * .31) + .05 * Math.sin(t * .83), lift = .004 * Math.sin(t * 1.25);
+        SNB.yaw.value = yaw; SNB.lift.value = lift; SNAKE.headG.rotation.y = yaw; SNAKE.headG.position.y = SNB.piv.value.y + lift;
+        const tg = SNAKE.tongue, k = (t - SNAKE.next) / .55;
+        if (k >= 0 && k <= 1) { tg.visible = true; tg.scale.z = Math.max(.001, Math.sin(k * PI)); tg.rotation.z = Math.sin(k * PI * 6) * .25; }
+        else if (k > 1) { tg.visible = false; SNAKE.next = t + 3.5 + ((t * 7.31) % 1) * 5; }
+      }
     } else flames.forEach((f) => { f.material.uniforms.t.value = 1.3; f.rotation.y = Math.atan2(camera.position.x - FIRE.x, camera.position.z - FIRE.z); });
     // hero present's floor light breathes very gently
     renderer.render(scene, camera);
@@ -1959,6 +2233,29 @@ export function create(T, host, O) {
     busy: () => !!tween, quality: () => ({ level: lv, levels: LV.length, pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled, gpu: gpuName, software }), setQuality: setLevel,
     camera: () => ({ p: cam.p.toArray().map((x) => +x.toFixed(2)), t: cam.t.toArray().map((x) => +x.toFixed(2)), fov: cam.fov, inside }),
     hit: hitAt, scene: () => scene,
+    // (v7.02) does the tree's topper fit? Its bounding box against the leader's tip, every roof beam and the ceiling,
+    // plus (for the current camera) the gap on screen between the topper and the nearest cross tie
+    fit() {
+      ROOM.updateMatrixWorld(true);
+      const tb = new T.Box3(), b = new T.Box3(), lead = TREE.base + TREE.h + .03;
+      decoG.traverse((o) => { if (o.userData.topper && (o.isMesh || (o.isSprite && !glows.includes(o)))) { if (o.isSprite) { o.updateMatrixWorld(); const p = new T.Vector3().setFromMatrixPosition(o.matrixWorld); tb.expandByPoint(p.clone().addScalar(-o.scale.x / 2)); tb.expandByPoint(p.clone().addScalar(o.scale.x / 2)); } else tb.union(b.setFromObject(o)); } });
+      if (tb.isEmpty()) return { topper: null };
+      const gap = (A, B) => Math.hypot(Math.max(0, A.min.x - B.max.x, B.min.x - A.max.x), Math.max(0, A.min.y - B.max.y, B.min.y - A.max.y), Math.max(0, A.min.z - B.max.z, B.min.z - A.max.z));
+      let minGap = 1e9, hits = 0;
+      // each beam in its own frame (the rafters are sloped: their world box would be far too big)
+      const inv = new T.Matrix4(), lb = new T.Box3();
+      ARCH.forEach((m) => { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); inv.copy(m.matrixWorld).invert(); lb.makeEmpty();
+        for (let i = 0; i < 8; i++) lb.expandByPoint(v3.set(i & 1 ? tb.max.x : tb.min.x, i & 2 ? tb.max.y : tb.min.y, i & 4 ? tb.max.z : tb.min.z).applyMatrix4(inv));
+        const g = gap(lb, m.geometry.boundingBox); if (g === 0) hits++; minGap = Math.min(minGap, g); });
+      const c = tb.getCenter(new T.Vector3()), ceilY = WALL_H + (1 - Math.abs(c.x) / (RW + .6)) * (RIDGE - WALL_H) - .3;
+      // on screen: the topper's projected box vs the collar ties' projected boxes (px)
+      const rect = (B) => { const r = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < 8; i++) { v3.set(i & 1 ? B.max.x : B.min.x, i & 2 ? B.max.y : B.min.y, i & 4 ? B.max.z : B.min.z).project(camera); const x = (v3.x + 1) / 2 * cw, y = (1 - v3.y) / 2 * ch; r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y); } return r; };
+      const tr = rect(tb); let screenGap = 1e9;
+      ARCH.forEach((m) => { if (Math.abs(m.rotation.z) > .01) return; b.setFromObject(m); if (b.max.x - b.min.x < 2) return; const r = rect(b); const dx = Math.max(0, r[0] - tr[2], tr[0] - r[2]), dy = Math.max(0, r[1] - tr[3], tr[1] - r[3]); screenGap = Math.min(screenGap, Math.hypot(dx, dy)); });
+      const r3 = (v) => +v.toFixed(3);
+      return { topper: { min: tb.min.toArray().map(r3), max: tb.max.toArray().map(r3), size: tb.getSize(new T.Vector3()).toArray().map(r3) }, leaderTip: r3(lead), footBelowTip: r3(lead - tb.min.y),
+        beamHits: hits, gapToBeams: r3(minGap), ceilingAbove: r3(ceilY), gapToCeiling: r3(ceilY - tb.max.y), treeWidth: 2.84, screenGapToTies: Math.round(screenGap) };
+    },
     dispose() { stop(); if (ro) ro.disconnect(); renderer.dispose(); canvas.remove(); }
   };
 }
