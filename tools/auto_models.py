@@ -1661,4 +1661,20 @@ def build(cards, lengths, hab_kind, existing, hab_sec=None):
         a["x"] = "f" + ("l" if "l" in own.get("x", "") else "")
         a["like"] = t  # the living snake it is built like
         out[c["id"]]["auto"] = a
+    apply_review_705(existing, out)
     return out
+
+
+# ===== v7.05 snakes: the species-by-species 3D review (data/3d-review.json) =====
+# Each reviewed species' entry is copied into its model profile as "review" (status, what was checked, its sources and
+# known limits), so the viewer can say how far the model has been checked. Species not in the table are "approximate"
+# (built from their family/genus template; the viewer marks them so). Fossils show no model at all.
+def apply_review_705(existing, out):
+    p = os.path.join(ROOT, "data/3d-review.json")
+    if not os.path.exists(p): return
+    rv = json.load(open(p, encoding="utf-8")).get("species", {})
+    for sid, r in rv.items():
+        prof = existing.get(sid) or out.get(sid)
+        if not prof: continue
+        prof["review"] = {k: r[k] for k in ("status", "date", "checked", "limits") if r.get(k)}
+# ===== end v7.05 snakes =====

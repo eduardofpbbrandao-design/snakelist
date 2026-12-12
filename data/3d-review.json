@@ -1,0 +1,834 @@
+{
+ "about": "SnakeList 3D species review (v7.05). One entry per species checked one by one: what was checked, what was found or changed, the sources, and what is still not right. Every other living species is \"approximate\" (its family/genus body plan; colours from its photo or its group). tools/3d_review.py checks this file and writes the summary; tools/auto_models.py copies status/checked/limits into species/3d/models.json so the viewer knows them (P.review).",
+ "statuses": {
+  "reviewed": "checked against its SnakeList account (cited sources) and reference photo; the AFTER render was looked at beside the photo",
+  "approximate": "built from its family/genus body plan and its photo or group colours; not checked one by one (or checked only against a photo)"
+ },
+ "aspects": [
+  "head-shape",
+  "snout",
+  "eyes",
+  "pupil",
+  "jaw-mouth",
+  "neck",
+  "body-girth",
+  "length",
+  "tail",
+  "rattle",
+  "colours",
+  "pattern-placement",
+  "head-markings",
+  "tail-markings",
+  "belly",
+  "scales",
+  "pose"
+ ],
+ "species": {
+  "crotalus-atrox": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "head-shape",
+    "snout",
+    "neck",
+    "body-girth",
+    "tail",
+    "rattle",
+    "colours",
+    "pattern-placement",
+    "tail-markings",
+    "head-markings"
+   ],
+   "notes": "CHANGED: body 1:20 -> 1:23; head as wide as the body (was 0.86), length:width 1.12, neck half the head width; dusty grey-brown ground with dark speckles, dark diamonds with paler centres and a thin cream edge; the black-and-white rings moved onto the tail itself (they started 6% of the length before the vent, on the full-girth body); 8-segment rattle on a wider tail tip.",
+   "limits": [
+    "diamonds are still more regular than in life",
+    "no juvenile or geographic colour variants"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/crotalus-atrox.json"
+    },
+    {
+     "t": "Western diamondback rattlesnake",
+     "u": "https://en.wikipedia.org/wiki/Western_diamondback_rattlesnake"
+    },
+    {
+     "t": "Crotalus atrox",
+     "u": "https://animaldiversity.org/accounts/Crotalus_atrox/"
+    },
+    {
+     "t": "Western diamondback rattlesnake",
+     "u": "https://www.reptilepark.com.au/about/meet-our-animals/western-diamondback-rattlesnake"
+    },
+    {
+     "t": "SnakeList reference photo by Haplochromis (CC BY-SA 3.0)",
+     "u": "https://commons.wikimedia.org/wiki/File:Crotalus_atrox.jpg"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "bitis-gabonica": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "head-shape",
+    "snout",
+    "neck",
+    "body-girth",
+    "colours",
+    "pattern-placement"
+   ],
+   "notes": "CHANGED: a broad, flat, leaf-shaped head about as wide as the very thick body (was 0.62 of it, a rounded loaf on a neck a third of its width); neck now about half the head width. Pattern (pale dorsal rectangles, dark hourglasses) kept.",
+   "limits": [
+    "head close-up still a little rounded in profile",
+    "the purplish/pink tones of fresh-shed snakes are not modelled"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/bitis-gabonica.json"
+    },
+    {
+     "t": "Gaboon viper",
+     "u": "https://en.wikipedia.org/wiki/Gaboon_viper"
+    },
+    {
+     "t": "Snake with the longest fangs",
+     "u": "https://www.guinnessworldrecords.com/world-records/snake-with-the-longest-fangs"
+    },
+    {
+     "t": "Gaboon viper",
+     "u": "https://www.torontozoo.com/animals/Gaboon%20viper"
+    },
+    {
+     "t": "SnakeList reference photo by Marius Burger (CC0 1.0)",
+     "u": "https://www.inaturalist.org/photos/81367802"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "eryx-colubrinus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "head-shape",
+    "snout",
+    "eyes",
+    "neck",
+    "body-girth",
+    "tail"
+   ],
+   "notes": "CHANGED (sand boa body plan): short blunt head barely wider than the neck (\"small head that is barely wider than the neck\", account), eyes smaller and set higher; it was a long narrow head on a long tapering neck. Orange with dark blotches kept.",
+   "limits": [
+    "reference photo is not shown in SnakeList (licence policy), compared with the account text and earlier sheets"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/eryx-colubrinus.json"
+    },
+    {
+     "t": "Eryx colubrinus",
+     "u": "https://en.wikipedia.org/wiki/Eryx_colubrinus"
+    },
+    {
+     "t": "Kenyan Sand Boa",
+     "u": "https://reptilesmagazine.com/listings/snakes-care-sheets/kenyan-sand-boa/"
+    },
+    {
+     "t": "Kenyan Sand Boa",
+     "u": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/kenyan-sand-boa"
+    },
+    {
+     "t": "SnakeList reference photo by Stephanie Dolrenry (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+     "u": "https://www.inaturalist.org/photos/167386761"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "python-bivittatus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "scales"
+   ],
+   "notes": "CHANGED: blotch fill a mid brown with a distinct black rim on a golden-tan ground (the fill was near-black, so the black edges and the giraffe pattern were lost); less wet gloss.",
+   "limits": [
+    "blotch outlines are rounder and more regular than the interlocking puzzle shapes in life"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/python-bivittatus.json"
+    },
+    {
+     "t": "Burmese python",
+     "u": "https://en.wikipedia.org/wiki/Burmese_python"
+    },
+    {
+     "t": "Invasive Burmese Pythons in Southern Florida",
+     "u": "https://www.usgs.gov/centers/wetland-and-aquatic-research-center/science/invasive-burmese-pythons-southern-florida"
+    },
+    {
+     "t": "Maximum clutch size of an invasive Burmese Python (Python bivittatus) in Florida, USA",
+     "u": "https://pubs.usgs.gov/publication/70241904"
+    },
+    {
+     "t": "SnakeList reference photo by Everglades NPS (Public domain)",
+     "u": "https://commons.wikimedia.org/wiki/File:Burmese_Python_%2813%29%2C_NPSPhoto%2C_R._Cammauf_%289101584016%29.jpg"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "micrurus-tener": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "head-markings"
+   ],
+   "notes": "CHANGED: a narrow yellow ring now follows the black neck ring (it touched the first red ring directly); black flecks on about a third of the red scales, as in the reference photo. Ring order red-yellow-black-yellow-red checked.",
+   "limits": [
+    "ring counts are approximate",
+    "black-tipped red scales are flecks, not exact tips"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/micrurus-tener.json"
+    },
+    {
+     "t": "Micrurus tener",
+     "u": "https://en.wikipedia.org/wiki/Micrurus_tener"
+    },
+    {
+     "t": "Micrurus tener",
+     "u": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=tener"
+    },
+    {
+     "t": "SnakeList reference photo by Nick Loveland (CC0 1.0)",
+     "u": "https://www.inaturalist.org/photos/34216906"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "indotyphlops-braminus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "eyes",
+    "colours",
+    "body-girth",
+    "tail"
+   ],
+   "notes": "CHANGED: the eyes are smaller, fainter dark spots under the ocular scale (\"tiny dots under the scales\", account) - they read as big black domes. Glossy dark brown body and tail spine kept.",
+   "limits": [],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/indotyphlops-braminus.json"
+    },
+    {
+     "t": "Indotyphlops braminus",
+     "u": "https://en.wikipedia.org/wiki/Indotyphlops_braminus"
+    },
+    {
+     "t": "Indotyphlops braminus",
+     "u": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=braminus"
+    },
+    {
+     "t": "SnakeList reference photo by Daniel Pineda Vera (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/1961511"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "hydrophis-platurus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "body-girth",
+    "tail",
+    "colours",
+    "pattern-placement",
+    "head-shape"
+   ],
+   "notes": "KEEP: black back, yellow belly with a sharp line, yellow paddle tail with black spots, long narrow head, compressed body - matches the account and photo.",
+   "limits": [
+    "valvular nostrils are not modelled as separate parts"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/hydrophis-platurus.json"
+    },
+    {
+     "t": "Yellow-bellied sea snake",
+     "u": "https://en.wikipedia.org/wiki/Yellow-bellied_sea_snake"
+    },
+    {
+     "t": "Yellow-bellied sea snake",
+     "u": "https://www.australiangeographic.com.au/?p=241534"
+    },
+    {
+     "t": "Hydrophis platurus (Yellow-bellied Sea Snake)",
+     "u": "https://naturemapr.org/species/9919"
+    },
+    {
+     "t": "SnakeList reference photo by Aloaiza (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/339304315"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "vipera-berus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "head-markings",
+    "head-shape",
+    "neck"
+   ],
+   "notes": "KEEP + group rule: dark zigzag down the back, dark head marks, red eye; the viper rule gives a head ~0.85 of the body width on a neck about half the head width.",
+   "limits": [
+    "the X/V head mark is two lines, simpler than in life",
+    "melanistic and female brown morphs not shown"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/vipera-berus.json"
+    },
+    {
+     "t": "European adder",
+     "u": "https://www.wildlifeonline.me.uk/animals/species/european-adder"
+    },
+    {
+     "t": "Facts about adders",
+     "u": "https://www.livescience.com/54227-adder-facts.html"
+    },
+    {
+     "t": "Adder",
+     "u": "https://www.froglife.org/info-advice/amphibians-and-reptiles/adder/"
+    },
+    {
+     "t": "SnakeList reference photo by Johan Kjær Prehn (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/261912341"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "pantherophis-guttatus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "head-shape"
+   ],
+   "notes": "KEEP: orange ground with black-edged red saddles; unchanged (checked earlier against its photo, still matches).",
+   "limits": [
+    "belly checkerboard not checked in this pass"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/pantherophis-guttatus.json"
+    },
+    {
+     "t": "Pantherophis guttatus",
+     "u": "https://animaldiversity.org/accounts/Pantherophis_guttatus/"
+    },
+    {
+     "t": "Corn Snake",
+     "u": "https://a-z-animals.com/animals/corn-snake/"
+    },
+    {
+     "t": "Corn snakes: morphs, colors and other facts",
+     "u": "https://www.livescience.com/44008-corn-snakes.html"
+    },
+    {
+     "t": "SnakeList reference photo by evangrimes (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/127094328"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "lampropeltis-triangulum": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "head-markings"
+   ],
+   "notes": "KEEP: grey-tan ground with dark-edged reddish-brown blotches and the pale Y/V mark on the head, as the account describes.",
+   "limits": [],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/lampropeltis-triangulum.json"
+    },
+    {
+     "t": "Eastern Milksnake",
+     "u": "https://thecanadianencyclopedia.ca/en/article/eastern-milksnake"
+    },
+    {
+     "t": "Eastern Milksnake",
+     "u": "https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/reptiles-amphibians/eastern-milksnake.html"
+    },
+    {
+     "t": "Lampropeltis triangulum (Kansas)",
+     "u": "https://cnah.org/cnah/kansas/species/lampropeltis-triangulum"
+    },
+    {
+     "t": "SnakeList reference photo by Matt Felperin (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/460696073"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "natrix-natrix": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "head-markings"
+   ],
+   "notes": "KEEP: olive body, pale yellow collar with a black crescent behind it, dark flank bars.",
+   "limits": [
+    "reference photo not shown in SnakeList (licence policy)"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/natrix-natrix.json"
+    },
+    {
+     "t": "Grass snake",
+     "u": "https://en.wikipedia.org/wiki/Grass_snake"
+    },
+    {
+     "t": "Hybridization patterns in two contact zones of grass snakes reveal a new Central European snake species",
+     "u": "https://doaj.org/article/95052888d5864715b56b0e64048a685a"
+    },
+    {
+     "t": "Barred grass snake",
+     "u": "https://www.wildlifeonline.me.uk/animals/species/barred-grass-snake"
+    },
+    {
+     "t": "SnakeList reference photo by Andreas Eichler (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+     "u": "https://www.inaturalist.org/photos/349334990"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "dendroaspis-polylepis": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "head-shape",
+    "body-girth",
+    "tail",
+    "colours"
+   ],
+   "notes": "KEEP: long slender grey-olive body, coffin-shaped head, long whip tail.",
+   "limits": [
+    "blue-black mouth lining seen only with the mouth open"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/dendroaspis-polylepis.json"
+    },
+    {
+     "t": "Black mamba (Animal of the week)",
+     "u": "https://www.sanbi.org/animal-of-the-week/black-mamba/"
+    },
+    {
+     "t": "Dendroaspis polylepis",
+     "u": "https://animaldiversity.org/accounts/Dendroaspis_polylepis/"
+    },
+    {
+     "t": "Black mamba",
+     "u": "https://www.stlzoo.org/animals/reptiles/snakes/black-mamba"
+    },
+    {
+     "t": "SnakeList reference photo by Marius Burger (CC0 1.0)",
+     "u": "https://www.inaturalist.org/photos/189495916"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "oxyuranus-microlepidotus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "head-shape",
+    "colours"
+   ],
+   "notes": "KEEP: brown body with a darker glossy head (winter colouring).",
+   "limits": [
+    "seasonal colour change not shown",
+    "reference photo not shown in SnakeList (licence policy)"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/oxyuranus-microlepidotus.json"
+    },
+    {
+     "t": "Inland Taipan",
+     "u": "https://australian.museum/learn/animals/reptiles/inland-taipan/"
+    },
+    {
+     "t": "Inland Taipan",
+     "u": "https://cdn.taronga.org.au/animals/inland-taipan"
+    },
+    {
+     "t": "Inland Taipan",
+     "u": "https://www.billabongsanctuary.com.au/?p=2602"
+    },
+    {
+     "t": "SnakeList reference photo by XLerate (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+     "u": "https://www.inaturalist.org/photos/61170526"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "opheodrys-aestivus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "body-girth",
+    "tail",
+    "colours",
+    "scales"
+   ],
+   "notes": "KEEP: very slender, plain bright green above, pale below, long tail, keeled scales.",
+   "limits": [
+    "reference photo not shown in SnakeList (licence policy)"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/opheodrys-aestivus.json"
+    },
+    {
+     "t": "Opheodrys aestivus (Rough Greensnake)",
+     "u": "https://animaldiversity.org/accounts/Opheodrys_aestivus/"
+    },
+    {
+     "t": "Rough Greensnake (Florida Snake ID Guide)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-snake-id/snake/rough-greensnake/"
+    },
+    {
+     "t": "Northern Rough Greensnake",
+     "u": "https://mdc.mo.gov/discover-nature/field-guide/rough-greensnake"
+    },
+    {
+     "t": "SnakeList reference photo by Judy Gallagher (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+     "u": "https://www.inaturalist.org/photos/319528599"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "epicrates-cenchria": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "head-markings",
+    "scales"
+   ],
+   "notes": "KEEP: orange-brown with dark rings with paler centres along the back, dark flank spots, head stripes, iridescent sheen.",
+   "limits": [],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/epicrates-cenchria.json"
+    },
+    {
+     "t": "Epicrates cenchria (Rainbow Boa)",
+     "u": "https://animaldiversity.org/accounts/Epicrates_cenchria/"
+    },
+    {
+     "t": "Brazilian Rainbow Boa",
+     "u": "https://seaworld.org/animals/facts/reptiles/brazilian-rainbow-boa"
+    },
+    {
+     "t": "Brazilian Rainbow Boa",
+     "u": "https://www.lincolnzoo.org/animals/reptiles-and-amphibians/brazilian-rainbow-boa.html"
+    },
+    {
+     "t": "SnakeList reference photo by Vincent A. Vos (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/11223624"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "ophiophagus-hannah": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "pose",
+    "colours",
+    "pattern-placement",
+    "head-shape"
+   ],
+   "notes": "KEEP: raised front with a narrow hood, olive-black with pale crossbands converging toward the head.",
+   "limits": [
+    "regional colour forms (pale olive, bronze) not shown"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/ophiophagus-hannah.json"
+    },
+    {
+     "t": "Ophiophagus hannah",
+     "u": "https://animaldiversity.org/accounts/Ophiophagus_hannah/"
+    },
+    {
+     "t": "King cobra",
+     "u": "https://www.nationalgeographic.com/animals/reptiles/facts/king-cobra"
+    },
+    {
+     "t": "King cobra factsheet",
+     "u": "https://ypte.org.uk/factsheets/cobra-king/overview"
+    },
+    {
+     "t": "SnakeList reference photo by Max Tibby (CC0 1.0)",
+     "u": "https://www.inaturalist.org/photos/752123899"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "naja-kaouthia": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "pose",
+    "head-markings",
+    "colours"
+   ],
+   "notes": "KEEP: hood spread in the raised pose with the O-shaped mark on its back.",
+   "limits": [
+    "cross-banded and dark morphs not shown"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/naja-kaouthia.json"
+    },
+    {
+     "t": "Monocled cobra",
+     "u": "https://en.wikipedia.org/wiki/Monocled_cobra"
+    },
+    {
+     "t": "Naja kaouthia",
+     "u": "https://reptile-database.reptarium.cz/species?genus=Naja&species=kaouthia"
+    },
+    {
+     "t": "SnakeList reference photo by Charles J. Sharp (CC BY-SA 4.0)",
+     "u": "https://commons.wikimedia.org/wiki/File:Monocled_cobra_(Naja_kaouthia)_Bach_Ma_2.jpg"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "morelia-viridis": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "pose",
+    "colours",
+    "pattern-placement"
+   ],
+   "notes": "KEEP: bright green with scattered white dorsal scales, coils looped over a branch.",
+   "limits": [
+    "yellow/red juveniles not shown"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/morelia-viridis.json"
+    },
+    {
+     "t": "Green tree python",
+     "u": "https://en.wikipedia.org/wiki/Green_tree_python"
+    },
+    {
+     "t": "Morelia viridis (Green Tree Python)",
+     "u": "https://animaldiversity.org/accounts/Morelia_viridis/"
+    },
+    {
+     "t": "Green Tree Python",
+     "u": "https://www.reptilepark.com.au/about/meet-our-animals/green-tree-python"
+    },
+    {
+     "t": "SnakeList reference photo by Bryce Watts-Parker (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/435259669"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "corallus-caninus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "pose",
+    "colours",
+    "pattern-placement"
+   ],
+   "notes": "KEEP: green with white crossbars from a white line along the back, coiled on a branch.",
+   "limits": [
+    "red-orange newborns not shown"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/corallus-caninus.json"
+    },
+    {
+     "t": "Emerald tree boa",
+     "u": "https://en.wikipedia.org/wiki/Emerald_tree_boa"
+    },
+    {
+     "t": "Corallus batesii",
+     "u": "https://en.wikipedia.org/wiki/Corallus_batesii"
+    },
+    {
+     "t": "Corallus caninus (Emerald Tree Boa)",
+     "u": "https://animaldiversity.org/accounts/Corallus_caninus/"
+    },
+    {
+     "t": "SnakeList reference photo by eloise kerroux (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/observations/138380737"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "oxybelis-fulgidus": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "head-shape",
+    "snout",
+    "body-girth",
+    "tail",
+    "colours"
+   ],
+   "notes": "KEEP: very thin, long pointed head, long tail, green.",
+   "limits": [],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/oxybelis-fulgidus.json"
+    },
+    {
+     "t": "Oxybelis fulgidus",
+     "u": "https://en.wikipedia.org/wiki/Oxybelis_fulgidus"
+    },
+    {
+     "t": "Oxybelis fulgidus",
+     "u": "https://reptile-database.reptarium.cz/species?genus=Oxybelis&species=fulgidus"
+    },
+    {
+     "t": "SnakeList reference photo by Ricard Busquets Reverte (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/116719977"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "ahaetulla-prasina": {
+   "status": "reviewed",
+   "date": "2026-12-12",
+   "checked": [
+    "head-shape",
+    "snout",
+    "pupil",
+    "body-girth",
+    "colours"
+   ],
+   "notes": "KEEP: extremely slender, long pointed snout, horizontal keyhole pupil, bright green.",
+   "limits": [
+    "brown/yellow morphs not shown",
+    "reference photo not shown in SnakeList (licence policy)"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification section)",
+     "u": "data/species-info/ahaetulla-prasina.json"
+    },
+    {
+     "t": "Ahaetulla prasina",
+     "u": "https://en.wikipedia.org/wiki/Ahaetulla_prasina"
+    },
+    {
+     "t": "Ahaetulla prasina",
+     "u": "https://reptile-database.reptarium.cz/species?genus=Ahaetulla&species=prasina"
+    },
+    {
+     "t": "SnakeList reference photo by Eric Lopes (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+     "u": "https://www.inaturalist.org/observations/155876942"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "bothriechis-schlegelii": {
+   "status": "approximate",
+   "date": "2026-12-12",
+   "checked": [
+    "body-girth",
+    "colours"
+   ],
+   "notes": "CHANGED by the tree-viper rule: slimmer body (1:27). No SnakeList account yet, so its colours (olive-green morph) are checked only against its photo.",
+   "limits": [
+    "eyelash scales small",
+    "many colour morphs (yellow, green, brown, pink) - one shown"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList reference photo by Daniel Mesa (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/84758579"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "hydrophis-melanocephalus": {
+   "status": "approximate",
+   "date": "2026-12-12",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "head-shape",
+    "body-girth"
+   ],
+   "notes": "CHANGED: black head and black rings on a pale grey-yellow body (the generated model was black all over), small head on a thin neck and forebody (microcephalic sea snake rule). Checked only against its SnakeList photo - no account yet.",
+   "limits": [
+    "no species account; one photo"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList reference photo by 林正文 (CC BY 4.0)",
+     "u": "https://www.inaturalist.org/photos/695740242"
+    }
+   ],
+   "evidence": "docs/evidence/3dsnakes-v705/"
+  }
+ },
+ "summary": {
+  "total": 4273,
+  "approximate": 4083,
+  "no model (fossil)": 169,
+  "reviewed": 21
+ }
+}
