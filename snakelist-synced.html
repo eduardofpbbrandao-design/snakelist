@@ -35,7 +35,9 @@
       "#sl-slowconn button{all:unset;box-sizing:border-box;flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#f1f7ec}" +
       "#sl-slowconn button:hover{background:rgba(255,255,255,.12)}#sl-slowconn button:focus-visible{outline:2px solid #9be08f;outline-offset:1px}" +
       "@media (prefers-reduced-motion: reduce){#sl-slowconn{animation:none;transition:none}}html.sl-calm #sl-slowconn{animation:none;transition:none}" +
-      "@media print{#sl-slowconn{display:none}}";
+      "@media print{#sl-slowconn{display:none}}" +
+      // v7.05: never on top of the opening's wall of photos / glide (from the very frame the wall starts - the JS below may be late on a busy phone)
+      "body:has(#intro:not(.intro-hold):not(.intro-gone):not([hidden])) #sl-slowconn{visibility:hidden!important}";
     (D.head || D.documentElement).appendChild(s);
   }
   // a control (button, link, field) under the notice's area?
@@ -84,8 +86,15 @@
       return ms < 4000 && sz / Math.max(ms, 1) > 300;                // arrived in under 4 s at > ~300 KB/s
     } catch (e) { return false; }
   }
+  // v7.05 audit (Eduardo, 12 Dec: "never interrupt the opening"): while the opening itself plays (its film clip or the wall of
+  // photos is on screen, until its photo screen has settled) the notice is not shown on top of it. It may show during the plain
+  // "Loading SnakeList..." wait before that; it leaves as soon as the opening starts, and a notice that comes due while the opening
+  // plays waits for its end (and is then shown only if the page is still loading).
+  function playing() { var m = W.SL_INTRO_TL && W.SL_INTRO_TL.marks; return !!(m && (m["clip-shown"] || m["in"]) && !m["done"] && !W.__introDone); }
+  var waitIntro = false;
   function show(kind) {
     if (el || done || ss()) return;
+    if (playing()) { if (!waitIntro) { waitIntro = true; D.addEventListener("sl-intro-done", function () { if (kind === "offline" ? !navigator.onLine : !loaded()) show(kind); }, { once: true }); } return; }
     if (D.hidden) { D.addEventListener("visibilitychange", function v() { if (D.hidden) return; D.removeEventListener("visibilitychange", v); if (kind === "offline" ? !navigator.onLine : !loaded()) show(kind); }); return; }
     ss(true); css(); why = kind; shownAt = t();
     var off = kind === "offline";
@@ -98,6 +107,7 @@
     el.querySelector("button").addEventListener("click", function () { hide(true); });
     (D.body || D.documentElement).appendChild(el);
     place(); tick = setInterval(function () { requestAnimationFrame(place); }, 1000); W.addEventListener("resize", function () { gap = null; });
+    timers.push(setInterval(function () { if (playing()) hide(); }, 200));   // (v7.05: the opening has started - out of its way)
     if (off) { W.addEventListener("online", function () { hide(); }, { once: true }); later(hide, 10000); }
     else { if (loaded()) onLoad(); later(hide, 45000); }   // never stays for ever, even if something never finishes loading
   }
