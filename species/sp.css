@@ -505,3 +505,5 @@ body.sp-fg .sp-sec p,body.sp-fg .sp-sec .sp-rcg,body.sp-fg .sp-sec .sp-sim,body.
 }
 /* Text size Large / Extra Large (R61) */
 @media (min-width:900px){html.sl-ts-up body.sp-fg .fg-hero .sp-photo figcaption{max-width:min(340px,calc(100% - 24px))}}
+
+.sp-mapbar{flex-wrap:nowrap;align-items:flex-start}.sp-mapbar .sp-legend{flex:1 1 auto;min-width:0}.sp-mapbar .sp-all{flex:none}@media (max-width:640px){.sp-mapbar{flex-wrap:wrap}.sp-mapbar .sp-legend{order:2;flex-basis:100%}.sp-mapbar .sp-all{order:1}}

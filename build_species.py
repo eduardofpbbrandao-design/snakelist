@@ -530,7 +530,14 @@ def build(app):
     # in the space to the right of the name card instead of sliding under it
     TS_CSS = ("/* Text size Large / Extra Large (R61) */\n"
               "@media (min-width:900px){html.sl-ts-up body.sp-fg .fg-hero .sp-photo figcaption{max-width:min(340px,calc(100% - 24px))}}\n")
-    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS)
+    # v7.01 (12 Dec 2026, Eduardo: "when clicking See states ... it should keep those buttons in the same place instead of
+    # putting them underneath the lighter explanation") Show states / See cities stay put: on wide screens the legend can grow
+    # (the "Lighter: fewer ... darker: more" key) only inside its own column; on phones the buttons come first, right under
+    # the map, so nothing added to the legend can push them down. Last in sp.css.
+    MAPBAR_CSS = ("\n.sp-mapbar{flex-wrap:nowrap;align-items:flex-start}.sp-mapbar .sp-legend{flex:1 1 auto;min-width:0}"
+                  ".sp-mapbar .sp-all{flex:none}@media (max-width:640px){.sp-mapbar{flex-wrap:wrap}"
+                  ".sp-mapbar .sp-legend{order:2;flex-basis:100%}.sp-mapbar .sp-all{order:1}}\n")
+    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS)
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS)
     open(OUT + "/sv.css", "w").write(SV_CSS)  # v6.98 species page layout (cards + contents list)
     open(OUT + "/sv.js", "w").write(SV_JS)
