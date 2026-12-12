@@ -1,0 +1,297 @@
+{
+  "_about": "Source of the Habitat Explorer on All About Snakes (chapter 'Where snakes live'). tools/build_about_snakes.py checks every species, family, photo and source here and writes about-snakes/habitat-explorer.json, which about-snakes/habitat-explorer.js loads when the chapter comes near the screen. Text may use [[ref:key]] (a numbered source in the page's Sources list) and [[sp:id]]. 'species' = hand-picked examples [id, what helps it live here]; a species can be in several habitats and the explorer shows them all. 'map' = the habitat name the app's Map > Habitats layer uses (?hab=...). Photos: about-snakes/habitats/<key>.jpg, credits in 'photo'.",
+  "habitats": [
+    {
+      "key": "rainforest", "name": "Tropical rainforest", "group": "Forests",
+      "lead": "Warm, wet forests near the equator with no cold season. Snakes live at every level, from the leaf litter to the top of the canopy, and snake diversity is highest in warm tropical forests.[[ref:roll2017]]",
+      "climate": "Warm all year, with heavy rain in most months. Because there is no winter, many snakes can feed and breed all year round.",
+      "ecology": "Several layers &mdash; forest floor, understorey and canopy &mdash; each with its own prey: frogs, lizards, birds, bats, small mammals and other snakes.",
+      "adapt": ["Green or leaf-brown camouflage", "Slender bodies and prehensile tails for climbing", "Heat-sensing pits (pitvipers, many boas and pythons) for finding warm prey in the dark[[ref:gracheva2010]]", "Gliding between trees in flying snakes[[ref:socha2002]]"],
+      "families": ["Colubridae", "Dipsadidae", "Boidae", "Pythonidae", "Viperidae", "Elapidae"],
+      "map": [["Tropical Rainforest", "Tropical rainforest"]],
+      "species": [
+        ["corallus-caninus", "Rests coiled over a branch. Its prehensile tail anchors it while it strikes at birds and mammals, which it finds with heat pits along its lips."],
+        ["bothriechis-schlegelii", "Waits in shrubs and palms for frogs, lizards and birds, using the heat pit between eye and nostril. Its colour varies from green to bright yellow."],
+        ["atheris-squamigera", "A tree viper of African forests with a prehensile tail and rough, keeled scales."],
+        ["imantodes-cenchoa", "Very thin and light, so it can stretch across wide gaps between branches. It hunts sleeping lizards at night."],
+        ["chrysopelea-paradisi", "Launches from a branch, flattens its body and glides to another tree.[[ref:socha2002]]"],
+        ["trimeresurus-albolabris", "A green pitviper of Asian forests, often in bushes and low trees, even in gardens."]
+      ]
+    },
+    {
+      "key": "temperate", "name": "Temperate forest", "group": "Forests",
+      "lead": "Forests with warm summers and cold winters. Snakes are active for only part of the year and spend the winter sheltering below the frost line, often in rock crevices or old burrows.",
+      "climate": "Four seasons, with cold, often freezing winters. Snakes become inactive in winter (brumation) and need frost-free shelters; some share communal dens.",
+      "ecology": "Sunny edges, clearings and rocky slopes are important for basking. Leaf litter, logs and stone walls give cover; prey includes rodents, birds, frogs, slugs and earthworms.",
+      "adapt": ["Basking to warm up after cool nights[[ref:peterson1993]]", "Winter dormancy in frost-free dens", "Live birth in many cool-climate species: the young develop inside the mother, who can bask to keep them warm[[ref:shine2003]]", "Dark colours and patterns that blend into the forest floor"],
+      "families": ["Colubridae", "Viperidae"],
+      "map": [["Temperate Deciduous Forest", "Temperate deciduous forest"]],
+      "species": [
+        ["vipera-berus", "Lives further north than any other snake, past the Arctic Circle in Scandinavia, and gives birth to live young."],
+        ["coronella-austriaca", "A secretive snake of sunny heaths and woodland edges. It constricts lizards and gives birth to live young."],
+        ["crotalus-horridus", "Spends the winter in rocky communal dens on wooded hillsides and ambushes rodents beside fallen logs."],
+        ["zamenis-longissimus", "A strong climber of warm, open woods, often found in old walls and hollow trees."],
+        ["pantherophis-alleghaniensis", "Climbs straight up tree trunks by catching the bark with the sharp edges of its belly scales."],
+        ["storeria-dekayi", "A small snake of leaf litter that eats slugs and earthworms; common even in city parks."]
+      ]
+    },
+    {
+      "key": "desert", "name": "Desert", "group": "Open & dry",
+      "lead": "Dry places with little rain, hot days and often cold nights. Many desert snakes are active at dusk and at night and spend the hottest hours underground.",
+      "climate": "Very little rain (deserts are often defined as getting less than about 250 mm a year), strong sun and big swings in temperature between day and night. The ground can be sand, gravel or bare rock.",
+      "ecology": "Prey is scattered: lizards, rodents and insects. Burrows, rocks and the roots of shrubs are the only shade.",
+      "adapt": ["Sidewinding across loose sand[[ref:jayne2020]]", "Burying in sand with only the eyes showing", "Horn-like scales over the eyes in some vipers", "Night activity and burrows to avoid heat and save water[[ref:peterson1993]]", "Smooth scales and shovel-shaped snouts in sand-swimmers"],
+      "families": ["Viperidae", "Colubridae", "Boidae", "Psammophiidae", "Elapidae"],
+      "map": [["Desert", "Desert"]],
+      "species": [
+        ["cerastes-cerastes", "Sidewinds over sand and shuffles itself under it to wait for prey. Many have a pointed horn above each eye."],
+        ["eryx-jaculus", "A sand boa: small eyes, a blunt head and a short tail for burrowing in loose sand and soil."],
+        ["echis-pyramidum", "Rubs its saw-edged side scales together to make a loud rasping warning instead of hissing."],
+        ["lichanura-trivirgata", "A slow, secretive boa of rocky deserts, active mostly at dusk and at night."],
+        ["rhinocheilus-lecontei", "A night-active burrower of deserts and dry grassland with a pointed snout for digging."],
+        ["crotalus-scutulatus", "A rattlesnake of open desert flats and scrub; it hunts mainly rodents at night."]
+      ]
+    },
+    {
+      "key": "savanna", "name": "Savanna", "group": "Open & dry",
+      "lead": "Tropical grassland with scattered trees, a long dry season and a rainy season. Snakes shelter in termite mounds, burrows and hollow trees.",
+      "climate": "Warm all year. Most rain falls in one wet season, and grass fires are common in the dry season.",
+      "ecology": "Plenty of rodents, birds and lizards. Termite mounds and old burrows give shelter from heat and fire.",
+      "adapt": ["Speed and keen eyesight in day-active hunters", "Termite mounds and burrows as shelter", "Spitting venom as a defence in some cobras[[ref:kazandjian2021]]", "Inactivity during the hottest, driest months"],
+      "families": ["Elapidae", "Viperidae", "Psammophiidae", "Colubridae", "Pythonidae", "Lamprophiidae"],
+      "map": [["Savanna", "Savanna"]],
+      "species": [
+        ["dendroaspis-polylepis", "Active by day in open woodland and savanna, and often shelters in termite mounds and hollow trees."],
+        ["python-sebae", "Africa's largest snake. It lives in savanna and woodland, usually near water."],
+        ["naja-nigricollis", "Can spray venom towards the eyes of an attacker from a distance; the venom causes intense pain.[[ref:kazandjian2021]]"],
+        ["dispholidus-typus", "A tree snake of savanna woodland with large eyes for spotting moving prey; its fangs are at the back of the mouth."],
+        ["echis-ocellatus", "A small, night-active viper of dry savanna that rasps its saw-edged scales as a warning."],
+        ["psammophis-subtaeniatus", "A fast, slender sand snake that chases lizards by day."]
+      ]
+    },
+    {
+      "key": "grassland", "name": "Grassland", "group": "Open & dry",
+      "lead": "Open grass with few trees: prairies, steppes and meadows. Snakes hunt rodents in their burrows and rely on the grass for cover.",
+      "climate": "Too dry for forest but wetter than desert. Temperate grasslands have hot summers and cold winters.",
+      "ecology": "Burrowing mammals such as ground squirrels and gophers are common prey, and their burrows become snake shelters and winter dens.",
+      "adapt": ["Using rodent burrows for shelter and winter dens", "Hunting prey inside burrows", "Brown or green colours that match grass", "Loud hissing and bluffing displays"],
+      "families": ["Colubridae", "Viperidae"],
+      "map": [["Grassland", "Grassland"]],
+      "species": [
+        ["pituophis-catenifer", "Digs and hunts pocket gophers in their tunnels, and hisses loudly when threatened."],
+        ["crotalus-viridis", "Spends the winter in communal dens and hunts ground squirrels and prairie dogs."],
+        ["heterodon-nasicus", "Digs with its upturned snout, and plays dead if bluffing does not work."],
+        ["opheodrys-vernalis", "Bright green and hidden among grass stems; it eats insects and spiders."]
+      ]
+    },
+    {
+      "key": "wetland", "name": "Wetland", "group": "Water",
+      "lead": "Marshes, swamps and floodplains, where shallow water and plants meet. Fish, frogs and other prey are plentiful.",
+      "climate": "Waterlogged ground, often flooding in the wet season. Wetlands occur from the tropics to cool temperate regions.",
+      "ecology": "Dense plants give cover; water snakes hunt fish, frogs, tadpoles and salamanders, and big snakes ambush animals that come to drink.",
+      "adapt": ["Eyes and nostrils on top of the head", "Strong swimming by side-to-side waves of the body", "Diets of fish, frogs and aquatic salamanders", "Warning displays such as mouth-gaping"],
+      "families": ["Colubridae", "Boidae", "Viperidae", "Homalopsidae", "Dipsadidae"],
+      "map": [["Wetlands", "Wetlands"]],
+      "species": [
+        ["eunectes-murinus", "Spends much of its life in shallow water, which helps support its great weight; eyes and nostrils sit on top of the head."],
+        ["agkistrodon-piscivorus", "A semi-aquatic pitviper that opens its white-lined mouth as a warning."],
+        ["nerodia-fasciata", "Hunts fish and frogs in marshes and swamps, and gives birth to live young."],
+        ["farancia-abacura", "Lives in swamps and eats mainly large aquatic salamanders (amphiumas and sirens)."],
+        ["natrix-helvetica", "Swims well and eats frogs, toads and fish. When caught it may play dead."]
+      ]
+    },
+    {
+      "key": "river", "name": "River", "group": "Water",
+      "lead": "Flowing water, from small streams to great rivers. River snakes swim against currents and hunt among rocks, roots and banks.",
+      "climate": "Depends on the region; currents, changing water levels and floods are what river snakes must cope with.",
+      "ecology": "Fish, crayfish, frogs and tadpoles are the main prey. Branches over the water and rocky banks are used for basking.",
+      "adapt": ["Strong, muscular bodies for swimming in currents", "Nostrils that can close underwater in some", "Backward-pointing teeth for holding slippery fish", "Basking on branches over the water"],
+      "families": ["Colubridae", "Homalopsidae", "Boidae", "Acrochordidae"],
+      "map": [["Rivers", "Rivers"]],
+      "species": [
+        ["nerodia-sipedon", "Basks on branches over streams and dives for fish and frogs."],
+        ["regina-septemvittata", "Lives in clean, rocky streams and eats almost only crayfish that have just moulted and are still soft."],
+        ["natrix-maura", "Hunts fish in rivers and ponds; when threatened it flattens its head and copies a viper."],
+        ["eunectes-murinus", "Slow rivers and flooded forest are home to the green anaconda as well as swamps."]
+      ]
+    },
+    {
+      "key": "lake", "name": "Lake", "group": "Water",
+      "lead": "Still fresh water. Few snakes live only in lakes, but many water snakes hunt along lake shores, in reed beds and in the shallows.",
+      "climate": "Calm water that warms up near the shore; in cold regions lakes freeze over in winter and snakes hibernate on land.",
+      "ecology": "Fish and amphibians gather in the warm shallows and reeds, where water snakes hunt.",
+      "adapt": ["Waiting motionless among water plants", "Sensing water movements", "Eyes and nostrils on top of the head", "Swimming with side-to-side waves of the body"],
+      "families": ["Colubridae", "Homalopsidae", "Viperidae"],
+      "map": [["Lakes", "Lakes"]],
+      "species": [
+        ["erpeton-tentaculatum", "Waits motionless in still water. It startles fish so they flee straight into its mouth, and its two tentacles sense water movements.[[ref:catania2009]]"],
+        ["natrix-helvetica", "Hunts frogs and fish along lake shores and ponds, often swimming across open water."],
+        ["nerodia-sipedon", "Hunts in the shallows of lakes and ponds as well as streams."],
+        ["agkistrodon-piscivorus", "Found along lake edges, ponds and cypress swamps in the south-eastern United States."]
+      ]
+    },
+    {
+      "key": "marine", "name": "Marine", "group": "Water",
+      "lead": "Warm seas of the Indian and Pacific Oceans. Sea snakes are elapids, related to cobras, and most never come ashore. No sea snakes live in the Atlantic.[[ref:heatwole1999]]",
+      "climate": "Warm tropical and subtropical sea water: coral reefs, mangroves, estuaries and the open ocean.",
+      "ecology": "Reef sea snakes probe crevices for fish and eels; a few eat only fish eggs. The yellow-bellied sea snake drifts in the open ocean.",
+      "adapt": ["Paddle-shaped tails", "Nostrils on top of the snout that close with valves", "A salt gland under the tongue that removes extra salt[[ref:heatwole1999]]", "Long dives, with some oxygen taken in through the skin[[ref:heatwole1999]]", "Drinking fresh water from rain that floats on the sea surface[[ref:lillywhite2019]]"],
+      "families": ["Elapidae", "Acrochordidae", "Homalopsidae"],
+      "map": [["Shallow Coastal Waters", "Shallow coastal waters"], ["Coral Reefs", "Coral reefs"]],
+      "species": [
+        ["hydrophis-platurus", "Lives in the open ocean, drifting along slicks where small fish gather; the most widespread sea snake."],
+        ["aipysurus-laevis", "A reef hunter that probes crevices for fish. Its tail can sense light.[[ref:zimmerman1990]]"],
+        ["emydocephalus-annulatus", "Eats only fish eggs, scraped from nests on the reef."],
+        ["laticauda-laticaudata", "Sea kraits hunt eels on reefs but come ashore to rest, digest and lay eggs."],
+        ["acrochordus-granulatus", "Baggy, rough skin helps it grip slippery fish; it lives in mangroves and coastal waters."]
+      ]
+    },
+    {
+      "key": "mountain", "name": "Mountain", "group": "Open & dry",
+      "lead": "High, cool slopes where summers are short. Mountain snakes are often small, dark and live-bearing, and are inactive for much of the year.",
+      "climate": "Air gets colder with height (on average about 6.5 &deg;C cooler for every 1,000 m). Strong sunshine by day, cold nights and a short active season.",
+      "ecology": "Meadows, scree and forest edges give basking spots; prey includes small mammals, lizards and frogs.",
+      "adapt": ["Live birth, so the young develop in the mother's warmed body[[ref:shine2003]]", "Dark colours that warm up quickly in sunshine", "Basking whenever the sun comes out[[ref:peterson1993]]", "A long winter dormancy"],
+      "families": ["Viperidae", "Colubridae", "Boidae"],
+      "map": [["Mountain Slopes", "Mountain slopes"]],
+      "species": [
+        ["gloydius-himalayanus", "Has been reported at almost 4,900 m in the Himalayas, higher than any other snake.[[ref:whitaker2004]]"],
+        ["vipera-berus", "Reaches high into the Alps and other European mountains as well as the far north."],
+        ["montivipera-xanthina", "A viper of rocky mountain slopes in Turkey and nearby Greek islands."],
+        ["crotalus-pricei", "A small rattlesnake of high, cool mountain 'sky islands' in Arizona and Mexico."],
+        ["charina-bottae", "Copes with cool temperatures better than most snakes; often found under logs in mountain forests."]
+      ]
+    },
+    {
+      "key": "rocky", "name": "Rocky places", "group": "Open & dry",
+      "lead": "Cliffs, boulder fields, outcrops and scree. Cracks give shelter from heat, cold and predators, and lizards and rodents are common prey.",
+      "climate": "Rock heats up quickly in the sun and stays warm into the evening, while deep crevices stay cool and frost-free.",
+      "ecology": "Crevices are used for hiding, egg-laying and winter dens; ambush hunters wait at rock edges for lizards and rodents.",
+      "adapt": ["Squeezing into narrow crevices", "Colours and speckles that match the local rock", "Deep crevices as winter dens", "Ambush hunting from rock edges"],
+      "families": ["Viperidae", "Colubridae", "Boidae"],
+      "map": [["Rocky Outcrops", "Rocky outcrops"]],
+      "species": [
+        ["crotalus-lepidus", "Its colours often match the local rock, from grey limestone to pinkish granite."],
+        ["vipera-ammodytes", "Basks on sunny rocky slopes and old stone walls in south-eastern Europe."],
+        ["lampropeltis-alterna", "A secretive, night-active kingsnake of rocky hills in the Chihuahuan Desert."],
+        ["pseudocerastes-urarachnoides", "Lives on rocky slopes and waves its spider-like tail tip to lure birds within reach.[[ref:fathinia2015]]"],
+        ["crotalus-mitchellii", "A rattlesnake of rocky desert hillsides whose speckles blend with granite."]
+      ]
+    },
+    {
+      "key": "underground", "name": "Underground (fossorial)", "group": "Ways of life",
+      "lead": "Many snakes live mostly in soil, sand, leaf litter or ant and termite nests. They are rarely seen but can be common. Living underground is a way of life found in many habitats, from rainforest to desert.",
+      "climate": "Underground, temperature and moisture stay much steadier than at the surface, which protects burrowers from heat, cold and drying out.",
+      "ecology": "Prey includes earthworms, insect larvae, ant and termite eggs and larvae, and other burrowing animals.",
+      "adapt": ["Small eyes, sometimes covered by head scales", "Smooth, shiny scales that slide through soil", "Compact, strong skulls and blunt or pointed snouts for pushing[[ref:savitzky1983]]", "Short tails, sometimes with a spine or a rough shield", "Some blindsnakes eat mainly ant and termite larvae"],
+      "families": ["Typhlopidae", "Leptotyphlopidae", "Anomalepididae", "Uropeltidae", "Aniliidae", "Cylindrophiidae", "Atractaspididae"],
+      "map": [["Underground Burrows", "Underground burrows"]],
+      "species": [
+        ["indotyphlops-braminus", "All known individuals are female and reproduce without males. It has spread around the world in the soil of potted plants."],
+        ["anilius-scytale", "A burrower with tiny eyes under its head scales and bright red and black bands."],
+        ["rena-dulcis", "Follows the scent trails of ants to eat their larvae and pupae."],
+        ["calabaria-reinhardtii", "Its blunt tail looks like its head; it rolls into a ball and offers the tail to attackers."],
+        ["cylindrophis-ruffus", "Burrows in soft soil and rice fields, and raises its flattened red tail like a head when threatened."],
+        ["atractaspis-bibronii", "Can stab sideways with one fang while its mouth is almost closed, which works in tight tunnels."],
+        ["carphophis-amoenus", "Lives in moist soil and under logs, eating mainly earthworms; it pushes with its pointed tail tip."],
+        ["eryx-jaculus", "Spends most of its time buried in loose sand or soil, ambushing lizards and rodents from below."]
+      ]
+    },
+    {
+      "key": "arboreal", "name": "In trees (arboreal)", "group": "Ways of life",
+      "lead": "Tree snakes spend much of their lives off the ground. Climbing is a way of life rather than a habitat of its own: tree snakes live in rainforests, savannas, dry forests and even gardens.",
+      "climate": "Whatever the forest's climate, life in the branches is more exposed to sun, wind and drying out than the forest floor.",
+      "ecology": "Birds and their eggs, tree frogs, lizards, bats and other tree-living animals are the main prey.",
+      "adapt": ["Long, light bodies that can bridge gaps between branches", "Belly scales with sharp side edges that catch on bark", "Prehensile tails", "Large eyes and keen sight in many day-active tree snakes", "A heart closer to the head, which helps blood reach the brain when climbing[[ref:gartner2010]]", "Gliding in flying snakes[[ref:socha2002]]"],
+      "families": ["Colubridae", "Boidae", "Pythonidae", "Viperidae", "Elapidae"],
+      "map": [],
+      "species": [
+        ["morelia-viridis", "Coils over branches in New Guinea and northern Australia. Young ones are yellow or red and turn green as they grow."],
+        ["corallus-caninus", "Hangs in coils from a branch with its head in the middle, ready to strike."],
+        ["dendroaspis-viridis", "Lives high in the trees of West African forests."],
+        ["ahaetulla-nasuta", "Has horizontal pupils and grooves along its snout that let it look forward with both eyes and judge distances."],
+        ["chrysopelea-paradisi", "Glides from tree to tree by flattening its body.[[ref:socha2002]]"],
+        ["boiga-irregularis", "Introduced to Guam, where it wiped out most of the native forest birds.[[ref:wiles2003]]"],
+        ["dispholidus-typus", "Spends most of its time in trees and bushes, watching for chameleons and birds."]
+      ]
+    },
+    {
+      "key": "urban", "name": "Urban & farmland", "group": "Near people",
+      "lead": "Farms, rice fields, gardens, parks and towns. Rats and mice that live alongside people attract snakes, and some species do well there.",
+      "climate": "Any climate. Buildings, walls and compost heaps create warm, sheltered spots.",
+      "ecology": "Rodents around crops and grain stores, frogs in rice fields and geckos on walls are common prey. Snakebite affects rural farming communities more than anyone else.[[ref:who]]",
+      "adapt": ["Eating rats and mice that live near people", "Hiding in walls, rubbish, plant pots and drains", "Being active at night to avoid people", "Living in disturbed, changed habitats"],
+      "families": ["Colubridae", "Elapidae", "Viperidae", "Typhlopidae", "Lamprophiidae"],
+      "map": [["Farmland", "Farmland"], ["Urban Areas", "Urban areas"]],
+      "species": [
+        ["ptyas-mucosa", "A fast, day-active ratsnake of rice fields and villages that eats rats and frogs."],
+        ["naja-naja", "Often lives near villages and rice fields, where rats are common."],
+        ["pantherophis-guttatus", "Common around farms and barns, where it hunts rodents."],
+        ["thamnophis-sirtalis", "Found in gardens, parks and empty lots across much of North America."],
+        ["boaedon-capensis", "Often found around houses in southern Africa, where it eats rodents."],
+        ["lycodon-capucinus", "Often lives in and around houses, hunting geckos on the walls."],
+        ["indotyphlops-braminus", "Travels the world in plant pots and turns up in gardens and flowerbeds."]
+      ]
+    }
+  ],
+  "adaptations": [
+    {
+      "key": "sidewinding", "name": "Sidewinding", "photo": "cerastes-cerastes",
+      "text": "The snake lifts its body in arches and sets it down in a new place, so only two or three short stretches touch the sand at any moment &mdash; and those stretches do not slide. Because the body pushes down rather than sideways, it moves well over loose sand that gives way under a slithering snake. It leaves separate, straight, J-shaped tracks.[[ref:jayne2020]][[ref:marvi2014]]",
+      "where": "Desert vipers such as the sidewinder, the horned vipers (<i>Cerastes</i>) and the Namib dwarf adder sidewind on sand; many other snakes can sidewind briefly on slippery surfaces.",
+      "see": "#movement", "seeLabel": "Watch it in How snakes move",
+      "habitats": ["desert"]
+    },
+    {
+      "key": "climbing", "name": "Climbing", "photo": "chrysopelea-paradisi",
+      "text": "Tree snakes grip branches by bending their body around them and pushing against the bark, moving in sections like a concertina. Belly scales with sharp side edges catch on rough bark. On a smooth pole some snakes form a loop around it and shuffle the loop upwards (lasso locomotion). Flying snakes glide from tree to tree.[[ref:astley2007]][[ref:savidge2021]][[ref:socha2002]]",
+      "where": "Their hearts tend to lie closer to the head than in water snakes, which helps pump blood up to the brain when the snake is vertical.[[ref:gartner2010]]",
+      "see": "#movement", "seeLabel": "See concertina movement",
+      "habitats": ["arboreal", "rainforest"]
+    },
+    {
+      "key": "aquatic", "name": "Swimming", "photo": "hydrophis-platurus",
+      "text": "Snakes swim with side-to-side waves of the body. Sea snakes have a flattened, paddle-like tail, nostrils that close with valves, a salt gland under the tongue, and can take in some oxygen through the skin on long dives. Some sea snakes drink fresh water from rain that floats on top of the sea.[[ref:heatwole1999]][[ref:lillywhite2019]]",
+      "where": "Freshwater snakes often have eyes and nostrils on top of the head, so they can breathe and watch with only the top of the head out of the water.",
+      "see": "#habitats", "seeLabel": "",
+      "habitats": ["marine", "river", "lake", "wetland"]
+    },
+    {
+      "key": "burrowing", "name": "Burrowing", "photo": "anilius-scytale",
+      "text": "Burrowers push head-first through soil. They usually have a compact, solid skull, a blunt or pointed snout, smooth scales, small eyes and a short tail; shieldtails have a rough, flattened tail tip that plugs the tunnel behind them.[[ref:savitzky1983]]",
+      "where": "Blindsnakes, threadsnakes, pipe snakes, shieldtails and sand boas are among the burrowers; together they make up a large share of the world's snake species.",
+      "see": "", "seeLabel": "",
+      "habitats": ["underground", "desert"]
+    },
+    {
+      "key": "camouflage", "name": "Camouflage", "photo": "atheris-squamigera",
+      "text": "Most snakes rely on not being seen, both by prey and by predators. Plain colours suit fast-moving snakes, while blotches and bands that break up the outline suit ambush hunters that lie still.[[ref:allen2013]] Some harmless snakes copy the bright warning bands of venomous coral snakes.[[ref:pfennig2001]]",
+      "where": "Green tree snakes vanish among leaves, desert vipers match sand, and rock rattlesnakes often match the colour of the local rock.",
+      "see": "#skin", "seeLabel": "Read about colours and patterns",
+      "habitats": ["rainforest", "desert", "rocky", "arboreal"]
+    },
+    {
+      "key": "thermal", "name": "Keeping warm and cool", "photo": "vipera-berus",
+      "text": "Snakes are ectotherms: their body heat comes from their surroundings. They bask in the sun, move between sun and shade, hide underground in the heat of the day and spend cold winters inactive in frost-free shelters.[[ref:peterson1993]] In cold climates many species give birth to live young, so the mother can keep her developing young warm by basking.[[ref:shine2003]]",
+      "where": "Pitvipers, and many boas and pythons, can even sense the heat of warm-blooded prey with special pit organs.[[ref:gracheva2010]]",
+      "see": "#senses", "seeLabel": "Read about heat-sensing pits",
+      "habitats": ["temperate", "mountain", "desert"]
+    }
+  ],
+  "photos": {
+    "rainforest": ["Rain Forest of El Yunque, Puerto Rico.jpg", "Alessandro Cai (OliverZena)", "Public domain", "", "El Yunque National Forest, Puerto Rico"],
+    "temperate": ["Posts Brook from Norvin Green State Forest Lower Trail.jpg", "Miguel.v", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "Norvin Green State Forest, New Jersey, USA"],
+    "desert": ["Libya 4985 Tadrart Acacus Luca Galuzzi 2007.jpg", "Luca Galuzzi (Lucag)", "CC BY-SA 2.5", "https://creativecommons.org/licenses/by-sa/2.5/", "Tadrart Acacus, Sahara, Libya"],
+    "savanna": ["Landscape kruger-park.jpg", "Amada44", "Public domain", "", "Kruger National Park, South Africa"],
+    "grassland": ["Prairie view TGPP.JPG", "Krazytea", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", "Tallgrass Prairie Preserve, Oklahoma, USA"],
+    "wetland": ["Everglades Sawgrass Prairie Moni3.JPG", "Moni3", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/", "Sawgrass marsh, Everglades, Florida, USA"],
+    "river": ["Navegando no rio Purús - panoramio.jpg", "James Martins", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/", "Purus River, Amazon basin"],
+    "lake": ["Bastrop state park lake.jpg", "Larry D. Moore", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Bastrop State Park, Texas, USA"],
+    "marine": ["Coral reef at palmyra.jpg", "Jim Maragos, U.S. Fish and Wildlife Service", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/", "Coral reef, Palmyra Atoll, Pacific Ocean"],
+    "mountain": ["Herbst am Watzmann.jpg", "Rainerax", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", "Watzmann, Bavarian Alps, Germany"],
+    "rocky": ["Vasquez Rocks chaparral.jpg", "Matthew Dillon", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/", "Vasquez Rocks, California, USA"],
+    "underground": ["Termite mound in Kenya.jpg", "flightlog", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/", "A termite mound in Kenya; many burrowing snakes live in soil and termite nests"],
+    "arboreal": ["CSIRO ScienceImage 1336 Rainforest Canopy.jpg", "Robert Kerton, CSIRO", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/", "Rainforest canopy from the air, Bellenden Ker, Queensland, Australia"],
+    "urban": ["Terraced paddy fields, Sonla, Vietnam.jpg", "Quangpraha", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "Rice terraces, Son La, Vietnam"]
+  }
+}

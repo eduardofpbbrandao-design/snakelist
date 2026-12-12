@@ -277,6 +277,9 @@
   <h2>Snake anatomy</h2>
   <p class="as-lead">Inside a snake, everything a four-legged animal has is still there &mdash; just rearranged to fit a long, narrow tube. Paired organs are often lined up one behind the other, and most snakes use only one lung.[[ref:lillywhite]]</p>
 
+  <!-- v7.04 Anatomy Explorer: anatomy.js/.css/.json load only when this chapter comes near the screen (about-snakes.js
+       lazyMod). It hides the simple diagram below, which stays as the fallback if the explorer cannot load. -->
+  <div class="ax-mount" data-ax-js="[[asset:anatomy.js]]" data-ax-css="[[asset:anatomy.css]]" data-ax-data="[[asset:anatomy.json]]" hidden></div>
   <div class="as-anat" data-module="anatomy">
     <div class="as-seg" role="tablist" aria-label="Anatomy layer">
       <button type="button" role="tab" aria-selected="true" data-layer="ext">Outside</button>
@@ -694,7 +697,10 @@
 <section class="as-sec" id="habitats" data-step="8" data-keys="habitats rainforest forest desert savanna grassland wetland river lake ocean sea marine mountain cave underground burrow city farmland urban adaptations">
   <p class="as-ch">Chapter 13</p>
   <h2>Where snakes live</h2>
-  <p class="as-lead">Snakes live in almost every habitat on land and in warm seas. Each environment favours a different body plan. Choose a habitat to see the adaptations it needs and snakes from SnakeList that live there.</p>
+  <p class="as-lead">Snakes live in almost every habitat on land and in warm seas. Each environment favours a different body plan. Choose a habitat to see what it is like, the adaptations it needs and snakes from SnakeList that live there &mdash; or switch to Adaptations to see how snakes are built for where they live.</p>
+  <!-- v7.04 Habitat Explorer: habitat-explorer.js/.css/.json are loaded (by about-snakes.js) only when this chapter comes near
+       the screen. Until then, and if they can't load, the simple habitat tabs below are shown. -->
+  <div class="hx-mount" data-hx-js="[[asset:habitat-explorer.js]]" data-hx-css="[[asset:habitat-explorer.css]]" data-hx-data="[[asset:habitat-explorer.json]]" hidden></div>
   <div class="as-hab" data-module="habitats">
     <div class="as-chips" role="tablist" aria-label="Habitat">
       <button type="button" role="tab" aria-selected="true" data-hab="rainforest">Tropical rainforest</button>

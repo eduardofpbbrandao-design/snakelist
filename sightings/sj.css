@@ -671,3 +671,9 @@ html[data-sl-theme="dark"] .sj-saved { color: #cdf3c5; }
   .sj-det-d { display: block; font-size: 16px; }
 }
 .sj-pop-ph.none { display: grid; place-items: center; } .sj-pop-ph.none::after { content: "?"; font: 700 20px 'Fraunces', serif; color: var(--text-muted); }
+
+/* ---- v7.04 My Wildlife Year: the small card under "Your numbers" (the year story is sightings/year.js + year.css) ---- */
+.sj-yearcard { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 14px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.sj-yearcard h3 { margin: 0 0 2px; font: 600 17px/1.25 'Fraunces', serif; color: var(--text); }
+.sj-yearcard p { margin: 0; font-size: 13px; line-height: 1.45; }
+@media (max-width: 560px) { .sj-yearcard { flex-direction: column; align-items: stretch; } .sj-yearcard .sj-btn { width: 100%; } }

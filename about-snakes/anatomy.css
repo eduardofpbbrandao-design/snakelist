@@ -1,0 +1,197 @@
+/* Anatomy Explorer (v7.04) - loaded with anatomy.js when "Snake anatomy" comes near the screen.
+   Uses the page's own colours (about-snakes.css tokens), so light and dark follow the page. Organ colours are fixed
+   mid-tones chosen to read on both backgrounds. */
+.ax { margin-top: 18px; --ax-hi: var(--gold); }
+.ax-kick { margin: 0 0 8px; font: 600 12px/1.3 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.ax-layers { margin-bottom: 8px; }
+.ax-layers button:focus:not(:focus-visible) { outline: none; }
+.ax-lintro { margin: 0 0 12px; font-size: 15.5px; color: var(--muted); min-height: 1.5em; }
+
+.ax-stage { position: relative; width: 100%; border-radius: 16px; background: var(--bg2); border: 1px solid var(--line); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: default; }
+.ax-stage[data-zoomed="1"] { cursor: grab; }
+.ax-stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ax-svg { display: block; width: 100%; height: 100%; }
+
+/* layers: one at a time; the skin stays as a faint outline under the inner layers */
+.ax-L { display: none; }
+.ax[data-layer="ext"] .ax-L[data-l="ext"], .ax[data-layer="skel"] .ax-L[data-l="skel"], .ax[data-layer="org"] .ax-L[data-l="org"],
+.ax[data-layer="mus"] .ax-L[data-l="mus"], .ax[data-layer="ven"] .ax-L[data-l="ven"], .ax[data-layer="sen"] .ax-L[data-l="sen"] { display: inline; }
+.ax-body { fill: var(--snk1); stroke: var(--snk2); stroke-width: .8; }
+.ax:not([data-layer="ext"]) .ax-body { fill: var(--card); stroke: var(--line2); stroke-dasharray: 3 2; }
+.ax-ctx, .ax-tex, .ax-pupil, .ax-glint, .ax-hole, .ax-faint, .ax-wave, .ax-tooth, .ax-groove { pointer-events: none; }
+.ax-hit { fill: transparent; stroke: none; cursor: pointer; }
+.ax-s { cursor: pointer; transition: opacity .2s; }
+.ax-ln { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* outside */
+.ax-back { fill: var(--snk2); opacity: .55; }
+.ax-blot { fill: var(--snk2); opacity: .75; }
+.ax-tex { opacity: .6; }
+.ax-belly { fill: var(--belly); }
+.ax-belly-l { stroke: var(--belly-line); stroke-width: .7; }
+.ax-vent { stroke: #0d1a12; stroke-width: 1.6; }
+.ax-faint { opacity: .35; }
+.ax-scale-l { stroke: var(--snk2); stroke-width: .5; }
+.ax-mouth { stroke: #0d1a12; stroke-width: 1; }
+.ax-rostral { fill: var(--snk1); stroke: var(--snk2); stroke-width: .5; }
+.ax-dark { fill: #0d1a12; }
+.ax-eye { fill: var(--eye); stroke: #0d1a12; stroke-width: .6; }
+.ax-pupil { fill: #0d1a12; }
+.ax-glint { fill: #fff; opacity: .75; }
+.ax-tongue { stroke: #c23a55; stroke-width: 2; }
+.ax-tail { stroke: var(--snk2); }
+
+/* skeleton */
+.ax-bone { fill: var(--bone); stroke: rgba(80, 64, 40, .55); stroke-width: .35; }
+.ax-bone-l { stroke: var(--bone); stroke-width: 1; }
+.ax-bone-thick { stroke: var(--bone); stroke-width: 2.6; }
+.ax-rib { stroke: var(--bone); stroke-width: .9; opacity: .9; }
+.ax-hole { fill: var(--bg2); stroke: var(--bone); stroke-width: .6; }
+.ax-palate { stroke-dasharray: 2 1.5; opacity: .9; }
+.ax-tooth { fill: #fffdf5; stroke: rgba(80, 64, 40, .7); stroke-width: .25; }
+.ax-ghost { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 2 2; }
+
+/* organs */
+.ax-o-oes { fill: #e6c49a; stroke: #9b7a4c; stroke-width: .4; }
+.ax-o-trach { fill: #a9cde8; stroke: #4f7fa6; stroke-width: .4; }
+.ax-o-trach-l { stroke: #4f7fa6; stroke-width: .55; }
+.ax-o-heart { fill: #c8443d; stroke: #7d2018; stroke-width: .5; }
+.ax-o-heart-l { stroke: #7d2018; stroke-width: .5; opacity: .7; }
+.ax-o-lung { fill: #8fbde2; stroke: #3f739c; stroke-width: .5; }
+.ax-o-lung-l { stroke: #3f739c; stroke-width: .5; opacity: .6; }
+.ax-o-sac { fill: #d4e7f5; stroke: #6f9bbf; stroke-width: .5; }
+.ax-dash { stroke-dasharray: 1.6 1.2; }
+.ax-o-liver { fill: #8a4630; stroke: #4f2516; stroke-width: .5; }
+.ax-o-stom { fill: #dca06c; stroke: #8a5a2e; stroke-width: .5; }
+.ax-o-gall { fill: #6f9b45; stroke: #3d5c22; stroke-width: .4; }
+.ax-o-panc { fill: #f0d9a0; stroke: #9b8441; stroke-width: .4; }
+.ax-o-spleen { fill: #8b4f7a; stroke: #52284a; stroke-width: .4; }
+.ax-o-int { stroke: #e3a98b; stroke-width: 4.2; }
+.ax-o-colon { fill: #c48f6c; stroke: #7c5235; stroke-width: .4; }
+.ax-o-gon { fill: #f2e3a8; stroke: #a58b35; stroke-width: .5; }
+.ax-o-kid { fill: #a6526b; stroke: #6b2c3e; stroke-width: .5; }
+.ax-o-kid-l { stroke: #6b2c3e; stroke-width: .5; opacity: .7; }
+.ax-o-clo { fill: #7a4d3a; stroke: #3f2519; stroke-width: .4; }
+.ax-o-hemi { fill: #c58fb0; stroke: #7d4a6a; stroke-width: .4; }
+.ax-o-brain { fill: #ecbcc8; stroke: #9a5263; stroke-width: .5; }
+.ax-o-brain-l { stroke: #9a5263; stroke-width: .45; }
+
+/* muscles */
+.ax-m-ep1 { fill: #a9403e; }
+.ax-m-ep2 { fill: #c0554d; }
+.ax-m-ep3 { fill: #d16f62; }
+.ax-m-hyp { fill: #e59b8b; }
+.ax-m-fib { stroke: rgba(255, 255, 255, .42); stroke-width: .5; }
+.ax-m-cc { stroke: #a33a3a; stroke-width: .9; }
+.ax-m-jaw { fill: #c4605a; stroke: #7d2f2b; stroke-width: .4; }
+.ax-wave { fill: none; stroke: var(--ax-hi); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 40 90; opacity: 0; }
+.ax-waving .ax-wave { opacity: .95; animation: ax-wave 2.4s linear infinite; }
+@keyframes ax-wave { to { stroke-dashoffset: -260; } }
+
+/* venom and senses */
+.ax-v-gland { fill: #e8c04e; stroke: #8f7215; stroke-width: .5; }
+.ax-v-duct { stroke: #c79a13; stroke-width: 1.4; }
+.ax-v-musc { opacity: .85; }
+.ax-fang { fill: #fffdf5; stroke: #6b5b3e; stroke-width: .45; }
+.ax-repl { opacity: .7; }
+.ax-groove { stroke: #8f7215; stroke-width: .5; }
+.ax-spec { stroke: #9fd0ea; stroke-width: 1.4; }
+.ax-s-nose { fill: #f0c6a0; stroke: #a5734a; stroke-width: .4; }
+.ax-s-vno { fill: #e48aa8; stroke: #9a3f61; stroke-width: .4; }
+.ax-s-vno-l { stroke: #9a3f61; stroke-width: .5; }
+.ax-s-pit { fill: rgba(224, 123, 57, .28); stroke: #e07b39; stroke-width: .6; }
+.ax-s-ear { fill: #8fb3d9; stroke: #3f6c99; stroke-width: .45; }
+.ax-s-ear-l { stroke: var(--bone); stroke-width: 1.1; }
+
+/* the chosen part stands out; the others step back a little */
+.ax-has-sel .ax-L .ax-s:not(.ax-on) { opacity: .55; }
+.ax-has-sel .ax-L .ax-s.ax-on:not(.ax-ln) { stroke: var(--ax-hi); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.ax-has-sel .ax-L .ax-ln.ax-on { stroke: var(--ax-hi); }
+.ax-has-sel .ax-L .ax-o-int.ax-on { stroke: var(--ax-hi); }
+
+/* numbered markers and the name tag */
+.ax-marks { position: absolute; inset: 0; pointer-events: none; }
+.ax-mk { position: absolute; transform: translate(-50%, -50%); min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; border: 2px solid var(--bg); background: var(--head); color: var(--bg); font: 700 12px/20px Inter, sans-serif; text-align: center; pointer-events: auto; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.ax-mk:hover { background: var(--ink); }
+.ax-mk-on { background: var(--gold); color: #1d1a10; border-color: #fff; transform: translate(-50%, -50%) scale(1.15); z-index: 2; }
+.ax-mk-head { background: var(--card); color: var(--head); border-color: var(--head); font-size: 11.5px; }
+.ax-tag { position: absolute; z-index: 3; pointer-events: none; max-width: 60%; padding: 4px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font: 600 13px/1.3 Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: var(--shadow); }
+
+/* zoom tools */
+.ax-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 8px 0 14px; }
+.ax-tools { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line2); box-shadow: var(--shadow); }
+.ax-tb { min-width: 34px; height: 34px; border-radius: 999px; border: 0; background: transparent; color: var(--ink); font: 600 18px/1 Inter, sans-serif; cursor: pointer; }
+.ax-tb-w { font-size: 13px; padding: 0 10px; }
+.ax-tb:hover { background: var(--chip); }
+.ax-zl { min-width: 38px; text-align: center; font: 600 11.5px/1 Inter, sans-serif; color: var(--muted); }
+.ax-hint { margin: 0; font-size: 13.5px; color: var(--muted); }
+.ax-ctx { fill: none; stroke: var(--muted); stroke-width: .6; opacity: .7; pointer-events: none; }
+.ax-ctx-l { stroke-dasharray: 2 1.4; }
+
+/* fang types */
+.ax-fangs { margin: 0 0 16px; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.ax-fang-b { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.ax-fang-t h4 { margin: 0 0 6px; font-size: 18px; }
+.ax-fang-t h4 span { font: 400 14px/1.3 Inter, sans-serif; color: var(--muted); }
+.ax-fang-t p { margin: 0 0 6px; font-size: 15px; line-height: 1.55; }
+.ax-fams { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+
+/* list and panel */
+.ax-cols { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+.ax-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ax-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--ink); font: 500 14.5px/1.3 Inter, sans-serif; text-align: left; cursor: pointer; }
+.ax-list button:hover { background: var(--chip); }
+.ax-list button b { flex: none; display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 999px; background: var(--head); color: var(--bg); font-size: 12px; }
+.ax-list button[aria-pressed="true"] { background: var(--card); border-color: var(--line2); font-weight: 600; }
+.ax-list button[aria-pressed="true"] b { background: var(--gold); color: #1d1a10; }
+.ax-info { padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.ax-k { margin: 0 0 2px; font: 600 11.5px/1.3 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ax-info h3 { margin: 0 0 6px; font-size: 24px; }
+.ax-scope { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; font: 600 12px/1.4 Inter, sans-serif; background: var(--chip); color: var(--head); }
+.ax-scope span { font-weight: 400; color: var(--text); }
+.ax-sc-some { background: rgba(224, 123, 57, .16); color: #b3561c; }
+.ax-sc-var { background: rgba(79, 134, 176, .16); color: #2f6690; }
+.ax-miss { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.ax-dl { margin: 0; }
+.ax-dl div { margin: 0 0 10px; }
+.ax-dl dt { font: 600 11.5px/1.3 Inter, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+.ax-dl dd { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.ax-rk { display: inline-block; margin-right: 6px; font: 600 11.5px/1.3 Inter, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.ax-rel { margin: 4px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ax-rel a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line2); font: 600 13px/1.2 Inter, sans-serif; color: var(--link); }
+.ax-rel a:hover { background: var(--chip); }
+.ax-src ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13.5px; }
+.ax-nav { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0 0; }
+.ax-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 14px; border-radius: 999px; font: 600 13.5px/1.2 Inter, sans-serif; cursor: pointer; }
+.ax-btn-q { background: transparent; color: var(--link); border: 1.5px solid var(--line2); }
+.ax-btn-q:hover:not(:disabled) { background: var(--chip); }
+.ax-btn:disabled { opacity: .4; cursor: default; }
+.ax-note { margin-top: 14px; }
+.ax-fold { display: none; }
+.ax-stage[data-layout="narrow"] ~ * .ax-fold, .ax:has(.ax-stage[data-layout="narrow"]) .ax-fold { display: inline; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ax-sc-some { color: #f0a46e; }
+  :root:not([data-theme="light"]) .ax-sc-var { color: #9cc7ea; }
+  :root:not([data-theme="light"]) .ax-bone { stroke: rgba(0, 0, 0, .5); }
+}
+:root[data-theme="dark"] .ax-sc-some { color: #f0a46e; }
+:root[data-theme="dark"] .ax-sc-var { color: #9cc7ea; }
+
+@media (max-width: 760px) {
+  .ax-cols { grid-template-columns: 1fr; }
+  .ax-info { order: -1; padding: 16px; }
+  .ax-info h3 { font-size: 21px; }
+  .ax-list { grid-template-columns: 1fr 1fr; }
+  .ax-list button { font-size: 13.5px; gap: 8px; padding: 6px 8px; }
+}
+@media (max-width: 560px) {
+  .ax-layers { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -2px; padding: 2px; }
+  .ax-layers::-webkit-scrollbar { display: none; }
+  .ax-layers button { flex: none; }
+  .ax-tb { min-width: 32px; height: 32px; }
+  .ax-zl { display: none; }
+  .ax-hint { font-size: 12.5px; }
+  .ax-bar { flex-direction: column-reverse; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .ax-s { transition: none; } }

@@ -74,6 +74,27 @@ SOURCES = {
     "wiles2003": ("Wiles, G.J. et al. (2003). Impacts of the brown tree snake: patterns of decline and species persistence in Guam's avifauna. Conservation Biology 17: 1350&ndash;1360.", "https://doi.org/10.1046/j.1523-1739.2003.01526.x"),
     "dorcas2012": ("Dorcas, M.E. et al. (2012). Severe mammal declines coincide with proliferation of invasive Burmese pythons in Everglades National Park. PNAS 109: 2418&ndash;2422.", "https://doi.org/10.1073/pnas.1115226109"),
     "ffi": ("Fauna &amp; Flora. Antiguan racer: no longer the world's rarest snake.", "https://www.fauna-flora.org/antiguan-racer"),
+    # v7.04 Habitat Explorer + Anatomy Explorer (about-snakes/habitat-explorer.*, about-snakes/anatomy.*)
+    "roll2017": ("Roll, U. et al. (2017). The global distribution of tetrapods reveals a need for targeted reptile conservation. Nature Ecology &amp; Evolution 1: 1677&ndash;1682.", "https://doi.org/10.1038/s41559-017-0332-2"),
+    "peterson1993": ("Peterson, C.R., Gibson, A.R. &amp; Dorcas, M.E. (1993). Snake thermal ecology: the causes and consequences of body-temperature variation. In: Seigel, R.A. &amp; Collins, J.T. (eds.) Snakes: Ecology and Behavior. McGraw-Hill.", ""),
+    "marvi2014": ("Marvi, H. et al. (2014). Sidewinding with minimal slip: snake and robot ascent of sandy slopes. Science 346: 224&ndash;229.", "https://doi.org/10.1126/science.1255718"),
+    "astley2007": ("Astley, H.C. &amp; Jayne, B.C. (2007). Effects of perch diameter and incline on the kinematics, performance and modes of arboreal locomotion of corn snakes (Elaphe guttata). Journal of Experimental Biology 210: 3862&ndash;3872.", "https://doi.org/10.1242/jeb.009050"),
+    "gartner2010": ("Gartner, G.E.A. et al. (2010). Phylogeny, ecology, and heart position in snakes. Physiological and Biochemical Zoology 83: 43&ndash;54.", "https://doi.org/10.1086/648509"),
+    "lillywhite2012": ("Lillywhite, H.B. et al. (2012). Gravity and the evolution of cardiopulmonary morphology in snakes. Comparative Biochemistry and Physiology A 161: 230&ndash;242.", "https://doi.org/10.1016/j.cbpa.2011.10.029"),
+    "heatwole1999": ("Heatwole, H. (1999). Sea Snakes, 2nd edition. University of New South Wales Press.", ""),
+    "lillywhite2019": ("Lillywhite, H.B. et al. (2019). Drinking by sea snakes from oceanic freshwater lenses at first rainfall ending seasonal drought. PLoS ONE 14: e0212099.", "https://doi.org/10.1371/journal.pone.0212099"),
+    "savitzky1983": ("Savitzky, A.H. (1983). Coadapted character complexes among snakes: fossoriality, piscivory, and durophagy. American Zoologist 23: 397&ndash;409.", "https://doi.org/10.1093/icb/23.2.397"),
+    "allen2013": ("Allen, W.L., Baddeley, R., Scott-Samuel, N.E. &amp; Cuthill, I.C. (2013). The evolution and function of pattern diversity in snakes. Behavioral Ecology 24: 1237&ndash;1250.", "https://doi.org/10.1093/beheco/art058"),
+    "fathinia2015": ("Fathinia, B. et al. (2015). Avian deception using an elaborate caudal lure in Pseudocerastes urarachnoides (Serpentes: Viperidae). Amphibia-Reptilia 36: 223&ndash;231.", "https://doi.org/10.1163/15685381-00002997"),
+    "wallach1998": ("Wallach, V. (1998). The lungs of snakes. In: Gans, C. &amp; Gaunt, A.S. (eds.) Biology of the Reptilia, Vol. 19 (Morphology G: Visceral Organs). Society for the Study of Amphibians and Reptiles.", ""),
+    "cundall2000": ("Cundall, D. &amp; Greene, H.W. (2000). Feeding in snakes. In: Schwenk, K. (ed.) Feeding: Form, Function, and Evolution in Tetrapod Vertebrates. Academic Press, pp. 293&ndash;333.", "https://doi.org/10.1016/B978-012632590-4/50010-1"),
+    "jayne1988": ("Jayne, B.C. (1988). Muscular mechanisms of snake locomotion: an electromyographic study of lateral undulation of the Florida banded water snake (Nerodia fasciata) and the yellow rat snake (Elaphe obsoleta). Journal of Morphology 197: 159&ndash;181.", "https://doi.org/10.1002/jmor.1051970204"),
+    "lissmann1950": ("Lissmann, H.W. (1950). Rectilinear locomotion in a snake (Boa occidentalis). Journal of Experimental Biology 26: 368&ndash;379.", "https://doi.org/10.1242/jeb.26.4.368"),
+    "newman2018": ("Newman, S.J. &amp; Jayne, B.C. (2018). Crawling without wiggling: muscular mechanisms and kinematics of rectilinear locomotion in boa constrictors. Journal of Experimental Biology 221: jeb166199.", "https://doi.org/10.1242/jeb.166199"),
+    "jackson2003": ("Jackson, K. (2003). The evolution of venom-delivery systems in snakes. Zoological Journal of the Linnean Society 137: 337&ndash;354.", "https://doi.org/10.1046/j.1096-3642.2003.00052.x"),
+    "vonk2008": ("Vonk, F.J. et al. (2008). Evolutionary origin and development of snake fangs. Nature 454: 630&ndash;633.", "https://doi.org/10.1038/nature07178"),
+    "goris2011": ("Goris, R.C. (2011). Infrared organs of snakes: an integral part of vision. Journal of Herpetology 45: 2&ndash;14.", "https://doi.org/10.1670/10-238.1"),
+    "christensen2012": ("Christensen, C.B. et al. (2012). Hearing with an atympanic ear: good vibration and poor sound-pressure detection in the royal python, Python regius. Journal of Experimental Biology 215: 331&ndash;342.", "https://doi.org/10.1242/jeb.062539"),
 }
 
 LIC_URL = {"CC BY": "https://creativecommons.org/licenses/by/4.0/", "CC BY-SA": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -100,6 +121,106 @@ def load():
     for p in json.load(open(os.path.join(ROOT, "data", "photo-licences.json"), encoding="utf-8"))["photos"]:
         photos[p["species"]].append(p)
     return cards, fossils, pages, photos
+
+
+LIC_LINKS = {"CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/"}
+
+
+def range_summary(d):
+    """'Africa · 13 countries' or 'Mexico, United States' - from the species' own SnakeList record (countries it is listed for)."""
+    cs = [c for c in d.get("countries", "").split("|") if c]
+    co = [c for c in d.get("continents", "").split("|") if c]
+    if not cs:
+        return " · ".join(co)
+    if len(cs) <= 3:
+        return ", ".join(cs)
+    return "%s · %d countries" % (", ".join(co), len(cs))
+
+
+def explorers(cards, fossils, photos, page_of, sci, fig_data, macro, errors):
+    """Build about-snakes/habitat-explorer.json and about-snakes/anatomy.json from tools/about-snakes/*.src.json."""
+    credits = []
+    mac = lambda t: re.sub(r"\[\[([a-z]+(?::[^\]]*)?)\]\]", macro, t)
+
+    def deep(x):
+        if isinstance(x, str): return mac(x)
+        if isinstance(x, list): return [deep(v) for v in x]
+        if isinstance(x, dict): return {k: deep(v) for k, v in x.items() if not k.startswith("_")}
+        return x
+    three_d = set()
+    try:
+        three_d = {e["id"] for e in json.load(open(os.path.join(ROOT, "data", "3d-inventory.json"), encoding="utf-8"))["species"]}
+    except (OSError, ValueError, KeyError):
+        pass
+
+    def species(i):
+        d = cards.get(i)
+        if not d: errors.append("explorer: species not in SnakeList: " + i); return None
+        pg = page_of(i)
+        if not pg: errors.append("explorer: no species page for: " + i); return None
+        p = fig_data(i)
+        o = {"id": i, "name": d.get("name") or sci(i), "sci": sci(i), "fam": d.get("family", ""), "page": "../species/" + pg,
+             "range": range_summary(d), "threeD": i in three_d}
+        if p:
+            lic = p.get("licenceLabel") or p.get("licence", "")
+            base = re.sub(r"\s*[\d.]+$", "", lic)
+            o["img"] = "../" + p["tile"]
+            o["credit"] = {"by": p.get("creator") or p.get("author") or "unknown", "lic": lic, "licUrl": p.get("licenceUrl") or LIC_URL.get(base, ""),
+                           "url": p.get("url", ""), "src": "iNaturalist" if "inaturalist" in p.get("url", "") else ("Wikimedia Commons" if "wikimedia" in p.get("url", "") else "source")}
+        else:
+            errors.append("explorer: no openly licensed photo for " + i)
+        return o
+
+    def fam_ok(f):
+        if not os.path.exists(os.path.join(ROOT, "species", "family", f.lower() + ".html")):
+            errors.append("explorer: no family page: " + f)
+        return {"name": f, "href": "../species/family/" + f.lower()}
+
+    # ---- habitats
+    src = os.path.join(ROOT, "tools", "about-snakes", "habitat-explorer.src.json")
+    if os.path.exists(src):
+        H = json.load(open(src, encoding="utf-8"))
+        out = {"habitats": [], "adaptations": [], "species": {}}
+        where = collections.defaultdict(list)
+        for h in H["habitats"]:
+            for i, _ in h["species"]:
+                if h["key"] not in where[i]: where[i].append(h["key"])
+        for h in H["habitats"]:
+            ph = H["photos"].get(h["key"])
+            img = os.path.join(ROOT, "about-snakes", "habitats", h["key"] + ".jpg")
+            if not ph or not os.path.exists(img) or not os.path.exists(img[:-4] + "-s.jpg"):
+                errors.append("explorer: habitat photo missing: " + h["key"]); continue
+            for i, _ in h["species"]:
+                if i not in out["species"]:
+                    s = species(i)
+                    if s: s["habs"] = where[i]; out["species"][i] = s
+            hh = deep({k: v for k, v in h.items() if k not in ("species", "families")})
+            hh["families"] = [fam_ok(f) for f in h["families"]]
+            hh["species"] = [[i, mac(t)] for i, t in h["species"] if i in out["species"]]
+            hh["photo"] = {"src": "habitats/%s.jpg" % h["key"], "small": "habitats/%s-s.jpg" % h["key"], "file": ph[0], "by": ph[1], "lic": ph[2], "licUrl": ph[3],
+                           "page": "https://commons.wikimedia.org/wiki/File:" + ph[0].replace(" ", "_"), "where": ph[4]}
+            out["habitats"].append(hh)
+            credits.append('Habitat photo (%s): %s &mdash; %s, %s, <a href="%s" rel="noopener">original</a>' % (
+                html.escape(h["name"]), html.escape(ph[4]), html.escape(ph[1]), html.escape(ph[2]), html.escape(hh["photo"]["page"])))
+        for a in H["adaptations"]:
+            aa = deep(a)
+            if a.get("photo"):
+                s = out["species"].get(a["photo"]) or species(a["photo"])
+                if s:
+                    s.setdefault("habs", where.get(a["photo"], [])); out["species"][a["photo"]] = s
+            out["adaptations"].append(aa)
+        json.dump(out, open(os.path.join(ROOT, "about-snakes", "habitat-explorer.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # ---- anatomy
+    src = os.path.join(ROOT, "tools", "about-snakes", "anatomy.src.json")
+    if os.path.exists(src):
+        A = deep(json.load(open(src, encoding="utf-8")))
+        # short citations for the info panel, keyed by source; the numbers match the page's Sources list
+        A["sources"] = {}
+        for k, n in re.findall(r'href="#src-([a-z0-9]+)" aria-label="source (\d+)"', json.dumps(A, ensure_ascii=False).replace("\\\"", "\"")):
+            t = re.sub(r"<[^>]+>", "", SOURCES[k][0])
+            A["sources"][k] = {"n": int(n), "t": html.unescape(t), "u": SOURCES[k][1]}
+        json.dump(A, open(os.path.join(ROOT, "about-snakes", "anatomy.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return credits
 
 
 def main():
@@ -130,6 +251,13 @@ def main():
         if with_sci and name != sci(i):
             a += ' <i class="as-sci">%s</i>' % sci(i)
         return a
+
+    def fig_data(i):
+        ok = [p for p in photos.get(i, []) if p.get("kind", "species") == "species" and p.get("shown", p.get("commercialOK"))]
+        if not ok or not os.path.exists(os.path.join(ROOT, ok[0]["tile"])):
+            return None
+        used_photos.append((i, html.escape(cards.get(i, {}).get("name") or sci(i)), ok[0]))
+        return ok[0]
 
     def fig(i, cls):
         # photo licence rule (tools/licence/policy.py): only a photo that is shown on SnakeList (iNaturalist: CC0 / CC BY)
@@ -199,10 +327,21 @@ def main():
         if kind == "ref": return ref(arg)
         if kind == "countries": return bars(cc.most_common(int(arg)), True)
         if kind == "continents": return bars(co.most_common(), False)
-        if kind in ("refs", "credits"): return m.group(0)  # filled in last
+        if kind in ("refs", "credits", "asset"): return m.group(0)  # filled in last
         errors.append("unknown macro: " + m.group(0)); return ""
 
     out = re.sub(r"\[\[([a-z]+(?::[^\]]*)?)\]\]", macro, src)
+    # v7.04: the Habitat Explorer and the Anatomy Explorer - their data is checked here like the page itself (species,
+    # families, photos, sources) and written next to the page as JSON that their scripts load when the chapter comes near
+    # the screen. Their sources join the page's numbered Sources list.
+    extra_credits = explorers(cards, fossils, photos, page_of, sci, fig_data, macro, errors)
+
+    def asset(m):  # a file next to the page, with a version taken from its contents (so a new version is never stale)
+        f = os.path.join(ROOT, "about-snakes", m.group(1))
+        if not os.path.exists(f): errors.append("missing asset: " + m.group(1)); return m.group(1)
+        import hashlib
+        return "%s?v=%s" % (m.group(1), hashlib.sha1(open(f, "rb").read()).hexdigest()[:10])
+    out = re.sub(r"\[\[asset:([a-z0-9.-]+)\]\]", asset, out)
     refs = ['<ol class="as-src">']
     for k in ref_order:
         t, u = SOURCES[k]
@@ -214,6 +353,8 @@ def main():
         seen.add(i)
         cred.append('<li><i>%s</i> (%s) &mdash; %s, %s, <a href="%s" rel="noopener">original</a></li>' % (
             sci(i), name, html.escape(p.get("author") or "unknown"), html.escape(p.get("licence", "")), html.escape(p.get("url", ""))))
+    for c in extra_credits:
+        cred.append("<li>%s</li>" % c)
     cred.append("</ul>")
     out = out.replace("[[refs]]", "".join(refs)).replace("[[credits]]", "".join(cred))
     if errors:

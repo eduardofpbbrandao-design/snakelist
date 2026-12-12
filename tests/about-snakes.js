@@ -4,7 +4,7 @@
 // - loads on desktop (1280) and phone (390), light and dark, with no page errors and no sideways scrolling;
 // - every image loads (after scrolling the whole page, so the lazy ones load too);
 // - every link works: in-page #links have a target, links into the site point at a real file, app links (../?tab=...) go to the app;
-// - the interactive parts work: contents search, anatomy layers, movement modes, fang explorer, habitats, family explorer,
+// - the interactive parts work: contents search, anatomy layers (Anatomy Explorer), movement modes, fang explorer, habitats, family explorer,
 //   myths (guess first), quiz (10 questions, the answers in a random order), back to top, phone contents panel;
 // - reduced motion: everything is visible at once and the movement animation does not play by itself;
 // - the app links to it ("All about snakes" in the header and the footer) and the link opens the page.
@@ -71,7 +71,9 @@ function fileFor(href) {
     await scrollAll(p);
     // images on screen must have loaded; images inside a closed tab (other habitats) are fetched to check they exist
     const im = await p.evaluate(() => { const a = [...document.images], shown = a.filter(i => i.getClientRects().length);
-      return { n: a.length, bad: shown.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')), later: a.filter(i => !i.getClientRects().length).map(i => i.currentSrc || i.src) }; });
+      // v7.04: lazy images that the explorers draw after the scroll passed them have not been asked for yet - fetch those too
+      const wait = i => (!i.complete || !i.naturalWidth) && i.loading === 'lazy';
+      return { n: a.length, bad: shown.filter(i => (!i.complete || !i.naturalWidth) && !wait(i)).map(i => i.getAttribute('src')), later: a.filter(i => !i.getClientRects().length || wait(i)).map(i => i.currentSrc || i.src) }; });
     for (const u of im.later) { const r = await p.request.get(u); if (!r.ok() || !/image/.test(r.headers()['content-type'] || '')) im.bad.push(u); }
     ok(im.n >= 30 && im.bad.length === 0, tag + ': all ' + im.n + ' images load (' + im.later.length + ' in closed tabs fetched)' + (im.bad.length ? ' - broken: ' + im.bad.slice(0, 5).join(', ') : ''));
     const sw = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
@@ -145,15 +147,17 @@ function fileFor(href) {
     ok(sr2.length > 0, 'topic search "anaconda" finds ' + sr2.length + ' (' + sr2.slice(0, 2).join('; ') + ')');
     await p.fill('[data-topic-search]', '');
     ok(await p.$eval('.as-search-res', e => e.hidden), 'clearing the search shows the contents again');
-    // anatomy layers
-    for (const L of ['ext', 'int', 'skel']) {
-      await p.click('[data-layer=' + L + ']'); await p.waitForTimeout(120);
-      const s = await p.evaluate(() => ({ sel: document.querySelector('[data-layer][aria-selected=true]').dataset.layer, hot: document.querySelectorAll('.as-hot').length }));
-      ok(s.sel === L && s.hot >= 6, 'anatomy layer ' + L + ': ' + s.hot + ' numbered parts');
+    // anatomy layers (v7.04: the Anatomy Explorer replaces the simple diagram once it has loaded; tests/anatomy-explorer.js covers it in full)
+    await p.evaluate(() => document.getElementById('anatomy').scrollIntoView());
+    await p.waitForSelector('.ax-info h3', { timeout: 15000 });
+    for (const L of ['ext', 'org', 'skel']) {
+      await p.click('[data-ax-layer=' + L + ']'); await p.waitForTimeout(150);
+      const s = await p.evaluate(() => ({ sel: document.querySelector('[data-ax-layer][aria-selected=true]').dataset.axLayer, n: document.querySelectorAll('.ax-list button').length }));
+      ok(s.sel === L && s.n >= 6, 'anatomy layer ' + L + ': ' + s.n + ' numbered parts');
     }
-    await p.click('.as-hot >> nth=3'); await p.waitForTimeout(100);
-    const part = await p.$eval('.as-anat-info h3', h => h.textContent);
-    ok(!/Choose a part/.test(part), 'tapping a numbered part explains it (' + part + ')');
+    await p.click('.ax-list button >> nth=3'); await p.waitForTimeout(100);
+    const part = await p.$eval('.ax-info h3', h => h.textContent);
+    ok(part.length > 2, 'choosing a numbered part explains it (' + part + ')');
     // movement modes: the canvas draws something for every mode
     for (const m of ['lateral', 'concertina', 'rectilinear', 'sidewinding']) {
       await p.click('[data-mode=' + m + ']'); await p.waitForTimeout(400);
@@ -166,8 +170,11 @@ function fileFor(href) {
       ok(await p.evaluate(f => document.querySelector('[data-fang][aria-selected=true]').dataset.fang === f && document.querySelector('.as-fang-svg').innerHTML.length > 200, f), 'fang explorer: ' + f);
     }
     // habitats
-    await p.click('[data-hab=desert]'); await p.waitForTimeout(80);
-    ok(await p.evaluate(() => !document.querySelector('[data-hab-p=desert]').hidden && document.querySelector('[data-hab-p=rainforest]').hidden), 'habitats: Desert tab shows the desert panel');
+    // (v7.04: the Habitat Explorer replaces the simple tabs once it has loaded; tests/habitat-explorer.js covers it in full)
+    await p.evaluate(() => document.getElementById('habitats').scrollIntoView());
+    await p.waitForSelector('.hx-panel h3', { timeout: 15000 });
+    await p.click('[data-hx=desert]'); await p.waitForTimeout(80);
+    ok(await p.evaluate(() => /Desert/.test(document.querySelector('.hx-panel h3').textContent)), 'habitats: Desert shows the desert panel');
     // family explorer
     await p.click('#fam-viperidae .as-fam-btn'); await p.waitForTimeout(150);
     const fp = await p.evaluate(() => { const x = document.querySelector('.as-fx-panel'); return { shown: !x.hidden, text: x.textContent.length, exp: document.querySelector('#fam-viperidae .as-fam-btn').getAttribute('aria-expanded') }; });
