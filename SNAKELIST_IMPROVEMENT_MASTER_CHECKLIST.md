@@ -1147,3 +1147,5 @@ Eduardo: "Only mark a task VERIFIED after confirming its actual behavior and vis
 | Loading performance | IN PROGRESS | audit helper measuring; first load still slow (7.5 MB page) |
 | Achievements | NOT STARTED (review) | |
 | Overall design consistency | IN PROGRESS | audit helper |
+
+- VIDEO-v705 previews: TESTED — NOT DEPLOYED. 3 x 11 s previews (A Cinematic, B Product, C Balanced) built from the site's own colours, fonts and logo markup; colour difference vs the website under 1 ΔE00 (v5 was up to 25); logo matches the site's own markup apart from anti-aliased edges. Details: docs/quality/video-v705.md, evidence docs/evidence/video-v705/. Shown privately to Eduardo — WAITING FOR HIS CHOICE. Full film not made yet.
