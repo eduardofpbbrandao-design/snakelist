@@ -11,7 +11,7 @@ It takes about 20 minutes. Nothing breaks if you do it later, but **until Google
 
 ## Why Google's own message?
 
-In the European Economic Area (EEA), the UK and Switzerland, Google requires sites that show its ads to use a **Google-certified consent tool (CMP)**. Google's own one, **Privacy & messaging**, is free and certified. SnakeList loads it with Google's own Privacy & messaging tag (`fundingchoicesmessages.google.com/i/pub-0736553562389933?ers=1`, see `sl-consent.js`), so it only needs to be switched on.
+In the European Economic Area (EEA), the UK and Switzerland, Google requires sites that show its ads to use a **Google-certified consent tool (CMP)**. Google's own one, **Privacy & messaging**, is free and certified. SnakeList loads it with Google's own Privacy & messaging tag (`fundingchoicesmessages.google.com/i/pub-6843547279108765?ers=1`, see `sl-consent.js`), so it only needs to be switched on.
 
 ### What the site does by itself
 
