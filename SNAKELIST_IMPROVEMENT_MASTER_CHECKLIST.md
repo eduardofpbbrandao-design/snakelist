@@ -190,7 +190,7 @@ Ordered by the brief's priorities. Each row gets evidence before it is marked do
 | T17 | 3D performance | Load time, memory, quality presets (Performance/Balanced/High) | P1 | partly (45) | |
 | T18 | 3D realism (all species) | Morphology templates per group, heads, scales, eyes, movement, coverage report | P2 | IMPLEMENTING (round 2) | coverage report to be added |
 | T19 | Habitats + See the spot | Realistic habitats per region, snakes touch surfaces, honest "approximate" labels | P2 | NOT STARTED | |
-| T20 | Install page | Balanced colours, real screenshots, accurate Plus wording | P2 | partly (39); wording in AdSense helper | |
+| T20 | Install page | Balanced colours, real screenshots, accurate Plus wording | P2 | TESTED - NOT DEPLOYED (v7.05 install helper): header Install button redesigned as a quiet pill (phones: compact, beside Sign in; hidden in the installed app), install page rebuilt with real app screenshots, 5 browser tabs auto-picked, installed / ready / not-supported states, availability table (no store claims) | docs/quality/install-v705.md, docs/evidence/install-v705/, tests/install-v705.js |
 | T21 | Achievements + cursors | Verify progress/unlocks/persistence; cursor options | P2 | NOT STARTED | |
 | T22 | Tutorial | Short steps covering every feature, Back/Skip/Restart | P2 | NOT STARTED | |
 | T23 | Plus page | Permanent Plus page (all year) from menu + account: price, auto-renew, Available now vs Coming soon (ad-free = planned) | P2 | NOT STARTED | |
