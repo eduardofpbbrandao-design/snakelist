@@ -521,3 +521,10 @@ html[data-sl-theme="dark"] #sj-nav button[aria-selected="true"] { background: va
 /* 6. cards in a row: a shorter card's photo started lower (a <button> centres what it holds when the row stretches it) */
 .sj-gallery:not(.sj-list) > .sj-card > .sj-card-open { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
 .sj-gallery:not(.sj-list) > .sj-card > .sj-card-open > .sj-ph { flex: none; }
+
+/* ---- v7.02 sightmap: "Your public preview" under Community sharing opens soon (built on this device, nothing uploaded) ---- */
+.sjc-mine .sjc-me-pv { margin: 10px 0 12px; border-style: dashed; }
+.sjc-mine .sj-gallery { margin-top: 4px; }
+/* v7.02 sightmap: on the main map the "N of your sightings in view" bar covered the "Drag to explore..." hint (desktop);
+   while the bar is there, the hint steps aside */
+#globe-stage:has(#sj-bridge:not([hidden])) .globe-hint { display: none; }

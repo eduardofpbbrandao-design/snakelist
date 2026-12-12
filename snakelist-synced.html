@@ -4625,7 +4625,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "699u", P = null;
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "702t", P = null;
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
@@ -10112,7 +10112,6 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       <div class="search-box heat-search">
         <input type="text" id="heat-search" placeholder="Search species, family, type, or country&hellip;" autocomplete="off" aria-label="Search species to map" />
       </div>
-      <p class="heat-caption" id="heat-caption"></p>
       <div class="globe-btns" id="globe-btns">
         <button class="all-countries map-undo" id="map-undo" type="button" hidden title="Back to the map before this search">&#8630; Undo</button>
         <button class="all-countries" id="all-countries" type="button" hidden></button>
@@ -10123,6 +10122,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
         <button class="all-countries" id="see-search-cities" type="button" hidden>See cities</button>
         <button class="all-countries see-islands" id="see-islands" type="button" hidden>See islands</button>
       </div>
+      <p class="heat-caption" id="heat-caption"></p>
       <div class="globe-row" id="globe-row">
         <div class="globe-stage" id="globe-stage">
           <canvas id="globe" width="900" height="620" aria-label="Map of where snake species live"></canvas>
@@ -18350,6 +18350,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       var el = document.getElementById(id); if (!el) return;
       if (el.style.bottom) el.style.bottom = "";
       if (el.style.top) el.style.top = "";
+      if (id === "map-legend") { if (el.style.right) el.style.right = ""; if (el.style.visibility) el.style.visibility = ""; }
       if (!q || el.hidden || !el.offsetParent) return;
       var k = el.getBoundingClientRect();
       if (k.right <= q.left || k.left >= q.right || k.bottom <= q.top) return;
@@ -18361,6 +18362,16 @@ window.SL_GEO_READY = new Promise(function (res) {
         if (clash && zoomCol) { el.style.bottom = "auto"; el.style.top = Math.round(zoomCol.getBoundingClientRect().bottom - sr.top + 8) + "px"; }
       }
     });
+    // v7.02 (full screen): the colour key, lifted over the panel, landed on the zoom / Reset buttons - it moves left of them;
+    // and on a phone, with no room left between the search's buttons and the panel, it peeked out from under those buttons -
+    // then it waits until the panel is made smaller or closed (the panel's list has the same numbers)
+    var lg = document.getElementById("map-legend");
+    if (lg && !lg.hidden && lg.offsetParent && stage.classList.contains("full")) {
+      var lk = lg.getBoundingClientRect();
+      if (zoomCol && zoomCol.offsetParent) { var zr = zoomCol.getBoundingClientRect(); if (hits(lk, zr)) { lg.style.right = Math.round(sr.right - zr.left + 8) + "px"; lk = lg.getBoundingClientRect(); } }
+      var bre = btnRowEl && btnRowEl.offsetParent ? btnRowEl.getBoundingClientRect() : null;
+      if (on && bre && bre.height && hits(lk, bre)) lg.style.visibility = "hidden";
+    }
     // only a plain "All N living species" line (no search, no filters): not repeated over the full screen map
     var capEl = document.getElementById("heat-caption");
     if (capEl) capEl.classList.toggle("hc-plain", /^All [\d,]+ living species/.test(capEl.textContent));
@@ -22874,12 +22885,14 @@ window.SL_GEO_READY = new Promise(function (res) {
       stage.appendChild(btnRow);
       // v5.78: the line saying what the search found ("found across 11 countries", "Snakes of Portugal"...) came
       // too - the full screen map had no words at all about what its colours showed
-      btnRow.insertBefore(cap, btnRow.firstChild);
+      // v7.02: AFTER the buttons (not above them), so See states / See cities / Undo never jump down when a search
+      // writes a line here (Eduardo: "keep those buttons in the same place")
+      btnRow.appendChild(cap);
     } else {
       panelHome.appendChild(panel);
       if (searchBox && searchHome) searchHome.insertBefore(searchBox, searchHome.firstChild);
-      if (searchBox && searchBox.parentNode) searchBox.parentNode.insertBefore(cap, searchBox.nextSibling);
-      cap.parentNode.insertBefore(btnRow, cap.nextSibling);
+      if (searchBox && searchBox.parentNode) searchBox.parentNode.insertBefore(btnRow, searchBox.nextSibling);
+      btnRow.parentNode.insertBefore(cap, btnRow.nextSibling); // (v7.02: the buttons first, the line saying what it shows under them)
     }
     dirty = true;
     invalidate();
@@ -26315,7 +26328,7 @@ window.SL_LIC = (function () {
     sgStatus();
     if (!loading) sgNoteSet(failed ? (SGT.busy429 ? "iNaturalist is busy right now - some squares of the map are missing." : "Part of the map's sightings couldn't load.") + ' <button type="button" class="sg-retry">Retry</button>' : list.length ? "" :
       A ? "No iNaturalist sightings in " + A.name + (SG.fkey !== "all" && sgWhat.textContent ? " for " + sgWhat.textContent.replace(" · ", "") : "") + "." :
-      "No sightings here" + (SG.fkey !== "all" ? " for " + sgWhat.textContent.replace(" · ", "") : "") + ". Move or zoom out the map.", !!failed);
+      "No iNaturalist sightings here" + (SG.fkey !== "all" ? " for " + sgWhat.textContent.replace(" · ", "") : "") + ". Move or zoom out the map.", !!failed);
     else if (!list.length) sgNoteSet("Loading sightings…");
     window.SL_MAP_REDRAW && window.SL_MAP_REDRAW();
   }
@@ -26475,8 +26488,8 @@ window.SL_LIC = (function () {
       if (added || page === 1) { sgSpread(); sgRender(); }
       sgStatus();
       var FSn = window.SL_MAPF_SCI && window.SL_MAPF_SCI();
-      sgNoteSet(SG.list.length || SG.busy ? "" : SG.area ? "No iNaturalist sightings in " + SG.area.name + (FSn ? " for these snakes" : "") + "." : FSn ? "No sightings of these snakes here. Move or zoom out the map."
-        : "No sightings here" + (SG.fkey !== "all" ? " for " + sgWhat.textContent.replace(" · ", "") : "") + ". Move or zoom out the map.");
+      sgNoteSet(SG.list.length || SG.busy ? "" : SG.area ? "No iNaturalist sightings in " + SG.area.name + (FSn ? " for these snakes" : "") + "." : FSn ? "No iNaturalist sightings of these snakes here. Move or zoom out the map."
+        : "No iNaturalist sightings here" + (SG.fkey !== "all" ? " for " + sgWhat.textContent.replace(" · ", "") : "") + ". Move or zoom out the map.");
     }, function (e) {
       if (my !== SG.ptok) return; // a newer request took over - this one doesn't matter any more
       SG.busy = false; SG.failed = true; sgStatus();
@@ -36292,6 +36305,11 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 #heat-panel > #globe-btns .all-countries { min-height: 30px; padding: 0 12px; border-radius: 9px; font: 600 12.5px/1 'Inter', sans-serif; box-shadow: none; }
 #heat-panel > #globe-btns .all-countries:not(.see-species) { background: var(--surface); color: var(--gold); border: 1px solid var(--border); }
 #heat-panel > #globe-btns .all-countries:not(.see-species):hover { background: var(--surface-hover); border-color: var(--gold-soft); }
+/* v7.02: the buttons come first (right under the search) and the line saying what the map shows follows them, so the
+   buttons never move when that line changes; See/Hide states and See/Hide cities keep one width, so the buttons after
+   them don't shift sideways either */
+#heat-panel > .heat-caption { margin-left: 4px; }
+#globe-btns #see-provinces, #globe-btns #see-search-states, #globe-btns #see-cities, #globe-btns #see-search-cities { min-width: 96px; justify-content: center; }
 
 /* ---- Bookmarks: two tabs (Map, Checklist) ---- */
 .bm-tabs { display: flex; gap: 2px; padding: 2px; margin: 12px 0 2px; border-radius: 11px; background: rgba(63,125,67,0.08); border: 1px solid var(--border); }

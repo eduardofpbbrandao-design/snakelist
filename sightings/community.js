@@ -225,7 +225,22 @@
     return '<div class="sj-soon sjc-soon">' + IC.snake + "<h3>Community sharing opens soon</h3>" +
       "<p>" + esc(what) + " will appear here once SnakeList's sharing server is switched on. Until then <b>nothing is uploaded</b> - your sightings stay in your journal, and there are no other members' sightings to show yet.</p>" +
       (S.publicCount ? '<p class="sj-soon-n"><b>' + S.publicCount + "</b> of your sightings " + (S.publicCount === 1 ? "is" : "are") + " marked Public. They'll only be shared if you also switch on <i>Share my collection</i>" + (s.share ? " (you have - it will start when sharing opens)" : "") + ".</p>" : "") +
-      '<button type="button" class="sj-btn" data-c="settings">' + IC.gear + "Sharing settings</button></div>" + howHTML();
+      '<button type="button" class="sj-btn" data-c="settings">' + IC.gear + "Sharing settings</button></div>" + myPreviewHTML() + howHTML();
+  }
+  // v7.02: while sharing isn't open, you can still see exactly what others WOULD see of you - built on this device from your
+  // own Public sightings with the same rules as the upload (sightingDoc: species, country, region only without Extra-safe,
+  // month, status). Nothing is uploaded and nobody else's data is shown or made up.
+  function myPreviewHTML() {
+    var s = settings(), L = eligible(s), ids = collectionIds(s), n = nickname();
+    var h = '<section class="sj-sec sjc-mine" aria-labelledby="sjc-mine-h"><h3 class="sj-h3" id="sjc-mine-h">Your public preview</h3>' +
+      '<p class="sj-muted">What other members would see of you once sharing opens' + (s.share ? "" : " and you switch on <i>Share my collection</i>") + '. Only you can see this preview - nothing has been uploaded.</p>' +
+      '<div class="sjc-me sjc-me-pv">' + avatar({ name: n, avatar: s.avatar, color: s.color }) + '<div class="sjc-me-t"><b>' + esc(n) + '</b><span class="sjc-me-s">' + ids.length + " species in your public collection · " + L.length + " public sighting" + (L.length === 1 ? "" : "s") + "</span></div></div>";
+    if (!L.length) return h + '<p class="sj-none">None of your sightings is Public, so none would be shared. To share one, open it in My Sightings and choose Public under <i>Who can see it</i>.</p></section>';
+    var A = { prof: {} };
+    return h + '<div class="sj-gallery">' + L.slice(0, 24).map(function (r) {
+      var ph = s.photos && r.photos ? (K.photosOf(r.id) || [])[0] || "" : "";
+      return sightCard(sightingDoc("me", r, s, ph), A, true).replace(">Shared SnakeList sighting<", ">Preview · not shared yet<");
+    }).join("") + "</div>" + (L.length > 24 ? '<p class="sj-muted">and ' + (L.length - 24) + " more.</p>" : "") + "</section>";
   }
   function previewHTML() {
     return W.SL_SIGHTINGS2 ? '<section class="sj-sec"><h3 class="sj-h3">Sightings preview</h3><p class="sj-muted">You have the Sightings preview switched on (Settings &gt; Previews). Its test feed is here instead of on the home screen.</p><button type="button" class="sj-btn" data-act="pvfeed">Open the preview feed</button></section>' : "";
