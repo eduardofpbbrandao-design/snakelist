@@ -7,6 +7,10 @@ link previews read. Run after every change:  python3 build-site.py
 import re
 SITE = "https://snakelist.com/"
 app = open("snakelist-synced.html", encoding="utf-8").read()
+# v7.03: all style blocks moved up next to the first one (same order) so the page is styled from the first paint
+# instead of re-styling as the 14 MB file loads - the Checklist filter buttons jumped on iPad. See tools/hoist_styles.py
+import sys as _sys; _sys.path.insert(0, "tools"); from hoist_styles import hoist as _hoist
+app = _hoist(app)
 # how many snakes SnakeList lists: the one source for every "N species" on the static pages
 N_SPECIES = len(re.findall(r'<div class="card" data-id=', app))
 N_TXT = "{:,}".format(N_SPECIES)

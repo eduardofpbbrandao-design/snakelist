@@ -1036,6 +1036,9 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     t0 = time.time()
     src_path = os.path.join(ROOT, "snakelist-synced.html")
     html = open(src_path, encoding="utf-8").read()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from hoist_styles import hoist
+    html = hoist(html)  # v7.03: styles up front, so nothing re-styles (jumps) while the page loads
     if os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(out)
