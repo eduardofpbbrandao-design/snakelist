@@ -1103,3 +1103,18 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 | MAP704-3 | "Choose a smaller area…" white browser button | Done (test build) | SnakeList outlined button with pin icon, light + dark; map-see-area ALL PASSED |
 | MAP704-4 | Map popups: See more info / Explore in 3D | Done (test build) | Species box + sighting card; note: conflicts with old L9 (3D removed from sighting card) — Eduardo to confirm |
 | MAP704-5 | Remaining phone jank | Open | Events banner tick (~565 ms per throttled drag) is now the main cost; pinch/wheel still full redraws |
+
+## v7.04 release (12 Dec 2026)
+
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| V704-1 | Species pages: same actions as the checklist (seen, favourite, want to see, follow, add sighting) | Done (v7.04) | tests/species-v704.js 266/0 on merged build; docs/quality/pages-v704.md; docs/evidence/pages-v704/ |
+| V704-2 | Species pages: a real video of the snake | Done for 43 species (Wikimedia Commons, licences shown); video URLs not yet fetched from this machine (media_checked false) - re-run tools/species_videos.py from a normal network | data/species-videos.json |
+| V704-3 | See More Info next to Explore in 3D in the photo viewer | Done (v7.04) | species-v704 + feat1 tests |
+| V704-4 | Snake vs Snake; Identification Challenge in Quiz | Done (v7.04) | tests/feat1-vs-idquiz.js 122 pass on merged build; artifact smoke test opened Snake vs Snake |
+| V704-5 | Habitat Explorer, My Wildlife Year, Interactive Anatomy (2D, sourced) | Done (v7.04) | habitat-explorer 107/0, wildlife-year 43/0, anatomy-explorer 69/0, about-snakes 90/0 |
+| V704-6 | No extra border after clicking; all search bars styled; Bookmarks corner button steady | Done (v7.04) | tests/ui-v704.js PART1 262/0, PART2 370/0, PART3 10/0 |
+| V704-7 | Sightings "music from where the snake is from" with a region chooser | Partial: 1 of 18 regions (Southeast Asia, CC BY 4.0); Wikimedia rate-limited the rest; button only shows where music exists | ui-v704 PART4 52/0 |
+| V704-8 | Invasive vs non-established correction | Done (v7.04) | invasive-status 41/0; docs/quality/status-v703.md |
+| V704-9 | Found while testing: achievement pop-up and the Sightings form took the cursor away while typing a place (the place list closed) | Fixed (v7.04) | trips 44/0, mobile ALL PASSED after the fix |
+| V704-10 | Video remake v5 | Rendered, private preview only - waiting for Eduardo's approval | https://claude.ai/artifact/M4FjU7yvDP8B8vqCYcXUtL; tests/video-film5.js 83/0 |
