@@ -77,7 +77,11 @@ const doorsOf = (p) => p.evaluate((k) => Object.keys((JSON.parse(localStorage.ge
       const zs = ent.map((r) => r.z); let back = 0, still = 0, run = 0; for (let i = 1; i < zs.length; i++) { if (zs[i] > zs[i - 1] + .25) back++; if (zs[i] === zs[i - 1] && zs[i] > 4) { run++; still = Math.max(still, run); } else run = 0; }
       ok(zs[0] > 15 && zs[zs.length - 1] < 4.5 && back === 0 && still <= 2, '3D: the camera goes from outside (z ' + zs[0] + ') to the room (z ' + zs[zs.length - 1] + ') without stopping or going back (z: ' + zs.map((z) => z.toFixed(1)).join(' ') + ')');
       const lights = await p.evaluate(() => { const sc = XM.cabin.three().scene(); let n = 0, dark = 0; sc.traverseVisible((o) => { if (o.isLight) { n++; if (!o.intensity) dark++; } }); return { n, dark }; });
-      ok(lights.dark >= 3, '3D: inside, the outdoor lights stay in the scene dimmed to 0 (' + lights.n + ' lights, ' + lights.dark + ' dimmed)');
+      // (v7.02) the outdoor lights are no longer separate lights kept at 0 indoors: the same lights play both parts (fire /
+      // tree / fill inside, lantern / windows outside). What matters is unchanged: the SAME number of lights outside and
+      // inside (so no shader rebuilds at the door), and now no wasted dark lights inside.
+      const lightsOut = await p.evaluate(async () => { const g = XM.cabin.three(); await g.view('out', { instant: true }); const sc = g.scene(); let n = 0; sc.traverseVisible((o) => { if (o.isLight) n++; }); await g.view('main', { instant: true }); return n; });
+      ok(lights.n === lightsOut && lights.dark === 0, '3D: the same lights outside and inside, none wasted (' + lightsOut + ' outside, ' + lights.n + ' inside, ' + lights.dark + ' dark inside)');
       const hero = await p.evaluate(() => { const e = document.querySelector('#xm-cabin .xc-pr.is-hero'); return e ? +e.getAttribute('data-day') : 0; });
       ok(hero === 12, '3D: with the date faked to 12 Dec, today\'s highlighted present is day 12 (' + hero + ')');
       const sp = await p.evaluate(() => { let v = false; XM.cabin.three().scene().traverse((o) => { if (o.isPoints && o.material.uniforms && o.material.uniforms.t && o.geometry.attributes.ph && o.geometry.attributes.position.count === 22) v = o.visible; }); return v; });
