@@ -28,6 +28,9 @@ export function create(T, host, O) {
   const srand = (s) => { SEED = s; };
   const col = (c) => new T.Color(c);
   let dirty = true;
+  // (v7.05) the shadow map is drawn again only when something that casts a shadow has moved (the lights changing role,
+  // presents being opened, new decorations) - not on every frame: it was a second full draw of the room each frame
+  let shDirty = true;
   // the clock: real time, or (O.step, for making recordings on a slow machine) a fixed step per drawn frame
   let simNow = performance.now();
   const clock = () => O.step ? simNow : performance.now();
@@ -39,6 +42,7 @@ export function create(T, host, O) {
   // cabin; inside it is the fire's warm direction, so the presents and the tree throw soft shadows away from the hearth.
   // Only colours, intensities and positions change here - nothing that rebuilds a shader.
   function showOut(on) {
+    shDirty = true;
     OUT.visible = on; viewPlanes.forEach((v) => { v.visible = !on; }); extLights.forEach((l) => { l.intensity = on ? l.userData.i : 0; });
     if (!key) return;
     ROOM.updateMatrixWorld(true); lightRoles(on ? 1 : 0);
@@ -48,10 +52,12 @@ export function create(T, host, O) {
       RIM.c.value.set(DAY ? 0x9fb8e8 : 0x6f8ee0); RIM.k.value = .3;
       scene.fog.color.set(DAY ? 0xc9d8ee : 0x14203e); scene.fog.density = DAY ? .012 : .02;
     } else {
-      key.position.set(FIRE.x - .2, 2.7, -2.1); key.target.position.set(-1.6, 0, 1.6); key.color.set(0xffa95e); key.intensity = 1.25;
-      hemi.color.set(DAY ? 0xa8bce8 : 0x6f86c6); hemi.groundColor.set(0x3a2214); hemi.intensity = DAY ? .85 : .6; amb.intensity = DAY ? .2 : .1;
-      RIM.c.value.set(0x5d78c0); RIM.k.value = DAY ? .18 : .24;
-      scene.fog.color.set(0x24160f); scene.fog.density = .03;
+      // (v7.05) a brighter, warmer room: a stronger amber key from the hearth, a warmer floor bounce, a cool moonlit rim
+      // on every rounded edge and much thinner haze (the old thick warm fog made the room muddy brown)
+      key.position.set(FIRE.x - .2, 2.7, -2.1); key.target.position.set(-1.6, 0, 1.6); key.color.set(0xffa258); key.intensity = 1.75;
+      hemi.color.set(DAY ? 0xb4c6ee : 0x7d95d6); hemi.groundColor.set(0x6a3c1c); hemi.intensity = DAY ? 1 : .82; amb.intensity = DAY ? .24 : .16;
+      RIM.c.value.set(0x6f92ec); RIM.k.value = DAY ? .24 : .34;
+      scene.fog.color.set(0x2e1b10); scene.fog.density = .014;
     }
     key.target.updateMatrixWorld();
   }
@@ -75,18 +81,19 @@ export function create(T, host, O) {
   renderer.outputColorSpace = T.SRGBColorSpace;
   // (v6.99) ACES with a lower exposure: with the darker, less saturated woods the warm light no longer burns the room to
   // flat orange, and the festive reds and greens stay rich (AgX was tried and turned the reds pink)
-  const TONE_ = (window.XM_CABIN_TONE || "aces,0.95").split(",");
+  const TONE_ = (window.XM_CABIN_TONE || "aces,1.12").split(",");
   renderer.toneMapping = TONE_[0] === "agx" && T.AgXToneMapping != null ? T.AgXToneMapping : T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = +TONE_[1];
   renderer.shadowMap.enabled = LV[lv][1];
   renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;   // (v7.05) see shDirty
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(50, 1.6, .05, 260);
   scene.add(camera);
   // (v6.99) a soft vignette drawn over the picture (one full-screen triangle pair, no post-processing pass): the edges
   // sink into a deep warm shadow, which pulls the eye to the tree and the fire and gives the picture a finished look
-  const VIG = { value: .42 };
+  const VIG = { value: .36 };
   const vignette = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
     uniforms: { k: VIG, asp: { value: 1.6 } }, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false,
     vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }",
@@ -113,7 +120,7 @@ export function create(T, host, O) {
     // (v6.99) seasoned walnut-brown logs, not orange: dark round the sides, a warmer band where the light catches,
     // long grain strokes and a few knots - painted, slightly desaturated so the firelight can add the warmth
     const gr = g.createLinearGradient(0, 0, w, 0);
-    gr.addColorStop(0, "#2e1b10"); gr.addColorStop(.18, "#5a3822"); gr.addColorStop(.42, "#7d5233"); gr.addColorStop(.55, "#87603e"); gr.addColorStop(.8, "#5d3b24"); gr.addColorStop(1, "#2e1b10");
+    gr.addColorStop(0, "#2e170b"); gr.addColorStop(.16, "#6e3f22"); gr.addColorStop(.4, "#9c6a42"); gr.addColorStop(.52, "#b98c5c"); gr.addColorStop(.6, "#a2754d"); gr.addColorStop(.84, "#6c3f24"); gr.addColorStop(1, "#2e170b");   // (v7.05) warm honey logs with a painted highlight along the top
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
     srand(5);
     for (let i = 0; i < 140; i++) {
@@ -135,7 +142,7 @@ export function create(T, host, O) {
     // (v6.99) warm oak boards: narrower, richer and darker than the old honey planks, each board its own tone with
     // grain, butt joints, little pegs, and a soft darker edge (a painted ambient occlusion between the boards)
     const n = 8, pw = w / n; srand(9);
-    const tones = ["#6e4628", "#7a5030", "#664024", "#82573a", "#714a2b", "#5f3c22", "#7c5334", "#6a4429"];
+    const tones = ["#8c5430", "#9a6038", "#84502c", "#a46a40", "#905a33", "#7e4a2a", "#9c643c", "#885330"];   // (v7.05) warmer, lighter oak
     for (let i = 0; i < n; i++) {
       const x0 = i * pw;
       const gr = g.createLinearGradient(x0, 0, x0 + pw, 0); gr.addColorStop(0, "#3a2414"); gr.addColorStop(.08, tones[i]); gr.addColorStop(.9, tones[i]); gr.addColorStop(1, "#3f2716");
@@ -149,7 +156,7 @@ export function create(T, host, O) {
   }, { repeat: [3, 2] });
   const CEIL = paint(256, 256, (g, w, h) => {
     const n = 5, pw = h / n; srand(14);
-    for (let i = 0; i < n; i++) { g.fillStyle = ["#4f321e", "#573822", "#4a2e1b", "#5b3b24", "#523420"][i]; g.fillRect(0, i * pw, w, pw);
+    for (let i = 0; i < n; i++) { g.fillStyle = ["#6e4226", "#7a4a2a", "#683e23", "#80502e", "#724527"][i]; g.fillRect(0, i * pw, w, pw);
       for (let k = 0; k < 6; k++) { g.strokeStyle = "rgba(25,12,4," + (.12 + rnd() * .12) + ")"; g.lineWidth = 1; const y = i * pw + 4 + rnd() * (pw - 8); g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + 3, w * .6, y - 3, w, y); g.stroke(); }
       g.fillStyle = "#24140a"; g.fillRect(0, i * pw, w, 3); }
   }, { repeat: [4, 4] });
@@ -317,7 +324,7 @@ export function create(T, host, O) {
     // (v6.99) slimmer logs with a band of pale chinking between them (classic log-cabin walls: the logs read one by one
     // instead of melting into one orange mass); the chinking is one flat wall behind the logs, with the openings cut out
     const r = .168, step = .36, ex = .55;
-    const chinkM = std({ color: 0xa8957a, roughness: 1, side: T.DoubleSide });
+    const chinkM = std({ color: 0xb99d78, roughness: 1, side: T.DoubleSide });
     const wallShape = (x0, x1, gable, holes) => {
       const sh = new T.Shape(); sh.moveTo(x0, 0); sh.lineTo(x1, 0); sh.lineTo(x1, WALL_H + .1); if (gable) sh.lineTo(0, RIDGE); sh.lineTo(x0, WALL_H + .1); sh.closePath();
       (holes || []).forEach((h) => { const p = new T.Path(); p.moveTo(h[0], h[2]); p.lineTo(h[0], h[3]); p.lineTo(h[1], h[3]); p.lineTo(h[1], h[2]); p.closePath(); sh.holes.push(p); });
@@ -353,7 +360,7 @@ export function create(T, host, O) {
       p.rotation.set(0, 0, 0); p.geometry = new T.PlaneGeometry(slope, RD * 2 + 1); p.geometry.rotateX(PI / 2); p.rotation.z = -sd * ang;
       p.position.set(sd * (RW + .6) / 2, (WALL_H + RIDGE) / 2 + .02, 0); ROOM.add(p);
     });
-    const beamM = std({ color: 0x5a331c, roughness: .8 });
+    const beamM = std({ color: 0x7a4422, roughness: .7 });
     const ridge = mesh(rbox(.34, .38, RD * 2 + .9, .06, 6), beamM, 0, RIDGE - .14, 0); ROOM.add(ridge); ARCH.push(ridge);
     // (v7.02) the trusses: rafters every 1.6 m as before, but the cross ties are COLLAR ties up under the roof (y = COLLAR)
     // instead of tie beams at the top of the walls (y = 3.75). The old tie beam ran 0.5 m in front of the tree's top
@@ -372,6 +379,7 @@ export function create(T, host, O) {
 
   /* ---------------- the window (back wall, behind the tree) and the snowy night / day outside ---------------- */
   const WIN = { x: -2.45, y: 1.95, w: 1.7, h: 1.6, z: -RD };
+  let WIN_SNOW = null;
   const VIEW_TEX = {};
   function outsidePic(day) {
     return paint(1024, 640, (g, w, h) => {
@@ -428,8 +436,10 @@ export function create(T, host, O) {
     const box = new T.Mesh(new T.BoxGeometry(WIN.w, WIN.h, .9), [rev, rev, rev, rev, none, none]); box.position.z = -.4; g.add(box);
     // the sill with a puffy pile of snow outside and a frosted rim on the glass
     g.add(mesh(rbox(WIN.w + .5, .1, .42, .04, 4), trim, 0, -WIN.h / 2 - .2, .12));
-    const snowM = std({ color: 0xf4f8ff, roughness: .55, emissive: 0x1c2a44, emissiveIntensity: .25 });
-    for (let i = 0; i < 9; i++) { const s = mesh(new T.SphereGeometry(.16, 16, 10), snowM, -WIN.w / 2 + .1 + i * WIN.w / 8.4, -WIN.h / 2 + .02, -.3, { noCast: true }); s.scale.set(1.4, .55 + Math.sin(i * 2.3) * .12, 1); g.add(s); }
+    // (v7.05) a deep, soft drift of snow banked up against the bottom of the glass, catching the moonlight
+    const snowM = std({ color: 0xf4f8ff, roughness: .5, emissive: 0x31466e, emissiveIntensity: .45 });
+    WIN_SNOW = snowM;
+    for (let i = 0; i < 11; i++) { const s = mesh(new T.SphereGeometry(.17, 16, 10), snowM, -WIN.w / 2 + .05 + i * WIN.w / 10.2, -WIN.h / 2 + .05, -.3, { noCast: true }); s.scale.set(1.35, .75 + Math.sin(i * 2.3) * .18 + (i === 0 || i === 10 ? .35 : 0), 1); g.add(s); }
     const frost = paint(256, 256, (c, w, h) => {
       const add = (x, y) => { c.fillStyle = radial(c, x, y, 120, [[0, "rgba(255,255,255,.85)"], [.4, "rgba(235,244,255,.35)"], [1, "rgba(235,244,255,0)"]]); c.fillRect(0, 0, w, h); };
       add(0, h); add(w, h); add(0, 0); add(w, 0);
@@ -440,7 +450,7 @@ export function create(T, host, O) {
       p.position.set(q[0] * WIN.w / 4, q[1] * WIN.h / 4, -.02); g.add(p);
     });
     // a soft cool light from the window onto the floor
-    const wl = new T.SpotLight(0x9db8ff, 6, 9, .75, .8, 1.6); wl.position.set(WIN.x, WIN.y + .4, -RD + .3); wl.target.position.set(WIN.x + .6, 0, -1); ROOM.add(wl, wl.target);
+    const wl = new T.SpotLight(0x9db8ff, 9, 9, .75, .8, 1.5);   // (v7.05) a clearer cool moonlight against the warm room wl.position.set(WIN.x, WIN.y + .4, -RD + .3); wl.target.position.set(WIN.x + .6, 0, -1); ROOM.add(wl, wl.target);
     VIEW_TEX.light = wl;
     // soft shafts of moonlight from the window down to the floor (additive, a little dust in the air; no extra light)
     shaft(ROOM, WIN.x, WIN.y, -RD + .1, WIN.w * .95, WIN.h * .9, .9, 0);
@@ -455,6 +465,8 @@ export function create(T, host, O) {
     g.add(mesh(rbox(.07, WIN2.h, .08, .02, 3), wood, 0, 0, -.05)); g.add(mesh(rbox(WIN2.w, .07, .08, .02, 3), wood, 0, 0, -.05));
     const rv2 = std({ color: 0x5a3720, roughness: .9, side: T.BackSide }), nv2 = new T.MeshBasicMaterial({ visible: false }); const box = new T.Mesh(new T.BoxGeometry(WIN2.w, WIN2.h, .9), [rv2, rv2, rv2, rv2, nv2, nv2]); box.position.z = -.4; g.add(box);
     g.add(mesh(rbox(WIN2.w + .45, .1, .4, .04, 4), std({ color: 0x7a4a28 }), 0, -WIN2.h / 2 - .2, .12));
+    // (v7.05) snow drifted against this window too
+    for (let i = 0; i < 9; i++) { const s = mesh(new T.SphereGeometry(.16, 14, 9), WIN_SNOW, -WIN2.w / 2 + .05 + i * WIN2.w / 8.2, -WIN2.h / 2 + .05, -.3, { noCast: true }); s.scale.set(1.35, .7 + Math.sin(i * 1.7) * .18 + (i === 0 || i === 8 ? .35 : 0), 1); g.add(s); }
     // a little wreath on this window
     const wr = wreath(.26, .08); wr.position.set(0, 0, .14); g.add(wr);
     const bw = new T.Mesh(new T.SphereGeometry(.07, 12, 8), std({ color: 0xc42638, roughness: .4 })); bw.position.set(0, -.27, .2); bw.scale.set(1.6, 1, .8); g.add(bw);
@@ -470,8 +482,8 @@ export function create(T, host, O) {
     // Each lobe is one branch: a raised rib down its middle, herringbone needles painted along it, pointed drooping
     // tips. Colour is baked into the vertices: deep shadow green inside and under each tier (ambient occlusion), fresh
     // green at the tips. Everything is ONE mesh (one draw call) - the old tree was ~10 meshes and 1 500 leaf clumps.
-    const tiers = 7, top = TREE.base + TREE.h;
-    const deep = col(0x0e3020), dark = col(0x1a4a30), mid = col(0x2e7042), tip = col(0x5ea553), tipHi = col(0x8cc86a);
+    const tiers = 7, top = TREE.base + TREE.h, NL = phoneish ? 12 : 16;
+    const deep = col(0x0a3424), dark = col(0x145a38), mid = col(0x2a8a4a), tip = col(0x62be5a), tipHi = col(0x9ad873);   // (v7.05) fresher, richer greens
     // needles: a herringbone along the middle of each lobe (u = across the lobe, v = from the trunk to the tip)
     const needleCv = document.createElement("canvas"); needleCv.width = 128; needleCv.height = 256;
     { const g = needleCv.getContext("2d"); g.fillStyle = "#c8c8c8"; g.fillRect(0, 0, 128, 256); srand(3);
@@ -488,22 +500,22 @@ export function create(T, host, O) {
     const c = new T.Color();
     // one shell: lobes around, from the trunk (t = 0) out to the drooping tips (t = 1), then curling under and back
     const shell = (R, yRim, hgt, L, off, droop, f, upper) => {
-      const NA = L * 10, M = 11;
+      const NA = L * NL, M = 11;   // (v7.05: 16 across each branch on a computer, 12 on a phone, for its serrated edge)
       const prof = []; for (let j = 0; j <= M; j++) prof.push([j / M, 1]);
       prof.push([.97, 0], [.75, 0], [.35, 0], [.08, 0]);
       const rows = prof.length;
       for (let j = 0; j < rows; j++) {
         const t = prof[j][0], outer = prof[j][1];
         for (let i = 0; i <= NA; i++) {
-          const a = i / NA * TAU + off, u = (i / 10) % 1, lob = Math.pow(.5 + .5 * Math.cos((u - .5) * TAU), .8), li = Math.floor(i / 10) % L;
+          const a = i / NA * TAU + off, u = (i / NL) % 1, lob = Math.pow(.5 + .5 * Math.cos((u - .5) * TAU), .8), li = Math.floor(i / NL) % L;
           const lenK = 1 + .09 * Math.sin(li * 12.9898 + R * 78.233 + (upper ? 3 : 0));   // (v7.02) every branch a little different
-          const sub = .035 * Math.sin(u * TAU * 3) * t;
+          const sub = (.03 * Math.sin(u * TAU * 3) + .035 * Math.abs(Math.sin(u * TAU * 5))) * t;   // (v7.05) a serrated, needly edge on every branch
           const rr = R * t * (.62 + .38 * lob + sub) * (outer ? 1 : .96) * lerp(1, lenK, t);
           let y = yRim + hgt * Math.pow(1 - t, 1.7) - droop * t * t * t * (.4 + .6 * lob);
           if (outer) y += .03 * t * (1 - t * .6) * Math.pow(lob, 2);                  // the branch's raised rib
           else y = yRim - droop * (.6 + .4 * lob) * (t > .9 ? 1 : 0) - .05 + (1 - t) * hgt * .35;   // underneath
           pos.push(Math.cos(a) * rr, y, Math.sin(a) * rr);
-          uv.push(i / 10, t * 2.2);
+          uv.push(i / NL, t * 2.2);
           if (outer) {
             c.copy(dark).lerp(mid, clamp(t * 1.7, 0, 1));
             c.lerp(f > .55 ? tipHi : tip, clamp(Math.pow(Math.max(0, t - .35) / .65, 1.4) * (.45 + .55 * lob), 0, 1));
@@ -512,7 +524,7 @@ export function create(T, host, O) {
           } else c.copy(deep).multiplyScalar(.55);
           cols.push(c.r, c.g, c.b);
           // spots for decorations: branch tips (ornaments hang just under them) and along the ribs (lights)
-          if (outer && i < NA && (i % 10 === 5)) {
+          if (outer && i < NA && (i % NL === NL / 2)) {
             const sp = (tt, k) => { const r2 = R * tt + .03, y2 = yRim + hgt * Math.pow(1 - tt, 1.7) - droop * tt * tt * tt + .045 * tt * (1 - tt * .6) - .015;
               spots.push({ p: new T.Vector3(Math.cos(a) * r2, y2, Math.sin(a) * r2), a, f, y: y2, out: 1, tip: k }); };
             if (j === M - 1) sp(.9, 1);
@@ -534,10 +546,10 @@ export function create(T, host, O) {
     g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new T.Float32BufferAttribute(cols, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
     g.setIndex(idx); g.computeVertexNormals();
     // the leader at the very top: a small upright cluster (merged in)
-    const lead = new T.ConeGeometry(.075, .5, 8, 3); lead.translate(0, top - .22, 0);
+    const lead = new T.ConeGeometry(.1, .52, 8, 3); lead.translate(0, top - .22, 0);
     { const n = lead.attributes.position.count, cl = []; for (let i = 0; i < n; i++) { const yy = lead.attributes.position.getY(i); c.copy(mid).lerp(tipHi, clamp((yy - (top - .45)) / .5, 0, 1)); cl.push(c.r, c.g, c.b); } lead.setAttribute("color", new T.Float32BufferAttribute(cl, 3)); }
     const merged = mergeIndexed([g, lead]);
-    const mat = std({ vertexColors: true, map: needle, bumpMap: needleB, bumpScale: .45, roughness: .85 });
+    const mat = std({ vertexColors: true, map: needle, bumpMap: needleB, bumpScale: .28, roughness: .78 });
     const m = new T.Mesh(merged, mat); m.castShadow = true; m.receiveShadow = true; tree.add(m); pickable(m, "tree", "tree");
     // the trunk and a wooden tub with brass bands (the stand)
     const trunk = mesh(new T.CylinderGeometry(.1, .14, .9, 10), std({ map: BARK, color: 0x8a6a50 }), 0, .45, 0); tree.add(trunk);
@@ -546,7 +558,7 @@ export function create(T, host, O) {
     [.07, .29].forEach((y) => { const b = mesh(new T.TorusGeometry(lerp(.345, .415, y / .36), .016, 6, 32), bandM, 0, y, 0, { noCast: true }); b.rotation.x = PI / 2; tree.add(b); });
     const soil = mesh(new T.CircleGeometry(.4, 20), std({ color: 0x3a2618, roughness: 1 }), 0, .35, 0, { noCast: true }); soil.rotation.x = -PI / 2; tree.add(soil);
     // a soft warm haze inside the branches (the fairy lights lighting the tree from within; additive, very faint)
-    glow(tree, 0, 1.55, .25, 2.8, 0xffb35a, .13).raycast = () => {};
+    glow(tree, 0, 1.55, .25, 3.1, 0xffb35a, .19).raycast = () => {};
     spots.sort((a, b) => a.y - b.y);
   })();
   // merge indexed geometries that share position / colour / uv (and normals) into one
@@ -565,7 +577,7 @@ export function create(T, host, O) {
   }
   blot(ROOM, TREE.x, TREE.z, 3.6, 3.6, .55);
   // the tree's own warm light
-  const treeLight = new T.PointLight(0xffc27a, 6, 5.5, 1.5); treeLight.position.set(TREE.x + .6, 1.7, TREE.z + 2.0); ROOM.add(treeLight);
+  const treeLight = new T.PointLight(0xffc27a, 9, 6, 1.45); treeLight.position.set(TREE.x + .6, 1.7, TREE.z + 2.0); ROOM.add(treeLight);
 
   // decorations (rebuilt by setDeco)
   const decoG = new T.Group(); tree.add(decoG);
@@ -573,7 +585,7 @@ export function create(T, host, O) {
   const bulbMat = new T.ShaderMaterial({
     uniforms: { map: { value: GLOW }, t: { value: 0 }, px: { value: 1 }, tw: { value: 0 } },
     vertexShader: "attribute vec3 c; attribute float ph; varying vec3 vc; varying float va; uniform float t; uniform float px; uniform float tw;" +
-      "void main(){ vc=c; va = 1.0 - tw*(.5+.5*sin(t*2.2+ph*6.28))*.75; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize = px*95.0/ -mv.z; gl_Position=projectionMatrix*mv; }",
+      "void main(){ vc=c; va = 1.0 - tw*(.5+.5*sin(t*2.2+ph*6.28))*.75; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize = px*125.0/ -mv.z; gl_Position=projectionMatrix*mv; }",
     fragmentShader: "uniform sampler2D map; varying vec3 vc; varying float va; void main(){ vec4 g=texture2D(map,gl_PointCoord); gl_FragColor=vec4(vc*g.a*va*.85, g.a*va); }",
     transparent: true, depthWrite: false, blending: T.AdditiveBlending
   });
@@ -596,7 +608,7 @@ export function create(T, host, O) {
   let DECO = null, decoKey = "";
   function setDeco(d) {
     // (the same decorations again: nothing to rebuild - rebuilding made new shapes to upload on the way in)
-    const dk = JSON.stringify(d); if (dk === decoKey) return; decoKey = dk;
+    const dk = JSON.stringify(d); if (dk === decoKey) return; decoKey = dk; shDirty = true;
     DECO = d;
     decoG.clear();
     const used = [];
@@ -620,14 +632,20 @@ export function create(T, host, O) {
     const tag = (o) => { o.userData.topper = 1; o.raycast = () => {}; return o; };
     if (tk !== "top-none") {
       if (tk === "top-star" || tk === "top-aurora") {
-        const aur = tk === "top-aurora", R = .19, r = .082, dz = .06;
+        // (v7.05) a chunky game-style star: a bevelled slab with faceted fronts (it reads at a glance from across the room),
+        // 0.47 m wide - a sixth of the tree's width - glowing warmly; its lower points sit just above the top branches
+        const aur = tk === "top-aurora", R = .25, r = .112, dz = .055, th = .028;
         const st = new T.Group(); st.rotation.y = faceRoom; decoG.add(tag(st));
-        st.add(tag(new T.Mesh(starGeo(R, r, dz), std({ color: aur ? 0x9cf2dc : 0xffd25c, metalness: .65, roughness: .24, emissive: aur ? 0x2fbfa0 : 0xff9a10, emissiveIntensity: .5 }))));   // (non-indexed: every facet is flat already)
-        st.children[0].userData.twinkle = .5;
+        const sm = std({ color: aur ? 0x8eead2 : 0xffbf2e, metalness: .78, roughness: .2, emissive: aur ? 0x1fa88a : 0xff8a00, emissiveIntensity: .42, envMapIntensity: 1.4 });
+        const shp = new T.Shape(); for (let i = 0; i < 10; i++) { const a = PI / 2 + i / 10 * TAU, rr = i % 2 ? r : R; i ? shp.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : shp.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+        const slab = new T.ExtrudeGeometry(shp, { depth: th * 2, bevelEnabled: true, bevelThickness: .012, bevelSize: .014, bevelSegments: 2, curveSegments: 1 }); slab.translate(0, 0, -th);
+        const fr = starGeo(R * .94, r * .94, dz); { const P = fr.attributes.position; for (let i = 0; i < P.count; i++) { const z = P.getZ(i); P.setZ(i, z + Math.sign(z || 1) * (th + .012)); } fr.computeVertexNormals(); }
+        st.add(tag(new T.Mesh(slab, sm)), tag(new T.Mesh(fr, sm)));   // (the facets are non-indexed: every facet is flat)
+        st.children[0].userData.twinkle = .42;
         // the foot: a short gold collar that slips over the tip of the leader
         const foot = tag(mesh(new T.CylinderGeometry(.028, .04, .14, 12), std({ color: 0xd9a93c, metalness: .7, roughness: .3 }), 0, -R * .81 - .045, 0, { noCast: true })); st.add(foot);
-        st.position.set(0, lead + R * .81 + .06, 0); st.children[0].castShadow = true;
-        glow(decoG, 0, st.position.y, .05, .95, aur ? 0x7fffe0 : 0xffd27a, .5).userData.topper = 1;
+        st.position.set(0, lead + R * .81 + .05, 0); st.children[0].castShadow = true;
+        glow(decoG, 0, st.position.y, .05, 1.25, aur ? 0x7fffe0 : 0xffd27a, .55).userData.topper = 1;
       } else if (tk === "top-finial") {
         const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(new T.Vector2(.02 + .11 * Math.sin(t * PI) * (t < .5 ? 1.2 : .6) * (1 - t * .5), t * .56)); }
         const fm = tag(new T.Mesh(new T.LatheGeometry(pts, 20), std({ color: 0xf0c050, metalness: .8, roughness: .2, emissive: 0x6a4000, emissiveIntensity: .3 })));
@@ -645,15 +663,18 @@ export function create(T, host, O) {
       }
     }
     // baubles: glossy glass balls in the chosen two colours
-    if (d.baubles && d.baubles.length) {
+    // (v7.05) with no baubles chosen yet the tree still gets the room's own glass baubles (cranberry, gold and a winter
+    // blue), so it is never bare; choosing "No baubles" (an empty list) still leaves them off
+    const bcs = d.baubles == null ? ["#d3243a", "#f0b332", "#2f7fd6"] : d.baubles;
+    if (bcs && bcs.length) {
       const g = new T.SphereGeometry(1, 20, 14), caps = new T.CylinderGeometry(.3, .3, .35, 10);
-      const ms = d.baubles.map((c) => std({ color: col(c), roughness: d.frost ? .55 : .14, metalness: d.frost ? 0 : .35, envMapIntensity: 1.2 }));
+      const ms = bcs.map((c) => std({ color: col(c), roughness: d.frost ? .5 : .12, metalness: d.frost ? 0 : .45, envMapIntensity: 1.5 }));
       const capM = std({ color: 0xd8b25a, metalness: .8, roughness: .3 });
       const byM = ms.map(() => []), capL = [], thrL = [];
-      for (let i = 0; i < 26; i++) {
-        const s = pick((x) => x.f < .92 && x.tip, .3); if (!s) break;
+      for (let i = 0; i < 34; i++) {
+        const s = pick((x) => x.f < .92 && x.tip, .27); if (!s) break;
         // each bauble hangs on a short gold thread just under a branch tip (v6.99: attached, not floating)
-        const r = lerp(.11, .08, s.f), drop = .05 + (i % 3) * .015, y = s.p.y - drop - r;
+        const r = lerp(.125, .085, s.f), drop = .05 + (i % 3) * .015, y = s.p.y - drop - r;
         byM[i % ms.length].push({ x: s.p.x, y, z: s.p.z, s: r }); capL.push({ x: s.p.x, y: y + r * 1.02, z: s.p.z, s: r });
         thrL.push({ x: s.p.x, y: s.p.y - drop / 2 + .01, z: s.p.z, sx: 1, sz: 1, sy: drop + .02 });
       }
@@ -820,7 +841,7 @@ export function create(T, host, O) {
   }
   // the emerald boa's colours: emerald back, a row of white bars across the spine, yellow-green flanks, a pale yellow
   // belly; on the head yellow lips under the mouth line and a darker crown
-  const SN_COL = { back: col(0x177a3c), flank: col(0x3fae4a), belly: col(0xe6d675), bar: col(0xf4f6e8), crown: col(0x116232), lip: col(0xe9df7a) };
+  const SN_COL = { back: col(0x12904a), flank: col(0x46c35a), belly: col(0xf0de7a), bar: col(0xf8faee), crown: col(0x0d7038), lip: col(0xf2e47e) };   // (v7.05) livelier emerald
   function emeraldPaint(c, u, th, q, s) {
     const sn = Math.sin(th), cs = Math.cos(th);
     c.copy(SN_COL.flank).lerp(SN_COL.back, sm3(.15, .75, sn));
@@ -865,7 +886,7 @@ export function create(T, host, O) {
   function snakeBodyMat() {
     if (SNAKE_BODY_M) return SNAKE_BODY_M;
     const st = scaleTex();
-    SNAKE_BODY_M = std({ vertexColors: true, map: st[0], bumpMap: st[1], bumpScale: .45, roughness: .4, envMapIntensity: .8 });
+    SNAKE_BODY_M = std({ vertexColors: true, map: st[0], bumpMap: st[1], bumpScale: .35, roughness: .3, envMapIntensity: 1.1 });
     SNAKE_BODY_M.onBeforeCompile = bendHook; return SNAKE_BODY_M;
   }
   const bendHook = (sh) => {
@@ -902,7 +923,8 @@ export function create(T, host, O) {
     for (let i = 0; i <= 26; i++) { const t = i / 26, a = -PI * .5 - t * TAU * 1.55, r = .012 + t * .056; pts.push(new T.Vector3(Math.cos(a) * r, Math.sin(a) * r, .004 * Math.sin(t * PI))); }
     const last = pts[pts.length - 1], dir = last.clone().sub(pts[pts.length - 2]).setZ(0).normalize();
     pts.push(last.clone().addScaledVector(dir, .03).add(new T.Vector3(0, 0, .008)), last.clone().addScaledVector(dir, .055).add(new T.Vector3(0, 0, .012)));
-    const sw = snakeSweep(pts, { rb, segs: 70, rad: 10, tail: .06, up: new T.Vector3(0, 0, 1), around: 2,
+    const sw = snakeSweep(pts, { rb, segs: 46, rad: 8, tail: .06, up: new T.Vector3(0, 0, 1), around: 2,   // (v7.05: lighter - they are small)
+
       paint: (c, u, th, q, s) => { const band = q > 5 && (s / 2.6) % 1 < .32 ? .62 : 1; const v = band * (Math.sin(th) < -.3 ? .8 : 1); c.setRGB(v, v, v); } });
     const parts = [[sw.geo]];
     [1, -1].forEach((sd) => {
@@ -1015,7 +1037,7 @@ export function create(T, host, O) {
     for (let y = .18; y < open.h; y += .27) [-1, 1].forEach((sd) => STONES.push([sd * (open.w / 2 + .1), y + .12, .24, .1, .12, .1]));
     const im = new T.InstancedMesh(sg, stoneM, STONES.length);
     const m4 = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color();
-    const tones = [0x7d7a78, 0x6f6c6b, 0x8a837a, 0x625f5e, 0x928a7e, 0x77737a, 0x6c645c];   // (v7.02) a touch cooler: grey, slate and a few sandstones
+    const tones = [0xa19688, 0x928a80, 0xb3a28a, 0x857d76, 0xbba68a, 0x9a928c, 0x8f8274];   // (v7.05) warm river stone and sandstone, lighter   // (v7.02) a touch cooler: grey, slate and a few sandstones
     STONES.forEach((s, i) => {
       q.setFromEuler(new T.Euler(0, rnd() < .5 ? 0 : PI, (s[6] || 0) + (rnd() < .5 ? 0 : PI) + (rnd() - .5) * .08));
       m4.compose(new T.Vector3(s[0], s[1], s[2]), q, new T.Vector3(s[3], s[4], s[5])); im.setMatrixAt(i, m4);
@@ -1023,12 +1045,12 @@ export function create(T, host, O) {
     });
     im.castShadow = true; im.receiveShadow = true; fire.add(im); pickable(im, "fire", "fire");
     // the mortar behind the stones
-    const mortM = std({ color: 0x3f3731, roughness: 1 });
+    const mortM = std({ color: 0x5a4a3c, roughness: 1 });
     const back = mesh(new T.BoxGeometry(W - .02, 3.7, .3), mortM, 0, 3.7 / 2, .05); fire.add(back);
     const back2 = mesh(new T.BoxGeometry(W * .82, 2.6, .3), mortM, 0, 3.7 + 1.3, .05); fire.add(back2);
     // the firebox: sooty brick, glowing warm from the fire at the bottom (an emissive gradient, no extra light)
-    const brick = std({ map: BRICK, emissive: 0xff6a24, emissiveMap: FIREGLOW, emissiveIntensity: .65, roughness: .95 });
-    const soot = std({ color: 0x140c09, roughness: 1 });
+    const brick = std({ map: BRICK, color: 0x5a4a44, emissive: 0xff6a24, emissiveMap: FIREGLOW, emissiveIntensity: .5, roughness: .95, envMapIntensity: .2 });   // (v7.05) a darker firebox: the flames stand out against it
+    const soot = std({ color: 0x0c0705, roughness: 1, envMapIntensity: .2 });
     const box = new T.Mesh(new T.BoxGeometry(open.w, open.h + .2, .62), [brick, brick, soot, std({ color: 0x2a1610, emissive: 0xff5a1a, emissiveIntensity: .35 }), soot, brick].map((x) => { x.side = T.BackSide; return x; }));
     box.position.set(0, (open.h + .2) / 2 + .02, .02); fire.add(box);
     // flagstone hearth
@@ -1061,13 +1083,13 @@ export function create(T, host, O) {
         " float d=fbm(vec2(vUv.x*2.2+seed, y*1.7-tt*1.6))-.5;" +
         " float x=vUv.x-.5+d*.34*y+sin(tt*1.7+seed)*.04*y*y;" +
         " float w=.44*pow(max(0.0,1.0-y),.85)*smoothstep(0.0,.16,y+.03);" +
-        " float body=1.0-smoothstep(w*.45,w,abs(x));" +
+        " float body=1.0-smoothstep(w*.3,w,abs(x));" +
         " float tongue=smoothstep(.35,.62,fbm(vec2(vUv.x*3.3-seed, y*2.4-tt*2.3))+(1.0-y)*.62-.2);" +
-        " float a=body*tongue*smoothstep(1.0,.72,y); if(a<.03) discard;" +
+        " float a=body*tongue*smoothstep(1.0,.66,y); if(a<.02) discard;" +
         " float core=(1.0-smoothstep(0.0,w*.75,abs(x)))*(1.0-y*1.15)*hot;" +
         " vec3 c=mix(vec3(.62,.09,.03),vec3(1.0,.36,.06),smoothstep(.05,.55,a));" +
         " c=mix(c,vec3(1.0,.66,.18),smoothstep(.25,.7,core)); c=mix(c,vec3(1.0,.93,.7),smoothstep(.62,.95,core));" +
-        " gl_FragColor=vec4(c*1.25,clamp(a*1.25,0.0,1.0)); }",
+        " gl_FragColor=vec4(c*1.15,clamp(a*1.2,0.0,1.0)); }",
       transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false, fog: false
     });
     // [x, width, height, seed, depth offset, heat]  (back sheets are taller and redder, front ones smaller and hotter)
@@ -1075,8 +1097,8 @@ export function create(T, host, O) {
       const q2 = new T.Mesh(new T.PlaneGeometry(F[1], F[2]), fmat(F[3], .85 + i * .09, F[5]));
       q2.geometry.translate(0, F[2] / 2, 0); q2.position.set(F[0], .1, F[4]); q2.userData.h = F[2]; q2.renderOrder = 3 + i; fire.add(q2); flames.push(q2);
     });
-    glow(fire, 0, .55, .5, 1.9, 0xff8a3a, .42);
-    glow(fire, 0, .5, .75, 3.6, 0xff7a2a, .2);   // a wide soft halo round the opening (a cheap bloom)
+    glow(fire, 0, .55, .5, 2.2, 0xff8a3a, .5);
+    glow(fire, 0, .5, .75, 4.4, 0xff7a2a, .26);   // (v7.05) a stronger soft bloom round the opening   // a wide soft halo round the opening (a cheap bloom)
     // sparks rising from the fire (one points draw; they drift, cool and fade)
     sparks = (() => {
       const P = [], PH = []; srand(61); for (let i = 0; i < 26; i++) { P.push((rnd() - .5) * .6, 0, .2 + (rnd() - .5) * .25); PH.push(rnd()); }
@@ -1089,7 +1111,7 @@ export function create(T, host, O) {
     // the firelight's warm pool on the floor and hearth in front of the fire (additive, no extra light)
     const pool = blot(ROOM, FIRE.x, FIRE.z + 1.45, 3.6, 2.6, 0);
     pool.material = new T.MeshBasicMaterial({ map: GLOW, color: 0xff9a4a, transparent: true, opacity: .3, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false }); firePool = pool;
-    fireLight = new T.PointLight(0xff9a4c, 17, 9, 1.5); fireLight.position.set(0, .7, .9); fire.add(fireLight);
+    fireLight = new T.PointLight(0xff9a4c, 22, 10, 1.45); fireLight.position.set(0, .7, .9); fire.add(fireLight);
     // a basket of firewood beside the hearth
     const bas = mesh(new T.CylinderGeometry(.34, .28, .42, 18, 1, true), std({ map: KNIT, color: 0xc69a5e, roughness: 1, side: T.DoubleSide }), W / 2 + .45, .21, .55); fire.add(bas);
     const wood = new T.Group(); fire.add(wood);
@@ -1256,10 +1278,19 @@ export function create(T, host, O) {
     const A = [-4.7, -2.83, -.97, .9], y0 = 3.58, z = -RD + .3, P = [], B = [], PP = [], C = [], PH = [];
     const at = (k, t) => new T.Vector3(lerp(A[k], A[k + 1], t), y0 - Math.sin(t * PI) * .24, z);
     for (let k = 0; k < 3; k++) for (let i = 0; i < 30; i++) P.push(at(k, i / 30)); P.push(at(2, 1));
-    const wire = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P), 180, .009, 4), std({ color: 0x1d3a26, roughness: .7 })); ROOM.add(wire);
-    const wc = col(0xffd890);
-    for (let k = 0; k < 3; k++) for (let i = 1; i < 9; i++) { const p = at(k, i / 9); p.y -= .035; B.push({ x: p.x, y: p.y, z: p.z, s: .032, sy: .045 }); PP.push(p.x, p.y, p.z + .02); C.push(wc.r, wc.g, wc.b); PH.push(0); }
-    ROOM.add(inst(BERRY_G, new T.MeshBasicMaterial({ color: col(0xffe3a8).multiplyScalar(1.5), toneMapped: false }), B, { noCast: true, noReceive: true }));
+    // (v7.05) the lights ride on a full fir garland (one instanced draw of sprigs, like the mantel's) with red berries,
+    // and the bulbs are festive colours among the warm white ones - a game-like swag along the back wall
+    const curve = new T.CatmullRomCurve3(P), NS = 640;
+    { const tg = new T.ConeGeometry(.032, .2, 5); tg.scale(1, .55, 1); tg.rotateX(PI / 2);
+      const im = new T.InstancedMesh(tg, std({ color: 0xffffff, roughness: .8 }), NS), m4 = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color(), zf = new T.Vector3(0, 0, 1), d = new T.Vector3();
+      srand(17);
+      for (let i = 0; i < NS; i++) { const p = curve.getPoint(i / (NS - 1)); d.set(rnd() - .5, rnd() - .45, rnd() * .8).normalize(); q.setFromUnitVectors(zf, d); m4.compose(p.clone().addScaledVector(d, .05), q, new T.Vector3(1, 1, 1).multiplyScalar(.75 + rnd() * .6)); im.setMatrixAt(i, m4); im.setColorAt(i, c.set(0x15502e).lerp(col(0x5cb455), Math.pow(rnd(), 1.3))); }
+      im.castShadow = false; im.receiveShadow = true; ROOM.add(im);
+      const BR = []; for (let i = 0; i < 40; i++) { const p = curve.getPoint(rnd()); BR.push({ x: p.x + (rnd() - .5) * .08, y: p.y + .02, z: p.z + .07, s: .024 }); }
+      ROOM.add(inst(BERRY_G, BERRY_M, BR, { noCast: true })); }
+    const WC = [0xffd890, 0xff5a5a, 0xffd890, 0x6fd0ff, 0xffd890, 0x7cf08a, 0xffd890, 0xffc14d].map(col);
+    for (let k = 0; k < 3; k++) for (let i = 1; i < 9; i++) { const p = at(k, i / 9), wc = WC[(k * 8 + i) % WC.length]; p.y -= .05; p.z += .06; B.push({ x: p.x, y: p.y, z: p.z, s: .034, sy: .048, c: wc }); PP.push(p.x, p.y, p.z + .02); C.push(wc.r, wc.g, wc.b); PH.push(0); }
+    { const im = inst(BERRY_G, new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), B, { noCast: true, noReceive: true }); B.forEach((b, i) => im.setColorAt(i, b.c.clone().multiplyScalar(1.4))); ROOM.add(im); }
     const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.Float32BufferAttribute(PP, 3)); pg.setAttribute("c", new T.Float32BufferAttribute(C, 3)); pg.setAttribute("ph", new T.Float32BufferAttribute(PH, 1));
     const pts = new T.Points(pg, wallBulbMat); pts.renderOrder = 5; ROOM.add(pts);
   })();
@@ -1271,7 +1302,7 @@ export function create(T, host, O) {
   const plush = new T.Group(); plush.position.set(.3, 0, -2.0); ROOM.add(plush);
   const SNAKE = { headG: null, tongue: null, next: 4 };
   (function buildSnake() {
-    const rb = .057, pts = [];
+    const rb = .062, pts = [];
     // the head looks out towards the room's middle, turned a little so we see it in three-quarter view
     const hA = 2.15, D = new T.Vector3(Math.cos(hA), 0, Math.sin(hA));
     const aE = hA + PI * .92, a0 = aE - TAU * 2;
@@ -1297,7 +1328,7 @@ export function create(T, host, O) {
     const hc = new T.Group(); hc.position.copy(SNB.piv.value).multiplyScalar(-1); hg.add(hc);
     // eyes: set into the head's sides a third of the way back from the snout, looking out and a little forward
     const eyeM = std({ map: eyeTex(), roughness: .06, metalness: 0, envMapIntensity: 1.6 });
-    const er = rb * .27;
+    const er = rb * .33;   // (v7.05) a little larger: the face reads from across the room
     [1, -1].forEach((sd) => {
       const f = sw.frame(1.35), th = sd > 0 ? .5 : PI - .5;
       const p = sw.at(1.35, th, .8);
@@ -1320,7 +1351,7 @@ export function create(T, host, O) {
       tg.scale.set(1, 1, .001); tg.visible = false; SNAKE.tongue = tg; }
     // a small Santa hat on the crown, tipped back, its tip flopping over (SnakeList's festive touch)
     { const f = sw.frame(2.6), crown = sw.at(2.6, PI / 2, .92);
-      const hat = new T.Group(); hat.position.copy(crown); hc.add(hat);
+      const hat = new T.Group(); hat.position.copy(crown); hat.scale.setScalar(1.25); hc.add(hat);   // (v7.05) a bit bigger; still behind the eyes
       hat.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), f.n.clone().addScaledVector(f.t, -.5).normalize());
       const hp = []; for (let i = 0; i <= 14; i++) { const t = i / 14; hp.push(new T.Vector2(rb * .7 * (1 - t) * (1 - .25 * t) + .0001, t * rb * 2.1)); }
       const hgeo = new T.LatheGeometry(hp, 18), P = hgeo.attributes.position;
@@ -1373,9 +1404,12 @@ export function create(T, host, O) {
   // own touches (overlapping snake scales, and little wavy snakes). Each paper gets fine fibres and a soft sheen.
   // [ground, pattern, kind, accent, ribbon]
   const PAPERS = [
-    ["#8f1d30", "#e3b75a", "pin", "#f1e4c8", 0xe0b04e], ["#1d5238", "#d8ad55", "scales", "#2c6a4a", 0xf1e4c8], ["#1c2f55", "#eef2f8", "flake", "#8fa6cc", 0xe0b04e], ["#efe2c6", "#9a2234", "tartan", "#1f5a3d", 0x8f1d30],
-    ["#c79534", "#f6e8c4", "star", "#a8781e", 0x8f1d30], ["#8f1d30", "#e6c06a", "snake", "#b23a48", 0x1d5238], ["#efe2c6", "#1f5a3d", "holly", "#a3243a", 0x1f5a3d], ["#1d5238", "#efe2c6", "dots", "#e3b75a", 0x8f1d30],
-    ["#1c2f55", "#d8ad55", "scales", "#2b4472", 0xe0b04e], ["#a97b4c", "#8f1d30", "kraft", "#f3e7cf", 0x9e1b32], ["#efe2c6", "#2c6a4a", "snake", "#c9a04c", 0x1c2f55], ["#7c1a2b", "#1f4a34", "tartan", "#d8ad55", 0xe0b04e]
+    // (v7.05) a festive, saturated game palette - candy red, emerald, royal blue, gold, violet, teal, snow white - each
+    // paper with a ribbon in a contrasting colour (the old papers were dark wine, bottle green and navy: they sank into
+    // the shadows under the tree)
+    ["#d3243a", "#ffd56e", "pin", "#fff2d6", 0xf2c14e], ["#1c9a5e", "#ffd56e", "scales", "#27b56f", 0xd3243a], ["#2462c9", "#ffffff", "flake", "#9cc4ff", 0xf2c14e], ["#f6ecd6", "#d3243a", "tartan", "#1c9a5e", 0xd3243a],
+    ["#f0b332", "#fff4d2", "star", "#d6870f", 0xc71f38], ["#7a3fc8", "#ffd56e", "snake", "#9a63e6", 0x3fd2b4], ["#fbfaf6", "#1c9a5e", "holly", "#d3243a", 0xd3243a], ["#14a08c", "#ffffff", "dots", "#ffd56e", 0xd3243a],
+    ["#1c3f96", "#ffd56e", "scales", "#2756b8", 0xf2c14e], ["#c98a52", "#d3243a", "kraft", "#fff4e2", 0xd3243a], ["#e9f4ff", "#2462c9", "snake", "#f0b332", 0x2462c9], ["#b51e3c", "#1c7a4a", "tartan", "#ffd56e", 0xf2c14e]
   ];
   const PAPER_TEX = {};
   function paperTex(i, grey) {
@@ -1482,13 +1516,13 @@ export function create(T, host, O) {
   const giftsG = new T.Group(); ROOM.add(giftsG);
   const GIFTS = {};   // day -> { g, st, parts }
   // satin ribbon: a soft sheen, never shiny plastic (one material per colour, shared)
-  const RIBM = {}; const ribMat = (c) => RIBM[c] || (RIBM[c] = std({ color: c, roughness: .42, metalness: .12, envMapIntensity: .8 }));
+  const RIBM = {}; const ribMat = (c) => RIBM[c] || (RIBM[c] = std({ color: c, roughness: .3, metalness: .22, envMapIntensity: 1.1 }));
   const inM = std({ color: 0x8a5a2e, roughness: .9 }), tissueM = std({ color: 0xf6ead2, roughness: .95, side: T.DoubleSide });
   function giftMesh(day, slot, st) {
     const g = new T.Group(), wrapped = st !== "claimed", grey = st === "missed" || st === "closed";
     const pi = (day * 5 + 3) % PAPERS.length, w = slot.w, h = slot.h, d = slot.d;
     const PP = PAPERS[pi];
-    const paper = slot.egg ? std({ map: GOLD, roughness: .3, metalness: .55 }) : std({ map: paperTex(pi, grey), roughness: day % 4 ? .72 : .5, metalness: day % 4 ? 0 : .06, color: st === "locked" ? 0xdedede : 0xffffff });
+    const paper = slot.egg ? std({ map: GOLD, roughness: .3, metalness: .55 }) : std({ map: paperTex(pi, grey), roughness: day % 4 ? .5 : .34, metalness: day % 4 ? .02 : .12, color: st === "locked" ? 0xe8e8e8 : 0xffffff, envMapIntensity: .7 });   // (v7.05) satin paper
     const rm = slot.egg ? ribMat(0x9e1b32) : ribMat(grey ? 0x8a8478 : PP[4]);
     const lidH = Math.min(.1, h * .2), UVK = 2.3;
     const parts = { paper };
@@ -1505,7 +1539,7 @@ export function create(T, host, O) {
       const r3 = new T.Mesh(rbox(w + .022 + rt * 2, lidH + rt, rw, .003, 2), rm); r3.position.y = lidH / 2; lid.add(r3);
       const r4 = new T.Mesh(rbox(rw, lidH + rt, d + .022 + rt * 2, .003, 2), rm); r4.position.y = lidH / 2; lid.add(r4);
       parts.ribbons = [r1, r2];
-      const bs = clamp(Math.min(w, d) * .36, .1, .2) * (rw / .055);
+      const bs = clamp(Math.min(w, d) * .44, .12, .25) * (rw / .055);   // (v7.05) fuller bows
       const bw = bow3d(rm, bs, true); bw.position.y = lidH + .002; bw.rotation.y = (day % 3 - 1) * .35; lid.add(bw); parts.bow = bw;
       // the day's paper tag on the front
       if (!slot.egg) {
@@ -1592,7 +1626,7 @@ export function create(T, host, O) {
   let giftKey = "";
   function setGifts(list) {
     const key = JSON.stringify(list);
-    if (key === giftKey) return; giftKey = key;
+    if (key === giftKey) return; giftKey = key; shDirty = true;
     const hero = list.filter((g) => g.hero)[0], others = list.filter((g) => !g.hero);
     const pairs = []; if (hero) pairs.push([SLOTS[0], hero]); others.forEach((g, i) => { if (SLOTS[i + 1]) pairs.push([SLOTS[i + 1], g]); });
     list.filter((g) => g.egg).forEach((g) => pairs.push([EGG_SLOT, g]));
@@ -1757,7 +1791,7 @@ export function create(T, host, O) {
   Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -5, near: .3, far: 24 }); key.shadow.bias = -.0005; key.shadow.normalBias = .03; key.shadow.radius = 3;
   scene.fog = new T.FogExp2(0x24160f, .03);   // (one fog for the whole visit: only its colour and density change)
   // a hidden fill so the room's far corners never go black
-  const fill = new T.PointLight(0xffcf9e, 3.2, 12, 1.4); fill.position.set(.4, 3.0, 2.6); ROOM.add(fill);
+  const fill = new T.PointLight(0xffcf9e, 4.2, 12, 1.35); fill.position.set(.4, 3.0, 2.6); ROOM.add(fill);
   // (v7.02) fewer lights for every pixel: the outdoor lights (the porch lantern, the two lit windows and a second moon)
   // used to be separate lights, kept in the scene at intensity 0 indoors so the shaders never rebuild - but every
   // lit pixel of the room still paid for them. Now the same three point lights play both parts: indoors the fire, the
@@ -1789,8 +1823,8 @@ export function create(T, host, O) {
     outsideMat.map = VIEW_TEX[DAY ? "d" : "n"] || (VIEW_TEX[DAY ? "d" : "n"] = outsidePic(DAY)); outsideMat.needsUpdate = true;
     skyMat.uniforms.top.value.set(DAY ? 0x5d97d8 : 0x0b1534); skyMat.uniforms.bot.value.set(DAY ? 0xdcebfa : 0x3e5a92);
     OUT.traverse((o) => { if (o.userData.night) o.visible = !DAY; });
-    VIEW_TEX.light.color.set(DAY ? 0xe8f0ff : 0x8fb0ff); VIEW_TEX.light.intensity = DAY ? 16 : 14;
-    shaftMat.color.set(DAY ? 0xfff6e6 : 0x9fbcff); shaftMat.opacity = DAY ? .1 : .14;
+    VIEW_TEX.light.color.set(DAY ? 0xe8f0ff : 0x8fb0ff); VIEW_TEX.light.intensity = DAY ? 18 : 18;
+    shaftMat.color.set(DAY ? 0xfff6e6 : 0x9fbcff); shaftMat.opacity = DAY ? .12 : .18;
     showOut(OUT.visible); dirty = true;
   }
   setDay(DAY);
@@ -1821,7 +1855,7 @@ export function create(T, host, O) {
       fov = v.fov + 16 * k;
       if (v.wide) t.lerp(new T.Vector3(...v.wide), k);
       const dir = p.clone().sub(t).normalize(); p.addScaledVector(dir, .9 * k);
-      if (p.z > RD - .25) p.z = RD - .25;
+      if (p.z > RD - .25 && v.p[2] < RD) p.z = RD - .25;   // (v7.05: only views inside the room stay inside)
     }
     return { p, t, fov };
   }
@@ -1858,7 +1892,7 @@ export function create(T, host, O) {
   let inside = false;
   function enter(intro) {
     const m = fitted(VIEWS.main);
-    if (!intro || reduced()) { showOut(false); inside = true; doorLeaf.rotation.y = 0; cam.p.copy(m.p); cam.t.copy(m.t); cam.fov = m.fov; viewName = "main"; dirty = true; return Promise.resolve(); }
+    if (!intro || reduced()) { setPR(levelPR()); showOut(false); inside = true; doorLeaf.rotation.y = 0; cam.p.copy(m.p); cam.t.copy(m.t); cam.fov = m.fov; viewName = "main"; dirty = true; return Promise.resolve(); }
     showOut(true); inside = false; doorLeaf.rotation.y = 0;
     const o = VIEWS.out; cam.p.set(...o.p); cam.t.set(...o.t); cam.fov = o.fov + (aspect < 1 ? 14 : 0);
     // (v6.99) a weak device gets a shorter, simpler walk-in: from the porch, straight through the door
@@ -1868,8 +1902,13 @@ export function create(T, host, O) {
     if (short) { cam.p.copy(pts[0]); cam.t.set(0, 1.4, RD); }
     const curve = new T.CatmullRomCurve3(pts, false, "centripetal");
     const tgt = { p: m.p.clone(), t: m.t.clone(), fov: m.fov };
+    // (v7.05) a moving picture needs fewer pixels: during the walk a sharp (high pixel ratio) screen draws at 3/4 of its
+    // ratio - every frame of the entrance costs the graphics chip ~45% less, so it keeps its pace on a phone - and the
+    // full sharpness comes back as the camera settles in the room
+    const pr0 = renderer.getPixelRatio(), walkPR = pr0 > 1.1 ? Math.max(1, pr0 * .75) : pr0;
+    setPR(walkPR);
     const p = goTo(tgt, short ? 3200 : 5600, { curve, door: true, short });
-    return p.then(() => { inside = true; showOut(false); dirty = true; });
+    return p.then(() => { inside = true; showOut(false); setPR(levelPR()); dirty = true; });
   }
   function updateTween(now) {
     if (!tween) return false;
@@ -2053,7 +2092,7 @@ export function create(T, host, O) {
   const lastCam = new T.Matrix4();
   function setShadows(sh) {
     if (renderer.shadowMap.enabled === sh) return;
-    renderer.shadowMap.enabled = sh; key.castShadow = sh; scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); });
+    renderer.shadowMap.enabled = sh; key.castShadow = sh; shDirty = true; scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); });
   }
   let shadowWant = null;
   function setLevel(n) {
@@ -2062,10 +2101,17 @@ export function create(T, host, O) {
     // (turning shadows on/off swaps every lit shader: done only while the camera and the presents stand still)
     if (renderer.shadowMap.enabled !== LV[lv][1]) { if (tween || anims.length) shadowWant = LV[lv][1]; else setShadows(LV[lv][1]); }
     const fl = LV[lv][3]; snowOut.geometry.setDrawRange(0, fl); [snowWin, snowWin2].forEach((s) => s.geometry.setDrawRange(0, lv <= 0 ? 60 : Infinity));
-    bulbMat.uniforms.px.value = wallBulbMat.uniforms.px.value = renderer.getPixelRatio(); extPts.forEach((p) => { p.material.uniforms.px.value = renderer.getPixelRatio() * (p.userData.px || 1); });
-    [snowOut, snowWin, snowWin2, heroSpark, sparks].forEach((s) => { if (s) s.material.uniforms.px.value = renderer.getPixelRatio(); });
+    pxUniforms();
     resize(); dirty = true;
   }
+  // the glowing points (bulbs, snow, sparks) are sized in device pixels: they follow the pixel ratio
+  function pxUniforms() {
+    bulbMat.uniforms.px.value = wallBulbMat.uniforms.px.value = renderer.getPixelRatio(); extPts.forEach((p) => { p.material.uniforms.px.value = renderer.getPixelRatio() * (p.userData.px || 1); });
+    [snowOut, snowWin, snowWin2, heroSpark, sparks].forEach((s) => { if (s) s.material.uniforms.px.value = renderer.getPixelRatio(); });
+  }
+  // (v7.05) the pixel ratio for a moment (the entrance), and back to the quality level's own
+  function setPR(pr) { if (renderer.getPixelRatio() === pr) return; renderer.setPixelRatio(pr); pxUniforms(); resize(); }
+  const levelPR = () => Math.min(window.devicePixelRatio || 1, LV[lv][0]);
   function resize() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1;
     cw = host.clientWidth; ch = host.clientHeight;
@@ -2102,7 +2148,7 @@ export function create(T, host, O) {
     if (!rm) {
       flames.forEach((f, i) => { f.material.uniforms.t.value = t; f.rotation.y = Math.atan2(camera.position.x - (FIRE.x + f.position.x), camera.position.z - (FIRE.z + f.position.z)); void i; });
       if (sparks) sparks.material.uniforms.t.value = t;
-      if (!OUT.visible || tween) fireLight.intensity = (OUT.visible ? lerp(17, 7, clamp((cam.p.z - RD) / 3, 0, 1)) : 17) + Math.sin(t * 9) * 1.4 + Math.sin(t * 23.7) * .9 + Math.sin(t * 3.1) * 1.2 + (fireLight.userData.boost || 0);
+      if (!OUT.visible || tween) fireLight.intensity = (OUT.visible ? lerp(22, 7, clamp((cam.p.z - RD) / 3, 0, 1)) : 22) + Math.sin(t * 9) * 1.4 + Math.sin(t * 23.7) * .9 + Math.sin(t * 3.1) * 1.2 + (fireLight.userData.boost || 0);
       emberM.color.setRGB(1, .86 + Math.sin(t * 2.3) * .1, .8 + Math.sin(t * 3.7) * .1);
       [snowOut, snowWin, snowWin2].forEach((s) => { s.material.uniforms.t.value = t; });
       bulbMat.uniforms.t.value = t; heroSpark.material.uniforms.t.value = t;
@@ -2118,6 +2164,7 @@ export function create(T, host, O) {
       }
     } else flames.forEach((f) => { f.material.uniforms.t.value = 1.3; f.rotation.y = Math.atan2(camera.position.x - FIRE.x, camera.position.z - FIRE.z); });
     // hero present's floor light breathes very gently
+    if (renderer.shadowMap.enabled && (shDirty || anims.length)) { renderer.shadowMap.needsUpdate = true; shDirty = false; }
     renderer.render(scene, camera);
     if (camMoved || moving) O.onCamera && O.onCamera();
     dirty = false;
@@ -2143,8 +2190,21 @@ export function create(T, host, O) {
   // BEFORE any shader is compiled: an environment map changes every standard material's shader (v6.98 - it used to be
   // set just after the up-front compile, which made that compile useless).
   try {
-    const pm = new T.PMREMGenerator(renderer), was = OUT.visible; OUT.visible = false;
-    const env = pm.fromScene(scene, .04).texture; scene.environment = env; pm.dispose(); OUT.visible = was;
+    // (v7.05) the reflections come from a tiny stand-in "room" (a warm-to-cool gradient dome and a few glowing cards
+    // where the fire, the tree lights and the moonlit windows are), not from rendering the whole cabin six times. That
+    // render was the biggest block of work when the Cabin opened (it also compiled every material a second time, without
+    // the environment map, for nothing): the loading wait froze for seconds on a phone. Now it is a few milliseconds.
+    const pm = new T.PMREMGenerator(renderer), es = new T.Scene();
+    es.add(new T.Mesh(new T.SphereGeometry(10, 24, 12), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false,
+      vertexShader: "varying vec3 vp; void main(){ vp=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+      fragmentShader: "varying vec3 vp; void main(){ float h=vp.y; vec3 c=mix(vec3(.16,.08,.04),vec3(.34,.2,.11),smoothstep(-1.0,.1,h)); c=mix(c,vec3(.2,.24,.36),smoothstep(.1,1.0,h)); gl_FragColor=vec4(c,1.0); }" })));
+    const card = (c, k, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: col(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+    card(0xff9a40, 7, 6, -1, -5, 4, 3);      // the fire
+    card(0xffd08a, 3.5, -6, 1.5, -4, 3, 4);   // the tree's lights
+    card(0x9fbcff, 3, -3, 4, -7, 4, 3);       // the moonlit window
+    card(0xffe6c0, 1.6, 0, 8, 2, 6, 3);      // the warm ceiling bounce
+    const env = pm.fromScene(es, .03).texture; scene.environment = env; pm.dispose();
+    es.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
   } catch (e) {}
 
   /* ---------------- prepare(): everything the entrance needs, ready BEFORE it starts (v6.98) ----------------
@@ -2159,14 +2219,35 @@ export function create(T, host, O) {
   let prepP = null;
   const gpuName = (() => { try { const gl = renderer.getContext(), x = gl.getExtension("WEBGL_debug_renderer_info"); return String(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER) || ""); } catch (e) { return ""; } })();
   const software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpuName);
-  function syncDraw() {
+  function syncDraw(sh) {
     const t = performance.now();
+    if (sh && renderer.shadowMap.enabled) renderer.shadowMap.needsUpdate = true;   // (v7.05: compile the shadow pass now too)
     renderer.render(scene, camera);
     try { const gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); } catch (e) {}
     return performance.now() - t;
   }
   function placeCam(v) { cam.p.copy(v.p); cam.t.copy(v.t); camera.position.copy(v.p); camera.lookAt(v.t); camera.fov = v.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
   const idle = () => new Promise((r) => setTimeout(r, 0));
+  // (v7.05) the first draw of each thing finishes its shader and sends its shape to the graphics card. Done here for
+  // EVERYTHING in the room and outside (also what is behind the camera, which used to wait until the walk-in or the
+  // first look round turned towards it - a stall in the middle of the entrance), and in slices with a pause between
+  // them, so the page never stops for seconds in one go while "Lighting the fire..." shows
+  async function warm() {
+    const rend = [], lights = [];
+    scene.traverseVisible((o) => { if (o.isLight) lights.push(o); else if (o.isMesh || o.isPoints || o.isSprite || o.isLine) rend.push(o); });
+    const fc = rend.map((o) => o.frustumCulled), N = 16, per = Math.ceil(rend.length / N);
+    lights.forEach((l) => l.layers.enableAll());
+    rend.forEach((o) => { o.frustumCulled = false; });
+    try {
+      for (let k = 0; k < N; k++) {
+        rend.forEach((o, i) => o.layers.set(Math.floor(i / per) === k ? 1 : 0));
+        camera.layers.set(1); renderer.render(scene, camera); camera.layers.set(0);
+        await idle();
+      }
+    } finally {
+      rend.forEach((o, i) => { o.layers.set(0); o.frustumCulled = fc[i]; }); lights.forEach((l) => l.layers.set(0)); camera.layers.set(0);
+    }
+  }
   function prepare(o) {
     if (prepP) return prepP;
     o = o || {};
@@ -2196,8 +2277,9 @@ export function create(T, host, O) {
       info.compileMs = Math.round(performance.now() - T0);
       // 5. one real frame from outside and one from inside (uploads every shape), then time a frame inside
       const m = fitted(VIEWS.main), out = { p: new T.Vector3(...VIEWS.out.p), t: new T.Vector3(...VIEWS.out.t), fov: VIEWS.out.fov + (aspect < 1 ? 14 : 0) };
-      showOut(true); placeCam(out); syncDraw(); await idle();
-      showOut(false); placeCam(m); syncDraw(); await idle();
+      showOut(true); placeCam(out); await warm(); syncDraw(true); await idle();
+      showOut(false); placeCam(m); await warm(); syncDraw(true); await idle();
+      info.warmMs = Math.round(performance.now() - T0) - info.compileMs;
       let ms = syncDraw();
       // 6. the quality for this device: a slow frame steps the level down now (not in the middle of the walk)
       // (one jump to the level whose pixels should fit ~30 ms - the cost grows with the pixel ratio squared - then one check)
