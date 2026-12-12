@@ -775,7 +775,7 @@ export function create(V) {
   function buttonRects() {
     const t = now(); if (t - btnT < 300 && btnR.length) return btnR; btnT = t; btnR = [];
     const sr = stage.getBoundingClientRect();
-    stage.querySelectorAll('.sp3d-bar .sp3d-b, .sp3d-hdb .sp3d-b, .sp3d-fsc' + (stage.closest('.sl3d-ov') ? ', .sp3d-stage>.sp3d-bar, .sp3d-stage>.sp3d-hdb' : '')).forEach((e) => { // (v6.79: the app's toolbar panels too)
+    stage.querySelectorAll('.sp3d-bar .sp3d-b, .sp3d-hdb .sp3d-b, .sp3d-fsc, .sp3d-habchip' /* v7.05 3d-scene: the habitat note */ + (stage.closest('.sl3d-ov') ? ', .sp3d-stage>.sp3d-bar, .sp3d-stage>.sp3d-hdb' : '')).forEach((e) => { // (v6.79: the app's toolbar panels too)
       if (e.hidden || e.closest('[hidden]')) return; const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
       btnR.push({ x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height });
     });
@@ -2674,7 +2674,7 @@ export function create(V) {
     let obst = [], obstT = 0;
     function obstacles() { // the buttons and notes laid over the 3D view (looked up a few times a second, not every frame)
       const t = now(); if (t - obstT < 400) return obst; obstT = t; const sr = stage.getBoundingClientRect(); obst = [];
-      stage.querySelectorAll('.sp3d-bar .sp3d-b, .sp3d-bar .sp3d-morebtn, .sp3d-hdb .sp3d-b, .sp3d-fsc, .sp3d-tip, .sp3d-capt, .sp3d-list, .sp3d-info' + (stage.closest('.sl3d-ov') ? ', .sp3d-stage>.sp3d-bar, .sp3d-stage>.sp3d-hdb' : '')).forEach((e) => { // (v6.79: in the app's 3D panel the toolbar is one solid panel)
+      stage.querySelectorAll('.sp3d-bar .sp3d-b, .sp3d-bar .sp3d-morebtn, .sp3d-hdb .sp3d-b, .sp3d-fsc, .sp3d-tip, .sp3d-capt, .sp3d-list, .sp3d-info, .sp3d-habchip' /* v7.05 3d-scene */ + (stage.closest('.sl3d-ov') ? ', .sp3d-stage>.sp3d-bar, .sp3d-stage>.sp3d-hdb' : '')).forEach((e) => { // (v6.79: in the app's 3D panel the toolbar is one solid panel)
         if (e.hidden || e.closest('[hidden]')) return; const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
         obst.push({ x: r.left - sr.left - 4, y: r.top - sr.top - 4, w: r.width + 8, h: r.height + 8 });
       });
