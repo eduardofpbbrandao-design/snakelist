@@ -14,3 +14,6 @@ tests/out/
 
 # Cloud Functions dependencies (npm install in firebase/functions)
 firebase/functions/node_modules/
+
+# Commons API answers cached by tools/species_videos.py
+tools/.cache/

@@ -46,18 +46,19 @@ const PAGES = {
       ok(r.sideways <= 1, L + 'no sideways scrolling (' + r.sideways + ')');
       ok(r.ld, L + 'JSON-LD parses');
       ok(!r.titles, L + 'no hover title tooltips in the cards');
-      ok(vp.w >= 1000 ? r.btn === 'none' : r.btn === 'flex', L + (vp.w >= 1000 ? 'no jump-menu button on a computer' : 'compact jump menu button on a phone/tablet'));
+      // (v7.04: on phones and tablets the contents list is one scrolling row of chips instead of a jump menu - tests/species-v704.js)
+      ok(r.btn === 'none', L + (vp.w >= 1000 ? 'no jump-menu button on a computer' : 'no jump-menu button: the contents list is a scrolling row (v7.04)'));
       ok(!errs.length, L + 'no page errors' + (errs.length ? ' ' + errs[0] : ''));
       if (k === 'obscure') ok(/Not yet documented/.test(r.gaps) && /Diet/.test(r.gaps), L + '"Not yet documented" names the missing topics');
       if (k === 'hidden') ok(/No openly licensed photo yet/.test(r.nophoto), L + 'hidden photo still shows "No openly licensed photo yet"');
       if (k === 'credit') ok(/^Photo: .+ · iNaturalist · CC BY 4\.0 · Cropped/.test(r.cap.trim()), L + 'photo credit unchanged: ' + r.cap.trim().slice(0, 70));
-      if (k === 'cobra') ok(r.ids.join() .includes('names,classification,identification,range,habitat'), L + 'sections in reading order: ' + r.ids.join(','));
-      if (vp.m && vp.w < 1000 && k === 'cobra') {
-        await p.click('.sv-tocbtn'); await p.waitForTimeout(200);
-        const open = await p.evaluate(() => getComputedStyle(document.querySelector('.sv-toclist')).display !== 'none');
+      // (v7.04: the topics are grouped into field-guide sections; the old topic ids are kept inside them)
+      if (k === 'cobra') { const old = await p.evaluate(() => ['identification', 'range', 'habitat', 'names', 'classification', 'venom'].every(i => document.getElementById(i)));
+        ok(r.ids.join().startsWith('overview,where,size,taxonomy') && old, L + 'sections in reading order (old topic anchors kept): ' + r.ids.join(',')); }
+      if (vp.m && vp.w < 1000 && k === 'cobra') {  // (v7.04: a chip in the scrolling contents row jumps to its section)
         await p.click('.sv-toclist a[href="#venom"]'); await p.waitForTimeout(900);
-        const after = await p.evaluate(() => ({ closed: getComputedStyle(document.querySelector('.sv-toclist')).display === 'none', top: Math.round(document.getElementById('venom').getBoundingClientRect().top), now: document.querySelector('.sv-tocnow').textContent }));
-        ok(open && after.closed && after.top >= 0 && after.top < 140, L + 'jump menu opens, jumps to Venom and closes (top ' + after.top + ', now "' + after.now + '")');
+        const after = await p.evaluate(() => ({ top: Math.round(document.getElementById('venom').getBoundingClientRect().top), cur: (document.querySelector('.sv-toclist a[aria-current]') || {}).textContent }));
+        ok(after.top >= 0 && after.top < 140, L + 'contents chip jumps to Venom (top ' + after.top + ', current "' + after.cur + '")');
       }
       if (k === 'model' && vp.n === 'desk') {
         await p.click('.sv-open3d'); await p.waitForTimeout(1500);
