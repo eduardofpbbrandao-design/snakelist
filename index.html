@@ -550,7 +550,7 @@ start()}catch(e){}})();</script>
       "#sl-slowconn button:hover{background:rgba(255,255,255,.12)}#sl-slowconn button:focus-visible{outline:2px solid #9be08f;outline-offset:1px}" +
       "@media (prefers-reduced-motion: reduce){#sl-slowconn{animation:none;transition:none}}html.sl-calm #sl-slowconn{animation:none;transition:none}" +
       "@media print{#sl-slowconn{display:none}}" +
-      // v7.05: never on top of the opening's wall of photos / glide (from the very frame the wall starts - the JS below may be late on a busy phone)
+      // v7.05: never on top of the opening's wall of photos / glide (from the very frame the wall starts, even on a busy phone; it shows again once the opening is over, and still goes by itself on load)
       "body:has(#intro:not(.intro-hold):not(.intro-gone):not([hidden])) #sl-slowconn{visibility:hidden!important}";
     (D.head || D.documentElement).appendChild(s);
   }
@@ -621,7 +621,6 @@ start()}catch(e){}})();</script>
     el.querySelector("button").addEventListener("click", function () { hide(true); });
     (D.body || D.documentElement).appendChild(el);
     place(); tick = setInterval(function () { requestAnimationFrame(place); }, 1000); W.addEventListener("resize", function () { gap = null; });
-    timers.push(setInterval(function () { if (playing()) hide(); }, 200));   // (v7.05: the opening has started - out of its way)
     if (off) { W.addEventListener("online", function () { hide(); }, { once: true }); later(hide, 10000); }
     else { if (loaded()) onLoad(); later(hide, 45000); }   // never stays for ever, even if something never finishes loading
   }
