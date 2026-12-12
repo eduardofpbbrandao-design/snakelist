@@ -1052,7 +1052,7 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 | CQ4 | Sightings integration (status table, add form, journal, community, iNat separation, one map, triangle) + main map review | in progress (sightmap helper) | |
 | CQ5 | Cabin rebuild: composition, materials, cabin snake, star fit, smooth entrance, performance | in progress (cabin helper) | |
 | CQ6 | Santa hats rebuilt from scratch + Christmas look site-wide | in progress (xmas helper) | |
-| CQ7 | Video remade again (v4): licensed music, cinematic captures, little/no Cabin | in progress (video helper) | |
+| CQ7 | Video remade again (v4) | done in preview - waiting for Eduardo's approval (private) | 57 s; music "Our Story Begins" by Kevin MacLeod (incompetech.com), CC BY 4.0, credited; app footage re-recorded in dark theme at 2x, framed; no Cabin; -16 LUFS, peak -2.8 dBTP; tests/video-film4.js 82/0; docs/quality/video-v702.md. Not listened to by a human yet: check the music join at 28 s. Species page shot still light. Ball Python range map also lights South Africa - to check in the data batch. Private page: artifact M4FjU7yvDP8B8vqCYcXUtL v3. |
 | CQ8 | Every page individually inspected + design system (Batch 3: colours, buttons, filters, panels, navigation, species pages, empty/complicated pages) | to do after batch 1-2 | |
 | CQ9 | 3D scientific accuracy system (colours, patterns, anatomy, sizes, habitats, review tracking) (Batch 4) | to do | |
 | CQ10 | Events, logos, achievements, settings, useful features, Favourites/Following/Seen/Want overlap (Batch 5) | to do | |
