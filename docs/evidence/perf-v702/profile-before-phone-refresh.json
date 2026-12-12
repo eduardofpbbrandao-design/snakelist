@@ -1,0 +1,165 @@
+{
+ "totalMs": 31176,
+ "top": [
+  [
+   "(program) :0",
+   10750
+  ],
+  [
+   "get offsetParent :0 <- (anon):16063",
+   2339
+  ],
+  [
+   "(anon) /:36329",
+   1462
+  ],
+  [
+   "getBoundingClientRect :0 <- syncButtons:33290",
+   1457
+  ],
+  [
+   "getPropertyValue :0 <- (anon):34811",
+   1044
+  ],
+  [
+   "get offsetParent :0 <- (anon):31867",
+   790
+  ],
+  [
+   "get offsetParent :0 <- look:15654",
+   745
+  ],
+  [
+   "get offsetHeight :0 <- window.__introUnhide:6168",
+   703
+  ],
+  [
+   "(garbage collector) :0",
+   684
+  ],
+  [
+   "(anon) /:43300",
+   466
+  ],
+  [
+   "(idle) :0",
+   425
+  ],
+  [
+   "passes /:15721",
+   342
+  ],
+  [
+   "(anon) /:31911",
+   317
+  ],
+  [
+   "querySelectorAll :0 <- EP.querySelectorAll:12242",
+   302
+  ],
+  [
+   "covers /:37248",
+   265
+  ],
+  [
+   "countTotal /:15936",
+   247
+  ],
+  [
+   "removeChild :0 <- stub:12109",
+   245
+  ],
+  [
+   "stub /:12109",
+   232
+  ],
+  [
+   "nameText /:12153",
+   218
+  ],
+  [
+   "(anon) /:13415",
+   201
+  ],
+  [
+   "(anon) /christmas/xmas.js:318",
+   167
+  ],
+  [
+   "topEdge /christmas/xmas.js:131",
+   163
+  ],
+  [
+   "fadePhoto /:6883",
+   139
+  ],
+  [
+   "keep /:31946",
+   139
+  ],
+  [
+   "familyOf /:13796",
+   127
+  ],
+  [
+   "drawImage :0 <- draw:989",
+   119
+  ],
+  [
+   "(anon) /:0",
+   118
+  ],
+  [
+   "(anon) /:17377",
+   115
+  ],
+  [
+   "drawImage :0 <- fillAround:6848",
+   113
+  ],
+  [
+   "window.__sizeIntroLogo /:6830",
+   111
+  ],
+  [
+   "full /:12200",
+   107
+  ],
+  [
+   "querySelectorAll :0 <- simAll:714",
+   104
+  ],
+  [
+   "querySelectorAll :0 <- scan:33647",
+   103
+  ],
+  [
+   "placeLogo /:6797",
+   94
+  ],
+  [
+   "querySelector :0 <- (anon):12293",
+   93
+  ],
+  [
+   "refresh /:16150",
+   89
+  ],
+  [
+   "getAttribute :0 <- (anon):12079",
+   89
+  ],
+  [
+   "(anon) /:26470",
+   88
+  ],
+  [
+   "(anon) /:31950",
+   87
+  ],
+  [
+   "(anon) /:6638",
+   87
+  ]
+ ]
+}
