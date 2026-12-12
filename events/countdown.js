@@ -24,7 +24,8 @@
      "open" (the clock counts on to the next of countdown.after, else to the end) */
   EV.countdownState = function (now) {
     if (now == null) now = EV.time.display();
-    var ev = EV.featured(now); if (!ev) return null;
+    var ev = EV.featured(now);
+    if (!ev) return ((window.SL_EVENTS_CONFIG || {}).countdownAlways === false) ? null : nextXmasState(now);
     var sub = EV.isSubscriber(), ph = EV.phase(ev, now, sub), st = { ev: ev, phase: ph, now: now, open: ph === "live" || ph === "early" };
     var ea = ev.earlyAccess ? EV.evMs(ev, "earlyAccess") : null;
     if (ph === "upcoming") {
@@ -53,6 +54,20 @@
     st.go = st.open ? EV.xmasOpener() : null;
     return st;
   };
+
+  /* v7.03: always a countdown (config.js countdownAlways) - between events it counts to the next Christmas Day (midnight in the
+     visitor's own time zone, like Christmas 2026). It is only a clock: no event, door or reward is opened or promised by it. */
+  function nextXmasState(now) {
+    var y = new Date(now).getFullYear(), at = function (yr) { return EV.wallMs(yr + "-12-25T00:00:00Z"); };
+    if (now >= at(y)) y++;
+    var ev = { id: "xmas-next-" + y, name: "Christmas " + y, short: "Christmas", theme: "xmas", local: true, pseudo: true,
+      start: y + "-12-25T00:00:00Z", end: y + "-12-26T00:00:00Z", earlyAccess: null,
+      publicDescription: "A countdown to Christmas Day " + y + ".", description: "A countdown to Christmas Day " + y + ".", free: [], subscriber: [],
+      countdown: { publicTag: "Countdown", comes: "Christmas Day, 25 December" } };
+    var st = { ev: ev, phase: "upcoming", now: now, open: false, kind: "public", target: at(y), label: "Time until Christmas", done: "Merry Christmas!", go: null };
+    st.left = st.target - now;
+    return st;
+  }
 
   /* the early-access line, worded from the configured dates so it can never promise more than they give */
   function earlyLine(ev) {

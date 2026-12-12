@@ -12,7 +12,7 @@
    PREVIEW OFF (every normal visitor): only the PUBLIC countdown - fetched straight away as the page starts, so the
    countdown box is simply there when SnakeList opens (Eduardo, 30 Nov 2026: it used to wait for the opening to
    finish, about 20 seconds). It first fetches events/config.js; only if publicCountdown is true and one of its publicEvents is in its
-   countdown window does it add events.css, core.js, art.js and countdown.js (SL_EV.pub = true). Nothing else from
+   countdown window (or config.js countdownAlways is true - v7.03, always a countdown) does it add events.css, core.js, art.js and countdown.js (SL_EV.pub = true). Nothing else from
    events/ (and nothing from christmas/) is ever fetched for a normal visitor - except, with config.js festivalsPublic (not
    false), from 7 days before one of the 2027 small festivals (config.js events with festival:) to a day after it: then
    events/festival-dates.js and events/festivals.js come too (its slim banner, the panels and the events calendar).
@@ -41,6 +41,6 @@ try{t+=+S.getItem("sl-ev-skew")||0}catch(e){}
 if(!C||!C.publicCountdown||window.SL_EV)return;
 x=C.xmasPublic&&(C.events||[]).filter(function(e){return e.id==="xmas2026"})[0];
 var fw=C.festivalsPublic!==false&&(C.events||[]).some(function(e){return e.festival&&t>=Date.parse(e.start)-7*864e5&&t<Date.parse(e.end)+M/2});
-if(!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M})&&!(x&&t>=Date.parse(x.start)-M&&had())&&!fw)return;
+if(!C.countdownAlways&&!(C.events||[]).some(function(e){return(C.publicEvents||[]).indexOf(e.id)>=0&&t>=Date.parse(e.countdownFrom||e.start)-M&&t<Date.parse(e.end)+M})&&!(x&&t>=Date.parse(x.start)-M&&had())&&!fw)return;
 window.SL_EV={on:false,pub:true,root:root,js:js};h.classList.add("sl-ev-pub");css();["core","art","countdown"].concat(fw?["festival-dates","festivals"]:[]).forEach(function(n){js(n)})})})()}
 start()}catch(e){}})();

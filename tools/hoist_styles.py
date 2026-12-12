@@ -13,8 +13,9 @@ import re
 _OPEN = re.compile(r'<(script|style|template|noscript|textarea)\b[^>]*>', re.I)
 
 
-def hoist(html):
-    blocks = []  # (start, end) of each top-level <style>...</style>
+def style_spans(html):
+    """(start, end) of every top-level <style>...</style> (ones inside scripts, templates... are skipped)."""
+    blocks = []
     i = 0
     while True:
         m = _OPEN.search(html, i)
@@ -28,6 +29,11 @@ def hoist(html):
         if tag == 'style':
             blocks.append((m.start(), end))
         i = end
+    return blocks
+
+
+def hoist(html):
+    blocks = style_spans(html)
     if len(blocks) < 2:
         return html
     first_end = blocks[0][1]

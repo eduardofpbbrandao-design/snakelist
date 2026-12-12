@@ -17,6 +17,10 @@
     // are counted down, and nothing about subscriptions, early access, Advent, Cabin or cursor is shown in it.
     publicCountdown: true,
     publicEvents: ["xmas2026"],
+    // v7.03 (Eduardo, 12 Dec 2026: "snakelist should have the countdown on the left side forever until I say to show nothing"):
+    // when no listed event is running or counting down, the box counts down to the next Christmas Day instead of disappearing.
+    // Set to false to show nothing between events.
+    countdownAlways: true,
     // is the Christmas event itself (Advent Calendar, Cabin, decorations...) switched on for everyone?
     //   "auto" - it switches itself on at the event's start (xmas2026 start below, 1 December 00:00 in the visitor's own time zone), judged
     //            by the trusted server time (events/core.js EV.time), so nothing has to be deployed at midnight and

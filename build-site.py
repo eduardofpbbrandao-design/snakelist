@@ -7,10 +7,7 @@ link previews read. Run after every change:  python3 build-site.py
 import re
 SITE = "https://snakelist.com/"
 app = open("snakelist-synced.html", encoding="utf-8").read()
-# v7.03: all style blocks moved up next to the first one (same order) so the page is styled from the first paint
-# instead of re-styling as the 14 MB file loads - the Checklist filter buttons jumped on iPad. See tools/hoist_styles.py
-import sys as _sys; _sys.path.insert(0, "tools"); from hoist_styles import hoist as _hoist
-app = _hoist(app)
+import sys as _sys; _sys.path.insert(0, "tools"); from hoist_styles import style_spans as _style_spans  # (v7.03, used below)
 # how many snakes SnakeList lists: the one source for every "N species" on the static pages
 N_SPECIES = len(re.findall(r'<div class="card" data-id=', app))
 N_TXT = "{:,}".format(N_SPECIES)
@@ -297,11 +294,13 @@ body_at = re.search(r"<(?!/?(?:title|style|script|link|meta|!--)\b)[a-zA-Z]", si
 # every stylesheet goes up into the head, in the same order: the page is megabytes long, and a
 # style block near its end used to arrive seconds after the parts it styles - the Install
 # button and the tab bar showed unstyled (an old-looking grey button) while SnakeList opened
-_late = [m for m in re.finditer(r"<style>.*?</style>", site_app[body_at:], re.S)]
+# v7.03: every top-level style block, the ones with an id or media too (they were left in place and the Checklist filter
+# buttons restyled themselves several times while an iPad read the page), found by tools/hoist_styles.py, which skips scripts
+_late = [(a - body_at, b - body_at) for a, b in _style_spans(site_app) if a >= body_at]
 if _late:
-    _css = "\n".join(m.group(0) for m in _late)
     _rest = site_app[body_at:]
-    for m in reversed(_late): _rest = _rest[:m.start()] + _rest[m.end():]
+    _css = "\n".join(_rest[a:b] for a, b in _late)
+    for a, b in reversed(_late): _rest = _rest[:a] + _rest[b:]
     site_app = site_app[:body_at] + _css + "\n</head>\n<body>\n" + _rest
 else:
     site_app = site_app[:body_at] + "</head>\n<body>\n" + site_app[body_at:]
