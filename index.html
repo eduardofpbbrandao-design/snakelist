@@ -366,7 +366,10 @@ start()}catch(e){}})();</script>
     ".slc-btns button:focus-visible,.slc-acts button:focus-visible,.slc-sw:focus-visible,.slc-x:focus-visible{outline:2px solid #58b351;outline-offset:2px}" +
     "@keyframes slcUp{from{transform:translateY(16px);opacity:0}}" +
     "@media (prefers-reduced-motion:reduce){.slc-bar,.slc-panel{animation:none!important}}" +
-    "@media (max-width:600px){.slc-bar{flex-direction:column;align-items:stretch;gap:10px;left:10px;right:10px;bottom:10px;padding:12px;font-size:12.5px}.slc-btns button{flex:1;padding:9px 6px}}" +
+    "@media (max-width:600px){.slc-bar{flex-direction:column;align-items:stretch;gap:10px;left:10px;right:10px;bottom:10px;padding:12px;font-size:12.5px}.slc-btns{justify-content:flex-end}.slc-btns button{flex:none}}" +
+    // (12 Dec 2026, Eduardo: "make these buttons smaller") the bar's three buttons are compact pills on every screen, side by side
+    // and never stretched to the bar's width; "Accept cookies" stays on one line
+    ".slc-bar .slc-btns button{padding:6px 12px;min-height:32px;height:auto;font-size:12.5px;line-height:1.2;white-space:nowrap;border-radius:9px}" +
     ".slc-bd{position:fixed;inset:0;z-index:10060;background:rgba(10,30,15,.45);display:flex;align-items:center;justify-content:center;padding:16px}" +
     ".slc-panel{box-sizing:border-box;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;padding:18px 18px 16px;font:14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:slcUp .25s ease-out}" +
     ".slc-panel h2{margin:0;font:700 18px Inter,system-ui,sans-serif}.slc-panel .slc-sub{margin:4px 0 12px;font-size:13px;opacity:.85}" +
