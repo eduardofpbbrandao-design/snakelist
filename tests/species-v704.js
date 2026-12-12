@@ -102,9 +102,11 @@ const LS = (p, k) => p.evaluate(k => JSON.parse(localStorage.getItem(k) || 'null
       const r = await a2.evaluate(() => { const acts = document.querySelector('.photo-lightbox.open .pl-acts'); if (!acts) return null;
         return { t: [...acts.children].map(x => x.textContent.trim()), href: acts.querySelector('.pl-more').getAttribute('href'),
           boxes: [...acts.children].map(x => { const r = x.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }) }; });
-      ok(r && r.t.join() === 'See more info,Explore in 3D', (vp.m ? 'phone' : 'desktop') + ': photo viewer shows See more info beside Explore in 3D: ' + JSON.stringify(r && r.t));
+      // v7.05 quick: "Compare with another snake" joins the same row of long buttons (Eduardo: "be how they were before so long")
+      ok(r && r.t.slice(0, 2).join() === 'See more info,Explore in 3D' && r.t.length <= 3, (vp.m ? 'phone' : 'desktop') + ': photo viewer shows See more info beside Explore in 3D: ' + JSON.stringify(r && r.t));
       ok(r && /species\/western-diamond-backed-rattlesnake-crotalus-atrox(\.html)?$/.test(r.href), 'See more info goes to the snake\'s page: ' + (r && r.href));
-      ok(r && r.boxes[0][1] === r.boxes[1][1] && r.boxes[0][3] <= 40, 'the two sit on one line and are not oversized: ' + JSON.stringify(r && r.boxes));
+      ok(r && r.boxes.every(x => x[3] <= 40) && (vp.m ? r.boxes.every(x => x[0] === r.boxes[0][0] && x[2] === r.boxes[0][2] && x[2] > 250) : r.boxes.every(x => x[1] === r.boxes[0][1] && x[2] > 150)),
+        (vp.m ? 'phone: long full-width buttons, one under the other' : 'desktop: long buttons on one line') + ', not taller than 40 px: ' + JSON.stringify(r && r.boxes));
       await a2.screenshot({ path: 'docs/evidence/pages-v704/seemore-after-' + (vp.m ? 'phone' : 'desk') + '.jpg', type: 'jpeg', quality: 78 });
       await Promise.all([a2.waitForNavigation({ timeout: 20000 }), a2.click('.photo-lightbox .pl-more')]);
       ok(/crotalus-atrox/.test(a2.url()) && await a2.evaluate(() => document.querySelector('main.sp-main') && document.querySelector('main.sp-main').dataset.id === 'crotalus-atrox'), 'clicking it opens that page: ' + a2.url().replace(BASE, ''));

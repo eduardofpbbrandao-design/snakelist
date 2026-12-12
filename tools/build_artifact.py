@@ -1300,6 +1300,15 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         for f in sorted(os.listdir(os.path.join(ROOT, "sightings"))):
             if f.endswith((".js", ".css")):
                 put("sightings/" + f, src=os.path.join(ROOT, "sightings", f))
+    # v7.05 "Music from its home" (sightings/music.js): this copy is at its file limit (500 + the page; 511 max), so the 18 short
+    # MP3s ride INSIDE the one music.json as data: URLs (track.data, ~11 MB, under the 16 MB per-file limit) - one file, not 19.
+    mj = os.path.join(ROOT, "sightings", "music", "music.json")
+    if os.path.isfile(mj):
+        md = json.load(open(mj, encoding="utf-8"))
+        for r in md["regions"]:
+            with open(os.path.join(ROOT, "sightings", "music", r["track"]["file"]), "rb") as fh:
+                r["track"]["data"] = "data:audio/mpeg;base64," + base64.b64encode(fh.read()).decode("ascii")
+        put("sightings/music/music.json", data=json.dumps(md, ensure_ascii=False, separators=(",", ":")))
     # v7.04 feat1: Snake vs Snake + the Snake ID Challenge (script#sl-feat1-boot loads features/<name>.js + .css when first used)
     # and the small data files they read (species-info and ranges come from the shards above)
     if os.path.isdir(os.path.join(ROOT, "features")):

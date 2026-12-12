@@ -23920,6 +23920,7 @@ window.SL_LIC = (function () {
     plMore.href = (window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id)) || "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");
     if (window.claude && window.claude.use) { plMore.target = "_blank"; plMore.rel = "noopener"; }
     plActs.appendChild(plMore); plActs.appendChild(rl);
+    if (vsb) plActs.appendChild(vsb); // v7.05 quick: "Compare with another snake" joins the same row of long buttons
     // ==== v7.04 pages (end) ====
     // (licence rule) Photo: creator · source · licence + version (linked to its deed) · what SnakeList changed
     var sm = document.createElement("small"), L = window.SL_LIC;
@@ -33236,7 +33237,7 @@ window.SL_welcome = function (u, back) {
 //                                      the fallback if the file can't load (offline and never opened before)
 //   ?vs=<id>[,<id>[,<id>]]          -> opens it once SnakeList is drawn (species pages link here with ../?vs=<id>)
 (function () {
-  var D = document, W = window, V = "704a", P = {};
+  var D = document, W = window, V = "705a", P = {};
   function load(name) {
     if (P[name]) return P[name];
     P[name] = new Promise(function (res, rej) {
@@ -40509,18 +40510,14 @@ html body .chip:not(#sl-zz):not(#sl-zy):is(#chip-native, #chip-introduced, #chip
 html body .chip:not(#sl-zz):not(#sl-zy):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare, #chip-snakeeater,
   #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native, #chip-introduced,
   #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen, [data-cons], .trait-chip) .chip-n { color: inherit; opacity: .82; }
-/* picked: a tick and a ring in its own colour (a thin gap of the page between) */
+/* picked: a ring in its own colour (a thin gap of the page between). v7.05 quick (Eduardo: "when you click a button in filters the
+   button should NEVER become a check next to it"): no tick before the label any more - the fill, ring and weight show it is picked */
 html body .chip.active:not(#sl-zz):not(#sl-zy):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare, #chip-snakeeater,
   #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native, #chip-introduced,
   #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen, [data-cons], .trait-chip) {
   box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--cc, var(--gold)); }
-html body .chip.active:not(#sl-zz):not(#sl-zy):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare, #chip-snakeeater,
-  #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native, #chip-introduced,
-  #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen, [data-cons], .trait-chip,
-  #type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip)::before {
-  content: "\2713"; font-weight: 800; margin-right: 5px; }
 /* the photo buttons (types, continents, families, habitats): every one keeps the picked look's colour - none of them goes grey and
-   faded any more once another is picked; the picked one keeps its green ring (and now a tick) */
+   faded any more once another is picked; the picked one keeps its green ring (no tick since v7.05) */
 html body #type-chips .chip[data-type]:not(#sl-zz), html body #continent-chips .chip[data-continent]:not(#sl-zz),
 html body .family-row .chip.fam-photo:not(#sl-zz), html body #habitat-chips .chip.hab-chip:not(#sl-zz),
 html body #type-chips:has(.chip.active) .chip[data-type]:not(.active):not(#sl-zz), html body #continent-chips:has(.chip.active) .chip[data-continent]:not(.active):not(#sl-zz),
@@ -42344,8 +42341,10 @@ html.sl-web .sl-root .hdr-actions .install-btn:hover { background: var(--surface
 
 /* ---- 5. nav tabs: a clear bar, active tab obvious, counts quiet ---- */
 .sl-root .tabs { margin-top: 26px; margin-bottom: 20px; gap: 2px; border-bottom: 1px solid var(--border); }
-.sl-root .tabs .tab-btn { min-height: 46px; padding: 10px 14px 10px; font: 500 14.5px/20px var(--sl-font-ui); color: var(--text-muted);
+.sl-root .tabs .tab-btn { min-height: 46px; padding: 11.5px 14px 8.5px; font: 500 14.5px/20px var(--sl-font-ui); color: var(--text-muted);
   border-bottom: 3px solid transparent; border-radius: 10px 10px 0 0; transition: color .15s ease, background-color .15s ease; }
+/* (v7.05 quick, "the words in buttons should ALWAYS be in the middle": the 3px underline sits inside the tab's bottom edge, so equal
+   10px paddings put the words 1.5px above the middle - 11.5px top / 8.5px + 3px underline bottom centres them, same 46px height) */
 .sl-root .tabs .tab-btn:first-child { padding-left: 14px; }
 .sl-root .tabs .tab-btn:hover { color: var(--text); background: var(--sl-primary-tint); }
 .sl-root .tabs .tab-btn.active { color: var(--text); font-weight: 600; border-bottom-color: var(--sl-primary); }
@@ -43579,6 +43578,43 @@ html #report-text:focus { outline: none; border-color: var(--sl-primary); box-sh
 })();
 /* ---- sl-ui704 shared end ---- */
 </script>
+<style id="sl-quick705-css">
+/* ==== v7.05 quick: filter-panel checkboxes (Eduardo: "make the checkbox in characteristics filter be a normal snakelist checkbox
+   instead of white"). Filters > Characteristics "Include species with unknown length" and the shared-sightings filter row's
+   "Has photo" were the browser's own white box. Now SnakeList's normal checkbox (the sign-in "Remember me" look): a small rounded
+   square, green with a white tick when on, see-through with a light edge at night, keyboard focus ring kept. ==== */
+.len-unk input[type="checkbox"], .slx-filters input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box;
+  width: 18px; height: 18px; margin: 0; padding: 0; border-radius: 5px; border: 1.5px solid #9aa79c; background: #fff no-repeat center / 12px 12px;
+  cursor: pointer; vertical-align: middle; transition: background-color .12s ease, border-color .12s ease; }
+[data-sl-theme="dark"] .len-unk input[type="checkbox"], [data-sl-theme="dark"] .slx-filters input[type="checkbox"] { border-color: rgba(255,255,255,0.45); background-color: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-sl-theme="light"]) .len-unk input[type="checkbox"], :root:not([data-sl-theme="light"]) .slx-filters input[type="checkbox"] { border-color: rgba(255,255,255,0.45); background-color: transparent; } }
+@media (hover: hover) { .len-unk input[type="checkbox"]:hover, .slx-filters input[type="checkbox"]:hover { border-color: #58b351; } }
+html:root .len-unk input[type="checkbox"]:checked, html:root .slx-filters input[type="checkbox"]:checked { background-color: #58b351; border-color: #58b351;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.len-unk input[type="checkbox"]:focus-visible, .slx-filters input[type="checkbox"]:focus-visible { outline: 2px solid #58b351; outline-offset: 2px; }
+/* ==== v7.05 quick (end of checkboxes) ==== */
+/* ==== v7.05 quick: a picked filter chip never changes width (Eduardo: "when you click a button in filters the button should NEVER
+   become a check next to it" - the tick is gone, see "picked: a ring in its own colour"). Picking one of these also made its label
+   semibold (500 -> 600), so it still grew 0.1-1.3px and could push the next chip to a new line. It keeps its resting weight now;
+   the full colour fill and the ring show that it is picked. (Weight only - the colours are the filters helper's.) ==== */
+html body .chip.active:not(#sl-zz):not(#sl-zy):not(#sl-zx):not(#sl-zw):is(#chip-popular, #chip-uncommon, #chip-exotic, #chip-constrictor, #chip-nonconstrictor, #chip-common, #chip-rare, #chip-snakeeater,
+  #chip-nophoto, #chip-extinct, #chip-hasphoto, #chip-venom, #chip-invasive, #chip-harmful, #chip-nonvenom, #chip-harmless, #chip-newsp, #chip-native, #chip-introduced,
+  #chip-mine-follow, #chip-mine-wish, #chip-mine-seen, #chip-mine-notseen) { font-weight: 500; }
+/* ==== v7.05 quick: photo viewer buttons long again (Eduardo: "make the buttons after clicking the snakes photo be how they were
+   before so long and stuff instead of small buttons"). Before v7.04 "Explore in 3D" was one long pill as wide as the photo
+   (13px semibold, 7px 14px, 32px high). v7.04 put See more info + Explore in 3D side by side at their text width and added a
+   smaller "Compare with another snake" pill under them. Now all three are that same long pill again: on a phone one under the
+   other, each as wide as the photo; on wider screens side by side sharing the photo's whole width (three stacked full-width
+   pills pushed the photo off the top of a 900px-high screen). See more info stays filled (going to its page), the others outlined. ==== */
+.photo-lightbox .pl-acts { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px; margin: 8px 0 4px; }
+.photo-lightbox .pl-acts .pl-compare, .photo-lightbox .pl-acts .pl-vs { display: block; flex: 1 1 0; min-width: 0; width: auto; box-sizing: border-box; margin: 0;
+  font: 600 13px/16px 'Inter', sans-serif; padding: 7px 14px; border-radius: 99px; text-align: center; text-decoration: none; }
+.photo-lightbox .pl-acts .pl-vs { border: 1px solid #9be07c; background: transparent; color: #fff; cursor: pointer; }
+@media (min-width: 600px) { .photo-lightbox .pl-acts { flex-direction: row; } }
+@media (hover: hover) { .photo-lightbox .pl-acts .pl-vs:hover { background: rgba(155, 224, 124, 0.14); border-color: #9be07c; color: #fff; } }
+.photo-lightbox .pl-acts .pl-vs:focus-visible { outline: 3px solid #9be07c; outline-offset: 2px; }
+/* ==== v7.05 quick (end of photo viewer buttons) ==== */
+</style>
 <style id="sl-phone668-css">
 /* (v6.68 review: on a phone the header filled the whole first screen - the tabs started at y=740 of 844) */
 @media (max-width: 600px) {

@@ -5,6 +5,9 @@
  * Loaded by sightings/sj.js the first time the button is pressed (nothing is fetched before that). The music list is
  * sightings/music/music.json: world regions, the countries in each, and one short recording per region with its title, performer,
  * licence and source (every one checked: public domain, CC0, CC BY or CC BY-SA - the attribution is shown in the player).
+ * v7.05 (Eduardo: "add music for all regions no matter what"): every region now has music. Where no checked recording could be
+ * fetched, it is an ORIGINAL piece made for SnakeList (track.original = true, tools/compose_music.py), shown as
+ * "Original music for <region>" + "Made by SnakeList" and titled "Original SnakeList music inspired by ... traditions".
  * The region comes from the countries SnakeList lists for the species, leaving out the ones where it was only introduced
  * (window.SL_INVASIVE). It is labelled honestly: "Music from <region>" - music of a place where the snake lives, not "its" music.
  *
@@ -22,7 +25,7 @@
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function load() {
     if (DATA) return Promise.resolve(DATA);
-    if (!dataP) dataP = fetch(BASE + "music.json", { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error("music list " + r.status); return r.json(); })
+    if (!dataP) dataP = fetch(BASE + "music.json?v=705a", { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error("music list " + r.status); return r.json(); })
       .then(function (d) { DATA = d; return d; }, function (e) { dataP = null; throw e; });
     return dataP;
   }
@@ -58,7 +61,7 @@
       au.addEventListener("playing", function () { if (cur) paintPlayer(cur.box, cur.region, "playing"); });
     }
     cur = { box: box, region: r };
-    au.src = BASE + r.track.file; au.volume = VOL;
+    au.src = r.track.data || BASE + r.track.file; au.volume = VOL; // (the claude.ai copy carries the music inside music.json)
     paintPlayer(box, r, "loading");
     var pr = au.play(); if (pr && pr.catch) pr.catch(function (e) { if (cur && cur.region === r) paintPlayer(box, r, e && e.name === "NotAllowedError" ? "paused" : "error"); });
   }
@@ -69,7 +72,8 @@
     var t = r.track, msg = st === "off" ? "Sounds are turned off in Settings (Settings &gt; Sounds), so SnakeList won't play music. Turn Sounds on to listen."
       : st === "error" ? "This recording couldn't be played here (no connection?)." : st === "loading" ? "Loading…" : st === "ended" ? "Finished." : "";
     p.hidden = false;
-    p.innerHTML = '<p class="sj-mus-h"><b>Music from ' + esc(r.name) + "</b></p>" +
+    // v7.05: a region without a checked recording has an original SnakeList piece - said plainly, never called traditional
+    p.innerHTML = '<p class="sj-mus-h"><b>' + (t.original ? "Original music for " : "Music from ") + esc(r.name) + "</b>" + (t.original ? ' <span class="sj-mus-tag">Made by SnakeList</span>' : "") + "</p>" +
       '<p class="sj-mus-t">' + esc(t.title) + (t.performer ? ' <span class="sj-muted">· ' + esc(t.performer) + "</span>" : "") + "</p>" +
       (t.about ? '<p class="sj-muted sj-small">' + esc(t.about) + "</p>" : "") +
       (msg ? '<p class="sj-mus-st' + (st === "off" || st === "error" ? " sj-mus-warn" : "") + '" role="status">' + msg + "</p>" : "") +
@@ -77,7 +81,7 @@
         ? '<button type="button" class="sj-btn" data-mctl="pause">' + ICON.pause + " Pause</button>"
         : '<button type="button" class="sj-btn" data-mctl="play">' + ICON.play + (st === "ended" ? " Play again" : " Play") + "</button>") +
         '<button type="button" class="sj-btn" data-mctl="stop">' + ICON.stop + " Stop</button></div>") +
-      '<p class="sj-mus-cr sj-small">' + esc(t.credit) + ' · <a href="' + esc(t.licenceUrl) + '" target="_blank" rel="noopener">' + esc(t.licence) + '</a> · <a href="' + esc(t.source) + '" target="_blank" rel="noopener">Source</a>' + (t.edit ? " · " + esc(t.edit) : "") + "</p>";
+      '<p class="sj-mus-cr sj-small">' + esc(t.credit) + ' · <a href="' + esc(t.licenceUrl) + '" target="_blank" rel="noopener">' + esc(t.licence) + '</a>' + (t.source ? ' · <a href="' + esc(t.source) + '" target="_blank" rel="noopener">Source</a>' : "") + (t.edit ? " · " + esc(t.edit) : "") + "</p>";
   }
   var ICON = {
     play: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
