@@ -20,7 +20,7 @@
   "use strict";
   var W = window, D = document;
   if (W.SLC) return;
-  var CLIENT = "ca-pub-0736553562389933";
+  var CLIENT = "ca-pub-6843547279108765"; // (12 Dec 2026) Eduardo's AdSense account
   var me = D.currentScript, APP = !!W.SLC_APP;
   var ROOT = (me && me.getAttribute("data-root")) || "";
   var NOADS = !!(me && me.hasAttribute("data-noads")) || !!W.SLC_NOADS;
@@ -135,6 +135,8 @@
     if (STRICT) { fcTag(); if (!tcOk) return; }
     else if (!answered()) return;
     adsIn = true; push(); guard();
+    // (12 Dec 2026) the app's page already has AdSense's own snippet in its <head> (for verification): never add a second copy
+    if (D.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
     var s = D.createElement("script"); s.async = true; s.crossOrigin = "anonymous";
     s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CLIENT;
     (D.head || D.documentElement).appendChild(s);

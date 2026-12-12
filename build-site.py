@@ -86,12 +86,11 @@ head = f"""<!doctype html>
   gtag('js', new Date());
   gtag('config', 'G-PY2LJV389K');
 </script>
-<!-- Google AdSense (site verification + ads) - tools/add_adsense.py adds sl-consent.js (which loads the ads script) to every other page.
-     On the app (this page) the AdSense account is declared here for verification (and in ads.txt); its script,
-     https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0736553562389933, is added by SLC.loadAds() via SL_3P below -->
-<meta name="google-adsense-account" content="ca-pub-0736553562389933">
-<!-- (12 Dec 2026, Eduardo asked for this exact AdSense script on the page) after the consent defaults above, so Google's
-     Consent Mode applies to it -->
+<!-- Google AdSense (site verification + ads), publisher ca-pub-6843547279108765 (12 Dec 2026: Eduardo's account, the only
+     one used anywhere). tools/add_adsense.py adds sl-consent.js to every other page, which
+     loads this same script there. On the app (this page) the script is placed here, once, exactly as AdSense gives it, after
+     the consent defaults above so Google's Consent Mode applies to it; SLC.loadAds() sees it and never adds a second copy. -->
+<meta name="google-adsense-account" content="ca-pub-6843547279108765">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6843547279108765"
      crossorigin="anonymous"></script>
 <script>
