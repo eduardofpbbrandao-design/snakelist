@@ -790,7 +790,7 @@ function makeBodyFns(P, quality) {
   // v6.35 (preview): the forebody near its full girth early on (B.fore), so the neck reads as a neck and the body is not a cone
   if (B.fore) { const xn = Hl * (1.0 + neckLen), xf = Math.max(B.fore[0] * L, xn * 1.6), xp = pts[8][0]; if (xf < xp * 0.92) pts.splice(8, 0, [xf, clamp(B.fore[1], pts[7][1], 1)]); }
   if (B.blunt) pts.push([L * (1 - B.tail * 0.35), B.vent * 0.92], [L * (1 - B.tail * 0.06), B.vent * 0.7], [L, 0]);
-  else if (P.tail.rattle) pts.push([L * (1 - B.tail * 0.5), B.vent * 0.62], [L, B.vent * 0.36]);
+  else if (P.tail.rattle) pts.push([L * (1 - B.tail * 0.5), B.vent * (B.rtMid || 0.62)], [L, B.vent * (B.rtEnd || 0.36)]); // (v7.05 snakes: rtMid/rtEnd - the tail's width at the rattle, per species)
   else if (B.paddle) pts.push([L * (1 - B.tail * 0.5), B.vent * 0.42], [L * (1 - B.tail * 0.08), 0.18], [L, 0]);
   // v5.62 (model accuracy): the tail's taper by species - a whip (racers, vine and green snakes), abrupt behind the vent
   // (vipers), blunt (rubber and sand boas, kraits, bandy-bandies, pipe snakes), prehensile (tree boas and pythons, tree
@@ -4227,9 +4227,137 @@ export function mount(host, opts) {
   start(opts);
   return { get canvas() { return cur ? cur.canvas : null; }, leaveModes: () => cur && cur.leaveModes(), dispose() { const c = cur; cur = null; if (c) c.dispose(); } };
 }
+// ===== v7.05 SNAKES (body plans, heads, tails, colours, patterns; 3d-snakes helper) =====
+// The last step of building a profile (after normProfile and realism): family/ecomorph rules that every species of a group
+// gets (status "approximate" unless reviewed), then the corrections for the species reviewed one by one against their
+// references (data/3d-review.json lists each with what was checked and the sources). Values are the final ones: head.w
+// is head width over body width, head.len head length over total length, body.ld length over mid-body diameter.
+// l/w of the head (length over width) = head.len * body.ld / (head.w * sqrt(body.xs)).
+const V705_LW = (H, B) => (H.len * B.ld) / (H.w * Math.sqrt(B.xs));
+// set the body's slenderness to ld, keeping the head's and neck's real (absolute) size
+function v705Ld(B, H, ld) { const k = ld / B.ld; B.ld = ld; H.w *= k; B.neck = Math.min(1.05, B.neck * k); if (B.fore) B.fore = B.fore.slice(); }
+// a head of width w (over the body's), length set by the length-to-width ratio lw, and the neck as a share of the head's width
+function v705Head(B, H, w, lw, neckK) { H.w = w; if (lw) H.len = (lw * w * Math.sqrt(B.xs)) / B.ld; if (neckK) B.neck = clamp(w * neckK, 0.2, 1.05); }
+const V705_GROUP = {
+  // vipers and pit vipers on the ground: a broad head (at least ~0.85 of the body's width in stout species - it was 0.6-0.7
+  // in Gaboon and puff adders), clearly set off from a narrow neck (neck about half the head's width)
+  viper(P, B, H, S, id) {
+    // tree vipers (prehensile tail, draped over a branch): a slimmer body than the ground vipers' (Wagler's pit vipers stay stout)
+    if (B.tailShape === 'prehensile' || (P.pose && P.pose.drape)) { if (B.ld < 27 && !/^tropidolaemus-/.test(id || '')) v705Ld(B, H, 27); return; }
+    const lwMin = (H.shape === 'tri' && B.ld < 12) ? 0.95 : 1.08;
+    if (H.w < 0.85 && B.ld < 20) { const w = 0.85; H.w = w; if (V705_LW(H, B) < lwMin) H.len = (lwMin * w * Math.sqrt(B.xs)) / B.ld; }
+    B.neck = clamp(B.neck, H.w * 0.42, H.w * 0.52); // (a neck about half the head's width: narrow, but not a thread - Gaboon vipers' was a third)
+  },
+  // rattlesnakes: the black-and-white (or dark) tail rings lie on the tail itself, from the vent to the rattle - they started
+  // up to 6% of the length in front of the vent, on the full-girth body, so the "coon tail" was a thick barber pole
+  rattlesnake(P, B, H, S, id) {
+    V705_GROUP.viper(P, B, H, S, id);
+    const vent = 1 - B.tail;
+    for (const l of P.pattern || []) {
+      if (!l.t || l.t[0] < 0.75) { if (l.t && (l.type === 'blotch' || l.type === 'zigzag') && l.t[1] > vent - 0.005) l.t = [l.t[0], vent - 0.005]; continue; }
+      if (l.type === 'band' || l.type === 'tint') l.t = [Math.max(l.t[0], vent - (l.type === 'tint' ? 0.006 : 0.002)), Math.min(l.t[1], 0.994)];
+    }
+    if (P.tail && P.tail.rattle) { B.rtMid = B.rtMid || 0.7; B.rtEnd = B.rtEnd || 0.5; }
+  },
+  // sand boas: a short, blunt, wedge-snouted head hardly wider than the thick neck, small eyes set high (the head was half the
+  // body's width on a long thin neck - a stout 14:1 sand boa had a slender snake's head)
+  sandboa(P, B, H) {
+    if (H.w < 0.6) v705Head(B, H, 0.62, 1.25, 0.94);
+    Object.assign(H, { snout: Math.max(H.snout, 0.68), tip: 0.72, capK: 0.7, eyeA: Math.min(H.eyeA || 60, 42), eyeL: Math.min(H.eyeL || 0.09, 0.085), neckLen: 0.35 });
+    if (B.fore) B.fore = [0.08, 0.98];
+  },
+  // sea snakes by build (they were one shape for all 80): sea kraits (Laticauda, amphibious, come ashore) are round in
+  // section with only the tail flattened into a paddle; the turtle-headed and olive sea snakes (Emydocephalus, Aipysurus) are
+  // stout; the "microcephalic" Hydrophis have a tiny head on a very thin neck and forebody, the body swelling behind it (they
+  // hunt eels in burrows). H. platurus keeps its own reviewed shape.
+  sea(P, B, H, S, id) {
+    const gs = String(id).split('-')[0];
+    if (gs === 'laticauda') { B.xs = 1.0; v705Ld(B, H, 36); B.fore = [0.25, 0.9]; }
+    else if (gs === 'aipysurus' || gs === 'emydocephalus') { v705Ld(B, H, 24); B.fore = [0.22, 0.88]; }
+    else if (V705_MICRO.has(id) || gs === 'microcephalophis') { v705Head(B, H, 0.5, (H.len * B.ld) / (H.w * Math.sqrt(B.xs)), 0.92); B.fore = [0.3, 0.42]; B.peak = 0.7; v705Ld(B, H, 30); }
+  },
+  // blind snakes by family (all 478 had one build): thread snakes (Leptotyphlopidae) are much thinner, like a thread or a
+  // pencil lead; the Anomalepididae and the big African Afrotyphlops are stouter than most typhlopids
+  blind(P, B, H, S, id) {
+    const gs = String(id).split('-')[0];
+    if (V705_THREAD.has(gs)) B.ld = 62; else if (gs === 'afrotyphlops' || V705_ANOMALEPID.has(gs)) B.ld = 32; // (the head stays as wide as the body)
+    for (const l of P.pattern || []) if (l.type === 'spot' && l.mirror && l.r && l.r[0] < 0.1) { l.r = [Math.min(l.r[0], 0.036), Math.min(l.r[1], 0.03)]; l.alpha = Math.min(l.alpha || 1, 0.72); l.aa = 0.5; }
+  },
+};
+V705_GROUP.pitviper = V705_GROUP.viper;
+const V705_THREAD = new Set('epacrophis epictia habrophallos leptotyphlops mitophis myriopholis namibiana rena rhinoguinea rhinoleptus siagonodon tetracheilostoma tricheilostoma trilepida'.split(' '));
+const V705_ANOMALEPID = new Set('anomalepis helminthophis liotyphlops typhlophis'.split(' '));
+const V705_MICRO = new Set('hydrophis-gracilis hydrophis-melanocephalus hydrophis-fasciatus hydrophis-coggeri hydrophis-cantoris hydrophis-brookii hydrophis-obscurus hydrophis-parviceps hydrophis-atriceps'.split(' '));
+const V705_SPECIES = {
+  // Western Diamond-backed Rattlesnake: checked against its SnakeList account ("broad, triangular head", "grey, brown or
+  // pinkish, ... darker, light-edged diamonds, ... speckled with dark spots, giving a dusty look", "the tail just before the
+  // rattle has black and white rings of about the same width") and photo. Was: a small rounded head on a very thick tube, the
+  // rings on the body. Now: slimmer body (about 1:23), a broad flat triangular head as wide as the body on a neck half its
+  // width, dusty grey-brown diamonds with paler centres and a thin cream edge, rings only on the tail, a wider rattle.
+  'crotalus-atrox'(P, B, H) {
+    v705Ld(B, H, 23);
+    v705Head(B, H, 1.02, 1.12, 0.46);
+    Object.assign(H, { snout: 0.6, tip: 0.72, snoutH: 0.76, capK: 0.75, jaw: 0.8, brow: Math.max(H.brow || 0, 0.17) });
+    Object.assign(P.colors, { dorsal: '#878172', lateral: '#8d8777', speckle: { p: 0.36, color: '#433d35', k: 0.6 }, mottle: 0.1, sat: 0.82 });
+    for (const l of P.pattern) {
+      if (l.type === 'blotch' && l.shape === 'diamond') Object.assign(l, { color: '#4b4238', edgeColor: '#e2dccb', edge: 0.1, inner: { r: 0.55, color: '#6e6555' }, jit: 0.03, sj: 0.1, warp: 0.3 });
+      else if (l.type === 'blotch' && l.mirror) Object.assign(l, { color: '#5c5248', alpha: 0.7 });
+      else if (l.type === 'band') Object.assign(l, { count: 5, len: 0.52 });
+    }
+    P.tail.rattle = 8; P.tail.rattleColor = '#9a8d7c';
+  },
+  // Gaboon Viper (account: "very thick-bodied", "a pair of small horn-like scales ... between the raised nostrils"; SnakeList
+  // photo, CC0): an enormous, flat, broad leaf-shaped head - it was a small rounded loaf on a thread of neck
+  'bitis-gabonica'(P, B, H) {
+    v705Head(B, H, 0.9, 0.95, 0.46);
+    Object.assign(H, { snout: 0.72, tip: 0.76, snoutH: 0.74, crown: 0, h: Math.min(H.h, 0.5), jaw: 0.82, brow: Math.max(H.brow || 0, 0.12) });
+  },
+  // Burmese Python (account: "light brown to yellowish tan, ... large dark reddish-brown blotches edged in black that fit
+  // together like puzzle pieces"; SnakeList photo, public domain NPS): the blotches' black rims were lost in an almost black
+  // fill, so the giraffe pattern read as a dark snake with tan spots; less wet gloss
+  'python-bivittatus'(P, B, H, S) {
+    Object.assign(P.colors, { dorsal: '#bca26c', lateral: '#b89e6a' });
+    for (const l of P.pattern) if (l.type === 'blotch') Object.assign(l, { color: l.mirror ? '#6a5634' : '#665333', edgeColor: '#120e0a', edge: l.mirror ? 0.22 : 0.26 });
+    S.gloss = Math.min(S.gloss, 0.34);
+  },
+  // Texas Coral Snake (account: "rings of black, yellow and red that go right around the body"; SnakeList photo, CC0): the
+  // black neck ring touched the first red ring directly - in coral snakes every black ring is bordered by yellow, so a narrow
+  // yellow ring follows the black neck ring before the first red one
+  'micrurus-tener'(P) {
+    const i = P.pattern.findIndex((l) => l.type === 'cap' && l.x0 >= 0.95 && l.x0 <= 1.05 && /^#1/.test(l.color));
+    if (i >= 0) P.pattern.splice(i + 1, 0, { type: 'cap', x0: P.pattern[i].x1 - 0.02, x1: P.pattern[i].x1 + 0.11, wid: 1.2, soft: 0.03, color: '#e9c94e' });
+    // the red rings are flecked with black (each red scale often black-tipped - plain in the reference photo too): a layer under
+    // the black rings, centred between them, that darkens about a third of the red scales
+    const bl = P.pattern.find((l) => l.type === 'band' && l.edgeColor);
+    if (bl) P.pattern.unshift(Object.assign({}, bl, { phase: (bl.phase || 0) + 0.5, len: 0.4, color: P.colors.dorsal, edgeColor: null, edge: 0, edgeOut: false, speck: { p: 0.32, color: '#1a1412' } }));
+  },
+  // Slender-necked Sea Snake (approximate: no SnakeList account; its SnakeList photo, CC BY): the generated colours came out
+  // black all over - the photo shows a black head and black rings on a pale grey-yellow body
+  'hydrophis-melanocephalus'(P) {
+    Object.assign(P.colors, { dorsal: '#b7b49a', lateral: '#bdb9a0', belly: '#d2cfb8' });
+    P.pattern = P.pattern.filter((l) => l.type !== 'band');
+    P.pattern.push({ type: 'band', t: [0.06, 0.99], count: 48, len: 0.42, color: '#17191a', warp: 0.25, jit: 0.05, dorsalWide: 0.25, phase: 0 }, { type: 'cap', x0: 0, x1: 1.6, wid: 1.2, soft: 0.08, color: '#17191a' });
+  },
+};
+// what was checked for each reviewed species (data/3d-review.json, copied into models.json as "review" by tools/auto_models.py)
+function v705Snake(P, id, raw) {
+  if (!P || !id) return P;
+  const B = (P.body = Object.assign({}, P.body)), H = (P.head = Object.assign({}, P.head));
+  P.colors = Object.assign({}, P.colors); P.tail = Object.assign({}, P.tail || {});
+  P.pattern = (P.pattern || []).map((l) => Object.assign({}, l, l.t ? { t: l.t.slice() } : {}));
+  const grp = P.realism || '', g = V705_GROUP[grp] || V705_GROUP[P.plan === 'blind' ? 'blind' : P.plan === 'sea' ? 'sea' : ''];
+  const S = (P.scales = Object.assign({}, P.scales));
+  try { if (g) g(P, B, H, S, id); if (V705_SPECIES[id]) V705_SPECIES[id](P, B, H, S); } catch (e) { console.warn('v705Snake', id, e); }
+  // less of a wet plastic coat on every snake without an iridescent sheen (the clear coat's strength; blind snakes stay glassy)
+  if (P.plan !== 'blind' && !(S.iridescence > 0.25)) S.coatK = Math.min(S.coatK != null ? S.coatK : 1, S.keel > 0.5 ? 0.5 : 0.62);
+  const rv = raw && raw.review;
+  P.review = rv ? Object.assign({ status: 'reviewed' }, rv) : { status: raw && raw.auto ? 'approximate' : 'approximate', basis: raw && raw.auto ? 'family/genus template, colours from its photo' : 'hand-made profile, not re-reviewed in v7.05' };
+  return P;
+}
+// ===== end v7.05 SNAKES =====
 function mountOne(host, opts) {
   const RZ =opts.realism != null ? !!opts.realism : realismOn(); // v6.35: the "3d" preview's realism pass
-  const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = RZ ? realism(P0, opts.id) : P0, seed = strSeed(opts.id || P.name || 'snake');
+  const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = v705Snake(RZ ? realism(P0, opts.id) : P0, opts.id, opts.profile), seed = strSeed(opts.id || P.name || 'snake');
   { const gH = HEAD_GENUS[String(opts.id || '').split('-')[0]]; if (gH) P.head = Object.assign({}, gH, P.head); } // v5.53
   const reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const reduce = () => reduceMQ.matches;
@@ -4820,7 +4948,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     if (!controls) {
       controls = Controls(canvas, cam, {
         reduce, maxEl: (80 * Math.PI) / 180,
-        minEl: (d) => { const near = sstep(info.dFit * 0.6, Math.max(info.dMin * 2, info.F.Hl * 4), d); return Math.max(lerp(8, 2, near) * Math.PI / 180, Math.asin(clamp((lerp(info.hMax * 1.3, info.F.w0 * 0.6, near) - targetFor(d).y) / d, 0, 0.95))); }, // v5.05: close up you can look from the side (at the eyes, the mouth, the organs)
+        minEl: (d) => { const nE = Math.max(info.dMin * 2, info.F.Hl * 4), near = sstep(Math.max(info.dFit * 0.6, nE * 1.2), nE, d); /* (v7.05 snakes: the far edge kept beyond the near one - a big head on a small coil (the reworked western diamondback) swapped them, so the default view counted as close up and could orbit down to 2 degrees) */ return Math.max(lerp(8, 2, near) * Math.PI / 180, Math.asin(clamp((lerp(info.hMax * 1.3, info.F.w0 * 0.6, near) - targetFor(d).y) / d, 0, 0.95))); }, // v5.05: close up you can look from the side (at the eyes, the mouth, the organs)
         dMin: () => info.dMin, dMax: () => info.dMax * Math.max(sizeBusy() ? info.scaleK : 1, fx.zoomOut), kick: () => kick(), reset: () => { if (fx.slitherHome) fx.slitherHome(true); setCamBtn(null); if (sizeSt.on) sizeFrame(); else resetView(); }, // (R: like Reset)
         panMax: () => Math.max(info.Rb * 1.4, (fx.reach || 0) * 1.1), // you can fly around the snake, never away from it
         locked: () => fx.locked,
@@ -5492,4 +5620,4 @@ export function adultLength(p, page, id) {
   return out(+p.length || 1, 'genus', '', null);
 }
 export function webglAvailable() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
-export const _internals = { PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
+export const _internals = { v705Snake, PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks

@@ -1149,3 +1149,13 @@ Eduardo: "Only mark a task VERIFIED after confirming its actual behavior and vis
 | Overall design consistency | IN PROGRESS | audit helper |
 
 - VIDEO-v705 previews: TESTED — NOT DEPLOYED. 3 x 11 s previews (A Cinematic, B Product, C Balanced) built from the site's own colours, fonts and logo markup; colour difference vs the website under 1 ΔE00 (v5 was up to 25); logo matches the site's own markup apart from anti-aliased edges. Details: docs/quality/video-v705.md, evidence docs/evidence/video-v705/. Shown privately to Eduardo — WAITING FOR HIS CHOICE. Full film not made yet.
+## 12 Dec - v7.05 helper `3d-snakes` (worktree branch, not merged, not live)
+
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| SN705-1 | Western Diamond-backed Rattlesnake: broad triangular head, narrow neck, short coon-tail section before the rattle, dusty colours | TESTED - NOT DEPLOYED | docs/quality/3dsnakes-v705.md; docs/evidence/3dsnakes-v705/rattlesnake-wdb-before-after.jpg, phone-390-wdb-before-after.jpg, desktop-1366-crotalus-atrox-before-after.jpg |
+| SN705-2 | Families should visibly differ (vipers, rattlesnakes, sand boas, blind/thread snakes, sea kraits / stout / microcephalic sea snakes, tree vipers) | TESTED - NOT DEPLOYED (group rules; species not reviewed one by one stay "approximate") | tests/viewer3d-v705-snakes.mjs all passed; sand-boa-blind-snake / sea-snakes-tree-viper / gaboon sheets |
+| SN705-3 | Colours and patterns corrected where wrong (Burmese python, Texas coral snake ring order + flecks, slender-necked sea snake, Gaboon head) | TESTED - NOT DEPLOYED | burmese-python-coral-before-after.jpg, sea-snakes-tree-viper-before-after.jpg |
+| SN705-4 | Species-by-species review system + tracking | TESTED - NOT DEPLOYED: data/3d-review.json (21 reviewed, 2 approximate with notes), tools/3d_review.py, tools/3d-review.md; 4,083 species honestly "approximate" | tools/3d-review.md |
+| SN705-5 | Less plastic look | TESTED - NOT DEPLOYED (lower clear coat on non-iridescent snakes) | shared-rules-viper-coat-before-after.jpg |
+| SN705-6 | Poses / idle motion, juvenile & geographic colour variants, per-species scale maps | NOT STARTED (left as they were) | |
