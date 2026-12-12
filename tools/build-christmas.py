@@ -205,7 +205,7 @@ def rehat(path, hat):
     that starts with the hat's own <defs>, found with its matching </g>) is swapped for the current drawing"""
     if not os.path.isfile(path): return
     s = open(path, encoding="utf-8").read()
-    m = re.search(r'<g transform="translate\([-\d. ]+\) rotate\([-\d.]+\) scale\([\d.]+ [\d.]+\)"><defs><[a-zA-Z]+ id="xmh[a-z]?-', s)
+    m = re.search(r'<g transform="translate\([-\d. ]+\) rotate\([-\d.]+\) scale\([\d.]+ [\d.]+\)">(?:<defs><[a-zA-Z]+ id="xmh[a-z]?-|<g class="xm-hat"><image )', s)
     if not m: return
     a = m.start(); depth, i = 0, a
     for t in re.finditer(r"<g[\s>]|</g>", s[a:]):
