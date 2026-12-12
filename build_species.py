@@ -512,6 +512,13 @@ def build(app):
     _ts = re.search(r"/\* ---- sl-ts shared start ---- \*/(.*?)/\* ---- sl-ts shared end ---- \*/", app, re.S)
     if _ts:
         FX_JS = "// Text size (copied from the app by build_species.py)\n" + _ts.group(1).strip() + "\n" + FX_JS
+    # v7.04 ui (Eduardo: "no button should ever have another border on top of the button after clicking it"): the app's
+    # "sl-ui704 shared" parts - no tap box, no focus outline after a click (the keyboard ring stays), and on touch screens no
+    # hover look stuck on the button you tapped - on every page that loads sp.js, country.js or sl-fx.js
+    _ui = re.findall(r"/\* ---- sl-ui704 shared start ---- \*/(.*?)/\* ---- sl-ui704 shared end ---- \*/", app, re.S)
+    if len(_ui) >= 2:
+        FX_CSS += "/* v7.04 ui (copied from the app by build_species.py) */\n" + _ui[0].strip() + "\n"
+        FX_JS += "// v7.04 ui (copied from the app by build_species.py)\n" + _ui[1].strip() + "\n"
     open(OUT + "/sl-fx.css", "w", encoding="utf-8").write(FX_CSS)
     open(OUT + "/sl-fx.js", "w", encoding="utf-8").write(FX_JS)
     # every plain text link (in a sentence, a list, a table, the breadcrumbs, the footer) changes colour when pointed at
@@ -3619,7 +3626,7 @@ a.cy-dbtn{text-decoration:none}
 .cy-list{margin-top:22px;background:none;border:0;padding:0;border-radius:0}
 .cy-tools{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .cy-tools label{display:flex;flex-direction:column;gap:3px;min-width:0}.cy-lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.cy-q{flex:1 1 240px}.cy-tools input,.cy-tools select{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);max-width:100%}
+.cy-q{flex:1 1 240px}/* v7.04 ui: the search box in SnakeList's search-bar look - its magnifier on the left, the hint in the muted colour */.cy-tools .cy-q input{padding-left:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355614f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px 50%;background-size:16px 16px;-webkit-appearance:none;appearance:none}.cy-q input::placeholder{color:var(--muted,#5b6b55);opacity:1}.cy-q input::-webkit-search-decoration{-webkit-appearance:none}@media (prefers-color-scheme:dark){.cy-tools .cy-q input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8c9b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E")}}html[data-sl-theme=dark] .cy-tools .cy-q input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8c9b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E")}.cy-tools input,.cy-tools select{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);max-width:100%}
 .cy-tools input{width:100%}.cy-reset{min-height:40px}
 .cy-count{margin:12px 2px 10px;font-size:14px;color:var(--muted)}
 .cy-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}

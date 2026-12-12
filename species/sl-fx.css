@@ -69,3 +69,8 @@ html.sl-pv-design .sp-actions a.sp-btn:not(.sp-btn2),html.sl-pv-design .cy-cta a
 html.sl-pv-design .sp-actions a.sp-btn:not(.sp-btn2):hover,html.sl-pv-design .cy-cta a.cy-btn:hover,html.sl-pv-design .center a.btn:hover,html.sl-pv-design .btn-primary:hover{background: var(--ds-primary-hover) !important; border-color: var(--ds-primary-hover) !important;}
 html.sl-pv-design .sp-actions a.sp-btn:active,html.sl-pv-design .cy-cta a.cy-btn:active,html.sl-pv-design .center a.btn:active{transform: translateY(1px);}
 @media (prefers-color-scheme:dark){html.sl-pv-design{--ds-primary:#8fd46c;--ds-primary-hover:#a5e486;--ds-primary-press:#7cc35a;--ds-on-primary:#0e2f1e;--ds-focus:#b8f09f}}
+/* v7.04 ui (copied from the app by build_species.py) */
+html, html * { -webkit-tap-highlight-color: transparent; }
+/* 2. a click or tap never leaves a focus outline: the ring is for the keyboard only (:focus-visible keeps its own rules) */
+html :is(button, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], [role="menuitem"], [role="option"],
+  summary, a, label, .chip, [tabindex]):focus:not(:focus-visible) { outline: none; }

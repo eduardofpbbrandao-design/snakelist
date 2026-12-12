@@ -469,3 +469,24 @@ var D={},W={};(st.done||[]).forEach(function(i){D[i]=1});(st.wish||[]).forEach(f
 [].forEach.call(document.querySelectorAll('.sl-cb-want[data-sp]'),function(b){var on=!!W[b.getAttribute('data-sp')];b.classList.toggle('is-on',on)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
 window.addEventListener('storage',function(e){if(e.key==='sl-web-state')paint()});window.addEventListener('pageshow',paint)})();
+// v7.04 ui (copied from the app by build_species.py)
+(function () {
+  var mq = window.matchMedia && matchMedia("(hover: none)"); if (!mq || !mq.matches) return;
+  var LOOK = /^(border|outline|box-shadow|background|color$|text-decoration|text-shadow|filter$|-webkit-text-stroke)/;
+  var done = typeof WeakSet === "function" ? new WeakSet() : null, n = -1;
+  function rules(list) {
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r.cssRules && !r.selectorText) { if (!(r.media && /\(hover:\s*hover\)/.test(r.media.mediaText))) rules(r.cssRules); continue; }
+      if (!r.selectorText || r.selectorText.indexOf(":hover") < 0 || r.selectorText.indexOf(":focus-visible") >= 0 || !r.style) continue; // (a keyboard's ring is kept)
+      for (var k = r.style.length - 1; k >= 0; k--) { var pr = r.style[k]; if (LOOK.test(pr)) r.style.removeProperty(pr); }
+    }
+  }
+  function scan() {
+    var S = document.styleSheets; if (S.length === n) return; n = S.length;
+    for (var i = 0; i < S.length; i++) { var sh = S[i]; if (done && done.has(sh)) continue; var L = null; try { L = sh.cssRules; } catch (e) { if (done) done.add(sh); continue; } if (!L) continue; rules(L); if (done) done.add(sh); }
+  }
+  scan(); if (document.readyState !== "complete") window.addEventListener("load", function () { n = -1; scan(); });
+  document.addEventListener("touchstart", scan, { passive: true, capture: true });
+  window.SL_NOHOVER_SCAN = function () { n = -1; scan(); };
+})();

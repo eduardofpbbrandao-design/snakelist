@@ -1,0 +1,34 @@
+{
+ "note": "Short recordings of music from where this snake lives, shared under free licences (credit and licence under each one). A region is a big area: the music is from that area, not from the exact place you saw the snake.",
+ "regions": [
+  {
+   "id": "southeast-asia",
+   "name": "Southeast Asia",
+   "countries": [
+    "Myanmar",
+    "Thailand",
+    "Laos",
+    "Cambodia",
+    "Vietnam",
+    "Malaysia",
+    "Singapore",
+    "Brunei",
+    "Indonesia",
+    "Philippines",
+    "Timor-Leste"
+   ],
+   "track": {
+    "file": "southeast-asia-gamelan.mp3",
+    "title": "Gamelan piece no. 1 (\"Gamelan angka 1\")",
+    "performer": "Court musicians of the Kraton (Royal Palace) of Yogyakarta, Java, Indonesia",
+    "about": "Javanese gamelan music from the royal court of Yogyakarta.",
+    "credit": "Recording: RTB45, Wikimedia Commons",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gamelan_angka_1_Kraton_Ngayogyakarta.ogg",
+    "edit": "Shortened to the first 60 seconds with a fade-out, made mono MP3 (64 kbps), loudness evened out",
+    "bytes": 480488
+   }
+  }
+ ]
+}

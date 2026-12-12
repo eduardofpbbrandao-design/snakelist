@@ -671,3 +671,41 @@ html[data-sl-theme="dark"] .sj-saved { color: #cdf3c5; }
   .sj-det-d { display: block; font-size: 16px; }
 }
 .sj-pop-ph.none { display: grid; place-items: center; } .sj-pop-ph.none::after { content: "?"; font: 700 20px 'Fraunces', serif; color: var(--text-muted); }
+/* ---- v7.04 "Music from its home" (sightings/music.js): a quiet secondary button, a small panel under it.
+   Region choices are the checklist's neutral chips; the chosen one is the selected-chip emerald (one fill, no second ring). */
+.sj-mus { margin: 10px 0 12px; }
+.sj-mus-b svg { color: var(--sj-g, #58b351); }
+html:not([data-sl-theme="dark"]) .sj-mus-b svg { color: #2f6a33; }
+.sj-mus-p { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.sj-mus-p > p, .sj-mus-pl > p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.sj-mus-regs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.sj-mus-reg { font: 600 13px 'Inter', sans-serif; padding: 8px 13px; min-height: 38px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg, transparent); color: var(--text); cursor: pointer; }
+.sj-mus-reg[aria-pressed="true"] { background: #047857; border-color: #047857; color: #fff; }
+html[data-sl-theme="dark"] .sj-mus-reg[aria-pressed="true"] { background: #34d399; border-color: #34d399; color: #062b1c; }
+.sj-mus-pl { padding-top: 2px; }
+.sj-mus-h b { font: 700 16px 'Fraunces', serif; }
+.sj-mus-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.sj-mus-ctl svg { flex: none; }
+.sj-mus-st { color: var(--text-muted); }
+.sj-mus-warn { color: #b4532a; } html[data-sl-theme="dark"] .sj-mus-warn { color: #f0a27a; }
+.sj-mus-cr { color: var(--text-muted); } .sj-mus-cr a { color: inherit; text-decoration: underline; }
+.sj-mus-note { margin: 6px 0 0 !important; }
+@media (hover: hover) { .sj-mus-reg:hover { border-color: var(--sj-g, #58b351); } .sj-mus-reg[aria-pressed="true"]:hover { border-color: #047857; } }
+.sj-mus-reg:focus-visible { outline: 3px solid var(--focus-ring, #58b351); outline-offset: 2px; }
+/* ---- v7.04 ui (Eduardo: "this should be a snakelist search bar not a white thing, do this for all search bars"): Sightings'
+   boxes - Add sighting, Edit, Correct ID, trips - in the checklist search bar's look: its filled surface, one 1px border,
+   10px corners and its focus ring (they were a see-through white box in light, a dark see-through box at night). */
+.sj-form input[type=text], .sj-form input[type=date], .sj-form input[type=month], .sj-form input[type=number], .sj-form input[type=time], .sj-form input[type=search],
+.sj-form textarea, .sj-field > input, .sj-form select, .sj-tools select, .sj-sheet input[type=text], .sj-sheet textarea,
+html[data-sl-theme="dark"] .sj-form input, html[data-sl-theme="dark"] .sj-form textarea, html[data-sl-theme="dark"] .sj-form select, html[data-sl-theme="dark"] .sj-field > input,
+html[data-sl-theme="dark"] .sj-sheet input[type=text], html[data-sl-theme="dark"] .sj-sheet textarea {
+  background-color: var(--surface); border: 1px solid var(--border); border-radius: 10px; color: var(--text); }
+.sj-form ::placeholder, .sj-sheet ::placeholder { color: var(--text-muted); opacity: 1; }
+.sj-form select, .sj-tools select { -webkit-appearance: none; appearance: none; padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355614f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center; background-size: 16px 16px; }
+html[data-sl-theme="dark"] .sj-form select, html[data-sl-theme="dark"] .sj-tools select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8c9b4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.sj-form input:focus, .sj-form textarea:focus, .sj-form select:focus, .sj-sheet input[type=text]:focus, .sj-sheet textarea:focus {
+  outline: none; border-color: var(--sl-primary, #3f7d43); box-shadow: 0 0 0 3px var(--sl-primary-tint-hover, rgba(63,125,67,.17)); }
+.sj-search:focus-within { border-color: var(--sl-primary, #3f7d43); box-shadow: 0 0 0 3px var(--sl-primary-tint-hover, rgba(63,125,67,.17)); }
