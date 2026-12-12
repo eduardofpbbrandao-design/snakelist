@@ -481,6 +481,10 @@ start()}catch(e){}})();</script>
      On the app (this page) the AdSense account is declared here for verification (and in ads.txt); its script,
      https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0736553562389933, is added by SLC.loadAds() via SL_3P below -->
 <meta name="google-adsense-account" content="ca-pub-0736553562389933">
+<!-- (12 Dec 2026, Eduardo asked for this exact AdSense script on the page) after the consent defaults above, so Google's
+     Consent Mode applies to it -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6843547279108765"
+     crossorigin="anonymous"></script>
 <script>
   // v6.11 (Eduardo: the opening "stops", then "jumps"): Google's statistics and ads scripts took over a second and a half of the
   // page's own time just as the opening played and handed over to the photo, so it froze and then cut. They now load only
