@@ -30,7 +30,7 @@
   if (W.SL_SJ && W.SL_SJ.ready) return;
   var KEY = "sl-sj-records", FKEY = "sl-sj-favs", FMETA = "sl-sj-fav-meta", PKEY = "sl-sj-photo:", SUBKEY = "sl-sj-sub";
   // Community sharing (v6.94) is in sightings/community.js; it shows "opens soon" by itself until the rules are deployed
-  var COMMUNITY_LIVE = false, CV = "694a";
+  var COMMUNITY_LIVE = false, CV = "702t";
   var MAX_PHOTOS = 4, PHOTO_PX = 1280, PHOTO_Q = 0.8;
   var INAT = "https://api.inaturalist.org/v1/", SNAKES = 85553;
 
@@ -1409,6 +1409,11 @@
     importLegacy: function () { state(); return importLegacy(); }, inatLoad: inatLoad, sub: function () { return sub; }, COMMUNITY_LIVE: COMMUNITY_LIVE,
     // v6.98: the one shared map (tests, and the Map tab)
     goMap: goSightingsMap, picker: openPicker, mapView: function () { var t = smTop(); return t ? t.view : ""; }, draft: draftGet,
+    // v7.02 (sightmap): the ONE shared map, for any Sightings view (sessions, trips...): mapShow(box, pts, onOpen) lends the
+    // Map tab's own map into box and draws pts() [{ key, lat, lng, kind: "sl" | "inat" | "pick", name, status }] as grouped
+    // pins; a tap calls onOpen(list of points). Resolves to { release(), redraw(), centre(lat, lng, zoom), zoomTo(points) }.
+    // mapPopList(box, list) is the small list popup the Sightings map uses for a group of points.
+    mapShow: worldMap, mapPopList: popList,
     // (for sightings/community.js)
     _k: { esc: esc, IC: IC, sp: sp, species: species, tile: tile, openSpecies: openSpecies, sheet: sheet, toast: toast, statusOf: statusOf, stats: stats, all: all,
       photosOf: photosOf, displayName: displayName, root: function () { return root; }, sub: function () { return sub; }, show: show }
