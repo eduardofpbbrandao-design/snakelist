@@ -186,8 +186,10 @@ async function part4(b) {
     await p.waitForTimeout(1500);
     const st = await p.evaluate(() => ({ playing: window.SL_SJ_MUSIC.playing(), now: window.SL_SJ_MUSIC.now(), cr: (document.querySelector('.sj-mus-cr') || {}).textContent || '', h: (document.querySelector('.sj-mus-h') || {}).textContent || '', src: [...document.querySelectorAll('.sj-mus-cr a')].map((a) => a.href) }));
     ok(st.playing, t + 'it plays (' + st.now + ')');
-    ok(/^Music from /.test(st.h), t + 'labelled honestly: "' + st.h + '"');
-    ok(/CC|Public domain|CC0/.test(st.cr) && st.src.length === 2, t + 'attribution with the licence and the source: "' + st.cr.trim().slice(0, 160) + '"');
+    // (v7.05: a region may have an original SnakeList piece instead of a recording - then it must say so, and has no Source link)
+    const orig = !!(data.regions.find((r) => r.id === st.now) || { track: {} }).track.original;
+    ok(orig ? /^Original music for .*Made by SnakeList/.test(st.h) : /^Music from /.test(st.h), t + 'labelled honestly: "' + st.h + '"');
+    ok(/CC|Public domain|CC0/.test(st.cr) && st.src.length === (orig ? 1 : 2), t + 'attribution with the licence' + (orig ? '' : ' and the source') + ': "' + st.cr.trim().slice(0, 160) + '"');
     if (process.env.SHOTS) await p.locator('.sj-sheet-wrap .sj-mus').screenshot({ path: process.env.SHOTS + '/music-playing-' + w + (dark ? '-dark' : '-light') + '.jpg', type: 'jpeg', quality: 80 }).catch(() => {});
     const vol = await p.evaluate(() => { const a = window.SL_SJ_MUSIC._audio ? window.SL_SJ_MUSIC._audio() : null; return a ? a.volume : null; });
     ok(vol === null || vol <= 0.5, t + 'modest volume (' + vol + ')');
@@ -209,6 +211,7 @@ async function part4(b) {
     await tap(btn); await p.waitForTimeout(300);
     ok(!await p.evaluate(() => window.SL_SJ_MUSIC.playing()), t + 'closing the music panel stops it');
     await tap(btn); await p.waitForTimeout(1500);
+    if (await p.locator('.sj-sheet-wrap .sj-mus-reg').count()) { await tap('.sj-sheet-wrap .sj-mus-reg'); await p.waitForTimeout(1500); } // (v7.05: several regions - choose one)
     ok(await p.evaluate(() => window.SL_SJ_MUSIC.playing()), t + 'opening it again plays again');
     await p.evaluate(() => document.querySelector('.sj-sheet-wrap [data-close]').click()); await p.waitForTimeout(500);
     ok(!await p.evaluate(() => window.SL_SJ_MUSIC.playing()), t + 'closing the sighting stops the music');
@@ -216,13 +219,14 @@ async function part4(b) {
     await p.evaluate(() => window.SL_SJ.speciesSheet('ophiophagus-hannah')); await p.waitForTimeout(700);
     ok(await p.locator(btn).count() === 1, t + 'the species view (King Cobra) has the button too');
     await p.evaluate(() => { localStorage.setItem('sl-sounds', 'off'); }); await tap(btn); await p.waitForTimeout(800);
+    if (await p.locator('.sj-sheet-wrap .sj-mus-reg').count()) { await tap('.sj-sheet-wrap .sj-mus-reg'); await p.waitForTimeout(800); } // (v7.05: several regions - choose one)
     const off = await p.evaluate(() => ({ playing: window.SL_SJ_MUSIC.playing(), txt: (document.querySelector('.sj-sheet-wrap .sj-mus-p') || {}).textContent || '' }));
     ok(!off.playing && /Sounds are turned off/.test(off.txt), t + 'with Sounds off in Settings nothing plays and it says so');
     await p.evaluate(() => localStorage.removeItem('sl-sounds'));
     // the data
     const okLic = /^(Public domain|CC0( 1\.0)?|CC BY \d\.\d|CC BY-SA \d\.\d)$/;
-    ok(data.regions.length >= 1 && data.regions.every((r) => r.track && r.track.file && okLic.test(r.track.licence) && /^https:\/\/creativecommons\.org\/|^https:\/\/.*publicdomain/.test(r.track.licenceUrl || '') && /^https:\/\//.test(r.track.source) && r.track.credit && r.track.title && r.track.performer && r.track.bytes < 1000000),
-      t + data.regions.length + ' region(s), each with a recording under 1 MB, an allowed licence + link, a source, a credit, a title and a performer');
+    ok(data.regions.length >= 1 && data.regions.every((r) => r.track && r.track.file && okLic.test(r.track.licence) && /^https:\/\/creativecommons\.org\/|^https:\/\/.*publicdomain/.test(r.track.licenceUrl || '') && (r.track.original ? /^Original SnakeList music inspired by /.test(r.track.title) && r.track.licence === 'CC0 1.0' : /^https:\/\//.test(r.track.source) && r.track.performer) && r.track.credit && r.track.title && r.track.bytes < 600000),
+      t + data.regions.length + ' region(s), each with a recording (or a labelled original SnakeList piece) under 600 KB, an allowed licence + link, a source (recordings), a credit, a title and a performer (recordings)');
     const sizes = await p.evaluate(async (files) => { const out = []; for (const f of files) { const r = await fetch('sightings/music/' + f, { method: 'HEAD' }); out.push(r.ok); } return out; }, data.regions.map((r) => r.track.file));
     ok(sizes.every(Boolean), t + 'every recording file is there');
     const mc = (require('fs').readFileSync(__dirname + '/../sightings/sj.js', 'utf8').match(/MUS_C start \*\/ "([^"]*)"/) || [])[1] || '';

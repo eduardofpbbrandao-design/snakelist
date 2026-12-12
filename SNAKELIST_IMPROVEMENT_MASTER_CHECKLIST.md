@@ -1159,3 +1159,12 @@ Eduardo: "Only mark a task VERIFIED after confirming its actual behavior and vis
 | SN705-4 | Species-by-species review system + tracking | TESTED - NOT DEPLOYED: data/3d-review.json (21 reviewed, 2 approximate with notes), tools/3d_review.py, tools/3d-review.md; 4,083 species honestly "approximate" | tools/3d-review.md |
 | SN705-5 | Less plastic look | TESTED - NOT DEPLOYED (lower clear coat on non-iridescent snakes) | shared-rules-viper-coat-before-after.jpg |
 | SN705-6 | Poses / idle motion, juvenile & geographic colour variants, per-species scale maps | NOT STARTED (left as they were) | |
+## 12 Dec - v7.05 helper `quick` (worktree branch, not merged, not live)
+
+| ID | Request (Eduardo, 12 Dec) | Status | Evidence |
+|---|---|---|---|
+| V705Q-1 | "add music for all regions no matter what" | TESTED - NOT DEPLOYED: 18 of 18 regions have a track. 5 real recordings (Southeast Asia CC BY 4.0, South Asia CC BY 4.0, North America CC BY-SA 4.0, Europe + Central Asia public domain Musopen) and 13 original pieces labelled "Original SnakeList music inspired by ... traditions" + "Made by SnakeList" (CC0). Wikimedia Commons downloads still refused (HTTP 429), so no Commons tracks. Nobody has listened to the original pieces yet. | tests/music-v705.js 160/0; docs/quality/quick-v705.md; docs/evidence/quick-v705/music-*.jpg |
+| V705Q-2 | Characteristics filter checkbox: a normal SnakeList checkbox, not white | TESTED - NOT DEPLOYED | docs/evidence/quick-v705/cmp-checkbox-*.jpg, cmp-filters-checkbox-on-*.jpg |
+| V705Q-3 | Filter buttons never get a check mark next to them | TESTED - NOT DEPLOYED: 140 chips clicked, 0 ticks, 0 width jumps (before: 138 ticks, 138 width jumps) | docs/evidence/quick-v705/cmp-filters-*.jpg; docs/quality/quick-v705.md |
+| V705Q-4 | Words always in the middle of buttons | TESTED - NOT DEPLOYED: 9,305 buttons measured, 230 flagged (144 real: the 8 desktop nav tabs, words 1.5px high) -> 96 flagged, 0 real (rest are map rows, phone bottom bar, locked tiles: groups that are centred) | docs/quality/quick-v705.md; docs/evidence/quick-v705/cmp-tabs-*.jpg |
+| V705Q-5 | Photo viewer buttons long again, not small | TESTED - NOT DEPLOYED | docs/evidence/quick-v705/cmp-lightbox-*.jpg |

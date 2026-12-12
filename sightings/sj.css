@@ -690,6 +690,8 @@ html:not([data-sl-theme="dark"]) .sj-mus-b svg { color: #2f6a33; }
 html[data-sl-theme="dark"] .sj-mus-reg[aria-pressed="true"] { background: #34d399; border-color: #34d399; color: #062b1c; }
 .sj-mus-pl { padding-top: 2px; }
 .sj-mus-h b { font: 700 16px 'Fraunces', serif; }
+.sj-mus-tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font: 600 11.5px/16px 'Inter', sans-serif; vertical-align: 2px; background: rgba(88,179,81,.16); color: #2f6a33; } /* v7.05 original pieces */
+html[data-sl-theme="dark"] .sj-mus-tag { color: #9be07c; background: rgba(155,224,124,.14); }
 .sj-mus-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
 .sj-mus-ctl svg { flex: none; }
 .sj-mus-st { color: var(--text-muted); }

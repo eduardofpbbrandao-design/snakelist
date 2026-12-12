@@ -1333,7 +1333,7 @@
   }
   // the countries that have music in sightings/music/music.json (kept in step with it; tests/ui-v704.js checks): the button
   // only shows for snakes that live in at least one of them, so it never opens on "no music yet"
-  var MUS_C = "|" + /* MUS_C start */ "Brunei|Cambodia|Indonesia|Laos|Malaysia|Myanmar|Philippines|Singapore|Thailand|Timor-Leste|Vietnam" /* MUS_C end */ + "|";
+  var MUS_C = "|" + /* MUS_C start */ "Afghanistan|Albania|Algeria|American Samoa|Andorra|Angola|Anguilla|Antigua and Barbuda|Argentina|Armenia|Aruba|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|British Virgin Islands|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cayman Islands|Central African Republic|Chad|Chile|China|Colombia|Comoros|Costa Rica|Crimea|Croatia|Cuba|Curaçao|Cyprus|Czechia|Democratic Republic of the Congo|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|French Guiana|Gabon|Gambia|Georgia|Germany|Ghana|Gibraltar|Greece|Grenada|Guam|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|India|Indonesia|Iran|Iraq|Israel|Italy|Ivory Coast|Jamaica|Japan|Jersey|Jordan|Kazakhstan|Kenya|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Montserrat|Morocco|Mozambique|Myanmar|Namibia|Nepal|Netherlands|New Caledonia|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Northern Mariana Islands|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Puerto Rico|Qatar|Republic of the Congo|Romania|Russia|Rwanda|Saint Barthélemy|Saint Lucia|Saint Martin|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Sint Maarten|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Southern Kuril Islands|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Turks and Caicos Islands|US Virgin Islands|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe" /* MUS_C end */ + "|";
   function musicHTML(ids) {
     ids = ids.filter(function (id) { return id && sp(id); }); if (!ids.length) return "";
     if (!nativeCountries(ids).some(function (c) { return MUS_C.indexOf("|" + c + "|") >= 0; })) return "";
@@ -1344,7 +1344,7 @@
   function musLoad() {
     if (W.SL_SJ_MUSIC) return Promise.resolve(W.SL_SJ_MUSIC);
     if (!musP) musP = new Promise(function (res, rej) {
-      var sc = D.createElement("script"); sc.src = "sightings/music.js?v=704a"; sc.async = true;
+      var sc = D.createElement("script"); sc.src = "sightings/music.js?v=705a"; sc.async = true;
       sc.onload = function () { W.SL_SJ_MUSIC ? res(W.SL_SJ_MUSIC) : rej(new Error("music")); };
       sc.onerror = function () { musP = null; sc.remove(); rej(new Error("music")); };
       D.head.appendChild(sc);

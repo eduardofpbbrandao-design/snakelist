@@ -1,6 +1,238 @@
 {
- "note": "Short recordings of music from where this snake lives, shared under free licences (credit and licence under each one). A region is a big area: the music is from that area, not from the exact place you saw the snake.",
+ "note": "Short pieces of music from where this snake lives: real recordings shared under free licences (credit and licence under each one), or, where SnakeList has no such recording yet, an original piece written for SnakeList and labelled as one. A region is a big area: the music is from that area, not from the exact place you saw the snake.",
  "regions": [
+  {
+   "id": "west-africa",
+   "name": "West Africa",
+   "countries": [
+    "Benin",
+    "Burkina Faso",
+    "Gambia",
+    "Ghana",
+    "Guinea",
+    "Guinea-Bissau",
+    "Ivory Coast",
+    "Liberia",
+    "Mali",
+    "Mauritania",
+    "Niger",
+    "Nigeria",
+    "Senegal",
+    "Sierra Leone",
+    "Togo"
+   ],
+   "track": {
+    "file": "west-africa-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by West Africa's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the balafon (wooden xylophone), the kora (harp-lute) and djembe drums in a 12/8 rhythm, on a five-note scale.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480581
+   }
+  },
+  {
+   "id": "central-africa",
+   "name": "Central Africa",
+   "countries": [
+    "Cameroon",
+    "Central African Republic",
+    "Chad",
+    "Democratic Republic of the Congo",
+    "Republic of the Congo",
+    "Equatorial Guinea",
+    "Gabon",
+    "Sao Tome and Principe"
+   ],
+   "track": {
+    "file": "central-africa-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by Central Africa's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by interlocking likembe (thumb piano) parts and log drums of the Congo basin.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480584
+   }
+  },
+  {
+   "id": "east-africa",
+   "name": "East Africa",
+   "countries": [
+    "Kenya",
+    "Tanzania",
+    "Uganda",
+    "Rwanda",
+    "Burundi",
+    "Ethiopia",
+    "Eritrea",
+    "Djibouti",
+    "Somalia",
+    "South Sudan",
+    "Sudan"
+   ],
+   "track": {
+    "file": "east-africa-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by East Africa's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the Ethiopian krar (lyre) and the tizita mood, with a kebero-style hand drum.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480581
+   }
+  },
+  {
+   "id": "southern-africa",
+   "name": "Southern Africa",
+   "countries": [
+    "South Africa",
+    "Namibia",
+    "Botswana",
+    "Zimbabwe",
+    "Zambia",
+    "Malawi",
+    "Mozambique",
+    "Angola",
+    "Lesotho",
+    "Eswatini"
+   ],
+   "track": {
+    "file": "southern-africa-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by Southern Africa's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the Zimbabwean mbira (thumb piano) with its interlocking hands and the hosho shaker.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480585
+   }
+  },
+  {
+   "id": "madagascar",
+   "name": "Madagascar and the Indian Ocean islands",
+   "countries": [
+    "Madagascar",
+    "Comoros",
+    "Mauritius",
+    "Seychelles"
+   ],
+   "track": {
+    "file": "madagascar-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by Madagascar's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the valiha (bamboo tube zither) and lively 6/8 rhythms.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480580
+   }
+  },
+  {
+   "id": "north-africa-middle-east",
+   "name": "North Africa and the Middle East",
+   "countries": [
+    "Morocco",
+    "Algeria",
+    "Tunisia",
+    "Libya",
+    "Egypt",
+    "Israel",
+    "Palestine",
+    "Jordan",
+    "Lebanon",
+    "Syria",
+    "Iraq",
+    "Iran",
+    "Saudi Arabia",
+    "Yemen",
+    "Oman",
+    "United Arab Emirates",
+    "Qatar",
+    "Bahrain",
+    "Kuwait",
+    "Turkey"
+   ],
+   "track": {
+    "file": "north-africa-middle-east-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by North Africa's and the Middle East's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the oud (lute) in maqam Hijaz over a drone, with darbuka-style drums (maqsum rhythm).",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480594
+   }
+  },
+  {
+   "id": "central-asia",
+   "name": "Central Asia",
+   "countries": [
+    "Kazakhstan",
+    "Kyrgyzstan",
+    "Tajikistan",
+    "Turkmenistan",
+    "Uzbekistan",
+    "Afghanistan",
+    "Mongolia"
+   ],
+   "track": {
+    "file": "central-asia-borodin-steppes.mp3",
+    "title": "In the Steppes of Central Asia (Alexander Borodin, 1880)",
+    "performer": "An orchestra recorded by Musopen for the public domain (2012)",
+    "about": "Not music from Central Asia itself: a Russian composer's musical picture of a caravan crossing the Central Asian steppe, with a Russian tune and an eastern tune played together.",
+    "credit": "Recording: Musopen, Internet Archive",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://archive.org/details/musopen-dvd",
+    "edit": "60 seconds from 2:40 to 3:40, fade-in and fade-out, made mono MP3 (64 kbps), loudness evened out",
+    "bytes": 480488
+   }
+  },
+  {
+   "id": "south-asia",
+   "name": "South Asia",
+   "countries": [
+    "India",
+    "Pakistan",
+    "Bangladesh",
+    "Nepal",
+    "Bhutan",
+    "Sri Lanka",
+    "Maldives"
+   ],
+   "track": {
+    "file": "south-asia-santoor-tabla.mp3",
+    "title": "Santoor and Tabla at Assi Ghat, Varanasi",
+    "performer": "Musicians at Assi Ghat, Varanasi, India (field recording)",
+    "about": "A santoor (hammered dulcimer) and tabla drums, recorded by the river Ganges in Varanasi, India.",
+    "credit": "Recording: Samuel Corwin, \"Selected Field Recordings from India and Nepal, Volume II\", Free Music Archive",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://freemusicarchive.org/music/Samuel_Corwin/Selected_Field_Recordings_from_India_and_Nepal_Volume_II_Religious_Music/Samuel_Corwin-34-Santoor_and_Tabla_at_Assi_Ghat_Varanasi/",
+    "edit": "60 seconds from 3:40 to 4:40, fade-in and fade-out, made mono MP3 (64 kbps), loudness evened out",
+    "bytes": 480488
+   }
+  },
   {
    "id": "southeast-asia",
    "name": "Southeast Asia",
@@ -28,6 +260,292 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gamelan_angka_1_Kraton_Ngayogyakarta.ogg",
     "edit": "Shortened to the first 60 seconds with a fade-out, made mono MP3 (64 kbps), loudness evened out",
     "bytes": 480488
+   }
+  },
+  {
+   "id": "east-asia",
+   "name": "East Asia",
+   "countries": [
+    "China",
+    "Taiwan",
+    "Japan",
+    "North Korea",
+    "South Korea",
+    "Southern Kuril Islands"
+   ],
+   "track": {
+    "file": "east-asia-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by East Asia's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the guzheng (zither) and bamboo flute on a five-note scale, with a temple bell.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480579
+   }
+  },
+  {
+   "id": "australia",
+   "name": "Australia",
+   "countries": [
+    "Australia"
+   ],
+   "track": {
+    "file": "australia-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by Australia's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the drone of the yidaki (didgeridoo) of northern Australia and clapsticks - a simple homage, not an Aboriginal song.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480579
+   }
+  },
+  {
+   "id": "pacific",
+   "name": "The Pacific islands",
+   "countries": [
+    "Papua New Guinea",
+    "Solomon Islands",
+    "Vanuatu",
+    "New Caledonia",
+    "Fiji",
+    "Samoa",
+    "American Samoa",
+    "Tonga",
+    "Palau",
+    "Micronesia",
+    "Guam",
+    "Northern Mariana Islands",
+    "New Zealand"
+   ],
+   "track": {
+    "file": "pacific-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by the Pacific islands' traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by bamboo panpipes played in pairs (as in Solomon Islands panpipe bands) and slit drums.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480577
+   }
+  },
+  {
+   "id": "europe",
+   "name": "Europe",
+   "countries": [
+    "Albania",
+    "Andorra",
+    "Armenia",
+    "Austria",
+    "Azerbaijan",
+    "Belarus",
+    "Belgium",
+    "Bosnia and Herzegovina",
+    "Bulgaria",
+    "Crimea",
+    "Croatia",
+    "Cyprus",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Georgia",
+    "Germany",
+    "Gibraltar",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Jersey",
+    "Kosovo",
+    "Latvia",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Moldova",
+    "Monaco",
+    "Montenegro",
+    "Netherlands",
+    "North Macedonia",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Russia",
+    "San Marino",
+    "Serbia",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "Ukraine",
+    "United Kingdom",
+    "Vatican City"
+   ],
+   "track": {
+    "file": "europe-grieg-morning.mp3",
+    "title": "\"Morning\" from Peer Gynt (Edvard Grieg, 1875)",
+    "performer": "An orchestra recorded by Musopen for the public domain (2012)",
+    "about": "Orchestral music by the Norwegian composer Edvard Grieg.",
+    "credit": "Recording: Musopen, Internet Archive",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://archive.org/details/musopen-dvd",
+    "edit": "Shortened to 60 seconds with a fade-out, made mono MP3 (64 kbps), loudness evened out (the first 60 seconds)",
+    "bytes": 480488
+   }
+  },
+  {
+   "id": "north-america",
+   "name": "North America",
+   "countries": [
+    "United States",
+    "Canada"
+   ],
+   "track": {
+    "file": "north-america-maple-leaf-rag.mp3",
+    "title": "Maple Leaf Rag (Scott Joplin, 1899)",
+    "performer": "Heftone Banjo Orchestra",
+    "about": "Ragtime, the American music of the 1890s-1910s; Scott Joplin wrote this tune in Sedalia, Missouri.",
+    "credit": "Recording: Heftone Banjo Orchestra, album \"Music Box Rag\", Free Music Archive",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://freemusicarchive.org/music/Heftone_Banjo_Orchestra/Music_Box_Rag/Heftone_Banjo_Orchestra_-_Music_Box_Rag_-_08_-_Maple_Leaf_Rag/",
+    "edit": "Shortened to 60 seconds with a fade-out, made mono MP3 (64 kbps), loudness evened out (the first 60 seconds). Shared under the same licence, CC BY-SA 4.0",
+    "bytes": 480488
+   }
+  },
+  {
+   "id": "mexico-central-america",
+   "name": "Mexico and Central America",
+   "countries": [
+    "Mexico",
+    "Guatemala",
+    "Belize",
+    "El Salvador",
+    "Honduras",
+    "Nicaragua",
+    "Costa Rica",
+    "Panama"
+   ],
+   "track": {
+    "file": "mexico-central-america-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by Mexico's and Central America's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the marimba bands of Guatemala and Chiapas in a swinging 3/4.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480592
+   }
+  },
+  {
+   "id": "caribbean",
+   "name": "The Caribbean",
+   "countries": [
+    "Cuba",
+    "Jamaica",
+    "Haiti",
+    "Dominican Republic",
+    "Puerto Rico",
+    "Bahamas",
+    "Trinidad and Tobago",
+    "Turks and Caicos Islands",
+    "Cayman Islands",
+    "US Virgin Islands",
+    "British Virgin Islands",
+    "Aruba",
+    "Curaçao",
+    "Barbados",
+    "Grenada",
+    "Saint Lucia",
+    "Saint Vincent and the Grenadines",
+    "Dominica",
+    "Antigua and Barbuda",
+    "Montserrat",
+    "Anguilla",
+    "Saint Barthélemy",
+    "Saint Martin",
+    "Sint Maarten"
+   ],
+   "track": {
+    "file": "caribbean-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by the Caribbean's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by steel pans from Trinidad and Tobago in a calypso groove.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480579
+   }
+  },
+  {
+   "id": "andes",
+   "name": "The Andes",
+   "countries": [
+    "Peru",
+    "Bolivia",
+    "Ecuador",
+    "Chile"
+   ],
+   "track": {
+    "file": "andes-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by the Andes' traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the quena flute and the charango in a huayno rhythm, on a five-note scale.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480575
+   }
+  },
+  {
+   "id": "south-america",
+   "name": "South America (Amazon and east)",
+   "countries": [
+    "Brazil",
+    "Colombia",
+    "Venezuela",
+    "Guyana",
+    "Suriname",
+    "French Guiana",
+    "Paraguay",
+    "Uruguay",
+    "Argentina"
+   ],
+   "track": {
+    "file": "south-america-original.mp3",
+    "original": true,
+    "title": "Original SnakeList music inspired by South America's traditions",
+    "performer": "",
+    "about": "A new short piece written for SnakeList (not a traditional recording). Inspired by the Brazilian berimbau (musical bow), pandeiro and agogo bell, with a cavaquinho-like strum.",
+    "credit": "Original music by SnakeList, made with tools/compose_music.py (synthesised instruments)",
+    "source": "",
+    "edit": "60 seconds, mono MP3 (64 kbps)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bytes": 480583
    }
   }
  ]
