@@ -1046,7 +1046,7 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 
 | # | Request | Status | Evidence |
 |---|---|---|---|
-| CQ1 | AdSense script ca-pub-6843547279108765 in the page head, no duplicates, deployed | done - LIVE on snakelist.com (main 86c3b472d) | Live page contains the script exactly once (checked with curl after the Pages deploy); ads.txt lists pub-6843547279108765 next to the existing pub-0736553562389933. Placed after the consent defaults. |
+| CQ1 | AdSense: only Eduardo's publisher ca-pub-6843547279108765, no duplicate scripts, consent kept, deployed | done - LIVE (main d0b630419) | Live check 12 Dec: page has the snippet once, meta google-adsense-account = 6843..., sl-consent.js CLIENT = 6843..., ads.txt only pub-6843...; old ID 0736... gone everywhere; after Accept cookies only 1 script tag + 1 request. CAVEAT: the static snippet loads before the cookie answer, so tests/consent.js now fails 10 of 62 checks (ads code before an answer) - offer to switch back to consent-only loading once AdSense has verified the site. |
 | CQ2 | Species-page map: Show states / See cities buttons must stay in place (not pushed under the "Lighter..." key) | done in test build v7.01 | build_species.py MAPBAR_CSS. Corn snake page: before - buttons moved 49 px down on phone and See cities jumped to another row on desktop; after - same y on 1366/820/390 px. |
 | CQ3 | "SnakeList takes too long to refresh" + performance root causes | in progress (perf helper) | Live 12 Dec: desktop refresh DCL 2.0-2.5 s with only 15 KB downloaded (time is parsing/running the 14 MB page); phone first load DCL 14.4 s at 4x CPU. |
 | CQ4 | Sightings integration (status table, add form, journal, community, iNat separation, one map, triangle) + main map review | in progress (sightmap helper) | |
@@ -1056,3 +1056,5 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 | CQ8 | Every page individually inspected + design system (Batch 3: colours, buttons, filters, panels, navigation, species pages, empty/complicated pages) | to do after batch 1-2 | |
 | CQ9 | 3D scientific accuracy system (colours, patterns, anatomy, sizes, habitats, review tracking) (Batch 4) | to do | |
 | CQ10 | Events, logos, achievements, settings, useful features, Favourites/Following/Seen/Want overlap (Batch 5) | to do | |
+| CQ11 | Cookie bar buttons smaller | done in test build | sl-consent.js: phone buttons 109x52 stretched -> 64-119x32 side by side, Accept cookies on one line; desktop 36 -> 32 px. |
+| CQ12 | Multi-species sighting sessions with counts + Wildlife Trips (live trip mode, stats, trip map, journal, safe sharing, migration) | in progress (sessions helper) | |
