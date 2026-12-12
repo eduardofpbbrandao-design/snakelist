@@ -18196,7 +18196,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (window.SL_MAP_DREW) try { window.SL_MAP_DREW(); } catch (e) {}
     // (the "most species" list under the map: only while nothing shows below it. Looked at once the drawing settles,
     // not on every frame - it measures the page, and doing that 60 times a second slowed zooming down)
-    if (!mapTopT) mapTopT = setTimeout(function () { mapTopT = 0; mapTopSync(); }, 200);
+    // (v7.04 map: once the drawing has SETTLED - it ran every 200 ms all through a drag, each time laying out the page)
+    clearTimeout(mapTopT); mapTopT = setTimeout(function () { mapTopT = 0; mapTopSync(); }, 200);
   }
   var mapTopT = 0;
 
@@ -18230,12 +18231,45 @@ window.SL_GEO_READY = new Promise(function (res) {
     return true;
   }
 
+  // ==== v7.04 map: smooth dragging (Eduardo: "in map it is very glitchy to move around when clicking down, fix this") ====
+  // Measured: every frame of a drag drew the whole map again - every coast, border, state, island, colour and name - and the
+  // browser then filled all of those shapes pixel by pixel (Chrome's trace: ~40 ms a frame on a computer, 130-900 ms on a
+  // phone at a quarter of the speed: 2-3 frames a second). While the map is only being MOVED (same zoom, same size), what is
+  // already on the canvas is still right, just in another place: it is slid over by whole pixels, and only the strip that
+  // comes into view at the edge is drawn, cut to that strip. The moment you let go (or zoom, pinch, resize), the whole map
+  // is drawn again as before, so nothing that changed while you dragged is missed.
+  var DC = { ok: false, x: 0, y: 0, fz: 0, w: 0, h: 0, dark: "" };
+  function dcKeep(b) { DC.ok = true; DC.x = b[0]; DC.y = b[1]; DC.fz = fz; DC.w = cv.width; DC.h = cv.height; DC.dark = document.documentElement.getAttribute("data-sl-theme") || ""; }
+  function dcSlide() {
+    if (!dragging || pinch || !DC.ok || DC.fz !== fz || DC.w !== cv.width || DC.h !== cv.height || OVB || window.SL_MAP_NO_SLIDE ||
+        DC.dark !== (document.documentElement.getAttribute("data-sl-theme") || "")) return false;
+    var b = flatBox(), k = cv.width / (sizeW || 1);
+    var ddx = Math.round((b[0] - DC.x) * k), ddy = Math.round((b[1] - DC.y) * k);
+    if (Math.abs(ddx) > cv.width * 0.6 || Math.abs(ddy) > cv.height * 0.6) return false; // a big jump: draw it all
+    if (!ddx && !ddy) return true; // (held still at the edge: nothing to do)
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "copy"; ctx.drawImage(cv, ddx, ddy); ctx.restore();
+    var sx = ddx / k, sy = ddy / k, w = sizeW, h = sizeH;
+    ctx.save(); ctx.beginPath();
+    if (sx > 0) ctx.rect(0, 0, sx + 1, h); else if (sx < 0) ctx.rect(w + sx - 1, 0, 1 - sx, h);
+    if (sy > 0) ctx.rect(0, 0, w, sy + 1); else if (sy < 0) ctx.rect(0, h + sy - 1, w, 1 - sy);
+    ctx.clip();
+    renderFlat(); drawPins();
+    if (window.SL_OVERLAY_TOP) window.SL_OVERLAY_TOP(ctx, flatBox(), sizeW, sizeH);
+    ctx.restore();
+    DC.x += sx; DC.y += sy; // where the slid picture now is (within half a pixel of the map's true place)
+    return true;
+  }
+  window.SL_MAP_SLIDE_STATS = function () { return { ok: DC.ok }; }; // (tests)
+  // ==== v7.04 map: smooth dragging - END (render() below uses dcSlide / dcKeep) ====
+
   function render() {
     if (!ready || !texReady) return;
-    if (window.SL_MAP3D && window.SL_MAP3D.on()) { syncPanelBtns(); window.SL_MAP3D.redraw(); return; } // v6.09: the 3D map is showing
-    if (dirty) { if (!resize()) return; dirty = false; }
+    if (window.SL_MAP3D && window.SL_MAP3D.on()) { DC.ok = false; syncPanelBtns(); window.SL_MAP3D.redraw(); return; } // v6.09: the 3D map is showing
+    if (dirty) { if (!resize()) return; dirty = false; DC.ok = false; }
+    if (dcSlide()) { window.SL_MAP_SLID = (window.SL_MAP_SLID || 0) + 1; return; } // v7.04 map: a drag - slid, only the new edge drawn
     renderFlat();
     drawPins();
+    dcKeep(flatBox());
     syncPanelBtns();
     if (typeof tipEv !== "undefined" && tipEv && !tipRaf) tipRaf = requestAnimationFrame(tipAt); // the map moved under a still pointer
     if (window.SL_OVERLAY_TOP) window.SL_OVERLAY_TOP(ctx, flatBox(), sizeW, sizeH); // (the opened sighting, over the names)
@@ -18340,7 +18374,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     dotsNow();
     drawPlaceLabels(toFlat);
     ctx.restore();
-    liftOverPanel();
+    if (!dragging) liftOverPanel(); // (v7.04 map: it measured ~10 boxes on every frame of a drag; nothing it places moves with the map - it runs on the frame after you let go)
   }
   // ---- v6.09: the 3D map (its own script, "3D map - BEGIN") shows SnakeList's own colours on the real landscape:
   // everything this map paints over the land - borders, the picked place, a search's countries, the Habitats and
@@ -20937,7 +20971,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       '<div class="sp-info-acts">' +
         '<button type="button" data-sp="seen"' + (ext ? " hidden" : "") + ' class="sl-sb' + (done ? " on" : "") + '" aria-pressed="' + done + '">' + (window.SL_SEEN_UI ? window.SL_SEEN_UI.html() : done ? "&#10003; Seen" : "Mark Seen") + "</button>" + // (Mark Seen smooth)
         '<button type="button" data-sp="wish"' + (ext || done ? " hidden" : "") + (wish ? ' class="on"' : "") + ' aria-pressed="' + wish + '">' + (wish ? "&#9733; Want to see" : "&#9734; Want to see") + "</button>" +
-        '<a class="sp-info-page" href="' + spEsc(spPageUrl(c)) + '"' + (window.claude && window.claude.use ? ' target="_blank" rel="noopener"' : "") + ">View full species page</a>" +
+        '<a class="sp-info-page" href="' + spEsc(spPageUrl(c)) + '"' + (window.claude && window.claude.use ? ' target="_blank" rel="noopener"' : "") + ">See more info</a>" + // (v7.04 map: the same words as a place's "See more info")
       "</div></div>";
     if (window.SL_3D_DECORATE) window.SL_3D_DECORATE(); // 3D mode on: the box's own 3D action
   }
@@ -21528,6 +21562,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   cv.addEventListener("pointercancel", liftFinger);
   cv.addEventListener("pointerdown", function (e) {
     flyToken++; // a manual drag wins over any fly-to animation still in flight
+    window.SL_MAP_MOVING = Date.now(); // (v7.04 map: from the press on)
     fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
     if (Object.keys(fingers).length >= 2) { pinch = pinchSpan(); drag = null; moved = 99; return; }
@@ -21579,7 +21614,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   if (window.MutationObserver) new MutationObserver(function (ms) {
     // only changes to the controls themselves, not to the canvas or the tip
     // (nor inside the species list: its cards come and go as it scrolls, which has nothing to do with the controls)
-    if (ms.some(function (m) { var t = m.target; return t !== cv && !(t.closest && t.closest(".map-tip")) && !(t.parentNode && t.parentNode.closest && t.parentNode.closest(".cp-list")) && !(m.attributeName === "style" && t.dataset && t.dataset.deoTop !== undefined); })) deoverlap();
+    if (ms.some(function (m) { var t = m.target; return t !== cv && !(t.closest && t.closest(".map-tip, .hm-tip, .sj-pins")) && !(t.parentNode && t.parentNode.closest && t.parentNode.closest(".cp-list")) && !(m.attributeName === "style" && t.dataset && t.dataset.deoTop !== undefined); })) deoverlap();
   }).observe(stage, { attributes: true, attributeFilter: ["hidden", "class"], childList: true, subtree: true });
   window.addEventListener("resize", deoverlap);
   // ---- Map filters (v4.31) ------------------------------------------------------------------
@@ -21983,7 +22018,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   stage.appendChild(mapTip);
   var tipRaf = 0, tipEv = null;
   function tipAt() {
-    tipRaf = 0; var e = tipEv; if (!e || drag || pinch) { mapTip.hidden = true; return; }
+    tipRaf = 0; var e = tipEv; if (!e || drag || pinch) { if (!mapTip.hidden) mapTip.hidden = true; return; } // (v7.04 map: no write when already hidden - each write woke 3 observers on every frame of a drag)
     var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     var code = POLY ? atSeen(x, y) : null, txt = "", nTxt = null;
     // how many species a place has, said the same short way everywhere ("Russia 31 species")
@@ -22051,12 +22086,13 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (fingers[e.pointerId]) fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (pinch) {
       var now = pinchSpan(); if (!now) return;
-      dragging = true;
+      dragging = true; window.SL_MAP_MOVING = Date.now();
       zoomAt(now.d / pinch.d, now.x, now.y);
       pinch = now;
       return;
     }
     if (!drag) return;
+    window.SL_MAP_MOVING = Date.now(); // v7.04 map: the page's background measuring (snow gaps, floating bars) waits while the map moves
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
     if (moved > 4) dragging = true;
@@ -22187,7 +22223,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   cv.addEventListener("wheel", function (e) {
     e.preventDefault();
-    flyToken++;
+    flyToken++; window.SL_MAP_MOVING = Date.now();
     var r = cv.getBoundingClientRect();
     zoomAt(e.deltaY < 0 ? 1.16 : 1 / 1.16, e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
@@ -22934,15 +22970,20 @@ window.SL_GEO_READY = new Promise(function (res) {
     var cap = document.getElementById("heat-caption");
     if (on) {
       stage.appendChild(panel);
-      if (searchBox) stage.appendChild(searchBox);
-      stage.appendChild(btnRow);
+      // v7.04 map (Eduardo: "the panel to choose stuff in map like plain filters etc should be on top of map never inside the
+      // map"): in full screen the search, the toolbar (placed by the H5 script) and the search's buttons go in a bar ABOVE the
+      // map (#mx-fhead) - they used to float over it, and on a phone See cities / See islands were hidden under the panel.
+      var fh = fsHead();
+      if (searchBox) fh.appendChild(searchBox);
+      fh.appendChild(btnRow);
       // v5.78: the line saying what the search found ("found across 11 countries", "Snakes of Portugal"...) came
       // too - the full screen map had no words at all about what its colours showed
       // v7.02: AFTER the buttons (not above them), so See states / See cities / Undo never jump down when a search
       // writes a line here (Eduardo: "keep those buttons in the same place")
-      btnRow.appendChild(cap);
+      fh.appendChild(cap); // (v7.04 map: its own line in the bar above the map, under the buttons - the buttons still come first)
     } else {
       panelHome.appendChild(panel);
+      if (fsHeadEl) fsHeadEl.hidden = true;
       if (searchBox && searchHome) searchHome.insertBefore(searchBox, searchHome.firstChild);
       if (searchBox && searchBox.parentNode) searchBox.parentNode.insertBefore(btnRow, searchBox.nextSibling);
       btnRow.parentNode.insertBefore(cap, btnRow.nextSibling); // (v7.02: the buttons first, the line saying what it shows under them)
@@ -22950,6 +22991,28 @@ window.SL_GEO_READY = new Promise(function (res) {
     dirty = true;
     invalidate();
   }
+  // v7.04 map: the bar above the full screen map; the map starts right under it (its height is kept in --mx-fhead-h)
+  var fsHeadEl = null;
+  function fsHead() {
+    if (!fsHeadEl) {
+      fsHeadEl = document.createElement("div"); fsHeadEl.id = "mx-fhead"; fsHeadEl.className = "mx-fhead";
+      fsHeadEl.setAttribute("role", "region"); fsHeadEl.setAttribute("aria-label", "Map search and tools");
+      stage.parentNode.insertBefore(fsHeadEl, stage);
+      var lastH = -1, fit = function () {
+        var h = fsHeadEl.hidden ? 0 : Math.round(fsHeadEl.getBoundingClientRect().height);
+        if (h === lastH) return; lastH = h;
+        stage.style.setProperty("--mx-fhead-h", h + "px");
+        if (full) { dirty = true; invalidate(); }
+      };
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(fsHeadEl);
+      fsHeadEl.slFit = fit;
+    }
+    fsHeadEl.hidden = false;
+    if (fsHeadEl.parentNode !== stage.parentNode || fsHeadEl.nextSibling !== stage) stage.parentNode.insertBefore(fsHeadEl, stage);
+    setTimeout(fsHeadEl.slFit, 0);
+    return fsHeadEl;
+  }
+  window.SL_MAP_FSHEAD = function () { return fsHeadEl; };
   document.getElementById("globe-full").addEventListener("click", function () { setFull(!full); });
   // (Esc on the bigger photo only closes the photo, not full screen too)
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && full && !document.querySelector(".photo-lightbox.open")) setFull(false); });
@@ -26146,15 +26209,19 @@ window.SL_LIC = (function () {
   }
   var tipE = null; // the last mouse position, so the tip follows the map when it moves under a still mouse
   window.SL_MAP_DREW = function () { if (tipE && !tip.hidden) hmTipMove(tipE); };
-  stage.addEventListener("pointerdown", function () { tipE = null; tip.hidden = true; });
+  // (v7.04 map: the tip is only hidden when it shows - writing hidden again on every pointer move of a drag woke the map's
+  // three observers (control placing, 3D box, the down arrow), each of which laid out the page: the drag stuttered)
+  function tipOff() { if (!tip.hidden) tip.hidden = true; }
+  stage.addEventListener("pointerdown", function () { tipE = null; tipOff(); });
   stage.addEventListener("pointermove", hmTipMove);
   function hmTipMove(e) {
     tipE = e.pointerType === "touch" ? null : { clientX: e.clientX, clientY: e.clientY, target: e.target, pointerType: e.pointerType };
-    if (!heatOn() || (habOn && !st.hab) || !onCanvas() || !lastRange || e.pointerType === "touch" || !window.SL_MAP_PICK) { tip.hidden = true; return; }
+    if (!heatOn() || (habOn && !st.hab) || !onCanvas() || !lastRange || e.pointerType === "touch" || !window.SL_MAP_PICK) { tipOff(); return; }
+    if (e.buttons && !e.target.closest(".hm-panel, .layers-wrap, .globe-zoom, .sg-pop")) { tipOff(); return; } // (a drag: no tip, no measuring)
     var r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    if (e.target.closest(".hm-panel, .map-tools, .layers-wrap, .globe-zoom, .sg-pop")) { tip.hidden = true; return; }
+    if (e.target.closest(".hm-panel, .map-tools, .layers-wrap, .globe-zoom, .sg-pop")) { tipOff(); return; }
     var cc = window.SL_MAP_PICK(x, y);
-    if (!cc) { tip.hidden = true; return; }
+    if (!cc) { tipOff(); return; }
     var n = lastRange.counts[cc] || 0, name = (lastRange.geo.name && (lastRange.geo.name[cc] || lastRange.geo.title[cc])) || cc.toUpperCase();
     var pct = lastRange.single && lastRange.cover[cc] != null ? " (" + Math.round(lastRange.cover[cc] * 100) + "% of its states/provinces)" : "";
     // the count is of the snakes the map is showing - a picked habitat, the map's search or a
@@ -26171,8 +26238,8 @@ window.SL_LIC = (function () {
     tip.hidden = false;
     tip.style.left = Math.min(r.width - tip.offsetWidth - 6, x + 14) + "px"; tip.style.top = Math.max(6, y - 30) + "px";
   }
-  stage.addEventListener("pointerleave", function () { tipE = null; tip.hidden = true; });
-  stage.addEventListener("wheel", function () { tip.hidden = true; }, { passive: true });
+  stage.addEventListener("pointerleave", function () { tipE = null; tipOff(); });
+  stage.addEventListener("wheel", tipOff, { passive: true });
   // on a phone the map is short, so the filters sit just under it instead of on top of it
   function placePanel() {
     var dock = window.innerWidth <= 640 && !stage.classList.contains("full");
@@ -27285,6 +27352,21 @@ window.SL_LIC = (function () {
   }
   // the buttons for the species seen (in the card's main line): See the spot, Explore in 3D, its SnakeList page
   // (v6.28, Eduardo L9: only See the spot here - no Explore in 3D, no Species page)
+  // v7.04 map: a sighting of a snake that has a 3D model offers "Explore in 3D" (the model, in the map's 3D viewer) beside
+  // "See more info" - added once the list of models is known (it is fetched the first time)
+  function sg3dAct(o) {
+    var t = o && o.taxon, a = sgPop.querySelector(".sg2-acts, .sgc-acts");
+    if (!t || !t.name || !a || !window.SL_3D_FOR) return;
+    window.SL_3D_FOR(t.name).then(function (id) {
+      if (!id || !sgPop.contains(a) || a.querySelector(".sg2-3d")) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "sg2-3d"; b.setAttribute("data-td", id); b.textContent = "Explore in 3D";
+      var v = a.querySelector(".sg2-view"); a.insertBefore(b, v ? v.nextSibling : a.firstChild);
+    }, function () {});
+  }
+  sgPop.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".sg2-3d"); if (!b || !window.SL_3D_OPEN) return;
+    e.preventDefault(); window.SL_3D_OPEN(b.getAttribute("data-td"), b);
+  });
   function sgActsHTML(o) {
     var t = o.taxon || null, sp = t && sgCard(t.name); if (!sp) return "";
     return window.SL_3D && window.SL_3D.spot ? '<button type="button" class="sgv-spot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg> <span>See the spot</span></button>' : "";
@@ -27518,7 +27600,7 @@ window.SL_LIC = (function () {
       "<dt>Quality</dt><dd>" + (gr ? '<span class="sgv-chip sgv-q-' + esc(o.quality_grade) + '">' + esc(gr[0]) + '</span> <span class="sgv-muted">' + esc(gr[1]) + "</span>" : "Not graded") + "</dd>" +
       '<dt>Source</dt><dd><a class="sg-orig sgc-inat sg2-src" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">See in iNaturalist ' + ext + '<span class="sl-sr"> (opens iNaturalist in a new tab)</span></a> <span class="sgv-muted">observation ' + esc(o.id) + "</span></dd>" +
       "</dl>" + (ps.length ? "" : '<p class="sgc-nophoto">No photo was shared with this sighting.</p>') + many +
-      '<div class="sgc-acts sg2-acts">' + (spUrl ? '<a class="sg2-view" href="' + esc(spUrl) + '">View species</a>' : "") + sgActsHTML(o) + "</div>" +
+      '<div class="sgc-acts sg2-acts">' + (spUrl ? '<a class="sg2-view" href="' + esc(spUrl) + '">See more info</a>' : "") /* v7.04 map: the same words as everywhere else */ + sgActsHTML(o) + "</div>" +
       '<details class="sgc-more"><summary>More details</summary>' +
       '<dl class="sgv-facts">' +
       "<dt>Seen</dt><dd>" + esc(observedTxt(o)) + "</dd>" +
@@ -27545,6 +27627,7 @@ window.SL_LIC = (function () {
     SG.vo = o;
     var hadFocus = sgPop.contains(document.activeElement); // (batch109: the keyboard stays in the card when it is filled again)
     sgPop.innerHTML = obsHTML(o, m);
+    sg3dAct(o); // v7.04 map
     if (hadFocus && !sgPop.contains(document.activeElement)) sgFocusView();
     sgPop.setAttribute("aria-label", "Sighting: " + (SG.vname || "snake"));
     if (sgPhotos(o).length) sgShowPhoto(Math.min(keepPi, sgPhotos(o).length - 1));
@@ -32191,7 +32274,8 @@ window.SL_welcome = function (u, back) {
   if (window.MutationObserver) {
     new MutationObserver(soonDown).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     var hp = document.getElementById("heat-panel");
-    if (hp) new MutationObserver(soonDown).observe(hp, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    // (v7.04 map: not for the map canvas (its "dragging" class), the tips or the sightings pins - those changed on every frame of a drag)
+    if (hp) new MutationObserver(function (ms) { if (ms.some(function (m) { var t = m.target; return !(t.id === "globe" || (t.closest && t.closest(".map-tip, .hm-tip, .sj-pins"))); })) soonDown(); }).observe(hp, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
   }
   down.addEventListener("click", function (e) {
     var t = downTarget(); if (!t) { down.hidden = true; return; }
@@ -33458,6 +33542,11 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
 #sg-pop.sg2-pop a.sg2-view { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px 'Inter', sans-serif; padding: 7px 12px; border-radius: 999px; text-decoration: none;
   border: 1px solid var(--map-on, #3f7d43); color: var(--text, #222); background: var(--surface, #fff); }
 #sg-pop.sg2-pop a.sg2-view:hover { background: var(--surface-hover, rgba(0,0,0,.05)); }
+/* v7.04 map: "Explore in 3D" beside "See more info" (the same quiet outlined button); three in a row wrap on a narrow card */
+#sg-pop .sgc-acts { flex-wrap: wrap; }
+#sg-pop .sgc-acts button.sg2-3d { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px 'Inter', sans-serif; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--map-on, #3f7d43); color: var(--text, #222); background: var(--surface, #fff); white-space: nowrap; }
+#sg-pop .sgc-acts button.sg2-3d:hover { background: var(--surface-hover, rgba(0,0,0,.05)); }
 #sg-pop.sg-card.sg2-pop .sgc-acts .sgv-spot { padding: 7px 12px; }
 #sg-pop.sg2-pop .sg2-notes { margin-top: 10px; }
 #sg-pop.sg2-pop .sg2-notes > summary { cursor: pointer; font: 600 12.5px 'Inter', sans-serif; }
@@ -34004,7 +34093,10 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     var bx = boxSci(), acts = bx && bx.body.querySelector(".sp-info-acts");
     var old = document.querySelector(".sp-info-3d");
     var id = bx ? slug(bx.sci.split(/\s+/).slice(0, 2).join(" ")) : "";
-    var want = on && models && acts && id && models[id];
+    // v7.04 map: a snake with a 3D model gets "Explore in 3D" in its box whether or not the 3D map is on (it was only offered in
+    // 3D mode, so most people never saw it); the list of models is fetched the first time a box opens
+    if (!models && acts && id) { getModels().then(decorate, function () {}); return; }
+    var want = models && acts && id && models[id];
     var no = document.querySelector(".sp-info-no3d");
     if (on && models && acts && id && !models[id]) { // 3D mode on, but this snake has no model yet: say so in its box
       if (old) old.remove();
@@ -34016,11 +34108,14 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     if (old && old.getAttribute("data-td") === id && acts.contains(old)) return;
     if (old) old.remove();
     var b = document.createElement("button"); b.type = "button"; b.className = "sp-info-3d"; b.setAttribute("data-td", id);
-    b.textContent = "3D"; b.setAttribute("aria-label", "See " + models[id].name + " in 3D");
+    b.textContent = "Explore in 3D"; b.setAttribute("aria-label", "Explore " + models[id].name + " in 3D");
     var seen = acts.querySelector('[data-sp="wish"]') || acts.querySelector('[data-sp="seen"]');
     if (seen && seen.nextSibling) acts.insertBefore(b, seen.nextSibling); else acts.appendChild(b);
   }
   window.SL_3D_DECORATE = decorate; // the species box calls this each time it draws
+  // v7.04 map: for other cards on the map (a sighting's card): the model's id for a scientific name (null without one), and open it
+  window.SL_3D_FOR = function (sci) { return getModels().then(function (m) { var id = slug(String(sci || "").split(/\s+/).slice(0, 2).join(" ")); return m && m[id] ? id : null; }); };
+  window.SL_3D_OPEN = function (id, from) { if (models && models[id]) open(id, from); };
   // 3D mode: a species picked from the map list opens its model straight away (true when it has one)
   window.SL_3D_SHOW = function (from) {
     var bx = boxSci(), id = bx ? slug(bx.sci.split(/\s+/).slice(0, 2).join(" ")) : "";
@@ -34029,7 +34124,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   };
   var decSeen = true, decMissed = false; // v5.17: only while the map is on screen (not while you scroll the checklist)
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { decSeen = es[es.length - 1].isIntersecting; if (decSeen && decMissed) { decMissed = false; decorate(); } }).observe(stage);
-  if (window.MutationObserver) new MutationObserver(function () { if (!decSeen) { decMissed = true; return; } decorate(); }).observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (!ms.some(function (m) { var t = m.target; return !(t.closest && t.closest(".map-tip, .hm-tip, .sj-pins")); })) return; // (v7.04 map: not the tips / pins)
+    if (!decSeen) { decMissed = true; return; } decorate(); }).observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   stage.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".sp-info-3d");
     if (!b) return;
@@ -36509,7 +36606,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function el(k) { return k.charAt(0) === "." ? D.querySelector("#globe-stage " + k + ", #mx-bar " + k) : k === "mx-mine" ? mine : k === "mx-plain" ? plain : k === "gx-toggle" ? gxb : D.getElementById(k); }
   function home() { // the toolbar: right above the map, or over it in full screen
     var full = stage.classList.contains("full");
-    if (full) { if (bar.parentNode !== stage) stage.appendChild(bar); }
+    var fh = full && D.getElementById("mx-fhead"); // v7.04 map: in full screen, in the bar above the map (under the search)
+    if (fh) { var sb = fh.querySelector(".heat-search"); if (bar.parentNode !== fh || (sb && bar.previousElementSibling !== sb)) fh.insertBefore(bar, sb ? sb.nextSibling : fh.firstChild); }
+    else if (full) { if (bar.parentNode !== stage) stage.appendChild(bar); }
     else if (bar.parentNode !== row.parentNode || bar.nextElementSibling !== row) row.parentNode.insertBefore(bar, row);
   }
   function place() {
@@ -36921,6 +37020,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   var scrollAt = 0; window.addEventListener("scroll", function () { scrollAt = Date.now(); }, { passive: true, capture: true });
   function tick(e) {
     if (document.hidden || (e !== "now" && Date.now() - scrollAt < 250 && !(e && e.type))) return;
+    if (e !== "now" && !(e && e.type) && Date.now() - (window.SL_MAP_MOVING || 0) < 400) return; // (v7.04 map: nor while the map is dragged - nothing floats over it then)
     // v5.73: nothing floats over the opening or its photo while SnakeList under them isn't drawn yet - and measuring here
     // then made the page's thread do its start-up drawing in the middle of the opening's move to the photo
     if (document.querySelector(".sl-root.intro-on")) return;
@@ -43583,3 +43683,64 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { 
   }, true);
 })();
 </script>
+<style id="sl-map-v704-css">
+/* ==== v7.04 map: the toolbar ABOVE the map in full screen too (Eduardo: "the panel to choose stuff in map like plain filters
+   etc should be on top of map never inside the map") ====
+   Full screen: one bar across the top of the screen holds the search, the toolbar (Plain / Species Heatmap / Habitats /
+   Sightings, Filters, Places, Near me, Bookmarks, map style, 3D, Exit) and the search's buttons (Undo, See species, See states,
+   See cities, See islands) with the line saying what the map shows; the map fills the screen BELOW it. Nothing of it floats
+   over the map any more. A phone: the search's buttons are one row that scrolls sideways, the line is one line. */
+.mx-fhead { display: none; }
+body.map-full .mx-fhead:not([hidden]) { position: fixed; top: 0; left: 0; right: 0; z-index: 301; display: flex; flex-direction: column; gap: 8px;
+  box-sizing: border-box; padding: calc(10px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 10px calc(12px + env(safe-area-inset-left, 0px));
+  background: var(--bg, #eef3e6); border-bottom: 1px solid var(--border); box-shadow: 0 4px 14px rgba(20, 40, 20, 0.10); }
+body.map-full .globe-stage.full { top: var(--mx-fhead-h, 0px); border-top-width: 0; }
+.mx-fhead .heat-search { margin: 0; flex: none; }
+.mx-fhead .mx-bar { border-bottom: 1px solid var(--border); border-radius: 12px; }
+.mx-fhead .mx-bar#mx-bar #globe-full::after { content: "Exit"; }
+.mx-fhead .globe-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.mx-fhead .globe-btns:not(:has(> button:not([hidden]))) { display: none; }
+.mx-fhead .heat-caption { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx-fhead .heat-caption:empty, .mx-fhead .heat-caption.hc-plain { display: none; }
+/* a wide screen: the search and its buttons share the first line, the toolbar under them */
+@media (min-width: 1000px) {
+  body.map-full .mx-fhead:not([hidden]) { display: grid; grid-template-columns: minmax(280px, 460px) minmax(0, 1fr); align-items: center; gap: 8px 12px; }
+  .mx-fhead .heat-search { grid-column: 1; grid-row: 1; }
+  .mx-fhead .globe-btns { grid-column: 2; grid-row: 1; }
+  .mx-fhead .mx-bar { grid-column: 1 / -1; grid-row: 2; }
+  .mx-fhead .heat-caption { grid-column: 1 / -1; grid-row: 3; }
+}
+@media (max-width: 640px) {
+  body.map-full .mx-fhead:not([hidden]) { gap: 6px; padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px; }
+  .mx-fhead .globe-btns { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -8px; padding: 0 8px; }
+  .mx-fhead .globe-btns::-webkit-scrollbar { display: none; }
+  .mx-fhead .globe-btns > button { flex: none; }
+  .mx-fhead .heat-caption { font-size: 12px; }
+}
+/* the zoom buttons: back to the map's top-right corner (they were moved down out of the way of the floating toolbar) */
+.globe-stage.full.mx-on .globe-zoom { top: 10px !important; transform: none !important; }
+/* ==== v7.04 map: "Choose a smaller area..." (Filters > Location > County, district or municipality) ====
+   It was the browser's own grey button with a black outset border (Arial, square corners) until the Places script's
+   stylesheet happened to load - in light and in dark. Its look now comes with the page: SnakeList's outlined secondary
+   button (surface, border, 10px corners, Inter, the green on hover), the same in the Filters sheet on a phone. */
+button.gx-pickbtn { display: inline-flex; align-items: center; justify-content: flex-start; gap: 7px; align-self: flex-start; box-sizing: border-box;
+  min-height: 36px; height: auto; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: 600 13px/1.25 'Inter', sans-serif; text-align: left; cursor: pointer; box-shadow: none; -webkit-appearance: none; appearance: none;
+  transition: border-color .15s ease, background-color .15s ease; }
+button.gx-pickbtn::before { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; opacity: .75;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.4'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.4'/%3E%3C/svg%3E") center / contain no-repeat; }
+button.gx-pickbtn:hover { border-color: var(--gold-soft); background: var(--surface-hover); }
+button.gx-pickbtn:active { transform: translateY(1px); }
+button.gx-pickbtn:focus:not(:focus-visible) { outline: none; }
+button.gx-pickbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+html.sl-fs-mode .sl-root #sl-fsheet button.gx-pickbtn { min-height: 44px; }
+/* ==== v7.04 map: the toolbar is its own card above the map in the page too (it was joined to the map's frame, so it read as
+   part of the map) ==== */
+.heat-panel .mx-bar:not(.mx-full) { border-bottom: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; }
+.heat-panel .mx-bar + .globe-row > .globe-stage:not(.full) { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+@media (max-width: 640px) {
+  .heat-panel .mx-bar:not(.mx-full) { border-radius: 12px; margin-bottom: 6px; }
+  .heat-panel .mx-bar + .globe-row > .globe-stage:not(.full) { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+}
+</style>
