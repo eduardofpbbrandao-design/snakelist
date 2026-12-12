@@ -1021,7 +1021,9 @@
     raf = 0;
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
     var any = false;
-    if (D.documentElement.classList.contains("sl3d-lock")) { last = 0; setTimeout(kick, 800); return; }
+    // (v7.05) the page's snow also rests while the Cabin's 3D room is loading and walking in (it was work on every frame
+    // for snow hidden behind the room, taken from the entrance)
+    if (D.documentElement.classList.contains("sl3d-lock") || window.__xcBusy) { last = 0; setTimeout(kick, 800); return; }
     for (var i = 0; i < snows.length; i++) { var S = snows[i]; if (!S.on || S.off) continue;
       // (v6.50: its cover is gone. 4 Dec 2026: no layout is read here any more - offsetParent made the browser lay out the page,
       // still arriving, on every frame of the opening; a cover that is hidden is reported off screen by its IntersectionObserver)

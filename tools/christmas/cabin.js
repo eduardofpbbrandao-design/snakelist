@@ -72,6 +72,8 @@
     "lights-multi":  { cat: "lights",   name: "Coloured lights" },
     "lights-gold":   { cat: "lights",   name: "Twinkling gold lights" },
     "lights-ice":    { cat: "lights",   name: "Icicle-blue lights", advent: 20 },
+    // (v7.05) every tree starts with glass baubles (it was bare until a bauble reward was won); "No baubles" stays a choice
+    "baubles-classic": { cat: "baubles", name: "Classic glass baubles", col: "red", col2: "blue", free: true },
     "baubles-none":  { cat: "baubles",  name: "No baubles", free: true },
     "baubles-cran":  { cat: "baubles",  name: "Cranberry & gold baubles", col: "red", col2: "gold" },
     "baubles-frost": { cat: "baubles",  name: "Frosted ivory baubles", col: "white", col2: "ice" },
@@ -123,6 +125,8 @@
     delete S.deco.ornament;
     S.col = S.col || {}; S.cnt = S.cnt || {}; S.daily = S.daily || {};
     if (!S.topSet && (!S.deco.topper || S.deco.topper === "top-none")) S.deco.topper = "top-finial";
+    // (v7.05) "No baubles" was everyone's starting choice: unless someone picked it themselves, the tree gets the classic baubles
+    if (!S.bSet && (!S.deco.baubles || S.deco.baubles === "baubles-none")) S.deco.baubles = "baubles-classic";
     CATS.forEach(function (c) { if (c[0] !== "ornament" && c[0] !== "colour" && !S.deco[c[0]]) S.deco[c[0]] = Object.keys(ITEMS).filter(function (k) { return ITEMS[k].cat === c[0] && ITEMS[k].free; })[0]; });
     return S;
   }
@@ -1061,7 +1065,7 @@
     if (it.cat === "ornament") {
       var a = S.orns || (S.orns = []), i = a.indexOf(k);
       if (i >= 0) a.splice(i, 1); else { a.push(k); if (a.length > MAX_ORN) a.shift(); if (k === "orn-plus" && !S.plusSp) setTimeout(plusPicker, 50); }
-    } else { S.deco[it.cat] = k; if (it.cat === "topper") S.topSet = 1; }
+    } else { S.deco[it.cat] = k; if (it.cat === "topper") S.topSet = 1; if (it.cat === "baubles") S.bSet = 1; }
     save(); renderTree(); paintDecos(); evaluate(true);
   }
   function pickCol(forKey, c) {
@@ -1082,7 +1086,7 @@
     var first = function (l) { return l.filter(have)[0]; };
     S.deco.topper = first(["top-snake", "top-aurora", "top-star"]) || "top-finial"; S.topSet = 1;
     S.deco.lights = first(["lights-gold", "lights-warm"]);
-    S.deco.baubles = first(["baubles-cran", "baubles-pine", "baubles-frost"]) || "baubles-none";
+    S.deco.baubles = first(["baubles-cran", "baubles-pine", "baubles-frost"]) || "baubles-classic";
     S.deco.ribbon = S.deco.baubles !== "baubles-none" ? first(["ribbon-gold", "ribbon-none"]) : first(["ribbon-red", "ribbon-gold", "ribbon-none"]);
     if (S.deco.baubles === "baubles-cran") { delete S.col["baubles-cran"]; delete S.col["baubles-cran:2"]; }
     var pick = [], hues = {}, snakes = 0;
@@ -1280,7 +1284,7 @@
     var orns = (S.orns || []).filter(function (k) { return ORN[k] && have(k); }), list = [];
     var nO = orns.length ? Math.min(14, Math.max(orns.length * 2, 6)) : 0;
     for (var i = 0; i < nO; i++) list.push(orns[i % orns.length]);
-    var bc = d.baubles && d.baubles !== "baubles-none" ? baubleCols(d.baubles).map(function (c) { return PAL[c] ? PAL[c][0] : c; }) : null;
+    var bc = d.baubles === "baubles-none" ? [] : d.baubles ? baubleCols(d.baubles).map(function (c) { return PAL[c] ? PAL[c][0] : c; }) : null;   // (v7.05) none chosen yet: null = the room's own baubles; "No baubles": []
     return { lights: lc, twinkle: d.lights === "lights-gold" || d.lights === "lights-ice", baubles: bc, frost: d.baubles === "baubles-frost",
       ribbon: d.ribbon === "ribbon-gold" ? "gold" : d.ribbon === "ribbon-red" ? "red" : null, orns: list,
       topper: d.topper && have(d.topper) ? d.topper : "top-finial", stocking: d.stocking || "stock-plain" };
@@ -1317,7 +1321,7 @@
     if (G3) { G3.start(); G3.resize(); pauseLoop(); place3d(); if (!INTRO_SEEN) intro(); else endIntroSurprise(); return; }
     if (!glOk()) { fallback2d(); return; }
     if (liteSaved()) { C.lite = true; liteMode(false); return; }
-    r.classList.add("xc-3d", "xc-3d-wait");
+    r.classList.add("xc-3d", "xc-3d-wait"); window.__xcBusy = 1;   // (v7.05) the page's snow rests until the room is in
     if (!G3P) {
       var imp; try { imp = new Function("u", "return import(u)"); } catch (e) { fallback2d(); return; }
       G3P = Promise.all([imp(modUrl("../species/3d/three.module.min.js")), imp(modUrl("cabin3d.js"))]).then(function (m) {
@@ -1337,9 +1341,9 @@
     G3P.then(function () {
       r.classList.remove("xc-3d-wait");
       renderTree(); host3()._k = ""; renderGifts(); G3.start(); pauseLoop();
-      if (C.root.hidden) { G3.stop(); return; }
-      if (!INTRO_SEEN) intro(); else { G3.enter(false); place3d(); endIntroSurprise(); }
-    }, function () { if (C.lite) liteMode(true); else fallback2d(); });
+      if (C.root.hidden) { G3.stop(); window.__xcBusy = 0; return; }
+      if (!INTRO_SEEN) intro(); else { window.__xcBusy = 0; G3.enter(false); place3d(); endIntroSurprise(); }
+    }, function () { window.__xcBusy = 0; if (C.lite) liteMode(true); else fallback2d(); });
   }
   // the entrance (the first time the Cabin opens on this page): outside, up the path, through the door, the room
   function intro() {
@@ -1350,6 +1354,7 @@
     if (!C.intro) endIntro(true);
   }
   function endIntro(force) {
+    window.__xcBusy = 0;
     if (!C.intro && force !== true) return; C.intro = false;
     var r = C.root; r.classList.remove("xc-intro"); r.querySelector(".xc-skip").hidden = true; place3d();
     var h = r.querySelector(".xc-hint3d"), seen = 0; try { seen = sessionStorage.getItem("sl-cabin-hint3d"); sessionStorage.setItem("sl-cabin-hint3d", "1"); } catch (e) {}
@@ -1592,7 +1597,7 @@
     if (!C.root || C.root.hidden) return;
     clearInterval(dayT); clearInterval(giftT);
     C.root.hidden = true; D.body.classList.remove("xm-cabin-on"); hideDlgs();
-    cancelTug(false); if (G3) G3.stop(); clearInterval(pauseT);
+    cancelTug(false); if (G3) G3.stop(); clearInterval(pauseT); window.__xcBusy = 0;
     if (C.root.classList.contains("xc-fs")) toggleFull();
     var b = D.getElementById("tab-cabin"); if (b) { b.classList.remove("xm-active"); b.removeAttribute("aria-current"); }
     if (XM.audio && FIRE_MINE) { FIRE_MINE = false; XM.audio.setFire(false); }
