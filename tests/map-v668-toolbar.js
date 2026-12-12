@@ -10,6 +10,9 @@
 //    "Your bookmarks are here" once;
 //  - no browser autofill on the map's (and filters') boxes;
 //  - the home screen's corner Bookmarks button never sits over the search box.
+//    (v7.04: Eduardo asked for the corner button to stay put and look the same while scrolling, so it no
+//    longer hides when the search box scrolls under it; it must still never cover where you type -
+//    the left 60% of the search box.)
 // Outside sites are blocked (none are needed).
 const { chromium, devices } = require('/opt/node22/lib/node_modules/playwright');
 const PORT = process.env.PORT || 8766, BASE = 'http://localhost:' + PORT + '/';
@@ -187,7 +190,7 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: SHOTS + '/v
       for (let y = 0; y < 2600; y += 40) {
         window.scrollTo(0, y); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         if (!c || c.hidden || getComputedStyle(c).display === 'none') continue; n++;
-        const a = c.getBoundingClientRect(), b = (s.closest('.search-box') || s).getBoundingClientRect();
+        const a = c.getBoundingClientRect(), b0 = (s.closest('.search-box') || s).getBoundingClientRect(), b = { left: b0.left, top: b0.top, bottom: b0.bottom, right: b0.left + b0.width * 0.6 }; // v7.04: the typing part
         if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) over++;
       }
       return { n, over };

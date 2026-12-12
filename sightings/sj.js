@@ -58,6 +58,7 @@
     snake: '<svg class="snake-s" viewBox="-23.5 2 156 145.5" width="40" height="40" aria-hidden="true"><use href="#mark-snake"></use></svg>',
     check: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>',
     route: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"></path></svg>',
+    music: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="17.5" cy="16" r="2.5"></circle></svg>',
     ext: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>'
   };
 
@@ -1321,10 +1322,46 @@
       }).join("") +
       (unk ? '<button type="button" class="sj-spcard sj-spunk" data-act="spv" data-id=""><span class="sj-ph none"><span class="sj-ph-q">?</span></span><span class="sj-spcard-b"><b>Unknown snakes</b><small>' + unk + " to identify · Needs ID</small></span></button>" : "") + "</div>";
   }
+  // ---- v7.04 "Music from its home" (sightings/music.js + sightings/music/music.json, loaded on the first press)
+  // the countries where the species lives, without the ones where it was only introduced (window.SL_INVASIVE)
+  function nativeCountries(ids) {
+    var out = [];
+    ids.forEach(function (id) { var s = sp(id); if (!s) return; var inv = (W.SL_INVASIVE && W.SL_INVASIVE[id]) || [], bad = {};
+      inv.forEach(function (x) { if (x && x.name) bad[x.name] = 1; });
+      s.countries.forEach(function (c) { if (!bad[c] && out.indexOf(c) < 0) out.push(c); }); });
+    return out;
+  }
+  // the countries that have music in sightings/music/music.json (kept in step with it; tests/ui-v704.js checks): the button
+  // only shows for snakes that live in at least one of them, so it never opens on "no music yet"
+  var MUS_C = "|" + /* MUS_C start */ "Brunei|Cambodia|Indonesia|Laos|Malaysia|Myanmar|Philippines|Singapore|Thailand|Timor-Leste|Vietnam" /* MUS_C end */ + "|";
+  function musicHTML(ids) {
+    ids = ids.filter(function (id) { return id && sp(id); }); if (!ids.length) return "";
+    if (!nativeCountries(ids).some(function (c) { return MUS_C.indexOf("|" + c + "|") >= 0; })) return "";
+    return '<div class="sj-mus" data-mus-sp="' + esc(ids.join("|")) + '"><button type="button" class="sj-btn sj-mus-b" data-mus aria-expanded="false">' + IC.music + " Music from its home</button>" +
+      '<div class="sj-mus-p" hidden></div></div>';
+  }
+  var musP = null;
+  function musLoad() {
+    if (W.SL_SJ_MUSIC) return Promise.resolve(W.SL_SJ_MUSIC);
+    if (!musP) musP = new Promise(function (res, rej) {
+      var sc = D.createElement("script"); sc.src = "sightings/music.js?v=704a"; sc.async = true;
+      sc.onload = function () { W.SL_SJ_MUSIC ? res(W.SL_SJ_MUSIC) : rej(new Error("music")); };
+      sc.onerror = function () { musP = null; sc.remove(); rej(new Error("music")); };
+      D.head.appendChild(sc);
+    });
+    return musP;
+  }
+  D.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".sj-mus [data-mus]"); if (!b) return;
+    var box = b.closest(".sj-mus"), ids = (box.getAttribute("data-mus-sp") || "").split("|").filter(Boolean);
+    var names = ids.map(function (id) { return (sp(id) || {}).name || ""; }).filter(Boolean);
+    musLoad().then(function (M) { M.toggle(box, { name: names.length === 1 ? names[0] : "These snakes", countries: nativeCountries(ids) }); },
+      function () { var pn = box.querySelector(".sj-mus-p"); pn.hidden = false; pn.innerHTML = '<p class="sj-muted">The music player couldn\'t be loaded (no connection?).</p>'; });
+  });
   function openSpeciesSheet(id) {
     var V = sesViews().filter(function (v) { return v.recs.some(function (r) { return id ? r.species === id : !r.species; }); }), s = sp(id);
     var h = '<div class="sj-det">' + (id ? '<div class="sj-det-ph tile" style="' + tile(id) + '"><span class="sj-ph-tag">Species photo</span></div>' : "") +
-      '<p class="sj-muted">' + plural(V.length, "outing", "outings") + "</p><div class=\"sj-poplist\">" + V.map(function (v) { var r = v.recs.filter(function (x) { return id ? x.species === id : !x.species; })[0]; return sesRow(v, r); }).join("") + "</div></div>";
+      (id ? musicHTML([id]) : "") + '<p class="sj-muted">' + plural(V.length, "outing", "outings") + "</p><div class=\"sj-poplist\">" + V.map(function (v) { var r = v.recs.filter(function (x) { return id ? x.species === id : !x.species; })[0]; return sesRow(v, r); }).join("") + "</div></div>";
     var S = sheet(id ? (s ? s.name : id) : "Unknown snakes", h, { foot: id ? '<span class="sj-grow"></span><button type="button" class="sj-btn" data-d="info">About this snake</button>' : "" });
     S.el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-sesrow], [data-d]"); if (!b) return;
@@ -1360,6 +1397,7 @@
           (o && (o.ot || o.ol) ? '<small class="sj-muted">' + esc([o.ot ? r.time : "", o.ol ? r.loc.text : ""].filter(Boolean).join(" · ")) + "</small>" : "") + "</span></button></li>";
       }).join("") + "</ul>" +
       '<button type="button" class="sj-link sj-addsp" data-d="addsp">' + IC.plus + " Add another species</button>" +
+      musicHTML(uniqArr(v.recs.map(function (r) { return r.species; }).filter(Boolean))) +
       (v.notes ? '<div class="sj-det-notes"><h3>Notes</h3><p>' + esc(v.notes).replace(/\n/g, "<br>") + "</p></div>" : "") +
       '<div class="sj-det-priv"><h3>Who can see it</h3><div class="sj-seg sj-privseg" role="radiogroup" aria-label="Privacy of the whole outing">' +
       ["private", "public-approx"].map(function (p) { return '<button type="button" role="radio" data-spriv="' + p + '" aria-checked="' + (p === "private" ? v.privacy === "private" : v.privacy !== "private") + '">' + esc(PRIV_L[p]) + "</button>"; }).join("") + "</div>" +
@@ -1637,6 +1675,7 @@
       wrap.remove(); openSheets.splice(openSheets.indexOf(api), 1);
       if (!openSheets.length) D.documentElement.classList.remove("sj-locked");
       if (api.onClose) api.onClose();
+      try { W.dispatchEvent(new CustomEvent("sl-sj-sheet-close")); } catch (e) {} // (v7.04: "Music from its home" stops with its sheet)
       try { if (prevFocus && prevFocus.focus && D.contains(prevFocus)) prevFocus.focus({ preventScroll: true }); } catch (e) {}
     }
     wrap.addEventListener("click", function (e) { if (e.target === wrap || e.target.closest("[data-close]")) close(); });
@@ -1666,6 +1705,7 @@
       '<p class="sj-src">SnakeList observation <span class="sj-muted">· ' + esc(r.id) + "</span></p>" +
       (inSes ? '<p class="sj-partof">' + IC.route + 'Part of <button type="button" class="sj-link" data-d="ses">' + esc(sesTitle(V)) + "</button> " + '<span class="sj-muted">(' + esc(countLine(V)) + ")" + (T ? " · trip " + esc(T.name) : "") + "</span></p>" : "") +
       '<h2 class="sj-det-n">' + esc(r.species ? r.name : "Unknown snake") + "</h2>" + (r.species && r.sci && r.sci !== r.name ? '<p class="sj-sci">' + esc(r.sci) + "</p>" : "") +
+      (r.species ? musicHTML([r.species]) : "") +
       '<div class="sj-chips">' + statusChip(r) + privChip(r) + (r.flags.indexOf("outside-range") >= 0 ? chip("fl", "Outside listed range") : "") + "</div>" +
       '<p class="sj-status-about">' + esc(STATUS[s].about) + "</p>" +
       (r.flags.indexOf("outside-range") >= 0 ? '<p class="sj-warn">SnakeList doesn\'t list ' + esc(r.name) + ' from ' + esc(r.loc.country) + '. Your sighting stays in your journal, but it won\'t change the range map - if it is ever shared it will be checked first.' + lookAlikes(r) + '</p>' : "") +
@@ -2277,6 +2317,7 @@
     // pins; a tap calls onOpen(list of points). Resolves to { release(), redraw(), centre(lat, lng, zoom), zoomTo(points) }.
     // mapPopList(box, list) is the small list popup the Sightings map uses for a group of points.
     mapShow: worldMap, mapPopList: popList,
+    speciesSheet: openSpeciesSheet, // (v7.04: a species of your journal - its outings and "Music from its home")
     // (for sightings/community.js)
     _k: { esc: esc, IC: IC, sp: sp, species: species, tile: tile, openSpecies: openSpecies, sheet: sheet, toast: toast, statusOf: statusOf, stats: stats, all: all,
       photosOf: photosOf, displayName: displayName, root: function () { return root; }, sub: function () { return sub; }, show: show,

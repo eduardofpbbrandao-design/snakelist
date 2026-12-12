@@ -517,3 +517,9 @@ html.sl-calm .as-sec.rv { opacity: 1 !important; transform: none !important; }
   .as-pathbar { left: 12px; right: 68px; transform: none; max-width: none; }
 }
 @media print { .as-side, .as-pathbar, .as-top-btn, .as-play { display: none !important; } .as-layout { display: block; } .js .as-tl-card, .js .as-fam-d { display: block !important; } }
+
+/* v7.04 ui (a copy of the app's "sl-ui704 shared" CSS): no tap box, no focus outline after a click - the keyboard ring stays */
+html, html * { -webkit-tap-highlight-color: transparent; }
+/* 2. a click or tap never leaves a focus outline: the ring is for the keyboard only (:focus-visible keeps its own rules) */
+html :is(button, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], [role="menuitem"], [role="option"],
+  summary, a, label, .chip, [tabindex]):focus:not(:focus-visible) { outline: none; }
