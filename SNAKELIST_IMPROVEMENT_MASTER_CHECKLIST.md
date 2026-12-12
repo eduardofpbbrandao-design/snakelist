@@ -1093,3 +1093,13 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 | FT1-1 | (G16 / H24 / SP10) Compare snakes: 2 or 3, search/replace/remove/swap, real photos + credits, sourced rows with "Not documented", differences marked, true-scale size with a person, look-alikes with sources, range map comparison, `?vs=` link, phones 320-430 + desktop, dark, text size, reduced motion | FUNCTIONALLY TESTED in worktree (tests/feat1-vs-idquiz.js ALL PASS 122) - waiting for merge/review | docs/quality/feat1-v704.md, docs/evidence/feat1-v704/ (before/after-compare, after-vs-*) |
 | FT1-2 | Snake Identification Challenge inside the existing Quiz: credited photos, explanation after each answer, Beginner/Intermediate/Expert, optional hints, score/accuracy/streaks, non-farmable achievement, safety note | FUNCTIONALLY TESTED in worktree (same test; existing feat-journal-quiz-cam.js quiz checks pass at 1280 and 390) - waiting for merge/review. Daily and Similar-species modes not built | docs/quality/feat1-v704.md, docs/evidence/feat1-v704/ (before/after-quiz-menu, idq-*) |
 | FT1-3 | Hidden toast swallowed taps above the phone bottom bar (found while testing the quiz) | FIXED in worktree | docs/quality/feat1-v704.md (classification table) |
+
+## v7.04 map round (merged into the work branch, 12 Dec 2026)
+
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| MAP704-1 | "in map it is very glitchy to move around when clicking down" | Done (test build) | Drag slides the last picture and draws only new strips; phone drag drawing time 13.2 s → 3.1 s, desktop zoomed 41–49 → 58–61 fps; tests/map-v704.js ALL PASSED on merged build; docs/quality/map-v704.md |
+| MAP704-2 | "the panel to choose stuff in map ... should be on top of map never inside the map" | Done (test build) | Full screen: toolbar/search/buttons in #mx-fhead above the map; page view: toolbar card 8 px above; docs/evidence/map-v704/after-* |
+| MAP704-3 | "Choose a smaller area…" white browser button | Done (test build) | SnakeList outlined button with pin icon, light + dark; map-see-area ALL PASSED |
+| MAP704-4 | Map popups: See more info / Explore in 3D | Done (test build) | Species box + sighting card; note: conflicts with old L9 (3D removed from sighting card) — Eduardo to confirm |
+| MAP704-5 | Remaining phone jank | Open | Events banner tick (~565 ms per throttled drag) is now the main cost; pinch/wheel still full redraws |
