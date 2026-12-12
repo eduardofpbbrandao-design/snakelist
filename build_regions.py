@@ -308,7 +308,7 @@ def build(cards, by_id, info, invasive, iso, harm):
             cc = x["code"] or iso.get(x["name"], "")
             for raw in (x.get("states") or []) + (x.get("areas") or []):
                 k = RAW.get((cc, raw)) or (cc + "-" + B.slugify(raw) if (cc + "-" + B.slugify(raw)) in REG else None)
-                if k: intro.setdefault(k, []).append((c, x.get("note", "")))
+                if k: intro.setdefault(k, []).append((c, x.get("note", ""), x.get("inv") == "yes"))
     ctx = {"by_id": by_id, "info": info, "intro": intro, "harm": harm}
     srt = lambda ids: sorted((by_id[i] for i in ids if i in by_id), key=skey)
     urls = []
@@ -367,7 +367,7 @@ def place_counts_js(cards, invasive, iso, by_id):
         "v": 1,
         "about": "Counts of unique living snake species, as the SnakeList place pages show them. Fossil and extinct taxa are never counted as living.",
         "fields": {
-            "country": ["living (recorded in the country or territory)", "fossil (known only from fossils found there)", "extinct (recently extinct, last recorded there)", "invasive (not native; not in living)"],
+            "country": ["living (recorded in the country or territory)", "fossil (known only from fossils found there)", "extinct (recently extinct, last recorded there)", "introduced (brought by people, not native; not in living - invasive or not)"],
             "region": ["living (recorded in this state/district/province)", "countryOnly (living, recorded in the country with no state/district record there: possible, not recorded here)",
                        "fossilOrExtinct (not counted)", "type (what this place is: district, state, province, territory...)", "page (species/region/<page>.html)"],
             "city": ["region (the app key of the state/district the city is in)", "living in that region (the city itself has no records)", "countryOnly (possible, see region)",
@@ -537,12 +537,22 @@ def regions_of(c, cc):
     return [p.partition(":")[2] for p in c["provinces"] if p.partition(":")[0].lower() == cc]
 
 
+# v7.03: introduced is not the same as invasive - "invasive" only where a source documents harm there (data/introduced-status.json)
+INV_NOTE = "Invasive means introduced and documented as harming native wildlife; introduced alone is not invasive."
+
+
+def intro_small(nt, iv):
+    return " <small>(%s%s)</small>" % (esc(nt) + " &middot; " if nt else "", "invasive" if iv else "introduced, not classed as invasive")
+
+
 def all_list(L, title_id, where, rel_species="../", intro_ids=()):
     """every species, as a compact list with a search box and Show more (all in the HTML);
-    populations brought by people are marked "introduced" (they live here, but are not native)"""
+    populations brought by people are marked "introduced" (they live here, but are not native), or "invasive" where
+    a source documents harm there (intro_ids: id -> invasive here?)"""
     items = "".join('<li>%s%s%s</li>' % (sp_a(c, rel_species),
                     ' <span class="rg-v">venomous</span>' if c["venom"] else "",
-                    ' <span class="rg-i" aria-description="Not native here">invasive</span>' if c["id"] in intro_ids else "") for c in L)
+                    (' <span class="rg-i" aria-description="Not native here: brought by people%s">%s</span>' % (
+                        ", and harming native wildlife here" if intro_ids[c["id"]] else "", "invasive" if intro_ids[c["id"]] else "introduced")) if c["id"] in intro_ids else "") for c in L)
     tools = ('<label class="rg-pq"><span class="cy-sr">Search the snakes of %s</span><input type="search" placeholder="Search %s..." autocomplete="off"></label>' % (esc(where), nf(len(L)) + " species")) if len(L) > 12 else ""
     return ('<div class="rg-pl" data-page="60">%s<ul class="rg-cols rg-pul">%s</ul><p class="cy-note rg-pempty" hidden>No snake here matches that.</p>'
             '<p class="cy-more-wrap"><button type="button" class="cy-more rg-pmore" hidden>Show more</button></p></div>') % (tools, items)
@@ -596,7 +606,7 @@ def sections_html(S, order):
 
 
 TOC = {"all": "Species", "district": "In the area", "incity": "In the city", "possible": "Possible", "recorded": "Most recorded worldwide", "families": "Families",
-       "venom": "Venomous", "only": "Only here", "introduced": "Invasive", "fossils": "Fossils", "extinct": "Extinct", "habitats": "Habitats",
+       "venom": "Venomous", "only": "Only here", "introduced": "Introduced", "fossils": "Fossils", "extinct": "Extinct", "habitats": "Habitats",
        "who": "Who described them", "cities": "Cities", "nearby": "Nearby cities", "neighbours": "Neighbours"}
 
 
@@ -617,14 +627,14 @@ def region_page(r, L, G, P, ctx):
     S = {}
     it = ctx["intro"].get(r["key"], [])
     S["all"] = (("The %s recorded in %s" % (B.nplural(n, "living species", "living species"), esc(T)) if n > 1 else "The living species recorded in %s" % esc(T)) if n else "Species recorded in %s" % esc(T),
-                ('<p class="cy-note">Every living snake species SnakeList records in %s. Each is recorded somewhere in the %s, not necessarily all over it.</p>%s' % (esc(T), esc(t), all_list(L, "all", T, intro_ids={c["id"] for c, nt in it})))
+                ('<p class="cy-note">Every living snake species SnakeList records in %s. Each is recorded somewhere in the %s, not necessarily all over it.</p>%s' % (esc(T), esc(t), all_list(L, "all", T, intro_ids={c["id"]: iv for c, nt, iv in it})))
                 if n else '<p>No living snake species %s recorded in %s in SnakeList&rsquo;s data.</p>' % ("is", esc(T)))
     ps = possible_section(r, P, T)
     if ps: S["possible"] = ps
     if it:
-        S["introduced"] = ("Invasive", '<p class="cy-note">Not native here: SnakeList records %s as invasive in %s. %s in the list above too, marked &ldquo;invasive&rdquo;, because %s here now.</p><ul class="rg-cols">%s</ul>' % (
-            "this species" if len(it) == 1 else "these species", esc(T), "It is" if len(it) == 1 else "They are", "it lives" if len(it) == 1 else "they live",
-            "".join("<li>%s%s</li>" % (sp_a(c), (" <small>(%s)</small>" % esc(nt)) if nt else "") for c, nt in it)))
+        S["introduced"] = ("Introduced", '<p class="cy-note">Not native here: people brought %s to %s. %s in the list above too, marked &ldquo;introduced&rdquo; or &ldquo;invasive&rdquo;, because %s here now. %s</p><ul class="rg-cols">%s</ul>' % (
+            "this species" if len(it) == 1 else "these species", esc(T), "It is" if len(it) == 1 else "They are", "it lives" if len(it) == 1 else "they live", INV_NOTE,
+            "".join("<li>%s%s</li>" % (sp_a(c), intro_small(nt, iv)) for c, nt, iv in it)))
     if n:
         S["venom"] = venom_section(L, ctx)
         fs = families_section(L)
@@ -708,14 +718,14 @@ def city_page(city, r, L, P, ctx):
         '<p class="cy-note"><b>These species are recorded in %s; their presence within %s city has not been confirmed by this dataset.</b> '
         'SnakeList records snakes by %s, not by city, and many of them may not live in or near %s.%s</p>%s') % (
             rlink, esc(cn), esc(kword(r["cc"])), esc(cn), " (The city is placed in %s by its map position.)" % esc(T) if city["how"] == "coords" else "",
-            all_list(L, "district", T, intro_ids={c["id"] for c, nt in ctx["intro"].get(r["key"], [])})) if n else '<p>No living snake species are recorded in %s in SnakeList&rsquo;s data.</p>' % rlink)
+            all_list(L, "district", T, intro_ids={c["id"]: iv for c, nt, iv in ctx["intro"].get(r["key"], [])})) if n else '<p>No living snake species are recorded in %s in SnakeList&rsquo;s data.</p>' % rlink)
     ps = possible_section(r, P, T)
     if ps: S["possible"] = ps
     it = ctx["intro"].get(r["key"], [])
     if it:
-        S["introduced"] = ("Invasive in %s" % esc(T), '<p class="cy-note">Not native: SnakeList records %s as invasive in %s. %s in the list above too, marked &ldquo;invasive&rdquo;.</p><ul class="rg-cols">%s</ul>' % (
-            "this species" if len(it) == 1 else "these species", rlink, "It is" if len(it) == 1 else "They are",
-            "".join("<li>%s%s</li>" % (sp_a(c), (" <small>(%s)</small>" % esc(nt)) if nt else "") for c, nt in it)))
+        S["introduced"] = ("Introduced in %s" % esc(T), '<p class="cy-note">Not native: people brought %s to %s. %s in the list above too, marked &ldquo;introduced&rdquo; or &ldquo;invasive&rdquo;. %s</p><ul class="rg-cols">%s</ul>' % (
+            "this species" if len(it) == 1 else "these species", rlink, "It is" if len(it) == 1 else "They are", INV_NOTE,
+            "".join("<li>%s%s</li>" % (sp_a(c), intro_small(nt, iv)) for c, nt, iv in it)))
     near = sorted((km((city["lat"], city["lon"]), (o["lat"], o["lon"])), o) for o in CITIES if o is not city)[:8]
     S["nearby"] = ("Nearby cities", '<p class="cy-note">The closest cities in SnakeList&rsquo;s city list, as the crow flies.</p><ul class="rg-cols">%s</ul>' % "".join(
         "<li>%s <small>%s km &middot; %s, %s</small></li>" % (('<a href="%s">%s</a>' % (o["page"], esc(o["name"]))) if o["page"] else esc(o["name"]), nf(round(d)),

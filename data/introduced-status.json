@@ -1,45 +1,354 @@
 {
-  "_about": "Introduced populations (the app's INVASIVE table / data-invasive) and whether published sources call each one invasive. status: 'invasive' only where a cited source says so; otherwise 'introduced'. Species pages use this for their wording; the app's own map table is unchanged.",
-  "python-bivittatus": [{"area": "Florida Everglades", "status": "invasive",
-    "text": "Established in southern Florida, where its spread coincides with severe declines of medium-sized mammals in Everglades National Park.",
-    "src": {"title": "Severe mammal declines coincide with proliferation of invasive Burmese pythons in Everglades National Park", "publisher": "U.S. Geological Survey (Dorcas et al., PNAS)", "year": 2012, "url": "https://www.usgs.gov/publications/severe-mammal-declines-coincide-proliferation-invasive-burmese-pythons-everglades"}}],
-  "python-sebae": [{"area": "South Florida", "status": "invasive",
-    "text": "A small population was found in western Miami-Dade County; the Florida Fish and Wildlife Conservation Commission considers it invasive and aims to eradicate it.",
-    "src": {"title": "Northern African python: regulatory status", "publisher": "Florida Fish and Wildlife Conservation Commission", "url": "https://myfwc.com/wildlifehabitats/profiles/reptiles/snakes/northern-african-python/"}}],
-  "boiga-irregularis": [{"area": "Guam", "status": "invasive",
-    "text": "Arrived on Guam shortly after the Second World War and caused the loss of most of the island's native forest birds.",
-    "src": {"title": "Biology and impacts of Pacific island invasive species 2: Boiga irregularis, the brown tree snake", "publisher": "U.S. Geological Survey", "url": "https://www.usgs.gov/publications/biology-and-impacts-pacific-island-invasive-species-2-boiga-irregularis-brown-tree"}}],
-  "boa-constrictor": [{"area": "Puerto Rico", "status": "invasive",
-    "text": "A naturalised population around Mayagüez, Puerto Rico, probably founded from the pet trade.",
-    "src": {"title": "Genetic analysis of a novel invasion of Puerto Rico by an exotic constricting snake", "authors": "Reynolds et al.", "year": 2013, "publisher": "Biological Invasions (U.S. Geological Survey)", "url": "https://pubs.usgs.gov/publication/70039860"}},
-    {"area": "Aruba", "status": "invasive",
-    "text": "First recorded on Aruba in 1999; a stable breeding population persists despite eradication efforts.",
-    "src": {"title": "Genetic characterization of an invasive Boa constrictor population on the Caribbean island of Aruba", "authors": "Bushar et al.", "year": 2015, "publisher": "Journal of Herpetology", "url": "https://complete.bioone.org/journals/journal-of-herpetology/volume-49/issue-4/14-059/Genetic-Characterization-of-an-Invasive-Boa-constrictor-Population-on-the/10.1670/14-059.full"}}],
-  "lampropeltis-californiae": [{"area": "Canary Islands (Gran Canaria)", "status": "invasive",
-    "text": "Breeding in the wild on Gran Canaria since at least 2007; an EU LIFE project worked to control it because it eats the island's endemic lizards.",
-    "src": {"title": "LIFE+ Lampropeltis: control of the invasive species Lampropeltis getula californiae on the island of Gran Canaria", "publisher": "European Commission LIFE programme", "url": "https://webgate.ec.europa.eu/life/publicWebsite/project/LIFE10-NAT-ES-000565/control-of-the-invasive-species-lampropeltis-getula-californiae-on-the-island-of-gran-canaria-biodiv"}}],
-  "pantherophis-guttatus": [{"area": "Cayman Islands", "status": "invasive",
-    "text": "Established in the Cayman Islands and listed in the IUCN Global Invasive Species Database.",
-    "src": {"title": "Elaphe guttata (Pantherophis guttatus)", "publisher": "IUCN SSC Invasive Species Specialist Group, Global Invasive Species Database", "url": "https://www.iucngisd.org/gisd/speciesname/Elaphe+guttata"}}],
-  "lycodon-capucinus": [{"area": "Christmas Island", "status": "invasive",
-    "text": "Introduced in the 1980s; experts consider it the most likely main cause of the collapse of Christmas Island's native lizards.",
-    "src": {"title": "The lost lizards of Christmas Island: a retrospective assessment of factors driving the collapse of a native reptile community", "authors": "Emery et al.", "year": 2021, "publisher": "Conservation Science and Practice", "url": "https://www.nespthreatenedspecies.edu.au/publications-and-tools/the-lost-lizards-of-christmas-island-a-retrospective-assessment-of-factors-driving-the-collapse-of-a-native-reptile-community"}}],
-  "indotyphlops-braminus": [{"area": "Florida, Hawaii", "status": "introduced",
-    "text": "Carried around the world in plant pots; it has established populations in Florida and Hawaii.",
-    "src": null}],
-  "zamenis-scalaris": [{"area": "Ibiza and Formentera", "status": "invasive",
-    "text": "Arrived in the Pityusic Islands with imported ornamental olive trees (first seen on Formentera in 2006); the introduced snakes are blamed for the decline of the endemic Ibiza wall lizard.",
-    "src": {"title": "Goodbye to innocence - the silent death and disappearing of the Ibiza wall lizard Podarcis pityusensis caused by introduced snakes", "authors": "M. van den Berg & M. Zawadzki", "year": 2023, "publisher": "L@CERTIDAE", "url": "https://www.lacerta.de/AF/Bibliografie/BIB_16909.pdf"}}],
-  "hemorrhois-hippocrepis": [{"area": "Ibiza, Formentera and Mallorca", "status": "invasive",
-    "text": "Arrived with imported olive trees (first seen on Ibiza in 2003); on Ibiza it feeds mainly on the endemic Ibiza wall lizard, which is declining fast where the snake has spread.",
-    "src": {"title": "Ibiza wall lizard devastated by invasive snake (on Montes et al., Current Zoology)", "publisher": "Reptiles Magazine", "url": "https://reptilesmagazine.com/ibiza-island-wall-lizard-devastated-by-invasive-snake/"}},
-    {"area": "Sardinia and Pantelleria", "status": "introduced",
-    "text": "The Italian snakes share their genes with snakes from Tunisia and eastern Algeria, so they were most likely brought from North Africa by people.",
-    "src": {"title": "Phylogenetic relationships of the Italian populations of Horseshoe Whip Snake Hemorrhois hippocrepis", "authors": "Faraone et al.", "year": 2020, "publisher": "Acta Herpetologica 15(2)", "url": "https://doi.org/10.13128/A_H-9058"}}],
-  "macroprotodon-mauritanicus": [{"area": "Mallorca and Menorca", "status": "introduced", "when": "in antiquity",
-    "text": "Probably brought from North Africa in antiquity (possibly Roman times); long-established on Mallorca and Menorca.",
-    "src": {"title": "La serp de garriga balear", "publisher": "Enciclopèdia Catalana: Història Natural dels Països Catalans", "url": "https://www.enciclopedia.cat/historia-natural-dels-paisos-catalans/la-serp-de-garriga-balear"}}],
-  "natrix-maura": [{"area": "Mallorca and Menorca", "status": "introduced", "when": "in antiquity",
-    "text": "Brought to Mallorca and Menorca by people; genetic work points to an origin in south-eastern France around Roman times. On Mallorca it preys on the rare Mallorcan midwife toad.",
-    "src": {"title": "Introduced alien or persecuted native? Resolving the origin of the viperine snake (Natrix maura) on Mallorca", "authors": "Guicking et al.", "year": 2006, "publisher": "Biodiversity and Conservation", "url": "https://heibib.ub.uni-heidelberg.de/search/Record/1549889672/Details"}}]
+ "_about": "Places each snake lives outside its native range because people brought it (the app's INVASIVE table / data-introduced on the cards), with separate per-area attributes: origin (introduced), establishment (established / non-established / uncertain), invasive (yes / no / unknown) and evidence (strong / moderate / limited). invasive is 'yes' only where a cited reliable source documents harm or a threat to native wildlife there or an official invasive-species listing covers that area; being introduced, or established, is not enough. 'place' is the label of the matching entry in the app's INVASIVE table (its note, or its name). status ('invasive' / 'introduced') is kept for older readers and equals invasive == 'yes'. src is the main source for the text; more_sources adds the listing or establishment sources. Native range is the card's own range data (data-countries / data-states / data-provinces).",
+ "python-bivittatus": [
+  {
+   "area": "Florida Everglades",
+   "place": "Florida Everglades",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "strong",
+   "text": "Established in southern Florida, where its spread coincides with severe declines of medium-sized mammals in Everglades National Park.",
+   "src": {
+    "title": "Severe mammal declines coincide with proliferation of invasive Burmese pythons in Everglades National Park",
+    "publisher": "U.S. Geological Survey (Dorcas et al., PNAS)",
+    "year": 2012,
+    "url": "https://www.usgs.gov/publications/severe-mammal-declines-coincide-proliferation-invasive-burmese-pythons-everglades"
+   },
+   "note": "Breeding population across southern Florida; documented mammal declines in Everglades National Park.",
+   "more_sources": [
+    {
+     "title": "Burmese python",
+     "publisher": "Florida Fish and Wildlife Conservation Commission",
+     "url": "https://myfwc.com/wildlifehabitats/profiles/reptiles/snakes/burmese-python/"
+    }
+   ]
+  }
+ ],
+ "python-sebae": [
+  {
+   "area": "South Florida",
+   "place": "South Florida",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "uncertain",
+   "invasive": "yes",
+   "evidence": "moderate",
+   "text": "Pythons have been found in western Miami-Dade County since 2001 and young ones in 2009 pointed to a possible breeding population; the Florida Fish and Wildlife Conservation Commission considers it invasive and aims to eradicate it. Whether it is still established is not confirmed.",
+   "src": {
+    "title": "Northern African python: regulatory status",
+    "publisher": "Florida Fish and Wildlife Conservation Commission",
+    "url": "https://myfwc.com/wildlifehabitats/profiles/reptiles/snakes/northern-african-python/"
+   },
+   "note": "FWC classes it as invasive and is working to eradicate it. A possible small breeding population was found in 2009 (Bird Drive Basin, Miami-Dade); whether it is still self-sustaining is not confirmed.",
+   "more_sources": [
+    {
+     "title": "Is the Northern African python (Python sebae) established in southern Florida?",
+     "authors": "Reed et al.",
+     "year": 2010,
+     "publisher": "IRCF Reptiles & Amphibians (U.S. Geological Survey)",
+     "url": "https://www.usgs.gov/publications/northern-african-python-python-sebae-established-southern-florida"
+    }
+   ]
+  }
+ ],
+ "boiga-irregularis": [
+  {
+   "area": "Guam",
+   "place": "Guam",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "strong",
+   "text": "Arrived on Guam shortly after the Second World War and caused the loss of most of the island's native forest birds.",
+   "src": {
+    "title": "Biology and impacts of Pacific island invasive species 2: Boiga irregularis, the brown tree snake",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://www.usgs.gov/publications/biology-and-impacts-pacific-island-invasive-species-2-boiga-irregularis-brown-tree"
+   },
+   "note": "Caused the loss of most of Guam's native forest birds."
+  }
+ ],
+ "boa-constrictor": [
+  {
+   "area": "Puerto Rico",
+   "place": "Puerto Rico",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "moderate",
+   "text": "A naturalised population around Mayagüez, Puerto Rico, probably founded from the pet trade.",
+   "src": {
+    "title": "Genetic analysis of a novel invasion of Puerto Rico by an exotic constricting snake",
+    "authors": "Reynolds et al.",
+    "year": 2013,
+    "publisher": "Biological Invasions (U.S. Geological Survey)",
+    "url": "https://pubs.usgs.gov/publication/70039860"
+   },
+   "note": "Breeding population around Mayagüez, described by USGS researchers as an invasion; its harm to Puerto Rico's wildlife has not yet been measured."
+  },
+  {
+   "area": "Aruba",
+   "place": "Aruba",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "strong",
+   "text": "First recorded on Aruba in 1999; a stable breeding population persists despite eradication efforts.",
+   "src": {
+    "title": "Genetic characterization of an invasive Boa constrictor population on the Caribbean island of Aruba",
+    "authors": "Bushar et al.",
+    "year": 2015,
+    "publisher": "Journal of Herpetology",
+    "url": "https://complete.bioone.org/journals/journal-of-herpetology/volume-49/issue-4/14-059/Genetic-Characterization-of-an-Invasive-Boa-constrictor-Population-on-the/10.1670/14-059.full"
+   },
+   "note": "Breeding population since about 1999; eats native birds and lizards; government control has not removed it.",
+   "more_sources": [
+    {
+     "title": "Recent occurrence and dietary habits of Boa constrictor on Aruba, Dutch West Indies",
+     "authors": "Quick et al.",
+     "year": 2005,
+     "publisher": "Journal of Herpetology",
+     "url": "https://bioone.org/journals/journal-of-herpetology/volume-39/issue-2/45-04N/Recent-Occurrence-and-Dietary-Habits-of-Boa-constrictor-on-Aruba/10.1670/45-04N.full"
+    }
+   ]
+  }
+ ],
+ "lampropeltis-californiae": [
+  {
+   "area": "Canary Islands (Gran Canaria)",
+   "place": "Canary Islands",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "strong",
+   "text": "Breeding in the wild on Gran Canaria since at least 2007; an EU LIFE project worked to control it because it eats the island's endemic lizards.",
+   "src": {
+    "title": "LIFE+ Lampropeltis: control of the invasive species Lampropeltis getula californiae on the island of Gran Canaria",
+    "publisher": "European Commission LIFE programme",
+    "url": "https://webgate.ec.europa.eu/life/publicWebsite/project/LIFE10-NAT-ES-000565/control-of-the-invasive-species-lampropeltis-getula-californiae-on-the-island-of-gran-canaria-biodiv"
+   },
+   "note": "Breeding on Gran Canaria; eats endemic lizards; colubrid snakes are on Spain's official invasive species catalogue for the Canary Islands.",
+   "more_sources": [
+    {
+     "title": "Catálogo Español de Especies Exóticas Invasoras: family Colubridae (scope: Canary Islands, Ibiza and Formentera)",
+     "publisher": "Spanish Ministry for the Ecological Transition (MITECO), Real Decreto 1628/2011 and 630/2013",
+     "url": "https://www.miteco.gob.es/es/biodiversidad/temas/conservacion-de-especies/Colubridae_2013_tcm30-69937.pdf"
+    }
+   ]
+  }
+ ],
+ "pantherophis-guttatus": [
+  {
+   "area": "Cayman Islands",
+   "place": "Cayman Islands",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "moderate",
+   "text": "Established on Grand Cayman since the 1980s; the IUCN Global Invasive Species Database records it preying on native animals there.",
+   "src": {
+    "title": "Elaphe guttata (Pantherophis guttatus)",
+    "publisher": "IUCN SSC Invasive Species Specialist Group, Global Invasive Species Database",
+    "url": "https://www.iucngisd.org/gisd/speciesname/Elaphe+guttata"
+   },
+   "note": "Established on Grand Cayman since the 1980s; the Global Invasive Species Database records predation and a reduction in native biodiversity there.",
+   "more_sources": [
+    {
+     "title": "Pest profile: corn snakes",
+     "publisher": "Australian Government Department of Agriculture",
+     "url": "https://agriculture.gov.au/about/news/pest-profile-corn-snakes"
+    }
+   ]
+  }
+ ],
+ "lycodon-capucinus": [
+  {
+   "area": "Christmas Island",
+   "place": "Christmas Island",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "strong",
+   "text": "Introduced in the 1980s; experts consider it the most likely main cause of the collapse of Christmas Island's native lizards.",
+   "src": {
+    "title": "The lost lizards of Christmas Island: a retrospective assessment of factors driving the collapse of a native reptile community",
+    "authors": "Emery et al.",
+    "year": 2021,
+    "publisher": "Conservation Science and Practice",
+    "url": "https://www.nespthreatenedspecies.edu.au/publications-and-tools/the-lost-lizards-of-christmas-island-a-retrospective-assessment-of-factors-driving-the-collapse-of-a-native-reptile-community"
+   },
+   "note": "Considered the most likely main cause of the collapse of Christmas Island's native lizards."
+  }
+ ],
+ "indotyphlops-braminus": [
+  {
+   "area": "Florida, Hawaii",
+   "place": "Florida, Hawaii",
+   "status": "introduced",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "unknown",
+   "evidence": "moderate",
+   "text": "Carried around the world in plant pots; it has established populations in Florida (since the 1970s) and Hawaii (since about 1930). No harm to native wildlife has been documented.",
+   "src": {
+    "title": "Brahminy blindsnake",
+    "publisher": "Florida Museum of Natural History",
+    "url": "https://www.floridamuseum.ufl.edu/florida-snake-id/snake/brahminy-blindsnake/"
+   },
+   "note": "Established in Florida (since the 1970s, now in at least 34 counties) and Hawaii (since about 1930). No harm to native wildlife has been documented, so SnakeList does not call it invasive.",
+   "more_sources": [
+    {
+     "title": "Ramphotyphlops braminus (no impacts recorded)",
+     "publisher": "IUCN SSC Invasive Species Specialist Group, Global Invasive Species Database",
+     "url": "https://www.iucngisd.org/gisd/speciesname/Ramphotyphlops+braminus"
+    }
+   ]
+  }
+ ],
+ "zamenis-scalaris": [
+  {
+   "area": "Ibiza and Formentera",
+   "place": "Ibiza and Formentera",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "strong",
+   "text": "Arrived in the Pityusic Islands with imported ornamental olive trees (first seen on Formentera in 2006); the introduced snakes are blamed for the decline of the endemic Ibiza wall lizard.",
+   "src": {
+    "title": "Goodbye to innocence - the silent death and disappearing of the Ibiza wall lizard Podarcis pityusensis caused by introduced snakes",
+    "authors": "M. van den Berg & M. Zawadzki",
+    "year": 2023,
+    "publisher": "L@CERTIDAE",
+    "url": "https://www.lacerta.de/AF/Bibliografie/BIB_16909.pdf"
+   },
+   "note": "On Spain's official invasive species catalogue for Ibiza and Formentera; blamed for the decline of the endemic Ibiza wall lizard.",
+   "more_sources": [
+    {
+     "title": "Catálogo Español de Especies Exóticas Invasoras: family Colubridae (scope: Canary Islands, Ibiza and Formentera)",
+     "publisher": "Spanish Ministry for the Ecological Transition (MITECO), Real Decreto 1628/2011 and 630/2013",
+     "url": "https://www.miteco.gob.es/es/biodiversidad/temas/conservacion-de-especies/Colubridae_2013_tcm30-69937.pdf"
+    },
+    {
+     "title": "The Balearic Government asks the State to list introduced snakes as invasive alien species on all the Balearic Islands",
+     "publisher": "Govern de les Illes Balears",
+     "year": 2025,
+     "url": "https://caib.es/webgoib/es/w/el-govern-sol%C2%B7licita-a-l-estat-ampliar-la-catalogaci%C3%B3-de-les-serps-introdu%C3%AFdes-com-a-esp%C3%A8cies-ex%C3%B2tiques-invasores-a-totes-les-illes-balears"
+    }
+   ]
+  }
+ ],
+ "hemorrhois-hippocrepis": [
+  {
+   "area": "Ibiza, Formentera and Mallorca",
+   "place": "Ibiza, Formentera and Mallorca",
+   "status": "invasive",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "yes",
+   "evidence": "strong",
+   "text": "Arrived with imported olive trees (first seen on Ibiza in 2003); on Ibiza it feeds mainly on the endemic Ibiza wall lizard, which is declining fast where the snake has spread.",
+   "src": {
+    "title": "Ibiza wall lizard devastated by invasive snake (on Montes et al., Current Zoology)",
+    "publisher": "Reptiles Magazine",
+    "url": "https://reptilesmagazine.com/ibiza-island-wall-lizard-devastated-by-invasive-snake/"
+   },
+   "note": "On Spain's official invasive species catalogue for Ibiza and Formentera, where it feeds mainly on the endemic Ibiza wall lizard. Established on Mallorca since about 2006; the Balearic Government calls it especially problematic there and asked in 2025 for it to be listed for Mallorca too.",
+   "more_sources": [
+    {
+     "title": "Catálogo Español de Especies Exóticas Invasoras: family Colubridae (scope: Canary Islands, Ibiza and Formentera)",
+     "publisher": "Spanish Ministry for the Ecological Transition (MITECO), Real Decreto 1628/2011 and 630/2013",
+     "url": "https://www.miteco.gob.es/es/biodiversidad/temas/conservacion-de-especies/Colubridae_2013_tcm30-69937.pdf"
+    },
+    {
+     "title": "The Balearic Government asks the State to list introduced snakes as invasive alien species on all the Balearic Islands",
+     "publisher": "Govern de les Illes Balears",
+     "year": 2025,
+     "url": "https://caib.es/webgoib/es/w/el-govern-sol%C2%B7licita-a-l-estat-ampliar-la-catalogaci%C3%B3-de-les-serps-introdu%C3%AFdes-com-a-esp%C3%A8cies-ex%C3%B2tiques-invasores-a-totes-les-illes-balears"
+    }
+   ]
+  },
+  {
+   "area": "Sardinia and Pantelleria",
+   "place": "Sardinia and Pantelleria",
+   "status": "introduced",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "unknown",
+   "evidence": "moderate",
+   "text": "The Italian snakes share their genes with snakes from Tunisia and eastern Algeria, so they were most likely brought from North Africa by people.",
+   "src": {
+    "title": "Phylogenetic relationships of the Italian populations of Horseshoe Whip Snake Hemorrhois hippocrepis",
+    "authors": "Faraone et al.",
+    "year": 2020,
+    "publisher": "Acta Herpetologica 15(2)",
+    "url": "https://doi.org/10.13128/A_H-9058"
+   },
+   "note": "Old populations most likely brought from North Africa by people; no source found that documents harm there."
+  }
+ ],
+ "macroprotodon-mauritanicus": [
+  {
+   "area": "Mallorca and Menorca",
+   "place": "Mallorca and Menorca",
+   "status": "introduced",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "unknown",
+   "evidence": "moderate",
+   "when": "in antiquity",
+   "text": "Probably brought from North Africa in antiquity (possibly Roman times); long-established on Mallorca and Menorca.",
+   "src": {
+    "title": "La serp de garriga balear",
+    "publisher": "Enciclopèdia Catalana: Història Natural dels Països Catalans",
+    "url": "https://www.enciclopedia.cat/historia-natural-dels-paisos-catalans/la-serp-de-garriga-balear"
+   },
+   "note": "Long-established, probably since antiquity. Not listed as invasive: the Balearic Government treats it as one of the islands' native snakes.",
+   "more_sources": [
+    {
+     "title": "The Balearic Government asks the State to list introduced snakes as invasive alien species on all the Balearic Islands",
+     "publisher": "Govern de les Illes Balears",
+     "year": 2025,
+     "url": "https://caib.es/webgoib/es/w/el-govern-sol%C2%B7licita-a-l-estat-ampliar-la-catalogaci%C3%B3-de-les-serps-introdu%C3%AFdes-com-a-esp%C3%A8cies-ex%C3%B2tiques-invasores-a-totes-les-illes-balears"
+    }
+   ]
+  }
+ ],
+ "natrix-maura": [
+  {
+   "area": "Mallorca and Menorca",
+   "place": "Mallorca and Menorca",
+   "status": "introduced",
+   "origin": "introduced",
+   "establishment": "established",
+   "invasive": "unknown",
+   "evidence": "moderate",
+   "when": "in antiquity",
+   "text": "Brought to Mallorca and Menorca by people; genetic work points to an origin in south-eastern France around Roman times. On Mallorca it preys on the rare Mallorcan midwife toad.",
+   "src": {
+    "title": "Introduced alien or persecuted native? Resolving the origin of the viperine snake (Natrix maura) on Mallorca",
+    "authors": "Guicking et al.",
+    "year": 2006,
+    "publisher": "Biodiversity and Conservation",
+    "url": "https://heibib.ub.uni-heidelberg.de/search/Record/1549889672/Details"
+   },
+   "note": "Genetic work points to people bringing it in antiquity, and it preys on the rare Mallorcan midwife toad, but it is not listed as invasive: the Balearic Government treats it as one of the islands' native snakes.",
+   "more_sources": [
+    {
+     "title": "The Balearic Government asks the State to list introduced snakes as invasive alien species on all the Balearic Islands",
+     "publisher": "Govern de les Illes Balears",
+     "year": 2025,
+     "url": "https://caib.es/webgoib/es/w/el-govern-sol%C2%B7licita-a-l-estat-ampliar-la-catalogaci%C3%B3-de-les-serps-introdu%C3%AFdes-com-a-esp%C3%A8cies-ex%C3%B2tiques-invasores-a-totes-les-illes-balears"
+    }
+   ]
+  }
+ ]
 }

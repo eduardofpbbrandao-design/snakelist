@@ -507,3 +507,5 @@ body.sp-fg .sp-sec p,body.sp-fg .sp-sec .sp-rcg,body.sp-fg .sp-sec .sp-sim,body.
 @media (min-width:900px){html.sl-ts-up body.sp-fg .fg-hero .sp-photo figcaption{max-width:min(340px,calc(100% - 24px))}}
 
 .sp-mapbar{flex-wrap:nowrap;align-items:flex-start}.sp-mapbar .sp-legend{flex:1 1 auto;min-width:0}.sp-mapbar .sp-all{flex:none}@media (max-width:640px){.sp-mapbar{flex-wrap:wrap}.sp-mapbar .sp-legend{order:2;flex-basis:100%}.sp-mapbar .sp-all{order:1}}
+
+.sp-istat{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:8px}.sp-istat li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);overflow-wrap:anywhere}.sp-istat .sp-ip{font-weight:700}.sp-istat .sp-iw{display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 2px}.sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}
