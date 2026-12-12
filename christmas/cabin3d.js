@@ -41,7 +41,7 @@ export function create(T, host, O) {
   function showOut(on) {
     OUT.visible = on; viewPlanes.forEach((v) => { v.visible = !on; }); extLights.forEach((l) => { l.intensity = on ? l.userData.i : 0; });
     if (!key) return;
-    ROOM.updateMatrixWorld(true); lightRoles(on);
+    ROOM.updateMatrixWorld(true); lightRoles(on ? 1 : 0);
     if (on) {
       key.position.set(-6, 11, 12); key.target.position.set(0, 0, 0); key.color.set(DAY ? 0xfff4e4 : 0x96aef6); key.intensity = DAY ? 3.6 : 1.2;   // (v7.02) the moon (or sun) alone
       hemi.color.set(DAY ? 0xcfe0ff : 0x6c84c4); hemi.groundColor.set(DAY ? 0xb8c4d8 : 0x2a3350); hemi.intensity = DAY ? 1.3 : .75; amb.intensity = DAY ? .3 : .12;
@@ -1768,13 +1768,18 @@ export function create(T, host, O) {
     [() => treeLight, { c: 0xffa050, i: 6, d: 5, k: 1.6, p: [-2.9, 1.6, RD + 1.4] }],
     [() => fill, { c: 0xffa050, i: 6, d: 5, k: 1.6, p: [2.9, 1.6, RD + 1.4] }]
   ];
-  function lightRoles(out) {
+  // k = 1: the outdoor parts, 0: the indoor ones; in between (the walk up to the door) they blend, so the room seen
+  // through the opening door is already warmly lit and nothing pops when we step in
+  const _lc = new T.Color(), _lv = new T.Vector3();
+  function lightRoles(k) {
+    k = +k;
     LIGHT_ROLES.forEach(([get, o]) => {
       const l = get(); if (!l) return;
       if (!l.userData.in) l.userData.in = { c: l.color.getHex(), i: l.intensity, d: l.distance, k: l.decay, p: l.position.clone() };
-      const v = out ? o : l.userData.in;
-      l.color.set(v.c); l.intensity = v.i; l.distance = v.d; l.decay = v.k;
-      if (out) { l.position.set(...v.p); l.parent.worldToLocal(l.position); } else l.position.copy(v.p);
+      const v = l.userData.in;
+      _lv.set(...o.p); l.parent.worldToLocal(_lv);
+      l.color.set(v.c).lerp(_lc.set(o.c), k); l.intensity = lerp(v.i, o.i, k); l.distance = lerp(v.d, o.d, k); l.decay = lerp(v.k, o.k, k);
+      l.position.copy(v.p).lerp(_lv, k);
     });
   }
 
@@ -1792,7 +1797,7 @@ export function create(T, host, O) {
 
   /* ---------------- the camera: viewing spots, smooth moves, gentle look-around ---------------- */
   const VIEWS = {
-    main:      { p: [.55, 2.05, 3.35], t: [-.35, 1.38, -2.6], fov: 50, wide: [-1.2, 1.45, -2.2] },
+    main:      { p: [.55, 2.05, 3.35], t: [-.35, 1.38, -2.6], fov: 52, wide: [-1.2, 1.45, -2.2] },
     tree:      { p: [-1.15, 1.85, .95], t: [-2.6, 1.65, -2.25], fov: 50 },
     fire:      { p: [1.75, 1.55, .9], t: [2.35, 1.35, -3.6], fov: 50 },
     stockings: { p: [2.0, 1.65, -1.1], t: [2.35, 1.4, -3.6], fov: 48 },
@@ -1884,6 +1889,7 @@ export function create(T, host, O) {
       cam.fov = lerp(tween.from.fov, tween.to.fov, e);
       // the door: swings open as you reach the porch
       doorLeaf.rotation.y = -ease(clamp((e - (tween.path.short ? .05 : .28) ) / .27, 0, 1)) * 1.75;
+      if (OUT.visible) lightRoles(clamp((cam.p.z - RD) / 3, 0, 1));   // (v7.02) the lights turn indoor as we near the door
       if (cam.p.z < RD + .2 && OUT.visible) showOut(false);
     } else {
       cam.p.lerpVectors(tween.from.p, tween.to.p, e); cam.t.lerpVectors(tween.from.t, tween.to.t, e); cam.fov = lerp(tween.from.fov, tween.to.fov, e);
@@ -2096,7 +2102,7 @@ export function create(T, host, O) {
     if (!rm) {
       flames.forEach((f, i) => { f.material.uniforms.t.value = t; f.rotation.y = Math.atan2(camera.position.x - (FIRE.x + f.position.x), camera.position.z - (FIRE.z + f.position.z)); void i; });
       if (sparks) sparks.material.uniforms.t.value = t;
-      if (!OUT.visible) fireLight.intensity = 17 + Math.sin(t * 9) * 1.4 + Math.sin(t * 23.7) * .9 + Math.sin(t * 3.1) * 1.2 + (fireLight.userData.boost || 0);
+      if (!OUT.visible || tween) fireLight.intensity = (OUT.visible ? lerp(17, 7, clamp((cam.p.z - RD) / 3, 0, 1)) : 17) + Math.sin(t * 9) * 1.4 + Math.sin(t * 23.7) * .9 + Math.sin(t * 3.1) * 1.2 + (fireLight.userData.boost || 0);
       emberM.color.setRGB(1, .86 + Math.sin(t * 2.3) * .1, .8 + Math.sin(t * 3.7) * .1);
       [snowOut, snowWin, snowWin2].forEach((s) => { s.material.uniforms.t.value = t; });
       bulbMat.uniforms.t.value = t; heroSpark.material.uniforms.t.value = t;
