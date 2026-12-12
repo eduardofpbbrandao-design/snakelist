@@ -1040,3 +1040,19 @@ Rule for this round: classify every component KEEP / POLISH / REDESIGN / SIMPLIF
 | DS5 | Event previews (New Year rebuild in stylized 3D, Anniversary, smaller festivals) + seasonal logos | partly done - New Year was POLISHED, not rebuilt | docs/quality/events-v699.md, docs/evidence/events-v699/ (131 shots); festival-logos 55/0, festivals-2027 176/0, newyear-observatory 59/0. Anniversary preview added (founding date 21 Aug 2026 needs confirming). New Year full rebuild NOT done - ask Eduardo after he sees the preview. |
 | DS6 | Batch 3: species pages (records, facts, photos), main map, mobile, remaining pages, 3D accuracy, performance | to do (after batch 1-2 merge) | |
 | DS7 | (11 Dec) "The hat is flying" - opening-photo Santa hat off the head (on the neck) on Eduardo's phone | fixed in test build v7.00 - live site still has the bug until Eduardo says to publish | Cause: on phones the screen height changes after opening (address bar, WhatsApp in-app browser), the photo moves but keeps its size, so the hat was never re-placed. Fix: tools/christmas/xmas.js also watches the cover box + window resize. Measured hat-to-photo gap while resizing 734/830/640 px: live 66/52/80 px, fixed 69/70/69 px. docs/evidence/hat-float-fix.jpg; xmas-v699 all passed. |
+
+
+## 12 Dec - "Complete professional quality overhaul" round (v7.01+; preview only unless Eduardo says publish)
+
+| # | Request | Status | Evidence |
+|---|---|---|---|
+| CQ1 | AdSense script ca-pub-6843547279108765 in the page head, no duplicates, deployed | done - LIVE on snakelist.com (main 86c3b472d) | Live page contains the script exactly once (checked with curl after the Pages deploy); ads.txt lists pub-6843547279108765 next to the existing pub-0736553562389933. Placed after the consent defaults. |
+| CQ2 | Species-page map: Show states / See cities buttons must stay in place (not pushed under the "Lighter..." key) | done in test build v7.01 | build_species.py MAPBAR_CSS. Corn snake page: before - buttons moved 49 px down on phone and See cities jumped to another row on desktop; after - same y on 1366/820/390 px. |
+| CQ3 | "SnakeList takes too long to refresh" + performance root causes | in progress (perf helper) | Live 12 Dec: desktop refresh DCL 2.0-2.5 s with only 15 KB downloaded (time is parsing/running the 14 MB page); phone first load DCL 14.4 s at 4x CPU. |
+| CQ4 | Sightings integration (status table, add form, journal, community, iNat separation, one map, triangle) + main map review | in progress (sightmap helper) | |
+| CQ5 | Cabin rebuild: composition, materials, cabin snake, star fit, smooth entrance, performance | in progress (cabin helper) | |
+| CQ6 | Santa hats rebuilt from scratch + Christmas look site-wide | in progress (xmas helper) | |
+| CQ7 | Video remade again (v4): licensed music, cinematic captures, little/no Cabin | in progress (video helper) | |
+| CQ8 | Every page individually inspected + design system (Batch 3: colours, buttons, filters, panels, navigation, species pages, empty/complicated pages) | to do after batch 1-2 | |
+| CQ9 | 3D scientific accuracy system (colours, patterns, anatomy, sizes, habitats, review tracking) (Batch 4) | to do | |
+| CQ10 | Events, logos, achievements, settings, useful features, Favourites/Following/Seen/Want overlap (Batch 5) | to do | |
