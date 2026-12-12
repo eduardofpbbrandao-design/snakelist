@@ -669,7 +669,13 @@ window.SL_QUICK_REOPEN = (function () {
   if (window.SL_START_TEST === "opening") return false;
   if (window.SL_START_FROM === "photo" && !/[?&]opening=/.test(location.search)) return true;
   try { var n = performance.getEntriesByType("navigation")[0]; if (!n || n.type !== "reload" || /[?&](sp|map|f|hab|type|fam|q)=/.test(location.search)) return false;
-    var t = +sessionStorage.getItem("sl-opening-at") || 0; return t > 0 && Date.now() - t < 60000; } catch (e) { return false; }
+    // v7.02 (Eduardo, 12 Dec: "snakelist takes too long to refresh"): a refresh within half an hour of the last time SnakeList opened
+    // in this tab (not just within a minute) opens straight on the photo - the opening played a few seconds on every refresh before
+    // the list could be used. Each such refresh counts as an opening, so refreshing again and again never brings it back; leaving the
+    // tab alone for half an hour, a new tab, or Settings > Display > When SnakeList opens > Test still plays it.
+    var t = +sessionStorage.getItem("sl-opening-at") || 0, q = t > 0 && Date.now() - t < 30 * 60000;
+    if (q) sessionStorage.setItem("sl-opening-at", String(Date.now()));
+    return q; } catch (e) { return false; }
 })();
 window.SL_CAME_BACK = (function () {
   try {
@@ -6485,7 +6491,13 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       if (window.SL_CINE && lockOn) { window.SL_CINE.start({ unhideLater: unhideLater, end: function () { done = true; } }); return; }
       // opened from a species page link (?sp= ?map= ?f= ?hab= ?type= ?fam=): no opening, straight there
       if (window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN) {
-        intro.classList.add("intro-gone"); done = true; window.__introDone = true; var rt = intro.closest(".sl-root"); if (rt) rt.classList.remove("intro-on");
+        intro.classList.add("intro-gone"); done = true; window.__introDone = true; var rt = intro.closest(".sl-root");
+        // v7.02 (perf): a refresh straight onto the photo (no link, no Back) draws SnakeList under the photo the same way as after the
+        // opening - once its list has been read (unhideLater). Drawing it at once made every piece of the page that arrived afterwards
+        // lay out the whole half-read list again (the card tags, the Christmas logo, the selects...): seconds of a busy page on a phone.
+        // A scroll on the photo, or the photo going away, still draws it at once (enter / the hero's sync).
+        if (rt && window.SL_QUICK_REOPEN && !window.SL_DEEP_LINK && !window.SL_CAME_BACK) unhideLater();
+        else if (rt) rt.classList.remove("intro-on");
         document.addEventListener("DOMContentLoaded", function () { document.dispatchEvent(new Event("sl-intro-done")); });
       } else {
         // v5.73: the opening starts the moment it is on screen. It waits for nothing that has to be downloaded: not the
@@ -15654,7 +15666,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     function look() {
       if (document.hidden) return;
       try {
-        const stage = document.getElementById("globe-stage"), mapOn = !!(stage && stage.offsetParent !== null);
+        // v7.02: the map only shows on the Map tab - asked first, as offsetParent made the browser lay out the whole page every
+        // 2.5 s (while the page was still arriving: a full layout of the half-read list each time, up to half a second)
+        const stage = document.getElementById("globe-stage"), mapOn = document.body.classList.contains("tab-map") && !!(stage && stage.offsetParent !== null);
         if (mapOn) {
           achNote("map");
           if (window.SL_MAP_SAT) achNote("sat");
@@ -16060,7 +16074,12 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   const backNav = !!window.SL_CAME_BACK || !!window.SL_HERO_TESTING;
   const afterTestPhoto = (fn) => { if (!window.SL_HERO_TESTING || window.__heroEntered) return false; const h = document.getElementById("sl-hero"); if (!h || h.hidden) return false;
     document.addEventListener("sl-hero-entered", () => setTimeout(fn, 60), { once: true }); return true; };
-  window.addEventListener("pagehide", () => {
+  // v7.02 (perf, Eduardo 12 Dec: "snakelist takes too long to refresh"): the place is measured at beforeunload, where the page's
+  // layout is still up to date (about 1 ms). By pagehide Chrome has already marked the whole page for a new layout, so measuring
+  // there cost a full layout of the list - about 1 s on a computer, several on a phone - before a refresh (or any link) could start.
+  // pagehide keeps that snapshot; it only measures itself when no beforeunload came just before (iPhone Safari, which has none).
+  let posSnapAt = 0;
+  const savePos = () => {
     try {
       const prev = JSON.parse(sessionStorage.getItem("sl-list-pos") || "null") || {};
       // the list's place is only measured while the list is on screen; the tab always
@@ -16077,7 +16096,9 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
         newSpOnly, hasPhotoOnly, mineNotSeen, consFilters, originFilter, lenMin, lenMax, lenUnknown };
       sessionStorage.setItem("sl-list-pos", JSON.stringify(pos));
     } catch (err) {}
-  });
+  };
+  window.addEventListener("beforeunload", () => { savePos(); posSnapAt = Date.now(); });
+  window.addEventListener("pagehide", () => { if (Date.now() - posSnapAt > 3000) savePos(); posSnapAt = 0; });
   // coming back: the search and filters you had, then the tab you were on (a list tab's place is restored by refresh() below)
   if (backNav) try {
     const s = JSON.parse(sessionStorage.getItem("sl-list-pos") || "null");
@@ -33291,9 +33312,12 @@ window.SL_welcome = function (u, back) {
     var c = $("bm-corner"), h = $("bm-home"); if (!c) return;
     var guide = $("tab-guide"), home = !!(guide && guide.classList.contains("active")) && !onMap();
     if (!home || sheet.classList.contains("open")) { if (!c.hidden) c.hidden = true; return; } // (nothing measured off the home screen)
+    if (!slRoot || !slRoot.isConnected) slRoot = D.querySelector(".sl-root");
+    // v7.02: while the opening still covers SnakeList it is never wanted - answered before measuring anything (measuring the photo
+    // and the home's button there made the browser restyle and lay out the whole hidden page at DOMContentLoaded)
+    if (slRoot && slRoot.classList.contains("intro-on")) { if (!c.hidden) c.hidden = true; return; }
     var hero = $("sl-hero"), heroOn = hero && !hero.hidden && hero.getBoundingClientRect().bottom > 40; // (the photo at the top still on screen)
     var gone = h && h.getBoundingClientRect().bottom < 0;
-    if (!slRoot || !slRoot.isConnected) slRoot = D.querySelector(".sl-root");
     var want = home && !heroOn && !!gone && !(slRoot && slRoot.classList.contains("intro-on")) && !sheet.classList.contains("open");
     // v6.68: never over something you use - the checklist's search box (and its clear x), a filter, a button - that scrolled
     // under the corner (on a phone the search bar sat right under it): it steps aside until that has scrolled on
@@ -33310,7 +33334,10 @@ window.SL_welcome = function (u, back) {
   function reread() { if (sheet.classList.contains("open")) paint(); }
   window.addEventListener("sl-kv-synced", reread); D.addEventListener("sl-account-switch", function () { setTimeout(reread, 0); });
   window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === CKKEY) reread(); });
-  function init() { mapBtn(); homeBtns(); syncButtons(); }
+  // v7.02 (perf): the corner button is first looked at in the next frame (soon), not inside DOMContentLoaded: measuring there made
+  // the browser work out the whole page's styles and layout in the middle of everyone else's DOMContentLoaded work (up to 1.3 s on a
+  // phone after a refresh) and then once more for the frame; in the frame it is measured on the layout the frame makes anyway
+  function init() { mapBtn(); homeBtns(); soon(); }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
   setTimeout(init, 1500); // (the map's column is filled by other scripts too)
   window.SL_BOOKMARKS = { open: open, close: close, list: function (k) { return load(k || "map"); }, KEY: KEY, CKKEY: CKKEY, MAX: MAX, hint: showHint, tab: function () { return kind; } };
@@ -34845,9 +34872,11 @@ function enhance(sel){
 }
 function scan(root){[].forEach.call((root||document).querySelectorAll('select'),enhance)}
 /* v6.16: only once SnakeList is drawn - doing it under the opening made the browser restyle the whole hidden page, so the photo wall froze for seconds */
-var later=function(){if(window.SL_WHEN_DRAWN)window.SL_WHEN_DRAWN(function(){scan()});else scan();};
+var scanned=0,later=function(){if(window.SL_WHEN_DRAWN)window.SL_WHEN_DRAWN(function(){scanned=1;scan()});else{scanned=1;scan();}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
-if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.nodeType!==1)return;if(nd.tagName==='SELECT')enhance(nd);else if(nd.querySelector&&nd.querySelector('select'))scan(nd)})})}).observe(document.documentElement,{childList:true,subtree:true});
+/* v7.02 (perf): selects added before that first scan wait for it (it finds every select in the page) - enhancing each one as the page
+   arrived measured its style, which restyled and laid out the whole half-read page each time (up to a second, on a refresh) */
+if(window.MutationObserver)new MutationObserver(function(ms){if(!scanned)return;ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.nodeType!==1)return;if(nd.tagName==='SELECT')enhance(nd);else if(nd.querySelector&&nd.querySelector('select'))scan(nd)})})}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
 </script>
@@ -36325,9 +36354,18 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function states() {
     MIRROR.forEach(function (c) { bar.classList.toggle("mx-" + c, stage.classList.contains(c)); });
     syncPlain();
-    // a group with none of its buttons showing (the Heatmap style hides Filter's) goes, caption and divider too
+    groups();
+  }
+  // a group with none of its buttons showing (the Heatmap style hides Filter's) goes, caption and divider too
+  // v7.02: only looked at while the Map tab is showing (and once when it opens): asking each button's computed style restyled the
+  // whole page - up to 1.5 s on a phone while SnakeList was loading on the checklist, with the map not even on screen
+  var groupsDue = false;
+  function groups() {
+    if (!D.body.classList.contains("tab-map")) { groupsDue = true; return; }
+    groupsDue = false;
     [].forEach.call(bar.querySelectorAll(".mx-g"), function (g) { var any = [].some.call(g.querySelectorAll(".mx-b"), function (b) { return !b.hidden && getComputedStyle(b).display !== "none"; }); if (g.hidden === any) g.hidden = !any; });
   }
+  if (window.MutationObserver) new MutationObserver(function () { if (groupsDue && D.body.classList.contains("tab-map")) groups(); }).observe(D.body, { attributes: true, attributeFilter: ["class"] });
   // no hover tooltips on the map: a title becomes the button's description for screen readers (once, as they're set)
   function untitle(n) {
     if (!n || n.nodeType !== 1 || !n.hasAttribute("title")) return;

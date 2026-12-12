@@ -1,0 +1,3 @@
+{"what": "time spent in SnakeList's own beforeunload + pagehide handlers when a refresh leaves the page (desktop 1366x860, no throttling, machine load ~15); tools/perf/unload-cost.js",
+ "before (v7.01, :9291)": [{"beforeunload":0,"pagehide":620},{"beforeunload":0,"pagehide":919},{"beforeunload":0,"pagehide":926}],
+ "after (this branch, :9201)": [{"beforeunload":35,"pagehide":0},{"beforeunload":13,"pagehide":0},{"beforeunload":73,"pagehide":0}]}
