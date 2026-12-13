@@ -1309,9 +1309,9 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
             src = os.path.join(ROOT, "sightings", "music", r["track"]["file"])
             # (v7.05 release: re-encoded to 32 kbps mono for this copy only - the whole copy must stay under 250 MB)
             try:
-                raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-ac", "1", "-b:a", "32k", "-f", "mp3", "-"], capture_output=True, check=True).stdout
-            except Exception:
-                raw = open(src, "rb").read()
+                raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", src, "-ac", "1", "-b:a", "32k", "-f", "mp3", "-"], capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
+            except Exception as e:
+                print("music: could not re-encode", r["track"]["file"], e); raw = open(src, "rb").read()
             r["track"]["data"] = "data:audio/mpeg;base64," + base64.b64encode(raw).decode("ascii")
         put("sightings/music/music.json", data=json.dumps(md, ensure_ascii=False, separators=(",", ":")))
     # v7.04 feat1: Snake vs Snake + the Snake ID Challenge (script#sl-feat1-boot loads features/<name>.js + .css when first used)
