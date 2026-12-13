@@ -39,7 +39,7 @@ Artifact tool's `files` maps ({published path: source path}), at most 250 files 
     left) and a row in the Previews panel open a player (poster, controls, close, "Private preview - not published").
     It never autoplays and does not touch the real opening. The website and the repo never get the video.
 """
-import base64, io, json, os, re, shutil, sys, time, urllib.request
+import base64, io, subprocess, json, os, re, shutil, sys, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1306,8 +1306,13 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     if os.path.isfile(mj):
         md = json.load(open(mj, encoding="utf-8"))
         for r in md["regions"]:
-            with open(os.path.join(ROOT, "sightings", "music", r["track"]["file"]), "rb") as fh:
-                r["track"]["data"] = "data:audio/mpeg;base64," + base64.b64encode(fh.read()).decode("ascii")
+            src = os.path.join(ROOT, "sightings", "music", r["track"]["file"])
+            # (v7.05 release: re-encoded to 32 kbps mono for this copy only - the whole copy must stay under 250 MB)
+            try:
+                raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-ac", "1", "-b:a", "32k", "-f", "mp3", "-"], capture_output=True, check=True).stdout
+            except Exception:
+                raw = open(src, "rb").read()
+            r["track"]["data"] = "data:audio/mpeg;base64," + base64.b64encode(raw).decode("ascii")
         put("sightings/music/music.json", data=json.dumps(md, ensure_ascii=False, separators=(",", ":")))
     # v7.04 feat1: Snake vs Snake + the Snake ID Challenge (script#sl-feat1-boot loads features/<name>.js + .css when first used)
     # and the small data files they read (species-info and ranges come from the shards above)
