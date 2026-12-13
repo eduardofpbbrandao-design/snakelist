@@ -1,12 +1,10 @@
 <title>SnakeList</title>
 <script id="sl-fstyle-early">
-// v7.05 filter design options (preview only): ?filterstyle=a|b|c shows option A/B/C and remembers it on this device
-// (localStorage sl-filterstyle); ?filterstyle=off goes back to the normal look. Nothing changes without it.
+// v7.05: Eduardo chose filter design B "Modern Wildlife" (13 Dec 2026) - it is now the look for everyone.
+// (?filterstyle=off shows the old look once, for comparing; nothing is remembered.)
 (function () { try {
-  var m = /[?&]filterstyle=([a-z]+)/i.exec(location.search), v = null, K = "sl-filterstyle";
-  if (m) { v = m[1].toLowerCase(); if (!/^[abc]$/.test(v)) { try { localStorage.removeItem(K); } catch (e) {} v = null; } else { try { localStorage.setItem(K, v); } catch (e) {} } }
-  else { try { v = localStorage.getItem(K); } catch (e) {} if (!/^[abc]$/.test(v || "")) v = null; }
-  if (v) document.documentElement.setAttribute("data-sl-fstyle", v);
+  if (!/[?&]filterstyle=off/i.test(location.search)) document.documentElement.setAttribute("data-sl-fstyle", "b");
+  try { localStorage.removeItem("sl-filterstyle"); } catch (e) {}
 } catch (e) {} })();
 </script>
 <script id="sl-slowconn-js">
