@@ -1350,7 +1350,6 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
             put("vp/snakelist-video-poster.jpg", src=video_poster)
             vp["poster"] = "vp/snakelist-video-poster.jpg"
         try:
-            import subprocess
             d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video_preview],
                                      capture_output=True, text=True).stdout.strip())
             vp["meta"] = "%d:%02d &middot; %.1f MB" % (int(round(d)) // 60, int(round(d)) % 60, vb / 1e6)
