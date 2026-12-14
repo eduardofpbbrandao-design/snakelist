@@ -1199,3 +1199,15 @@ Eduardo: "Only mark a task VERIFIED after confirming its actual behavior and vis
 | V706B-2 | "DO NOT GIVE PYTHONS VIPER FANGS. DO NOT GIVE REAR-FANGED SPECIES FRONT FANGS" | TESTED - NOT DEPLOYED: pythons/boas/colubrids have 0 fang meshes; boomslang rear grooved fangs under the eye (0.34 head lengths), Boiga behind the eye (0.53); vipers' fangs rotate (fold back when shut), elapid fangs fixed; Atractaspis side stab; pythons have premaxillary teeth, boas not; blind snakes teeth on one jaw; Dasypeltis 3 tiny teeth | tests/viewer3d-bite-v706.mjs; cmp-*.jpg |
 | V706B-3 | "Do not use the same mouth model or biting animation for every snake" + a "See bite" action | TESTED - NOT DEPLOYED: See bite button with 8 different bites, back to rest, then a dental view (Show teeth, Show fangs only where there are fangs, Labels incl. palatine/pterygoid/glottis/tongue sheath/quadrate, explanation, Danger to humans link to #danger). Open mouth unchanged | strip-*.jpg; phone-*.jpg |
 | V706B-4 | Performance | TESTED: rest view unchanged; open mouth at most +10 draw calls / +15k triangles; models.json +5 KB gzip | docs/quality/3dbite-v706.md |
+## v7.06 3D accuracy (helper "3d-accuracy", 14 Dec 2026) - TESTED - NOT DEPLOYED
+Eduardo: "I WANT SCIENTIFICALLY ACCURATE 3D SNAKES, NOT GENERIC MODELS THAT SIMPLY LOOK LIKE SNAKES." Write-up: docs/quality/3dacc-v706.md; evidence: docs/evidence/3dacc-v706/ (12 sheets).
+- ACC706-1 heat pits by rule (loreal pit on every Crotalinae genus only; labial pits only where real; fixed Cryptelytrops honsonensis) - TESTED - NOT DEPLOYED (tests/viewer3d-acc-v706.mjs; sheet 08)
+- ACC706-2 hood only on Naja/Ophiophagus/Hemachatus/Aspidelaps/Pseudohaje (Walterinnesia lost its raised hood) - TESTED - NOT DEPLOYED (sheet 02; browser test)
+- ACC706-3 horns added to 12 horned species (nasal, supraocular, rostral) - TESTED - NOT DEPLOYED (sheet 06)
+- ACC706-4 eyes: iris/pupil fixed for 10 species (Azemiops x2 pupil, king cobra, eastern brown, coastal taipan, green mamba, reticulated python, common krait, 2 coral snakes); eyes on top for anaconda and Peringuey's adder - TESTED - NOT DEPLOYED (sheets 07, 08)
+- ACC706-5 keeled/smooth fixed (boomslang, Tropidechis keeled; Azemiops smooth) - TESTED - NOT DEPLOYED (offline test)
+- ACC706-6 green mambas (3) on branches - TESTED - NOT DEPLOYED (sheet 03)
+- ACC706-7 sidewinding for Cerastes (4), Bitis peringueyi, Crotalus cerastes only - TESTED - NOT DEPLOYED (sheet 09; browser test: lift 3.4 body radii, contacts move 0.11x the lifted parts)
+- ACC706-8 rectilinear creeping for 13 heavy species; idle rattle for rattlesnakes only - TESTED - NOT DEPLOYED (sheet 10)
+- ACC706-9 "one-finger touch orbits" failure in tests/viewer3d.js: viewer was correct (real touch on 390 px rotates, no scroll; sheet 12), test read the angle before the camera followed - test fixed - TESTED - NOT DEPLOYED
+- ACC706-10 review table: 44 species reviewed one by one (was 21) with an accuracy record (eyes, pits, head scales, scales, body, pattern, habitat, movement, refs, confidence); the other ~4,060 living species remain "approximate" - TESTED - NOT DEPLOYED

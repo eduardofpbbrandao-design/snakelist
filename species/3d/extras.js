@@ -1948,8 +1948,9 @@ export function create(V) {
     const p0 = rig && rig.active && !show && !(anat && anat.on) ? rig.cur() : null; // (whatever it was doing - a turn of the head - it eases out of)
     idleStop(); if (show) stopShow(); if (anat && anat.on) anat.set(false, true); ensureRig(); if (!rig) return;
     const R = rig, info = V.info, F = info.F, L = F.L, N = R.N, Hl = F.Hl, dx = R.dx, S3 = R.S3, Lr = S3[N - 1];
-    const stout = !!(P.body && P.body.ld && P.body.ld < 11.5); // only the heaviest (Gaboon viper, puff adders) creep in a straight line
+    const stout = !!(P.body && P.body.ld && P.body.ld < 11.5) || P.loco === 'rectilinear'; // only the heaviest (Gaboon viper, puff adders) creep in a straight line (v7.06 ACCURACY: and the heavy vipers and boids of viewer.js V706_RECTI)
     const circ = info.tree && info.tree.userData.circuit, sea = !!(P.scene && P.scene.kind === 'sea');
+    if (P.loco === 'sidewind' && !circ && !sea) { startSidewind(p0); return; } // v7.06 ACCURACY: the three dune vipers sidewind
     // how far the centre line is above what the belly rests on, and the head held up a little as it goes
     const off = new Float32Array(N), lift = new Float32Array(N);
     for (let i = 0; i < N; i++) { const x = i * dx; off[i] = F.Hh(x) * F.bf; lift[i] = 0; } // (v6.68: the head no longer rises as it sets off and drops as it stops - it slides along the ground)
@@ -2091,7 +2092,7 @@ export function create(V) {
   // sideways or jumps; its speed eases smoothly from what it had to nothing. Slither again sets off from there; Reset,
   // See it eat and the other buttons let it slither home first, as before.
   function parkSlither() {
-    const S = slither; if (!S || S.circ || S.ret || S.park || S.parked || V.reduce() || !rig) return false;
+    const S = slither; if (!S || S.circ || S.side || S.ret || S.park || S.parked || V.reduce() || !rig) return false; // (v7.06: a sidewinder winds back instead)
     const R = rig, F = V.info.F, L = F.L, N = R.N, Lr = R.S3[N - 1], tr = S.tr, up = V3(0, 1, 0), c = V.info.center;
     const o = tr.at(S.h, [0, 0, 0, 0, 0, 0, 0]), H = V3(o[0], o[1], o[2]), hd = tr.dir(S.h, L * 0.02, true);
     const az = V.controls.st.az, toCam = V3(Math.sin(az), 0, Math.cos(az));
@@ -2139,7 +2140,78 @@ export function create(V) {
     bSlither.setAttribute('aria-pressed', 'true'); bSlither.textContent = 'Stop slithering'; tip.hidden = false;
     V.kick();
   }
+  // ===== v7.06 ACCURACY: sidewinding (Cerastes, Peringuey's adder, the sidewinder Crotalus cerastes - viewer.js V706_SIDEWIND)
+  // Sidewinding as described for these vipers (e.g. Marvi et al. 2014, Science 346: 224-229; Jayne 1986, Copeia 1986: 915-927):
+  // the body is thrown into lifted waves; only two or three short stretches touch the sand at a time, and those stay put
+  // (static contact), so the snake moves sideways and leaves separate, parallel tracks. Built here as a travelling wave:
+  // across the line it lies along the body sits A*sin(k*s - phi) to one side, lifted h*(1 - cos(k*s - phi))/2 off the
+  // sand, and the whole wave line moves sideways by A*phi - which is exactly the speed that keeps the touching parts
+  // (cos = 1) still on the sand. Each step keeps its length (the line along the body is shortened where the body swings
+  // across or rises). Pressed again it winds back the same way to where it lay and eases into its resting pose.
+  function sidePose(S, phi, out) {
+    const R = rig, N = R.N, S3 = R.S3, k = S.k, A = S.A, h = S.h, u = S.u, w = S.w, o = S.o;
+    let uc = 0; const us = S.us || (S.us = new Float32Array(N));
+    for (let i = 0; i < N; i++) {
+      if (i > 0) { const ds = S3[i] - S3[i - 1], th = k * (S3[i] - ds * 0.5) - phi, dl = A * k * Math.cos(th), dy = 0.5 * h * k * Math.sin(th) * S.env[i]; uc += ds * Math.sqrt(Math.max(0.08, 1 - dl * dl - dy * dy)); }
+      us[i] = uc;
+    }
+    const mid = us[N - 1] * 0.5, gy = S.gy;
+    for (let i = 0; i < N; i++) {
+      const th = k * S3[i] - phi, lat = A * (Math.sin(th) + phi), lift = h * 0.5 * (1 - Math.cos(th)) * S.env[i], a = us[i] - mid;
+      const x = o.x + u.x * a + w.x * lat, z = o.z + u.z * a + w.z * lat;
+      out[i * 3] = x; out[i * 3 + 2] = z; out[i * 3 + 1] = gy(x, z) + S.off[i] + lift;
+    }
+    return out;
+  }
+  function startSidewind(p0) {
+    const R = rig, info = V.info, F = info.F, L = F.L, N = R.N, dx = R.dx;
+    const az = V.controls.st.az, rx = Math.cos(az), rz = -Math.sin(az), fx0 = Math.sin(az), fz0 = Math.cos(az), q = 0.62;
+    // the body lies diagonally across the view and travels away from you and back (sideways to its own length)
+    const u = V3(rx * Math.cos(q) + fx0 * Math.sin(q), 0, rz * Math.cos(q) + fz0 * Math.sin(q)).normalize(), w = V3(-u.z, 0, u.x);
+    if (w.x * fx0 + w.z * fz0 > 0) w.negate();
+    const lam = L * 0.55, k = TAU / lam, A = 0.72 / k, h = Math.max(F.w0 * 3.2, L * 0.02), Dmax = L * 0.85;
+    const off = new Float32Array(N), env = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const x = i * dx; off[i] = F.Hh(x) * F.bf; env[i] = lerp(0.35, 1, sstep(0, L * 0.12, x)) * (1 - 0.5 * sstep(L * 0.9, L, x)); } // (head and neck lifted less: placed down first, as the wave starts there)
+    const o = info.center.clone();
+    // the sand under the whole sweep, sampled once (a grid along the body and across its path), bilinear in between
+    const nu = 26, nw = 18, ua = L * 0.75, wa0 = -A * 1.5, wa1 = Dmax + A * 1.5, pts = [];
+    for (let j = 0; j < nw; j++) for (let i2 = 0; i2 < nu; i2++) { const a = -ua + (2 * ua * i2) / (nu - 1), b = wa0 + ((wa1 - wa0) * j) / (nw - 1); pts.push([o.x + u.x * a + w.x * b, o.z + u.z * a + w.z * b]); }
+    const G = groundYAt(pts);
+    const gy = (x, z) => { const a = (x - o.x) * u.x + (z - o.z) * u.z, b = (x - o.x) * w.x + (z - o.z) * w.z, fi = clamp(((a + ua) / (2 * ua)) * (nu - 1), 0, nu - 1.001), fj = clamp(((b - wa0) / (wa1 - wa0)) * (nw - 1), 0, nw - 1.001), i0 = fi | 0, j0 = fj | 0, ti = fi - i0, tj = fj - j0, g = (ii, jj) => G[jj * nu + ii];
+      return lerp(lerp(g(i0, j0), g(i0 + 1, j0), ti), lerp(g(i0, j0 + 1), g(i0 + 1, j0 + 1), ti), tj); };
+    const S = { side: true, u, w, o, k, A, h, off, env, gy, phi: 0, phiMax: Dmax / A, ph: 'in', t0: now(), tl: now(), ret: false, pose: new Float32Array(N * 3), w0: 2 * Math.PI / 1.05 * reduceK() };
+    const start = sidePose(S, 0, new Float32Array(N * 3));
+    S.p0 = p0 || R.rest(); S.A0 = R.ang3(S.p0); S.start = start; S.A1 = R.ang3(start);
+    S.undo = clearProps(pts.filter((_, n) => n % 2 === 0), F.w0 * 4);
+    { const st = V.controls.st, g = st.goal || st, need = (L * 0.36 + F.w0 * 4) / Math.tan(Math.min(info.hf, info.vf)) + info.hMax; fx.reach = Dmax + L * 0.5; if (need > g.d) fx.zoomOut = Math.max(1, need * 1.05 / info.dMax); }
+    slither = S;
+    bSlither.setAttribute('aria-pressed', 'true'); bSlither.textContent = 'Stop slithering';
+    tip.hidden = false; tip.textContent = 'Sidewinding: the body is thrown sideways in lifted waves. Only two or three short parts touch the sand at a time and they do not slide, so it leaves separate parallel tracks. Only a few desert snakes move like this.';
+    V.kick();
+  }
+  function stepSidewind(S) {
+    const R = rig, N = R.N, tn = now(), dt = clamp((tn - S.tl) / 1000, 0, 0.1), t = (tn - S.t0) / 1000; S.tl = tn;
+    if (S.ph === 'in') { // from where it lay into the first wave (turning and climbing angles blended: no stretching)
+      const e = ease(t / 1.1); R.setPose(R.blend3(S.p0, S.A0, S.start, S.A1, e, R.N >> 1)); R.apply();
+      if (e >= 1) { S.ph = 'go'; S.dir = 1; S.v = 0; } return true;
+    }
+    if (S.ph === 'home') { // back on its starting line: eases into its resting pose
+      const e = ease((tn - S.tH) / 1100); if (e >= 1) { endSlither(S); return false; }
+      R.setPose(R.blend3(S.start, S.A1, R.rest(), R.ang3(R.rest()), e, R.N >> 1)); R.apply(); return true;
+    }
+    // out to phiMax and back to 0 (back early when stopped); the wave's speed eases in and out at each end
+    if (S.ret) S.dir = -1;
+    const goal = S.dir > 0 ? S.phiMax : 0, rem = Math.abs(goal - S.phi), vmax = S.w0 * (S.ret ? 1.4 : 1), acc = vmax / 0.7;
+    S.v = Math.min(S.v + acc * dt, vmax, Math.sqrt(2 * acc * rem) + vmax * 0.03);
+    S.phi += S.dir * Math.min(rem, S.v * dt);
+    if (Math.abs(goal - S.phi) < 1e-6) { if (S.dir < 0 && S.ret) { S.phi = 0; S.ph = 'home'; S.tH = tn; } else { S.dir = -S.dir; S.v = 0; } }
+    R.setPose(sidePose(S, S.phi, S.pose)); R.apply();
+    { const f = (t % 3.1) / 0.8; flick(f < 1 && !S.ret ? f : 0); }
+    return true;
+  }
+  // ===== end v7.06 ACCURACY =====
   function stepSlither() {
+    if (slither.side) return stepSidewind(slither); // v7.06 ACCURACY
     const S = slither, R = rig, N = R.N, L = R.L, S3 = R.S3, tn = now(), t = (tn - S.t0) / 1000, dt = clamp((tn - S.tl) / 1000, 0, 0.5); S.tl = tn; // (a long hitch moves it on along its path, never off it)
     if (S.circ) { // along the branch and back again (eased at both ends), a pause with a flick of the tongue at the far end
       if (S.ph === 'wait') { S.wait -= dt; S.vel = 0; if (S.wait <= 0) S.ph = S.ret ? 'back' : S.h > S.h0 + 1e-6 ? 'back' : 'out'; }
@@ -2201,6 +2273,7 @@ export function create(V) {
   function stopSlither(soft, then) {
     if (!slither) return;
     const S = slither; bSlither.setAttribute('aria-pressed', 'false'); bSlither.textContent = 'Slither';
+    if (soft && !V.reduce() && S.side) { S.ret = true; if (then) S.then = then; V.kick(); return; } // v7.06 ACCURACY: it winds back to where it lay, then settles
     if (soft && !V.reduce()) { if (!S.ret) { if (!S.circ && (S.park || S.parked)) unpark(S); if (S.circ) { S.ret = true; if (S.ph === 'out') S.hK = Math.min(S.hK, S.h + S.vel * 0.45); else if (S.ph === 'wait') S.wait = Math.min(S.wait, 0.25); } else slitherHomeRoute(S); } if (then) { S.then = then; S.vr = Math.max(S.vr, S.v * 3.2); } V.kick(); return; }
     slither = null; flick(0); if (rig) { rig.bul.fill(1); rig.release(); } tip.hidden = true; if (fx.zoomOut > 1) fx.zoomOut = 1; fx.reach = 0; if (S.undo) S.undo(); if (S.cam0 && !S.keepCam) V.controls.setGoal(S.cam0);
   }
@@ -3224,7 +3297,7 @@ export function create(V) {
   // its head a touch (that bends the body on the CPU, so only at the High detail setting).
   const idle = { next: 0, flickAt: 0, head: null, uB: { value: 0 }, mat: null }; let lightOnly = false;
   function idleSetup() {
-    idle.next = now() + 2500; idle.flickAt = now() + 1500 + Math.random() * 2000; idle.head = null; idle.uB.value = 0; idle.br = null; idle.nFl = 0;
+    idle.next = now() + 2500; idle.flickAt = now() + 1500 + Math.random() * 2000; idle.head = null; idle.rat = null; /* (v7.06 ACCURACY) */ idle.uB.value = 0; idle.br = null; idle.nFl = 0;
     const m = V.extras && V.extras.mat, F = V.info && V.info.F; if (!m || !F || m.userData.slBreath) return;
     const prev = m.onBeforeCompile, L = F.L, amp = F.w0 * 0.03;
     m.onBeforeCompile = function (sh, r) {
@@ -3257,6 +3330,7 @@ export function create(V) {
         idle.flickAt = t + (again ? 250 + Math.random() * 400 : 3500 + Math.random() * 7000); }
     }
     // a slight turn of the head, now and then, on the ground (High detail only)
+    if (V.info && !V.info.tree && !parked && rattleStep(t)) return; // v7.06 ACCURACY: rattlesnakes now and then raise the tail and buzz the rattle (every detail level: a short bend)
     if (V.quality === 'low' || !V.info || V.info.tree || parked) return;
     // (v6.20: no new turn of the head while you are turning the view)
     if (!idle.head && t > idle.next && !(V.controls && V.controls.st.dragging)) { ensureRig(); if (rig) idle.head = { t0: t, yaw: (Math.random() < 0.5 ? -1 : 1) * (0.08 + Math.random() * 0.1), dur: 2600 }; }
@@ -3268,7 +3342,28 @@ export function create(V) {
       R.setPose(R.integrate(th, is, R.rc[is * 3], R.rc[is * 3 + 2], ys)); R.apply(true);
     }
   }
-  function idleStop() { if (idle.flicking) { idle.flicking = false; flick(0); } if (idle.head) { idle.head = null; if (rig) rig.release(); } }
+  function idleStop() { if (idle.flicking) { idle.flicking = false; flick(0); } if (idle.head) { idle.head = null; if (rig) rig.release(); } if (idle.rat && idle.rat.on) { idle.rat = null; if (rig) rig.release(); } } // (v7.06: and a rattle shake)
+  // ===== v7.06 ACCURACY: the rattle (rattlesnakes only - every model with a rattle, P.tail.rattle; the sidewinder too)
+  // A rattlesnake warns by raising its tail and shaking the rattle very fast (tens of shakes a second, faster when warm;
+  // Wikipedia: Rattlesnake). Every 10-20 s at rest the end of the tail lifts and trembles for about
+  // two seconds. No screen can show that many shakes a second, so it trembles at a fast but visible rate with a small sideways
+  // swing. Bent by turning and climbing angles from the vent backwards, so the tail keeps its length and nothing jumps.
+  function rattleStep(t) {
+    if (!(P.tail && P.tail.rattle) || idle.head) { return false; }
+    const r = idle.rat || (idle.rat = { at: t + 6000 + Math.random() * 6000 });
+    if (!r.on) { if (t < r.at || (V.controls && V.controls.st.dragging)) return false; ensureRig(); if (!rig) return false; r.on = true; r.t0 = t; r.dur = 1800 + Math.random() * 500; }
+    const R = rig, N = R.N, u = (t - r.t0) / r.dur;
+    if (u >= 1) { idle.rat = { at: t + 10000 + Math.random() * 10000 }; R.release(); return false; }
+    const rest = r.rest || (r.rest = R.rest()), A = r.A || (r.A = R.ang3(rest)), tl = (P.body && P.body.tail) || 0.08;
+    const iT = Math.max(2, Math.min(N - 8, Math.round(N * (1 - tl * 1.25)))), env = sstep(0, 0.14, u) * (1 - sstep(0.86, 1, u));
+    const pose = rest.slice(), shake = 0.085 * Math.sin((t / 1000) * TAU * 17) * env, up = 0.62 * env;
+    for (let i = iT; i < N - 1; i++) {
+      const k = sstep(iT, iT + (N - 1 - iT) * 0.55, i), yw = A.yw[i] + shake * k, pt = Math.min(1.25, A.pt[i] + up * k), c = Math.cos(pt) * R.s3[i];
+      pose[(i + 1) * 3] = pose[i * 3] + Math.cos(yw) * c; pose[(i + 1) * 3 + 1] = pose[i * 3 + 1] + Math.sin(pt) * R.s3[i]; pose[(i + 1) * 3 + 2] = pose[i * 3 + 2] + Math.sin(yw) * c;
+    }
+    R.setPose(pose); R.apply(true); return true;
+  }
+  // ===== end v7.06 ACCURACY =====
 
   // ================================================================= warm-up (v6.13)
   // Eduardo: "I clicked see it eat button in 3D and it did not load fast for all buttons". While the view sits idle after
@@ -3344,6 +3439,8 @@ export function create(V) {
 
   // ================================================================= frame hooks
   const fx = {
+    rattleNow() { if (!(P.tail && P.tail.rattle)) return false; idle.rat = { at: 0 }; idle.head = null; V.kick(); return true; }, // v7.06 ACCURACY (tests, evidence renders)
+    get sidewinding() { return !!(slither && slither.side); }, // v7.06 ACCURACY (tests)
     onBuild() {
       layout();
       if (anat) anat.reset(); if (sizeLay) sizeLay.end(true); rig = null; anat = anatomyCtl(); sizeLay = sizeLayCtl(); show = null; slither = null; camBlend = null; fx.zoomOut = 1; fx.reach = 0;
@@ -3377,8 +3474,8 @@ export function create(V) {
         else { const e = ease((now() - settle.t0) / 700); if (e >= 1) { settle = null; rig.release(); } else { rig.setPose(rig.blend3(settle.p0, settle.A0, settle.r0, settle.A1, e, rig.N - 1)); rig.apply(); } moving = true; }
       }
       if (camBlend) moving = true;
-      const mv0 = moving; idleStep(); if (idle.flicking || idle.head) moving = true; // (v5.93: a flick or a turn of the head is drawn at the full frame rate)
-      lightOnly = !mv0 && idle.flicking && !idle.head; // (v6.20: only the tongue moves - viewer.js keeps the shadows)
+      const mv0 = moving; idleStep(); if (idle.flicking || idle.head || (idle.rat && idle.rat.on)) moving = true; /* (v7.06: the rattle) */ // (v5.93: a flick or a turn of the head is drawn at the full frame rate)
+      lightOnly = !mv0 && idle.flicking && !idle.head && !(idle.rat && idle.rat.on); // (v6.20: only the tongue moves - viewer.js keeps the shadows)
       if (anat && anat.stepPose()) moving = true, lightOnly = false;
       if (sizeLay && sizeLay.step()) moving = true, lightOnly = false; // v5.74: Size vs person lays the snake out (and coils it back)
       if (rig) rig.sync();
