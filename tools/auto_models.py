@@ -1662,6 +1662,7 @@ def build(cards, lengths, hab_kind, existing, hab_sec=None):
         a["like"] = t  # the living snake it is built like
         out[c["id"]]["auto"] = a
     apply_review_705(existing, out)
+    apply_dentition_706(cards, existing, out)  # v7.06 bite
     return out
 
 
@@ -1678,3 +1679,34 @@ def apply_review_705(existing, out):
         if not prof: continue
         prof["review"] = {k: r[k] for k in ("status", "date", "checked", "limits") if r.get(k)}
 # ===== end v7.05 snakes =====
+
+
+# ===== v7.06 BITE: teeth and fangs (data/dentition.json) =====
+# Every living species' profile gets "dent" ("form|level", e.g. "viper|f"): its dentition type (aglyphous / opisthoglyphous / proteroglyphous /
+# solenoglyphous / special), the form the viewer draws, the level the assignment rests on (species, genus or family) and
+# the rule's id in data/dentition.json (where its note and references are). Species rules first, then genus, then family;
+# a species in none of them falls back to its 3D body plan (level "plan", approximate).
+DENT_PLAN = {"viper": ("solenoglyphous", "viper"), "pitviper": ("solenoglyphous", "viper"), "elapid": ("proteroglyphous", "elapid"),
+             "sea": ("proteroglyphous", "elapid"), "python": ("aglyphous", "boa"), "blind": ("special", "typhlopid"), "colubrid": ("aglyphous", "colubrid")}
+
+
+def dent_of(c, D):
+    sid, g, f = c["id"], c["genus"].lower(), c["family"]
+    if sid in D["species"]: r, lv, k = D["species"][sid], "species", sid
+    elif g in D["genus"]: r, lv, k = D["genus"][g], "genus", g
+    elif f in D["family"]: r, lv, k = D["family"][f], "family", f
+    else:
+        t, fm = DENT_PLAN.get(plan_of(c), DENT_PLAN["colubrid"])
+        return {"type": t, "form": fm, "lv": "plan"}
+    return {"type": r["type"], "form": r["form"], "lv": lv, "rule": k}
+
+
+def apply_dentition_706(cards, existing, out):
+    p = os.path.join(ROOT, "data/dentition.json")
+    if not os.path.exists(p): return
+    D = json.load(open(p, encoding="utf-8"))
+    for c in cards:
+        if c["fossil"]: continue
+        prof = existing.get(c["id"]) or out.get(c["id"])
+        if prof is not None: d = dent_of(c, D); prof["dent"] = d["form"] + "|" + d["lv"][0]  # compact: "form|level" (s species, g genus, f family, p plan); the rule's note and sources are in data/dentition.json
+# ===== end v7.06 BITE =====

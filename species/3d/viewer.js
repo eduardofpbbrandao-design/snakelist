@@ -2456,10 +2456,160 @@ function mouthMaps(up) {
   const mk = (a) => { const t = new THREE.DataTexture(a, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
   const out = { normal: mk(nd), rough: mk(rd) }; MOUTH_MAPS.set(key, out); return out;
 }
+// ===== v7.06 BITE (teeth, fangs and the dental view; 3d-bite helper) =====
+// Each snake's own dentition (Eduardo: "DO NOT GIVE EVERY SNAKE THE SAME FANGS OR TEETH"): the profile's "dent" (from
+// data/dentition.json via tools/auto_models.py: type, form, level, rule) picks how the mouth is toothed. The forms:
+//  viper - long hollow front fangs that ROTATE: folded back along the roof of the mouth in a soft sheath when it is shut,
+//          swung forward (about 80 degrees) as it opens; two replacement fangs behind each; no other maxillary teeth;
+//  atractaspis - as viper, but a fang can swing out sideways from the side of the nearly shut mouth (the side stab);
+//  elapid (-spit, -tiny) - short fixed front fangs, a gap, a few small maxillary teeth; spitting cobras' venom opening
+//          small, round and facing forward; fish-egg-eating sea snakes' fangs much reduced;
+//  rear-grooved (-eye), rear-plain - ordinary maxillary teeth and enlarged teeth at the BACK of the maxilla (grooved, with
+//          a dark groove line; under the eye in boomslang and twig snakes); rear-plain: ungrooved, after a short gap;
+//  python (-long) - many long recurved teeth, also on the premaxilla; boa (-long) - the same without premaxillary teeth;
+//          -long: much longer front teeth (green tree python, tree boas);
+//  colubrid - small recurved teeth in four rows; basal - few small teeth; pareid - more teeth on the right lower jaw;
+//  egg - a few tiny teeth; typhlopid - teeth on the upper jaw only; leptotyphlopid - on the lower jaw only; anomalepidid -
+//          very few on both.
+// Upper rows: maxillary (just inside the lip), palatine (front) and pterygoid (back) on the palate ridges; lower: dentary.
+const V706_FORMS = ['viper', 'atractaspis', 'elapid', 'elapid-spit', 'elapid-tiny', 'rear-grooved', 'rear-grooved-eye', 'rear-plain', 'python', 'python-long', 'boa', 'boa-long', 'colubrid', 'basal', 'pareid', 'egg', 'typhlopid', 'leptotyphlopid', 'anomalepidid'];
+const V706_TYPE = (f) => (f === 'viper' || f === 'atractaspis' ? 'solenoglyphous' : /^elapid/.test(f) ? 'proteroglyphous' : /^rear/.test(f) ? 'opisthoglyphous' : /^(egg|typhlopid|leptotyphlopid|anomalepidid)$/.test(f) ? 'special' : 'aglyphous');
+function v706Dent(P, id, raw) {
+  const d = raw && raw.dent; // "form|level" (tools/auto_models.py)
+  if (typeof d === 'string') { const [form, l] = d.split('|'); if (V706_FORMS.includes(form)) return { form, type: V706_TYPE(form), lv: { s: 'species', g: 'genus', f: 'family', p: 'plan' }[l] || 'plan' }; }
+  // no data (an older models.json): from the body plan, marked as such
+  const pl = P.plan || 'colubrid', g = String(id || '').split('-')[0];
+  if (g === 'atractaspis') return { type: 'solenoglyphous', form: 'atractaspis', lv: 'plan' };
+  const m = { viper: ['solenoglyphous', 'viper'], pitviper: ['solenoglyphous', 'viper'], elapid: ['proteroglyphous', 'elapid'], sea: ['proteroglyphous', 'elapid'], python: ['aglyphous', 'boa'], blind: ['special', 'typhlopid'] }[pl] || [P.head && P.head.rearFang ? 'opisthoglyphous' : 'aglyphous', P.head && P.head.rearFang ? 'rear-grooved' : 'colubrid'];
+  return { type: m[0], form: m[1], lv: 'plan' };
+}
+// how far each group's mouth opens (radians at t = 1) and how far See bite's strike may go (t), by form
+const V706_GAPE = { viper: [1.3, 1.75], atractaspis: [0.5, 0.6], elapid: [0.85, 1.12], 'elapid-spit': [0.85, 1.12], 'elapid-tiny': [0.75, 1.0], 'rear-grooved': [0.95, 1.3], 'rear-grooved-eye': [0.95, 1.25], 'rear-plain': [0.95, 1.25], python: [1.05, 1.55], 'python-long': [1.05, 1.55], boa: [1.05, 1.5], 'boa-long': [1.05, 1.55], colubrid: [0.9, 1.15], basal: [0.55, 0.8], pareid: [0.8, 1.0], egg: [1.0, 1.2], typhlopid: [0.35, 0.6], leptotyphlopid: [0.35, 0.6], anomalepidid: [0.35, 0.6] };
+function v706Dentition(K) {
+  const { P, F, body, Hl, xh, roof, floorJ, upperT, lowerT, toothM, curvedTooth, toothMatrix, toothRow, tl, pink, D } = K;
+  const form = D.form, ff = (k) => body.frameAt(k), eyeXk = clamp((P.head && P.head.eyeX) || 0.3, 0.15, 0.5);
+  const isV = form === 'viper' || form === 'atractaspis', isE = /^elapid/.test(form), isR = /^rear/.test(form), isPy = /^python/.test(form), isBo = /^boa/.test(form), isLong = /-long$/.test(form);
+  const blind = form === 'typhlopid' || form === 'leptotyphlopid' || form === 'anomalepidid';
+  const tK = (P.head && P.head.teeth) || {};
+  const tl0 = Hl * (isPy || isBo ? 0.055 : form === 'colubrid' || isR ? 0.034 : blind ? 0.026 : form === 'egg' ? 0.014 : 0.03) * (tK.len && form !== 'egg' ? tK.len : 1);
+  const meshes = { teeth: [], palate: [], fang: [], repl: [], groove: [] }, lab = [];
+  const anchor = (parent, p, key) => { const o = new THREE.Object3D(); o.position.copy(p); parent.add(o); lab.push({ key, o }); return o; };
+  // a row of teeth on one side (side +1 / -1) of a jaw: x0..x1, n teeth, s = how far in from the lip (0.07 the gum, 0.27 the palate)
+  const side1 = (J, x0, x1, n, s, len, up, rake, sizeAt) => { const out = [];
+    for (let k = 0; k < n; k++) { const u = n > 1 ? k / (n - 1) : 0.5, x = x0 + (x1 - x0) * u, f = ff(x), sz = (sizeAt ? sizeAt(u) : 1 - 0.3 * u) * (0.88 + 0.24 * hash1(k * 7 + Math.round(s * 100), 77 + (up ? 1 : 0)));
+      const b = J.row(x, s).addScaledVector(f.U, up ? Hl * 0.003 : -Hl * 0.003), dir = f.U.clone().multiplyScalar(up ? -1 : 1).addScaledVector(f.T, rake).addScaledVector(f.S, (s < 0.5 ? 1 : -1) * 0.12);
+      out.push(toothMatrix(b, dir, len * sz, len * sz * 0.2, f.T)); }
+    return out; };
+  const both = (J, x0, x1, n, s, len, up, rake, sizeAt) => side1(J, x0, x1, n, s, len, up, rake, sizeAt).concat(side1(J, x0, x1, n, 1 - s, len, up, rake, sizeAt));
+  const row = (parent, list, part) => { const m = toothRow(parent, list, part); if (m) meshes[part === 'palate' ? 'palate' : 'teeth'].push(m); return m; };
+  const many = (isPy ? 1.3 : 1) * (tK.n && form !== 'egg' ? tK.n : 1);
+  // ---- the rows, by form
+  let maxX0 = Hl * 0.1, maxX1 = xh * 0.8, nMax = Math.round(18 * many), nPal = Math.round(16 * many), nDen = Math.round(18 * many), lenMax = tl0, lenDen = tl0 * 0.9, lenPal = tl0 * 0.72, longFront = null;
+  if (isV) { nMax = 0; nPal = 12; nDen = 14; }
+  else if (isE) { maxX0 = Hl * 0.26; maxX1 = xh * 0.62; nMax = 4; lenMax = tl0 * 0.6; nPal = 12; nDen = 14; }
+  else if (isR) { nMax = form === 'rear-plain' ? 12 : 14; }
+  else if (form === 'basal') { nMax = 8; nPal = 6; nDen = 8; lenMax = lenDen = tl0 * 0.8; lenPal = tl0 * 0.55; }
+  else if (form === 'egg') { maxX0 = xh * 0.5; maxX1 = xh * 0.82; nMax = 3; nPal = 3; nDen = 4; lenMax = lenDen = lenPal = tl0; }
+  else if (form === 'typhlopid') { maxX0 = Hl * 0.08; maxX1 = Hl * 0.22; nMax = 4; nPal = 0; nDen = 0; }
+  else if (form === 'leptotyphlopid') { nMax = 0; nPal = 0; nDen = 4; }
+  else if (form === 'anomalepidid') { maxX0 = Hl * 0.1; maxX1 = Hl * 0.2; nMax = 2; nPal = 0; nDen = 2; }
+  if (isLong) longFront = (u) => (1 - 0.3 * u) * (1 + 1.3 * Math.pow(Math.max(0, 1 - u / 0.35), 1.5)); // the front teeth up to 2.3x longer
+  // rear fangs: where the enlarged teeth sit (under the eye in boomslang and twig snakes, behind it in the others)
+  const xEye = Hl * eyeXk, xRear = form === 'rear-grooved-eye' ? clamp(xEye + Hl * 0.04, Hl * 0.22, xh * 0.62) : clamp(Math.max(xEye + Hl * 0.14, xh * 0.72), Hl * 0.3, xh * 0.84);
+  if (isR) maxX1 = xRear - Hl * (form === 'rear-plain' ? 0.09 : 0.05);
+  const upRows = [];
+  if (nMax) { const list = both(roof, maxX0, maxX1, nMax, 0.07, lenMax, true, 0.55, longFront); row(upperT, list, 'teeth'); anchor(upperT, roof.gum((maxX0 + maxX1) / 2, 1), 'maxilla'); }
+  if (nPal) { // palatine (front) and pterygoid (back) rows on the two ridges of the palate
+    const nP = Math.max(2, Math.round(nPal * 0.45)), xa = Hl * 0.17, xm = xh * 0.5, xb = xh * 0.88;
+    row(upperT, both(roof, xa, xm, nP, 0.27, lenPal, true, 0.65, longFront ? (u) => longFront(u * 0.5) * 0.85 : null), 'palate');
+    row(upperT, both(roof, xm + (xb - xm) / (nPal - nP + 1), xb, nPal - nP, 0.29, lenPal * 0.85, true, 0.7), 'palate');
+    anchor(upperT, roof.row((xa + xm) / 2, 0.27), 'palatine'); anchor(upperT, roof.row((xm + xb) / 2, 0.29), 'pterygoid'); }
+  if (nDen) {
+    let dx0 = Hl * 0.07, dx1 = xh * 0.8; if (blind) { dx0 = Hl * 0.06; dx1 = Hl * 0.18; }
+    if (form === 'egg') { dx0 = xh * 0.5; dx1 = xh * 0.82; }
+    if (form === 'pareid') { row(lowerT, side1(floorJ, dx0, dx1, 22, 0.07, lenDen, false, 0.55).concat(side1(floorJ, dx0, dx1, 13, 0.93, lenDen, false, 0.55)), 'teeth'); } // (Hoso et al. 2007: more teeth on the right)
+    else row(lowerT, both(floorJ, dx0, dx1, nDen, 0.07, lenDen, false, 0.55, longFront), 'teeth');
+    anchor(lowerT, floorJ.gum((dx0 + dx1) / 2, 1), 'dentary'); }
+  if (isPy) { // the premaxilla: a few small teeth across the very tip of the upper jaw (pythons; boas have none)
+    const L = [], x = Hl * 0.035, f = ff(x);
+    for (const s of [0.36, 0.45, 0.55, 0.64]) { const b = roof.row(x, s).addScaledVector(f.U, Hl * 0.002); L.push(toothMatrix(b, f.U.clone().negate().addScaledVector(f.T, 0.5), tl0 * 0.6, tl0 * 0.12, f.T)); }
+    row(upperT, L, 'teeth'); anchor(upperT, roof.row(x, 0.5), 'premax'); }
+  // ---- fangs: their own shape, in proportion (a = base radius over length, bend = how far the tip curves back, over length;
+  // uniformly scaled, so a long viper fang really is a slender curved needle and an elapid's a short stout hook)
+  const radAt = (a, s2) => a * (Math.pow(1 - s2, 0.85) + 0.03);
+  const fangGeo = (a, bend, groove) => {
+    const NS = 12, NR = 8, pts = []; for (let k = 0; k <= NS; k++) { const s2 = k / NS; pts.push(new THREE.Vector3(0, s2, bend * s2 * s2 - (groove ? radAt(a, s2) * 0.72 : 0))); }
+    const crv = new THREE.CatmullRomCurve3(pts), g = new THREE.TubeGeometry(crv, NS, 1, NR, false), p = g.attributes.position, c = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) { const ring = Math.floor(i / (NR + 1)), s2 = Math.min(1, ring / NS); crv.getPointAt(s2, c); const k = radAt(a, s2) * (groove ? 0.34 : 1); p.setXYZ(i, c.x + (p.getX(i) - c.x) * k, c.y + (p.getY(i) - c.y) * k, c.z + (p.getZ(i) - c.z) * k); }
+    g.computeVertexNormals(); return g; };
+  const fangs = [], grooveM = new THREE.MeshPhysicalMaterial({ color: '#5a3a2c', roughness: 0.6 }), holeM = new THREE.MeshBasicMaterial({ color: '#2a1410' });
+  let fangLen = 0;
+  if (isV || isE) {
+    const x = Hl * 0.1, f = ff(x), big = isV;
+    fangLen = P.head.fangMm ? clamp(P.head.fangMm / 1000, Hl * 0.05, Hl * 0.42) : Hl * (big ? (form === 'atractaspis' ? 0.24 : 0.2) : 0.1);
+    if (form === 'elapid-tiny') fangLen = Math.max(tl0 * 1.05, fangLen * 0.45);
+    const r = Math.max(fangLen * (big ? 0.085 : 0.13), Hl * 0.008), aF = r / fangLen, bendF = big ? 0.2 : 0.12, fangG = fangGeo(aF, bendF);
+    const sheathM = new THREE.MeshPhysicalMaterial({ color: pink.clone().lerp(new THREE.Color('#b8606a'), 0.3), roughness: 0.5, transparent: true, opacity: 0.92, clearcoat: 0.5, depthWrite: false }); // (gum-coloured, not a pale bulb)
+    for (const sg of [1, -1]) {
+      const base = roof.gum(x, sg), sp = body.spine(x), out = base.clone().sub(sp); out.addScaledVector(f.U, -out.dot(f.U)).normalize();
+      const dE = f.U.clone().negate().addScaledVector(f.T, big ? 0.12 : 0.2), mE = toothMatrix(base, dE, fangLen, fangLen, f.T);
+      const mk = (m4, part) => { const ms = new THREE.Mesh(fangG, toothM); m4.decompose(ms.position, ms.quaternion, ms.scale); ms.castShadow = false; ms.userData.mpart = 'fang'; upperT.add(ms); meshes[part].push(ms); return ms; };
+      const fg = mk(mE, 'fang'), q = { m: fg, qE: fg.quaternion.clone(), qF: null, qS: null, sg };
+      // the venom opening near the tip, on the front face (hollow fangs): a slit; spitting cobras' small, round and facing forward
+      { const spit = form === 'elapid-spit', yy = spit ? 0.86 : 0.8, ra = radAt(aF, yy), hole = new THREE.Mesh(new THREE.CircleGeometry(1, 12), holeM); hole.scale.set(ra * (spit ? 0.7 : 0.45), spit ? ra * 0.7 : 0.07, 1); hole.position.set(0, yy, bendF * yy * yy - ra * 1.03); hole.rotation.y = Math.PI; hole.userData.mpart = 'fang'; fg.add(hole); }
+      if (big) { // folded: lying back along the roof of the mouth (a rigid turn about the side axis), tip towards the throat
+        const dF = f.T.clone().addScaledVector(f.U, -0.18), mF = toothMatrix(base, dF, fangLen, fangLen, f.U); const tmp = new THREE.Vector3(), qF = new THREE.Quaternion(); mF.decompose(tmp, qF, tmp.clone()); q.qF = qF;
+        if (form === 'atractaspis') { const dS = f.U.clone().multiplyScalar(-0.6).addScaledVector(out, 1.0).addScaledVector(f.T, 0.3), mS = toothMatrix(base, dS, fangLen, fangLen, f.T), qS = new THREE.Quaternion(); mS.decompose(tmp, qS, tmp.clone()); q.qS = qS; }
+        // two replacement fangs behind it, smaller, folded in the gum
+        for (const [k, ofs] of [[0.72, 0.14], [0.48, 0.26]]) { const b2 = base.clone().addScaledVector(f.T, fangLen * ofs).addScaledVector(f.U, r * 0.6).addScaledVector(out, -r * 0.6 * k); mk(toothMatrix(b2, dF.clone().addScaledVector(f.U, -0.05), fangLen * k, fangLen * k, f.U), 'repl'); }
+        // the sheath: soft gum round the folded fang, bunched up at its base when the fang is erect
+        const sh = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), sheathM); sh.userData.mpart = 'fang'; upperT.add(sh); meshes.fang.push(sh); q.sh = sh; q.base = base.clone(); q.f = f; q.r = r;
+      }
+      fangs.push(q);
+      if (sg > 0) { const tip = new THREE.Object3D(); tip.position.set(0, 0.92, 0); fg.add(tip); lab.push({ key: 'fang', o: tip }); }
+      if (sg > 0 && big) { const rp = meshes.repl[meshes.repl.length - 1]; const o = new THREE.Object3D(); o.position.set(0, 0.6, 0); rp.add(o); lab.push({ key: 'repl', o }); }
+    }
+  }
+  if (isR) { // enlarged teeth at the back of the maxilla (grooved: a dark groove down the front face), a replacement behind each
+    const f = ff(xRear), mm = P.head.rearFang ? P.head.rearFang / 1000 : 0;
+    const len = clamp(mm || tl0 * 2.4, tl0 * 1.9, Hl * 0.2), aR = 0.12, bR = 0.16, g2 = fangGeo(aR, bR), grooved = form !== 'rear-plain', gG = grooved ? fangGeo(aR, bR, true) : null;
+    for (const sg of [1, -1]) for (const [k, ofs] of [[1, 0], [0.62, 0.55]]) {
+      const base = roof.gum(xRear + len * ofs * 0.5, sg), dir = f.U.clone().negate().addScaledVector(f.T, 0.42).addScaledVector(f.S, (sg > 0 ? 1 : -1) * 0.06);
+      const ms = new THREE.Mesh(g2, toothM); toothMatrix(base, dir, len * k, len * k, f.T).decompose(ms.position, ms.quaternion, ms.scale); ms.userData.mpart = 'fang'; upperT.add(ms); meshes[k === 1 ? 'fang' : 'repl'].push(ms);
+      if (grooved) { const gr = new THREE.Mesh(gG, grooveM); gr.userData.mpart = 'fang'; ms.add(gr); meshes.groove.push(gr); }
+      if (sg > 0 && k === 1) { const tip = new THREE.Object3D(); tip.position.set(0, 0.9, 0); ms.add(tip); lab.push({ key: 'rear', o: tip }); }
+    }
+    fangLen = len;
+  }
+  // ---- the dental view's switches, and the fangs' movement
+  let showT = true, showF = true, stabK = 0, stabS = 1, fangE = null;
+  const qq = new THREE.Quaternion();
+  function update(t, opt) {
+    fangE = opt && opt.fang != null ? opt.fang : null; // (See bite drives the fangs itself; otherwise they follow the gape)
+    if (opt && opt.stab != null) { stabK = opt.stab; stabS = opt.stabSide || 1; }
+    const e = fangE != null ? fangE : sstep(0.18, 0.85, t);
+    for (const q of fangs) {
+      if (q.qF) { qq.copy(q.qF).slerp(q.qE, e); if (q.qS && q.sg === stabS && stabK > 0) qq.slerp(q.qS, stabK); q.m.quaternion.copy(qq); }
+      if (q.sh) { const fold = 1 - e; const L = fangLen * lerp(0.15, 0.6, fold) * (q.qS && q.sg === stabS ? 1 - 0.6 * stabK : 1); q.sh.position.copy(q.base).addScaledVector(q.f.T, L * 0.75 * fold).addScaledVector(q.f.U, -q.r * lerp(1.6, 0.6, fold)); q.sh.scale.set(q.r * lerp(1.8, 2.4, fold), q.r * lerp(1.5, 1.8, fold), L); q.sh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(q.f.S.clone().normalize().negate(), q.f.U, q.f.T)); }
+    }
+    for (const m of meshes.teeth.concat(meshes.palate)) m.visible = showT;
+    for (const m of meshes.fang.concat(meshes.repl)) m.visible = showF;
+  }
+  return {
+    D, form, type: D.type, fanged: fangs.length > 0 || isR, rear: isR, rotating: isV, side: form === 'atractaspis', fangLen,
+    gape: (V706_GAPE[form] || [0.85, 1.15])[0], tMax: (V706_GAPE[form] || [0.85, 1.15])[1],
+    labels: lab, meshes, update,
+    show(teeth, fangsOn) { if (teeth != null) showT = !!teeth; if (fangsOn != null) showF = !!fangsOn; update(K.getT(), null); },
+    get showT() { return showT; }, get showF() { return showF; },
+    counts: { teeth: meshes.teeth.length, palate: meshes.palate.length, fang: meshes.fang.length, repl: meshes.repl.length, groove: meshes.groove.length, nMax, nPal, nDen, xRear: isR ? +(xRear / Hl).toFixed(3) : null, xFront: isV || isE ? 0.1 : null, xEye: +eyeXk.toFixed(3), fangLen: +(fangLen / Hl).toFixed(3) },
+  };
+}
+// ===== end v7.06 BITE =====
 function buildMouth(P, F, body, group, eyes, pat) {
   const geo = body.geo, pos = geo.attributes.position, orig = pos.array.slice(), M = body.M, Hl = F.Hl;
   const xh = Hl * (P.head.jaw || 0.75) * 1.02, xEnd = xh * 1.3, mA = body.mouthA;
-  const plan = P.plan || 'colubrid', gape = { viper: 1.25, pitviper: 1.25, python: 1.0, colubrid: 0.85, elapid: 0.8, sea: 0.7, blind: 0.35 }[plan] || 0.85;
+  const D706 = P.dent || null, G706 = D706 && V706_GAPE[D706.form]; // v7.06 bite: this snake's own dentition and gape
+  const plan = P.plan || 'colubrid', gape = (G706 && G706[0]) || { viper: 1.25, pitviper: 1.25, python: 1.0, colubrid: 0.85, elapid: 0.8, sea: 0.7, blind: 0.35 }[plan] || 0.85;
   // the hinge: the mouth corners at the back of the jaw; turning axis across the head
   const cL = body.surf(xh, mA).p, cR = body.surf(xh, -mA).p, hinge = cL.clone().add(cR).multiplyScalar(0.5);
   const fr = body.frameAt(xh), axis = fr.S.clone().normalize();
@@ -2575,7 +2725,7 @@ function buildMouth(P, F, body, group, eyes, pat) {
   const cheekG = new THREE.BufferGeometry(); cheekG.setAttribute('position', new THREE.Float32BufferAttribute(cheekPts, 3)); cheekG.setAttribute('color', new THREE.Float32BufferAttribute(cheekCols, 3));
   { const idx = [], per = (cheekK + 1); for (let i = 0; i < cheekX.length - 1; i++) for (const sd of [0, 1]) for (let k = 0; k < cheekK; k++) { const a = (i * 2 + sd) * per + k, b = a + 2 * per; idx.push(a, a + 1, b, a + 1, b + 1, b); } cheekG.setIndex(idx); cheekG.computeVertexNormals(); }
   let cheekOrig = cheekG.attributes.position.array.slice(); const cheeks = new THREE.Mesh(cheekG, lining); cheeks.castShadow = true;
-  const inside = new THREE.Group(); inside.add(palate, floor, cheeks); inside.visible = false; group.add(inside); // (v5.53: the soft back wall below closes the mouth; the dark tunnel and plug that stood in front of it are gone)
+  const inside = new THREE.Group(); inside.add(palate, floor, cheeks); inside.visible = false; group.add(inside); inside.userData.rigHead = true; /* v7.06 bite: extras.js's rig carries it with the head */ // (v5.53: the soft back wall below closes the mouth; the dark tunnel and plug that stood in front of it are gone)
   // v5.53: the back of the mouth is closed by soft pink tissue stretched between the jaws, with the gullet a dark slit in
   // its middle (it was a big black hole). It is part of the folds' mesh, so it stretches with them as the mouth opens.
   { const xb = xs[xs.length - 1], CW = 28, MW = 18, base = cheekPts.length / 3, fT = body.frameAt(xb).T, depth = F.Hh(xb) * 0.35;
@@ -2616,7 +2766,7 @@ function buildMouth(P, F, body, group, eyes, pat) {
       for (const ss of [s2, 1 - s2]) { const b = J.row(x, ss).addScaledVector(f.U, up ? Hl * 0.003 : -Hl * 0.003), dir = f.U.clone().multiplyScalar(up ? -1 : 1).addScaledVector(f.T, rake).addScaledVector(f.S, (ss < 0.5 ? 1 : -1) * 0.12); out.push(toothMatrix(b, dir, len * sz, len * sz * 0.2, f.T)); } }
     return out; };
   const many = (py ? 1.3 : 1) * (tK.n || 1), nMax = Math.round((vip ? 0 : el ? 7 : 18) * many), nPal = Math.round((vip ? 12 : el ? 12 : 16) * many), nDen = Math.round((vip ? 14 : el ? 14 : 18) * many);
-  if (plan !== 'blind') {
+  if (plan !== 'blind' && !D706) {
     toothRow(upperT, rowTeeth(roof, el ? Hl * 0.24 : Hl * 0.1, xh * 0.8, nMax, 0.07, tl, true, 0.55), 'teeth'); // (v5.83: set in the gums)
     toothRow(upperT, rowTeeth(roof, Hl * 0.17, xh * 0.86, nPal, 0.27, tl * 0.72, true, 0.65), 'palate');
     toothRow(lowerT, rowTeeth(floorJ, Hl * 0.07, xh * 0.8, nDen, 0.07, tl * 0.9, false, 0.55), 'teeth');
@@ -2624,7 +2774,7 @@ function buildMouth(P, F, body, group, eyes, pat) {
   // the glottis, the tongue sheath and the tongue
   const anchors = { teeth: new THREE.Object3D(), palate: new THREE.Object3D(), glottis: new THREE.Object3D(), sheath: new THREE.Object3D(), fang: null, hinge: new THREE.Object3D(), tongue: null };
   let tongueUpd = null;
-  if (plan !== 'blind') {
+  if (plan !== 'blind' || D706) { // (v7.06 bite: blind snakes too - they have a tongue, its sheath and a glottis)
     anchors.palate.position.copy(roof.row(xh * 0.45, 0.5)); upperT.add(anchors.palate);
     anchors.teeth.position.copy(roof.gum(Hl * 0.3, 1)); upperT.add(anchors.teeth);
     const softM = new THREE.MeshPhysicalMaterial({ color: pink.clone().multiplyScalar(0.95), roughness: 1, roughnessMap: mouthMaps(null).rough, normalMap: mouthMaps(null).normal, normalScale: new THREE.Vector2(0.7, 0.7), clearcoat: 0.6, clearcoatRoughness: 0.25 }); // (v5.88: the tongue sheath's soft folds)
@@ -2686,10 +2836,10 @@ function buildMouth(P, F, body, group, eyes, pat) {
     };
     tongueUpd(0, 0);
     anchors.tongue = tongue;
-    anchors.hinge.position.copy(hinge); group.add(anchors.hinge);
+    anchors.hinge.position.copy(hinge); group.add(anchors.hinge); anchors.hinge.userData.rigHead = true;
   }
   const fangs = [];
-  if (plan === 'viper' || plan === 'pitviper' || plan === 'elapid' || plan === 'sea') {
+  if (!D706 && (plan === 'viper' || plan === 'pitviper' || plan === 'elapid' || plan === 'sea')) {
     const big = plan === 'viper' || plan === 'pitviper', x = Hl * (big ? 0.1 : 0.12), f = body.frameAt(x);
     const fangG = curvedTooth(big ? 0.28 : 0.18), sheathM = new THREE.MeshPhysicalMaterial({ color: pink.clone().lerp(new THREE.Color('#ffffff'), 0.15), roughness: 0.4, transparent: true, opacity: 0.88, clearcoat: 0.5 });
     for (const sg of [1, -1]) {
@@ -2709,10 +2859,11 @@ function buildMouth(P, F, body, group, eyes, pat) {
   }
   // v5.62 (model accuracy): rear fangs - a pair of enlarged, grooved teeth at the back of the upper jaw (boomslang, twig,
   // cat and vine snakes, mangrove snakes): head.rearFang in mm
-  if (P.head.rearFang && plan !== 'blind') {
+  if (!D706 && P.head.rearFang && plan !== 'blind') {
     const x = xh * 0.72, f = body.frameAt(x), len = clamp(P.head.rearFang / 1000, tl * 1.3, Hl * 0.2), fg2 = curvedTooth(0.3);
     for (const sg of [1, -1]) { const m = tooth(upperT, roof.gum(x, sg), f.U.clone().negate().addScaledVector(f.T, 0.45), len, len * 0.12, f.T, fg2); m.userData.mpart = 'teeth'; }
   }
+  const V706 = D706 ? v706Dentition({ P, F, body, Hl, xh, roof, floorJ, upperT, lowerT, toothM, curvedTooth, toothMatrix, toothRow, tl, pink, D: D706, getT: () => t }) : null; // v7.06 bite
   // v5.88: a few thin strands of saliva between the jaws near the corners of the mouth: they stretch as it opens, thinning in
   // the middle and sagging a little, and are gone by a wide gape (as they break in a real mouth)
   const saliva = (() => {
@@ -2756,7 +2907,7 @@ function buildMouth(P, F, body, group, eyes, pat) {
   lowerT.traverse((o) => { if (o.isMesh && o.userData.mpart === 'teeth') lowT.push({ g: o.geometry, o: o.geometry.attributes.position.array.slice() }); });
   function set(v, opt) {
     const sp2 = opt && opt.spread || 0, wk2 = opt && opt.walk || 0, warpChanged = sp2 !== spread || wk2 !== walk; spread = sp2; walk = wk2; ver++;
-    t = clamp(v, 0, 1.45); inside.visible = t > 0.01 || flickShut; setCut(t > 0.01); if (flickShut && t > 0.01) showOnlyTongue(false);
+    t = clamp(v, 0, V706 ? Math.max(1.45, V706.tMax) : 1.45); inside.visible = t > 0.01 || flickShut; setCut(t > 0.01); if (flickShut && t > 0.01) showOnlyTongue(false);
     const ang = sign * gape * (t <= 1 ? 1 - Math.pow(1 - t, 2) : 1 + (t - 1) * 1.1), /* past 1: the extra-wide gape of a strike */ a = pos.array, aD = ang * DN, aU = -ang * UP;
     const qq = new THREE.Quaternion(), v3 = new THREE.Vector3();
     // (v5.83: the turn about the hinge worked out on the numbers - one rotation per distinct weight, most of the jaw has weight 1)
@@ -2789,6 +2940,7 @@ function buildMouth(P, F, body, group, eyes, pat) {
     for (const e of eyeOrig) { qq.setFromAxisAngle(axis, aU); e.m.position.copy(e.p).sub(hinge).applyQuaternion(qq).add(hinge); e.m.quaternion.copy(qq).multiply(e.q); }
     // fangs swing forward as the mouth opens (vipers fold them flat when it is shut)
     for (const fg of fangs) fg.visible = t > 0.25;
+    if (V706) V706.update(t, opt); // v7.06 bite: the fangs fold and swing forward; the dental view's switches
   }
   // normals once the jaw stops (the seam along the belly kept smooth, like buildBody does). v5.78: only the head's rings - the
   // whole body's 200 000 vertices took 50-100 ms, a visible hitch at the end of every Open mouth / Close mouth
@@ -2830,7 +2982,7 @@ function buildMouth(P, F, body, group, eyes, pat) {
   // v5.57: how far the mouth must open (t) for the jaws to part by 'sep' near their front, for prey of that width
   const angOf = (v) => gape * (v <= 1 ? 1 - Math.pow(1 - v, 2) : 1 + (v - 1) * 1.1);
   function tFor(sep) { for (let k = 0; k <= 58; k++) { const v = k / 40; if (xh * 0.85 * Math.sin(Math.min(1.5, angOf(v))) >= sep) return Math.max(0.3, v); } return 1.45; }
-  return { set, settle, flick, tFor, get t() { return t; }, get ver() { return ver; }, get spread() { return spread; }, get walk() { return walk; }, headX: xh, anchors, fanged: fangs.length > 0 };
+  return { set, settle, flick, tFor, get t() { return t; }, get ver() { return ver; }, get spread() { return spread; }, get walk() { return walk; }, headX: xh, anchors, fanged: fangs.length > 0 || !!(V706 && V706.fanged), v706: V706, hinge, axis };
 }
 
 // ---------- ground and props ----------
@@ -4443,6 +4595,7 @@ function mountOne(host, opts) {
   const RZ =opts.realism != null ? !!opts.realism : realismOn(); // v6.35: the "3d" preview's realism pass
   const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = v705Snake(RZ ? realism(P0, opts.id) : P0, opts.id, opts.profile), seed = strSeed(opts.id || P.name || 'snake');
   { const gH = HEAD_GENUS[String(opts.id || '').split('-')[0]]; if (gH) P.head = Object.assign({}, gH, P.head); } // v5.53
+  P.dent = v706Dent(P, opts.id, opts.profile); // v7.06 bite: the teeth and fangs this species has
   const reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const reduce = () => reduceMQ.matches;
   // v5.78: three quality tiers, chosen by the device: High (computers with a graphics card), Medium (phones and tablets),
@@ -5059,7 +5212,7 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     { const az = viewAz('default'); ctx.sunAz = Math.atan2(Math.cos(az), Math.sin(az)) + SUN_SIDE; placeSun(ctx, ctx.sunAz, (sceneOf(P.scene).sunEl * Math.PI) / 180); }
     info.collide = []; for (let i = 0, n = 240; i <= n; i++) { const x = (i / n) * F.L; info.collide.push({ p: body.spine(x), r: Math.max(F.W(x), F.Hh(x)) * 1.05 }); }
     t0 = performance.now();
-    extras = { mat, eyes: eyeMeshes, mouth: P.plan === 'blind' ? null : buildMouth(P, F, body, snakeGroup, eyeMeshes.concat(headParts), pat) }; perfT('mouth', t0);
+    extras = { mat, eyes: eyeMeshes, mouth: P.plan === 'blind' && !P.dent ? null : buildMouth(P, F, body, snakeGroup, eyeMeshes.concat(headParts), pat) }; perfT('mouth', t0);
     bAnat.hidden = !extras.mouth;
     if (bAnat.getAttribute('aria-pressed') === 'true') { bAnat.setAttribute('aria-pressed', 'false'); markers.filter((m) => m.anat).forEach((m) => m.el.remove()); markers = markers.filter((m) => !m.anat); }
     if (bMouth) { bMouth.hidden = !extras.mouth; mouthGoal = 0; bMouth.setAttribute('aria-pressed', 'false'); bMouth.textContent = 'Open mouth'; }
@@ -5740,4 +5893,4 @@ export function adultLength(p, page, id) {
   return out(+p.length || 1, 'genus', '', null);
 }
 export function webglAvailable() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
-export const _internals = { v705Snake, PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
+export const _internals = { v706Dent, V706_GAPE, v705Snake, PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks

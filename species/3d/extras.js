@@ -798,6 +798,7 @@ export function create(V) {
   const mk = (txt, title) => { const b = V.btn(txt, title); if (before) bar.insertBefore(b, before); return b; };
   const bEat = mk('See it eat', 'Watch it catch and swallow its usual food'); bEat.setAttribute('aria-pressed', 'false');
   const bSlither = mk('Slither', 'Watch it slither along the ground'); bSlither.setAttribute('aria-pressed', 'false');
+  const bBite = mk('See bite', 'Watch how this snake bites, then look at its teeth and fangs'); bBite.setAttribute('aria-pressed', 'false'); // v7.06 bite
   // v5.78: See it eat can be paused and replayed (they show only while it runs, next to Stop eating)
   const bPause = mk('Pause', 'Pause'); bPause.hidden = true; bPause.setAttribute('aria-pressed', 'false'); bPause.classList.add('sp3d-play');
   const bReplay = mk('Replay', 'Watch it again from the start'); bReplay.hidden = true; bReplay.classList.add('sp3d-play');
@@ -937,7 +938,7 @@ export function create(V) {
     for (const ch of group.children.slice()) {
       if (ch === mesh || ch.userData.noRig) continue;
       box.setFromObject(ch); const p = box.isEmpty() ? ch.position.clone() : box.getCenter(new THREE.Vector3()), x = nearX(p);
-      if (x < Math.max(xr * 1.7, F.Hl * 1.4)) headRig.add(ch); else if (x > L * 0.88) tailRig.add(ch);
+      if (ch.userData.rigHead || x < Math.max(xr * 1.7, F.Hl * 1.4)) headRig.add(ch); // (v7.06 bite: the inside of the mouth always - on a snake draped over a branch its box centre could lie nearer a later loop of the body) else if (x > L * 0.88) tailRig.add(ch);
     }
     group.add(headRig, tailRig);
     // skins: geometries whose vertices follow the centre line
@@ -1209,7 +1210,7 @@ export function create(V) {
     show.mouth0 = V.mouthGoal;
     V.controls.st.goal = null; V.controls.st.vaz = V.controls.st.vel = V.controls.st.vpx = V.controls.st.vpz = 0;
     bEat.disabled = true;
-    show.btn.disabled = false; show.btn.dataset.lbl = show.btn.textContent; show.btn.textContent = 'Stop eating'; show.btn.setAttribute('aria-pressed', 'true');
+    show.btn.disabled = false; show.btn.dataset.lbl = show.btn.textContent; show.btn.textContent = def.stopLabel || 'Stop eating'; show.btn.setAttribute('aria-pressed', 'true');
     stepTag.hidden = true; V.kick();
   }
   function stopShow(quiet) {
@@ -1224,7 +1225,7 @@ export function create(V) {
     if (V.extras && V.extras.mouth) { V.extras.mouth.set(V.extras.mouth.t); V.mouthGoal = s.mouth0 || 0; flick(0); }
     say(''); stepTag.hidden = true; bPause.hidden = bReplay.hidden = true; setPaused(false, true);
     if (s.orbit0 && s.cLast) { const st = V.controls.st, o = s.orbit0; st.az = o.az; st.el = o.el; st.d = o.d; st.px = o.px; st.pz = o.pz; st.goal = null; st.vaz = st.vel = st.vpx = st.vpz = 0; } // (back to the view you had; the glide below)
-    for (const b of [bEat]) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); if (b.dataset.lbl) { b.textContent = b.dataset.lbl; delete b.dataset.lbl; } }
+    for (const b of [bEat, bBite]) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); if (b.dataset.lbl) { b.textContent = b.dataset.lbl; delete b.dataset.lbl; } }
     if (s.cLast && !quiet) camBlend = { t0: now(), pos: s.cLast.pos.clone(), tgt: s.cLast.tgt.clone() };
     if (anat) anat.refresh();
     V.kick();
@@ -2355,7 +2356,7 @@ export function create(V) {
     for (const [m, k] of toJaw) { const j = jawOf(k); if (j) { m.position.set(0, 0, 0); m.quaternion.identity(); m.scale.set(1, 1, 1); j.add(m); } }
     // the mouth's own parts (teeth, fangs, glottis, tongue and its sheath), tagged when the mouth was built
     const INFO = {
-      fang: ['Fangs', plan === 'viper' || plan === 'pitviper' ? 'Long and hollow, like needles. They fold back against the roof of the mouth when it closes and swing forward to bite.' : 'Short and fixed at the front of the mouth, with a groove or channel that carries the venom.'],
+      fang: mo && mo.v706 && mo.v706.rear ? ['Rear fangs', mo.v706.form === 'rear-plain' ? 'Enlarged teeth at the back of the upper jaw, without grooves. Saliva from a gland behind the eye runs in as the snake chews.' : 'Enlarged, grooved teeth at the back of the upper jaw. Venom runs down the grooves as the snake chews; it has no front fangs.'] : mo && mo.v706 && mo.v706.form === 'atractaspis' ? ['Fangs', 'Long front fangs that can swing out sideways from the side of the closed mouth, to stab backwards.'] : ['Fangs', plan === 'viper' || plan === 'pitviper' ? 'Long and hollow, like needles. They fold back against the roof of the mouth when it closes and swing forward to bite.' : 'Short and fixed at the front of the mouth, with a groove or channel that carries the venom.'],
       teeth: ['Teeth', 'Many small teeth that curve backwards to hold prey. Snakes don\'t chew - they swallow food whole. Lost teeth grow back.'],
       palate: ['Palate teeth', 'Two extra rows of teeth on the roof of the mouth. They "walk" the food into the throat.'],
       glottis: ['Glottis', 'The opening of the windpipe on the floor of the mouth. It can be pushed forward so the snake keeps breathing while swallowing.'],
@@ -2953,7 +2954,210 @@ export function create(V) {
   // ================================================================= events
   // v6.13: the button answers at once (green, "Stop eating"); the hunt itself (the prey, the paths) is planned just after that
   // is on screen, so the click never waits for it
+  // ===== v7.06 BITE (See bite: each group's own bite, then the dental view; 3d-bite helper) =====
+  // Eduardo: "Do not use the same mouth model or biting animation for every snake." The bite follows the snake's dentition
+  // (viewer.js v706Dentition, data/dentition.json):
+  //  viper - S-coil, a lunge of about a seventh of a second, the fangs swinging forward as the mouth gapes wide, a stab and
+  //          an instant release, back into the coil (Kardong & Bels 1998; Cundall 2002);
+  //  atractaspis - no gape: the head turns, one fang swings out of the side of the nearly shut mouth and stabs backwards
+  //          (Deufel & Cundall 2003);
+  //  elapid - rises, a slower bite with less gape on fixed fangs, then holds and chews;
+  //  rear-fanged - grabs with a wide gape and works its jaws along, side to side, to bring the rear teeth in;
+  //  python/boa - a wide-gape strike, the many teeth close and hold, and it pulls back (it would now throw coils: See it eat);
+  //  colubrid - a small quick bite; egg-eater - a slow wide gape; blind snakes - no strike, only quick small gapes (raking).
+  // There is no prey and no wound (educational, not graphic). After it, the mouth stays open in the dental view: Show
+  // teeth, Show fangs, Labels, Play bite again, a short explanation and a link to the species page's Danger to humans.
+  const BITE_TXT = {
+    viper: '<b>Solenoglyphous fangs (vipers).</b> Long, hollow fangs at the front of the upper jaw, on a short maxilla bone that rotates. With the mouth shut they lie folded back against the roof of the mouth in a soft sheath; as it opens wide they swing forward to stab. Venom from the glands behind the eyes is squeezed through the hollow fang. Spare fangs grow behind each fang and replace it. No other teeth on the maxilla; the palate and lower jaw have rows of small teeth.',
+    atractaspis: '<b>Stiletto snake.</b> Long front fangs on a rotating maxilla that can swing out sideways from the side of the nearly closed mouth. Underground it stabs backwards with one fang, the mouth shut - so it can bite even when held behind the head.',
+    elapid: '<b>Proteroglyphous fangs (front-fanged, like cobras, mambas, kraits and sea snakes).</b> Short, hollow fangs fixed at the front of the upper jaw; they cannot fold. Behind a gap there are a few small teeth. Elapids open their mouths less wide than vipers, and many hold on and chew while venom flows in.',
+    'elapid-spit': '<b>Spitting cobra: front fangs.</b> Short, fixed, hollow fangs at the front of the upper jaw. In spitting cobras the venom opening at the fang tip is small, round and faces forward, so venom can be sprayed out in defence.',
+    'elapid-tiny': '<b>Front-fanged, but the fangs are tiny.</b> This sea snake eats only fish eggs, and its fangs and venom system are greatly reduced.',
+    'rear-grooved': '<b>Opisthoglyphous (rear-fanged).</b> Ordinary small teeth along the upper jaw, then enlarged, grooved fangs at the back of it, behind the eye. Venom runs down the grooves, so the snake opens wide or works its jaws along its prey to bring the rear fangs in. No front fangs.',
+    'rear-grooved-eye': '<b>Opisthoglyphous (rear-fanged), fangs under the eye.</b> Ordinary small teeth along the upper jaw, then large grooved fangs - set further forward than in most rear-fanged snakes, below the eye, so it bites very effectively. No front fangs.',
+    'rear-plain': '<b>Enlarged rear teeth.</b> Small teeth along the upper jaw, a short gap, then a few enlarged teeth without grooves at the back of it. Saliva from a gland behind the eye (Duvernoy\'s gland) runs in as it chews. No front fangs.',
+    python: '<b>Aglyphous: no fangs.</b> Pythons have many long, sharp teeth that curve backwards - along each upper jaw, two rows on the roof of the mouth, along each lower jaw, and a few on the premaxilla at the tip of the snout. They grip prey that tries to pull away; then the python coils round it.',
+    'python-long': '<b>Aglyphous: no fangs.</b> Many sharp, backward-curving teeth in rows (also on the premaxilla at the snout tip). In tree pythons like this one the front teeth are especially long, for holding birds.',
+    boa: '<b>Aglyphous: no fangs.</b> Many sharp, backward-curving teeth along both jaws and in two rows on the roof of the mouth. Unlike pythons, boas have no teeth on the premaxilla at the tip of the snout. They grip, then coil round the prey.',
+    'boa-long': '<b>Aglyphous: no fangs.</b> Rows of sharp, backward-curving teeth; in tree boas the front teeth are very long, for holding birds and bats. No premaxillary teeth.',
+    colubrid: '<b>Aglyphous: no fangs.</b> Rows of small, sharp teeth that curve backwards: one along each upper jaw (maxilla), two on the roof of the mouth (palatine and pterygoid) and one along each lower jaw (dentary). They hold prey while the jaws "walk" it in.',
+    basal: '<b>No fangs.</b> A small mouth with few small teeth - this burrower eats small, soft prey (approximate model).',
+    pareid: '<b>No fangs, but lopsided.</b> Snail-eaters have more teeth on the right half of the lower jaw than the left, to pull snails (most coil to the right) out of their shells.',
+    egg: '<b>Almost toothless.</b> Egg-eaters have only a few tiny teeth: they swallow birds\' eggs whole and break them with bony spines in the throat, not with teeth.',
+    typhlopid: '<b>Blind snake: teeth on the upper jaw only.</b> The lower jaw has no teeth. Blind snakes do not strike: they rake ant and termite larvae in with quick movements of the toothed upper jaw.',
+    leptotyphlopid: '<b>Thread snake: teeth on the lower jaw only.</b> The upper jaw has no teeth. It does not strike: it rakes tiny insects in by flexing the lower jaw very fast.',
+    anomalepidid: '<b>Dawn blind snake: very few teeth</b>, on both jaws. It does not strike (approximate model).',
+  };
+  const BITE_JAW = 'The two halves of the lower jaw are not fused: a stretchy ligament joins them at the chin, and each hangs from the skull on a quadrate bone - so the jaws can spread round large prey.';
+  const BITE_CAP = {
+    aim: 'It draws its neck back into an <b>S-coil</b>.', aimE: 'It <b>rises</b>, ready to bite.', strikeV: '<b>Strike!</b> As the mouth gapes, the long fangs swing forward from the roof of the mouth.',
+    stabV: 'The fangs <b>stab</b> and inject venom in a fraction of a second...', relV: '...and it <b>lets go</b> at once. The fangs fold back as the mouth closes.',
+    side: 'A stiletto snake hardly opens its mouth: one <b>fang swings out sideways</b>...', sideStab: '...and it <b>stabs backwards</b> with it.',
+    biteE: 'It <b>bites</b> - fixed front fangs, a smaller gape than a viper\'s.', chewE: 'It <b>holds on and chews</b>, so more venom flows in through the fangs.',
+    grabR: 'It <b>grabs</b> with a wide gape...', workR: '...and <b>works its jaws</b> along, one side then the other, to bring the rear fangs in.',
+    strikeP: '<b>Strike!</b> A very wide gape - no fangs, but many sharp teeth.', holdP: 'The backward-curving teeth <b>hold on</b>; now it would throw its coils round the prey (See it eat shows that).',
+    biteC: 'A quick <b>bite</b>: many small teeth, no fangs.', holdC: 'It holds on; the teeth curve backwards so prey cannot pull free.',
+    egg: 'An egg-eater does not bite to kill: it <b>gapes very wide</b> to take a whole egg.',
+    blind: 'Blind snakes <b>do not strike</b>. It opens its tiny mouth a little, very fast, to rake in insect larvae.',
+    back: 'Back to rest.', dental: '',
+  };
+  if (!document.getElementById('sp3d-bite-css')) { const st = document.createElement('style'); st.id = 'sp3d-bite-css';
+    st.textContent = '.sp3d-bite{position:absolute;right:10px;top:10px;z-index:5;width:max-content;max-width:min(300px,calc(100% - 20px));max-height:calc(100% - 64px);overflow:auto;box-sizing:border-box;background:var(--card,#fbfcf9);color:var(--text,#1f2d22);border:1px solid var(--line,rgba(40,70,50,.2));border-radius:12px;padding:8px 10px;font:500 12.5px/1.42 Inter,system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.14);opacity:.97;display:none}'
+      + '.sp3d-bite.on{display:block}.sp3d-bite-row{display:flex;flex-wrap:wrap;gap:6px}'
+      + '.sp3d-bite-t{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border-radius:9px;border:1px solid #8fb39c;background:transparent;color:inherit;font:600 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+      + '.sp3d-bite-t:focus{outline:none}.sp3d-bite-t:focus-visible{outline:2px solid #2c7a57;outline-offset:2px}.sp3d-bite-t[aria-pressed=true]{background:#2c7a57;border-color:#2c7a57;color:#fff}'
+      + '.sp3d-bite-again{border-color:transparent;text-decoration:underline;text-underline-offset:3px}'
+      + '.sp3d-bite-more{margin-top:6px}.sp3d-bite-more summary{cursor:pointer;font-weight:700;padding:4px 0}.sp3d-bite-more p{margin:4px 0 6px}.sp3d-bite-lv{opacity:.75;font-style:italic}'
+      + '.sp3d-bite-danger{font-weight:700;color:#a3412b;text-underline-offset:3px}'
+      + '.sp3d-bite-labs{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}.sp3d-bite-lab{position:absolute;left:0;top:0;white-space:nowrap;background:rgba(12,26,18,.84);color:#fff;font:600 11.5px/1 Inter,system-ui,sans-serif;padding:4px 7px;border-radius:6px}'
+      + '.sp3d-bite-lab::before{content:"";position:absolute;left:var(--dx,0);top:calc(50% + var(--dy,0px));width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#ffd34d;box-shadow:0 0 0 1.5px rgba(12,26,18,.85)}'
+      + '@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sp3d-bite-t[aria-pressed=true]{background:#3d9a6f;border-color:#3d9a6f}:root:not([data-theme=light]) .sp3d-bite-danger{color:#f08a70}}'
+      + ':root[data-theme=dark] .sp3d-bite-t[aria-pressed=true]{background:#3d9a6f;border-color:#3d9a6f}:root[data-theme=dark] .sp3d-bite-danger{color:#f08a70}'
+      + '@media (max-width:560px){.sp3d-bite{left:8px;right:8px;top:8px;max-width:none;width:auto;font-size:12.5px;padding:7px 8px}.sp3d-bite-t{min-height:36px;padding:0 9px;font-size:12px}.sp3d-bite-lab{font-size:10.5px;padding:3px 6px}}';
+    document.head.appendChild(st); }
+  let bite = null; // the dental view's state while See bite is on
+  const biteLink = () => { const id = V.opts.id || ''; if (document.getElementById('danger')) return '#danger'; return (/\/species\//.test(location.pathname) ? '' : 'species/') + id + '.html#danger'; };
+  function biteKind(D) { const f = D.form; if (f === 'viper') return 'viper'; if (f === 'atractaspis') return 'side'; if (/^elapid/.test(f)) return 'elapid'; if (/^rear/.test(f)) return 'rear'; if (/^python|^boa/.test(f)) return 'python'; if (f === 'egg') return 'egg'; if (f === 'typhlopid' || f === 'leptotyphlopid' || f === 'anomalepidid') return 'blind'; return 'colubrid'; }
+  function biteStart() {
+    const mo = V.extras && V.extras.mouth, D = mo && mo.v706; if (!mo || !D) return;
+    startShow({ name: 'bite', btn: bBite, stopLabel: 'Close bite view' });
+    const R = rig, F = V.info.F, Hl = F.Hl, st = strikeSetup(0), kind = biteKind(D), tM = D.tMax;
+    st.len = kind === 'viper' || kind === 'python' || kind === 'colubrid' ? clamp(F.L * 0.3, Hl * 4.5, F.L * 0.45) : clamp(F.L * 0.22, Hl * 3.5, Hl * 7); // (a real strike reaches about a third of the body)
+    const lift = Hl * 0.35, phi = aim(st, lift, R.REST), rest = R.rest();
+    const ext = R.fore({ len: st.len, phi, lift, coil: 0, base: R.REST }), coil = R.fore({ len: st.len, phi, lift: lift * 1.3, coil: 1, base: R.REST });
+    const up = R.fore({ len: st.len, phi, lift: Hl * 1.1, coil: 0.55, base: R.REST }); // the dental view: the head raised clear of the coils
+    const half = R.blend(rest, coil, 0.55), yawP = (y) => R.fore({ len: st.len, phi, lift: lift * 0.4, coil: 0.5, yaw: y, base: R.REST });
+    let sdS = 1; const ph = [], M = (t, o) => { mo.set(t, o); V.mouthGoal = t; };
+    const P_ = (d, f, k, quick) => ph.push([d, f, k, !!quick]);
+    if (kind === 'viper') {
+      P_(0.9, (u) => { R.setPose(R.blend(rest, coil, ease(u))); R.apply(); M(0, { fang: 0 }); }, 'aim');
+      P_(0.5, (u, s) => { R.setPose(R.fore({ len: st.len, phi, lift: lift * 1.3, coil: 1 + 0.03 * Math.sin(s * 12), base: R.REST })); R.apply(); M(0, { fang: 0 }); }, 'aim');
+      P_(0.15, (u) => { const e = u * u * (3 - 2 * u); R.setPose(R.blend(coil, ext, e)); R.apply(); M(tM * sstep(0, 0.7, u), { fang: sstep(0.1, 0.75, u) }); }, 'strikeV', true);
+      P_(0.2, (u) => { R.setPose(ext); R.apply(); M(lerp(tM, 0.62, ease(u)), { fang: 1 }); }, 'stabV', true);
+      P_(0.3, (u) => { R.setPose(R.blend(ext, coil, ease(u))); R.apply(); M(lerp(0.62, 0.2, ease(u)), { fang: 1 - ease(u) }); }, 'relV', true);
+      P_(1.3, (u) => { R.setPose(R.blend(coil, rest, ease(u))); R.apply(); M(0.2 * (1 - ease(u)), { fang: 0 }); }, 'back');
+    } else if (kind === 'side') {
+      const sd = (sdS = 1); // (the fang of side +1 swings out on the side biteFrame turns the camera to, so the visitor sees it)
+      P_(0.7, (u) => { R.setPose(R.blend(rest, yawP(0.35 * sd), ease(u))); R.apply(); M(0.07 * ease(u), { fang: 0, stab: 0 }); }, 'side');
+      P_(0.45, (u) => { R.setPose(yawP(0.35 * sd)); R.apply(); M(0.07, { fang: 0, stab: ease(u), stabSide: sd }); }, 'side');
+      P_(0.25, (u) => { R.setPose(R.blend(yawP(0.35 * sd), yawP(-0.25 * sd), ease(u))); R.apply(); M(0.07, { fang: 0, stab: 1, stabSide: sd }); }, 'sideStab', true);
+      P_(0.6, (u) => { R.setPose(yawP(-0.25 * sd)); R.apply(); M(0.07, { fang: 0, stab: 1 - ease(sstep(0.3, 1, u)), stabSide: sd }); }, 'sideStab');
+      P_(1.1, (u) => { R.setPose(R.blend(yawP(-0.25 * sd), rest, ease(u))); R.apply(); M(0.07 * (1 - ease(u)), { fang: 0, stab: 0 }); }, 'back');
+    } else if (kind === 'elapid') {
+      P_(1.0, (u) => { R.setPose(R.blend(rest, half, ease(u))); R.apply(); M(0); }, 'aimE');
+      P_(0.3, (u) => { R.setPose(R.blend(half, ext, ease(u))); R.apply(); M(tM * 0.9 * sstep(0, 0.8, u)); }, 'biteE', true);
+      P_(0.25, (u) => { R.setPose(ext); R.apply(); M(lerp(tM * 0.9, 0.4, ease(u))); }, 'biteE', true);
+      P_(1.8, (u, s) => { R.setPose(ext); R.apply(); M(0.32 + 0.14 * (0.5 - 0.5 * Math.cos(u * TAU * 3))); }, 'chewE');
+      P_(0.5, (u) => { R.setPose(R.blend(ext, half, ease(u))); R.apply(); M(0.4 + 0.25 * Math.sin(Math.PI * u)); }, 'chewE');
+      P_(1.2, (u) => { R.setPose(R.blend(half, rest, ease(u))); R.apply(); M(0.4 * (1 - ease(u))); }, 'back');
+    } else if (kind === 'rear') {
+      P_(0.9, (u) => { R.setPose(R.blend(rest, half, ease(u))); R.apply(); M(0); }, 'aimE');
+      P_(0.28, (u) => { R.setPose(R.blend(half, ext, ease(u))); R.apply(); M(tM * sstep(0, 0.8, u)); }, 'grabR', true);
+      P_(0.3, (u) => { R.setPose(ext); R.apply(); M(lerp(tM, 0.55, ease(u))); }, 'grabR', true);
+      P_(2.4, (u) => { R.setPose(R.fore({ len: st.len, phi, lift, coil: 0, yaw: 0.07 * Math.sin(u * TAU * 2), base: R.REST })); R.apply(); const w = Math.sin(u * TAU * 2); M(0.5 + 0.28 * Math.abs(w), { walk: w * 0.8 }); }, 'workR');
+      P_(0.5, (u) => { R.setPose(R.blend(ext, half, ease(u))); R.apply(); M(0.5 * (1 - ease(u))); }, 'workR');
+      P_(1.1, (u) => { R.setPose(R.blend(half, rest, ease(u))); R.apply(); M(0); }, 'back');
+    } else if (kind === 'python') {
+      P_(0.9, (u) => { R.setPose(R.blend(rest, coil, ease(u))); R.apply(); M(0); }, 'aim');
+      P_(0.4, (u, s) => { R.setPose(R.fore({ len: st.len, phi, lift: lift * 1.3, coil: 1 + 0.025 * Math.sin(s * 10), base: R.REST })); R.apply(); M(0); }, 'aim');
+      P_(0.2, (u) => { const e = u * u * (3 - 2 * u); R.setPose(R.blend(coil, ext, e)); R.apply(); M(tM * sstep(0, 0.75, u)); }, 'strikeP', true);
+      P_(0.25, (u) => { R.setPose(ext); R.apply(); M(lerp(tM, 0.42, ease(u))); }, 'strikeP', true);
+      P_(1.6, (u) => { R.setPose(R.blend(ext, half, 0.35 * ease(u))); R.apply(); M(0.42 + 0.02 * Math.sin(u * 20)); }, 'holdP');
+      P_(0.5, (u) => { R.setPose(R.blend(R.blend(ext, half, 0.35), half, ease(u))); R.apply(); M(0.42 + 0.35 * Math.sin(Math.PI * u) - 0.42 * sstep(0.5, 1, u)); }, 'holdP');
+      P_(1.2, (u) => { R.setPose(R.blend(half, rest, ease(u))); R.apply(); M(0); }, 'back');
+    } else if (kind === 'egg') {
+      P_(1.0, (u) => { R.setPose(R.blend(rest, half, ease(u))); R.apply(); M(0); }, 'egg');
+      P_(1.6, (u) => { R.setPose(half); R.apply(); M(tM * Math.sin(Math.PI * u), { spread: 0.35 * Math.sin(Math.PI * u) }); }, 'egg');
+      P_(1.0, (u) => { R.setPose(R.blend(half, rest, ease(u))); R.apply(); M(0); }, 'back');
+    } else if (kind === 'blind') {
+      P_(0.8, (u) => { R.setPose(R.blend(rest, half, ease(u) * 0.4)); R.apply(); M(0); }, 'blind');
+      P_(2.0, (u) => { R.setPose(R.blend(rest, half, 0.4)); R.apply(); M(tM * 0.55 * Math.pow(Math.abs(Math.sin(u * Math.PI * 7)), 1.5)); }, 'blind');
+      P_(0.8, (u) => { R.setPose(R.blend(R.blend(rest, half, 0.4), rest, ease(u))); R.apply(); M(0); }, 'back');
+    } else {
+      P_(0.8, (u) => { R.setPose(R.blend(rest, coil, 0.7 * ease(u))); R.apply(); M(0); }, 'aim');
+      P_(0.2, (u) => { const c7 = R.blend(rest, coil, 0.7), e = u * u * (3 - 2 * u); R.setPose(R.blend(c7, ext, e)); R.apply(); M(tM * sstep(0, 0.75, u)); }, 'biteC', true);
+      P_(0.25, (u) => { R.setPose(ext); R.apply(); M(lerp(tM, 0.38, ease(u))); }, 'biteC', true);
+      P_(1.0, (u) => { R.setPose(ext); R.apply(); M(0.38); }, 'holdC');
+      P_(1.2, (u) => { R.setPose(R.blend(ext, rest, ease(u))); R.apply(); M(0.38 * (1 - ease(u))); }, 'back');
+    }
+    // the dental view: the head raised clear of its coils, the mouth open (fangs forward), held until you close it
+    const tDent = kind === 'side' ? 0.55 : kind === 'blind' ? Math.min(tM, 0.6) : Math.min(1, tM), oDent = kind === 'side' ? { fang: 0, stab: 1, stabSide: sdS } : { fang: 1 };
+    P_(0.35, () => { R.setPose(rest); R.apply(); M(0, kind === 'side' ? { fang: 0, stab: 0 } : { fang: 0 }); }, 'back');
+    P_(1.1, (u) => { R.setPose(R.blend(rest, up, ease(u))); R.apply(); M(tDent * ease(u), kind === 'side' ? { fang: 0, stab: ease(u), stabSide: sdS } : { fang: ease(u) }); if (u > 0.98 && bite && !bite.framed) { bite.framed = true; biteFrame(Hl * 3.6, 0.5); } }, 'dental');
+    P_(1e6, () => { R.setPose(up); R.apply(); if (Math.abs(mo.t - tDent) > 1e-3 || (bite && bite.dirty)) { M(tDent, oDent); if (bite) bite.dirty = false; } }, 'dental');
+    const times = []; { let t = 0; for (const p of ph) { times.push([t, p[2]]); t += p[0]; } }
+    const strip = []; ph.forEach((p, i) => { const t0 = times[i][0], k = p[2], nx = ph[i + 1] && ph[i + 1][2]; if (k === 'dental' || k === 'back') return; if (p[3]) strip.push(t0 + p[0] * 0.6); else if (nx !== k && /^(aim|aimE|side|egg|blind)$/.test(k)) strip.push(t0 + p[0] * 0.92); else if (/^(chewE|workR|holdP|holdC|sideStab|egg|blind)$/.test(k) && (!i || ph[i - 1][2] !== k)) strip.push(t0 + p[0] * 0.4); });
+    strip.splice(5); strip.push(1e5); // (frames for the evidence strips; the last is the dental view)
+    const animDur = times[times.length - 3][0] + ph[ph.length - 3][0]; // (to the end of the return to rest)
+    show.dur = 1e9; let lastK = '';
+    show.step = (s) => { const i = runPhases(ph, s), k = ph[i] && ph[i][2]; if (k !== lastK) { lastK = k; say(BITE_CAP[k] || ''); } if (bite) bite.panel.classList.toggle('on', k === 'dental'); };
+    show.end = () => { biteEnd(); };
+    // a fixed point to look at (the raised head), never the moving head (v6.79)
+    R.setPose(up); R.apply(); const focus = R.point(Hl * 0.45); R.setPose(rest); R.apply();
+    bite = { D, kind, focus, ph, times, strip, animDur, tDent, panel: null, labs: [], framed: false, dirty: false, labelsOn: true };
+    bitePanel(D, kind);
+    biteFrame(kind === 'side' ? Hl * 4.5 : Hl * 6.5, 1.0); // (closer for the stiletto snake: its fang shows only a little)
+    show.step(0); show.stepped = true; V.kick();
+  }
+  function biteFrame(d, side) { // the camera turned once to the front-side of the head (as Open mouth does), not following it
+    const I = V.info, hd = I.headDir, az = Math.atan2(hd.x, hd.z) + side; d = Math.max(I.dMin * 1.2, d);
+    const k = sstep(I.dFit * 0.75, Math.max(I.dMin * 1.2, I.F.Hl * 3.8), d), b = I.center.clone().lerp(bite.focus, k); // (as the viewer's targetFor: the point looked at is the raised head)
+    V.view({ az, el: 0.3, d, px: bite.focus.x - b.x, pz: bite.focus.z - b.z });
+  }
+  function bitePanel(D, kind) {
+    const box = el('div', 'sp3d-bite'); box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Teeth and fangs');
+    const lvl = { species: 'Named for this species in the cited literature.', genus: 'Typical of its genus (cited literature).', family: 'Typical of its family - not checked for this species one by one.', plan: 'From its body plan (approximate).' }[D.D && D.D.lv || D.lv] || '';
+    const tg = el('div', 'sp3d-bite-row');
+    const mkT = (txt, on0, fn) => { const b = el('button', 'sp3d-bite-t', txt); b.type = 'button'; b.setAttribute('aria-pressed', String(on0)); on(b, 'click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); fn(v); V.kick(); }); tg.appendChild(b); return b; };
+    const mo = V.extras.mouth;
+    mkT('Show teeth', true, (v) => { mo.v706.show(v, null); });
+    if (D.fanged) mkT(D.rear ? 'Show rear fangs' : 'Show fangs', true, (v) => { mo.v706.show(null, v); });
+    { const short = stage.clientHeight < 400; bite.labelsOn = !short; mkT('Labels', !short, (v) => { bite.labelsOn = v; }); } // (a very short view - a small phone on its side: the mouth first, labels on request)
+    const again = el('button', 'sp3d-bite-t sp3d-bite-again', 'Play bite again'); again.type = 'button'; tg.appendChild(again);
+    on(again, 'click', () => { if (!show || show.name !== 'bite') return; mo.v706.show(true, true); show.t0 = now(); show.time = 0; bite.framed = false; tg.querySelectorAll('.sp3d-bite-t[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', 'true')); bite.labelsOn = true; biteFrame(V.info.F.Hl * 6.5, 1.0); V.kick(); });
+    const more = el('details', 'sp3d-bite-more'), sum = el('summary', '', 'About these teeth'); more.appendChild(sum);
+    const p = el('p'); p.innerHTML = (BITE_TXT[D.form] || BITE_TXT.colubrid) + ' ' + BITE_JAW + ' <span class="sp3d-bite-lv">' + lvl + '</span>'; more.appendChild(p);
+    const a = el('a', 'sp3d-bite-danger', 'Danger to humans'); a.href = biteLink(); more.appendChild(a);
+    if (window.innerWidth >= 700) more.open = true;
+    box.append(tg, more); stage.appendChild(box); bite.panel = box;
+    const lab = el('div', 'sp3d-bite-labs'); lab.setAttribute('aria-hidden', 'true'); stage.appendChild(lab); bite.labBox = lab;
+    const NAMES = { maxilla: 'Maxilla (upper jaw teeth)', fang: D.rotating ? 'Fang (hollow, folding)' : D.form === 'atractaspis' ? 'Fang' : 'Fang (hollow, fixed)', repl: 'Replacement fangs', rear: D.form === 'rear-plain' ? 'Enlarged rear teeth' : 'Rear fang (grooved)', palatine: 'Palatine teeth', pterygoid: 'Pterygoid teeth', dentary: 'Dentary (lower jaw teeth)', premax: 'Premaxillary teeth', glottis: 'Glottis (windpipe)', sheath: 'Tongue sheath', quadrate: 'Quadrate (jaw joint)' };
+    const list = (mo.v706.labels || []).map((q) => ({ key: q.key, o: q.o }));
+    if (mo.anchors.glottis && mo.anchors.glottis.parent) list.push({ key: 'glottis', o: mo.anchors.glottis });
+    if (mo.anchors.sheath && mo.anchors.sheath.parent) list.push({ key: 'sheath', o: mo.anchors.sheath });
+    if (mo.hinge && mo.anchors.teeth && mo.anchors.teeth.parent) { const q = new THREE.Object3D(); q.position.copy(mo.hinge); mo.anchors.teeth.parent.add(q); list.push({ key: 'quadrate', o: q }); bite.own = q; }
+    bite.labs = list.map((q) => { const e = el('span', 'sp3d-bite-lab', NAMES[q.key] || q.key); e.dataset.k = q.key; lab.appendChild(e); return Object.assign(q, { e }); });
+  }
+  function biteAfter() {
+    if (!bite || !bite.labBox) return;
+    const onD = bite.panel && bite.panel.classList.contains('on') && bite.labelsOn, W = stage.clientWidth, H = stage.clientHeight, v = new THREE.Vector3(), mo = V.extras.mouth, D = mo && mo.v706;
+    if (bite.panel) { const top = W > 560 ? Math.max(10, belowButtons(W - 320, W, H) - 2) : 8; if (bite.panelTop !== top) { bite.panelTop = top; bite.panel.style.top = top + 'px'; } } // (below Compare photo / See countries when they sit in the view)
+    bite.labBox.hidden = !onD; if (!onD) return;
+    const placed = [], sr = stage.getBoundingClientRect();
+    for (const box of [bite.panel].concat([...stage.querySelectorAll('.sp3d-fsc, .sp3d-capt, .sp3d-habchip')])) { if (!box || box.hidden || getComputedStyle(box).display === 'none') continue; const r = box.getBoundingClientRect(); if (r.width > 1) placed.push({ x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height }); } // (never on the panel or the corner buttons)
+    const hid = (k) => (!D.showT && /^(maxilla|palatine|pterygoid|dentary|premax)$/.test(k)) || (!D.showF && /^(fang|repl|rear)$/.test(k));
+    const items = bite.labs.map((q) => { q.o.getWorldPosition(v); v.project(V.cam); return { q, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, ok: v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && !hid(q.key) }; }).sort((a, b) => a.y - b.y);
+    if (W < 560) { const pri = ['fang', 'rear', 'premax', 'maxilla', 'dentary', 'palatine', 'quadrate', 'glottis'], keep = pri.filter((k) => items.some((it) => it.ok && it.q.key === k)).slice(0, 4); for (const it of items) if (!keep.includes(it.q.key)) it.ok = false; } // (a phone: the 4 that matter most, not a crowd over the mouth)
+    for (const it of items) {
+      const e = it.q.e; if (!it.ok) { e.hidden = true; continue; } e.hidden = false;
+      const w = e.offsetWidth || 90, h = e.offsetHeight || 18, left = it.x > W * 0.5; let x = clamp(left ? it.x - w - 12 : it.x + 12, 4, W - w - 4), y = it.y - h / 2; // (on the outer side of its point)
+      const hitAt = (px, py) => placed.some((r) => px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 2 && py + h + 2 > r.y);
+      const xs = [x, clamp(left ? it.x + 12 : it.x - w - 12, 4, W - w - 4)]; let best = null; // (the nearest free slot: outer side first, then the inner side, never on another label)
+      for (let k = 0; k < 24 && !best; k++) { const dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (h + 3); for (const px of xs) { const py = clamp(y + dy, 4, H - h - 4); if (!hitAt(px, py)) { best = [px, py]; break; } } }
+      if (best) { x = best[0]; y = best[1]; } else { e.hidden = true; continue; } // (no room: left out rather than drawn over another)
+      y = clamp(y, 4, H - h - 4); placed.push({ x, y, w, h });
+      e.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+      e.style.setProperty('--dx', Math.round(it.x - x) + 'px'); e.style.setProperty('--dy', Math.round(it.y - y - h / 2) + 'px');
+    }
+  }
+  function biteEnd() {
+    if (!bite) return; const b = bite; bite = null;
+    if (b.panel) b.panel.remove(); if (b.labBox) b.labBox.remove(); if (b.own && b.own.parent) b.own.parent.remove(b.own);
+    const mo = V.extras && V.extras.mouth; if (mo && mo.v706) { mo.v706.show(true, true); mo.set(mo.t, { fang: null, stab: 0 }); }
+  }
+  // ===== end v7.06 BITE =====
   const eatSoon = () => { const s0 = show; requestAnimationFrame(() => setTimeout(() => { if (!alive || show !== s0 || !show || show.step) return; eat(); if (show === s0) { if (!show.step) stopShow(); else { show.t0 = show.lastF = now(); show.time = 0; show.step(0); show.stepped = true; } } V.kick(); }, 0)); }; // (v6.68: the planning leaves the body in a working pose - the show's first pose is put back at once, never left for a frame)
+  on(bBite, 'click', () => { if (deferSlither(() => bBite.click(), bBite)) return; if (show && show.name === 'bite') { stopShow(); return; } exclusive('bite'); biteStart(); }); // v7.06 bite
   on(bEat, 'click', () => { if (deferSlither(() => bEat.click(), bEat)) return; if (show && show.name === 'eat') { stopShow(); return; } startShow({ name: 'eat', btn: bEat }); eatSoon(); });
   // v6.02: pressed while it slithers home, it sets off again as soon as it is back
   on(bSlither, 'click', () => { clearWait(); if (slither && slither.parked) resumeSlither(); else if (slither && !slither.ret) { if (!parkSlither()) stopSlither(true); } else if (slither) { slither.then = () => { exclusive('slither'); startSlither(); }; bSlither.setAttribute('aria-pressed', 'true'); } else { exclusive('slither'); startSlither(); } });
@@ -3143,8 +3347,8 @@ export function create(V) {
     onBuild() {
       layout();
       if (anat) anat.reset(); if (sizeLay) sizeLay.end(true); rig = null; anat = anatomyCtl(); sizeLay = sizeLayCtl(); show = null; slither = null; camBlend = null; fx.zoomOut = 1; fx.reach = 0;
-      const has = !!(V.extras && V.extras.mouth);
-      bEat.hidden = !has;
+      biteEnd(); const has = !!(V.extras && V.extras.mouth) && plan !== 'blind'; // (v7.06 bite: blind snakes now have a mouth too - See bite only)
+      bEat.hidden = !has; bBite.hidden = !(V.extras && V.extras.mouth && V.extras.mouth.v706); bBite.disabled = false; bBite.setAttribute('aria-pressed', 'false'); if (bBite.dataset.lbl) { bBite.textContent = bBite.dataset.lbl; delete bBite.dataset.lbl; }
       bAnat.hidden = !has; bAnat.setAttribute('aria-pressed', 'false');
       for (const b of [bEat]) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); if (b.dataset.lbl) { b.textContent = b.dataset.lbl; delete b.dataset.lbl; } }
       bPause.hidden = bReplay.hidden = true; setPaused(false, true);
@@ -3157,7 +3361,7 @@ export function create(V) {
         tr.traverse((o) => { if (!o.isInstancedMesh) return; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); m4.decompose(p, q, sc); const c = p.clone().applyMatrix4(o.matrixWorld); occ.push({ im: o, i, m: m4.clone(), c, r: Math.max(sc.x, sc.y, sc.z) * 0.8, hid: false, leaf: true }); } }); } }
       warmSoon(); // v6.13: what the buttons need, made ready while the view is idle
     },
-    reset() { if (show) { const s = show; show = null; for (const o of s.objs) disposeTree(o); (s.undo || []).forEach((f) => f()); } slither = null; if (sizeLay) sizeLay.end(true); sizeLay = null; if (anat) anat.reset(); anat = null; rig = null; camBlend = null; say(''); warmStop(); },
+    reset() { biteEnd(); if (show) { const s = show; show = null; for (const o of s.objs) disposeTree(o); (s.undo || []).forEach((f) => f()); } slither = null; if (sizeLay) sizeLay.end(true); sizeLay = null; if (anat) anat.reset(); anat = null; rig = null; camBlend = null; say(''); warmStop(); },
     step() {
       if (!alive) return false;
       let moving = false;
@@ -3186,17 +3390,18 @@ export function create(V) {
     lightMove: () => lightOnly,
     camTarget() { return show && show.cLast ? show.cLast.tgt : null; },
     moreButtons: [],
-    buttons: { eat: bEat, slither: bSlither }, // v5.74: grouped with Open mouth by viewer.js
+    buttons: { eat: bEat, slither: bSlither, bite: bBite },
+    bite: { start: () => biteStart(), get on() { return !!bite; }, test: { dental(frame) { if (!show || show.name !== 'bite') biteStart(); if (show) show.freeze = 1e5; if (frame && bite) { bite.framed = true; biteFrame(V.info.F.Hl * 3.6, 0.5); } V.kick(); }, freeze(s) { if (!show || show.name !== 'bite') biteStart(); if (show) show.freeze = s; V.kick(); }, stripTimes() { if (!bite) biteStart(); return bite.strip.slice(); }, info() { const mo = V.extras.mouth, D = mo && mo.v706; return D ? { form: D.form, type: D.type, kind: bite && bite.kind, lv: D.D && D.D.lv, counts: D.counts, labels: bite ? bite.labs.map((q) => q.key) : [], animDur: bite && +bite.animDur.toFixed(2), phases: bite && bite.times.map((q) => q[1]) } : null; } } }, // v7.06 bite (and its test hooks) // v5.74: grouped with Open mouth by viewer.js
     get sizeLay() { return sizeLay; },
     groundY: (list, below) => groundYAt(list, below),
     clearProps: (pts, rad, opt) => clearProps(pts, rad, opt),
     exclusive: (k) => exclusive(k),
     defer: (f, btn) => deferSlither(f, btn), slitherHome: (keepCam) => slitherHome(keepCam), // v6.02: other buttons let it slither home first
-    after() { if (anat) anat.after(); },
+    after() { if (anat) anat.after(); biteAfter(); }, // (v7.06 bite: the dental view's labels)
     get locked() { return false; }, // (v5.78: you can turn and zoom during See it eat too)
     // v5.05: zooming in goes towards the part picked in Anatomy (or the head where it now is), and the camera keeps
     // clear of the body as it is posed now (stretched out, slithering), not only of the coiled rest pose
-    focusPoint() { if (anat && anat.on && anat.selCenter) return anat.selCenter; return null; }, // (v6.79: never the moving head - the point you orbit round no longer drifts with the snake's own movements)
+    focusPoint() { if (anat && anat.on && anat.selCenter) return anat.selCenter; if (bite && bite.focus) return bite.focus; return null; }, // (v7.06 bite: the raised head, fixed) // (v6.79: never the moving head - the point you orbit round no longer drifts with the snake's own movements)
     collide() { if (!rig || !rig.active) return null; const F = V.info.F, out = []; for (let i = 0; i <= 120; i++) { const x = (i / 120) * F.L; out.push({ p: rig.point(x), r: Math.max(F.W(x), F.Hh(x)) * 1.05 }); } return out; },
     reach: 0,
     resetView: () => !!(anat && anat.resetView()),
