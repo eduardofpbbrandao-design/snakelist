@@ -81,6 +81,8 @@ const over = (p) => p.evaluate(() => document.documentElement.scrollWidth - inne
       ok(small === 0, tag + ': tap targets in the sheet >= 40px (' + small + ' smaller)');
       const wide = await p.evaluate(() => [...document.querySelectorAll('#sl-fsheet *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).slice(0, 5).map(e => e.id || e.className));
       ok(!wide.length, tag + ': nothing in the sheet sticks out ' + wide.join(' '));
+      // v7.06: Venomous lives in its own Venom & poison section now
+      await p.evaluate(() => { const d = document.querySelector('.fsec[data-sec="venom"]'); if (!d.open) d.querySelector('summary').click(); }); await p.waitForTimeout(300);
       await p.click('#chip-venom'); await p.waitForTimeout(1300);
       const n1 = await p.evaluate(() => ({ badge: document.getElementById('sl-fbtn-n').textContent, hidden: document.getElementById('sl-fbtn-n').hidden, done: document.getElementById('sl-fsheet-done').textContent, rc: document.getElementById('result-count').textContent.slice(0, 40) }));
       ok(n1.badge === '1' && !n1.hidden && /Show [\d,]+ species/.test(n1.done) && n1.done.includes(n1.rc.match(/^[\d,]+/)[0]), tag + ': count badge + Show N ' + JSON.stringify(n1));

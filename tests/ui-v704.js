@@ -50,12 +50,14 @@ const MEASURE = (sel) => { const e = document.querySelector(sel); if (!e) return
   return { look: [f(getComputedStyle(e)), f(getComputedStyle(e, '::before')), f(getComputedStyle(e, '::after'))].join(' || '), outline: getComputedStyle(e).outlineStyle !== 'none' && getComputedStyle(e).outlineWidth !== '0px',
     state: st(e) + '/' + st(e.closest('details')) + '/' + st(e.closest('.card')), fv: e.matches(':focus-visible') }; };
 // [state setup (or null), selector, name]
+// v7.06: Venomous / Poisonous / Lays eggs live in the Venom & poison and Reproduction sections - open them first
+const SCI_OPEN = "document.querySelector('.sl-fbtn').click(); document.querySelectorAll('.fsec[data-sec=venom], .fsec[data-sec=repro]').forEach(function (d) { d.open = true; })";
 const BUTTONS = [
   [null, '#report-btn', 'header: Report'], [null, '#share-btn', 'header: Share'], [null, '#set-btn', 'header: Settings'], [null, '#tour-replay', 'header: Help'],
   [null, '#xm-music-btn', 'header: Christmas music'], [null, '#bm-home', 'home: Bookmarks'], [null, '#slp-chip', 'header: Plus'], [null, '.sl-ev-xn', 'Christmas: door chip'],
   [null, '#tab-wish', 'tab: Want to see'], [null, '#tab-follow', 'tab: Following'], [null, '#sl-ach-btn', 'Achievements'], [null, '#sl-share-sightings', 'Share my sightings'], [null, '.sl-fbtn', 'Filters button'],
   ["document.querySelector('.sl-fbtn').click()", 'details.fsec > summary', 'filter section summary'], ["document.querySelector('.sl-fbtn').click()", '#type-chips .chip', 'filter chip'], ["document.querySelector('.sl-fbtn').click()", '#family-toggle', 'filter: see all families'], ["document.querySelector('.sl-fbtn').click()", '.sl-fhelp', 'filter help (?)'],
-  ["document.querySelector('.sl-fbtn').click()", '#chip-venom', 'chip: venomous'], ["document.querySelector('.sl-fbtn').click()", '.hab-more-btn', 'habitats: more'], [null, '#grid .card .seen-btn', 'card: Mark Seen'], [null, '#grid .card .wish-btn', 'card: Want to see'],
+  [SCI_OPEN, '#chip-venom', 'chip: venomous'], [SCI_OPEN, '#chip-poison', 'chip: poisonous (v7.06)'], [SCI_OPEN, '#chip-eggs', 'chip: lays eggs (v7.06)'], ["document.querySelector('.sl-fbtn').click()", '.hab-more-btn', 'habitats: more'], [null, '#grid .card .seen-btn', 'card: Mark Seen'], [null, '#grid .card .wish-btn', 'card: Want to see'],
   [null, '#grid .card .map-btn', 'card: See more info'], [null, '#grid .card .td-card-btn', 'card: 3D'], [null, '#grid .card .fav-btn', 'card: favourite heart'], [null, '#grid .card .follow-btn', 'card: follow bell'],
   [tab('tab-sightings'), '#sj-tab-mine', 'Sightings: My Sightings'], [tab('tab-sightings'), '#sj-tab-journal', 'Sightings: Journal chip'], [tab('tab-sightings'), '#sj-root .sj-add', 'Sightings: Add sighting'],
   [tab('tab-sightings'), '#sj-root summary', 'Sightings: How sightings work'], [tab('tab-sightings'), '#sj-root [data-jm]', 'Sightings: journal mode'],

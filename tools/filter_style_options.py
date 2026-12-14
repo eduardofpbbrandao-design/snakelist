@@ -59,6 +59,12 @@ MAP = [
     ('.trait-chip[data-trait="horned"]',  ("heather", "purple", "plum")),
     ('.trait-chip[data-trait="keeled"]',  ("teal",    "teal",   "teal")),
     ('.trait-chip[data-trait="tree"]',    ("forest",  "green",  "sage")),
+    # v7.06 Venom & poison, Reproduction (their own section; venom chips keep their colours from Characteristics)
+    ("#chip-poison",         ("heather",    "purple",  "plum")),
+    ("#chip-nonpoison",      ("lake",       "sky",     "sky")),
+    ("#chip-eggs",           ("amber",      "gold",    "amber")),
+    ("#chip-live",           ("teal",       "teal",    "teal")),
+    ("#chip-repro-unk",      ("stone",      "slate",   "slate")),
     # Other filters
     ("#chip-popular",   ("amber",      "gold",    "amber")),
     ("#chip-common",    ("sage",       "green",   "sage")),
@@ -142,11 +148,14 @@ SEC_ICON = {  # 24x24 stroke icons (section headings); mask images so they take 
     "other": "M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4",
     "cons": "M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3zM9 12l2 2 4-4",
     "mine": "M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z",
+    "venom": "M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z",           # a drop (v7.06)
+    "repro": "M12 3c3.6 0 6.5 5.4 6.5 10.3A6.5 6.5 0 0 1 5.5 13.3C5.5 8.4 8.4 3 12 3zM8.3 12.5l2 1.6 1.7-2 1.7 2 2-1.6",  # a hatching egg (v7.06)
 }
 SEC_HUE = {  # section -> colour (A, B, C) for the icon tile / open state / "N selected" badge
     "family": ("olive", "olive", "olive"), "location": ("lake", "ocean", "ocean"), "habitats": ("emerald", "green", "emerald"),
     "traits": ("terracotta", "coral", "coral"), "other": ("amber", "gold", "amber"), "cons": ("rose", "rose", "rose"),
     "mine": ("heather", "purple", "lavender"),
+    "venom": ("rose", "rose", "rose"), "repro": ("teal", "teal", "teal"),  # v7.06
 }
 
 
@@ -418,7 +427,7 @@ JS = r"""<script id="sl-fstyle-js">
   function run() {
     grp([["How common", ["chip-common", "chip-uncommon", "chip-rare"]], ["Special lists", ["chip-popular", "chip-newsp", "chip-extinct"]],
          ["Danger to people", ["chip-harmful", "chip-harmless"]], ["Not native", ["chip-exotic", "chip-invasive"]], ["Photos", ["chip-hasphoto", "chip-nophoto"]]]);
-    grp([["Venom", ["chip-venom", "chip-nonvenom"]], ["Hunting", ["chip-constrictor", "chip-nonconstrictor", "chip-snakeeater"]]]);
+    grp([["Hunting", ["chip-constrictor", "chip-nonconstrictor", "chip-snakeeater"]]]); // (Venom moved to its own section in v7.06)
     hab();
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", run); else run();
