@@ -103,7 +103,10 @@ LIC_URL = {"CC BY": "https://creativecommons.org/licenses/by/4.0/", "CC BY-SA": 
 
 def load():
     app = open(os.path.join(ROOT, "snakelist-synced.html"), encoding="utf-8").read()
-    fossils = set(json.loads(re.search(r"const FOSSIL_AGE = (\{.*?\});", app).group(1)))
+    # v7.06 ux-fixes (#5): the same extinct + fossil list as the app and the About page (it used FOSSIL_AGE alone, so it said
+    # 4,106 living species while the app's map and About SnakeList said 4,098)
+    sys.path.insert(0, os.path.join(ROOT, "tools")); from build_about_stats import gone_ids
+    fossils = gone_ids(app)
     cards = {}
     for attrs in re.findall(r'<div class="card" (data-id="[^"]+"[^>]*)>', app):
         d = {k: html.unescape(v) for k, v in re.findall(r'data-([a-z]+)="([^"]*)"', attrs)}

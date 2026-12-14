@@ -1240,3 +1240,18 @@ Eduardo: "I WANT SCIENTIFICALLY ACCURATE 3D SNAKES, NOT GENERIC MODELS THAT SIMP
 | VIDEO-v8 | Full 70 s film draft | WAITING FOR EDUARDO (music + approval); private page only, NOT published | docs/quality/video-v8.md; private page version 7 |
 | UX-v706 | Site-check fixes (ux-fixes helper) | TESTED - NOT DEPLOYED (branch worktree-agent-a0a2254f4862b81bb), planned for v7.07 | docs/quality/ux-v706.md |
 | DATA-RANGE | Eyelash Viper page lists only Colombia + Ecuador; WHO lists Mexico..Nicaragua | NOT STARTED - found by the video helper | docs/quality/video-v8.md |
+## 14 Dec - v7.06 helper `ux-fixes` (worktree branch, not merged, not live) - docs/quality/ux-v706.md
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| V706U-12 | Audit #12: floating buttons cover controls (1366/768/390/320) | TESTED - NOT DEPLOYED for the toolbar: corner Bookmarks pill waits until search, filters and sort have scrolled away (overlaps with toolbar controls 2-5 per width -> 0). PROPOSAL for the card corners it still passes over | docs/evidence/ux-v706/cmp-12-float-*.jpg; tests/ux-v706.js part I |
+| V706U-13 | Audit #13: one prompt at a time, never over the bottom bar | TESTED - NOT DEPLOYED: idea tip in the prompt gate and only on the checklist tab; achievement pop-ups queue; event toasts above the phone bottom bar | cmp-13-prompts-1366, cmp-13-quiz-tip-1366, cmp-13-evtoast-390; tests/ux-v706.js part F |
+| V706U-11 | Audit #11: search suggestions | TESTED - NOT DEPLOYED: full row width on phones (250 -> 356 px at 390), close after scrolling away (already anchored) | cmp-11-search-390/1366; part E |
+| V706U-7 | Audit #7: filter buttons stay still while clicking (design B) | TESTED - NOT DEPLOYED: the opened section's button keeps its place as a selected copy, no checkmark; second click closes | cmp-7-filter-1366; part D |
+| V706U-18 | Audit #18: 404 page; donate canonical; developer pages noindex | TESTED - NOT DEPLOYED: new 404.html (noindex, no ads, search prefilled). SKIPPED: donate/ redirect and dev-page noindex were already done | cmp-18-404-*.jpg; part H |
+| V706U-19 | Audit #19: Advent "Missed" doors for new visitors | TESTED - NOT DEPLOYED: days before a visitor started say "Earlier" and are not counted as missed; returning players unchanged; rules unchanged | cmp-19-advent-*.jpg; part G |
+| V706U-5 | Audit #5: one honest species count | TESTED - NOT DEPLOYED: 4,098 living + 175 extinct everywhere (app, meta, About pages, species index, install, llms.txt) | cmp-5-*.jpg; part A |
+| V706U-10 | Audit #10: living species with photos first in "Picked for you" | TESTED - NOT DEPLOYED: first 60 cards all living with a photo at 1366 and 390 | cmp-10-picked-*.jpg; part B |
+| V706U-14 | Audit #14: honest key-fact / filter labels | TESTED - NOT DEPLOYED: Well known, Less well known, Not from North America, Often recorded, Rarely recorded; filters unchanged | cmp-14-keyfacts-*.jpg; part C |
+| V706U-CY | Country jump box placeholder | TESTED - NOT DEPLOYED: "Go to another country..." | cmp-cyjq-*.jpg; part J |
+| V706U-1/2 | Audit #1/#2: long first screen | PROPOSAL (needs Eduardo; would be a redesign) | cmp-1-phone-map-390, cmp-2-desktop-first-1366; docs/quality/ux-v706.md |
+| V706U-P2/P3 | Taxonomy "checked on" line; Recently viewed | PROPOSAL (P2: no real check date in the data, not invented; P3: new feature) | docs/quality/ux-v706.md |

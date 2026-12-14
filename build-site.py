@@ -11,6 +11,11 @@ import sys as _sys; _sys.path.insert(0, "tools"); from hoist_styles import style
 # how many snakes SnakeList lists: the one source for every "N species" on the static pages
 N_SPECIES = len(re.findall(r'<div class="card" data-id=', app))
 N_TXT = "{:,}".format(N_SPECIES)
+# v7.06 ux-fixes (#5): the living species and the extinct / fossil ones apart - the same list as the app (SL_COUNTS), the Map tab,
+# About SnakeList and All About Snakes (tools/build_about_stats.gone_ids)
+from build_about_stats import gone_ids as _gone_ids
+_GONE = _gone_ids(app); N_GONE = sum(1 for _i in re.findall(r'<div class="card" data-id="([^"]*)"', app) if _i in _GONE)
+L_TXT, G_TXT = "{:,}".format(N_SPECIES - N_GONE), "{:,}".format(N_GONE)
 # how many of them have a real photo (not a fossil illustration): "about N of the 4,247" on the static pages
 _pi = re.search(r'<script type="application/json" id="photo-index">(.*?)</script>', app, re.S)
 P_TXT = "{:,}".format(sum(1 for v in __import__("json").loads(_pi.group(1))["items"].values() if "Illustration" not in v[2])) if _pi else "0"
@@ -19,6 +24,8 @@ def _fix_totals(path):
     except OSError: return
     t2 = re.sub(r"\b\d,\d{3}(?=(?:</[a-z]+>)? (?:snake )?species\b)", N_TXT, t)
     t2 = re.sub(r'(<span data-sl-total>)[\d,]+(</span>)', r"\g<1>" + N_TXT + r"\2", t2)
+    t2 = re.sub(r'(<span data-sl-living>)[\d,]+(</span>)', r"\g<1>" + L_TXT + r"\2", t2)
+    t2 = re.sub(r'(<span data-sl-gone>)[\d,]+(</span>)', r"\g<1>" + G_TXT + r"\2", t2)
     t2 = re.sub(r'(<span data-sl-photos>)[\d,]+(</span>)', r"\g<1>" + P_TXT + r"\2", t2)
     if t2 != t: open(path, "w", encoding="utf-8").write(t2)
 for _p in ("about.html", "about-snakelist.html", "install.html", "privacy.html", "terms.html"): _fix_totals(_p)
@@ -34,7 +41,7 @@ for _p in ("about.html", "about-snakelist.html", "install.html", "privacy.html",
     _t2 = re.sub(r'(<link rel="stylesheet" href="species/sl-fx\.css">)(?:<script>if\(window\.localStorage&&localStorage\.getItem\("sl-art-preview-design"\).*?</script>)?', lambda m: m.group(1) + _DSH, _t, count=1)
     if _t2 != _t: open(_p, "w", encoding="utf-8").write(_t2)
 title = "SnakeList - the snake life list, map and quiz"
-desc = ("Track every snake species you've seen. A checklist of " + N_TXT + " snake species with photos, "
+desc = ("Track every snake species you've seen. A checklist of the world's " + L_TXT + " living snake species (and " + G_TXT + " extinct ones) with photos, "
         "range maps down to states and provinces, a wishlist and a where-does-it-live quiz.")
 head = f"""<!doctype html>
 <html lang="en">
@@ -304,7 +311,8 @@ if _late:
     site_app = site_app[:body_at] + _css + "\n</head>\n<body>\n" + _rest
 else:
     site_app = site_app[:body_at] + "</head>\n<body>\n" + site_app[body_at:]
-site_app = re.sub(r'(<span data-sl-total>)[\d,]+(</span>)', r"\g<1>" + N_TXT + r"\2", site_app)  # the right count from the very first frame
+site_app = re.sub(r'(<span data-sl-total>)[\d,]+(</span>)', r"\g<1>" + N_TXT + r"\2", site_app)
+site_app = re.sub(r'(<span data-sl-living>)[\d,]+(</span>)', r"\g<1>" + L_TXT + r"\2", site_app)  # (v7.06: living species)  # the right count from the very first frame
 open("index.html", "w", encoding="utf-8").write(head + site_app + "\n</body>\n</html>\n")
 # every crawler is welcome on the public pages; the AI ones named too, so it's never in doubt
 open("robots.txt", "w").write("User-agent: *\nAllow: /\n\n" + "".join("User-agent: %s\nAllow: /\n\n" % b for b in (
@@ -313,7 +321,7 @@ open("robots.txt", "w").write("User-agent: *\nAllow: /\n\n" + "".join("User-agen
 # a plain-text guide for AI tools (llmstxt.org): what SnakeList is and where everything is
 open("llms.txt", "w", encoding="utf-8").write(f"""# SnakeList
 
-> SnakeList ({SITE}) is a free snake life list, map and quiz made by Eduardo Brandao. It covers {N_TXT} snake species with photos, range maps down to states and provinces, habitats, venom and constrictor classification, and a checklist people can tick off.
+> SnakeList ({SITE}) is a free snake life list, map and quiz made by Eduardo Brandao. It covers {L_TXT} living snake species (plus {G_TXT} extinct ones, most known only from fossils) with photos, range maps down to states and provinces, habitats, venom and constrictor classification, and a checklist people can tick off.
 
 The app itself is one large interactive page. Every species also has its own small static page with its facts, range and links - those are the best pages to read.
 
