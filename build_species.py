@@ -607,7 +607,7 @@ def build(app):
                ".sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}\n")
     open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS)
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS)  # v7.04 pages: the list buttons + video
-    open(OUT + "/sv.css", "w").write(SV_CSS + SX_SV_CSS)  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
+    open(OUT + "/sv.css", "w").write(SV_CSS + SX_SV_CSS + DANGER_CSS)  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
     open(OUT + "/sv.js", "w").write(SV_JS + SX_SV_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
@@ -1395,6 +1395,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             else: vt = venom_text(c, hm)
             if gone and not F.get("venom"): vt = "Venomous" if c["venom"] else "Not venomous"  # an extinct snake bites nobody now
             kf.append(("Venom and safety", vt))
+            _dgk = danger_kf(c["id"])  # v7.06 danger helper: the category, linked to #danger
+            if _dgk: kf.append(_dgk)
             sz = size_class(c, info)
             # v6.20 (content audit): one length statement in the key facts, labelled with what it measures (typical adults,
             # an average or a maximum - length_label). The old extra "Size: Large-sized (adults about 2.1 m)" row was a
@@ -1832,6 +1834,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             ven_h += ('<p class="sp-note">Venom status comes from SnakeList&rsquo;s checklist (by family and genus%s). SnakeList gives no &ldquo;most venomous&rdquo; '
                       'rankings: venom strength in the laboratory is not the same as danger to people.</p>') % (", with the source above" if vsrc else "")
             svs("venom", "Venom", "Venom and safety", ven_h)
+            # ---- v7.06 DANGER TO HUMANS (danger helper): the #danger section from data/danger.json ----
+            _dg = danger_of_id(c["id"])
+            if _dg: svs("danger", "Danger to humans", "Danger to humans", danger_section(c, _dg, danger_cite_fn(R, info)))
+            # ---- v7.06 DANGER TO HUMANS end ----
             # Predators: only sentences of its sourced account that name them
             pr = sents_matching(r"\bpredator|\bpreyed (?:up)?on\b|\beaten by\b|\bfalls? prey\b")
             if pr: svs("predators", "Predators", "Predators", "".join("<p>%s%s</p>" % (R.rich(t), R.cite(k)) for t, k in pr))
@@ -1886,6 +1892,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             fos_toc = {"fossil": "Fossils", "range": "Where found", "ecology": "Way of life", "related": "Related", "taxonomy": "Taxonomy"}
             for k, h, b in secs:
                 svs(k, fos_toc.get(k, h), h, b)
+            _dg = danger_of_id(c["id"])  # v7.06 danger helper: fossils say they are no danger today
+            if _dg: svs("danger", "Danger to humans", "Danger to humans", danger_section(c, _dg, danger_cite_fn(R, info)))
         # sources: the numbered references, the photo, where to look further, provenance and the dates
         src = ""
         if FI.get("sources") and not info:
@@ -1986,6 +1994,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if F.get("length"): quick.append(["len", "Estimated length", txt(fact("length")), srcs(F["length"].get("src"))])
         else:
             quick.append(["venom", "Venom and safety", txt(vt)])
+            _dgq = danger_of_id(c["id"])  # v7.06 danger helper
+            if _dgq and _dgq.get("cat") != "extinct": quick.append(["danger", "Danger to humans", ((danger_load().get("_categories") or {}).get(_dgq["cat"]) or {}).get("label", "")])
             # v6.20: the same labelled length as the page (typical / average / maximum), with its source; without one, only
             # the rough size class, said to be an estimate
             if F.get("length"): quick.append(["len", length_label(F["length"]["text"]), txt(fact("length")), srcs(F["length"].get("src"))])
@@ -2212,6 +2222,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                                '<button type="button" class="sl-cb sl-cb-3d sp-anatbtn" aria-haspopup="dialog" aria-description="See its fangs, teeth, tongue, scales and more, labelled on the 3D model">Anatomy</button>')),
                            "video_html": video_html(VIDEOS[c["id"]], label) if VIDEOS.get(c["id"]) else "",
                            "yours_html": yours_html(c["id"], sci, bool(c["extinct"])),
+                           "danger_fn": danger_pro_fn(c, info),  # v7.06 danger helper: the #danger section (tools/species_pro.py)
                            "photo_credit": ('%s and resized. <a href="photo-credits.html#%s">All photo credits</a>.' % (photo_credit(_p), c["id"])) if photo and _p else "No openly licensed photo yet."}
                 page = (head + kw["site_head"] + "\n" + species_pro.render(pro_ctx) + "\n" + kw["site_foot"] +
                         '\n<script src="sp.js" defer></script><script src="wd.js" defer></script><script src="pro.js" defer></script>\n</body></html>\n')
@@ -2665,6 +2676,189 @@ def video_html(v, label):
         (" &middot; " + dur) if dur else "", esc(v["page"]), esc(v.get("title", "")), esc(author), esc(v["page"]), lic_h)
 
 
+# ==== v7.06 DANGER TO HUMANS (danger helper) ==========================================================================
+# Every species page gets a "Danger to humans" section (anchor #danger) from data/danger.json (tools/build_danger.py):
+# one of four categories - Medically significant venom / Can cause injury / Generally low risk / Insufficient information
+# (fossils: Extinct) - with the species' own explanation of WHY, its venom status, medical significance, defensive
+# behaviour, bite and teeth (dentition), the rule that put it in its category, precautions and, for venomous snakes,
+# WHO's first-aid guidance. Eduardo: "DO NOT CONFUSE VENOMOUS WITH DANGEROUS. DO NOT CONFUSE NON-VENOMOUS WITH COMPLETELY
+# HARMLESS." Used by the field-guide pages (svs "danger" + SX_GROUPS) and by tools/species_pro.py (ctx["danger_fn"]).
+# cite(keys) turns data/danger.json source keys ("who2017", "acct:<key>" = the species' own account) into [n] links.
+DANGER_DATA = {}
+
+
+def danger_load():
+    if not DANGER_DATA:
+        DANGER_DATA.update(load_json("data/danger.json") or {})
+    return DANGER_DATA
+
+
+def danger_of_id(cid):
+    return (danger_load().get("species") or {}).get(cid)
+
+
+def _dg_text(t):
+    t = H.escape(t, quote=False).replace("&lt;i&gt;", "<i>").replace("&lt;/i&gt;", "</i>")
+    t = re.sub(r"(\d)-(\d)", "\\1&ndash;\\2", t)  # number ranges: 3-4 m -> 3–4 m
+    t = re.sub(r"(\d) (m|cm)\b", "\\1&nbsp;\\2", t)  # keep a number with its unit
+    return t.replace(" - ", " &ndash; ")
+
+
+def _dg_places(L, n=6):
+    L = list(L)
+    if len(L) <= n: return ", ".join(L[:-1]) + (" and " if len(L) > 1 else "") + L[-1]
+    return ", ".join(L[:n]) + " and %d more" % (len(L) - n)
+
+
+DG_FIRSTAID = ("Call your local emergency number and get to a hospital as fast as possible. Move away from the snake, keep the person still and calm, "
+               "keep the bitten arm or leg still (a splint helps), and take off rings, watches and anything tight near the bite. "
+               "Do <b>not</b> cut or suck the wound, do <b>not</b> use a tight tourniquet, and avoid traditional remedies.")
+
+
+def danger_section(c, d, cite):
+    """the #danger section's HTML for one species (d = its data/danger.json entry)"""
+    D = danger_load()
+    cats = D.get("_categories") or {}
+    cat = d.get("cat") or "unknown"
+    lab = (cats.get(cat) or {}).get("label", cat)
+    short = (cats.get(cat) or {}).get("short", "")
+    head = ('<div class="dg-head"><span class="dg-badge dg-b-%s">%s</span><span class="dg-short">%s</span></div>' % (cat, lab, _dg_text(short)))
+    why = '<p class="dg-why">%s%s</p>' % (_dg_text(d.get("why", "")), cite(d.get("src")))
+    if cat == "extinct":
+        return '<div class="dg dg-%s">%s%s</div>' % (cat, head, why)
+    venom = c.get("venom")
+    rows = []
+    vtxt = d.get("venom") or ("Venomous" if venom else "Non-venomous")
+    rows.append(("Venom", _dg_text(vtxt)))
+    who, whog = d.get("who"), d.get("who_genus")
+    if who:
+        c1 = who.get("cat1") or []
+        c2 = [a for a in who.get("areas") or [] if a not in c1]
+        parts = []
+        if c1: parts.append("Category 1 (highest medical importance) in %s" % _dg_places(c1))
+        if c2: parts.append("Category 2 (secondary medical importance) in %s" % _dg_places(c2))
+        med = "Yes. WHO lists it in %s.%s" % ("; ".join(parts), cite(["who2017"]))
+    elif whog:
+        med = ("Yes, as part of its genus: WHO lists &ldquo;%s spp.&rdquo; in Category %d for %s.%s" % (H.escape(c.get("genus", "")), whog["cat"], _dg_places(whog["areas"]), cite(["who2017"])))
+    elif cat == "medical":
+        med = "Yes &ndash; serious envenoming is documented (see the sources above)."
+    elif cat == "injury":
+        med = ("Its venom is not known to cause serious envenoming; the documented effects are local or, rarely, short-lived." if venom or d.get("rule") == "hand" and "rear" in (d.get("dent") or "")
+               else "No venom that matters to people; the risk is physical injury.")
+        if not venom and "toxic" in vtxt: med = "Its saliva can cause local effects; it is not on WHO&rsquo;s lists of medically important snakes."
+    elif cat == "low":
+        med = "None known: it has no venom."
+    elif venom:
+        med = "Unknown. It is not on WHO&rsquo;s 2017 lists of medically important snakes, and SnakeList has no clinical reports of its bites."
+    else:
+        med = "No venom; whether it grows big enough to injure people is not documented in SnakeList&rsquo;s sources."
+    rows.append(("Medical significance", med))
+    dfn = d.get("defence") or []
+    rows.append(("Defensive behaviour", " ".join("%s%s" % (_dg_text(x["t"]), cite(x.get("src"))) for x in dfn) if dfn else
+                 '<span class="sv-nd">Not described in SnakeList&rsquo;s sources yet</span>'))
+    dent = d.get("dent") or ""
+    dd = (D.get("_dentition") or {}).get(dent, "")
+    rows.append(("Bite and teeth", ("%s%s" % (_dg_text(dd), cite(["vitt2014"] if dent not in ("not recorded",) else []))) if dd else '<span class="sv-nd">Not recorded</span>'))
+    rule = d.get("rule", "")
+    RU = D.get("_rules") or {}
+    wt = RU.get(d.get("basis") or rule, "")
+    if d.get("basis") and not d["basis"].startswith("hand-"): wt += " The explanation above was written by hand for this species from the sources it cites."
+    rows.append(("Why this category", _dg_text(wt)))
+    if cat == "medical":
+        pre = "Keep well away and let it move off. Never try to catch, kill or handle it. Watch where you put your hands and feet where it lives."
+    elif cat == "injury" and not venom and rule != "hand" or c.get("id") in ("python-bivittatus", "malayopython-reticulatus", "eunectes-murinus", "boa-constrictor"):
+        pre = "Keep your distance from large individuals and keep children and pets well away. USGS advises avoiding any interaction with a large constrictor. Never handle a wild snake."
+    elif cat == "injury":
+        pre = "Do not pick it up or handle it. If it bites, get medical advice &ndash; especially for a child."
+    elif cat == "low":
+        pre = "Watch it from a distance and leave it alone &ndash; do not pick it up. If you are not sure which snake bit you, get medical advice."
+    elif venom:
+        pre = "Do not handle it. Treat any bite as potentially serious and get medical help promptly."
+    else:
+        pre = "Do not handle it, and keep children away from large individuals."
+    rows.append(("Precautions", pre + (cite(["usgs-constrictors"]) if "USGS" in pre else "")))
+    dl = '<dl class="sv-dl dg-dl">%s</dl>' % "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (a, b) for a, b in rows)
+    em = ""
+    if cat == "medical" or (venom and cat == "unknown"):
+        em = '<div class="dg-em%s"><b>%s</b><p>%s%s</p><p class="dg-em-note">General first aid from the World Health Organization &ndash; not medical advice for a particular bite.</p></div>' % (
+            "" if cat == "medical" else " dg-em-soft", "In an emergency" if cat == "medical" else "If it bites someone", DG_FIRSTAID, cite(["who-firstaid", "who-qa"]))
+    note = ('<p class="sp-note dg-note">SnakeList&rsquo;s four categories: <b>Medically significant venom</b>, <b>Can cause injury</b>, <b>Generally low risk</b> and '
+            '<b>Insufficient information</b>. Venomous does not always mean dangerous, and non-venomous does not mean completely harmless. '
+            'No wild snake is safe to handle.</p>')
+    return '<div class="dg dg-%s">%s%s%s%s%s</div>' % (cat, head, why, dl, em, note)
+
+
+def danger_cite_fn(R, info):
+    """cite() for the field-guide pages: data/danger.json keys -> the page's numbered references (R)"""
+    S = danger_load().get("_sources") or {}
+    def cite(keys):
+        ks = []
+        for k in keys or []:
+            if k.startswith("acct:"):
+                k2 = k[5:]
+                if k2 in ((info or {}).get("sources") or {}): ks.append(k2)
+            elif k in S:
+                R.add("dg-" + k, S[k]); ks.append("dg-" + k)
+        return R.cite(ks)
+    return cite
+
+
+def danger_pro_fn(c, info):
+    """for tools/species_pro.py: refs -> the #danger section, its sources numbered in the pro page's own list"""
+    d = danger_of_id(c["id"])
+    if not d: return None
+    S = danger_load().get("_sources") or {}
+    AS = (info or {}).get("sources") or {}
+    def fn(refs):
+        def cite(keys):
+            ks = []
+            for k in keys or []:
+                src = AS.get(k[5:]) if k.startswith("acct:") else S.get(k)
+                if src: refs.src["d:" + k] = src; ks.append(k)
+            return refs.cite(ks, pre="d:")
+        return danger_section(c, d, cite)
+    return fn
+
+
+def danger_kf(cid):
+    """the key-facts row: the category, linked to the section"""
+    d = danger_of_id(cid)
+    if not d or d.get("cat") == "extinct": return None
+    lab = ((danger_load().get("_categories") or {}).get(d["cat"]) or {}).get("label", "")
+    return ("Danger to humans", '<a class="dg-kf dg-kf-%s" href="#danger">%s</a>' % (d["cat"], lab))
+
+
+DANGER_CSS = """/* ---- v7.06 Danger to humans (#danger): a calm category badge, the species' reason, then the facts ---- */
+body{--dg-low:#e5efe7;--dg-low-ink:#2c5a40;--dg-low-line:#bcd6c3;--dg-inj:#fff0d2;--dg-inj-ink:#704600;--dg-inj-line:#e8c97f;
+--dg-med:#fbe2d9;--dg-med-ink:#8a2a14;--dg-med-line:#eab09d;--dg-unk:#eceeec;--dg-unk-ink:#4a534d;--dg-unk-line:#cdd4cf}
+@media (prefers-color-scheme:dark){body{--dg-low:rgba(127,217,173,.14);--dg-low-ink:#c4f0d4;--dg-low-line:rgba(127,217,173,.4);--dg-inj:#45340f;--dg-inj-ink:#ffe2a6;--dg-inj-line:#7a6128;
+--dg-med:#4d2118;--dg-med-ink:#ffd5c8;--dg-med-line:#8a3a28;--dg-unk:rgba(255,255,255,.08);--dg-unk-ink:#dfe8e1;--dg-unk-line:rgba(255,255,255,.25)}}
+.dg-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.dg-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:1px solid;border-radius:999px;font:700 15px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+.dg-badge::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:currentColor}
+.dg-b-low{background:var(--dg-low);color:var(--dg-low-ink);border-color:var(--dg-low-line)}
+.dg-b-injury{background:var(--dg-inj);color:var(--dg-inj-ink);border-color:var(--dg-inj-line)}
+.dg-b-medical{background:var(--dg-med);color:var(--dg-med-ink);border-color:var(--dg-med-line)}
+.dg-b-unknown,.dg-b-extinct{background:var(--dg-unk);color:var(--dg-unk-ink);border-color:var(--dg-unk-line)}
+.dg-short{font:500 14.5px/1.45 Inter,system-ui,sans-serif;color:var(--muted)}
+.dg .dg-why{margin:0 0 16px;padding:0 0 0 14px;border-left:4px solid var(--dg-unk-line);font-size:16.5px;line-height:1.6;max-width:72ch}
+.dg-low .dg-why{border-left-color:var(--dg-low-line)}.dg-injury .dg-why{border-left-color:var(--dg-inj-line)}.dg-medical .dg-why{border-left-color:var(--dg-med-line)}
+.dg-em{margin:4px 0 14px;padding:14px 16px;border:1px solid var(--dg-med-line);border-radius:14px;background:var(--dg-med);color:var(--dg-med-ink)}
+.dg-em.dg-em-soft{border-color:var(--dg-unk-line);background:var(--dg-unk);color:var(--text)}
+.dg-em b{display:block;margin:0 0 4px;font-size:16px}.dg-em p b{display:inline;font-size:inherit;margin:0}
+body .dg .dg-em p{margin:0;max-width:none}body .dg .dg-em p.dg-em-note{margin-top:6px;font-size:13px;line-height:1.45;opacity:.85}
+.dg-note{margin-top:4px}
+a.dg-kf{display:inline-block;padding:2px 10px;border:1px solid;border-radius:999px;font-weight:600;text-decoration:none}
+a.dg-kf:hover{text-decoration:underline}
+.dg-kf-low{background:var(--dg-low);color:var(--dg-low-ink);border-color:var(--dg-low-line)}
+.dg-kf-injury{background:var(--dg-inj);color:var(--dg-inj-ink);border-color:var(--dg-inj-line)}
+.dg-kf-medical{background:var(--dg-med);color:var(--dg-med-ink);border-color:var(--dg-med-line)}
+.dg-kf-unknown{background:var(--dg-unk);color:var(--dg-unk-ink);border-color:var(--dg-unk-line)}
+@media (max-width:560px){.dg-badge{font-size:14.5px;white-space:normal}.dg .dg-why{font-size:16px;padding-left:12px}.dg-dl{grid-template-columns:1fr}.dg-dl dt{padding-bottom:0;border-bottom:0}.dg-dl dd{padding-top:4px}}
+"""
+# ==== v7.06 DANGER TO HUMANS end ======================================================================================
+
+
 SX_GROUPS = [  # (id, contents label, heading, the v6.98 topic cards it holds; the first one is its main topic, shown untitled)
     ("overview", "Overview", "Overview &amp; identification", ["identification"]),
     ("where", "Distribution", "Distribution &amp; habitat", ["range", "habitat"]),
@@ -2673,6 +2867,7 @@ SX_GROUPS = [  # (id, contents label, heading, the v6.98 topic cards it holds; t
     ("diet-behaviour", "Diet &amp; behaviour", "Diet &amp; behaviour", ["@", "diet", "behaviour", "predators"]),
     ("life-cycle", "Life cycle", "Reproduction &amp; life cycle", ["@", "reproduction", "lifespan"]),
     ("conservation", "Conservation", "Conservation", ["conservation"]),
+    ("danger", "Danger to humans", "Danger to humans", ["danger"]),  # v7.06 danger helper
     ("venom", "Venom &amp; safety", "Venom &amp; safety", ["venom"]),
     ("facts", "Facts", "Interesting facts", ["facts"]),
     ("similar", "Similar species", "Similar species", ["related"]),

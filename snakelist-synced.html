@@ -21067,6 +21067,8 @@ window.SL_GEO_READY = new Promise(function (res) {
       "<dt>Venom</dt><dd>" + (c.dataset.venomous === "1" ? (harm === "harmful" ? "Venomous" : "Mildly venomous") : "Non-venomous") + "</dd>" + /* data-seo: the species pages' words (data/venom-status.json) */
       "<dt>Constrictor</dt><dd>" + (cons === "yes" ? "Yes" : cons === "no" ? "No" : "Not documented") + "</dd>" +
       (harm ? "<dt>Harm</dt><dd>" + (harm === "harmful" ? "Dangerous to people" : harm === "harmless" ? "Low risk" : "Not documented") + "</dd>" : "") +
+      /* v7.06 danger helper: every species page explains its danger to people (#danger) - link there */
+      (spPageUrl(c) ? '<dt>Danger to humans</dt><dd><a class="sp-info-danger" href="' + spEsc(spPageUrl(c)) + '#danger"' + (window.claude && window.claude.use ? ' target="_blank" rel="noopener"' : "") + ">Read why on its page</a></dd>" : "") +
       (ext ? "<dt>Status</dt><dd>" + spEsc(ext) + "</dd>" : "") +
       (window.SL_NEWSP && window.SL_NEWSP(id) ? "<dt>Described</dt><dd>New species &middot; described " + spEsc(window.SL_NEWSP_WHEN ? window.SL_NEWSP_WHEN(id, true) : window.SL_NEWSP(id)) + "</dd>" : "") + "</dl>" +
       '<p class="sp-info-h">' + (ctry.length === 1 ? "Country with records" : "Countries with records" + (ctry.length ? " (" + ctry.length + ")" : "")) + "</p>" +
@@ -25047,6 +25049,8 @@ window.SL_LIC = (function () {
   .sp-info-acts button.on { background: #58b351; border-color: #58b351; color: #0d2a17; }
   .sp-info-acts button[hidden] { display: none; }
   .sp-info-page { margin-left: auto; color: #58b351; font-weight: 600; font-size: 12.5px; text-decoration: underline; text-underline-offset: 2px; }
+  /* v7.06 danger helper: the species box's link to the page's Danger to humans section (#danger) */
+  .sp-info-facts .sp-info-danger { color: #8fdc7c; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
   .sp-info-x { position: absolute; top: 8px; right: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
     background: rgba(0,0,0,0.4); color: #fff; font-size: 18px; line-height: 1; }
   .sp-info-x:hover { background: rgba(0,0,0,0.6); }

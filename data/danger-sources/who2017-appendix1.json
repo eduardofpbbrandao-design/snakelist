@@ -1,0 +1,1451 @@
+{
+"_about": "WHO (2017) Guidelines for the production, control and regulation of snake antivenom immunoglobulins, WHO Technical Report Series No. 1004, Annex 5, Appendix 1 'Worldwide distribution of medically important venomous snakes' (pp. 354-...). Each record is one 'Cat 1:' or 'Cat 2:' line for one country/area, copied from the PDF's text by tools/build_danger.py --who-text (pdftotext -layout). Cat 1 = highest medical importance; Cat 2 = secondary medical importance (see the guideline's definitions). Names are WHO's 2017 spelling; tools/build_danger.py maps the few renamed or misspelt ones to SnakeList's names.",
+"source": {
+"title": "Guidelines for the production, control and regulation of snake antivenom immunoglobulins (WHO TRS 1004, Annex 5), Appendix 1",
+"publisher": "World Health Organization",
+"year": 2017,
+"url": "https://cdn.who.int/media/docs/default-source/biologicals/blood-products/document-migration/antivenomglrevwho_trs_1004_web_annex_5.pdf"
+},
+"records": [
+{
+"area": "Algeria",
+"cat": 1,
+"text": "Elapidae: Naja haje; Viperidae: Cerastes cerastes; Daboia mauritanica"
+},
+{
+"area": "Algeria",
+"cat": 2,
+"text": "Viperidae: Daboia deserti; Echis leucogaster; Macrovipera lebetina; Vipera latastei"
+},
+{
+"area": "Cyprus",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Cyprus",
+"cat": 2,
+"text": "Viperidae: Macrovipera lebetina"
+},
+{
+"area": "Egypt",
+"cat": 1,
+"text": "Elapidae: Naja haje; Viperidae: Cerastes cerastes; Echis coloratus (east), Echis pyramidum"
+},
+{
+"area": "Egypt",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis engaddensis (Sinai); Elapidae: Naja nubiae; Walterinnesia aegyptia (Sinai); Viperidae: Pseudocerastes fieldi"
+},
+{
+"area": "Iraq",
+"cat": 1,
+"text": "Viperidae: Echis carinatus; Macrovipera lebetina"
+},
+{
+"area": "Iraq",
+"cat": 2,
+"text": "Elapidae: Walterinnesia morgani; Viperidae: Cerastes gasperettii; Pseudocerastes fieldi, Pseudocerastes persicus"
+},
+{
+"area": "Iran (Islamic Republic of)",
+"cat": 1,
+"text": "Elapidae: Naja oxiana; Viperidae: Echis carinatus; Macrovipera lebetina; Pseudocerastes persicus"
+},
+{
+"area": "Iran (Islamic Republic of)",
+"cat": 2,
+"text": "Elapidae: Bungarus persicus (south-east); Walterinnesia morgani (west); Viperidae: Eristicophis macmahonii (east); Gloydius halys caucasicus;"
+},
+{
+"area": "Israel",
+"cat": 1,
+"text": "Viperidae: Daboia palaestinae; Echis coloratus"
+},
+{
+"area": "Israel",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis engaddensis; Elapidae: Walterinnesia aegyptia; Viperidae: Cerastes cerastes, Cerastes gasperettii; Pseudocerastes fieldi"
+},
+{
+"area": "Jordan",
+"cat": 1,
+"text": "Viperidae: Daboia palaestinae; Echis coloratus"
+},
+{
+"area": "Jordan",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis engaddensis; Elapidae: Walterinnesia aegyptia; Viperidae: Cerastes gasperettii; Macrovipera lebetina; Pseudocerastes fieldi"
+},
+{
+"area": "Kuwait and Qatar",
+"cat": 1,
+"text": "Viperidae: Cerastes gasperettii"
+},
+{
+"area": "Kuwait and Qatar",
+"cat": 2,
+"text": "Elapidae: Walterinnesia morgani (Kuwait only)"
+},
+{
+"area": "Lebanon",
+"cat": 1,
+"text": "Viperidae: Daboia palaestinae; Macrovipera lebetina"
+},
+{
+"area": "Lebanon",
+"cat": 2,
+"text": "None"
+},
+{
+"area": "Libya",
+"cat": 1,
+"text": "Elapidae: Naja haje; Viperidae: Cerastes cerastes; Echis pyramidum"
+},
+{
+"area": "Libya",
+"cat": 2,
+"text": "Viperidae: Daboia deserti"
+},
+{
+"area": "Morocco",
+"cat": 1,
+"text": "Elapidae: Naja haje; Viperidae: Bitis arietans; Cerastes cerastes; Daboia mauritanica"
+},
+{
+"area": "Morocco",
+"cat": 2,
+"text": "Viperidae: Echis leucogaster; Vipera latastei"
+},
+{
+"area": "Oman",
+"cat": 1,
+"text": "Atractaspididae: Atractaspis andersonii (south-west); Viperidae: Bitis arietans (south-west); Echis coloratus (south-west), Echis carinatus, Echis omanensis (north)"
+},
+{
+"area": "Oman",
+"cat": 2,
+"text": "Elapidae: Naja arabica (south-west); Viperidae: Cerastes gasperettii; Echis khosatzkii (south-west); Pseudocerastes persicus"
+},
+{
+"area": "Saudi Arabia",
+"cat": 1,
+"text": "Atractaspididae: Atractaspis andersonii (south-west); Viperidae: Cerastes gasperettii; Echis coloratus, Echis borkini (south-west)"
+},
+{
+"area": "Saudi Arabia",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis engaddensis (north-west); Elapidae: Naja arabica (south-west); Walterinnesia aegyptia (west), Walterinnesia morgani (central and south); Viperidae: Bitis arietans (south-west); Cerastes cerastes (south- west); Pseudocerastes fieldi"
+},
+{
+"area": "Syrian Arab Republic",
+"cat": 1,
+"text": "Viperidae: Daboia palaestinae; Macrovipera lebetina"
+},
+{
+"area": "Syrian Arab Republic",
+"cat": 2,
+"text": "Viperidae: Pseudocerastes fieldi"
+},
+{
+"area": "Tunisia",
+"cat": 1,
+"text": "Viperidae: Daboia mauritanica"
+},
+{
+"area": "Tunisia",
+"cat": 2,
+"text": "Elapidae: Naja haje; Viperidae: Cerastes cerastes; Daboia deserti; Echis leucogaster; Macrovipera lebetina; Vipera latastei"
+},
+{
+"area": "Turkey",
+"cat": 1,
+"text": "Viperidae: Macrovipera lebetina; Montivipera xanthina"
+},
+{
+"area": "Turkey",
+"cat": 2,
+"text": "Elapidae: Walterinnesia morgani (south); Viperidae: Montivipera raddei; Vipera ammodytes, Vipera eriwanensis, Vipera spp."
+},
+{
+"area": "United Arab Emirates",
+"cat": 1,
+"text": "Viperidae: Echis carinatus (east); Echis omanensis"
+},
+{
+"area": "United Arab Emirates",
+"cat": 2,
+"text": "Viperidae: Cerastes gasperettii; Pseudocerastes persicus"
+},
+{
+"area": "West Bank and Gaza Strip",
+"cat": 1,
+"text": "Viperidae: Daboia palaestinae; Echis coloratus"
+},
+{
+"area": "West Bank and Gaza Strip",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis engaddensis; Elapidae: Walterinnesia aegyptia; Viperidae: Cerastes cerastes; Pseudocerastes fieldi"
+},
+{
+"area": "Western Sahara",
+"cat": 1,
+"text": "Viperidae: Cerastes cerastes"
+},
+{
+"area": "Western Sahara",
+"cat": 2,
+"text": "Elapidae: Naja haje; Viperidae: Bitis arietans"
+},
+{
+"area": "Yemen",
+"cat": 1,
+"text": "Atractaspididae: Atractaspis andersonii; Elapidae: Naja arabica; Viperidae: Bitis arietans; Echis borkini, Echis coloratus"
+},
+{
+"area": "Yemen",
+"cat": 2,
+"text": "Viperidae: Cerastes cerastes, Cerastes gasperettii; Echis khosatzkii"
+},
+{
+"area": "Angola",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni, Dendroaspis polylepis; Naja anchietae, Naja melanoleuca, Naja nigricollis; Viperidae: Bitis arietans, Bitis gabonica"
+},
+{
+"area": "Angola",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii, Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis capensis, Thelotornis kirtlandii (north); Elapidae: Naja christyi (Cabinda), Naja mossambica (south), Naja nigricincta (south-west); Pseudohaje goldii; Viperidae: Atheris squamigera; Bitis nasicornis (Cabinda)"
+},
+{
+"area": "Burundi",
+"cat": 1,
+"text": "Elapidae: Naja nigricollis, Naja melanoleuca; Viperidae: Bitis arietans"
+},
+{
+"area": "Burundi",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii, Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis mossambicanus; Elapidae: Dendroaspis jamesoni; Viperidae: Bitis gabonica, Bitis nasicornis"
+},
+{
+"area": "Central African Republic",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni, Dendroaspis polylepis; Naja haje, Naja nigricollis; Viperidae: Bitis arietans, Bitis gabonica; Echis ocellatus, Echis pyramidum"
+},
+{
+"area": "Central African Republic",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Naja annulata, Naja melanoleuca;1 Pseudohaje goldii; Viperidae: Atheris broadleyi, Atheris squamigera; Bitis nasicornis"
+},
+{
+"area": "Chad",
+"cat": 1,
+"text": "Elapidae: Naja haje, Naja nigricollis; Viperidae: Bitis arietans (south); Echis ocellatus (south)"
+},
+{
+"area": "Chad",
+"cat": 2,
+"text": "Colubridae: Dispholidus typus; Elapidae: Naja katiensis, Naja nubiae; Viperidae: Cerastes cerastes"
+},
+{
+"area": "Republic of the Congo",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni; Naja melanoleuca; Viperidae: Bitis gabonica, Bitis nasicornis"
+},
+{
+"area": "Republic of the Congo",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Naja annulata, Naja christyi, Naja nigricollis; Pseudohaje goldii; Viperidae: Atheris squamigera; Bitis arietans"
+},
+{
+"area": "Democratic Republic of the Congo",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni; Naja melanoleuca, Naja nigricollis; Viperidae: Bitis arietans, Bitis gabonica, Bitis nasicornis"
+},
+{
+"area": "Democratic Republic of the Congo",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii, Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis capensis, Thelotornis kirtlandii; Elapidae: Dendroaspis polylepis; Naja anchietae (Katanga pedicle), Naja annulata, Naja christyi, Naja haje (north); Pseudohaje goldii; Viperidae: Atheris squamigera"
+},
+{
+"area": "Equatorial Guinea",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni; Naja melanoleuca; Viperidae: Bitis gabonica, Bitis nasicornis"
+},
+{
+"area": "Equatorial Guinea",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Thelotornis kirtlandii; Elapidae: Naja annulata; Pseudohaje goldii; Viperidae: Atheris squamigera"
+},
+{
+"area": "Gabon",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni; Naja melanoleuca, Naja nigricollis; Viperidae: Bitis gabonica, Bitis nasicornis"
+},
+{
+"area": "Gabon",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Thelotornis kirtlandii; Elapidae: Naja annulata; Pseudohaje goldii; Viperidae: Atheris squamigera; Bitis arietans"
+},
+{
+"area": "Rwanda",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni; Naja nigricollis; Viperidae: Bitis arietans"
+},
+{
+"area": "Rwanda",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii, Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Dendroaspis polylepis; Naja annulata, Naja melanoleuca; Pseudohaje goldii; Viperidae: Bitis gabonica, Bitis nasicornis"
+},
+{
+"area": "Djibouti",
+"cat": 1,
+"text": "Viperidae: Echis pyramidum"
+},
+{
+"area": "Djibouti",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis fallax; Colubridae: Dispholidus typus; Elapidae: Naja pallida; Viperidae: Bitis arietans"
+},
+{
+"area": "Eritrea",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis; Naja haje; Viperidae: Bitis arietans; Echis pyramidum"
+},
+{
+"area": "Eritrea",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Elapidae: Naja nubiae; Viperidae: Echis megalocephalus"
+},
+{
+"area": "Ethiopia",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis; Naja ashei (south-east), Naja haje, Naja nigricollis; Viperidae: Bitis arietans; Echis pyramidum"
+},
+{
+"area": "Ethiopia",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis fallax, Atractaspis irregularis (Mt Bizen); Colubridae: Dispholidus typus; Elapidae: Naja melanoleuca, Naja pallida; Viperidae: Bitis parviocula, Bitis harenna"
+},
+{
+"area": "Kenya",
+"cat": 1,
+"text": "Elapidae: Dendroaspis angusticeps, Dendroaspis polylepis; Naja ashei (north & east), Naja haje, Naja nigricollis; Viperidae: Bitis arietans; Echis pyramidum"
+},
+{
+"area": "Kenya",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii, Atractaspis fallax, Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis mossambicanus, Thelotornis usambaricus (east coast); Elapidae: Dendroaspis jamesoni; Naja melanoleuca (west and coastal forest), Naja pallida (north and east); Pseudohaje goldii; Viperidae: Atheris squamigera; Bitis nasicornis, Bitis gabonica (west)"
+},
+{
+"area": "Malawi",
+"cat": 1,
+"text": "Elapidae: Dendroaspis angusticeps, Dendroaspis polylepis; Naja annulifera, Naja mossambica, Naja nigricollis; Viperidae: Bitis arietans"
+},
+{
+"area": "Malawi",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii; Colubridae: Dispholidus typus; Thelotornis capensis, Thelotornis mossambicanus; Elapidae: Naja melanoleuca; Viperidae: Proatheris superciliaris"
+},
+{
+"area": "Mozambique",
+"cat": 1,
+"text": "Elapidae: Dendroaspis angusticeps, Dendroaspis polylepis; Naja annulifera, Naja mossambica; Viperidae: Bitis arietans, Bitis gabonica"
+},
+{
+"area": "Mozambique",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii; Colubridae: Dispholidus typus; Thelotornis capensis, Thelotornis mossambicanus; Elapidae: Hemachatus haemachatus; Naja melanoleuca; Viperidae: Proatheris superciliaris"
+},
+{
+"area": "Somalia",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis; Naja ashei (south), Naja haje; Viperidae: Bitis arietans; Echis pyramidum"
+},
+{
+"area": "Somalia",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis fallax; Colubridae: Dispholidus typus; Thelotornis mossambicanus; Elapidae: Naja pallida, Naja melanoleuca; Viperidae: Echis hughesi (north)"
+},
+{
+"area": "South Sudan",
+"cat": 1,
+"text": "Elapidae: Naja haje, Naja nigricollis; Viperidae: Bitis arietans; Echis pyramidum"
+},
+{
+"area": "South Sudan",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis fallax, Atractaspis irregularis; Colubridae: Dispholidus typus; Elapidae: Dendroaspis jamesoni, Dendroaspis polylepis; Naja melanoleuca, Naja nubiae, Naja pallida; Viperidae: Bitis gabonica, Bitis nasicornis"
+},
+{
+"area": "Sudan",
+"cat": 1,
+"text": "Elapidae: Naja haje; Viperidae: Bitis arietans; Echis pyramidum"
+},
+{
+"area": "Sudan",
+"cat": 2,
+"text": "Colubridae: Dispholidus typus; Elapidae: Dendroaspis polylepis (east); Naja nubiae; Viperidae: Cerastes cerastes, Echis coloratus (east)"
+},
+{
+"area": "United Republic of Tanzania",
+"cat": 1,
+"text": "Elapidae: Dendroaspis angusticeps, Dendroaspis polylepis; Naja mossambica (including Pemba Island), Naja nigricollis; Viperidae: Bitis arietans"
+},
+{
+"area": "United Republic of Tanzania",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii, Atractaspis fallax (north), Atractaspis irregularis (north-east); Colubridae: Dispholidus typus; Thelotornis capensis, Thelotornis kirtlandii (Mahali and Udzungwa Mountains), Thelotornis mossambicanus, Thelotornis usambaricus (East Usambara Mountains); Elapidae: Naja ashei (poss. north-east), Naja annulata, Naja haje (north), Naja melanoleuca (west and coast, including Mafia Island), Naja pallida; Viperidae: Atheris squamigera; Bitis gabonica (west and south- east), Bitis nasicornis (north); Proatheris superciliaris"
+},
+{
+"area": "Uganda",
+"cat": 1,
+"text": "Elapidae: Naja ashei (north-east), Naja haje (north), Naja nigricollis; Dendroaspis jamesoni, Dendroaspis polylepis; Viperidae: Bitis arietans, Bitis gabonica"
+},
+{
+"area": "Uganda",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Naja melanoleuca; Pseudohaje goldii; Viperidae: Atheris squamigera; Bitis nasicornis"
+},
+{
+"area": "Zambia",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis; Naja anchietae, Naja annulifera, Naja mossambica, Naja nigricollis; Viperidae: Bitis arietans, Bitis gabonica"
+},
+{
+"area": "Zambia",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii; Colubridae: Dispholidus typus; Thelotornis capensis, Thelotornis kirtlandii, Thelotornis mossambicanus; Elapidae: Naja annulata, Naja melanoleuca"
+},
+{
+"area": "Botswana",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis; Naja anchietae (west), Naja annulifera (east), Naja mossambica, Naja nivea (south-west); Viperidae: Bitis arietans"
+},
+{
+"area": "Botswana",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii; Colubridae: Dispholidus typus; Thelotornis capensis"
+},
+{
+"area": "Lesotho",
+"cat": 1,
+"text": "Elapidae: Naja nivea; Viperidae: Bitis arietans"
+},
+{
+"area": "Lesotho",
+"cat": 2,
+"text": "Elapidae: Hemachatus haemachatus"
+},
+{
+"area": "Namibia",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis; Naja anchietae, Naja nivea (central and southern), Naja mossambica (north-east), Naja nigricincta; Viperidae: Bitis arietans"
+},
+{
+"area": "Namibia",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii; Colubridae: Dispholidus typus; Thelotornis capensis; Elapidae: Naja nigricollis (Caprivi)"
+},
+{
+"area": "South Africa",
+"cat": 1,
+"text": "Elapidae: Dendroaspis angusticeps (Natal), Dendroaspis polylepis; Naja annulifera (north-east), Naja nivea, Naja mossambica (north-east); Viperidae: Bitis arietans"
+},
+{
+"area": "South Africa",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii; Colubridae: Dispholidus typus; Thelotornis capensis; Elapidae: Hemachatus haemachatus; Naja melanoleuca (KwaZulu-Natal), Naja nigricincta (north-west); Viperidae: Bitis gabonica (KwaZulu-Natal)"
+},
+{
+"area": "Swaziland",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis; Naja annulifera, Naja mossambica; Viperidae: Bitis arietans"
+},
+{
+"area": "Swaziland",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii; Colubridae: Dispholidus typus; Thelotornis capensis; Elapidae: Hemachatus haemachatus"
+},
+{
+"area": "Zimbabwe",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis; Naja anchietae (west), Naja annulifera, Naja mossambica; Viperidae: Bitis arietans"
+},
+{
+"area": "Zimbabwe",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis bibronii; Colubridae: Dispholidus typus; Thelotornis capensis, Thelotornis mossambicanus; Elapidae: Dendroaspis angusticeps (east); Hemachatus haemachatus (Nyanga Mountains); Naja melanoleuca (east); Viperidae: Bitis gabonica (east)"
+},
+{
+"area": "Benin",
+"cat": 1,
+"text": "Elapidae: Naja nigricollis; Viperidae: Bitis arietans; Echis ocellatus"
+},
+{
+"area": "Benin",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Elapidae: Dendroaspis jamesoni; Naja katiensis, Naja melanoleuca, Naja senegalensis; Pseudohaje nigra; Viperidae: Bitis rhinoceros; Echis leucogaster (far north)"
+},
+{
+"area": "Burkina Faso",
+"cat": 1,
+"text": "Elapidae: Naja nigricollis, Naja katiensis; Viperidae: Bitis arietans; Echis ocellatus"
+},
+{
+"area": "Burkina Faso",
+"cat": 2,
+"text": "Colubridae: Dispholidus typus; Elapidae: Dendroaspis polylepis; Naja melanoleuca, Naja senegalensis; Viperidae: Echis leucogaster"
+},
+{
+"area": "Cameroon",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni; Naja haje, Naja nigricollis, Naja melanoleuca; 2 Viperidae: Bitis arietans, Bitis gabonica, Bitis nasicornis; Echis ocellatus"
+},
+{
+"area": "Cameroon",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Dendroaspis polylepis; Naja annulata, Naja katiensis; Pseudohaje goldii; Viperidae: Atheris broadleyi (East Province), Atheris squamigera"
+},
+{
+"area": "Côte d’Ivoire",
+"cat": 1,
+"text": "Elapidae: Dendroaspis viridis; Naja nigricollis, Naja melanoleuca, Naja senegalensis; Viperidae: Bitis arietans, Bitis nasicornis, Bitis rhinoceros; Echis ocellatus"
+},
+{
+"area": "Côte d’Ivoire",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Dendroaspis polylepis; Naja katiensis; Pseudohaje goldii, Pseudohaje nigra; Viperidae: Atheris chlorechis"
+},
+{
+"area": "Gambia",
+"cat": 1,
+"text": "Elapidae: Dendroaspis viridis; Naja nigricollis; Viperidae: Bitis arietans; Echis jogeri"
+},
+{
+"area": "Gambia",
+"cat": 2,
+"text": "Colubridae: Dispholidus typus; Elapidae: Naja katiensis, Naja melanoleuca, Naja senegalensis"
+},
+{
+"area": "Ghana",
+"cat": 1,
+"text": "Elapidae: Dendroaspis viridis; Naja nigricollis, Naja senegalensis; Viperidae: Bitis arietans; Echis ocellatus"
+},
+{
+"area": "Ghana",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus, Thelotornis kirtlandii; Elapidae: Naja katiensis, Naja melanoleuca; 3 Pseudohaje goldii, Pseudohaje nigra; Viperidae: Atheris chlorechis; Bitis nasicornis, Bitis rhinoceros"
+},
+{
+"area": "Guinea",
+"cat": 1,
+"text": "Elapidae: Dendroaspis polylepis, Dendroaspis viridis; Naja katiensis, Naja nigricollis, Naja melanoleuca, Naja senegalensis; Viperidae: Bitis arietans; Echis jogeri"
+},
+{
+"area": "Guinea",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Pseudohaje nigra; Viperidae: Atheris chlorechis; Bitis nasicornis, Bitis rhinoceros"
+},
+{
+"area": "Guinea-Bissau",
+"cat": 1,
+"text": "Elapidae: Dendroaspis viridis; Naja nigricollis, Naja melanoleuca, Naja senegalensis; Viperidae: Bitis arietans; Echis jogeri"
+},
+{
+"area": "Guinea-Bissau",
+"cat": 2,
+"text": "Colubridae: Dispholidus typus; Thelotornis kirtlandii; Viperidae: Bitis rhinoceros"
+},
+{
+"area": "Liberia",
+"cat": 1,
+"text": "Elapidae: Dendroaspis viridis; Naja melanoleuca, Naja nigricollis"
+},
+{
+"area": "Liberia",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Thelotornis kirtlandii; Elapidae: Pseudohaje nigra; Viperidae: Atheris chlorechis; Bitis nasicornis, Bitis rhinoceros"
+},
+{
+"area": "Mali",
+"cat": 1,
+"text": "Elapidae: Naja katiensis, Naja nigricollis, Naja senegalensis; Viperidae: Bitis arietans; Echis jogeri (west), Echis leucogaster, Echis ocellatus"
+},
+{
+"area": "Mali",
+"cat": 2,
+"text": "Colubridae: Dispholidus typus; Elapidae: Naja melanoleuca; Viperidae: Cerastes cerastes"
+},
+{
+"area": "Mauritania",
+"cat": 1,
+"text": "Elapidae: Naja senegalensis (south-east); Viperidae: Cerastes cerastes; Echis leucogaster"
+},
+{
+"area": "Mauritania",
+"cat": 2,
+"text": "Viperidae: Bitis arietans"
+},
+{
+"area": "Niger",
+"cat": 1,
+"text": "Elapidae: Naja nigricollis; Viperidae: Bitis arietans; Echis leucogaster, Echis ocellatus"
+},
+{
+"area": "Niger",
+"cat": 2,
+"text": "Colubridae: Dispholidus typus; Elapidae: Naja haje (south-central), Naja katiensis, Naja nubiae; Naja senegelensis (south-west); Viperidae: Cerastes cerastes"
+},
+{
+"area": "Nigeria",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni; Naja haje (north-east), Naja nigricollis; Viperidae: Bitis arietans, Bitis gabonica; Echis ocellatus"
+},
+{
+"area": "Nigeria",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Naja katiensis, Naja melanoleuca,4 Naja senegalensis (north-west); Pseudohaje goldii, Pseudohaje nigra; Viperidae: Atheris squamigera; Bitis nasicornis; Echis leucogaster (north)"
+},
+{
+"area": "Sao Tome and Principe",
+"cat": 1,
+"text": "Elapidae: Dendroaspis jamesoni; Naja melanoleuca"
+},
+{
+"area": "Sao Tome and Principe",
+"cat": 2,
+"text": "None"
+},
+{
+"area": "Senegal",
+"cat": 1,
+"text": "Elapidae: Naja katiensis, Naja nigricollis; Viperidae: Bitis arietans; Echis leucogaster, Echis jogeri"
+},
+{
+"area": "Senegal",
+"cat": 2,
+"text": "Colubridae: Dispholidus typus; Elapidae: Dendroaspis polylepis, Dendroaspis viridis; Naja melanoleuca, Naja senegalensis"
+},
+{
+"area": "Sierra Leone",
+"cat": 1,
+"text": "Elapidae: Dendroaspis viridis; Naja nigricollis; Viperidae: Bitis arietans"
+},
+{
+"area": "Sierra Leone",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Naja melanoleuca; 5 Pseudohaje nigra; Viperidae: Atheris chlorechis; Bitis nasicornis, Bitis rhinoceros"
+},
+{
+"area": "Togo",
+"cat": 1,
+"text": "Elapidae: Naja nigricollis, Naja senegalensis; Viperidae: Bitis arietans (south); Echis ocellatus"
+},
+{
+"area": "Togo",
+"cat": 2,
+"text": "Atractaspididae: Atractaspis irregularis; Colubridae: Dispholidus typus; Thelotornis kirtlandii; Elapidae: Dendroaspis jamesoni, Dendroaspis viridis; Naja katiensis, Naja melanoleuca; Pseudohaje goldii, Pseudohaje nigra; Viperidae: Atheris chlorechis; Bitis nasicornis, Bitis rhinoceros"
+},
+{
+"area": "Armenia",
+"cat": 1,
+"text": "Viperidae: Macrovipera lebetina"
+},
+{
+"area": "Armenia",
+"cat": 2,
+"text": "Viperidae: Montivipera raddei; Vipera eriwanensis, Vipera spp."
+},
+{
+"area": "Azerbaijan",
+"cat": 1,
+"text": "Viperidae: Macrovipera lebetina"
+},
+{
+"area": "Azerbaijan",
+"cat": 2,
+"text": "Viperidae: Gloydius halys; Vipera eriwanensis, Vipera spp."
+},
+{
+"area": "Georgia",
+"cat": 1,
+"text": "Viperidae: Macrovipera lebetina; Vipera ammodytes"
+},
+{
+"area": "Georgia",
+"cat": 2,
+"text": "Viperidae: Vipera kaznakovi, Vipera renardi, Vipera spp."
+},
+{
+"area": "Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan and Turkmenistan",
+"cat": 1,
+"text": "Elapidae: Naja oxiana (except Kazakhstan and Kyrgyzstan); Viperidae: Echis carinatus (except Kyrgyzstan); Macrovipera lebetina (except Kazakhstan and Kyrgyzstan); Gloydius halys (throughout)"
+},
+{
+"area": "Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan and Turkmenistan",
+"cat": 2,
+"text": "Viperidae: Vipera renardi (except Turkmenistan)"
+},
+{
+"area": "Mongolia",
+"cat": 1,
+"text": "Viperidae: Gloydius halys"
+},
+{
+"area": "Mongolia",
+"cat": 2,
+"text": "Viperidae: Vipera berus, Vipera renardi"
+},
+{
+"area": "China",
+"cat": 1,
+"text": "Elapidae: Bungarus multicinctus; Naja atra; Viperidae: Trimeresurus albolabris; Daboia siamensis; Deinagkistrodon acutus; Gloydius brevicaudus; Protobothrops mucrosquamatus"
+},
+{
+"area": "China",
+"cat": 2,
+"text": "Colubridae: Rhabdophis tigrinus; Elapidae: Bungarus bungaroides (south-east Tibet), Bungarus fasciatus; Naja kaouthia; Ophiophagus hannah; Viperidae: Trimeresurus septentrionalis (south Tibet); Gloydius halys, Gloydius intermedius, Gloydius ussuriensis; Himalayophis tibetanus (south Tibet); Protobothrops jerdonii, Protobothrops kaulbacki, Protobothrops mangshanensis; Vipera berus (Jilin, western Xinjiang), Vipera renardi (western Xinjiang); Trimeresurus stejnegeri"
+},
+{
+"area": "China",
+"cat": 1,
+"text": "Elapidae: Bungarus multicinctus; Naja atra; Viperidae: Trimeresurus albolabris"
+},
+{
+"area": "China",
+"cat": 2,
+"text": "None"
+},
+{
+"area": "China",
+"cat": 1,
+"text": "Elapidae: Bungarus multicinctus; Naja atra; Viperidae: Protobothrops mucrosquamatus; Trimeresurus stejnegeri"
+},
+{
+"area": "China",
+"cat": 2,
+"text": "Viperidae: Deinagkistrodon acutus; Daboia siamensis"
+},
+{
+"area": "Democratic People’s Republic of Korea",
+"cat": 1,
+"text": "Viperidae: Gloydius brevicaudus"
+},
+{
+"area": "Democratic People’s Republic of Korea",
+"cat": 2,
+"text": "Viperidae: Gloydius intermedius, Gloydius ussuriensis; Vipera berus"
+},
+{
+"area": "Japan (including Ryukyu Islands)",
+"cat": 1,
+"text": "Viperidae: Gloydius blomhoffii (main islands); Protobothrops flavoviridis (Ryukyu Islands)"
+},
+{
+"area": "Japan (including Ryukyu Islands)",
+"cat": 2,
+"text": "Colubridae: Rhabdophis tigrinus; Viperidae: Gloydius tsushimaensis (Tsushima); Protobothrops elegans"
+},
+{
+"area": "Republic of Korea",
+"cat": 1,
+"text": "Viperidae: Gloydius brevicaudus"
+},
+{
+"area": "Republic of Korea",
+"cat": 2,
+"text": "Colubridae: Rhabdophis tigrinus; Viperidae: Gloydius intermedius, Gloydius ussuriensis"
+},
+{
+"area": "Afghanistan",
+"cat": 1,
+"text": "Elapidae: Naja oxiana; Viperidae: Echis carinatus; Macrovipera lebetina"
+},
+{
+"area": "Afghanistan",
+"cat": 2,
+"text": "Elapidae: Bungarus caeruleus (east), Bungarus sindanus (east); Naja naja (poss. south-east); Viperidae: Eristicophis macmahonii (south-west); Gloydius halys (north)"
+},
+{
+"area": "Bangladesh",
+"cat": 1,
+"text": "Elapidae: Bungarus caeruleus, Bungarus niger, Bungarus walli; Naja kaouthia; Viperidae: Trimeresurus erythrurus"
+},
+{
+"area": "Bangladesh",
+"cat": 2,
+"text": "Elapidae: Bungarus bungaroides, Bungarus fasciatus, Bungarus lividus; Naja naja; Ophiophagus hannah; Viperidae: Trimeresurus albolabris (far north- west); Daboia russelii (west)"
+},
+{
+"area": "Bhutan",
+"cat": 1,
+"text": "Elapidae: Bungarus niger; Naja naja"
+},
+{
+"area": "Bhutan",
+"cat": 2,
+"text": "Elapidae: Bungarus caeruleus, Bungarus fasciatus, Bungarus lividus; Naja kaouthia; Ophiophagus hannah; Viperidae: Trimeresurus erythrurus; Daboia russelii; Protobothrops jerdonii"
+},
+{
+"area": "India",
+"cat": 1,
+"text": "Elapidae: Bungarus caeruleus; Naja kaouthia (east), Naja naja (throughout); Viperidae: Daboia russelii; Echis carinatus; Hypnale hypnale (south-west)"
+},
+{
+"area": "India",
+"cat": 2,
+"text": "Bungarus bungaroides, Bungarus fasciatus, Bungarus lividus, Bungarus niger, Bungarus sindanus, Bungarus walli; Naja oxiana (west), Naja sagittifera (Andaman Islands); Ophiophagus hannah (south, north-east, Andaman Islands); Viperidae: Trimeresurus albolabris, Trimeresurus erythrurus, Trimeresurus septentrionalis; Gloydius himalayanus; Protobothrops jerdonii, Protobothrops kaulbacki, Protobothrops mucrosquamatus; Trimeresurus gramineus (south India), Trimeresurus malabaricus (south-west),"
+},
+{
+"area": "Nepal",
+"cat": 1,
+"text": "Elapidae: Bungarus caeruleus, Bungarus niger; Naja naja, Naja kaouthia; Viperidae: Daboia russelii"
+},
+{
+"area": "Nepal",
+"cat": 2,
+"text": "Elapidae: Bungarus bungaroides, Bungarus fasciatus, Bungarus lividus, Bungarus walli; Ophiophagus hannah; Viperidae: Trimeresurus septentrionalis; Gloydius himalayanus; Himalayophis tibetanus; Protobothrops jerdonii"
+},
+{
+"area": "Pakistan",
+"cat": 1,
+"text": "Elapidae: Bungarus caeruleus, Bungarus sindanus; Naja naja, Naja oxiana; Viperidae: Daboia russelii; Echis carinatus"
+},
+{
+"area": "Pakistan",
+"cat": 2,
+"text": "Viperidae: Eristicophis macmahonii (west); Gloydius himalayanus (north); Macrovipera lebetina (west)"
+},
+{
+"area": "Sri Lanka",
+"cat": 1,
+"text": "Elapidae: Bungarus caeruleus; Naja naja; Viperidae: Daboia russelii; Hypnale hypnale"
+},
+{
+"area": "Sri Lanka",
+"cat": 2,
+"text": "Elapidae: Bungarus ceylonicus; Viperidae: Echis carinatus; Hypnale nepa, Hypnale zara; Trimeresurus trigonocephalus"
+},
+{
+"area": "Brunei Darussalam",
+"cat": 1,
+"text": "Elapidae: Naja sumatrana"
+},
+{
+"area": "Brunei Darussalam",
+"cat": 2,
+"text": "Elapidae: Bungarus fasciatus, Bungarus flaviceps; Calliophis bivirgatus, Calliophis intestinalis; Ophiophagus hannah; Viperidae: Trimeresurus sumatranus; Tropidolaemus subannulatus"
+},
+{
+"area": "Cambodia",
+"cat": 1,
+"text": "Elapidae: Bungarus candidus; Naja kaouthia, Naja siamensis; Viperidae: Calloselasma rhodostoma; Trimeresurus albolabris; Daboia siamensis"
+},
+{
+"area": "Cambodia",
+"cat": 2,
+"text": "Elapidae: Bungarus fasciatus, Bungarus flaviceps; Ophiophagus hannah; Viperidae: Trimeresurus cardamomensis"
+},
+{
+"area": "Indonesia (Sumatra, Java, Borneo, Sulawesi and Lesser Sunda Islands)",
+"cat": 1,
+"text": "Elapidae: Bungarus candidus (Sumatra and Java); Naja sputatrix (Java and Lesser Sunda Islands), Naja sumatrana (Sumatra and Borneo); Viperidae: Calloselasma rhodostoma (Java); Trimeresurus albolabris; Daboia siamensis"
+},
+{
+"area": "Indonesia (Sumatra, Java, Borneo, Sulawesi and Lesser Sunda Islands)",
+"cat": 2,
+"text": "Elapidae: Bungarus fasciatus, Bungarus flaviceps (Sumatra and Borneo); Calliophis bivirgatus, Calliophis intestinalis; Ophiophagus hannah (Sumatra, Borneo & Java); Viperidae: Trimeresurus insularis, Trimeresurus purpureomaculatus (Sumatra), Trimeresurus sumatranus; Tropidolaemus subannulatus"
+},
+{
+"area": "Lao People’s Democratic Republic",
+"cat": 1,
+"text": "Elapidae: Bungarus candidus, Bungarus multicinctus; Naja atra (north), Naja siamensis (south and east); Viperidae: Calloselasma rhodostoma; Trimeresurus albolabris"
+},
+{
+"area": "Lao People’s Democratic Republic",
+"cat": 2,
+"text": "Elapidae: Bungarus fasciatus; Naja kaouthia (south and east); Ophiophagus hannah; Viperidae: Trimeresurus macrops; Protobothrops jerdonii, Protobothrops mucrosquamatus"
+},
+{
+"area": "Malaysia",
+"cat": 1,
+"text": "Elapidae: Bungarus candidus (Peninsular Malaysia); Naja kaouthia (northern Peninsular Malaysia), Naja sumatrana (Peninsular Malaysia, Sabah and Sarawak); Viperidae: Calloselasma rhodostoma"
+},
+{
+"area": "Malaysia",
+"cat": 2,
+"text": "Elapidae: Bungarus fasciatus, Bungarus flaviceps; Calliophis bivirgatus, Calliophis intestinalis; Ophiophagus hannah; Viperidae: Trimeresurus purpureomaculatus, Trimeresurus hageni; Tropidolaemus subannulatus"
+},
+{
+"area": "Myanmar",
+"cat": 1,
+"text": "Elapidae: Bungarus magnimaculatus, Bungarus multicinctus; Naja kaouthia, Naja mandalayensis; Viperidae: Trimeresurus albolabris, Trimeresurus erythrurus; Daboia siamensis"
+},
+{
+"area": "Myanmar",
+"cat": 2,
+"text": "Elapidae: Bungarus bungaroides (Chin State), Bungarus candidus (Thaninthayi Div.), Bungarus flaviceps (east Shan State), Bungarus niger; Ophiophagus hannah; Viperidae: Calloselasma rhodostoma (Thaninthayi Div.); Trimeresurus purpureomaculatus; Protobothrops jerdonii, Protobothrops kaulbacki, Protobothrops mucrosquamatus (Kachin)"
+},
+{
+"area": "Philippines",
+"cat": 1,
+"text": "Elapidae: Naja philippinensis (Luzon), Naja samarensis (Mindanao), Naja sumatrana (Palawan)"
+},
+{
+"area": "Philippines",
+"cat": 2,
+"text": "Elapidae: Calliophis intestinalis; Ophiophagus hannah; Viperidae: Trimeresurus flavomaculatus; Tropidolaemus philippensis, Tropidolaemus subannulatus"
+},
+{
+"area": "Singapore",
+"cat": 1,
+"text": "Elapidae: Bungarus candidus; Naja sumatrana"
+},
+{
+"area": "Singapore",
+"cat": 2,
+"text": "Elapidae: Bungarus fasciatus; Calliophis bivirgatus, Calliophis intestinalis; Ophiopahgus hannah; Viperidae: Trimeresurus purpureomaculatus"
+},
+{
+"area": "Thailand",
+"cat": 1,
+"text": "Elapidae: Bungarus candidus; Naja kaouthia, Naja siamensis; Viperidae: Calloselasma rhodostoma; Trimeresurus albolabris; Daboia siamensis"
+},
+{
+"area": "Thailand",
+"cat": 2,
+"text": "Elapidae: Bungarus fasciatus, Bungarus flaviceps; Calliophis bivirgatus, Calliophis intestinalis; Naja sumatrana; Ophiophagus hannah; Viperidae: Trimeresurus macrops, Trimeresurus hageni"
+},
+{
+"area": "Timor-Leste",
+"cat": 1,
+"text": "Viperidae: Trimeresurus insularis"
+},
+{
+"area": "Timor-Leste",
+"cat": 2,
+"text": "None"
+},
+{
+"area": "Viet Nam",
+"cat": 1,
+"text": "Elapidae: Bungarus candidus, Bungarus multicinctus, Bungarus slowinskii (north); Naja atra (north), Naja kaouthia (south); Viperidae: Calloselasma rhodostoma; Trimeresurus albolabris (throughout)"
+},
+{
+"area": "Viet Nam",
+"cat": 2,
+"text": "Elapidae: Bungarus fasciatus, Bungarus flaviceps (south); Naja siamensis (south); Ophiophagus hannah; Viperidae: Trimeresurus rubeus; Protobothrops jerdonii, Protobothrops mucrosquamatus (north); Trimeresurus stejnegeri; Deinagkistrodon acutus"
+},
+{
+"area": "Australia",
+"cat": 1,
+"text": "Elapidae: Notechis scutatus; Pseudechis australis; 6 Pseudonaja affinis, Pseudonaja mengdeni, Pseudonaja nuchalis, Pseudonaja textilis"
+},
+{
+"area": "Australia",
+"cat": 2,
+"text": "Elapidae: Acanthophis antarcticus, Acanthophis cryptamydros, Acanthophis spp.; Austrelaps spp.; Hoplocephalus spp.; Oxyuranus microlepidotus, Oxyuranus scutellatus, Oxyuranus temporalis; Pseudechis spp.; Pseudonaja aspidorhyncha, Pseudonaja spp.; Tropidechis carinatus"
+},
+{
+"area": "Indonesia (West Papua and Maluku)",
+"cat": 1,
+"text": "Elapidae: Acanthophis laevis"
+},
+{
+"area": "Indonesia (West Papua and Maluku)",
+"cat": 2,
+"text": "Elapidae: Acanthophis rugosus; Micropechis ikaheka; Oxyuranus scutellatus; Pseudechis papuanus, Pseudechis rossignolii; Pseudonaja textilis"
+},
+{
+"area": "Papua New Guinea",
+"cat": 1,
+"text": "Elapidae: Acanthophis laevis; Oxyuranus scutellatus"
+},
+{
+"area": "Papua New Guinea",
+"cat": 2,
+"text": "Elapidae: Acanthophis rugosus; Micropechis ikaheka; Pseudonaja textilis; Pseudechis papuanus, Pseudechis rossignolii"
+},
+{
+"area": "Republic of Macedonia",
+"cat": 1,
+"text": "Viperidae: Vipera ammodytes"
+},
+{
+"area": "Republic of Macedonia",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Bosnia and Herzegovina",
+"cat": 1,
+"text": "Viperidae: Vipera ammodytes"
+},
+{
+"area": "Bosnia and Herzegovina",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Croatia",
+"cat": 1,
+"text": "Viperidae: Vipera ammodytes"
+},
+{
+"area": "Croatia",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Czechia",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Czechia",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Greece",
+"cat": 1,
+"text": "Viperidae: Vipera ammodytes"
+},
+{
+"area": "Greece",
+"cat": 2,
+"text": "Viperidae: Macrovipera schweizeri; Montivipera xanthina; Vipera berus"
+},
+{
+"area": "Hungary",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Hungary",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Poland",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Poland",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Slovakia",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Slovakia",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Belarus, Estonia, Latvia, Lithuania, Republic of Moldova",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Belarus, Estonia, Latvia, Lithuania, Republic of Moldova",
+"cat": 2,
+"text": "Viperidae: Vipera berus, Vipera nikolskii (Moldova)"
+},
+{
+"area": "Russian Federation",
+"cat": 1,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Russian Federation",
+"cat": 2,
+"text": "Viperidae: Gloydius halys, Gloydius intermedius, Gloydius ussuriensis (far-east Russia); Macrovipera lebetina (Dagestan); Vipera nikolskii, Vipera renardi, Vipera spp."
+},
+{
+"area": "Ukraine",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Ukraine",
+"cat": 2,
+"text": "Viperidae: Vipera berus, Vipera nikolskii, Vipera renardi"
+},
+{
+"area": "Austria",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Austria",
+"cat": 2,
+"text": "Viperidae: Vipera ammodytes, Vipera berus"
+},
+{
+"area": "Belgium",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Belgium",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Denmark",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Denmark",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Finland",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Finland",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "France",
+"cat": 1,
+"text": "Viperidae: Vipera aspis"
+},
+{
+"area": "France",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Germany",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Germany",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Italy",
+"cat": 1,
+"text": "Viperidae: Vipera aspis"
+},
+{
+"area": "Italy",
+"cat": 2,
+"text": "Viperidae: Vipera ammodytes, Vipera berus"
+},
+{
+"area": "Italy",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Italy",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Norway",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Norway",
+"cat": 2,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Portugal",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Portugal",
+"cat": 2,
+"text": "Viperidae: Vipera latastei, Vipera seoanei"
+},
+{
+"area": "Spain",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Spain",
+"cat": 2,
+"text": "Viperidae: Vipera aspis, Vipera latastei, Vipera seoanei"
+},
+{
+"area": "Sweden",
+"cat": 1,
+"text": "Viperidae: Vipera berus"
+},
+{
+"area": "Sweden",
+"cat": 2,
+"text": "None"
+},
+{
+"area": "Switzerland",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Switzerland",
+"cat": 2,
+"text": "Viperidae: Vipera aspis, Vipera berus"
+},
+{
+"area": "United Kingdom of Great Britain and Northern Ireland",
+"cat": 1,
+"text": "Viperidae: Vipera berus (not Northern Ireland)"
+},
+{
+"area": "United Kingdom of Great Britain and Northern Ireland",
+"cat": 2,
+"text": "None"
+},
+{
+"area": "Canada",
+"cat": 1,
+"text": "None"
+},
+{
+"area": "Canada",
+"cat": 2,
+"text": "Viperidae: Crotalus oreganus, Crotalus viridis; Sistrurus catenatus"
+},
+{
+"area": "Mexico",
+"cat": 1,
+"text": "Viperidae: Agkistrodon bilineatus, Agkistrodon taylori; Crotalus atrox, Crotalus scutulatus, Crotalus simus, Crotalus molossus; Bothrops asper"
+},
+{
+"area": "Mexico",
+"cat": 2,
+"text": "Elapidae: Micruroides euryxanthus, Micrurus nigrocinctus, Micrurus tener, Micrurus spp.; Viperidae: Agkistrodon contortrix, Agkistrodon russeolus; Atropoides mexicanus, Atropoides occiduus, Atropoides spp.; Bothriechis schlegelii, Bothriechis spp.; Cerrophidion godmani,"
+},
+{
+"area": "United States of America",
+"cat": 1,
+"text": "Viperidae: Agkistrodon contortrix, Agkistrodon piscivorus; Crotalus adamanteus, Crotalus atrox, Crotalus horridus, Crotalus oreganus, Crotalus scutulatus, Crotalus viridis"
+},
+{
+"area": "United States of America",
+"cat": 2,
+"text": "Elapidae: Micrurus fulvius, Micrurus tener; Viperidae: Crotalus molossus, Crotalus ornatus, Crotalus ruber, Crotalus spp.; Sistrurus catenatus, Sistrurus miliarius"
+},
+{
+"area": "Belize",
+"cat": 1,
+"text": "Viperidae: Bothrops asper"
+},
+{
+"area": "Belize",
+"cat": 2,
+"text": "Elapidae: Micrurus spp.; Viperidae: Agkistrodon russeolus; Atropoides mexicanus; Bothriechis schlegelii; Crotalus tzabcan; Porthidium nasutum"
+},
+{
+"area": "Costa Rica",
+"cat": 1,
+"text": "Viperidae: Bothrops asper; Crotalus simus"
+},
+{
+"area": "Costa Rica",
+"cat": 2,
+"text": "Elapidae: Micrurus nigrocinctus, Micrurus spp.; Viperidae: Agkistrodon howardgloydi; Atropoides mexicanus, Atropoides picadoi; Bothriechis schlegelii, Bothriechis lateralis, Bothriechis spp.; Cerrophidion sasai; Lachesis melanocephala, Lachesis stenophrys; Porthidium nasutum, Porthidium ophrymegas, Porthidium spp."
+},
+{
+"area": "El Salvador",
+"cat": 1,
+"text": "Viperidae: Crotalus simus"
+},
+{
+"area": "El Salvador",
+"cat": 2,
+"text": "Elapidae: Micrurus nigrocinctus; Micrurus spp.; Viperidae: Agkistrodon bilineatus; Atropoides occiduus; Bothriechis spp.; Cerrophidion wilsoni; Porthidium ophryomegas"
+},
+{
+"area": "Guatemala",
+"cat": 1,
+"text": "Viperidae: Bothrops asper; Crotalus simus"
+},
+{
+"area": "Guatemala",
+"cat": 2,
+"text": "Elapidae: Micrurus nigrocinctus, Micrurus spp.; Viperidae: Agkistrodon bilineatus, Agkistrodon russeolus; Atropoides mexicanus, Atropoides occiduus; Bothriechis schlegelii, Bothriechis spp.; Cerrophidion godmani; Crotalus tzabcan, Porthidium nasutum, Porthidium ophryomegas"
+},
+{
+"area": "Honduras",
+"cat": 1,
+"text": "Viperidae: Bothrops asper"
+},
+{
+"area": "Honduras",
+"cat": 2,
+"text": "Elapidae: Micrurus nigrocinctus, Micrurus spp.; Viperidae: Agkistrodon howardgloydi; Atropoides mexicanus, Atropoides spp.; Bothriechis marchi, Bothriechis schlegelii, Bothriechis spp.; Cerrophidion wilsoni; Crotalus simus; Porthidium nasutum, Porthidium ophryomegas"
+},
+{
+"area": "Nicaragua",
+"cat": 1,
+"text": "Viperidae: Bothrops asper; Crotalus simus"
+},
+{
+"area": "Nicaragua",
+"cat": 2,
+"text": "Elapidae: Micrurus nigrocinctus, Micrurus spp.; Viperidae: Agkistrodon howardgloydi; Atropoides mexicanus; Bothriechis schlegelii; Cerrophidion godmani; Lachesis stenophrys; Porthidium nasutum, Porthidium ophryomegas"
+},
+{
+"area": "Panama",
+"cat": 1,
+"text": "Viperidae: Bothrops asper"
+},
+{
+"area": "Panama",
+"cat": 2,
+"text": "Elapidae: Micrurus mipartitus, Micrurus nigrocinctus, Micrurus spp.; Viperidae: Atropoides mexicanus, Atropoides spp.; Bothriechis lateralis, Bothriechis schlegelii, Bothriechis spp.; Cerrophidion sasai; Lachesis acrochorda, Lachesis stenophrys; Porthidium nasutum, Porthidium lansbergii, Porthidium spp."
+},
+{
+"area": "Aruba, Martinique, Saint Lucia, Trinidad and Tobago, and offshore islands",
+"cat": 1,
+"text": "Viperidae: Bothrops cf. atrox (Trinidad), Bothrops caribbaeus (St Lucia), Bothrops lanceolatus (Martinique); Crotalus durissus (Aruba)"
+},
+{
+"area": "Aruba, Martinique, Saint Lucia, Trinidad and Tobago, and offshore islands",
+"cat": 2,
+"text": "Elapidae: Micrurus circinalis (Trinidad), Micrurus lemniscatus (Trinidad); Viperidae: Lachesis muta (Trinidad)"
+},
+{
+"area": "Argentina",
+"cat": 1,
+"text": "Viperidae: Bothrops alternatus, Bothrops diporus; Crotalus durissus"
+},
+{
+"area": "Argentina",
+"cat": 2,
+"text": "Elapidae: Micrurus corallinus, Micrurus lemniscatus, Micrurus spp.; Viperidae: Bothrops ammodytoides, Bothrops jararaca, Bothrops jararacussu, Bothrops mattogrossensis, Bothrops neuwiedi, Bothrops pubescens"
+},
+{
+"area": "Bolivia (Plurinational State of)",
+"cat": 1,
+"text": "Viperidae: Bothrops atrox, Bothrops mattogrossensis; Crotalus durissus"
+},
+{
+"area": "Bolivia (Plurinational State of)",
+"cat": 2,
+"text": "Elapidae: Micrurus lemniscatus, Micrurus spixii, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothrocophias hyoprora, Bothrocophias microphthalmus; Bothrops bilineatus, Bothrops brazili, Bothrops jararacussu, Bothrops jonathani, Bothrops moojeni, Bothrops sanctaecrucis, Bothrops spp., Bothrops taeniatus; Lachesis muta"
+},
+{
+"area": "Brazil",
+"cat": 1,
+"text": "Viperidae: Bothrops atrox, Bothrops jararaca, Bothrops jararacussu, Bothrops leucurus, Bothrops moojeni; Crotalus durissus"
+},
+{
+"area": "Brazil",
+"cat": 2,
+"text": "Elapidae: Micrurus corallinus, Micrurus lemniscatus, Micrurus spixii, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothrocophias hyoprora; Bothrocophias microphthalmus; Bothrops alternatus, Bothrops bilineatus, Bothrops brazili, Bothrops diporus, Bothrops mattogrossensis, Bothrops neuwiedi, Bothrops pubescens, Bothrops taeniatus, Bothrops spp.; Lachesis muta"
+},
+{
+"area": "Colombia",
+"cat": 1,
+"text": "Viperidae: Bothrops asper, Bothrops atrox, Bothrops bilineatus; Crotalus durissus"
+},
+{
+"area": "Colombia",
+"cat": 2,
+"text": "Elapidae: Micrurus lemniscatus, Micrurus mipartitus, Micrurus nigrocinctus, Micrurus spixii, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothriechis schlegelii; Bothrocophias hyoprora, Bothrocophias microphthalmus, Bothrocophias spp.; Bothrops brazili, Bothrops taeniatus, Bothrops spp.; Lachesis acrochorda, Lachesis muta; Porthidium nasutum, Porthidium lansbergii"
+},
+{
+"area": "Ecuador",
+"cat": 1,
+"text": "Viperidae: Bothrops asper, Bothrops atrox, Bothrops bilineatus; Lachesis muta"
+},
+{
+"area": "Ecuador",
+"cat": 2,
+"text": "Elapidae: Micrurus lemniscatus, Micrurus mipartitus, Micrurus spixii, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothriechis schlegelii; Bothrocophias hyoprora, Bothrocophias microphthalmus, Bothrocophias spp.; Bothrops brazili, Bothrops taeniatus, Bothrops spp.; Lachesis acrochorda; Porthidium nasutum, Porthidium spp."
+},
+{
+"area": "French Guiana (France)",
+"cat": 1,
+"text": "Viperidae: Bothrops atrox, Bothrops bilineatus; Crotalus durissus"
+},
+{
+"area": "French Guiana (France)",
+"cat": 2,
+"text": "Elapidae: Micrurus lemniscatus, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothrops brazili, Bothrops taeniatus; Lachesis muta"
+},
+{
+"area": "Guyana",
+"cat": 1,
+"text": "Viperidae: Bothrops atrox, Bothrops bilineatus; Crotalus durissus"
+},
+{
+"area": "Guyana",
+"cat": 2,
+"text": "Elapidae: Micrurus lemniscatus, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothrops brazili, Bothrops taeniatus; Lachesis muta"
+},
+{
+"area": "Paraguay",
+"cat": 1,
+"text": "Viperidae: Bothrops alternatus; Crotalus durissus"
+},
+{
+"area": "Paraguay",
+"cat": 2,
+"text": "Elapidae: Micrurus corallinus, Micrurus lemniscatus, Micrurus spixii, Micrurus spp.; Viperidae: Bothrops diporus, Bothrops jararaca, Bothrops jararacussu, Bothrops mattogrossensis, Bothrops moojeni, Bothrops neuwiedi, Bothrops spp."
+},
+{
+"area": "Peru",
+"cat": 1,
+"text": "Viperidae: Bothrops atrox, Bothrops bilineatus, Bothrops pictus; Crotalus durissus; Lachesis muta"
+},
+{
+"area": "Peru",
+"cat": 2,
+"text": "Elapidae: Micrurus lemniscatus, Micrurus mipartitus, Micrurus spixii, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothriechis schlegelii; Bothrocophias hyoprora, Bothrocophias microphthalmus; Bothrops asper; Bothrops brazili, Bothrops mattogrossensis, Bothrops taeniatus, Bothrops spp."
+},
+{
+"area": "Suriname",
+"cat": 1,
+"text": "Viperidae: Bothrops atrox, Bothrops bilineatus; Crotalus durissus"
+},
+{
+"area": "Suriname",
+"cat": 2,
+"text": "Elapidae: Micrurus lemniscatus, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothrops brazili, Bothrops taeniatus; Lachesis muta"
+},
+{
+"area": "Uruguay",
+"cat": 1,
+"text": "Viperidae: Bothrops alternatus; Bothrops pubescens"
+},
+{
+"area": "Uruguay",
+"cat": 2,
+"text": "Elapidae: Micrurus corallinus, Micrurus spp.; Viperidae: Crotalus durissus"
+},
+{
+"area": "Venezuela (Bolivarian Republic of)",
+"cat": 1,
+"text": "Viperidae: Bothrops atrox, Bothrops cf. atrox, Bothrops venezuelensis; Crotalus durissus (including Isla de Margarita)"
+},
+{
+"area": "Venezuela (Bolivarian Republic of)",
+"cat": 2,
+"text": "Elapidae: Micrurus circinalis, Micrurus lemniscatus, Micrurus mipartitus, Micrurus spixii, Micrurus surinamensis, Micrurus spp.; Viperidae: Bothriechis schlegelii; Bothrops asper, Bothrops brazili, Bothrops bilineatus; Lachesis muta; Porthidium lansbergii"
+}
+]
+}

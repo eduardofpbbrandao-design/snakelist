@@ -75,8 +75,10 @@ class Refs:
         for i, k in enumerate(self.order, 1):
             s = self.src[k]
             ret = s.get("retrieved")
-            out.append('<li id="src-%d"><a href="%s" rel="noopener">%s</a>. %s.%s</li>' % (
-                i, esc(s["url"]), esc(s["title"]), esc(s.get("publisher", "")), (' <span class="pro-ret">Retrieved %s.</span>' % esc(ret)) if ret else ""))
+            # v7.06 danger helper: a source without a web address (a book, a journal article) is listed without a link
+            t = ('<a href="%s" rel="noopener">%s</a>' % (esc(s["url"]), esc(s["title"]))) if s.get("url") else esc(s["title"])
+            out.append('<li id="src-%d">%s. %s.%s</li>' % (
+                i, t, esc(s.get("publisher", "")), (' <span class="pro-ret">Retrieved %s.</span>' % esc(ret)) if ret else ""))
         return "".join(out)
 
 
@@ -251,6 +253,8 @@ def render(ctx):
 
     sec("habitat", "Habitat", "Habitat and ecology", para(S.get("habitat"), refs) or nd())
     sec("diet", "Diet", "Diet and hunting", para(S.get("diet"), refs) or nd())
+    if ctx.get("danger_fn"):  # v7.06 danger helper: "Danger to humans" (#danger, build_species.danger_section)
+        sec("danger", "Danger to humans", "Danger to humans", ctx["danger_fn"](refs))
     sec("venom", "Venom & defence", "Venom and defence", para(S.get("venom"), refs) + (
         '<p class="pro-note">Venomous snakes inject venom with a bite; non-venomous snakes have none or none that matters to people. SnakeList gives no '
         '&ldquo;most venomous&rdquo; rankings: venom strength measured in the laboratory is not the same as danger to people. '

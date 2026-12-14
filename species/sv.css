@@ -89,3 +89,30 @@ body.sp-fg .sx-layout .sv-secs .sp-sec{scroll-margin-top:58px}
 }
 @media (max-width:999px) and (prefers-color-scheme:dark){.sx-toc .sv-toclist a[aria-current]{color:#0e2f1e}}
 @media (min-width:640px) and (max-width:999px){.sx-toc.sv-toc{margin:0 0 14px}}
+/* ---- v7.06 Danger to humans (#danger): a calm category badge, the species' reason, then the facts ---- */
+body{--dg-low:#e5efe7;--dg-low-ink:#2c5a40;--dg-low-line:#bcd6c3;--dg-inj:#fff0d2;--dg-inj-ink:#704600;--dg-inj-line:#e8c97f;
+--dg-med:#fbe2d9;--dg-med-ink:#8a2a14;--dg-med-line:#eab09d;--dg-unk:#eceeec;--dg-unk-ink:#4a534d;--dg-unk-line:#cdd4cf}
+@media (prefers-color-scheme:dark){body{--dg-low:rgba(127,217,173,.14);--dg-low-ink:#c4f0d4;--dg-low-line:rgba(127,217,173,.4);--dg-inj:#45340f;--dg-inj-ink:#ffe2a6;--dg-inj-line:#7a6128;
+--dg-med:#4d2118;--dg-med-ink:#ffd5c8;--dg-med-line:#8a3a28;--dg-unk:rgba(255,255,255,.08);--dg-unk-ink:#dfe8e1;--dg-unk-line:rgba(255,255,255,.25)}}
+.dg-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.dg-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:1px solid;border-radius:999px;font:700 15px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+.dg-badge::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:currentColor}
+.dg-b-low{background:var(--dg-low);color:var(--dg-low-ink);border-color:var(--dg-low-line)}
+.dg-b-injury{background:var(--dg-inj);color:var(--dg-inj-ink);border-color:var(--dg-inj-line)}
+.dg-b-medical{background:var(--dg-med);color:var(--dg-med-ink);border-color:var(--dg-med-line)}
+.dg-b-unknown,.dg-b-extinct{background:var(--dg-unk);color:var(--dg-unk-ink);border-color:var(--dg-unk-line)}
+.dg-short{font:500 14.5px/1.45 Inter,system-ui,sans-serif;color:var(--muted)}
+.dg .dg-why{margin:0 0 16px;padding:0 0 0 14px;border-left:4px solid var(--dg-unk-line);font-size:16.5px;line-height:1.6;max-width:72ch}
+.dg-low .dg-why{border-left-color:var(--dg-low-line)}.dg-injury .dg-why{border-left-color:var(--dg-inj-line)}.dg-medical .dg-why{border-left-color:var(--dg-med-line)}
+.dg-em{margin:4px 0 14px;padding:14px 16px;border:1px solid var(--dg-med-line);border-radius:14px;background:var(--dg-med);color:var(--dg-med-ink)}
+.dg-em.dg-em-soft{border-color:var(--dg-unk-line);background:var(--dg-unk);color:var(--text)}
+.dg-em b{display:block;margin:0 0 4px;font-size:16px}.dg-em p b{display:inline;font-size:inherit;margin:0}
+body .dg .dg-em p{margin:0;max-width:none}body .dg .dg-em p.dg-em-note{margin-top:6px;font-size:13px;line-height:1.45;opacity:.85}
+.dg-note{margin-top:4px}
+a.dg-kf{display:inline-block;padding:2px 10px;border:1px solid;border-radius:999px;font-weight:600;text-decoration:none}
+a.dg-kf:hover{text-decoration:underline}
+.dg-kf-low{background:var(--dg-low);color:var(--dg-low-ink);border-color:var(--dg-low-line)}
+.dg-kf-injury{background:var(--dg-inj);color:var(--dg-inj-ink);border-color:var(--dg-inj-line)}
+.dg-kf-medical{background:var(--dg-med);color:var(--dg-med-ink);border-color:var(--dg-med-line)}
+.dg-kf-unknown{background:var(--dg-unk);color:var(--dg-unk-ink);border-color:var(--dg-unk-line)}
+@media (max-width:560px){.dg-badge{font-size:14.5px;white-space:normal}.dg .dg-why{font-size:16px;padding-left:12px}.dg-dl{grid-template-columns:1fr}.dg-dl dt{padding-bottom:0;border-bottom:0}.dg-dl dd{padding-top:4px}}
