@@ -65,6 +65,8 @@
     "top-none":      { cat: "topper",   name: "No topper", free: true },
     // v6.72: every tree has a topper from the start (a slim gold glass finial); the stars and the gold snake are earned
     "top-finial":    { cat: "topper",   name: "Gold glass finial", free: true },
+    // (cabin2, 14 Dec) the tree's own gold star is the free starting topper (the earned Golden star is bigger, faceted and shines)
+    "top-starlet":   { cat: "topper",   name: "Gold tree star", free: true },
     "top-star":      { cat: "topper",   name: "Golden star" },
     "top-snake":     { cat: "topper",   name: "Gold snake topper", special: "all" },
     "top-aurora":    { cat: "topper",   name: "Aurora star", advent: 22 },
@@ -124,7 +126,8 @@
     if (!Array.isArray(S.orns)) { S.orns = ["orn-bell"]; var o0 = S.deco.ornament; if (o0 === "orn-snake" || o0 === "orn-glow") S.orns.push(o0); }
     delete S.deco.ornament;
     S.col = S.col || {}; S.cnt = S.cnt || {}; S.daily = S.daily || {};
-    if (!S.topSet && (!S.deco.topper || S.deco.topper === "top-none")) S.deco.topper = "top-finial";
+    // (cabin2) the starting topper is the gold tree star; someone who picked a topper themselves (topSet) keeps theirs
+    if (!S.topSet && (!S.deco.topper || S.deco.topper === "top-none" || S.deco.topper === "top-finial")) S.deco.topper = "top-starlet";
     // (v7.05) "No baubles" was everyone's starting choice: unless someone picked it themselves, the tree gets the classic baubles
     if (!S.bSet && (!S.deco.baubles || S.deco.baubles === "baubles-none")) S.deco.baubles = "baubles-classic";
     CATS.forEach(function (c) { if (c[0] !== "ornament" && c[0] !== "colour" && !S.deco[c[0]]) S.deco[c[0]] = Object.keys(ITEMS).filter(function (k) { return ITEMS[k].cat === c[0] && ITEMS[k].free; })[0]; });
@@ -516,6 +519,7 @@
   function topperG(k) {
     if (k === "top-finial") return '<g class="xc-finial"><circle cy="-14" r="26" fill="url(#xcg-halo)" opacity=".7"/><path d="M0 -46C3 -34 6 -26 6 -18C6 -12 3 -9 0 -8C-3 -9 -6 -12 -6 -18C-6 -26 -3 -34 0 -46Z" fill="url(#xcm-gold)" stroke="#8a6414" stroke-width=".7"/>' +
       '<ellipse cy="-4" rx="8.5" ry="8" fill="url(#xcg-gold)"/><ellipse cx="-2.6" cy="-7" rx="2.4" ry="1.8" fill="#fff" opacity=".8"/><rect x="-3.4" y="2" width="6.8" height="8" rx="1.4" fill="url(#xcm-gold)"/><path d="M-2 -40L-1 -22" stroke="#fff8d8" stroke-width="1" opacity=".7"/></g>';
+    if (k === "top-starlet") return '<g class="xc-star"><circle cy="-2" r="30" fill="url(#xcg-halo)" opacity=".85"/>' + facetStar(22, 9.5, "gold") + "</g>";
     if (k === "top-star") return '<g class="xc-star"><circle cy="-2" r="38" fill="url(#xcg-halo)"/>' + facetStar(27, 11, "gold") + "</g>";
     if (k === "top-aurora") return '<g class="xc-star"><circle cy="-2" r="40" fill="url(#xcg-ghalo)"/>' + facetStar(27, 11, "aurora") + "</g>";
     // the gold snake: the SnakeList S in polished gold, sitting on the tree's tip
@@ -621,7 +625,7 @@
       '<radialGradient id="xc-embg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf6a"/><stop offset=".6" stop-color="#ff6a14" stop-opacity=".7"/><stop offset="1" stop-color="#ff6a14" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="xc-bulb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
     return '<div class="xc-scene">' +
-      '<div class="xc-gl" aria-hidden="true"></div><p class="xc-load" aria-hidden="true"><i></i>Lighting the fire…</p>' +
+      '<div class="xc-gl" aria-hidden="true"></div><p class="xc-load" aria-hidden="true"><i></i><span>Lighting the fire…</span></p>' +
       '<img class="xc-pic" data-src="' + XM.asset("xmas-cabin.webp") + '" alt="" width="1600" height="1000" decoding="async" draggable="false">' +
       extra("day", "xc-x-day") + '<div class="xc-wsnow" style="' + box([W[0], W[1], W[2] - W[0], W[3] - W[1]]) + '" aria-hidden="true">' + snow + "</div>" +
       extra("stock-knit", "xc-x-stock xc-x-stock-knit") + extra("stock-flake", "xc-x-stock xc-x-stock-flake") +
@@ -718,7 +722,7 @@
       return '<g class="xc-it xc-it-' + it.kind + '" data-k="' + (it.k || it.kind) + '" transform="translate(' + p.x + " " + p.y + ") scale(" + SC.toFixed(3) + ')">' + twig(-1) + g + "</g>";
     }).join("");
     var tp = T.tip || [T.x, T.top];
-    var tk = d.topper && have(d.topper) ? d.topper : "top-finial";   // (a topper that is not yours (yet) - the gold finial stands in)
+    var tk = d.topper && have(d.topper) ? d.topper : "top-starlet";   // (a topper that is not yours (yet) - the gold tree star stands in)
     q(".xc-topper").innerHTML = tk !== "top-none" ? '<g transform="translate(' + tp[0] + " " + (tp[1] + 4) + ") scale(" + (SC * 1.05).toFixed(3) + ')">' + topperG(tk) + "</g>" : "";
     // the stockings on the mantel: the kind you chose (the room picture has the classic red ones)
     [].forEach.call(C.root.querySelectorAll(".xc-x-stock"), function (el) { el.hidden = !el.classList.contains("xc-x-" + (d.stocking || "stock-plain")); });
@@ -1084,7 +1088,7 @@
   function recommend() {
     var prev = JSON.stringify({ deco: S.deco, orns: S.orns, col: S.col });
     var first = function (l) { return l.filter(have)[0]; };
-    S.deco.topper = first(["top-snake", "top-aurora", "top-star"]) || "top-finial"; S.topSet = 1;
+    S.deco.topper = first(["top-snake", "top-aurora", "top-star"]) || "top-starlet"; S.topSet = 1;
     S.deco.lights = first(["lights-gold", "lights-warm"]);
     S.deco.baubles = first(["baubles-cran", "baubles-pine", "baubles-frost"]) || "baubles-classic";
     S.deco.ribbon = S.deco.baubles !== "baubles-none" ? first(["ribbon-gold", "ribbon-none"]) : first(["ribbon-red", "ribbon-gold", "ribbon-none"]);
@@ -1287,7 +1291,7 @@
     var bc = d.baubles === "baubles-none" ? [] : d.baubles ? baubleCols(d.baubles).map(function (c) { return PAL[c] ? PAL[c][0] : c; }) : null;   // (v7.05) none chosen yet: null = the room's own baubles; "No baubles": []
     return { lights: lc, twinkle: d.lights === "lights-gold" || d.lights === "lights-ice", baubles: bc, frost: d.baubles === "baubles-frost",
       ribbon: d.ribbon === "ribbon-gold" ? "gold" : d.ribbon === "ribbon-red" ? "red" : null, orns: list,
-      topper: d.topper && have(d.topper) ? d.topper : "top-finial", stocking: d.stocking || "stock-plain" };
+      topper: d.topper && have(d.topper) ? d.topper : "top-starlet", stocking: d.stocking || "stock-plain" };
   }
   function host3() { return C.root.querySelector(".xc-prs"); }
   function calm() { return RM.matches || D.documentElement.classList.contains("sl-calm"); }
@@ -1334,7 +1338,13 @@
         // (v6.98) the presents and the tree's decorations go in first, then everything is made ready for the
         // entrance (shaders, textures, a timed frame) while "Lighting the fire..." shows - nothing is compiled on the way in
         renderTree(); host3()._k = ""; renderGifts();
-        return G3.prepare().then(function (info) { window.__cabinPrep = info; if (info && info.lite) { C.lite = true; throw new Error("lite"); } return G3; });
+        // (cabin2) the first visit shows the snowy cabin outside as soon as that much is ready, with a small progress
+        // hint, while the room inside is made ready behind it - no long wait on a dark spinner
+        var lb = r.querySelector(".xc-load span"), pv = !INTRO_SEEN && !calm();
+        return G3.prepare({ preview: pv,
+          onPreview: function () { if (C.root.hidden) return; r.classList.remove("xc-3d-wait"); r.classList.add("xc-3d-warm"); if (lb) lb.textContent = "Warming up the cabin…"; G3.start(); pauseLoop(); },
+          onProgress: function (k) { if (lb && r.classList.contains("xc-3d-warm")) lb.textContent = "Warming up the cabin… " + Math.min(99, Math.round(k * 100)) + "%"; }
+        }).then(function (info) { r.classList.remove("xc-3d-warm"); if (lb) lb.textContent = "Lighting the fire…"; window.__cabinPrep = info; if (info && info.lite) { C.lite = true; throw new Error("lite"); } return G3; });
       });
       G3P.catch(function () {});
     }
@@ -1343,7 +1353,7 @@
       renderTree(); host3()._k = ""; renderGifts(); G3.start(); pauseLoop();
       if (C.root.hidden) { G3.stop(); window.__xcBusy = 0; return; }
       if (!INTRO_SEEN) intro(); else { window.__xcBusy = 0; G3.enter(false); place3d(); endIntroSurprise(); }
-    }, function () { window.__xcBusy = 0; if (C.lite) liteMode(true); else fallback2d(); });
+    }, function () { r.classList.remove("xc-3d-warm"); window.__xcBusy = 0; if (C.lite) liteMode(true); else fallback2d(); });
   }
   // the entrance (the first time the Cabin opens on this page): outside, up the path, through the door, the room
   function intro() {

@@ -379,6 +379,7 @@ html.sl-calm .xc-shake .xc-gift, html.sl-calm .xc-reveal, html.sl-calm .xc-ritem
 .xc.xc-3d .xc-hunt .xt-hid { width: 30px; transform: translate(-50%, -50%); pointer-events: auto; }
 .xc.xc-3d .xc-pr.is-tugging .xc-tag, .xc.xc-3d .xc-pr.is-unwrapping .xc-tag { opacity: 0; }
 .xc.xc-3d.xc-intro .xc-tag, .xc.xc-3d.xc-intro .xc-mantel, .xc.xc-3d.xc-intro .xc-views, .xc.xc-3d.xc-intro .xc-hunt { opacity: 0; pointer-events: none; }
+.xc.xc-3d.xc-3d-warm .xc-tag, .xc.xc-3d.xc-3d-warm .xc-mantel, .xc.xc-3d.xc-3d-warm .xc-views, .xc.xc-3d.xc-3d-warm .xc-hunt, .xc.xc-3d.xc-3d-warm .xc-prs { opacity: 0; pointer-events: none; }   /* (cabin2) the preview: only the cabin outside */
 .xc.xc-3d .xc-tag { transition: opacity .3s ease; }
 /* waiting for the 3D room (a second or two the first time) */
 .xc.xc-3d-wait .xc-load { display: flex; position: absolute; inset: 0; z-index: 40; margin: 0; align-items: center; justify-content: center; gap: 10px; color: #F6E7C4; font: 600 15px Inter, sans-serif;
@@ -386,6 +387,9 @@ html.sl-calm .xc-shake .xc-gift, html.sl-calm .xc-reveal, html.sl-calm .xc-ritem
 .xc-load i { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(246,231,196,.3); border-top-color: #ffcf6a; animation: xc-spin 1s linear infinite; }
 @keyframes xc-spin { to { transform: rotate(360deg); } }
 .xc.xc-3d-wait .xc-gl { opacity: 0; }
+/* (cabin2) the entrance preview: the snowy cabin is already showing; a small hint at the bottom while the room gets ready */
+.xc.xc-3d-warm .xc-load { display: flex; position: absolute; left: 50%; bottom: 18px; top: auto; right: auto; transform: translateX(-50%); z-index: 40; margin: 0; align-items: center; gap: 9px; padding: 8px 15px 8px 12px; border-radius: 999px; background: rgba(10, 18, 34, .62); color: #F6E7C4; font: 600 14px/1.2 Inter, sans-serif; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+.xc.xc-3d-warm .xc-load i { width: 15px; height: 15px; }
 /* the places to look from (bottom of the room) and the present-opening card in their place */
 .xc.xc-3d .xc-views { display: flex; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,12,6,.62); border: 1px solid rgba(255,233,168,.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); max-width: calc(100% - 20px); }
 .xc.xc-3d .xc-views[hidden] { display: none; }
