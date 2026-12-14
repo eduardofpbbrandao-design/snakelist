@@ -1062,6 +1062,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     WIKIDATA = {k: v for k, v in (load_json("data/wikidata-species.json") or {}).items() if isinstance(v, dict)}
     CHINESE = {k: v for k, v in (load_json("data/chinese-names.json") or {}).items() if isinstance(v, dict)}
     VENOM_ST = load_json("data/venom-status.json") or {}
+    import sys as _sys2; _sys2.path.insert(0, "tools"); import sci_page  # v7.06: reproduction + poison facts (data/sci-status.json)
     PRO_FAM = {}
     if os.path.isdir("data/species-pro/families"):
         for _f in os.listdir("data/species-pro/families"):
@@ -1422,7 +1423,11 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                     esc("%s in %s" % (iw(x).capitalize(), x["area"])) for x in IST)
             kf.append(("Distribution", dist))
             kf.append(("Diet", fact("diet") or UNK))
-            kf.append(("Reproduction", fact("reproduction") or UNK))
+            # v7.06: the mode (Lays eggs / Gives birth to live young) from data/sci-status.json, linked to its checklist filter
+            _rf = sci_page.repro_fact(c, R, (F.get("reproduction") or {}).get("text"), (F.get("reproduction") or {}).get("src"))
+            kf.append(("Reproduction", _rf or fact("reproduction") or UNK))
+            _pf = sci_page.poison_fact(c, R)  # v7.06: only when the data says either way
+            if _pf: kf.append(("Poison", _pf))
             # several facts without a source: one line that names them, instead of the same sentence three times
             miss = [k for k, v in kf if v == UNK]
             if len(miss) >= 2:
@@ -1448,7 +1453,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         def kf_key(lab, val):
             l = lab.lower()
             if "for these yet" in val: return "unk"
-            if "venom" in l: return "venom"
+            if "venom" in l or l == "poison": return "venom"
             if "length" in l or "size" in l: return "size"
             if l in ("distribution", "fossils found in"): return "range"
             if l.startswith(("diet", "reproduction", "activity", "habitat", "conservation", "status", "geological", "first described")) and "," not in l and " and " not in l:
@@ -1760,6 +1765,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             # Reproduction
             rep_h = paras("reproduction")
             if not rep_h and F.get("reproduction"): rep_h = "<p>%s.</p>" % fact("reproduction")
+            rep_h = sci_page.repro_html(c, R, (F.get("reproduction") or {}).get("src")) + (rep_h or "")  # v7.06: oviparous / viviparous, with its source
             if rep_h: svs("reproduction", "Reproduction", "Reproduction", rep_h)
             else: GAPS.append(("Reproduction", "eggs or live young, and how many"))
             # Size: typical adult size vs the documented maximum, and the size at hatching or birth - each labelled
@@ -1831,6 +1837,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if vs: ven_h += "<h3>From its account</h3>" + "".join("<p>%s%s</p>" % (R.rich(t), R.cite(k)) for t, k in vs)
             ven_h += ('<p class="sp-note">Venom status comes from SnakeList&rsquo;s checklist (by family and genus%s). SnakeList gives no &ldquo;most venomous&rdquo; '
                       'rankings: venom strength in the laboratory is not the same as danger to people.</p>') % (", with the source above" if vsrc else "")
+            ven_h += sci_page.poison_html(c, R)  # v7.06: poisonous / non-poisonous / unknown, with sources
             svs("venom", "Venom", "Venom and safety", ven_h)
             # Predators: only sentences of its sourced account that name them
             pr = sents_matching(r"\bpredator|\bpreyed (?:up)?on\b|\beaten by\b|\bfalls? prey\b")
