@@ -469,17 +469,24 @@ def habitat_section(L, info, places, rel_species="../"):
 
 def venom_section(L, ctx, rel_species="../"):
     n = len(L); nv = sum(1 for c in L if c["venom"])
-    hm = [c for c in L if ctx["harm"](c) == "harmful"]
+    # v7.06 pages2: by the species pages' Danger to humans categories (data/danger.json), not by family
+    hm = [c for c in L if B.dg_cat(c) == "medical"]
+    hj = [c for c in L if B.dg_cat(c) == "injury"]
     vb = ('<div class="rg-split" role="img" aria-label="%d venomous, %d non-venomous"><i class="v" style="width:%.1f%%"></i><i class="nv" style="width:%.1f%%"></i></div>'
           '<p class="rg-key"><span><i class="v"></i>Venomous: <b>%s</b> of %s</span><span><i class="nv"></i>Non-venomous: <b>%s</b></span></p>') % (
         nv, n - nv, nv * 100 / max(1, n), (n - nv) * 100 / max(1, n), nf(nv), nf(n), nf(n - nv))
     if hm:
-        vb += ('<p><b>%s</b> %s listed by SnakeList as dangerous to people: %s.</p>' % (nf(len(hm)), is_are(len(hm)),
+        vb += ('<p><b>%s</b> %s <b>medically significant venom</b>: %s.</p>' % (nf(len(hm)), "has" if len(hm) == 1 else "have",
                ", ".join(sp_a(c, rel_species) for c in hm[:30]) + (" and %d more" % (len(hm) - 30) if len(hm) > 30 else "")))
-    if nv > len(hm):
-        k = nv - len(hm)
-        vb += ('<p class="cy-note">The other venomous species has mild venom: no serious bites to people are documented for it.</p>' if k == 1 else
-               '<p class="cy-note">The other %s venomous species have mild venom: no serious bites to people are documented for them.</p>' % nf(k))
+    if hj:
+        vb += ('<p><b>%s</b> can cause injury (not a serious venom risk, but by bite, size or constriction): %s.</p>' % (nf(len(hj)),
+               ", ".join(sp_a(c, rel_species) for c in hj[:30]) + (" and %d more" % (len(hj) - 30) if len(hj) > 30 else "")))
+    rest = [c for c in L if c["venom"] and B.dg_cat(c) not in ("medical", "injury")]
+    if rest:
+        mild = sum(1 for c in rest if B.venom_label(c) == "Mildly venomous")
+        vb += '<p class="cy-note">%s other venomous species %s not rated: there is not enough clinical information to say how dangerous %s to people%s. Each species page&rsquo;s Danger to humans section explains why.</p>' % (
+            nf(len(rest)), "is" if len(rest) == 1 else "are", "its bite is" if len(rest) == 1 else "their bites are",
+            (" (%s of them rear-fanged and mildly venomous)" % nf(mild)) if mild and mild < len(rest) else " (rear-fanged and mildly venomous)" if mild else "")
     return ("Venomous and non-venomous", vb)
 
 
@@ -806,7 +813,7 @@ PAGE = """<!doctype html>
 <meta property="og:type" content="website"><meta property="og:site_name" content="SnakeList"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F5A3A">
-<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="stylesheet" href="../sp.css"><link rel="stylesheet" href="../country.css">""" + DS_HEAD + """
+<link rel="icon" href="../../favicon.ico" sizes="any">""" + B.FONT_PRELOAD_UP + """<link rel="stylesheet" href="../sp.css"><link rel="stylesheet" href="../country.css">""" + DS_HEAD + """
 <script>document.documentElement.className+=" js"</script>
 <script type="application/ld+json">{ld}</script>
 </head><body class="cy-page">

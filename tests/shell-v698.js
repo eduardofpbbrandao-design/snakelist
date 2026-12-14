@@ -34,7 +34,8 @@ const WIDTHS = (process.argv[3] || '320,360,375,390,430,768,1366').split(',').ma
 const COUNTS_ONLY = !!process.env.COUNTS_ONLY;
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) { fails++; process.exitCode = 1; } };
 const COMBOS = [
-  ['chip-venom'], ['chip-harmful'], ['chip-nonvenom', 'chip-common'], ['chip-extinct'],
+  ['chip-venom'], ['chip-dg-medical'], // v7.06 pages2: was chip-harmful
+  ['chip-nonvenom', 'chip-common'], ['chip-extinct'],
   ['#type-chips .chip[data-type="Viper"]', '#continent-chips .chip[data-continent="Asia"]'],
   ['chip-constrictor', 'chip-rare'], ['q:python'],
 ];

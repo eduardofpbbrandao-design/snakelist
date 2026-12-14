@@ -30,6 +30,7 @@ PAL = {
         "coral": ("#bd3e2d", "#ffab99"), "gold": ("#8f5d00", "#ffd273"), "green": ("#11793c", "#74e2a0"),
         "teal": ("#0a7279", "#6fdbe1"), "rose": ("#b02f69", "#ffa3cc"), "olive": ("#5a6c12", "#d0e47f"),
         "slate": ("#4a5568", "#c8ced9"), "emerald": ("#047857", "#62d6a8"),
+        "sage": ("#4a6b59", "#b0cdb9"),  # v7.06 pages2: Generally low risk (green-grey, like the species pages' badge)
     },
     "c": {  # Elegant Colorful: soft coloured surfaces + accent borders, controlled saturation
         "emerald": ("#0f765a", "#7fdcb8"), "sage": ("#55765f", "#b8d4c0"), "teal": ("#11726f", "#8edbd6"),
@@ -76,8 +77,11 @@ MAP = [
     ("#chip-hasphoto",  ("lake",       "ocean",   "ocean")),
     ("#chip-nophoto",   ("stone",      "slate",   "slate")),
     ("#chip-extinct",   ("stone",      "slate",   "plum")),
-    ("#chip-harmful",   ("rose",       "rose",    "coral")),
-    ("#chip-harmless",  ("forest",     "green",   "emerald")),
+    # v7.06 pages2: Danger to humans - the species pages' badge colours (low green-grey, injury amber, medical coral, insufficient grey)
+    ("#chip-dg-low",     ("sage",       "sage",    "sage")),
+    ("#chip-dg-injury",  ("amber",      "gold",    "amber")),
+    ("#chip-dg-medical", ("terracotta", "coral",   "coral")),
+    ("#chip-dg-unknown", ("stone",      "slate",   "slate")),
     # Location
     ("#chip-native",     ("forest", "green", "emerald")),
     ("#chip-introduced", ("amber",  "gold",  "amber")),
@@ -149,6 +153,7 @@ SEC_ICON = {  # 24x24 stroke icons (section headings); mask images so they take 
     "cons": "M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3zM9 12l2 2 4-4",
     "mine": "M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z",
     "venom": "M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z",           # a drop (v7.06)
+    "danger": "M12 4 2.5 20h19L12 4zM12 10v4.5M12 17.5v.01",  # a warning triangle (v7.06 pages2)
     "repro": "M12 3c3.6 0 6.5 5.4 6.5 10.3A6.5 6.5 0 0 1 5.5 13.3C5.5 8.4 8.4 3 12 3zM8.3 12.5l2 1.6 1.7-2 1.7 2 2-1.6",  # a hatching egg (v7.06)
 }
 SEC_HUE = {  # section -> colour (A, B, C) for the icon tile / open state / "N selected" badge
@@ -156,6 +161,7 @@ SEC_HUE = {  # section -> colour (A, B, C) for the icon tile / open state / "N s
     "traits": ("terracotta", "coral", "coral"), "other": ("amber", "gold", "amber"), "cons": ("rose", "rose", "rose"),
     "mine": ("heather", "purple", "lavender"),
     "venom": ("rose", "rose", "rose"), "repro": ("teal", "teal", "teal"),  # v7.06
+    "danger": ("terracotta", "coral", "coral"),  # v7.06 pages2
 }
 
 
@@ -220,6 +226,7 @@ def build_css():
 %(C)s::before { content: none !important; }
 %(C)s::after { display: none; }
 %(C)s.active { font-weight: 700 !important; }
+%(S)s #fsecs .chip:is(#chip-dg-low, #chip-dg-injury, #chip-dg-medical, #chip-dg-unknown), %(S)s #fsecs .chip:is(#chip-dg-low, #chip-dg-injury, #chip-dg-medical, #chip-dg-unknown).active { font-weight: 620 !important; } /* v7.06 pages2: picked = colour fill + border only, the same weight, so the button never changes size */
 @media (hover: hover) { %(C)s:not(.active):hover { transform: translateY(-1px); } }
 %(C)s:active { transform: translateY(0) scale(.97) !important; }
 %(C)s:focus { outline: none !important; }
@@ -426,7 +433,7 @@ JS = r"""<script id="sl-fstyle-js">
   }
   function run() {
     grp([["How common", ["chip-common", "chip-uncommon", "chip-rare"]], ["Special lists", ["chip-popular", "chip-newsp", "chip-extinct"]],
-         ["Danger to people", ["chip-harmful", "chip-harmless"]], ["Not native", ["chip-exotic", "chip-invasive"]], ["Photos", ["chip-hasphoto", "chip-nophoto"]]]);
+         ["Not native", ["chip-exotic", "chip-invasive"]], ["Photos", ["chip-hasphoto", "chip-nophoto"]]]);
     grp([["Hunting", ["chip-constrictor", "chip-nonconstrictor", "chip-snakeeater"]]]); // (Venom moved to its own section in v7.06)
     hab();
   }

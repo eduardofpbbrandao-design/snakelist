@@ -100,7 +100,6 @@
 
   // ---------- the rows ----------
   // each: { k, label, cells: [{ html, v }] } - v (a short normalised value) marks "same" / "differs" where it is meaningful
-  var HARM = { harmful: "Venomous - dangerous to people", harmless: "Mildly venomous", unknown: "Mildly venomous" };
   var IUCN = { LC: "Least Concern", NT: "Near Threatened", VU: "Vulnerable", EN: "Endangered", CR: "Critically Endangered", EW: "Extinct in the Wild", EX: "Extinct", DD: "Data Deficient" };
   function rows(S) {
     var R = [];
@@ -146,9 +145,16 @@
     }, true);
     row("kind", "Kind of snake", function (b) { return { html: b.type ? "<p>" + esc(b.type) + "</p>" : ND, v: b.type }; }, true);
     row("venom", "Venom", function (b) {
-      var harm = b.venom ? (W.SL_HARM ? W.SL_HARM(b.id) : "harmful") : "none";
-      var t = b.venom ? HARM[harm] || "Venomous" : "Non-venomous", q = quick(b, "venom");
-      return { html: '<p class="' + (harm === "harmful" ? "vs-ven" : "") + '"><b>' + esc(t) + "</b></p>" + (q ? fact(q, b.srcs) : ""), v: t };
+      // v7.06 pages2: the species pages' venom words (data/danger.json via SL_VENOM_WORD), not a separate rule
+      var t = W.SL_VENOM_WORD ? W.SL_VENOM_WORD(b.id, !!b.venom) : b.venom ? "Venomous" : "Non-venomous", q = quick(b, "venom");
+      var hi = b.venom && W.SL_DANGER && W.SL_DANGER(b.id) === "medical";
+      return { html: '<p class="' + (hi ? "vs-ven" : "") + '"><b>' + esc(t) + "</b></p>" + (q ? fact(q, b.srcs) : ""), v: t };
+    }, true);
+    // v7.06 pages2: Danger to humans - the same category as each species page (data/danger.json), with a link to its reasons
+    row("danger", "Danger to humans", function (b) {
+      if (!W.SL_DANGER_HTML) return { html: ND };
+      var k = W.SL_DANGER(b.id);
+      return { html: "<p>" + W.SL_DANGER_HTML(b.id, pageUrl(b.id), IN_CLAUDE) + "</p>", v: k };
     }, true);
     row("hab", "Habitat", function (b) {
       var q = quick(b, "habitat"), s = sec(b, "habitat")[0], h = habitatsOf(b.id);

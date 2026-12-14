@@ -385,6 +385,48 @@ def place_list(L, n=4):
     return ", ".join(L[:n]) + " and %d other countries or areas" % (len(L) - n)
 
 
+
+# ---- v7.06 pages2: ONE source of truth. The checklist app (its "Danger to humans" filter, species boxes, compare, quiz)
+# reads the compact <script id="danger-data"> this script writes into snakelist-synced.html; build_species.py reads
+# data/danger.json directly. Both use venom_word() below for the short venom wording, so a page and the app cannot differ.
+def venom_word(e, venomous):
+    """the short venom wording shared by the species pages (tags, key facts) and the app's species boxes:
+    'Non-venomous'; 'Venomous' (medically significant, or front-fanged / not known to be rear-fanged);
+    'Mildly venomous' (rear-fanged and not medically significant: no serious bites in SnakeList's sources)"""
+    if not venomous: return "Non-venomous"
+    e = e or {}
+    if e.get("cat") == "medical": return "Venomous"
+    return "Mildly venomous" if "rear" in (e.get("venom") or "").lower() else "Venomous"
+
+
+DANGER_KEYS = ("medical", "injury", "low", "unknown", "extinct")
+
+
+def write_app_block(sp_out, cards):
+    """the compact per-species category lists the checklist reads (#danger-data): {labels, medical: [ids], injury, low,
+    unknown, extinct, mild: [venomous ids whose venom_word is 'Mildly venomous']}"""
+    app_p = os.path.join(ROOT, "snakelist-synced.html")
+    app = open(app_p, encoding="utf-8").read()
+    ven = {c["id"]: c["venom"] for c in cards}
+    lists = {k: [] for k in DANGER_KEYS}
+    lists["mild"] = []
+    for cid, e in sorted(sp_out.items()):
+        lists[e["cat"]].append(cid)
+        if venom_word(e, ven.get(cid)) == "Mildly venomous": lists["mild"].append(cid)
+    blob = {"labels": {k: CATS[k]["label"] for k in DANGER_KEYS}, "short": {k: CATS[k]["short"] for k in DANGER_KEYS}}
+    blob.update(lists)
+    tag = '<script type="application/json" id="danger-data">' + json.dumps(blob, ensure_ascii=False, separators=(",", ":")) + "</script>"
+    if 'id="danger-data"' in app:
+        app = re.sub(r'<script type="application/json" id="danger-data">.*?</script>', lambda m: tag, app, count=1, flags=re.S)
+    else:
+        anchor = '<script type="application/json" id="sci-data">'
+        assert anchor in app, "sci-data block not found"
+        app = app.replace(anchor, tag + "\n" + anchor, 1)
+    with open(app_p, "w", encoding="utf-8") as f:
+        f.write(app)
+    print("danger-data: %d bytes in snakelist-synced.html (%s)" % (len(tag), ", ".join("%s %d" % (k, len(v)) for k, v in lists.items())))
+
+
 def build():
     cards, harm = read_cards()
     VS = load(os.path.join(ROOT, "data", "venom-status.json"), {})
@@ -537,6 +579,7 @@ def build():
             f.write("  %s: %s%s\n" % (json.dumps(k), json.dumps(v, ensure_ascii=False, separators=(",", ":")), "," if i < len(items) - 1 else ""))
         f.write(" }\n}\n")
     print("data/danger.json: %d species" % len(sp_out))
+    write_app_block(sp_out, cards)
     print("categories:", dict(cc.most_common()))
     print("rules:", dict(rc.most_common()))
     for cid, e in sp_out.items():

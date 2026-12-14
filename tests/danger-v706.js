@@ -138,7 +138,7 @@ function dangerSection(html) {
     const p = await ctx.newPage();
     await p.goto(BASE + (process.env.PAGE || 'index.html'), { waitUntil: 'load', timeout: 180000 });
     await p.waitForFunction(() => window.__introDone && document.querySelector('#grid .card'), null, { timeout: 120000 }).catch(() => {});
-    const href = await p.evaluate(() => { const f = window.SL_MAP_SPECIES_INFO; if (!f || !f('morelia-viridis')) return null; const a = document.querySelector('.sp-info-danger'); return a && a.getAttribute('href'); });
+    const href = await p.evaluate(() => { const f = window.SL_MAP_SPECIES_INFO; if (!f || !f('morelia-viridis')) return null; const a = document.querySelector('.sp-info-dg a.sl-dg-why'); return a && a.getAttribute('href'); /* v7.06 pages2: the Danger to humans row, Read why link */ });
     ok(/^(https:\/\/snakelist\.com\/)?species\/green-tree-python-morelia-viridis(\.html)?#danger$/.test(href || ''), "the app's species box links to the page's Danger to humans section: " + href);
     await ctx.close();
   }
