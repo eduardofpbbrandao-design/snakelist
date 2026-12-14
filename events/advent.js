@@ -32,6 +32,20 @@
   var ST = { kind: null, state: L.empty(), loaded: false, busy: false, err: null, uid: null };
   function kind() { return EV.testMode() ? "test" : EV.user() ? "account" : "local"; }
   function lsKey(k) { return "sl-ev-advent:" + E.id + ":" + k; }
+  /* v7.06 ux-fixes (#19, audit: a first-time visitor on 12 Dec saw 11 doors stamped "Missed"): the days before someone first
+     opened the calendar are "earlier" days - shown calmly ("Earlier", no missed stamp, not counted as missed days). The rules
+     (advent-logic.js, firestore.rules) are unchanged: an earlier door can still be covered with a skip exactly like a missed one.
+     The first day is remembered on this device (sl-ev-advent:<event>:joined); a door opened on its own day before it moves it back. */
+  function joinedDay(now) {
+    var t = now == null ? 0 : L.today(E, now); if (t < 1) return 0;
+    var j = +EV.ls.get(lsKey("joined"), 0) || 0, first = 0, doors = (ST.state && ST.state.doors) || {};
+    Object.keys(doors).forEach(function (k) { if (doors[k] && doors[k].via === "day" && (!first || +k < first)) first = +k; });
+    if (!j && ST.loaded) { j = Math.min(t, N); if (first && first < j) j = first; EV.ls.set(lsKey("joined"), j); }
+    if (!j) j = Math.min(t, N);
+    return first && first < j ? first : j;
+  }
+  function earlier(d, now) { return L.status(E, ST.state, d, now) === "missed" && d < joinedDay(now); }
+  function earlierN() { var now = EV.time.now(), n = 0; if (now != null) for (var d = 1; d <= N; d++) if (earlier(d, now)) n++; return n; }
   function refs(db, uid) {
     var sum = db.collection("eventProgress").doc(uid).collection("events").doc(E.id);
     return { sum: sum, doors: sum.collection("doors") };
@@ -148,7 +162,7 @@
     var dots = ""; for (var i = 0; i < nx.need; i++) dots += '<i class="' + (i < nx.have ? "on" : "") + '"></i>';
     var sub = EV.isSubscriber(), miss = 0;
     // missed days that a skip can still recover (read-only, from the same state the doors are drawn from)
-    if (now != null) for (var d = 1; d <= N; d++) if (L.status(E, ST.state, d, now) === "missed") miss++;
+    if (now != null) for (var d = 1; d <= N; d++) if (L.status(E, ST.state, d, now) === "missed" && !earlier(d, now)) miss++; // (v7.06: not the earlier days)
     var used = (ST.state.earnedUsed || 0);
     return '<div class="sl-ev-adv-stats">' +
       '<div class="sl-ev-stat" aria-label="Doors in a row, opened on their day or covered with a skip"><small>Streak</small><b data-stat="streak">' + str + " day" + (str === 1 ? "" : "s") + '</b><span class="dots" aria-hidden="true">' + dots + '</span><span class="sl-ev-stat-sub">' + (nx.need - nx.have) + " more to a free skip</span></div>" +
@@ -156,7 +170,7 @@
       // (H14: "Plus" - the name people see everywhere else - instead of "Subscriber"; locked says why: it is a Plus benefit)
       '<div class="sl-ev-stat is-plus"><small>Plus skips left</small>' + (sub ? '<b data-stat="sub">' + sk.sub + " / " + sk.cap + '</b><span class="sl-ev-stat-sub">SnakeList Plus · this event</span>' : '<b class="sl-ev-stat-lock"><span class="sl-ev-lock">' + ic("crown", 11) + " Plus only</span></b><span class=\"sl-ev-stat-sub\">" + E.advent.subscriberSkips + " extra skips with SnakeList Plus</span>") + "</div>" +
       '<div class="sl-ev-stat is-missed' + (miss ? "" : " none") + '" aria-label="Days that have passed without their door - a skip can still recover them"><small>Missed days</small><b data-stat="missed">' + miss + '</b><span class="sl-ev-stat-sub">' +
-      (miss ? "can still be recovered with a skip" : "none - every past day is covered") + "</span></div></div>";
+      (miss ? "can still be recovered with a skip" : earlierN() ? "none since you started" : "none - every past day is covered") + "</span></div></div>";
   }
   function clockLine() {
     var now = EV.time.now();
@@ -174,7 +188,7 @@
   function nextHtml() {
     var now = EV.time.now(); if (now == null) return '<div class="sl-ev-next is-wait">' + clockLine() + "</div>";
     var t = L.today(E, now), s = ST.state, sk = L.skipsLeft(E, s), nx = L.toNextSkip(E, s, now), miss = 0, rdy = 0, d;
-    for (d = 1; d <= N; d++) { var stt = L.status(E, s, d, now); if (stt === "missed") miss++; if (stt === "claimed" && ready(d, now)) rdy = rdy || d; }
+    for (d = 1; d <= N; d++) { var stt = L.status(E, s, d, now); if (stt === "missed" && !earlier(d, now)) miss++; if (stt === "claimed" && ready(d, now)) rdy = rdy || d; }
     var when = function (x) { return esc(dayName(x, { weekday: "long", day: "numeric", month: "long" })); };
     var nextLine = t < N && now < L.closesAt(E) ? "Door " + (t + 1) + " opens in <b data-cd>" + cd(L.unlockAt(E, t + 1) - now) + "</b> &middot; " + esc(EV.localTime(L.unlockAt(E, t + 1), { weekday: "short", hour: "2-digit", minute: "2-digit" })) + ", your time" : "";
     var k, title, sub, btn = "";
@@ -205,6 +219,7 @@
       '<li class="k-claim">' + ic("gift", 13) + "<span><b>Today</b> - open it</span></li>" +
       '<li class="k-done">' + ic("check", 13) + "<span><b>Opened</b> - or recovered</span></li>" +
       '<li class="k-recover">' + ic("skip", 13) + "<span><b>Missed</b> - recover with a skip</span></li>" +
+      (earlierN() ? '<li class="k-earlier"><span><b>Earlier</b> - before you started; a skip can open one</span></li>' : "") +
       '<li class="k-reserve">' + ic("gift", 13) + "<span><b>Reserved</b> - unwraps on its day</span></li>" +
       '<li class="k-locked">' + ic("lock", 13) + "<span><b>Coming</b> - opens on its date" + (E.advent.skipCanClaimFuture ? " (or reserve it with a skip)" : "") + "</span></li></ul>" +
       // the gold crown on a door: it brought its subscriber bonus too (said only once someone has one)
@@ -239,13 +254,14 @@
       var st = L.status(E, ST.state, d, now), r = REWARD[d], c = ST.state.doors[d], tg = st === "locked" ? L.skipTarget(E, ST.state, d, now) : "";
       var rsv = st === "claimed" && L.reserved(E, ST.state, d, now), rdy = st === "claimed" && !rsv && ready(d, now);
       var rec = st === "claimed" && !rsv && !rdy && c && c.via !== "day" && !L.wasReserved(E, ST.state, d);
-      var cls = (rsv ? "is-reserved" : rdy ? "is-ready" : "is-" + st) + (rec ? " is-recovered" : "");
+      var erl = st === "missed" && earlier(d, now); // (v7.06 ux-fixes #19)
+      var cls = (rsv ? "is-reserved" : rdy ? "is-ready" : "is-" + st) + (rec ? " is-recovered" : "") + (erl ? " is-earlier" : "");
       var lab = "Door " + d + ": " + (rsv ? "reserved - its reward is unwrapped on " + dayName(d, { day: "numeric", month: "long" }) :
         rdy ? "reserved, and its day has come - unwrap it!" :
         st === "claimed" ? r.name + (c.via === "skip" ? " (covered with a free skip)" : c.via === "sub" ? " (covered with a subscriber skip)" : " (opened on its day)") :
-        st === "open" ? "today's door - claim it!" : st === "missed" ? "missed - recover it with a skip" : st === "closed" ? "closed" :
+        st === "open" ? "today's door - claim it!" : erl ? "an earlier day, before you started - a skip can still open it" : st === "missed" ? "missed - recover it with a skip" : st === "closed" ? "closed" :
         "opens " + EV.localTime(L.unlockAt(E, d), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }) + (tg === "reserve" ? " (or reserve it now with a skip)" : ""));
-      var word = rsv ? ic("gift", 10) + "Reserved" : rdy ? ic("gift", 10) + "Unwrap!" : st === "open" ? ic("gift", 10) + "Open" : st === "missed" ? ic("skip", 10) + "Missed" : rec ? ic("skip", 10) + "Recovered" : "";
+      var word = rsv ? ic("gift", 10) + "Reserved" : rdy ? ic("gift", 10) + "Unwrap!" : st === "open" ? ic("gift", 10) + "Open" : erl ? "Earlier" : st === "missed" ? ic("skip", 10) + "Missed" : rec ? ic("skip", 10) + "Recovered" : "";
       var showInside = st === "claimed" && !rsv && !rdy, isToday = now != null && d === L.today(E, now);
       return '<button type="button" role="listitem" class="sl-ev-door ' + cls + (c ? " via-" + c.via : "") + (tg === "reserve" ? " can-reserve" : "") + (isToday ? " is-today" : "") + '" data-day="' + d + '" aria-label="' + esc((isToday ? "Today. " : "") + lab + (c && c.bonus && BONUS[d] ? " Subscriber bonus included." : "")) + '">' +
         (isToday ? '<span class="today" aria-hidden="true">Today</span>' : "") +
@@ -335,8 +351,10 @@
     var now = EV.time.now(), tg = L.skipTarget(E, ST.state, d, now); if (!tg) return;
     var sk = L.skipsLeft(E, ST.state), sub = EV.isSubscriber(), when = esc(dayName(d)), ci = L.claimInfo(E, ST.state, d), rec = tg === "missed";
     s.hidden = false; s.setAttribute("data-day", d);
-    var head = '<p class="sl-ev-act-k">' + (rec ? ic("skip", 13) + "Recover a missed day" : ic("lock", 13) + "Reserve a future day") + "</p>" +
-      (rec ? "<b>Door " + d + " was missed</b> (" + when + "). One skip recovers it now, and its reward is yours straight away."
+    var erl = rec && earlier(d, now); // (v7.06 ux-fixes #19: a day before you started is not called "missed")
+    var head = '<p class="sl-ev-act-k">' + (erl ? ic("skip", 13) + "Open an earlier day" : rec ? ic("skip", 13) + "Recover a missed day" : ic("lock", 13) + "Reserve a future day") + "</p>" +
+      (erl ? "<b>Door " + d + "</b> (" + when + ") was before you started the calendar. One skip opens it now, and its reward is yours straight away."
+       : rec ? "<b>Door " + d + " was missed</b> (" + when + "). One skip recovers it now, and its reward is yours straight away."
            : "<b>Door " + d + " opens on " + when + ".</b> One skip reserves it now: it counts straight away, but its reward stays wrapped until " + when + ".");
     var what = '<ul class="sl-ev-skipwhat"><li>' + ic("check", 12) + "<span>It counts towards the 24 doors and " + esc(CFG.grandPrize.name) + ".</span></li>" +
       "<li>" + ic("flame", 12) + "<span>It counts for your streak too." + (ci.gain ? " <b>It completes " + E.advent.streakForSkip + " in a row, so you get a free skip back.</b>" : "") + "</span></li>" +
@@ -600,7 +618,7 @@
        nextSkip     { have, need, left } - progress to the next free skip (every advent.streakForSkip in a row)
        skips        { free, freeEarned, freeUsed, sub, subUsed, subCap, subscriber } - free (streak) skips and
                     subscriber skips, counted apart; sub/subCap only mean something while subscriber is true
-       recoverable  missed days a skip can still recover now;  reservable  upcoming days a skip can reserve now
+       recoverable  missed days a skip can still recover now (earlier: those of them before this person first opened the calendar);  reservable  upcoming days a skip can reserve now
        covered / reserved / doors / total   the 24's progress (doors = covered whose reward is unwrapped)
        today        today's door (0 before 1 December, days+1 after the 24th), complete  the grand prize is won */
   function summary() {
@@ -610,7 +628,8 @@
     return { trusted: now != null, today: now == null ? 0 : L.today(E, now), streak: now == null ? 0 : L.streak(E, s, now),
              nextSkip: { have: nx.have, need: nx.need, left: nx.need - nx.have },
              skips: { free: sk.earned, freeEarned: sk.earnedTotal, freeUsed: s.earnedUsed, sub: sk.sub, subUsed: sk.subUsed, subCap: sk.cap, subscriber: EV.isSubscriber() },
-             recoverable: rec, reservable: res, covered: st.covered, reserved: st.reserved, doors: st.doors, total: N, complete: st.complete, kind: ST.kind };
+             recoverable: rec, earlier: now == null ? [] : rec.filter(function (d) { return earlier(d, now); }), // (v7.06: the recoverable days before this person started)
+             reservable: res, covered: st.covered, reserved: st.reserved, doors: st.doors, total: N, complete: st.complete, kind: ST.kind };
   }
 
   // (v6.72) the Christmas Cabin's presents are the doors: door(d) does exactly what tapping that door in the calendar does

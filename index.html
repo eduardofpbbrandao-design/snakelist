@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Track every snake species you've seen. A checklist of 4,273 snake species with photos, range maps down to states and provinces, a wishlist and a where-does-it-live quiz.">
+<meta name="description" content="Track every snake species you've seen. A checklist of the world's 4,098 living snake species (and 175 extinct ones) with photos, range maps down to states and provinces, a wishlist and a where-does-it-live quiz.">
 <meta name="theme-color" content="#1F5A3A">
 <meta name="author" content="Eduardo Brandao">
 <meta name="copyright" content="SnakeList by Eduardo Brandao">
 <meta property="og:site_name" content="SnakeList by Eduardo Brandao">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SnakeList","url":"https://snakelist.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Track every snake species you've seen. A checklist of 4,273 snake species with photos, range maps down to states and provinces, a wishlist and a where-does-it-live quiz.","author":{"@type":"Person","name":"Eduardo Brandao"},"creator":{"@type":"Person","name":"Eduardo Brandao"},"publisher":{"@type":"Person","name":"Eduardo Brandao"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SnakeList","url":"https://snakelist.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Track every snake species you've seen. A checklist of the world's 4,098 living snake species (and 175 extinct ones) with photos, range maps down to states and provinces, a wishlist and a where-does-it-live quiz.","author":{"@type":"Person","name":"Eduardo Brandao"},"creator":{"@type":"Person","name":"Eduardo Brandao"},"publisher":{"@type":"Person","name":"Eduardo Brandao"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="canonical" href="https://snakelist.com/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SnakeList - the snake life list, map and quiz">
-<meta property="og:description" content="Track every snake species you've seen. A checklist of 4,273 snake species with photos, range maps down to states and provinces, a wishlist and a where-does-it-live quiz.">
+<meta property="og:description" content="Track every snake species you've seen. A checklist of the world's 4,098 living snake species (and 175 extinct ones) with photos, range maps down to states and provinces, a wishlist and a where-does-it-live quiz.">
 <meta property="og:url" content="https://snakelist.com/">
 <meta property="og:image" content="https://snakelist.com/snakelist-logo.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -125,7 +125,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"f938702136",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"49bbde9018",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -4880,6 +4880,14 @@ html { scrollbar-gutter: stable; } /* the page doesn't jump sideways when its sc
 .note-card { width: min(540px, 100%); }
 .report-card { width: min(620px, 100%); }
 .ins-card { width: min(560px, 100%); }
+</style>
+<style id="sl-ux706-css">
+/* #7: the filter you open keeps its button in the row, shown as selected (no tick); its panel opens under the row as before */
+#fsecs .fsec.sl-fghost { border-color: color-mix(in srgb, var(--s, #4a6b59) 62%, transparent) !important; background: color-mix(in srgb, var(--s, #4a6b59) 14%, var(--surface, #fbfdf8)) !important; box-shadow: none !important; }
+#fsecs .fsec.sl-fghost > summary { font-weight: 700; }
+#fsecs .fsec.sl-fghost .fsec-arrow { transform: rotate(180deg); }
+/* #11: on a phone the suggestions use the whole row (the search box and the Filters button), not only the narrow box */
+@media (max-width: 600px) { #sl-qsug.sl-qs-wide { right: var(--qs-wide, 0px); } }
 </style>
 <style>
 /* v4.49: hovering no longer underlines words - it lights them up instead, so it's clearer */
@@ -10456,7 +10464,7 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
   // Then they come one at a time: the next waits until the one before has gone.
   (function () {
     if (window.SL_whenPrompt) return;
-    var SEL = "#sl-welcome, .ck-bar, .keep-nudge, .sl-nudge, #wn-sheet.open, .ff-toast.show, #sl-level.open";
+    var SEL = "#sl-welcome, .ck-bar, .keep-nudge, .sl-nudge, #wn-sheet.open, .ff-toast.show, #sl-level.open, #sl-idea:not([hidden])"; // (v7.06 ux-fixes #13: + the idea tip)
     var q = [], lastRun = 0, timer = 0;
     function heroDone() {
       var h = document.getElementById("sl-hero");
@@ -10551,7 +10559,7 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
       <div class="eyebrow-row"><p class="eyebrow">Field checklist &middot; est. herpetology<span class="sl-ver">v7.05</span></p><div class="hdr-actions"><button class="install-btn" id="install-btn" type="button" aria-label="Install the SnakeList app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"></path><path d="m7.5 10 4.5 4.5 4.5-4.5"></path><path d="M4 15.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-2.5"></path></svg><span class="ib-long">Install app</span><span class="ib-short">Install</span></button><button class="auth-btn" data-auth="open" type="button">Sign in</button><button class="theme-btn" id="lang-btn" type="button" aria-label="Translate SnakeList into another language" aria-haspopup="listbox" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button><button class="theme-btn" id="report-btn" type="button" aria-label="Report a bug or suggest an idea"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v4"></path><path d="M12 14h.01"></path></svg></button><button class="theme-btn" id="tour-replay" type="button" aria-label="Replay the tutorial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"></path><path d="M12 17.5h.01"></path></svg></button><button class="theme-btn" id="fs-btn" type="button" hidden aria-label="Show SnakeList full screen" aria-pressed="false"><svg class="fs-in" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><svg class="fs-out" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg></button><button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between day and night"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></svg></button></div></div>
       <h1 class="sl-title" aria-label="SnakeList"><span class="sl-titletext"><svg class="snake-s" viewBox="-23.5 2 156 145.5" aria-hidden="true"><use href="#mark-snake"></use></svg>nake<em>List</em></span><svg class="sl-tick" viewBox="5.6 0.3 36.9 36.0" aria-hidden="true"><defs><clipPath id="tick-clip-head"><path d="M6.1 26.0L6.7 26.5L7.2 27.1L7.8 27.7L8.3 28.2L8.9 28.8L9.5 29.4L10.0 30.0L10.6 30.5L11.3 31.1L11.9 31.7L12.6 32.3L13.2 32.8L14.0 33.4L14.7 33.9L15.6 34.4L16.4 34.9L17.4 35.3L18.7 35.7L20.2 35.7L21.7 35.4L23.0 34.8L24.0 34.1L24.8 33.3L25.5 32.5L26.0 31.7L26.5 30.9L26.9 30.2L27.4 29.5L27.7 28.7L28.1 28.0L28.5 27.3L28.8 26.6L29.2 25.9L29.6 25.2L29.9 24.5L30.3 23.8L30.7 23.1L31.0 22.4L31.4 21.7L31.8 21.0L32.1 20.3L32.5 19.6L32.9 18.9L33.2 18.1L33.6 17.4L33.9 16.7A2.4 2.4 0 0 0 29.7 14.5L29.3 15.2L28.9 15.8L28.5 16.5L28.1 17.2L27.7 17.9L27.3 18.6L26.9 19.3L26.6 19.9L26.2 20.6L25.8 21.3L25.4 22.0L25.0 22.7L24.6 23.4L24.2 24.0L23.8 24.7L23.4 25.4L23.0 26.1L22.6 26.7L22.2 27.4L21.8 28.0L21.4 28.5L21.0 29.0L20.7 29.4L20.3 29.7L20.1 29.9L19.9 30.0L19.9 29.9L19.8 29.9L19.5 29.8L19.1 29.6L18.6 29.3L18.1 29.0L17.6 28.6L17.0 28.1L16.5 27.7L16.0 27.2L15.5 26.7L14.9 26.2L14.4 25.6L13.9 25.1L13.4 24.5L12.8 23.9L12.3 23.4L11.8 22.8L11.2 22.2L10.7 21.6A3.1 3.1 0 0 0 6.1 26.0Z"></path></clipPath></defs><g clip-path="url(#tick-clip-head)"><path class="box-tick" d="M8.4 23.8 C12.2 27.8, 15.4 31.4, 18.6 32.6 C22.0 33.9, 24.0 29.8, 25.8 26.6 C27.8 23.0, 29.9 19.2, 31.8 15.6" fill="none" stroke="var(--sl-check, #5fb246)" stroke-width="9" stroke-linecap="round"></path></g><g class="tick-dia" fill="var(--sl-tpat, #1e3a24)"><g transform="translate(11.7 27.2) rotate(45.7)"><path d="M0 -1.6 L2.3 0 L0 1.6 L-2.3 0 Z"></path></g><g transform="translate(14.6 30.0) rotate(40.6)"><path d="M0 -1.6 L2.2 0 L0 1.6 L-2.2 0 Z"></path></g><g transform="translate(18.0 32.3) rotate(25.2)"><path d="M0 -1.5 L2.2 0 L0 1.5 L-2.2 0 Z"></path></g><g transform="translate(21.8 32.2) rotate(-35.1)"><path d="M0 -1.5 L2.1 0 L0 1.5 L-2.1 0 Z"></path></g><g transform="translate(24.4 29.1) rotate(-58.8)"><path d="M0 -1.4 L2.1 0 L0 1.4 L-2.1 0 Z"></path></g><g transform="translate(26.4 25.5) rotate(-61.0)"><path d="M0 -1.4 L2.0 0 L0 1.4 L-2.0 0 Z"></path></g></g><g class="tick-rattle" transform="translate(31.80 15.60) rotate(-62.1)" fill="var(--sl-check, #5fb246)" stroke="var(--sl-tpat, #1e3a24)" stroke-width="0.5" stroke-linejoin="round"><g transform="translate(-0.80 0)"><path d="M0 -2.70 C0.96 -3.24, 2.24 -3.72, 3.20 -3.10 L3.20 3.10 C2.24 3.72, 0.96 3.24, 0 2.70 Z"></path></g><g transform="translate(2.14 0)"><path d="M0 -3.10 C0.96 -3.72, 2.24 -3.60, 3.20 -3.00 L3.20 3.00 C2.24 3.60, 0.96 3.72, 0 3.10 Z"></path></g><g transform="translate(5.09 0)"><path d="M0 -3.00 C0.90 -3.60, 2.10 -3.24, 3.00 -2.70 L3.00 2.70 C2.10 3.24, 0.90 3.60, 0 3.00 Z"></path></g><g transform="translate(7.85 0)"><path d="M0 -2.70 C0.84 -3.24, 1.96 -2.76, 2.80 -2.30 L2.80 2.30 C1.96 2.76, 0.84 3.24, 0 2.70 Z"></path></g><g transform="translate(10.42 0)"><path d="M0 -2.30 C0.75 -2.76, 1.75 -2.28, 2.50 -1.90 L2.50 1.90 C1.75 2.28, 0.75 2.76, 0 2.30 Z"></path></g><g transform="translate(12.72 0)"><path d="M0 -1.90 C0.66 -2.28, 1.54 -1.37, 2.20 -1.14 L2.20 1.14 C1.54 1.37, 0.66 2.28, 0 1.90 Z"></path></g></g></svg></h1>
       <p class="sl-sub">Your life list of serpents. Search the checklist and mark what you've seen<span class="sub-sync"> &mdash; on every device you open this on</span><span class="sub-local"> &mdash; it's saved on this device</span>.</p>
-      <nav class="sl-browse" aria-label="Browse snake species"><a href="https://snakelist.com/species/"><b>All <span data-sl-total>4,273</span> snake species A&ndash;Z</b></a> &middot; Snakes of <a href="https://snakelist.com/species/country/mexico">Mexico</a> &middot; <a href="https://snakelist.com/species/country/brazil">Brazil</a> &middot; <a href="https://snakelist.com/species/country/india">India</a> &middot; <a href="https://snakelist.com/species/country/indonesia">Indonesia</a> &middot; <a href="https://snakelist.com/species/country/colombia">Colombia</a> &middot; <a href="https://snakelist.com/species/country/china">China</a> &middot; <a href="https://snakelist.com/species/country/ecuador">Ecuador</a> &middot; <a href="https://snakelist.com/species/country/vietnam">Vietnam</a> &middot; <a href="https://snakelist.com/species/#by-family">by family</a></nav>
+      <nav class="sl-browse" aria-label="Browse snake species"><a href="https://snakelist.com/species/"><b>All <span data-sl-living>4,098</span> living snake species A&ndash;Z</b></a> &middot; Snakes of <a href="https://snakelist.com/species/country/mexico">Mexico</a> &middot; <a href="https://snakelist.com/species/country/brazil">Brazil</a> &middot; <a href="https://snakelist.com/species/country/india">India</a> &middot; <a href="https://snakelist.com/species/country/indonesia">Indonesia</a> &middot; <a href="https://snakelist.com/species/country/colombia">Colombia</a> &middot; <a href="https://snakelist.com/species/country/china">China</a> &middot; <a href="https://snakelist.com/species/country/ecuador">Ecuador</a> &middot; <a href="https://snakelist.com/species/country/vietnam">Vietnam</a> &middot; <a href="https://snakelist.com/species/#by-family">by family</a></nav>
       <p class="sl-me"><a href="https://snakelist.com/about-snakes/" data-sl-about-snakes>All about snakes</a><span class="sl-me-sep" aria-hidden="true"> &middot; </span><a href="https://snakelist.com/about.html">About creator</a></p>
     </header>
 
@@ -10755,7 +10763,7 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
 
     <div id="guide-controls">
       <div class="sl-achrow" id="sl-achrow">
-        <p class="sl-seen"><span class="sl-seen-l">Snakes seen</span> <b id="sl-seen-n">0</b><span class="sl-seen-of"> of <span data-sl-total>4,273</span></span></p>
+        <p class="sl-seen"><span class="sl-seen-l">Snakes seen</span> <b id="sl-seen-n">0</b><span class="sl-seen-of"> of <span data-sl-living>4,098</span></span></p>
         <button class="sl-ach-btn" id="sl-ach-btn" type="button" aria-haspopup="dialog" aria-controls="sl-achdlg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M7 6H4.5A2.5 2.5 0 0 0 7 10.5"></path><path d="M17 6h2.5A2.5 2.5 0 0 1 17 10.5"></path><path d="M12 14v3.5"></path><path d="M8.5 20.5h7"></path><path d="M9.5 20.5c0-1.7 1.1-3 2.5-3s2.5 1.3 2.5 3"></path></svg>Achievements</button>
       </div>
       <div class="controls">
@@ -10906,12 +10914,12 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
       <details class="fsec" data-sec="other"><summary><span class="fsec-t">Other filters</span><span class="fsec-n" hidden></span><svg class="fsec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="fsec-body">
         <div class="filter-group"><div class="chip-row">
-          <span class="chip" id="chip-popular" role="button" tabindex="0">Popular</span>
-          <span class="chip" id="chip-uncommon" role="button" tabindex="0">Uncommon</span>
-          <span class="chip" id="chip-exotic" role="button" tabindex="0" aria-describedby="newsp-help">Exotic</span>
+          <span class="chip" id="chip-popular" role="button" tabindex="0" aria-description="Well-known snakes - not a measure of how many there are">Well known</span>
+          <span class="chip" id="chip-uncommon" role="button" tabindex="0" aria-description="Less well-known snakes - not a measure of how many there are">Less well known</span>
+          <span class="chip" id="chip-exotic" role="button" tabindex="0" aria-describedby="newsp-help">Not from North America</span>
           <span class="chip venom" id="chip-invasive" role="button" tabindex="0" aria-describedby="newsp-help">Invasive</span>
-          <span class="chip" id="chip-common" role="button" tabindex="0" aria-description="Seen in lots of places - recorded widely on iNaturalist">Common</span>
-          <span class="chip" id="chip-rare" role="button" tabindex="0" aria-description="Hardly ever seen - few or no records on iNaturalist">Rare</span>
+          <span class="chip" id="chip-common" role="button" tabindex="0" aria-description="Recorded in many places on iNaturalist - this counts records, not how many snakes there are">Often recorded</span>
+          <span class="chip" id="chip-rare" role="button" tabindex="0" aria-description="Few or no records on iNaturalist - this counts records, not how many snakes there are">Rarely recorded</span>
           <span class="chip nf-new" id="chip-newsp" role="button" tabindex="0" aria-describedby="newsp-help">New species</span>
           <span class="chip" id="chip-hasphoto" role="button" tabindex="0" aria-description="Species with a photo on SnakeList whose photographer and licence are recorded">Has photo</span>
           <span class="chip" id="chip-nophoto" role="button" tabindex="0" aria-description="Species without a credited, licensed photo on SnakeList yet">No photos</span>
@@ -10920,7 +10928,7 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
           <span class="chip" id="chip-harmless" role="button" tabindex="0" aria-description="Not venomous and not a giant constrictor - low risk to people, though any snake can bite">Low risk</span>
         </div>
 </div>
-        <p class="place-note nf-help" id="newsp-help"><b>New species:</b> snakes scientifically described in the last 12 months (verified publication date). <b>Has photo</b> / <b>No photos:</b> whether SnakeList has a photo with a recorded photographer and licence. <b>Invasive:</b> brought by people to a place and documented as harming wildlife there (the card says where) &mdash; introduced alone is not invasive. <b>Exotic:</b> not native to North America.</p>
+        <p class="place-note nf-help" id="newsp-help"><b>New species:</b> snakes scientifically described in the last 12 months (verified publication date). <b>Has photo</b> / <b>No photos:</b> whether SnakeList has a photo with a recorded photographer and licence. <b>Invasive:</b> brought by people to a place and documented as harming wildlife there (the card says where) &mdash; introduced alone is not invasive. <b>Not from North America:</b> not native to North America (says nothing about where else it lives). <b>Well known / Often recorded:</b> how familiar a snake is and how often people record it on iNaturalist - not how many snakes there are.</p>
         </div>
       </details>
       <details class="fsec" data-sec="cons"><summary><span class="fsec-t">Conservation status</span><span class="fsec-n" hidden></span><svg class="fsec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -16772,7 +16780,12 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
     if (lv === "lot") return f * 0.75 + r * 0.25;              // the little-known living snakes first
     return r;
   };
-  const shuffleAll = () => cards.map((c) => [shuffleKey(c, rnd()), c]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  // v7.06 ux-fixes (#10): living snakes with a photo first, then the living ones without a photo, then extinct and fossil snakes
+  // (fossils are known from the fame list at once; photos and the extinct list once the page has loaded - see DOMContentLoaded below;
+  // a layout the person chose to keep is never re-ordered)
+  let TIERS_READY = false;
+  const tierOf = (c) => { if (LAYOUT_SEED) return 0; const id = c.dataset.id; if (fameOf(id) < 0) return 2; if (!TIERS_READY) return 0; if (EXTINCT[id]) return 2; return hasPhoto(c) ? 0 : 1; };
+  const shuffleAll = () => cards.map((c) => [shuffleKey(c, rnd()) + tierOf(c) * 10, c]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   let shuffled = shuffleAll();
   // a new choice re-orders the list straight away (the snakes you kept at the top stay there)
   window.SL_LEVEL_REORDER = () => { rs = seed; shuffled = shuffleAll(); lastSig = null; refresh(true); };
@@ -17028,8 +17041,8 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
     if (isNewSp(id)) out.push({ t: "New species \u00b7 described " + newSpWhen(id), chip: "chip-newsp", k: "newsp", title: "New species: scientifically described on " + newSpWhen(id, true) + (NF.newsp[id].a ? " (" + NF.newsp[id].a + ")" : "") + " - less than 12 months ago" });
     if (EXTINCT[id]) out.push({ t: EXTINCT_SHORT[id] || "Extinct", chip: "chip-extinct", k: "ext", title: EXTINCT[id] });
     if (eatsSnakes(card)) out.push({ t: "Snake eater", chip: "chip-snakeeater", k: "eat", title: "Eats other snakes" });
-    if (!EXTINCT[id]) { const n = spotsOf(card); if (n >= COMMON_AT) out.push({ t: "Common", chip: "chip-common", k: "com", title: "Seen in " + n + " places on iNaturalist" });
-      else if (n <= RARE_UPTO) out.push({ t: "Rare", chip: "chip-rare", k: "rare", title: n ? "Seen in only " + n + " place" + (n > 1 ? "s" : "") + " on iNaturalist" : "No confirmed sightings on iNaturalist" }); }
+    if (!EXTINCT[id]) { const n = spotsOf(card); if (n >= COMMON_AT) out.push({ t: "Often recorded", chip: "chip-common", k: "com", title: "Seen in " + n + " places on iNaturalist" });
+      else if (n <= RARE_UPTO) out.push({ t: "Rarely recorded", chip: "chip-rare", k: "rare", title: n ? "Seen in only " + n + " place" + (n > 1 ? "s" : "") + " on iNaturalist" : "No confirmed sightings on iNaturalist" }); }
     return out;
   };
   let PHOTO_IDS = null;
@@ -17073,6 +17086,8 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
     EXTINCT[id] = g ? "Known only from fossils - it died out in the " + g[0] + ", " + agoTxt(g[1]) : "Known only from fossils - when it died out is not known (no dated fossil confirms it)";
     // (a fossil with no confirmed age says so in the same tag under the card, instead of a bare "Fossil")
     EXTINCT_SHORT[id] = g ? "Fossil · " + agoShort(g[1]) : "Fossil · age not known"; });
+  // v7.06 ux-fixes (#5): one count for everything - the living species (cards minus the extinct / fossil ones) and the extinct ones apart
+  window.SL_COUNTS = (() => { let g = 0; cards.forEach((c) => { if (EXTINCT[c.dataset.id]) g++; }); return { all: cards.length, living: cards.length - g, gone: g }; })();
   window.SL_FACTS = { EXTINCT: EXTINCT, eatsSnakes: (c) => eatsSnakes(c), spotsOf: (c) => spotsOf(c), COMMON_AT: COMMON_AT, RARE_UPTO: RARE_UPTO };
   (() => {
     const st = document.createElement("style");
@@ -17492,7 +17507,7 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
     const in3d = (re) => () => [].find.call(document.querySelectorAll(".sl3d-ov button"), (b) => b.offsetParent && re.test((b.textContent || "").trim()));
     const goTab = (t) => () => { const b = document.getElementById("tab-" + t); if (b && !b.classList.contains("active")) { b.click(); return true; } return false; };
     const steps = [
-      { sel: ".brand, h1, .eyebrow-row", center: true, title: "Welcome to SnakeList", text: "SnakeList is your life list of the world's snakes - every one of the " + (((document.querySelector("[data-sl-total]") || {}).textContent || "").trim() || "4,000+") /* data-seo: the counted total */ + " species, with photos, maps of where they live and a 3D model of each. Find snakes, learn about them and tick off the ones you've seen. This tour shows you every button." },
+      { sel: ".brand, h1, .eyebrow-row", center: true, title: "Welcome to SnakeList", text: "SnakeList is your life list of the world's snakes - every one of the " + (((document.querySelector("[data-sl-living]") || {}).textContent || "").trim() || "4,000+") /* data-seo: the counted total (v7.06: living) */ + " living species, with photos, maps of where they live and a 3D model of each. Find snakes, learn about them and tick off the ones you've seen. This tour shows you every button." },
       { sel: ".sl-ver", title: "Version and what's new", text: "The version of SnakeList you're using. Tap it to see what's new in this update." },
       // the Install button hides once your account has the app: then this step circles your account (or Sign in)
       { sel: () => { if (document.documentElement.classList.contains("sl-installed")) return null; /* inside the installed app: no install step */ const b = document.getElementById("install-btn"); return b && b.getClientRects().length && b.offsetWidth ? b : document.querySelector(".auth-btn"); }, title: "Install the app",
@@ -19300,7 +19315,7 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
     window.addEventListener("sl-refreshed", sync);
   })();
   // the photo list sits further down the page - count "No photos" again once it has loaded
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { if (photoIds()) refresh(); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { if (photoIds() && !LAYOUT_SEED) { TIERS_READY = true; rs = seed; shuffled = shuffleAll(); lastSig = null; } if (photoIds()) refresh(); }); // (v7.06 ux-fixes #10: the order with photos known)
   // what "Picked for you" chooses from: the snakes the current filters show (on any tab, as the checklist would)
   window.SL_PASSES = (card) => passes(card, Object.assign({}, filterState(), { tab: "guide" }));
   // the same test with the filters read once, for a walk over every card (SL_PASSES reads them again for each card)
@@ -19589,7 +19604,7 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
 
     document.getElementById("result-count").textContent =
       tab === "map" || tab === "ach" || tab === "quiz" || tab === "cam" ? ""
-        : tab === "guide" ? shown.toLocaleString() + " species" + (drawn < shown ? " · showing " + drawn.toLocaleString() : "")
+        : tab === "guide" ? (window.SL_COUNTS && shown === window.SL_COUNTS.all ? shown.toLocaleString() + " species (" + window.SL_COUNTS.living.toLocaleString() + " living, " + window.SL_COUNTS.gone.toLocaleString() + " extinct)" : shown.toLocaleString() + " species") + (drawn < shown ? " · showing " + drawn.toLocaleString() : "") /* v7.06 ux-fixes #5 */
         : tab === "wish" ? shown + " snake" + (shown === 1 ? "" : "s") + " you want to see"
         : tab === "follow" ? "Your following list · " + shown + " snake" + (shown === 1 ? "" : "s")
         : shown + " species seen" + (encN ? " · " + encN.toLocaleString() + " encounter" + (encN === 1 ? "" : "s") + " logged" : "");
@@ -19685,9 +19700,9 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
           .map((c) => '<span class="chip active country-chip" role="button" tabindex="0" data-city="' + c.key + '">' + c.name + " <b>&times;</b></span>")
           .join("")
       : '<span class="country-empty">Any city</span>');
-    document.getElementById("chip-popular").innerHTML = 'Popular <b class="chip-n">' + countTotal({ popular: true }).toLocaleString() + '</b>';
-    document.getElementById("chip-uncommon").innerHTML = 'Uncommon <b class="chip-n">' + countTotal({ uncommon: true, popular: false }).toLocaleString() + '</b>';
-    document.getElementById("chip-exotic").innerHTML = 'Exotic <b class="chip-n">' + countTotal({ exotic: true }).toLocaleString() + '</b>';
+    document.getElementById("chip-popular").innerHTML = 'Well known <b class="chip-n">' + countTotal({ popular: true }).toLocaleString() + '</b>';
+    document.getElementById("chip-uncommon").innerHTML = 'Less well known <b class="chip-n">' + countTotal({ uncommon: true, popular: false }).toLocaleString() + '</b>';
+    document.getElementById("chip-exotic").innerHTML = 'Not from North America <b class="chip-n">' + countTotal({ exotic: true }).toLocaleString() + '</b>';
     document.getElementById("chip-venom").innerHTML = 'Venomous <b class="chip-n">' + countTotal({ venom: true, safe: false }).toLocaleString() + '</b>';
     document.getElementById("chip-nonvenom").innerHTML = 'Non-venomous <b class="chip-n">' + countTotal({ safe: true, venom: false }).toLocaleString() + '</b>';
     document.getElementById("chip-constrictor").innerHTML = 'Constrictor <b class="chip-n">' + countTotal({ constrictor: true, nonConstrictor: false }).toLocaleString() + '</b>';
@@ -19707,9 +19722,9 @@ html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow:
     document.getElementById("chip-mine-seen").innerHTML = 'My sightings <b class="chip-n">' + seenN.toLocaleString() + '</b>';
     document.getElementById("chip-invasive").innerHTML = 'Invasive <b class="chip-n">' + countTotal({ invasive: true }).toLocaleString() + '</b>';
     document.getElementById("chip-invasive").classList.toggle("active", invasiveOnly);
-    document.getElementById("chip-common").innerHTML = 'Common <b class="chip-n">' + countTotal({ common: true }).toLocaleString() + '</b>';
+    document.getElementById("chip-common").innerHTML = 'Often recorded <b class="chip-n">' + countTotal({ common: true }).toLocaleString() + '</b>';
     document.getElementById("chip-common").classList.toggle("active", commonOnly);
-    document.getElementById("chip-rare").innerHTML = 'Rare <b class="chip-n">' + countTotal({ rare: true }).toLocaleString() + '</b>';
+    document.getElementById("chip-rare").innerHTML = 'Rarely recorded <b class="chip-n">' + countTotal({ rare: true }).toLocaleString() + '</b>';
     document.getElementById("chip-rare").classList.toggle("active", rareOnly);
     [["chip-snakeeater", "Snake eater", { snakeEater: true }, snakeEaterOnly], ["chip-nophoto", "No photos", { noPhoto: true }, noPhotoOnly], ["chip-extinct", "Extinct", { extinct: true }, extinctOnly],
       ["chip-harmful", "Dangerous to people", { harmful: true }, harmfulOnly], ["chip-harmless", "Low risk", { harmless: true }, harmlessOnly]].forEach((x) => {
@@ -26926,8 +26941,8 @@ window.SL_GEO_READY = new Promise(function (res) {
     ["other", "Other filters", ["newSp", "hasPhoto", "popular", "uncommon", "exotic", "invasive", "common", "rare", "noPhoto", "extinct", "harmful", "harmless"], ""],
     ["mine", "My lists", ["mFollow", "mWish", "mSeen", "mNotSeen"], ""]];
   var MF_IUCN_SHOW = [["CR", "Critically Endangered"], ["EN", "Endangered"], ["VU", "Vulnerable"], ["NT", "Near Threatened"], ["LC", "Least Concern"], ["DD", "Data Deficient"], ["EW", "Extinct in the Wild"], ["EX", "Extinct (Red List)"], ["NONE", "No status found"]];
-  var EXTRA_LABEL = { popular: "Popular", uncommon: "Uncommon", exotic: "Exotic", constrictor: "Constrictor", nonConstrictor: "Non-constrictor",
-    invasive: "Invasive", common: "Common", rare: "Rare", snakeEater: "Snake eater", noPhoto: "No photo yet", extinct: "Extinct",
+  var EXTRA_LABEL = { popular: "Well known", uncommon: "Less well known", exotic: "Not from North America", constrictor: "Constrictor", nonConstrictor: "Non-constrictor",
+    invasive: "Invasive", common: "Often recorded", rare: "Rarely recorded", snakeEater: "Snake eater", noPhoto: "No photo yet", extinct: "Extinct",
     harmful: "Dangerous to people", harmless: "Low risk to people", mFollow: "Following", mWish: "Want to see", mSeen: "My sightings",
     newSp: "New species", hasPhoto: "Has photo", mNotSeen: "Not seen", lenOn: "Adult length" };
   function mfCount() {
@@ -35833,7 +35848,7 @@ window.SL_welcome = function (u, back) {
 
 <div class="wco-drag" aria-hidden="true"></div>
 
-<footer class="sl-foot" id="sl-foot"><a href="https://snakelist.com/about-snakelist.html"><b>SnakeList</b></a> &middot; made by <a href="https://snakelist.com/about.html"><b>Eduardo Brandao</b></a> &middot; &copy; 2026 &middot; <a href="https://snakelist.com/species/">All <span data-sl-total>4,273</span> species</a> &middot; <a href="https://snakelist.com/about-snakes/">All about snakes</a> &middot; <span class="sl-foot-ins"><a href="https://snakelist.com/install.html">Install app</a> &middot; </span><a href="https://snakelist.com/about.html">About me</a> &middot; <a href="https://snakelist.com/support/" id="sl-foot-support">Support SnakeList</a> &middot; <a href="https://snakelist.com/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://snakelist.com/terms.html" target="_blank" rel="noopener">Terms</a><span id="sl-foot-ck" hidden> &middot; <a href="#cookie-choices" data-slc-open>Cookie choices</a></span></footer>
+<footer class="sl-foot" id="sl-foot"><a href="https://snakelist.com/about-snakelist.html"><b>SnakeList</b></a> &middot; made by <a href="https://snakelist.com/about.html"><b>Eduardo Brandao</b></a> &middot; &copy; 2026 &middot; <a href="https://snakelist.com/species/">All <span data-sl-living>4,098</span> living species</a> &middot; <a href="https://snakelist.com/about-snakes/">All about snakes</a> &middot; <span class="sl-foot-ins"><a href="https://snakelist.com/install.html">Install app</a> &middot; </span><a href="https://snakelist.com/about.html">About me</a> &middot; <a href="https://snakelist.com/support/" id="sl-foot-support">Support SnakeList</a> &middot; <a href="https://snakelist.com/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://snakelist.com/terms.html" target="_blank" rel="noopener">Terms</a><span id="sl-foot-ck" hidden> &middot; <a href="#cookie-choices" data-slc-open>Cookie choices</a></span></footer>
 <script>if (window.SLC && window.SL_PV_ON && window.SL_PV_ON("cookies")) document.getElementById("sl-foot-ck").hidden = false;</script>
 
 <script>
@@ -36452,8 +36467,8 @@ window.SL_welcome = function (u, back) {
   }
   // ---- the checklist: what is picked now, in words ----
   var CK_FLAGS = [["venomousOnly", "Venomous"], ["nonVenomousOnly", "Non-venomous"], ["harmfulOnly", "Dangerous to people"], ["harmlessOnly", "Low risk"],
-    ["constrictorOnly", "Constrictors"], ["nonConstrictorOnly", "Not constrictors"], ["popularOnly", "Popular"], ["uncommonOnly", "Uncommon"],
-    ["exoticOnly", "Exotic"], ["commonOnly", "Common"], ["rareOnly", "Rare"], ["invasiveOnly", "Invasive"], ["snakeEaterOnly", "Snake eaters"],
+    ["constrictorOnly", "Constrictors"], ["nonConstrictorOnly", "Not constrictors"], ["popularOnly", "Well known"], ["uncommonOnly", "Less well known"],
+    ["exoticOnly", "Not from North America"], ["commonOnly", "Often recorded"], ["rareOnly", "Rarely recorded"], ["invasiveOnly", "Invasive"], ["snakeEaterOnly", "Snake eaters"],
     ["newSpOnly", "Newly described"], ["hasPhotoOnly", "With photos"], ["noPhotoOnly", "No photo"], ["extinctOnly", "Extinct"],
     ["mineSeen", "My sightings"], ["mineNotSeen", "Not seen yet"], ["mineWish", "Want to see"], ["mineFollow", "Following"]];
   function ckParts(f) {
@@ -36738,7 +36753,10 @@ window.SL_welcome = function (u, back) {
     if (slRoot && slRoot.classList.contains("intro-on")) { if (!c.hidden) c.hidden = true; return; }
     var hero = $("sl-hero"), heroOn = hero && !hero.hidden && hero.getBoundingClientRect().bottom > 40; // (the photo at the top still on screen)
     var gone = h && h.getBoundingClientRect().bottom < 0;
-    var want = home && !heroOn && !!gone && !(slRoot && slRoot.classList.contains("intro-on")) && !sheet.classList.contains("open");
+    // v7.06 ux-fixes (#12): it comes once the search box, the filter row and the sort row have all scrolled up past it (the top of the
+    // list is above it), so it never sits on "Sort by", "showing 60" or a filter button; still one place, one look, shown once
+    var grid = $("grid"), gr = grid && grid.offsetParent ? grid.getBoundingClientRect() : null, past = !gr || gr.top < 4;
+    var want = home && !heroOn && !!gone && past && !(slRoot && slRoot.classList.contains("intro-on")) && !sheet.classList.contains("open");
     // v7.04 (Eduardo, 12 Dec: "the bookmarks button at the top right corner in the homepage always be there looking the same
     // instead of when scrolling down it is glitchy"): once shown it stays, in the same place with the same look, for the whole
     // scroll. (v6.68-v7.03 hid it whenever the search box, the filter row or the sort row passed under it, so it vanished and
@@ -37110,6 +37128,109 @@ window.SL_welcome = function (u, back) {
 // every "All N species" in the app is the number of snakes actually on the list (v4.47)
 (function () { var n = document.querySelectorAll("#grid .card").length; if (!n) return; var t = n.toLocaleString("en-US");
   document.querySelectorAll("[data-sl-total]").forEach(function (el) { el.textContent = t; }); })();
+</script>
+<!-- ==== v7.06 ux-fixes (docs/quality/ux-v706.md): honest counts, one pop-up at a time, the search panel, the open filter keeps its place ==== -->
+
+<script id="sl-ux706">
+(function () {
+  "use strict";
+  var D = document;
+  // ---- #5 the counts: living species and extinct / fossil ones, from the cards (window.SL_COUNTS, set with SL_FACTS)
+  function counts() {
+    var C = window.SL_COUNTS; if (!C || !C.all) return;
+    var L = C.living.toLocaleString("en-US"), G = C.gone.toLocaleString("en-US");
+    D.querySelectorAll("[data-sl-living]").forEach(function (el) { if (el.textContent !== L) el.textContent = L; });
+    D.querySelectorAll("[data-sl-gone]").forEach(function (el) { if (el.textContent !== G) el.textContent = G; });
+  }
+  counts();
+
+  // ---- #13 achievement pop-ups one at a time: a second one waits until the first has gone (it used to stack 2-3 at once
+  // over the snake you had just marked seen). The waiting one is shown fresh, with its full time on screen.
+  (function () {
+    var reg = D.getElementById("ach-toast-region"); if (!reg || reg.__slQ) return; reg.__slQ = 1;
+    var q = [], add = Node.prototype.appendChild, t = 0;
+    function live() { for (var i = 0; i < reg.children.length; i++) if (!reg.children[i].classList.contains("out")) return true; return false; }
+    reg.appendChild = function (el) {
+      if (reg.children.length || q.length) { if (q.length < 4) q.push(el); return el; }
+      return add.call(reg, el);
+    };
+    function next() {
+      t = 0; if (!q.length || reg.children.length) return;
+      var el = q.shift(); el.classList.remove("out");
+      var f = el.cloneNode(true); add.call(reg, f);
+      var life = f.classList.contains("xa-toast-wrap") ? 5200 : 4300;
+      setTimeout(function () { f.classList.add("out"); }, life - 500); setTimeout(function () { f.remove(); }, life);
+    }
+    new MutationObserver(function () { if (!reg.children.length && q.length && !t) t = setTimeout(next, 260); }).observe(reg, { childList: true });
+    window.SL_ACH_QUEUE = function () { return { waiting: q.length, shown: reg.children.length, live: live() }; };
+  })();
+
+  // ---- #11 the search suggestions: closed once you scroll the page away from them; on a phone as wide as the whole row
+  (function () {
+    var inp = D.getElementById("search"); if (!inp) return;
+    var y0 = 0, at = 0, pan = null;
+    function panel() { return pan || (pan = D.getElementById("sl-qsug")); }
+    function widen() {
+      var p = panel(), box = inp.closest(".search-box"); if (!p || !box) return;
+      var row = box.parentElement, extra = 0;
+      if (row && window.innerWidth <= 600) {
+        var rb = row.getBoundingClientRect(), bb = box.getBoundingClientRect(), pr = parseFloat(getComputedStyle(row).paddingRight) || 0;
+        extra = Math.round(rb.right - pr - bb.right);
+      }
+      if (extra > 8 && extra < 240) { p.classList.add("sl-qs-wide"); p.style.setProperty("--qs-wide", -extra + "px"); }
+      else p.classList.remove("sl-qs-wide");
+    }
+    function opened() { y0 = window.scrollY; at = Date.now(); widen(); }
+    function watch() {
+      var p = panel(); if (!p || p.__slW) return; p.__slW = 1;
+      new MutationObserver(function () { if (!p.hidden) opened(); }).observe(p, { attributes: true, attributeFilter: ["hidden"] });
+      if (!p.hidden) opened();
+    }
+    inp.addEventListener("focus", function () { watch(); opened(); });
+    inp.addEventListener("input", function () { y0 = window.scrollY; at = Date.now(); });
+    window.addEventListener("scroll", function () {
+      var p = panel(); if (!p || p.hidden) return;
+      if (Date.now() - at < 700) { y0 = window.scrollY; return; } // (the phone scrolling the box into view as the keyboard opens)
+      if (Math.abs(window.scrollY - y0) > 140) { p.hidden = true; inp.setAttribute("aria-expanded", "false"); }
+    }, { passive: true });
+    window.addEventListener("resize", function () { var p = panel(); if (p && !p.hidden) widen(); });
+    if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", watch); else watch();
+  })();
+
+  // ---- #7 the filter row keeps still while you click: the open section's panel goes under the row (as before), and a copy of its
+  // button stays where the button was, shown as selected - so nothing slides under the mouse and a second click closes it
+  (function () {
+    var fsecs = D.getElementById("fsecs"); if (!fsecs) return;
+    var VARS = ["--sl", "--sd", "--vl", "--vd", "--fs-ico"];
+    function moved(d) { var cs = getComputedStyle(d); return d.open && cs.order !== "0" && cs.display !== "none" && !d.closest("#sl-fsheet.open"); }
+    function make(d) {
+      var g = D.createElement("details"); g.className = "fsec sl-fghost"; g.__slOf = d;
+      // never opened by anything (the filter search opens every matching .fsec by its open property)
+      try { Object.defineProperty(g, "open", { get: function () { return false; }, set: function () {}, configurable: true }); } catch (e) {}
+      var sm = D.createElement("summary"); sm.setAttribute("aria-expanded", "true"); g.appendChild(sm);
+      var cs = getComputedStyle(d); VARS.forEach(function (v) { var x = cs.getPropertyValue(v); if (x) g.style.setProperty(v, x.trim()); });
+      function copy() { var src = d.querySelector(":scope > summary"); if (src) { sm.innerHTML = src.innerHTML; sm.querySelectorAll("[id]").forEach(function (e) { e.removeAttribute("id"); }); } }
+      copy(); g.__slCopy = copy;
+      var src = d.querySelector(":scope > summary");
+      if (src) { g.__slMo = new MutationObserver(copy); g.__slMo.observe(src, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] }); }
+      sm.addEventListener("click", function (e) { e.preventDefault(); d.open = false; var s2 = d.querySelector(":scope > summary"); setTimeout(function () { try { (s2 || d).focus({ preventScroll: true }); } catch (x) {} }, 0); });
+      return g;
+    }
+    function ghostOf(d) { var p = d.previousElementSibling; return p && p.__slOf === d ? p : null; }
+    function sync() {
+      [].forEach.call(fsecs.querySelectorAll(":scope > .fsec:not(.sl-fghost)"), function (d) {
+        var g = ghostOf(d), want = moved(d);
+        if (want && !g) d.parentNode.insertBefore(make(d), d);
+        else if (!want && g) { if (g.__slMo) g.__slMo.disconnect(); g.remove(); }
+      });
+    }
+    fsecs.addEventListener("toggle", function () { requestAnimationFrame(sync); }, true);
+    window.addEventListener("resize", function () { requestAnimationFrame(sync); });
+    window.SL_FGHOST_SYNC = sync;
+  })();
+
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", counts);
+})();
 </script>
 <script>
 // v4.48: "a panel is open" (no page scrolling behind it) and "species info open" as classes set
@@ -41151,10 +41272,11 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       if (!window.__introDone || de.classList.contains("sl-intro-lock") || document.querySelector(".sl-root.intro-on")) return true;
       var h = document.getElementById("sl-hero"); if (h && !h.hidden && !window.__heroEntered) return true;
       if (vis(document.getElementById("tour-layer"))) return true;
+      var atab = document.querySelector(".tab-btn.active"); if (atab && atab.id !== "tab-guide") return true; // (v7.06 ux-fixes #13: only on the Checklist, never over Quiz / Camera / Map)
       if (de.classList.contains("sl-achdlg-on") || de.classList.contains("sl-modal-on") || de.classList.contains("sl-level-lock") || de.classList.contains("sl3d-lock")) return true;
       if (document.querySelector("#wn-sheet.open, .report-sheet.open, .note-sheet.open, .map-sheet.open, .ins-sheet.open, .photo-lightbox.open, dialog[open], #sl-newver, .lang-menu:not([hidden])")) return true;
       // (ui-pass, Eduardo: once it is up it stays up while you scroll - only its first appearance waits for a still page)
-      if (!shown && window.SL_canPrompt && !window.SL_canPrompt(tip, true)) return true; // (a corner nudge like "See snakes from" does not hold it back: they never overlap)
+      if (!shown && window.SL_canPrompt && !window.SL_canPrompt(tip)) return true; // (v7.06 ux-fixes #13: one at a time - it waits for a corner nudge too) // (a corner nudge like "See snakes from" does not hold it back: they never overlap)
       return false;
     }
     function done() { ls("sl-idea-tip", "1"); if (tip) tip.remove(); tip = null; clearInterval(timer); window.removeEventListener("resize", place); window.removeEventListener("scroll", place); }

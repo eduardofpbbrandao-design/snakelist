@@ -116,7 +116,10 @@ for (const f of ['index.html', 'about.html', 'about-snakelist.html', 'install.ht
   for (const m of t.matchAll(/<span data-sl-total>([\d,]+)<\/span>/g)) if (m[1] !== N) totals.push(f + ':' + m[1]);
 }
 ok(!totals.length, 'every "N species" total on the static pages is the card count ' + N + ' ' + totals.join(' '));
-ok(rd('index.html').includes('A checklist of ' + N + ' snake species'), 'the home page description uses the counted total');
+// v7.06 ux-fixes #5: the description names living species and the extinct ones separately; together they are the card count
+{ const st = JSON.parse(rd('about/stats.json'));
+  ok(st.living + st.fossilExtinct === nCards && rd('index.html').includes("A checklist of the world's " + st.living.toLocaleString('en-US') + ' living snake species (and ' + st.fossilExtinct + ' extinct ones)'),
+    'the home page description uses the counted totals (living + extinct = ' + N + ')'); }
 
 // ---------------------------------------------------------------- the app, in a browser
 (async () => {
@@ -134,13 +137,15 @@ ok(rd('index.html').includes('A checklist of ' + N + ' snake species'), 'the hom
     const sciCard = sci && sci.closest('.card'), lab = sciCard && sciCard.querySelector('.card-sci.no-common');
     return { ven: c && c.dataset.venomous, tag: c && !!c.querySelector('.tag.venom'), harm: window.SL_HARM('ahaetulla-prasina'),
       url: window.SL_SP_PAGE_URL ? window.SL_SP_PAGE_URL('ahaetulla-prasina') : null,
-      total: (document.querySelector('[data-sl-total]') || {}).textContent, cards: document.querySelectorAll('#grid .card').length,
+      total: (document.querySelector('[data-sl-total]') || {}).textContent, living: (document.querySelector('[data-sl-living]') || {}).textContent, counts: window.SL_COUNTS, cards: document.querySelectorAll('#grid .card').length,
       sciShown: lab ? getComputedStyle(lab).display : 'none', sciTitle: sci ? getComputedStyle(sci).display : '', noCommonVisible: [...document.querySelectorAll('#grid .card')].slice(0, 400).some((x) => x.innerText.includes('No common name')) };
   });
   ok(r.ven === '1' && r.tag, 'app: the Asian Vine Snake card is venomous and carries the Venomous tag');
   ok(r.harm !== 'harmful', 'app: ... and is not listed as dangerous (so it reads "Mildly venomous")');
   ok(/asian-vine-snake-ahaetulla-prasina(\.html)?$/.test(r.url || ''), 'app: links to species pages use the canonical address (' + r.url + ')');
-  ok(r.total === r.cards.toLocaleString('en-US'), 'app: the species total (' + r.total + ') is the card count (' + r.cards + ')');
+  // v7.06 ux-fixes #5: the app shows the living count (data-sl-living); living + extinct is the card count
+  ok((r.total === undefined || r.total === r.cards.toLocaleString('en-US')) && r.counts && r.counts.all === r.cards && r.counts.living + r.counts.gone === r.cards && r.living === r.counts.living.toLocaleString('en-US'),
+    'app: the living count (' + r.living + ') + extinct (' + (r.counts && r.counts.gone) + ') is the card count (' + r.cards + ')');
   ok(r.sciShown === 'none' && r.sciTitle !== 'none' && !r.noCommonVisible, 'app: a card with no common name shows its scientific name as the title and no "No common name" label');
   // quick look (the card's Venom row) - SnakeList's own opener when there is one
   const ql = await p.evaluate(() => { const c = document.querySelector('#grid .card[data-id="ahaetulla-prasina"]'); c.scrollIntoView(); return !!c; });

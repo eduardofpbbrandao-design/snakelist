@@ -326,12 +326,12 @@ APP_FLAGS = [  # (key letter, the app's chip id, its label, test)
     ("n", "chip-nonconstrictor", "Non-constrictor", lambda c: constriction_of(c) == "no"),
     ("d", "", "Constriction not documented", lambda c: constriction_of(c) == "unknown"),
     ("e", "chip-snakeeater", "Snake eater", lambda c: c["eater"]),
-    ("p", "chip-popular", "Popular", lambda c: c["popular"]),
-    ("u", "chip-uncommon", "Uncommon", lambda c: not c["popular"]),
-    ("x", "chip-exotic", "Exotic", lambda c: "North America" not in c["continents"]),
+    ("p", "chip-popular", "Well known", lambda c: c["popular"]),
+    ("u", "chip-uncommon", "Less well known", lambda c: not c["popular"]),
+    ("x", "chip-exotic", "Not from North America", lambda c: "North America" not in c["continents"]),
     ("i", "chip-invasive", "Invasive", lambda c: bool(c["invasive"])),
-    ("m", "chip-common", "Common", lambda c: c["spots"] >= COMMON_AT),
-    ("r", "chip-rare", "Rare", lambda c: c["spots"] <= RARE_UPTO),
+    ("m", "chip-common", "Often recorded", lambda c: c["spots"] >= COMMON_AT),
+    ("r", "chip-rare", "Rarely recorded", lambda c: c["spots"] <= RARE_UPTO),
     ("o", "chip-nophoto", "No photos", lambda c: not c["photo"]),
     ("z", "chip-extinct", "Extinct", lambda c: bool(c["extinct"] or c["fossil"])),
     ("h", "chip-harmful", "Harmful", lambda c: harm_of(c) == "harmful"),
@@ -373,11 +373,11 @@ def checklist_facts(c, rel="../", has_hab=False):
                  # (AdSense review: an unknown answer is left out instead of a "no verified source" row)
                  [("Constrictor", a("Yes", "f=chip-constrictor") if cons == "yes" else a("No", "f=chip-nonconstrictor"))] if cons in ("yes", "no") else []) + [
                  ("Snake eater", yn("e", "Yes", "No")),
-                 ("Popular", a("Yes", "f=chip-popular") if c["popular"] else a("No", "f=chip-uncommon") + " <small>(Uncommon)</small>"),
-                 ("Exotic", yn("x", "Yes", "No") + " <small>(%s)</small>" % ("not native to North America" if FLAG["x"][2](c) else "native to North America")),
+                 ("Well known", a("Yes", "f=chip-popular") if c["popular"] else a("No", "f=chip-uncommon")),
+                 ("Native to North America", "Yes" if not FLAG["x"][2](c) else a("No", "f=chip-exotic")),
                  ("Invasive", yn("i", "Yes", "No")),
-                 ("Common or rare", (a("Common", "f=chip-common") if FLAG["m"][2](c) else a("Rare", "f=chip-rare") if FLAG["r"][2](c) else "Neither") +
-                  " <small>(%s on iNaturalist)</small>" % ("no confirmed records" if not c["spots"] else "recorded in %s place%s" % ("{:,}".format(c["spots"]), "" if c["spots"] == 1 else "s")))]
+                 ("iNaturalist records", (a("Many", "f=chip-common") if FLAG["m"][2](c) else a("Few", "f=chip-rare") if FLAG["r"][2](c) else "Some") +
+                  " <small>(%s)</small>" % ("none confirmed" if not c["spots"] else "in %s place%s" % ("{:,}".format(c["spots"]), "" if c["spots"] == 1 else "s")))]
     rows.append(("Photos", "Yes" if c["photo"] else a("No photos yet", "f=chip-nophoto")))
     if not (c["fossil"] and FLAG["z"][2](c)): rows.append(("Extinct", a("Yes", "f=chip-extinct") if FLAG["z"][2](c) else "No"))  # (a fossil says it in its tag)
     # v6.20: this is the app's habitat filter, worked out from the habitats of the places where the snake is recorded - not a
@@ -976,7 +976,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     def rarity_txt(c):
         if c["extinct"] or c["fossil"]: return ""
         n = c["spots"]
-        if n >= 75: return "Common - recorded in %d places on iNaturalist" % n
+        if n >= 75: return "Common - recorded in %d places on iNaturalist" % n  # (rt.startswith: the tags below say "Often / Rarely recorded")
         if n <= 2: return "Rare - " + ("recorded in only %d place%s on iNaturalist" % (n, "s" if n > 1 else "") if n else "no confirmed iNaturalist sightings")
         return "Recorded in %d places on iNaturalist" % n
 
@@ -1322,8 +1322,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # each label says what it measures: how well known it is (SnakeList's Popular / Uncommon),
         # how often it's recorded on iNaturalist (Common / Rare) - two different things - and where
         # it's exotic (SnakeList's "Exotic" means not native to North America)
-        tags.append(("Popular (well known)", "f=chip-popular") if c["popular"] else ("Less well known", "f=chip-uncommon"))
-        if "North America" not in c["continents"] and c["continents"]: tags.append(("Exotic to North America", "f=chip-exotic"))
+        tags.append(("Well known", "f=chip-popular") if c["popular"] else ("Less well known", "f=chip-uncommon"))  # (v7.06 ux-fixes #14)
+        if "North America" not in c["continents"] and c["continents"]: tags.append(("Not from North America", "f=chip-exotic"))
         if rt.startswith("Common"): tags.append(("Often recorded on iNaturalist", "f=chip-common"))
         if rt.startswith("Rare"): tags.append(("Rarely recorded on iNaturalist", "f=chip-rare"))
         hm = harm(c)
@@ -2304,7 +2304,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         for f, L in fams) + '</div><p id="sx-none" class="sp-muted" hidden>No snake matches that name. Try part of the name, or the scientific name.</p>'
     body = tools + jump + hub_lists + body
     cslugs = json.dumps({n: slugify(n) for n, k in countries}, ensure_ascii=False).replace("</", "<\\/")
-    open(OUT + "/index.html", "w", encoding="utf-8").write(INDEX.format(n="{:,}".format(len(cards)), body=body, author=AUTHOR, url=SITE + "species/",
+    open(OUT + "/index.html", "w", encoding="utf-8").write(INDEX.format(n="{:,}".format(len(cards)), nliving="{:,}".format(sum(1 for c in cards if not (c["extinct"] or c["fossil"]))), ngone="{:,}".format(sum(1 for c in cards if c["extinct"] or c["fossil"])), body=body, author=AUTHOR, url=SITE + "species/",
         nfam=len([f for f, L in fams if f]), ncountry="{:,}".format(len(countries)), cslugs=cslugs, appback=APP_BACK_JS + SUGG_JS,
         site_head=site_header("../", "species"), site_foot=site_footer("../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it.")))
     credits_page(cards, esc)
@@ -2981,7 +2981,7 @@ INDEX = """<!doctype html>
 </head><body>
 {site_head}
 <main class="sp-main"><nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../">SnakeList</a> &rsaquo; <span aria-current="page">All species</span></nav>
-<h1>All {n} snake species</h1><p class="sp-muted">{n} species in {nfam} families, recorded in {ncountry} countries. Search by name, open a country, or browse by family A-Z.</p>{body}</main>
+<h1>All {n} snake species</h1><p class="sp-muted">{nliving} living species and {ngone} extinct ones (most known only from fossils), in {nfam} families, recorded in {ncountry} countries. Search by name, open a country, or browse by family A-Z.</p>{body}</main>
 {site_foot}
 <script>(function(){{var C={cslugs};
 var q=document.getElementById('sx-q'),n=document.getElementById('sx-n'),none=document.getElementById('sx-none'),secs=[].slice.call(document.querySelectorAll('.sx-fam')),t0;
@@ -3895,13 +3895,13 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
                  flag_chip("c", "The app's Constrictor filter", "constrictors"), flag_chip("n", "The app's Non-constrictor filter", "non-constrictors"),
                  flag_chip("d", "Constriction not documented for its family or genus", "constriction not documented"),
                  flag_chip("e", "The app's Snake eater filter: snakes that eat other snakes", "snake eaters")])),
-            ("Other filters", "%s popular, %s rare" % ("{:,}".format(fl["p"]), "{:,}".format(fl["r"])),
+            ("Other filters", "%s well known, %s rarely recorded" % ("{:,}".format(fl["p"]), "{:,}".format(fl["r"])),
              '<ul class="cy-stats">%s</ul>' % "".join([
-                 flag_chip("p", "The app's Popular filter: well-known snakes", "popular"), flag_chip("u", "The app's Uncommon filter: less well-known snakes", "uncommon"),
-                 flag_chip("x", "The app's Exotic filter: not native to North America", "exotic"),
+                 flag_chip("p", "The app's Well known filter: well-known snakes", "well known"), flag_chip("u", "The app's Less well known filter: less well-known snakes", "less well known"),
+                 flag_chip("x", "The app's Not from North America filter: not native to North America", "not from North America"),
                  flag_chip("i", "The app's Invasive filter: brought by people somewhere and documented as harming native wildlife there (not necessarily here)", "invasive"),
-                 flag_chip("m", "The app's Common filter: recorded in %d+ places on iNaturalist" % COMMON_AT, "common"),
-                 flag_chip("r", "The app's Rare filter: recorded in %d places or fewer on iNaturalist" % RARE_UPTO, "rare"),
+                 flag_chip("m", "The app's Often recorded filter: recorded in %d+ places on iNaturalist" % COMMON_AT, "often recorded"),
+                 flag_chip("r", "The app's Rarely recorded filter: recorded in %d places or fewer on iNaturalist" % RARE_UPTO, "rarely recorded"),
                  flag_chip("o", "The app's No photos filter: nobody has a photo of it on SnakeList yet", "no photos"),
                  dchip("", "#", gone_href, len(G), "extinct", "The app's Extinct filter: extinct and fossil snakes recorded here - listed separately below, not in the %s living species" % "{:,}".format(n)),
                  dchip("", "fv", "h", fl["h"], "harmful", "The app's Harmful filter: documented as dangerous to people"),
@@ -3991,7 +3991,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
     cta = ("../../?map=%s" % quote_param(name), "View snakes on map") if kind == "country" else (
         ("../../?fam=%s" % quote_param(name), "Open the family in SnakeList") if kind == "family" else ("../../?q=%s" % quote_param(name), "Open the genus in SnakeList"))
     crumbs_html = "".join('<li><a href="%s">%s</a></li>' % (c0[2], esc(c0[0])) for c0 in crumbs)
-    jump = ('<form class="cy-jump" id="cy-jump" role="search" action="../#by-country" onsubmit="return false"><label for="cy-jq" class="cy-sr">Go to another country or territory</label><input id="cy-jq" list="cy-clist" aria-label="Go to another country or territory" enterkeyhint="go" autocomplete="off"><datalist id="cy-clist"></datalist></form>'
+    jump = ('<form class="cy-jump" id="cy-jump" role="search" action="../#by-country" onsubmit="return false"><label for="cy-jq" class="cy-sr">Go to another country or territory</label><input id="cy-jq" list="cy-clist" placeholder="Go to another country\u2026" aria-label="Go to another country or territory" enterkeyhint="go" autocomplete="off"><datalist id="cy-clist"></datalist></form>'
             if kind == "country" else "")
     # the introduction: what this family is (its reviewed text), what the genus name means, or
     # for a country, what its totals count

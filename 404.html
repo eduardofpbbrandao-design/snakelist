@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found - SnakeList</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="This page isn't on SnakeList. Search the snakes, open the checklist, or browse every species A-Z.">
+<meta name="theme-color" content="#1F5A3A">
+<!-- v7.06 ux-fixes (#18 / P4): GitHub Pages serves this file for any address that doesn't exist, at any depth - so every link
+     and file here starts with "/" (a relative link would break under /species/... ). -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon-b.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('sl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root { --bg:#f1f7ee; --card:#fbfdf8; --text:#1d4a2c; --head:#1d6b33; --muted:#4c6f55; --line:#cfe1c7; --accent:#58b351; --accent-ink:#ffffff; --link:#2f7a37; --chip:#eef7ea; --chip-line:#c3dcb8; --field:#ffffff; --shadow:0 10px 30px rgba(23,48,31,.08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#10231a; --card:#173126; --text:#dcefd6; --head:#bfeab0; --muted:#a3c4a2; --line:#2c4a39; --accent:#58b351; --accent-ink:#0d1a12; --link:#9be07c; --chip:#1d3a2c; --chip-line:#335a45; --field:#122a1f; --shadow:0 10px 30px rgba(0,0,0,.35); } }
+:root[data-theme="dark"] { --bg:#10231a; --card:#173126; --text:#dcefd6; --head:#bfeab0; --muted:#a3c4a2; --line:#2c4a39; --accent:#58b351; --accent-ink:#0d1a12; --link:#9be07c; --chip:#1d3a2c; --chip-line:#335a45; --field:#122a1f; --shadow:0 10px 30px rgba(0,0,0,.35); }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--link); }
+.top { display: flex; align-items: center; gap: 10px; padding: 18px max(16px, calc((100% - 760px) / 2)); text-decoration: none; color: var(--head); font: 700 22px/1 Fraunces, Georgia, serif; }
+.top img { width: 34px; height: 34px; }
+main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 8px 16px 40px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: clamp(22px, 5vw, 40px); }
+.eyebrow { margin: 0 0 6px; font: 600 12px/1.2 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0 0 10px; font: 700 clamp(28px, 6vw, 40px)/1.12 Fraunces, Georgia, serif; color: var(--head); }
+.lead { margin: 0 0 22px; color: var(--muted); max-width: 52ch; }
+form { display: flex; gap: 10px; margin: 0 0 18px; }
+form input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); color: var(--text); font: inherit; }
+form input::placeholder { color: var(--muted); opacity: .85; }
+form input:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 14px; font: 600 15px/1 Inter, sans-serif; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn.pri { background: var(--accent); color: var(--accent-ink); }
+.btn.pri:hover { filter: brightness(1.06); }
+.btn.sec { background: transparent; color: var(--link); border-color: var(--chip-line); }
+.btn.sec:hover { background: var(--chip); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+h2 { margin: 0 0 10px; font: 600 15px/1.3 Inter, sans-serif; color: var(--head); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; background: var(--chip); border: 1px solid var(--chip-line); text-decoration: none; font: 500 14px/1 Inter, sans-serif; color: var(--text); }
+.chips a:hover { border-color: var(--accent); }
+.note { margin: 24px 0 0; font-size: 13.5px; color: var(--muted); }
+code { font: 13px/1.4 ui-monospace, Menlo, monospace; background: var(--chip); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+@media (max-width: 480px) { form { flex-direction: column; } form input { flex: none; } .btn { width: 100%; } .row .btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<a class="top" href="/"><img src="/favicon.svg" alt="" width="34" height="34">SnakeList</a>
+<main>
+  <div class="card">
+    <p class="eyebrow">Error 404 &middot; page not found</p>
+    <h1>This page isn&rsquo;t on SnakeList</h1>
+    <p class="lead">The link may be old or mistyped<span id="nf-path-wrap" hidden> (<code id="nf-path"></code>)</span>. Search for the snake you wanted, or start again from the checklist.</p>
+    <form action="/" method="get" role="search">
+      <label for="nf-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search SnakeList</label>
+      <input id="nf-q" name="q" type="search" placeholder="Search snakes, families or places&hellip;" autocomplete="off" enterkeyhint="search">
+      <button class="btn pri" type="submit">Search</button>
+    </form>
+    <div class="row">
+      <a class="btn sec" href="/">Open SnakeList</a>
+      <a class="btn sec" href="/species/">All snake species A&ndash;Z</a>
+      <a class="btn sec" href="/about-snakes/">All about snakes</a>
+    </div>
+    <h2>Popular snakes</h2>
+    <ul class="chips">
+      <li><a href="/species/king-cobra-ophiophagus-hannah">King Cobra</a></li>
+      <li><a href="/species/black-mamba-dendroaspis-polylepis">Black Mamba</a></li>
+      <li><a href="/species/ball-python-python-regius">Ball Python</a></li>
+      <li><a href="/species/green-anaconda-eunectes-murinus">Green Anaconda</a></li>
+      <li><a href="/species/european-adder-vipera-berus">European Adder</a></li>
+      <li><a href="/species/grass-snake-natrix-natrix">Grass Snake</a></li>
+    </ul>
+    <p class="note">If a link on SnakeList brought you here, please tell us with the Report button in the app so it can be fixed.</p>
+  </div>
+</main>
+<script>
+// the address that was asked for, and its last word as a search (a mistyped species page often still names the snake)
+(function () {
+  try {
+    var p = decodeURIComponent(location.pathname || "/"); if (p === "/404.html") return;
+    var w = document.getElementById("nf-path-wrap"), c = document.getElementById("nf-path");
+    if (p.length > 1 && w && c) { c.textContent = p.length > 80 ? p.slice(0, 77) + "..." : p; w.hidden = false; }
+    var last = p.replace(/\.html?$/, "").split("/").filter(Boolean).pop() || "";
+    var words = last.replace(/[-_+]+/g, " ").replace(/[^A-Za-zÀ-ɏ ]+/g, " ").replace(/\s+/g, " ").trim();
+    if (words.length >= 3 && words.length <= 60) document.getElementById("nf-q").value = words;
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

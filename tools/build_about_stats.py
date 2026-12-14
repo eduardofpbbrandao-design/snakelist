@@ -21,13 +21,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRST_VERSION = {"v": "v0.43", "date": "2026-08-21"}  # the first commit in github.com/eduardofpbbrandao-design/snakelist
 
 
-def compute():
-    app = open(os.path.join(ROOT, "snakelist-synced.html"), encoding="utf-8").read()
-    cards = re.findall(r'<div class="card" data-id="([^"]*)"([^>]*)>', app)
+def gone_ids(app):
+    """the extinct and fossil-only snakes (the app's SL_FACTS.EXTINCT): the one list every "living species" count leaves out
+    (v7.06: also used by tools/build_about_snakes.py, so All About Snakes says the same number as the app and the About page)"""
     m = re.search(r"const EXTINCT = \{(.*?)\};", app, re.S)
     gone = set(re.findall(r'"([a-z0-9-]+)":', m.group(1))) if m else set()
     m = re.search(r"// prehistoric snakes known only from fossil bones\s*\[(.*?)\]\.forEach", app, re.S)
     if m: gone |= set(re.findall(r'"([a-z0-9-]+)"', m.group(1)))
+    return gone
+
+
+def compute():
+    app = open(os.path.join(ROOT, "snakelist-synced.html"), encoding="utf-8").read()
+    cards = re.findall(r'<div class="card" data-id="([^"]*)"([^>]*)>', app)
+    gone = gone_ids(app)
     m = re.search(r"var NON_SOVEREIGN = \{(.*?)\};", app, re.S)
     nonsov = set(re.findall(r'"([^"]+)":1', m.group(1))) if m else set()
     fams, places, living = set(), set(), 0

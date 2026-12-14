@@ -18,7 +18,7 @@ import hashlib, json, os, re
 VER = hashlib.sha1(open("sl-consent.js", "rb").read()).hexdigest()[:10]
 OLD = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+"\s*crossorigin="anonymous"></script>\n?')
 NEW = re.compile(r'<script src="[./]*sl-consent\.js(?:\?v=[0-9a-f]*)?"[^>]*></script>\n?')
-SKIP_FILES = {"index.html", "snakelist-synced.html", "logo-lab.html", "snake-sizer.html", "tick-sizer.html"}
+SKIP_FILES = {"index.html", "snakelist-synced.html", "logo-lab.html", "snake-sizer.html", "tick-sizer.html", "404.html"}  # (404.html: served at any depth, no relative scripts; no ads or analytics on an error page)
 SKIP_DIRS = {".git", ".claude", "node_modules", "christmas", "design", "tests", "scratchpad", "brand", "vendor", "data", "tools"}
 
 def pending_refs():

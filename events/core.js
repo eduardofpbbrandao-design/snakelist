@@ -280,7 +280,10 @@
     var show = function () {
       // several at once stack upwards instead of covering each other
       var up = 0; D.querySelectorAll(".sl-ev-toast:not(.out)").forEach(function (o) { up += o.offsetHeight + 8; });
-      t.style.bottom = (22 + up) + "px";
+      // v7.06 ux-fixes (#13): above the phone's bottom bar, never on top of it
+      var bn = D.querySelector(".sl-bnav"), base = 22, br = bn && getComputedStyle(bn).display !== "none" ? bn.getBoundingClientRect() : null;
+      if (br && br.height > 0 && br.top < window.innerHeight) base = Math.round(window.innerHeight - br.top) + 12;
+      t.style.bottom = (base + up) + "px";
       D.body.appendChild(t); setTimeout(function () { t.classList.add("out"); setTimeout(function () { t.remove(); }, 400); }, ms || 4200);
     };
     // H9 (OPEN, 5 Dec 2026): a toast that answers what you just did shows at once; one that comes by itself (an achievement earned
