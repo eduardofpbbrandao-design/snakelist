@@ -1,27 +1,31 @@
 {
- "about": "SnakeList 3D species review (v7.05). One entry per species checked one by one: what was checked, what was found or changed, the sources, and what is still not right. Every other living species is \"approximate\" (its family/genus body plan; colours from its photo or its group). tools/3d_review.py checks this file and writes the summary; tools/auto_models.py copies status/checked/limits into species/3d/models.json so the viewer knows them (P.review).",
+ "about": "SnakeList 3D species review (v7.05; v7.06 added the accuracy record 'acc'). One entry per species checked one by one: what was checked, what was found or changed, the sources, and what is still not right. Every other living species is \"approximate\" (its family/genus body plan; colours from its photo or its group). tools/3d_review.py checks this file and writes the summary; tools/auto_models.py copies status/checked/limits into species/3d/models.json so the viewer knows them (P.review).",
  "statuses": {
   "reviewed": "checked against its SnakeList account (cited sources) and reference photo; the AFTER render was looked at beside the photo",
   "approximate": "built from its family/genus body plan and its photo or group colours; not checked one by one (or checked only against a photo)"
  },
  "aspects": [
-  "head-shape",
-  "snout",
-  "eyes",
-  "pupil",
-  "jaw-mouth",
-  "neck",
-  "body-girth",
-  "length",
-  "tail",
-  "rattle",
-  "colours",
-  "pattern-placement",
-  "head-markings",
-  "tail-markings",
   "belly",
+  "body-girth",
+  "colours",
+  "eyes",
+  "habitat",
+  "head-markings",
+  "head-scales",
+  "head-shape",
+  "jaw-mouth",
+  "length",
+  "movement",
+  "neck",
+  "pattern-placement",
+  "pits",
+  "pose",
+  "pupil",
+  "rattle",
   "scales",
-  "pose"
+  "snout",
+  "tail",
+  "tail-markings"
  ],
  "species": {
   "crotalus-atrox": {
@@ -66,7 +70,27 @@
      "u": "https://commons.wikimedia.org/wiki/File:Crotalus_atrox.jpg"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "vertical pupil; grey-brown to tan iris",
+    "pits": "loreal pit each side (pit viper)",
+    "headScales": "small, keeled crown scales",
+    "scales": "keeled; 25-27 rows (model 27)",
+    "body": "adults ~1.2 m, record 2.13 m; heavy; short tail ending in a rattle",
+    "pattern": "light-edged dark diamonds, dusty speckling, black-and-white tail rings",
+    "habitat": "arid scrub/desert floor (model: arid)",
+    "movement": "lateral undulation; tail raised and rattle shaken at rest",
+    "refs": [
+     {
+      "t": "Wikipedia: Western diamondback rattlesnake",
+      "u": "https://en.wikipedia.org/wiki/Western_diamondback_rattlesnake"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Haplochromis (CC BY-SA 3.0)",
+    "status": "reviewed"
+   }
   },
   "bitis-gabonica": {
    "status": "reviewed",
@@ -106,7 +130,27 @@
      "u": "https://www.inaturalist.org/photos/81367802"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "vertical pupil; pale cream-tan iris",
+    "pits": "none (true viper)",
+    "headScales": "small scales",
+    "scales": "strongly keeled",
+    "body": "very thick; huge flat head; short tail",
+    "pattern": "pale rectangles and dark hourglasses; small nasal horns",
+    "habitat": "rainforest floor leaf litter",
+    "movement": "rectilinear creeping (heavy viper)",
+    "refs": [
+     {
+      "t": "Wikipedia: Gaboon viper",
+      "u": "https://en.wikipedia.org/wiki/Gaboon_viper"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Marius Burger (CC0 1.0)",
+    "status": "reviewed"
+   }
   },
   "eryx-colubrinus": {
    "status": "reviewed",
@@ -145,7 +189,27 @@
      "u": "https://www.inaturalist.org/photos/167386761"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "small, set high; vertical pupil",
+    "pits": "none (sand boas lack labial pits)",
+    "headScales": "small scales",
+    "scales": "smooth in front, keeled towards the tail (model smooth: limit)",
+    "body": "stout, short blunt tail",
+    "pattern": "orange-yellow with dark blotches",
+    "habitat": "sandy/dry ground",
+    "movement": "lateral undulation (burrows in sand: not animated)",
+    "refs": [
+     {
+      "t": "Wikipedia: Eryx colubrinus",
+      "u": "https://en.wikipedia.org/wiki/Eryx_colubrinus"
+     }
+    ],
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Stephanie Dolrenry (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+    "status": "reviewed"
+   }
   },
   "python-bivittatus": {
    "status": "reviewed",
@@ -181,7 +245,27 @@
      "u": "https://commons.wikimedia.org/wiki/File:Burmese_Python_%2813%29%2C_NPSPhoto%2C_R._Cammauf_%289101584016%29.jpg"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "vertical pupil; tan-brown iris",
+    "pits": "labial pits in the lip scales",
+    "headScales": "enlarged shields on snout and crown",
+    "scales": "smooth",
+    "body": "very heavy; prehensile-tipped tail",
+    "pattern": "giraffe-like dark-edged blotches on tan; arrow mark on head",
+    "habitat": "grassland/marsh edge (model: grass)",
+    "movement": "rectilinear creeping (heavy python)",
+    "refs": [
+     {
+      "t": "Wikipedia: Burmese python",
+      "u": "https://en.wikipedia.org/wiki/Burmese_python"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Everglades NPS (Public domain)",
+    "status": "reviewed"
+   }
   },
   "micrurus-tener": {
    "status": "reviewed",
@@ -214,7 +298,27 @@
      "u": "https://www.inaturalist.org/photos/34216906"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "small, round pupil, black iris (FIXED v7.06: iris was pale)",
+    "pits": "none",
+    "headScales": "large plates; black snout",
+    "scales": "smooth, 15 rows",
+    "body": "slender; short tail",
+    "pattern": "red-yellow-black-yellow rings, red touches yellow; red scales black-flecked",
+    "habitat": "forest/litter",
+    "movement": "lateral undulation",
+    "refs": [
+     {
+      "t": "Wikipedia: Micrurus tener",
+      "u": "https://en.wikipedia.org/wiki/Micrurus_tener"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Nick Loveland (CC0 1.0)",
+    "status": "reviewed"
+   }
   },
   "indotyphlops-braminus": {
    "status": "reviewed",
@@ -245,7 +349,27 @@
      "u": "https://www.inaturalist.org/photos/1961511"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "eye spots under the ocular scale (no pupil)",
+    "pits": "none",
+    "headScales": "enlarged rounded head shields",
+    "scales": "smooth, glossy, 20 rows; no enlarged belly scutes",
+    "body": "tiny, worm-like; blunt tail with a terminal spine",
+    "pattern": "uniform dark brown",
+    "habitat": "soil",
+    "movement": "lateral undulation on the surface (burrowing not animated)",
+    "refs": [
+     {
+      "t": "Wikipedia: Indotyphlops braminus",
+      "u": "https://en.wikipedia.org/wiki/Indotyphlops_braminus"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Daniel Pineda Vera (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "hydrophis-platurus": {
    "status": "reviewed",
@@ -283,7 +407,27 @@
      "u": "https://www.inaturalist.org/photos/339304315"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "small, round pupil",
+    "pits": "none",
+    "headScales": "large plates; long narrow head",
+    "scales": "juxtaposed, smooth; ventrals greatly reduced",
+    "body": "laterally compressed; flat paddle tail",
+    "pattern": "black back, yellow belly with a sharp line, spotted paddle tail",
+    "habitat": "open ocean drift lines (pelagic)",
+    "movement": "swimming with lateral waves",
+    "refs": [
+     {
+      "t": "Wikipedia: Yellow-bellied sea snake",
+      "u": "https://en.wikipedia.org/wiki/Yellow-bellied_sea_snake"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Aloaiza (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "vipera-berus": {
    "status": "reviewed",
@@ -322,7 +466,27 @@
      "u": "https://www.inaturalist.org/photos/261912341"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "vertical pupil; red-copper iris",
+    "pits": "none (true viper)",
+    "headScales": "small scales with a few enlarged ones (frontal, parietals)",
+    "scales": "keeled, 21 rows",
+    "body": "stout, short tail",
+    "pattern": "dark dorsal zigzag, X/V on head",
+    "habitat": "heath",
+    "movement": "lateral undulation",
+    "refs": [
+     {
+      "t": "Wikipedia: Vipera berus",
+      "u": "https://en.wikipedia.org/wiki/Vipera_berus"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Johan Kjær Prehn (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "pantherophis-guttatus": {
    "status": "reviewed",
@@ -358,7 +522,27 @@
      "u": "https://www.inaturalist.org/photos/127094328"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "round pupil; red-brown iris",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "weakly keeled middorsally, 27 rows",
+    "body": "slender, long tail",
+    "pattern": "black-edged red saddles on orange; checkered belly",
+    "habitat": "forest floor/fields",
+    "movement": "lateral undulation",
+    "refs": [
+     {
+      "t": "Wikipedia: Corn snake",
+      "u": "https://en.wikipedia.org/wiki/Corn_snake"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by evangrimes (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "lampropeltis-triangulum": {
    "status": "reviewed",
@@ -392,7 +576,27 @@
      "u": "https://www.inaturalist.org/photos/460696073"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "round pupil; dark iris",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "smooth, glossy, 19-23 rows",
+    "body": "slender-medium",
+    "pattern": "dark-edged reddish-brown blotches, pale Y/V on head",
+    "habitat": "grassland/woodland edge",
+    "movement": "lateral undulation",
+    "refs": [
+     {
+      "t": "Wikipedia: Eastern milk snake",
+      "u": "https://en.wikipedia.org/wiki/Eastern_milk_snake"
+     }
+    ],
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Matt Felperin (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "natrix-natrix": {
    "status": "reviewed",
@@ -428,7 +632,27 @@
      "u": "https://www.inaturalist.org/photos/349334990"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "round pupil; dark iris",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "keeled, 19 rows",
+    "body": "medium; long tail",
+    "pattern": "olive with yellow collar and black crescent, dark flank bars",
+    "habitat": "riverbank/wetland",
+    "movement": "lateral undulation; swims",
+    "refs": [
+     {
+      "t": "Wikipedia: Grass snake",
+      "u": "https://en.wikipedia.org/wiki/Grass_snake"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Andreas Eichler (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+    "status": "reviewed"
+   }
   },
   "dendroaspis-polylepis": {
    "status": "reviewed",
@@ -465,7 +689,27 @@
      "u": "https://www.inaturalist.org/photos/189495916"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "round pupil; dark iris",
+    "pits": "none",
+    "headScales": "large plates; coffin-shaped head",
+    "scales": "smooth, 23-25 rows",
+    "body": "long, slender; long tail",
+    "pattern": "plain grey-olive",
+    "habitat": "savanna (grass)",
+    "movement": "lateral undulation",
+    "refs": [
+     {
+      "t": "Wikipedia: Black mamba",
+      "u": "https://en.wikipedia.org/wiki/Black_mamba"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Marius Burger (CC0 1.0)",
+    "status": "reviewed"
+   }
   },
   "oxyuranus-microlepidotus": {
    "status": "reviewed",
@@ -501,7 +745,27 @@
      "u": "https://www.inaturalist.org/photos/61170526"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "round pupil; dark iris",
+    "pits": "none",
+    "headScales": "large plates; glossy dark head in winter",
+    "scales": "smooth, 23 rows",
+    "body": "slender",
+    "pattern": "brown, darker head (winter colours)",
+    "habitat": "arid floodplain cracking clay",
+    "movement": "lateral undulation",
+    "refs": [
+     {
+      "t": "Wikipedia: Inland taipan",
+      "u": "https://en.wikipedia.org/wiki/Inland_taipan"
+     }
+    ],
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by XLerate (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+    "status": "reviewed"
+   }
   },
   "opheodrys-aestivus": {
    "status": "reviewed",
@@ -538,7 +802,27 @@
      "u": "https://www.inaturalist.org/photos/319528599"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "round pupil; large eye",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "keeled, 17 rows",
+    "body": "very slender, long tail",
+    "pattern": "plain green, pale belly",
+    "habitat": "shrubs/trees near water",
+    "movement": "lateral undulation",
+    "refs": [
+     {
+      "t": "Wikipedia: Rough green snake",
+      "u": "https://en.wikipedia.org/wiki/Rough_green_snake"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Judy Gallagher (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+    "status": "reviewed"
+   }
   },
   "epicrates-cenchria": {
    "status": "reviewed",
@@ -573,7 +857,27 @@
      "u": "https://www.inaturalist.org/photos/11223624"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "vertical pupil",
+    "pits": "labial pits",
+    "headScales": "small scales with head stripes",
+    "scales": "smooth, iridescent",
+    "body": "medium boa build",
+    "pattern": "orange-brown with pale-centred dark rings",
+    "habitat": "rainforest floor",
+    "movement": "lateral undulation",
+    "refs": [
+     {
+      "t": "Wikipedia: Brazilian rainbow boa",
+      "u": "https://en.wikipedia.org/wiki/Brazilian_rainbow_boa"
+     }
+    ],
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Vincent A. Vos (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "ophiophagus-hannah": {
    "status": "reviewed",
@@ -610,7 +914,27 @@
      "u": "https://www.inaturalist.org/photos/752123899"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "round pupil; golden iris (FIXED v7.06: was dark brown)",
+    "pits": "none",
+    "headScales": "large plates incl. the pair of large occipitals",
+    "scales": "smooth, 15 rows mid-body",
+    "body": "adults 3.2-4 m; long tail",
+    "pattern": "olive with pale bands converging towards the head (adult); juveniles black with yellow bands (not modelled)",
+    "habitat": "forest (model: forest)",
+    "movement": "raised hood display (Ophiophagus is a hooding genus)",
+    "refs": [
+     {
+      "t": "Wikipedia: King cobra",
+      "u": "https://en.wikipedia.org/wiki/King_cobra"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Max Tibby (CC0 1.0)",
+    "status": "reviewed"
+   }
   },
   "naja-kaouthia": {
    "status": "reviewed",
@@ -642,7 +966,27 @@
      "u": "https://commons.wikimedia.org/wiki/File:Monocled_cobra_(Naja_kaouthia)_Bach_Ma_2.jpg"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "round pupil; dark iris",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "smooth",
+    "body": "medium-heavy elapid",
+    "pattern": "O-shaped monocle mark on the hood",
+    "habitat": "wetland/forest edge",
+    "movement": "raised hood display",
+    "refs": [
+     {
+      "t": "Wikipedia: Monocled cobra",
+      "u": "https://en.wikipedia.org/wiki/Monocled_cobra"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Charles J. Sharp (CC BY-SA 4.0)",
+    "status": "reviewed"
+   }
   },
   "morelia-viridis": {
    "status": "reviewed",
@@ -678,7 +1022,27 @@
      "u": "https://www.inaturalist.org/photos/435259669"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "vertical pupil; pale yellow-green iris",
+    "pits": "labial pits in lip scales (visible in head close-up)",
+    "headScales": "small, fragmented scales",
+    "scales": "smooth",
+    "body": "laterally compressed, prehensile tail",
+    "pattern": "adult green with white vertebral scales; juveniles yellow/red (not modelled)",
+    "habitat": "rainforest canopy, coils saddled over a branch",
+    "movement": "branch crawling",
+    "refs": [
+     {
+      "t": "Wikipedia: Green tree python",
+      "u": "https://en.wikipedia.org/wiki/Green_tree_python"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Bryce Watts-Parker (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "corallus-caninus": {
    "status": "reviewed",
@@ -714,7 +1078,27 @@
      "u": "https://www.inaturalist.org/observations/138380737"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "vertical pupil; pale grey-green iris",
+    "pits": "deep labial pits",
+    "headScales": "small scales",
+    "scales": "smooth",
+    "body": "laterally compressed, prehensile tail",
+    "pattern": "green with white crossbars from a white vertebral line",
+    "habitat": "rainforest canopy",
+    "movement": "branch crawling",
+    "refs": [
+     {
+      "t": "Wikipedia: Emerald tree boa",
+      "u": "https://en.wikipedia.org/wiki/Emerald_tree_boa"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by eloise kerroux (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "oxybelis-fulgidus": {
    "status": "reviewed",
@@ -746,7 +1130,27 @@
      "u": "https://www.inaturalist.org/photos/116719977"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "horizontal keyhole pupil",
+    "pits": "none",
+    "headScales": "large plates; long pointed snout",
+    "scales": "smooth",
+    "body": "very slender, long tail",
+    "pattern": "plain green with pale lateral line",
+    "habitat": "rainforest shrubs",
+    "movement": "branch crawling",
+    "refs": [
+     {
+      "t": "Wikipedia: Oxybelis fulgidus",
+      "u": "https://en.wikipedia.org/wiki/Oxybelis_fulgidus"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Ricard Busquets Reverte (CC BY 4.0)",
+    "status": "reviewed"
+   }
   },
   "ahaetulla-prasina": {
    "status": "reviewed",
@@ -781,27 +1185,75 @@
      "u": "https://www.inaturalist.org/observations/155876942"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "evidence": "docs/evidence/3dsnakes-v705/",
+   "acc": {
+    "eyes": "horizontal keyhole pupil; yellow iris",
+    "pits": "none",
+    "headScales": "large plates; snout twice the eye length",
+    "scales": "smooth, 15 rows",
+    "body": "extremely slender, long tail",
+    "pattern": "bright green",
+    "habitat": "forest shrubs/trees",
+    "movement": "branch crawling",
+    "refs": [
+     {
+      "t": "Wikipedia: Ahaetulla prasina",
+      "u": "https://en.wikipedia.org/wiki/Ahaetulla_prasina"
+     }
+    ],
+    "confidence": "high",
+    "date": "2026-12-14",
+    "photo": "SnakeList reference photo by Eric Lopes (CC BY-SA 4.0) - not shown in the app (licence policy), used only for checking",
+    "status": "reviewed"
+   }
   },
   "bothriechis-schlegelii": {
-   "status": "approximate",
-   "date": "2026-12-12",
+   "status": "reviewed",
+   "date": "2026-12-14",
    "checked": [
-    "body-girth",
-    "colours"
+    "eyes",
+    "pupil",
+    "head-shape",
+    "pits",
+    "scales",
+    "colours",
+    "pose",
+    "habitat"
    ],
-   "notes": "CHANGED by the tree-viper rule: slimmer body (1:27). No SnakeList account yet, so its colours (olive-green morph) are checked only against its photo.",
+   "notes": "UPGRADED to reviewed with Wikipedia (no SnakeList account yet): eyelash (supraciliary) scales present, vertical pupils, loreal heat pits, keeled scales, prehensile tail, arboreal - all already in the model. Colour: one of its many morphs (olive-green speckled, as the reference photo).",
    "limits": [
-    "eyelash scales small",
-    "many colour morphs (yellow, green, brown, pink) - one shown"
+    "one colour morph of many (yellow 'oropel' morph not shown)"
    ],
    "sources": [
     {
-     "t": "SnakeList reference photo by Daniel Mesa (CC BY 4.0)",
-     "u": "https://www.inaturalist.org/photos/84758579"
+     "t": "Wikipedia: Bothriechis schlegelii",
+     "u": "https://en.wikipedia.org/wiki/Bothriechis_schlegelii"
+    },
+    {
+     "t": "SnakeList reference photo by Daniel Mesa (CC BY)",
+     "u": "species-photos (photo index)"
     }
    ],
-   "evidence": "docs/evidence/3dsnakes-v705/"
+   "acc": {
+    "eyes": "vertical pupil; eyelash scales above the eye",
+    "pits": "loreal pit each side",
+    "headScales": "small keeled scales",
+    "scales": "distinctly keeled",
+    "body": "55-82 cm; slender tree viper; prehensile tail",
+    "pattern": "olive-green, dark speckles",
+    "habitat": "rainforest canopy (draped over a branch)",
+    "movement": "branch crawling",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Bothriechis schlegelii",
+      "u": "https://en.wikipedia.org/wiki/Bothriechis_schlegelii"
+     }
+    ],
+    "photo": "SnakeList reference photo by Daniel Mesa (CC BY)",
+    "status": "reviewed"
+   }
   },
   "hydrophis-melanocephalus": {
    "status": "approximate",
@@ -823,12 +1275,1095 @@
     }
    ],
    "evidence": "docs/evidence/3dsnakes-v705/"
+  },
+  "naja-naja": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pupil",
+    "head-shape",
+    "pits",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "pose"
+   ],
+   "notes": "KEEP: raised hood with the spectacle mark on its back, plain brown body, large head plates, round pupil, no pits.",
+   "limits": [
+    "spectacle mark varies; some lack it",
+    "colour varies regionally"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/naja-naja.json"
+    },
+    {
+     "t": "Wikipedia: Indian cobra",
+     "u": "https://en.wikipedia.org/wiki/Indian_cobra"
+    },
+    {
+     "t": "SnakeList reference photo by Chayant Gonsalves (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "round pupil; dark iris",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "smooth",
+    "body": "1-1.5 m elapid",
+    "pattern": "spectacle mark on the back of the hood",
+    "habitat": "grassland/farmland (model: grass)",
+    "movement": "raised hood display",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Indian cobra",
+      "u": "https://en.wikipedia.org/wiki/Indian_cobra"
+     }
+    ],
+    "photo": "SnakeList reference photo by Chayant Gonsalves (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "dispholidus-typus": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pupil",
+    "scales",
+    "colours",
+    "pose",
+    "habitat"
+   ],
+   "notes": "CHANGED: dorsal scales keeled (Wikipedia: 'very narrow, oblique, strongly keeled'; they were smooth). KEEP: exceptionally large eye with round pupil, green male colouring, on a branch.",
+   "limits": [
+    "green adult male shown; females brown and juveniles grey/brown not modelled (sexual dimorphism noted, not modelled)"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/dispholidus-typus.json"
+    },
+    {
+     "t": "Wikipedia: Boomslang",
+     "u": "https://en.wikipedia.org/wiki/Boomslang"
+    },
+    {
+     "t": "SnakeList reference photo by Wynand Uys (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "very large eye, round pupil; green iris",
+    "pits": "none",
+    "headScales": "large plates; egg-shaped head",
+    "scales": "strongly keeled, oblique, 19-21 rows (FIXED v7.06)",
+    "body": "100-160 cm, slightly compressed, long tail",
+    "pattern": "male green with dark scale edges",
+    "habitat": "savanna/bush trees (model: on a branch)",
+    "movement": "branch crawling",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Boomslang",
+      "u": "https://en.wikipedia.org/wiki/Boomslang"
+     }
+    ],
+    "photo": "SnakeList reference photo by Wynand Uys (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "boa-constrictor": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pupil",
+    "pits",
+    "colours",
+    "pattern-placement",
+    "head-markings",
+    "habitat",
+    "pose"
+   ],
+   "notes": "KEEP: dark saddles on tan, reddish saddles towards the tail, dark eye stripe, vertical pupil, no labial pits (Boa lacks them). Movement now rectilinear creeping (classic boa locomotion, Lissmann 1950).",
+   "limits": [
+    "one of many regional colour forms"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/boa-constrictor.json"
+    },
+    {
+     "t": "Wikipedia: Boa constrictor",
+     "u": "https://en.wikipedia.org/wiki/Boa_constrictor"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil; tan iris; dark stripe through the eye",
+    "pits": "none (no labial pits)",
+    "headScales": "small scales",
+    "scales": "smooth",
+    "body": "2-3 m, heavy",
+    "pattern": "dark saddles, red-brown towards the tail",
+    "habitat": "forest floor",
+    "movement": "rectilinear creeping (v7.06)",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Boa constrictor",
+      "u": "https://en.wikipedia.org/wiki/Boa_constrictor"
+     }
+    ],
+    "photo": "no licensed SnakeList photo in the photo index: checked against the sources only",
+    "status": "reviewed"
+   }
+  },
+  "laticauda-colubrina": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "head-markings",
+    "colours",
+    "pattern-placement",
+    "tail",
+    "belly",
+    "habitat"
+   ],
+   "notes": "KEEP: bluish-grey with black rings, black head with yellow snout and upper lip, paddle tail; round in section (sea kraits). Wide belly scutes kept (sea kraits, unlike Hydrophis, keep them).",
+   "limits": [
+    "sea kraits spend about half their time on land; only the reef scene is shown"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/laticauda-colubrina.json"
+    },
+    {
+     "t": "Wikipedia: Yellow-lipped sea krait",
+     "u": "https://en.wikipedia.org/wiki/Yellow-lipped_sea_krait"
+    }
+   ],
+   "acc": {
+    "eyes": "round pupil; dark",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "imbricate, 21-25 rows; wide ventral scutes",
+    "body": "0.9-1.4 m; paddle tail",
+    "pattern": "black rings on blue-grey, yellow snout and lip",
+    "habitat": "coral reef / shore",
+    "movement": "swimming",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Yellow-lipped sea krait",
+      "u": "https://en.wikipedia.org/wiki/Yellow-lipped_sea_krait"
+     }
+    ],
+    "photo": "no licensed SnakeList photo in the photo index: checked against the sources only",
+    "status": "reviewed"
+   }
+  },
+  "heterodon-nasicus": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "snout",
+    "eyes",
+    "pupil",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "habitat"
+   ],
+   "notes": "CHANGED: sharper upturned rostral (account: 'an upturned nose scale'). KEEP: blotched tan pattern, keeled scales, round pupil, grassland/sand.",
+   "limits": [
+    "blotches more regular than in life"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/heterodon-nasicus.json"
+    },
+    {
+     "t": "Wikipedia: Western hognose snake",
+     "u": "https://en.wikipedia.org/wiki/Western_hognose_snake"
+    },
+    {
+     "t": "SnakeList reference photo by Dean Hester (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "round pupil; brown iris",
+    "pits": "none",
+    "headScales": "large plates; upturned keeled rostral",
+    "scales": "keeled",
+    "body": "short, thick",
+    "pattern": "dark blotches on tan, rattlesnake-like",
+    "habitat": "sandy prairie (model: grass)",
+    "movement": "lateral undulation",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Western hognose snake",
+      "u": "https://en.wikipedia.org/wiki/Western_hognose_snake"
+     }
+    ],
+    "photo": "SnakeList reference photo by Dean Hester (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "crotalus-scutulatus": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pits",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "tail-markings",
+    "habitat"
+   ],
+   "notes": "KEEP: greenish-tan with diamond blotches, tail rings, loreal pit, keeled scales, desert floor.",
+   "limits": [
+    "the scale differences from the western diamondback (enlarged crown scales) not modelled"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/crotalus-scutulatus.json"
+    },
+    {
+     "t": "Wikipedia: Crotalus scutulatus",
+     "u": "https://en.wikipedia.org/wiki/Crotalus_scutulatus"
+    },
+    {
+     "t": "SnakeList reference photo by Jeremiah Degenhardt (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil",
+    "pits": "loreal pit each side",
+    "headScales": "small scales",
+    "scales": "keeled, 25 rows",
+    "body": "~1 m, heavy",
+    "pattern": "diamonds; light tail rings wider than dark",
+    "habitat": "desert flats (arid)",
+    "movement": "lateral undulation; rattle shake",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Crotalus scutulatus",
+      "u": "https://en.wikipedia.org/wiki/Crotalus_scutulatus"
+     }
+    ],
+    "photo": "SnakeList reference photo by Jeremiah Degenhardt (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "malayopython-reticulatus": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pupil",
+    "pits",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "head-markings"
+   ],
+   "notes": "CHANGED: the iris was yellow; now orange as in the reference photo. KEEP: vertical pupil, deep labial pits, smooth scales, net pattern, dark line along the head. Movement now rectilinear creeping.",
+   "limits": [
+    "iridescence and the net pattern simplified"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/malayopython-reticulatus.json"
+    },
+    {
+     "t": "Wikipedia: Reticulated python",
+     "u": "https://en.wikipedia.org/wiki/Reticulated_python"
+    },
+    {
+     "t": "SnakeList reference photo by Noah Kirkland (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil; red-orange iris (FIXED v7.06: was yellow)",
+    "pits": "deep pits in four anterior upper labials and lower labials",
+    "headScales": "small scales, enlarged on snout",
+    "scales": "smooth, 69-79 rows",
+    "body": "1.5-6.5 m, fairly slender for a python",
+    "pattern": "reticulated diamonds; dark line on head",
+    "habitat": "tropical forest near water",
+    "movement": "rectilinear creeping (v7.06)",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Reticulated python",
+      "u": "https://en.wikipedia.org/wiki/Reticulated_python"
+     }
+    ],
+    "photo": "SnakeList reference photo by Noah Kirkland (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "eunectes-murinus": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "snout",
+    "pits",
+    "colours",
+    "pattern-placement",
+    "head-markings",
+    "habitat"
+   ],
+   "notes": "CHANGED: eyes and nostrils set higher on the head (Wikipedia: 'located on the top of the head'). KEEP: olive with black blotches and orange-yellow head stripes, no labial pits, riverbank. Movement now rectilinear creeping.",
+   "limits": [
+    "no aquatic (submerged) pose; shown on the bank"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/eunectes-murinus.json"
+    },
+    {
+     "t": "Wikipedia: Green anaconda",
+     "u": "https://en.wikipedia.org/wiki/Green_anaconda"
+    },
+    {
+     "t": "SnakeList reference photo by Conrado Pável de Oliveira (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil; eyes on top of the head (FIXED v7.06)",
+    "pits": "none",
+    "headScales": "small scales",
+    "scales": "smooth",
+    "body": "3-5 m, massive",
+    "pattern": "black blotches on olive; orange-yellow stripes on the head",
+    "habitat": "riverbank / swamp (aquatic)",
+    "movement": "rectilinear creeping (v7.06); swims",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Green anaconda",
+      "u": "https://en.wikipedia.org/wiki/Green_anaconda"
+     }
+    ],
+    "photo": "SnakeList reference photo by Conrado Pável de Oliveira (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "python-regius": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pupil",
+    "pits",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "pose"
+   ],
+   "notes": "KEEP: stocky, small head, smooth scales, dark brown with light brown blotches, labial pits, coiled ('ball').",
+   "limits": [
+    "wild-type pattern only"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/python-regius.json"
+    },
+    {
+     "t": "Wikipedia: Ball python",
+     "u": "https://en.wikipedia.org/wiki/Ball_python"
+    },
+    {
+     "t": "SnakeList reference photo by liam0066 (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil",
+    "pits": "labial pits",
+    "headScales": "enlarged shields",
+    "scales": "smooth",
+    "body": "stocky, to 1.8 m",
+    "pattern": "dark brown with light brown blotches; pale belly",
+    "habitat": "savanna grassland",
+    "movement": "lateral undulation",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Ball python",
+      "u": "https://en.wikipedia.org/wiki/Ball_python"
+     }
+    ],
+    "photo": "SnakeList reference photo by liam0066 (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "daboia-russelii": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pits",
+    "head-shape",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "tail"
+   ],
+   "notes": "KEEP: three rows of black-ringed, pale-edged brown spots, fragmented head scales, keeled scales, no pits, short tail.",
+   "limits": [
+    "regional colour variation not shown"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/daboia-russelii.json"
+    },
+    {
+     "t": "Wikipedia: Russell's viper",
+     "u": "https://en.wikipedia.org/wiki/Russell's_viper"
+    }
+   ],
+   "acc": {
+    "eyes": "large; vertical pupil; iris flecked with gold",
+    "pits": "none (true viper)",
+    "headScales": "irregular, strongly fragmented",
+    "scales": "strongly keeled, 27-33 rows",
+    "body": "~1.2 m; tail ~14%",
+    "pattern": "three series of dark spots ringed black and edged white",
+    "habitat": "open grassland/farmland",
+    "movement": "lateral undulation",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Russell's viper",
+      "u": "https://en.wikipedia.org/wiki/Russell's_viper"
+     }
+    ],
+    "photo": "no licensed SnakeList photo in the photo index: checked against the sources only",
+    "status": "reviewed"
+   }
+  },
+  "echis-carinatus": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pits",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "habitat"
+   ],
+   "notes": "KEEP: short stocky, pear-shaped head, large eyes, strongly keeled serrated scales, pale blotches/wavy line along the sides, sand.",
+   "limits": [
+    "the scale-rubbing threat display (rasping coils) is not animated"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/echis-carinatus.json"
+    },
+    {
+     "t": "Wikipedia: Echis carinatus",
+     "u": "https://en.wikipedia.org/wiki/Echis_carinatus"
+    },
+    {
+     "t": "SnakeList reference photo by Ashwin Viswanathan (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "large; vertical pupil",
+    "pits": "none",
+    "headScales": "small keeled scales",
+    "scales": "keeled, serrated on the flanks",
+    "body": "short, stocky",
+    "pattern": "pale blotches and wavy pale lateral line on brown",
+    "habitat": "dry sand/rock",
+    "movement": "lateral undulation",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Echis carinatus",
+      "u": "https://en.wikipedia.org/wiki/Echis_carinatus"
+     }
+    ],
+    "photo": "SnakeList reference photo by Ashwin Viswanathan (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "bungarus-caeruleus": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "belly",
+    "body-girth"
+   ],
+   "notes": "CHANGED: the iris was pinkish-orange; now black, so the pupil is hard to see (Wikipedia: eyes black, pupils indistinguishable in life). KEEP: glossy black with narrow paired white bands fading forward, enlarged hexagonal vertebral scales (raised ridge), white belly.",
+   "limits": [
+    "bands drawn more regular than in life"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/bungarus-caeruleus.json"
+    },
+    {
+     "t": "Wikipedia: Common krait",
+     "u": "https://en.wikipedia.org/wiki/Common_krait"
+    },
+    {
+     "t": "SnakeList reference photo by Nickson De lira (CC0)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "eye entirely black, round pupil (FIXED v7.06: iris was pinkish)",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "smooth, glossy; enlarged hexagonal vertebral row",
+    "body": "triangular in section (krait build)",
+    "pattern": "narrow white crossbands, often paired",
+    "habitat": "fields/scrub (grass)",
+    "movement": "lateral undulation",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Common krait",
+      "u": "https://en.wikipedia.org/wiki/Common_krait"
+     }
+    ],
+    "photo": "SnakeList reference photo by Nickson De lira (CC0)",
+    "status": "reviewed"
+   }
+  },
+  "bitis-arietans": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pits",
+    "scales",
+    "colours",
+    "pattern-placement",
+    "body-girth"
+   ],
+   "notes": "KEEP: chevrons on straw-brown, strongly keeled scales, no pits, very stout. CHANGED movement: now rectilinear creeping (Wikipedia: 'rectilinear, using its broad belly scales').",
+   "limits": [
+    "colour varies regionally"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/bitis-arietans.json"
+    },
+    {
+     "t": "Wikipedia: Puff adder",
+     "u": "https://en.wikipedia.org/wiki/Puff_adder"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil; iris gold to silver-grey",
+    "pits": "none",
+    "headScales": "small scales",
+    "scales": "strongly keeled, 29-41 rows",
+    "body": "~1 m, very stout",
+    "pattern": "dark chevrons, banded tail",
+    "habitat": "savanna/grassland",
+    "movement": "rectilinear creeping (v7.06)",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Puff adder",
+      "u": "https://en.wikipedia.org/wiki/Puff_adder"
+     }
+    ],
+    "photo": "no licensed SnakeList photo in the photo index: checked against the sources only",
+    "status": "reviewed"
+   }
+  },
+  "bothrops-asper": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pits",
+    "head-shape",
+    "scales",
+    "colours",
+    "pattern-placement"
+   ],
+   "notes": "KEEP: broad arrow-shaped head, dark triangles with pale edges forming X/V marks, loreal pit, keeled scales, rainforest.",
+   "limits": [
+    "yellow chin not visible from above"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/bothrops-asper.json"
+    },
+    {
+     "t": "Wikipedia: Bothrops asper",
+     "u": "https://en.wikipedia.org/wiki/Bothrops_asper"
+    },
+    {
+     "t": "SnakeList reference photo by Brian Gratwicke (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil",
+    "pits": "loreal pit each side",
+    "headScales": "small scales",
+    "scales": "keeled",
+    "body": "large pit viper",
+    "pattern": "dark lateral triangles, pale X/V edges",
+    "habitat": "humid lowland forest",
+    "movement": "lateral undulation",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Bothrops asper",
+      "u": "https://en.wikipedia.org/wiki/Bothrops_asper"
+     }
+    ],
+    "photo": "SnakeList reference photo by Brian Gratwicke (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "oxyuranus-scutellatus": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pupil",
+    "head-shape",
+    "colours"
+   ],
+   "notes": "CHANGED: iris lightened to light brown/hazel (Wikipedia). KEEP: long narrow head with paler face, light olive/reddish-brown body, round pupil, smooth.",
+   "limits": [
+    "belly orange flecks not modelled"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/oxyuranus-scutellatus.json"
+    },
+    {
+     "t": "Wikipedia: Coastal taipan",
+     "u": "https://en.wikipedia.org/wiki/Coastal_taipan"
+    },
+    {
+     "t": "SnakeList reference photo by Jun MATSUI (CC0)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "large, round pupil; light brown/hazel iris (FIXED v7.06)",
+    "pits": "none",
+    "headScales": "large plates; paler face",
+    "scales": "smooth, 21-23 rows",
+    "body": "~2 m, slender",
+    "pattern": "plain light olive / reddish-brown",
+    "habitat": "open woodland (model: forest)",
+    "movement": "lateral undulation",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Coastal taipan",
+      "u": "https://en.wikipedia.org/wiki/Coastal_taipan"
+     }
+    ],
+    "photo": "SnakeList reference photo by Jun MATSUI (CC0)",
+    "status": "reviewed"
+   }
+  },
+  "pseudonaja-textilis": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "head-shape",
+    "colours",
+    "belly"
+   ],
+   "notes": "CHANGED: iris blackish with an orange-brown ring round the pupil (Wikipedia). KEEP: plain brown, no distinct neck, round snout.",
+   "limits": [
+    "juvenile banding not modelled",
+    "habitat shown as woodland (it favours open farmland too)"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/pseudonaja-textilis.json"
+    },
+    {
+     "t": "Wikipedia: Eastern brown snake",
+     "u": "https://en.wikipedia.org/wiki/Eastern_brown_snake"
+    },
+    {
+     "t": "SnakeList reference photo by Rod Lowther (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "round pupil; blackish iris with orange ring (FIXED v7.06)",
+    "pits": "none",
+    "headScales": "large plates",
+    "scales": "smooth, 17 rows",
+    "body": "to ~1.5 m, slender; no neck",
+    "pattern": "plain brown; cream belly with orange blotches",
+    "habitat": "open woodland/farmland",
+    "movement": "lateral undulation",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Eastern brown snake",
+      "u": "https://en.wikipedia.org/wiki/Eastern_brown_snake"
+     }
+    ],
+    "photo": "SnakeList reference photo by Rod Lowther (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "micrurus-fulvius": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "colours",
+    "pattern-placement",
+    "head-markings",
+    "eyes"
+   ],
+   "notes": "CHANGED: the iris was pale pink; now black (small black eyes in the photo and sources). KEEP: red, yellow and black rings round the whole body with red touching yellow, black snout.",
+   "limits": [
+    "ring counts approximate"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/micrurus-fulvius.json"
+    },
+    {
+     "t": "Wikipedia: Micrurus fulvius",
+     "u": "https://en.wikipedia.org/wiki/Micrurus_fulvius"
+    },
+    {
+     "t": "SnakeList reference photo by Court Harding, CC BY",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "small, round pupil, black",
+    "pits": "none",
+    "headScales": "large plates; black snout",
+    "scales": "smooth, 15 rows",
+    "body": "slender; short tail",
+    "pattern": "red touches yellow (account)",
+    "habitat": "woodland litter",
+    "movement": "lateral undulation",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Micrurus fulvius",
+      "u": "https://en.wikipedia.org/wiki/Micrurus_fulvius"
+     }
+    ],
+    "photo": "SnakeList reference photo by Court Harding, CC BY",
+    "status": "reviewed"
+   }
+  },
+  "rena-dulcis": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "colours",
+    "body-girth",
+    "tail",
+    "scales"
+   ],
+   "notes": "KEEP: thin pinkish-brown, glossy thread snake, no belly scutes (thread-snake build 1:62), blunt head with enlarged shields.",
+   "limits": [
+    "shown on the surface; it lives mostly underground",
+    "the eye spots under the ocular scales are too faint to see in the render"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/rena-dulcis.json"
+    },
+    {
+     "t": "Wikipedia: Rena dulcis",
+     "u": "https://en.wikipedia.org/wiki/Rena_dulcis"
+    },
+    {
+     "t": "SnakeList reference photo by Ian Z McFaul (CC BY)",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "dark spots under the head scales (no pupil)",
+    "pits": "none",
+    "headScales": "enlarged rounded shields",
+    "scales": "smooth, 14 rows; no enlarged ventrals",
+    "body": "15-27 cm, thread-like",
+    "pattern": "uniform pinkish-brown",
+    "habitat": "arid/semi-arid soil",
+    "movement": "lateral undulation (burrowing not animated)",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Rena dulcis",
+      "u": "https://en.wikipedia.org/wiki/Rena_dulcis"
+     }
+    ],
+    "photo": "SnakeList reference photo by Ian Z McFaul (CC BY)",
+    "status": "reviewed"
+   }
+  },
+  "dendroaspis-angusticeps": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pupil",
+    "colours",
+    "pose",
+    "habitat"
+   ],
+   "notes": "CHANGED: now on a branch (Wikipedia: 'primarily arboreal ... seldom settles on the ground'; it lay on the ground) and the iris olive green with a golden rim round the round pupil.",
+   "limits": [
+    "juvenile blue-green not modelled"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/dendroaspis-angusticeps.json"
+    },
+    {
+     "t": "Wikipedia: Eastern green mamba",
+     "u": "https://en.wikipedia.org/wiki/Eastern_green_mamba"
+    },
+    {
+     "t": "SnakeList reference photo by Holger Krisp, CC BY 3.0",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "round pupil with a narrow golden edge; olive-green iris (FIXED v7.06)",
+    "pits": "none",
+    "headScales": "large plates; coffin-shaped head",
+    "scales": "smooth, 17-21 rows",
+    "body": "long, slender",
+    "pattern": "uniform bright green, yellow-green belly",
+    "habitat": "coastal forest canopy (FIXED: on a branch)",
+    "movement": "branch crawling",
+    "confidence": "high",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Eastern green mamba",
+      "u": "https://en.wikipedia.org/wiki/Eastern_green_mamba"
+     }
+    ],
+    "photo": "SnakeList reference photo by Holger Krisp, CC BY 3.0",
+    "status": "reviewed"
+   }
+  },
+  "azemiops-feae": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pupil",
+    "pits",
+    "scales",
+    "head-shape"
+   ],
+   "notes": "CHANGED: vertical pupil and yellowish iris (was a round black disc), smooth scales (were keeled). KEEP: orange head with large head shields, dark body with narrow orange-white crossbands, no pit.",
+   "limits": [
+    "the grey-outlined cross on the head not drawn"
+   ],
+   "sources": [
+    {
+     "t": "Wikipedia: Azemiops feae",
+     "u": "https://en.wikipedia.org/wiki/Azemiops_feae"
+    },
+    {
+     "t": "SnakeList reference photo by Max Tibby, CC0",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "yellowish eyes with vertical pupils (FIXED v7.06)",
+    "pits": "none (Azemiopinae: no loreal pit)",
+    "headScales": "large shields like colubrids",
+    "scales": "smooth, 17 rows (FIXED v7.06)",
+    "body": "small, to ~80 cm",
+    "pattern": "orange head; thin pale crossbands on dark body",
+    "habitat": "montane forest litter",
+    "movement": "lateral undulation",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Azemiops feae",
+      "u": "https://en.wikipedia.org/wiki/Azemiops_feae"
+     }
+    ],
+    "photo": "SnakeList reference photo by Max Tibby, CC0",
+    "status": "reviewed"
+   }
+  },
+  "crotalus-cerastes": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "pits",
+    "head-shape",
+    "scales",
+    "colours",
+    "habitat",
+    "pose"
+   ],
+   "notes": "CHANGED movement: Slither is now sidewinding (Wikipedia: sidewinding, J-shaped tracks); raised supraocular horns, keeled scales (21 rows), loreal pit, sand - kept.",
+   "limits": [
+    "no tracks drawn in the sand",
+    "sidewinding wave idealised (one wavelength, even lift)"
+   ],
+   "sources": [
+    {
+     "t": "SnakeList species account (identification, habitat; cited sources)",
+     "u": "data/species-info/crotalus-cerastes.json"
+    },
+    {
+     "t": "Wikipedia: Crotalus cerastes",
+     "u": "https://en.wikipedia.org/wiki/Crotalus_cerastes"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil; raised supraocular 'horns'",
+    "pits": "loreal pit each side",
+    "headScales": "small scales",
+    "scales": "keeled, 21 rows",
+    "body": "43-80 cm",
+    "pattern": "28-47 blotches on cream/buff/pink",
+    "habitat": "desert sand",
+    "movement": "sidewinding (v7.06); rattle shake",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Crotalus cerastes",
+      "u": "https://en.wikipedia.org/wiki/Crotalus_cerastes"
+     }
+    ],
+    "photo": "no licensed SnakeList photo in the photo index: checked against the sources only",
+    "status": "reviewed"
+   }
+  },
+  "cerastes-cerastes": {
+   "status": "reviewed",
+   "date": "2026-12-14",
+   "checked": [
+    "eyes",
+    "head-shape",
+    "scales",
+    "colours",
+    "habitat"
+   ],
+   "notes": "CHANGED movement: Slither is now sidewinding ('typically moves by sidewinding'). KEEP: supraocular horns, strongly keeled scales, sand-coloured with dark blotches.",
+   "limits": [
+    "horns 'may be reduced in size or absent' in some individuals - the horned form is shown"
+   ],
+   "sources": [
+    {
+     "t": "Wikipedia: Cerastes cerastes",
+     "u": "https://en.wikipedia.org/wiki/Cerastes_cerastes"
+    },
+    {
+     "t": "SnakeList reference photo by Sheelagh Halsey, CC BY",
+     "u": "species-photos (photo index)"
+    }
+   ],
+   "acc": {
+    "eyes": "vertical pupil; single elongated scale 'horn' above each eye",
+    "pits": "none (true viper)",
+    "headScales": "small scales",
+    "scales": "strongly keeled",
+    "body": "30-60 cm",
+    "pattern": "dark blotches on sand colour",
+    "habitat": "dry sandy desert",
+    "movement": "sidewinding (v7.06)",
+    "confidence": "medium",
+    "date": "2026-12-14",
+    "refs": [
+     {
+      "t": "Wikipedia: Cerastes cerastes",
+      "u": "https://en.wikipedia.org/wiki/Cerastes_cerastes"
+     }
+    ],
+    "photo": "SnakeList reference photo by Sheelagh Halsey, CC BY",
+    "status": "reviewed"
+   }
   }
  },
  "summary": {
   "total": 4273,
-  "approximate": 4083,
+  "approximate": 4060,
   "no model (fossil)": 169,
-  "reviewed": 21
- }
+  "reviewed": 44,
+  "reviewed_confidence": {
+   "high": 31,
+   "medium": 13
+  }
+ },
+ "acc_about": "v7.06: per reviewed species, 'acc' records what was checked against sources: eyes (pupil, iris, placement), pits, headScales, scales (keeling, rows), body (length, build, tail), pattern, habitat, movement, refs, photo, confidence (high = several sources agree and the render matches; medium = one source or a partial match; low = guesswork). Species not listed are 'approximate'."
 }

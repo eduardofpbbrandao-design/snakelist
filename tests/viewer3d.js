@@ -107,16 +107,24 @@ const waitViewer = (pg) => pg.waitForFunction(() => window.__sp3d && document.qu
     const az2 = await pg.evaluate(() => window.__sp3d.controls.st.az); await pg.waitForTimeout(1500);
     ok('no unexpected spin at rest', Math.abs((await pg.evaluate(() => window.__sp3d.controls.st.az)) - az2) < 1e-6);
     // touch: two synthetic touch pointers pinching apart zoom in; one finger orbits
-    const pinch = await pg.evaluate(() => {
-      const c = document.querySelector('.sp3d-canvas'), r = c.getBoundingClientRect(), s = window.__sp3d, d0 = s.controls.st.d, az0 = s.controls.st.az;
+    const one = await pg.evaluate(() => {
+      const c = document.querySelector('.sp3d-canvas'), r = c.getBoundingClientRect(), s = window.__sp3d, az0 = s.controls.st.az;
       const ev = (type, id, x, y) => c.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: r.left + x, clientY: r.top + y, bubbles: true, isPrimary: id === 11, button: 0 }));
-      ev('pointerdown', 11, 300, 200); ev('pointermove', 11, 360, 200); ev('pointerup', 11, 360, 200);
+      // (v7.06: since G30 a drag moves a target - st.taz - that the camera follows on the clock, so the turn shows a few
+      // frames later, not inside this synchronous call: the drag's target, and the camera after the frames below, are checked)
+      ev('pointerdown', 11, 300, 200); ev('pointermove', 11, 360, 200); const tz = s.controls.st.taz; ev('pointerup', 11, 360, 200);
+      return { az0, tz };
+    });
+    await pg.waitForTimeout(600);
+    const pinch = await pg.evaluate((o) => {
+      const c = document.querySelector('.sp3d-canvas'), r = c.getBoundingClientRect(), s = window.__sp3d, d0 = s.controls.st.d, az0 = o.az0;
+      const ev = (type, id, x, y) => c.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: r.left + x, clientY: r.top + y, bubbles: true, isPrimary: id === 11, button: 0 }));
       const az1 = s.controls.st.az;
       ev('pointerdown', 11, 300, 200); ev('pointerdown', 12, 340, 200);
       for (let k = 1; k <= 10; k++) { ev('pointermove', 11, 300 - k * 10, 200); ev('pointermove', 12, 340 + k * 10, 200); }
       ev('pointerup', 11, 200, 200); ev('pointerup', 12, 440, 200);
-      return { d0, d1: s.controls.st.d, dMin: s.info().dMin, orbited: Math.abs(az1 - az0) > 0.01 };
-    });
+      return { d0, d1: s.controls.st.d, dMin: s.info().dMin, orbited: Math.abs(az1 - az0) > 0.01, target: o.tz != null && Math.abs(o.tz - az0) > 0.01 };
+    }, one);
     ok('one-finger touch orbits', pinch.orbited);
     ok('two-finger pinch zooms (bounded)', pinch.d1 < pinch.d0 && pinch.d1 >= pinch.dMin * 0.999, JSON.stringify(pinch));
 

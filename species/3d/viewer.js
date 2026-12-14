@@ -4439,9 +4439,109 @@ function v705Snake(P, id, raw) {
   return P;
 }
 // ===== end v7.05 SNAKES =====
+// ===== v7.06 ACCURACY (3d-accuracy helper: anatomy checked against sources, after the v7.05 pass) =====
+// Eduardo (11): "I want scientifically accurate 3D snakes, not generic models that simply look like snakes" - "do not add
+// anatomical features that a species does not possess". Catalogue-wide audits of every built profile (pupil, heat pits,
+// keels, horns, hood, pose, scene) against the family/genus facts below, and per-species fixes where a source was checked.
+// Sources are named per entry; data/3d-review.json holds the full references for the species reviewed one by one.
+// - Heat pits: the loreal pit (between eye and nostril) is the defining trait of the pit vipers (Crotalinae); true vipers
+//   (Viperinae), Fea's vipers and every non-viper have none (labial pits of pythons/boas: LABIAL_PITS above, unchanged).
+//   Audit v7.06: one pit viper (Cryptelytrops honsonensis) had no pit; no viperine had one.
+const V706_CROTALINAE = new Set('agkistrodon atropoides bothriechis bothriopsis bothrocophias bothropoides bothrops calloselasma cerrophidion craspedocephalus crotalus cryptelytrops deinagkistrodon garthius gloydius himalayophis hypnale lachesis metlapilcoatlus mixcoatlus ophryacus ovophis parias peltopelor popeia porthidium protobothrops rhinocerophis sistrurus trimeresurus tropidolaemus viridovipera'.split(' '));
+// - Sidewinding (the body lifted in waves, only two or three short parts touching the sand, moving sideways): the three
+//   dune vipers known for it (Cerastes, Peringuey's adder "desert sidewinding adder", the sidewinder Crotalus cerastes).
+//   Every other snake keeps the trail-following lateral undulation (or straight creeping, branch crawling, swimming).
+const V706_SIDEWIND = new Set(['cerastes-cerastes', 'cerastes-vipera', 'cerastes-gasperettii', 'cerastes-boehmei', 'bitis-peringueyi', 'crotalus-cerastes']);
+// - Rectilinear ("caterpillar") creeping: heavy-bodied vipers and boids move in a straight line on their belly scutes
+//   (Lissmann 1950, J. Exp. Biol. 26: 368-379, a boa; Marvi, Bridges & Hu 2013, J. R. Soc. Interface 10: 20130188; Wikipedia
+//   "Puff adder": "rectilinear, using its broad belly scales"). The stoutest models already crept straight (body.ld < 11.5);
+//   these heavy species now do too, the rest keep lateral undulation.
+const V706_RECTI = new Set(['bitis-arietans', 'bitis-gabonica', 'bitis-nasicornis', 'bitis-rhinoceros', 'boa-constrictor', 'boa-imperator', 'python-bivittatus', 'python-molurus', 'python-sebae', 'python-natalensis', 'eunectes-murinus', 'eunectes-notaeus', 'malayopython-reticulatus']);
+// per species: what a checked source says, and what the model now does (src: short reference; data/3d-review.json has links)
+const V706_SPECIES = {
+  // Wikipedia "Azemiops feae": "yellowish eyes with vertical pupils", "dorsal scales smooth rather than keeled like those of
+  // most vipers", "large shields like the colubrids" (was: a round pupil and keeled scales); Reptile Database genus: smooth
+  'azemiops-feae': { src: 'Wikipedia Azemiops feae; Reptile Database Azemiops', fix(P, B, H, S) { H.pupil = 'slit'; H.iris = '#c7a548'; H.irisInner = '#ddc06a'; H.irisDark = 0; S.keel = 0; } },
+  'azemiops-kharini': { src: 'Reptile Database Azemiops (genus: smooth dorsals)', fix(P, B, H, S) { H.pupil = 'slit'; S.keel = 0; } },
+  // Wikipedia "Boomslang": dorsals "very narrow, oblique, strongly keeled"; "the pupil of the very large eye is round" (was smooth)
+  'dispholidus-typus': { src: 'Wikipedia Boomslang', fix(P, B, H, S) { S.keel = 0.8; } },
+  // Wikipedia "Tropidechis": the rough-scaled snake's "mid-body scales have a raised keel" (was smooth)
+  'tropidechis-carinatus': { src: 'Wikipedia Tropidechis', fix(P, B, H, S) { S.keel = 0.75; } },
+  // Wikipedia "Walterinnesia": "rarely rear up or produce a hood"; round pupils; glossy, smooth in front (was: raised with a
+  // spread hood like a true cobra)
+  'walterinnesia-aegyptia': { src: 'Wikipedia Walterinnesia', fix: (P, B) => v706NoHood(P, B) },
+  'walterinnesia-morgani': { src: 'Wikipedia Walterinnesia', fix: (P, B) => v706NoHood(P, B) },
+  // horns only where the species has them (they were missing):
+  // Wikipedia "Rhinoceros viper" (Bitis nasicornis): two or three pairs of long horn-like scales on the tip of the snout
+  'bitis-nasicornis': { src: 'Wikipedia Bitis nasicornis', fix(P, B, H) { H.horns = 'nasal'; H.hornK = 1.9; } },
+  // Wikipedia "Bitis caudalis": "a single, large horn-like scale over each eye"
+  'bitis-caudalis': { src: 'Wikipedia Bitis caudalis', fix(P, B, H) { H.horns = 'supraocular'; } },
+  // Wikipedia "Bitis cornuta": "two to five raised, horn-like scales above each eye" (shown as one tuft)
+  'bitis-cornuta': { src: 'Wikipedia Bitis cornuta', fix(P, B, H) { H.horns = 'supraocular'; H.hornK = 0.8; } },
+  // Wikipedia "Pseudocerastes": horn-like structures above the eyes made of numerous small scales (genus-wide)
+  'pseudocerastes-persicus': { src: 'Wikipedia Pseudocerastes', fix(P, B, H) { H.horns = 'supraocular'; H.hornK = 0.85; } },
+  'pseudocerastes-fieldi': { src: 'Wikipedia Pseudocerastes', fix(P, B, H) { H.horns = 'supraocular'; H.hornK = 0.85; } },
+  'pseudocerastes-urarachnoides': { src: 'Wikipedia Pseudocerastes', fix(P, B, H) { H.horns = 'supraocular'; H.hornK = 0.85; } },
+  // Wikipedia "Atheris ceratophora": "3-5 horn-like superciliary scales above each eye"
+  'atheris-ceratophora': { src: 'Wikipedia Atheris ceratophora', fix(P, B, H) { H.horns = 'supraocular'; } },
+  // Wikipedia "Ophryacus": a single scale over the eye shaped as a long slender spine or a flattened horn
+  'ophryacus-undulatus': { src: 'Wikipedia Ophryacus', fix(P, B, H) { H.horns = 'supraocular'; H.hornK = 1.2; } },
+  'ophryacus-sphenophrys': { src: 'Wikipedia Ophryacus', fix(P, B, H) { H.horns = 'supraocular'; } },
+  'ophryacus-smaragdinus': { src: 'Wikipedia Ophryacus', fix(P, B, H) { H.horns = 'supraocular'; } },
+  // Wikipedia "Vipera latastei": "a 'horn' on the tip of its nose" (small, upturned; smaller than the nose-horned viper's)
+  'vipera-latastei': { src: 'Wikipedia Vipera latastei', fix(P, B, H) { H.horns = 'rostral'; H.hornLen = 0.13; H.hornUp = 1.5; } },
+  // Wikipedia "Rhinoceros ratsnake": "a prominent, distinctive, scaled protrusion on the front of its snout"
+  'gonyosoma-boulengeri': { src: 'Wikipedia Rhinoceros ratsnake', fix(P, B, H) { H.horns = 'rostral'; H.hornLen = 0.2; H.hornUp = 0.55; } },
+  // Wikipedia "Bitis peringueyi": eyes "located on top of the head"; Namib dunes, buries itself in sand (was: eyes on the
+  // sides, rocky arid floor); sidewinds (V706_SIDEWIND)
+  'bitis-peringueyi': { src: 'Wikipedia Bitis peringueyi', fix(P, B, H) { H.eyeA = Math.min(H.eyeA || 60, 34); P.scene = Object.assign({}, P.scene, { kind: 'sand' }); } },
+  // Wikipedia "Eastern green mamba": "primarily arboreal ... seldom settles on the ground"; irises "olive green, becoming
+  // bright green posteriorly", round pupil with "a narrow golden or ochre edge" (was: lying on the ground)
+  'dendroaspis-angusticeps': { src: 'Wikipedia Dendroaspis angusticeps', fix(P, B, H) { v706Branch(P); H.iris = '#6f7d2e'; H.irisInner = '#c9a83a'; H.irisDark = 0; } },
+  // Wikipedia "Western green mamba": a slender, highly arboreal mamba of coastal forest (pose only; iris left as it was)
+  'dendroaspis-viridis': { src: 'Wikipedia Dendroaspis viridis', fix: (P) => v706Branch(P) },
+  // eye colours from the checked sources (they were generic dark or brown discs):
+  // Wikipedia "King cobra": "golden iris and round pupils" (was dark brown)
+  'ophiophagus-hannah': { src: 'Wikipedia King cobra', fix(P, B, H) { H.iris = '#a7832f'; H.irisInner = '#c9a443'; H.irisDark = 0; } },
+  // Wikipedia "Eastern brown snake": "the iris is blackish with a paler yellow-brown or orange ring around the pupil" (was all dark)
+  'pseudonaja-textilis': { src: 'Wikipedia Eastern brown snake', fix(P, B, H) { H.iris = '#231a14'; H.irisInner = '#b8742c'; H.irisDark = 1; } },
+  // Wikipedia "Coastal taipan": eyes "light brown or even hazel" (was a darker copper)
+  'bungarus-caeruleus': { src: 'Wikipedia Common krait (eyes black, pupil indistinguishable in life)', fix(P, B, H) { H.iris = '#0d0c0c'; H.irisInner = '#151313'; H.irisDark = 1; } },
+  'malayopython-reticulatus': { src: 'Wikipedia Reticulated python; SnakeList reference photo (orange iris)', fix(P, B, H) { H.iris = '#b85e1c'; H.irisInner = '#d07a2a'; H.irisDark = 0; } },
+  'micrurus-fulvius': { src: 'Wikipedia Micrurus fulvius; SnakeList reference photo (small black eye)', fix(P, B, H) { H.iris = '#0f0d0d'; H.irisInner = '#181515'; H.irisDark = 1; } },
+  'micrurus-tener': { src: 'Wikipedia Micrurus tener (small black eye)', fix(P, B, H) { H.iris = '#0f0d0d'; H.irisInner = '#181515'; H.irisDark = 1; } },
+  'oxyuranus-scutellatus': { src: 'Wikipedia Coastal taipan', fix(P, B, H) { H.iris = '#8f6a3e'; H.irisInner = '#ad8752'; } },
+  // Wikipedia "Green anaconda": "its eyes and nostrils are located on the top of the head" (they sat on the sides)
+  'eunectes-murinus': { src: 'Wikipedia Green anaconda', fix(P, B, H) { H.eyeA = Math.min(H.eyeA || 60, 44); H.nostrilA = 46; } },
+  // SnakeList account / Wikipedia "Western hognose snake": "an upturned nose scale" - a sharply upturned, keeled rostral in
+  // this species (the generic hognose upturn read as a blunt snout from the side)
+  'heterodon-nasicus': { src: 'Wikipedia Western hognose snake; SnakeList account', fix(P, B, H) { H.upturn = 0.44; H.upLen = Math.max(H.upLen || 0.46, 0.5); } },
+  'dendroaspis-jamesoni': { src: "Wikipedia Jameson's mamba", fix: (P) => v706Branch(P) },
+};
+function v706NoHood(P, B) { delete B.hood; if (P.pose && P.pose.kind === 'raised') P.pose = { kind: 'wave' }; }
+function v706Branch(P) { if (!P.pose || (P.pose.kind !== 'branch' && P.pose.kind !== 'drape')) P.pose = { kind: 'branch', amp: 14, lift: 0.35, liftLen: 4, waves: 1.1 }; }
+function v706Acc(P, id, raw) {
+  if (!P || !id) return P;
+  const g = String(id).split('-')[0], B = (P.body = Object.assign({}, P.body)), H = (P.head = Object.assign({}, P.head)), S = (P.scales = Object.assign({}, P.scales));
+  if (P.pose) P.pose = Object.assign({}, P.pose);
+  const viper = P.plan === 'viper' || P.plan === 'pitviper';
+  // heat pits by subfamily: a loreal pit in every pit viper, none in any other snake
+  if (viper) H.pits = V706_CROTALINAE.has(g) ? 'loreal' : null;
+  else if (H.pits === 'loreal') H.pits = null;
+  if (P.plan !== 'python' && H.pits === 'labial') H.pits = null;
+  // a hood only in the snakes that spread one (cobras: Naja, Ophiophagus, Hemachatus; the shield-nosed Aspidelaps and the
+  // tree cobras Pseudohaje spread theirs too); Walterinnesia rarely does (V706_SPECIES)
+  if (B.hood && !/^(naja|ophiophagus|hemachatus|aspidelaps|pseudohaje)$/.test(g)) v706NoHood(P, B);
+  const sp = V706_SPECIES[id];
+  try { if (sp) sp.fix(P, B, H, S); } catch (e) { console.warn('v706Acc', id, e); }
+  P.loco = V706_SIDEWIND.has(id) ? 'sidewind' : V706_RECTI.has(id) ? 'rectilinear' : P.loco || null; // (rattlesnakes' rattle shake: extras.js, from P.tail.rattle)
+  P.acc = { fixed: !!sp, src: sp ? sp.src : null };
+  return P;
+}
+// ===== end v7.06 ACCURACY =====
 function mountOne(host, opts) {
   const RZ =opts.realism != null ? !!opts.realism : realismOn(); // v6.35: the "3d" preview's realism pass
-  const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = v705Snake(RZ ? realism(P0, opts.id) : P0, opts.id, opts.profile), seed = strSeed(opts.id || P.name || 'snake');
+  const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = v706Acc(v705Snake(RZ ? realism(P0, opts.id) : P0, opts.id, opts.profile), opts.id, opts.profile) /* v7.06 ACCURACY */, seed = strSeed(opts.id || P.name || 'snake');
   { const gH = HEAD_GENUS[String(opts.id || '').split('-')[0]]; if (gH) P.head = Object.assign({}, gH, P.head); } // v5.53
   const reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const reduce = () => reduceMQ.matches;
@@ -4976,10 +5076,10 @@ ${THREE.ShaderChunk.map_fragment.replace('vMapUv', '(vMapUv + slPOff * vec2(1.0,
     const headParts = [], hornM = new THREE.MeshStandardMaterial({ color: P.head.hornColor || P.colors.dorsal, roughness: 0.75 });
     const hornGeo = (r, h) => { const g = new THREE.ConeGeometry(r, h, 14, 4); g.translate(0, h / 2, 0); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / h, k = Math.pow(1 - y, 0.6) / Math.max(1e-3, 1 - y); if (y < 0.999) { p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } } g.computeVertexNormals(); return g; };
     if (H.horns === 'nasal') {
-      for (const sg of [1, -1]) { const x = F.Hl * 0.06, th = sg * 0.32, s = body.surf(x, th), hh = F.W(x) * 0.55; const m = new THREE.Mesh(hornGeo(hh * 0.26, hh), hornM); m.position.copy(s.p).addScaledVector(s.f.U, -hh * 0.12); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), s.f.U.clone().addScaledVector(s.f.T, -0.5).normalize()); m.castShadow = true; snakeGroup.add(m); headParts.push(m); }
+      for (const sg of [1, -1]) { const x = F.Hl * 0.06, th = sg * 0.32, s = body.surf(x, th), hh = F.W(x) * 0.55 * (H.hornK || 1) /* v7.06 ACCURACY: hornK */; const m = new THREE.Mesh(hornGeo(hh * 0.26, hh), hornM); m.position.copy(s.p).addScaledVector(s.f.U, -hh * 0.12); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), s.f.U.clone().addScaledVector(s.f.T, -0.5).normalize()); m.castShadow = true; snakeGroup.add(m); headParts.push(m); }
     }
     if (H.horns === 'supraocular') {
-      for (const sg of [1, -1]) { const x = H.eyeX * F.Hl, th = sg * (body.eyeA - 0.55), s = body.surf(x, th), hh = F.W(x) * 0.42; const m = new THREE.Mesh(hornGeo(hh * 0.3, hh), hornM); m.position.copy(s.p).addScaledVector(s.f.U, -hh * 0.1); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), s.f.U.clone().addScaledVector(s.f.S, sg * 0.45).addScaledVector(s.f.T, 0.25).normalize()); m.castShadow = true; snakeGroup.add(m); headParts.push(m); }
+      for (const sg of [1, -1]) { const x = H.eyeX * F.Hl, th = sg * (body.eyeA - 0.55), s = body.surf(x, th), hh = F.W(x) * 0.42 * (H.hornK || 1) /* v7.06 ACCURACY: hornK */; const m = new THREE.Mesh(hornGeo(hh * 0.3, hh), hornM); m.position.copy(s.p).addScaledVector(s.f.U, -hh * 0.1); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), s.f.U.clone().addScaledVector(s.f.S, sg * 0.45).addScaledVector(s.f.T, 0.25).normalize()); m.castShadow = true; snakeGroup.add(m); headParts.push(m); }
     }
     // v5.62 (model accuracy): the tentacled snake's two soft scaly tentacles on the snout, the single nose horn of the
     // nose-horned viper, and the long flat nasal appendage of the leaf-nosed snakes (Langaha): hornLen in head lengths
@@ -5740,4 +5840,4 @@ export function adultLength(p, page, id) {
   return out(+p.length || 1, 'genus', '', null);
 }
 export function webglAvailable() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
-export const _internals = { v705Snake, PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
+export const _internals = { v705Snake, v706Acc, V706_CROTALINAE, V706_SIDEWIND, V706_RECTI, V706_SPECIES, /* v7.06 ACCURACY */ PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
