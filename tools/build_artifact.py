@@ -785,7 +785,9 @@ CLAUDE_CHECKS = [
     ("b", "var inClaude = !!(", True),
     ("b", "if (a.failed) { factsFail(", False),                         # Following tab facts: the snapshot answers here, so the normal messages
     ("b", "'<li class=\"fp-wait\">' + why + (", False),
-    ("a", ') return;\n  var grid = document.getElementById("grid"); if (!grid) return;', True),  # "Send a photo" button on cards with no photo: snakelist.com only (its form sends online)                # Following tab: Retry button (as on the website)                                  # design preview: species links open snakelist.com           # design preview: species page opens on snakelist.com
+    ("a", ') return;\n  var grid = document.getElementById("grid"); if (!grid) return;', True),
+    ("b", "_DANGER_HTML(id, spPageUrl(c), !!(", True),
+    ("b", ': "species/" + id + ".html", !!(', True),                    # ...and the quick view's "Read why"         # v7.06 Danger to humans "Read why": species pages open on snakelist.com in a new tab  # "Send a photo" button on cards with no photo: snakelist.com only (its form sends online)                # Following tab: Retry button (as on the website)                                  # design preview: species links open snakelist.com           # design preview: species page opens on snakelist.com
 ]
 CHECK = "window.claude && window.claude.use"
 
