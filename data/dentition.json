@@ -1,0 +1,892 @@
+{
+ "about": "v7.06 (3d-bite): how each snake's teeth and fangs are built in the 3D viewer's mouth and See bite. tools/auto_models.py copies the matching rule into every living species' model profile as \"dent\" (type, form, level, rule id). Rules are tried species first, then genus, then family; the first match wins. 'level' says how far the assignment reaches: 'species' = checked for that species, 'genus' = the literature describes the genus as uniform, 'family' = a family-level rule (approximate for any one species). 'form' is what the viewer draws. Nothing here was measured on specimens by SnakeList: it follows the cited reviews and papers.",
+ "types": {
+  "solenoglyphous": "Long hollow front fangs on a short maxilla that rotates: folded back along the roof of the mouth when it is shut, swung forward as it opens. Replacement fangs lie behind each fang. No other teeth on the maxilla.",
+  "proteroglyphous": "Short hollow fangs fixed at the front of the maxilla; a gap (diastema) and, in some, a few small teeth behind them.",
+  "opisthoglyphous": "Ordinary small teeth along the maxilla, and enlarged teeth at its back end - grooved in most, plain (ungrooved) in some - that only reach prey when the mouth is opened wide or the jaws work along it.",
+  "aglyphous": "No fangs: rows of small, sharp, backward-curved teeth that hold prey (maxilla, palatine, pterygoid and dentary; also the premaxilla in pythons).",
+  "special": "An unusual dentition that the four main types do not describe (stiletto snakes, egg-eaters, blind snakes)."
+ },
+ "forms": {
+  "viper": "rotating hollow front fangs with 2 replacement fangs behind each, fang sheath, no other maxillary teeth; palatine + pterygoid rows and dentary row",
+  "atractaspis": "long front fangs that can swing out sideways from the side of the nearly closed mouth (side stab); few other teeth",
+  "elapid": "short fixed front fangs, a gap, then a few small maxillary teeth; palatine + pterygoid rows and dentary row",
+  "elapid-spit": "as elapid, the fang's venom opening small, round and facing forward (spitting cobras)",
+  "elapid-tiny": "as elapid but the fangs greatly reduced (fish-egg-eating sea snakes)",
+  "rear-grooved": "ordinary maxillary teeth, then a pair of enlarged grooved teeth at the back of the maxilla (with a replacement behind each)",
+  "rear-grooved-eye": "as rear-grooved, the enlarged teeth placed further forward, below the eye (boomslang, twig snakes)",
+  "rear-plain": "ordinary maxillary teeth, a short gap, then enlarged ungrooved teeth at the back of the maxilla",
+  "python": "many long backward-curved teeth on premaxilla, maxilla, palatine, pterygoid and dentary; no fangs",
+  "python-long": "as python, the front teeth much longer (tree pythons that catch birds)",
+  "boa": "many backward-curved teeth on maxilla, palatine, pterygoid and dentary, none on the premaxilla; no fangs",
+  "boa-long": "as boa, the front teeth much longer (tree boas that catch birds)",
+  "colubrid": "rows of small backward-curved teeth on maxilla, palatine, pterygoid and dentary; no fangs",
+  "basal": "a small mouth with few small teeth (burrowing pipe snakes and shieldtails); no fangs - approximate",
+  "pareid": "small teeth, more of them on the right half of the lower jaw than the left (snail-eaters)",
+  "egg": "a few tiny teeth only, at the back of the jaws; no fangs",
+  "typhlopid": "a few teeth on the upper jaw (maxilla) only; the lower jaw has no teeth",
+  "leptotyphlopid": "a few teeth on the lower jaw (dentary) only; the upper jaw has no teeth",
+  "anomalepidid": "very few teeth on both the maxilla and the dentary"
+ },
+ "refs": {
+  "jackson2003": {
+   "cite": "Jackson, K. (2003). The evolution of venom-delivery systems in snakes. Zoological Journal of the Linnean Society 137: 337-354.",
+   "url": "https://doi.org/10.1046/j.1096-3642.2003.00052.x"
+  },
+  "vonk2008": {
+   "cite": "Vonk, F.J. et al. (2008). Evolutionary origin and development of snake fangs. Nature 454: 630-633.",
+   "url": "https://doi.org/10.1038/nature07178"
+  },
+  "kardong1979": {
+   "cite": "Kardong, K.V. (1979). 'Protovipers' and the evolution of snake fangs. Evolution 33: 433-443.",
+   "url": "https://doi.org/10.1111/j.1558-5646.1979.tb04696.x"
+  },
+  "kardong1980": {
+   "cite": "Kardong, K.V. (1980). Evolutionary patterns in advanced snakes. American Zoologist 20: 269-282.",
+   "url": "https://public.wsu.edu/~kkardong/Web%20of%20KVK_06b/Publications/Evolutionary_patternsAdvSN80.pdf"
+  },
+  "durso2013": {
+   "cite": "Durso, A.M. (2013). Basics of snake fangs. Life is Short, but Snakes are Long (review blog, citing Bauchot 2006 and Shea et al. 1993).",
+   "url": "https://snakesarelong.blogspot.com/2013/09/basics-of-snake-fangs.html"
+  },
+  "bogert1943": {
+   "cite": "Bogert, C.M. (1943). Dentitional phenomena in cobras and other elapids, with notes on adaptive modifications of fangs. Bulletin of the AMNH 81: 285-360.",
+   "url": ""
+  },
+  "wuster1992": {
+   "cite": "Wuster, W. & Thorpe, R.S. (1992). Dentitional phenomena in cobras revisited: spitting and fang structure in the Asiatic species of Naja. Herpetologica 48: 424-434.",
+   "url": ""
+  },
+  "young2004": {
+   "cite": "Young, B.A., Dunlap, K., Koenig, K. & Singer, M. (2004). The buccal buckle: the functional morphology of venom spitting in cobras. Journal of Experimental Biology 207: 3483-3494.",
+   "url": "https://doi.org/10.1242/jeb.01170"
+  },
+  "kardong1998": {
+   "cite": "Kardong, K.V. & Bels, V.L. (1998). Rattlesnake strike behavior: kinematics. Journal of Experimental Biology 201: 837-850.",
+   "url": "https://doi.org/10.1242/jeb.201.6.837"
+  },
+  "cundall2002": {
+   "cite": "Cundall, D. (2002). Envenomation strategies, head form, and feeding ecology in vipers. In Schuett et al. (eds), Biology of the Vipers: 149-162.",
+   "url": ""
+  },
+  "deufel2003": {
+   "cite": "Deufel, A. & Cundall, D. (2003). Feeding in Atractaspis (Serpentes: Atractaspididae): a study in conflicting functional constraints. Zoology 106: 43-61.",
+   "url": "https://doi.org/10.1078/0944-2006-00088"
+  },
+  "portillo2019": {
+   "cite": "Portillo, F. et al. (2019). Evolutionary history of burrowing asps (Lamprophiidae: Atractaspidinae) with emphasis on fang evolution and prey selection. PLoS ONE 14: e0214889.",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6469773/"
+  },
+  "weinstein2011": {
+   "cite": "Weinstein, S.A., Warrell, D.A., White, J. & Keyler, D.E. (2011). 'Venomous' Bites from 'Non-Venomous' Snakes. Elsevier.",
+   "url": ""
+  },
+  "kley2001": {
+   "cite": "Kley, N.J. (2001). Prey transport mechanisms in blindsnakes and the evolution of unilateral feeding systems in snakes. American Zoologist 41: 1321-1337.",
+   "url": "https://doi.org/10.1093/icb/41.6.1321"
+  },
+  "kley1999": {
+   "cite": "Kley, N.J. & Brainerd, E.L. (1999). Feeding by mandibular raking in a snake. Nature 402: 369-370.",
+   "url": "https://doi.org/10.1038/46460"
+  },
+  "gans1952": {
+   "cite": "Gans, C. (1952). The functional morphology of the egg-eating adaptations in the snake genus Dasypeltis. Zoologica 37: 209-244.",
+   "url": ""
+  },
+  "hoso2007": {
+   "cite": "Hoso, M., Asami, T. & Hori, M. (2007). Right-handed snakes: convergent evolution of asymmetry for functional specialization. Biology Letters 3: 169-172.",
+   "url": "https://doi.org/10.1098/rsbl.2006.0600"
+  },
+  "frazzetta1966": {
+   "cite": "Frazzetta, T.H. (1966). Studies on the morphology and function of the skull in the Boidae (Serpentes). Part II. Morphology and function of the jaw apparatus in Python sebae and Python molurus. Journal of Morphology 118: 217-296.",
+   "url": "https://doi.org/10.1002/jmor.1051180206"
+  },
+  "cundall2000": {
+   "cite": "Cundall, D. & Greene, H.W. (2000). Feeding in snakes. In Schwenk (ed.), Feeding: Form, Function and Evolution in Tetrapod Vertebrates: 293-333.",
+   "url": ""
+  },
+  "kluge1993": {
+   "cite": "Kluge, A.G. (1993). Aspidites and the phylogeny of pythonine snakes. Records of the Australian Museum, Suppl. 19.",
+   "url": ""
+  },
+  "li2005": {
+   "cite": "Li, M., Fry, B.G. & Kini, R.M. (2005). Eggs-only diet: its implications for the toxin profile changes and ecology of the marbled sea snake (Aipysurus eydouxii). Journal of Molecular Evolution 60: 81-89.",
+   "url": "https://doi.org/10.1007/s00239-004-0138-0"
+  },
+  "fry2008": {
+   "cite": "Fry, B.G. et al. (2008). Evolution of an arsenal: structural and functional diversification of the venom system in the advanced snakes (Caenophidia). Molecular & Cellular Proteomics 7: 215-246.",
+   "url": "https://doi.org/10.1074/mcp.M700094-MCP200"
+  },
+  "young2007": {
+   "cite": "Young, B.A. & Kardong, K.V. (2007). Mechanisms controlling venom expulsion in the western diamondback rattlesnake, Crotalus atrox. Journal of Experimental Zoology 307A: 18-27.",
+   "url": "https://doi.org/10.1002/jez.a.341"
+  }
+ },
+ "family": {
+  "Viperidae": {
+   "type": "solenoglyphous",
+   "form": "viper",
+   "refs": [
+    "jackson2003",
+    "kardong1979",
+    "durso2013",
+    "kardong1998",
+    "cundall2002",
+    "vonk2008"
+   ],
+   "note": "All vipers and pit vipers: rotating front fangs on a short maxilla, replacement fangs behind (Durso: 'usually at least two fangs on each maxilla'), no other maxillary teeth. Fang length per species/genus where documented (head.fangMm); otherwise a family share of the head length."
+  },
+  "Elapidae": {
+   "type": "proteroglyphous",
+   "form": "elapid",
+   "refs": [
+    "jackson2003",
+    "bogert1943",
+    "durso2013",
+    "fry2008",
+    "vonk2008"
+   ],
+   "note": "Cobras, mambas, kraits, taipans, coral snakes, Australian elapids, sea kraits and sea snakes: short fixed front fangs. The number of small teeth behind the fang varies by genus (0 to several); the viewer draws a short row after a gap for all - not checked genus by genus."
+  },
+  "Pythonidae": {
+   "type": "aglyphous",
+   "form": "python",
+   "refs": [
+    "frazzetta1966",
+    "kluge1993",
+    "cundall2000"
+   ],
+   "note": "No fangs. Pythons keep teeth on the premaxilla (boas do not), and long, sharply recurved teeth on maxilla, palatine, pterygoid and dentary."
+  },
+  "Boidae": {
+   "type": "aglyphous",
+   "form": "boa",
+   "refs": [
+    "frazzetta1966",
+    "cundall2000"
+   ],
+   "note": "No fangs and no premaxillary teeth; many recurved teeth on maxilla, palatine, pterygoid and dentary. Includes the sand boas (Erycinae), with smaller teeth - not modelled separately."
+  },
+  "Loxocemidae": {
+   "type": "aglyphous",
+   "form": "boa",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "No fangs (approximate: drawn like a boa)."
+  },
+  "Xenopeltidae": {
+   "type": "aglyphous",
+   "form": "boa",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "No fangs (approximate: drawn like a boa)."
+  },
+  "Bolyeriidae": {
+   "type": "aglyphous",
+   "form": "boa",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "No fangs. Casarea has a maxilla divided by a joint (a unique 'hinged' maxilla) - not modelled."
+  },
+  "Tropidophiidae": {
+   "type": "aglyphous",
+   "form": "boa",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "No fangs (approximate)."
+  },
+  "Acrochordidae": {
+   "type": "aglyphous",
+   "form": "colubrid",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "No fangs; many small teeth (approximate)."
+  },
+  "Colubridae": {
+   "type": "aglyphous",
+   "form": "colubrid",
+   "refs": [
+    "jackson2003",
+    "cundall2000",
+    "vonk2008"
+   ],
+   "note": "Family default: no fangs, rows of small recurved teeth. Many colubrid genera are rear-fanged: those are listed one by one under 'genus'. A genus not listed gets this default (approximate)."
+  },
+  "Dipsadidae": {
+   "type": "aglyphous",
+   "form": "colubrid",
+   "refs": [
+    "jackson2003"
+   ],
+   "note": "Default; rear-fanged genera are listed under 'genus'."
+  },
+  "Lamprophiidae": {
+   "type": "aglyphous",
+   "form": "colubrid",
+   "refs": [
+    "jackson2003"
+   ],
+   "note": "House snakes and relatives: default, no fangs (approximate)."
+  },
+  "Pseudoxyrhophiidae": {
+   "type": "aglyphous",
+   "form": "colubrid",
+   "refs": [
+    "jackson2003"
+   ],
+   "note": "Default; the rear-fanged Madagascan genera are listed under 'genus' (approximate)."
+  },
+  "Prosymnidae": {
+   "type": "aglyphous",
+   "form": "colubrid",
+   "refs": [
+    "jackson2003"
+   ],
+   "note": "Default (approximate); Prosymna's enlarged, blade-like rear teeth (egg slitting) are not modelled."
+  },
+  "Pseudaspididae": {
+   "type": "aglyphous",
+   "form": "colubrid",
+   "refs": [
+    "jackson2003"
+   ],
+   "note": "Default (approximate)."
+  },
+  "Xenodermidae": {
+   "type": "aglyphous",
+   "form": "colubrid",
+   "refs": [
+    "jackson2003"
+   ],
+   "note": "Default (approximate)."
+  },
+  "Psammophiidae": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "jackson2003",
+    "weinstein2011"
+   ],
+   "note": "Sand snakes and relatives: enlarged grooved teeth at the back of the maxilla."
+  },
+  "Homalopsidae": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "jackson2003",
+    "weinstein2011"
+   ],
+   "note": "Mud snakes and mangrove snakes: enlarged grooved rear maxillary teeth."
+  },
+  "Atractaspididae": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "portillo2019",
+    "jackson2003"
+   ],
+   "note": "The aparallactines (centipede-eaters and relatives) are rear-fanged; Atractaspis and Homoroselaps (front fangs) are listed under 'genus'."
+  },
+  "Pareidae": {
+   "type": "aglyphous",
+   "form": "pareid",
+   "refs": [
+    "hoso2007"
+   ],
+   "note": "Snail-eaters: no fangs; more teeth on the right half of the lower jaw (Hoso et al. 2007), for pulling dextral snails from their shells."
+  },
+  "Uropeltidae": {
+   "type": "aglyphous",
+   "form": "basal",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "Shieldtails: small mouth, few small teeth (approximate - details not checked)."
+  },
+  "Cylindrophiidae": {
+   "type": "aglyphous",
+   "form": "basal",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "Asian pipe snakes: approximate."
+  },
+  "Aniliidae": {
+   "type": "aglyphous",
+   "form": "basal",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "Coral pipe snake: approximate."
+  },
+  "Anomochilidae": {
+   "type": "aglyphous",
+   "form": "basal",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "Approximate."
+  },
+  "Xenophidiidae": {
+   "type": "aglyphous",
+   "form": "basal",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "Approximate."
+  },
+  "Typhlopidae": {
+   "type": "special",
+   "form": "typhlopid",
+   "refs": [
+    "kley2001"
+   ],
+   "note": "Blind snakes: teeth on the upper jaw (maxilla) only, the lower jaw toothless; they rake small prey (ant and termite larvae) in with quick movements of the maxillae - no strike."
+  },
+  "Gerrhopilidae": {
+   "type": "special",
+   "form": "typhlopid",
+   "refs": [
+    "kley2001"
+   ],
+   "note": "Typhlopoid blind snakes: maxillary teeth only (as Typhlopidae; approximate)."
+  },
+  "Xenotyphlopidae": {
+   "type": "special",
+   "form": "typhlopid",
+   "refs": [
+    "kley2001"
+   ],
+   "note": "As Typhlopidae (approximate)."
+  },
+  "Leptotyphlopidae": {
+   "type": "special",
+   "form": "leptotyphlopid",
+   "refs": [
+    "kley1999",
+    "kley2001"
+   ],
+   "note": "Thread snakes: teeth on the lower jaw (dentary) only, the upper jaw toothless; prey is raked in by quick flexing of the lower jaw ('mandibular raking', Kley & Brainerd 1999)."
+  },
+  "Anomalepididae": {
+   "type": "special",
+   "form": "anomalepidid",
+   "refs": [
+    "kley2001"
+   ],
+   "note": "Dawn blind snakes: very few teeth, on both the maxilla and the dentary (approximate)."
+  }
+ },
+ "genus": {
+  "atractaspis": {
+   "type": "solenoglyphous",
+   "form": "atractaspis",
+   "refs": [
+    "deufel2003",
+    "durso2013",
+    "portillo2019"
+   ],
+   "note": "Stiletto snakes (burrowing asps): long front fangs on a rotating maxilla, which can be swung out sideways from the side of the closed mouth; the snake stabs backwards with one fang - 'strike beside and behind them with their mouth closed' (Durso 2013), an adaptation to narrow burrows (Deufel & Cundall 2003)."
+  },
+  "homoroselaps": {
+   "type": "proteroglyphous",
+   "form": "elapid",
+   "refs": [
+    "portillo2019"
+   ],
+   "note": "Harlequin snakes: front fangs (Portillo et al. 2019), more elapid-like than Atractaspis' - drawn as fixed front fangs (approximate)."
+  },
+  "dispholidus": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved-eye",
+   "refs": [
+    "jackson2003",
+    "durso2013",
+    "weinstein2011"
+   ],
+   "note": "Boomslang: large grooved rear fangs set comparatively far forward, below the eye ('rear fangs situated comparatively close to the front of the mouth', Durso 2013), which lets it envenomate with a smaller gape than most rear-fanged snakes."
+  },
+  "thelotornis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved-eye",
+   "refs": [
+    "durso2013",
+    "weinstein2011"
+   ],
+   "note": "Twig snakes: as the boomslang, rear fangs comparatively far forward."
+  },
+  "boiga": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "jackson2003",
+    "weinstein2011"
+   ],
+   "note": "Cat snakes: enlarged grooved rear maxillary teeth; they chew to work them in."
+  },
+  "ahaetulla": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Vine snakes: grooved rear fangs."
+  },
+  "oxybelis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Vine snakes: grooved rear fangs."
+  },
+  "philodryas": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Grooved rear fangs."
+  },
+  "malpolon": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Montpellier snakes: grooved rear fangs (Psammophiidae)."
+  },
+  "psammophis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Sand snakes: grooved rear fangs."
+  },
+  "rhamphiophis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Beaked snakes: grooved rear fangs."
+  },
+  "telescopus": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Tiger snakes (Old World cat snakes): grooved rear fangs."
+  },
+  "crotaphopeltis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Herald snakes: grooved rear fangs."
+  },
+  "dipsadoboa": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Grooved rear fangs (approximate)."
+  },
+  "chrysopelea": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Flying snakes: small grooved rear fangs."
+  },
+  "dryophiops": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Approximate."
+  },
+  "langaha": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Leaf-nosed snakes: grooved rear fangs."
+  },
+  "ithycyphus": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Approximate."
+  },
+  "madagascarophis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Madagascar cat-eyed snakes (approximate)."
+  },
+  "leptodeira": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Cat-eyed snakes: grooved rear fangs."
+  },
+  "imantodes": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Blunt-headed tree snakes: grooved rear teeth."
+  },
+  "trimorphodon": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Lyre snakes: grooved rear fangs."
+  },
+  "hypsiglena": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Night snakes: enlarged rear teeth (approximate)."
+  },
+  "tantilla": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Black-headed snakes: small grooved rear teeth."
+  },
+  "coniophanes": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Approximate."
+  },
+  "conophis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Road guarders: grooved rear fangs."
+  },
+  "tachymenis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Approximate."
+  },
+  "thamnodynastes": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Approximate."
+  },
+  "clelia": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Mussuranas: grooved rear fangs."
+  },
+  "oxyrhopus": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "False coral snakes: grooved rear teeth (approximate)."
+  },
+  "pseudoboa": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Approximate."
+  },
+  "cerberus": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Dog-faced water snakes (Homalopsidae)."
+  },
+  "homalopsis": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Homalopsidae."
+  },
+  "erpeton": {
+   "type": "opisthoglyphous",
+   "form": "rear-grooved",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Tentacled snake (Homalopsidae)."
+  },
+  "heterodon": {
+   "type": "opisthoglyphous",
+   "form": "rear-plain",
+   "refs": [
+    "weinstein2011",
+    "jackson2003"
+   ],
+   "note": "Hognose snakes: enlarged but ungrooved rear maxillary teeth, used on toads."
+  },
+  "xenodon": {
+   "type": "opisthoglyphous",
+   "form": "rear-plain",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Enlarged ungrooved rear teeth (toad-eaters)."
+  },
+  "leioheterodon": {
+   "type": "opisthoglyphous",
+   "form": "rear-plain",
+   "refs": [
+    "weinstein2011"
+   ],
+   "note": "Madagascan hognose snakes: enlarged rear teeth (approximate)."
+  },
+  "rhabdophis": {
+   "type": "opisthoglyphous",
+   "form": "rear-plain",
+   "refs": [
+    "weinstein2011",
+    "jackson2003"
+   ],
+   "note": "Keelbacks (yamakagashi, red-necked keelback): enlarged ungrooved teeth at the back of the maxilla behind a short gap, with a Duvernoy's gland - bites have been fatal to people."
+  },
+  "dasypeltis": {
+   "type": "special",
+   "form": "egg",
+   "refs": [
+    "gans1952"
+   ],
+   "note": "Egg-eaters: teeth few and tiny (Gans 1952); eggs are swallowed whole and slit by spines on the neck vertebrae, not by teeth."
+  },
+  "dendroaspis": {
+   "type": "proteroglyphous",
+   "form": "elapid",
+   "refs": [
+    "durso2013",
+    "bogert1943"
+   ],
+   "note": "Mambas: fangs at the front of the maxilla, which is partly movable (Durso 2013). The number of small teeth behind the fang was not verified here; drawn with the elapid default."
+  },
+  "emydocephalus": {
+   "type": "proteroglyphous",
+   "form": "elapid-tiny",
+   "refs": [
+    "durso2013",
+    "li2005"
+   ],
+   "note": "Turtle-headed sea snakes eat only fish eggs; their fangs and venom system are greatly reduced (Durso 2013)."
+  },
+  "hemachatus": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "bogert1943",
+    "young2004"
+   ],
+   "note": "Rinkhals: a spitting elapid - the fang's venom opening is small, round and faces forward."
+  },
+  "morelia": {
+   "type": "aglyphous",
+   "form": "python",
+   "refs": [
+    "frazzetta1966"
+   ],
+   "note": "Carpet and tree pythons: no fangs, premaxillary teeth present."
+  },
+  "corallus": {
+   "type": "aglyphous",
+   "form": "boa-long",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "Tree boas: very long front teeth (they catch birds and bats)."
+  }
+ },
+ "species": {
+  "crotalus-atrox": {
+   "type": "solenoglyphous",
+   "form": "viper",
+   "refs": [
+    "young2007",
+    "kardong1998",
+    "jackson2003"
+   ],
+   "note": "Western diamondback: rotating hollow front fangs (fang length 10 mm in the model, the project's documented adult size); its venom delivery through the fangs was studied by Young & Kardong (2007)."
+  },
+  "morelia-viridis": {
+   "type": "aglyphous",
+   "form": "python-long",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "Green tree python: no fangs; the front teeth are very long (bird-catching tree pythons)."
+  },
+  "morelia-azurea": {
+   "type": "aglyphous",
+   "form": "python-long",
+   "refs": [
+    "cundall2000"
+   ],
+   "note": "As the green tree python."
+  },
+  "aipysurus-eydouxii": {
+   "type": "proteroglyphous",
+   "form": "elapid-tiny",
+   "refs": [
+    "li2005"
+   ],
+   "note": "Marbled sea snake: eats only fish eggs; its venom toxin genes have degenerated (Li et al. 2005). Fangs drawn reduced (approximate)."
+  },
+  "naja-nigricollis": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "bogert1943",
+    "young2004"
+   ],
+   "note": "Spitting cobra."
+  },
+  "naja-mossambica": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "bogert1943",
+    "young2004"
+   ],
+   "note": "Spitting cobra."
+  },
+  "naja-pallida": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "bogert1943"
+   ],
+   "note": "Spitting cobra."
+  },
+  "naja-katiensis": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "bogert1943"
+   ],
+   "note": "Spitting cobra."
+  },
+  "naja-nubiae": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "bogert1943"
+   ],
+   "note": "Spitting cobra."
+  },
+  "naja-ashei": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "bogert1943"
+   ],
+   "note": "Spitting cobra."
+  },
+  "naja-nigricincta": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "bogert1943"
+   ],
+   "note": "Spitting cobra."
+  },
+  "naja-sputatrix": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "wuster1992"
+   ],
+   "note": "Asian spitting cobra (Wuster & Thorpe 1992)."
+  },
+  "naja-siamensis": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "wuster1992"
+   ],
+   "note": "Asian spitting cobra."
+  },
+  "naja-sumatrana": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "wuster1992"
+   ],
+   "note": "Asian spitting cobra."
+  },
+  "naja-philippinensis": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "wuster1992"
+   ],
+   "note": "Asian spitting cobra."
+  },
+  "naja-samarensis": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "wuster1992"
+   ],
+   "note": "Asian spitting cobra."
+  },
+  "naja-mandalayensis": {
+   "type": "proteroglyphous",
+   "form": "elapid-spit",
+   "refs": [
+    "wuster1992"
+   ],
+   "note": "Asian spitting cobra."
+  }
+ }
+}
