@@ -1211,3 +1211,16 @@ Eduardo: "I WANT SCIENTIFICALLY ACCURATE 3D SNAKES, NOT GENERIC MODELS THAT SIMP
 - ACC706-8 rectilinear creeping for 13 heavy species; idle rattle for rattlesnakes only - TESTED - NOT DEPLOYED (sheet 10)
 - ACC706-9 "one-finger touch orbits" failure in tests/viewer3d.js: viewer was correct (real touch on 390 px rotates, no scroll; sheet 12), test read the angle before the camera followed - test fixed - TESTED - NOT DEPLOYED
 - ACC706-10 review table: 44 species reviewed one by one (was 21) with an accuracy record (eyes, pits, head scales, scales, body, pattern, habitat, movement, refs, confidence); the other ~4,060 living species remain "approximate" - TESTED - NOT DEPLOYED
+
+## 14 Dec - v7.06 helper `cabin2`: Christmas Cabin round 2 (worktree branch, not merged, not live)
+| ID | Request (Eduardo) | Status | Evidence |
+|---|---|---|---|
+| V706C-1 | Cosy premium cabin like a winter-festival game lobby: stylized, warm, playful; NOT clay, NOT photoreal, no copied assets/names | TESTED - NOT DEPLOYED - clearly better, honestly NOT yet full game-lobby level (no real bloom, tree/fire models unchanged, only software rendering tested) | docs/quality/cabin2-v706.md |
+| V706C-2 | Walls too orange and stripy | TESTED - NOT DEPLOYED: new less-saturated log texture (grain, knots, checks), end rings, chinking, per-log tint, lighter ceiling | docs/evidence/cabin2-v706/desktop-1366-a.jpg (wall) |
+| V706C-3 | Presents: festive papers, no tartan/cream | TESTED - NOT DEPLOYED: 12 festive colours x dots/stars/flakes/candy/zigzag/stripes/scales/snakes | desktop-1366-b.jpg (presents) |
+| V706C-4 | Armchair/sofa with blankets + cushions, rug, mantel candles, reading lamp, door wreath, snow on roof/sills, warm window light, distant pines, snowfall | TESTED - NOT DEPLOYED | desktop-1366-a/b.jpg, real-page-*.jpg |
+| V706C-5 | Gold star as default topper (owned toppers kept), gentle twinkle | TESTED - NOT DEPLOYED: free "Gold tree star"; only unchosen/old-default toppers migrate; twinkle loop bug fixed | desktop-1366-a.jpg (star) |
+| V706C-6 | Snake curled on a cushion by the fire; fabric Santa hat like the logo's, never cel shaded, never covering the face; head turn + tongue flick | TESTED - NOT DEPLOYED | desktop-1366-b.jpg (snakehead), real-page-phone-390.jpg |
+| V706C-7 | Lighting polish (fire flicker, moonlight, glow, no muddy darks) | TESTED - NOT DEPLOYED (glow sprites, not real bloom; star close-up ceiling still darkish) | all sheets |
+| V706C-8 | Entrance must not stall: outside shown at once with progress, room prepared in slices | TESTED - NOT DEPLOYED: first picture 4.6-6.1 s (phone), 5.5 s (desktop, was 27.5 s); longest task desktop 8.0 -> 3.2 s; programs constant in the walk. Trade-off: walk can start later on an idle machine; one-off desktop first-walk-frame hitch remains | docs/quality/cabin2-v706.md (performance) |
+| V706C-9 | Tests | cabin-v698 22/0, cabin-3d 72/0, cabin-v672 69/0, xmas-v699 20/0, xmas-h12-h15 22/0, signin-advent 16/0, christmas-r4 passed | tests/ |
