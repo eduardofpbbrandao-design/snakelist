@@ -56,6 +56,61 @@ SEEMORE_CSS = (
 from ds_scope import DS_HEAD  # (in tools/ds_scope.py: build_regions.py uses it too)
 # the words that change with the preview: both are in the page, one is shown (.ds-o = today's, .ds-n = the new one)
 DS_WORDS_CSS = ".ds-n{display:none}html.sl-pv-design .ds-n{display:inline}html.sl-pv-design .ds-o{display:none}\n"
+
+# ==== v7.06 pages2: Fraunces really loads on the generated pages ======================================================
+# The pages' CSS asked for "Fraunces, Georgia" but nothing loaded Fraunces (only the design preview did), so visitors saw
+# Georgia (Liberation Serif / Noto Serif on Linux / Android). Now it is self-hosted next to sp.css (species/fonts/, SIL Open
+# Font License 1.1 - species/fonts/OFL.txt; Google Fonts' latin and latin-ext subsets, the roman instanced to weights
+# 500-700 with fontTools, optical size axis kept), requested by the CSS (preloads: see FONT_PRELOAD) and swapped in with
+# font-display:swap. The italic (only the 16px "fact" line under a species' name) is font-display:optional: a late swap
+# there re-wrapped a 3-line paragraph to 2 lines and moved the whole page (CLS 0.13 on a throttled desktop load). "Fraunces Fallback" / "Fraunces Fallback T" are Georgia and Times New Roman (Liberation Serif) scaled
+# to Fraunces' width and line metrics (size-adjust from measured text widths and capsize's Georgia / Times metrics;
+# ascent 0.978 em, descent 0.255 em), so the swap does not move the text. fr_stack() puts them into every font stack.
+_FR_LATIN = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,"
+             "U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")
+_FR_EXT = ("U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,"
+           "U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF")
+
+
+def _fr_fallback(fam, local, style, weight, size):
+    return ('@font-face{font-family:"%s";src:%s;font-style:%s;font-weight:%s;size-adjust:%.1f%%;ascent-override:%.1f%%;'
+            'descent-override:%.1f%%;line-gap-override:0%%}\n' % (fam, ",".join('local("%s")' % x for x in local), style, weight,
+                                                                 size * 100, 97.8 / size, 25.5 / size))
+
+
+FONT_CSS = ("/* v7.06 pages2: Fraunces, self-hosted (SIL OFL 1.1, fonts/OFL.txt), with metric-matched fallbacks */\n"
+            '@font-face{font-family:Fraunces;font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fraunces-latin.woff2) format("woff2");unicode-range:%s}\n'
+            '@font-face{font-family:Fraunces;font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:%s}\n'
+            '@font-face{font-family:Fraunces;font-style:italic;font-weight:400;font-display:optional;src:url(fonts/fraunces-italic-latin.woff2) format("woff2");unicode-range:%s}\n'
+            '@font-face{font-family:Fraunces;font-style:italic;font-weight:400;font-display:optional;src:url(fonts/fraunces-italic-latin-ext.woff2) format("woff2");unicode-range:%s}\n'
+            % (_FR_LATIN, _FR_EXT, _FR_LATIN, _FR_EXT)
+            + _fr_fallback("Fraunces Fallback", ["Georgia Bold", "Georgia-Bold"], "normal", "600 900", 0.951)
+            + _fr_fallback("Fraunces Fallback", ["Georgia", "Georgia-Regular"], "normal", "100 599", 1.073)
+            + _fr_fallback("Fraunces Fallback", ["Georgia Italic", "Georgia-Italic"], "italic", "100 900", 0.988)
+            + _fr_fallback("Fraunces Fallback T", ["Times New Roman Bold", "TimesNewRomanPS-BoldMT", "Liberation Serif Bold", "LiberationSerif-Bold"], "normal", "600 900", 1.14)
+            + _fr_fallback("Fraunces Fallback T", ["Times New Roman", "TimesNewRomanPSMT", "Liberation Serif", "LiberationSerif"], "normal", "100 599", 1.178)
+            + _fr_fallback("Fraunces Fallback T", ["Times New Roman Italic", "TimesNewRomanPS-ItalicMT", "Liberation Serif Italic", "LiberationSerif-Italic"], "italic", "100 900", 1.10))
+
+
+def fr_stack(css):
+    """every heading font stack becomes Fraunces + the metric-matched fallbacks + Georgia: 'Fraunces,Georgia' stacks, and
+    the older 'Georgia,serif' ones (sp.css's generic h1/h2 and the country, family, genus and region pages used Georgia
+    outside the design preview because Fraunces was never loaded - now it is, so they use the same heading face)"""
+    css = css.replace("Fraunces,Georgia", "\0FR\0")
+    css = re.sub(r"(font(?:-family)?:[^;{}]*?)\bGeorgia\b", "\\1\0FR\0", css)
+    return css.replace("\0FR\0", 'Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia')
+
+
+# Font preloads. Measured on a throttled phone / desktop (150 ms, 1.6 Mbps, 4x CPU; docs/quality/pages2-v706.md):
+# preloading the roman (60 KB) + italic made first paint 400-500 ms later than before, because the fonts took the
+# bandwidth the HTML and CSS needed. The roman therefore is NOT preloaded: it is requested with the CSS and swapped in
+# over the metric-matched fallback (FCP back to the old value, CLS 0.001-0.008 on country pages). Species pages preload
+# only the small italic (42 KB, the "fact" line under the name): without it that paragraph sometimes re-wrapped
+# (CLS 0.027 on 2 of 5 boomslang phone loads); with it CLS 0.006 on every load, for about +180 ms first paint.
+FONT_PRELOAD = ''
+FONT_PRELOAD_UP = ''
+FONT_PRELOAD_SP = '<link rel="preload" href="fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>'
+# ==== v7.06 pages2 end ================================================================================================
 # country pages: "Harmless" in the Venom & danger menu, and the Go to another country box (the preview's wording and look)
 DS_PAGE_JS = (r"""(function(){if(!document.documentElement.classList.contains('sl-pv-design'))return;"""
               r"""[].forEach.call(document.querySelectorAll('#cy-v option[value=hl]'),function(o){o.textContent=o.textContent.replace(/^Harmless/,'Low risk')});"""
@@ -278,12 +333,23 @@ def app_json(i):
     return _APPJ[i]
 
 
+def dg_cat(c):
+    """v7.06 pages2: ONE source of truth for danger to people - the species' data/danger.json category ('medical', 'injury',
+    'low', 'unknown'; fossils 'extinct'), the same data the app's Danger to humans filter reads (#danger-data)"""
+    d = danger_of_id(c["id"])
+    return (d or {}).get("cat") or ("extinct" if c.get("fossil") else "unknown")
+
+
+DG_LABEL = {"medical": "Medically significant venom", "injury": "Can cause injury", "low": "Generally low risk",
+            "unknown": "Insufficient information", "extinct": "Extinct"}
+DG_CHIP = {"medical": "chip-dg-medical", "injury": "chip-dg-injury", "low": "chip-dg-low", "unknown": "chip-dg-unknown"}
+
+
 def harm_of(c):
-    """the app's harmOf() over #harm-data: 'harmful', 'harmless' (its "Low risk" chip) or '' (not documented:
-    mildly venomous rear-fanged snakes)"""
-    H_ = app_json("harm-data")["harmful"]
-    if (c["venom"] and c["family"] in H_["venomousFamilies"]) or c["genus"] in H_["genera"] or c["id"] in H_["species"]: return "harmful"
-    return "harmless" if not c["venom"] else ""
+    """older callers' three-way split, now derived from data/danger.json (v7.06 pages2): 'harmful' = Medically significant
+    venom or Can cause injury, 'harmless' = Generally low risk, '' = Insufficient information (or a fossil)"""
+    k = dg_cat(c)
+    return "harmful" if k in ("medical", "injury") else "harmless" if k == "low" else ""
 
 
 def constriction_of(c):
@@ -295,18 +361,16 @@ def constriction_of(c):
 
 
 def venom_label(c):
-    """the one wording for a snake's venom status, from the card's venom flag (data/venom-status.json, written into
-    the cards by tools/venom_status.py) and the app's #harm-data: 'Venomous' (can be dangerous to people),
-    'Mildly venomous' (venomous, usually rear-fanged, no serious bites in SnakeList's records) or 'Non-venomous'"""
-    if not c["venom"]: return "Non-venomous"
-    return "Venomous" if harm_of(c) == "harmful" else "Mildly venomous"
+    """the one wording for a snake's venom status: 'Venomous', 'Mildly venomous' (rear-fanged, not medically significant)
+    or 'Non-venomous' - tools/build_danger.py venom_word() over data/danger.json, the same function behind the app's
+    species boxes (#danger-data 'mild'), so a page and the app say the same (v7.06 pages2)"""
+    import build_danger
+    return build_danger.venom_word(danger_of_id(c["id"]), c["venom"])
 
 
 def danger_of(c):
-    """venom flag x harm: 'dv' venomous and dangerous to people, 'mv' mildly venomous (no serious bites
-    documented), 'gc' not venomous but a dangerous giant constrictor, 'hl' not venomous and low risk"""
-    h = harm_of(c)
-    return ("dv" if h == "harmful" else "mv") if c["venom"] else ("gc" if h == "harmful" else "hl")
+    """v7.06 pages2: the species' Danger to humans category (data/danger.json) - medical / injury / low / unknown"""
+    return dg_cat(c)
 
 
 # the app's checklist filters (its passes()), one test per chip, so a country's counts and a species
@@ -334,8 +398,11 @@ APP_FLAGS = [  # (key letter, the app's chip id, its label, test)
     ("r", "chip-rare", "Rare", lambda c: c["spots"] <= RARE_UPTO),
     ("o", "chip-nophoto", "No photos", lambda c: not c["photo"]),
     ("z", "chip-extinct", "Extinct", lambda c: bool(c["extinct"] or c["fossil"])),
-    ("h", "chip-harmful", "Harmful", lambda c: harm_of(c) == "harmful"),
-    ("l", "chip-harmless", "Low risk", lambda c: harm_of(c) == "harmless")]
+    # v7.06 pages2: the app's Danger to humans chips (data/danger.json, as the species pages' #danger sections)
+    ("M", "chip-dg-medical", "Medically significant venom", lambda c: dg_cat(c) == "medical"),
+    ("J", "chip-dg-injury", "Can cause injury", lambda c: dg_cat(c) == "injury"),
+    ("L", "chip-dg-low", "Generally low risk", lambda c: dg_cat(c) == "low"),
+    ("U", "chip-dg-unknown", "Insufficient information", lambda c: dg_cat(c) == "unknown")]
 FLAG = {k: (cid, lab, f) for k, cid, lab, f in APP_FLAGS}
 def flags_of(c): return "".join(k for k, cid, lab, f in APP_FLAGS if f(c))
 
@@ -354,12 +421,11 @@ def checklist_facts(c, rel="../", has_hab=False):
     # are tags at the top of the key facts, and a small See more shows the rest of the checklist's values (never the tags again)
     tags = []
     if not c["fossil"]:
-        hm0 = harm_of(c)
-        # v6.20: the same words as the "Venom and safety" key fact (venom_text): a venomous snake SnakeList has no serious
-        # bites for is "Mildly venomous", and the app's Harmful / Low risk chips read "Dangerous to people" / "Low risk to people"
+        k0 = dg_cat(c)
+        # v6.20: the same words as the "Venom and safety" key fact (venom_text); v7.06 pages2: the danger tag is the page's own
+        # Danger to humans category (data/danger.json), linked to the same chip in the app
         tags.append(a(venom_label(c), "f=chip-venom" if c["venom"] else "f=chip-nonvenom"))
-        if hm0 == "harmful": tags.append(a("Dangerous to people", "f=chip-harmful"))
-        elif hm0 == "harmless": tags.append(a("Low risk to people", "f=chip-harmless"))
+        if k0 in DG_CHIP: tags.append(a(DG_LABEL[k0], "f=" + DG_CHIP[k0]))
     elif FLAG["z"][2](c): tags.append(a("Extinct", "f=chip-extinct") + " <small>(fossil)</small>")
     rows = [("Type", a(e(tg), "type=" + quote(tg)) if tg else NR),
             ("Family", a(e(c["family"]), "fam=" + quote(c["family"])) if c["family"] else NR),
@@ -368,8 +434,8 @@ def checklist_facts(c, rel="../", has_hab=False):
     # "Borneo"...), which are places, not habitats, and read wrongly in a list of habitats
     hs = [HAB_SECS[h] for h in hab_secs(c) if HAB_SECS[h] not in GEO_HAB_SECS]
     if not c["fossil"]:  # nothing about living snakes applies to a fossil (the same rule as its filter tags)
-        hm = harm_of(c); cons = constriction_of(c)
-        rows += ([] if hm in ("harmful", "harmless") else [("Dangerous to people", '<span class="sp-unk">No serious bites in SnakeList&rsquo;s records</span> <small>(mildly venomous)</small>')]) + (
+        cons = constriction_of(c)
+        rows += (
                  # (AdSense review: an unknown answer is left out instead of a "no verified source" row)
                  [("Constrictor", a("Yes", "f=chip-constrictor") if cons == "yes" else a("No", "f=chip-nonconstrictor"))] if cons in ("yes", "no") else []) + [
                  ("Snake eater", yn("e", "Yes", "No")),
@@ -605,9 +671,9 @@ def build(app):
                ".sp-istat .sp-ip{font-weight:700}.sp-istat .sp-iw{display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 2px}"
                ".sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}"
                ".sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}\n")
-    open(OUT + "/sp.css", "w").write(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS)
+    open(OUT + "/sp.css", "w").write(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS))  # v7.06 pages2: + Fraunces
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS)  # v7.04 pages: the list buttons + video
-    open(OUT + "/sv.css", "w").write(SV_CSS + SX_SV_CSS + DANGER_CSS)  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
+    open(OUT + "/sv.css", "w").write(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
     open(OUT + "/sv.js", "w").write(SV_JS + SX_SV_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
@@ -1093,8 +1159,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         f = lambda v: ("%.1f m" % (v / 100)).replace(".0 m", " m") if v >= 100 else "%g cm" % v
         return f(lo) if lo == hi else (f(lo) + " – " + f(hi) if (lo >= 100) == (hi >= 100) else f(lo) + " – " + f(hi))
     def venom_short(x):
-        v, h = venom_label(x), harm_of(x)
-        return v + (" · can be dangerous to people" if h == "harmful" else " · low risk to people" if h == "harmless" and v == "Non-venomous" else "")
+        v, k = venom_label(x), dg_cat(x)  # v7.06 pages2: + its Danger to humans category (data/danger.json)
+        return v + (" · " + DG_LABEL[k].lower() if k in DG_CHIP else "")
     def iucn_of(info):
         f = ((info or {}).get("facts") or {}).get("iucn")
         return f if f and f.get("code") else None
@@ -1328,7 +1394,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         if rt.startswith("Rare"): tags.append(("Rarely recorded on iNaturalist", "f=chip-rare"))
         hm = harm(c)
         tags.append((venom_label(c), "f=chip-venom" if c["venom"] else "f=chip-nonvenom"))
-        if hm: tags.append(("Dangerous to people" if hm == "harmful" else "Low risk to people", "f=chip-" + hm))
+        _k = dg_cat(c)  # v7.06 pages2: the Danger to humans category (data/danger.json), as the app's chip
+        if _k in DG_CHIP: tags.append((DG_LABEL[_k], "f=" + DG_CHIP[_k]))
         cons = constriction(c)  # documented for its family or genus, same list as the app (#constrictor-data)
         if cons == "yes": tags.append(("Constrictor", "f=chip-constrictor"))
         elif cons == "no": tags.append(("Non-constrictor", "f=chip-nonconstrictor"))
@@ -1820,15 +1887,21 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                 for k in vg.get("src") or []:
                     t = (VENOM_ST.get("_sources") or {}).get(k)
                     if t: R.add("vs-" + k, {"title": t}); vsrc.append("vs-" + k)
-            if c["venom"] and hm == "harmful":
-                vhead = ('<div class="sv-venom sv-venom-hi"><b>Venomous &ndash; treat as medically significant</b><p>It belongs to a group whose bites can be dangerous to people '
-                         '(SnakeList rates groups, not single species). Keep your distance, and treat any bite as a medical emergency: get to hospital straight away.</p></div>')
+            _k = dg_cat(c)  # v7.06 pages2: the same category as this page's Danger to humans section (data/danger.json)
+            if c["venom"] and _k == "medical":
+                vhead = ('<div class="sv-venom sv-venom-hi"><b>Venomous &ndash; medically significant venom</b><p>Its bites can cause serious envenoming '
+                         '(see <a href="#danger">Danger to humans</a> for why). Keep your distance, and treat any bite as a medical emergency: get to hospital straight away.</p></div>')
+            elif c["venom"] and venom_label(c) == "Venomous":
+                vhead = ('<div class="sv-venom sv-venom-hi"><b>Venomous &ndash; not rated</b><p>There is not enough clinical information to say how dangerous its bite is '
+                         '(see <a href="#danger">Danger to humans</a>). Keep your distance, and treat any bite as potentially serious: get medical help straight away.</p></div>')
             elif c["venom"]:
                 vhead = ('<div class="sv-venom sv-venom-mid"><b>Mildly venomous</b><p>SnakeList has no record of serious bites to people from it. '
                          'That is not proof that a bite is harmless &ndash; don&rsquo;t handle it.</p></div>')
             else:
                 vhead = ('<div class="sv-venom sv-venom-lo"><b>Not venomous</b><p>%s</p></div>' % (
-                    "Not venomous, but big enough to injure people." if hm == "harmful" else "It has no venom that matters to people, though it can still bite."))
+                    "Not venomous, but it can injure people (see <a href=\"#danger\">Danger to humans</a>)." if _k == "injury" else
+                    "Not venomous. There is not enough information to say how dangerous it is to people (see <a href=\"#danger\">Danger to humans</a>)." if _k == "unknown" else
+                    "It has no venom that matters to people, though it can still bite."))
             ven_h = vhead
             if vg and vg.get("why"): ven_h += "<p>%s.%s</p>" % (esc(vg["why"][0].upper() + vg["why"][1:]), R.cite(vsrc))
             elif c["family"] in ("Viperidae", "Elapidae", "Atractaspididae") and fi1.get("text"):
@@ -2137,9 +2210,9 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # the hero card: what kind of snake it is at a glance, and its family and genus
         hero_badges = ""
         if not c["fossil"]:
-            vl, hm2 = venom_label(c), harm(c)
+            vl = venom_label(c)
             hero_badges = '<p class="fg-badges"><span class="fg-b fg-b-%s">%s</span>%s%s</p>' % (
-                "danger" if hm2 == "harmful" else "mild" if c["venom"] else "safe", esc(vl),
+                "danger" if vl == "Venomous" else "mild" if c["venom"] else "safe", esc(vl),
                 ('<span class="fg-b">%s</span>' % esc(c["type"])) if c["type"] and c["type"] != "Other" else "",
                 "")  # v7.04 pages: the IUCN status is in the hero's own facts below the name (sx-meta), not a third badge
         fi0 = FAMILY_INFO.get(c["family"], {}) if c["family"] else {}
@@ -2363,7 +2436,7 @@ def credits_page(cards, esc):
 q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){var v=q.value.trim().toLowerCase();r.forEach(function(e){e.hidden=v&&e._t.indexOf(v)<0})},120)})})();</script>
 </body></html>
 """ % (SITE, site_header("../", "species"), "{:,}".format(len(HIDDEN_PHOTOS)), ill, "{:,}".format(len(rows)), "".join(rows), len(frows), "".join(frows), site_footer("../"))
-    html = html.replace('<link rel="stylesheet" href="sp.css">', '<link rel="stylesheet" href="sp.css">' + DS_HEAD, 1)  # (the design preview)
+    html = html.replace('<link rel="stylesheet" href="sp.css">', FONT_PRELOAD + '<link rel="stylesheet" href="sp.css">' + DS_HEAD, 1)  # (the design preview; v7.06 pages2: + font preload)
     open(OUT + "/photo-credits.html", "w", encoding="utf-8").write(html)
 
 
@@ -2507,9 +2580,17 @@ def venom_text(c, hm):
     'harmful' in SnakeList's data is a whole group (elapids, vipers...) or a listed genus/species - so a venomous one
     'can be' dangerous rather than 'is'; a mildly venomous one has no serious bites in SnakeList's records (it is not
     a proven absence)"""
+    # v7.06 pages2: from the species' Danger to humans category (data/danger.json), so it never contradicts the #danger section
+    k, vl = dg_cat(c), venom_label(c)
     if c["venom"]:
-        return "Venomous &ndash; can be dangerous to people" if hm == "harmful" else "Mildly venomous &ndash; SnakeList has no record of serious bites to people"
-    return "Not venomous &ndash; but large enough to injure people" if hm == "harmful" else "Not venomous &ndash; low risk to people, though it can still bite"
+        if k == "medical": return "Venomous &ndash; medically significant venom"
+        if vl == "Mildly venomous":
+            return ("Mildly venomous &ndash; can cause injury" if k == "injury" else
+                    "Mildly venomous &ndash; SnakeList has no record of serious bites to people")
+        return "Venomous &ndash; not enough clinical information to say how dangerous; treat any bite as potentially serious"
+    if k == "injury": return "Not venomous &ndash; but it can injure people"
+    if k == "low": return "Not venomous &ndash; low risk to people, though it can still bite"
+    return "Not venomous &ndash; not enough information to say how dangerous it is to people"
 
 
 def len_attr(info):
@@ -2558,7 +2639,7 @@ def hubs(cards, esc, img_of, invasive=None):
     for kind, G in groups.items():
         os.makedirs(OUT + "/" + kind, exist_ok=True)
         if kind == "country":  # the redesigned country pages (country_page below) and the country picker's list
-            open(OUT + "/country.css", "w", encoding="utf-8").write(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS)
+            open(OUT + "/country.css", "w", encoding="utf-8").write(fr_stack(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS))
             open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS)
             with open(OUT + "/countries.json", "w", encoding="utf-8") as fh:
                 json.dump({n: slugify(n) for n in sorted(G) if slugify(n)}, fh, ensure_ascii=False, separators=(",", ":"))
@@ -2578,7 +2659,7 @@ def hubs(cards, esc, img_of, invasive=None):
                 if m: open("%s/country/%s" % (OUT, f), "w", encoding="utf-8").write(
                     country_page(H.unescape(m.group(1).strip()), [], {"_cards": cards}, invasive or {}, esc, f[:-5]))
             continue
-        open(OUT + "/country.css", "w", encoding="utf-8").write(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS)
+        open(OUT + "/country.css", "w", encoding="utf-8").write(fr_stack(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS))
         open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS)
         for name, L in G.items():
             slug = slugify(name)
@@ -2944,7 +3025,7 @@ PAGE = """<!doctype html>
 <meta name="twitter:image" content="{img}"><meta name="twitter:image:alt" content="{img_alt}">
 <meta name="theme-color" content="#1F5A3A">
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="manifest" href="../app/snakelist.webmanifest">
-<link rel="stylesheet" href="sp.css"><link rel="stylesheet" href="sv.css">""" + DS_HEAD + """<script>document.documentElement.className+=" js"</script>
+""" + FONT_PRELOAD_SP + """<link rel="stylesheet" href="sp.css"><link rel="stylesheet" href="sv.css">""" + DS_HEAD + """<script>document.documentElement.className+=" js"</script>
 <script type="application/ld+json">{ld}</script>
 </head><body class="sp-fg">
 {site_head}
@@ -2977,7 +3058,7 @@ INDEX = """<!doctype html>
 <meta name="description" content="Every one of the {n} snake species in SnakeList, by family and by country - each with its photo, range map and facts.">
 <link rel="canonical" href="{url}"><meta name="author" content="{author}"><meta name="robots" content="index,follow">
 <meta property="og:title" content="All {n} snake species | SnakeList"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
-<link rel="icon" href="../favicon.ico" sizes="any"><link rel="stylesheet" href="sp.css">""" + DS_HEAD + """<script src="sl-fx.js" defer></script>
+<link rel="icon" href="../favicon.ico" sizes="any">""" + FONT_PRELOAD + """<link rel="stylesheet" href="sp.css">""" + DS_HEAD + """<script src="sl-fx.js" defer></script>
 </head><body>
 {site_head}
 <main class="sp-main"><nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../">SnakeList</a> &rsaquo; <span aria-current="page">All species</span></nav>
@@ -3837,7 +3918,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
     # v5.57: a country's species by venom and by danger to people - the app's own #harm-data split, so the four
     # kinds (dv + mv + gc + hl) always add up to the living total - and below the header, how many of them
     # each of the app's checklist filters picks out. A tap filters the list (when the page has one).
-    dk = {k: sum(1 for x in L if danger_of(x) == k) for k in ("dv", "mv", "gc", "hl")}
+    dk = {k: sum(1 for x in L if danger_of(x) == k) for k in ("medical", "injury", "low", "unknown")}  # v7.06 pages2: data/danger.json
     vfilter = big and (kind == "country" and len([k for k in dk if dk[k]]) > 1 or 0 < nv < n)
     fgroups = ""
     def dchip(cls, how, val, k, lab, tip, xl=""):
@@ -3851,23 +3932,23 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
                 cls, how, esc(val), (' data-xl="%s"' % esc(xl or lab)) if how == "xf" else "", esc(tip), inner)
         return '<li class="%s%s" aria-description="%s">%s</li>' % (cls, " cy-d0" if not k else "", esc(tip), inner)
     if kind == "country" and n:
-        DROWS = [("cy-d-v", "fv", "1", nv, "venomous", "Venomous: dangerously or mildly venomous"),
-                 ("cy-d-nv", "fv", "0", n - nv, "non-venomous", "Not venomous: low-risk snakes and giant constrictors"),
-                 ("cy-d-h", "fv", "h", dk["dv"] + dk["gc"], "harmful to people", "The app's Harmful filter: documented as dangerous to people - dangerously venomous snakes and giant constrictors"),
-                 ("cy-d-dv", "fv", "dv", dk["dv"], "dangerously venomous", "Venomous and dangerous to people: elapids (cobras, kraits, mambas, sea snakes...), vipers, stiletto snakes, the boomslang, twig snakes and keelbacks"),
-                 ("cy-d-mv", "fv", "mv", dk["mv"], "mildly venomous", "Rear-fanged snakes with mild venom: no serious bites to people are documented"),
-                 ("cy-d-gc", "fv", "gc", dk["gc"], "giant constrictor" if dk["gc"] == 1 else "giant constrictors", "Not venomous, but big enough to be dangerous to people"),
-                 ("cy-d-hl", "fv", "hl", dk["hl"], '<span class="ds-o">harmless</span><span class="ds-n">low risk</span>', "The app's Low risk filter: not venomous and not a giant constrictor - though any snake can bite")]
+        # v7.06 pages2: the four Danger to humans categories of the species pages and the app's filter (data/danger.json)
+        DROWS = [("cy-d-v", "fv", "1", nv, "venomous", "Venomous: makes venom delivered by a bite"),
+                 ("cy-d-nv", "fv", "0", n - nv, "non-venomous", "Not venomous - which does not mean completely harmless"),
+                 ("cy-d-dm", "fv", "medical", dk["medical"], "medically significant venom", "Its bites can cause serious envenoming that needs urgent hospital treatment (WHO 2017 lists or the literature)"),
+                 ("cy-d-dj", "fv", "injury", dk["injury"], "can cause injury", "Not a serious venom risk, but it can injure people - by its bite, its size or constriction"),
+                 ("cy-d-dl", "fv", "low", dk["low"], "generally low risk", "Little danger to people when it is left alone - but it can still bite"),
+                 ("cy-d-du", "fv", "unknown", dk["unknown"], "insufficient information", "Not enough clinical information to say how dangerous it is to people")]
         # the header's own venomous / non-venomous counts become taps too (no second copy of them)
         for r0 in DROWS[:2]:
             stats = stats.replace('<li><b>%s</b><span>%s</span></li>' % ("{:,}".format(r0[3]), r0[4]), dchip(*r0), 1)
-        stats += ('<div class="cy-danger"><p class="cy-dhead">Danger to people%s</p>'
-                  '<ul class="cy-stats" aria-label="By danger to people">%s</ul>'
+        stats += ('<div class="cy-danger"><p class="cy-dhead">Danger to humans%s</p>'
+                  '<ul class="cy-stats" aria-label="By danger to humans">%s</ul>'
                   '<p class="cy-dnote">%s</p></div>') % (
             ' <span>&middot; tap a number to show only those snakes</span>' if vfilter else "",
             "".join(dchip(*r0) for r0 in DROWS[2:]),
-            "Harmful = dangerously venomous + giant constrictors. <span class=\"ds-o\">Harmless</span><span class=\"ds-n\">Low risk</span> = not venomous and not a giant constrictor. "
-            "Mildly venomous snakes have no serious bites to people documented. Any snake can bite.")
+            "The same categories as each species page&rsquo;s Danger to humans section, which explains why. Venomous does not always mean dangerous, "
+            "and non-venomous does not mean completely harmless. No wild snake is safe to handle.")
         # the app's checklist filter panel, group by group, counted over this page's living species
         tcount = {}
         for x in L: tcount[type_group(x)] = tcount.get(type_group(x), 0) + 1
@@ -3904,8 +3985,11 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
                  flag_chip("r", "The app's Rare filter: recorded in %d places or fewer on iNaturalist" % RARE_UPTO, "rare"),
                  flag_chip("o", "The app's No photos filter: nobody has a photo of it on SnakeList yet", "no photos"),
                  dchip("", "#", gone_href, len(G), "extinct", "The app's Extinct filter: extinct and fossil snakes recorded here - listed separately below, not in the %s living species" % "{:,}".format(n)),
-                 dchip("", "fv", "h", fl["h"], "harmful", "The app's Harmful filter: documented as dangerous to people"),
-                 dchip("", "fv", "hl", fl["l"], "low risk", "The app's Low risk filter: not venomous and not a giant constrictor")])),
+                 # v7.06 pages2: the app's Danger to humans filter (four categories, data/danger.json)
+                 dchip("", "fv", "medical", fl["M"], "medically significant venom", "The app's Danger to humans filter: Medically significant venom"),
+                 dchip("", "fv", "injury", fl["J"], "can cause injury", "The app's Danger to humans filter: Can cause injury"),
+                 dchip("", "fv", "low", fl["L"], "generally low risk", "The app's Danger to humans filter: Generally low risk"),
+                 dchip("", "fv", "unknown", fl["U"], "insufficient information", "The app's Danger to humans filter: Insufficient information")])),
         ]
         fgroups = ('<section class="cy-fg" aria-labelledby="cy-fg-h"><h2 id="cy-fg-h">In SnakeList&rsquo;s checklist filters</h2>'
                    '<p class="cy-note">How many of the %s living species here each filter in the SnakeList app picks out%s.%s</p><div class="cy-fgrid">%s</div></section>') % (
@@ -3922,10 +4006,10 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
                     '<label><span class="cy-lab">Sort</span><select id="cy-s"><option value="n">Common name A-Z</option><option value="nr">Common name Z-A</option><option value="s">Scientific name A-Z</option>%s</select></label>'
                     '<button type="button" id="cy-xfp" class="cy-reset cy-xfp" hidden></button><button type="button" id="cy-reset" class="cy-reset" hidden>Reset</button></div>') % (
             esc(name), esc(name),
-            (('<label><span class="cy-lab">Venom &amp; danger</span><select id="cy-v"><option value="">All species</option>%s</select></label>' % "".join(
+            (('<label><span class="cy-lab">Venom &amp; danger to humans</span><select id="cy-v"><option value="">All species</option>%s</select></label>' % "".join(
                 '<option value="%s">%s (%s)</option>' % (val, lab, "{:,}".format(k)) for val, lab, k in (
-                    ("1", "Venomous", nv), ("0", "Non-venomous", n - nv), ("h", "Harmful to people", dk["dv"] + dk["gc"]), ("dv", "Dangerously venomous", dk["dv"]),
-                    ("mv", "Mildly venomous", dk["mv"]), ("gc", "Giant constrictors", dk["gc"]), ("hl", "Harmless", dk["hl"])) if k))
+                    ("1", "Venomous", nv), ("0", "Non-venomous", n - nv), ("medical", "Medically significant venom", dk["medical"]), ("injury", "Can cause injury", dk["injury"]),
+                    ("low", "Generally low risk", dk["low"]), ("unknown", "Insufficient information", dk["unknown"])) if k))
              if kind == "country" else
              '<label><span class="cy-lab">Venom</span><select id="cy-v"><option value="">All species</option><option value="1">Venomous (%s)</option><option value="0">Non-venomous (%s)</option></select></label>' % ("{:,}".format(nv), "{:,}".format(n - nv))) if vfilter else "",
             ('<label><span class="cy-lab">%s</span><select id="cy-f"><option value="">All %s</option>%s</select></label>' % (fam_word[0].capitalize(), fam_word[1], fam_opts)) if nfam > 1 else "",
@@ -4097,7 +4181,7 @@ COUNTRY = """<!doctype html>
 <meta property="og:type" content="website"><meta property="og:site_name" content="SnakeList"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F5A3A">
-<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="stylesheet" href="../sp.css"><link rel="stylesheet" href="../country.css">""" + DS_HEAD + """
+<link rel="icon" href="../../favicon.ico" sizes="any">""" + FONT_PRELOAD_UP + """<link rel="stylesheet" href="../sp.css"><link rel="stylesheet" href="../country.css">""" + DS_HEAD + """
 <script type="application/ld+json">{ld}</script>
 </head><body class="cy-page">
 {site_head}
@@ -4152,8 +4236,8 @@ a.cy-dbtn{text-decoration:none}
 .cy-dbtn{display:flex;align-items:baseline;gap:6px;font:inherit;font-size:13.5px;color:var(--muted);background:var(--tag);border:1px solid var(--tagline);border-radius:12px;padding:5px 12px;cursor:pointer;min-height:36px}
 .cy-dbtn b{font-size:18px;color:var(--text)}.cy-dbtn:hover{border-color:var(--g)}
 .cy-dbtn[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#102A20}.cy-dbtn[aria-pressed=true] b{color:#fff}
-.cy-d-v b,.cy-d-h b,.cy-d-dv b{color:#9c2f22}.cy-d-v>b,.cy-d-h>b,.cy-d-dv>b{color:#9c2f22}
-@media (prefers-color-scheme:dark){.cy-dbtn{color:var(--text)}.cy-d-v b,.cy-d-h b,.cy-d-dv b{color:#ff9f86}}
+.cy-d-v b,.cy-d-dm b{color:#9c2f22}.cy-d-v>b,.cy-d-dm>b{color:#9c2f22}.cy-d-dj b{color:#704600}
+@media (prefers-color-scheme:dark){.cy-dbtn{color:var(--text)}.cy-d-v b,.cy-d-dm b{color:#ff9f86}.cy-d-dj b{color:#ffe2a6}}
 .cy-cta{grid-column:2;grid-row:1/span 2;margin:0}
 .cy-btn{display:inline-flex;align-items:center;min-height:44px;background:var(--g);color:#102A20;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:12px;white-space:nowrap}
 .cy-btn:hover{filter:brightness(.95)}
@@ -4217,7 +4301,7 @@ items.forEach(function(li,i){li._t=(li.textContent+' '+li.dataset.f).toLowerCase
 function cmp(a,b){var s=fs?fs.value:'n',x,y;
 if(s==='s'){x=a.dataset.s;y=b.dataset.s}else if(s==='f'){x=(a.dataset.f||'~')+' '+a.dataset.n;y=(b.dataset.f||'~')+' '+b.dataset.n}else{x=a.dataset.n;y=b.dataset.n}
 var r=x<y?-1:x>y?1:(a.dataset.s<b.dataset.s?-1:a.dataset.s>b.dataset.s?1:0);if(s==='nr'){r=-r;if(a.dataset.n.charAt(0)==='~'!==(b.dataset.n.charAt(0)==='~'))r=-r}return r}
-function vok(li,v){var h=li.dataset.h;return v==='1'||v==='0'?li.dataset.v===v:v==='h'?(h==='dv'||h==='gc'):h===v}
+function vok(li,v){var h=li.dataset.h;return v==='1'||v==='0'?li.dataset.v===v:h===v}
 // the app's other checklist filters (type, habitat, constrictor, popular, rare...): one at a time, from the counts above
 var xf='',xl='',xfp=document.getElementById('cy-xfp');
 function xok(li){var p=xf.split(':');if(p[0]==='k')return (li.dataset.k||'').indexOf(p[1])>=0;if(p[0]==='t')return li.dataset.t===p[1];if(p[0]==='hb')return (' '+(li.dataset.hb||'')+' ').indexOf(' '+p[1]+' ')>=0;return true}

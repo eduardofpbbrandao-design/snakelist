@@ -12,7 +12,7 @@ body.sp-fg{--sv-em:#11734f;--sv-em-soft:#e2f2e8;--sv-warm:#fff1d6;--sv-warm-ink:
 .sv-toclist a[aria-current]{color:var(--sv-em);font-weight:700;background:var(--sv-em-soft);border-left-color:var(--sv-em)}
 .sv-secs{min-width:0}
 body.sp-fg .sv-secs .sp-sec{margin:0 0 18px;padding:22px 28px 24px;border:1px solid var(--line);border-radius:20px;background:var(--card);scroll-margin-top:16px}
-body.sp-fg .sv-secs .sp-sec>h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:700 24px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
+body.sp-fg .sv-secs .sp-sec>h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:700 24px/1.2 Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;letter-spacing:-.01em}
 body.sp-fg .sv-secs .sp-sec>h2::before{content:"";flex:none;width:5px;height:22px;border-radius:3px;background:var(--sv-em)}
 body.sp-fg .sv-secs .sp-sec p,body.sp-fg .sv-secs .sp-sec li{max-width:72ch}
 body.sp-fg .sv-secs .sp-sec>h3:first-of-type{margin-top:6px}
@@ -68,7 +68,7 @@ body.sp-fg .sv-secs .sp-sec>h2{font-size:21px}
 /* ---- v7.04 pages: grouped sections; on phones the contents list is one scrolling row ---- */
 body.sp-fg .sv-secs .sx-g{padding-bottom:20px}
 body.sp-fg .sx-sub+.sx-sub,body.sp-fg .sx-g>h2+.sx-sub+.sx-sub{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-body.sp-fg .sx-h3{margin:0 0 8px;font:700 19px/1.25 Fraunces,Georgia,serif;color:var(--text)}
+body.sp-fg .sx-h3{margin:0 0 8px;font:700 19px/1.25 Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;color:var(--text)}
 body.sp-fg .sx-sub h4{margin:14px 0 4px;font:700 14.5px/1.35 Inter,system-ui,sans-serif;color:var(--text)}
 body.sp-fg .sx-sub .sx-h3+h4{margin-top:4px}
 body.sp-fg .sx-nd{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px;line-height:1.5;max-width:none}

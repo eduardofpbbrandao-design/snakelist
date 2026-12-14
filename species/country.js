@@ -42,7 +42,7 @@ items.forEach(function(li,i){li._t=(li.textContent+' '+li.dataset.f).toLowerCase
 function cmp(a,b){var s=fs?fs.value:'n',x,y;
 if(s==='s'){x=a.dataset.s;y=b.dataset.s}else if(s==='f'){x=(a.dataset.f||'~')+' '+a.dataset.n;y=(b.dataset.f||'~')+' '+b.dataset.n}else{x=a.dataset.n;y=b.dataset.n}
 var r=x<y?-1:x>y?1:(a.dataset.s<b.dataset.s?-1:a.dataset.s>b.dataset.s?1:0);if(s==='nr'){r=-r;if(a.dataset.n.charAt(0)==='~'!==(b.dataset.n.charAt(0)==='~'))r=-r}return r}
-function vok(li,v){var h=li.dataset.h;return v==='1'||v==='0'?li.dataset.v===v:v==='h'?(h==='dv'||h==='gc'):h===v}
+function vok(li,v){var h=li.dataset.h;return v==='1'||v==='0'?li.dataset.v===v:h===v}
 // the app's other checklist filters (type, habitat, constrictor, popular, rare...): one at a time, from the counts above
 var xf='',xl='',xfp=document.getElementById('cy-xfp');
 function xok(li){var p=xf.split(':');if(p[0]==='k')return (li.dataset.k||'').indexOf(p[1])>=0;if(p[0]==='t')return li.dataset.t===p[1];if(p[0]==='hb')return (' '+(li.dataset.hb||'')+' ').indexOf(' '+p[1]+' ')>=0;return true}

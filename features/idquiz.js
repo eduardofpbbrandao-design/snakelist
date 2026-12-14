@@ -55,7 +55,8 @@
       return out;
     });
   }
-  var HARMW = { harmful: "dangerously venomous", none: "not venomous", harmless: "mildly venomous", unknown: "mildly venomous" };
+  // v7.06 pages2: "how the other choices differ" names the species pages' Danger to humans category (data/danger.json, SL_DANGER)
+  function dgWord(id) { var k = W.SL_DANGER ? W.SL_DANGER(id) : ""; return k && k !== "extinct" && W.SL_DANGER_LABEL ? W.SL_DANGER_LABEL(k) : ""; }
   // after an answer: how to recognise it, where it lives, and how the other choices differ (only from the data)
   function explain(x, opts, chosenId, el, link) {
     if (!el) return;
@@ -79,7 +80,8 @@
         else if (y.type && x.type && y.type !== x.type) why.push("a different kind of snake (" + esc(y.type.toLowerCase()) + ")");
         var shared = (y.cont || []).filter(function (k) { return k && (x.cont || []).indexOf(k) >= 0; });
         if ((y.cont || []).filter(Boolean).length && !shared.length) why.push("lives in " + esc(y.cont.filter(Boolean).join(" and ")) + ", not where this one does");
-        if (y.harm && x.harm && HARMW[y.harm] !== HARMW[x.harm]) why.push("is " + HARMW[y.harm]);
+        var dgx = dgWord(x.id), dgy = dgWord(y.id);
+        if (dgx && dgy && dgx !== dgy) why.push("danger to humans: " + esc(dgy.toLowerCase()));
         if (gx && gy && gx !== gy) why.push(gy === "l" ? "gives birth to live young" : "lays eggs");
         var ry = dy && ((dy.recognise && dy.recognise.filter(function (r) { return !r.label; })[0]) || (dy.sections && dy.sections.identification && dy.sections.identification[0]));
         return "<li" + (y.id === chosenId ? ' class="idq-picked"' : "") + "><b>" + esc(y.name) + "</b>" + (y.id === chosenId ? ' <span class="idq-you">your answer</span>' : "") + ": " +
