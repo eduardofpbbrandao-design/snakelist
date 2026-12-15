@@ -97,13 +97,24 @@ split/restricted) appears for the 63 species in `who_outside`.
 
 ## 5. Evidence
 
-`docs/evidence/ranges-v707/`: eyelash-range-before/after, eyelash-danger-before/after, achalinus-range-before/after,
+`docs/evidence/ranges-v707/`: eyelash-range-before (unchanged after, so no after copy), eyelash-danger-before/after, achalinus-range-before/after,
 copperhead-range-after, mexico-filter-before/after (Mexico + search "copperhead": 0 before, Copperhead and
 Broad-banded Copperhead after).
 
-## 6. Tests
+## 6. Tests (run one at a time on the built site, 15 Dec 2026)
 
-See the final section (filled after the runs).
+| Test | Result |
+|---|---|
+| tests/ranges-v707.js (new) | 47 pass / 0 fail: sources; every addition RDB + GARD/WHO; cards in app and index.html; no fossil/extinct touched; Eyelash Viper unchanged + WHO note; Copperhead, Broad-banded Copperhead, *Achalinus spinalis*, *Ahaetulla prasina* pages; Mexico country page; Mexico filter 453 = 439 records + 14 published range, Japan 39 = 36 + 3 (desktop and phone), search spot checks; no console errors |
+| tests/danger-v706.js | 91 / 0 |
+| tests/danger-filter-v706.js | 77 / 0 (first run aborted on one page navigation, a rerun passed) |
+| tests/species-v704.js | 266 / 0 |
+| tests/new-filters.js (PAGE=index.html) | 87 / 0 |
+| tests/shell-v698.js index.html | ALL PASSED (Viper + Asia count now 176 at every width: continents gained by added countries) |
+| tests/ui-v704.js | part 2: 370/0, part 3: 10/0, part 4: 52/0; part 1: 293/0 on a rerun (the first run's browser was closed mid-run at 390 dark around the container restart: 268/1) |
+| tests/map-place-species.js | all passed |
+| tests/country-card.js | ALL PASSED |
+| tests/data-seo.js | 2 fail, both already failing before this work (species-page images without alt text; about page "1,780"). **Changed on purpose:** the two Asian Vine Snake checks now expect "Native to 13 countries", the records/published-range heading and India still told apart |
 
 ## 7. Limits (honest)
 

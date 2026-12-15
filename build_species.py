@@ -2272,7 +2272,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                      ("Shaded countries are those where it was recorded &ndash; it did not live everywhere inside them." if gone else
                       ("Shaded countries are those where SnakeList has records of it (%s) and those its published native range also includes, "
                        "according to The Reptile Database (%s)%s &ndash; it does not live everywhere inside them." % (
-                       esc(plist([n for n in c["countries"] if n not in c["cadd"]], 4)), esc(plist(c["cadd"], 6)), rg_cite) if c["cadd"] else  # v7.07 ranges
+                       esc(plist([n for n in c["countries"] if n not in c["cadd"]], 4)), esc(plist([the_country(x) for x in c["cadd"]], 6)), rg_cite) if c["cadd"] else  # v7.07 ranges
                       "Shaded countries are those where SnakeList has records of it &ndash; it does not live everywhere inside them, and a country "
                       "with no records is not necessarily outside its range.") + (" Its published distribution also names %s." % esc(plist([the_country(x) for x in pub_missing], 6)) if pub_missing else ""))))
                     if codes or icodes or ishapes or dots else '<p class="sp-muted">No range data for this snake yet.</p>')
