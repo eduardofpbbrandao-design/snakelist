@@ -1255,3 +1255,11 @@ Eduardo: "I WANT SCIENTIFICALLY ACCURATE 3D SNAKES, NOT GENERIC MODELS THAT SIMP
 | V706U-CY | Country jump box placeholder | TESTED - NOT DEPLOYED: "Go to another country..." | cmp-cyjq-*.jpg; part J |
 | V706U-1/2 | Audit #1/#2: long first screen | PROPOSAL (needs Eduardo; would be a redesign) | cmp-1-phone-map-390, cmp-2-desktop-first-1366; docs/quality/ux-v706.md |
 | V706U-P2/P3 | Taxonomy "checked on" line; Recently viewed | PROPOSAL (P2: no real check date in the data, not invented; P3: new feature) | docs/quality/ux-v706.md |
+
+## 15 Dec - v7.07 helper `ranges` (worktree branch, not merged, not live) - docs/quality/ranges-v707.md
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| V707R-1 | Eyelash Viper page lists only Colombia/Ecuador while its WHO 2017 danger list names Mexico..Venezuela | TESTED - NOT DEPLOYED: range kept (The Reptile Database: *B. schlegelii* restricted to Colombia by Arteaga et al. 2024; Central American eyelash vipers are now *B. nigroadspersus*, not on SnakeList); the Danger section now explains WHO's 2017 list with the database's note and link | eyelash-danger-before/after.jpg; tests/ranges-v707.js |
+| V707R-2 | Species country lists miss native countries (Location filter, map counts, country pages) | TESTED - NOT DEPLOYED: 311 species gain 900 native countries, each named by The Reptile Database AND confirmed by GARD 1.7 or WHO 2017 (data/range-additions.json, sources per country); Mexico filter 439 -> 453 species | achalinus-range-*, copperhead-range-after, mexico-filter-before/after.jpg; tests/ranges-v707.js 47/0 |
+| V707R-3 | Species pages show which countries are records and which come from the published range | TESTED - NOT DEPLOYED: "published range" tag, heading "Countries where it lives (... with records, ... from its published range)", map note + references cite the database/GARD/WHO | achalinus-range-after.jpg |
+| V707R-4 | Follow-ups (not done) | NOT STARTED: add the split eyelash vipers (*B. nigroadspersus*, *B. rahimi*, *B. klebbai*...); review 311 Reptile-Database-only countries and 887 card countries the database does not name; WHO "Aruba, Martinique, Saint Lucia, Trinidad" line given to every species on it in data/danger.json | docs/quality/ranges-v707.md section 7 |

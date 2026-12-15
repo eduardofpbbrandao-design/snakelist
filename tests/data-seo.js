@@ -103,8 +103,10 @@ ok(/It is mildly venomous/.test(APt), 'page intro: "mildly venomous"');
 ok(/Key facts Mildly venomous/.test(APt), 'page key-fact tag: "Mildly venomous"');
 ok(/Venom and safety Mildly venomous/.test(APt), 'page safety text: "Mildly venomous"');
 ok(!/Non-venomous|Not venomous/.test(APt.split('Similar and related snakes')[0]), 'page: no "Non-venomous" / "Not venomous" about it anywhere above the related species');
-ok(/Recorded in 7 countries/.test(APt) && /published range also includes India, Bangladesh, China, Indonesia and the Philippines/.test(APt), 'page: recorded countries vs the wider published range are told apart');
-ok(/Countries with records of it in SnakeList/.test(APt) && /a country with no records is not necessarily outside its range/.test(APt), 'page: the country list and map say they are records, not the range');
+// v7.07 ranges: 6 countries of its Reptile Database range (confirmed by GARD) were added to the card; India (named only by
+// its reviewed account) is still told apart as "published range also includes"
+ok(/Native to 13 countries/.test(APt) && /published range also includes India, where SnakeList has no records of it yet/.test(APt), 'page: recorded countries vs the wider published range are told apart');
+ok(/Countries where it lives \(13 countries: 7 with records of it in SnakeList, 6 more from its published range\)/.test(APt) && /Indonesia published range/.test(APt) && /those where SnakeList has records of it/.test(APt), 'page: the country list and map tell records and published range apart');
 ok(/data-lenlo="1.8" data-lenhi="1.8"/.test(AP), 'page: 3D size uses the adult length (1.8 m), not the tail length');
 
 // ---------------------------------------------------------------- species totals

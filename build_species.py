@@ -565,6 +565,9 @@ def build(app):
             "sci": H.unescape(sci.group(1)) if sci else "", "type": a.get("type", ""), "family": fam,
             "continents": [x for x in a.get("continents", "").split("|") if x],
             "countries": [x for x in a.get("countries", "").split("|") if x],
+            # v7.07 ranges: countries added from its published native range (data/range-additions.json, written into
+            # data-cadd by tools/apply_range_additions.py) - they are in "countries" too; "cadd" says which ones they are
+            "cadd": [x for x in a.get("cadd", "").split("|") if x],
             "provinces": [x for x in H.unescape(a.get("provinces", "")).split("|") if x],
             "states": [x for x in a.get("states", "").split("|") if x],
             "venom": a.get("venomous") == "1", "popular": a.get("popular") == "1", "invasive": H.unescape(a.get("invasive", "")),
@@ -1188,7 +1191,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         xi = INFO.get(x["id"]); XF = (xi or {}).get("facts") or {}
         a = ADULT_LEN.get(x["id"])
         ln = ("Typical adults " + cm_txt(a["min_cm"], a["max_cm"])) if a and a.get("max_cm") else (short(XF["length"]["text"], 90) if XF.get("length") else "")
-        rg = ("Recorded in " + places_txt(x["countries"])) if x["countries"] else ""
+        rg = (("Native to " if x.get("cadd") else "Recorded in ") + places_txt(x["countries"])) if x["countries"] else ""
         if rg and x["continents"]: rg += " · " + ", ".join(x["continents"])
         iu = iucn_of(xi)
         return {"n": x["name"], "s": "" if x["is_sci"] else x["sci"], "u": page_name(x), "i": tile_of(x) or "",
@@ -1296,6 +1299,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         img = own or img_of(c, "large") or (SITE + "snakelist-logo.png")
         img_alt = ("Photo of " + label) if (own or img_of(c)) else "SnakeList logo"
         R = Refs(info, by_id, page_name)
+        # v7.07 ranges: the sources of the added countries, numbered now (the reference list is written before the map note)
+        rg_cite = range_add_cite(R, c["id"]) if c["cadd"] and not (c["extinct"] or c["fossil"]) else ""
         # where it lives, country by country, with its states/provinces
         provs = {}
         for pkey in c["provinces"]:
@@ -1309,8 +1314,11 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         def place(n):  # a country name, linking to the app's map on that country
             return '<a href="../?map=%s">%s</a>' % (esc(quote(n)), esc(n)) if n in iso else esc(n)
         rows = []
-        for i, n in enumerate(c["countries"]):  # countries only - the states are on the map
-            rows.append("<li%s><b>%s</b>%s</li>" % (xcls(i, len(c["countries"])), place(n), ' <small class="sp-terr">territory</small>' if n in NONSOV else ""))
+        # v7.07 ranges: the countries with records first, then those added from its published native range (marked)
+        _corder = [n for n in c["countries"] if n not in c["cadd"]] + [n for n in c["countries"] if n in c["cadd"]]
+        for i, n in enumerate(_corder):  # countries only - the states are on the map
+            rows.append("<li%s><b>%s</b>%s%s</li>" % (xcls(i, len(c["countries"])), place(n), ' <small class="sp-terr">territory</small>' if n in NONSOV else "",
+                                                     ' <small class="sp-terr sp-pubr">published range</small>' if n in c["cadd"] else ""))
         codes = [iso[n] for n in c["countries"] if n in iso]
         # introduced / invasive places: their own colour on the map (unless also native there)
         inv = invasive.get(c["id"]) or [{"name": a, "code": "", "note": ""} for a in c["intro"]]
@@ -1481,7 +1489,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if c["extinct"]:
                 kf.append(("Status", esc(c["extinct"].split(" - ")[0])))
             if c["countries"]:
-                dist = '<a href="#range">%s</a>' % (("Formerly recorded in " if gone else "Recorded in ") + places_txt(c["countries"]))
+                dist = '<a href="#range">%s</a>' % (("Formerly recorded in " if gone else "Native to " if c["cadd"] else "Recorded in ") + places_txt(c["countries"]))
                 if c["continents"]: dist += " <small>&middot; %s</small>" % esc(", ".join(c["continents"]))
             else:
                 dist = UNK
@@ -2221,7 +2229,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             (' <span aria-hidden="true">&middot;</span> Genus <a href="genus/%s"><i>%s</i></a>' % (slugify(c["genus"]), esc(c["genus"]))) if c["genus"] else "")) if c["family"] or c["genus"] else ""
         if not c["fossil"]:
             # v7.04 pages: the hero says where it lives (recorded countries), its conservation status and one sourced intro fact
-            _rng = ('<a href="#range">%s</a>%s' % (("Formerly recorded in " if gone else "Recorded in ") + places_txt(c["countries"]),
+            _rng = ('<a href="#range">%s</a>%s' % (("Formerly recorded in " if gone else "Native to " if c["cadd"] else "Recorded in ") + places_txt(c["countries"]),
                     (' <small>&middot; %s</small>' % esc(", ".join(c["continents"]))) if c["continents"] else "")) if c["countries"] else '<span class="sv-nd">Not yet documented</span>'
             _st = ('<span class="sp-cat cat-%s">%s</span> %s%s' % (esc(IU["code"]), esc(IU["code"]), esc(IU["text"]), R.cite(IU.get("src")))) if IU else (
                 esc(c["extinct"].split(" - ")[0]) if c["extinct"] else '<a href="#conservation">Not evaluated in our data</a>')
@@ -2236,7 +2244,9 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             actions=actions, actnote=actnote, range_h=dict((k, h) for k, h, _ in secs)["range"],
             pub=pub_html, obs=obs,
             where_h=("Country where the fossils were found" if len(c["countries"]) == 1 else "Countries where the fossils were found") if c["fossil"] else
-                    "%s with records of it in SnakeList <small>(%s)</small>" % ("Countries and territories" if nterr else "Countries", places_txt(c["countries"])) if c["countries"] else "Countries",
+                    ("%s where it lives <small>(%s: %d with records of it in SnakeList, %d more from its published range)</small>" % ("Countries and territories" if nterr else "Countries",
+                     places_txt(c["countries"]), len(c["countries"]) - len(c["cadd"]), len(c["cadd"])) if c["cadd"] and not gone else  # v7.07 ranges
+                    "%s with records of it in SnakeList <small>(%s)</small>" % ("Countries and territories" if nterr else "Countries", places_txt(c["countries"]))) if c["countries"] else "Countries",
             where="".join(rows) or "<li>No range recorded yet.</li>", where_all=see_all("places", len(c["countries"])),
             st=esc(json.dumps(st_data, ensure_ascii=False, separators=(",", ":"))) if st_data else "", sview=esc(sview or "0 0 1440 720"),
             ns=esc(json.dumps(ns, separators=(",", ":"))) if ns else "",
@@ -2249,7 +2259,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             codes=esc(" ".join(codes)), intro_codes=esc(" ".join(icodes)),
             ishapes="".join('<path class="in" d="%s"/>' % d for d in ishapes),
             dots=esc(" ".join("%.1f,%.1f,%s,%.2g" % ((lo + 180) * 4, (90 - la) * 4, k, sz) for lo, la, k, sz in dots)),
-            legend=('<p class="sp-legend"><span><i class="on"></i>%s</span>%s</p>' % ("Fossil find (by country)" if c["fossil"] else "Former range (countries with records)" if gone else "Native (countries with records)",
+            legend=('<p class="sp-legend"><span><i class="on"></i>%s</span>%s</p>' % ("Fossil find (by country)" if c["fossil"] else "Former range (countries with records)" if gone else "Native (countries with records or in its published range)" if c["cadd"] else "Native (countries with records)",
                 ('<span><i class="in"></i>%s</span>' % ("Invasive" if inv and all(y.get("inv") == "yes" for y in inv) else "Introduced (by people)")) if icodes or ishapes or any(d[2] == "in" for d in dots) else "")) if codes or icodes or ishapes or dots else "", view=esc(view or "0 0 1440 720"), sci_attr=esc(sci), id=c["id"],
             sci_q=esc(quote(sci)),
             nplaces_txt=places_txt(c["countries"]) if c["countries"] else "the places", lives="lived" if gone else "lives", safe_hidden=" hidden" if gone else "",
@@ -2260,8 +2270,11 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             lenattr=len_attr(info),
             mapnote=('<p class="sp-note sp-mapnote">%s</p>' % ("The shaded country is where its fossils were found &ndash; not a living range." if c["fossil"] else
                      ("Shaded countries are those where it was recorded &ndash; it did not live everywhere inside them." if gone else
+                      ("Shaded countries are those where SnakeList has records of it (%s) and those its published native range also includes, "
+                       "according to The Reptile Database (%s)%s &ndash; it does not live everywhere inside them." % (
+                       esc(plist([n for n in c["countries"] if n not in c["cadd"]], 4)), esc(plist([the_country(x) for x in c["cadd"]], 6)), rg_cite) if c["cadd"] else  # v7.07 ranges
                       "Shaded countries are those where SnakeList has records of it &ndash; it does not live everywhere inside them, and a country "
-                      "with no records is not necessarily outside its range." + (" Its published distribution also names %s." % esc(plist([the_country(x) for x in pub_missing], 6)) if pub_missing else ""))))
+                      "with no records is not necessarily outside its range.") + (" Its published distribution also names %s." % esc(plist([the_country(x) for x in pub_missing], 6)) if pub_missing else ""))))
                     if codes or icodes or ishapes or dots else '<p class="sp-muted">No range data for this snake yet.</p>')
         # v6.98: the cards and their contents list (sticky beside them on a computer, a jump menu on a phone - sv.js)
         _cards, _toc = [], []
@@ -2781,6 +2794,32 @@ def danger_load():
     return DANGER_DATA
 
 
+# ==== v7.07 ranges: countries added from the published native range (data/range-additions.json, tools/range_gaps.py) ====
+RANGE_ADD = {}
+
+
+def range_add_load():
+    if not RANGE_ADD:
+        RANGE_ADD.update(load_json("data/range-additions.json") or {"species": {}, "who_outside": {}, "_sources": {}})
+    return RANGE_ADD
+
+
+def range_add_cite(R, cid, keys=("rdb", "gard", "who2017")):
+    """[n] links for the sources of a species' added countries (only those its additions use)"""
+    D = range_add_load(); S = D.get("_sources") or {}
+    used = {"rdb"} | {k for e in (D.get("species") or {}).get(cid, []) for k in e.get("also", [])}
+    ks = []
+    for k in keys:
+        if k in used and k in S:
+            src = dict(S[k])
+            if k == "rdb":  # the species' own account
+                if "_rdb" not in RANGE_ADD: RANGE_ADD["_rdb"] = load_json("data/rdb-distribution.json") or {}
+                src["url"] = RANGE_ADD["_rdb"].get(cid, {}).get("url") or src.get("url")
+            R.add("rg-" + k, src); ks.append("rg-" + k)
+    return R.cite(ks)
+# ==== end v7.07 ranges ====
+
+
 def danger_of_id(cid):
     return (danger_load().get("species") or {}).get(cid)
 
@@ -2826,6 +2865,13 @@ def danger_section(c, d, cite):
         if c1: parts.append("Category 1 (highest medical importance) in %s" % _dg_places(c1))
         if c2: parts.append("Category 2 (secondary medical importance) in %s" % _dg_places(c2))
         med = "Yes. WHO lists it in %s.%s" % ("; ".join(parts), cite(["who2017"]))
+        # v7.07 ranges: WHO 2017 places that today's distribution of this species does not include (older, broader names)
+        wo = (range_add_load().get("who_outside") or {}).get(c.get("id") or "")
+        if wo:
+            r_url = H.escape(wo.get("url") or "")
+            med += (' <span class="dg-whonote">WHO&rsquo;s list dates from 2017, and names and ranges have been revised since: this species&rsquo; current distribution in '
+                    '<a href="%s" rel="noopener">The Reptile Database</a> does not include %s.%s</span>' % (
+                        r_url, _dg_places(wo["areas"], 20), (" " + _dg_text(wo["why"])) if wo.get("why") else ""))
     elif whog:
         med = ("Yes, as part of its genus: WHO lists &ldquo;%s spp.&rdquo; in Category %d for %s.%s" % (H.escape(c.get("genus", "")), whog["cat"], _dg_places(whog["areas"]), cite(["who2017"])))
     elif cat == "medical":
@@ -3212,7 +3258,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sp-sec a,.sp-keybox a,.sp-intro a{color:var(--link)}
 .sp-sec a:not(.sp-btn):hover,.sp-keybox a:not(.sp-btn):hover,.sp-intro a:hover{color:var(--link-hover)}.sp-sec .sp-tags a,.sp-sec .sp-pills a,.sp-ref a{text-decoration:none}
 .sp-ext{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:600;background:#5b4a3a;color:#fff;line-height:1.6}
-.sp-terr{color:var(--muted);font-weight:400}
+.sp-terr{color:var(--muted);font-weight:400}.sp-pubr{font-size:.82em}.dg-whonote{display:block;margin-top:6px;color:var(--muted);font-size:.94em}
 .sp-fossilfig div{display:flex!important;flex-direction:column;gap:6px;padding:20px;text-align:center;background:repeating-linear-gradient(135deg,var(--line) 0 12px,var(--tag) 12px 24px)!important;color:var(--text)!important}
 .sp-fossilfig div{justify-content:center;align-items:center}@media (max-width:720px){.sp-fossilfig div{aspect-ratio:auto!important;min-height:130px}}.sp-fossilfig b{font:700 18px Georgia,serif}.sp-fossilfig span{font-size:14px;max-width:34ch}
 .sp-iucn{display:flex;gap:14px;align-items:center;margin:0 0 12px}.sp-iucn p{margin:0!important}.sp-iucn .sp-note{margin:2px 0 0!important}

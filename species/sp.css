@@ -140,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sp-sec a,.sp-keybox a,.sp-intro a{color:var(--link)}
 .sp-sec a:not(.sp-btn):hover,.sp-keybox a:not(.sp-btn):hover,.sp-intro a:hover{color:var(--link-hover)}.sp-sec .sp-tags a,.sp-sec .sp-pills a,.sp-ref a{text-decoration:none}
 .sp-ext{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:600;background:#5b4a3a;color:#fff;line-height:1.6}
-.sp-terr{color:var(--muted);font-weight:400}
+.sp-terr{color:var(--muted);font-weight:400}.sp-pubr{font-size:.82em}.dg-whonote{display:block;margin-top:6px;color:var(--muted);font-size:.94em}
 .sp-fossilfig div{display:flex!important;flex-direction:column;gap:6px;padding:20px;text-align:center;background:repeating-linear-gradient(135deg,var(--line) 0 12px,var(--tag) 12px 24px)!important;color:var(--text)!important}
 .sp-fossilfig div{justify-content:center;align-items:center}@media (max-width:720px){.sp-fossilfig div{aspect-ratio:auto!important;min-height:130px}}.sp-fossilfig b{font:700 18px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif}.sp-fossilfig span{font-size:14px;max-width:34ch}
 .sp-iucn{display:flex;gap:14px;align-items:center;margin:0 0 12px}.sp-iucn p{margin:0!important}.sp-iucn .sp-note{margin:2px 0 0!important}
