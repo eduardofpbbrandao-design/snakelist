@@ -118,6 +118,7 @@ WHO_SYN = {"Atropoides mexicanus": "Metlapilcoatlus mexicanus", "Atropoides occi
            "Porthidium ophrymegas": "Porthidium ophryomegas", "Trimeresurus gramineus": "Craspedocephalus gramineus",
            "Trimeresurus malabaricus": "Craspedocephalus malabaricus", "Trimeresurus rubeus": "Craspedocephalus rubeus",
            "Trimeresurus trigonocephalus": "Craspedocephalus trigonocephalus"}
+WHO_ISLAND = {"Trinidad": "Trinidad and Tobago", "St Lucia": "Saint Lucia", "Saint Lucia": "Saint Lucia", "Aruba": "Aruba", "Martinique": "Martinique"}  # (v7.07) islands named in brackets on grouped WHO lines
 WHO_GENUS_SYN = {"Atropoides": ["Atropoides", "Metlapilcoatlus"]}  # Metlapilcoatlus was split from Atropoides in 2019
 # WHO area names -> SnakeList country names
 WHO_AREA = {"Aruba, Martinique, Saint Lucia, Trinidad and Tobago, and offshore islands": ["Aruba", "Saint Lucia", "Trinidad and Tobago"],
@@ -275,6 +276,21 @@ def parse_who_text(path):
     print("WHO records:", len(recs))
 
 
+def who_bracket(note, areas):
+    """(v7.07) the countries a bracketed note on a grouped WHO line means: "(throughout)", "(Kuwait only)",
+    "(except Kazakhstan and Kyrgyzstan)", or an island "(Trinidad)". Anything else keeps the whole group."""
+    def cn(x): x = x.strip(); x = WHO_ISLAND.get(x, x); return WHO_AREA.get(x, [x])[0]
+    if note == "throughout": return list(areas)
+    m = re.match(r"^except (.+)$", note)
+    if m:
+        out = [cn(x) for x in re.split(r",\s*|\s+and\s+", m.group(1))]
+        return [a for a in areas if a not in out]
+    m = re.match(r"^(.+?) only$", note)
+    if m: return [cn(m.group(1))]
+    if note in WHO_ISLAND: return [WHO_ISLAND[note]]  # (Martinique is not in SnakeList's country list but is still where WHO places it)
+    return list(areas)
+
+
 def who_index():
     """{'Genus species': {cat: best, areas: [...]}} and {'Genus': [(cat, area)]} for 'Genus spp.' listings"""
     sp, gen = {}, {}
@@ -282,19 +298,26 @@ def who_index():
         t = re.sub(r"\([^)]*\)", "", r["text"])
         t = re.sub(r"\b[A-Z][a-z]+idae:", "", t)
         areas = WHO_AREA.get(r["area"], [r["area"]])
+        # (v7.07) a grouped WHO line names the island after each snake, e.g. "Lachesis muta (Trinidad)":
+        # that snake gets only that island's country, not every country in the group
+        where = {}
+        if len(areas) > 1:
+            for g0, s0, isl in re.findall(r"\b([A-Z][a-z]+) (spp\.|[a-z]{3,})(?: cf\. [a-z]+)? \(([^)]+)\)", r["text"]):
+                where[(g0, s0)] = who_bracket(isl.strip(), areas)
         for g, s in re.findall(r"\b([A-Z][a-z]+) (spp\.|[a-z]{3,})", t):
+            ar = where.get((g, s), areas)
             if s == "spp.":
                 for g2 in WHO_GENUS_SYN.get(g, [g]):
-                    gen.setdefault(g2, []).extend((r["cat"], a) for a in areas)
+                    gen.setdefault(g2, []).extend((r["cat"], a) for a in ar)
                 continue
             n = WHO_SYN.get(g + " " + s, g + " " + s)
             e = sp.setdefault(n, {"cat": 2, "areas": []})
             e["cat"] = min(e["cat"], r["cat"])
-            for a in areas:
+            for a in ar:
                 if a not in e["areas"]: e["areas"].append(a)
             e.setdefault("cat1", [])
             if r["cat"] == 1:
-                for a in areas:
+                for a in ar:
                     if a not in e["cat1"]: e["cat1"].append(a)
     return sp, gen
 
