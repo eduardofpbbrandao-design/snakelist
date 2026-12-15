@@ -240,7 +240,7 @@ n.innerHTML='Your email app should open with it ready to send. If it didn’t, <
 def site_header(rel, here=""):
     def a(href, label, key):
         return '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if key == here else "", label)
-    return ('<header class="sl-top"><a class="sl-brand" href="%s"><img src="%sapp/icon-light-s.svg" width="32" height="32" alt="">SnakeList</a>'
+    return ('<header class="sl-top"><a class="sl-brand" href="%s"><img src="%sapp/icon-light-s.svg" width="32" height="32" alt="" aria-hidden="true">SnakeList</a>'
             '<nav aria-label="Site">%s%s%s%s</nav></header>') % (rel, rel, a(rel, "Open SnakeList", "app"), a(rel + "species/", "Species", "species"),
                                                                  a(rel + "install.html", "Install", "install"), a(rel + "about-snakelist.html", "About", "about"))
 def site_footer(rel, note=""):
@@ -2773,7 +2773,7 @@ def video_html(v, label):
             '<figcaption><span class="sx-vt">%s</span> Video: %s &middot; <a href="%s" rel="noopener">Wikimedia Commons</a> &middot; %s. '
             'Plays only when you press Play, with the sound off.</figcaption></figure>') % (
         w, h, esc(json.dumps([[x["src"], x["type"]] for x in src], separators=(",", ":"))), esc(v["page"]), esc(label), dur or "video",
-        ('<img src="%s" alt="" loading="lazy" decoding="async" data-nf="1" width="%d" height="%d">' % (esc(poster), 640, round(640 * h / w))) if poster.startswith("https://") else "",
+        ('<img src="%s" alt="Still from a video of %s" loading="lazy" decoding="async" data-nf="1" width="%d" height="%d">' % (esc(poster), esc(label), 640, round(640 * h / w))) if poster.startswith("https://") else "",
         (" &middot; " + dur) if dur else "", esc(v["page"]), esc(v.get("title", "")), esc(author), esc(v["page"]), lic_h)
 
 

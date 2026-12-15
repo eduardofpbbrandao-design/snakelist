@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""v7.05 filter design options A / B / C (preview only).
+"""v7.05 filter design B "Modern Wildlife" - the filter look for everyone since 13 Dec 2026.
+
+(v7.05 previewed three options A / B / C behind ?filterstyle=a|b|c; Eduardo chose B. v7.09 tidy: the unused A and C rules,
+their palettes and the ?filterstyle switch were removed - see docs/quality/tidy-v709.md.)
 
 Writes three blocks into snakelist-synced.html (replacing them if they are already there):
-  <script id="sl-fstyle-early">   first thing in the page: reads ?filterstyle=a|b|c (or localStorage 'sl-filterstyle')
-                                   and sets data-sl-fstyle on <html>. ?filterstyle=off forgets it.
-  <style id="sl-fstyle-css">      every rule is scoped by html[data-sl-fstyle=...], so with no option chosen
-                                   nothing changes for normal visitors.
-  <script id="sl-fstyle-js">      only when an option is on: adds small group headings inside two filter sections.
+  <script id="sl-fstyle-early">   first thing in the page: sets data-sl-fstyle="b" on <html>; every rule below is scoped by it
+                                   (kept as an attribute so the rules keep the weight they were tuned with).
+  <style id="sl-fstyle-css">      the design B rules.
+  <script id="sl-fstyle-js">      small group headings inside "Other filters", "Characteristics" and "Habitats".
 
-The colour of every filter option is chosen by hand in the tables below (MAP), one table per option.
+The colour of every filter option is chosen by hand in the tables below (MAP, FAM, HAB, SEC_HUE).
 Run:  python3 tools/filter_style_options.py   then   python3 build-site.py
 """
 import re, sys, pathlib
@@ -19,12 +21,6 @@ APP = ROOT / "snakelist-synced.html"
 # ---------------------------------------------------------------- palettes: name -> (light-mode solid, dark-mode solid)
 # light solid: white text on it is >= 5:1;  dark solid: near-black text on it is >= 9:1 (checked in docs/quality/filters-v705.md)
 PAL = {
-    "a": {  # Premium Nature: forest, emerald, sage, teal, amber, natural accents - deeper, calmer, earthy
-        "forest": ("#1f5c40", "#8fd4ab"), "emerald": ("#047857", "#62d6a8"), "sage": ("#4a6b59", "#b0cdb9"),
-        "teal": ("#0e6a6a", "#7fd3cf"), "olive": ("#56631c", "#c9d483"), "amber": ("#8a5300", "#f2c467"),
-        "terracotta": ("#a2442a", "#f4ab8c"), "lake": ("#2c5d78", "#9fc9e0"), "rose": ("#8e3d55", "#eeabbf"),
-        "heather": ("#5d5185", "#c3b8ea"), "stone": ("#585c55", "#c7c9c0"),
-    },
     "b": {  # Modern Wildlife: more expressive blue, purple, coral, gold, green, teal
         "ocean": ("#1f5fbf", "#93bcff"), "sky": ("#076c9f", "#80cdf5"), "purple": ("#6b40c2", "#c7adff"),
         "coral": ("#bd3e2d", "#ffab99"), "gold": ("#8f5d00", "#ffd273"), "green": ("#11793c", "#74e2a0"),
@@ -32,112 +28,105 @@ PAL = {
         "slate": ("#4a5568", "#c8ced9"), "emerald": ("#047857", "#62d6a8"),
         "sage": ("#4a6b59", "#b0cdb9"),  # v7.06 pages2: Generally low risk (green-grey, like the species pages' badge)
     },
-    "c": {  # Elegant Colorful: soft coloured surfaces + accent borders, controlled saturation
-        "emerald": ("#0f765a", "#7fdcb8"), "sage": ("#55765f", "#b8d4c0"), "teal": ("#11726f", "#8edbd6"),
-        "ocean": ("#2b5f9e", "#a6c6f0"), "sky": ("#1a6b98", "#99d0ee"), "lavender": ("#6a59a3", "#cbbff0"),
-        "plum": ("#7d4a86", "#dfb6e6"), "amber": ("#8a5c0c", "#f0c77a"), "terracotta": ("#a24d36", "#f2b39c"),
-        "coral": ("#ae4444", "#f6b0aa"), "rose": ("#a3436a", "#f0b0c9"), "olive": ("#5f6b22", "#d2db92"),
-        "slate": ("#546069", "#c9d0d6"),
-    },
 }
 
-# ---------------------------------------------------------------- which colour each filter option wears (A, B, C)
-# key: CSS selector (inside #fsecs) ; value: (A, B, C)
+# ---------------------------------------------------------------- which colour each filter option wears
+# key: CSS selector (inside #fsecs) ; value: a colour from PAL["b"]
 MAP = [
     # Characteristics
-    ("#chip-venom",          ("terracotta", "coral",   "coral")),
-    ("#chip-nonvenom",       ("emerald",    "green",   "emerald")),
-    ("#chip-constrictor",    ("teal",       "ocean",   "ocean")),
-    ("#chip-nonconstrictor", ("lake",       "sky",     "sky")),
-    ("#chip-snakeeater",     ("heather",    "purple",  "lavender")),
-    (".trait-chip",          ("sage",       "teal",    "teal")),      # any other characteristic (search results)
-    ('.trait-chip[data-trait="black"]',   ("stone",   "slate",  "slate")),
-    ('.trait-chip[data-trait="green"]',   ("forest",  "green",  "emerald")),
-    ('.trait-chip[data-trait="red"]',     ("rose",    "rose",   "rose")),
-    ('.trait-chip[data-trait="striped"]', ("olive",   "gold",   "amber")),
-    ('.trait-chip[data-trait="banded"]',  ("amber",   "olive",  "olive")),
-    ('.trait-chip[data-trait="rattle"]',  ("terracotta", "coral", "terracotta")),
-    ('.trait-chip[data-trait="horned"]',  ("heather", "purple", "plum")),
-    ('.trait-chip[data-trait="keeled"]',  ("teal",    "teal",   "teal")),
-    ('.trait-chip[data-trait="tree"]',    ("forest",  "green",  "sage")),
+    ("#chip-venom",          "coral"),
+    ("#chip-nonvenom",       "green"),
+    ("#chip-constrictor",    "ocean"),
+    ("#chip-nonconstrictor", "sky"),
+    ("#chip-snakeeater",     "purple"),
+    (".trait-chip",          "teal"),      # any other characteristic (search results)
+    ('.trait-chip[data-trait="black"]',   "slate"),
+    ('.trait-chip[data-trait="green"]',   "green"),
+    ('.trait-chip[data-trait="red"]',     "rose"),
+    ('.trait-chip[data-trait="striped"]', "gold"),
+    ('.trait-chip[data-trait="banded"]',  "olive"),
+    ('.trait-chip[data-trait="rattle"]',  "coral"),
+    ('.trait-chip[data-trait="horned"]',  "purple"),
+    ('.trait-chip[data-trait="keeled"]',  "teal"),
+    ('.trait-chip[data-trait="tree"]',    "green"),
     # v7.06 Venom & poison, Reproduction (their own section; venom chips keep their colours from Characteristics)
-    ("#chip-poison",         ("heather",    "purple",  "plum")),
-    ("#chip-nonpoison",      ("lake",       "sky",     "sky")),
-    ("#chip-eggs",           ("amber",      "gold",    "amber")),
-    ("#chip-live",           ("teal",       "teal",    "teal")),
-    ("#chip-repro-unk",      ("stone",      "slate",   "slate")),
+    ("#chip-poison",         "purple"),
+    ("#chip-nonpoison",      "sky"),
+    ("#chip-eggs",           "gold"),
+    ("#chip-live",           "teal"),
+    ("#chip-repro-unk",      "slate"),
     # Other filters
-    ("#chip-popular",   ("amber",      "gold",    "amber")),
-    ("#chip-common",    ("sage",       "green",   "sage")),
-    ("#chip-uncommon",  ("lake",       "sky",     "sky")),
-    ("#chip-rare",      ("heather",    "purple",  "lavender")),
-    ("#chip-exotic",    ("teal",       "teal",    "teal")),
-    ("#chip-invasive",  ("terracotta", "coral",   "terracotta")),
-    ("#chip-newsp",     ("emerald",    "emerald", "emerald")),
-    ("#chip-hasphoto",  ("lake",       "ocean",   "ocean")),
-    ("#chip-nophoto",   ("stone",      "slate",   "slate")),
-    ("#chip-extinct",   ("stone",      "slate",   "plum")),
+    ("#chip-popular",   "gold"),
+    ("#chip-common",    "green"),
+    ("#chip-uncommon",  "sky"),
+    ("#chip-rare",      "purple"),
+    ("#chip-exotic",    "teal"),
+    ("#chip-invasive",  "coral"),
+    ("#chip-newsp",     "emerald"),
+    ("#chip-hasphoto",  "ocean"),
+    ("#chip-nophoto",   "slate"),
+    ("#chip-extinct",   "slate"),
     # v7.06 pages2: Danger to humans - the species pages' badge colours (low green-grey, injury amber, medical coral, insufficient grey)
-    ("#chip-dg-low",     ("sage",       "sage",    "sage")),
-    ("#chip-dg-injury",  ("amber",      "gold",    "amber")),
-    ("#chip-dg-medical", ("terracotta", "coral",   "coral")),
-    ("#chip-dg-unknown", ("stone",      "slate",   "slate")),
+    ("#chip-dg-low",     "sage"),
+    ("#chip-dg-injury",  "gold"),
+    ("#chip-dg-medical", "coral"),
+    ("#chip-dg-unknown", "slate"),
     # Location
-    ("#chip-native",     ("forest", "green", "emerald")),
-    ("#chip-introduced", ("amber",  "gold",  "amber")),
+    ("#chip-native",     "green"),
+    ("#chip-introduced", "gold"),
     # My lists
-    ("#chip-mine-follow",  ("lake",    "ocean",  "ocean")),
-    ("#chip-mine-wish",    ("amber",   "gold",   "amber")),
-    ("#chip-mine-seen",    ("emerald", "green",  "emerald")),
-    ("#chip-mine-notseen", ("stone",   "slate",  "slate")),
+    ("#chip-mine-follow",  "ocean"),
+    ("#chip-mine-wish",    "gold"),
+    ("#chip-mine-seen",    "green"),
+    ("#chip-mine-notseen", "slate"),
     # Snake family - types (photo buttons)
-    ('#type-chips .chip[data-type="Boa"]',      ("terracotta", "coral",  "terracotta")),
-    ('#type-chips .chip[data-type="Colubrid"]', ("forest",     "green",  "emerald")),
-    ('#type-chips .chip[data-type="Elapid"]',   ("amber",      "gold",   "amber")),
-    ('#type-chips .chip[data-type="Python"]',   ("olive",      "olive",  "olive")),
-    ('#type-chips .chip[data-type="Viper"]',    ("rose",       "rose",   "rose")),
-    ('#type-chips .chip[data-type="Other"]',    ("lake",       "ocean",  "ocean")),
+    ('#type-chips .chip[data-type="Boa"]',      "coral"),
+    ('#type-chips .chip[data-type="Colubrid"]', "green"),
+    ('#type-chips .chip[data-type="Elapid"]',   "gold"),
+    ('#type-chips .chip[data-type="Python"]',   "olive"),
+    ('#type-chips .chip[data-type="Viper"]',    "rose"),
+    ('#type-chips .chip[data-type="Other"]',    "ocean"),
     # Location - continents (photo buttons); the same colours are used for the habitat "Regions" below
-    ('#continent-chips .chip[data-continent="Africa"]',        ("amber",      "gold",   "amber")),
-    ('#continent-chips .chip[data-continent="Asia"]',          ("rose",       "rose",   "rose")),
-    ('#continent-chips .chip[data-continent="Europe"]',        ("lake",       "ocean",  "ocean")),
-    ('#continent-chips .chip[data-continent="North America"]', ("teal",       "teal",   "teal")),
-    ('#continent-chips .chip[data-continent="Oceania"]',       ("terracotta", "sky",    "sky")),
-    ('#continent-chips .chip[data-continent="South America"]', ("emerald",    "green",  "emerald")),
+    ('#continent-chips .chip[data-continent="Africa"]',        "gold"),
+    ('#continent-chips .chip[data-continent="Asia"]',          "rose"),
+    ('#continent-chips .chip[data-continent="Europe"]',        "ocean"),
+    ('#continent-chips .chip[data-continent="North America"]', "teal"),
+    ('#continent-chips .chip[data-continent="Oceania"]',       "sky"),
+    ('#continent-chips .chip[data-continent="South America"]', "green"),
 ]
 # families by lineage: one colour per natural group (32 families in 4 groups, not a rainbow)
 FAM = {
-    ("teal", "teal", "teal"): ["Acrochordidae", "Atractaspididae", "Colubridae", "Dipsadidae", "Elapidae", "Homalopsidae", "Lamprophiidae",
+    "teal": ["Acrochordidae", "Atractaspididae", "Colubridae", "Dipsadidae", "Elapidae", "Homalopsidae", "Lamprophiidae",
                                "Pareidae", "Prosymnidae", "Psammophiidae", "Pseudaspididae", "Pseudoxyrhophiidae", "Viperidae", "Xenodermidae"],  # advanced snakes
-    ("olive", "olive", "olive"): ["Aniliidae", "Anomochilidae", "Boidae", "Bolyeriidae", "Cylindrophiidae", "Loxocemidae", "Pythonidae",
+    "olive": ["Aniliidae", "Anomochilidae", "Boidae", "Bolyeriidae", "Cylindrophiidae", "Loxocemidae", "Pythonidae",
                                   "Tropidophiidae", "Uropeltidae", "Xenopeltidae", "Xenophidiidae"],  # pipe snakes, boas, pythons and relatives
-    ("amber", "gold", "amber"): ["Anomalepididae", "Gerrhopilidae", "Leptotyphlopidae", "Typhlopidae", "Xenotyphlopidae"],  # blind snakes
-    ("stone", "slate", "plum"): ["Dinilysiidae", "Lapparentophiidae", "Madtsoiidae", "Nigerophiidae", "Palaeophiidae", "Parviraptoridae",
+    "gold": ["Anomalepididae", "Gerrhopilidae", "Leptotyphlopidae", "Typhlopidae", "Xenotyphlopidae"],  # blind snakes
+    "slate": ["Dinilysiidae", "Lapparentophiidae", "Madtsoiidae", "Nigerophiidae", "Palaeophiidae", "Parviraptoridae",
                                  "Simoliophiidae"],  # known only from fossils
 }
 # habitats: parent id -> colour (sub-habitats data-of=id wear their parent's colour)
 HAB = {
-    277: ("emerald", "green", "emerald"),     # Rainforests
-    278: ("forest", "emerald", "sage"),       # Forests & woodlands
-    279: ("amber", "gold", "amber"),          # Savannas & grasslands
-    280: ("olive", "olive", "olive"),         # Shrublands & heath
-    281: ("terracotta", "coral", "terracotta"),  # Deserts & dunes
-    282: ("stone", "slate", "slate"),         # Mountains & rocks
-    283: ("amber", "gold", "plum"),           # Underground & forest floor
-    284: ("teal", "teal", "teal"),            # Wetlands & swamps
-    285: ("lake", "ocean", "ocean"),          # Rivers & lakes
-    286: ("lake", "sky", "sky"),              # Coasts & sea
-    287: ("heather", "purple", "lavender"),   # Around people
+    277: "green",     # Rainforests
+    278: "emerald",       # Forests & woodlands
+    279: "gold",          # Savannas & grasslands
+    280: "olive",         # Shrublands & heath
+    281: "coral",  # Deserts & dunes
+    282: "slate",         # Mountains & rocks
+    283: "gold",           # Underground & forest floor
+    284: "teal",            # Wetlands & swamps
+    285: "ocean",          # Rivers & lakes
+    286: "sky",              # Coasts & sea
+    287: "purple",   # Around people
     # regions: the colour of their continent
-    288: ("amber", "gold", "amber"), 291: ("amber", "gold", "amber"),            # Madagascar, Africa
-    289: ("rose", "rose", "rose"), 292: ("rose", "rose", "rose"), 298: ("rose", "rose", "rose"),  # Borneo, S & SE Asia, E & C Asia
-    290: ("emerald", "green", "emerald"),                                          # South America
-    293: ("terracotta", "sky", "sky"),                                             # New Guinea & Australia (Oceania)
-    294: ("teal", "teal", "teal"), 295: ("teal", "teal", "teal"),                  # North America, Central America & Caribbean
-    296: ("lake", "ocean", "ocean"),                                               # Europe & Mediterranean
-    297: ("amber", "gold", "amber"),                                               # Middle East (next to Africa's warm tone)
+    288: "gold", 291: "gold",            # Madagascar, Africa
+    289: "rose", 292: "rose", 298: "rose",  # Borneo, S & SE Asia, E & C Asia
+    290: "green",                                          # South America
+    293: "sky",                                             # New Guinea & Australia (Oceania)
+    294: "teal", 295: "teal",                  # North America, Central America & Caribbean
+    296: "ocean",                                               # Europe & Mediterranean
+    297: "gold",                                               # Middle East (next to Africa's warm tone)
 }
-# conservation: the IUCN Red List colours (the same ones the map and species pages use) - identical in all three options
+# conservation: the IUCN Red List colours (the same ones the map and species pages use) (not from PAL)
 CONS = {  # code: (light solid for selected fill, dark solid, text on solid light, text on solid dark)
     "LC": ("#2e7d32", "#7fd38a"), "NT": ("#5f7a00", "#c8de5a"), "VU": ("#8a6d00", "#f2d43a"),
     "EN": ("#b4501c", "#fca06e"), "CR": ("#b3200d", "#ff9a8a"), "EW": ("#6b2f5a", "#d9a0c8"),
@@ -156,12 +145,12 @@ SEC_ICON = {  # 24x24 stroke icons (section headings); mask images so they take 
     "danger": "M12 4 2.5 20h19L12 4zM12 10v4.5M12 17.5v.01",  # a warning triangle (v7.06 pages2)
     "repro": "M12 3c3.6 0 6.5 5.4 6.5 10.3A6.5 6.5 0 0 1 5.5 13.3C5.5 8.4 8.4 3 12 3zM8.3 12.5l2 1.6 1.7-2 1.7 2 2-1.6",  # a hatching egg (v7.06)
 }
-SEC_HUE = {  # section -> colour (A, B, C) for the icon tile / open state / "N selected" badge
-    "family": ("olive", "olive", "olive"), "location": ("lake", "ocean", "ocean"), "habitats": ("emerald", "green", "emerald"),
-    "traits": ("terracotta", "coral", "coral"), "other": ("amber", "gold", "amber"), "cons": ("rose", "rose", "rose"),
-    "mine": ("heather", "purple", "lavender"),
-    "venom": ("rose", "rose", "rose"), "repro": ("teal", "teal", "teal"),  # v7.06
-    "danger": ("terracotta", "coral", "coral"),  # v7.06 pages2
+SEC_HUE = {  # section -> colour for the icon tile / open state / "N selected" badge
+    "family": "olive", "location": "ocean", "habitats": "green",
+    "traits": "coral", "other": "gold", "cons": "rose",
+    "mine": "purple",
+    "venom": "rose", "repro": "teal",  # v7.06
+    "danger": "coral",  # v7.06 pages2
 }
 
 
@@ -174,35 +163,31 @@ def icon_url(path):
 def build_css():
     out = []
     w = out.append
-    w("/* ==== v7.05 FILTER DESIGN OPTIONS A / B / C - PREVIEW ONLY ==================================================\n"
+    w("/* ==== v7.05 FILTER DESIGN B \"MODERN WILDLIFE\" (everyone's filter look since 13 Dec 2026) ====================\n"
       "   Generated by tools/filter_style_options.py (edit that, then run it). Every rule is scoped by html[data-sl-fstyle],\n"
-      "   which only ?filterstyle=a|b|c (or localStorage sl-filterstyle) sets. Without it the page is exactly as before.\n"
-      "   !important is used on purpose: the older filter rules use :not(#id) chains for weight; this block must win only\n"
-      "   while an option is being previewed. Selection = solid fill + weight (no tick, no extra ring after a click). ==== */")
+      "   which sl-fstyle-early sets to \"b\" before anything is drawn.\n"
+      "   !important is used on purpose: the older filter rules use :not(#id) chains for weight; these rules must win.\n"
+      "   Selection = solid fill + weight (no tick, no extra ring after a click). ==== */")
     S = "html[data-sl-fstyle]"
     D = 'html[data-sl-theme="dark"][data-sl-fstyle]'
     # ---- palette custom properties
     for o, pal in PAL.items():
         w("html[data-sl-fstyle=\"%s\"] { %s }" % (o, " ".join("--hl-%s:%s; --hd-%s:%s;" % (k, l, k, d) for k, (l, d) in pal.items())))
-    # ---- per-option mapping chip -> hue
-    for i, o in enumerate("abc"):
-        P = 'html[data-sl-fstyle="%s"]' % o
-        for sel, hues in MAP:
-            h = hues[i]
-            w("%s #fsecs %s { --vl: var(--hl-%s); --vd: var(--hd-%s); }" % (P, sel, h, h))
-        for hues, fams in FAM.items():
-            h = hues[i]
-            w("%s #fsecs :is(%s) { --vl: var(--hl-%s); --vd: var(--hd-%s); }" % (
-                P, ", ".join('.family-row .chip[data-family="%s"]' % f for f in fams), h, h))
-        groups = {}
-        for hid, hues in HAB.items():
-            groups.setdefault(hues[i], []).append(hid)
-        for h, ids in groups.items():
-            sels = ", ".join('.chip[data-habitat="%d"], .chip[data-of="%d"]' % (x, x) for x in ids)
-            w("%s #habitat-chips :is(%s) { --vl: var(--hl-%s); --vd: var(--hd-%s); }" % (P, sels, h, h))
-        for sec, hues in SEC_HUE.items():
-            h = hues[i]
-            w('%s #fsecs .fsec[data-sec="%s"] { --sl: var(--hl-%s); --sd: var(--hd-%s); }' % (P, sec, h, h))
+    # ---- mapping chip -> hue
+    P = 'html[data-sl-fstyle="b"]'
+    for sel, h in MAP:
+        w("%s #fsecs %s { --vl: var(--hl-%s); --vd: var(--hd-%s); }" % (P, sel, h, h))
+    for h, fams in FAM.items():
+        w("%s #fsecs :is(%s) { --vl: var(--hl-%s); --vd: var(--hd-%s); }" % (
+            P, ", ".join('.family-row .chip[data-family="%s"]' % f for f in fams), h, h))
+    groups = {}
+    for hid, h in HAB.items():
+        groups.setdefault(h, []).append(hid)
+    for h, ids in groups.items():
+        sels = ", ".join('.chip[data-habitat="%d"], .chip[data-of="%d"]' % (x, x) for x in ids)
+        w("%s #habitat-chips :is(%s) { --vl: var(--hl-%s); --vd: var(--hd-%s); }" % (P, sels, h, h))
+    for sec, h in SEC_HUE.items():
+        w('%s #fsecs .fsec[data-sec="%s"] { --sl: var(--hl-%s); --sd: var(--hd-%s); }' % (P, sec, h, h))
     for code, (l, d) in CONS.items():
         w('%s #fsecs .chip[data-cons="%s"] { --vl: %s; --vd: %s; }' % (S, code, l, d))
     # ---- mode switch: --v is the hue for this theme, --on the text on a solid fill
@@ -211,7 +196,7 @@ def build_css():
     w("%s #fsecs .chip, %s #fsecs .fsec { --v: var(--vl, #4a6b59); --s: var(--sl, #4a6b59); --on: #ffffff; }" % (S, S))
     w("%s #fsecs .chip, %s #fsecs .fsec { --v: var(--vd, #b0cdb9); --s: var(--sd, #b0cdb9); --on: #0d1711; }" % (D, D))
 
-    # ---- shared: button anatomy (all options)
+    # ---- button anatomy
     C = "%s #fsecs .chip" % S
     w("""%(C)s { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
   min-height: 36px !important; height: auto !important; padding: 0 13px !important; margin: 0 !important; box-sizing: border-box !important;
@@ -234,7 +219,7 @@ def build_css():
 %(C)s.sl-chip-zero:not(.active), %(C)s.nf-wait:not(.active), %(C)s[aria-disabled="true"] { opacity: .5 !important; }
 %(S)s #fsecs .chip-row { gap: 8px !important; align-items: center; }
 """ % {"C": C, "S": S})
-    # dots: colour characteristics + IUCN keep their real colour (all options); option A also puts a hue dot on every text chip
+    # dots: colour characteristics + IUCN keep their real colour
     w("""%(C)s:is([data-cons], .trait-chip[data-trait="black"], .trait-chip[data-trait="green"], .trait-chip[data-trait="red"])::before {
   content: "" !important; width: 9px; height: 9px; border-radius: 50%%; flex: none; margin: 0 !important; background: var(--dot, var(--cc, var(--v)));
   box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
@@ -260,29 +245,8 @@ def build_css():
 %(S)s #fsecs %(PH)s.active .chip-n { color: #fff !important; }
 """ % {"S": S, "PH": PH})
 
-    # ---- option A: Premium Nature - cream buttons, hairline in the button's colour, a small colour dot; picked = deep solid
-    A = 'html[data-sl-fstyle="a"] #fsecs .chip'
-    AD = 'html[data-sl-theme="dark"][data-sl-fstyle="a"] #fsecs .chip'
-    NP = ":not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat])"
-    w("""%(A)s { border-radius: 10px !important; }
-%(A)s%(NP)s { background: color-mix(in srgb, var(--v) 5%%, var(--fs-surf)) !important; color: var(--fs-ink) !important; border-color: color-mix(in srgb, var(--v) 42%%, var(--fs-surf)) !important;
-  box-shadow: 0 1px 0 rgba(20,40,28,.05) !important; }
-%(A)s%(NP)s:not([data-cons]):not(.trait-chip[data-trait="black"]):not(.trait-chip[data-trait="green"]):not(.trait-chip[data-trait="red"])::before {
-  content: "" !important; width: 7px; height: 7px; border-radius: 50%%; flex: none; margin: 0 !important; background: var(--v); }
-%(A)s%(NP)s .chip-n { color: var(--fs-mut) !important; }
-@media (hover: hover) { %(A)s%(NP)s:not(.active):hover { background: color-mix(in srgb, var(--v) 8%%, var(--fs-surf)) !important;
-  border-color: color-mix(in srgb, var(--v) 60%%, var(--fs-surf)) !important; box-shadow: 0 3px 10px -4px color-mix(in srgb, var(--v) 45%%, transparent) !important; } }
-%(A)s%(NP)s.active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important;
-  box-shadow: 0 2px 8px -3px color-mix(in srgb, var(--v) 70%%, transparent) !important; }
-%(A)s%(NP)s.active::before { background: currentColor !important; opacity: .9; }
-%(A)s%(NP)s.active .chip-n { color: var(--on) !important; opacity: 1 !important; }
-@media (hover: hover) { %(A)s%(NP)s.active:hover { background: color-mix(in srgb, var(--v) 88%%, #000) !important; } }
-%(AD)s%(NP)s.active .chip-n { color: var(--on) !important; opacity: 1 !important; }
-@media (hover: hover) { %(AD)s%(NP)s.active:hover { background: color-mix(in srgb, var(--v) 88%%, #fff) !important; } }
-%(AD)s%(NP)s { box-shadow: none !important; }
-""" % {"A": A, "AD": AD, "NP": NP})
-
-    # ---- option B: Modern Wildlife - tinted pills with coloured words; picked = vivid solid with a soft coloured glow
+    NP = ":not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat])"  # text buttons (not photo buttons)
+    # ---- design B: Modern Wildlife - tinted pills with coloured words; picked = vivid solid with a soft coloured glow
     B = 'html[data-sl-fstyle="b"] #fsecs .chip'
     BD = 'html[data-sl-theme="dark"][data-sl-fstyle="b"] #fsecs .chip'
     w("""%(B)s { border-radius: 999px !important; }
@@ -304,31 +268,10 @@ def build_css():
 @media (hover: hover) { %(BD)s%(NP)s.active:hover { background: color-mix(in srgb, var(--v) 86%%, #fff) !important; } }
 """ % {"B": B, "BD": BD, "NP": NP})
 
-    # ---- option C: Elegant Colorful - soft coloured surface, accent edge on the left; picked = solid with a deeper edge
-    Cc = 'html[data-sl-fstyle="c"] #fsecs .chip'
-    CD = 'html[data-sl-theme="dark"][data-sl-fstyle="c"] #fsecs .chip'
-    w("""%(C)s { border-radius: 8px !important; }
-%(C)s%(NP)s { background: color-mix(in srgb, var(--v) 11%%, #fff) !important; border-color: color-mix(in srgb, var(--v) 22%%, #fff) !important;
-  color: var(--fs-ink) !important; box-shadow: inset 3px 0 0 var(--v) !important; padding-left: 14px !important; }
-%(C)s%(NP)s .chip-n { color: color-mix(in srgb, var(--v) 55%%, #3d4740) !important; }
-@media (hover: hover) { %(C)s%(NP)s:not(.active):hover { background: color-mix(in srgb, var(--v) 18%%, #fff) !important;
-  border-color: color-mix(in srgb, var(--v) 40%%, #fff) !important; box-shadow: inset 4px 0 0 var(--v), 0 3px 10px -5px color-mix(in srgb, var(--v) 50%%, transparent) !important; } }
-%(C)s%(NP)s.active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important;
-  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--v) 62%%, #000) !important; }
-%(C)s%(NP)s.active .chip-n { color: var(--on) !important; opacity: 1 !important; }
-@media (hover: hover) { %(C)s%(NP)s.active:hover { background: color-mix(in srgb, var(--v) 88%%, #000) !important; } }
-%(CD)s%(NP)s { background: color-mix(in srgb, var(--v) 10%%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--v) 26%%, var(--fs-surf)) !important;
-  color: var(--fs-ink) !important; }
-%(CD)s%(NP)s .chip-n { color: color-mix(in srgb, var(--v) 72%%, #fff) !important; }
-@media (hover: hover) { %(CD)s%(NP)s:not(.active):hover { background: color-mix(in srgb, var(--v) 15%%, var(--fs-surf)) !important; } }
-%(CD)s%(NP)s.active { background: var(--v) !important; color: var(--on) !important; box-shadow: inset 3px 0 0 color-mix(in srgb, var(--v) 55%%, #fff) !important; }
-%(CD)s%(NP)s.active .chip-n { color: var(--on) !important; opacity: 1 !important; }
-@media (hover: hover) { %(CD)s%(NP)s.active:hover { background: color-mix(in srgb, var(--v) 86%%, #fff) !important; } }
-""" % {"C": Cc, "CD": CD, "NP": NP})
     # dark: the count on a picked button follows the button's text (the dark rules above are heavier)
     w("%s #fsecs .chip.active .chip-n { color: var(--on) !important; opacity: 1 !important; }" % ('html[data-sl-theme="dark"][data-sl-fstyle] body'))
     w("html[data-sl-fstyle] body #fsecs .chip.active .chip-n { color: var(--on) !important; opacity: 1 !important; }")
-    # conservation picked = the IUCN colour itself (map / species pages) in every option
+    # conservation picked = the IUCN colour itself (map / species pages)
     w("""%(S)s #fsecs .chip[data-cons].active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important; }
 %(S)s #fsecs .chip:is([data-cons], .trait-chip).active::before { background: currentColor !important; box-shadow: none !important; opacity: .9; }""" % {"S": S})
 
@@ -389,31 +332,25 @@ def build_css():
     # active-filter pills above the list + the Filters button badge: one calm accent, consistent with the options
     w("""%(S)s .fbar-pill { border-radius: 10px !important; min-height: 34px !important; background: var(--fs-pill-bg, #e3efe6) !important; border: 1px solid var(--fs-pill-line, #9cc5aa) !important;
   color: var(--fs-pill-ink, #14432b) !important; font-weight: 650 !important; }
-html[data-sl-theme="dark"][data-sl-fstyle] .fbar-pill { --fs-pill-bg: #1f3428; --fs-pill-line: #3f6b51; --fs-pill-ink: #d5eedd; }
 html[data-sl-fstyle="b"] .fbar-pill { border-radius: 999px !important; --fs-pill-bg: #e6eefc; --fs-pill-line: #a9c2ee; --fs-pill-ink: #173f80; }
 html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a40; --fs-pill-line: #3d5a8a; --fs-pill-ink: #d3e2ff; }
-html[data-sl-fstyle="c"] .fbar-pill { border-radius: 8px !important; box-shadow: inset 3px 0 0 #0f765a !important; }
 """ % {"S": S})
     return "\n".join(out) + "\n"
 
 
 EARLY = r"""<script id="sl-fstyle-early">
-// v7.05: Eduardo chose filter design B "Modern Wildlife" (13 Dec 2026) - it is now the look for everyone.
-// (?filterstyle=off shows the old look once, for comparing; nothing is remembered.)
-(function () { try {
-  if (!/[?&]filterstyle=off/i.test(location.search)) document.documentElement.setAttribute("data-sl-fstyle", "b");
-  try { localStorage.removeItem("sl-filterstyle"); } catch (e) {}
-} catch (e) {} })();
+// v7.05: Eduardo chose filter design B "Modern Wildlife" (13 Dec 2026) - the look for everyone (the rules in sl-fstyle-css)
+document.documentElement.setAttribute("data-sl-fstyle", "b");
 </script>
 """
 
 JS = r"""<script id="sl-fstyle-js">
-// v7.05 filter design options (preview only, see sl-fstyle-early): small group headings inside "Other filters",
-// "Characteristics" and "Habitats". Chips keep their ids, classes and handlers; nothing runs without ?filterstyle.
+// v7.05 filter design B: small group headings inside "Other filters", "Characteristics" and "Habitats".
+// Chips keep their ids, classes and handlers.
 (function () {
-  var D = document; if (!D.documentElement.getAttribute("data-sl-fstyle")) return;
+  var D = document;
   function grp(groups) {
-    var first = D.getElementById(groups[0][1][0]); var row = first && first.closest(".chip-row"); if (!row) return;
+    var first = D.getElementById(groups[0][1][0]); var row = first && first.closest(".chip-row");
     if (!row || row.querySelector(".slx-grp")) return;
     groups.forEach(function (g) {
       var box = D.createElement("div"); box.className = "slx-grp"; box.setAttribute("role", "group"); box.setAttribute("aria-label", g[0]);
