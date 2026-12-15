@@ -19,6 +19,16 @@ html.sl-nyl-show.sl-nyl-dark .sl-nyl-layer { background: radial-gradient(ellipse
 @keyframes sl-nyl-pop { from { transform: scale(1.18); opacity: 0; } 25% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
 .sl-nyl-num small { font: 600 13px/1.2 Inter, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #F4EBD2; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
 
+/* the countdown box's "Happy New Year!" burst (events/countdown.js): its digits, label and date fade out while the words
+   play, and come back after (html.sl-nyl-burst is set by ny-live.js for the New Year burst only, about 3 s) */
+html.sl-nyl :is(.sl-ev-b-lab, .sl-ev-clock, .sl-ev-b-when, .sl-ev-for) { transition: opacity .45s ease; }
+/* (the box rewrites its own class list every tick, so the burst's host is found by the burst inside it - :has() - with the
+   banner itself as the fallback for browsers without :has) */
+html.sl-nyl.sl-nyl-burst .sl-ev-banner :is(.sl-ev-b-lab, .sl-ev-clock, .sl-ev-b-when) { opacity: 0; transition-duration: .2s; }
+html.sl-nyl.sl-nyl-burst :has(> .sl-ev-burst) :is(.sl-ev-b-lab, .sl-ev-clock, .sl-ev-b-when, .sl-ev-for) { opacity: 0; transition-duration: .2s; }
+@media (prefers-reduced-motion: reduce) { html.sl-nyl :is(.sl-ev-b-lab, .sl-ev-clock, .sl-ev-b-when, .sl-ev-for) { transition: none !important; } }
+html.sl-calm.sl-nyl :is(.sl-ev-b-lab, .sl-ev-clock, .sl-ev-b-when, .sl-ev-for) { transition: none !important; }
+
 /* the greeting card */
 .sl-nyl-card { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 2147481001; width: min(440px, calc(100vw - 32px)); box-sizing: border-box;
   display: flex; align-items: flex-start; gap: 8px; padding: 16px 10px 16px 20px; border-radius: 18px; color: #FBF8F1;

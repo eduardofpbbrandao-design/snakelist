@@ -170,6 +170,21 @@
   D.addEventListener("keydown", function (e) { if (e.key === "Escape" && (FX || card)) { if (FX) FX.stop(); closeCard(); } });
   D.addEventListener("visibilitychange", function () { if (D.hidden && FX) FX.stop(); });
 
+  /* ---------------- the countdown box's own burst at zero ---------------- */
+  // events/countdown.js shows "Happy New Year!" over the box at zero (3.6 s) while its digits already count on to the next
+  // Christmas - the words sat on top of the numbers. For the New Year burst only, the digits, their label and date fade
+  // out while it plays and come back after it (CSS: html.sl-nyl-burst in ny-live.css). The Christmas burst is untouched.
+  var hooked = false, burstT = 0;
+  function hook() {
+    var E = W.SL_EVENTS; if (hooked || !E || !E.on) return;
+    hooked = true;
+    E.on("countdown-zero", function (t) {
+      if (!/new year/i.test(String(t || ""))) return;
+      H.classList.add("sl-nyl-burst"); clearTimeout(burstT);
+      burstT = setTimeout(function () { H.classList.remove("sl-nyl-burst"); }, 3000);
+    });
+  }
+
   /* ---------------- when ---------------- */
   var played = false, timer = 0;
   function play(kind) {
@@ -180,7 +195,7 @@
   }
   function ready() { return !!(W.__introDone || !D.querySelector(".intro-box")) && !!D.body; }
   function check() {
-    clearTimeout(timer);
+    clearTimeout(timer); hook();
     var t = now(), mid = midnight(), left = mid - t;
     if (!inWindow(t) && left > 0) return;                         // (the window ended / not begun - nothing more)
     if (left > 0) {

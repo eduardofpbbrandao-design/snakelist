@@ -111,6 +111,40 @@ const info = (p) => p.evaluate(() => {
       await ctx.close();
     }
 
+    /* ---------------- 2c. the countdown box's burst at zero: digits fade out under "Happy New Year!" (New Year only) ---------------- */
+    const boxState = (p) => p.evaluate(() => {
+      const bu = document.querySelector('.sl-ev-burst'), host = bu && bu.parentElement, c = host && host.querySelector('.sl-ev-clock');
+      const any = document.querySelector('.sl-ev-clock');
+      return { burst: bu ? bu.textContent.trim() : '', cls: document.documentElement.classList.contains('sl-nyl-burst'),
+        op: c ? +getComputedStyle(c).opacity : null, opAny: any ? +getComputedStyle(any).opacity : null, tr: c ? getComputedStyle(c).transitionDuration : '' };
+    });
+    async function untilBurst(p) { for (let k = 0; k < 100; k++) { await p.clock.runFor(250); const s = await boxState(p); if (s.burst) return s; } return boxState(p); }
+    for (const reduce of [false, true]) {
+      const tag = reduce ? ' (reduced motion)' : '';
+      const { ctx, p } = await open(b, { time: '2026-12-31T23:59:40Z', reduce, seen: true, name: 'burst' + tag, run: 500 });
+      // scrolled down to the countdown box, as a visitor would be (the page's no-transition guard lifts once off the cover photo)
+      await p.mouse.move(600, 400); for (let k = 0; k < 4; k++) { await p.mouse.wheel(0, 700); await p.clock.runFor(600); }
+      for (let k = 0; k < 2; k++) { await p.evaluate(() => { const h = document.querySelector('.sl-header'); window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 6); }); await p.clock.runFor(2500); }
+      const rs = await p.evaluate(() => document.documentElement.classList.contains('sl-restyle'));
+      await untilBurst(p); await p.clock.runFor(700);
+      const a = await boxState(p); a.restyle = rs;
+      ok(/Happy New Year!/.test(a.burst) && a.cls && a.op !== null && a.op < 0.05, 'New Year burst' + tag + ': the box digits fade out while "Happy New Year!" plays ' + JSON.stringify(a));
+      if (reduce) ok(/^0s/.test(a.tr), 'New Year burst' + tag + ': no fade animation (' + a.tr + ')');
+      else ok(a.tr === '0.2s', 'New Year burst: the digits fade (transition ' + a.tr + ')');
+      await p.clock.runFor(4500);
+      const c = await boxState(p);
+      ok(!c.burst && !c.cls && c.opAny === 1, 'New Year burst' + tag + ': the digits come back after it ' + JSON.stringify(c));
+      ok(!p.errs.length, 'New Year burst' + tag + ': no page errors');
+      await ctx.close();
+    }
+    {
+      const { ctx, p } = await open(b, { time: '2026-12-24T23:59:45Z', name: 'xmas burst' });
+      await untilBurst(p); await p.clock.runFor(700);
+      const a = await boxState(p);
+      ok(/Merry Christmas/.test(a.burst) && !a.cls && a.op === 1, 'Christmas burst unchanged: digits stay ' + JSON.stringify(a));
+      await ctx.close();
+    }
+
     /* ---------------- 2b. a visitor in Tokyo: their own midnight (31 Dec 15:00 in Lisbon), like the countdown box ---------------- */
     {
       const { ctx, p } = await open(b, { time: '2026-12-31T14:59:48Z', tz: 'Asia/Tokyo', name: 'tokyo' });

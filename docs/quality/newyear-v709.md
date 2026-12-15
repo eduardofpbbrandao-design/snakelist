@@ -47,6 +47,14 @@ Status: **TESTED - NOT DEPLOYED** (worktree branch, not merged, not pushed). No 
 * The last ten seconds use the countdown box's existing 10 ... 1; `ny-live.js` only shows its own numbers on a page without that countdown.
 * Test override: `?logo-date=2026-12-31T23:59:50` (Lisbon wall time, the clock runs on from it, this tab only; the date-only form still works). `?ny-fx=again` replays the first-visit show.
 
+### 2b. The box's "Happy New Year!" burst no longer sits on the digits (follow-up)
+* Problem: at zero the box's burst text lay on top of its digits (already counting to Christmas 2027) - messy on desktop and phone.
+* Change (`ny-live.js` + `ny-live.css`): on the box's `countdown-zero` event with New Year words, `html.sl-nyl-burst` for 3 s:
+  the box's digits, label and date fade out (0.2 s) and fade back (0.45 s). The box rewrites its own class list every
+  tick, so the host is found with `:has(> .sl-ev-burst)` (banner fallback). Reduced motion / Calm: hidden and shown without
+  a fade. The Christmas burst is untouched (test: digits stay at "Merry Christmas!").
+* After: `docs/evidence/newyear-v709/3-jan01-000002-midnight-*` (re-taken).
+
 ### 3. Countdown burst words - `events/config.js`
 `done: "Happy New Year!"` on the xmas2026 countdown's New Year step (was the auto "New Year!").
 
@@ -60,7 +68,7 @@ Status: **TESTED - NOT DEPLOYED** (worktree branch, not merged, not pushed). No 
 * Video of the midnight moment (not committed): `/tmp/claude-0/s/567477170536/scratchpad/newyear/video/newyear-midnight-1366-light.webm`
 
 ## Tests
-* NEW `tests/newyear-v709.js`: **61 PASS, 0 FAIL** - date switching (26/30 Dec Christmas, 31 Dec + 2 Jan New Year, 3 Jan normal, 6 Jan Kings), file fetched only on New Year days, "2027" only then, party hat / Santa hat per date, midnight with the page open (starts at local midnight, capped, stops, canvas removed, card closes, remembered, no replay on reload), Tokyo midnight, first visit + Escape, reduced motion (no canvas, no slide), phone 390 light/dark (fits, no horizontal scroll, 40 px close, fewer particles, tap closes), the `?logo-date=` override on a real clock, no page errors.
+* NEW `tests/newyear-v709.js`: **70 PASS, 0 FAIL** (after the burst follow-up; 61 before) - date switching (26/30 Dec Christmas, 31 Dec + 2 Jan New Year, 3 Jan normal, 6 Jan Kings), file fetched only on New Year days, "2027" only then, party hat / Santa hat per date, midnight with the page open (starts at local midnight, capped, stops, canvas removed, card closes, remembered, no replay on reload), Tokyo midnight, box digits fade under the New Year burst and come back (normal + reduced motion), Christmas burst unchanged, first visit + Escape, reduced motion (no canvas, no slide), phone 390 light/dark (fits, no horizontal scroll, 40 px close, fewer particles, tap closes), the `?logo-date=` override on a real clock, no page errors.
 * Regression runs (one at a time, built page, port 9285): xmas-v699 20/0, signin-advent 16/0, christmas-r4 77/0,
   shell-v698 173/0, mobile 73/0, ui-v704 parts 1-3 + part 4 desktop 690/0 (the full run hit the 25-min timeout in part 4
   phone) and PART=4 re-run 52/0, festival-logos 55/0 (updated for the 2 Jan edge).
