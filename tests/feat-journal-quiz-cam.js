@@ -60,7 +60,12 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: path.join(S
     const W = d.find((x) => x['@type'] === 'WebPage'), T = d.find((x) => x['@type'] === 'Taxon');
     ok(W && T && W.mainEntity['@id'] === T['@id'] && W.about['@id'] === T['@id'], 'Boa constrictor: WebPage.mainEntity/about point at its Taxon');
     ok(W && /^\d{4}-\d\d-\d\d$/.test(W.dateModified) && W.url === 'https://snakelist.com/species/boa-constrictor', 'Boa constrictor: dateModified is an ISO date, url is the canonical one');
-    ok(W && W.primaryImageOfPage && W.primaryImageOfPage.creditText && /creativecommons\.org/.test(W.primaryImageOfPage.license || ''), 'Boa constrictor: the photo with its credit and licence');
+    // v7.09 tidy: Boa constrictor's only photo (iNaturalist CC BY-SA) is hidden by the licence policy (photo-index "hidden"),
+    // so its page shows no photo and must not claim one; the photo + credit + licence check uses a species that has a photo
+    ok(W && !W.primaryImageOfPage, 'Boa constrictor: no photo entry (its only photo is hidden by the licence policy)');
+    { const s2 = fs.readFileSync(path.join(ROOT, 'species', 'ball-python-python-regius.html'), 'utf8');
+      const W2 = JSON.parse(s2.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).find((x) => x['@type'] === 'WebPage');
+      ok(W2 && W2.primaryImageOfPage && W2.primaryImageOfPage.creditText && /creativecommons\.org/.test(W2.primaryImageOfPage.license || ''), 'Ball Python: the photo with its credit and licence'); }
     ok(s.includes('<link rel="canonical" href="https://snakelist.com/species/boa-constrictor">'), 'Boa constrictor: canonical link');
     const app = fs.readFileSync(path.join(ROOT, 'snakelist-synced.html'), 'utf8');
     ok(/ACCT_PRE = \[[^\]]*"sl-quiz-"/.test(app) && /"sl-quiz-photo-perfect", "sl-quiz-venom-perfect"\]/.test(app), 'the photo-quiz counters are per account (sl-quiz-) and synced like the other quiz counters');

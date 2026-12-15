@@ -1271,3 +1271,12 @@ Eduardo: "I WANT SCIENTIFICALLY ACCURATE 3D SNAKES, NOT GENERIC MODELS THAT SIMP
 | V707-MERGE-NOTE | While merging the ux branch the app file was taken from the wrong side; caught by tests, re-merged (103ab3eba) before release | FIXED | ux-v706 56/0 after the fix |
 | RANGES-v707 | Species country lists: 311 species gain 900 countries (Reptile Database + second source) | TESTED - NOT DEPLOYED (merged d0e45763d) | docs/quality/ranges-v707.md; Eyelash Viper: premise wrong (2024 split) - explained on the page instead |
 | DANGER-WHO-ISLANDS | data/danger.json gives WHO's grouped Caribbean line to every species on it (e.g. Lachesis muta shown in Aruba) | NOT STARTED - found by the ranges helper | docs/quality/ranges-v707.md |
+
+## 15 Dec - v7.09 helper `tidy` (worktree branch, not merged, not live) - docs/quality/tidy-v709.md
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| V709T-1a | data-seo: every species-page image has alt text (43 video stills had alt="") | TESTED - NOT DEPLOYED: build_species.py gives the Wikimedia video still alt "Still from a video of <name> (<scientific>)"; header logo stays alt="" + aria-hidden (decorative); video block pixel-identical | video-poster-390-before-after.jpg; data-seo 40/40 |
+| V709T-1b | data-seo: "1,780 species have a real photo" read as a species total | TESTED - NOT DEPLOYED: About SnakeList now says "So far, 1,780 of the 4,098 living species have a real photo." (both numbers data-stat, counted by tools/build_about_stats.py; all 1,780 are living) | about-wording-*-before-after.jpg |
+| V709T-1c | Boa constrictor structured data "no main photo" (feat-journal-quiz-cam) | TESTED - NOT DEPLOYED: the check was wrong - Boa's only photo is hidden by the licence policy, so no photo entry is correct; check now uses Ball Python | tests/feat-journal-quiz-cam.js |
+| V709T-2 | Remove unused filter designs A/C and the ?filterstyle switch (design B only) | TESTED - NOT DEPLOYED: 86/88 filter screenshots pixel-identical (max diff 0; the 2 others = snow animation, same noise before vs before); index.html -30,107 B (-2,324 B gzip), CSS rules 364 -> 181 | filters-*-before-after-diff.jpg |
+| V709T-3 | Other dead code in the same blocks | TESTED - NOT DEPLOYED: 1 always-overridden dark pill rule, a duplicate if, the always-true guard, the sl-filterstyle clean-up | docs/quality/tidy-v709.md |
