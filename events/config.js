@@ -127,7 +127,7 @@
             // (Christmas Day: from 25 December 00:00 in the visitor's time zone), while the clock counts on to New Year
             { at: "2026-12-25T00:00:00Z", local: true, label: "Time until Christmas", done: "Merry Christmas!", dayOf: "Merry Christmas from SnakeList!" },
             // local: true - midnight in each viewer's own time zone (not one instant for everybody)
-            { at: "2027-01-01T00:00:00Z", local: true, label: "Time until New Year" }
+            { at: "2027-01-01T00:00:00Z", local: true, label: "Time until New Year", done: "Happy New Year!" }
           ]
         },
         advent: {
