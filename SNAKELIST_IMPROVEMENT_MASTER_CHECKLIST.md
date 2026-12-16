@@ -25,19 +25,19 @@ Last updated: 2 Dec 2026, v6.59 live.
 | ID | Request | Status | Evidence |
 |---|---|---|---|
 | P17-NY | Put the New Year design live (Eduardo: "yes, put the New Year design live") | DEPLOYED (switches on by itself 31 Dec; tested with a faked clock only) | newyear-v709 70/0, festival-logos 55/0 | |
-| P17-SHOWALL | "Show all" button next to every "Show 60 more" | NOT STARTED | |
+| P17-SHOWALL | "Show all" button next to every "Show 60 more" | IN PROGRESS (helper, 16 Dec) | |
 | P17-SAFE | Safe presentation build: backup/checkpoint, rollback, test desktop+mobile, deploy only tested changes | IN PROGRESS: tag pre-presentation-backup = 6a4c05dba (rollback: git revert to it) | |
-| P17-OPEN | Opening: never refresh/restart/flash; photos in background -> smooth transition -> one random featured photo | NOT STARTED | |
-| P17-DARK | Homepage turns too dark when scrolling down | NOT STARTED | |
-| P17-FBTN | Big filter buttons: better icons (one style), Modern Wildlife colours, hover preview of contents (touch equivalent), no click glitches | NOT STARTED | |
-| P17-FMGMT | Filter management above the buttons: Clear all / Reset / Hide all sections / Show all sections | NOT STARTED | |
-| P17-COUNT | Species count honest and dynamic ("Showing 4,098 of 4,098 species in SnakeList", source + taxonomy date) | NOT STARTED | |
-| P17-SNOW | Snow: no blank patches near top, natural with scrolling, never blocks taps, reduced motion | NOT STARTED | |
+| P17-OPEN | Opening: never refresh/restart/flash; photos in background -> smooth transition -> one random featured photo | IN PROGRESS (helper, 16 Dec) | |
+| P17-DARK | Homepage turns too dark when scrolling down | IN PROGRESS (helper, 16 Dec) | |
+| P17-FBTN | Big filter buttons: better icons (one style), Modern Wildlife colours, hover preview of contents (touch equivalent), no click glitches | IN PROGRESS (helper, 16 Dec) | |
+| P17-FMGMT | Filter management above the buttons: Clear all / Reset / Hide all sections / Show all sections | IN PROGRESS (helper, 16 Dec) | |
+| P17-COUNT | Species count honest and dynamic ("Showing 4,098 of 4,098 species in SnakeList", source + taxonomy date) | IN PROGRESS (helper, 16 Dec) | |
+| P17-SNOW | Snow: no blank patches near top, natural with scrolling, never blocks taps, reduced motion | IN PROGRESS (helper, 16 Dec) | |
 | P17-CABIN | Cabin: much more beautiful, nothing overlapping, Shake Present + Unwrap Present, smooth entrance, no replay claims | NOT STARTED | |
-| P17-QUIZ | Quiz: professional ID game look, filters (venomous / non-venomous / low risk / injury / medically significant / family / country / habitat / colour / pattern / difficulty), better question types + explanations | NOT STARTED | |
-| P17-SIGHT | Sightings opens on My Sightings; nicer empty state; Community (iNaturalist permitted + public SnakeList); better sightings map linked to list | NOT STARTED | |
+| P17-QUIZ | Quiz: professional ID game look, filters (venomous / non-venomous / low risk / injury / medically significant / family / country / habitat / colour / pattern / difficulty), better question types + explanations | IN PROGRESS (helper, 16 Dec) | |
+| P17-SIGHT | Sightings opens on My Sightings; nicer empty state; Community (iNaturalist permitted + public SnakeList); better sightings map linked to list | IN PROGRESS (helper, 16 Dec) | |
 | P17-FEED | Wild Feed (vertical photo/video feed) with credits, Save/More info/3D/Mark seen; non-personalised by default, opt-in personalisation, no compulsive design | NOT STARTED (P2 - preview only) | |
-| P17-MAP | Main map cut-off area: find the real cause and fix; better markers/colours | NOT STARTED | |
+| P17-MAP | Main map cut-off area: find the real cause and fix; better markers/colours | IN PROGRESS (helper, 16 Dec) | |
 | P17-PANELS | Homepage panels: clean default, Settings > Homepage Panels (show/hide, order, max, compact), one-time dismissible hint | NOT STARTED | |
 | P17-BORED | "Looking for something to explore?" activities prompt + compact menu, hideable | NOT STARTED | |
 | P17-PHOTO | Photography showcase (credited), future competitions with fair judging rules, uploads with ownership/privacy | NOT STARTED (showcase first; competitions P2) | |
@@ -45,13 +45,13 @@ Last updated: 2 Dec 2026, v6.59 live.
 | P17-INSTALL | Install App button/page review | NOT STARTED | |
 | P17-POPUPS | Popup/panel coordinator: one major modal at a time, nothing during opening/map/3D; settings for optional prompts | NOT STARTED | |
 | P17-3D | 3D: realistic, accurate featured species (anatomy, colours, patterns, movement, See Bite, habitats, controls, performance) | NOT STARTED for this round (earlier rounds: 3d-bite, 3d-accuracy) | |
-| P17-PRES | Presentation Mode: hides popups/promos, no opening, no autoplay video, easy exit, account kept | NOT STARTED | |
+| P17-PRES | Presentation Mode: hides popups/promos, no opening, no autoplay video, easy exit, account kept | IN PROGRESS (helper, 16 Dec) | |
 | P17-REHEARSE | Full rehearsal of the presentation path on snakelist.com (desktop classroom size + phone) | NOT STARTED | |
 | P17-IDEAS | Own improvement ideas (spotlight, compare, recently explored, search, sources, random snake, loading) | NOT STARTED | |
-| VID-AUDIT | Audit EVERY video in SnakeList (title, file, where, trigger, published?, approved?, current?, logo/music ok?); disable unapproved public triggers, keep files | NOT STARTED | |
-| VID-VERBTN | Version button shows a beautiful version history (current, date, changes, older versions), never a promo video | NOT STARTED | |
-| VID-CLASS | Class presentation video, 2-3 min: starts "WELCOME, 6KH!" / "Welcome to the world of snakes." then SNAKELIST - Discover. Explore. Remember.; real logo, real current site footage, licensed excellent music, 1080p MP4 + thumbnail + offline copy, private preview | NOT STARTED | |
-| VID-POMPOM | Secret trigger: ONLY the white pom-pom of the logo's Santa hat opens the video player (precise, invisible, keyboard accessible, follows the real pom-pom position); after-Christmas private route; player with play/pause/volume/fullscreen/close and Return to SnakeList; no refresh, no restart of the opening | NOT STARTED - stays DISABLED until Eduardo approves the full video with sound | |
+| VID-AUDIT | Audit EVERY video in SnakeList (title, file, where, trigger, published?, approved?, current?, logo/music ok?); disable unapproved public triggers, keep files | IN PROGRESS (helper, 16 Dec) | |
+| VID-VERBTN | Version button shows a beautiful version history (current, date, changes, older versions), never a promo video | IN PROGRESS (helper, 16 Dec) | |
+| VID-CLASS | Class presentation video, 2-3 min: starts "WELCOME, 6KH!" / "Welcome to the world of snakes." then SNAKELIST - Discover. Explore. Remember.; real logo, real current site footage, licensed excellent music, 1080p MP4 + thumbnail + offline copy, private preview | IN PROGRESS (helper, 16 Dec) | |
+| VID-POMPOM | Secret trigger: ONLY the white pom-pom of the logo's Santa hat opens the video player (precise, invisible, keyboard accessible, follows the real pom-pom position); after-Christmas private route; player with play/pause/volume/fullscreen/close and Return to SnakeList; no refresh, no restart of the opening | IN PROGRESS - stays DISABLED until Eduardo approves the full video with sound | |
 | VID-NEVER | Never publish/enable any video without Eduardo's explicit approval (silence/preview link is not approval) | STANDING RULE | |
 
 ## Requests of 1 Dec 2026 (night) — specific list
