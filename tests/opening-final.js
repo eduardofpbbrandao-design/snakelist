@@ -146,7 +146,8 @@ async function measure(ctx, frames) {
         seq.push(r.h); list = r.list; retired = r.retired; await p.close();
       }
       ok(seq.every((h, i) => i === 0 || h !== seq[i - 1]), 'no photo twice in a row across 7 visits: ' + seq.join(', '));
-      ok(seq[0] === 'corallus-hortulana', 'the very first visit opens on the Amazon Tree Boa (the Asian Vine Snake photo is not CC0 / CC BY, v6.98 licence rule)');
+      // (P17-OPEN, 16 Dec 2026: the very first visit is a random photo of the licensed hero set too - it was always the Amazon Tree Boa)
+      ok(list.indexOf(seq[0]) >= 0, 'the very first visit opens on one photo of the licensed hero set: ' + seq[0]);
       ok(list.indexOf('rough-green-hq') < 0 && list.indexOf('ahaetulla-prasina') < 0 && list.indexOf('natrix-natrix') < 0, 'photos with no CC0 / CC BY licence are out of the rotation and of Settings');
       const p = await ctx.newPage();
       await p.addInitScript(() => localStorage.setItem('sl-hero-pick', 'micrurus-tener'));
