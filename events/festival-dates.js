@@ -21,8 +21,10 @@ window.SL_FESTIVALS = {
   list: [
     // Christmas: the whole Christmas event (Advent, 1-24 December) up to New Year's Eve
     { id: "xmas", name: "Christmas", from: "12-01", to: "12-30", priority: 10 },
-    // New Year's Eve to the day before Three Kings
-    { id: "newyear", name: "New Year", from: "12-31", to: "01-05", priority: 10 },
+    // New Year's Eve to 2 January (v7.09: the New Year moment, events/ny-live.js, follows this window too; 3-5 January
+    // the normal logo, then Three Kings). It starts on 31 December because the Christmas event - Cabin, Advent recovery,
+    // the Christmas decorations - runs to 1 January (events/config.js xmas2026); change "from" to start it earlier.
+    { id: "newyear", name: "New Year", from: "12-31", to: "01-02", priority: 10 },
     // Dia de Reis (Epiphany)
     { id: "kings", name: "Three Kings Day", from: "01-06", to: "01-06", priority: 30 },
     // Lunar New Year's Day and the two days after it. Dates: the published Chinese calendar (first day of the first

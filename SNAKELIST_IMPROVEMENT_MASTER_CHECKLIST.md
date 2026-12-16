@@ -20,6 +20,40 @@ Last updated: 2 Dec 2026, v6.59 live.
 | Memory toward ~100 MB (Eduardo measured 700 MB) | P0 | IMPLEMENTING (helper) |
 | Plus sandbox test with Eduardo: checkout → webhook → unlock → reload → cancel → renewal | P0 | waiting for Eduardo's retry |
 
+## Requests of 16 Dec 2026 — class presentation on 17 Dec (all items)
+
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| P17-NY | Put the New Year design live (Eduardo: "yes, put the New Year design live") | DEPLOYED (switches on by itself 31 Dec; tested with a faked clock only) | newyear-v709 70/0, festival-logos 55/0 | |
+| P17-SHOWALL | "Show all" button next to every "Show 60 more" | NOT STARTED | |
+| P17-SAFE | Safe presentation build: backup/checkpoint, rollback, test desktop+mobile, deploy only tested changes | IN PROGRESS: tag pre-presentation-backup = 6a4c05dba (rollback: git revert to it) | |
+| P17-OPEN | Opening: never refresh/restart/flash; photos in background -> smooth transition -> one random featured photo | NOT STARTED | |
+| P17-DARK | Homepage turns too dark when scrolling down | NOT STARTED | |
+| P17-FBTN | Big filter buttons: better icons (one style), Modern Wildlife colours, hover preview of contents (touch equivalent), no click glitches | NOT STARTED | |
+| P17-FMGMT | Filter management above the buttons: Clear all / Reset / Hide all sections / Show all sections | NOT STARTED | |
+| P17-COUNT | Species count honest and dynamic ("Showing 4,098 of 4,098 species in SnakeList", source + taxonomy date) | NOT STARTED | |
+| P17-SNOW | Snow: no blank patches near top, natural with scrolling, never blocks taps, reduced motion | NOT STARTED | |
+| P17-CABIN | Cabin: much more beautiful, nothing overlapping, Shake Present + Unwrap Present, smooth entrance, no replay claims | NOT STARTED | |
+| P17-QUIZ | Quiz: professional ID game look, filters (venomous / non-venomous / low risk / injury / medically significant / family / country / habitat / colour / pattern / difficulty), better question types + explanations | NOT STARTED | |
+| P17-SIGHT | Sightings opens on My Sightings; nicer empty state; Community (iNaturalist permitted + public SnakeList); better sightings map linked to list | NOT STARTED | |
+| P17-FEED | Wild Feed (vertical photo/video feed) with credits, Save/More info/3D/Mark seen; non-personalised by default, opt-in personalisation, no compulsive design | NOT STARTED (P2 - preview only) | |
+| P17-MAP | Main map cut-off area: find the real cause and fix; better markers/colours | NOT STARTED | |
+| P17-PANELS | Homepage panels: clean default, Settings > Homepage Panels (show/hide, order, max, compact), one-time dismissible hint | NOT STARTED | |
+| P17-BORED | "Looking for something to explore?" activities prompt + compact menu, hideable | NOT STARTED | |
+| P17-PHOTO | Photography showcase (credited), future competitions with fair judging rules, uploads with ownership/privacy | NOT STARTED (showcase first; competitions P2) | |
+| P17-ICONS | Internal icons redesign (one style); new SnakeList Plus mark based on the real logo; main logo unchanged | NOT STARTED | |
+| P17-INSTALL | Install App button/page review | NOT STARTED | |
+| P17-POPUPS | Popup/panel coordinator: one major modal at a time, nothing during opening/map/3D; settings for optional prompts | NOT STARTED | |
+| P17-3D | 3D: realistic, accurate featured species (anatomy, colours, patterns, movement, See Bite, habitats, controls, performance) | NOT STARTED for this round (earlier rounds: 3d-bite, 3d-accuracy) | |
+| P17-PRES | Presentation Mode: hides popups/promos, no opening, no autoplay video, easy exit, account kept | NOT STARTED | |
+| P17-REHEARSE | Full rehearsal of the presentation path on snakelist.com (desktop classroom size + phone) | NOT STARTED | |
+| P17-IDEAS | Own improvement ideas (spotlight, compare, recently explored, search, sources, random snake, loading) | NOT STARTED | |
+| VID-AUDIT | Audit EVERY video in SnakeList (title, file, where, trigger, published?, approved?, current?, logo/music ok?); disable unapproved public triggers, keep files | NOT STARTED | |
+| VID-VERBTN | Version button shows a beautiful version history (current, date, changes, older versions), never a promo video | NOT STARTED | |
+| VID-CLASS | Class presentation video, 2-3 min: starts "WELCOME, 6KH!" / "Welcome to the world of snakes." then SNAKELIST - Discover. Explore. Remember.; real logo, real current site footage, licensed excellent music, 1080p MP4 + thumbnail + offline copy, private preview | NOT STARTED | |
+| VID-POMPOM | Secret trigger: ONLY the white pom-pom of the logo's Santa hat opens the video player (precise, invisible, keyboard accessible, follows the real pom-pom position); after-Christmas private route; player with play/pause/volume/fullscreen/close and Return to SnakeList; no refresh, no restart of the opening | NOT STARTED - stays DISABLED until Eduardo approves the full video with sound | |
+| VID-NEVER | Never publish/enable any video without Eduardo's explicit approval (silence/preview link is not approval) | STANDING RULE | |
+
 ## Requests of 1 Dec 2026 (night) — specific list
 | # | Area | Request | Pri | Status | Evidence |
 |---|---|---|---|---|---|
@@ -1282,3 +1316,15 @@ Eduardo: "I WANT SCIENTIFICALLY ACCURATE 3D SNAKES, NOT GENERIC MODELS THAT SIMP
 | V709T-1c | Boa constrictor structured data "no main photo" (feat-journal-quiz-cam) | TESTED - NOT DEPLOYED: the check was wrong - Boa's only photo is hidden by the licence policy, so no photo entry is correct; check now uses Ball Python | tests/feat-journal-quiz-cam.js |
 | V709T-2 | Remove unused filter designs A/C and the ?filterstyle switch (design B only) | TESTED - NOT DEPLOYED: 86/88 filter screenshots pixel-identical (max diff 0; the 2 others = snow animation, same noise before vs before); index.html -30,107 B (-2,324 B gzip), CSS rules 364 -> 181 | filters-*-before-after-diff.jpg |
 | V709T-3 | Other dead code in the same blocks | TESTED - NOT DEPLOYED: 1 always-overridden dark pill rule, a duplicate if, the always-true guard, the sl-filterstyle clean-up | docs/quality/tidy-v709.md |
+
+## 15 Dec - v7.09 helper `newyear`: New Year 2026-27 for every visitor (worktree branch, not merged, not live) - docs/quality/newyear-v709.md
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| NY709-1 | New Year look switches on/off by date (Europe/Lisbon), testable with a URL date override, normal logo back afterwards | TESTED - NOT DEPLOYED: New Year logo window now 31 Dec - 2 Jan (was 31 Dec - 5 Jan; 3-5 Jan normal, 6 Jan Kings unchanged). Christmas dates NOT changed (logo 1-30 Dec, decorations/Cabin until 1 Jan local) - so New Year starts 31 Dec, not 27 Dec; one line in events/festival-dates.js to move it. `?logo-date=` now also takes a time (`2026-12-31T23:59:50`, Lisbon wall time, clock runs on) | tests/newyear-v709.js; docs/evidence/newyear-v709/1-*, 4-* |
+| NY709-2 | New Year logo in the Christmas logo's style: party hat on the S + subtle "2027", sharp, light/dark, phone/desktop, never covering the face | TESTED - NOT DEPLOYED: same SVG party hat (eye + tongue clear), richer champagne gold instead of the pale one; small gold "2027" over the end of the wordmark (header + cover), no layout shift, year worked out from the date | docs/evidence/newyear-v709/6-logo-before-top-after-bottom-1366-light.jpg, 7-logo-after-light-dark-desktop-phone.jpg |
+| NY709-3 | New Year moment: countdown on 31 Dec, gentle fireworks at midnight and once on a first visit, reduced motion, never blocking, no sound, cheap on phones | TESTED - NOT DEPLOYED: countdown = the existing box ("Time until New Year" + its 10 ... 1, unchanged; burst now says "Happy New Year!"); NEW events/ny-live.js/.css (fetched only on New Year days): canvas fireworks at the visitor's local midnight (~8 s, max 320/160 particles, stops itself, canvas removed) + self-closing "Happy New Year 2027!" card; first visit after midnight: shorter show, once per device; reduced motion/Calm = card only; layer never takes taps; no sound | docs/evidence/newyear-v709/2-*, 3-*, 5-*; video in scratchpad (not committed) |
+| NY709-3b | The box's "Happy New Year!" burst sat on top of its digits | TESTED - NOT DEPLOYED: for the New Year burst only, the digits/label/date fade out while it plays and come back after (no fade with reduced motion); Christmas burst unchanged. Re-run: newyear-v709 70/0, festival-logos 55/0, xmas-v699 0 fail | docs/evidence/newyear-v709/3-jan01-000002-midnight-* |
+| NY709-4 | Optional "Your 2026 in snakes" from local data only | PARTLY (honest version): the card adds "Your list so far: N snakes seen" from the page's own count when N > 0 - all-time, not a 2026 summary (no per-year data used); nothing uploaded | events/ny-live.js greet() |
+| NY709-5 | Christmas / Advent keep working | TESTED - NOT DEPLOYED: see NY709-TESTS | docs/evidence/newyear-v709/1-dec26-* |
+| NY709-TESTS | Tests | TESTED: tests/newyear-v709.js 70/0 (61/0 before the burst fix); xmas-v699 20/0, signin-advent 16/0, christmas-r4 77/0, shell-v698 173/0, mobile 73/0, ui-v704 690/0 + PART=4 52/0, festival-logos 55/0; festivals-2027 171/5 - the 5 COMING SOON fails are pre-existing (same on base 4a88999a4) | docs/quality/newyear-v709.md |
+| NY709-LIMITS | Known limits | Christmas decorations still show on 31 Dec next to the New Year logo (existing Christmas rule); after midnight the box counts to Christmas 2027 (countdownAlways rule); the New Year Observatory preview untouched and still preview-only; not on species/country pages | docs/quality/newyear-v709.md |

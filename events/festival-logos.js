@@ -43,6 +43,18 @@
       return { y: +o.year, m: +o.month, d: +o.day };
     } catch (e) { return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; }
   }
+  var DT = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?$/;
+  // "2026-12-31T23:59:50" read as a wall-clock time in Lisbon -> the instant (Lisbon is UTC+0 in winter, UTC+1 in summer)
+  function lisbonWall(s) {
+    var w = Date.parse(s + (s.length === 16 ? ":00" : "") + "Z"), off = function (t) {
+      try {
+        var o = {}; new Intl.DateTimeFormat("en-US", { timeZone: CFG.tz || "Europe/Lisbon", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" })
+          .formatToParts(new Date(t)).forEach(function (p) { o[p.type] = +p.value; });
+        return Date.UTC(o.year, o.month - 1, o.day, o.hour % 24, o.minute, o.second) - Math.floor(t / 1000) * 1000;
+      } catch (e) { return 0; }
+    };
+    var t = w - off(w); return w - off(t);
+  }
   function dayNo(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 864e5); }
   function md(s) { var a = String(s).split("-"); return [+a[0], +a[1]]; }
   function easter(y) { // Western (Gregorian) Easter Sunday - the anonymous Gregorian algorithm
@@ -76,6 +88,9 @@
   }
   function now() {
     var fd = sGet(DKEY); if (fd && /^\d{4}-\d\d-\d\d$/.test(fd)) return Date.parse(fd + "T12:00:00Z");
+    // v7.09 (New Year): ?logo-date=YYYY-MM-DDTHH:MM[:SS] = that WALL-CLOCK time in Lisbon, and the clock runs on from it
+    // (so the midnight switch and the New Year moment can be watched); kept for this tab only, like the date form
+    if (fd && DT.test(fd)) { var at = +sGet(DKEY + "-at") || Date.now(); return lisbonWall(fd) + (Date.now() - at); }
     try { var T = window.SL_EVENTS && SL_EVENTS.time, n = T && T.now && T.now(); if (n) return n; } catch (e) {}
     return Date.now();
   }
@@ -334,6 +349,16 @@
     '#slf-all .slf-card .sl-title{font-size:46px;display:flex;align-items:baseline;white-space:nowrap;margin:0;line-height:1}#slf-all .slf-card .sl-title.slf-sm{font-size:26px;margin-top:14px}' +
     '#slf-all .slf-card b{font:600 13px/1.3 Inter,sans-serif}#slf-all .slf-card small{font-size:11.5px;opacity:.8}' +
     '#slf-all .slf-big{display:flex;justify-content:center;padding:6px 0 4px}#slf-all .slf-big svg{height:118px;width:126px}#slf-all .slf-card svg.snake-s{overflow:visible}#slf-all .slf-card:not([data-logo="xmas"]) .xm-stk{display:none!important}#slf-all .slf-card:not([data-logo="xmas"]) svg.xm-has-stk>:not(.xm-stk){display:inline!important}';
+  /* v7.09 New Year logo polish: the party hat a richer champagne gold (it read pale and washed out on the light header;
+     same hat, same place - the eye and tongue stay clear), and a small gold year ("2027") over the end of the wordmark,
+     inside the title's own box (absolutely placed, so nothing moves). The year comes from --sl-ny-year (set below). */
+  css.textContent +=
+    ':root{--sl-ph-a:#F3D27C;--sl-ph-b:#C28F2C}' +
+    'html[data-sl-mark="newyear"] :is(.sl-header .sl-titletext,.hero-title .sl-titletext,.hero-title .intro-title,.hero-mark){position:relative}' +
+    'html[data-sl-mark="newyear"] :is(.sl-header .sl-titletext,.hero-title .sl-titletext,.hero-title .intro-title,.hero-mark)::after{content:var(--sl-ny-year,"");position:absolute;right:.04em;top:.02em;' +
+    'font:700 .18em/1 "SL Outfit",Inter,system-ui,sans-serif;letter-spacing:.16em;color:#9A6F1C;-webkit-text-fill-color:currentColor;background:none;text-shadow:none;pointer-events:none;white-space:nowrap}' +
+    'html[data-sl-theme="dark"][data-sl-mark="newyear"] .sl-header .sl-titletext::after{color:#E8CF8E}' +
+    'html[data-sl-mark="newyear"] :is(.hero-title .sl-titletext,.hero-title .intro-title,.hero-mark)::after{top:.2em;color:#F2DDA0;text-shadow:0 1px 3px rgba(0,0,0,.55)}';
   (D.head || H).appendChild(css);
 
   var dressed = {}, defsDone = {}, defsSvg = null;
@@ -479,21 +504,38 @@
     v: 1, list: LIST.filter(function (f) { return ART[f.id]; }).map(function (f) { return { id: f.id, name: f.name }; }),
     variantFor: variantFor, lisbonDate: function (t) { var L = lisbon(t == null ? now() : t); return L.y + "-" + ("0" + L.m).slice(-2) + "-" + ("0" + L.d).slice(-2); },
     preview: preview, today: today, current: current, set: set, auto: function () { return set(null); }, refresh: refresh,
-    dress: dress, vars: vars, svg: svg, wordmark: wordmark, showAll: showAll, when: when, art: ART
+    dress: dress, vars: vars, svg: svg, wordmark: wordmark, showAll: showAll, when: when, art: ART,
+    now: now   // v7.09: the clock the logos follow (the ?logo-date= test date/time, else the trusted time, else this device's)
   };
 
   // ?logo=... / ?logo-date=... (remembered for this tab only, then taken out of the address)
   try {
     var u = new URL(location.href), q = u.searchParams.get("logo"), qd = u.searchParams.get("logo-date"), all = false;
-    if (qd != null) sSet(DKEY, /^\d{4}-\d\d-\d\d$/.test(qd) ? qd : null);
+    if (qd != null) { sSet(DKEY, /^\d{4}-\d\d-\d\d$/.test(qd) || DT.test(qd) ? qd : null); sSet(DKEY + "-at", DT.test(qd) ? String(Date.now()) : null); }
     if (q != null) { if (q === "all") all = true; else if (q === "auto" || q === "") sSet(SKEY, null); else sSet(SKEY, q === "none" ? "normal" : q); }
     if (q != null || qd != null) { u.searchParams.delete("logo"); u.searchParams.delete("logo-date"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }
     if (all) { if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", showAll); else setTimeout(showAll, 0); }
   } catch (e) {}
 
-  refresh();
+  /* v7.09: the New Year moment (events/ny-live.js + ny-live.css: the last ten seconds of the year, gentle fireworks at
+     midnight and once on a first visit afterwards). Fetched only on the New Year logo's own days (the date table above,
+     Lisbon calendar) - never for a ?logo= preview, never on any other day. */
+  var nyAsked = false, ME = (D.currentScript && D.currentScript.src) || "";
+  function nyLive() {
+    if (nyAsked || variantFor(now()) !== "newyear") return;
+    nyAsked = true;
+    try {
+      var base = ME ? ME.replace(/festival-logos\.js.*$/, "") : new URL("events/", location.href).href, q = ME.indexOf("?") > 0 ? ME.slice(ME.indexOf("?")) : "";
+      var s = D.createElement("script"); s.src = base + "ny-live.js" + q; s.async = true; (D.head || H).appendChild(s);
+    } catch (e) {}
+  }
+  // the year the New Year look celebrates, for the little "2027" by the wordmark (CSS: --sl-ny-year)
+  function nyYear() { var L = lisbon(now()); try { H.style.setProperty("--sl-ny-year", '"' + (L.m === 12 ? L.y + 1 : L.y) + '"'); } catch (e) {} }
+  function minute() { refresh(); nyYear(); nyLive(); }   // (not "tick": that name is the wordmark's tick, above)
+
+  minute();
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", refresh);
   // midnight in Lisbon (and a tab that slept) - checked once a minute while the page is open
-  setInterval(refresh, 60000);
-  D.addEventListener("visibilitychange", function () { if (!D.hidden) refresh(); });
+  setInterval(minute, 60000);
+  D.addEventListener("visibilitychange", function () { if (!D.hidden) minute(); });
 })();

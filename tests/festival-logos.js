@@ -63,7 +63,7 @@ async function headShot(p, file) {
     const CASES = [
       ['2026-12-08T12:00:00Z', 'xmas'], ['2026-11-30T23:59:59Z', ''], ['2026-12-01T00:00:00Z', 'xmas'],
       ['2026-12-30T23:59:59Z', 'xmas'], ['2026-12-31T00:00:00Z', 'newyear'], ['2027-01-01T00:30:00Z', 'newyear'],
-      ['2027-01-05T23:59:59Z', 'newyear'], ['2027-01-06T00:00:00Z', 'kings'], ['2027-01-06T23:59:59Z', 'kings'], ['2027-01-07T00:00:00Z', ''],
+      ['2027-01-02T23:59:59Z', 'newyear'], ['2027-01-03T00:00:00Z', ''], ['2027-01-05T23:59:59Z', ''], ['2027-01-06T00:00:00Z', 'kings'], ['2027-01-06T23:59:59Z', 'kings'], ['2027-01-07T00:00:00Z', ''],
       ['2027-02-05T23:59:59Z', ''], ['2027-02-06T00:00:00Z', 'lunar'], ['2027-02-08T23:59:59Z', 'lunar'], ['2027-02-09T00:00:00Z', 'carnival'], ['2027-02-10T00:00:00Z', ''],
       ['2027-03-16T23:59:59Z', ''], ['2027-03-17T00:00:00Z', 'stpatrick'], ['2027-03-18T00:00:00Z', ''],
       ['2027-03-25T23:59:59Z', ''], ['2027-03-26T00:00:00Z', 'easter'], ['2027-03-29T22:59:59Z', 'easter'], ['2027-03-29T23:00:00Z', ''],   // summer time from 28 March: Lisbon midnight = 23:00 UTC
@@ -98,12 +98,13 @@ async function headShot(p, file) {
       await ctx.close();
     }
     // midnight in Lisbon while the page stays open: 5 Jan 23:59:30 -> Three Kings at 00:00 without a reload
+    // (v7.09: New Year now ends on 2 January, so 5 January is the normal logo)
     {
       const { ctx, p } = await open(b, { time: '2027-01-05T23:59:30Z' });
       const a = (await headerInfo(p)).mark;
       await p.clock.runFor(95000);
       const c = (await headerInfo(p)).mark;
-      ok(a === 'newyear' && c === 'kings', 'the open page switches at Lisbon midnight by itself (' + a + ' -> ' + c + ')');
+      ok(a === '' && c === 'kings', 'the open page switches at Lisbon midnight by itself (' + a + ' -> ' + c + ')');
       await ctx.close();
     }
 
