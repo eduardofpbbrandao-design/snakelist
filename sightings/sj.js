@@ -824,7 +824,11 @@
       '<header class="sj-head"><div class="sj-head-t"><h2 class="sj-h">My field journal</h2><p class="sj-lead">Every snake you find, in one place. Your sightings are <b>private</b> unless you choose otherwise - no iNaturalist account, photo or expert check needed.</p></div>' +
       '<button type="button" class="sj-btn sj-primary sj-add" data-act="add">' + IC.plus + "Add sighting</button></header>" + liveBarHTML();
     if (!R.length && !tripsAll().length) {
+      // P17 (mapsight): the empty journal has ONE clear Add action (the header's copy hides - sj-isempty) and says what a
+      // sighting needs: the same three things the form asks for (species, date, place), the place kept private
+      h = h.replace('<div class="sj-wrap sj-journal">', '<div class="sj-wrap sj-journal sj-isempty">');
       h += '<div class="sj-empty">' + IC.snake + "<h3>No sightings yet</h3><p>Seen a snake - in the wild, in your garden, on a walk? Add it here with when and roughly where - one snake or many, of one species or several. A photo is nice, but you don't need one.</p>" +
+        '<ul class="sj-empty-needs" aria-label="What a sighting needs"><li>' + IC.snake + '<span><b>Which snake</b>or &ldquo;not sure&rdquo;</span></li><li>' + IC.cal + '<span><b>When</b>the day you saw it</span></li><li>' + IC.lock + '<span><b>Where</b>roughly - kept private</span></li></ul>' +
         '<button type="button" class="sj-btn sj-primary" data-act="add">' + IC.plus + 'Add your first sighting</button><p class="sj-muted sj-small">Going on a trip? <button type="button" class="sj-link" data-act="trip-new" data-live="1">Start a trip</button></p></div>';
     } else {
       // (v7.02) outings, snakes and species are three different numbers
@@ -1031,7 +1035,8 @@
   function popList(box, L) {
     var old = box.querySelector(".sj-pop"); if (old) old.remove();
     var el = D.createElement("div"); el.className = "sj-pop";
-    el.innerHTML = '<button type="button" class="sj-pop-x" aria-label="Close">' + IC.x + "</button>" + L.slice(0, 30).map(function (p) { return popRow(p); }).join("") + (L.length > 30 ? '<p class="sj-muted">+' + (L.length - 30) + " more - zoom in</p>" : "");
+    // P17 (mapsight): a heading says how many are here (the close button used to sit alone on an empty first row)
+    el.innerHTML = '<div class="sj-pop-h"><b>' + (L.length === 1 ? "1 sighting here" : L.length + " sightings here") + '</b><button type="button" class="sj-pop-x" aria-label="Close">' + IC.x + "</button></div>" + L.slice(0, 30).map(function (p) { return popRow(p); }).join("") + (L.length > 30 ? '<p class="sj-muted">+' + (L.length - 30) + " more - zoom in</p>" : "");
     box.appendChild(el);
     el.addEventListener("click", function (e) {
       if (e.target.closest(".sj-pop-x")) { el.remove(); return; }
@@ -1117,7 +1122,7 @@
       '<label class="sj-search sj-fl-q">' + IC.search + '<input type="search" id="sj-mq" placeholder="Species or place" aria-label="Filter the map by species or place" value="' + esc(mf.q) + '"></label></div>' +
       (fromMap ? '<p class="sj-frommap">' + IC.map + '<span>The same map as the Map tab, at the place you were looking at.</span><button type="button" class="sj-btn" data-act="tomap">Back to the main map</button></p>' : "") +
       '<div class="sj-mapbox sj-big" id="sj-big-map"></div>' +
-      '<div class="sj-legend"><span><span class="sj-dot sl"></span>SnakeList observation (yours)</span><span><span class="sj-dot in"></span>iNaturalist observation</span><span><span class="sj-dot cl"></span>Several - tap to list</span><span class="sj-legend-r" id="sj-inat-status" role="status"></span></div>' +
+      '<div class="sj-legend"><span><span class="sj-dot sl"></span>SnakeList observation (yours)</span><span><span class="sj-dot in"></span>iNaturalist observation</span><span><span class="sj-dot sl nid"></span>Needs an ID</span><span><span class="sj-key-cl">3</span>Several here - tap to list</span><span class="sj-legend-r" id="sj-inat-status" role="status"></span></div>' +
       '<p class="sj-note-s">Filters: a SnakeList status hides iNaturalist observations (they have iNaturalist grades instead), and an iNaturalist grade hides SnakeList ones. No sighting is "Verified" yet - SnakeList reviewers come in a later stage.</p>' +
       '<div class="sj-maplist" id="sj-maplist"></div>' +
       '<p class="sj-credit">iNaturalist observations: data from <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>. Each photo belongs to its photographer and is shown only when its licence is CC0 or CC BY, with its credit; a record that is not CC0 / CC BY shows only basic facts and a link to it; hidden positions are shown only roughly. SnakeList is not an official iNaturalist product or partner.</p></div>';

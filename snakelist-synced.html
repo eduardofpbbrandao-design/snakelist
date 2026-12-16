@@ -4716,6 +4716,12 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
         host.hidden = !on;
         if (!on) { de.classList.remove("sj-panel"); return; }
         var sub = "journal"; try { sub = localStorage.getItem("sl-sj-sub") || "journal"; } catch (e) {}
+        // P17 (mapsight): opening the tab always lands in My Sightings - the journal, or the Favourites / Seen list chip you
+        // were on - never on the map or another section left open last time. A link that names the part (?tab=sightings&sj=map,
+        // the main map's "Open in My Sightings") still opens that part.
+        var askSj = ""; try { var uq = new URLSearchParams(location.search); if (uq.get("tab") === "sightings") askSj = uq.get("sj") || ""; } catch (e) {}
+        if (/^(journal|map|favs|seen|community|discovered)$/.test(askSj)) sub = askSj;
+        else if (!/^(journal|favs|seen)$/.test(sub)) sub = "journal";
         de.classList.toggle("sj-panel", sub !== "seen"); // (before the file arrives: no flash of the Seen list's cards)
         if (W.SL_SJ && W.SL_SJ.show) { W.SL_SJ.show(sub); return; }
         W.SL_SJ_PENDING = sub;
@@ -18418,6 +18424,11 @@ window.SL_GEO_READY = new Promise(function (res) {
     // map taller than the screen (a phone on its side: half of 804 px is more than 390) left no page to scroll with
     if (!full && window.matchMedia && matchMedia("(pointer: coarse)").matches) h = Math.min(h, Math.max(200, window.innerHeight - 56));
     // v6.98: the map lent to a Sightings view (the location picker, the sightings map) gets the height that view asks for
+    // ==== P17 map (mapsight): a computer's map fits the screen (Eduardo: "a part of the main SnakeList map appears cut off").
+    // At a classroom projector size (1366x768 with the browser's own bars: ~657 px of page) half the width was 639 px, so with
+    // the toolbar above it the bottom of the world (Antarctica, the hint) was always below the screen. Now it is never taller
+    // than the window minus the toolbar; the world stays 2:1 and the room either side shows the world going on (drawWrapEdges).
+    if (!full && w >= 700 && !(window.matchMedia && matchMedia("(pointer: coarse)").matches)) h = Math.min(h, Math.max(320, Math.round(window.innerHeight - 96)));
     if (window.SL_MAP_SIZE_HOOK) { var hk = +window.SL_MAP_SIZE_HOOK(w, h); if (hk > 0) h = Math.round(hk); }
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     // v6.50: never more than ~4.2 million pixels (a full-screen map on a big Retina screen was ~15 MB for this canvas and as
@@ -18512,6 +18523,61 @@ window.SL_GEO_READY = new Promise(function (res) {
     return [Math.max(lox, Math.min(hox, ox)), Math.max(loy, Math.min(hoy, oy)), dw, dh];
   }
 
+  // ==== P17 map (mapsight): the world goes on past the date line - BEGIN ====
+  // Whenever the stage is wider than the 2:1 world (full screen, or the screen-height map above), the room either side was
+  // plain sea, so the land the date line cuts - Russia's far east, Alaska's islands, Fiji, Antarctica - stopped at a straight
+  // edge as if the map had been cut off. Now the other side of the world is drawn there, softer and fading out, so the
+  // coasts carry on. Drawing only: taps, pins and colours belong to the real map in the middle, as before.
+  function drawWrapEdges(b, w, h) {
+    var left = b[0] > 0.5, right = b[0] + b[2] < w - 0.5;
+    if ((!left && !right) || OVB || !(b[2] > 0)) return;
+    var cs = getComputedStyle(document.documentElement);
+    var sea = cs.getPropertyValue("--map-sea").trim() || "#dbe4ea";
+    ctx.save();
+    ctx.beginPath();
+    if (left) ctx.rect(0, b[1], b[0], b[3]);
+    if (right) ctx.rect(b[0] + b[2], b[1], w - b[0] - b[2], b[3]);
+    ctx.clip();
+    var sides = []; if (left) sides.push(-1); if (right) sides.push(1);
+    if (window.SL_MAP_SAT) {
+      ctx.imageSmoothingEnabled = true;
+      sides.forEach(function (k) { ctx.drawImage(window.SL_MAP_SAT, b[0] + k * b[2], b[1], b[2], b[3]); });
+    } else if (POLY && POLY.length && POLY[0].L && window.Path2D && Path2D.prototype.addPath && window.DOMMatrix) {
+      var idx = p2Index(), lv = detailLevel(), kk = b[2] / 360, fillP = new Path2D(), lineP = new Path2D();
+      var spanL = b[0] / b[2] * 360, spanR = (w - b[0] - b[2]) / b[2] * 360;
+      sides.forEach(function (k) {
+        var M = new DOMMatrix([kk, 0, 0, b[3] / 180, b[0] + k * b[2], b[1]]);
+        for (var c in idx) {
+          var o = idx[c];
+          // only the countries that reach into this side's strip (east of 180-spanL for the left one, ...)
+          if (k < 0 ? o.e < 180 - spanL : o.w > -180 + spanR) continue;
+          fillP.addPath(codePath(o, lv, false), M); lineP.addPath(codePath(o, lv, true), M);
+        }
+      });
+      ctx.fillStyle = cs.getPropertyValue("--map-off").trim() || "#c9ccbb"; ctx.fill(fillP);
+      ctx.strokeStyle = cs.getPropertyValue("--map-line").trim() || "#a9ac99"; ctx.lineWidth = 0.8; ctx.stroke(lineP);
+    } else if (BASE) {
+      sides.forEach(function (k) { ctx.drawImage(BASE, 0, 0, TW, TH, b[0] + k * b[2], b[1], b[2], b[3]); });
+    }
+    // seamless at the date line, then fading into the sea away from the map - it reads as "the world goes on", not as more map
+    var strip = function (x0, x1) {
+      ctx.save(); ctx.beginPath(); ctx.rect(Math.min(x0, x1), b[1], Math.abs(x1 - x0), b[3]); ctx.clip();
+      var g = ctx.createLinearGradient(x0, 0, x1, 0), c0 = seaRGBA(sea, 0), c1 = seaRGBA(sea, 0.92);
+      g.addColorStop(0, c0); g.addColorStop(0.15, seaRGBA(sea, 0.1)); g.addColorStop(1, c1);
+      ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), b[1], Math.abs(x1 - x0), b[3]); ctx.restore();
+    };
+    if (left) strip(b[0], 0);
+    if (right) strip(b[0] + b[2], w);
+    ctx.restore();
+  }
+  function seaRGBA(c, a) {
+    var m = /^#([0-9a-f]{6})$/i.exec(c), r = 219, g = 228, bl = 234;
+    if (m) { var n = parseInt(m[1], 16); r = n >> 16; g = (n >> 8) & 255; bl = n & 255; }
+    else { var mm = /rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(c); if (mm) { r = +mm[1]; g = +mm[2]; bl = +mm[3]; } }
+    return "rgba(" + r + "," + g + "," + bl + "," + a + ")";
+  }
+  // ==== P17 map (mapsight): the world goes on past the date line - END ====
+
   function renderFlat() {
     var w = sizeW, h = sizeH;
     // the letterbox space around the 2:1 map (visible whenever the container isn't
@@ -18525,6 +18591,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       return [b[0] + (lon + 180) / 360 * b[2], b[1] + (90 - lat) / 180 * b[3]];
     };
     window.SL_DETAIL_COVER = 0; // (set by the close-up detail below when it covers the whole view)
+    drawWrapEdges(b, w, h); // P17 map (mapsight): the other side of the world, beside the map
     ctx.save();
     ctx.beginPath(); ctx.rect(b[0], b[1], b[2], b[3]); ctx.clip();
     // the land is drawn as real shapes every frame (not a stretched picture), so coastlines
