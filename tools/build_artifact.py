@@ -787,6 +787,7 @@ CLAUDE_CHECKS = [
     ("b", "'<li class=\"fp-wait\">' + why + (", False),
     ("a", ') return;\n  var grid = document.getElementById("grid"); if (!grid) return;', True),
     ("b", "_DANGER_HTML(id, spPageUrl(c), !!(", True),
+    ("a", ") && !!(window.CSS && CSS.escape);", True),                  # P17 Show all: claude.ai copy keeps the old card selector
     ("b", ': "species/" + id + ".html", !!(', True),                    # ...and the quick view's "Read why"         # v7.06 Danger to humans "Read why": species pages open on snakelist.com in a new tab  # "Send a photo" button on cards with no photo: snakelist.com only (its form sends online)                # Following tab: Retry button (as on the website)                                  # design preview: species links open snakelist.com           # design preview: species page opens on snakelist.com
 ]
 CHECK = "window.claude && window.claude.use"
