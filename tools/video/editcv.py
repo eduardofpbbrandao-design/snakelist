@@ -86,8 +86,8 @@ def over(base, layer, xy, a=1.0):
 # site scenes: (name, film start cue, film end cue, recorded seconds to use from, camera centre)
 SITE = {   # camera: centre (fractions of the recorded frame) and base zoom (1 = the whole recorded window)
     'home': dict(cx=0.5, cy=0.5, z0=1.0), 'filter': dict(cx=0.5, cy=0.4, z0=1.0), 'seen': dict(cx=0.5, cy=0.45, z0=1.0),
-    'page': dict(cx=0.43, cy=0.45, z0=1.12), 'map': dict(cx=0.5, cy=0.5, z0=1.0), 'td': dict(cx=0.5, cy=0.5, z0=1.0),
-    'quiz': dict(cx=0.5, cy=0.4, z0=1.0), 'sight': dict(cx=0.5, cy=0.45, z0=1.0), 'xmas': dict(cx=0.5, cy=0.42, z0=1.28),
+    'page': dict(cx=0.43, cy=0.45, z0=1.12), 'map': dict(cx=0.5, cy=0.5, z0=1.0), 'td': dict(cx=0.5, cy=0.43, z0=1.2),
+    'quiz': dict(cx=0.5, cy=0.6, z0=1.0), 'sight': dict(cx=0.5, cy=0.45, z0=1.0), 'xmas': dict(cx=0.5, cy=0.42, z0=1.28),
     'ach': dict(cx=0.5, cy=0.5, z0=1.0), 'grid': dict(cx=0.5, cy=0.5, z0=1.0),
 }
 T_LOGO, T_HOME = C[18.0], C[26.0]
@@ -109,7 +109,7 @@ TL = [  # (start, end, kind, name)
     (C[156.0], DUR, 'finale', 'finale'),
 ]
 DISSOLVE = {T_HOME: 1.0, C[132.0]: 0.9, C[148.0]: 0.9, C[156.0]: 1.0}   # cuts that dissolve (designed <-> website)
-SLOW = {'home'}
+SLOW = {'home': None, 'td': 8.6}   # name -> recorded seconds used (None = all); shown slowed over the whole slot
 CHIPS = {'grid', 'filter', 'seen', 'page', 'map', 'td', 'quiz', 'sight', 'xmas', 'ach'}
 
 
@@ -142,7 +142,8 @@ def site(name, t, slot):
     d = P(work, 'frames-preview', name); L = listing(d)
     rec = (L[-1][0] + 1) / FPS
     if name in SLOW:                    # the homepage hero, slowed down (snow in slow motion): blend neighbouring pictures
-        f = (t / slot) * L[-1][0]
+        last = L[-1][0] if SLOW[name] is None else min(L[-1][0], int(SLOW[name] * FPS))
+        f = (t / slot) * last
         k = max(i for i, (n, _) in enumerate(L) if n <= f) if f >= L[0][0] else 0
         k2 = min(k + 1, len(L) - 1)
         u = 0 if k2 == k else clamp((f - L[k][0]) / (L[k2][0] - L[k][0]))

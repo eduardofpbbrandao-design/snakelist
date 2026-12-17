@@ -26,7 +26,7 @@ const OUT = process.env.FRAMES || '/tmp/claude-0/s/567477170536/scratchpad/class
 const ROOT = path.resolve(__dirname, '../../..');
 const HIDE = 'html { scrollbar-gutter: auto !important; } #sl-slowconn, #bm-corner, .sl-tour-tip, .xc-lite { display: none !important; }'
   + ' #sl-top, .sl-top, #slp-card, .sl-ev-xn.is-hot, .xa-toast-wrap, .xa-toast, .sl-mtoast, .sla-toast, .sla-celeb, .ac-toast, .sl-toast, .toast, #toast { visibility: hidden !important; }'
-  + ' .sl-mtoast, .sla-toast, .xa-toast-wrap, .ac-toast, .sl-ev-rv-bonus, .sl-ev-rv-skipanim, .sla-celeb, .sla-celeb-card, .sl-ev-toast { display: none !important; }';
+  + ' .sl-mtoast, .sla-toast, .xa-toast-wrap, .ac-toast, .sl-ev-rv-bonus, .sl-ev-rv-skipanim, .sla-celeb, .sla-celeb-card, .ac-reveal, .sl-ev-toast { display: none !important; }';
 const T0 = Date.parse('2026-12-16T15:30:00Z');
 const DEMO = JSON.parse(JSON.stringify(L.DEMO_STATE));
 DEMO.done = DEMO.done.filter((x) => x !== 'bothriechis-schlegelii');
@@ -56,6 +56,9 @@ async function open(b, o) {
   await p.addInitScript(() => {
     new MutationObserver(() => { for (const c of document.querySelectorAll('.sla-celeb')) { const ok = c.querySelector('[data-c=ok]'); if (ok && !ok.__vid) { ok.__vid = 1; ok.click(); } c.style.setProperty('display', 'none', 'important'); } })
       .observe(document.documentElement, { childList: true, subtree: true });
+    // the newer unlock reveal (SL_ACH_UI.celebrate): skipped in the footage (the achievement is still earned)
+    const patch = () => { const u = window.SL_ACH_UI; if (u && u.celebrate && !u.__vid) { u.__vid = 1; u.celebrate = (b, next) => { if (next) setTimeout(next, 0); }; } };
+    let k = 0; const iv = setInterval(() => { patch(); if (++k > 4000) clearInterval(iv); }, 25);
   });
   await L.go(p, o.url, 'load');
   await p.waitForFunction(o.waitFor || HOMEREADY, null, { timeout: 120000 });

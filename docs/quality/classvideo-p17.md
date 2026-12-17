@@ -16,13 +16,13 @@ Only the scripts (`tools/video/capture/filmcv.js`, `tools/video/titlescv.js`, `t
 |---|---|---|
 | 0.0-18.0 | Dark fade-up; Common Bamboo Viper, slow settle; "SNAKELIST · CLASS PRESENTATION" / **WELCOME, 6KH!** tracks in letter by letter on the first accent (2.0 s), the site's snake S mark after it, a green rule draws; dissolve on the accent at 10.0 s to the Asian Vine Snake with *"Welcome to the world of snakes."* word by word; the picture sinks into the opening's dark ground | photos `species-photos/hero/` (credits below), type by Chromium in Fraunces/Inter (`titlescv.js`) |
 | 18.0-26.0 | The REAL logo: the site's own opening logo animation (the `#intro` markup and its CSS keyframes, captured as transparent frames at 2x, year-round logo), on the opening's ground; "Discover. Explore. Remember." rises under it | `filmcv.js logo`, `titlescv.js logo` |
-| 26.0-34.0 | Species checklist: slow scroll over the photo cards (Christmas look, as the site is today) | site capture |
+| 26.0-34.0 | Species checklist: slow scroll over the photo cards (Christmas look, as the site is today; light snow over the page) | site capture |
 | 34.0-42.0 | Filters: "Venom & poison" opened, "Venomous" clicked | site capture |
 | 42.0-50.0 | Search "eyelash viper", **Mark Seen** clicked, pointer to "See more info" | site capture |
 | 50.0-58.0 | Eyelash Viper species page: photo, names, facts, slow scroll to Key facts | site capture |
 | 58.0-74.0 | Map tab: Brazil clicked on the world map, it lights up, its species panel (442 species) | site capture |
-| 74.0-90.5 | Corn Snake 3D model (full screen): drag-orbit, then zoom towards the head | site capture |
-| 90.5-106.2 | Snake ID Challenge: photo, the right name clicked, the feedback | site capture (seeded question) |
+| 74.0-90.5 | Corn Snake 3D model ("Scientifically reviewed model", Woodland scene): a slow drag-orbit (8.6 s of recording shown at about half speed). The wheel zoom towards the head was recorded but cut: it ended on an over-close, soft view of body scales, not the head. See Bite not used. | site capture |
+| 90.5-106.2 | Snake ID Challenge: Colombian Boa photo (Sebastián de Jesús Herrera Buenfil, iNaturalist, CC BY 4.0, credited on screen), the right name clicked, "Right! Colombian Boa" feedback | site capture (seeded question; the right answer read from the photo on screen) |
 | 106.2-115.5 | Sightings: My field journal (made-up demo entries, country names only), "Add sighting" opens the form | site capture |
 | 115.5-125.5 | Christmas Cabin (the simple cabin this GPU-less machine gets): today's present (door 16) tapped, the reward card (Plus bonus rows hidden: Plus is not on sale) | site capture |
 | 125.5-131.6 | Achievements panel | site capture |
@@ -70,9 +70,27 @@ All from `species-photos/hero/CREDITS.txt` / the site's credits. No AI images.
 
 ## 5. Measurements of the final MP4
 
-See the report table filled in at the end of the round (section 7).
+| Measure | Result |
+|---|---|
+| Container | H.264 High, 1920x1080, 30 fps, yuv420p, BT.709 tagged; AAC LC 48 kHz stereo 192 kb/s; faststart |
+| Length / size | 168.5 s (2:48) / about 51 MB (about 2.4 Mb/s) |
+| Loudness | -15.0 LUFS integrated, LRA 11.9 LU, true peak -1.7 dBTP (ffmpeg ebur128 on the MP4); no clipping (limiter at most 0.1 dB) |
+| Black frames (blackdetect 0.3 s) | none |
+| Private preview | 960x540, about 9 MB |
 
-## 6. Honest limits
+Review: frames every 2 s (contact sheet) and every cut were read as images; fixed after review: achievement pop-ups
+covering the map and quiz (recaptured), the home hero that could not be recorded in time (moved to the end, slowed),
+the 3D wheel zoom (cut), the 3D viewer's white modal edge (framed out), the quiz feedback cut off at the bottom (reframed),
+tagline punctuation (Discover. Explore. Remember.), the emoji (see below).
+
+**Snake emoji:** "WELCOME, 6KH! 🐍" was rendered with Noto Color Emoji and looked like a cartoon next to the Fraunces
+capitals, so the film uses the site's own snake S mark (`brand/snakelist-icon.svg`, without its background) after the title.
+
+## 6. Site version filmed
+
+Worktree at commit `3487a2e4b` (v7.08 + New Year design, the LIVE site on 16 Dec), served locally, built `index.html`.
+
+## 7. Honest limits
 
 - **I cannot listen.** The music choice rests on the composer's description and on measurements. The join is measured, not heard.
   Eduardo must listen to it with sound before anything else happens.
