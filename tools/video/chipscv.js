@@ -15,7 +15,7 @@ const C = {
   seen: ['Your life list', 'Mark the snakes you have seen'],
   page: ['Species pages', 'Photos, facts and safety'],
   map: ['Interactive map', 'Click a country, see its snakes'],
-  td: ['3D models', 'Turn and zoom a 3D snake model'],
+  td: ['3D models', 'Spin and explore a 3D snake model'],
   quiz: ['Snake ID quiz', 'Real photos: which snake is it?'],
   sight: ['Sightings', 'Your private field journal'],
   xmas: ['Christmas 2026', 'A present behind every Advent door'],

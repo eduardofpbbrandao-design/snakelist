@@ -23,7 +23,9 @@ args = sys.argv[3:]
 def arg(k, d):
     return float(args[args.index(k) + 1]) if k in args else d
 CUES = json.load(open(os.path.join(work, 'audio', 'cues.json')))
-C = {float(k): v for k, v in CUES['cues'].items()}
+class _Cues(dict):
+    __missing__ = lambda self, k: float(k)   # (v1 names in a v2 run: unused)
+C = _Cues({float(k): v for k, v in CUES['cues'].items()})
 DUR = CUES['dur']
 P = os.path.join
 
@@ -110,6 +112,32 @@ TL = [  # (start, end, kind, name)
 ]
 DISSOLVE = {T_HOME: 1.0, C[132.0]: 0.9, C[148.0]: 0.9, C[156.0]: 1.0}   # cuts that dissolve (designed <-> website)
 SLOW = {'home': None, 'td': 8.6}   # name -> recorded seconds used (None = all); shown slowed over the whole slot
+SKIP = {}   # name -> recorded seconds skipped at the start of the shot
+V2 = os.environ.get('V2') == '1'
+if V2:
+    # v2 (17 Dec, Eduardo: "make the video less long"): about 1:40 on the 52 s / 273 s music edit (musiccv.py), cuts on its
+    # accents; the opening and the journey retimed (titlescv.js opening2 / journey2); no slowed homepage, no achievements,
+    # the quiz holds about 3 s after the answer, a 6.5 s 3D turn; the logo is the site's opening logo (filmcv.js logo) with
+    # its tick fixed (v1 drew the tick unclipped, see filmcv.js)
+    TL = [
+        (0.0, C[14.0], 'title', 'opening2'),
+        (C[14.0], C[22.0], 'logo', 'logo'),
+        (C[22.0], C[27.0], 'site', 'grid'),
+        (C[27.0], C[33.0], 'site', 'filter'),
+        (C[33.0], C[39.0], 'site', 'seen'),
+        (C[39.0], C[46.0], 'site', 'page'),
+        (C[46.0], C[55.0], 'site', 'map'),
+        (C[55.0], C[61.5], 'site', 'td'),
+        (C[61.5], C[68.5], 'site', 'quiz'),
+        (C[68.5], C[74.5], 'site', 'xmas'),
+        (C[74.5], C[79.5], 'site', 'sight'),
+        (C[79.5], C[87.5], 'title', 'journey2'),
+        (C[87.5], DUR, 'finale', 'finale'),
+    ]
+    T_HOME = C[22.0]
+    DISSOLVE = {C[22.0]: 1.0, C[79.5]: 0.8, C[87.5]: 1.0}
+    SLOW = {'td': 7.0}
+    SKIP = {'filter': 0.8, 'map': 0.8, 'quiz': 1.0, 'xmas': 1.6, 'sight': 5.0}
 CHIPS = {'grid', 'filter', 'seen', 'page', 'map', 'td', 'quiz', 'sight', 'xmas', 'ach'}
 
 
@@ -153,7 +181,7 @@ def site(name, t, slot):
             lead = (slot - rec) * 0.4
             tt = clamp(t - lead, 0, rec)
         else:
-            tt = t + float(os.environ.get('SKIP_' + name.upper(), 0))
+            tt = t + SKIP.get(name, float(os.environ.get('SKIP_' + name.upper(), 0)))
         im = load(seqframe(d, int(round(tt * FPS))))
     s = SITE[name]; u = t / slot
     z = s['z0'] * (1.0 + 0.035 * EASE(u))

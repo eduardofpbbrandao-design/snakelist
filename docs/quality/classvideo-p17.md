@@ -106,3 +106,71 @@ Worktree at commit `3487a2e4b` (v7.08 + New Year design, the LIVE site on 16 Dec
 - Sightings shows "0+ Snakes" for entries without a count (real UI).
 - The demo profile's seeded Advent history earns achievements on load; their "Achievement unlocked" card was dismissed with its
   own "Nice!" button during recording.
+
+## 8. Version 2 (17 Dec 2026): shorter, logo tick fixed
+
+Eduardo watched v1: "make the video less long and fix the snakelist logo check". v1 files are kept; v2 files are new
+(`-v2` names, scratch folder only, never committed).
+
+**Logo tick (the cause).** The logo in the film is the site's own opening logo (`#intro .intro-content`), cloned by
+`filmcv.js logo`. Its tick is clipped by `<clipPath id="tick-clip-intro">`. The clone carried the same id as the hidden
+original, so `url(#tick-clip-intro)` resolved to the hidden copy. The tick's 9-unit stroke was then drawn unclipped: too
+thick, with a flat end instead of the rounded snake head. v2 renames the clone's ids, so the clip works. The tick then has
+the same shape as the live header's tick (same SVG paths and colours `--sl-check` #5fb246 / `--sl-tpat` #1e3a24).
+
+- **Checked against** `https://snakelist.com/?christmas=off&logo=normal`, a screenshot of the header at 2x.
+  `filmcv.js hlogo` renders the header `h1.sl-title` itself as a reference.
+- **Frames checked:** every 0.5 s of the logo reveal (14–22 s) and the finale (87.5–100 s), at full size.
+- **Comparison image:** `logo-tick-compare-6KH-v2.jpg` puts the v1 tick, the v2 tick at 0:20, the live year-round header
+  tick and the live December header side by side.
+- **Plain logo used.** In December the live header shows a Santa hat on the S, and a Christmas stocking in place of the
+  tick. The film keeps the plain year-round logo.
+
+**Music.** It is the same track, edited once: track 0–52 s joined to track 273 s–end with the same 1.6 s equal-power
+crossfade. The harmony on each side of the join matches with chroma cosine 0.91 before and 0.95 after, and the levels are
+within 0.3 dB. It ends on the composer's own final chord and reverb, with no cut.
+
+- Opening lift: +5 dB, eased back to 0 between 20 and 48 s.
+- Mix target: -15 LUFS, with a -2 dBFS limiter ceiling.
+- Command:
+
+      RIDE=20,28 CUES=2,14,22,27,33,39,46,55,61.5,68.5,74.5,79.5,87.5 python3 tools/video/musiccv.py w2 PathThroughTheMountains.mp3 52.0 273.0
+
+**Edit.** Run with `V2=1 python3 tools/video/editcv.py w2 classvideo-6KH-v2.mp4`. Cuts fall on the onsets snapped to the
+CUES above.
+
+| Film time | Shot |
+|---|---|
+| 0–14.0 | Opening (`opening2`, retimed): WELCOME, 6KH! at 2.0 s, the vine snake at 6.3 s |
+| 14.0–22.0 | Logo reveal with "Discover. Explore. Remember." |
+| 22.0–27.1 | Checklist (1.0 s dissolve in) |
+| 27.1–33.1 | Filters |
+| 33.1–39.1 | Search and Mark Seen |
+| 39.1–46.2 | Eyelash Viper species page |
+| 46.2–54.9 | Map: Brazil clicked |
+| 54.9–61.4 | 3D Corn Snake turning: 7 s of recording over 6.5 s, no zoom; the label now reads "Spin and explore a 3D snake model" |
+| 61.4–68.9 | Quiz: answer at about 64.5 s, about 4 s hold |
+| 68.9–74.1 | Christmas Cabin: door 16 and its reward |
+| 74.1–79.0 | Sightings: "Add sighting" form |
+| 79.0–87.0 | How SnakeList grew (`journey2`): v6.39 → v7.08 cards, then 431 / 244 / 4,098 |
+| 87.0–100.0 | Finale: logo, words, snakelist.com, credits, 1.5 s fade |
+
+Cut from v1: the slowed homepage clip, Achievements, the long 3D turn, the long quiz hold, and most of the journey.
+
+**Measured (ffprobe and ffmpeg ebur128):**
+
+| File | Video | Size | Loudness | True peak | LRA |
+|---|---|---|---|---|---|
+| `classvideo-6KH-v2.mp4` | 99.97 s, H.264 High 1920x1080 30 fps yuv420p BT.709, AAC LC 48 kHz stereo 192k | 30.4 MB | -15.1 LUFS | -2.2 dBTP | 14.0 LU |
+| `classvideo-6KH-v2-web.mp4` | 1920x1080 H.264 High, 2-pass ~1.75 Mb/s, AAC 128k, faststart (moov before mdat) | 23.6 MB | -15.2 LUFS | -1.7 dBTP | — |
+| `poster-6KH-v2.jpg` | 1280x720, the WELCOME frame at 4.5 s | 53 KB | — | — | — |
+| `classvideo-6KH-v2-preview.mp4` | 960x540 | 5.5 MB | — | — | — |
+
+- blackdetect (0.3 s): no black frames.
+- **Frames reviewed:** the contact sheet at 0.5 fps (every 2 s), plus frames 0.1–0.3 s either side of every cut.
+
+**Limits (v2).**
+- Still nobody here can listen; the music edit was chosen by measurement only.
+- Footage is still 15 distinct pictures a second.
+- The first 0.4 s of the logo shot (14.0–14.4) is the empty ground before the site's logo animation starts drawing.
+- Sightings still shows "0+" in its Snakes box (the site's real display).

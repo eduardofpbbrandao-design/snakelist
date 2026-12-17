@@ -311,6 +311,15 @@ const SCENES = {
     const bb = await p.evaluate((z) => {
       const w = document.createElement('div'); w.className = 'intro vid-intro'; w.style.zIndex = '2147483000';
       const ic = document.querySelector('#intro .intro-content').cloneNode(true); ic.style.zoom = String(z);
+      // v2 fix: the clone's clip path (#tick-clip-intro) had the same id as the hidden original, so url(#tick-clip-intro)
+      // resolved to the hidden one and the tick's stroke was drawn unclipped (too thick, a flat end instead of the head).
+      // Give the clone's ids their own names and point its references at them.
+      for (const el of ic.querySelectorAll('[id]')) {
+        const old = el.id, nu = old + '-vid'; el.id = nu;
+        for (const r of ic.querySelectorAll('[clip-path], [mask], [fill], [href]')) for (const at of ['clip-path', 'mask', 'fill']) {
+          const v = r.getAttribute(at); if (v && v.includes('#' + old + ')')) r.setAttribute(at, v.replace('#' + old + ')', '#' + nu + ')'));
+        }
+      }
       w.appendChild(ic); document.body.appendChild(w);
       document.getAnimations(); const r = w.querySelector('.intro-line').getBoundingClientRect(); return [r.left, r.top, r.width, r.height];
     }, ZOOM);
@@ -322,6 +331,30 @@ const SCENES = {
       await p.screenshot({ path: path.join(dir, String(i).padStart(5, '0') + '.png'), omitBackground: true, clip });
       await L.step(p);
     }
+    await p.ctx.close();
+  },
+  async hlogo(b) {
+    // v2: the header logo itself (h1.sl-title: the snake S, "nakeList", the rattlesnake tick), year-round version (no Santa
+    // hat, no stocking), rendered in place by the site's own markup and CSS at 1920x1080 x dsf 2, scaled up with a CSS
+    // transform (vector), everything else hidden. One transparent PNG; the edit animates it. (The v1 clone of the opening's
+    // logo drew the tick wrongly: its clip path pointed at a hidden copy.)
+    const SC = +(process.env.LOGOSCALE || 3.2);
+    const p = await open(b, { url: 'index.html?christmas=off&logo=normal', view: { width: 1920, height: 1080 }, dsf: 2 });
+    if (process.env.DARK) await p.emulateMedia({ colorScheme: 'dark' });
+    await p.waitForFunction(() => window.__introDone || !document.querySelector('#intro'), null, { timeout: 120000 }).catch(() => {});
+    await p.evaluate(() => { window.scrollTo(0, 0); for (let i = 0; i < 400; i++) window.__vtStep(50); });
+    await p.addStyleTag({ content: 'html, body { background: transparent !important; } body * { visibility: hidden !important; animation: none !important; transition: none !important; } h1.sl-title, h1.sl-title *, symbol, symbol *, defs, defs *, .mark-defs, .mark-defs * { visibility: visible !important; } html::before, html::after, body::before, body::after, .sl-root::before, .sl-root::after { display: none !important; }' });
+    const bb = await p.evaluate((sc) => {
+      const h = document.querySelector('h1.sl-title');
+      h.style.cssText += ';position:fixed !important;left:0 !important;top:0 !important;margin:0 !important;transform-origin:0 0 !important;z-index:2147483000 !important;white-space:nowrap !important;';
+      h.style.setProperty('transform', 'scale(' + sc + ')', 'important');
+      const r = h.getBoundingClientRect(); return [r.left, r.top, r.width, r.height];
+    }, SC);
+    await p.waitForTimeout(500);
+    const dir = path.join(OUT, 'hlogo' + (process.env.DARK ? '-dark' : '')); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+    const clip = { x: 0, y: 0, width: Math.ceil(bb[2] + 40), height: Math.ceil(bb[3] + 40) };
+    fs.writeFileSync(path.join(dir, 'clip.json'), JSON.stringify({ clip, box: bb, scale: SC }));
+    await p.screenshot({ path: path.join(dir, 'logo.png'), omitBackground: true, clip });
     await p.ctx.close();
   },
   async old(b) {

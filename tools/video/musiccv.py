@@ -4,6 +4,8 @@ https://www.scottbuckley.com.au/library/path-through-the-mountains/), not in the
 Credit: 'Path Through The Mountains' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 
     python3 tools/video/musiccv.py WORK TRACK.mp3 [A=91.0] [B=243.5]
+    v2 (about 1:40): RIDE=20,28 CUES=<film seconds> python3 tools/video/musiccv.py WORK2 TRACK.mp3 52.0 273.0
+    (52.0 / 273.0: harmony match 0.91 / 0.95 before / after the join, level difference 0.3 dB)
 
 The film uses the composer's opening (track 0 - A s: the quiet, mysterious start and the first build) and the composer's
 final build and ending (track B s - end), joined ONCE with an equal-power crossfade. A and B were chosen by measurement
@@ -62,7 +64,8 @@ def main():
     out *= (np.sin(np.clip((dur - t) / 2.5, 0, 1) * np.pi / 2) ** 2)[:, None]
     # level ride: the composer's opening is very quiet (about -29 LUFS short-term); +5 dB under the welcome, eased back to
     # 0 dB between 30 s and 70 s (a smooth cosine), so the quiet start is audible in a classroom without flattening the build
-    ride = 5 * (0.5 + 0.5 * np.cos(np.clip((t - 30) / 40, 0, 1) * np.pi))
+    r0, r1 = (float(v) for v in os.environ.get('RIDE', '30,40').split(','))   # v2 (shorter film): RIDE=20,28
+    ride = 5 * (0.5 + 0.5 * np.cos(np.clip((t - r0) / r1, 0, 1) * np.pi))
     out *= (10 ** (ride / 20))[:, None]
     tmp = os.path.join(work, 'audio', 'pre.wav'); write(tmp, out)
     I, P, _ = ebur(tmp)
@@ -84,6 +87,8 @@ def main():
         i0, i1 = int((tt - 0.6) / dt), int((tt + 0.6) / dt)
         return round((i0 + int(np.argmax(fl[i0:i1]))) * dt, 3)
     nominal = [2, 10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90] + [t0 - shift for t0 in (250.5, 259.0, 268.5, 276.5, 284.5, 292.5, 300.5, 308.5, 315.0)]
+    if os.environ.get('CUES'):   # v2: nominal cut times given directly in film seconds
+        nominal = [float(v) for v in os.environ['CUES'].split(',')]
     cues = {'%.1f' % t0: snap(t0) for t0 in nominal}
     lv = [round(float(v), 1) for v in sm]
     info = {'track': "Path Through The Mountains - Scott Buckley (CC BY 4.0)", 'join_track_s': [A, B], 'join_film_s': A, 'crossfade_s': XF,

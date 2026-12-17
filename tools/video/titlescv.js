@@ -83,6 +83,34 @@ const SCENES = {
       <div class="cred" style="${anim('fadeIn', 1.0, 3.6, SOFT)}"><div style="${anim('fadeOut', 0.8, 8.4, SOFT, 'forwards')}"><b>Common Bamboo Viper</b> &nbsp;<i>Craspedocephalus gramineus</i><br>Photo: Tejas M &middot; iNaturalist &middot; CC BY 4.0</div></div>
       <div class="cred" style="left:auto;right:72px;text-align:right;opacity:0;${anim('fadeIn', 1.0, 11.0, SOFT)}"><div style="${anim('fadeOut', 0.8, 15.6, SOFT, 'forwards')}"><b>Asian Vine Snake</b> &nbsp;<i>Ahaetulla prasina</i><br>Photo: Eric Lopes &middot; iNaturalist &middot; CC BY-SA 4.0</div></div>
     </div>`; } },
+  // v2 (shorter, 0-14 s): the same scene, retimed: WELCOME on 2.0 s, the vine snake at 6.3 s, the ground at 12.5 s
+  opening2: { dur: 14.6, html: () => {
+    const emoji = process.env.MARK === 'emoji';
+    const mark = emoji ? '<span style="font-family:\'Noto Color Emoji\';font-size:.8em;margin-left:.25em;vertical-align:.04em">&#x1F40D;</span>'
+      : '<span class="mark" style="display:inline-block;width:.86em;height:.86em;margin-left:.28em;vertical-align:-.1em;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))">' + ICON + '</span>';
+    return `
+    <div class="st">
+      <div class="ground"></div>
+      <div class="ph" style="background-image:url(${BASE}species-photos/hero/craspedocephalus-gramineus-1920.webp);background-position:30% 45%;${anim('settle', 7.8, 0, E)}"><div style="position:absolute;inset:0;background:#06140b;${anim('fadeOut', 2.0, 0.3, XF)}"></div></div>
+      <div class="ph" style="opacity:0;background-image:url(${BASE}species-photos/hero/ahaetulla-prasina-1920.webp);background-position:62% 50%;${anim('fadeIn', 1.2, 6.3, XF)}"><div class="ph" style="background:inherit;${anim('push', 8.0, 6.3, 'linear')}"></div></div>
+      <div class="shade" style="background:linear-gradient(90deg, rgba(6,20,11,0) 34%, rgba(6,20,11,.55) 62%, rgba(6,20,11,.78) 100%);${anim('fadeOut', 1.2, 6.3, XF)}"></div>
+      <div class="shade" style="opacity:0;background:radial-gradient(70% 80% at 18% 62%, rgba(6,20,11,.72) 0%, rgba(6,20,11,.35) 55%, rgba(6,20,11,0) 100%);${anim('fadeIn', 1.2, 6.6, XF)}"></div>
+      <div class="ground" style="opacity:0;${anim('fadeIn', 1.3, 12.5, XF)}"></div>
+
+      <div class="t" style="right:130px;top:610px;text-align:right;${anim('outUp', 0.9, 6.0, 'cubic-bezier(.4,0,1,1)', 'forwards')}">
+        <div class="eb" style="${anim('fadeIn', 1.0, 1.2, SOFT)}">SnakeList &nbsp;&middot;&nbsp; Class presentation</div>
+        <div style="font: 600 150px/1.02 'Fraunces', Georgia, serif; margin-top: 34px; white-space: nowrap; color:#f3faf0; text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 0 40px rgba(3,14,7,.55); ${anim('trackIn', 2.8, 2.0, E)}">${letters('WELCOME, 6KH!', 2.0, 0.075)}<span style="display:inline-block;${anim('letterIn', 1.2, 2.9, E)}">${mark}</span></div>
+        <div class="rule" style="width:520px;margin:38px 0 0 auto;transform-origin:right center;${anim('draw', 1.4, 2.8, E)}"></div>
+      </div>
+
+      <div class="t" style="left:150px;top:150px;${anim('outUp', 0.9, 11.7, 'cubic-bezier(.4,0,1,1)', 'forwards')}">
+        <div style="font: italic 400 96px/1.1 'Fraunces', Georgia, serif; color:#f3faf0; white-space: nowrap; text-shadow: 0 2px 4px rgba(0,0,0,.55), 0 0 36px rgba(3,14,7,.6);">${words('Welcome to the world of snakes.', 7.1, 0.17)}</div>
+        <div class="rule" style="width:360px;margin-top:34px;${anim('draw', 1.4, 8.3, E)}"></div>
+      </div>
+
+      <div class="cred" style="${anim('fadeIn', 0.9, 3.0, SOFT)}"><div style="${anim('fadeOut', 0.7, 5.9, SOFT, 'forwards')}"><b>Common Bamboo Viper</b> &nbsp;<i>Craspedocephalus gramineus</i><br>Photo: Tejas M &middot; iNaturalist &middot; CC BY 4.0</div></div>
+      <div class="cred" style="left:auto;right:72px;text-align:right;opacity:0;${anim('fadeIn', 0.9, 7.8, SOFT)}"><div style="${anim('fadeOut', 0.7, 11.6, SOFT, 'forwards')}"><b>Asian Vine Snake</b> &nbsp;<i>Ahaetulla prasina</i><br>Photo: Eric Lopes &middot; iNaturalist &middot; CC BY-SA 4.0</div></div>
+    </div>`; } },
   // 18.0-26.6: the logo (placed by the edit at the centre, ~55% of the frame width) on the opening's ground; the words come
   // up under it; the ground keeps a slow drift so no frame is frozen.
   logo: { dur: 8.6, html: () => `
@@ -129,6 +157,43 @@ const SCENES = {
         ${stat(f.species, 'living snake species<br>in the checklist', 10.7, 1280)}
       </div>
     </div>`; } },
+  // v2 (brief, 8 s): the same journey, retimed
+  journey2: { dur: 8.6, html: () => {
+    const f = FACTS;
+    const card = (img, ver, date, label, t0, left) => `
+      <div style="position:absolute;left:${left}px;top:300px;width:760px;${anim('cardIn', 1.2, t0, E)}">
+        <div style="border-radius:22px;overflow:hidden;border:2px solid #37855f;box-shadow:0 30px 60px rgba(0,0,0,.45);background:#0f2a17;aspect-ratio:16/9;">
+          <img src="file://${img}" style="width:100%;height:100%;object-fit:cover;display:block;${anim('drift', 8.6 - t0, t0, 'linear')}">
+        </div>
+        <div style="margin-top:28px;display:flex;align-items:baseline;gap:22px;">
+          <span style="font:700 46px/1 'Fraunces',Georgia,serif;color:#eef6ee">${ver}</span>
+          <span style="font:500 30px/1 'Inter',sans-serif;color:#cfe3d5">${date}</span>
+        </div>
+        <div style="margin-top:12px;font:500 28px/1.3 'Inter',sans-serif;color:#9be07c">${label}</div>
+      </div>`;
+    const stat = (n, label, t0, x) => `
+      <div style="position:absolute;left:${x}px;top:250px;width:520px;text-align:center;${anim('rise', 1.0, t0, E)}">
+        <div class="cnt" data-ms="1600" data-n="${n}" data-t0="${t0}" style="font:600 150px/1 'Fraunces',Georgia,serif;color:#eef6ee;font-variant-numeric:lining-nums tabular-nums">0</div>
+        <div style="margin-top:22px;font:500 32px/1.35 'Inter',sans-serif;color:#cfe3d5">${label}</div>
+      </div>`;
+    return `
+    <div class="st">
+      <div class="ground" style="${anim('drift', 8.6, 0, 'linear')}"></div>
+      <div class="t" style="left:0;right:0;top:92px;text-align:center;">
+        <div class="eb" style="${anim('fadeIn', 0.8, 0.2, SOFT)}">The story so far</div>
+        <div style="font:600 80px/1.1 'Fraunces',Georgia,serif;margin-top:22px;${anim('rise', 1.1, 0.3, E)}">How SnakeList grew</div>
+      </div>
+      <div style="${anim('fadeOut', 0.7, 4.3, XF, 'forwards')}">
+        ${card(f.oldImg, f.oldVer, f.oldDate, 'First version saved in Git', 0.6, 160)}
+        <div style="position:absolute;left:944px;top:480px;font:300 64px/1 'Inter',sans-serif;color:#5fbf56;${anim('fadeIn', 0.7, 1.9, SOFT)}">&rarr;</div>
+        ${card(f.nowImg, f.nowVer, f.nowDate, 'Today', 1.9, 1000)}
+      </div>
+      <div style="position:absolute;left:0;right:0;top:250px;opacity:0;${anim('fadeIn', 0.5, 4.7, XF)}">
+        ${stat(f.releases, 'versions in the release notes<br>' + f.firstVer + ' (' + f.firstDate + ') to ' + f.nowVer, 4.8, 120)}
+        ${stat(f.commits, 'changes to the app saved in Git<br>since ' + f.oldDate, 5.1, 700)}
+        ${stat(f.species, 'living snake species<br>in the checklist', 5.4, 1280)}
+      </div>
+    </div>`; } },
   // 156-168.6: the logo again (placed by the edit), the words, the address, the credits; 1.5 s fade to black at the end
   finale: { dur: 13.6, html: () => `
     <div class="st">
@@ -166,7 +231,7 @@ const SCENES = {
       await p.evaluate((ms) => {
         for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
         for (const c of document.querySelectorAll('.cnt')) {
-          const t0 = +c.dataset.t0 * 1000, n = +c.dataset.n, u = Math.max(0, Math.min(1, (ms - t0) / 2200));
+          const t0 = +c.dataset.t0 * 1000, n = +c.dataset.n, u = Math.max(0, Math.min(1, (ms - t0) / (+c.dataset.ms || 2200)));
           const e = 1 - Math.pow(1 - u, 3); c.textContent = Math.round(n * e).toLocaleString('en-GB');
         }
       }, t * 1000);
