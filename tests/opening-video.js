@@ -1,3 +1,5 @@
+// P17 (16 Dec 2026): the clip no longer plays by itself (never approved by Eduardo - docs/quality/videos-p17.md), so the
+// first-visit parts of this test fail by design until he approves a clip; tests/videos-p17.js checks that no video plays.
 // Run: python3 build-site.py, serve the repo (python3 -m http.server $PORT --bind 127.0.0.1), then
 //   PORT=<port> node tests/opening-video.js [frames-dir]
 // I3 / H7 / H9 (5 Dec 2026): the opening clip (video/web/opening-clip*) as the start of a first visit's opening.

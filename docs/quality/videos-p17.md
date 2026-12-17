@@ -67,6 +67,24 @@ Approval evidence searched in `git log`, `SNAKELIST_IMPROVEMENT_MASTER_CHECKLIST
   logo, then the Christmas logo) | `after-opening-1366-sheet.jpg` (photo opening only); end states `*-opening-1366-end.jpg`.
 * Contact sheets of the two disabled videos (what they show): `film-v2-contact-sheet.jpg`, `opening-clip-contact-sheet.jpg`.
 
-## 4. Tests
+## 4. Tests (run one at a time on the built `index.html`, port 9301, 16-17 Dec)
 
-See the report section at the end (filled after the runs).
+| Test | Result | Notes |
+|---|---|---|
+| `tests/videos-p17.js` PART=A | **18 / 18 pass** | first visit 1366 + 390, back after 3 weeks: opening ends, checklist there, no `video/web` request, no `<video>` during/after, no near-white frame (21-50 screencast frames each), one page load, no page errors |
+| `tests/videos-p17.js` PART=B | **80 / 80 pass** | 1366x768, 1920x1080, 390 phone, 1366 dark, 390 dark: opens, current version = `.sl-ver`, date + notes from NEWS, 5 month groups, older month opens, all 549 older versions listed once, focus, fits screen, one panel, Escape + close button + focus return, Enter opens, Settings route, no errors |
+| `tests/shell-v698.js` | ALL PASSED | |
+| `tests/xmas-v699.js` | ALL PASSED | |
+| `tests/opening-final.js` | all passed (68) | the photo opening itself, incl. reduced motion |
+| `tests/ux-v706.js` | 54 pass, 2 fail | both Advent "Earlier" counts (expects 15 doors; the clock had moved to 17 Dec during the run) - date-dependent, not this area |
+| `tests/mobile.js` | 72 pass, 1 fail | "an hour later: the opening plays as usual" - fails the same way on the untouched base commit 3487a2e4b (checked with the same steps on both pages), so not caused by this change |
+| `tests/opening-video.js` | fails by design | it asserts that a first visit plays the clip; that trigger is now off. Header note added |
+| private check `index.html?opening=clip` | clip still requested | so the clip can still be looked at privately; nobody gets it otherwise |
+
+Not done / uncertain:
+* The claude.ai artifact was not rebuilt here (the lead publishes). `tools/build_artifact.py`'s `CLAUDE_CHECKS` strings are
+  unchanged and still present, and no new `window.claude` check was added.
+* Whether the currently published claude.ai artifact still carries the private "Opening video preview" pill was not checked.
+* `video/web/*` files are still in the repo and therefore reachable by their direct address on snakelist.com (kept as asked;
+  nothing on the site links to or loads them any more).
+* Per-version before/after images were not added (no reliable mapping from evidence folders to releases).
