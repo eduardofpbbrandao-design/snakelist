@@ -3951,6 +3951,47 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   html:not([data-sl-theme="dark"]) .wn-x:focus-visible, html:not([data-sl-theme="dark"]) .wn-card button:focus-visible { outline-color: #2f7a35; }
   .wn-sheet.wn-v .wn-card { width: min(520px, 100%); }
   .wn-sheet.wn-v h2 { padding-right: 40px; }
+  /* ---- P17 (16 Dec 2026): the version history (the version label / Settings > All SnakeList updates) - see openVer ---- */
+  .wn-sheet.wn-hist { --vh-mut: rgba(240,248,236,0.72); --vh-line: rgba(160,222,140,0.28); --vh-acc: #9be07c; --vh-box: rgba(6,28,16,0.28); }
+  html:not([data-sl-theme="dark"]) .wn-sheet.wn-hist { --vh-mut: #4a6350; --vh-line: rgba(47,122,53,0.22); --vh-acc: #2f7a35; --vh-box: rgba(255,255,255,0.72); }
+  .wn-sheet.wn-hist .wn-card { width: min(640px, 100%); max-height: min(88vh, 860px); padding: 24px 24px 22px; }
+  .wn-sheet.wn-hist h2 { font: 600 27px/1.15 'Fraunces', serif; margin: 12px 0 4px; letter-spacing: -0.01em; }
+  .wn-sheet.wn-hist .wn-sub { margin-bottom: 18px; color: var(--vh-mut); }
+  .wn-sheet.wn-hist .wn-ver { font: 600 11.5px/1.4 'Inter', sans-serif; letter-spacing: .04em; padding: 4px 11px; }
+  .vh-now { position: relative; padding: 16px 18px 14px 20px; border-radius: 14px; background: var(--vh-box); border: 1px solid var(--vh-line); overflow: hidden; }
+  .vh-now::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #58b351; }
+  .vh-now-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .vh-now-tag { font: 600 11px/1 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--vh-acc); }
+  .vh-now-d { font: 500 13px/1.3 'Inter', sans-serif; color: var(--vh-mut); }
+  .wn-card .vh-now-v { margin: 6px 0 10px; font: 600 23px/1.2 'Fraunces', serif; }
+  .wn-card .vh-now-k { margin: 0 0 6px; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--vh-mut); }
+  .wn-card .vh-now ul { font-size: 14px; line-height: 1.55; }
+  .wn-card .vh-now li { margin-bottom: 6px; }
+  .wn-card h3.vh-older { margin: 24px 0 6px; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--vh-mut); }
+  .vh-m { border-bottom: 1px solid var(--vh-line); }
+  .vh-m summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 4px; cursor: pointer; list-style: none; border-radius: 8px; }
+  .vh-m summary::-webkit-details-marker { display: none; }
+  .vh-m summary:focus-visible { outline: 2px solid var(--vh-acc); outline-offset: 0; }
+  .vh-m-n { font: 600 17px/1.25 'Fraunces', serif; white-space: nowrap; }
+  .vh-m-c { margin-left: auto; font: 500 12.5px/1.3 'Inter', sans-serif; color: var(--vh-mut); text-align: right; }
+  .vh-m-i { flex: none; width: 8px; height: 8px; margin: 0 4px 3px 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: .75; transition: transform .18s ease; }
+  .vh-m[open] .vh-m-i { transform: rotate(-135deg); margin-bottom: -3px; }
+  .wn-card ol.vh-tl { list-style: none; margin: 2px 0 14px 7px; padding: 0 0 0 18px; border-left: 2px solid var(--vh-line); }
+  .vh-e { position: relative; padding: 2px 0 10px; }
+  .vh-e::before { content: ""; position: absolute; left: -24px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #58b351; }
+  .wn-card .vh-e-h { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .vh-e-h b { font: 700 14.5px/1.3 'Inter', sans-serif; }
+  .vh-e-d { font: 500 12.5px/1.3 'Inter', sans-serif; color: var(--vh-mut); }
+  .wn-card .vh-e ul { font-size: 13.5px; line-height: 1.5; list-style: disc; }
+  @media (max-width: 600px) {
+    .wn-sheet.wn-hist { padding: 10px; }
+    .wn-sheet.wn-hist .wn-card { max-height: calc(100dvh - 20px); padding: 20px 16px 18px; border-radius: 16px; }
+    .wn-sheet.wn-hist h2 { font-size: 24px; }
+    .vh-now { padding: 14px 14px 12px 16px; }
+    .wn-card .vh-now-v { font-size: 21px; }
+    .vh-m-c { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vh-m-i { transition: none; } }
   .wn-hl { display: flex; gap: 12px; align-items: center; margin: 4px 0 6px; padding: 12px 14px; border-radius: 12px;
     background: rgba(88,179,81,0.16); border: 1px solid rgba(160,222,140,0.35); font-size: 13.5px; line-height: 1.45; }
   .wn-hl b { font-weight: 600; }
@@ -9624,7 +9665,9 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
         var lastClip = lsg("sl-clip-at"), lastVisit = lsg("sl-visit-at");
         try { localStorage.setItem("sl-visit-at", String(now)); } catch (e) {}
         var ask = /[?&]opening=clip(?=[&#]|$)/.test(location.search), DAY = 864e5;
-        var want = ask || (now - lastClip > 30 * DAY && (!seen || (lastVisit && now - lastVisit > 14 * DAY)));
+        // P17 (16 Dec 2026): Eduardo never approved this clip ("NO video without my approval") - it no longer plays by itself on a first
+        // (or returning) visit; the opening is its photo opening. Only ?opening=clip shows it (a private check, as before). Files kept.
+        var want = ask; void lastClip; void lastVisit; void DAY;
         var cn = navigator.connection || {};
         // (not in the claude.ai copy: its video files are not published there)
         if (!want || !lockOn || (window.claude && window.claude.use) || window.SL_CINE || window.SL_CINE_ON || intro.classList.contains("intro-collage") || RM() || !intro.animate) return;
@@ -18607,7 +18650,7 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
   }
   const achCalm = () => document.documentElement.classList.contains("sl-calm") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   let celebQ = [], celebOn = false;
-  function achCelebrate(b) { if (window.SL_quietNow && !window.SL_quietNow(true)) { setTimeout(() => achCelebrate(b), 700); return; } celebQ.push(b); if (!celebOn) nextCeleb(); } // (H9: waits while the opening, its photo, the 3D viewer, a panel or typing has the screen)
+  function achCelebrate(b) { if ((window.SL_quietNow && !window.SL_quietNow(true)) || document.querySelector(".wn-sheet.open")) { /* P17: never over the version history (it took its focus) */ setTimeout(() => achCelebrate(b), 700); return; } celebQ.push(b); if (!celebOn) nextCeleb(); } // (H9: waits while the opening, its photo, the 3D viewer, a panel or typing has the screen)
   function nextCeleb() {
     const b = celebQ.shift(); if (!b) { celebOn = false; return; }
     celebOn = true;
@@ -33606,7 +33649,10 @@ window.SL_LIC = (function () {
   var sheet = document.getElementById("wn-sheet");
   // the update film: one fixed address (a newer cut replaces the file itself), started only by its own play button
   var FILM = "video/web/update-film-v2-720p.mp4", FILM_POSTER = "video/web/update-film-v2-poster.jpg";
+  // P17 (16 Dec 2026): the update film is OFF - Eduardo had not approved it and said it does not explain the version (file kept)
+  var FILM_ON = false;
   function filmHTML() {
+    if (!FILM_ON) return "";
     if (window.claude && window.claude.use) return ""; // (the claude.ai copy has no video files)
     return '<figure class="wn-film"><video controls preload="none" playsinline poster="' + FILM_POSTER + '" aria-label="SnakeList update film">' +
       '<source src="' + FILM + '" type="video/mp4"></video><figcaption><b>Watch the update film</b> &middot; what is new in SnakeList, in 1&frac12; minutes (with music)</figcaption></figure>';
@@ -33627,32 +33673,66 @@ window.SL_LIC = (function () {
         n.items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
     }).join("");
   }
-  // v4.72: tapping the version label shows just this version's news, with the 3D highlight
-  // and a way to every update; focus goes into it and back to the label after
+  // v4.72: tapping the version label opens a panel (P17: the version history below)
+  //; focus goes into it and back to the label after
   var verMode = false, backTo = null;
   function esc1(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // ---- P17 (16 Dec 2026, Eduardo: the version button must not play a video - "clicking the version button plays a video
+  // that doesn't properly explain that version"): the version label (and Settings > All SnakeList updates) opens the VERSION
+  // HISTORY - the current version, its date and its changes at the top, then every older version, newest first, in one
+  // collapsible group per month. Everything comes from NEWS above and the #wn-history list (nothing new is written here).
+  // No video, no promo. One panel (this same #wn-sheet), close button / Escape / a click outside, focus goes back.
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MONL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function vhDate(d) { // "15 Dec 2026" or "2026-10-21" -> { txt: "21 Oct 2026", key: "2026-10", month: "October 2026" }
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || "")), y, mo, da;
+    if (m) { y = +m[1]; mo = +m[2] - 1; da = +m[3]; }
+    else { m = /^(\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{4})$/.exec(String(d || "")); if (!m) return null; da = +m[1]; mo = MON.indexOf(m[2]); y = +m[3]; if (mo < 0) return null; }
+    return { txt: da + " " + MON[mo] + " " + y, key: y + "-" + (mo < 9 ? "0" : "") + (mo + 1), month: MONL[mo] + " " + y };
+  }
+  function vhAll() { // NEWS (written notes) + the older history list, one entry per version, newest first
+    var H = []; try { H = JSON.parse(document.getElementById("wn-history").textContent); } catch (e) {}
+    var have = {}, dates = {}; NEWS.forEach(function (n) { have[n.v] = 1; }); H.forEach(function (n) { dates[n.v] = n.d; });
+    var L = NEWS.map(function (n) { return { v: n.v, d: n.d || dates[n.v], items: n.items }; }).concat(H.filter(function (n) { return !have[n.v]; }));
+    L.sort(function (a, b) { return parseFloat(b.v.slice(1)) - parseFloat(a.v.slice(1)); });
+    return L;
+  }
+  function vhItems(n) { return "<ul>" + n.items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>"; }
   function openVer(from) {
     var v = ((document.querySelector(".sl-ver") || {}).textContent || VER).trim(); // always the label's own text
-    var n = NEWS.filter(function (x) { return x.v === v; })[0] || NEWS[0];
-    var total = document.querySelectorAll("#grid .card").length; // the one species count (the same one every "All N species" uses)
-    var tt = total ? total.toLocaleString("en-US") + " " : "";
-    document.getElementById("wn-ver").textContent = "Now on " + v;
-    document.getElementById("wn-h").textContent = "What's new in " + v;
-    document.getElementById("wn-subt").textContent = n && n.v === v && n.d ? "Updated " + n.d : "The latest changes to SnakeList.";
-    filmStop(); document.getElementById("wn-list").innerHTML =
-      '<div class="wn-hl"><span class="wn-hl-3d" aria-hidden="true">3D</span><span><b>Every snake in 3D.</b> All ' + tt +
-      "species on SnakeList now have an interactive 3D model - tap the 3D button on any card to spin one round.</span></div>" +
-      (n ? "<h3>" + esc1(n.v) + (n.v === v ? " · this version" : " · latest notes") + "</h3><ul>" + n.items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" : "");
-    filmWire(); verMode = true; backTo = from || document.activeElement;
-    sheet.classList.add("wn-v");
+    var L = vhAll(), cur = L.filter(function (x) { return x.v === v; })[0], isCur = !!cur;
+    if (!cur) cur = L[0];
+    var older = L.filter(function (x) { return x !== cur && parseFloat(x.v.slice(1)) < parseFloat(cur.v.slice(1)) + 1e-6; });
+    var cd = vhDate(cur.d), first = vhDate(L[L.length - 1].d);
+    document.getElementById("wn-ver").textContent = isCur ? "Now on " + v : "Latest notes";
+    document.getElementById("wn-h").textContent = "Version history";
+    document.getElementById("wn-subt").textContent = L.length + " versions" + (first ? " since " + first.txt : "") + ", newest first.";
+    // the months, each its own group (filled when it is first opened, so the panel opens at once)
+    var groups = [], byKey = {};
+    older.forEach(function (n) { var dd = vhDate(n.d), k = dd ? dd.key : "0", g = byKey[k];
+      if (!g) { g = byKey[k] = { key: k, name: dd ? dd.month : "Earlier", list: [] }; groups.push(g); } g.list.push({ n: n, dd: dd }); });
+    var h = '<section class="vh-now" aria-labelledby="vh-now-v"><div class="vh-now-row"><span class="vh-now-tag">' + (isCur ? "Current version" : "Latest version") + '</span>' +
+      (cd ? '<span class="vh-now-d">Released ' + esc1(cd.txt) + "</span>" : "") + '</div><p class="vh-now-v" id="vh-now-v">SnakeList ' + esc1(cur.v) + "</p>" +
+      '<p class="vh-now-k">What changed</p>' + vhItems(cur) + "</section>";
+    if (groups.length) h += '<h3 class="vh-older">Older versions</h3><div class="vh-groups">' + groups.map(function (g, i) {
+      return '<details class="vh-m" data-k="' + i + '"' + (i === 0 ? " open" : "") + '><summary><span class="vh-m-n">' + esc1(g.name) + '</span><span class="vh-m-c">' +
+        g.list.length + (g.list.length === 1 ? " version" : " versions") + " &middot; " + esc1(g.list[0].n.v) + (g.list.length > 1 ? " &ndash; " + esc1(g.list[g.list.length - 1].n.v) : "") +
+        '</span><span class="vh-m-i" aria-hidden="true"></span></summary><ol class="vh-tl"></ol></details>';
+    }).join("") + "</div>";
+    filmStop(); var list = document.getElementById("wn-list"); list.innerHTML = h;
+    var fill = function (det) { var ol = det.querySelector(".vh-tl"); if (!ol || ol.childNodes.length) return; var g = groups[+det.getAttribute("data-k")];
+      ol.innerHTML = g.list.map(function (x) { return '<li class="vh-e"><p class="vh-e-h"><b>' + esc1(x.n.v) + "</b>" + (x.dd ? '<span class="vh-e-d">' + esc1(x.dd.txt) + "</span>" : "") + "</p>" + vhItems(x.n) + "</li>"; }).join(""); };
+    [].forEach.call(list.querySelectorAll(".vh-m"), function (det) { if (det.open) fill(det); det.addEventListener("toggle", function () { if (det.open) fill(det); }); });
+    verMode = true; backTo = from || null;
+    sheet.classList.add("wn-v", "wn-hist"); sheet.setAttribute("aria-label", "SnakeList version history");
     document.getElementById("wn-ok").hidden = true; muteBtn.hidden = true;
-    document.getElementById("wn-all").hidden = false; document.getElementById("wn-x").hidden = false;
+    document.getElementById("wn-all").hidden = true; document.getElementById("wn-x").hidden = false;
     sheet.classList.add("open");
     sheet.querySelector(".wn-card").scrollTop = 0;
     try { document.getElementById("wn-x").focus({ preventScroll: true }); } catch (e) {}
   }
   function openNews(all) {
-    if (verMode) { verMode = false; sheet.classList.remove("wn-v"); document.getElementById("wn-ok").hidden = false; muteBtn.hidden = false; document.getElementById("wn-all").hidden = true; }
+    if (verMode) { verMode = false; sheet.classList.remove("wn-v", "wn-hist"); sheet.setAttribute("aria-label", "What's new in SnakeList"); document.getElementById("wn-ok").hidden = false; muteBtn.hidden = false; document.getElementById("wn-all").hidden = true; }
     document.getElementById("wn-x").hidden = !backTo;
     document.getElementById("wn-ver").textContent = "Now on " + VER;
     // everything new since the version this person last saw (the pop-up comes every 10 updates)
@@ -33675,7 +33755,7 @@ window.SL_LIC = (function () {
     sheet.classList.add("open");
     sheet.querySelector(".wn-card").scrollTop = 0;
   }
-  window.SL_openAllUpdates = function () { openNews(true); try { document.getElementById("wn-x").focus({ preventScroll: true }); } catch (e) {} }; // Settings > All SnakeList updates
+  window.SL_openAllUpdates = function () { openVer(null); }; /* P17: the version history */ // Settings > All SnakeList updates
   (function () { var ub = document.getElementById("updates-btn"); if (ub) ub.addEventListener("click", function () { openNews(true); }); })(); // v5.72: header button removed
   // "stop showing updates": no pop-up when a new version comes out (switch it back on in the update history)
   var newsAll = false, muteBtn = document.getElementById("wn-mute");
@@ -33691,7 +33771,7 @@ window.SL_LIC = (function () {
   });
   function closeNews() {
     filmStop(); sheet.classList.remove("open"); set("sl-seen-ver", VER); maybeCookies();
-    if (verMode) { verMode = false; sheet.classList.remove("wn-v"); document.getElementById("wn-ok").hidden = false; muteBtn.hidden = false; document.getElementById("wn-all").hidden = true; }
+    if (verMode) { verMode = false; sheet.classList.remove("wn-v", "wn-hist"); sheet.setAttribute("aria-label", "What's new in SnakeList"); document.getElementById("wn-ok").hidden = false; muteBtn.hidden = false; document.getElementById("wn-all").hidden = true; }
     document.getElementById("wn-x").hidden = true;
     var b = backTo; backTo = null;
     if (b && b.focus && document.contains(b)) try { b.focus({ preventScroll: true }); } catch (e) {}
@@ -33716,7 +33796,7 @@ window.SL_LIC = (function () {
   var verEl = document.querySelector(".sl-ver");
   if (verEl) {
     verEl.setAttribute("role", "button"); verEl.setAttribute("tabindex", "0"); verEl.setAttribute("aria-haspopup", "dialog");
-    verEl.setAttribute("aria-label", "What's new in " + verEl.textContent.trim());
+    verEl.setAttribute("aria-label", "Version history - now on " + verEl.textContent.trim());
     verEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); openVer(verEl); } });
   }
   document.addEventListener("click", function (e) { var v = e.target.closest(".sl-ver"); if (v) openVer(v); });
