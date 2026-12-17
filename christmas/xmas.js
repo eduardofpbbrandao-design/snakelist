@@ -1007,11 +1007,22 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
       for (var j = 0; j < hs.length; j += 4) { var hy = hs[j + 1] - sy; if (hy > h || hy + hs[j + 3] < 0) continue; g.clearRect(hs[j], hy, hs[j + 2], hs[j + 3]); } }
   }
   var HOLES = 'button, a[href], input, select, textarea, summary, label, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [tabindex="0"]';
+  // P17-SNOW (Eduardo: the snow "avoids some empty areas near the top"): only button-sized boxes get a gap. Big ones (the logo
+  // heading, the event banner, the search box, whole cards - ~50% of the screen at 1366 x 768) and links inside a line of text
+  // left wide snowless patches around the top of the page; they are drawn over the snow anyway (it is behind the page).
+  function holeOK(el, r) {
+    if (r.width > 420 || r.height > 72 || r.width * r.height > 24000 || /^H[1-6]$/.test(el.tagName)) return false;
+    return !(el.tagName === "A" && getComputedStyle(el).display === "inline");
+  }
+  // (P17-SNOW: nothing inside a species card - the card itself covers the snow, and measuring every button of every card shown
+  // (thousands after "Show all") several times a second while scrolling made the page stutter)
+  var HOLES_OUT = HOLES.split(", ").map(function (q) { return q + ":not(#grid *)"; }).join(", ");
   function measureHoles(S) {
-    var out = [], els = D.querySelectorAll(HOLES), vh = S.h, vw = S.w;
+    var out = [], els = D.querySelectorAll(HOLES_OUT), vh = S.h, vw = S.w;
     for (var i = 0; i < els.length; i++) {
       var r = els[i].getBoundingClientRect();
       if (r.width < 1 || r.height < 1 || r.bottom < -40 || r.top > vh + 40 || r.right < 0 || r.left > vw) continue;
+      if (!holeOK(els[i], r)) continue;
       out.push(r.left - 3, r.top - 3, r.width + 6, r.height + 6);
     }
     S.holes = out; S.holesY = window.scrollY; S.holesAt = performance.now();
@@ -1032,13 +1043,16 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
       if (!S.w) size(S); any = true;
       // (v6.78) the snow over the whole screen is drawn every other frame (30 a second is plenty for falling snow, and halves
       // what it costs a tablet); its flakes still move by all the time that has passed
-      if (S.fixed) { S.acc = (S.acc || 0) + dt; if ((S.k = !S.k)) continue;
-        // (v6.79) while the page scrolls the flakes hold still but the gaps for the buttons move with the page; the buttons'
+      // P17-SNOW (home helper, 16 Dec 2026, Eduardo: the snow "looks strange when scrolling"): while the page scrolls the flakes
+      // (carried with the page - sideScroll) are drawn on every frame, and they keep falling: drawn every other frame and frozen
+      // in the air, they lagged behind the page in steps and stopped snowing for as long as you scrolled
+      var scrolling = now - lastScrollAt < 180;
+      if (S.fixed) { S.acc = (S.acc || 0) + dt; if ((S.k = !S.k) && !scrolling) continue;
+        // (v6.79) the gaps for the buttons move with the page; the buttons'
         // places are measured again a few times a second (and right after a scroll), never on every frame
-        var scrolling = now - lastScrollAt < 180;
         // (v7.04 map: not while the map is being dragged - measuring every button on the page there made the drag hitch once a second)
         if ((!S.holesAt || now - S.holesAt > (scrolling ? 300 : 1000) || (!scrolling && S.holesAt < lastScrollAt)) && !(Date.now() - (window.SL_MAP_MOVING || 0) < 400)) measureHoles(S);
-        if (scrolling) draw(S, 0); else { draw(S, S.acc); S.acc = 0; } } else draw(S, dt); }
+        draw(S, S.acc); S.acc = 0; } else draw(S, dt); }
     if (any && !D.hidden && !still()) raf = requestAnimationFrame(frame); else last = 0;
   }
   function kick() { if (!raf && !still() && !D.hidden) { last = 0; raf = requestAnimationFrame(frame); } else if (still()) snows.forEach(function (S) { if (S.fixed && S.w) measureHoles(S); draw(S, 0); }); }

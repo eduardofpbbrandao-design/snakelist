@@ -8796,7 +8796,9 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
       if (pick < 0 && want && want !== "own" && !CINE && find(want, RETIRED) >= 0) kept = RETIRED[find(want, RETIRED)];
       if (pick < 0 && !kept) pick = find(now);
       if (pick < 0 && !kept) {
-        if (last == null) pick = Math.max(0, find("ahaetulla-prasina"));
+        // ==== P17-OPEN (home helper, 16 Dec 2026, Eduardo: "finally ONE randomly selected photograph") - the very first visit
+        // is random too (it always opened on the Amazon Tree Boa); every photo here is one of the licensed hero set ====
+        if (last == null) pick = Math.floor(Math.random() * P.length);
         else { pick = Math.floor(Math.random() * P.length); if (P[pick][0] === last && P.length > 1) pick = (pick + 1 + Math.floor(Math.random() * (P.length - 1))) % P.length; }
         try { localStorage.setItem("sl-hero-last", P[pick][0]); sessionStorage.setItem("sl-hero-now", P[pick][0]); } catch (e) {}
       }
@@ -15543,9 +15545,9 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
   }
   var pageStyle = document.getElementById("page-style");
   if (pageStyle) new MutationObserver(function () {
-    var t = pageStyle.textContent, e = t.indexOf("{display"), ids = [], m, re = /data-id="([^"]+)"/g;
+    var t = pageStyle.textContent, e = t.lastIndexOf("{display:flex}"), ids = [], m, re = /data-id="([^"]+)"|#slcard-([^,{\s.]+)/g; // (P17-SHOWALL: or by its id; several display rules)
     t = e < 0 ? "" : t.slice(0, e);
-    while ((m = re.exec(t))) ids.push(m[1]);
+    while ((m = re.exec(t))) ids.push(m[1] || m[2]);
     show(ids); soon(); clearTimeout(farT); farT = setTimeout(sweepFar, 3000); // v5.78: and the far-away ones light again
   }).observe(pageStyle, { childList: true, characterData: true, subtree: true });
   // not while Google Translate is at work on the page (it keeps track of the words it changed)
@@ -16737,6 +16739,32 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
   };
   const PAGE = 60; // fewer cards rendered into the DOM at once - 300 was a lot to paint/manage
   let renderLimit = PAGE;
+  // ==== P17-SHOWALL (home helper, 16 Dec 2026) - begin ====
+  // Which cards show is written as a style sheet (see refresh). It named every shown card by its data-id
+  // ('#grid .card[data-id="..."]'): the browser has to try each of those rules on every card, so with all 4,273 cards shown
+  // one restyle took ~0.8 s and "Show all" froze the page for ~20 s. On the website each card now also gets an id
+  // ("slcard-<data-id>") the first time it is shown, and the sheet names it by that id - the browser looks those up directly
+  // (~0.06 s for all of them). Inside claude.ai the synced cards are never touched: the old selector stays.
+  const P17_WEB = !(window.claude && window.claude.use) && !!(window.CSS && CSS.escape);
+  const p17Sel = (card) => {
+    const id = card.dataset.id;
+    // (".card[data-id]" keeps exactly the old selector's weight, so every rule that hides a card still wins or loses as before)
+    if (P17_WEB) { if (!card.id) card.id = "slcard-" + id; return "#" + CSS.escape(card.id) + ".card[data-id]"; }
+    return '#grid .card[data-id="' + id + '"]';
+  };
+  // ==== P17-SHOWALL - end ====
+  // ==== P17-COUNT (home helper, 16 Dec 2026, Eduardo: an honest, clear species count) ====
+  // Counted from the cards themselves every time (SL_COUNTS: every card, the living ones and the extinct / fossil ones), never
+  // typed in. The whole list says how many species SnakeList has and how they split; a narrowed list says how many match, out
+  // of how many; both say how many are on screen so far. (The number at the start is always how many species are listed.)
+  const p17CountLine = (shown, drawn) => {
+    const C = window.SL_COUNTS, n = (x) => x.toLocaleString("en-US");
+    const tail = shown === 0 ? "" : drawn < shown ? " · showing the first " + n(drawn) : shown > PAGE ? " · all shown" : "";
+    if (!C) return n(shown) + " species" + tail;
+    if (shown === C.all) return n(shown) + " species in SnakeList (" + n(C.living) + " living, " + n(C.gone) + " extinct)" + tail;
+    return n(shown) + " species match" + (shown === 1 ? "es" : "") + " · " + n(C.all) + " in SnakeList" + tail;
+  };
+  // ==== P17-COUNT - end ====
   let lastSig = null;
   let showAllRun = 0; // a "Show all" in progress (see the more-all-btn handler)
   let popularOnly = false;
@@ -19397,21 +19425,22 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
     // city lookup only makes sense when a search actually narrowed things to one species
     // that has real state-level data to build a city list from
     let searchMatches = [];
-    const shownIds = [];
+    const shownIds = [], shownSel = []; // (P17-SHOWALL: shownSel - each shown card's selector)
     let encN = 0; // (My Sightings: every encounter logged for the snakes listed - a snake seen 3 times counts 3)
     orderedCards().forEach((card) => {
       const hit = matches(card);
       if (hit && tab === "sightings" && window.SL_readEnc) { const nb = card.querySelector(".note-btn"); if (nb) encN += window.SL_readEnc(nb).length; }
-      if (hit && drawn < renderLimit) { shownIds.push(card.dataset.id); drawn++; shown++; }
+      if (hit && drawn < renderLimit) { shownIds.push(card.dataset.id); shownSel.push(p17Sel(card)); drawn++; shown++; }
       else if (hit) { shown++; }
       if (hit && query) searchMatches.push(card);
     });
     window.SL_SHOWN_IDS = shownIds;
     const pageStyle = document.getElementById("page-style");
-    pageStyle.textContent = shownIds.length
-      ? shownIds.map((id) => '#grid .card[data-id="' + id + '"]').join(",") + "{display:flex}" +
-        shownIds.map((id, i) => '#grid .card[data-id="' + id + '"]{order:' + i + "}").join("")
-      : "";
+    // (P17-SHOWALL: the browser takes at most 8,192 parts in one rule's selector list - each card's selector has 3 - so one rule
+    // for all 4,273 cards showed only the first ~2,730 after "Show all" and silently dropped the rest; 1,000 cards per rule now)
+    let p17Disp = "";
+    for (let i = 0; i < shownSel.length; i += 1000) p17Disp += shownSel.slice(i, i + 1000).join(",") + "{display:flex}";
+    pageStyle.textContent = shownSel.length ? p17Disp + shownSel.map((q, i) => q + "{order:" + i + "}").join("") : "";
     if (window.SL_LIGHT) window.SL_LIGHT.show(shownIds); // the cards now on screen are whole (see "light cards")
     updateCityLookup(searchMatches.length === 1 ? searchMatches[0] : null);
     if (restoreY != null) { // after the opening animation, which starts at the top
@@ -19465,13 +19494,15 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
       const st = filterState();
       const narrowed = st.tab !== "guide" || Object.keys(st).some((k) => k !== "tab" &&
         (Array.isArray(st[k]) ? st[k].length > 0 : typeof st[k] === "boolean" ? st[k] : k === "type" ? st[k] !== "All" : k === "q" ? !!st[k] : false));
-      allBtn.hidden = moreBtn.hidden || !narrowed;
+      // P17-SHOWALL (Eduardo, 16 Dec: a "Show all" beside every "Show 60 more") - the whole list too, now that drawing all of it
+      // no longer freezes the page (see p17Sel)
+      allBtn.hidden = moreBtn.hidden || !(narrowed || P17_WEB);
       if (!showAllRun) { allBtn.disabled = false; allBtn.textContent = "Show all"; }
     }
 
     document.getElementById("result-count").textContent =
       tab === "map" || tab === "ach" || tab === "quiz" || tab === "cam" ? ""
-        : tab === "guide" ? (window.SL_COUNTS && shown === window.SL_COUNTS.all ? shown.toLocaleString() + " species (" + window.SL_COUNTS.living.toLocaleString() + " living, " + window.SL_COUNTS.gone.toLocaleString() + " extinct)" : shown.toLocaleString() + " species") + (drawn < shown ? " · showing " + drawn.toLocaleString() : "") /* v7.06 ux-fixes #5 */
+        : tab === "guide" ? p17CountLine(shown, drawn) /* v7.06 ux-fixes #5; P17-COUNT */
         : tab === "wish" ? shown + " snake" + (shown === 1 ? "" : "s") + " you want to see"
         : tab === "follow" ? "Your following list · " + shown + " snake" + (shown === 1 ? "" : "s")
         : shown + " species seen" + (encN ? " · " + encN.toLocaleString() + " encounter" + (encN === 1 ? "" : "s") + " logged" : "");
@@ -20427,7 +20458,9 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
       if (run !== showAllRun) return;
       if (lastSig !== sig0) { showAllRun = 0; refresh(true); return; } // the search or filters changed meanwhile
       const y = window.scrollY;
-      renderLimit += 200;
+      // (P17-SHOWALL: each redraw restyles every card already shown, so the chunks grow - 200, 400, 800... - and all 4,273 come in
+      // about five redraws instead of twenty-two)
+      renderLimit += (step.n = Math.min(1600, (step.n || 100) * 2));
       refresh(true);
       if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
       if (!document.getElementById("more-btn").hidden) idle(step);
@@ -35318,8 +35351,10 @@ window.SL_welcome = function (u, back) {
     var onScreen = window.SL_SHOWN_IDS ? window.SL_SHOWN_IDS.map(function (id) { return cardById[id]; }).filter(Boolean) : [].slice.call(grid.querySelectorAll(".card"));
     var td = [];
     onScreen.forEach(function (c) {
-      if (!c.offsetParent || getComputedStyle(c).display === "none") return;
+      // (P17-SHOWALL: the cheap "light card" check first - with every card shown, measuring all 4,000+ before skipping the far-off
+      // ones made each pause in a scroll take most of a second)
       if (window.SL_LIGHT && window.SL_LIGHT.isLight(c)) return; // v5.78: far off screen in a long list - its extras come with it when it comes back
+      if (!c.offsetParent || getComputedStyle(c).display === "none") return;
       var r = c.getBoundingClientRect(), x0 = r.left + window.scrollX, y0 = r.top + window.scrollY;
       if (wish && c.classList.contains("wish")) {
         var on = window.SL_isFav(c.dataset.id);
@@ -41323,7 +41358,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   var STEPS = {
     // stage 1
     welcome: { stage: 0, place: "center", big: true, title: "Welcome to SnakeList 🐍", welcome: true,
-      text: function () { return "Explore, identify and discover all " + total() + " snake species of the world - with photos, range maps and your own checklist. Want a quick look around?"; } },
+      text: function () { var c = window.SL_COUNTS; /* P17-COUNT: the living species (SL_COUNTS), not living + extinct + fossil */
+        return "Explore, identify and discover all " + (c && c.living ? c.living.toLocaleString("en-US") + " living" : total()) + " snake species of the world - with photos, range maps and your own checklist. Want a quick look around?"; } },
     what: { stage: 0, place: "center", big: true, title: "What is SnakeList?",
       text: function () { return "A free checklist of every snake species in the world - all " + total() + " of them, from the tiniest blind snakes to the biggest pythons. Each snake has its family, where it lives, whether it's venomous, its own page with a range map, and a photo for most of them. Your list is saved on your device, and in your account if you sign in."; } },
     why: { stage: 0, place: "center", big: true, title: "Why SnakeList was made",
@@ -44141,7 +44177,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   (window.SL_CARD_HOOKS = window.SL_CARD_HOOKS || []).push(mark);
   function all() {
     var L = window.SL_LIGHT, g = document.getElementById("grid"); if (!g) return;
-    [].forEach.call(g.children, function (c) { if (c.classList && c.classList.contains("card") && !(L && L.isLight(c))) mark(c); });
+    // (P17-SHOWALL: one search of the whole list instead of one per card - with every card shown, 4,000 searches after each
+    // redraw took seconds; a light card has no tags in it, so the result is the same)
+    mark(g);
     [].forEach.call(document.querySelectorAll(".card-tags"), function (r) { if (!g.contains(r)) mark(r.parentNode || r); });
   }
   if (document.readyState === "complete") all(); else window.addEventListener("load", all);
