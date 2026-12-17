@@ -8873,6 +8873,10 @@ html.sl-present .xm-pt-ring, html.sl-present #xm-welcome, html.sl-present #sl-fe
 }
 @media (prefers-reduced-motion: reduce) { .sl-cv-player:fullscreen .sl-cv-bar { transition: none; } }
 </style>
+<style id="sl-p17fix-css">
+/* P17 rehearsal fixes (17 Dec 2026): in Presentation mode the floating Bookmarks button stays away (it covered card buttons) */
+html.sl-present #bm-corner { display: none !important; }
+</style>
 </head>
 <body>
 <div class="sl-root intro-on">
@@ -18891,6 +18895,7 @@ html.sl-present .xm-pt-ring, html.sl-present #xm-welcome, html.sl-present #sl-fe
   const achHave = (b, s, d) => b.stat === "secAll" ? ["xSerp", "xCurious", "xChamber"].filter((k) => d[k] != null).length : +s[b.stat] || 0;
   // ---- the toast for ordinary unlocks, a bigger pop-up for Rare and better (never changes anything by itself) ----
   function toastMile(b) {
+    if (window.SL_PRESENT && window.SL_PRESENT.on) return; // P17 rehearsal: no achievement pop-ups in Presentation mode (the badge itself is still earned)
     if (window.SL_ACH_UI && window.SL_ACH_UI.ready) { window.SL_ACH_UI.toast(b); return; } // (R45: the new look)
     const region = document.getElementById("ach-toast-region");
     if (!region) return;
@@ -18903,7 +18908,7 @@ html.sl-present .xm-pt-ring, html.sl-present #xm-welcome, html.sl-present #sl-fe
   }
   const achCalm = () => document.documentElement.classList.contains("sl-calm") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   let celebQ = [], celebOn = false;
-  function achCelebrate(b) { if ((window.SL_quietNow && !window.SL_quietNow(true)) || document.querySelector(".wn-sheet.open")) { /* P17: never over the version history (it took its focus) */ setTimeout(() => achCelebrate(b), 700); return; } celebQ.push(b); if (!celebOn) nextCeleb(); } // (H9: waits while the opening, its photo, the 3D viewer, a panel or typing has the screen)
+  function achCelebrate(b) { if (window.SL_PRESENT && window.SL_PRESENT.on) return; if ((window.SL_quietNow && !window.SL_quietNow(true)) || document.querySelector(".wn-sheet.open")) { /* P17: never over the version history (it took its focus) */ setTimeout(() => achCelebrate(b), 700); return; } celebQ.push(b); if (!celebOn) nextCeleb(); } // (H9: waits while the opening, its photo, the 3D viewer, a panel or typing has the screen)
   function nextCeleb() {
     const b = celebQ.shift(); if (!b) { celebOn = false; return; }
     celebOn = true;
@@ -45315,6 +45320,28 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   W.SL_CLASSVIDEO = { enabled: true, open: function () { open(null); }, close: close, isOpen: function () { return !!dlg && !dlg.hidden; }, pompom: function () { return pomInMark(); } };
   // the private route (also after Christmas, when there is no hat): ?classvideo=1 opens the player once SnakeList is on screen
   if (Q.get("classvideo") === "1") (function wait(n) { if (W.__introDone && D.body) open(null); else if (n < 240) setTimeout(function () { wait(n + 1); }, 250); })(0);
+})();
+</script>
+
+<script id="sl-p17fix-js">
+// P17 rehearsal fix (17 Dec 2026): on a computer screen the selected country's panel opened below the map, out of sight;
+// when it opens, the page now glides down just enough to show its top (never in full screen, never on phones where it
+// already sits in view)
+(function () {
+  var p = document.getElementById("country-panel"); if (!p) return;
+  var was = p.hidden;
+  new MutationObserver(function () {
+    var now = p.hidden;
+    if (was && !now) setTimeout(function () {
+      if (document.fullscreenElement || p.hidden) return;
+      var r = p.getBoundingClientRect();
+      if (r.height > 0 && r.top > window.innerHeight - 140) {
+        var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollBy({ top: r.top - window.innerHeight * 0.45, behavior: calm ? "auto" : "smooth" });
+      }
+    }, 250);
+    was = now;
+  }).observe(p, { attributes: true, attributeFilter: ["hidden"] });
 })();
 </script>
 

@@ -675,7 +675,12 @@ def build(app):
                ".sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}"
                ".sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}\n")
     open(OUT + "/sp.css", "w").write(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS))  # v7.06 pages2: + Fraunces
-    open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS)  # v7.04 pages: the list buttons + video
+    # P17 (17 Dec 2026, rehearsal): in the app's Presentation mode (localStorage "sl-present", Settings > Presentation mode)
+    # the cookie bar stays away on species pages too, so it never covers buttons in front of a class. No answer is stored:
+    # without one, sl-consent.js keeps everything at its "denied" default.
+    PRESENT_SP_JS = ('\n(function () { try { if (localStorage.getItem("sl-present") === "1") { var s = document.createElement("style");'
+                     ' s.textContent = "#slc-bar{display:none!important}"; (document.head || document.documentElement).appendChild(s); } } catch (e) {} })();\n')
+    open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS)  # v7.04 pages: the list buttons + video
     open(OUT + "/sv.css", "w").write(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
     open(OUT + "/sv.js", "w").write(SV_JS + SX_SV_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)

@@ -591,3 +591,5 @@ var ss=v.querySelectorAll('source');if(ss.length)ss[ss.length-1].addEventListene
 b.replaceWith(v);var p=v.play();if(p&&p.catch)p.catch(function(){});try{v.focus()}catch(x){}});
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.sx-vplay'))t.remove()},true);[].forEach.call(document.querySelectorAll('.sx-vplay img'),function(i){if(i.complete&&!i.naturalWidth)i.remove()});
 })();
+
+(function () { try { if (localStorage.getItem("sl-present") === "1") { var s = document.createElement("style"); s.textContent = "#slc-bar{display:none!important}"; (document.head || document.documentElement).appendChild(s); } } catch (e) {} })();
