@@ -10701,6 +10701,55 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
 })();
 </script>
 <!-- ==== H20 photo quiz modes (end) ==== -->
+<!-- ==== P17 Snake ID Game - the card at the top of the Quiz tab (start); the game itself is features/idgame.js + .css ==== -->
+<style id="sl-idg-boot-css">
+  .idg-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); width: 100%; min-height: 190px; margin: 0 0 26px; padding: 0; overflow: hidden; text-align: left;
+    border-radius: 22px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+    box-shadow: 0 12px 32px rgba(20, 50, 25, .14); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .idg-card-ph { position: relative; min-height: 190px; background-color: #24402b; background-repeat: no-repeat; }
+  .idg-card-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0) 60%, rgba(10,30,15,.18) 100%); }
+  .idg-card-cr { position: absolute; left: 10px; bottom: 8px; z-index: 1; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font: 500 10.5px 'Inter', sans-serif; color: rgba(255,255,255,.88); text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .idg-card-tx { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 22px 24px; }
+  .idg-card-tx small { font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .idg-card-tx b { font: 600 27px/1.1 'Fraunces', serif; letter-spacing: -.01em; }
+  .idg-card-tx span { font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+  .idg-card-tx em { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 42px; padding: 0 20px; line-height: 1; border-radius: 12px;
+    background: var(--gold); color: var(--on-accent); font: 600 15px 'Inter', sans-serif; font-style: normal; box-shadow: 0 6px 16px rgba(30, 80, 40, .22); }
+  .idg-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .idg-card:hover { transform: translateY(-2px); border-color: var(--gold-soft); box-shadow: 0 16px 38px rgba(20, 50, 25, .2); } }
+  @media (max-width: 560px) {
+    .idg-card { grid-template-columns: 1fr; min-height: 0; margin-bottom: 22px; border-radius: 18px; }
+    .idg-card-ph { min-height: 0; aspect-ratio: 16 / 8; }
+    .idg-card-tx { padding: 16px 18px 18px; } .idg-card-tx b { font-size: 23px; } .idg-card-tx em { align-self: stretch; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .idg-card { transition: none; } }
+</style>
+<script id="sl-idg-boot">
+(function () {
+  var lv = document.getElementById("quiz-levels"), panel = document.getElementById("quiz-panel");
+  if (!lv || !panel) return;
+  var card = document.createElement("button"); card.type = "button"; card.className = "idg-card"; card.id = "idg-card";
+  card.innerHTML = '<span class="idg-card-ph" aria-hidden="true"></span><span class="idg-card-tx"><small>Snake ID Game</small><b>Can you identify these snakes?</b>' +
+    '<span>Big real photos and six kinds of question. Choose venom, danger, family, country, habitat, colour and pattern - and learn something after every answer.</span><em>Play</em></span>';
+  lv.insertBefore(card, lv.firstChild);
+  function paint() { // a real licence-allowed photo from the photo sheets (painted only when the Quiz tab opens)
+    var S = window.SL_PHOTOS, ph = card.querySelector(".idg-card-ph"); if (!S || ph.style.backgroundImage) return;
+    var id = ["corallus-caninus", "trimeresurus-insularis", "dendroaspis-viridis", "python-regius"].filter(function (k) { var it = S.items[k]; return it && !/illustration/i.test(it[2] || ""); })[0]; if (!id) return;
+    var it = S.items[id], col = it[1] % S.cols, row = Math.floor(it[1] / S.cols);
+    ph.setAttribute("style", "background-image:url('" + S.path.replace("%d", it[0]) + "');background-size:" + S.cols * 100 + "% " + S.rows * 100 + "%;background-position:" + (S.cols > 1 ? col / (S.cols - 1) * 100 : 0) + "% " + (S.rows > 1 ? row / (S.rows - 1) * 100 : 0) + "%");
+    var cr = document.createElement("span"); cr.className = "idg-card-cr"; cr.textContent = "Photo: " + (it[2] || ""); ph.appendChild(cr); // (plain text: no links inside a button)
+  }
+  new MutationObserver(function () { if (!panel.hidden) paint(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+  if (!panel.hidden) paint();
+  card.addEventListener("click", function () {
+    if (!window.SL_FEAT_LOAD) return;
+    card.setAttribute("aria-busy", "true");
+    window.SL_FEAT_LOAD("idgame").then(function () { card.removeAttribute("aria-busy"); if (window.SL_IDG) window.SL_IDG.open(); }, function () { card.removeAttribute("aria-busy"); });
+  });
+})();
+</script>
+<!-- ==== P17 Snake ID Game card (end) ==== -->
 
 
   </div>
@@ -15707,6 +15756,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
 
   function initQuizTab() {
     if (window.SL_PQ && window.SL_PQ.active()) return; // (H20: a photo-quiz round is on screen - keep it)
+    if (window.SL_IDG && window.SL_IDG.active()) return; // (P17: the Snake ID Game is on screen - keep it)
     if (quizLevel) {
       // back from another tab mid-question in Impossible: the clock was stopped, so it picks
       // up again from the same deadline (time away still counts)
