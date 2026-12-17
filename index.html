@@ -45117,7 +45117,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 //   exactly where it was - nothing reloads, the opening does not play again, no other video starts.
 // Testing on a local server only: ?classvideo-test=1&cv-src=<same-site path> (and &classvideo-debug=1 outlines the hit area).
 (function () {
-  var CLASS_VIDEO = { enabled: false, src: "", poster: "" };
+  // Eduardo approved it on 17 Dec 2026 ("Turn on the pom pom" after the shorter cut and the fixed logo tick)
+  var CLASS_VIDEO = { enabled: true, src: "video/web/classvideo-6KH.mp4", poster: "video/web/classvideo-6KH-poster.jpg" };
   var D = document, W = window, NS = "http://www.w3.org/2000/svg";
   var Q = new URLSearchParams(location.search), LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   function sameSite(u) { if (!u) return ""; try { var x = new URL(u, location.href); return x.origin === location.origin ? x.href : ""; } catch (e) { return ""; } }
