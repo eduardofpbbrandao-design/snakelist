@@ -133,31 +133,34 @@ CONS = {  # code: (light solid for selected fill, dark solid, text on solid ligh
     "EX": ("#2b2b2b", "#c2c6ca"), "DD": ("#5f6160", "#cfd1c9"), "NONE": ("#5f6160", "#cfd1c9"),
 }
 
-SEC_ICON = {  # 24x24 stroke icons (section headings); mask images so they take the section colour
-    "family": "M4 17c3 0 3-4 6-4s3 4 6 4 3-3 4-3M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0M18 7c0 3-4 3-4 6",
-    "location": "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
-    "habitats": "M5 19c9 0 14-6 14-14C10 5 5 10 5 19zM5 19l7-7",
-    "traits": "M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
-    "other": "M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4",
-    "cons": "M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3zM9 12l2 2 4-4",
-    "mine": "M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z",
-    "venom": "M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z",           # a drop (v7.06)
-    "danger": "M12 4 2.5 20h19L12 4zM12 10v4.5M12 17.5v.01",  # a warning triangle (v7.06 pages2)
-    "repro": "M12 3c3.6 0 6.5 5.4 6.5 10.3A6.5 6.5 0 0 1 5.5 13.3C5.5 8.4 8.4 3 12 3zM8.3 12.5l2 1.6 1.7-2 1.7 2 2-1.6",  # a hatching egg (v7.06)
+SEC_ICON = {  # P17 (16 Dec 2026): one icon set for the big filter buttons - 24x24 grid, 1.9 stroke, round caps and joins,
+    # drawn as outlines (no fills) and checked enlarged (docs/evidence/filters-p17/icons-*.png). Mask images, so they take the tile's text colour.
+ # cladogram: a trunk that branches into three lineages (tips as small dots)
+ "family": '<path d="M12 21v-5.5M12 15.5 6 9.5M12 15.5l6-6M12 15.5V8"/><circle cx="6" cy="7.5" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="7.5" r="2"/>',
+ "location": '<path d="M12 21.5s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10.5" r="2.4"/>',
+ "habitats": '<path d="M2.5 20.5 8.5 12l3.4 4.8M10 20.5l5-6.6 6.5 6.6M2.5 20.5h19"/><path d="M13 10.5c0-4.6 3-7.3 8-7.5 0 4.8-3 7.5-8 7.5zM13 10.5l4-4"/>',
+ "traits": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="M12 7.8c-1.4 1.2-1.4 7.2 0 8.4 1.4-1.2 1.4-7.2 0-8.4z"/>',
+ "venom": '<path d="M3.5 4.5h17M6 4.5c.4 3.6 1.6 6.4 3.4 8.6.6-2.9.8-5.8.6-8.6M18 4.5c-.4 3.6-1.6 6.4-3.4 8.6-.6-2.9-.8-5.8-.6-8.6"/><path d="M12 14.8c-1.3 1.6-2.1 2.8-2.1 3.8a2.1 2.1 0 0 0 4.2 0c0-1-.8-2.2-2.1-3.8z"/>',
+ "danger": '<path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.2v.01"/>',
+ "repro": '<path d="M12 3c3.8 0 6.8 5.6 6.8 10.4a6.8 6.8 0 0 1-13.6 0C5.2 8.6 8.2 3 12 3z"/><path d="M7.4 12.4l2.3 1.9 2.3-2.5 2.3 2.5 2.3-1.9"/>',
+ "other": '<path d="M4 6.5h8.5M16.5 6.5H20M4 12h2.5M10.5 12H20M4 17.5h10M18 17.5h2"/><circle cx="14.5" cy="6.5" r="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="16" cy="17.5" r="2"/>',
+ "cons": '<path d="M12 2.8 19.5 6v5.4c0 4.6-3.2 8.4-7.5 9.8-4.3-1.4-7.5-5.2-7.5-9.8V6z"/><path d="M8.3 15.7c0-4.6 2.8-7.2 7.4-7.4 0 4.7-2.8 7.4-7.4 7.4zM8.3 15.7l3.7-3.7"/>',
+ "mine": '<path d="M6.5 3.5h11a1 1 0 0 1 1 1v16.5l-6.5-4.4-6.5 4.4V4.5a1 1 0 0 1 1-1z"/>',
 }
-SEC_HUE = {  # section -> colour for the icon tile / open state / "N selected" badge
+SEC_HUE = {  # section -> colour for its button tint, icon tile, open state and "N selected" badge
+    # P17: ten distinct colours in one family (no two neighbours alike, no two sections the same - before, Characteristics
+    # and Danger were both coral, Venom and Conservation both rose)
     "family": "olive", "location": "ocean", "habitats": "green",
-    "traits": "coral", "other": "gold", "cons": "rose",
+    "traits": "teal", "venom": "rose", "danger": "coral",
+    "repro": "gold", "other": "slate", "cons": "emerald",
     "mine": "purple",
-    "venom": "rose", "repro": "teal",  # v7.06
-    "danger": "coral",  # v7.06 pages2
 }
 
 
-def icon_url(path):
-    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' "
-           "stroke-linecap='round' stroke-linejoin='round'><path d='%s'/></svg>" % path)
-    return 'url("data:image/svg+xml,' + svg.replace("<", "%3C").replace(">", "%3E").replace("#", "%23").replace('"', "'") + '")'
+def icon_url(markup):
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' "
+           "stroke-linecap='round' stroke-linejoin='round'>%s</svg>" % markup.replace('"', "'"))
+    return 'url("data:image/svg+xml,' + svg.replace("<", "%3C").replace(">", "%3E").replace("#", "%23") + '")'
 
 
 def build_css():
@@ -335,7 +338,72 @@ def build_css():
 html[data-sl-fstyle="b"] .fbar-pill { border-radius: 999px !important; --fs-pill-bg: #e6eefc; --fs-pill-line: #a9c2ee; --fs-pill-ink: #173f80; }
 html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a40; --fs-pill-line: #3d5a8a; --fs-pill-ink: #d3e2ff; }
 """ % {"S": S})
+    out.append(P17_CSS % {"S": S, "D": D})
     return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- P17 (16 Dec 2026, docs/quality/filters-p17.md)
+# The big filter buttons: tinted in their own colour with a solid icon tile, the open one filled (same size, same weight -
+# no tick, no extra border), a short fade when a panel opens, the hover preview (#sl-fprev), the management row
+# (#sl-fmgmt: Show all sections / Hide all sections, Clear all filters) and, in the phone Filters sheet, one line under each
+# section name saying what is inside.
+P17_CSS = """/* ==== P17 big filter buttons ==== */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: color-mix(in srgb, var(--s) 7%%, var(--fs-surf)) !important;
+  border-color: color-mix(in srgb, var(--s) 28%%, var(--fs-surf)) !important; }
+@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: color-mix(in srgb, var(--s) 13%%, var(--fs-surf)) !important;
+  border-color: color-mix(in srgb, var(--s) 55%%, var(--fs-surf)) !important; } }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: var(--s) !important; }
+/* the open one: filled with its colour, the same size and weight as at rest (v7.06 made it bold, so the row moved by 1-2px) */
+html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 20%%, var(--fs-surf)) !important; border-color: var(--s) !important; }
+html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !important; }
+%(S)s #fsecs .fsec > summary::before { width: 28px; height: 28px; border-radius: 8px; background: var(--s) !important; box-shadow: none !important; }
+%(S)s #fsecs .fsec > summary .fsec-t::before { left: -33px; width: 18px; height: 18px; margin-top: -9px; background: var(--on) !important; }
+%(S)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--s) !important; color: var(--on) !important; }
+@keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
+  html[data-sl-fstyle].sl-fs-mode #fsecs > .fsec[open] > .fsec-body { animation: slFp17In .18s ease-out backwards; }
+}
+/* the management row: small and quiet, above the big buttons */
+html[data-sl-fstyle] #fsecs > .sl-fmgmt { flex: 0 0 100%%; order: -5; display: flex; align-items: center; gap: 2px; margin: 0 0 2px -10px; min-height: 30px; }
+html[data-sl-fstyle] #fsecs > .sl-fmgmt button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 10px; margin: 0;
+  border: 0; border-radius: 8px; background: transparent; color: var(--fs-mut); font: 600 12.5px/1 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer; box-shadow: none; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease, color .15s ease; }
+html[data-sl-fstyle] #fsecs > .sl-fmgmt button svg { width: 15px; height: 15px; flex: none; }
+@media (hover: hover) { html[data-sl-fstyle] #fsecs > .sl-fmgmt button:not(:disabled):hover { background: color-mix(in srgb, var(--fs-ink) 7%%, transparent); color: var(--fs-ink); } }
+html[data-sl-fstyle] #fsecs > .sl-fmgmt button:disabled { opacity: .45; cursor: default; }
+html[data-sl-fstyle] #fsecs > .sl-fmgmt button:focus { outline: none; }
+html[data-sl-fstyle] #fsecs > .sl-fmgmt button:focus-visible { outline: 2.5px solid var(--fs-focus); outline-offset: 1px; }
+html[data-sl-fstyle] #fsecs > .sl-fmgmt .sl-fm-sep { width: 1px; height: 14px; background: var(--fs-line); margin: 0 4px; }
+/* (Clear all filters is in the row now, so the bar of picked filters keeps only its pills; the phone sheet keeps its own Clear all) */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fbar.sl-fp17 #fbar-reset { display: none !important; }
+html[data-sl-fstyle].sl-fs-mode #fsecs > .sl-fmgmt { margin: 0 0 4px -6px; }
+html[data-sl-fstyle].sl-fs-mode #fsecs > .sl-fmgmt :is(#sl-fm-clear, .sl-fm-sep) { display: none; }
+/* phones (the Filters sheet): what each section holds, in one quiet line under its name (there is no hover on a touch screen) */
+html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t { flex: 1 1 0; min-width: 0; }
+html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after { content: attr(data-sub); display: block; margin-top: 2px; overflow: hidden; white-space: nowrap;
+  text-overflow: ellipsis; font: 500 12.5px/1.3 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fs-mut); letter-spacing: 0; }
+/* the hover preview (mouse only): built from the real buttons inside the section, under the row of big buttons */
+#sl-fprev { --p-surf: #fbfcf8; --p-ink: #18261e; --p-mut: #52604f; --p-line: #d9e2d3;
+  position: fixed; z-index: 45; left: 0; top: 0; box-sizing: border-box; width: max-content; max-width: min(460px, calc(100vw - 24px)); padding: 12px 14px 13px;
+  border-radius: 14px; background: var(--p-surf); border: 1px solid var(--p-line); border-top: 3px solid var(--c, #4a6b59); color: var(--p-ink);
+  box-shadow: 0 14px 34px -10px rgba(15,40,25,.32), 0 2px 6px rgba(15,40,25,.08); pointer-events: none;
+  opacity: 0; transform: translateY(-4px); transition: opacity .14s ease, transform .14s ease; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-mut: #b6c4b9; --p-line: #3b5446; box-shadow: 0 16px 36px -10px rgba(0,0,0,.6); }
+#sl-fprev[hidden] { display: none; }
+#sl-fprev.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { #sl-fprev { transition: none; transform: none; } }
+#sl-fprev .sl-fp-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 9px; }
+#sl-fprev .sl-fp-t { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
+#sl-fprev .sl-fp-k { font-weight: 500; font-size: 12px; line-height: 1.2; color: var(--p-mut); margin-left: auto; }
+#sl-fprev .sl-fp-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#sl-fprev .sl-fp-c { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1;
+  white-space: nowrap; background: color-mix(in srgb, var(--cc, #4a6b59) 10%%, var(--p-surf)); border: 1px solid color-mix(in srgb, var(--cc, #4a6b59) 26%%, var(--p-surf));
+  color: color-mix(in srgb, var(--cc, #4a6b59) 72%%, var(--p-ink)); }
+#sl-fprev .sl-fp-c i { width: 7px; height: 7px; border-radius: 50%%; background: var(--cc, #4a6b59); flex: none; }
+#sl-fprev .sl-fp-c b { font-weight: 500; font-size: 11.5px; color: var(--p-mut); font-variant-numeric: tabular-nums; }
+#sl-fprev .sl-fp-m { margin: 9px 0 0; font-size: 12px; line-height: 1.3; color: var(--p-mut); }
+"""
 
 
 EARLY = r"""<script id="sl-fstyle-early">
@@ -381,6 +449,166 @@ JS = r"""<script id="sl-fstyle-js">
 """
 
 
+P17_JS = r"""<script id="sl-fp17-js">
+// P17 (16 Dec 2026, docs/quality/filters-p17.md): the big filter buttons.
+//  - a mouse resting on a closed one shows a small preview of what is inside (#sl-fprev), built from the real buttons in
+//    that section; it sits under the row of big buttons (never over them), never takes a click, and goes when the mouse does
+//  - a click opens one panel at a time (the one open before closes) unless "Show all sections" opened them all
+//  - the management row above them: "Show all sections" / "Hide all sections" and "Clear all filters" (only when one is on)
+//  - in the phone Filters sheet each section name gets one line saying what is inside (touch screens have no hover)
+(function () {
+  var D = document, W = window, fsecs = D.getElementById("fsecs"); if (!fsecs) return;
+  var TRAITC = __TRAITC__, TRY = ["black", "green", "red", "striped", "banded", "rattle", "horned", "keeled"];
+  var SKIP = "#country-chips, #place-chips, #city-chips, #gx-chips, #len-active, #trait-chips";
+  function secs() { return [].slice.call(fsecs.querySelectorAll(":scope > .fsec:not(.sl-fghost)")); }
+  function sheet() { return D.documentElement.classList.contains("sl-fs-mode"); }
+  function dark() { return D.documentElement.getAttribute("data-sl-theme") === "dark"; }
+  function name(c) { var k = c.cloneNode(true); [].forEach.call(k.querySelectorAll(".chip-n, .chip-pic-btn, svg, img"), function (e) { e.remove(); });
+    return k.textContent.replace(/[\u00d7\u2715\u2716]/g, "").replace(/\s+/g, " ").trim(); }
+  // what a section holds: its real buttons (not the hidden ones, not picked places), in their own colours
+  function items(d) {
+    var sec = d.dataset.sec, out = [], cs;
+    if (sec === "traits" && W.SL_TRAIT_LIST) {
+      var L = {}; W.SL_TRAIT_LIST().forEach(function (t) { L[t.key] = t.label; });
+      TRY.forEach(function (k) { if (L[k]) out.push({ t: L[k], c: (TRAITC[k] || [])[dark() ? 1 : 0] || "", n: "" }); });
+    }
+    [].forEach.call(d.querySelectorAll(".chip"), function (c) {
+      if (c.closest(SKIP) || c.hasAttribute("data-of")) return;
+      var h = c.parentElement.closest("[hidden]"); if (h && h !== d && d.contains(h)) return;
+      var t = name(c); if (!t || /^All\b/.test(t)) return;
+      cs = getComputedStyle(c);
+      var n = c.querySelector(".chip-n");
+      out.push({ t: t, c: (cs.getPropertyValue("--v") || "").trim(), n: n ? n.textContent.trim() : "" });
+    });
+    return out;
+  }
+  function more(d, shown, all) {
+    if (d.dataset.sec === "family") { var f = D.querySelectorAll("#family-chips .chip").length; return f ? "and all " + f + " snake families" : ""; }
+    if (d.dataset.sec === "traits") return "and many more to search - colours, patterns, body shapes";
+    if (d.dataset.sec === "location") return "and every country, state, city and smaller area";
+    return all > shown ? "and " + (all - shown) + " more" : "";
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+
+  // ---------- the hover preview ----------
+  var fine = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)");
+  var pop = null, timer = 0, cur = null;
+  function hide() {
+    clearTimeout(timer); timer = 0; cur = null;
+    if (pop && !pop.hidden) { pop.classList.remove("on"); pop.hidden = true; }
+  }
+  function place(d) {
+    var s = d.querySelector(":scope > summary"), r = s.getBoundingClientRect(), bottom = r.bottom;
+    // under the whole row of big buttons (closed ones and the copies of open ones), so it never covers one
+    [].forEach.call(fsecs.querySelectorAll(":scope > .fsec:not([open]), :scope > .sl-fghost"), function (e) { var b = e.getBoundingClientRect(); if (b.height && b.bottom > bottom) bottom = b.bottom; });
+    var w = pop.offsetWidth, h = pop.offsetHeight, x = Math.max(12, Math.min(r.left, W.innerWidth - w - 12)), y = bottom + 8;
+    if (y + h > W.innerHeight - 8) { var top = fsecs.getBoundingClientRect().top - h - 8; if (top > 8) y = top; }
+    pop.style.left = Math.round(x) + "px"; pop.style.top = Math.round(y) + "px";
+  }
+  function show(d) {
+    if (!pop) { pop = D.createElement("div"); pop.id = "sl-fprev"; pop.setAttribute("aria-hidden", "true"); pop.hidden = true; D.body.appendChild(pop); }
+    var all = items(d), list = all.slice(0, 7), cs = getComputedStyle(d);
+    var t = (d.querySelector(".fsec-t") || {}).textContent || "";
+    pop.style.setProperty("--c", (cs.getPropertyValue("--s") || "").trim() || "#4a6b59");
+    pop.innerHTML = '<div class="sl-fp-h"><span class="sl-fp-t">' + esc(t) + '</span><span class="sl-fp-k">Click to open</span></div>' +
+      '<div class="sl-fp-row">' + list.map(function (x) { return '<span class="sl-fp-c"' + (x.c ? ' style="--cc:' + esc(x.c) + '"' : "") + "><i></i>" + esc(x.t) + (x.n ? " <b>" + esc(x.n) + "</b>" : "") + "</span>"; }).join("") + "</div>" +
+      (more(d, list.length, all.length) ? '<p class="sl-fp-m">' + esc(more(d, list.length, all.length)) + "</p>" : "");
+    pop.hidden = false; place(d); cur = d;
+    requestAnimationFrame(function () { if (cur === d) pop.classList.add("on"); });
+  }
+  function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
+  fsecs.addEventListener("mouseover", function (e) {
+    if (!fine || !fine.matches || sheet()) return;
+    var d = target(e); if (!d || d === cur) return;
+    hide();
+    if (d.open || d.classList.contains("sl-fghost") || !d.dataset.sec) return;
+    timer = setTimeout(function () { if (d.matches(":hover") && !d.open && !sheet()) show(d); }, 420);
+  });
+  fsecs.addEventListener("mouseout", function (e) { var d = target(e); if (!d) return; if (e.relatedTarget && d.contains(e.relatedTarget)) return; hide(); });
+  fsecs.addEventListener("pointerdown", hide, true);
+  W.addEventListener("scroll", hide, { passive: true });
+  W.addEventListener("resize", hide);
+  D.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+
+  // ---------- a click on a big button: one panel at a time, and the row never moves ----------
+  // (v7.06 put a copy of the open button in its place - but only a frame after the panel had opened, so for a frame or more
+  // the row closed up and the buttons after it jumped left and up, then back. Now the panel opens and its copy appears in
+  // the same moment, and closing takes the copy away in the same moment too.)
+  function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
+  fsecs.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); if (!s) return;
+    var d = s.parentNode; hide();
+    if (sheet()) return; // (the phone sheet is a plain list: the browser opens and closes it)
+    if (d.classList.contains("sl-fghost")) {
+      var real = d.__slOf; if (!real) return;
+      e.preventDefault(); e.stopPropagation();
+      real.open = false; ghostSync();
+      var rs = real.querySelector(":scope > summary"); try { (rs || real).focus({ preventScroll: true }); } catch (x) {}
+      return;
+    }
+    e.preventDefault();
+    if (d.open) { d.open = false; ghostSync(); return; }
+    var open = secs().filter(function (o) { return o.open; });
+    if (open.length === 1) open[0].open = false; // (several open = "Show all sections" or the filter search: leave them)
+    d.open = true; ghostSync();
+  }, true);
+
+  // ---------- the management row ----------
+  var IC = { all: '<path d="m7 15 5 5 5-5M7 9l5-5 5 5"/>', none: '<path d="m7 20 5-5 5 5M7 4l5 5 5-5"/>', clear: '<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/>' };
+  function svg(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; }
+  var row = D.createElement("div"); row.className = "sl-fmgmt"; row.id = "sl-fmgmt"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Filter sections");
+  row.innerHTML = '<button type="button" id="sl-fm-all" aria-controls="fsecs" aria-expanded="false"></button><span class="sl-fm-sep" aria-hidden="true"></span>' +
+    '<button type="button" id="sl-fm-clear" disabled>' + svg(IC.clear) + "<span>Clear all filters</span></button>";
+  fsecs.insertBefore(row, fsecs.firstChild);
+  var bAll = row.querySelector("#sl-fm-all"), bClr = row.querySelector("#sl-fm-clear"), bar = D.getElementById("fbar");
+  if (bar) bar.classList.add("sl-fp17");
+  function paintAll() {
+    var s = secs(), every = s.length && s.every(function (d) { return d.open; });
+    var html = svg(every ? IC.none : IC.all) + "<span>" + (every ? "Hide all sections" : "Show all sections") + "</span>";
+    if (bAll.innerHTML !== html) bAll.innerHTML = html;
+    bAll.setAttribute("aria-expanded", String(!!every));
+  }
+  function paintClear() { var on = !!(bar && bar.classList.contains("on")); if (bClr.disabled === on) bClr.disabled = !on; }
+  bAll.addEventListener("click", function () {
+    hide();
+    var s = secs(), every = s.every(function (d) { return d.open; }), y = bAll.getBoundingClientRect().top;
+    s.forEach(function (d) { if (d.open === every) d.open = !every; });
+    ghostSync();
+    // the button keeps its place on the screen (closing everything above it would otherwise move the page)
+    requestAnimationFrame(function () { var dy = bAll.getBoundingClientRect().top - y; if (Math.abs(dy) > 1 && !fsecs.closest("#sl-fsheet")) W.scrollBy(0, dy); paintAll(); });
+    paintAll();
+  });
+  bClr.addEventListener("click", function () { var r = D.getElementById("fbar-reset"); if (r) r.click(); setTimeout(paintClear, 1400); });
+  fsecs.addEventListener("toggle", function () { requestAnimationFrame(paintAll); }, true);
+  if (bar && W.MutationObserver) new MutationObserver(paintClear).observe(bar, { attributes: true, attributeFilter: ["class"] });
+  paintAll(); paintClear();
+
+  // ---------- phones: one line under each section name ----------
+  function subs() {
+    secs().forEach(function (d) {
+      var t = d.querySelector(":scope > summary .fsec-t"); if (!t) return;
+      var it = items(d).slice(0, 4).map(function (x) { return x.t; });
+      var v = it.length ? it.join(", ") + "\u2026" : "";
+      if (v && t.getAttribute("data-sub") !== v) t.setAttribute("data-sub", v);
+    });
+  }
+  function soon() { (W.requestIdleCallback || function (f) { return setTimeout(f, 200); })(subs, { timeout: 2500 }); }
+  if (D.readyState === "complete") soon(); else W.addEventListener("load", function () { setTimeout(soon, 600); });
+  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sl-fbtn")) subs(); }, true);
+})();
+</script>
+"""
+
+
+def p17_js():
+    import json
+    tc = {}
+    for sel, h in MAP:
+        m = re.match(r'\.trait-chip\[data-trait="(\w+)"\]$', sel)
+        if m: tc[m.group(1)] = list(PAL["b"][h])
+    return P17_JS.replace("__TRAITC__", json.dumps(tc, separators=(",", ":")))
+
+
 def main():
     s = APP.read_text(encoding="utf8")
     css = '<style id="sl-fstyle-css">\n' + build_css() + "</style>\n"
@@ -391,7 +619,8 @@ def main():
     s = t + EARLY + s[len(t):]
     s = re.sub(r'\n?<style id="sl-fstyle-css">.*?</style>\n', "\n", s, flags=re.S)
     s = re.sub(r'\n?<script id="sl-fstyle-js">.*?</script>\n', "\n", s, flags=re.S)
-    s = s.rstrip("\n") + "\n\n" + css + JS
+    s = re.sub(r'\n?<script id="sl-fp17-js">.*?</script>\n', "\n", s, flags=re.S)
+    s = s.rstrip("\n") + "\n\n" + css + JS + p17_js()
     APP.write_text(s, encoding="utf8")
     print("wrote", len(css), "bytes of CSS")
 
