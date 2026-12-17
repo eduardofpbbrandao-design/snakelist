@@ -89,13 +89,40 @@ starts no other video, and the cover photo stays as it was.
 ## Tests
 
 `tests/present-p17.js` (PORT=<port> VIDEO=<small mp4 outside the repo> node tests/present-p17.js <evidence-dir>):
-RESULTS_PLACEHOLDER
+* Presentation-mode part: all PASS (run of 00:20-00:30, 17 Dec): off by default; ?present=1 on + remembered; no opening
+  (`SL_QUICK_REOPEN`, never a Skip button); brand-new visitor idle 60 s on the photo + 45 s in the list = nothing came up;
+  returning visitor idle 20 s + 30 s = nothing; the real "seen" settings are not written; a message answering a click still
+  shows, one that comes by itself does not; Settings switch shows ON, turns OFF and ON at once; pill Exit turns it off,
+  x hides only the pill; ?present=0 turns it off with data and the user's own `sl-start-from` intact; no page errors.
+  (The first full run flagged the "Loading SnakeList..." cover that every visit shows while the 14 MB page arrives; the test
+  now counts the opening by its Skip button instead.)
+* Pom-pom part: **94 passed, 0 failed** (final run): disabled by default (also with ?classvideo=1 and with the test flag
+  but no video): nothing added, no focusable control, the pom-pom click opens nothing. Test mode at 1366x768, 1920x1080
+  and phone 390 (tap): the rendered pixel at the computed pom-pom is white/whitish (the geometry really lands on the
+  pom-pom), the hit area is on top there; clicking exactly the pom-pom opens the player (16:9, on screen, paused, focus
+  inside) on the cover logo AND the header logo; Escape closes it with the same scroll, the cover photo still there, a
+  window marker still set (no reload); brim, crown, S and letters are not part of the hit area and clicks there open
+  nothing; the header logo's own click still goes home; keyboard: the hidden button takes the focus with a ring on the
+  pom-pom, Enter and Space open, Tab stays inside; Play, Pause, Mute, Volume slider, Full screen (in and out); at the end
+  "Return to SnakeList" is shown and focused and closes it, focus back on the logo, no other video playing; x closes;
+  ?classvideo=1 opens it and closing removes the parameter. No page errors.
 
 Older tests re-run one at a time (results below).
-OLDTESTS_PLACEHOLDER
+* `tests/shell-v698.js` - ALL PASSED
+* `tests/festival-logos.js` - 55 passed, 0 failed (the Christmas hat / logo unchanged)
+* `tests/newyear-v709.js` - 70 PASS, 0 FAIL
+* `tests/mobile.js` - ALL PASSED
+* `tests/xmas-v699.js` - ALL PASSED
 
 ## Evidence (`docs/evidence/present-p17/`)
-EVIDENCE_PLACEHOLDER
+* `before-normal-hero-1366.jpg` (mode off, a normal visit) / `after-present-hero-1366.jpg`, `-1920.jpg`, `-390.jpg` (mode
+  on: the same page + the small pill at the top), `after-present-list-top-1366.jpg` (top of SnakeList: pill above the header
+  buttons), `after-present-settings-1366.jpg` (Settings > Display: Presentation mode ON).
+* `debug-pompom-hit-area-hero-4x.jpg` (the hit area outlined in pink - debug flag only, never shown to anyone) and
+  `debug-pompom-no-outline-hero-4x.jpg` (the same spot as everybody sees it: nothing visible).
+* `keyboard-focus-ring-1366.jpg` (Tab to the hidden button: a ring on the pom-pom).
+* `player-open-1366x768.jpg`, `player-open-1920x1080.jpg`, `player-open-390x844.jpg`, `player-end-1366.jpg` (with a generated
+  colour-bar TEST clip - not the class video, which is not in the repo and not approved yet).
 
 ## Merge notes (shared code touched)
 * `snakelist-synced.html` head: new `<script id="sl-present-early">` right after `sl-fstyle-early` (before every other script).
