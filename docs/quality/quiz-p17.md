@@ -22,9 +22,11 @@ screen, a compact setup screen with the site's own filters, and mixed question t
 - **Root cause:** each mode was built separately; none reads the checklist's filters.
 - **Change:**
   - **Card** at the top of the Quiz tab (`script#sl-idg-boot` + `style#sl-idg-boot-css` in `snakelist-synced.html`): a real
-    photo (Amazon Tree Boa / Pope's Pit Viper from the photo sheets), "Can you identify these snakes?", one Play button.
-  - **Setup screen** (compact, one card with a photo header): Difficulty (Easy = well-known snakes, Medium, Hard = any snake
-    with look-alike answers), Venom (Any / Venomous / Non-venomous), **Danger to humans** (the four categories of
+    photo from the photo sheets (first of Emerald Tree Boa / White-lipped Island Pitviper / ... that has one) with its
+    photographer + licence on the photo, "Can you identify these snakes?", one Play button. The setup header shows the same
+    photo with its full credit (source + licence links).
+  - **Setup screen** (compact, one card with a photo header): Difficulty (Easy = well-known snakes, Medium, Hard = rarer
+    snakes, wrong answers from the same genus or family), Venom (Any / Venomous / Non-venomous), **Danger to humans** (the four categories of
     `#danger-data`, with the site's own labels: Generally low risk / Can cause injury / Medically significant venom /
     Insufficient information - a separate row from Venom, so venomous is never confused with dangerous), Family, Country,
     Habitat (the habitat kinds of `SL_HABITATS`), Colour and Pattern (the checklist's characteristic traits).
@@ -60,6 +62,7 @@ screen, a compact setup screen with the site's own filters, and mixed question t
   - question: `before-idchallenge-question-*.jpg` -> `after-q1-{1366-light,1920-dark,390-light}.jpg`
   - answer + explanation: `before-idchallenge-answer-*.jpg` -> `after-a1-name-{1366-light,1366-dark,1920-dark,390-light}.jpg`, `after-a3-habitat-1366-light.jpg`, `after-a3-family-390-dark.jpg`, `after-a2-repro-hard-1920-dark.jpg`
   - results: `after-results-{1366-light,1366-dark,390-light}.jpg`
+  - same-genus question (Hard): `after-genus-q-1366-light.jpg`, `after-genus-answer-1366-light.jpg`
   (`after-setup-narrow-*` and `after-a2-repro-hard-*` come from the test run, which blocks outside hosts, so their titles use
   the fallback serif instead of Fraunces.)
 
@@ -77,7 +80,17 @@ appear on Medium/Hard); Next is on screen after answering (above the phone botto
 with links, 3 actions); `sl-quiz-rounds` +1; Play again; leaving the tab and coming back keeps the round; Quiz menu goes
 back; the other quizzes still start; no sideways scrolling; no page errors.
 
-Existing tests: see the results section below (run one at a time on the built `index.html`).
+Existing tests (one at a time, on the built `index.html`, port 9307):
+
+| test | result | note |
+|---|---|---|
+| tests/feat1-vs-idquiz.js (Snake ID Challenge + Snake vs Snake) | 122 passed, 0 failed | |
+| tests/achievements-v680.js | 82 passed, 0 failed | |
+| tests/danger-filter-v706.js | 77 passed, 0 failed | |
+| tests/shell-v698.js | 173 passed, 0 failed | |
+| tests/level-chooser.js | 25 passed, 1 failed | same failure on the untouched base 3487a2e4b ("pointing at another choice ... gradient") |
+| tests/mobile.js | 1 failed ("an hour later: the opening plays as usual") | same failure on the base |
+| tests/feat-journal-quiz-cam.js | 9 passed, 3 failed, then stops (Journal part) | same 3 failures + stop on the base. A copy with the Journal part skipped ran the photo-quiz part: 1280x800 all quiz checks pass (Name that snake + Venomous or harmless? rounds, Photo Detective + Venom Spotter earned, no page errors) |
 
 ## Merge notes
 
@@ -96,5 +109,5 @@ Existing tests: see the results section below (run one at a time on the built `i
 - Habitat answers rely on SnakeList's habitat lists, which are worked out from where species are recorded, not from field
   accounts; the genus rule keeps wrong answers safe, but a "right" habitat can be a broad one (e.g. Forests & woodlands).
 - Country answers say "recorded in" (the card's country list), not a full range.
-- The "which of two similar species" question uses the same genus (as asked), not the documented look-alike lists.
+- The "which of two similar species" question uses two species of the same genus (as asked) and says "same genus", not "look-alikes" - it does not use the documented look-alike lists.
 - The Snake ID Game has no achievements of its own (it feeds the existing First Quiz / rounds and Sharp Eyes counters).

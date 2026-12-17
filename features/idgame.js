@@ -32,12 +32,12 @@
     name: { tag: "Identify the species" },
     family: { tag: "Which family?" },
     habitat: { tag: "Habitat" },
-    genus: { tag: "Look-alikes: same genus" },
+    genus: { tag: "Same genus: which one?" },
     repro: { tag: "Eggs or live young?" },
     country: { tag: "Where does it live?" }
   };
   var DIFF = { easy: "Easy", medium: "Medium", hard: "Hard" };
-  var DIFF_NOTE = { easy: "well-known snakes", medium: "more species, trickier choices", hard: "any snake, look-alike answers" };
+  var DIFF_NOTE = { easy: "well-known snakes", medium: "more species, trickier choices", hard: "rarer snakes, answers from the same genus or family" };
   var REGION_SEC = /Madagascar|Borneo|America|Africa|Asia|Australia|Guinea|Europe|Middle East|Caribbean/;
 
   // ---------- data (built once, the first time the game opens) ----------
@@ -171,7 +171,7 @@
     } else if (t === "genus") {
       var sib = siblings(x), near = sib.filter(function (y) { return y.cont.some(function (k) { return x.cont.indexOf(k) >= 0; }); });
       var y = pick(near.length ? near : sib);
-      q.text = "Two look-alikes from the genus <i>" + esc(x.genus) + "</i>. Which one is in the photo?";
+      q.text = "Two snakes from the same genus, <i>" + esc(x.genus) + "</i>. Which one is in the photo?";
       q.other = y;
       q.choices = shuffle([x, y]).map(function (z) { return { k: z.id, html: esc(z.name) + (z.isSci ? "" : "<small>" + esc(z.sci) + "</small>"), ok: z.id === x.id }; });
     } else if (t === "family") {
@@ -327,7 +327,7 @@
   function why(q, ok) {
     var x = q.x, nm = "<b>" + esc(x.name) + "</b>" + (x.isSci ? "" : " <i>" + esc(x.sci) + "</i>"), right = q.choices.filter(function (c) { return c.ok; })[0];
     if (q.t === "name") return "This is the " + nm + ".";
-    if (q.t === "genus") return "This is the " + nm + ". The other choice, the " + esc(q.other.name) + ", is in the same genus" + (q.other.cont.join() !== x.cont.join() ? " (" + esc(q.other.cont.join(", ")) + ")" : "") + " - compare them on their species pages.";
+    if (q.t === "genus") return "This is the " + nm + ". The other choice, the " + esc(q.other.name) + ", is in the same genus" + (q.other.cont.join() !== x.cont.join() ? " (" + esc(q.other.cont.join(", ")) + ")" : "") + ".";
     if (q.t === "family") return "The " + nm + " is in the family <b>" + esc(famLabel(x.fam)) + "</b>.";
     if (q.t === "habitat") return "SnakeList's habitat lists put the " + nm + " in <b>" + esc(right.html.replace(/&amp;/g, "&")) + "</b>" + (x.hab.length > 1 ? " - and also " + esc(x.hab.filter(function (i) { return i !== q.right; }).slice(0, 2).map(function (i) { return HABSEC[i].name; }).join(", ")) : "") + ".";
     if (q.t === "repro") return "The " + nm + (x.repro === "eggs" ? " <b>lays eggs</b>." : " <b>gives birth to live young</b>.");
