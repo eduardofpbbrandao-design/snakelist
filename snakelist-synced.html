@@ -3,6 +3,61 @@
 // v7.05: Eduardo chose filter design B "Modern Wildlife" (13 Dec 2026) - the look for everyone (the rules in sl-fstyle-css)
 document.documentElement.setAttribute("data-sl-fstyle", "b");
 </script>
+<script id="sl-present-early">
+// P17 (16 Dec 2026, Eduardo presents SnakeList to his class 6KH): PRESENTATION MODE - an optional mode switched on before
+// class from Settings > Display ("Presentation mode") or with ?present=1 (remembered on this device until it is turned off:
+// Settings, the small "Presentation mode" pill, or ?present=0). While it is on: SnakeList opens straight on the photo (no
+// opening animation), and nothing comes up by itself - no welcome panels, level choice, tutorial, What's new, tips, hints,
+// nudges ("See snakes from", install, keep your list), festival/Plus promotions or reward toasts. Messages that answer
+// something you just did, sign-in/account and connection messages still show. Nothing is written over: the "already seen"
+// answers below are only READ as seen while the mode is on (your real settings come back the moment it is off), so no
+// account, list, sighting or reward data is touched. Normal visitors (mode off) get exactly what they got before.
+// Here (in the head, before anything else reads them): the switch, the "seen" answers, and the pop-up turn closed.
+(function () {
+  var K = "sl-present", de = document.documentElement, SP = window.Storage && Storage.prototype, gi = SP && SP.getItem;
+  var P = window.SL_PRESENT = { on: false };
+  function rawGet(k) { try { return gi.call(localStorage, k); } catch (e) { return null; } }
+  try {
+    var q = new URLSearchParams(location.search).get("present");
+    if (q === "1" || q === "on") localStorage.setItem(K, "1");
+    else if (q === "0" || q === "off") localStorage.removeItem(K);
+  } catch (e) {}
+  P.on = rawGet(K) === "1";
+  if (P.on) de.classList.add("sl-present");
+  P.set = function (on) {
+    P.on = !!on; de.classList.toggle("sl-present", P.on);
+    try { if (P.on) localStorage.setItem(K, "1"); else localStorage.removeItem(K); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent("sl-present", { detail: { on: P.on } })); } catch (e) {}
+  };
+  // the "already seen" answers (read-only while the mode is on): opening -> the photo; tutorial, level choice, What's new,
+  // the Christmas welcome, tips and nudges -> seen
+  var FIX = { "sl-start-from": "photo", "sl-intro-seen": "1", "sl-tour-seen": "1", "sl-tour-done": "1", "sl-level-seen": "1",
+    "sl-news-off": "1", "sl-news-shown": "1", "sl-xmas-welcome-seen": "1", "sl-idea-tip": "1", "sl-coach-tip": "1",
+    "sl-bm-hint-done": "1", "sl-ev-pvtip": "1", "sl-install-nudge-shown": "1", "sl-ipc-shown": "1", "sl-cabin-hint3d": "1" };
+  var PRE = ["sl-xmas-welcome-seen:", "sl-tour-tip-", "sl-ev-legend-seen:"];
+  function fixed(k) {
+    k = String(k);
+    if (Object.prototype.hasOwnProperty.call(FIX, k)) return FIX[k];
+    for (var i = 0; i < PRE.length; i++) if (k.indexOf(PRE[i]) === 0) return "1";
+    return null;
+  }
+  if (SP && gi) SP.getItem = function (k) { if (P.on) { var v = fixed(k); if (v !== null) return v; } return gi.apply(this, arguments); };
+  // the shared pop-up turn (SL_canPrompt / SL_whenPrompt / SL_whenQuiet ..., defined further down): closed while the mode is on.
+  // A message that answers a click or key the user just made (SL_whenQuiet(fn, true)) still shows.
+  function guard(name, wrap) {
+    var cur;
+    try {
+      Object.defineProperty(window, name, { configurable: true, enumerable: true, get: function () { return cur; },
+        set: function (f) { if (typeof f !== "function" || f.__slPres) { cur = f; return; } var g = wrap(f); g.__slPres = 1; for (var k in f) g[k] = f[k]; cur = g; } });
+    } catch (e) {}
+  }
+  function no(f) { return function () { return P.on ? false : f.apply(this, arguments); }; }
+  guard("SL_canPrompt", no); guard("SL_promptsReady", no); guard("SL_promptsReadyHero", no);
+  guard("SL_quietNow", function (f) { return function (direct) { return P.on && !direct ? false : f.apply(this, arguments); }; });
+  guard("SL_whenPrompt", function (f) { return function () { if (P.on) return; return f.apply(this, arguments); }; });
+  guard("SL_whenQuiet", function (f) { return function (fn, direct) { if (P.on) { if (direct) { try { fn(); } catch (e) {} } return; } return f.apply(this, arguments); }; });
+})();
+</script>
 <script id="sl-slowconn-js">
 // Poor connection notice (7 Dec 2026, Eduardo: "if snakelist opens on a slow device it should say poor connection").
 // (No "<" + letter in this script: build-site.py takes the first one as the start of the page body, so tags are written \x3c.)
@@ -38697,6 +38752,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
       row("bright", "Brightness (light theme)", "", range("ss-bl", "Brightness (light theme)"), " sl-col") +
       row("bright", "Brightness (dark theme)", "", range("ss-bd", "Brightness (dark theme)"), " sl-col") +
       row("fs", "Full-screen mode", canFs ? "Use the entire screen for SnakeList" : "Full-screen mode is not supported by this browser", sw("ss-fs", "Full-screen mode"), canFs ? "" : " is-off") +
+      row("tour", "Presentation mode", "For showing SnakeList to a class: no opening animation and no pop-ups, tips or promotions", sw("ss-present", "Presentation mode")) + // P17
     '</div></section>' +
     // R61 (Eduardo, 8 Dec 2026): Text size - a slider with five named sizes, a live preview and its own Reset
     '<section class="sl-sgrp sl-tsz" id="sl-tsz" data-section="text-size"><h3>Text size</h3>' +
@@ -38767,7 +38823,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     sel.innerHTML = A.list.length ? A.list.map(function (a) { return '<option value="' + esc(a.id) + '"' + (a.id === A.cur ? " selected" : "") + ">" + esc(a.name || a.email || "Account") + (a.email && a.name ? " (" + esc(a.email) + ")" : "") + "</option>"; }).join("") : "<option>Only this device's list</option>";
     sel.disabled = !many; sel.closest(".sl-srow").classList.toggle("is-off", !many);
     $("ss-acct-s").textContent = many ? "SnakeList opens with this account" : "Sign in with more than one account on this device to choose";
-    setSw("ss-calm", lg("sl-calm") === "1"); setSw("ss-sound", lg("sl-sounds") !== "off");
+    setSw("ss-calm", lg("sl-calm") === "1"); setSw("ss-sound", lg("sl-sounds") !== "off"); setSw("ss-present", !!(window.SL_PRESENT && window.SL_PRESENT.on)); /* P17 */
     $("ss-ver-s").textContent = "SnakeList " + (((document.querySelector(".sl-ver") || {}).textContent || "").trim());
     paintHero();
   }
@@ -44585,5 +44641,348 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", run); else run();
   window.addEventListener("load", function () { setTimeout(run, 0); });
+})();
+</script>
+<style id="sl-present-css">
+/* P17 Presentation mode (see sl-present-early in the head): the optional things that come up by themselves stay away.
+   (The modal ones - level choice, tutorial, Christmas welcome, What's new - never open at all: their turn is closed.) */
+html.sl-present .sl-nudge, html.sl-present .keep-nudge, html.sl-present #sl-idea, html.sl-present .sl-tour-tip,
+html.sl-present .sl-coach-tip, html.sl-present .sl-ev-toast, html.sl-present #sl-welcome, html.sl-present .xm-pt,
+html.sl-present .xm-pt-ring, html.sl-present #xm-welcome, html.sl-present #sl-fest-banner, html.sl-present #slp-card { display: none !important; }
+/* the small pill at the very top of the page (it scrolls away with it, so it never sits over the content): says the mode is on,
+   Exit turns it off, x puts the pill away for this visit (Settings still has the switch) */
+.sl-pres-pill { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); z-index: 2147482000; display: inline-flex; align-items: center; gap: 2px;
+  height: 22px; padding: 0 2px 0 9px; border-radius: 11px; background: rgba(10, 26, 17, .72); color: #d6ecd2; font: 500 11.5px/1 'Inter', system-ui, sans-serif;
+  letter-spacing: .01em; box-shadow: 0 1px 6px rgba(0, 0, 0, .25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: .55; transition: opacity .2s; }
+.sl-pres-pill:hover, .sl-pres-pill:focus-within { opacity: 1; }
+.sl-pres-pill .sl-pres-dot { width: 6px; height: 6px; border-radius: 50%; background: #8fd46c; margin-right: 6px; flex: none; }
+.sl-pres-pill button { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; height: 18px; padding: 0 8px; border-radius: 9px;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.sl-pres-pill .sl-pres-exit { color: #0e2f1e; background: #8fd46c; font-weight: 600; margin-left: 6px; }
+.sl-pres-pill .sl-pres-exit:hover { background: #a5e486; }
+.sl-pres-pill .sl-pres-hide { width: 18px; padding: 0; font-size: 14px; }
+.sl-pres-pill .sl-pres-hide:hover { background: rgba(255, 255, 255, .12); }
+.sl-pres-pill button:focus-visible { outline: 2px solid #c9f0b6; outline-offset: 1px; }
+@media print { .sl-pres-pill { display: none !important; } }
+</style>
+<style id="sl-classvideo-css">
+/* VID-POMPOM (P17): the class video player - only ever built when CLASS_VIDEO.enabled (see sl-classvideo-js) */
+.sl-cv-hit { fill: transparent; pointer-events: all; cursor: pointer; }
+.sl-cv-hit.sl-cv-dbg { stroke: #ff2bd6; stroke-width: .9; fill: rgba(255, 43, 214, .18); }
+.sl-cv-key { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; padding: 0; margin: 0; border: 0; overflow: hidden; clip-path: inset(50%);
+  background: transparent; color: transparent; z-index: 2147482500; }
+.sl-cv-key:focus { clip-path: none; width: var(--sz, 28px); height: var(--sz, 28px); border-radius: 50%; outline: 3px solid #ffd76a; outline-offset: 0; box-shadow: 0 0 0 6px rgba(0, 0, 0, .35); }
+.sl-cv { position: fixed; inset: 0; z-index: 2147483600; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+  font-family: 'Inter', system-ui, sans-serif; color: #e6f2e2; overscroll-behavior: contain; }
+.sl-cv[hidden] { display: none; }
+.sl-cv-bd { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(18, 48, 30, .94), rgba(4, 12, 8, .97) 70%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sl-cv-box { position: relative; width: min(100%, calc((100vh - 170px) * 16 / 9), 1280px); display: flex; flex-direction: column; gap: 12px; }
+.sl-cv-top { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.sl-cv-brand { display: inline-flex; align-items: baseline; font: 600 26px/1 'SL Mark', 'EB Garamond', serif; color: #9fe08a; letter-spacing: .01em; white-space: nowrap; }
+.sl-cv-brand svg { height: .79em; width: auto; overflow: visible; margin-right: 1px; }
+.sl-cv-brand em { font-style: normal; font-weight: 500; }
+.sl-cv-t { flex: 1 1 auto; min-width: 0; font-size: 13px; color: #a9c9a4; letter-spacing: .08em; text-transform: uppercase; padding-left: 12px; border-left: 1px solid rgba(169, 201, 164, .3); }
+.sl-cv-btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; font: 600 14px/1 'Inter', system-ui, sans-serif; color: #e6f2e2; background: transparent; border-radius: 10px; }
+.sl-cv-btn svg { width: 20px; height: 20px; flex: none; }
+.sl-cv-btn:focus-visible { outline: 3px solid #c9f0b6; outline-offset: 2px; }
+.sl-cv-x { width: 40px; height: 40px; background: rgba(255, 255, 255, .08); }
+.sl-cv-x:hover { background: rgba(255, 255, 255, .16); }
+.sl-cv-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(159, 224, 138, .16); }
+.sl-cv-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+.sl-cv-player { display: flex; flex-direction: column; gap: 8px; }
+.sl-cv-player:fullscreen { position: relative; width: 100vw; height: 100vh; gap: 0; background: #000; }
+.sl-cv-player:fullscreen .sl-cv-stage { flex: 1 1 auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+.sl-cv-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 64px; padding: 0 28px 0 22px; border-radius: 32px; font-size: 17px;
+  background: #8fd46c; color: #0e2f1e; box-shadow: 0 10px 34px rgba(0, 0, 0, .45); }
+.sl-cv-big svg { width: 26px; height: 26px; }
+.sl-cv-big:hover { background: #a5e486; }
+.sl-cv-big[hidden], .sl-cv-end[hidden] { display: none; }
+.sl-cv-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(5, 16, 10, .82); text-align: center; padding: 20px; }
+.sl-cv-end p { margin: 0; font: 600 clamp(20px, 3vw, 30px)/1.2 'EB Garamond', serif; color: #e6f2e2; }
+.sl-cv-end-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.sl-cv-ret { height: 52px; padding: 0 26px; border-radius: 26px; font-size: 16px; background: #8fd46c; color: #0e2f1e; }
+.sl-cv-ret:hover { background: #a5e486; }
+.sl-cv-again { height: 52px; padding: 0 22px; border-radius: 26px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(230, 242, 226, .28); }
+.sl-cv-again:hover { background: rgba(255, 255, 255, .18); }
+.sl-cv-bar { display: flex; align-items: center; gap: 6px; padding: 4px 2px 0; }
+.sl-cv-bar .sl-cv-btn { width: 40px; height: 40px; }
+.sl-cv-bar .sl-cv-btn:hover { background: rgba(255, 255, 255, .1); }
+.sl-cv-time { font: 500 12.5px/1 'Inter', system-ui, sans-serif; color: #b9d4b4; font-variant-numeric: tabular-nums; min-width: 86px; text-align: center; }
+.sl-cv-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #8fd46c var(--p, 0%), rgba(255, 255, 255, .2) var(--p, 0%)); cursor: pointer; margin: 0; }
+.sl-cv-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #e6f2e2; border: 0; }
+.sl-cv-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #e6f2e2; border: 0; }
+.sl-cv-range:focus-visible { outline: 3px solid #c9f0b6; outline-offset: 4px; }
+.sl-cv-seek { flex: 1 1 auto; min-width: 60px; }
+.sl-cv-vol { width: 92px; flex: none; }
+.sl-cv-player:fullscreen .sl-cv-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); transition: opacity .3s; }
+.sl-cv-player:fullscreen.sl-cv-idle .sl-cv-bar { opacity: 0; }
+.sl-cv-player:fullscreen.sl-cv-idle { cursor: none; }
+@media (max-width: 600px) {
+  .sl-cv { padding: 12px; }
+  .sl-cv-box { width: 100%; }
+  .sl-cv-brand { font-size: 22px; }
+  .sl-cv-t { font-size: 11.5px; padding-left: 10px; }
+  .sl-cv-vol { display: none; }
+  .sl-cv-time { min-width: 0; font-size: 11.5px; }
+  .sl-cv-big { height: 56px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sl-cv-player:fullscreen .sl-cv-bar { transition: none; } }
+</style>
+<script id="sl-present-js">
+// P17 Presentation mode - the part that needs the page: the Settings switch (Settings > Display > Presentation mode) and the
+// small pill at the top while it is on (Exit = off; x = hide the pill for this visit). The mode itself: sl-present-early (head).
+(function () {
+  var P = window.SL_PRESENT; if (!P) return;
+  var D = document, HK = "sl-present-pill-off";
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+  var pill = null;
+  function paintPill() {
+    var want = P.on && ssGet(HK) !== "1" && !!D.body;
+    if (!want) { if (pill) { pill.remove(); pill = null; } return; }
+    if (pill) return;
+    pill = D.createElement("div"); pill.className = "sl-pres-pill notranslate"; pill.setAttribute("role", "group"); pill.setAttribute("aria-label", "Presentation mode is on");
+    pill.innerHTML = '<span class="sl-pres-dot" aria-hidden="true"></span><span>Presentation mode</span>' +
+      '<button type="button" class="sl-pres-exit">Exit</button><button type="button" class="sl-pres-hide" aria-label="Hide this label (Settings can turn presentation mode off)">&times;</button>';
+    pill.querySelector(".sl-pres-exit").addEventListener("click", function () { P.set(false); });
+    pill.querySelector(".sl-pres-hide").addEventListener("click", function () { ssSet(HK, "1"); paintPill(); });
+    D.body.appendChild(pill);
+  }
+  function paintSwitch() { var s = D.getElementById("ss-present"); if (s) s.setAttribute("aria-checked", String(!!P.on)); }
+  D.addEventListener("click", function (e) {
+    var s = e.target && e.target.closest && e.target.closest("#ss-present"); if (!s) return;
+    P.set(!P.on); if (P.on) ssSet(HK, null);
+  });
+  D.addEventListener("sl-present", function () { paintPill(); paintSwitch(); });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { paintPill(); paintSwitch(); }); else { paintPill(); paintSwitch(); }
+  window.addEventListener("load", paintSwitch);
+})();
+</script>
+<script id="sl-classvideo-js">
+// VID-POMPOM (P17, 16 Dec 2026 - Eduardo: "MAKE ONLY THE WHITE POM-POM OF THE SNAKELIST LOGO'S SANTA HAT OPEN THE VIDEO ...
+// LET ME APPROVE THE VIDEO BEFORE ENABLING IT"). The class video player and its secret trigger.
+//   CLASS_VIDEO.enabled is FALSE: nothing is added to the page and nothing is clickable, for anybody. Only after Eduardo has
+//   watched and approved the whole video (with sound) is it switched on here, with the video's address in src.
+// When on: the small white pom-pom at the tip of the Santa hat on the SnakeList logo's S (the cover photo's logo and the header
+//   logo) opens the player - only the pom-pom: an invisible circle drawn into that logo's own drawing, in the hat's own
+//   coordinates (the pom-pom's place in the hat picture, through the hat's real transforms), so it moves and scales with the
+//   logo whatever the layout. Not the hat, the brim, the S or the letters; the logo's own click (home) is untouched elsewhere.
+//   Keyboard: a hidden button right after each logo ("Open the class video"); when it has the focus a ring shows round the pom-pom.
+//   After Christmas (no hat): ?classvideo=1 opens the same player. Closing it (x, Escape, Return to SnakeList) leaves the page
+//   exactly where it was - nothing reloads, the opening does not play again, no other video starts.
+// Testing on a local server only: ?classvideo-test=1&cv-src=<same-site path> (and &classvideo-debug=1 outlines the hit area).
+(function () {
+  var CLASS_VIDEO = { enabled: false, src: "", poster: "" };
+  var D = document, W = window, NS = "http://www.w3.org/2000/svg";
+  var Q = new URLSearchParams(location.search), LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  function sameSite(u) { if (!u) return ""; try { var x = new URL(u, location.href); return x.origin === location.origin ? x.href : ""; } catch (e) { return ""; } }
+  var cfg = CLASS_VIDEO;
+  if (LOCAL && Q.get("classvideo-test") === "1") cfg = { enabled: true, src: sameSite(Q.get("cv-src")), poster: sameSite(Q.get("cv-poster")), test: true };
+  W.SL_CLASSVIDEO = { enabled: !!(cfg.enabled && cfg.src) };
+  if (!cfg.enabled || !cfg.src) return;
+  var DEBUG = cfg.test && Q.get("classvideo-debug") === "1";
+
+  /* ---------- the pom-pom (where it is in the hat picture: christmas/xmas.js XM_ART.hat, a 284x272 painting) ---------- */
+  var POM = { fx: 0.1848, fy: 0.5799, fr: 0.0968 }; // centre and radius as fractions of the picture's width/height (measured from its pixels)
+  var HOSTS = "#sl-hero svg.snake-s, .sl-header .sl-title svg.snake-s";
+  function mtx(n) { var t = n.transform && n.transform.baseVal && n.transform.baseVal.numberOfItems && n.transform.baseVal.consolidate(); if (!t) return null; var a = t.matrix; return new DOMMatrix([a.a, a.b, a.c, a.d, a.e, a.f]); }
+  // points that must stay outside the hit area: the hat's crown (and its folded tip) and the brim
+  var KEEP = [[0.62, 0.45], [0.45, 0.25], [0.26, 0.28], [0.235, 0.40], [0.62, 0.86], [0.36, 0.82], [0.88, 0.84]]; // (crown, folded tip, brim)
+  // the pom-pom in the logo drawing's own units (#mark-snake, as every <use href="#mark-snake"> draws it): centre + radius,
+  // and the keep-out points
+  function pomInMark() {
+    var g = D.getElementById("mark-snake"), im = g && g.querySelector(".xm-hat image"); if (!im) return null;
+    var m = new DOMMatrix();
+    for (var n = im; n && n !== g.parentNode; n = n.parentNode) { var t = mtx(n); if (t) m = t.multiply(m); }
+    var x = im.x.baseVal.value, y = im.y.baseVal.value, w = im.width.baseVal.value, h = im.height.baseVal.value;
+    var at = function (fx, fy) { return new DOMPoint(x + fx * w, y + fy * h).matrixTransform(m); };
+    var c = at(POM.fx, POM.fy), e = at(POM.fx + POM.fr, POM.fy);
+    return { x: c.x, y: c.y, r: Math.hypot(e.x - c.x, e.y - c.y), keep: KEEP.map(function (q) { return at(q[0], q[1]); }) };
+  }
+  var coarse = W.matchMedia && matchMedia("(pointer: coarse)");
+  function hatShown(svg) {
+    var v = getComputedStyle(svg).getPropertyValue("--xm-hat-o").trim();
+    return v === "" || +v > 0.5;
+  }
+  function place(svg) {
+    var pm = pomInMark(), c = svg.querySelector(":scope > circle.sl-cv-hit");
+    if (!pm || !hatShown(svg) || !svg.getClientRects().length) { if (c) c.setAttribute("display", "none"); return null; }
+    if (!c) {
+      c = D.createElementNS(NS, "circle"); c.setAttribute("class", "sl-cv-hit" + (DEBUG ? " sl-cv-dbg" : "")); svg.appendChild(c);
+      if (getComputedStyle(svg).overflow !== "visible") svg.style.overflow = "visible";
+    }
+    c.removeAttribute("display");
+    var u = svg.querySelector("use"), um = u && mtx(u), ctr = new DOMPoint(pm.x, pm.y); if (um) ctr = ctr.matrixTransform(um);
+    var ctm = svg.getScreenCTM(), k = ctm ? Math.hypot(ctm.a, ctm.b) : 1; if (!k) k = 1; // screen pixels per unit
+    var pr = pm.r * k, big = !!(coarse && coarse.matches), keep = pm.keep.map(function (q) { return um ? q.matrixTransform(um) : q; });
+    // a mouse: the pom-pom itself plus 3 px round it; a finger: up to 22 px across. Either way the circle always holds the whole
+    // pom-pom, grows up and to the left (away from the hat on the right and the S below), and is made smaller if it would
+    // reach the hat's crown or brim (keep-out points 1.5 px clear) - on a small logo the hat is only a few pixels away
+    var want = big ? Math.max(11, pr + 4) : Math.max(6, pr + 3), dx = 0.6, dy = 0.8, r, cx, cy;
+    for (r = want; ; r -= 0.5) {
+      var up = Math.max(0, r - pr - 1); cx = ctr.x - up * dx / k; cy = ctr.y - up * dy / k;
+      var clear = keep.every(function (q) { return Math.hypot(q.x - cx, q.y - cy) * k > r + 1.5; });
+      if (clear || r <= pr + 1.5) break;
+    }
+    c.setAttribute("cx", cx.toFixed(2)); c.setAttribute("cy", cy.toFixed(2)); c.setAttribute("r", (r / k).toFixed(2));
+    return c;
+  }
+  var keys = [];
+  function keyFor(svg) {
+    var anchor = svg.closest(".sl-title, .hero-title, .intro-title") || svg; anchor = anchor.closest(".hero-title") || anchor;
+    var b = anchor.nextElementSibling && anchor.nextElementSibling.classList.contains("sl-cv-key") ? anchor.nextElementSibling : null;
+    if (!b) {
+      b = D.createElement("button"); b.type = "button"; b.className = "sl-cv-key"; b.setAttribute("aria-label", "Open the class video");
+      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); open(b); });
+      b.addEventListener("focus", function () { ring(b); }); anchor.parentNode.insertBefore(b, anchor.nextSibling); keys.push(b);
+    }
+    b._svg = svg; return b;
+  }
+  function ring(b) { // the focused key button sits on the pom-pom, as a ring
+    var c = b._svg && b._svg.querySelector(":scope > circle.sl-cv-hit"); if (!c || D.activeElement !== b) return;
+    var r = c.getBoundingClientRect(), sz = Math.max(28, Math.round(r.width + 10));
+    b.style.setProperty("--sz", sz + "px"); b.style.left = Math.round(r.left + r.width / 2 - sz / 2) + "px"; b.style.top = Math.round(r.top + r.height / 2 - sz / 2) + "px";
+  }
+  function sync() {
+    if (!W.__introDone) return;
+    [].forEach.call(D.querySelectorAll(HOSTS), function (svg) {
+      if (svg.closest("#intro")) return;
+      var c = place(svg), b = keyFor(svg);
+      b.hidden = !c || c.getAttribute("display") === "none";
+    });
+    keys = keys.filter(function (b) { return b.isConnected; });
+    if (D.activeElement && D.activeElement.classList && D.activeElement.classList.contains("sl-cv-key")) ring(D.activeElement);
+  }
+  var st = 0; function soon() { if (!st) st = setTimeout(function () { st = 0; sync(); }, 120); }
+  W.addEventListener("resize", soon); W.addEventListener("scroll", function () { var a = D.activeElement; if (a && a.classList && a.classList.contains("sl-cv-key")) ring(a); }, { passive: true });
+  if (coarse && coarse.addEventListener) coarse.addEventListener("change", soon);
+  setInterval(sync, 1500); // (the hero's logo is rebuilt when the cover photo is set up; the hat comes and goes with the festivals)
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(soon);
+  // the click: taken here, before anything else on the page sees it (the logo's "home", the cover photo's own taps)
+  ["pointerdown", "mousedown", "touchstart", "pointerup", "mouseup", "click"].forEach(function (n) {
+    W.addEventListener(n, function (e) {
+      var t = e.target; if (!t || !t.classList || !t.classList.contains("sl-cv-hit")) return;
+      e.stopImmediatePropagation(); if (n === "click") { e.preventDefault(); open(t); }
+    }, { capture: true, passive: false });
+  });
+  // the keyboard button: Enter / Space open the player and go no further (the cover photo takes any key as "go into SnakeList")
+  W.addEventListener("keydown", function (e) {
+    var t = e.target; if (!t || !t.classList || !t.classList.contains("sl-cv-key") || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) open(t);
+  }, true);
+
+  /* ---------- the player ---------- */
+  var IC = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',
+    vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+    fs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    fsx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+  };
+  var dlg = null, v, stage, player, big, end, bPlay, bMute, bFs, seek, vol, time, back = null, at = null, idleT = 0;
+  function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function fsEl() { return D.fullscreenElement || D.webkitFullscreenElement || null; }
+  function build() {
+    dlg = D.createElement("div"); dlg.id = "sl-cv"; dlg.className = "sl-cv notranslate"; dlg.hidden = true;
+    dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-labelledby", "sl-cv-t");
+    dlg.innerHTML = '<div class="sl-cv-bd"></div><div class="sl-cv-box">' +
+      '<div class="sl-cv-top"><span class="sl-cv-brand" aria-hidden="true"><svg class="snake-s" viewBox="-23.5 2 156 145.5"><use href="#mark-snake"></use></svg><span>nake<em>List</em></span></span>' +
+        '<span class="sl-cv-t" id="sl-cv-t">Class presentation</span>' +
+        '<button type="button" class="sl-cv-btn sl-cv-x" aria-label="Close the video">' + IC.x + "</button></div>" +
+      '<div class="sl-cv-player"><div class="sl-cv-stage"><video playsinline preload="metadata"></video>' +
+        '<button type="button" class="sl-cv-btn sl-cv-big">' + IC.play + "<span>Play video</span></button>" +
+        '<div class="sl-cv-end" hidden><p>Thank you for watching!</p><div class="sl-cv-end-btns">' +
+          '<button type="button" class="sl-cv-btn sl-cv-ret">Return to SnakeList</button><button type="button" class="sl-cv-btn sl-cv-again">Watch again</button></div></div></div>' +
+        '<div class="sl-cv-bar">' +
+          '<button type="button" class="sl-cv-btn sl-cv-play" aria-label="Play">' + IC.play + "</button>" +
+          '<span class="sl-cv-time" aria-live="off">0:00 / 0:00</span>' +
+          '<input type="range" class="sl-cv-range sl-cv-seek" min="0" max="1000" step="1" value="0" aria-label="Position in the video">' +
+          '<button type="button" class="sl-cv-btn sl-cv-mute" aria-label="Mute">' + IC.vol + "</button>" +
+          '<input type="range" class="sl-cv-range sl-cv-vol" min="0" max="100" step="1" value="100" aria-label="Volume">' +
+          '<button type="button" class="sl-cv-btn sl-cv-fs" aria-label="Full screen">' + IC.fs + "</button></div></div></div>";
+    D.body.appendChild(dlg);
+    var $ = function (s) { return dlg.querySelector(s); };
+    v = $("video"); stage = $(".sl-cv-stage"); player = $(".sl-cv-player"); big = $(".sl-cv-big"); end = $(".sl-cv-end"); bPlay = $(".sl-cv-play"); bMute = $(".sl-cv-mute"); bFs = $(".sl-cv-fs");
+    seek = $(".sl-cv-seek"); vol = $(".sl-cv-vol"); time = $(".sl-cv-time");
+    v.src = cfg.src; if (cfg.poster) v.poster = cfg.poster;
+    function toggle() { if (v.paused || v.ended) { end.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+    big.addEventListener("click", toggle); bPlay.addEventListener("click", toggle);
+    v.addEventListener("click", toggle);
+    v.addEventListener("play", paint); v.addEventListener("pause", paint); v.addEventListener("volumechange", paint);
+    v.addEventListener("timeupdate", paintTime); v.addEventListener("loadedmetadata", paintTime); v.addEventListener("durationchange", paintTime);
+    v.addEventListener("ended", function () { paint(); end.hidden = false; if (fsEl()) exitFs(); setTimeout(function () { var r = $(".sl-cv-ret"); if (r && !dlg.hidden) r.focus(); }, 30); });
+    seek.addEventListener("input", function () { if (isFinite(v.duration) && v.duration > 0) { v.currentTime = seek.value / 1000 * v.duration; end.hidden = true; } paintTime(); });
+    vol.addEventListener("input", function () { v.volume = vol.value / 100; v.muted = vol.value == 0; });
+    bMute.addEventListener("click", function () { v.muted = !v.muted; if (!v.muted && v.volume === 0) { v.volume = .8; } });
+    bFs.addEventListener("click", function () { if (fsEl()) exitFs(); else { var r = player.requestFullscreen || player.webkitRequestFullscreen; if (r) { var p = r.call(player); if (p && p.catch) p.catch(function () {}); } } });
+    D.addEventListener("fullscreenchange", paint); D.addEventListener("webkitfullscreenchange", paint);
+    $(".sl-cv-x").addEventListener("click", close); $(".sl-cv-ret").addEventListener("click", close);
+    $(".sl-cv-again").addEventListener("click", function () { end.hidden = true; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    $(".sl-cv-bd").addEventListener("click", function () { if (v.paused) close(); }); // (a click beside a playing video never closes it by accident)
+    player.addEventListener("pointermove", wake); player.addEventListener("pointerdown", wake);
+    // the page behind does not scroll while the player is open (so it is exactly where it was afterwards)
+    ["wheel", "touchmove"].forEach(function (n) { dlg.addEventListener(n, function (e) { if (!(e.target.closest && e.target.closest("input[type=range]"))) e.preventDefault(); }, { passive: false }); });
+    if (!(D.fullscreenEnabled || D.webkitFullscreenEnabled)) bFs.hidden = true;
+  }
+  function exitFs() { var x = D.exitFullscreen || D.webkitExitFullscreen; if (x) { var p = x.call(D); if (p && p.catch) p.catch(function () {}); } }
+  function wake() { player.classList.remove("sl-cv-idle"); clearTimeout(idleT); if (!v.paused) idleT = setTimeout(function () { player.classList.add("sl-cv-idle"); }, 2500); }
+  function paint() {
+    var on = !v.paused && !v.ended;
+    big.hidden = on || !end.hidden || v.currentTime > 0;
+    bPlay.innerHTML = on ? IC.pause : IC.play; bPlay.setAttribute("aria-label", on ? "Pause" : "Play");
+    bMute.innerHTML = v.muted || v.volume === 0 ? IC.mute : IC.vol; bMute.setAttribute("aria-label", v.muted ? "Unmute" : "Mute");
+    vol.value = v.muted ? 0 : Math.round(v.volume * 100); vol.style.setProperty("--p", vol.value + "%");
+    var f = fsEl() === player; bFs.innerHTML = f ? IC.fsx : IC.fs; bFs.setAttribute("aria-label", f ? "Exit full screen" : "Full screen");
+    if (on) wake(); else { player.classList.remove("sl-cv-idle"); clearTimeout(idleT); }
+  }
+  function paintTime() {
+    var d = isFinite(v.duration) ? v.duration : 0, p = d ? v.currentTime / d : 0;
+    time.textContent = fmt(v.currentTime) + " / " + fmt(d);
+    if (D.activeElement !== seek) seek.value = Math.round(p * 1000);
+    seek.style.setProperty("--p", (p * 100).toFixed(2) + "%"); seek.setAttribute("aria-valuetext", fmt(v.currentTime) + " of " + fmt(d));
+  }
+  function focusables() { return [].filter.call(dlg.querySelectorAll("button, input"), function (e) { return !e.hidden && !e.closest("[hidden]") && e.getClientRects().length; }); }
+  function onKey(e) {
+    if (!dlg || dlg.hidden) return;
+    if (e.key === "Escape") { if (fsEl()) return; e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
+    if (e.key === "Tab") {
+      var f = focusables(); if (!f.length) return;
+      var i = f.indexOf(D.activeElement);
+      if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
+      e.stopImmediatePropagation(); return;
+    }
+    if ((e.key === " " || e.key === "k") && e.target === v) { e.preventDefault(); big.click(); }
+    e.stopImmediatePropagation(); // (the page's own shortcuts wait while the player is open)
+  }
+  // the focus stays in the player while it is open (whatever else on the page tries to take it)
+  function keepIn(e) { if (dlg && !dlg.hidden && e.target && !dlg.contains(e.target)) { var f = focusables(); if (f.length) f[0].focus({ preventScroll: true }); } }
+  function open(from) {
+    if (!dlg) build();
+    if (!dlg.hidden) return;
+    back = from && from.classList && from.classList.contains("sl-cv-key") ? from : (D.activeElement && D.activeElement !== D.body ? D.activeElement : null);
+    at = { x: W.scrollX, y: W.scrollY };
+    end.hidden = true; dlg.hidden = false; D.documentElement.classList.add("sl-cv-on");
+    W.addEventListener("keydown", onKey, true); D.addEventListener("focusin", keepIn, true);
+    paint(); paintTime();
+    // the focus goes into the player (and is put back for a moment if the page behind takes it while the player is being made)
+    var n = 0; (function fo() { if (dlg.hidden) return; if (!dlg.contains(D.activeElement)) (big.hidden ? bPlay : big).focus({ preventScroll: true }); if (++n < 15) setTimeout(fo, 100); })();
+  }
+  function close() {
+    if (!dlg || dlg.hidden) return;
+    if (fsEl()) exitFs();
+    v.pause(); dlg.hidden = true; D.documentElement.classList.remove("sl-cv-on");
+    W.removeEventListener("keydown", onKey, true); D.removeEventListener("focusin", keepIn, true);
+    if (at && (W.scrollX !== at.x || W.scrollY !== at.y)) W.scrollTo(at.x, at.y);
+    var b = back; back = null;
+    // (the focus goes back where it was - a moment later: straight away, while the player's own button was being hidden, it was lost)
+    if (b && b.isConnected && !(b.classList.contains("sl-cv-key") && b.hidden)) [0, 120, 300, 600, 1000].forEach(function (t) { setTimeout(function () { if (dlg.hidden && D.activeElement !== b && (!D.activeElement || D.activeElement === D.body)) { try { b.focus({ preventScroll: true }); } catch (e) {} } }, t); });
+    if (Q.get("classvideo") === "1") { try { var u = new URL(location.href); u.searchParams.delete("classvideo"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {} }
+  }
+  W.SL_CLASSVIDEO = { enabled: true, open: function () { open(null); }, close: close, isOpen: function () { return !!dlg && !dlg.hidden; }, pompom: function () { return pomInMark(); } };
+  // the private route (also after Christmas, when there is no hat): ?classvideo=1 opens the player once SnakeList is on screen
+  if (Q.get("classvideo") === "1") (function wait(n) { if (W.__introDone && D.body) open(null); else if (n < 240) setTimeout(function () { wait(n + 1); }, 250); })(0);
 })();
 </script>
