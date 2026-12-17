@@ -56,7 +56,11 @@ In the phone Filters sheet each section name has one muted line built from its r
 
 ## Tests
 - `tests/filters-p17.js`: 41 / 0 (icons, colours, preview show/hide/place/content, geometry on every frame for open, switch, close, keyboard, one panel at a time, no tick / same size / colour fill, management row, Clear all, dark preview, phone sub-lines, phone geometry, no page errors).
-- Regression (one at a time, PAGE=index.html): see the final report / the lead's merge notes for the numbers of new-filters, sci-filters-v706, danger-filter-v706, mobile and ui-v704 PART 1-4.
+- Regression (one at a time, PAGE=index.html, on a machine shared with other helpers):
+  - new-filters 87/0; danger-filter-v706 77/0.
+  - sci-filters-v706: first run 80/2 ("Lays eggs + Live young = either" and "bookmark restores ..." both read the unfiltered 4,273 - timing); re-run 82/0; the base commit 82/0.
+  - mobile 72/1: "an hour later: the opening plays as usual" (the opening, not filters; not re-checked on the base commit).
+  - ui-v704 PART 1 46/4 then timed out: the browser crashed during the Map buttons ("Target page, context or browser has been closed"), so later states clicked 0 buttons. The filter checks it did reach passed (filter section summary: no focus outline, same border/shadow after the click). PART 2 370/0, PART 3 10/0, PART 4 52/0.
 
 ## Unfinished / honest notes
 - No closing animation (instant close).
