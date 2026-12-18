@@ -4857,7 +4857,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       <details class="fsec" data-sec="family"><summary><span class="fsec-t">Snake family</span><span class="fsec-n" hidden></span><svg class="fsec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="fsec-body">
         <div class="filter-group">
-        <p class="filter-label">Type &mdash; pick one</p>
+        <p class="filter-label">Type &mdash; pick any</p>
         <div class="chip-row" id="type-chips"></div>
         <button class="see-all-btn" id="family-toggle" type="button" aria-expanded="false" aria-controls="family-chips">See all families</button>
         <div class="chip-row family-row" id="family-chips" hidden></div>
@@ -4956,7 +4956,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
           <span class="chip" id="chip-poison" role="button" tabindex="0">Poisonous</span>
           <span class="chip" id="chip-nonpoison" role="button" tabindex="0">Non-poisonous</span>
         </div></div>
-        <p class="place-note nf-hint sci-rule">Picking two buttons in one group shows snakes with either. Different groups and sections must all match: Venomous + Poisonous shows snakes that are both.</p>
+        <p class="place-note nf-hint sci-rule">Venomous or Non-venomous, Poisonous or Non-poisonous: picking one replaces the other. Venom and poison are different things, so Venomous + Poisonous shows snakes that are both.</p>
         <p class="place-note sci-help"><b>Venomous:</b> makes venom and puts it into an animal with a bite, through fangs or grooved teeth. <b>Non-venomous:</b> has no venom delivered by its bite.<br>
           <b>Poisonous:</b> has toxins in its own body that harm an animal that eats it or bites into it &mdash; like the keelbacks (<i>Rhabdophis</i>) that store toad or firefly toxins in glands on the neck, or garter snakes that keep the toxin of the newts they eat. <b>Non-poisonous:</b> no such toxins are reported. SnakeList only says this for snakes whose sources it has checked &mdash; most snakes have never been studied for it, so they are in neither button.<br>
           Venomous and poisonous are not opposites: a snake can be both, one or neither. <b>Venomous does not always mean dangerous to people</b> (many rear-fanged snakes are only mildly venomous), and <b>non-venomous does not mean safe to handle</b> &mdash; any snake can bite. For danger to people, use the &ldquo;Danger to humans&rdquo; section.<br>
@@ -4988,7 +4988,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
           <span class="chip" id="chip-live" role="button" tabindex="0">Gives birth to live young</span>
           <span class="chip" id="chip-repro-unk" role="button" tabindex="0"><span class="sr-only">Reproduction </span>Unknown</span>
         </div></div>
-        <p class="place-note nf-hint sci-rule">Pick both to see either. Combines with every other filter: Live young + Venomous + Australia.</p>
+        <p class="place-note nf-hint sci-rule">One at a time: picking another replaces it (the few snakes known to do both are under each). Combines with every other filter: Live young + Venomous + Australia.</p>
         <p class="place-note sci-help"><b>Lays eggs (oviparous):</b> the mother lays eggs, and the babies hatch outside her body. <b>Gives birth to live young (viviparous):</b> the babies grow inside the mother and are born alive. Older books call some of these snakes <i>ovoviviparous</i> &mdash; the young develop in thin egg membranes inside the mother and come out alive &mdash; so here they count as live young. A few snakes do both in different places. <b>Unknown:</b> SnakeList has no checked source yet.<br>
           Never decided from the snake&rsquo;s family alone: most pythons lay eggs and most boas give birth, but some sand boas lay eggs, and vipers do both.<br>
           Sources: The Reptile Database species accounts and SnakeList&rsquo;s own sourced species accounts; a small number are estimates from close relatives in a global study (Zimin et al. 2022), marked as such on the species page.</p>
@@ -11966,7 +11966,15 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   // the groups, and Venom, must all match. Unknown is only ever "no checked source", never a guess from the family.
   let sciFilters = [];
   const SCI_KEYS = ["eggs", "live", "runk", "pois", "npois"];
-  const sciClean = (v) => Array.isArray(v) ? v.filter((k, i, a) => SCI_KEYS.includes(k) && a.indexOf(k) === i) : [];
+  // FC18: one of each group - a newly picked key replaces the others of its group (repro: eggs/live/runk; poison: pois/npois)
+  const SCI_GRP = { eggs: "r", live: "r", runk: "r", pois: "p", npois: "p" };
+  const sciExcl = (v, keep) => v.filter((k) => k === keep || SCI_GRP[k] !== SCI_GRP[keep]);
+  // old saved states may hold two of a group: Poisonous + Non-poisonous cancel out (= no poison filter); two reproduction
+  // keys keep the first one
+  const sciClean = (v) => { if (!Array.isArray(v)) return []; let o = v.filter((k, i, a) => SCI_KEYS.includes(k) && a.indexOf(k) === i);
+    if (o.includes("pois") && o.includes("npois")) o = o.filter((k) => SCI_GRP[k] !== "p");
+    const r = o.filter((k) => SCI_GRP[k] === "r"); if (r.length > 1) o = o.filter((k) => SCI_GRP[k] !== "r" || k === r[0]);
+    return o; };
   const SCI = (() => { try { const d = JSON.parse(document.getElementById("sci-data").textContent); const o = {};
     ["eggs", "live", "both", "pois", "npois", "ovo", "rg"].forEach((k) => { o[k] = new Set(d[k] || []); }); return o; } catch (err) { return null; } })();
   const reproOf = (id) => !SCI ? "unknown" : SCI.eggs.has(id) ? "eggs" : SCI.live.has(id) ? "live" : SCI.both.has(id) ? "both" : "unknown";
@@ -14154,8 +14162,10 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     if (st.tab === "sightings") return card.classList.contains("done");
     if (st.tab === "wish") return card.classList.contains("wish") && !card.classList.contains("done");
     if (st.tab === "follow") return card.classList.contains("follow");
-    if (st.type !== "All" && !expandTypeGroup(st.type).includes(card.dataset.type)) return false;
-    if (st.families.length && !st.families.includes(familyOf(card))) return false;
+    // FC18 (18 Dec 2026, docs/quality/filters-classic-p18.md): Snake family = the Type buttons and the families together, any of
+    // the picked ones (OR). The type is a string as before ("All", "Viper"), or several joined by "|" ("Viper|Elapid").
+    const tys = st.type && st.type !== "All" ? String(st.type).split("|") : [];
+    if ((tys.length || st.families.length) && !(tys.some((t) => expandTypeGroup(t).includes(card.dataset.type)) || st.families.includes(familyOf(card)))) return false;
     if (st.continents.length && !card._continents.some((k) => st.continents.includes(k))) return false;
     // v6.94: a county, district, municipality or parish picked in the Places browser (geo/explorer.js): only the species its
     // data supports there (recorded in its state, or on an expert range map over it) - the set comes with the pick
@@ -14261,7 +14271,18 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     ["extinct", "Extinct", ["fossil", "prehistoric"], (card) => !!EXTINCT[card.dataset.id] || /fossil|extinct/.test(nm(card))],
   ];
   const TRAIT_BY = {}; TRAITS.forEach((t) => { TRAIT_BY[t[0]] = t; });
-  const traitOk = (card, keys) => keys.every((k) => { const t = TRAIT_BY[k]; if (!t) return true; const memo = card._tr || (card._tr = {}); if (memo[k] === undefined) memo[k] = !!t[3](card); return memo[k]; });
+  const traitHas = (card, k) => { const t = TRAIT_BY[k]; if (!t) return true; const memo = card._tr || (card._tr = {}); if (memo[k] === undefined) memo[k] = !!t[3](card); return memo[k]; };
+  // FC18: colours are "any of the picked colours", patterns "any of the picked patterns"; a colour and a pattern, and every
+  // body trait (rattle, horns...), must all match - Green + Striped = green snakes that are striped
+  const TRAIT_COL = new Set(["black", "brown", "grey", "green", "yellow", "red", "orange", "blue", "white", "purple"]);
+  const TRAIT_PAT = new Set(["striped", "banded", "spotted", "blotched", "checkered", "zigzag", "plain"]);
+  window.SL_TRAIT_GROUP = (k) => TRAIT_COL.has(k) ? "colour" : TRAIT_PAT.has(k) ? "pattern" : "body";
+  const traitOk = (card, keys) => {
+    const col = keys.filter((k) => TRAIT_COL.has(k)), pat = keys.filter((k) => TRAIT_PAT.has(k));
+    if (col.length && !col.some((k) => traitHas(card, k))) return false;
+    if (pat.length && !pat.some((k) => traitHas(card, k))) return false;
+    return keys.every((k) => TRAIT_COL.has(k) || TRAIT_PAT.has(k) || traitHas(card, k));
+  };
   // the characteristics a typed word could mean, best first
   window.SL_TRAITS = (q) => {
     q = String(q || "").toLowerCase().trim().replace(/\s+/g, " "); if (!q) return [];
@@ -14528,7 +14549,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       continentFilters = A(f.continentFilters); countryFilters = A(f.countryFilters); familyFilters = A(f.familyFilters);
       placeFilters = A(f.placeFilters); cityFilters = A(f.cityFilters); habitatFilters = A(f.habitatFilters);
       popularOnly = B(f.popularOnly); uncommonOnly = B(f.uncommonOnly); exoticOnly = B(f.exoticOnly); venomousOnly = B(f.venomousOnly);
-      nonVenomousOnly = B(f.nonVenomousOnly); constrictorOnly = B(f.constrictorOnly); nonConstrictorOnly = B(f.nonConstrictorOnly);
+      nonVenomousOnly = B(f.nonVenomousOnly); constrictorOnly = B(f.constrictorOnly); nonConstrictorOnly = B(f.nonConstrictorOnly); if (venomousOnly && nonVenomousOnly) venomousOnly = nonVenomousOnly = false; /* FC18 */
       invasiveOnly = B(f.invasiveOnly); commonOnly = B(f.commonOnly); rareOnly = B(f.rareOnly); snakeEaterOnly = B(f.snakeEaterOnly);
       noPhotoOnly = B(f.noPhotoOnly); extinctOnly = B(f.extinctOnly); dangerFilters = dgRestore(f);
       mineFollow = B(f.mineFollow); mineWish = B(f.mineWish); mineSeen = B(f.mineSeen); traitFilters = A(f.traitFilters);
@@ -14563,7 +14584,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     continentFilters = A(f.continentFilters); countryFilters = A(f.countryFilters); familyFilters = A(f.familyFilters);
     placeFilters = A(f.placeFilters); cityFilters = A(f.cityFilters); habitatFilters = A(f.habitatFilters);
     popularOnly = B(f.popularOnly); uncommonOnly = B(f.uncommonOnly); exoticOnly = B(f.exoticOnly); venomousOnly = B(f.venomousOnly);
-    nonVenomousOnly = B(f.nonVenomousOnly); constrictorOnly = B(f.constrictorOnly); nonConstrictorOnly = B(f.nonConstrictorOnly);
+    nonVenomousOnly = B(f.nonVenomousOnly); constrictorOnly = B(f.constrictorOnly); nonConstrictorOnly = B(f.nonConstrictorOnly); if (venomousOnly && nonVenomousOnly) venomousOnly = nonVenomousOnly = false; /* FC18 */
     invasiveOnly = B(f.invasiveOnly); commonOnly = B(f.commonOnly); rareOnly = B(f.rareOnly); snakeEaterOnly = B(f.snakeEaterOnly);
     noPhotoOnly = B(f.noPhotoOnly); extinctOnly = B(f.extinctOnly); dangerFilters = dgRestore(f);
     mineFollow = B(f.mineFollow); mineWish = B(f.mineWish); mineSeen = B(f.mineSeen);
@@ -14753,7 +14774,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   const chipHTML = (id, html) => { const el = document.getElementById(id); if (el.__slHTML === html && el.firstChild) return false; el.innerHTML = html; el.__slHTML = html; return true; };
   function renderChips() {
     const typeNew = chipHTML("type-chips",
-      TYPES.map((t) => chip(t, typeFilter === t, 'data-type="' + t + '"', countTotal({ type: t }), { kind: "type", value: t })).join(""));
+      TYPES.map((t) => chip(t, typeFilter.split("|").includes(t), 'data-type="' + t + '"', countTotal({ type: t }), { kind: "type", value: t })).join(""));
     const contNew = chipHTML("continent-chips",
       CONTINENTS.map((c) => chip(c, continentFilters.includes(c), 'data-continent="' + c + '"', countTotal({ continents: [c] }), { kind: "continent", value: c })).join(""));
     if (typeNew || contNew) applyCustomChipImages();
@@ -14774,10 +14795,11 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     if (typeNew || !renderChips.placed) { renderChips.placed = true; placeFamilyToggle(); }
     // the one pick shared by the Type row and the families row stands out wherever it is:
     // a picked family fades the whole Type row back, a picked Type the whole families row
-    document.getElementById("type-chips").classList.toggle("row-dim", familyFilters.length > 0);
-    document.getElementById("family-chips").classList.toggle("row-dim", typeFilter !== "All");
+    // FC18: Types and families are picked together now (any of them), so neither row fades the other
+    document.getElementById("type-chips").classList.remove("row-dim");
+    document.getElementById("family-chips").classList.remove("row-dim");
     document.getElementById("family-toggle").textContent = (famOpen ? "Hide families" : "See all families") +
-      (familyFilters.length && !famOpen ? ": " + familyName(familyFilters[0]) : "");
+      (familyFilters.length && !famOpen ? ": " + familyName(familyFilters[0]) + (familyFilters.length > 1 ? " + " + (familyFilters.length - 1) + " more" : "") : "");
     chipHTML("place-chips", placeFilters.length
       ? placeFilters
           .map((k) => '<span class="chip active country-chip" role="button" tabindex="0" data-place="' + k + '">' + placeName(k) + " <b>&times;</b></span>")
@@ -15209,15 +15231,14 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   };
 
   chipActivate(document.getElementById("type-chips"), (el) => {
-    const t = el.dataset.type;
-    typeFilter = typeFilter === t ? "All" : t;
-    if (typeFilter !== "All") familyFilters = []; // a Type and a family are never picked together
+    const t = el.dataset.type; // FC18: any of the picked Types and families
+    const on = typeFilter === "All" ? [] : typeFilter.split("|");
+    const nx = on.includes(t) ? on.filter((x) => x !== t) : on.concat(t);
+    typeFilter = nx.length ? TYPES.filter((x) => nx.includes(x)).join("|") : "All";
   });
   chipActivate(document.getElementById("family-chips"), (el) => {
-    const f = el.dataset.family;
-    // a single family, and never alongside a Type - picking one clears the other
-    familyFilters = familyFilters[0] === f ? [] : [f];
-    if (familyFilters.length) typeFilter = "All";
+    const f = el.dataset.family; // FC18: several families can be picked (any of them), alongside Types
+    familyFilters = familyFilters.includes(f) ? familyFilters.filter((x) => x !== f) : familyFilters.concat(f);
   });
   // ---- tap a tag on a card: it becomes that filter (or, for a continent, the map) ---------
   const FAMILY_TYPE = { Boidae: "Boa", Colubridae: "Colubrid", Elapidae: "Elapid", Pythonidae: "Python", Viperidae: "Viper" };
@@ -15315,10 +15336,12 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   toggleChip("chip-popular", () => popularOnly, (v) => { popularOnly = v; if (v) uncommonOnly = false; });
   toggleChip("chip-uncommon", () => uncommonOnly, (v) => { uncommonOnly = v; if (v) popularOnly = false; });
   toggleChip("chip-exotic", () => exoticOnly, (v) => { exoticOnly = v; });
-  // v7.06: Venomous and Non-venomous can both be picked (= either), like every group in the Venom & poison and Reproduction sections
-  toggleChip("chip-venom", () => venomousOnly, (v) => { venomousOnly = v; });
-  toggleChip("chip-nonvenom", () => nonVenomousOnly, (v) => { nonVenomousOnly = v; });
-  SCI_CHIPS.forEach((x) => toggleChip(x[0], () => sciFilters.includes(x[2]), (v) => { sciFilters = v ? sciFilters.concat(x[2]) : sciFilters.filter((k) => k !== x[2]); }));
+  // FC18 (18 Dec 2026): opposites replace each other - Venomous / Non-venomous, Poisonous / Non-poisonous - and Reproduction is
+  // one at a time (Lays eggs / Live young / Unknown describe one species each; the few that do both are under each).
+  // Venomous and Poisonous are NOT opposites: both can be on (snakes that are both).
+  toggleChip("chip-venom", () => venomousOnly, (v) => { venomousOnly = v; if (v) nonVenomousOnly = false; });
+  toggleChip("chip-nonvenom", () => nonVenomousOnly, (v) => { nonVenomousOnly = v; if (v) venomousOnly = false; });
+  SCI_CHIPS.forEach((x) => toggleChip(x[0], () => sciFilters.includes(x[2]), (v) => { sciFilters = v ? sciExcl(sciFilters.concat(x[2]), x[2]) : sciFilters.filter((k) => k !== x[2]); }));
   toggleChip("chip-constrictor", () => constrictorOnly, (v) => { constrictorOnly = v; if (v) nonConstrictorOnly = false; });
   toggleChip("chip-nonconstrictor", () => nonConstrictorOnly, (v) => { nonConstrictorOnly = v; if (v) constrictorOnly = false; });
   toggleChip("chip-invasive", () => invasiveOnly, (v) => { invasiveOnly = v; });
@@ -15427,8 +15450,8 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     show();
     // which section's habitats are on offer under the buttons
     const syncSubs = () => {
-      const on = sec.querySelector(":scope > .chip-row > .chip.active");
-      row.querySelectorAll(".hab-subs").forEach((d) => d.classList.toggle("on", !!on && d.dataset.of === on.dataset.habitat));
+      const on = [].map.call(sec.querySelectorAll(":scope > .chip-row > .chip.active"), (x) => x.dataset.habitat); // FC18: every picked section
+      row.querySelectorAll(".hab-subs").forEach((d) => d.classList.toggle("on", on.includes(d.dataset.of)));
       show();
     };
     new MutationObserver(syncSubs).observe(sec.firstChild, { subtree: true, attributes: true, attributeFilter: ["class"] });
@@ -15440,8 +15463,21 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
       if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
       e.preventDefault();
       const id = +c.dataset.habitat;
-      // a habitat inside the picked section: tapping it again goes back to the whole section
-      habitatFilters = habitatFilters[0] === id ? (c.dataset.of ? [+c.dataset.of] : []) : [id];
+      // FC18: several habitats and regions can be picked (any of them). A habitat inside a picked section replaces the whole
+      // section (it narrows it); tapping the last one again goes back to the whole section; tapping a section takes it and
+      // its habitats off.
+      const of = c.dataset.of ? +c.dataset.of : null;
+      if (of == null) {
+        const subs = (c.dataset.subs || "").split(",").filter(Boolean).map(Number);
+        const on = habitatFilters.includes(id) || subs.some((x) => habitatFilters.includes(x));
+        habitatFilters = on ? habitatFilters.filter((x) => x !== id && !subs.includes(x)) : habitatFilters.concat(id);
+      } else {
+        const par = row.querySelector('.hab-chip[data-habitat="' + of + '"]'), sibs = par && par.dataset.subs ? par.dataset.subs.split(",").map(Number) : [];
+        if (habitatFilters.includes(id)) {
+          habitatFilters = habitatFilters.filter((x) => x !== id);
+          if (!sibs.some((x) => habitatFilters.includes(x)) && !habitatFilters.includes(of)) habitatFilters.push(of);
+        } else habitatFilters = habitatFilters.filter((x) => x !== of).concat(id);
+      }
       refresh();
     };
     row.addEventListener("click", act); row.addEventListener("keydown", act);
@@ -24491,6 +24527,7 @@ window.SL_LIC = (function () {
       // which painted again 30 ms later, for ever (the page was re-styled ~30 times a second and scrolling stuttered)
       var nt = a.length + " selected";
       if (n.hidden !== !a.length) n.hidden = !a.length;
+      if (n.getAttribute("data-n") !== String(a.length)) n.setAttribute("data-n", a.length); // FC18: the number alone, for the desktop badge
       if (n.textContent !== nt) n.textContent = nt;
       all = all.concat(a);
     });
@@ -33096,7 +33133,7 @@ window.SL_welcome = function (u, back) {
   function ckParts(f) {
     var out = [], ck = window.SL_CK;
     if (f.query) out.push("“" + f.query + "”");
-    if (f.typeFilter && f.typeFilter !== "All") out.push(f.typeFilter);
+    if (f.typeFilter && f.typeFilter !== "All") String(f.typeFilter).split("|").forEach(function (x) { out.push(x); }); // FC18: several Types
     (f.familyFilters || []).forEach(function (x) { out.push(x); });
     (f.continentFilters || []).forEach(function (x) { out.push(x); });
     (f.countryFilters || []).forEach(function (x) { out.push(window.SL_DISPLAY_NAME ? window.SL_DISPLAY_NAME(x) : x); });
@@ -40560,12 +40597,13 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
   function chip(k, lab, n, on) { return '<span class="chip trait-chip' + (on ? " active" : "") + '" role="button" tabindex="0" aria-pressed="' + on + '" data-trait="' + k + '">' + lab.replace(/</g, "&lt;") + ' <b class="chip-n">' + n.toLocaleString() + "</b></span>"; }
   var lastHtml = "";
   function render() {
-    var on = window.SL_GET_TRAITS(), v = q.value.trim(), html = on.map(function (k) { return chip(k, label(k), count(k), true); }).join("");
+    // FC18: a picked "Try" characteristic is lit where it is - only picked ones that are not in "Try" come first
+    var on = window.SL_GET_TRAITS(), v = q.value.trim(), html = on.filter(function (k) { return v || !sec.open || TRY.indexOf(k) < 0; }).map(function (k) { return chip(k, label(k), count(k), true); }).join("");
     if (v) {
       var hits = window.SL_TRAITS(v).filter(function (h) { return on.indexOf(h.key) < 0; }).slice(0, 8);
       hits.forEach(function (h) { countMemo[h.key] = h.n; });
       html += hits.length ? hits.map(function (h) { return chip(h.key, h.label, h.n, false); }).join("") : '<p class="trait-none">No characteristic matches "' + v.replace(/</g, "&lt;") + '" - try a colour, stripes, rattle or horns.</p>';
-    } else if (sec.open) html += '<p class="trait-hint">Try:</p>' + TRY.filter(function (k) { return on.indexOf(k) < 0; }).map(function (k) { return chip(k, label(k), count(k), false); }).join("");
+    } else if (sec.open) html += '<p class="trait-hint">Try:</p>' + TRY.map(function (k) { return chip(k, label(k), count(k), on.indexOf(k) >= 0); }).join("");
     if (html !== lastHtml) { lastHtml = html; row.innerHTML = html; }
   }
   function toggle(k) { var on = window.SL_GET_TRAITS(), i = on.indexOf(k); if (i >= 0) on.splice(i, 1); else on.push(k); window.SL_SET_TRAITS(on); if (i < 0) { q.value = ""; } render(); }
@@ -45547,13 +45585,51 @@ html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
 </style>
 <!-- ==== mobile p18 (end) ==== -->
 
+<style id="sl-polish2-css">
+/* ==== P18 polish2 (18 Dec 2026) ====================================================================================
+   M18-TYPE: no text under 11.5 px in the map's toolbar, its hint, the country list, or the "Coming soon" badges.
+   Home row: "Snakes seen / Achievements / Share my sightings" is one tidy row on phones (it took two or three lines). */
+/* -- the map toolbar on a phone: icon over a word, 11.5 px (was 9.5-10 px). Seven tools at 11.5 px do not fit in one row
+      under ~420 px, so there they sit in a tidy grid of four columns (4 + 3) instead of one cramped row (or a lone
+      "Full screen" on its own row at 320 px). */
+@container (max-width: 700px) {
+  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 11.5px; letter-spacing: 0; }
+}
+@container (max-width: 420px) {
+  #mx-bar .mx-b:not(.mx-segb), #mx-bar .layers-wrap { flex: 1 1 calc(25% - 2px); }
+  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 11.5px; letter-spacing: 0; }
+}
+/* the map's hint: 11.5 px, and it may wrap instead of being cut off with "..." */
+.globe-stage.mx-on .globe-hint:not(.sg-hint) { font-size: 11.5px; white-space: normal; overflow: visible; text-overflow: clip; max-width: calc(100% - 24px); box-sizing: border-box; border-radius: 10px; line-height: 1.35; }
+.mt-n small { font-size: 11.5px; }
+/* "Coming soon" / "Soon" badges (SnakeList Plus) */
+.slp-badge, .sl-root .sl-header > .slp-card .slp-badge { font-size: 11.5px; }
+.slp-chip .slp-cs { font-size: 11.5px; }
+/* -- the home row on a phone: a small "SEEN / 0 of 4,098" stat, then the two buttons (42 px tall), all on one line -- */
+@media (max-width: 440px) {
+  #sl-achrow { gap: 8px; flex-wrap: wrap; }
+  #sl-achrow .sl-seen { flex: 1 1 auto; flex-basis: auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; line-height: 1.2; }
+  #sl-achrow .sl-seen-l { grid-column: 1 / -1; font: 600 11.5px/1.25 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+  #sl-achrow .sl-seen-lx { display: none; }
+  #sl-achrow .sl-seen-of { white-space: nowrap; font-size: 13px; margin-left: .3em; }
+  #sl-achrow .sl-ach-btn { flex: none; min-height: 42px; padding: 0 12px 0 10px; justify-content: center; }
+  #sl-share-sightings .sl-shr-x { display: none; }
+}
+/* the narrowest phones (320 px): Share keeps only its icon (its name stays for screen readers) */
+@media (max-width: 350px) {
+  #sl-share-sightings { width: 42px; padding: 0; }
+  #sl-share-sightings .sl-shr-w { display: none; }
+}
+/* ==== /P18 polish2 ==== */
+</style>
+
 <style id="sl-fstyle-css">
 /* ==== v7.05 FILTER DESIGN B "MODERN WILDLIFE" (everyone's filter look since 13 Dec 2026) ====================
    Generated by tools/filter_style_options.py (edit that, then run it). Every rule is scoped by html[data-sl-fstyle],
    which sl-fstyle-early sets to "b" before anything is drawn.
    !important is used on purpose: the older filter rules use :not(#id) chains for weight; these rules must win.
    Selection = solid fill + weight (no tick, no extra ring after a click). ==== */
-html[data-sl-fstyle="b"] { --hl-ocean:#1f5fbf; --hd-ocean:#93bcff; --hl-sky:#076c9f; --hd-sky:#80cdf5; --hl-purple:#6b40c2; --hd-purple:#c7adff; --hl-coral:#bd3e2d; --hd-coral:#ffab99; --hl-gold:#8f5d00; --hd-gold:#ffd273; --hl-green:#11793c; --hd-green:#74e2a0; --hl-teal:#0a7279; --hd-teal:#6fdbe1; --hl-rose:#b02f69; --hd-rose:#ffa3cc; --hl-olive:#5a6c12; --hd-olive:#d0e47f; --hl-slate:#4a5568; --hd-slate:#c8ced9; --hl-emerald:#047857; --hd-emerald:#62d6a8; --hl-sage:#4a6b59; --hd-sage:#b0cdb9; }
+html[data-sl-fstyle="b"] { --hl-ocean:#3d6680; --hd-ocean:#abc4d4; --hl-sky:#4a7682; --hd-sky:#b2cbd1; --hl-purple:#6a4c66; --hd-purple:#cdb7ca; --hl-coral:#a1452f; --hd-coral:#e4b4a5; --hl-gold:#85661f; --hd-gold:#d9c590; --hl-green:#2f6c44; --hd-green:#a8cfb2; --hl-teal:#2f6a64; --hd-teal:#a7cdc8; --hl-rose:#97504d; --hd-rose:#dfb8b4; --hl-olive:#5c6829; --hd-olive:#cad19e; --hl-slate:#4e595e; --hd-slate:#c3cacc; --hl-emerald:#2a6950; --hd-emerald:#a2cdbb; --hl-sage:#4d6d59; --hd-sage:#b8cebf; }
 html[data-sl-fstyle="b"] #fsecs #chip-venom { --vl: var(--hl-coral); --vd: var(--hd-coral); }
 html[data-sl-fstyle="b"] #fsecs #chip-nonvenom { --vl: var(--hl-green); --vd: var(--hd-green); }
 html[data-sl-fstyle="b"] #fsecs #chip-constrictor { --vl: var(--hl-ocean); --vd: var(--hd-ocean); }
@@ -45621,16 +45697,16 @@ html[data-sl-fstyle="b"] #habitat-chips :is(.chip[data-habitat="285"], .chip[dat
 html[data-sl-fstyle="b"] #habitat-chips :is(.chip[data-habitat="286"], .chip[data-of="286"], .chip[data-habitat="293"], .chip[data-of="293"]) { --vl: var(--hl-sky); --vd: var(--hd-sky); }
 html[data-sl-fstyle="b"] #habitat-chips :is(.chip[data-habitat="287"], .chip[data-of="287"]) { --vl: var(--hl-purple); --vd: var(--hd-purple); }
 html[data-sl-fstyle="b"] #habitat-chips :is(.chip[data-habitat="289"], .chip[data-of="289"], .chip[data-habitat="292"], .chip[data-of="292"], .chip[data-habitat="298"], .chip[data-of="298"]) { --vl: var(--hl-rose); --vd: var(--hd-rose); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="family"] { --sl: #2e5f43; --sd: #a6cdb2; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="location"] { --sl: #3a5f86; --sd: #a9c1de; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="habitats"] { --sl: #5d6b2c; --sd: #c6cf98; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="traits"] { --sl: #2f6c70; --sd: #9ccbcb; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="venom"] { --sl: #7d3a5a; --sd: #dcaac2; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="danger"] { --sl: #a04a2c; --sd: #e2b3a1; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="repro"] { --sl: #87631c; --sd: #d8c294; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="other"] { --sl: #545e69; --sd: #c3c9d0; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="cons"] { --sl: #17704f; --sd: #93d3b4; }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="mine"] { --sl: #5e4b82; --sd: #c5b8de; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="family"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="location"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="habitats"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="traits"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="venom"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="danger"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="repro"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="other"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="cons"] { --sl: #355f45; --sd: #b3cfba; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="mine"] { --sl: #355f45; --sd: #b3cfba; }
 html[data-sl-fstyle] #fsecs .chip[data-cons="LC"] { --vl: #2e7d32; --vd: #7fd38a; }
 html[data-sl-fstyle] #fsecs .chip[data-cons="NT"] { --vl: #5f7a00; --vd: #c8de5a; }
 html[data-sl-fstyle] #fsecs .chip[data-cons="VU"] { --vl: #8a6d00; --vd: #f2d43a; }
@@ -45640,29 +45716,49 @@ html[data-sl-fstyle] #fsecs .chip[data-cons="EW"] { --vl: #6b2f5a; --vd: #d9a0c8
 html[data-sl-fstyle] #fsecs .chip[data-cons="EX"] { --vl: #2b2b2b; --vd: #c2c6ca; }
 html[data-sl-fstyle] #fsecs .chip[data-cons="DD"] { --vl: #5f6160; --vd: #cfd1c9; }
 html[data-sl-fstyle] #fsecs .chip[data-cons="NONE"] { --vl: #5f6160; --vd: #cfd1c9; }
-html[data-sl-fstyle] #fsecs { --fs-surf: #fbfcf8; --fs-ink: #18261e; --fs-mut: #52604f; --fs-line: #d9e2d3; --fs-panel: #f3f6ef; --fs-focus: #0b5cad; }
-html[data-sl-theme="dark"][data-sl-fstyle] #fsecs { --fs-surf: #17392a; --fs-ink: #eef4ef; --fs-mut: #b6c4b9; --fs-line: #3b5446; --fs-panel: rgba(0,0,0,.2); --fs-focus: #8cc4ff; }
+html[data-sl-fstyle] {
+  --fc-surface: #fbfcf8; --fc-panel: #f3f5ee; --fc-ink: #1d2a22; --fc-ink-mut: #5a6659; --fc-line: #d8dfd2; --fc-focus: #2f5d43;
+  --fc-accent: #355f45; --fc-accent-ink: #f8f7f0; --fc-tile: #edf1e7; --fc-tile-line: #d6dece; --fc-icon: #355f45; --fc-open: #eaf0e5;
+  --fc-opt-bg: #f6f5ee; --fc-opt-line: #d9dccf; --fc-opt-ink: #3e4a40;
+  --fc-chip-on-bg: #e3ebdf; --fc-chip-on-line: #a9bfa9; --fc-chip-on-ink: #1f3d2b;
+  --fc-veil: rgba(16,20,17,.5); --fc-veil-on: rgba(10,14,11,.38); --fc-photo-edge: rgba(250,248,238,.95);
+  --fc-ph-veil: rgba(238,242,233,.8); --fc-ph-ink: #1d2a22; --fc-ph-ink-mut: #4b5a4d; --fc-ph-line: #cfd8c9; --fc-ph-ring: #2f5d43;
+  --fc-ph-rest: grayscale(.85); --fc-ph-hover: grayscale(.4);
+  --fc-f-rest: saturate(.2); --fc-f-hover: saturate(.7); --fc-f-on: none; --fc-dur: .18s;
+}
+html[data-sl-theme="dark"][data-sl-fstyle] {
+  --fc-surface: #17392a; --fc-panel: rgba(0,0,0,.2); --fc-ink: #eef4ef; --fc-ink-mut: #b6c4b9; --fc-line: #3b5446; --fc-focus: #b3cfba;
+  --fc-accent: #b3cfba; --fc-accent-ink: #10241a; --fc-tile: #12301f; --fc-tile-line: #2d4a3a; --fc-icon: #b8d2bf; --fc-open: #1d4130;
+  --fc-opt-bg: rgba(0,0,0,.2); --fc-opt-line: rgba(255,255,255,.16); --fc-opt-ink: #e8efe9;
+  --fc-chip-on-bg: #24493a; --fc-chip-on-line: #4f7562; --fc-chip-on-ink: #e6efe8;
+  --fc-veil: rgba(6,12,9,.56); --fc-veil-on: rgba(6,12,9,.4); --fc-photo-edge: rgba(240,244,236,.9);
+  --fc-ph-veil: rgba(34,62,48,.8); --fc-ph-ink: #e8efe9; --fc-ph-ink-mut: #c3cfc6; --fc-ph-line: rgba(255,255,255,.14); --fc-ph-ring: #b3cfba;
+}
+@media (prefers-reduced-motion: reduce) { html[data-sl-fstyle] { --fc-dur: 0s; } }
+html[data-sl-fstyle] #fsecs { --fs-surf: var(--fc-surface); --fs-ink: var(--fc-ink); --fs-mut: var(--fc-ink-mut); --fs-line: var(--fc-line); --fs-panel: var(--fc-panel); --fs-focus: var(--fc-focus); }
 html[data-sl-fstyle] #fsecs .chip, html[data-sl-fstyle] #fsecs .fsec { --v: var(--vl, #4a6b59); --s: var(--sl, #4a6b59); --on: #ffffff; }
 html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .chip, html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .fsec { --v: var(--vd, #b0cdb9); --s: var(--sd, #b0cdb9); --on: #0d1711; }
 html[data-sl-fstyle] #fsecs .chip { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
   min-height: 36px !important; height: auto !important; padding: 0 13px !important; margin: 0 !important; box-sizing: border-box !important;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; font-size: 13.5px !important; font-weight: 550 !important;
   line-height: 1.2 !important; letter-spacing: .003em !important; text-shadow: none !important; vertical-align: middle !important;
-  border-width: 1px !important; border-style: solid !important; opacity: 1 !important; filter: none !important; transform: none;
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+  border-width: 1px !important; border-style: solid !important; opacity: 1 !important; transform: none !important;
+  filter: none !important;
+  transition: background-color var(--fc-dur) ease, border-color var(--fc-dur) ease, color var(--fc-dur) ease, box-shadow var(--fc-dur) ease, filter var(--fc-dur) ease !important;
   cursor: pointer; -webkit-tap-highlight-color: transparent; }
 html[data-sl-fstyle] #fsecs .chip .chip-n { font-family: inherit !important; font-variant-numeric: tabular-nums; font-size: 11.5px !important; font-weight: 500 !important;
   letter-spacing: 0 !important; opacity: 1 !important; margin: 0 0 0 1px !important; line-height: 1 !important; }
 html[data-sl-fstyle] #fsecs .chip .chip-label { line-height: inherit !important; }
 html[data-sl-fstyle] #fsecs .chip::before { content: none !important; }
 html[data-sl-fstyle] #fsecs .chip::after { display: none; }
-html[data-sl-fstyle] #fsecs .chip.active { font-weight: 700 !important; }
+/* FC18: muted at rest = a text option's dot or pattern preview is greyed (its pill is already quiet cream); picked = the natural
+   colours; the same weight in both states, so nothing changes size */
+html[data-sl-fstyle] #fsecs .chip:not(.active)::before { filter: var(--fc-f-rest); transition: filter var(--fc-dur) ease; }
+@media (hover: hover) { html[data-sl-fstyle] #fsecs .chip:not(.active):hover::before { filter: var(--fc-f-hover); } }
 html[data-sl-fstyle] #fsecs .chip:is(#chip-dg-low, #chip-dg-injury, #chip-dg-medical, #chip-dg-unknown), html[data-sl-fstyle] #fsecs .chip:is(#chip-dg-low, #chip-dg-injury, #chip-dg-medical, #chip-dg-unknown).active { font-weight: 620 !important; } /* v7.06 pages2: picked = colour fill + border only, the same weight, so the button never changes size */
-@media (hover: hover) { html[data-sl-fstyle] #fsecs .chip:not(.active):hover { transform: translateY(-1px); } }
-html[data-sl-fstyle] #fsecs .chip:active { transform: translateY(0) scale(.97) !important; }
 html[data-sl-fstyle] #fsecs .chip:focus { outline: none !important; }
-html[data-sl-fstyle] #fsecs .chip:focus-visible { outline: 2.5px solid var(--fs-focus) !important; outline-offset: 2px !important; }
-html[data-sl-fstyle] #fsecs .chip.sl-chip-zero:not(.active), html[data-sl-fstyle] #fsecs .chip.nf-wait:not(.active), html[data-sl-fstyle] #fsecs .chip[aria-disabled="true"] { opacity: .5 !important; }
+html[data-sl-fstyle] #fsecs .chip:focus-visible { outline: 2px solid var(--fc-focus) !important; outline-offset: 2px !important; filter: none !important; }
+html[data-sl-fstyle] #fsecs .chip.sl-chip-zero:not(.active), html[data-sl-fstyle] #fsecs .chip.nf-wait:not(.active), html[data-sl-fstyle] #fsecs .chip[aria-disabled="true"] { opacity: .5 !important; } /* disabled: faded, the only faded state */
 html[data-sl-fstyle] #fsecs .chip-row { gap: 8px !important; align-items: center; }
 
 html[data-sl-fstyle] #fsecs .chip:is([data-cons], .trait-chip[data-trait="black"], .trait-chip[data-trait="green"], .trait-chip[data-trait="red"])::before {
@@ -45670,44 +45766,58 @@ html[data-sl-fstyle] #fsecs .chip:is([data-cons], .trait-chip[data-trait="black"
   box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
 html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .chip:is([data-cons], .trait-chip[data-trait="black"], .trait-chip[data-trait="green"], .trait-chip[data-trait="red"])::before { box-shadow: 0 0 0 1.5px rgba(0,0,0,.45); }
 html[data-sl-fstyle] #fsecs .trait-chip[data-trait="black"] { --dot: #1c1c1c; }
+/* FC18: a colour characteristic, picked, is filled with that real colour (both themes, cream text) */
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="black"] { --v: #2c2f2b !important; --on: #f6f4ec !important; }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="green"] { --v: #3d7a46 !important; --on: #f6f4ec !important; }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="red"] { --v: #a63b2d !important; --on: #f6f4ec !important; }
+html[data-sl-fstyle] #fsecs .trait-chip:is([data-trait="brown"], [data-trait="grey"], [data-trait="yellow"], [data-trait="orange"], [data-trait="blue"], [data-trait="white"], [data-trait="purple"])::before {
+  content: "" !important; width: 9px; height: 9px; border-radius: 50%; flex: none; margin: 0 !important; background: var(--dot); box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="brown"] { --dot: #7a5534; } html[data-sl-fstyle] #fsecs .trait-chip[data-trait="grey"] { --dot: #8a8d88; }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="yellow"] { --dot: #d4b23c; } html[data-sl-fstyle] #fsecs .trait-chip[data-trait="orange"] { --dot: #c9722e; }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="blue"] { --dot: #3f6f9e; } html[data-sl-fstyle] #fsecs .trait-chip[data-trait="white"] { --dot: #f2f0e8; } html[data-sl-fstyle] #fsecs .trait-chip[data-trait="purple"] { --dot: #7a4f86; }
+/* FC18: a pattern characteristic shows a small preview of the real pattern (greyed at rest, its natural browns when picked) */
+html[data-sl-fstyle] #fsecs .trait-chip:is([data-trait="striped"], [data-trait="banded"], [data-trait="spotted"], [data-trait="blotched"], [data-trait="checkered"], [data-trait="zigzag"])::before {
+  content: "" !important; width: 18px; height: 12px; border-radius: 4px; flex: none; margin: 0 !important; box-shadow: 0 0 0 1px rgba(0,0,0,.18); background: var(--pat); }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="striped"] { --pat: repeating-linear-gradient(0deg, #5b4a2e 0 2px, #d8c79c 2px 4px); }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="banded"] { --pat: repeating-linear-gradient(90deg, #2f2a22 0 3px, #d9c9a0 3px 6px); }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="spotted"] { --pat: radial-gradient(circle at 3px 3px, #3b3125 1.6px, transparent 2px) 0 0 / 6px 6px, #cdbb8e; }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="blotched"] { --pat: radial-gradient(ellipse 4px 3px at 4px 6px, #4d3b25 90%, transparent) 0 0 / 9px 12px, #c9b588; }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="checkered"] { --pat: repeating-conic-gradient(#3a3226 0 25%, #d6c59a 0 50%) 0 0 / 6px 6px; }
+html[data-sl-fstyle] #fsecs .trait-chip[data-trait="zigzag"] { --pat: linear-gradient(135deg, #cdbb8e 25%, transparent 25%) -3px 0 / 6px 6px, linear-gradient(225deg, #cdbb8e 25%, transparent 25%) -3px 0 / 6px 6px, #3d3328; }
 html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .trait-chip[data-trait="black"] { --dot: #0a0a0a; }
 html[data-sl-fstyle] #fsecs .trait-chip[data-trait="green"] { --dot: #2f9a4c; }
 html[data-sl-fstyle] #fsecs .trait-chip[data-trait="red"] { --dot: #cf3a2c; }
 html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .chip[data-cons="EX"] { --cc: #0a0a0a; }
 html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .chip[data-cons="EW"] { --cc: #a0558a; }
 
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) { color: #fff !important; border-color: rgba(255,255,255,.22) !important; font-weight: 600 !important;
-  box-shadow: inset 0 0 0 300px rgba(7,16,11,.52) !important; text-shadow: 0 1px 2px rgba(0,0,0,.55) !important; position: relative; overflow: hidden; }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) .chip-n { color: rgba(255,255,255,.86) !important; }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) .chip-pic-btn { color: #fff !important; }
-@media (hover: hover) { html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]):not(.active):hover { box-shadow: inset 0 0 0 300px color-mix(in srgb, var(--vl) 55%, rgba(7,16,11,.6)) !important;
-  border-color: rgba(255,255,255,.5) !important; } }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]).active { box-shadow: inset 0 0 0 300px color-mix(in srgb, var(--vl) 86%, transparent) !important; font-weight: 750 !important;
-  border-color: color-mix(in srgb, var(--vl) 70%, #fff) !important; }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]).active .chip-n { color: #fff !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) { font-weight: 600 !important; position: relative; overflow: hidden; border-color: var(--fc-ph-line) !important;
+  color: var(--fc-ph-ink) !important; text-shadow: none !important; box-shadow: inset 0 0 0 300px var(--fc-ph-veil) !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) .chip-n { color: var(--fc-ph-ink-mut) !important; text-shadow: none !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) .chip-pic-btn { color: inherit !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]):not(.active) { filter: var(--fc-ph-rest) !important; }
+@media (hover: hover) { html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]):not(.active):hover { filter: var(--fc-ph-hover) !important; border-color: var(--fc-ph-ring) !important; } }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]).active { filter: none !important; color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 6px rgba(0,0,0,.35) !important;
+  border-color: var(--fc-ph-ring) !important;
+  box-shadow: inset 0 0 0 1px var(--fc-ph-ring), inset 0 0 0 2.5px var(--fc-photo-edge), inset 0 0 0 300px var(--fc-veil-on) !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]).active .chip-n { color: rgba(255,255,255,.92) !important; text-shadow: inherit !important; }
 
 html[data-sl-fstyle="b"] #fsecs .chip { border-radius: 999px !important; }
-html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]) { background: color-mix(in srgb, var(--v) 9%, #fff) !important; border-color: color-mix(in srgb, var(--v) 24%, #fff) !important;
-  color: color-mix(in srgb, var(--v) 82%, #000) !important; box-shadow: none !important; }
-html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]) .chip-n { color: color-mix(in srgb, var(--v) 62%, #3a3a3a) !important; }
-@media (hover: hover) { html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]):not(.active):hover { background: color-mix(in srgb, var(--v) 16%, #fff) !important;
-  border-color: color-mix(in srgb, var(--v) 45%, #fff) !important; } }
-html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important;
-  box-shadow: 0 4px 14px -5px color-mix(in srgb, var(--v) 85%, transparent) !important; }
-html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active .chip-n { color: var(--on) !important; opacity: 1 !important; }
-@media (hover: hover) { html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active:hover { background: color-mix(in srgb, var(--v) 88%, #000) !important; } }
-html[data-sl-theme="dark"][data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]) { background: color-mix(in srgb, var(--v) 10%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--v) 30%, var(--fs-surf)) !important;
-  color: color-mix(in srgb, var(--v) 78%, #fff) !important; }
-html[data-sl-theme="dark"][data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]) .chip-n { color: color-mix(in srgb, var(--v) 78%, #fff) !important; }
-@media (hover: hover) { html[data-sl-theme="dark"][data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]):not(.active):hover { background: color-mix(in srgb, var(--v) 15%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--v) 55%, var(--fs-surf)) !important; } }
-html[data-sl-theme="dark"][data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active { background: var(--v) !important; color: var(--on) !important; box-shadow: 0 0 0 0 transparent, 0 4px 16px -6px color-mix(in srgb, var(--v) 70%, transparent) !important; }
-html[data-sl-theme="dark"][data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active .chip-n { color: var(--on) !important; opacity: 1 !important; }
-@media (hover: hover) { html[data-sl-theme="dark"][data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active:hover { background: color-mix(in srgb, var(--v) 86%, #fff) !important; } }
+html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]) { background: var(--fc-opt-bg) !important; border-color: var(--fc-opt-line) !important;
+  color: color-mix(in srgb, var(--v) 45%, var(--fc-opt-ink)) !important; box-shadow: none !important; }
+html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]) .chip-n { color: var(--fc-ink-mut) !important; }
+@media (hover: hover) { html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]):not(.active):hover { border-color: color-mix(in srgb, var(--v) 45%, var(--fc-opt-line)) !important; } }
+html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important; box-shadow: none !important; }
+html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active .chip-n { color: var(--on) !important; opacity: .85 !important; }
+@media (hover: hover) { html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]).active:hover { background: color-mix(in srgb, var(--v) 90%, var(--fc-ink)) !important; } }
 
 html[data-sl-theme="dark"][data-sl-fstyle] body #fsecs .chip.active .chip-n { color: var(--on) !important; opacity: 1 !important; }
 html[data-sl-fstyle] body #fsecs .chip.active .chip-n { color: var(--on) !important; opacity: 1 !important; }
 html[data-sl-fstyle] #fsecs .chip[data-cons].active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important; }
-html[data-sl-fstyle] #fsecs .chip:is([data-cons], .trait-chip).active::before { background: currentColor !important; box-shadow: none !important; opacity: .9; }
+html[data-sl-fstyle] #fsecs .chip[data-cons].active::before { background: currentColor !important; box-shadow: none !important; opacity: .9; }
+html[data-sl-fstyle] #fsecs .trait-chip.active::before { box-shadow: 0 0 0 1.5px rgba(246,244,236,.9) !important; }
+html[data-sl-fstyle] #fsecs .trait-chip.active:is([data-trait="black"], [data-trait="green"], [data-trait="red"])::before { background: var(--on) !important; }
+html[data-sl-fstyle] #fsecs .trait-chip:not(.active):is([data-trait="black"], [data-trait="green"], [data-trait="red"]) { color: var(--fc-opt-ink) !important; }
+html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .trait-chip.active:is([data-trait="black"], [data-trait="green"], [data-trait="red"]) { border-color: rgba(246,244,236,.75) !important; }
 html[data-sl-fstyle] #fsecs .fsec > summary { gap: 10px; }
 html[data-sl-fstyle] #fsecs .fsec > summary::before { content: ""; width: 26px; height: 26px; flex: none; border-radius: 8px;
   background: color-mix(in srgb, var(--s) 14%, var(--fs-surf)) var(--fs-ico-bg, none); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 22%, transparent); order: -1; position: relative; }
@@ -45738,16 +45848,16 @@ html[data-sl-fstyle] #fsecs .ml-tools button { min-height: 34px !important; padd
 html[data-sl-fstyle] #fsecs .ml-tools button[aria-pressed="true"] { background: color-mix(in srgb, var(--s) 14%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--s) 55%, var(--fs-surf)) !important; }
 html[data-sl-fstyle] #fsecs .ml-tools button:focus-visible { outline: 2.5px solid var(--fs-focus) !important; outline-offset: 2px !important; }
 
-html[data-sl-fstyle] #fsecs .fsec[data-sec="family"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13h3M6 7v12M6 7h5M6 19h11.2M11 4v6M11 4h6.2M11 10h6.2'/%3E%3Ccircle cx='19' cy='4' r='1.8'/%3E%3Ccircle cx='19' cy='10' r='1.8'/%3E%3Ccircle cx='19' cy='19' r='1.8'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="location"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21.5s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10.5' r='2.4'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="habitats"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 20.5 8.5 12l3.4 4.8M10 20.5l5-6.6 6.5 6.6M2.5 20.5h19'/%3E%3Cpath d='M13 10.5c0-4.6 3-7.3 8-7.5 0 4.8-3 7.5-8 7.5zM13 10.5l4-4'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="traits"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Cpath d='M12 7.8c-1.4 1.2-1.4 7.2 0 8.4 1.4-1.2 1.4-7.2 0-8.4z'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="venom"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.5c2.4 1.9 5 2.8 8 2.8s5.6-.9 8-2.8'/%3E%3Cpath d='M7.5 6.4c.2 2.9.9 5.3 2 7.3.6-2 .9-4.2.9-6.5M16.5 6.4c-.2 2.9-.9 5.3-2 7.3-.6-2-.9-4.2-.9-6.5'/%3E%3Cpath d='M14.5 16c-1.1 1.4-1.8 2.4-1.8 3.3a1.8 1.8 0 0 0 3.6 0c0-.9-.7-1.9-1.8-3.3z'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="danger"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9.5v4.5M12 17.2v.01'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="repro"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3.8 0 6.8 5.6 6.8 10.4a6.8 6.8 0 0 1-13.6 0C5.2 8.6 8.2 3 12 3z'/%3E%3Cpath d='M7.4 12.4l2.3 1.9 2.3-2.5 2.3 2.5 2.3-1.9'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="other"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h8.5M16.5 6.5H20M4 12h2.5M10.5 12H20M4 17.5h10M18 17.5h2'/%3E%3Ccircle cx='14.5' cy='6.5' r='2'/%3E%3Ccircle cx='8.5' cy='12' r='2'/%3E%3Ccircle cx='16' cy='17.5' r='2'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="cons"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8 19.5 6v5.4c0 4.6-3.2 8.4-7.5 9.8-4.3-1.4-7.5-5.2-7.5-9.8V6z'/%3E%3Cpath d='M8.3 15.7c0-4.6 2.8-7.2 7.4-7.4 0 4.7-2.8 7.4-7.4 7.4zM8.3 15.7l3.7-3.7'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="mine"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h11a1 1 0 0 1 1 1v16.5l-6.5-4.4-6.5 4.4V4.5a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="family"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='5' rx='1.2'/%3E%3Crect x='3' y='16' width='6' height='5' rx='1.2'/%3E%3Crect x='15' y='16' width='6' height='5' rx='1.2'/%3E%3Cpath d='M12 8v4M6 16v-2.5A1.5 1.5 0 0 1 7.5 12h9a1.5 1.5 0 0 1 1.5 1.5V16'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="location"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="habitats"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 20 7-11.5 4.2 6.8M11.2 20l5.3-8.2 5 8.2M2.5 20h19'/%3E%3Ccircle cx='17' cy='5.5' r='2'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="traits"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 0 0 0 18c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z'/%3E%3Ccircle cx='7.6' cy='11.4' r='.9'/%3E%3Ccircle cx='9.8' cy='7.4' r='.9'/%3E%3Ccircle cx='14.4' cy='7.4' r='.9'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="venom"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.2s-6 6.5-6 10.8a6 6 0 0 0 12 0c0-4.3-6-10.8-6-10.8z'/%3E%3Cpath d='M9.3 14.6a2.8 2.8 0 0 0 2.2 2.6'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="danger"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9.5v4.5M12 17.2v.01'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="repro"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.2c-2.9 0-5.5 5.2-5.5 9.6a5.5 5.5 0 0 0 11 0c0-4.4-2.6-9.6-5.5-9.6z'/%3E%3Cpath d='M18.4 10.6c-1.5 0-2.7 2.5-2.7 4.6a2.7 2.7 0 0 0 5.4 0c0-2.1-1.2-4.6-2.7-4.6z'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="other"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h8.5M16.5 6.5H20M4 12h2.5M10.5 12H20M4 17.5h10M18 17.5h2'/%3E%3Ccircle cx='14.5' cy='6.5' r='2'/%3E%3Ccircle cx='8.5' cy='12' r='2'/%3E%3Ccircle cx='16' cy='17.5' r='2'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="cons"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z'/%3E%3Cpath d='M2 21c0-3 1.9-5.4 5.2-6.1C9.6 14.4 12 13 13 12'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="mine"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h11a1 1 0 0 1 1 1v16.5l-6.5-4.4-6.5 4.4V4.5a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
 @media (max-width: 900px) {
   html[data-sl-fstyle].sl-fs-mode #fsecs .chip { min-height: 40px !important; font-size: 14px !important; }
   html[data-sl-fstyle].sl-fs-mode #fsecs .chip-row { gap: 8px !important; }
@@ -45769,32 +45879,40 @@ html[data-sl-fstyle] #fsecs .fsec[data-sec="mine"] { --fs-ico: url("data:image/s
 
 html[data-sl-fstyle] .fbar-pill { border-radius: 10px !important; min-height: 34px !important; background: var(--fs-pill-bg, #e3efe6) !important; border: 1px solid var(--fs-pill-line, #9cc5aa) !important;
   color: var(--fs-pill-ink, #14432b) !important; font-weight: 650 !important; }
-html[data-sl-fstyle="b"] .fbar-pill { border-radius: 999px !important; --fs-pill-bg: #e6eefc; --fs-pill-line: #a9c2ee; --fs-pill-ink: #173f80; }
-html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a40; --fs-pill-line: #3d5a8a; --fs-pill-ink: #d3e2ff; }
+html[data-sl-fstyle="b"] .fbar-pill { border-radius: 999px !important; --fs-pill-bg: var(--fc-chip-on-bg); --fs-pill-line: var(--fc-chip-on-line); --fs-pill-ink: var(--fc-chip-on-ink); }
+/* FC18: one picked filter = one pill with an x - its x is the remove target (sage, like the rest of the filters) */
+html[data-sl-fstyle] .fbar-pill i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; margin-right: -4px; opacity: 1 !important; font-size: 14px !important; color: var(--fc-ink-mut); }
+@media (hover: hover) { html[data-sl-fstyle] .fbar-pill:hover i { background: color-mix(in srgb, var(--fc-ink) 10%, transparent); color: var(--fc-ink); } }
+html[data-sl-fstyle] .fbar-pill:focus-visible { outline: 2px solid var(--fc-focus) !important; outline-offset: 2px; }
 
 /* ==== P17 big filter buttons (P18, 18 Dec 2026: calm palette - docs/quality/filters2-p18.md) ==== */
 /* P18: Eduardo: "STOP USING NEON-LOOKING COLORS FOR THESE BUTTONS... Do not use a huge fluorescent icon background."
    At rest a big button is the plain filter surface with a hairline; its colour lives in a soft tinted tile holding a deep line
    icon (pastel line icon at night). Hover warms the border; open = a calm tint of its colour + a coloured border (same size,
    same weight, no tick); a section with filters on keeps a coloured border + its quiet "N selected" badge. */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: var(--fs-surf) !important;
-  border-color: color-mix(in srgb, var(--s) 16%, var(--fs-line)) !important; }
-@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: color-mix(in srgb, var(--s) 5%, var(--fs-surf)) !important;
-  border-color: color-mix(in srgb, var(--s) 50%, var(--fs-surf)) !important; } }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--s) 70%, var(--fs-surf)) !important; }
-/* the open one: a calm tint of its colour, the same size and weight as at rest (v7.06 made it bold, so the row moved by 1-2px) */
-html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 14%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--s) 65%, var(--fs-surf)) !important; }
-html[data-sl-theme="dark"][data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 20%, var(--fs-surf)) !important; }
+/* FC18 (18 Dec 2026): Eduardo: "CLASSIC, BASIC, NATURAL, ELEGANT AND PROFESSIONAL". All ten big buttons are one family now:
+   the filter surface with a neutral hairline, a small cream/sage tile (never brighter than the button) with a forest line icon
+   (sage at night). Hover = a forest hairline; open = a soft sage fill + forest hairline; filters on = forest hairline + badge.
+   Same size and weight in every state, no tick, no glow, no extra border. */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: var(--fc-surface) !important; border-color: var(--fc-line) !important; }
+@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: var(--fc-surface) !important;
+  border-color: color-mix(in srgb, var(--fc-accent) 55%, var(--fc-surface)) !important; } }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--fc-accent) 75%, var(--fc-surface)) !important; }
+html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: var(--fc-open) !important; border-color: color-mix(in srgb, var(--fc-accent) 70%, var(--fc-surface)) !important; }
 html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !important; }
-html[data-sl-fstyle] #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--s) 13%, var(--fs-surf)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 18%, transparent) !important; }
-html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .fsec > summary::before { background: color-mix(in srgb, var(--s) 17%, var(--fs-surf)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 22%, transparent) !important; }
-html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary::before { background: color-mix(in srgb, var(--s) 22%, var(--fs-surf)) !important; }
-html[data-sl-fstyle] #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--s) !important; }
-html[data-sl-fstyle] #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--s) !important; color: var(--on) !important; }
-html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .fsec > summary .fsec-n:not([hidden]) { background: color-mix(in srgb, var(--s) 24%, var(--fs-surf)) !important; color: var(--s) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 40%, transparent); }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: color-mix(in srgb, var(--s) 60%, var(--fs-mut)); opacity: .9; }
+html[data-sl-fstyle] #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 8px; background: var(--fc-tile) !important; box-shadow: inset 0 0 0 1px var(--fc-tile-line) !important; }
+html[data-sl-fstyle] #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--fc-icon) !important; }
+html[data-sl-fstyle] #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--fc-accent) !important; color: var(--fc-accent-ink) !important; box-shadow: none !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: var(--fc-ink-mut); opacity: .9; }
+/* FC18: on the desktop row the "N selected" count is a small badge on the icon tile's corner - it no longer widens the button,
+   so picking the first filter of a section never pushes the buttons after it sideways (screen readers still hear "N selected") */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary { position: relative; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden]) { position: absolute !important; left: 38px; top: -5px;
+  min-width: 18px; min-height: 18px !important; height: 18px; padding: 0 5px !important; box-sizing: border-box; justify-content: center; margin: 0 !important;
+  font-size: 0 !important; line-height: 0 !important; box-shadow: 0 0 0 1.5px var(--fc-surface) !important; pointer-events: none; z-index: 1; }
+/* (the open button's copy sits on the sage "open" fill: its ring takes that colour) */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fghost > summary .fsec-n:not([hidden]) { box-shadow: 0 0 0 1.5px var(--fc-open) !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden])::after { content: attr(data-n); font: 700 11px/1 Inter, system-ui, sans-serif; }
 @keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
@@ -45846,43 +45964,6 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
 #sl-fprev .sl-fp-m b { font-weight: 600; color: var(--p-ink); }
 
 </style>
-<style id="sl-polish2-css">
-/* ==== P18 polish2 (18 Dec 2026) ====================================================================================
-   M18-TYPE: no text under 11.5 px in the map's toolbar, its hint, the country list, or the "Coming soon" badges.
-   Home row: "Snakes seen / Achievements / Share my sightings" is one tidy row on phones (it took two or three lines). */
-/* -- the map toolbar on a phone: icon over a word, 11.5 px (was 9.5-10 px). Seven tools at 11.5 px do not fit in one row
-      under ~420 px, so there they sit in a tidy grid of four columns (4 + 3) instead of one cramped row (or a lone
-      "Full screen" on its own row at 320 px). */
-@container (max-width: 700px) {
-  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 11.5px; letter-spacing: 0; }
-}
-@container (max-width: 420px) {
-  #mx-bar .mx-b:not(.mx-segb), #mx-bar .layers-wrap { flex: 1 1 calc(25% - 2px); }
-  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 11.5px; letter-spacing: 0; }
-}
-/* the map's hint: 11.5 px, and it may wrap instead of being cut off with "..." */
-.globe-stage.mx-on .globe-hint:not(.sg-hint) { font-size: 11.5px; white-space: normal; overflow: visible; text-overflow: clip; max-width: calc(100% - 24px); box-sizing: border-box; border-radius: 10px; line-height: 1.35; }
-.mt-n small { font-size: 11.5px; }
-/* "Coming soon" / "Soon" badges (SnakeList Plus) */
-.slp-badge, .sl-root .sl-header > .slp-card .slp-badge { font-size: 11.5px; }
-.slp-chip .slp-cs { font-size: 11.5px; }
-/* -- the home row on a phone: a small "SEEN / 0 of 4,098" stat, then the two buttons (42 px tall), all on one line -- */
-@media (max-width: 440px) {
-  #sl-achrow { gap: 8px; flex-wrap: wrap; }
-  #sl-achrow .sl-seen { flex: 1 1 auto; flex-basis: auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; line-height: 1.2; }
-  #sl-achrow .sl-seen-l { grid-column: 1 / -1; font: 600 11.5px/1.25 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; }
-  #sl-achrow .sl-seen-lx { display: none; }
-  #sl-achrow .sl-seen-of { white-space: nowrap; font-size: 13px; margin-left: .3em; }
-  #sl-achrow .sl-ach-btn { flex: none; min-height: 42px; padding: 0 12px 0 10px; justify-content: center; }
-  #sl-share-sightings .sl-shr-x { display: none; }
-}
-/* the narrowest phones (320 px): Share keeps only its icon (its name stays for screen readers) */
-@media (max-width: 350px) {
-  #sl-share-sightings { width: 42px; padding: 0; }
-  #sl-share-sightings .sl-shr-w { display: none; }
-}
-/* ==== /P18 polish2 ==== */
-</style>
 <script id="sl-fstyle-js">
 // v7.05 filter design B: small group headings inside "Other filters", "Characteristics" and "Habitats".
 // Chips keep their ids, classes and handlers.
@@ -45907,7 +45988,26 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
       h.setAttribute("data-step", c.getAttribute("data-step") || "0"); row.insertBefore(h, c);
     });
   }
+  // FC18 (18 Dec 2026): one short line in each section saying how its buttons combine (any of them, or one at a time)
+  var RULES = [
+    ["#family-chips", "Pick any: shows snakes in any of the picked types and families."],
+    ["#continent-chips", "Pick any: shows snakes found in any of the picked continents (the same for countries, states and cities). A continent and a country together show snakes found in both."],
+    ["#habitat-chips", "Pick any: shows snakes living in any of the picked habitats and regions."],
+    ["#trait-chips", "Colours: any of the picked colours. Patterns: any of the picked patterns. A colour, a pattern and body features together must all match. Constrictor or Non-constrictor: one at a time."],
+    ["#cons-none", "Pick any: shows snakes with any of the picked statuses."],
+    ["#chip-popular", "Each button narrows the list. Opposite pairs replace each other: Well known or Less well known, Often or Rarely recorded, Has photo or No photos."]
+  ];
+  function rules() {
+    RULES.forEach(function (r) {
+      var el = D.querySelector(r[0]); if (!el) return;
+      var host = r[0] === "#chip-popular" || r[0] === "#continent-chips" ? el.closest(".filter-group") : el.closest(".filter-group") || el;
+      if (!host || host.parentNode.querySelector(":scope > .sl-fc-rule")) return;
+      var n = D.createElement("p"); n.className = "place-note nf-hint sl-fc-rule"; n.textContent = r[1];
+      host.parentNode.insertBefore(n, host.nextSibling);
+    });
+  }
   function run() {
+    rules();
     grp([["How common", ["chip-common", "chip-uncommon", "chip-rare"]], ["Special lists", ["chip-popular", "chip-newsp", "chip-extinct"]],
          ["Not native", ["chip-exotic", "chip-invasive"]], ["Photos", ["chip-hasphoto", "chip-nophoto"]]]);
     grp([["Hunting", ["chip-constrictor", "chip-nonconstrictor", "chip-snakeeater"]]]); // (Venom moved to its own section in v7.06)
@@ -45926,7 +46026,7 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
 //  - in the phone Filters sheet each section name gets one line saying what is inside (touch screens have no hover)
 (function () {
   var D = document, W = window, fsecs = D.getElementById("fsecs"); if (!fsecs) return;
-  var TRAITC = {"black":["#4a5568","#c8ced9"],"green":["#11793c","#74e2a0"],"red":["#b02f69","#ffa3cc"],"striped":["#8f5d00","#ffd273"],"banded":["#5a6c12","#d0e47f"],"rattle":["#bd3e2d","#ffab99"],"horned":["#6b40c2","#c7adff"],"keeled":["#0a7279","#6fdbe1"],"tree":["#11793c","#74e2a0"]}, TRY = ["black", "green", "red", "striped", "banded", "rattle", "horned", "keeled"];
+  var TRAITC = {"black":["#4e595e","#c3cacc"],"green":["#2f6c44","#a8cfb2"],"red":["#97504d","#dfb8b4"],"striped":["#85661f","#d9c590"],"banded":["#5c6829","#cad19e"],"rattle":["#a1452f","#e4b4a5"],"horned":["#6a4c66","#cdb7ca"],"keeled":["#2f6a64","#a7cdc8"],"tree":["#2f6c44","#a8cfb2"]}, TRY = ["black", "green", "red", "striped", "banded", "rattle", "horned", "keeled"];
   var SKIP = "#country-chips, #place-chips, #city-chips, #gx-chips, #len-active, #trait-chips";
   function secs() { return [].slice.call(fsecs.querySelectorAll(":scope > .fsec:not(.sl-fghost)")); }
   function sheet() { return D.documentElement.classList.contains("sl-fs-mode"); }
@@ -46072,7 +46172,7 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
   if (bar) bar.classList.add("sl-fp17");
   function paintAll() {
     var s = secs(), every = s.length && s.every(function (d) { return d.open; });
-    var html = svg(every ? IC.none : IC.all) + "<span>" + (every ? "Hide all sections" : "Show all sections") + "</span>";
+    var html = svg(every ? IC.none : IC.all) + "<span>" + (every ? "Collapse all sections" : "Expand all sections") + "</span>";
     if (bAll.innerHTML !== html) bAll.innerHTML = html;
     bAll.setAttribute("aria-expanded", String(!!every));
   }
@@ -46090,6 +46190,21 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
   fsecs.addEventListener("toggle", function () { requestAnimationFrame(paintAll); }, true);
   if (bar && W.MutationObserver) new MutationObserver(paintClear).observe(bar, { attributes: true, attributeFilter: ["class"] });
   paintAll(); paintClear();
+
+  // ---------- FC18: the bar of picked filters above the row appears with the first filter and goes with the last (~48px): the page
+  // now scrolls by the same amount in the same frame, so the buttons under the mouse never jump (desktop; the phone sheet has its own bar)
+  (function () {
+    var bar = D.getElementById("fbar"); if (!bar || !W.MutationObserver) return;
+    var last = null, until = 0;
+    function mark() { last = fsecs.getBoundingClientRect().top; until = Date.now() + 2500; }
+    ["pointerdown", "keydown"].forEach(function (ev) { D.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest("#fsecs, #fbar")) mark(); }, true); });
+    new MutationObserver(function () {
+      if (last == null || Date.now() > until || sheet() || fsecs.closest("#sl-fsheet.open")) return;
+      var dy = fsecs.getBoundingClientRect().top - last;
+      if (Math.abs(dy) > 0.5) { W.scrollBy(0, dy); }
+      last = fsecs.getBoundingClientRect().top;
+    }).observe(bar, { attributes: true, attributeFilter: ["class"], childList: true, subtree: true });
+  })();
 
   // ---------- phones: one line under each section name ----------
   function subs() {

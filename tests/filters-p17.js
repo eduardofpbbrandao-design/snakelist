@@ -1,5 +1,5 @@
 // P17 (16 Dec 2026, docs/quality/filters-p17.md) - the big filter buttons above the checklist:
-//  icons (one set, every section its own), colours (ten distinct), the hover preview (appears after a short wait, built
+//  icons (one set, every section its own), colours (FC18: one calm colour for all ten), the hover preview (appears after a short wait, built
 //  from the real buttons, never over the row, goes on leave / click / scroll; none on touch screens), clicks that never
 //  move the row (geometry of every big button recorded on every frame while opening, switching and closing - desktop
 //  1366x768 and phone 390), one panel at a time, selected = colour fill (no tick, no extra border, same size, labels
@@ -52,10 +52,11 @@ const sum = (sec) => `#fsecs > .fsec[data-sec="${sec}"]:not(.sl-fghost) > summar
     return { s, ico: cs.getPropertyValue('--fs-ico').trim(), mask: ib.webkitMaskImage || ib.maskImage, iw: ib.width, tw: tile.width, hue: cs.getPropertyValue('--s').trim(), bg: cs.backgroundColor, tile: tile.backgroundColor }; }), SECS);
   ok(look.every((x) => /^url\("data:image\/svg\+xml/.test(x.ico) && /svg/.test(x.mask)), 'icons: all 10 big buttons have their icon (inline SVG mask)');
   ok(new Set(look.map((x) => x.ico)).size === 10, 'icons: 10 different icons');
-  ok(look.every((x) => x.ico.includes("stroke-width='1.9'") && x.ico.includes("stroke-linecap='round'") && x.ico.includes("viewBox='0 0 24 24'")), 'icons: one style (24 grid, 1.9 stroke, round caps)');
+  ok(look.every((x) => x.ico.includes("stroke-width='1.8'") && x.ico.includes("stroke-linecap='round'") && x.ico.includes("viewBox='0 0 24 24'")), 'icons: one style (24 grid, 1.8 stroke, round caps) - FC18 classic set');
   ok(look.every((x) => x.iw === '18px' && x.tw === '30px'), 'icons: 18px icon on a 30px tile (P18: was 28) (' + look[0].iw + ' / ' + look[0].tw + ')');
-  ok(new Set(look.map((x) => x.hue)).size === 10, 'colours: every big button has its own colour (' + look.map((x) => x.s + '=' + x.hue).join(' ') + ')');
-  ok(new Set(look.map((x) => x.tile)).size === 10, 'colours: each icon tile tinted in its colour (10 different tiles; P18: the buttons themselves are the plain surface - no neon)');
+  // FC18 (18 Dec 2026, Eduardo: natural SnakeList colours, no random colours): all ten big buttons share one calm colour now
+  ok(new Set(look.map((x) => x.hue)).size === 1, 'colours: one calm colour for every big button - FC18 (' + look[0].hue + ')');
+  ok(new Set(look.map((x) => x.tile)).size === 1, 'colours: one quiet icon tile for every big button - FC18');
   // labels centred, no tick
   const geo = await p.evaluate(() => [...document.querySelectorAll('#fsecs > .fsec > summary')].map((s) => { const a = s.getBoundingClientRect(), t = s.querySelector('.fsec-t').getBoundingClientRect(); return Math.abs((a.top + a.height / 2) - (t.top + t.height / 2)); }));
   ok(Math.max(...geo) <= 1, 'labels vertically centred in the big buttons (max off-centre ' + Math.max(...geo).toFixed(2) + 'px)');
@@ -103,17 +104,17 @@ const sum = (sec) => `#fsecs > .fsec[data-sec="${sec}"]:not(.sl-fghost) > summar
   const m0 = await p.evaluate(() => { const r = document.getElementById('sl-fmgmt'), a = document.getElementById('sl-fm-all'), c = document.getElementById('sl-fm-clear'), f = document.querySelector('#fsecs > .fsec');
     return { above: r && r.getBoundingClientRect().bottom <= f.getBoundingClientRect().top, all: a.textContent, clr: c.textContent, dis: c.disabled, h: r.getBoundingClientRect().height }; });
   ok(m0.above && m0.h <= 34, 'management row above the big buttons, small (' + m0.h + 'px)');
-  ok(m0.all === 'Show all sections' && m0.clr === 'Clear all filters' && m0.dis, 'management: "Show all sections", "Clear all filters" switched off while no filter is on');
+  ok(m0.all === 'Expand all sections' && m0.clr === 'Clear all filters' && m0.dis, 'management: "Expand all sections", "Clear all filters" switched off while no filter is on');
   await p.click('#sl-fm-all'); await p.waitForTimeout(1500);
   let m1 = await p.evaluate(() => ({ n: document.querySelectorAll('#fsecs > .fsec[open]').length, g: document.querySelectorAll('#fsecs > .sl-fghost').length, all: document.getElementById('sl-fm-all').textContent, ex: document.getElementById('sl-fm-all').getAttribute('aria-expanded') }));
-  ok(m1.n === 10 && m1.g === 10 && m1.all === 'Hide all sections' && m1.ex === 'true', 'Show all sections opens all 10, the button becomes "Hide all sections" (' + JSON.stringify(m1) + ')');
+  ok(m1.n === 10 && m1.g === 10 && m1.all === 'Collapse all sections' && m1.ex === 'true', 'Expand all sections opens all 10, the button becomes "Collapse all sections" (' + JSON.stringify(m1) + ')');
   await p.click(sum('cons')); await p.waitForTimeout(500);
-  ok(await p.evaluate(() => document.querySelectorAll('#fsecs > .fsec[open]').length === 9 && document.getElementById('sl-fm-all').textContent === 'Show all sections'), 'with every section open, a click on one panel header closes only that one (9 stay open; the button offers Show all again)');
+  ok(await p.evaluate(() => document.querySelectorAll('#fsecs > .fsec[open]').length === 9 && document.getElementById('sl-fm-all').textContent === 'Expand all sections'), 'with every section open, a click on one panel header closes only that one (9 stay open; the button offers Show all again)');
   await p.click('#sl-fm-all'); await p.waitForTimeout(1200);
   const y0 = await p.evaluate(() => document.getElementById('sl-fm-all').getBoundingClientRect().top);
   await p.click('#sl-fm-all'); await p.waitForTimeout(1200);
   m1 = await p.evaluate(() => ({ n: document.querySelectorAll('#fsecs > .fsec[open]').length, g: document.querySelectorAll('#fsecs > .sl-fghost').length, all: document.getElementById('sl-fm-all').textContent, y: document.getElementById('sl-fm-all').getBoundingClientRect().top }));
-  ok(m1.n === 0 && m1.g === 0 && m1.all === 'Show all sections' && Math.abs(m1.y - y0) <= 2, 'Hide all sections closes them all, and the button stays where it was on the screen');
+  ok(m1.n === 0 && m1.g === 0 && m1.all === 'Expand all sections' && Math.abs(m1.y - y0) <= 2, 'Collapse all sections closes them all, and the button stays where it was on the screen');
   await p.evaluate(() => document.getElementById('chip-venom').click()); await p.waitForTimeout(800);
   ok(await p.evaluate(() => !document.getElementById('sl-fm-clear').disabled), 'Clear all filters switches on when a filter is on');
   ok(await p.evaluate(() => getComputedStyle(document.getElementById('fbar-reset')).display === 'none' && getComputedStyle(document.getElementById('fbar')).display !== 'none'), 'the bar of picked filters keeps its pills; its own reset is not shown twice');
