@@ -45613,3 +45613,416 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
   D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sl-fbtn")) subs(); }, true);
 })();
 </script>
+<!-- ==== mobile p18 (start) - responsive round of 18 Dec 2026 (docs/quality/mobile-p18.md) ====================== -->
+<style id="sl-m18-css">
+/* M18-GEAR: the header buttons. On phones row 1 = SnakeList Plus, Sign in, Install; row 2 = the round buttons, with Audio and
+   Settings always last and side by side. A break before row 2 (::before) means no button is ever left alone on a line. When the
+   round buttons don't fit the width they really have, the least used ones (Full screen, Help, Feedback, Share...) go into a "More"
+   menu (script below) - never Audio or Settings. */
+.sl-root .hdr-actions > .m18-ovf { display: none !important; }
+.sl-root .hdr-actions > #m18-more[hidden] { display: none !important; }
+.sl-root .hdr-actions > #m18-more svg { width: 18px; height: 18px; }
+.sl-root .hdr-actions > #slp-chip { order: -5; }           /* SnakeList Plus first (further left) on every screen */
+/* touch screens: the creator's On/Off switch is a full-size tap target like the other header buttons (it was 28 px tall) */
+/* touch tablets (iPad, Android tablets): the header buttons were 36 px (mouse size) - 40 px tap targets */
+@media (pointer: coarse) and (min-width: 601px) {
+  .sl-root .hdr-actions > .theme-btn { width: 40px; height: 40px; }
+  .sl-root .hdr-actions > :is(.auth-btn, .install-btn, #slp-chip) { min-height: 40px; }
+}
+@media (pointer: coarse) { .sl-root .hdr-actions > #creator-toggle { min-height: 40px; display: inline-flex; align-items: center; } .sl-root .hdr-actions > #creator-toggle[hidden] { display: none; } }
+@media (max-width: 600px) {
+  .sl-root .eyebrow-row .hdr-actions { justify-content: space-between; column-gap: 6px; row-gap: 8px; }
+  .sl-root .eyebrow-row .hdr-actions::before { content: ""; order: -1; flex: 0 0 100%; height: 0; }
+  .sl-root .eyebrow-row .hdr-actions > #slp-chip { order: -4; flex: none; }
+  .sl-root .eyebrow-row .hdr-actions > #creator-toggle { order: 0; }
+  html .sl-root .eyebrow-row .hdr-actions > .auth-btn, html.sl-web .sl-root .eyebrow-row .hdr-actions > .auth-btn,
+  html.sl-installed.sl-installed .sl-root .eyebrow-row .hdr-actions > .auth-btn, html.sl-has-app.sl-has-app .sl-root .eyebrow-row .hdr-actions > .auth-btn { order: -3; flex: 1 1 0; min-width: 0; }
+  html.sl-web .sl-root .eyebrow-row .hdr-actions > .install-btn { order: -2; }
+}
+.m18-menu { position: fixed; z-index: 2400; min-width: 200px; max-width: calc(100vw - 24px); padding: 6px; border-radius: 14px; background: var(--surface, #fff);
+  border: 1px solid var(--border, rgba(0,0,0,.12)); box-shadow: 0 12px 32px rgba(10,26,16,.18); display: flex; flex-direction: column; gap: 2px; }
+.m18-menu[hidden] { display: none; }
+.m18-menu button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 10px;
+  font: 500 14.5px/1.2 var(--sl-font-ui, 'Inter', sans-serif); color: var(--text); cursor: pointer; }
+.m18-menu button:hover, .m18-menu button:focus-visible { background: var(--sl-primary-tint, rgba(46,125,50,.1)); }
+.m18-menu button:focus-visible { outline: 2px solid var(--sl-primary, #2e7d32); outline-offset: -2px; }
+.m18-menu button svg { width: 18px; height: 18px; flex: none; color: var(--sl-primary, #2e7d32); }
+
+/* M18-TABS: no line under the open tab (Eduardo, 18 Dec: "I DO NOT WANT A LINE UNDER THE SELECTED TAB"). The open tab is a calm
+   filled pill - same size as the others, so nothing moves - on phones, tablets and computers alike. */
+:root .sl-root .tabs .tab-btn.tab-btn, :root .sl-root .tabs .tab-btn.tab-btn:first-child { border-bottom: 0; box-shadow: none; }
+:root .sl-root .tabs .tab-btn.tab-btn.active { box-shadow: none; border-bottom-color: transparent; background: var(--sl-primary-tint-hover, rgba(46,125,50,.14));
+  color: var(--sl-primary-ink, var(--sl-primary)); font-weight: 600; }
+:root[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.active { background: rgba(143,212,108,.16); color: var(--sl-primary); }
+:root .sl-root .tabs .tab-btn.tab-btn.active:hover { background: var(--sl-primary-tint-hover, rgba(46,125,50,.14)); }
+@media (min-width: 901px) {
+  .sl-root .tabs { padding-bottom: 8px; gap: 4px; }
+  :root .sl-root .tabs .tab-btn.tab-btn { padding: 0 14px; min-height: 42px; border-radius: 999px; }
+}
+/* small laptops and iPads on their side (901-1180 px): the eight tabs fit on one line (Camera was cut off at 1024 px) */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .sl-root .tabs { gap: 1px; }
+  :root .sl-root .tabs .tab-btn.tab-btn, :root .sl-root .tabs .tab-btn.tab-btn:first-child { padding: 0 9px; font-size: 13.5px; gap: 6px; }
+  .sl-root .tabs .tab-btn svg, .sl-root .tabs .tab-btn .ic { width: 16px; height: 16px; }
+}
+@media (min-width: 901px) and (max-width: 990px) {
+  :root .sl-root .tabs .tab-btn.tab-btn, :root .sl-root .tabs .tab-btn.tab-btn:first-child { padding: 0 7px; font-size: 13px; }
+  .sl-root .tabs .tab-n { display: none; }
+}
+@media (min-width: 601px) and (max-width: 900px) { :root .sl-root .tabs .tab-btn.tab-btn { border-radius: 14px; } }
+@media (max-width: 600px) { :root .sl-root .tabs .tab-btn.tab-btn { border-radius: 14px; } }
+
+/* M18-PANELS: Settings > Homepage panels (script below). Hidden panels and the ones past "most at once" just aren't drawn. */
+.sl-body > .m18-hp-off, .sl-header > .m18-hp-off, .m18-hp-off { display: none !important; }
+/* compact festival banner: one short line - emblem, label + name, an arrow button and the x */
+html .sl-body > #sl-fest-banner.m18-hp-c { flex-wrap: nowrap; gap: 10px; padding: 8px 6px 8px 10px; min-height: 0; }
+html .sl-body > #sl-fest-banner.m18-hp-c:not(.slf-t-cal) { padding-top: 14px; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-art { width: 34px; height: 34px; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-art svg { width: 30px; height: 30px; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-txt { flex: 1 1 auto; gap: 2px; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-txt b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-txt em, html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-also,
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-act .slf-link { display: none; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-act { order: 0; flex: none; padding: 0; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-go { font-size: 0; width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; justify-content: center; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-go::before { content: ""; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+html .sl-body > #sl-fest-banner.m18-hp-c .slf-b-x { position: static; width: 36px; height: 36px; }
+/* compact SnakeList Plus card: one line */
+html .sl-root .sl-header > .slp-card.m18-hp-c .slp-ctx small { display: none; }
+/* compact Christmas / New Year panel (phones by default): the same panel, less tall - smaller countdown boxes, the date line
+   folded away, the art kept in its corner and never over the words */
+@media (max-width: 600px) {
+  html .sl-body > .m18-hp-c.sl-ev-banner, html .sl-body > .m18-hp-c .sl-ev-banner { padding-top: 10px; padding-bottom: 10px; row-gap: 6px; }
+  html .sl-body > .m18-hp-c :is(.sl-ev-when, .sl-ev-b-when) { display: none; }
+  /* the Christmas panel on a phone: the small "Fri 25 Dec, 00:00 - local time" line under the countdown is left out (the
+     countdown already says it) and the panel is a little less tall */
+  html .sl-body .sl-ev-banner .sl-ev-b-when { display: none; }
+  html .sl-body .sl-ev-banner { padding-top: 10px; padding-bottom: 10px; }
+  /* the tree and presents keep their own corner: the countdown stops before them (they drew over "Seconds") */
+  html .sl-body .sl-ev-banner .sl-ev-clock.sl-ev-mini { max-width: min(300px, calc(100% - 90px)); margin-left: 0; }
+  html .sl-body .sl-ev-banner .sl-ev-b-scene { width: 84px; height: auto; }
+}
+@media (max-width: 370px) {
+  /* too narrow for both: the countdown gets the whole width, the tree steps aside (the snake in its Christmas hat stays) */
+  html .sl-body .sl-ev-banner .sl-ev-b-scene { display: none; }
+  html .sl-body .sl-ev-banner .sl-ev-clock.sl-ev-mini { max-width: none; }
+  /* the line above the logo fits a phone without "..." (it was cut at 320-360 px) */
+  .sl-root .eyebrow-row .eyebrow { letter-spacing: .08em; }
+}
+@media (max-width: 360px) { .sl-root .eyebrow-row .eyebrow { letter-spacing: .04em; font-size: 10.5px; } }
+
+/* M18-FLOAT: "See snakes from" is a short notice in the page, just above the species - it never floats over cards or buttons
+   (on phones it covered the first card; on an iPad or a computer, the corner of the list) */
+html .sl-nudge.sl-ipc.m18-inline { position: relative; left: auto; right: auto; bottom: auto; top: auto; transform: none; width: auto; max-width: 560px;
+  margin: 4px 0 12px; box-shadow: none; animation: none; z-index: auto; border-radius: 14px; }
+html.sl-bnav-ready .sl-nudge.sl-ipc.m18-inline { bottom: auto; }
+html .sl-nudge.sl-ipc.m18-inline .ipc-go { padding: 4px 6px; }
+html .sl-nudge.sl-ipc.m18-inline .ipc-pin { width: 34px; height: 34px; }
+html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
+@media (max-width: 600px) { html .sl-nudge.sl-ipc.m18-inline { max-width: none; } }
+
+/* M18-3D: a phone on its side (short and wide): the 3D controls were three rows over the top half of a 316 px stage, on the snake.
+   Now they are one row that scrolls sideways, and "Compare photo" / "See countries" sit at the bottom beside full screen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-bar { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; bottom: auto; padding: 6px 8px !important;
+    scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
+  .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-bar::-webkit-scrollbar { display: none; }
+  .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-bar > * { flex: none; flex-wrap: nowrap; }
+  .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-hdb { top: auto; bottom: 8px; right: 66px; }
+  .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-hdb button { background: rgba(14, 30, 20, .74); color: #fff; border-color: rgba(255, 255, 255, .28); }
+}
+
+/* M18-PAGES: a phone on its side (844 x 390): the SnakeList Plus card was a 4-line block taking a third of the first screen -
+   now one line like on a phone held upright */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+  .sl-root .sl-header > .slp-card:not([hidden]) { padding: 8px 10px 8px 12px; gap: 10px; margin: 8px 0 4px; flex-wrap: nowrap; }
+  .sl-root .sl-header > .slp-card .slp-cic, .sl-root .sl-header > .slp-card .slp-ctx small { display: none; }
+  .sl-root .sl-header > .slp-card .slp-cbtns { width: auto; flex: none; }
+}
+
+/* M18-CARDS: columns chosen by the width there really is, not by device: one card per row up to ~560 px, two from there,
+   three on wide tablets - a card never narrower than ~270 px (a 320 px phone shows 288 px cards), so names, tags and the three buttons stay readable */
+@media (min-width: 521px) and (max-width: 900px) {
+  html .sl-root #grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+}
+
+/* M18-TYPE: headings that scale with the screen instead of jumping between fixed sizes; no text under 10 px in the
+   Christmas countdown on phones (its Days / Hours... were 8.5 px) */
+@media (max-width: 600px) {
+  html .sl-body .sl-ev-banner .sl-ev-g small { font-size: 10px; letter-spacing: .03em; }
+  html .sl-body .sl-ev-banner .sl-ev-b-lab { font-size: 11px; }
+  html .sl-body .sl-ev-banner .sl-ev-b-txt small { font-size: 10.5px; }
+  .sl-root .slf-b-txt b, .sl-root .sl-ev-b-txt b { text-wrap: balance; }
+}
+</style>
+<script id="sl-m18-js">
+// mobile p18 (18 Dec 2026): the header's "More" menu (M18-GEAR), Settings > Homepage panels (M18-PANELS) and the in-page
+// "See snakes from" notice in the page (M18-FLOAT). Self-contained; other code is only read, never changed.
+(function () {
+  "use strict";
+  var D = document, H = D.documentElement, W = window;
+  function lg(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ls(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function shown(el) { return !!el && el.isConnected && !el.hidden && getComputedStyle(el).display !== "none"; }
+  var raf = W.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+
+  /* ================= M18-GEAR: header buttons that don't fit go into "More" ================= */
+  var hdr = D.querySelector(".sl-header .hdr-actions");
+  // the first to go when space runs out (Audio, Settings, Sign in, Install and Plus always stay)
+  var PRIO = ["fs-btn", "app-refresh", "tour-replay", "report-btn", "share-btn", "creator-toggle"];
+  var NAMES = { "fs-btn": "Full screen", "app-refresh": "Restart the app", "tour-replay": "Help", "report-btn": "Feedback", "share-btn": "Share SnakeList" };
+  var more = null, menu = null, busy = false, lastW = -1;
+  var DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"></circle><circle cx="12" cy="12" r="1.9"></circle><circle cx="19" cy="12" r="1.9"></circle></svg>';
+  function rows() {
+    // how many lines the visible header buttons take (buttons of different heights on one line count once)
+    var rs = [].filter.call(hdr.children, shown).map(function (b) { return b.getBoundingClientRect(); }).filter(function (r) { return r.width > 0; })
+      .sort(function (a, b) { return a.top - b.top; });
+    var n = 0, bottom = -1e9;
+    rs.forEach(function (r) { if (r.top >= bottom - 2) { n++; bottom = r.bottom; } else bottom = Math.max(bottom, r.bottom); });
+    return n;
+  }
+  function target() { return W.matchMedia("(max-width: 600px)").matches ? 2 : 1; }
+  // on wider screens the line "Field checklist - est. herpetology" shares the row: it must stay on one line too
+  var eb = D.querySelector(".sl-header .eyebrow");
+  function ebLines() {
+    if (!eb || W.matchMedia("(max-width: 900px)").matches) return 1;
+    var r = D.createRange(); r.selectNodeContents(eb);
+    var tops = [].map.call(r.getClientRects(), function (x) { return Math.round(x.top); }).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    var n = 0, last = -99; tops.sort(function (a, b) { return a - b; }).forEach(function (t) { if (t - last > 6) { n++; last = t; } });
+    return n || 1;
+  }
+  function fits() { return rows() <= target() && ebLines() <= 1; }
+  function placeMore() {
+    var anchor = D.getElementById("xm-music-btn") || D.getElementById("set-btn");
+    if (anchor && anchor.parentNode === hdr && more.nextElementSibling !== anchor) hdr.insertBefore(more, anchor);
+  }
+  function layout() {
+    if (!hdr || busy) return; busy = true;
+    try {
+      if (!more) {
+        more = D.createElement("button"); more.type = "button"; more.id = "m18-more"; more.className = "theme-btn m18-more"; more.hidden = true;
+        more.setAttribute("aria-label", "More"); more.setAttribute("aria-haspopup", "menu"); more.setAttribute("aria-expanded", "false"); more.innerHTML = DOTS;
+        more.addEventListener("click", function (e) { e.stopPropagation(); if (menu && !menu.hidden) closeMenu(); else openMenu(); });
+      }
+      placeMore();
+      [].forEach.call(hdr.querySelectorAll(".m18-ovf"), function (b) { b.classList.remove("m18-ovf"); });
+      more.hidden = true;
+      if (!fits()) {
+        more.hidden = false;
+        for (var i = 0; i < PRIO.length; i++) {
+          var b = D.getElementById(PRIO[i]);
+          if (!b || b.parentNode !== hdr || !shown(b)) continue;
+          b.classList.add("m18-ovf");
+          if (fits()) break;
+        }
+        if (!hdr.querySelector(".m18-ovf")) more.hidden = true;
+      }
+      if (more.hidden) closeMenu();
+    } finally { busy = false; }
+  }
+  function label(b) { return NAMES[b.id] || b.getAttribute("aria-label") || b.textContent.trim(); }
+  function openMenu() {
+    var items = [].slice.call(hdr.querySelectorAll(".m18-ovf")); if (!items.length) return;
+    if (!menu) {
+      menu = D.createElement("div"); menu.className = "m18-menu"; menu.id = "m18-more-menu"; menu.setAttribute("role", "menu"); menu.hidden = true;
+      menu.setAttribute("aria-label", "More"); D.body.appendChild(menu);
+      menu.addEventListener("click", function (e) {
+        var it = e.target.closest("button[data-for]"); if (!it) return;
+        var src = D.getElementById(it.getAttribute("data-for")); closeMenu(true);
+        if (src) src.click();
+      });
+      menu.addEventListener("keydown", function (e) {
+        var its = [].slice.call(menu.querySelectorAll("button")), i = its.indexOf(D.activeElement);
+        if (e.key === "Escape") { e.preventDefault(); closeMenu(); more.focus(); }
+        else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); its[(i + (e.key === "ArrowDown" ? 1 : -1) + its.length) % its.length].focus(); }
+        else if (e.key === "Tab") closeMenu();
+      });
+    }
+    menu.innerHTML = items.map(function (b) {
+      var svg = b.querySelector("svg:not([style*='display: none'])"), ic = "";
+      if (svg && getComputedStyle(svg).display !== "none") ic = svg.outerHTML; else if (b.querySelector("svg")) ic = b.querySelector("svg").outerHTML;
+      return '<button type="button" role="menuitem" data-for="' + esc(b.id) + '">' + ic + "<span>" + esc(label(b)) + "</span></button>";
+    }).join("");
+    menu.hidden = false; more.setAttribute("aria-expanded", "true");
+    var r = more.getBoundingClientRect(), mw = menu.offsetWidth;
+    menu.style.top = Math.round(r.bottom + 8) + "px";
+    menu.style.left = Math.round(Math.max(12, Math.min(W.innerWidth - mw - 12, r.right - mw))) + "px";
+    var f = menu.querySelector("button"); if (f) f.focus({ preventScroll: true });
+  }
+  function closeMenu() { if (!menu || menu.hidden) return; menu.hidden = true; if (more) more.setAttribute("aria-expanded", "false"); }
+  if (hdr) {
+    var sched = false;
+    var again = function () { if (sched) return; sched = true; raf(function () { sched = false; layout(); }); };
+    if (W.ResizeObserver) new ResizeObserver(function () { var w = hdr.parentNode ? hdr.parentNode.clientWidth : 0; if (w !== lastW) { lastW = w; again(); } }).observe(hdr.parentNode || hdr);
+    W.addEventListener("resize", again);
+    // buttons added, removed or shown later (Plus, the music button, the creator switch, a signed-in name) - measure again
+    new MutationObserver(function (ms) {
+      if (busy) return;
+      for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (ms[i].type === "childList" || (t !== more && !(t.classList && t.classList.contains("m18-ovf")) )) { again(); return; } }
+    }).observe(hdr, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(again);
+    D.addEventListener("pointerdown", function (e) { if (menu && !menu.hidden && !menu.contains(e.target) && e.target !== more && !more.contains(e.target)) closeMenu(); }, true);
+    W.addEventListener("scroll", function () { closeMenu(); }, { passive: true });
+    again(); setTimeout(again, 1500); setTimeout(again, 5000);
+  }
+  W.SL_M18_HEADER = { layout: function () { layout(); }, rows: function () { return hdr ? rows() : 0; } };
+
+  /* ================= M18-PANELS: Homepage panels ================= */
+  var HPK = "sl-home-panels";
+  var PANELS = {
+    season: { label: "Christmas & New Year countdown", sub: "The seasonal event panel at the top of the checklist", sel: "#sl-ev-banner, #sl-ev-pub, .sl-ny-card" },
+    fest: { label: "Festivals", sub: "Three Kings, Lunar New Year, Carnival... when one is near", sel: "#sl-fest-banner" },
+    country: { label: "Snakes of your country", sub: "\u201cSee snakes from\u201d - a short notice above the species", sel: "#sl-ipc" },
+    plus: { label: "SnakeList Plus (promotion)", sub: "The small Plus card in the header", sel: "#slp-card", promo: true }
+  };
+  var KEYS = ["season", "fest", "country", "plus"];
+  function cfg() {
+    var c = null; try { c = JSON.parse(lg(HPK) || "null"); } catch (e) {}
+    c = c && typeof c === "object" ? c : {};
+    var order = Array.isArray(c.order) ? c.order.filter(function (k) { return KEYS.indexOf(k) >= 0; }) : [];
+    KEYS.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    return { order: order, off: c.off && typeof c.off === "object" ? c.off : {}, max: +c.max || 0, compact: c.compact === "on" || c.compact === "off" ? c.compact : "auto" };
+  }
+  function save(c) { ls(HPK, JSON.stringify(c)); applyPanels(); D.dispatchEvent(new CustomEvent("sl-settings-changed", { detail: "home-panels" })); }
+  function els(k) { return [].slice.call(D.querySelectorAll(PANELS[k].sel)).filter(function (e) { return e.isConnected; }); }
+  var applying = false;
+  function applyPanels() {
+    if (applying) return; applying = true;
+    try {
+      var c = cfg(), phone = W.matchMedia("(max-width: 600px)").matches, count = 0, first = true;
+      c.order.forEach(function (k) {
+        var list = els(k);
+        // (a panel hidden here still counts as there: its own code shows or hides it with the hidden attribute)
+        var vis = list.filter(function (e) { return !e.hidden && (e.classList.contains("m18-hp-off") || getComputedStyle(e).display !== "none"); });
+        var off = !!vis.length && !!(c.off[k] || (c.max && count >= c.max));
+        if (vis.length && !off) count++;
+        var compact = !!vis.length && !off && (c.compact === "on" || (c.compact === "auto" && phone && !first && k !== "country"));
+        if (vis.length && !off) first = false;
+        list.forEach(function (e) {
+          if (e.classList.contains("m18-hp-off") !== off) e.classList.toggle("m18-hp-off", off);
+          if (e.classList.contains("m18-hp-c") !== compact) e.classList.toggle("m18-hp-c", compact);
+        });
+      });
+    } finally { applying = false; }
+  }
+  W.SL_HOME_PANELS = { apply: applyPanels, cfg: cfg, set: function (c) { save(c); } };
+  (function watchPanels() {
+    var body = D.querySelector(".sl-root .sl-body"), head = D.querySelector(".sl-root .sl-header"), t = 0;
+    var later = function () { if (applying) return; clearTimeout(t); t = setTimeout(applyPanels, 60); };
+    var mo = new MutationObserver(function (ms) {
+      if (applying) return;
+      for (var i = 0; i < ms.length; i++) { var n = ms[i]; if (n.type === "childList" || (n.target && n.target.matches && n.target.matches("#sl-ev-banner, #sl-ev-pub, .sl-ny-card, #sl-fest-banner, #sl-ipc, #slp-card"))) { later(); return; } }
+    });
+    if (body) mo.observe(body, { childList: true });
+    if (head) mo.observe(head, { childList: true });
+    mo.observe(D.body, { childList: true });
+    // their own show / hide (the hidden attribute) too
+    var mo2 = new MutationObserver(function () { later(); });
+    setInterval(function () {
+      KEYS.forEach(function (k) { els(k).forEach(function (e) { if (!e.__m18) { e.__m18 = 1; mo2.observe(e, { attributes: true, attributeFilter: ["hidden", "class"] }); } }); });
+    }, 1500);
+    W.addEventListener("resize", later);
+    later();
+  })();
+
+  // ---- Settings > Display > Homepage panels ----
+  var UP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg>';
+  var DN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+  function renderSet(sec) {
+    var c = cfg();
+    sec.innerHTML = "<h3>Homepage panels</h3><p class=\"m18-hp-note\">Choose which panels appear around the checklist and how many at once. The list is in order of importance: the first one shown is drawn in full. Events stay in their own tabs.</p>" +
+      '<ol class="m18-hp-list">' + c.order.map(function (k, i) {
+        var P = PANELS[k], on = !c.off[k];
+        return '<li class="m18-hp-row" data-k="' + k + '"><span class="m18-hp-tx"><b>' + esc(P.label) + "</b><small>" + esc(P.sub) + "</small></span>" +
+          '<span class="m18-hp-mv"><button type="button" class="m18-hp-b" data-mv="-1" aria-label="Move ' + esc(P.label) + ' up"' + (i === 0 ? " disabled" : "") + ">" + UP + "</button>" +
+          '<button type="button" class="m18-hp-b" data-mv="1" aria-label="Move ' + esc(P.label) + ' down"' + (i === c.order.length - 1 ? " disabled" : "") + ">" + DN + "</button></span>" +
+          '<button type="button" class="sl-sw" role="switch" data-hp="' + k + '" aria-label="Show ' + esc(P.label) + '" aria-checked="' + on + '"></button></li>';
+      }).join("") + "</ol>" +
+      '<div class="m18-hp-opt"><span class="m18-hp-tx"><b>Most panels at once</b><small>The first ones in the list are shown</small></span><div class="sl-seg" role="group" aria-label="Most panels at once">' +
+      [[1, "1"], [2, "2"], [3, "3"], [0, "All"]].map(function (o) { return '<button type="button" data-max="' + o[0] + '" aria-pressed="' + (c.max === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="m18-hp-opt"><span class="m18-hp-tx"><b>Compact panels</b><small>Automatic: on phones, every panel after the first is one short line</small></span><div class="sl-seg" role="group" aria-label="Compact panels">' +
+      [["auto", "Automatic"], ["on", "Always"], ["off", "Never"]].map(function (o) { return '<button type="button" data-cmp="' + o[0] + '" aria-pressed="' + (c.compact === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="m18-hp-foot"><button type="button" class="sl-sbtn" data-hp-reset>Reset panels</button><span class="m18-hp-msg" role="status" aria-live="polite"></span></div>';
+  }
+  function mountSet(panel) {
+    var host = (panel && panel.querySelector("#ssp-display")) || D.querySelector("#sl-settings #ssp-display"); if (!host) return;
+    var sec = host.querySelector("#m18-set-hp");
+    if (!sec) {
+      sec = D.createElement("section"); sec.className = "sl-sgrp m18-set-hp"; sec.id = "m18-set-hp"; sec.setAttribute("data-section", "home-panels");
+      var after = host.querySelector(".sl-sgrp"); if (after && after.nextSibling) host.insertBefore(sec, after.nextSibling); else host.appendChild(sec);
+      sec.addEventListener("click", function (e) {
+        var c = cfg(), b = e.target.closest("button"); if (!b) return; var msg = "";
+        if (b.hasAttribute("data-hp")) { var k = b.getAttribute("data-hp"); if (c.off[k]) delete c.off[k]; else c.off[k] = 1; msg = PANELS[k].label + (c.off[k] ? " hidden." : " shown."); }
+        else if (b.hasAttribute("data-mv")) { var row = b.closest("[data-k]"), kk = row.getAttribute("data-k"), i = c.order.indexOf(kk), j = i + (+b.getAttribute("data-mv"));
+          if (j < 0 || j >= c.order.length) return; c.order.splice(i, 1); c.order.splice(j, 0, kk); msg = PANELS[kk].label + " moved to place " + (j + 1) + "."; }
+        else if (b.hasAttribute("data-max")) { c.max = +b.getAttribute("data-max"); msg = c.max ? "At most " + c.max + " at once." : "All panels can show."; }
+        else if (b.hasAttribute("data-cmp")) { c.compact = b.getAttribute("data-cmp"); msg = "Compact: " + b.textContent + "."; }
+        else if (b.hasAttribute("data-hp-reset")) { ls(HPK, null); applyPanels(); renderSet(sec); sec.querySelector(".m18-hp-msg").textContent = "Panels reset."; return; }
+        else return;
+        save(c);
+        var focusSel = b.hasAttribute("data-mv") ? '[data-k="' + b.closest("[data-k]").getAttribute("data-k") + '"] [data-mv="' + b.getAttribute("data-mv") + '"]' : null;
+        var keepId = b.getAttribute("data-hp") || b.getAttribute("data-max") || b.getAttribute("data-cmp");
+        renderSet(sec);
+        var f = focusSel ? sec.querySelector(focusSel) : null;
+        if (f && f.disabled) f = sec.querySelector('[data-k="' + b.closest("[data-k]") + '"] [data-mv]');
+        if (!f && keepId != null) f = sec.querySelector('[data-hp="' + keepId + '"], [data-max="' + keepId + '"], [data-cmp="' + keepId + '"]');
+        if (f) f.focus({ preventScroll: true });
+        sec.querySelector(".m18-hp-msg").textContent = msg;
+      });
+    }
+    renderSet(sec);
+  }
+  D.addEventListener("sl-settings-open", function (e) { mountSet(e.detail && e.detail.panel); });
+  // Settings' "Reset to defaults" puts the panels back too
+  D.addEventListener("sl-settings-changed", function (e) { if (e.detail === "reset") { ls(HPK, null); applyPanels(); var s = D.getElementById("m18-set-hp"); if (s) renderSet(s); } });
+
+  /* ================= M18-FLOAT: "See snakes from" in the page, above the species ================= */
+  function placeIpc() {
+    var p = D.getElementById("sl-ipc"); if (!p) return;
+    var slot = D.getElementById("guide-controls");
+    if (slot) {
+      p.classList.add("m18-inline");
+      if (p.parentNode !== slot) {
+        // no scroll jump: when it lands above what is on screen (someone already scrolled down the list), the page is moved
+        // by its height so the cards being read stay exactly where they were
+        var g = D.getElementById("grid"), y0 = g ? g.getBoundingClientRect().top : 0;
+        slot.appendChild(p);
+        var dy = g ? g.getBoundingClientRect().top - y0 : 0;
+        if (dy && p.getBoundingClientRect().top < 0) { try { W.scrollTo({ top: W.scrollY + dy, left: W.scrollX, behavior: "instant" }); } catch (e) { W.scrollBy(0, dy); } }
+      }
+    } else if (p.classList.contains("m18-inline")) {
+      p.classList.remove("m18-inline"); D.body.appendChild(p);
+    }
+  }
+  new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) if (ms[i].addedNodes[j].id === "sl-ipc") { placeIpc(); return; } })
+    .observe(D.body, { childList: true });
+  W.addEventListener("resize", function () { placeIpc(); });
+  placeIpc();
+  // once closed with its x it stays closed (it used to come back after 7 days)
+  // (after the panel's own handler, which writes "now": so this runs on the way up, not in the capture phase)
+  D.addEventListener("click", function (e) { var x = e.target.closest && e.target.closest("#sl-ipc .nd-x"); if (x) ls("sl-ipc-off", String(Date.now() + 3650 * 864e5)); });
+})();
+</script>
+<style id="sl-m18-set-css">
+/* Settings > Homepage panels */
+.m18-set-hp .m18-hp-note { margin: 0 0 10px; font: 400 13px/1.45 var(--sl-font-ui, 'Inter', sans-serif); color: var(--text-muted); }
+.m18-hp-list { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.m18-hp-row, .m18-hp-opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.m18-hp-opt { flex-wrap: wrap; margin-bottom: 6px; }
+.m18-hp-tx { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.m18-hp-tx b { font: 600 14px/1.3 var(--sl-font-ui, 'Inter', sans-serif); color: var(--text); }
+.m18-hp-tx small { font: 400 12.5px/1.35 var(--sl-font-ui, 'Inter', sans-serif); color: var(--text-muted); }
+.m18-hp-mv { display: flex; gap: 4px; flex: none; }
+.m18-hp-b { all: unset; box-sizing: border-box; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--border); background: var(--bg, transparent); color: var(--text); cursor: pointer; }
+.m18-hp-b:hover:not([disabled]) { border-color: var(--sl-primary); color: var(--sl-primary); }
+.m18-hp-b[disabled] { opacity: .35; cursor: default; }
+.m18-hp-b:focus-visible { outline: 2px solid var(--sl-primary); outline-offset: 2px; }
+.m18-hp-row .sl-sw { flex: none; }
+.m18-hp-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.m18-hp-msg { font: 400 12.5px/1.4 var(--sl-font-ui, 'Inter', sans-serif); color: var(--text-muted); }
+@media (max-width: 420px) { .m18-hp-row { flex-wrap: wrap; } .m18-hp-row .m18-hp-tx { flex-basis: 100%; } .m18-hp-row .m18-hp-mv { margin-right: auto; } }
+</style>
+<!-- ==== mobile p18 (end) ==== -->

@@ -242,8 +242,10 @@ ol.steps small { display: block; margin-top: 4px; color: var(--muted); font-size
   .stage .phone { right: 50%; margin-right: -110px; width: 220px; top: 0; }
   .stage-cap { display: none; }
   .guide-sec { padding-top: 48px; }
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  .tab { padding: 0 8px; font-size: 14.5px; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .tab { padding: 0 8px; font-size: 14.5px; min-width: 0; }
+  /* (mobile p18: "1fr 1fr" let the longest name push the page 12 px wider than a 320 px phone) */
+  .tab { white-space: normal; line-height: 1.2; text-align: center; }
   .tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
   ol.steps > li { padding-left: 44px; font-size: 16px; }
   .shot-col { padding: 22px 16px 20px; }

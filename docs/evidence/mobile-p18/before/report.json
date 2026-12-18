@@ -1,0 +1,41 @@
+{
+ "grid-top-previewer-390": 1203,
+ "grid-top-public-390": 1091,
+ "grid-top-previewer-320": 1309,
+ "grid-top-previewer-768": 931,
+ "cards-320": {
+  "perRow": 1,
+  "w": 288,
+  "sw": 320
+ },
+ "cards-360": {
+  "perRow": 1,
+  "w": 328,
+  "sw": 360
+ },
+ "cards-430": {
+  "perRow": 1,
+  "w": 398,
+  "sw": 430
+ },
+ "cards-768": {
+  "perRow": 1,
+  "w": 357,
+  "sw": 768
+ },
+ "cards-1024": {
+  "perRow": 1,
+  "w": 319,
+  "sw": 1024
+ },
+ "cards-844": {
+  "perRow": 1,
+  "w": 395,
+  "sw": 844
+ },
+ "cards-1366": {
+  "perRow": 1,
+  "w": 307,
+  "sw": 1356
+ }
+}

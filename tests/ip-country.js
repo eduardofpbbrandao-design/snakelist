@@ -80,8 +80,9 @@ async function shot(p, name) { if (SHOTS) { await p.waitForTimeout(500); await p
       ok(await s.p.evaluate(() => window.__geoCalls) === 0, tag + ': the browser location was never asked for');
       const cache = await s.p.evaluate(() => JSON.parse(localStorage.getItem('sl-ipc') || 'null'));
       ok(cache && cache.cc === 'BR' && cache.src === 'ip', tag + ': the country code is kept on the device');
-      const box = await s.p.evaluate(() => { const r = document.getElementById('sl-ipc').getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: innerWidth, h: innerHeight }; });
-      ok(box.l >= 0 && box.r <= box.w && box.b <= box.h && box.t > box.h / 2, tag + ': the panel sits inside the screen, at the bottom');
+      // (mobile p18: it is a notice in the page, just above the species - it never floats over the cards)
+      const box = await s.p.evaluate(() => { const e = document.getElementById('sl-ipc'), r = e.getBoundingClientRect(), g = document.getElementById('grid').getBoundingClientRect(); return { l: r.left, r: r.right, w: innerWidth, pos: getComputedStyle(e).position, inPage: !!e.closest('#guide-controls'), above: r.bottom <= g.top + 1 }; });
+      ok(box.l >= 0 && box.r <= box.w && box.pos !== 'fixed' && box.inPage && box.above, tag + ': the panel sits in the page, above the species, inside the screen');
       await shot(s.p, 'panel-br-' + tag);
       await s.p.click('#sl-ipc .ipc-go');
       await s.p.waitForFunction(() => document.getElementById('tab-map').classList.contains('active'), null, { timeout: 15000 });
