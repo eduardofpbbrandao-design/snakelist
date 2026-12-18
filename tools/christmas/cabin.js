@@ -640,10 +640,28 @@
       '<p class="xc-prompt" aria-hidden="true"></p>' +
       '<div class="xc-hunt xt-hunt"></div>' +
       // (8 Dec 2026, the 3D Cabin) a few good places to look from, the present-opening card, the first hint, Skip
-      '<div class="xc-views" role="group" aria-label="Look at">' + VIEWS3.map(function (v) { return '<button type="button" class="xc-vw" data-view="' + v[0] + '" aria-pressed="' + (v[0] === "main") + '">' + v[1] + "</button>"; }).join("") +
-        '<button type="button" class="xc-vw xc-ctx" hidden></button></div>' +
-      '<div class="xc-tugbar" role="status" aria-live="polite" hidden><b></b><span class="xc-pips" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="xc-tugx" aria-label="Stop opening, back to the room">' + X_IC + "</button></div>" +
-      '<p class="xc-hint3d" aria-hidden="true" hidden>Drag to look around · Tap the presents, the tree or the fire</p>' +
+      // (P18 cabinux) the dock: the contextual action of the place you are at (gold), over the viewpoints (frosted cream
+      // pills with icons); the camera's own controls at the top right; the present card with Shake and Unwrap; the
+      // "Today" gift tag that hangs from today's present
+      '<div class="xc-dock">' +
+        '<button type="button" class="xc-vw xc-ctx" hidden></button>' +
+        '<div class="xc-views" role="group" aria-label="Look at">' + VIEWS3.map(function (v) { return '<button type="button" class="xc-vw" data-view="' + v[0] + '" aria-pressed="' + (v[0] === "main") + '">' + (VW_IC[v[0]] || "") + "<span>" + v[1] + "</span></button>"; }).join("") + "</div>" +
+      "</div>" +
+      '<div class="xc-camc" role="group" aria-label="Camera">' +
+        '<button type="button" class="xc-cb xc-zin" aria-label="Zoom in">' + ZIN_IC + "</button>" +
+        '<button type="button" class="xc-cb xc-zout" aria-label="Zoom out">' + ZOUT_IC + "</button>" +
+        '<button type="button" class="xc-cb xc-reset" aria-label="Back to the view" hidden>' + RESET_IC + "<span>Reset view</span></button>" +
+      "</div>" +
+      '<div class="xc-tugbar" role="status" aria-live="polite" hidden><span class="xc-tugt"><b></b><span class="xc-pips" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
+        '<span class="xc-tugbtns"><button type="button" class="xc-tb xc-tshake">' + SHAKE_IC + "<span>Shake</span></button>" +
+        '<button type="button" class="xc-tb xc-tunwrap">' + GIFT_IC + "<span>Unwrap</span></button></span>" +
+        '<button type="button" class="xc-tugx" aria-label="Stop opening, back to the room">' + X_IC + "</button></div>" +
+      '<button type="button" class="xc-gtag" hidden><span class="xc-gtag-c"><b></b><small></small></span></button>' +
+      // (P18 cabinux) a snake's info card (tap one of the three snakes in the room)
+      '<div class="xc-snk" role="dialog" aria-labelledby="xc-snk-n" hidden><button type="button" class="xc-snk-x" aria-label="Close the snake\'s card">' + X_IC + '</button>' +
+        '<span class="xc-snk-k">Living in the cabin</span><b class="xc-snk-n" id="xc-snk-n"></b><i class="xc-snk-s"></i><p class="xc-snk-f"></p>' +
+        '<span class="xc-snk-a"><a class="xc-snk-pg" href="#">Species page</a><button type="button" class="xc-snk-3d" hidden>' + CUBE_IC + '<span>View in 3D</span></button></span></div>' +
+      '<p class="xc-hint3d" aria-hidden="true" hidden><span class="xc-hint-m">Drag to look around · Scroll to zoom · Click a present, the tree or the fire</span><span class="xc-hint-t">Drag to look around · Pinch to zoom · Tap a present</span></p>' +
       '<button type="button" class="xc-skip" hidden>Skip</button>' +
       // (v6.98) the simple 2D Cabin on a device too slow for 3D: it says so, and 3D can still be tried
       '<p class="xc-lite" hidden><span>Simple Cabin - this device is slow for the 3D room</span><button type="button" class="xc-lite-go">Try 3D</button></p>' +
@@ -842,6 +860,20 @@
   }
 
   /* ---------------- the Cabin: a slim bar (back to SnakeList, one progress line, "More") and the room ---------------- */
+  /* (P18 cabinux) the Cabin's own small icons (drawn here, 24 x 24, currentColor) */
+  var SVGI = function (d, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+  var VW_IC = {
+    main: SVGI('<path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5.2h4V20"/>'),
+    tree: SVGI('<path d="M12 3l4.2 5.6h-2.3l4.3 5.6h-2.6L20 19.6H4l4.4-5.4H5.8l4.3-5.6H7.8z"/><path d="M12 19.6V22"/>'),
+    fire: SVGI('<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.4 2.4-5.4 3.6-8.4.4 2 1.4 3 2.4 3.5C12 7 13 4.6 15 3c.2 3.4 3.5 5.6 3.5 10.6 0 4.2-2.7 7.4-6.5 7.4z"/><path d="M12 21c-1.6 0-2.8-1.2-2.8-2.9 0-1.8 1.4-2.6 2-4 .9 1.3 3.6 2.2 3.6 4.2 0 1.6-1.2 2.7-2.8 2.7z"/>'),
+    presents: SVGI('<rect x="3.5" y="9" width="17" height="11.5" rx="1.6"/><path d="M2.8 9h18.4V6.8a.8.8 0 0 0-.8-.8H3.6a.8.8 0 0 0-.8.8z"/><path d="M12 6v14.5"/><path d="M12 6c-1.4-2.6-5-3.4-5-1.2C7 6 9.6 6 12 6zM12 6c1.4-2.6 5-3.4 5-1.2C17 6 14.4 6 12 6z"/>')
+  };
+  var ZIN_IC = SVGI('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20 20M10.5 7.8v5.4M7.8 10.5h5.4"/>');
+  var ZOUT_IC = SVGI('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20 20M7.8 10.5h5.4"/>');
+  var RESET_IC = SVGI('<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.2 4.2v3.6h3.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>');
+  var SHAKE_IC = SVGI('<rect x="7" y="9.5" width="10" height="9" rx="1.2" transform="rotate(-8 12 14)"/><path d="M12.6 9.2l-.6-3M3.5 9.5c-.8 1.4-.8 3.4 0 5M20.5 9.5c.8 1.4.8 3.4 0 5"/>');
+  var GIFT_IC = SVGI('<rect x="4" y="10" width="16" height="10.5" rx="1.4"/><path d="M3 10h18V7.2H3z"/><path d="M12 7.2v13.3"/><path d="M12 7.2C9.8 3.6 6.4 3.4 6.8 5.6c.3 1.4 2.8 1.6 5.2 1.6zM12 7.2c2.2-3.6 5.6-3.8 5.2-1.6-.3 1.4-2.8 1.6-5.2 1.6z"/>');
+  var CUBE_IC = SVGI('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>');   // (P18 cabinux)
   var X_IC = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var BACK_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var FULL_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
@@ -872,6 +904,15 @@
     r.querySelector(".xc-full").onclick = toggleFull;
     r.querySelector(".xc-skip").onclick = function () { skipIntro(); };
     r.querySelector(".xc-tugx").onclick = function () { cancelTug(true); };
+    // (P18 cabinux) the camera's buttons, Shake / Unwrap, the gift tag
+    r.querySelector(".xc-zin").onclick = function () { if (G3) G3.zoomBy(1 / 1.25); camUi(); };
+    r.querySelector(".xc-zout").onclick = function () { if (G3) G3.zoomBy(1.25); camUi(); };
+    r.querySelector(".xc-reset").onclick = function () { if (G3) G3.resetLook(); setTimeout(camUi, 50); };
+    r.querySelector(".xc-tshake").onclick = function () { shakeGift(); };
+    r.querySelector(".xc-tunwrap").onclick = function () { unwrapNow(); };
+    r.querySelector(".xc-snk-x").onclick = function () { snakeCard(null, true); };
+    r.querySelector(".xc-snk-3d").onclick = function () { snake3d(this); };
+    r.querySelector(".xc-gtag").onclick = function () { var d = +this.getAttribute("data-day"), el = d && r.querySelector('.xc-pr[data-day="' + d + '"]'); if (el) giftAct(el, "tag"); };
     r.addEventListener("click", function (e) {
       var t = e.target;
       if (t.closest(".xc-close")) { hideDlgs(); return; }
@@ -890,11 +931,18 @@
     r.addEventListener("keydown", function (e) {
       var ht = e.target.closest && e.target.closest(".xc-hot");
       if (ht && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hotAct(ht.getAttribute("data-hot")); }
+      if (e.key === "Escape" && SNK_ID) { snakeCard(null, true); e.stopPropagation(); return; }   // (P18 cabinux)
       if (e.key === "Escape") { if (!r.querySelector(".xc-open").hidden) { closeOpen(); e.stopPropagation(); } else if (r.querySelector(".xc-dlg:not([hidden])")) { hideDlgs(); e.stopPropagation(); } else if (TUG) { cancelTug(true); e.stopPropagation(); } else if (r.classList.contains("xc-fs")) { toggleFull(); e.stopPropagation(); } }
       // looking round with the arrow keys (the room can be explored without a mouse too)
       if (G3 && e.target.closest && e.target.closest(".xc-stage") && !e.target.closest("input")) {
-        var lk = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key];
-        if (lk && !e.target.closest(".xc-views")) { G3.lookBy(lk[0], lk[1]); e.preventDefault(); }
+        var lk = { ArrowLeft: [.14, 0], ArrowRight: [-.14, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key];
+        if (lk && !e.target.closest(".xc-views")) { G3.lookBy(lk[0], lk[1]); e.preventDefault(); camUi(); }
+        // (P18 cabinux) + / - zoom, 0 (or Home) back to the view
+        if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("button, input, select, textarea, [role=dialog]")) {
+          if (e.key === "+" || e.key === "=") { G3.zoomBy(1 / 1.2); e.preventDefault(); camUi(); }
+          else if (e.key === "-" || e.key === "_") { G3.zoomBy(1.2); e.preventDefault(); camUi(); }
+          else if (e.key === "0" || e.key === "Home") { G3.resetLook(); e.preventDefault(); setTimeout(camUi, 50); }
+        }
       }
     });
     // the soft glow + small label: on hover (a mouse) and on keyboard focus; a touch just acts
@@ -1332,7 +1380,8 @@
         G3 = m[1].create(m[0], r.querySelector(".xc-gl"), {
           day: isDay(), reduced: calm, ornImage: ornImage, logo: new URL("favicon.svg", location.href).href,
           quality: window.XM_CABIN_QUALITY, fixedQuality: window.XM_CABIN_QUALITY != null, step: window.XM_CABIN_STEP,
-          onPick: pick3, onHover: function (k, id) { hov3(k, id); }, onCamera: place3dSoon, onView: paintViews,
+          onPick: pick3, onHover: function (k, id) { hov3(k, id); }, onCamera: function () { follow3d(); place3dSoon(); }, onView: paintViews,
+          onExplore: function (on) { if (C.root) C.root.classList.toggle("xc-exploring", on); camUi(); }, fullscreen: function () { return !!(C.root && C.root.classList.contains("xc-fs")); },
           isTugging: function (d) { return !!TUG && TUG.d === d; }, force3d: !!window.XM_CABIN_3D
         });
         // (v6.98) the presents and the tree's decorations go in first, then everything is made ready for the
@@ -1373,14 +1422,46 @@
   }
   function skipIntro() { if (!C.intro || !G3) return; G3.skip(); endIntro(); }
   // the camera's places; a view button shows which one you are at
-  function goView(n) { if (!G3) return Promise.resolve(); if (TUG && n !== "gift:" + TUG.d) cancelTug(false); if (C.intro) skipIntro(); return G3.view(n); }
+  function goView(n) { if (!G3) return Promise.resolve(); if (SNK_ID) snakeCard(null); if (TUG && n !== "gift:" + TUG.d) cancelTug(false); if (C.intro) skipIntro(); return G3.view(n); }
   function paintViews(n) {
     if (!C.root) return;
     [].forEach.call(C.root.querySelectorAll(".xc-vw[data-view]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === n)); });
-    var cx = C.root.querySelector(".xc-ctx"), lab = n === "tree" ? "Decorate the tree" : n === "stockings" ? "Change the stockings" : "";
-    cx.hidden = !lab; cx.textContent = lab;
+    // (P18 cabinux) the place's own action: decorate at the tree, warm up the fire at the fireplace, open today's present
+    // at the presents (only when it is waiting)
+    var info = n === "presents" ? giftStates() : null, hero = info && info.list.filter(function (g) { return g.hero; })[0];
+    var lab = n === "tree" ? "Decorate the tree" : n === "stockings" ? "Change the stockings" : n === "fire" ? "Warm up the fire" : hero && hero.st === "open" ? "Open today's present" : "";
+    var cx = C.root.querySelector(".xc-ctx"), ic = n === "fire" ? VW_IC.fire : n === "presents" ? GIFT_IC : n === "tree" || n === "stockings" ? SPARK_IC.replace("<svg ", '<svg width="18" height="18" ') : "";
+    cx.hidden = !lab; cx.innerHTML = lab ? ic + "<span>" + lab + "</span>" : ""; cx.setAttribute("data-act", n);
+    setTimeout(camUi, 30);
   }
-  function ctxGo() { showDlg("decos"); }
+  function ctxGo() {
+    var n = C.root.querySelector(".xc-ctx").getAttribute("data-act");
+    if (n === "fire") { warmFire(); return; }
+    if (n === "presents") { var info = giftStates(), hero = info && info.list.filter(function (g) { return g.hero; })[0], el = hero && C.root.querySelector('.xc-pr[data-day="' + hero.d + '"]'); if (el) giftAct(el, "button"); return; }
+    showDlg("decos");
+  }
+  /* (P18 cabinux) the camera's buttons: Reset view shows only when you have looked away (turned, tilted or zoomed);
+     the zoom buttons dim at their ends */
+  function camUi() {
+    if (!G3 || !C.root) return;
+    var L = G3.look(), zr = G3.zoomRange(), r = C.root;
+    r.querySelector(".xc-reset").hidden = !L.away;
+    r.classList.toggle("xc-far", !!L.far);   // looking well away from the place: its own action steps aside
+    r.querySelector(".xc-zin").disabled = L.tz <= zr[0] + 1e-3; r.querySelector(".xc-zout").disabled = L.tz >= zr[1] - 1e-3;
+  }
+  // every frame the camera moves: the gift tag and the hover label follow the thing exactly (a transform only, no layout)
+  var occT = 0, TAGSEEN = true, camUiT = 0;
+  function follow3d() {
+    if (!G3 || !C.root || C.root.hidden) return;
+    var r = C.root, tg = r.querySelector(".xc-gtag");
+    if (tg && !tg.hidden) {
+      var d = +tg.getAttribute("data-day"), pt = TAGSEEN && G3.labelPoint("gift", d), sp = pt && G3.screenOf(pt, -4);
+      if (sp) { tg.style.transform = "translate3d(" + sp.x.toFixed(1) + "px," + sp.y.toFixed(1) + "px,0)"; tg.classList.remove("is-off"); } else tg.classList.add("is-off");
+    }
+    if (C.hov) hov3(C.hov[0], C.hov[1], true, true);
+    if (SNK_ID) snakeFollow();
+    if (!camUiT) camUiT = setTimeout(function () { camUiT = 0; camUi(); }, 200);
+  }
   // keep the page's own buttons over the 3D things (keyboard focus rings, labels, the "Today" tag, the mantel shelf)
   var HUNT3 = [[-3.6, .05, -1.2], [4.5, 1.25, .6], [3.95, .5, -3.3], [-4.2, .05, .9], [-4.6, .05, -3.5], [-.6, .05, 1.6], [2.3, .7, .55], [-4.7, .1, -2.4], [1.0, .05, -3.6], [.05, 2.95, -3.85], [-1.9, .05, -3.6], [3.5, 1.0, -.3]];
   // (while the camera moves, the page's own buttons follow a few times a second, not every frame: they are
@@ -1394,8 +1475,11 @@
     var sv = r.querySelector(".xc-hots"), W = G3.size()[0] || 1, H = G3.size()[1] || 1;
     sv.setAttribute("viewBox", "0 0 " + W + " " + H);
     [].forEach.call(sv.querySelectorAll(".xc-hot"), function (h) { var b = G3.project(h.getAttribute("data-hot")); h.setAttribute("points", b ? [b.x, b.y, b.x + b.w, b.y, b.x + b.w, b.y + b.h, b.x, b.y + b.h].map(function (v) { return v.toFixed(1); }).join(" ") : ""); });
-    var m = G3.project("mantel"), me = r.querySelector(".xc-mantel"); if (m) set(me, { x: m.x, y: m.y - m.h * .2, w: m.w, h: m.h }); else set(me, null);
-    [].forEach.call(r.querySelectorAll(".xc-hunt .xt-hid"), function (el, i) { var q = HUNT3[i % HUNT3.length], pt = G3.projectPoint(q[0], q[1], q[2]); if (!pt) { el.style.visibility = "hidden"; return; } el.style.visibility = ""; el.style.left = pt.x + "px"; el.style.top = pt.y + "px"; });
+    // (P18 cabinux) a label shows only where its thing can really be seen: not behind the camera, not through a wall,
+    // the tree or the furniture (a ray from the camera to it, against the room's solid things)
+    var m = G3.project("mantel"), me = r.querySelector(".xc-mantel"); if (m && G3.seen("mantel")) set(me, { x: m.x, y: m.y - m.h * .2, w: m.w, h: m.h }); else set(me, null);
+    [].forEach.call(r.querySelectorAll(".xc-hunt .xt-hid"), function (el, i) { var q = HUNT3[i % HUNT3.length], pt = G3.projectPoint(q[0], q[1], q[2]); if (!pt || pt.x < -20 || pt.y < -20 || pt.x > W + 20 || pt.y > H + 20 || G3.hidden(q[0], q[1] + .08, q[2])) { el.style.visibility = "hidden"; return; } el.style.visibility = ""; el.style.left = pt.x + "px"; el.style.top = pt.y + "px"; });
+    paintTag();
     if (C.hov) hov3(C.hov[0], C.hov[1], true);
   }
   // the small label by the thing under the mouse (or keyboard focus); the 3D room draws its soft outline
@@ -1404,20 +1488,94 @@
     var info = giftStates(), g = info && info.list[d - 1]; if (!g) return "";
     return g.st === "open" ? "Open today's present" : g.st === "claimed" ? "Day " + d + " · see your reward" : g.st === "missed" ? "Day " + d + " · missed" : g.st === "reserved" ? "Day " + d + " · reserved" : "Day " + d + " · opens on its day";
   }
-  function hov3(k, id, keep) {
+  function hov3(k, id, keep, fast) {
     var r = C.root; if (!r) return;
     if (!keep) C.hov = k ? [k, id] : null;
-    Object.keys(HOT).forEach(function (h) { r.classList.toggle("xc-h-" + h, !!k && h === k); });
+    if (!fast) Object.keys(HOT).forEach(function (h) { r.classList.toggle("xc-h-" + h, !!k && h === k); });
     var p = r.querySelector(".xc-prompt");
-    if (!k || k === "none" || C.intro || (TUG && k === "gift")) { p.classList.remove("on"); return; }
-    var b = G3 && G3.project(k, id); if (!b) { p.classList.remove("on"); return; }
-    p.textContent = k === "gift" ? giftWord(+id) : HOT[k] ? HOT[k].label : "";
-    p.classList.remove("xc-pr-below"); p.style.left = b.cx + "px"; p.style.top = Math.max(26, b.y - 4) + "px"; p.classList.add("on");
+    // (P18 cabinux) not over today's present (its tag says it), not for a thing that can't be seen, not while dragging
+    var tg = r.querySelector(".xc-gtag");
+    if (!k || k === "none" || C.intro || (TUG && k === "gift") || r.classList.contains("xc-exploring") || (k === "gift" && tg && !tg.hidden && +tg.getAttribute("data-day") === +id)) { p.classList.remove("on"); return; }
+    var lp = G3 && G3.labelPoint(k, id), sp = lp && G3.screenOf(lp, 0); if (!sp || (!fast && !G3.seen(k, id))) { p.classList.remove("on"); return; }
+    if (k === "snake" && SNK_ID === id) { p.classList.remove("on"); return; }   // (its card is open)
+    if (!fast) p.textContent = k === "gift" ? giftWord(+id) : k === "snake" ? ((G3.snakeInfo(id) || {}).name || "") : HOT[k] ? HOT[k].label : "";
+    p.classList.remove("xc-pr-below"); p.style.left = "0"; p.style.top = "0"; p.style.transform = "translate3d(" + sp.x.toFixed(1) + "px," + Math.max(34, sp.y - 6).toFixed(1) + "px,0) translate(-50%,-100%)"; p.classList.add("on");
+  }
+  /* (P18 cabinux) a snake's info card: its name, its scientific name, a fact, its species page (the app's own link)
+     and View in 3D when the 3D viewer has that species. Beside the snake's head on a big screen (it follows the
+     camera), a sheet at the bottom on a phone. */
+  var SNK_ID = null, SNK_3D = null;
+  function snakeSci(id) { var w = String(id).split("-"); return w.length < 2 ? "" : w[0].charAt(0).toUpperCase() + w[0].slice(1) + " " + w.slice(1).join(" "); }
+  function snakeUrl(id) {
+    var u = window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id); if (u) return u;
+    if (window.claude && window.claude.use) return "https://snakelist.com/species/" + id;
+    return "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");
+  }
+  function snakeCard(id, focusBack) {
+    var r = C.root; if (!r || !G3) return;
+    var c = r.querySelector(".xc-snk"), info = id && G3.snakeInfo(id);
+    if (!info) { if (!SNK_ID) return; SNK_ID = null; c.hidden = true; c.classList.remove("on"); if (focusBack) { var st = r.querySelector(".xc-stage"); if (st && st.focus) st.focus({ preventScroll: true }); } return; }
+    SNK_ID = id; C.hov = null; r.querySelector(".xc-prompt").classList.remove("on");
+    c.querySelector(".xc-snk-n").textContent = info.name; c.querySelector(".xc-snk-s").textContent = snakeSci(id); c.querySelector(".xc-snk-f").textContent = info.fact || "";
+    var a = c.querySelector(".xc-snk-pg"), inC = !!(window.claude && window.claude.use);
+    a.href = snakeUrl(id); a.setAttribute("aria-label", "Open the " + info.name + "'s SnakeList page");
+    if (inC) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+    var b3 = c.querySelector(".xc-snk-3d"); b3.hidden = true; SNK_3D = null;
+    if (window.SL_3D_FOR && window.SL_3D && window.SL_3D.panel) window.SL_3D_FOR(snakeSci(id)).then(function (m) { if (SNK_ID === id && m) { SNK_3D = m; b3.hidden = false; b3.setAttribute("aria-label", "View the " + info.name + " in 3D"); } }).catch(function () {});
+    c.hidden = false; c.style.transform = ""; c._wh = null;
+    snakeFollow(); void c.offsetWidth; c.classList.add("on");   // (a reflow, then the fade in: no frame to wait for)
+  }
+  function snake3d(btn) {
+    if (!SNK_ID || !SNK_3D || !window.SL_3D || !window.SL_3D.panel) return;
+    var nm = (G3.snakeInfo(SNK_ID) || {}).name || "";
+    if (fsOn()) { try { (D.exitFullscreen || D.webkitExitFullscreen).call(D); } catch (e) {} }   // (the 3D viewer opens over the page, not in the room's full screen)
+    window.SL_3D.panel(SNK_3D, btn, nm);
+  }
+  function snakeFollow() {
+    var r = C.root, c = r && r.querySelector(".xc-snk"); if (!c || c.hidden || !G3) return;
+    var st = r.querySelector(".xc-stage"), W = st.clientWidth, H = st.clientHeight, op = c.offsetParent; if (!op) return;
+    // (the card's box is the scene, which can be wider than the stage it is cropped to: everything is measured from the stage)
+    var sr = st.getBoundingClientRect(), pr = op.getBoundingClientRect(), cr = G3.canvas.getBoundingClientRect();
+    if (W <= 760 || H <= 460) {   // (a phone: a sheet at the bottom of the room)
+      c.classList.add("is-sheet"); c.style.transform = "";
+      c.style.left = (sr.left - pr.left + 10).toFixed(1) + "px"; c.style.right = (pr.right - sr.right + 10).toFixed(1) + "px"; c.style.bottom = (pr.bottom - sr.bottom + 10).toFixed(1) + "px";
+      return;
+    }
+    c.classList.remove("is-sheet"); c.style.left = c.style.right = c.style.bottom = "";
+    if (!c._wh) c._wh = [c.offsetWidth, c.offsetHeight];
+    var pt = G3.labelPoint("snake", SNK_ID), sp = pt && G3.screenOf(pt, 0);
+    if (!sp) { c.classList.add("is-lost"); return; }   // (turned away: it stays where it was, without its pointer)
+    c.classList.remove("is-lost");
+    var ox = cr.left - sr.left, oy = cr.top - sr.top, ax = sp.x + ox, ay = sp.y + oy;   // (the head, in the stage)
+    var w = c._wh[0], h = c._wh[1], x = Math.max(10, Math.min(W - w - 10, ax - w / 2)), y = ay - h - 22, below = y < 56;
+    if (below) y = Math.min(H - h - 70, ay + 26);
+    c.classList.toggle("is-below", below);
+    c.style.setProperty("--px", Math.max(18, Math.min(w - 18, ax - x)).toFixed(0) + "px");
+    x += sr.left - pr.left; y += sr.top - pr.top;
+    c.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+  }
+  /* (P18 cabinux) the gift tag on today's present: what it says, and whether it can be seen (checked a few times a
+     second; follow3d moves it every frame) */
+  function paintTag() {
+    var r = C.root; if (!r || !G3) return;
+    var tg = r.querySelector(".xc-gtag"), info = giftStates(), hero = info && info.list.filter(function (g) { return g.hero; })[0];
+    var st = hero && (hero.d === UNWRAP ? "open" : hero.st);
+    var txt = !hero ? null : st === "open" ? ["Today", "Tap to open"] : st === "claimed" ? ["Opened", "See your reward"] : info.trusted && info.today < 1 ? ["1 December", "Opens soon"] : null;
+    var busy = !!(TUG && TUG.d === (hero && hero.d)) || (UNWRAP && hero && UNWRAP === hero.d);
+    if (!txt || busy || C.intro) { tg.hidden = true; return; }
+    tg.hidden = false; tg.setAttribute("data-day", hero.d); tg.classList.toggle("is-open", st === "open");
+    if (tg.querySelector("b").textContent !== txt[0]) { tg.querySelector("b").textContent = txt[0]; tg.querySelector("small").textContent = txt[1]; }
+    tg.setAttribute("aria-label", giftLabel(hero, info));
+    TAGSEEN = G3.seen("gift", hero.d);
+    follow3d();
   }
   // something pressed in the 3D room
   function pick3(kind, id, how) {
     if (!C.root || C.root.hidden) return;
     if (C.intro) { skipIntro(); return; }
+    // (P18 cabinux) a snake: its info card; anything else (or the empty room) closes it
+    if (kind === "snake") { if (TUG) cancelTug(false); snakeCard(SNK_ID === id ? null : id); return; }
+    if (SNK_ID) snakeCard(null);
     if (kind === "gift") {
       if (+id === EGG_D) { eggAct(); return; }
       var el = C.root.querySelector('.xc-pr[data-day="' + id + '"]'); if (el) giftAct(el, how); return;
@@ -1430,7 +1588,7 @@
     clearInterval(pauseT);
     pauseT = setInterval(function () {
       if (!G3 || !C.root) return;
-      var cover = D.hidden || C.root.hidden || !!C.root.querySelector(".xm-panel-wrap:not([hidden])") || (!!D.querySelector(".sl-ev-reveal, #sl-ev-adv") && !BUSY);
+      var cover = D.hidden || C.root.hidden || !!C.root.querySelector(".xm-panel-wrap:not([hidden])") || (!!D.querySelector(".sl-ev-reveal, #sl-ev-adv") && !BUSY) || !!D.querySelector(".sl3d-bd");   // (P18 cabinux: and while a snake's 3D viewer is open over it)
       G3.pause(cover);
     }, 400);
   }
@@ -1450,21 +1608,32 @@
     BUSY = 1;
     var pre = function () {
       UNWRAP = d; var e = r.querySelector('.xc-pr[data-day="' + d + '"]'); if (e) e.classList.add("is-unwrapping");
-      return G3.unwrap(d);
+      // (P18 cabinux) never wait on the animation for ever (a paused or covered room still goes on to the reward)
+      return Promise.race([G3.unwrap(d), new Promise(function (res) { setTimeout(res, window.XM_CABIN_STEP ? 30000 : 3200); })]);   // (a fixed test step: frame by frame, slower in real time)
     };
-    var done = function () { BUSY = 0; UNWRAP = 0; host3()._k = ""; renderGifts(); paint(); G3.resetGift(d); setTimeout(easeBack, 700); };
+    var done = function () { BUSY = 0; UNWRAP = 0; r.classList.remove("xc-opening"); host3()._k = ""; renderGifts(); paint(); G3.resetGift(d); setTimeout(easeBack, 700); };
     // (v6.99) once the reward has been looked at and closed, the camera eases back to the room's view
     var easeBack = function () {
       if (!G3 || !C.root || C.root.hidden) return;
       if (document.querySelector(".sl-ev-reveal") || BUSY) { setTimeout(easeBack, 400); return; }
       if (!TUG && G3.viewName() === "gift:" + d) G3.view("main");
     };
+    // (P18 cabinux) kept looking wrapped from the start: the calendar redraws everything as soon as the claim is saved -
+    // before pre() runs - and that redraw used to swap the present for its opened box at once, so the unwrapping (bow,
+    // lid, light) was never seen
+    UNWRAP = d; r.classList.add("xc-opening");   // (the dock stays out of the picture while it unwraps)
     if (a.A.door) a.A.door(d, pre).then(done, done); else { a.A.open(); done(); }
   }
+  /* (P18 cabinux) Shake: a gentle shake and a soft jingle (only with SnakeList's sounds on) - it does not count towards
+     opening. Unwrap: the remaining tugs at once - the very same claim as the third tap (tugGift), so a present can
+     never be claimed twice */
+  function shakeGift() { if (!TUG || BUSY || !G3) return; G3.tug(TUG.d, TUG.n, true); sfx("jingle"); }
+  function unwrapNow() { if (!TUG || BUSY || !G3) return; TUG.n = Math.max(TUG.n, 2); tugGift(TUG.d, TUG.egg); }
   function paintTug() {
     var r = C.root; if (!r) return;
     var bar = r.querySelector(".xc-tugbar"), v = r.querySelector(".xc-views");
-    bar.hidden = !TUG; v.hidden = !!TUG;
+    bar.hidden = !TUG; v.hidden = !!TUG; r.querySelector(".xc-dock").hidden = !!TUG;   // (P18 cabinux)
+    paintTag();
     if (!TUG) return;
     var left = 3 - TUG.n;
     bar.querySelector("b").textContent = left >= 3 ? "Tap the present 3 times to open it" : left === 2 ? "Shake! 2 more taps to open it" : "One more tap!";
@@ -1485,7 +1654,14 @@
     var noise = function (dur) { var n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; var s = c.createBufferSource(); s.buffer = b; return s; };
     var env = function (g, at, peak, len) { g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(peak, at + .008); g.gain.exponentialRampToValueAtTime(.001, at + len); };
     try {
-      if (kind === "shake") {
+      if (kind === "jingle") {
+        // (P18 cabinux) a soft sleigh-bell jingle: a few small bells (two sine partials each), quiet, quickly fading
+        for (var j = 0; j < 6; j++) {
+          var at2 = t + j * .055 + Math.random() * .03, f0 = [1568, 1760, 2093, 1976, 2349, 1865][j];
+          [1, 2.76].forEach(function (m2, mi) { var o2 = c.createOscillator(), g4 = c.createGain(); o2.type = "sine"; o2.frequency.setValueAtTime(f0 * m2, at2); env(g4, at2, mi ? .025 : .07, mi ? .18 : .45); o2.connect(g4); g4.connect(out); o2.start(at2); o2.stop(at2 + .5); });
+        }
+        var s3 = noise(.25), bp3 = c.createBiquadFilter(), g5 = c.createGain(); bp3.type = "bandpass"; bp3.frequency.value = 5200; bp3.Q.value = .9; env(g5, t, .05, .22); s3.connect(bp3); bp3.connect(g5); g5.connect(out); s3.start(t); s3.stop(t + .26);
+      } else if (kind === "shake") {
         for (var i = 0; i < 5; i++) {
           var at = t + i * .085 + Math.random() * .02;
           var o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(150 + Math.random() * 70, at); o.frequency.exponentialRampToValueAtTime(70, at + .08);
