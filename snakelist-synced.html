@@ -45834,7 +45834,14 @@ html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
     var slot = D.getElementById("guide-controls");
     if (slot) {
       p.classList.add("m18-inline");
-      if (p.parentNode !== slot) slot.appendChild(p);
+      if (p.parentNode !== slot) {
+        // no scroll jump: when it lands above what is on screen (someone already scrolled down the list), the page is moved
+        // by its height so the cards being read stay exactly where they were
+        var g = D.getElementById("grid"), y0 = g ? g.getBoundingClientRect().top : 0;
+        slot.appendChild(p);
+        var dy = g ? g.getBoundingClientRect().top - y0 : 0;
+        if (dy && p.getBoundingClientRect().top < 0) { try { W.scrollTo({ top: W.scrollY + dy, left: W.scrollX, behavior: "instant" }); } catch (e) { W.scrollBy(0, dy); } }
+      }
     } else if (p.classList.contains("m18-inline")) {
       p.classList.remove("m18-inline"); D.body.appendChild(p);
     }
