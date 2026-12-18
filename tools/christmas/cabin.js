@@ -657,6 +657,10 @@
         '<button type="button" class="xc-tb xc-tunwrap">' + GIFT_IC + "<span>Unwrap</span></button></span>" +
         '<button type="button" class="xc-tugx" aria-label="Stop opening, back to the room">' + X_IC + "</button></div>" +
       '<button type="button" class="xc-gtag" hidden><span class="xc-gtag-c"><b></b><small></small></span></button>' +
+      // (P18 cabinux) a snake's info card (tap one of the three snakes in the room)
+      '<div class="xc-snk" role="dialog" aria-labelledby="xc-snk-n" hidden><button type="button" class="xc-snk-x" aria-label="Close the snake\'s card">' + X_IC + '</button>' +
+        '<span class="xc-snk-k">Living in the cabin</span><b class="xc-snk-n" id="xc-snk-n"></b><i class="xc-snk-s"></i><p class="xc-snk-f"></p>' +
+        '<span class="xc-snk-a"><a class="xc-snk-pg" href="#">Species page</a><button type="button" class="xc-snk-3d" hidden>' + CUBE_IC + '<span>View in 3D</span></button></span></div>' +
       '<p class="xc-hint3d" aria-hidden="true" hidden><span class="xc-hint-m">Drag to look around · Scroll to zoom · Click a present, the tree or the fire</span><span class="xc-hint-t">Drag to look around · Pinch to zoom · Tap a present</span></p>' +
       '<button type="button" class="xc-skip" hidden>Skip</button>' +
       // (v6.98) the simple 2D Cabin on a device too slow for 3D: it says so, and 3D can still be tried
@@ -869,6 +873,7 @@
   var RESET_IC = SVGI('<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.2 4.2v3.6h3.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>');
   var SHAKE_IC = SVGI('<rect x="7" y="9.5" width="10" height="9" rx="1.2" transform="rotate(-8 12 14)"/><path d="M12.6 9.2l-.6-3M3.5 9.5c-.8 1.4-.8 3.4 0 5M20.5 9.5c.8 1.4.8 3.4 0 5"/>');
   var GIFT_IC = SVGI('<rect x="4" y="10" width="16" height="10.5" rx="1.4"/><path d="M3 10h18V7.2H3z"/><path d="M12 7.2v13.3"/><path d="M12 7.2C9.8 3.6 6.4 3.4 6.8 5.6c.3 1.4 2.8 1.6 5.2 1.6zM12 7.2c2.2-3.6 5.6-3.8 5.2-1.6-.3 1.4-2.8 1.6-5.2 1.6z"/>');
+  var CUBE_IC = SVGI('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>');   // (P18 cabinux)
   var X_IC = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var BACK_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var FULL_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
@@ -905,6 +910,8 @@
     r.querySelector(".xc-reset").onclick = function () { if (G3) G3.resetLook(); setTimeout(camUi, 50); };
     r.querySelector(".xc-tshake").onclick = function () { shakeGift(); };
     r.querySelector(".xc-tunwrap").onclick = function () { unwrapNow(); };
+    r.querySelector(".xc-snk-x").onclick = function () { snakeCard(null, true); };
+    r.querySelector(".xc-snk-3d").onclick = function () { snake3d(this); };
     r.querySelector(".xc-gtag").onclick = function () { var d = +this.getAttribute("data-day"), el = d && r.querySelector('.xc-pr[data-day="' + d + '"]'); if (el) giftAct(el, "tag"); };
     r.addEventListener("click", function (e) {
       var t = e.target;
@@ -924,6 +931,7 @@
     r.addEventListener("keydown", function (e) {
       var ht = e.target.closest && e.target.closest(".xc-hot");
       if (ht && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hotAct(ht.getAttribute("data-hot")); }
+      if (e.key === "Escape" && SNK_ID) { snakeCard(null, true); e.stopPropagation(); return; }   // (P18 cabinux)
       if (e.key === "Escape") { if (!r.querySelector(".xc-open").hidden) { closeOpen(); e.stopPropagation(); } else if (r.querySelector(".xc-dlg:not([hidden])")) { hideDlgs(); e.stopPropagation(); } else if (TUG) { cancelTug(true); e.stopPropagation(); } else if (r.classList.contains("xc-fs")) { toggleFull(); e.stopPropagation(); } }
       // looking round with the arrow keys (the room can be explored without a mouse too)
       if (G3 && e.target.closest && e.target.closest(".xc-stage") && !e.target.closest("input")) {
@@ -1414,7 +1422,7 @@
   }
   function skipIntro() { if (!C.intro || !G3) return; G3.skip(); endIntro(); }
   // the camera's places; a view button shows which one you are at
-  function goView(n) { if (!G3) return Promise.resolve(); if (TUG && n !== "gift:" + TUG.d) cancelTug(false); if (C.intro) skipIntro(); return G3.view(n); }
+  function goView(n) { if (!G3) return Promise.resolve(); if (SNK_ID) snakeCard(null); if (TUG && n !== "gift:" + TUG.d) cancelTug(false); if (C.intro) skipIntro(); return G3.view(n); }
   function paintViews(n) {
     if (!C.root) return;
     [].forEach.call(C.root.querySelectorAll(".xc-vw[data-view]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === n)); });
@@ -1451,6 +1459,7 @@
       if (sp) { tg.style.transform = "translate3d(" + sp.x.toFixed(1) + "px," + sp.y.toFixed(1) + "px,0)"; tg.classList.remove("is-off"); } else tg.classList.add("is-off");
     }
     if (C.hov) hov3(C.hov[0], C.hov[1], true, true);
+    if (SNK_ID) snakeFollow();
     if (!camUiT) camUiT = setTimeout(function () { camUiT = 0; camUi(); }, 200);
   }
   // keep the page's own buttons over the 3D things (keyboard focus rings, labels, the "Today" tag, the mantel shelf)
@@ -1488,8 +1497,62 @@
     var tg = r.querySelector(".xc-gtag");
     if (!k || k === "none" || C.intro || (TUG && k === "gift") || r.classList.contains("xc-exploring") || (k === "gift" && tg && !tg.hidden && +tg.getAttribute("data-day") === +id)) { p.classList.remove("on"); return; }
     var lp = G3 && G3.labelPoint(k, id), sp = lp && G3.screenOf(lp, 0); if (!sp || (!fast && !G3.seen(k, id))) { p.classList.remove("on"); return; }
-    if (!fast) p.textContent = k === "gift" ? giftWord(+id) : HOT[k] ? HOT[k].label : "";
+    if (k === "snake" && SNK_ID === id) { p.classList.remove("on"); return; }   // (its card is open)
+    if (!fast) p.textContent = k === "gift" ? giftWord(+id) : k === "snake" ? ((G3.snakeInfo(id) || {}).name || "") : HOT[k] ? HOT[k].label : "";
     p.classList.remove("xc-pr-below"); p.style.left = "0"; p.style.top = "0"; p.style.transform = "translate3d(" + sp.x.toFixed(1) + "px," + Math.max(34, sp.y - 6).toFixed(1) + "px,0) translate(-50%,-100%)"; p.classList.add("on");
+  }
+  /* (P18 cabinux) a snake's info card: its name, its scientific name, a fact, its species page (the app's own link)
+     and View in 3D when the 3D viewer has that species. Beside the snake's head on a big screen (it follows the
+     camera), a sheet at the bottom on a phone. */
+  var SNK_ID = null, SNK_3D = null;
+  function snakeSci(id) { var w = String(id).split("-"); return w.length < 2 ? "" : w[0].charAt(0).toUpperCase() + w[0].slice(1) + " " + w.slice(1).join(" "); }
+  function snakeUrl(id) {
+    var u = window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id); if (u) return u;
+    if (window.claude && window.claude.use) return "https://snakelist.com/species/" + id;
+    return "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");
+  }
+  function snakeCard(id, focusBack) {
+    var r = C.root; if (!r || !G3) return;
+    var c = r.querySelector(".xc-snk"), info = id && G3.snakeInfo(id);
+    if (!info) { if (!SNK_ID) return; SNK_ID = null; c.hidden = true; c.classList.remove("on"); if (focusBack) { var st = r.querySelector(".xc-stage"); if (st && st.focus) st.focus({ preventScroll: true }); } return; }
+    SNK_ID = id; C.hov = null; r.querySelector(".xc-prompt").classList.remove("on");
+    c.querySelector(".xc-snk-n").textContent = info.name; c.querySelector(".xc-snk-s").textContent = snakeSci(id); c.querySelector(".xc-snk-f").textContent = info.fact || "";
+    var a = c.querySelector(".xc-snk-pg"), inC = !!(window.claude && window.claude.use);
+    a.href = snakeUrl(id); a.setAttribute("aria-label", "Open the " + info.name + "'s SnakeList page");
+    if (inC) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+    var b3 = c.querySelector(".xc-snk-3d"); b3.hidden = true; SNK_3D = null;
+    if (window.SL_3D_FOR && window.SL_3D && window.SL_3D.panel) window.SL_3D_FOR(snakeSci(id)).then(function (m) { if (SNK_ID === id && m) { SNK_3D = m; b3.hidden = false; b3.setAttribute("aria-label", "View the " + info.name + " in 3D"); } }).catch(function () {});
+    c.hidden = false; c.style.transform = ""; c._wh = null;
+    snakeFollow(); void c.offsetWidth; c.classList.add("on");   // (a reflow, then the fade in: no frame to wait for)
+  }
+  function snake3d(btn) {
+    if (!SNK_ID || !SNK_3D || !window.SL_3D || !window.SL_3D.panel) return;
+    var nm = (G3.snakeInfo(SNK_ID) || {}).name || "";
+    if (fsOn()) { try { (D.exitFullscreen || D.webkitExitFullscreen).call(D); } catch (e) {} }   // (the 3D viewer opens over the page, not in the room's full screen)
+    window.SL_3D.panel(SNK_3D, btn, nm);
+  }
+  function snakeFollow() {
+    var r = C.root, c = r && r.querySelector(".xc-snk"); if (!c || c.hidden || !G3) return;
+    var st = r.querySelector(".xc-stage"), W = st.clientWidth, H = st.clientHeight, op = c.offsetParent; if (!op) return;
+    // (the card's box is the scene, which can be wider than the stage it is cropped to: everything is measured from the stage)
+    var sr = st.getBoundingClientRect(), pr = op.getBoundingClientRect(), cr = G3.canvas.getBoundingClientRect();
+    if (W <= 760 || H <= 460) {   // (a phone: a sheet at the bottom of the room)
+      c.classList.add("is-sheet"); c.style.transform = "";
+      c.style.left = (sr.left - pr.left + 10).toFixed(1) + "px"; c.style.right = (pr.right - sr.right + 10).toFixed(1) + "px"; c.style.bottom = (pr.bottom - sr.bottom + 10).toFixed(1) + "px";
+      return;
+    }
+    c.classList.remove("is-sheet"); c.style.left = c.style.right = c.style.bottom = "";
+    if (!c._wh) c._wh = [c.offsetWidth, c.offsetHeight];
+    var pt = G3.labelPoint("snake", SNK_ID), sp = pt && G3.screenOf(pt, 0);
+    if (!sp) { c.classList.add("is-lost"); return; }   // (turned away: it stays where it was, without its pointer)
+    c.classList.remove("is-lost");
+    var ox = cr.left - sr.left, oy = cr.top - sr.top, ax = sp.x + ox, ay = sp.y + oy;   // (the head, in the stage)
+    var w = c._wh[0], h = c._wh[1], x = Math.max(10, Math.min(W - w - 10, ax - w / 2)), y = ay - h - 22, below = y < 56;
+    if (below) y = Math.min(H - h - 70, ay + 26);
+    c.classList.toggle("is-below", below);
+    c.style.setProperty("--px", Math.max(18, Math.min(w - 18, ax - x)).toFixed(0) + "px");
+    x += sr.left - pr.left; y += sr.top - pr.top;
+    c.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
   }
   /* (P18 cabinux) the gift tag on today's present: what it says, and whether it can be seen (checked a few times a
      second; follow3d moves it every frame) */
@@ -1510,6 +1573,9 @@
   function pick3(kind, id, how) {
     if (!C.root || C.root.hidden) return;
     if (C.intro) { skipIntro(); return; }
+    // (P18 cabinux) a snake: its info card; anything else (or the empty room) closes it
+    if (kind === "snake") { if (TUG) cancelTug(false); snakeCard(SNK_ID === id ? null : id); return; }
+    if (SNK_ID) snakeCard(null);
     if (kind === "gift") {
       if (+id === EGG_D) { eggAct(); return; }
       var el = C.root.querySelector('.xc-pr[data-day="' + id + '"]'); if (el) giftAct(el, how); return;
@@ -1522,7 +1588,7 @@
     clearInterval(pauseT);
     pauseT = setInterval(function () {
       if (!G3 || !C.root) return;
-      var cover = D.hidden || C.root.hidden || !!C.root.querySelector(".xm-panel-wrap:not([hidden])") || (!!D.querySelector(".sl-ev-reveal, #sl-ev-adv") && !BUSY);
+      var cover = D.hidden || C.root.hidden || !!C.root.querySelector(".xm-panel-wrap:not([hidden])") || (!!D.querySelector(".sl-ev-reveal, #sl-ev-adv") && !BUSY) || !!D.querySelector(".sl3d-bd");   // (P18 cabinux: and while a snake's 3D viewer is open over it)
       G3.pause(cover);
     }, 400);
   }

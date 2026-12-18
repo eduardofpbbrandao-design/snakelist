@@ -120,6 +120,18 @@ tablet or GPU was used.** Frame rates on real devices were not measured.
 - Touch drag and pinch were tested with real CDP touch events, not just mouse emulation.
 - **Not tested:** real devices, frame rate on a phone GPU, 320 px, landscape phones.
 
+## 7. Tapping a snake (D18-CABIN-SNAKES, the tap part; added after the cabinart merge)
+
+- The three snakes built by cabinart (Corn Snake, Green Tree Python, California Kingsnake) are now pickable (`kind "snake"`, id = `speciesId`). Their facts are cabinart's `userData` (not written here).
+- Hover (mouse): the cream label shows the snake's name, and its body gets the same soft outline as the other things.
+- Tap or click: a cream info card with the kicker "Living in the cabin", the name, the scientific name (from the id), the fact, and:
+  - **Species page**: the app's own link (`SL_SP_PAGE_URL`, so `species/corn-snake-pantherophis-guttatus.html` locally, no `.html` on snakelist.com, a new tab inside the claude.ai artifact);
+  - **View in 3D**: shown only when `SL_3D_FOR` finds the species in the 3D viewer's models list (all three are there). It opens the app's normal 3D panel over the Cabin (leaving the room's full screen first). The room's render loop rests while that panel is open.
+- On a big screen the card sits beside the snake's head with a small pointer and follows the camera every frame (below the head when there is no room above). Turned away, it stays put without its pointer. On a phone (stage 760 px or narrower, or 460 px tall or less) it is a sheet at the bottom of the room, and the viewpoint dock steps aside while it is open.
+- It closes with its X, Escape, a tap on anything else in the room, a viewpoint change, or tapping the same snake again. It claims nothing (tested).
+- Evidence: `snake-card-corn-1366.jpg`, `snake-card-python-1366.jpg`, `snake-card-kingsnake-1366.jpg`, `snake-card-phone-390.jpg`, `snake-card-phone-390-view-in-3d.jpg` (the 3D panel opened from the card; the model was still loading in the software renderer).
+- Not done: keyboard focus cannot reach the snakes yet (the other things have hidden page buttons for that; the snakes move, so they would need their own). The card is reachable by keyboard once open.
+
 ## Placement changes (for the merge)
 
 - `door` group: `OUT.add(door)` became `ROOM.add(door)`. Same position and models. The leaf closes after the walk-in.
@@ -157,6 +169,7 @@ Each pair shows BEFORE on the left and AFTER on the right, in the same state.
 | `sweep360-after-*.jpg` | 30 deg steps from 4 viewpoints |
 | `phone-390-room.jpg`, `phone-390-presents.jpg`, `phone-390-turned-round-reset-view.jpg` | Phone |
 | `tablet-768-room.jpg` | Tablet |
+| `snake-card-*.jpg` | The snake info card: desktop (3 snakes), phone sheet, View in 3D |
 
 ## Performance
 

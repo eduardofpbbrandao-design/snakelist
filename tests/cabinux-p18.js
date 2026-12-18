@@ -63,7 +63,7 @@ const inRoom = (e) => Math.abs(e[0]) <= 4.56 && e[2] >= -3.56 && e[2] <= 3.71 &&
 (async () => {
   const b = await chromium.launch();
   try {
-    for (const vp of ['desktop', 'phone']) {
+    for (const vp of (process.env.VPS ? process.env.VPS.split(',') : ['desktop', 'phone'])) {
       const { ctx, p } = await open(b, vp, { sounds: vp === 'desktop' ? 'on' : 'off' });
       await p.evaluate(() => XM.cabin.open(false)); await p.evaluate(() => XM.cabin.ready());
       await until(p, () => !document.getElementById('xm-cabin').classList.contains('xc-intro') && XM.cabin.three().viewName() === 'main', null, 120000);
@@ -192,6 +192,41 @@ const inRoom = (e) => Math.abs(e[0]) <= 4.56 && e[2] >= -3.56 && e[2] <= 3.71 &&
       await p.click('#xm-cabin .xc-gtag .xc-gtag-c');
       ok(await until(p, () => !!document.querySelector('.sl-ev-reveal'), null, 30000) && await doorsOf(p) === '1,2,3,4,5', vp + ': pressing it again shows the reward again - never a second claim');
       await closeReveal(p);
+
+      /* the snakes: tap one, its info card (name, fact, species page, View in 3D) */
+      await p.evaluate(() => XM.cabin.three().view('fire', { instant: true })); await settle(p); await p.waitForTimeout(500);
+      const sn = await p.evaluate(() => { const g = XM.cabin.three(); return g.snakes().map((id) => g.snakeInfo(id)); });
+      ok(sn.length === 3 && sn.every((x) => x.name && x.fact && x.speciesId), vp + ': the three snakes carry their name and fact (' + sn.map((x) => x.name).join(', ') + ')');
+      let cp = null;   // (it moves: a few tries, at the Fireplace, then from the Room)
+      for (let i = 0; i < 8 && !cp; i++) { if (i === 4) { await p.evaluate(() => XM.cabin.three().view('main', { instant: true })); await settle(p); } await p.waitForTimeout(400); cp = await p.evaluate(() => XM.cabin.three().pointOf('snake', 'pantherophis-guttatus')); }
+      ok(!!cp, vp + ': the Corn Snake can be found on the screen');
+      if (cp) {
+        if (vp === 'desktop') await p.mouse.click(cp[0], cp[1]); else await p.touchscreen.tap(cp[0], cp[1]);
+        ok(await until(p, () => { const c = document.querySelector('#xm-cabin .xc-snk'); return c && !c.hidden && c.classList.contains('on'); }, null, 10000), vp + ': tapping the Corn Snake opens its card');
+        await until(p, () => !document.querySelector('#xm-cabin .xc-snk-3d').hidden, null, 15000);
+        const sc = await p.evaluate(() => {
+          const c = document.querySelector('#xm-cabin .xc-snk'), b = c.getBoundingClientRect(), sb = document.querySelector('#xm-cabin .xc-stage').getBoundingClientRect();
+          const btns = [...c.querySelectorAll('a, button')].filter((e) => !e.hidden).map((e) => e.getBoundingClientRect());
+          return { n: c.querySelector('.xc-snk-n').textContent, s: c.querySelector('.xc-snk-s').textContent, f: c.querySelector('.xc-snk-f').textContent, href: c.querySelector('.xc-snk-pg').getAttribute('href'),
+            rc: [b.left, b.top, b.right, b.bottom, sb.left, sb.top, sb.right, sb.bottom].map(Math.round), b3: !c.querySelector('.xc-snk-3d').hidden, sheet: c.classList.contains('is-sheet'), inside: b.left >= sb.left - 1 && b.right <= sb.right + 1 && b.top >= sb.top - 1 && b.bottom <= sb.bottom + 1,
+            lum: getComputedStyle(c).backgroundColor, min: Math.min(...btns.map((r) => r.height)), titles: c.querySelectorAll('[title]').length };
+        });
+        ok(sc.n === 'Corn Snake' && sc.s === 'Pantherophis guttatus' && /Red Rat Snake/.test(sc.f), vp + ': the card shows its name, scientific name and fact');
+        ok(/^species\/corn-snake-pantherophis-guttatus(\.html)?$/.test(sc.href), vp + ': "Species page" is the app\'s own species link (' + sc.href + ')');
+        ok(sc.b3, vp + ': "View in 3D" shows (the 3D viewer has the Corn Snake)');
+        ok(sc.inside && sc.min >= 43.5 && sc.titles === 0 && /255, 250, 238/.test(sc.lum), vp + ': the card is cream, fits the room, with big buttons and no tooltips ' + JSON.stringify({ inside: sc.inside, min: sc.min, rc: sc.rc }));
+        ok(vp === 'desktop' ? !sc.sheet : sc.sheet, vp + ': ' + (vp === 'desktop' ? 'beside the snake' : 'a sheet at the bottom on a phone'));
+        await p.click('#xm-cabin .xc-snk-3d');
+        ok(await until(p, () => { const o = document.querySelector('.sl3d-ov.sl3d-modal[data-sp-id="pantherophis-guttatus"]'); if (!o) return false; const r = o.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + 30); return r.width > 100 && !!e && !!e.closest('.sl3d-bd'); }, null, 20000), vp + ': "View in 3D" opens the app\'s 3D viewer on top, with the Corn Snake');
+        await p.keyboard.press('Escape');
+        ok(await until(p, () => !document.querySelector('.sl3d-bd'), null, 10000), vp + ': the 3D viewer closes back to the Cabin');
+        const still = await p.evaluate(() => !document.querySelector('#xm-cabin .xc-snk').hidden);
+        if (!still) { if (vp === 'desktop') await p.mouse.click(cp[0], cp[1]); else await p.touchscreen.tap(cp[0], cp[1]); await until(p, () => !document.querySelector('#xm-cabin .xc-snk').hidden, null, 5000); }
+        await p.evaluate(() => document.querySelector('#xm-cabin .xc-snk-x').focus());
+        await p.keyboard.press('Escape');
+        ok(await until(p, () => document.querySelector('#xm-cabin .xc-snk').hidden, null, 5000), vp + ': Escape closes the snake\'s card ' + await p.evaluate(() => JSON.stringify({ h: document.querySelector('#xm-cabin .xc-snk').hidden, a: (document.activeElement || {}).className })));
+        ok(await doorsOf(p) === '1,2,3,4,5', vp + ': the snakes claim nothing');
+      }
 
       /* the labels follow a resize */
       await p.evaluate(() => XM.cabin.three().view('main', { instant: true })); await settle(p);

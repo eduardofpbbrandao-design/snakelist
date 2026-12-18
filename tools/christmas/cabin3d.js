@@ -1902,6 +1902,14 @@ export function create(T, host, O) {
   });
   void gtpSn; void kingSn;
   // ===== /P18 cabinart =====
+  // ===== P18 cabinux: the three snakes can be tapped (the page shows their info card) =====
+  const SNAKE_BY = {};
+  [cornSn, gtpSn, kingSn].forEach((sn) => { const d = sn && sn.grp && sn.grp.userData; if (!d || !d.speciesId) return; SNAKE_BY[d.speciesId] = sn; pickable(sn.grp, "snake", d.speciesId); });
+  function snakeHead(id) {   // a point just above its head, in the room (the info card and the hover label sit there)
+    const sn = SNAKE_BY[id]; if (!sn) return null; const h = sn.headPos(); if (!h) return null;
+    sn.grp.updateWorldMatrix(true, false); return sn.grp.localToWorld(h).add(new T.Vector3(0, .1, 0));
+  }
+  // ===== /P18 cabinux =====
 
   /* ---------------- the Advent board (left of the fireplace) ---------------- */
   const ADV = { x: .05, y: 2.1, z: -RD + .12, w: 1.25, h: 1.45 };
@@ -2638,7 +2646,7 @@ export function create(T, host, O) {
     if (outline) { outline.forEach((m) => m.parent && m.parent.remove(m)); outline = null; }
     canvas.style.cursor = h ? "pointer" : "";
     if (h) {
-      const root = h.kind === "gift" ? GIFTS[h.id] && GIFTS[h.id].g : h.kind === "tree" ? null : h.kind === "fire" ? fire.children.filter((o) => o.isInstancedMesh)[0] : h.kind === "advent" ? advent : h.kind === "stockings" ? stockG : null;
+      const root = h.kind === "gift" ? GIFTS[h.id] && GIFTS[h.id].g : h.kind === "tree" ? null : h.kind === "fire" ? fire.children.filter((o) => o.isInstancedMesh)[0] : h.kind === "advent" ? advent : h.kind === "stockings" ? stockG : h.kind === "snake" ? SNAKE_BY[h.id] && SNAKE_BY[h.id].body : null;   // (P18 cabinux: a snake: its body)
       outline = [];
       if (root) root.traverse((o) => {
         if (!o.isMesh || o.isInstancedMesh || o.material === outlineMat || o.isPoints || o.isSprite) return;
@@ -2713,7 +2721,7 @@ export function create(T, host, O) {
   const box3 = new T.Box3(), v3 = new T.Vector3();
   function project(kind, id) {
     let obj = null;
-    if (kind === "gift") obj = GIFTS[id] && GIFTS[id].g; else if (kind === "tree") obj = tree; else if (kind === "fire") obj = fire; else if (kind === "advent") obj = advent; else if (kind === "stockings") obj = stockG; else if (kind === "plush") obj = plush; else if (kind === "mantel") obj = fire;
+    if (kind === "gift") obj = GIFTS[id] && GIFTS[id].g; else if (kind === "tree") obj = tree; else if (kind === "fire") obj = fire; else if (kind === "advent") obj = advent; else if (kind === "stockings") obj = stockG; else if (kind === "plush") obj = plush; else if (kind === "mantel") obj = fire; else if (kind === "snake") { obj = SNAKE_BY[id] && SNAKE_BY[id].grp; if (obj) SNAKE_BY[id].body.geometry.computeBoundingBox(); }   // (P18 cabinux: a snake moves - its box is measured again)
     if (!obj) return null;
     // (the size kept by resize(): reading the page's layout here, once per thing per frame, made big pages crawl)
     const W = cw, H = ch; if (!W) return null;
@@ -2759,7 +2767,7 @@ export function create(T, host, O) {
     return false;
   }
   function objOf(kind, id) {
-    return kind === "gift" ? GIFTS[id] && GIFTS[id].g : kind === "tree" ? tree : kind === "fire" || kind === "mantel" ? fire : kind === "advent" ? advent : kind === "stockings" ? stockG : kind === "plush" ? plush : null;
+    return kind === "gift" ? GIFTS[id] && GIFTS[id].g : kind === "tree" ? tree : kind === "fire" || kind === "mantel" ? fire : kind === "advent" ? advent : kind === "stockings" ? stockG : kind === "plush" ? plush : kind === "snake" ? SNAKE_BY[id] && SNAKE_BY[id].grp : null;   // (P18 cabinux: + the snakes)
   }
   // a thing's label point: the middle of the top of its box (a present: the top of its lid, just in front of the bow)
   function labelPoint(kind, id) {
@@ -2768,6 +2776,7 @@ export function create(T, host, O) {
     if (kind === "tree") return new T.Vector3(TREE.x, TREE.base + TREE.h * .55, TREE.z + .9);
     if (kind === "mantel") return new T.Vector3(FIRE.x, 2.05, FIRE.z + .5);
     if (kind === "fire") return new T.Vector3(FIRE.x, 1.2, FIRE.z + .55);
+    if (kind === "snake") return snakeHead(id);   // (P18 cabinux)
     box3.setFromObject(o); return box3.getCenter(new T.Vector3()).setY(box3.max.y);
   }
   // can the thing be seen? its label point, or (for a present partly behind another) its middle
@@ -3115,6 +3124,7 @@ export function create(T, host, O) {
     zoomBy(f) { if (!inside) return; look.tz = clamp(look.tz * f, ZOOM_MIN, ZOOM_MAX); if (reduced()) look.zoom = look.tz; dirty = true; },
     resetLook() { look.vy = look.vp = 0; look.yaw = wrapPI(look.yaw); look.ty = look.tp = 0; look.tz = 1; if (reduced()) { look.yaw = look.pitch = 0; look.zoom = 1; } dirty = true; },
     zoomRange: () => [ZOOM_MIN, ZOOM_MAX], exploring: () => exploring || !!down,
+    snakeInfo: (id) => { const sn = SNAKE_BY[id]; if (!sn) return null; const d = sn.grp.userData; return { speciesId: d.speciesId, name: d.name, fact: d.fact }; }, snakes: () => Object.keys(SNAKE_BY),
     seen, labelPoint, screenOf, solidCount: () => solids().length, hidden: (x, y, z) => hidden(new T.Vector3(x, y, z)),
     busy: () => !!tween, quality: () => ({ level: lv, levels: LV.length, pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled, gpu: gpuName, software }), setQuality: setLevel,
     camera: () => ({ p: cam.p.toArray().map((x) => +x.toFixed(2)), t: cam.t.toArray().map((x) => +x.toFixed(2)), fov: cam.fov, inside,
