@@ -48,7 +48,7 @@ const SCAN = () => {
     if (cs.fontSize === '13.3333px' && /^(Arial|"?Liberation Sans|system-ui|-webkit-small-control|sans-serif|monospace)/i.test(cs.fontFamily)) sig.push('default font ' + cs.fontSize + ' ' + cs.fontFamily.split(',')[0]);
     if (tag !== 'summary' && cs.borderTopLeftRadius === '0px' && /^(1px|2px)$/.test(cs.borderTopWidth) && /rgb\((118|133|0), (118|133|0), (118|133|0)\)/.test(cs.borderTopColor) && cs.borderTopStyle !== 'none') sig.push('square ' + cs.borderTopWidth + ' ' + cs.borderTopColor + ' border');
     // words written straight in the control (not in a styled child, not an icon-only button) in the default font are visible
-    const ownText = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || (/^(input|select|textarea)$/.test(tag) && (e.value || e.placeholder));
+    const ownText = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || (/^(input|select|textarea)$/.test(tag) && (e.value || e.placeholder || e.type === 'file'));
     const fontHard = sig.some((x) => /^default font/.test(x)) && ownText;
     if (tag === 'summary' || e.getAttribute('role') === 'button' && tag !== 'button') { if (sig.length < 2 && !fontHard) return; } // summaries/role=buttons: only the hard cases
     if (sig.length) out.push({ el: path(e), tag, text: (e.innerText || e.value || e.getAttribute('aria-label') || e.placeholder || '').trim().replace(/\s+/g, ' ').slice(0, 50), sig, hard: sig.length >= 2 || fontHard });
@@ -96,12 +96,15 @@ const STATES = [
   ['camera', tab('tab-cam'), 1500, true],
   ['quiz', tab('tab-quiz'), 900, true],
   ['snake id game', "document.getElementById('idg-card').click()", 2500],
+  ['snake id game round', "(() => { const s = document.querySelector('#idg .idg-primary'); if (s) s.click(); })()", 2000],
   ['sightings', tab('tab-sightings'), 2500, true],
   ['add sighting', "window.SL_SJ && SL_SJ.add()", 1500],
+  ['sightings journal', "(() => { document.querySelectorAll('.sj-sheet-wrap .sj-x').forEach((x) => x.click()); const j = document.getElementById('sj-tab-journal'); if (j) j.click(); })()", 1200],
   ['map', tab('tab-map'), 0, true, 'map'],
   ['map country cards', "SL_MAP_SELECT_COUNTRY('id')", 2000, false, 'askph'],
 ];
-const PAGES = ['species/galapagos-racer-pseudalsophis-biserialis.html', 'species/naja-naja.html', 'about.html', 'about-snakelist.html', 'about-snakes/', 'install.html',
+const PAGES = ['species/galapagos-racer-pseudalsophis-biserialis.html', 'species/naja-naja.html', 'species/country/portugal.html', 'species/city/ae-dubai.html',
+  'species/family/elapidae.html', 'species/genus/naja.html', 'species/region/ae-emirate-of-dubai.html', 'support/thanks/', 'about.html', 'about-snakelist.html', 'about-snakes/', 'install.html',
   'support/', 'donate/', 'privacy.html', 'terms.html', '404.html', 'snake-sizer.html', 'tick-sizer.html', 'christmas/'];
 
 async function runState(p, st, tag) {
@@ -181,6 +184,23 @@ async function runState(p, st, tag) {
       if (u === 'christmas/') { console.log('INFO ' + tag + ' ' + u + ' (Cabin, not failed): ' + (hard.length ? hard.map((h) => h.el + ' "' + h.text + '"').join(' | ') : 'none')); continue; }
       ok(hard.length === 0, tag + ' ' + u + ': no browser-default control' + (hard.length ? ' - ' + hard.map((h) => h.el + ' "' + h.text + '" [' + h.sig.join('; ') + ']').join(' | ') : ''));
     }
+    await ctx.close();
+  }
+  // ---- New Year (31 Dec): the event's chips and panels, with the clock fixed on the day ----
+  for (const [vp, scheme] of (QUICK ? [[{ width: 390, height: 844 }, 'dark']] : [[{ width: 1366, height: 900 }, 'light'], [{ width: 390, height: 844 }, 'dark']])) {
+    const tag = 'newyear-' + vp.width + '-' + scheme;
+    const { ctx, p } = await newPage(b, vp, scheme);
+    await p.clock.setFixedTime(new Date('2026-12-31T15:00:00Z'));
+    await openApp(p); await p.waitForTimeout(2500);
+    const nyOn = await p.evaluate(() => document.documentElement.classList.contains('sl-ny') || !!document.querySelector('[class*="sl-ny"], [id*="ny-"]'));
+    console.log('  (New Year look on: ' + nyOn + ')');
+    await runState(p, ['new year home', null, 300], tag);
+    const n = await p.evaluate(() => document.querySelectorAll('.sl-ev-xn').length);
+    for (let i = 0; i < n; i++) {
+      await runState(p, ['new year chip ' + (i + 1), "document.querySelectorAll('.sl-ev-xn')[" + i + "].click()", 1500], tag);
+      await close(p);
+    }
+    ok(p.errs.length === 0, tag + ': no page errors' + (p.errs.length ? ' - ' + p.errs.slice(0, 3).join(' | ') : ''));
     await ctx.close();
   }
   await b.close();

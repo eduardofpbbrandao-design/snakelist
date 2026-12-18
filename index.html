@@ -125,7 +125,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"85db38d862",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"7a2104eebf",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -1757,7 +1757,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .fp-body { min-width: 0; }
   .fp-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .fp-actions button { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 9px; cursor: pointer; }
-  .fp-countries { border: 1px solid var(--map-on); background: var(--map-on); color: #fff; }
+  .fp-countries { border: 1px solid var(--map-on); background: var(--map-on); color: var(--sl-on-primary, #fff); }
   .fp-unfollow { border: 1px solid var(--border); background: transparent; color: var(--text); }
   .fp-unfollow:hover { border-color: var(--rust); color: var(--rust); }
   .fp-fav { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gold); background: transparent; color: var(--text); }
@@ -1798,7 +1798,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .ff-toast:not(.show) { pointer-events: none; }
   .ff-tmsg { flex: 1; line-height: 1.4; }
   .ff-bell { flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #c98a12; background: rgba(242,179,61,0.16); border: 1px solid rgba(242,179,61,0.5); }
-  .ff-go { flex: 0 0 auto; font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 0; background: var(--map-on); color: #fff; cursor: pointer; }
+  .ff-go { flex: 0 0 auto; font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 0; background: var(--map-on); color: var(--sl-on-primary, #fff); cursor: pointer; }
   .ff-x { flex: 0 0 auto; border: 0; background: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
 
   /* on the website there are no accounts yet - the list is saved in this browser */
@@ -1815,7 +1815,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .report-kinds { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .report-kind { font-family: 'Inter', sans-serif; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
     background: transparent; color: var(--text); cursor: pointer; }
-  .report-kind.on { background: var(--map-on); border-color: var(--map-on); color: #fff; }
+  .report-kind.on { background: var(--map-on); border-color: var(--map-on); color: var(--sl-on-primary, #fff); }
   #report-text { width: 100%; box-sizing: border-box; font-family: 'Inter', sans-serif; font-size: 14px; padding: 10px 12px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical; }
   .report-note { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; color: var(--text-muted); }
@@ -2004,7 +2004,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .cp-row { position: relative; padding: 5px 8px; border-radius: 7px; background: var(--surface-hover); }
   .cp-photo { position: absolute; top: 5px; right: 6px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
     padding: 3px 9px; border-radius: 999px; border: 1px solid var(--map-on); background: transparent; color: var(--map-on); cursor: pointer; }
-  .cp-photo:hover { background: var(--map-on); color: #fff; }
+  .cp-photo:hover { background: var(--map-on); color: var(--sl-on-primary, #fff); }
   .cp-row:has(.cp-photo) b { padding-right: 84px; }
   .cp-acts { position: absolute; top: 5px; right: 6px; display: flex; gap: 5px; }
   .cp-acts .cp-photo { position: static; }
@@ -2162,7 +2162,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .sl-abtn:focus-visible { outline: 2px solid var(--focus-ring, #58b351); outline-offset: -2px; border-radius: 12px; }
   .sl-aic { flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
   .sl-aic svg { width: 17px; height: 17px; }
-  .is-earned .sl-aic { background: var(--gold-fill); color: #fff; }
+  .is-earned .sl-aic { background: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
   .is-progress .sl-aic { background: rgba(63,125,67,0.14); color: var(--gold); }
   .is-locked .sl-aic { background: rgba(0,0,0,0.06); color: var(--text-muted); }
   [data-sl-theme="dark"] .is-locked .sl-aic { background: rgba(255,255,255,0.08); }
@@ -2202,7 +2202,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .sl-asteprow li { display: inline-flex; align-items: center; gap: 3px; min-width: 26px; justify-content: center; padding: 2px 7px; border-radius: 999px;
     font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: rgba(0,0,0,0.05); border: 1px solid transparent; }
   [data-sl-theme="dark"] .sl-asteprow li { background: rgba(255,255,255,0.07); }
-  .sl-asteprow li.on { background: var(--gold-fill); color: #fff; }
+  .sl-asteprow li.on { background: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
   .sl-asteprow li svg { width: 11px; height: 11px; }
   .sl-astepdet { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
   .sl-astepdet li { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 7px 9px; border-radius: 9px; background: rgba(0,0,0,0.04); }
@@ -2351,7 +2351,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .sl-mtoast { animation-name: sl-adrop; } /* v5.46: it shows at the top now, so it drops in from above */
   @keyframes sl-adrop { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
   .sl-mtoast b { font-weight: 600; }
-  .sl-mtoast-ic { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold-fill); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+  .sl-mtoast-ic { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold-fill); color: var(--on-fill, #0e2f1e); display: inline-flex; align-items: center; justify-content: center; }
   .sl-mtoast-ic svg { width: 15px; height: 15px; }
   /* the "achievement unlocked" toasts that pop up the instant a badge is earned, wherever
      you happen to be in the app - not just when looking at the Achievements tab */
@@ -2712,8 +2712,8 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .quiz-answer-field { display: flex; flex-direction: column; gap: 4px; }
   .quiz-choices { display: flex; gap: 10px; flex-wrap: wrap; }
   .quiz-choice { flex: 1; min-width: 120px; font: 600 15px 'Inter', sans-serif; padding: 12px 18px; border-radius: 12px; cursor: pointer; border: 1px solid var(--map-on); background: transparent; color: var(--text); }
-  .quiz-choice:hover:not(:disabled) { background: var(--map-on); color: #fff; }
-  .quiz-choice.right { background: var(--map-on); color: #fff; border-color: var(--map-on); }
+  .quiz-choice:hover:not(:disabled) { background: var(--map-on); color: var(--sl-on-primary, #fff); }
+  .quiz-choice.right { background: var(--map-on); color: var(--sl-on-primary, #fff); border-color: var(--map-on); }
   .quiz-choice.wrong { background: var(--rust); color: #fff; border-color: var(--rust); }
   .quiz-suggest { display: flex; flex-wrap: wrap; gap: 6px; }
   .quiz-suggest[hidden] { display: none; }
@@ -6387,9 +6387,9 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
 .mf-clearall:hover, .signin-link:hover, #signin-page .signin-link:hover { color: var(--gold) !important; }
 .sl-browse a { color: var(--text); } .sl-browse a:hover { color: var(--gold); }
 /* See more info: the green of the 3D viewer's pressed Normal button */
-.map-btn, .sl3d-more { background: #4fa64a; border-color: #4fa64a; color: #fff; }
+.map-btn, .sl3d-more { background: var(--sl-primary, #3f7d43); border-color: var(--sl-primary, #3f7d43); color: var(--sl-on-primary, #fff); } /* (P18: was #4fa64a + white, 3.0:1) */
 /* Following: "See countries" had white words on pale green in dark mode (1.6:1) - the same green button as See more info */
-.fp-countries { background: #4fa64a; border-color: #4fa64a; color: #fff; }
+.fp-countries { background: var(--sl-primary, #3f7d43); border-color: var(--sl-primary, #3f7d43); color: var(--sl-on-primary, #fff); }
 /* Camera: the safety note sits on a lighter panel in dark mode - the muted grey was 2.9:1 there */
 [data-sl-theme="dark"] .cam-card .cam-safe { color: var(--text); }
 /* the pop: everything that pops grows by about as many pixels as a checklist card does (~10 px), never more - a wide
@@ -6730,7 +6730,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
 .tour-demo dd { margin: 0; font-weight: 600; }
 .tour-demo .tour-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 .tour-demo .tour-pills span { padding: 1px 9px; border-radius: 999px; border: 1px solid var(--border); font-weight: 500; }
-.tour-demo .tour-pills span.on { background: var(--gold-fill); border-color: var(--gold-fill); color: #fff; }
+.tour-demo .tour-pills span.on { background: var(--gold-fill); border-color: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
 .tour-try button.tour-trybtn { margin-left: 6px; min-height: 34px; padding: 5px 12px; border-radius: 9px; border: 1px solid var(--gold-fill); background: var(--surface); color: var(--text); font: 600 13.5px 'Inter', sans-serif; cursor: pointer; }
 .tour-safe { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; border-left: 3px solid #c9822b; background: rgba(201,130,43,.12); font: 500 13px/1.45 'Inter', sans-serif; color: var(--text); }
 .tour-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -7833,6 +7833,12 @@ html:not([data-sl-theme="dark"]) .sl-nudge { background: var(--surface); color: 
 /* ---- quiet (= ghost, the name Eduardo's brief uses) ---- */
 .sl7-btn.is-quiet { background: transparent; border-color: transparent; color: var(--sl-primary-ink); }
 .sl7-btn.is-quiet:hover { background: var(--sl-primary-tint); }
+/* ---- the Map's copies of the checklist cards (#cp-list .cpc-card) - the DS v7 card rules said "#grid" only, so the copy
+   kept an older look: "See more info" a bright filled green with white words (3.0:1) where the checklist has the quiet
+   green tint. The copy now looks like the card it copies (its sizes stay the map's) ---- */
+#cp-list .cpc-card .card-bottom .map-btn { background: var(--sl-primary-tint); border: 1px solid transparent; color: var(--sl-primary-ink); font-weight: 600; font-family: var(--sl-font-ui); }
+#cp-list .cpc-card .card-bottom .map-btn:hover { background: var(--sl-primary-tint-hover); }
+#cp-list .cpc-card .card-bottom .seen-btn { font-weight: 600; font-family: var(--sl-font-ui); border-color: var(--border); }
 @media (prefers-reduced-motion: reduce) { .sl7-btn:active { transform: none; } }
 </style>
 <style id="sl-install-entry-v705">
@@ -44707,9 +44713,23 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       var r = list[i];
       if (r.cssRules && !r.selectorText) { if (!(r.media && /\(hover:\s*hover\)/.test(r.media.mediaText))) rules(r.cssRules); continue; }
       if (!r.selectorText || r.selectorText.indexOf(":hover") < 0 || r.selectorText.indexOf(":focus-visible") >= 0 || !r.style) continue; // (a keyboard's ring is kept)
+      // P18 (buttons): a rule that lists hover AND non-hover selectors ("x[aria-pressed=true], x[aria-pressed=true]:hover") lost its
+      // look for the non-hover ones too - on phones and iPads the map's selected "Plain" segment (and other selected/on states
+      // written that way) had no fill, dark words on dark green. Such a rule is split: the non-hover selectors keep the whole
+      // rule; the hover ones get a copy without the look (what a hover does besides its look - showing a menu - is kept)
+      var parts = split(r.selectorText), hov = parts.filter(function (x) { return x.indexOf(":hover") >= 0; });
+      if (hov.length && hov.length < parts.length) {
+        var keep = [], host = r.parentRule || r.parentStyleSheet;
+        for (var k2 = 0; k2 < r.style.length; k2++) { var p2 = r.style[k2]; if (!LOOK.test(p2)) keep.push(p2 + ": " + r.style.getPropertyValue(p2) + (r.style.getPropertyPriority(p2) ? " !important" : "")); }
+        r.selectorText = parts.filter(function (x) { return x.indexOf(":hover") < 0; }).join(", ");
+        if (keep.length && host && host.insertRule) { try { host.insertRule(hov.join(", ") + " { " + keep.join("; ") + " }", i + 1); i++; } catch (e) {} }
+        continue;
+      }
       for (var k = r.style.length - 1; k >= 0; k--) { var pr = r.style[k]; if (LOOK.test(pr)) r.style.removeProperty(pr); }
     }
   }
+  // a selector list split at its top-level commas (not the ones inside :is(), :not()...)
+  function split(t) { var out = [], d = 0, a = 0; for (var i = 0; i < t.length; i++) { var c = t.charAt(i); if (c === "(" || c === "[") d++; else if (c === ")" || c === "]") d--; else if (c === "," && !d) { out.push(t.slice(a, i).trim()); a = i + 1; } } out.push(t.slice(a).trim()); return out; }
   function scan() {
     var S = document.styleSheets; if (S.length === n) return; n = S.length;
     for (var i = 0; i < S.length; i++) { var sh = S[i]; if (done && done.has(sh)) continue; var L = null; try { L = sh.cssRules; } catch (e) { if (done) done.add(sh); continue; } if (!L) continue; rules(L); if (done) done.add(sh); }

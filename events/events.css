@@ -13,7 +13,7 @@
   font: 600 13.5px 'Inter', sans-serif; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-align: center; }
 .sl-ev-btn:hover { background: var(--surface-hover); }
 .sl-ev-btn:focus-visible { outline: 2px solid var(--focus-ring, #58b351); outline-offset: 2px; }
-.sl-ev-btn.pri { background: var(--gold-fill); border-color: var(--gold-fill); color: #fff; }
+.sl-ev-btn.pri { background: var(--gold-fill); border-color: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
 .sl-ev-btn.pri:hover { filter: brightness(1.06); }
 .sl-ev-btn[aria-disabled="true"], .sl-ev-btn:disabled { opacity: .55; cursor: not-allowed; filter: none; }
 .sl-ev-btn svg { width: 17px; height: 17px; flex: none; }
@@ -262,7 +262,7 @@ html.xm .sl-ev-xhat { display: none; }   /* with the Christmas preview on, the S
 .sl-ev-item.locked svg { filter: grayscale(1) opacity(.45); }
 .sl-ev-item.locked b { color: var(--text-muted); }
 .sl-ev-item .show { all: unset; box-sizing: border-box; margin-top: 5px; display: inline-block; font: 700 10.5px 'Inter', sans-serif; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); cursor: pointer; }
-.sl-ev-item .show[aria-pressed="true"] { background: var(--gold-fill); border-color: var(--gold-fill); color: #fff; }
+.sl-ev-item .show[aria-pressed="true"] { background: var(--gold-fill); border-color: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
 .sl-ev-item .show:focus-visible { outline: 2px solid var(--focus-ring, #58b351); }
 .sl-ev-item.prem { border-color: #d8b24a; }
 /* in the Cabin */
@@ -332,7 +332,7 @@ details.sl-ev-more summary { cursor: pointer; font-weight: 600; }
 .sl-ev-ctabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; }
 .sl-ev-ctabs button { all: unset; box-sizing: border-box; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); font: 600 12.5px 'Inter', sans-serif; color: var(--text-muted); cursor: pointer; }
 .sl-ev-ctabs button:hover { color: var(--text); border-color: var(--gold-soft); }
-.sl-ev-ctabs button[aria-selected="true"] { background: var(--gold-fill); border-color: var(--gold-fill); color: #fff; }
+.sl-ev-ctabs button[aria-selected="true"] { background: var(--gold-fill); border-color: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
 .sl-ev-ctabs button:focus-visible { outline: 2px solid var(--focus-ring, #58b351); outline-offset: 2px; }
 .sl-ev-ctabsel { display: none; }
 .sl-ev-ctabsel select { width: 100%; font: 600 14px 'Inter', sans-serif; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
