@@ -96,7 +96,9 @@ document.documentElement.setAttribute("data-sl-fstyle", "b");
       "@media (prefers-reduced-motion: reduce){#sl-slowconn{animation:none;transition:none}}html.sl-calm #sl-slowconn{animation:none;transition:none}" +
       "@media print{#sl-slowconn{display:none}}" +
       // v7.05: never on top of the opening's wall of photos / glide (from the very frame the wall starts, even on a busy phone; it shows again once the opening is over, and still goes by itself on load)
-      "body:has(#intro:not(.intro-hold):not(.intro-gone):not([hidden])) #sl-slowconn{visibility:hidden!important}";
+      // P18 perf: html.sl-sc-wall is set by wallSync() below. It was body:has(#intro:not(.intro-hold):not(.intro-gone):not([hidden])),
+      // which made the browser restyle the WHOLE page (~8,000 elements, ~0.5 s on a phone) every time anything was shown or hidden
+      "html.sl-sc-wall #sl-slowconn{visibility:hidden!important}";
     (D.head || D.documentElement).appendChild(s);
   }
   // a control (button, link, field) under the notice's area?
@@ -151,6 +153,22 @@ document.documentElement.setAttribute("data-sl-fstyle", "b");
   // plays waits for its end (and is then shown only if the page is still loading).
   function playing() { var m = W.SL_INTRO_TL && W.SL_INTRO_TL.marks; return !!(m && (m["clip-shown"] || m["in"]) && !m["done"] && !W.__introDone); }
   var waitIntro = false;
+  // P18 perf: html.sl-sc-wall while the opening's wall/glide is on screen = #intro (in body > .sl-root) without intro-hold,
+  // intro-gone or hidden. Watched only while the notice is up: #intro's class/hidden, and .sl-root's children (until #intro is there)
+  var wallObs = null;
+  function wallSync() {
+    var i = D.getElementById("intro"), pr = i && i.parentNode, de = D.documentElement;
+    var on = !!(pr && pr.classList && pr.classList.contains("sl-root") && pr.parentNode === D.body && !i.hidden && !i.classList.contains("intro-hold") && !i.classList.contains("intro-gone"));
+    if (de.classList.contains("sl-sc-wall") !== on) de.classList.toggle("sl-sc-wall", on);
+    return i;
+  }
+  function watchWall() {
+    if (wallObs || !W.MutationObserver) return;
+    var i = wallSync();
+    wallObs = new MutationObserver(function () { var j = wallSync(); if (j !== i) { wallObs.disconnect(); wallObs = null; watchWall(); } });
+    if (i) { wallObs.observe(i, { attributes: true, attributeFilter: ["class", "hidden"] }); if (i.parentNode) wallObs.observe(i.parentNode, { childList: true }); }
+    else wallObs.observe(D.documentElement, { childList: true, subtree: true });   // (only until the opening's #intro has arrived)
+  }
   function show(kind) {
     if (el || done || ss()) return;
     if (playing()) { if (!waitIntro) { waitIntro = true; D.addEventListener("sl-intro-done", function () { if (kind === "offline" ? !navigator.onLine : !loaded()) show(kind); }, { once: true }); } return; }
@@ -164,13 +182,14 @@ document.documentElement.setAttribute("data-sl-fstyle", "b");
       "\x3cspan>" + (off ? "You’re offline – SnakeList is using the copy saved on this device." : "Poor connection – SnakeList may take longer to load.") + "\x3c/span>" +
       '\x3cbutton type="button" aria-label="Close this notice">\x3csvg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">\x3cpath d="M6 6l12 12M18 6 6 18"/>\x3c/svg>\x3c/button>';
     el.querySelector("button").addEventListener("click", function () { hide(true); });
-    (D.body || D.documentElement).appendChild(el);
+    (D.body || D.documentElement).appendChild(el); watchWall();
     place(); tick = setInterval(function () { requestAnimationFrame(place); }, 1000); W.addEventListener("resize", function () { gap = null; });
     if (off) { W.addEventListener("online", function () { hide(); }, { once: true }); later(hide, 10000); }
     else { if (loaded()) onLoad(); later(hide, 45000); }   // never stays for ever, even if something never finishes loading
   }
   function hide(now) {
     done = true; timers.forEach(clearTimeout); timers = []; clearInterval(tick);
+    if (wallObs) { wallObs.disconnect(); wallObs = null; } D.documentElement.classList.remove("sl-sc-wall");
     var e = el; el = null; if (!e) return;
     var calm = (W.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || D.documentElement.classList.contains("sl-calm");
     if (now || calm) { e.remove(); return; }

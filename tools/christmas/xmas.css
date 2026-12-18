@@ -222,7 +222,9 @@ html.xm .quiz-intro::before { content: ""; display: inline-block; width: 1.3em; 
 .xm-pill.xm-pill-min:not(:hover):not(:focus-within) > :not(svg) { display: none; }
 .xm-pill :focus-visible { outline: 2px solid #D8B76A; outline-offset: 2px; }
 @media (max-width: 640px) { .xm-pill { bottom: calc(78px + env(safe-area-inset-bottom)); right: 8px; padding: 4px 4px 4px 9px; font-size: 10.5px; } .xm-pill a { display: none; } }
-html.sl3d-lock .xm-pill, html.sl-modal-on .xm-pill, html.xm-welcome-open .xm-pill, body:has(.xm-panel-wrap:not([hidden])) .xm-pill { opacity: 0 !important; pointer-events: none !important; }
+/* P18 perf: "a panel is open" is html.xm-wl-up (the welcome, xmas.js) + html.xc-panel-on (the Cabin's dialogs, cabin.js). It was
+   body:has(.xm-panel-wrap:not([hidden])), which made the browser restyle the whole page (~8,000 elements) on every show/hide anywhere */
+html.sl3d-lock .xm-pill, html.sl-modal-on .xm-pill, html.xm-welcome-open .xm-pill, html.xm-wl-up .xm-pill, html.xc-panel-on .xm-pill { opacity: 0 !important; pointer-events: none !important; }
 @media print { .xm-pill, .xm-deco, .xm-phat { display: none !important; } }
 
 /* ============ still versions for reduced motion ============ */
