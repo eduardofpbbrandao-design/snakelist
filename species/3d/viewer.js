@@ -848,7 +848,7 @@ function makeBodyFns(P, quality) {
   const chin = Hd.chin != null ? Hd.chin : B.bf;
   const BF = (x) => lerp(chin * (shape === 'blunt' ? 1 : lerp(0.6, 1, sstep(0, Hl * 0.5, x))), B.bf, sstep(Hl * 0.8, Hl * (1 + neckLen), x)); // (the lower jaw thins towards the chin)
   // H11: the spread hood is cupped - its edges curve forward round the throat (a flat board read as a plank from the front)
-  return { L, D, w0, Hl, W, Hh, XS, bf: B.bf, BF, xr, hood: hoodK ? (x) => hoodK * hoodB(x) : null };
+  return { L, D, w0, Hl, W, Hh, XS, bf: B.bf, BF, xr, hood: hoodK ? (x) => hoodK * hoodB(x) : null, hoodCup: hoodK && B.hood.cup != null ? B.hood.cup : null };
 }
 
 // ---------- pose: a 2D centre line on the ground (x from snout to tail) ----------
@@ -1345,7 +1345,7 @@ function buildBody(P, F, pose, quality) {
     const bl = []; for (const b of bumps) { const dx = (x - b.x) / b.xs; if (Math.abs(dx) > 3 || (noSock && b.sock)) continue; bl.push(b, b.amp * Math.exp(-dx * dx)); }
     const mouthK = x < F.Hl * Hd.jaw * 1.1 && x > F.Hl * 0.02 ? 0.03 * (Hd.lipK || 1) /* v5.53: a fine crease (a deep one read as a separate shell) */ * sstep(F.Hl * 0.1, F.Hl * 0.26, x) /* v5.12: the lip line fades out over the rounded snout tip */ * (1 - sstep(F.Hl * Hd.jaw * 0.85, F.Hl * Hd.jaw * 1.1, x)) : 0;
     const upF = upK && x < upL ? upK * upH * (1 - sstep(0, upL, x)) : 0;
-    const cupF = F.hood ? F.hood(x) * 0.45 * W : 0; // (H11: how far the hood's edges curve forward, towards the belly side)
+    const cupF = F.hood ? F.hood(x) * (F.hoodCup != null ? F.hoodCup : 0.45) * W : 0; /* (p18 realism: the cup per hood) */ // (H11: how far the hood's edges curve forward, towards the belly side)
     return (th) => {
       const st = Math.sin(th), ct = Math.cos(th), pw = ct >= 0 ? pUp : pDn;
       let sx = Math.sign(st) * Math.abs(st) ** pw, sy = Math.sign(ct) * Math.abs(ct) ** pw;
@@ -4691,9 +4691,60 @@ function v706Acc(P, id, raw) {
   return P;
 }
 // ===== end v7.06 ACCURACY =====
+// ===== p18 REALISM (realism3d helper, 18 Dec 2026: "make all 3D snakes more realistic and accurate - representative
+// models, no false claims"). Runs last, on the finished profile (after v7.05 SNAKES and v7.06 ACCURACY); earlier tables are
+// untouched. Each rule names what it was checked against (the SnakeList reference photo in species-photos/ or a source).
+// - True cobras (Naja): the spread hood was about 2.1 head widths across and strongly cupped, so from the front or behind it
+//   read as a slightly thick neck. SnakeList's Indian cobra photo (Chayant Gonsalves, CC BY) measures the spread hood at about
+//   3.4 times the neck below it and 3 head widths; Wikipedia "Cobra": the hood is formed by elongated ribs extending the
+//   loose skin of the neck. Wider (w 2.7 -> 4.2 of the neck, about 3.2 head widths when spread) and flatter (cup 0.45 -> 0.2). The hood marks are laid in
+//   angle round the body, so the spectacle/monocle grows with the hood. King cobra (narrow long hood), Hemachatus,
+//   Aspidelaps and Pseudohaje keep theirs.
+const P18_NAJA_HOOD = { w: 4.2, cup: 0.2 };
+// per species, each checked beside its SnakeList reference photo (colours only from that photo or the species' data)
+const P18_SPECIES = {
+  // Boa Constrictor (photo: Gustavo Sandres, CC BY-SA - kept hidden in the app, used here only as a reference; account "dark
+  // saddles on tan, reddish towards the tail"): 22 narrow dark bars on a tan ground read as a banded kingsnake; in the photo
+  // the pale grey-beige ground forms long ovals over the back between fewer saddles that are narrow over the spine and flare
+  // into dark patches low on the flanks, brown with a reddish-brown centre; the tail saddles are orange-brown edged in black
+  'boa-constrictor'(P) {
+    Object.assign(P.colors, { dorsal: '#978a72', lateral: '#8f8268' });
+    for (const l of P.pattern || []) {
+      if (l.type !== 'blotch') continue;
+      if (l.shape === 'saddle' && l.count === 22) Object.assign(l, { count: 15, shape: 'hourglass2', h0: 0.28, h1: 0.95, wid: 0.78, len: 1.05, color: '#2e2119', edgeColor: '#2e2119', edge: 0, inner: { r: 0.7, color: '#5e3c2a' } });
+      else if (l.shape === 'saddle' && l.count === 6) Object.assign(l, { count: 5, color: '#7a3e1e', edgeColor: '#1c1612', edge: 0.16, len: 0.62 });
+      else if (l.shape === 'diamond' && l.count === 22) Object.assign(l, { count: 15, wid: 0.2, len: 0.62, color: '#33251c', inner: { r: 0.35, color: '#7a6450' } });
+    }
+  },
+  // Gaboon Viper (photo: Marius Burger, CC0; account "very thick-bodied"): the pale back blotches were short and nearly as
+  // wide as the back, 17 of them, so the snake read as a ladder of cream rungs; in the photo they are narrow, longer than
+  // wide, buff-yellow, about one body width apart, with dark brown yellow-edged hourglasses between them. The body was also
+  // fatter than in the photo (width 1/8.7 of the length): a little slimmer (1/10), the head kept at its size.
+  'bitis-gabonica'(P, B, H) {
+    v705Ld(B, H, 13);
+    for (const l of P.pattern || []) {
+      if (l.type !== 'blotch') continue;
+      if (l.shape === 'rect' && !l.mirror) Object.assign(l, { count: 11, wid: 0.055, len: 0.8, color: '#b89a62', inner: { r: 0.3, color: '#a3875e' } });
+      else if (l.shape === 'hourglass') Object.assign(l, { count: 11, wid: 0.36, len: 0.42, color: '#2e1f14', edge: 0.16 });
+      else if (l.count === 17) l.count = 11; else if (l.count === 34) l.count = 22;
+    }
+  },
+};
+function p18Real(P, id, raw) {
+  if (!P || !id) return P;
+  const g = String(id).split('-')[0], B = (P.body = Object.assign({}, P.body)), H = (P.head = Object.assign({}, P.head)), S = (P.scales = Object.assign({}, P.scales));
+  if (B.hood && g === 'naja') B.hood = Object.assign({}, B.hood, P18_NAJA_HOOD);
+  // Indian cobra: the spectacle's bridge joins the two ocelli BEHIND them (a U below the rings, towards the tail, as in the
+  // reference photo and Wikipedia "Indian cobra": "two circular ocelli connected by a curved line"); it ran in front of them
+  const sp = P18_SPECIES[id];
+  try { if (sp) sp(P, B, H, S); } catch (e) { console.warn('p18Real', id, e); }
+  if (id === 'naja-naja') P.pattern = (P.pattern || []).map((l) => (l.type === 'line' && l.p0 && l.p0[0] === 2.7 && l.p0[1] === 0 ? Object.assign({}, l, { p0: [3.95, 0], p1: [3.5, 0.1], wid: 0.07 }) : l));
+  return P;
+}
+// ===== end p18 REALISM =====
 function mountOne(host, opts) {
   const RZ =opts.realism != null ? !!opts.realism : realismOn(); // v6.35: the "3d" preview's realism pass
-  const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = v706Acc(v705Snake(RZ ? realism(P0, opts.id) : P0, opts.id, opts.profile), opts.id, opts.profile) /* v7.06 ACCURACY */, seed = strSeed(opts.id || P.name || 'snake');
+  const P0 = normProfile(autoProfile(RZ ? realLook(withLook(opts.profile, opts.id), opts.id) : withLook(opts.profile, opts.id)), opts.id), P = p18Real(v706Acc(v705Snake(RZ ? realism(P0, opts.id) : P0, opts.id, opts.profile), opts.id, opts.profile), opts.id, opts.profile) /* v7.06 ACCURACY, p18 REALISM */, seed = strSeed(opts.id || P.name || 'snake');
   { const gH = HEAD_GENUS[String(opts.id || '').split('-')[0]]; if (gH) P.head = Object.assign({}, gH, P.head); } // v5.53
   P.dent = v706Dent(P, opts.id, opts.profile); // v7.06 bite: the teeth and fangs this species has
   const reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -4947,7 +4998,10 @@ function mountOne(host, opts) {
     const sc = P.scene || {}, cur = habList && habList[habI], lab = (cur && cur.l) || HAB_LABEL[sc.kind + ':' + (sc.flavor || '')] || HAB_LABEL[sc.kind] || '';
     habChipT.textContent = lab ? 'Habitat: ' + lab : '';
     const rv = (P && P.review) || (opts.profile && opts.profile.review) || null, st = rv && rv.status;
-    habChipR.textContent = st === 'reviewed' ? 'Scientifically reviewed model' : st === 'approximate' ? 'Approximate model' : '';
+    // (p18 realism, Eduardo: "representative models, no false claims": every model is one representative individual - real
+    // snakes vary in colour, pattern and proportions - so the note never says more than that; "reviewed" only means it was
+    // checked against the reference photo and sources listed in data/3d-review.json)
+    habChipR.textContent = st === 'reviewed' ? 'Representative model \u00b7 checked against photos' : st === 'approximate' ? 'Representative model \u00b7 approximate' : '';
     habChipR.className = 'sp3d-habchip-r' + (st === 'reviewed' ? ' sp3d-rv-ok' : '');
     habChip.hidden = !lab && !habChipR.textContent;
   };
@@ -5993,4 +6047,4 @@ export function adultLength(p, page, id) {
   return out(+p.length || 1, 'genus', '', null);
 }
 export function webglAvailable() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
-export const _internals = { v706Dent, V706_GAPE, v705Snake, v706Acc, V706_CROTALINAE, V706_SIDEWIND, V706_RECTI, V706_SPECIES, /* v7.06 ACCURACY */ PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
+export const _internals = { p18Real, P18_NAJA_HOOD, /* p18 REALISM */ v706Dent, V706_GAPE, v705Snake, v706Acc, V706_CROTALINAE, V706_SIDEWIND, V706_RECTI, V706_SPECIES, /* v7.06 ACCURACY */ PLATE_VIPERS, KEEL_GENUS, normProfile: (p, id) => normProfile(p, id), realism, realLook, realGroup, headFormKey: (plan, id) => Object.keys(HEAD_FORM).find((k) => HEAD_FORM[k] === headForm(plan, id)) || '', treePose, LABIAL_PITS, PUPIL_GENUS, buildHeadSkin, headSkinHeights, normProfile, makeBodyFns, makePose, loadEnv, autoProfile, withLook, buildBody, buildEyes, buildMouth, headData, scaleLattice, patternData }; // for offline checks
