@@ -9003,8 +9003,12 @@ html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
   html .sl-root #grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
 }
 
-/* M18-TYPE: headings that scale with the screen instead of jumping between fixed sizes */
+/* M18-TYPE: headings that scale with the screen instead of jumping between fixed sizes; no text under 10 px in the
+   Christmas countdown on phones (its Days / Hours... were 8.5 px) */
 @media (max-width: 600px) {
+  html .sl-body .sl-ev-banner .sl-ev-g small { font-size: 10px; letter-spacing: .03em; }
+  html .sl-body .sl-ev-banner .sl-ev-b-lab { font-size: 11px; }
+  html .sl-body .sl-ev-banner .sl-ev-b-txt small { font-size: 10.5px; }
   .sl-root .slf-b-txt b, .sl-root .sl-ev-b-txt b { text-wrap: balance; }
 }
 </style>
