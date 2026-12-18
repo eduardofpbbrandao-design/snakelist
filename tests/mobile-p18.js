@@ -43,7 +43,7 @@ async function open(b, w, h, o) {
 const addCreator = (p) => p.evaluate(() => { const h = document.querySelector('.hdr-actions'); const b = document.createElement('button'); b.type = 'button'; b.id = 'creator-toggle'; b.className = 'creator-toggle on'; b.textContent = 'Creator: On'; h.insertBefore(b, h.firstChild); });
 const header = (p) => p.evaluate(() => {
   const r = (id) => { const e = document.getElementById(id); if (!e || getComputedStyle(e).display === 'none') return null; const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width, h: b.height, cy: b.top + b.height / 2 }; };
-  const kids = [...document.querySelector('.hdr-actions').children].filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0).map((e) => { const b = e.getBoundingClientRect(); return { id: e.id || e.className, t: b.top, b: b.bottom, cy: b.top + b.height / 2, w: b.width, h: b.height }; });
+  const kids = [...document.querySelector('.hdr-actions').children].filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0).map((e) => { const b = e.getBoundingClientRect(); return { id: e.id || e.className, t: b.top, b: b.bottom, l: b.left, r: b.right, cy: b.top + b.height / 2, w: b.width, h: b.height }; });
   return { set: r('set-btn'), music: r('xm-music-btn'), more: r('m18-more'), plus: r('slp-chip'), auth: (() => { const e = document.querySelector('.hdr-actions .auth-btn'); const b = e.getBoundingClientRect(); return { cy: b.top + b.height / 2, l: b.left }; })(), kids, rows: window.SL_M18_HEADER.rows(), sw: document.documentElement.scrollWidth, iw: innerWidth };
 });
 
@@ -59,14 +59,15 @@ const header = (p) => p.evaluate(() => {
           const h = await header(p), tag = `${w}px${cr ? ' + creator switch' : ''}`;
           const audio = h.music;
           // (the Audio button is there in the Christmas season; outside it Settings is simply on the button line)
-          if (audio) ok(h.set && Math.abs(h.set.cy - audio.cy) < 3 && h.set.l - audio.r >= 0 && h.set.l - audio.r < 20, `${tag}: Settings is right after Audio on the same line`);
+          const between = audio && h.set ? h.kids.filter((k) => Math.abs(k.cy - audio.cy) < 6 && k.l > audio.r - 1 && k.r < h.set.l + 1).length : -1;
+          if (audio) ok(h.set && Math.abs(h.set.cy - audio.cy) < 3 && h.set.l > audio.r && between === 0, `${tag}: Settings is right after Audio on the same line (nothing between, gap ${h.set ? Math.round(h.set.l - audio.r) : '?'} px)`);
           else ok(!!h.set, `${tag}: Settings is in the header (no Audio button out of season)`);
           ok(h.rows <= (w <= 600 ? 2 : 1), `${tag}: header buttons on ${h.rows} line(s)`);
           const lines = {}; h.kids.forEach((k) => { const key = Math.round(k.cy / 10); lines[key] = (lines[key] || 0) + 1; });
           ok(Object.values(lines).every((n) => n >= 2), `${tag}: no button alone on a line (${JSON.stringify(Object.values(lines))})`);
           ok(h.kids.every((k) => k.h >= 31), `${tag}: buttons at least 31 px tall (smallest ${Math.min(...h.kids.map((k) => Math.round(k.h)))})`);
+          if (w < 1100) ok(h.kids.every((k) => k.h >= 40), `${tag}: touch screens - every header button at least 40 px tall`);
           if (w <= 600) {
-            ok(h.kids.every((k) => k.h >= 40 || /creator/.test(k.id)), `${tag}: phone tap targets >= 40 px`);
             ok(h.plus && Math.abs(h.plus.cy - h.auth.cy) < 3 && h.plus.l < h.auth.l, `${tag}: Plus sits left of Sign in on line 1`);
           }
           ok(h.sw <= h.iw, `${tag}: no sideways scroll (${h.sw}/${h.iw})`);
@@ -180,7 +181,7 @@ const header = (p) => p.evaluate(() => {
     if (PART.includes('E')) {
       for (const [w, h, want] of [[320, 700, 1], [360, 780, 1], [390, 844, 1], [430, 932, 1], [600, 900, 2], [768, 1024, 2], [844, 390, 2], [1024, 1366, 3]]) {
         const { ctx, p } = await open(b, w, h);
-        const r = await p.evaluate(() => { const cs = [...document.querySelectorAll('#grid .card')].filter((x) => x.offsetParent).slice(0, 6).map((x) => x.getBoundingClientRect()); const t = cs[0].top; return { per: cs.filter((r) => Math.abs(r.top - t) < 2).length, w: Math.min(...cs.map((r) => r.width)), sw: document.documentElement.scrollWidth, iw: innerWidth,
+        const r = await p.evaluate(() => { const cs = [...document.querySelectorAll('#grid .card')].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect()); const t = Math.min(...cs.map((r) => r.top)); /* (the cards are ordered with CSS order, so the first row is found by position) */ return { per: cs.filter((r) => Math.abs(r.top - t) < 2).length, w: Math.min(...cs.map((r) => r.width)), sw: document.documentElement.scrollWidth, iw: innerWidth,
           btn: [...document.querySelectorAll('#grid .card')].filter((x) => x.offsetParent).slice(0, 6).every((c) => { const cr = c.getBoundingClientRect(); return [...c.querySelectorAll('.card-bottom button')].every((b) => { const r = b.getBoundingClientRect(); return !r.width || (r.left >= cr.left - 1 && r.right <= cr.right + 1); }); }) }; });
         ok(r.per === want, `${w}x${h}: ${r.per} card(s) per row (want ${want})`);
         ok(r.w >= 270 || w <= 320, `${w}x${h}: cards ${Math.round(r.w)} px wide`);

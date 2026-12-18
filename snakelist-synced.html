@@ -45472,6 +45472,13 @@ html.sl-present #bm-corner { display: none !important; }
 .sl-root .hdr-actions > #m18-more[hidden] { display: none !important; }
 .sl-root .hdr-actions > #m18-more svg { width: 18px; height: 18px; }
 .sl-root .hdr-actions > #slp-chip { order: -5; }           /* SnakeList Plus first (further left) on every screen */
+/* touch screens: the creator's On/Off switch is a full-size tap target like the other header buttons (it was 28 px tall) */
+/* touch tablets (iPad, Android tablets): the header buttons were 36 px (mouse size) - 40 px tap targets */
+@media (pointer: coarse) and (min-width: 601px) {
+  .sl-root .hdr-actions > .theme-btn { width: 40px; height: 40px; }
+  .sl-root .hdr-actions > :is(.auth-btn, .install-btn, #slp-chip) { min-height: 40px; }
+}
+@media (pointer: coarse) { .sl-root .hdr-actions > #creator-toggle { min-height: 40px; display: inline-flex; align-items: center; } .sl-root .hdr-actions > #creator-toggle[hidden] { display: none; } }
 @media (max-width: 600px) {
   .sl-root .eyebrow-row .hdr-actions { justify-content: space-between; column-gap: 6px; row-gap: 8px; }
   .sl-root .eyebrow-row .hdr-actions::before { content: ""; order: -1; flex: 0 0 100%; height: 0; }
@@ -45543,7 +45550,8 @@ html .sl-root .sl-header > .slp-card.m18-hp-c .slp-ctx small { display: none; }
   html .sl-body .sl-ev-banner .sl-ev-b-when { display: none; }
   html .sl-body .sl-ev-banner { padding-top: 10px; padding-bottom: 10px; }
   /* the tree and presents keep their own corner: the countdown stops before them (they drew over "Seconds") */
-  html .sl-body .sl-ev-banner .sl-ev-clock.sl-ev-mini { max-width: min(300px, calc(100% - 84px)); margin-left: 0; }
+  html .sl-body .sl-ev-banner .sl-ev-clock.sl-ev-mini { max-width: min(300px, calc(100% - 90px)); margin-left: 0; }
+  html .sl-body .sl-ev-banner .sl-ev-b-scene { width: 84px; height: auto; }
 }
 @media (max-width: 370px) {
   /* too narrow for both: the countdown gets the whole width, the tree steps aside (the snake in its Christmas hat stays) */
@@ -45836,7 +45844,8 @@ html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
   W.addEventListener("resize", function () { placeIpc(); });
   placeIpc();
   // once closed with its x it stays closed (it used to come back after 7 days)
-  D.addEventListener("click", function (e) { var x = e.target.closest && e.target.closest("#sl-ipc .nd-x"); if (x) ls("sl-ipc-off", String(Date.now() + 3650 * 864e5)); }, true);
+  // (after the panel's own handler, which writes "now": so this runs on the way up, not in the capture phase)
+  D.addEventListener("click", function (e) { var x = e.target.closest && e.target.closest("#sl-ipc .nd-x"); if (x) ls("sl-ipc-off", String(Date.now() + 3650 * 864e5)); });
 })();
 </script>
 <style id="sl-m18-set-css">
