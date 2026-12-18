@@ -40,7 +40,9 @@ async function tapLL(p, lon, lat) {
   // (v6.68: on a phone the map's toolbar is two rows, so after a button above the map the point can be just below the screen -
   // a person scrolls down to it first)
   let xy = await xyOf(p, lon, lat);
-  if (xy[1] < 0 || xy[1] > p.viewportSize().height - 4) { await p.evaluate(() => document.getElementById('globe-stage').scrollIntoView()); await p.waitForTimeout(300); xy = await xyOf(p, lon, lat); }
+  // (P18 polish2: on a phone the toolbar's tools can wrap to two rows, so the point can also sit under the bar of tabs at the bottom of the screen)
+  const hid = await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return !e || !e.closest('#globe-stage'); }, xy);
+  if (hid || xy[1] < 0 || xy[1] > p.viewportSize().height - 4) { await p.evaluate(() => document.getElementById('globe-stage').scrollIntoView()); await p.waitForTimeout(300); xy = await xyOf(p, lon, lat); }
   await p.mouse.click(xy[0], xy[1]); await p.waitForTimeout(1500);
 }
 // the colour the map shows at a lon/lat (read from the map's own canvas)

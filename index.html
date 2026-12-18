@@ -9133,6 +9133,43 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
 #sl-fprev .sl-fp-m b { font-weight: 600; color: var(--p-ink); }
 
 </style>
+<style id="sl-polish2-css">
+/* ==== P18 polish2 (18 Dec 2026) ====================================================================================
+   M18-TYPE: no text under 11.5 px in the map's toolbar, its hint, the country list, or the "Coming soon" badges.
+   Home row: "Snakes seen / Achievements / Share my sightings" is one tidy row on phones (it took two or three lines). */
+/* -- the map toolbar on a phone: icon over a word, 11.5 px (was 9.5-10 px). Seven tools at 11.5 px do not fit in one row
+      under ~420 px, so there they sit in a tidy grid of four columns (4 + 3) instead of one cramped row (or a lone
+      "Full screen" on its own row at 320 px). */
+@container (max-width: 700px) {
+  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 11.5px; letter-spacing: 0; }
+}
+@container (max-width: 420px) {
+  #mx-bar .mx-b:not(.mx-segb), #mx-bar .layers-wrap { flex: 1 1 calc(25% - 2px); }
+  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 11.5px; letter-spacing: 0; }
+}
+/* the map's hint: 11.5 px, and it may wrap instead of being cut off with "..." */
+.globe-stage.mx-on .globe-hint:not(.sg-hint) { font-size: 11.5px; white-space: normal; overflow: visible; text-overflow: clip; max-width: calc(100% - 24px); box-sizing: border-box; border-radius: 10px; line-height: 1.35; }
+.mt-n small { font-size: 11.5px; }
+/* "Coming soon" / "Soon" badges (SnakeList Plus) */
+.slp-badge, .sl-root .sl-header > .slp-card .slp-badge { font-size: 11.5px; }
+.slp-chip .slp-cs { font-size: 11.5px; }
+/* -- the home row on a phone: a small "SEEN / 0 of 4,098" stat, then the two buttons (42 px tall), all on one line -- */
+@media (max-width: 440px) {
+  #sl-achrow { gap: 8px; flex-wrap: wrap; }
+  #sl-achrow .sl-seen { flex: 1 1 auto; flex-basis: auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; line-height: 1.2; }
+  #sl-achrow .sl-seen-l { grid-column: 1 / -1; font: 600 11.5px/1.25 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+  #sl-achrow .sl-seen-lx { display: none; }
+  #sl-achrow .sl-seen-of { white-space: nowrap; font-size: 13px; margin-left: .3em; }
+  #sl-achrow .sl-ach-btn { flex: none; min-height: 42px; padding: 0 12px 0 10px; justify-content: center; }
+  #sl-share-sightings .sl-shr-x { display: none; }
+}
+/* the narrowest phones (320 px): Share keeps only its icon (its name stays for screen readers) */
+@media (max-width: 350px) {
+  #sl-share-sightings { width: 42px; padding: 0; }
+  #sl-share-sightings .sl-shr-w { display: none; }
+}
+/* ==== /P18 polish2 ==== */
+</style>
 </head>
 <body>
 <div class="sl-root intro-on">
@@ -11123,7 +11160,7 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
 
     <div id="guide-controls">
       <div class="sl-achrow" id="sl-achrow">
-        <p class="sl-seen"><span class="sl-seen-l">Snakes seen</span> <b id="sl-seen-n">0</b><span class="sl-seen-of"> of <span data-sl-living>4,098</span></span></p>
+        <p class="sl-seen"><span class="sl-seen-l"><span class="sl-seen-lx">Snakes </span>seen</span> <b id="sl-seen-n">0</b><span class="sl-seen-of"> of <span data-sl-living>4,098</span></span></p>
         <button class="sl-ach-btn" id="sl-ach-btn" type="button" aria-haspopup="dialog" aria-controls="sl-achdlg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M7 6H4.5A2.5 2.5 0 0 0 7 10.5"></path><path d="M17 6h2.5A2.5 2.5 0 0 1 17 10.5"></path><path d="M12 14v3.5"></path><path d="M8.5 20.5h7"></path><path d="M9.5 20.5c0-1.7 1.1-3 2.5-3s2.5 1.3 2.5 3"></path></svg>Achievements</button>
       </div>
       <div class="controls">
@@ -23951,7 +23988,10 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (!full && w < 700 && window.innerHeight > window.innerWidth && window.SL_PREVIEWS && window.SL_PREVIEWS.on && window.SL_PREVIEWS.on("sightings")) h = Math.max(h, Math.round(Math.min(window.innerHeight * 0.74, w * 1.75)));
     // PREVIEW "mobile" (batch110): an upright tablet (iPad) - the map was a strip half the width with empty page under it;
     // it gets more of the screen's height, like an upright phone
-    if (!full && w >= 700 && w < 1100 && window.innerHeight > window.innerWidth && document.documentElement.classList.contains("sl-pv-mobile")) h = Math.max(h, Math.round(Math.min(window.innerHeight * 0.56, w * 0.95)));
+    // ==== P18 polish2 (M18-MAP): no longer a preview - every upright tablet (768x1024, 834x1194, 1024x1366) gets the map
+    // about 60 % of the screen's height (it was 365-493 px, half the width, with empty page under it). The world fits the
+    // taller box like on an upright phone; the touch-screen cap below still keeps it shorter than the screen.
+    if (!full && w >= 700 && w < 1100 && window.innerHeight > window.innerWidth) h = Math.max(h, Math.round(Math.min(window.innerHeight * 0.6, w * 0.95)));
     // batch110 (mobile): on a touch screen the map is never taller than the screen. A finger on the map moves the map, so a
     // map taller than the screen (a phone on its side: half of 804 px is more than 390) left no page to scroll with
     if (!full && window.matchMedia && matchMedia("(pointer: coarse)").matches) h = Math.min(h, Math.max(200, window.innerHeight - 56));
@@ -41856,7 +41896,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   };
   (function () {
     var rowEl = document.getElementById("sl-achrow"); if (!rowEl) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "sl-ach-btn sl-shr-sight"; b.id = "sl-share-sightings"; b.innerHTML = SVG(IC.share) + "Share my sightings";
+    var b = document.createElement("button"); b.type = "button"; b.className = "sl-ach-btn sl-shr-sight"; b.id = "sl-share-sightings"; b.innerHTML = SVG(IC.share) + '<span class="sl-shr-w">Share</span><span class="sl-shr-x"> my sightings</span>'; b.setAttribute("aria-label", "Share my sightings");   // (P18 polish2: two spans, so a phone can show just "Share")
     var ach = document.getElementById("sl-ach-btn"); rowEl.insertBefore(b, ach ? ach.nextSibling : null);
     b.addEventListener("click", function () { window.SL_SHARE_SIGHTINGS(b); });
   })();
@@ -45707,6 +45747,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 </script>
 
 <!-- ==== mobile p18 (end) ==== -->
+
 
 
 <script id="sl-fstyle-js">

@@ -51,10 +51,11 @@ async function run(phone, theme) {
   // ---- the map's button
   const btn = await p.evaluate(() => {
     // H5 (map redesign): the button moved from the column of round buttons on the map to the map's toolbar, group My wildlife
-    const b = document.getElementById('globe-bm'), g = b && b.closest('#mx-bar .mx-g'), st = document.getElementById('globe-stage').getBoundingClientRect(), bar = document.getElementById('mx-bar');
+    const b = document.getElementById('globe-bm'), g = b && b.closest('#mx-bar .mx-g'), bar = document.getElementById('mx-bar');
     if (!b) return null;
     b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); // (on a phone the toolbar's row scrolls sideways: bring it into the row first)
-    const r = b.getBoundingClientRect(), br = bar.getBoundingClientRect();
+    // (P18 polish2: the map's top is read after that scroll - on a phone the toolbar can wrap to two rows, and the scroll moves the page)
+    const r = b.getBoundingClientRect(), br = bar.getBoundingClientRect(), st = document.getElementById('globe-stage').getBoundingClientRect();
     return { inCol: !!g && g.getAttribute('data-g') === 'mine', label: b.getAttribute('aria-label'), pop: b.getAttribute('aria-haspopup'), title: b.hasAttribute('title'),
       inside: r.left >= br.left - 1 && r.right <= br.right + 1 && (bar.parentNode.id === 'globe-stage' || br.bottom <= st.top + 1), w: r.width, h: r.height };
   });
