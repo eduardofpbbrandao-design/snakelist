@@ -76,8 +76,11 @@ const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
 const shot = async (p, name, el) => { if (!SHOTS) return; const o = { path: path.join(SHOTS, name + '.jpg'), type: 'jpeg', quality: 80 }; if (el) await el.screenshot(o); else await p.screenshot(o); };
 const LOOK = () => { // each chip unpicked and picked: colours, size, tick, label centring
   const out = {};
+  // FC18: the unpicked pill is translucent at night - its real background is worked out over the panels behind it
+  const eff = (el) => { const cv = document.createElement('canvas').getContext('2d'); const st = []; for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; st.push(c); cv.fillStyle = '#000'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); if (cv.getImageData(0, 0, 1, 1).data[3] === 255 && !/rgba\(0, 0, 0, 0\)/.test(c)) break; }
+    cv.clearRect(0, 0, 1, 1); st.reverse().forEach((c) => { cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); }); const d = cv.getImageData(0, 0, 1, 1).data; return 'rgb(' + d[0] + ', ' + d[1] + ', ' + d[2] + ')'; };
   for (const id of ['chip-dg-low', 'chip-dg-injury', 'chip-dg-medical', 'chip-dg-unknown']) {
-    const el = document.getElementById(id); const u = getComputedStyle(el), r0 = el.getBoundingClientRect(); const un = { bg: u.backgroundColor, fg: u.color, w: r0.width, h: r0.height };
+    const el = document.getElementById(id); const u = getComputedStyle(el), r0 = el.getBoundingClientRect(); const un = { bg: eff(el), fg: u.color, w: r0.width, h: r0.height };
     el.click();
     const cs = getComputedStyle(el), bf = getComputedStyle(el, '::before'), af = getComputedStyle(el, '::after'), r = el.getBoundingClientRect();
     const lab = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : el.querySelector('.chip-n');
@@ -150,12 +153,14 @@ const LOOK = () => { // each chip unpicked and picked: colours, size, tick, labe
     await reset(p);
     // design B: own colour per chip, picked = fill + border + contrast, no tick, no size change, label centred
     const look = await p.evaluate(LOOK);
-    const want = { 'chip-dg-low': 'rgb(74, 107, 89)', 'chip-dg-injury': 'rgb(143, 93, 0)', 'chip-dg-medical': 'rgb(189, 62, 45)', 'chip-dg-unknown': 'rgb(74, 85, 104)' };
+    // FC18 (18 Dec 2026): the natural palette (sage, ochre, rust, slate) - was 'rgb(74, 107, 89)', 'rgb(143, 93, 0)', 'rgb(189, 62, 45)', 'rgb(74, 85, 104)'
+    const want = { 'chip-dg-low': 'rgb(77, 109, 89)', 'chip-dg-injury': 'rgb(133, 102, 31)', 'chip-dg-medical': 'rgb(161, 69, 47)', 'chip-dg-unknown': 'rgb(78, 89, 94)' };
     for (const [id, L] of Object.entries(look)) {
       ok(L.active && L.bg === want[id] && L.border === want[id] && contrast(L.fg, L.bg) >= 4.5 && contrast(L.un.fg, L.un.bg) >= 4.5 && !L.tick && Math.abs(L.w - L.un.w) < 0.6 && Math.abs(L.h - L.un.h) < 0.6 && L.off <= 1.5,
         'light ' + id + ': picked ' + L.bg + ' ' + contrast(L.fg, L.bg).toFixed(2) + ':1, unpicked ' + contrast(L.un.fg, L.un.bg).toFixed(2) + ':1, no tick, size ' + L.un.w.toFixed(1) + 'x' + L.un.h.toFixed(1) + ' -> ' + L.w.toFixed(1) + 'x' + L.h.toFixed(1) + ', label off-centre ' + L.off.toFixed(1) + 'px');
     }
-    ok(new Set(Object.values(look).map((L) => L.un.bg)).size === 4, 'each chip has its own colour (unpicked tints differ)');
+    // FC18: at rest every option is the same muted cream pill; each one reveals its own colour when picked
+    ok(new Set(Object.values(look).map((L) => L.bg)).size === 4 && new Set(Object.values(look).map((L) => L.un.bg)).size === 1, 'each chip reveals its own colour when picked (muted alike at rest)');
     await shot(p, 'after-filters-desktop-light', await p.$('.fsec[data-sec="danger"]'));
     // the species boxes: map box and quick view show the page's category + "Read why"
     for (const [id, k] of Object.entries(SIX)) {

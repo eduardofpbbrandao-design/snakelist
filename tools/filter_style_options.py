@@ -177,7 +177,7 @@ TOKENS = """html[data-sl-fstyle] {
 html[data-sl-theme="dark"][data-sl-fstyle] {
   --fc-surface: #17392a; --fc-panel: rgba(0,0,0,.2); --fc-ink: #eef4ef; --fc-ink-mut: #b6c4b9; --fc-line: #3b5446; --fc-focus: #b3cfba;
   --fc-accent: #b3cfba; --fc-accent-ink: #10241a; --fc-tile: #12301f; --fc-tile-line: #2d4a3a; --fc-icon: #b8d2bf; --fc-open: #1d4130;
-  --fc-opt-bg: rgba(255,255,255,.06); --fc-opt-line: rgba(255,255,255,.17); --fc-opt-ink: #d3ddd5;
+  --fc-opt-bg: rgba(0,0,0,.2); --fc-opt-line: rgba(255,255,255,.16); --fc-opt-ink: #e8efe9;
   --fc-chip-on-bg: #24493a; --fc-chip-on-line: #4f7562; --fc-chip-on-ink: #e6efe8;
   --fc-veil: rgba(6,12,9,.56); --fc-veil-on: rgba(6,12,9,.34); --fc-photo-edge: rgba(230,240,232,.85);
 }

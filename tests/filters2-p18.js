@@ -54,7 +54,8 @@ async function hoverPreview(p, sec) {
     else ok(c.every((x) => sat(x.ico) <= 0.3), 'dark: line icons are soft pastels, not neon - P17 night icons/tiles were 0.36-0.45 (max chroma ' + f2(Math.max(...c.map((x) => sat(x.ico)))) + ')');
     const fam = c.find((x) => x.s === 'family');
     ok(!(fam.tile[1] > 0.75 && fam.tile[0] > 0.6 && fam.tile[2] < 0.55) && sat(fam.tile) <= 0.16, M + ': Snake family tile is not yellow-green (rgb ' + fam.tile.map((v) => Math.round(v * 255)).join(',') + ')');
-    ok(new Set(c.map((x) => x.hue)).size === 10, M + ': ten distinct section colours (' + c.map((x) => x.s + '=' + x.hue).join(' ') + ')');
+    // FC18 (18 Dec 2026): Eduardo asked for natural SnakeList colours, no random colours - one calm colour for all ten now
+    ok(new Set(c.map((x) => x.hue)).size === 1, M + ': one calm colour for all ten big buttons - FC18 (' + c.map((x) => x.s + '=' + x.hue).join(' ') + ')');
     // open = calm colour fill, same size, no tick
     const w0 = await p.evaluate(() => [...document.querySelectorAll('#fsecs > .fsec:not([open]) > summary')].map((s) => Math.round(s.getBoundingClientRect().width * 10) / 10));
     await p.click(sum('habitats')); await p.waitForTimeout(700); await p.mouse.move(5, 5); await p.waitForTimeout(200);
