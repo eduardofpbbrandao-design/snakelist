@@ -38683,7 +38683,7 @@ html .globe-stage.full { border-style: solid; border-color: var(--earth-void); b
         var tr = e.target.closest("[data-pv-try]");
         if (tr && tr.getAttribute("data-pv-try") === "finale") { try { sessionStorage.removeItem("sl-cd-fin-played"); } catch (er) {} location.reload(); return; }
         if (tr) { var k = tr.getAttribute("data-pv-try"); if (window.SL_CLOSE_PANEL) try { window.SL_CLOSE_PANEL(true); } catch (er) {}
-          setTimeout(function () { if (k === "cookies" && window.SL_PV_COOKIE_BAR) window.SL_PV_COOKIE_BAR(); if (k === "tutorial" && window.SL_TOUR) window.SL_TOUR.hub(); }, 200); return; }
+          setTimeout(function () { if (k === "cookies" && window.SL_PV_COOKIE_BAR) window.SL_PV_COOKIE_BAR(); if (k === "tutorial" && window.SL_TOUR) window.SL_TOUR.hub(); if (k === "newyear" && window.SL_NY_STUDIO_OPEN) window.SL_NY_STUDIO_OPEN("countdown"); }, 200); return; }
         if (e.target.closest("[data-pv-reload]")) location.reload();
       });
     }
@@ -38696,7 +38696,8 @@ html .globe-stage.full { border-style: solid; border-color: var(--earth-void); b
           // a way to see it straight away, for the ones that otherwise wait for their moment
           (p.on && P.loaded && P.loaded(p.key) ? (p.key === "cookies" && window.SL_PV_COOKIE_BAR ? '<button type="button" class="sl-sbtn sl-pv-try" data-pv-try="cookies">Show the cookie bar</button>'
             : p.key === "tutorial" && window.SL_TOUR ? '<button type="button" class="sl-sbtn sl-pv-try" data-pv-try="tutorial">Open the tutorial</button>'
-            : p.key === "finale" ? '<button type="button" class="sl-sbtn sl-pv-try" data-pv-try="finale">Reload to watch the finale</button>' : "") : "") +
+            : p.key === "finale" ? '<button type="button" class="sl-sbtn sl-pv-try" data-pv-try="finale">Reload to watch the finale</button>'
+            : p.key === "newyear" && window.SL_NY_STUDIO_OPEN ? '<button type="button" class="sl-sbtn sl-pv-try" data-pv-try="newyear">Open the New Year preview</button>' : "") : "") +
           '</span><button type="button" class="sl-sw" role="switch" data-pv="' + esc(p.key) +
           '" aria-label="' + esc(p.label) + '" aria-checked="' + (p.on ? "true" : "false") + '"></button></div>';
       }).join("") + "</div>" +

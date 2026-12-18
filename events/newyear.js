@@ -382,7 +382,7 @@
       '<div class="ny-c-acts"><button type="button" class="ny-btn ny-primary" data-ny="lounge">' + ic("moon", 16) + "<span>Midnight Observatory</span></button>" +
       '<button type="button" class="ny-btn" data-ny="rewards">' + ic("award", 16) + '<span>Rewards <small data-rws>' + esc(rwSummary()) + "</small></span></button>" +
       (counting ? "" : '<button type="button" class="ny-btn" data-ny="review">' + ic("book", 16) + "<span>Your 2026</span></button>") +
-      '<button type="button" class="ny-btn ny-quiet" data-ny="play">' + ic("spark", 16) + "<span>" + (counting ? "Preview the midnight moment" : "Replay the midnight moment") + "</span></button></div></div>" +
+      '<button type="button" class="ny-btn ny-quiet" data-ny="play">' + ic("spark", 16) + "<span>" + (counting ? "New Year preview" : "Replay the midnight moment") + "</span></button></div></div>" +
       xmasRow(t);
   }
   function card(t, ph) {
@@ -392,7 +392,7 @@
       CARD.addEventListener("click", function (e) {
         var b = e.target.closest("[data-ny]"); if (!b) return;
         var w = b.getAttribute("data-ny");
-        if (w === "play") celebrate(true);
+        if (w === "play") studio("countdown");   // newyear2-p18: the New Year preview (was the old celebration window)
         else if (w === "keep" && EV.advent && EV.advent.openInventory) EV.advent.openInventory();
         else if (w === "advent" && EV.openCountdown) EV.openCountdown();
         else if (w === "lounge") openLounge();
@@ -677,8 +677,29 @@
   }
   function openLounge() { if (EV.lounge) EV.lounge.open(true); else { lgWant = true; loadLounge(); } }
 
+  /* ---------------- newyear2-p18: the New Year preview (events/ny-studio.js + .css) ----------------
+     A full-screen midnight scene on a SIMULATED clock (Countdown, Last 10 seconds, Midnight, Fireworks, Greeting, Back
+     to normal) - fetched only when asked for: the card's "New Year preview" button, Settings > Previews, or
+     ?ny-preview=<scene>. It never reads or writes storage, records, rewards or claims anything. */
+  var stState = 0, stWant = null;
+  function studio(scene) {
+    if (window.SL_NY_STUDIO) return window.SL_NY_STUDIO.open(scene);
+    stWant = scene || "countdown"; if (stState) return null; stState = 1;
+    var q = SRC.indexOf("?") > 0 ? SRC.slice(SRC.indexOf("?")) : "", left = 2;
+    function done() { if (--left > 0) return; stState = 2; if (window.SL_NY_STUDIO) window.SL_NY_STUDIO.open(stWant); }
+    var l = D.createElement("link"); l.rel = "stylesheet"; l.href = ROOT + "ny-studio.css" + q; l.onload = l.onerror = done; (D.head || H).appendChild(l);
+    var s = D.createElement("script"); s.async = true; s.src = ROOT + "ny-studio.js" + q; s.onload = done; s.onerror = function () { stState = 0; }; (D.head || H).appendChild(s);
+    return null;
+  }
+  window.SL_NY_STUDIO_OPEN = function (scene) { return studio(scene); };
+  (function () {
+    var m = /[?&]ny-preview=([a-z]+)/.exec(location.search); if (!m) return;
+    var go = function () { if (on()) studio(m[1]); };
+    if (D.readyState === "complete") setTimeout(go, 600); else window.addEventListener("load", function () { setTimeout(go, 600); });
+  })();
+
   EV.newYear = { celebrate: celebrate, midnight: midnight, phase: function () { return phase(now()); }, active: function () { return active(now()); }, fireworks: fireworks, partySnake: hatSnake, hatSnake: hatSnake,
-                 rewards: nyItems, openLounge: openLounge, openRewards: openRewards, openReview: openReview, openQuiz: openQuiz, openSpecies: openSpecies, openInfo: openInfo,
+                 rewards: nyItems, openLounge: openLounge, openStudio: studio, openRewards: openRewards, openReview: openReview, openQuiz: openQuiz, openSpecies: openSpecies, openInfo: openInfo,
                  live: live, counts: countsLine, policy: policy, icon: ic, sky: SKY, celebrated: function () { return celebrated || seen(); } };
 
   /* ---------------- keeping in step ---------------- */
