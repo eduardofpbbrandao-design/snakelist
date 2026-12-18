@@ -328,7 +328,7 @@ h4 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
 .as-fam-btn .as-ph img { aspect-ratio: 16 / 10; }
 .as-fam-btn .as-ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, 0)); border: 0; padding: 14px 8px 4px; border-radius: 0; }
 .as-fam-btn .as-ph-name { display: none; }
-.as-fam-btn .as-cr, .as-fam-btn .as-cr a { color: rgba(255, 255, 255, .88); font-size: 10.5px; }
+.as-fam-btn .as-cr, .as-fam-btn .as-cr a { color: rgba(255, 255, 255, .88); font-size: 11.5px; }
 .as-fam-noph { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; background: var(--bg2); color: var(--line2); }
 .as-fam-noph svg { width: 60%; }
 .as-fam-n { font: 600 17px/1.2 Fraunces, Georgia, serif; color: var(--head); padding: 10px 12px 0; }
@@ -485,7 +485,8 @@ html.sl-calm .as-sec.rv { opacity: 1 !important; transform: none !important; }
   .as-hero-img { position: relative; display: block; height: 300px; object-position: 72% 50%; }
   .as-hero::after { inset: 0 0 auto 0; height: 300px; background: linear-gradient(0deg, #0f2418 0%, rgba(15, 36, 24, 0) 34%); }
   .as-hero-in { padding: 0 16px 58px; margin-top: -40px; }
-  .as-hero-cr { top: 8px; left: 12px; right: 12px; text-align: left; font-size: 10.5px; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .as-hero-cr { top: 8px; left: 12px; right: 12px; text-align: left; font-size: 11.5px; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .as-hero-cr a { white-space: nowrap; }   /* P18 polish2: 11.5 px (was 10.5); a licence never breaks in the middle */
   .as-hero-acts .as-btn { width: 100%; }
   .as-facts { padding: 0 16px; gap: 0; }
   .as-facts > div { padding: 12px 12px; }
