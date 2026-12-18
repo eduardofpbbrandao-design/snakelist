@@ -35,7 +35,7 @@ def main():
     top = int(a[a.index('--top') + 1]) if '--top' in a else 40
     src = open(f, encoding='utf-8').read()
     # only CSS-looking places: style blocks, style="" attributes and JS strings that set colours all count
-    found = re.findall(r'#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3,4}\b(?![0-9a-zA-Z_-])|rgba?\(\s*\d+[ ,]+\d+[ ,]+\d+[^)]*\)', src)
+    found = re.findall(r'(?<![&\w])(?:#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3,4}\b(?![0-9a-zA-Z_-]))|rgba?\(\s*\d+[ ,]+\d+[ ,]+\d+[^)]*\)', src)
     cnt = collections.Counter()
     for c in found:
         rgb = parse(c)

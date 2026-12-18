@@ -1,6 +1,6 @@
 // P18 (buttons): no browser-default ("unstyled") controls anywhere on SnakeList.
 // Run: python3 build-site.py, serve the repo, then
-//   PORT=<port> node tests/buttons-p18.js [--json out.json] [--quick] [screenshot-dir]
+//   PORT=<port> node tests/buttons-p18.js [--json out.json] [--quick] [--ny-only] [screenshot-dir]
 // What it does, at 1366x900 and 390x844 (phone: touch), light and dark:
 //   * opens every tab and the panels/dialogs people reach from them (filters, Map + a country's species cards, Sightings +
 //     Add sighting, Quiz + Snake ID Game, Following, Want to see, Guide, Camera, Settings and each of its tabs, Report,
@@ -17,7 +17,7 @@ const fs = require('fs'), path = require('path');
 const PORT = process.env.PORT || 9401, BASE = 'http://127.0.0.1:' + PORT + '/', PAGE = process.env.PAGE || 'index.html';
 const args = process.argv.slice(2);
 const JSON_OUT = args.includes('--json') ? args[args.indexOf('--json') + 1] : null;
-const QUICK = args.includes('--quick');
+const QUICK = args.includes('--quick'), NY_ONLY = args.includes('--ny-only');
 const SHOTS = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--json') || null; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
@@ -161,7 +161,7 @@ async function runState(p, st, tag) {
   const b = await chromium.launch();
   const combos = QUICK ? [[{ width: 1366, height: 900 }, 'light'], [{ width: 390, height: 844 }, 'dark']]
     : [[{ width: 1366, height: 900 }, 'light'], [{ width: 1366, height: 900 }, 'dark'], [{ width: 390, height: 844 }, 'light'], [{ width: 390, height: 844 }, 'dark']];
-  for (const [vp, scheme] of combos) {
+  for (const [vp, scheme] of (NY_ONLY ? [] : combos)) {
     const tag = vp.width + '-' + scheme;
     let { ctx, p } = await newPage(b, vp, scheme);
     await openApp(p);
@@ -190,10 +190,12 @@ async function runState(p, st, tag) {
   for (const [vp, scheme] of (QUICK ? [[{ width: 390, height: 844 }, 'dark']] : [[{ width: 1366, height: 900 }, 'light'], [{ width: 390, height: 844 }, 'dark']])) {
     const tag = 'newyear-' + vp.width + '-' + scheme;
     const { ctx, p } = await newPage(b, vp, scheme);
+    // the site checks the time with the server (a HEAD request's Date): answer with 31 Dec too
+    await p.route('**/*', (r) => { const q = r.request(); if (q.method() === 'HEAD' || new URL(q.url()).searchParams.has('sl-time')) return r.fulfill({ status: 200, headers: { Date: new Date('2026-12-31T15:00:00Z').toUTCString() }, body: '' }); return r.fallback(); });
     await p.clock.setFixedTime(new Date('2026-12-31T15:00:00Z'));
     await openApp(p); await p.waitForTimeout(2500);
-    const nyOn = await p.evaluate(() => document.documentElement.classList.contains('sl-ny') || !!document.querySelector('[class*="sl-ny"], [id*="ny-"]'));
-    console.log('  (New Year look on: ' + nyOn + ')');
+    const nyOn = await p.evaluate(() => document.documentElement.getAttribute('data-sl-mark') === 'newyear' || !!window.SL_NYL);
+    ok(nyOn, tag + ': the New Year look is on (31 Dec)');
     await runState(p, ['new year home', null, 300], tag);
     const n = await p.evaluate(() => document.querySelectorAll('.sl-ev-xn').length);
     for (let i = 0; i < n; i++) {
