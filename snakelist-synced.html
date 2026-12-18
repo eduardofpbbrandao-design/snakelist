@@ -1243,7 +1243,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .fp-body { min-width: 0; }
   .fp-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .fp-actions button { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 9px; cursor: pointer; }
-  .fp-countries { border: 1px solid var(--map-on); background: var(--map-on); color: #fff; }
+  .fp-countries { border: 1px solid var(--map-on); background: var(--map-on); color: var(--sl-on-primary, #fff); }
   .fp-unfollow { border: 1px solid var(--border); background: transparent; color: var(--text); }
   .fp-unfollow:hover { border-color: var(--rust); color: var(--rust); }
   .fp-fav { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gold); background: transparent; color: var(--text); }
@@ -1284,7 +1284,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .ff-toast:not(.show) { pointer-events: none; }
   .ff-tmsg { flex: 1; line-height: 1.4; }
   .ff-bell { flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #c98a12; background: rgba(242,179,61,0.16); border: 1px solid rgba(242,179,61,0.5); }
-  .ff-go { flex: 0 0 auto; font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 0; background: var(--map-on); color: #fff; cursor: pointer; }
+  .ff-go { flex: 0 0 auto; font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 0; background: var(--map-on); color: var(--sl-on-primary, #fff); cursor: pointer; }
   .ff-x { flex: 0 0 auto; border: 0; background: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
 
   /* on the website there are no accounts yet - the list is saved in this browser */
@@ -1301,7 +1301,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .report-kinds { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .report-kind { font-family: 'Inter', sans-serif; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
     background: transparent; color: var(--text); cursor: pointer; }
-  .report-kind.on { background: var(--map-on); border-color: var(--map-on); color: #fff; }
+  .report-kind.on { background: var(--map-on); border-color: var(--map-on); color: var(--sl-on-primary, #fff); }
   #report-text { width: 100%; box-sizing: border-box; font-family: 'Inter', sans-serif; font-size: 14px; padding: 10px 12px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical; }
   .report-note { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; color: var(--text-muted); }
@@ -1490,7 +1490,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .cp-row { position: relative; padding: 5px 8px; border-radius: 7px; background: var(--surface-hover); }
   .cp-photo { position: absolute; top: 5px; right: 6px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
     padding: 3px 9px; border-radius: 999px; border: 1px solid var(--map-on); background: transparent; color: var(--map-on); cursor: pointer; }
-  .cp-photo:hover { background: var(--map-on); color: #fff; }
+  .cp-photo:hover { background: var(--map-on); color: var(--sl-on-primary, #fff); }
   .cp-row:has(.cp-photo) b { padding-right: 84px; }
   .cp-acts { position: absolute; top: 5px; right: 6px; display: flex; gap: 5px; }
   .cp-acts .cp-photo { position: static; }
@@ -1648,7 +1648,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .sl-abtn:focus-visible { outline: 2px solid var(--focus-ring, #58b351); outline-offset: -2px; border-radius: 12px; }
   .sl-aic { flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
   .sl-aic svg { width: 17px; height: 17px; }
-  .is-earned .sl-aic { background: var(--gold-fill); color: #fff; }
+  .is-earned .sl-aic { background: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
   .is-progress .sl-aic { background: rgba(63,125,67,0.14); color: var(--gold); }
   .is-locked .sl-aic { background: rgba(0,0,0,0.06); color: var(--text-muted); }
   [data-sl-theme="dark"] .is-locked .sl-aic { background: rgba(255,255,255,0.08); }
@@ -1688,7 +1688,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .sl-asteprow li { display: inline-flex; align-items: center; gap: 3px; min-width: 26px; justify-content: center; padding: 2px 7px; border-radius: 999px;
     font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: rgba(0,0,0,0.05); border: 1px solid transparent; }
   [data-sl-theme="dark"] .sl-asteprow li { background: rgba(255,255,255,0.07); }
-  .sl-asteprow li.on { background: var(--gold-fill); color: #fff; }
+  .sl-asteprow li.on { background: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
   .sl-asteprow li svg { width: 11px; height: 11px; }
   .sl-astepdet { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
   .sl-astepdet li { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 7px 9px; border-radius: 9px; background: rgba(0,0,0,0.04); }
@@ -1837,7 +1837,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .sl-mtoast { animation-name: sl-adrop; } /* v5.46: it shows at the top now, so it drops in from above */
   @keyframes sl-adrop { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
   .sl-mtoast b { font-weight: 600; }
-  .sl-mtoast-ic { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold-fill); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+  .sl-mtoast-ic { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold-fill); color: var(--on-fill, #0e2f1e); display: inline-flex; align-items: center; justify-content: center; }
   .sl-mtoast-ic svg { width: 15px; height: 15px; }
   /* the "achievement unlocked" toasts that pop up the instant a badge is earned, wherever
      you happen to be in the app - not just when looking at the Achievements tab */
@@ -2198,8 +2198,8 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .quiz-answer-field { display: flex; flex-direction: column; gap: 4px; }
   .quiz-choices { display: flex; gap: 10px; flex-wrap: wrap; }
   .quiz-choice { flex: 1; min-width: 120px; font: 600 15px 'Inter', sans-serif; padding: 12px 18px; border-radius: 12px; cursor: pointer; border: 1px solid var(--map-on); background: transparent; color: var(--text); }
-  .quiz-choice:hover:not(:disabled) { background: var(--map-on); color: #fff; }
-  .quiz-choice.right { background: var(--map-on); color: #fff; border-color: var(--map-on); }
+  .quiz-choice:hover:not(:disabled) { background: var(--map-on); color: var(--sl-on-primary, #fff); }
+  .quiz-choice.right { background: var(--map-on); color: var(--sl-on-primary, #fff); border-color: var(--map-on); }
   .quiz-choice.wrong { background: var(--rust); color: #fff; border-color: var(--rust); }
   .quiz-suggest { display: flex; flex-wrap: wrap; gap: 6px; }
   .quiz-suggest[hidden] { display: none; }
@@ -32318,7 +32318,7 @@ window.SL_welcome = function (u, back) {
     var ct = e.target.closest(".card-tags .tag");
     if (ct && window.SL_MAP_SHOW_CONTINENT && window.SL_MAP_SHOW_CONTINENT(ct.textContent)) return;
     var b = e.target.closest("button, [role=button]");
-    var k = b && ["seen-btn", "wish-btn", "follow-btn", "note-btn", "photo-btn"].filter(function (n) { return b.classList.contains(n); })[0];
+    var k = b && ["seen-btn", "wish-btn", "follow-btn", "note-btn", "photo-btn", "sl-askph"].filter(function (n) { return b.classList.contains(n); })[0];
     if (k && g) { var rb = g.querySelector("." + k); if (rb) { rb.click(); setTimeout(function () { resync(row); }, 80); return; } }
     if (b && b.classList.contains("td-card-btn") && window.SL_MAP_SPECIES_INFO) {
       // 3D: the snake's box on the map, opened straight onto its model
@@ -38244,9 +38244,9 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
 .mf-clearall:hover, .signin-link:hover, #signin-page .signin-link:hover { color: var(--gold) !important; }
 .sl-browse a { color: var(--text); } .sl-browse a:hover { color: var(--gold); }
 /* See more info: the green of the 3D viewer's pressed Normal button */
-.map-btn, .sl3d-more { background: #4fa64a; border-color: #4fa64a; color: #fff; }
+.map-btn, .sl3d-more { background: var(--sl-primary, #3f7d43); border-color: var(--sl-primary, #3f7d43); color: var(--sl-on-primary, #fff); } /* (P18: was #4fa64a + white, 3.0:1) */
 /* Following: "See countries" had white words on pale green in dark mode (1.6:1) - the same green button as See more info */
-.fp-countries { background: #4fa64a; border-color: #4fa64a; color: #fff; }
+.fp-countries { background: var(--sl-primary, #3f7d43); border-color: var(--sl-primary, #3f7d43); color: var(--sl-on-primary, #fff); }
 /* Camera: the safety note sits on a lighter panel in dark mode - the muted grey was 2.9:1 there */
 [data-sl-theme="dark"] .cam-card .cam-safe { color: var(--text); }
 /* the pop: everything that pops grows by about as many pixels as a checklist card does (~10 px), never more - a wide
@@ -39654,7 +39654,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
 .tour-demo dd { margin: 0; font-weight: 600; }
 .tour-demo .tour-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 .tour-demo .tour-pills span { padding: 1px 9px; border-radius: 999px; border: 1px solid var(--border); font-weight: 500; }
-.tour-demo .tour-pills span.on { background: var(--gold-fill); border-color: var(--gold-fill); color: #fff; }
+.tour-demo .tour-pills span.on { background: var(--gold-fill); border-color: var(--gold-fill); color: var(--on-fill, #0e2f1e); }
 .tour-try button.tour-trybtn { margin-left: 6px; min-height: 34px; padding: 5px 12px; border-radius: 9px; border: 1px solid var(--gold-fill); background: var(--surface); color: var(--text); font: 600 13.5px 'Inter', sans-serif; cursor: pointer; }
 .tour-safe { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; border-left: 3px solid #c9822b; background: rgba(201,130,43,.12); font: 500 13px/1.45 'Inter', sans-serif; color: var(--text); }
 .tour-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -43124,6 +43124,83 @@ html:not([data-sl-theme="dark"]) .sl-nudge { background: var(--surface); color: 
 /* ---- 11. reduced motion ---- */
 @media (prefers-reduced-motion: reduce) { .sl7-skel { animation: none; } .sl7-btn, .sl-btn, .sl-root .fsec, .sl-root .tabs .tab-btn { transition: none; } }
 </style>
+<style id="sl-p18-buttons">
+/* ==== P18 (18 Dec 2026) SHARED BUTTON COMPONENTS + COLOUR TOKENS ================================================
+   Eduardo: "Have a photo? Send it to SnakeList" was a plain white browser button - its style only existed for the
+   checklist (#grid), not for the copy of the card in the Map's country panel. So that it does not keep happening,
+   every control built by script should use ONE of these, never a bare <button>:
+     .sl7-btn                       base (DS v7 above: 40px, 8px radius, Inter 600 14px, surface + border)
+       .is-primary .is-secondary .is-ghost (= quiet) .is-danger      (DS v7)
+       .is-festive   gold, for Christmas / New Year / premium moments (seasonal tokens below)
+       .is-chip      a pill: small choices, "Have a photo?", toggles (selected = filled tint, never a tick)
+       .is-icon      a round icon-only button (give it an aria-label)
+       .is-sm / .is-lg   sizes (32 / 48 px; touch screens keep at least 40 / 48)
+     selected:  [aria-pressed="true"], [aria-selected="true"], .is-selected
+     disabled:  :disabled, [aria-disabled="true"]
+     focus:     :focus-visible only (3px ring, --sl-focus) - no second border after a mouse click
+   Colours come from the tokens; the DS v7 tokens (--sl-primary*, --sl-danger, --surface, --text, --border) stay the
+   source, the names here add what was missing: secondary / accent / text / state / semantic / seasonal. */
+:root {
+  --sl-secondary: var(--sl-primary-ink); --sl-secondary-tint: var(--sl-primary-tint);
+  --sl-accent: #047857; --sl-on-accent: #ffffff;                       /* emerald (= --sl-emerald) */
+  --sl-surface: var(--surface); --sl-text: var(--text); --sl-text-muted: var(--text-muted); --sl-border: var(--border);
+  --sl-hover: var(--surface-hover);
+  --sl-selected-bg: var(--sl-primary-tint-hover); --sl-selected-line: var(--sl-primary); --sl-selected-ink: var(--sl-primary-ink);
+  --sl-disabled-bg: #e7ebe1; --sl-disabled-ink: #7d8a78; --sl-disabled-line: #d3dacb;
+  --sl-info: #2c6a7f; --sl-info-tint: rgba(44,106,127,.10);
+  --sl-success: #2e7d32; --sl-success-tint: rgba(46,125,50,.10);
+  --sl-warning: #9a6400; --sl-warning-tint: rgba(196,140,20,.14);
+  --sl-danger-tint: rgba(162,75,52,.10);
+  /* seasonal (the events' own colours: christmas/xmas.css --xm-*, events/newyear.css --ny-*) */
+  --sl-xmas-red: #a92e3e; --sl-xmas-green: #216b45; --sl-xmas-gold: #d8b76a;
+  --sl-newyear-navy: #14224a; --sl-newyear-gold: #e2c98f; --sl-newyear-silver: #c9d1dc;
+  --sl-gold: #c9a24f; --sl-gold-hi: #e4c57a; --sl-gold-line: #ad8a3c; --sl-on-gold: #2b1f05;
+  /* the map's dark controls: forest night, not navy */
+  --sl-overlay: rgba(10,28,18,.82); --sl-on-overlay: #f2f7f0;
+}
+[data-sl-theme="dark"] {
+  --sl-accent: #34d399; --sl-on-accent: #06281c;
+  --sl-disabled-bg: #24563f; --sl-disabled-ink: #9fbfab; --sl-disabled-line: #2f6a50;
+  --sl-info: #8cc9dc; --sl-info-tint: rgba(140,201,220,.14);
+  --sl-success: #9be07c; --sl-success-tint: rgba(155,224,124,.14);
+  --sl-warning: #f0c766; --sl-warning-tint: rgba(240,199,102,.14);
+  --sl-danger-tint: rgba(237,161,131,.14);
+  --sl-gold: #d8b76a; --sl-gold-hi: #ecd49a; --sl-gold-line: #b8964f; --sl-on-gold: #241904;
+}
+/* ---- shared states for every .sl7-btn ---- */
+.sl7-btn:focus-visible { outline: 3px solid var(--sl-focus); outline-offset: 2px; }
+.sl7-btn:focus:not(:focus-visible) { outline: none; }
+.sl7-btn:is([aria-pressed="true"], [aria-selected="true"], .is-selected):not(.is-primary, .is-danger, .is-festive) {
+  background: var(--sl-selected-bg); border-color: var(--sl-selected-line); color: var(--sl-selected-ink); }
+.sl7-btn:is(:disabled, [aria-disabled="true"]) { background: var(--sl-disabled-bg); border-color: var(--sl-disabled-line); color: var(--sl-disabled-ink); opacity: 1; box-shadow: none; }
+/* ---- sizes ---- */
+.sl7-btn.is-sm { min-height: 32px; padding: 5px 12px; gap: 6px; font-size: 12.5px; }
+.sl7-btn.is-lg { min-height: 48px; padding: 12px 22px; font-size: 15px; border-radius: var(--sl-r-md); }
+@media (pointer: coarse) { .sl7-btn.is-sm { min-height: 36px; } }
+/* ---- chip ---- */
+.sl7-btn.is-chip { border-radius: var(--sl-r-pill); background: var(--surface); border-color: var(--border); color: var(--text); }
+.sl7-btn.is-chip:hover { background: var(--sl-primary-tint); border-color: var(--sl-primary); }
+/* ---- icon ---- */
+.sl7-btn.is-icon { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+.sl7-btn.is-icon.is-sm { width: 32px; min-width: 32px; height: 32px; min-height: 32px; }
+.sl7-btn.is-icon svg { width: 20px; height: 20px; }
+@media (pointer: coarse) { .sl7-btn.is-icon { width: 44px; min-width: 44px; height: 44px; min-height: 44px; } }
+/* ---- festive / gold ---- */
+.sl7-btn.is-festive { background: linear-gradient(180deg, var(--sl-gold-hi), var(--sl-gold)); border-color: var(--sl-gold-line); color: var(--sl-on-gold);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.sl7-btn.is-festive:hover { background: linear-gradient(180deg, var(--sl-gold-hi), var(--sl-gold-hi)); }
+.sl7-btn.is-festive:active { background: var(--sl-gold); }
+/* ---- quiet (= ghost, the name Eduardo's brief uses) ---- */
+.sl7-btn.is-quiet { background: transparent; border-color: transparent; color: var(--sl-primary-ink); }
+.sl7-btn.is-quiet:hover { background: var(--sl-primary-tint); }
+/* ---- the Map's copies of the checklist cards (#cp-list .cpc-card) - the DS v7 card rules said "#grid" only, so the copy
+   kept an older look: "See more info" a bright filled green with white words (3.0:1) where the checklist has the quiet
+   green tint. The copy now looks like the card it copies (its sizes stay the map's) ---- */
+#cp-list .cpc-card .card-bottom .map-btn { background: var(--sl-primary-tint); border: 1px solid transparent; color: var(--sl-primary-ink); font-weight: 600; font-family: var(--sl-font-ui); }
+#cp-list .cpc-card .card-bottom .map-btn:hover { background: var(--sl-primary-tint-hover); }
+#cp-list .cpc-card .card-bottom .seen-btn { font-weight: 600; font-family: var(--sl-font-ui); border-color: var(--border); }
+@media (prefers-reduced-motion: reduce) { .sl7-btn:active { transform: none; } }
+</style>
 <style id="sl-install-entry-v705">
 /* v7.05 (Eduardo: "THE INSTALL APP BUTTON DOES NOT LOOK GOOD") - the header's Install entry is one of the header's own quiet
    pills, like Sign in: surface fill, hairline border, the green download-to-device icon and label - not a bright filled
@@ -44192,9 +44269,24 @@ html #report-text:focus { outline: none; border-color: var(--sl-primary); box-sh
       var r = list[i];
       if (r.cssRules && !r.selectorText) { if (!(r.media && /\(hover:\s*hover\)/.test(r.media.mediaText))) rules(r.cssRules); continue; }
       if (!r.selectorText || r.selectorText.indexOf(":hover") < 0 || r.selectorText.indexOf(":focus-visible") >= 0 || !r.style) continue; // (a keyboard's ring is kept)
+      // P18 (buttons): a rule that lists hover AND non-hover selectors ("x[aria-pressed=true], x[aria-pressed=true]:hover") lost its
+      // look for the non-hover ones too - on phones and iPads the map's selected "Plain" segment (and other selected/on states
+      // written that way) had no fill, dark words on dark green. Such a rule is split: the non-hover selectors keep the whole
+      // rule; the hover ones get a copy without the look (what a hover does besides its look - showing a menu - is kept)
+      // (":focus" / ":active" parts are treated like hover ones - stripped as before - so a tap never leaves a ring)
+      var parts = split(r.selectorText), hov = parts.filter(function (x) { return /:hover|:focus|:active/.test(x); });
+      if (hov.length && hov.length < parts.length) {
+        var keep = [], host = r.parentRule || r.parentStyleSheet;
+        for (var k2 = 0; k2 < r.style.length; k2++) { var p2 = r.style[k2]; if (!LOOK.test(p2)) keep.push(p2 + ": " + r.style.getPropertyValue(p2) + (r.style.getPropertyPriority(p2) ? " !important" : "")); }
+        r.selectorText = parts.filter(function (x) { return !/:hover|:focus|:active/.test(x); }).join(", ");
+        if (keep.length && host && host.insertRule) { try { host.insertRule(hov.join(", ") + " { " + keep.join("; ") + " }", i + 1); i++; } catch (e) {} }
+        continue;
+      }
       for (var k = r.style.length - 1; k >= 0; k--) { var pr = r.style[k]; if (LOOK.test(pr)) r.style.removeProperty(pr); }
     }
   }
+  // a selector list split at its top-level commas (not the ones inside :is(), :not()...)
+  function split(t) { var out = [], d = 0, a = 0; for (var i = 0; i < t.length; i++) { var c = t.charAt(i); if (c === "(" || c === "[") d++; else if (c === ")" || c === "]") d--; else if (c === "," && !d) { out.push(t.slice(a, i).trim()); a = i + 1; } } out.push(t.slice(a).trim()); return out; }
   function scan() {
     var S = document.styleSheets; if (S.length === n) return; n = S.length;
     for (var i = 0; i < S.length; i++) { var sh = S[i]; if (done && done.has(sh)) continue; var L = null; try { L = sh.cssRules; } catch (e) { if (done) done.add(sh); continue; } if (!L) continue; rules(L); if (done) done.add(sh); }
@@ -44533,11 +44625,12 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn, h
 html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { font-size: 13px; }
 @media (pointer: coarse) { html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn, html body #grid .card-bottom .td-card-btn { min-height: 36px !important; } }
 /* a card with no photo: "Have a photo? Send it to SnakeList" on its "No photos found" band (opens the Report form, filled in) */
-#grid .card .sl-askph-w { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 3 / 2; display: flex; align-items: flex-end; justify-content: center; padding: 0 10px 12px; pointer-events: none; z-index: 2; }
-#grid .card[style*="--slp"] .sl-askph-w { display: none; }
-#grid .card .sl-askph { pointer-events: auto; font: 600 12px/1.3 'Inter', system-ui, sans-serif; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
-#grid .card .sl-askph:hover { border-color: var(--sl-primary, #58b351); }
-#grid .card .sl-askph:focus-visible { outline: 3px solid var(--sl-primary, #58b351); outline-offset: 2px; }
+/* P18: wherever a card is - the checklist (#grid) AND its copy in the Map's country panel (#cp-list). The rules used to
+   say "#grid" only, so the Map's copy was a plain white browser button under the card's buttons. The button is the
+   shared chip (.sl7-btn.is-chip.is-sm, see sl-p18-buttons); these rules only place it on the "No photos found" band */
+:is(#grid, #cp-list) .card .sl-askph-w { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 3 / 2; display: flex; align-items: flex-end; justify-content: center; padding: 0 10px 12px; pointer-events: none; z-index: 2; box-sizing: border-box; }
+:is(#grid, #cp-list) .card[style*="--slp"] .sl-askph-w { display: none; }
+:is(#grid, #cp-list) .card .sl-askph { pointer-events: auto; max-width: 100%; white-space: normal; text-align: center; line-height: 1.25; box-shadow: var(--sl-sh-1); }
 </style>
 <script id="sl-v679-askphoto">
 // v6.79 (Eduardo, 8 Dec 2026): "if an image has no photo there should be a button when you click it something about sending photo
@@ -44550,7 +44643,7 @@ html body #grid .card-bottom .seen-btn, html body #grid .card-bottom .map-btn { 
     if (!c || !c.classList || !c.classList.contains("card") || (window.SL_LIGHT && window.SL_LIGHT.isLight(c))) return;
     var id = c.getAttribute("data-id"); if (!id || has(id) || c.querySelector(".sl-askph-w")) return;
     var w = document.createElement("div"); w.className = "sl-askph-w";
-    var b = document.createElement("button"); b.type = "button"; b.className = "sl-askph"; b.textContent = "Have a photo? Send it to SnakeList";
+    var b = document.createElement("button"); b.type = "button"; b.className = "sl-askph sl7-btn is-chip is-sm"; b.textContent = "Have a photo? Send it to SnakeList";
     w.appendChild(b); c.appendChild(w);
   }
   [].forEach.call(grid.getElementsByClassName("card"), add);

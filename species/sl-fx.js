@@ -275,9 +275,24 @@ window.addEventListener('storage',function(e){if(e.key==='sl-web-state')paint()}
       var r = list[i];
       if (r.cssRules && !r.selectorText) { if (!(r.media && /\(hover:\s*hover\)/.test(r.media.mediaText))) rules(r.cssRules); continue; }
       if (!r.selectorText || r.selectorText.indexOf(":hover") < 0 || r.selectorText.indexOf(":focus-visible") >= 0 || !r.style) continue; // (a keyboard's ring is kept)
+      // P18 (buttons): a rule that lists hover AND non-hover selectors ("x[aria-pressed=true], x[aria-pressed=true]:hover") lost its
+      // look for the non-hover ones too - on phones and iPads the map's selected "Plain" segment (and other selected/on states
+      // written that way) had no fill, dark words on dark green. Such a rule is split: the non-hover selectors keep the whole
+      // rule; the hover ones get a copy without the look (what a hover does besides its look - showing a menu - is kept)
+      // (":focus" / ":active" parts are treated like hover ones - stripped as before - so a tap never leaves a ring)
+      var parts = split(r.selectorText), hov = parts.filter(function (x) { return /:hover|:focus|:active/.test(x); });
+      if (hov.length && hov.length < parts.length) {
+        var keep = [], host = r.parentRule || r.parentStyleSheet;
+        for (var k2 = 0; k2 < r.style.length; k2++) { var p2 = r.style[k2]; if (!LOOK.test(p2)) keep.push(p2 + ": " + r.style.getPropertyValue(p2) + (r.style.getPropertyPriority(p2) ? " !important" : "")); }
+        r.selectorText = parts.filter(function (x) { return !/:hover|:focus|:active/.test(x); }).join(", ");
+        if (keep.length && host && host.insertRule) { try { host.insertRule(hov.join(", ") + " { " + keep.join("; ") + " }", i + 1); i++; } catch (e) {} }
+        continue;
+      }
       for (var k = r.style.length - 1; k >= 0; k--) { var pr = r.style[k]; if (LOOK.test(pr)) r.style.removeProperty(pr); }
     }
   }
+  // a selector list split at its top-level commas (not the ones inside :is(), :not()...)
+  function split(t) { var out = [], d = 0, a = 0; for (var i = 0; i < t.length; i++) { var c = t.charAt(i); if (c === "(" || c === "[") d++; else if (c === ")" || c === "]") d--; else if (c === "," && !d) { out.push(t.slice(a, i).trim()); a = i + 1; } } out.push(t.slice(a).trim()); return out; }
   function scan() {
     var S = document.styleSheets; if (S.length === n) return; n = S.length;
     for (var i = 0; i < S.length; i++) { var sh = S[i]; if (done && done.has(sh)) continue; var L = null; try { L = sh.cssRules; } catch (e) { if (done) done.add(sh); continue; } if (!L) continue; rules(L); if (done) done.add(sh); }
