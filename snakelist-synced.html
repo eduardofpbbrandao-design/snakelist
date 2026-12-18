@@ -32130,6 +32130,8 @@ window.SL_welcome = function (u, back) {
     /* room inside the list for the popped box and its lift, with nothing around it moving (the extra padding is
        taken back by the negative margin, and the height limits grow by the same padding) */
     #cp-list { padding: 10px 10px; margin: -10px -10px; max-height: 360px; }
+    /* 18 Dec: the list's scroll edge sat only 2px under "See more info", so scrolled cards touched the button - keep 10px clear */
+    #country-panel #cp-list { margin-top: -2px; }
     #country-panel.cp-gridv #cp-list { max-height: 580px; }
     .chip:not(#sl-nx):not(#sl-ny):hover { box-shadow: 0 2px 6px rgba(20,50,25,0.16); } /* v5.37: a small lift only - it stays the same size (no chubby grow) */    /* v5.42: the Checklist's filter boxes (Snake family, Location...) pop out exactly like the cards when the mouse is on
        a closed box or an open box's title row - the same lift, grow and shadow */
