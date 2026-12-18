@@ -1420,7 +1420,7 @@ export function create(T, host, O) {
         P.setXYZ(v, x - Math.abs(Math.sin(z * 14 + 1)) * .03 * hang, y + (u > .97 ? Math.sin(z * 22) * .01 : 0), z * (1 + .12 * hang) + Math.sin(z * 14 + 1) * .012 * hang); }
       tg.computeVertexNormals(); ch.add(mesh(tg, std({ map: CABLE, roughness: 1, side: T.DoubleSide }), 0, 0, .03)); }
     const pil = mesh(rbox(.32, .28, .11, .09, 10), std({ map: FLAKEPIL, roughness: 1 }), .18, .66, -.13); pil.rotation.set(-.3, -.28, -.1); ch.add(pil);
-    bake(ch);
+    bake(ch); ch.userData.p18 = "armchair";
     // ===== /P18 cabinart =====
     blot(ROOM, 3.35, -.35, 1.9, 1.9, .55);
     // side table with a mug of cocoa
@@ -1660,7 +1660,7 @@ export function create(T, host, O) {
       W.push(hw[0] * Math.max(tail, .03) * mid * rb); H.push(hw[1] * Math.max(tail, .03) * mid * rb);
       for (let j = 0; j <= RS; j++) { const th = j / RS * TAU; XY.push(shape(th, W[i], H[i])); o.paint(c, s / L, th, q); cl.push(c.r, c.g, c.b); uv.push(j / RS * 3, s / (TAU * rb / 3)); }
     });
-    for (let i = 0; i < n - 1; i++) for (let j = 0; j < RS; j++) { const a = i * (RS + 1) + j, b = a + RS + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < RS; j++) { const a = i * (RS + 1) + j, b = a + RS + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }   // (outward-facing: the body runs head -> tail)
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.BufferAttribute(pos, 3)); g.setAttribute("color", new T.Float32BufferAttribute(cl, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
     const st = scaleTex();
@@ -1869,7 +1869,7 @@ export function create(T, host, O) {
     const coneM = std({ color: 0x6a4428, roughness: .8 });
     [[-.32, -.24, .5], [-.22, -.27, -.7]].forEach((p) => { const cg = new T.ConeGeometry(.03, .08, 9, 4); const P = cg.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i), k = 1 + .25 * Math.abs(Math.sin(y * 70)); P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k); } cg.computeVertexNormals();
       const m = mesh(cg, coneM, p[0], Hh + .03, p[1]); m.rotation.set(PI / 2, p[2], 0); g.add(m); });
-    bake(g); g.add(bm);   // (instanced books after the bake: bake() keeps only plain meshes and sprites)
+    bake(g); g.add(bm); bm.userData.p18 = "books";   // (instanced books after the bake: bake() keeps only plain meshes and sprites)
     blot(ROOM, SHELF.x + .17, SHELF.z, .6, 1.4, .5);
     // the kingsnake's round: along the middle shelf in front of the books, up round the right-hand side, along the top,
     // down the left-hand side and round its front edge back onto the shelf. Points: [x, y, z, up]
@@ -1881,15 +1881,18 @@ export function create(T, host, O) {
       [-xo, yT - .12, -.17, -1, 0, 0], [-xo, yS + .45, -.12, -1, 0, 0], [-xo, yS + .18, -.06, -1, 0, 0], [-W / 2 + .02, yS + .04, .03, 0, .4, 1]
     ];
     // moving: a slow crawl with pauses (it stops, raises its head a little and looks, then goes on)
-    let H = 0, lastT = -1;
+    // (position from the clock, not summed frame steps, so a slow device sees the same crawl at fewer frames)
+    const go = (ph) => ph < 15 ? sm3(0, 1.2, ph) * (1 - sm3(13.6, 15, ph)) : 0;
+    const gone = (ph) => { let s = 0; const n = 30, h = Math.min(ph, 15) / n; for (let i = 0; i < n; i++) s += go((i + .5) * h) * h; return s; };
+    const CYC = gone(15);
     const path = () => ({ key: "loop", closed: true, pts: loop });
-    const head = (t, len) => { const dt = lastT < 0 ? 0 : clamp(t - lastT, 0, .1); lastT = t; const ph = t % 22, go = ph < 15 ? sm3(0, 1.2, ph) * (1 - sm3(13.6, 15, ph)) : 0; H = (H + dt * .045 * go) % len; return H + .95; };
+    const head = (t, len) => { const c = Math.floor(t / 22); return ((c * CYC + gone(t - c * 22)) * .045) % len + .95; };
     const sn = makeSnakeP18({ rb: .021, len: .95, paint: kingPaint, eye: ["#5a4a3a", "#2a2018", false], path, head, parent: g, cast: false, rough: .45,
       data: { speciesId: "lampropeltis-californiae", name: "California Kingsnake", fact: "It eats rattlesnakes, and proteins in its blood neutralize their venom." } });
     return sn;
   })();
   // keep the old snake's fields for the views that point at it (VIEWS.snake, VIEWS.snakehead)
-  cornSn.update(0);
+  SNK.forEach((sn) => sn.update(0));   // (every snake in its first pose - with reduced motion they stay so)
   { const hp = cornSn.headPos().add(plush.position); SNAKE.head = hp; const d = cornSn.dir(); SNAKE.dir = new T.Vector3(d.x, 0, d.z).normalize(); }
   // the per-frame motion: moving snakes every frame, resting ones only when their pose changes; nothing with reduced motion
   P18T.push((t, rm) => {
