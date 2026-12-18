@@ -413,6 +413,13 @@ html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !impo
 %(S)s #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--fc-icon) !important; }
 %(S)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--fc-accent) !important; color: var(--fc-accent-ink) !important; box-shadow: none !important; }
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: var(--fc-ink-mut); opacity: .9; }
+/* FC18: on the desktop row the "N selected" count is a small badge on the icon tile's corner - it no longer widens the button,
+   so picking the first filter of a section never pushes the buttons after it sideways (screen readers still hear "N selected") */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary { position: relative; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden]) { position: absolute !important; left: calc(var(--fc-tile-x, 14px) + 20px); top: 1px;
+  min-width: 18px; min-height: 18px !important; height: 18px; padding: 0 5px !important; box-sizing: border-box; justify-content: center; margin: 0 !important;
+  font-size: 0 !important; line-height: 0 !important; box-shadow: 0 0 0 2px var(--fc-surface) !important; pointer-events: none; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden])::after { content: attr(data-n); font: 700 10.5px/1 Inter, system-ui, sans-serif; }
 @keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
@@ -700,6 +707,21 @@ P17_JS = r"""<script id="sl-fp17-js">
   fsecs.addEventListener("toggle", function () { requestAnimationFrame(paintAll); }, true);
   if (bar && W.MutationObserver) new MutationObserver(paintClear).observe(bar, { attributes: true, attributeFilter: ["class"] });
   paintAll(); paintClear();
+
+  // ---------- FC18: the bar of picked filters above the row appears with the first filter and goes with the last (~48px): the page
+  // now scrolls by the same amount in the same frame, so the buttons under the mouse never jump (desktop; the phone sheet has its own bar)
+  (function () {
+    var bar = D.getElementById("fbar"); if (!bar || !W.MutationObserver) return;
+    var last = null, until = 0;
+    function mark() { last = fsecs.getBoundingClientRect().top; until = Date.now() + 2500; }
+    ["pointerdown", "keydown"].forEach(function (ev) { D.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest("#fsecs, #fbar")) mark(); }, true); });
+    new MutationObserver(function () {
+      if (last == null || Date.now() > until || sheet() || fsecs.closest("#sl-fsheet.open")) return;
+      var dy = fsecs.getBoundingClientRect().top - last;
+      if (Math.abs(dy) > 0.5) { W.scrollBy(0, dy); }
+      last = fsecs.getBoundingClientRect().top;
+    }).observe(bar, { attributes: true, attributeFilter: ["class"], childList: true, subtree: true });
+  })();
 
   // ---------- phones: one line under each section name ----------
   function subs() {
