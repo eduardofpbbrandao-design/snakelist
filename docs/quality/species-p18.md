@@ -48,6 +48,7 @@ sea snake `yellow-bellied-sea-snake-hydrophis-platurus`, fossil `titanoboa-titan
 `barkly-tableland-death-adder-acanthophis-hawkei`.
 - `cmp-desk-<page>.jpg` / `cmp-phone-<page>.jpg`: before | after side by side (top of page, 1366x768 / 390x844, light).
 - `before-…` / `after-…`: single shots, desktop + phone, light + dark (top), and `…-full.jpg` long pages (light; cut).
+- `after-tablet768-viper-top.jpg`, `after-ipad1024-elapid-top.jpg`: below 900 px the hero stacks (photo on top, full width); from 900 px photo and title sit side by side. No sideways scroll at 768, 844x390 and 1024.
 - Before = commit caefa2b79 (the round's base).
 
 ## Tests

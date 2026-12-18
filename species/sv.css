@@ -121,7 +121,7 @@ a.dg-kf:hover{text-decoration:underline}
 body.p18{--p18-ink:#1d2a22;--p18-soft:#46584c;--p18-h:#1b5434;--p18-chip:#e8f2e3;--p18-chip-line:#cfe2c7}
 @media (prefers-color-scheme:dark){body.p18{--p18-ink:#e9f2eb;--p18-soft:#c3d8c9;--p18-h:#e3f6dc;--p18-chip:rgba(255,255,255,.08);--p18-chip-line:rgba(255,255,255,.2)}}
 /* hero: photo and title are one panel; the photo fills its half (no floating picture with empty space above and below) */
-@media (min-width:761px){
+@media (min-width:900px){
 body.p18 .fg-split,body.p18 .fg-none,body.p18 .fg-fossil,body.p18 .fg-wide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:'photo title';align-items:stretch;
   background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--fg-shadow)}
 body.p18 .fg-hero>.sp-photo{grid-area:photo;height:100%;border-radius:25px 0 0 25px;box-shadow:none}
@@ -133,8 +133,8 @@ body.p18 .fg-hero .fg-noph>div,body.p18 .fg-hero .sp-fossilfig>div{flex:1;aspect
 body.p18 .fg-hero>.fg-card{grid-area:title;margin:0!important;max-width:none;border:0;border-radius:0 25px 25px 0;box-shadow:none;background:none;padding:32px 36px 26px;
   display:flex;flex-direction:column;justify-content:center}
 }
-@media (max-width:760px){
-body.p18 .fg-hero{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--fg-shadow)}
+@media (max-width:899px){
+body.p18 .fg-hero{display:block!important;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--fg-shadow)}
 body.p18 .fg-hero>.sp-photo{border-radius:21px 21px 0 0;box-shadow:none}
 body.p18 .fg-hero .sp-photo img{aspect-ratio:4/3!important}
 body.p18 .fg-hero .p18-lo img{aspect-ratio:3/2!important;object-fit:cover}
@@ -167,7 +167,7 @@ body.p18 .p18-tx small{font-size:13px;color:var(--p18-soft)}
 body.p18 .p18-txl,body.p18 .sx-meta dt{font:700 11.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 body.p18 .sx-meta{grid-template-columns:62px minmax(0,1fr);column-gap:0}
 body.p18 .fg-hero .p18-lo .p18-bg{filter:blur(22px) saturate(.85) brightness(.82)}
-@media (max-width:760px){body.p18 .fg-hero .p18-lo .p18-bg{display:none!important}}
+@media (max-width:899px){body.p18 .fg-hero .p18-lo .p18-bg{display:none!important}}
 body.p18 .fg-qf a.dg-kf{border-radius:10px;padding:3px 10px;line-height:1.35}
 /* the lead */
 body.p18 .fg-lead{margin:30px auto 0;max-width:760px}
