@@ -681,7 +681,7 @@ def build(app):
     PRESENT_SP_JS = ('\n(function () { try { if (localStorage.getItem("sl-present") === "1") { var s = document.createElement("style");'
                      ' s.textContent = "#slc-bar{display:none!important}"; (document.head || document.documentElement).appendChild(s); } } catch (e) {} })();\n')
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS)  # v7.04 pages: the list buttons + video
-    open(OUT + "/sv.css", "w").write(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
+    open(OUT + "/sv.css", "w").write(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS + P18_CSS))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
     open(OUT + "/sv.js", "w").write(SV_JS + SX_SV_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
@@ -955,11 +955,20 @@ class Refs:
 
     def add(self, key, s): self.src[key] = s
 
+    @staticmethod
+    def _sig(s):  # p18 species: the same source cited under two keys (same link, or same title without a link) gets one number
+        u = re.sub(r"^https?://(www\.)?", "", (s.get("url") or "").strip().lower()).rstrip("/")
+        return ("u", u) if u else ("t", re.sub(r"\W+", " ", (s.get("title") or "").lower()).strip(), str(s.get("year") or ""))
+
     def cite(self, keys):
         out = []
         for k in keys or []:
             if k not in self.src: print("species-info %s: unknown source %s" % (self.who, k)); continue
-            if k not in self.order: self.order.append(k)
+            if k not in self.order:
+                sg = self._sig(self.src[k])
+                same = [o for o in self.order if self._sig(self.src[o]) == sg] if sg[1] else []
+                if same: k = same[0]
+                else: self.order.append(k)
             out.append(self.order.index(k) + 1)
         out = ['<a href="#src-%d" aria-label="source %d">%d</a>' % (n, n, n) for n in sorted(set(out))]
         return '<sup class="sp-ref">[%s]</sup>' % ",".join(out) if out else ""
@@ -985,8 +994,29 @@ class Refs:
             t = H.escape(s.get("title", ""))
             if s.get("url"): t = '<a href="%s" rel="noopener">%s</a>' % (H.escape(s["url"]), t or H.escape(s["url"]))
             bits = [t] + [H.escape(str(s[x])) for x in ("authors", "publisher", "year") if s.get(x)]
-            return ". ".join(b.rstrip(".") if not b.endswith("</a>") else b for b in bits if b) + "."
-        return '<ol class="sp-refs">%s</ol>' % "".join('<li id="src-%d">%s</li>' % (i + 1, one(k)) for i, k in enumerate(self.order))
+            txt = ". ".join(b.rstrip(".") if not b.endswith("</a>") else b for b in bits if b) + "."
+            lab = self.label(k)  # p18 species: who published it, as a small label (the full citation text is unchanged)
+            return ('<span class="p18-rl">%s</span>' % H.escape(lab) if lab else "") + '<span class="p18-rx">%s</span>' % txt
+        return '<ol class="sp-refs p18-refs">%s</ol>' % "".join('<li id="src-%d">%s</li>' % (i + 1, one(k)) for i, k in enumerate(self.order))
+
+    SITE_NAMES = {"en.wikipedia.org": "Wikipedia", "wikidata.org": "Wikidata", "reptile-database.reptarium.cz": "The Reptile Database",
+                  "iucnredlist.org": "IUCN Red List", "animaldiversity.org": "Animal Diversity Web", "who.int": "WHO", "cdn.who.int": "WHO",
+                  "doi.org": "Journal article", "inaturalist.org": "iNaturalist", "gbif.org": "GBIF", "paleobiodb.org": "Paleobiology Database"}
+
+    def label(self, k):
+        """p18 species: a short name for a source, for the inline "Sources:" labels - its publisher, else its website's name
+        (only from the reference's own data; nothing is guessed)"""
+        s = self.src.get(k) or {}
+        pub = (s.get("publisher") or "").strip()
+        if pub:
+            pub = re.sub(r",.*$", "", pub).strip()  # "Animal Diversity Web, University of Michigan" -> "Animal Diversity Web"
+            pub = re.sub(r"\s+\(?\d[\d:()\-\u2013 ]*$", "", pub).strip() or pub  # "Ecology and Evolution 8: 10219-10232" -> the journal
+            return {"World Health Organization": "WHO"}.get(pub, pub)[:48]
+        host = re.sub(r"^https?://(www\.)?", "", (s.get("url") or "")).split("/")[0].lower()
+        if host: return self.SITE_NAMES.get(host, host)
+        a = (s.get("authors") or "").strip()
+        if a: return (re.split(r",|&| and ", a)[0].strip() + (" et al." if re.search(r",.*,|&| and ", a) else "") + (", %s" % s["year"] if s.get("year") else ""))[:48]
+        return ""
 
 
 class PageDates:
@@ -1541,7 +1571,29 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if l.startswith(("diet", "reproduction", "activity", "habitat", "conservation", "status", "geological", "first described")) and "," not in l and " and " not in l:
                 return l.split()[0]
             return "unk"
+        # ---- p18 species (18 Dec): "Quick facts" - the family first, one tile per fact in a fixed reading order, every tile the
+        # same size; a fact with no checked source gets no tile (they are named once, in a quiet line under the tiles) ----
+        _kf0 = kf_key
+        def kf_key(lab, val):
+            l = lab.lower()
+            if l == "family": return "family"
+            if l.startswith("danger"): return "danger"
+            return _kf0(lab, val)
+        if not c["fossil"] and c["family"]:
+            _fi = FAMILY_INFO.get(c["family"], {})
+            kf.insert(0, ("Family", '<a href="family/%s">%s</a>%s' % (slugify(c["family"]), esc(c["family"]),
+                          (' <small>%s</small>' % esc(_fi["common"])) if _fi.get("common") else "")))
+        QF_ORDER = ["family", "size", "venom", "danger", "range", "habitat", "activity", "diet", "reproduction", "conservation",
+                    "status", "geological", "first"]
+        qf_nd = []
+        for _l, _v in kf:
+            if _v == UNK: qf_nd.append(_l)
+            elif "for these yet" in _v: qf_nd += [x.strip() for x in re.split(r",| and ", _l) if x.strip()]
+        kf = [f for f in kf if f[1] != UNK and "for these yet" not in f[1]]
+        kf.sort(key=lambda f: QF_ORDER.index(kf_key(*f)) if kf_key(*f) in QF_ORDER else len(QF_ORDER))
         keyfacts = "".join('<div data-k="%s"><dt>%s</dt><dd>%s</dd></div>' % (kf_key(f[0], f[1]), esc(f[0]), f[1]) for f in kf)
+        qf_note = ('<p class="p18-qf-nd">Not yet documented here: %s. SnakeList has no checked source for %s yet.</p>' % (
+            esc(", ".join(x[0].upper() + x[1:] if i == 0 else x.lower() for i, x in enumerate(qf_nd))), "it" if len(qf_nd) == 1 else "them")) if qf_nd else ""
 
         # ---- photo, with a readable credit linking to the original record ----
         photo = img_of(c); p = c["photo"]
@@ -1567,6 +1619,9 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                 1024 if wide else 540, 683 if wide else 360,
                 (' style="object-position:50%% %d%%"' % round(min(max(hy, 0.12), 0.88) * 100)) if hy is not None else "",
                 photo_credit(p))
+            if not wide:  # p18 species: SnakeList's own 540 px copy is not blown up to fill the hero - it is shown whole, over a soft blurred copy of itself
+                ph = ph.replace("<figcaption>", '<span class="p18-bg" aria-hidden="true" style="background-image:url(../species-photos/t/%d-%d.webp)"></span><figcaption>' % (p[0], p[1]), 1)
+                ph = ph.replace('<figure class="sp-photo fg-ph">', '<figure class="sp-photo fg-ph p18-lo">', 1)
         elif p:
             hero_cls = "fg-split"
             ph = '<figure class="sp-photo"><div class="sp-sprite" role="img" aria-label="%s" style="%s"></div><figcaption>%s</figcaption></figure>' % (esc("Illustration of " + label), sprite(c), esc(p[2]))
@@ -1831,9 +1886,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             svs("range", "Distribution", "Distribution", None)
             # Habitat (a sourced account, or the labelled estimate from where it is recorded)
             hab_h = paras("habitat")
-            if not hab_h:  # (the estimate again, without counting it twice in the content audit)
-                _hs = HAB_STATS.copy(); hab_h = '<p class="sp-note"><b>No species-specific source yet.</b></p>' + hab_html(c, gone); HAB_STATS.clear(); HAB_STATS.update(_hs)
-            svs("habitat", "Habitat", "Habitat", hab_h)
+            # p18 species: without a sourced habitat text there is no Habitat heading with "no source" under it - it is named once in
+            # "Not yet documented" (the app's range-based habitat estimate stays in the Quick facts' checklist details, labelled)
+            if hab_h: svs("habitat", "Habitat", "Habitat", hab_h)
+            else: GAPS.append(("Habitat", "the kinds of places it lives in, from a checked source"))
             # Behaviour
             beh_h = paras("activity", "Activity") or (("<h3>Activity</h3><p>%s.</p>" % fact("activity")) if F.get("activity") else "")
             beh_h += paras("behaviour", "Behaviour" if beh_h else None)
@@ -1915,13 +1971,16 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                     "Not venomous, but it can injure people (see <a href=\"#danger\">Danger to humans</a>)." if _k == "injury" else
                     "Not venomous. There is not enough information to say how dangerous it is to people (see <a href=\"#danger\">Danger to humans</a>)." if _k == "unknown" else
                     "It has no venom that matters to people, though it can still bite."))
-            ven_h = vhead
+            ven_h = "" if danger_of_id(c["id"]) else vhead  # p18 species: Venom sits inside Danger to humans now, whose badge says this already
             if vg and vg.get("why"): ven_h += "<p>%s.%s</p>" % (esc(vg["why"][0].upper() + vg["why"][1:]), R.cite(vsrc))
             elif c["family"] in ("Viperidae", "Elapidae", "Atractaspididae") and fi1.get("text"):
                 fang = [(t, x) for x in fi1["text"] for t in re.split(r"(?<=[.!?])\s+(?=[A-Z])", x["text"]) if re.search(r"venomous|\bfangs?\b", t, re.I)]
                 if fang: ven_h += "<p>%s%s</p>" % (R.rich(fang[0][0]), R.cite(["fam-" + k for k in fang[0][1].get("src") or []]))
             ven_h += paras("teeth", "Teeth and fangs")
-            vs = [(t, k) for t, k in sents_matching(r"\bvenom|antivenom|\bbites?\b", ["behaviour", "overview", "conservation"]) if not re.search(r"\bprey\b.*\bbite", t, re.I)][:3]
+            vs = [(t, k) for t, k in sents_matching(r"\bvenom|antivenom|\bbites?\b", ["behaviour", "overview", "conservation"]) if not re.search(r"\bprey\b.*\bbite", t, re.I)
+                  # p18 species: Venom now sits inside Danger to humans, which never calls a snake "harmless" on its own; these
+                  # sentences are repeats from its Behaviour/Overview text (still shown there), so such a sentence is not repeated here
+                  and not re.search(r"(?<!not )(?<!never )\bharmless", t, re.I)][:3]
             if vs: ven_h += "<h3>From its account</h3>" + "".join("<p>%s%s</p>" % (R.rich(t), R.cite(k)) for t, k in vs)
             ven_h += ('<p class="sp-note">Venom status comes from SnakeList&rsquo;s checklist (by family and genus%s). SnakeList gives no &ldquo;most venomous&rdquo; '
                       'rankings: venom strength in the laboratory is not the same as danger to people.</p>') % (", with the source above" if vsrc else "")
@@ -2227,11 +2286,12 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             hero_badges = '<p class="fg-badges"><span class="fg-b fg-b-%s">%s</span>%s%s</p>' % (
                 "danger" if vl == "Venomous" else "mild" if c["venom"] else "safe", esc(vl),
                 ('<span class="fg-b">%s</span>' % esc(c["type"])) if c["type"] and c["type"] != "Other" else "",
-                "")  # v7.04 pages: the IUCN status is in the hero's own facts below the name (sx-meta), not a third badge
+                p18_dg_badge(c["id"]))  # p18 species: the Danger to humans category as a badge; the IUCN status is in the hero's facts (sx-meta)
         fi0 = FAMILY_INFO.get(c["family"], {}) if c["family"] else {}
-        famline = ('<p class="fg-fam">%s%s</p>' % (
-            ('Family <a href="family/%s">%s</a>%s' % (slugify(c["family"]), esc(c["family"]), (' <small>(%s)</small>' % esc(fi0["common"])) if fi0.get("common") else "")) if c["family"] else "",
-            (' <span aria-hidden="true">&middot;</span> Genus <a href="genus/%s"><i>%s</i></a>' % (slugify(c["genus"]), esc(c["genus"]))) if c["genus"] else "")) if c["family"] or c["genus"] else ""
+        # p18 species: family and genus as labelled rows of chips, in the same style as Range / Status below them
+        famline = ('<p class="fg-fam p18-fam">%s%s</p>' % (
+            ('<span class="p18-tx"><span class="p18-txl">Family</span> <a href="family/%s">%s</a>%s</span>' % (slugify(c["family"]), esc(c["family"]), (' <small>(%s)</small>' % esc(fi0["common"])) if fi0.get("common") else "")) if c["family"] else "",
+            (' <span class="p18-tx"><span class="p18-txl">Genus</span> <a href="genus/%s"><i>%s</i></a></span>' % (slugify(c["genus"]), esc(c["genus"]))) if c["genus"] else "")) if c["family"] or c["genus"] else ""
         if not c["fossil"]:
             # v7.04 pages: the hero says where it lives (recorded countries), its conservation status and one sourced intro fact
             _rng = ('<a href="#range">%s</a>%s' % (("Formerly recorded in " if gone else "Native to " if c["cadd"] else "Recorded in ") + places_txt(c["countries"]),
@@ -2245,7 +2305,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             h1=esc(nm), sub=('<i>%s</i>%s' % (esc(sci), (' <span class="sp-auth">%s</span>' % esc(auth_short)) if auth else "")) if not c["is_sci"] else (esc(auth_short) if auth else ""),
             fossil_flag=('<p class="sp-fossil-flag">Extinct &middot; fossil snake%s</p>' % (" &middot; " + esc(c["died"][0]) if c["died"] else "")) if c["fossil"] else
                         ('<p class="sp-fossil-flag">%s</p>' % esc(c["extinct"].split(" - ")[0])) if c["extinct"] else "",
-            photo=ph, intro=intro_html, hero_cls=hero_cls, badges=hero_badges, famline=famline, keyfacts=keyfacts, filtfacts=checklist_facts(c, has_hab=bool(S.get("habitat"))), toc=toc, before=before, after=after,
+            photo=ph, intro=intro_html, hero_cls=hero_cls, badges=hero_badges, famline=famline, keyfacts=keyfacts, qf_note=qf_note, filtfacts=checklist_facts(c, has_hab=bool(S.get("habitat"))), toc=toc, before=before, after=after,
             actions=actions, actnote=actnote, range_h=dict((k, h) for k, h, _ in secs)["range"],
             pub=pub_html, obs=obs,
             where_h=("Country where the fossils were found" if len(c["countries"]) == 1 else "Countries where the fossils were found") if c["fossil"] else
@@ -2301,7 +2361,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                         '<span class="sv-toch">On this page</span><span class="sv-tocnow"></span></button><ol class="sv-toclist" id="sv-toclist">%s</ol></nav>'
                         '<div class="sv-secs">%s</div></div>') % ("".join(_toc), "".join(_cards))
         if "@@REAL@@" in kw["actions"]: kw["actions"], kw["realbtn"] = kw["actions"].replace("@@REAL@@", kw["realbtn"]), ""
-        page = PAGE.format(**kw)
+        page = p18_sources(PAGE.format(**kw), R)  # p18 species: source labels (the pro pages below are built separately)
         # v6.79 (8 Dec 2026): the new species page design (tools/species_pro.py) - only for the species in
         # data/species-pro/enabled.json for now (Eduardo: show five examples before it goes to every species)
         if c["id"] in PRO_ON:
@@ -2309,7 +2369,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if PD:
                 species_pro.ld_extra(ld, PD, url, SITE)
                 kw["ld"] = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
-                head = PAGE[:PAGE.index("{site_head}")].format(**kw).replace('<link rel="stylesheet" href="sp.css">', '<link rel="stylesheet" href="sp.css"><link rel="stylesheet" href="pro.css">', 1).replace('<body class="sp-fg">', '<body class="sp-fg sp-pro">', 1)
+                head = PAGE[:PAGE.index("{site_head}")].format(**kw).replace('<link rel="stylesheet" href="sp.css">', '<link rel="stylesheet" href="sp.css"><link rel="stylesheet" href="pro.css">', 1).replace('<body class="sp-fg p18">', '<body class="sp-fg sp-pro">', 1)
                 _p = c["photo"]
                 pro_ctx = {"c": c, "kw": kw, "data": PD, "slugify": slugify, "page_name": page_name, "tile_of": tile_of, "by_id": BY_ID, "by_family": by_family,
                            "photo_html": ph, "auth_short": auth_short if auth else "", "map_q": esc(quote(sci)) if c["countries"] else "",
@@ -2959,6 +3019,41 @@ def danger_pro_fn(c, info):
     return fn
 
 
+def p18_sources(page, R):
+    """p18 species (Eduardo, 18 Dec: "Use reliable scientific references"): every fact already links to its numbered reference;
+    this adds who published them, as labels - under each quick fact ("Source: Wikipedia") and at the foot of each section
+    ("Sources: Animal Diversity Web · The Reptile Database"), each linking to the full reference. Only the page's own references."""
+    lab = {i + 1: R.label(k) for i, k in enumerate(R.order)}
+    def labels(html, most=None):
+        seen, out = set(), []
+        for n in re.findall(r'href="#src-(\d+)"', html):
+            l = lab.get(int(n))
+            if not l or l in seen: continue
+            seen.add(l); out.append('<a href="#src-%s">%s</a>' % (n, H.escape(l)))
+        return out[:most] if most else out
+    def qf(m):
+        out = labels(m.group(2), 2)
+        return m.group(1) + m.group(2) + (('<span class="p18-qs">Source: %s</span>' % " &middot; ".join(out)) if out else "") + m.group(3)
+    i0 = page.find('<dl class="sp-key fg-qf">'); i1 = page.find("</dl>", i0)
+    if i0 > 0 and i1 > 0:
+        page = page[:i0] + re.sub(r'(<div data-k="[^"]+"><dt>.*?</dt><dd>)(.*?)(</dd></div>)', qf, page[i0:i1], flags=re.S) + page[i1:]
+    def sec(m):
+        b = m.group(0)
+        if b.startswith(('<section id="sources"', '<section id="gaps"', '<section id="similar"')): return b
+        out = labels(b)
+        if not out: return b
+        return b[:-len("</section>")] + '<p class="p18-src"><span>Sources</span> %s</p></section>' % " ".join(out)
+    return re.sub(r'<section id="[^"]+" class="sp-sec[^"]*".*?</section>', sec, page, flags=re.S)
+
+
+def p18_dg_badge(cid):
+    """p18 species: the hero badge for the Danger to humans category (data/danger.json), linked to the section"""
+    d = danger_of_id(cid)
+    if not d or d.get("cat") in (None, "extinct"): return ""
+    lab = ((danger_load().get("_categories") or {}).get(d["cat"]) or {}).get("label", "")
+    return ('<a class="fg-b p18-dgb dg-kf-%s" href="#danger"><span class="p18-dgk">Danger:</span> %s</a>' % (d["cat"], H.escape(lab))) if lab else ""
+
+
 def danger_kf(cid):
     """the key-facts row: the category, linked to the section"""
     d = danger_of_id(cid)
@@ -2999,16 +3094,17 @@ a.dg-kf:hover{text-decoration:underline}
 
 
 SX_GROUPS = [  # (id, contents label, heading, the v6.98 topic cards it holds; the first one is its main topic, shown untitled)
-    ("overview", "Overview", "Overview &amp; identification", ["identification"]),
-    ("where", "Distribution", "Distribution &amp; habitat", ["range", "habitat"]),
+    # p18 species (18 Dec): field-guide reading order - what it looks like, where it lives, how it lives, how it breeds, its
+    # status and danger, then the extras; Venom is part of Danger to humans (one section instead of two that repeated each other)
+    ("overview", "Identification", "Identification", ["identification"]),
+    ("where", "Range &amp; habitat", "Range &amp; habitat", ["range", "habitat"]),
     ("size", "Size", "Size &amp; records", ["size"]),
-    ("taxonomy", "Family &amp; taxonomy", "Family &amp; taxonomy", ["@", "names", "classification", "family", "evolution", "discovery"]),
-    ("diet-behaviour", "Diet &amp; behaviour", "Diet &amp; behaviour", ["@", "diet", "behaviour", "predators"]),
-    ("life-cycle", "Life cycle", "Reproduction &amp; life cycle", ["@", "reproduction", "lifespan"]),
+    ("diet-behaviour", "Behaviour &amp; diet", "Behaviour &amp; diet", ["@", "behaviour", "diet", "predators"]),
+    ("life-cycle", "Reproduction", "Reproduction &amp; life cycle", ["@", "reproduction", "lifespan"]),
     ("conservation", "Conservation", "Conservation", ["conservation"]),
-    ("danger", "Danger to humans", "Danger to humans", ["danger"]),  # v7.06 danger helper
-    ("venom", "Venom &amp; safety", "Venom &amp; safety", ["venom"]),
-    ("facts", "Facts", "Interesting facts", ["facts"]),
+    ("danger", "Danger &amp; venom", "Danger to humans", ["danger", "venom"]),  # v7.06 danger helper
+    ("facts", "Did you know?", "Did you know?", ["facts"]),
+    ("taxonomy", "Family &amp; taxonomy", "Family &amp; taxonomy", ["@", "names", "classification", "family", "evolution", "discovery"]),
     ("similar", "Similar species", "Similar species", ["related"]),
     ("media", "Video &amp; 3D", "Video &amp; 3D model", ["@", "video", "explore"]),
     ("yours", "My sightings", "My sightings &amp; lists", ["sightings"]),
@@ -3016,7 +3112,7 @@ SX_GROUPS = [  # (id, contents label, heading, the v6.98 topic cards it holds; t
 ]
 SX_SUBH = {"habitat": "Habitat", "names": "Names", "family": "Family", "classification": "Classification", "evolution": "Evolution", "discovery": "Discovery",
            "diet": "Diet", "behaviour": "Behaviour", "predators": "Predators", "reproduction": "Reproduction", "lifespan": "Lifespan",
-           "video": "Video", "explore": "3D model"}
+           "video": "Video", "explore": "3D model", "venom": "Venom and poison"}
 
 
 def sx_layout(NS, GAPS, rdb_url):
@@ -3044,8 +3140,8 @@ def sx_layout(NS, GAPS, rdb_url):
             if show_h and k != "range": b = re.sub(r"<h3(\b[^>]*)>", r"<h4\1>", b).replace("</h3>", "</h4>")
             hd = ('<h3 class="sx-h3">%s</h3>' % (by[k][1] if k == "family" else SX_SUBH[k])) if show_h else ""
             body += ('<div class="sx-sub sx-sub-%s" id="%s">%s%s</div>' % (k, k, hd, b)) if k != gid else (hd + b)
-        if gaps:
-            body += '<p class="sx-nd"><b>Not yet documented:</b> %s.</p>' % "; ".join(gaps)
+        if gaps:  # p18 species: no "Not yet documented" line inside a section - every gap is named once, in the card at the end
+            missing += [(SX_SUBH.get(k, by.get(k, (k.title(),))[0]), gap_of[k]) for k in subs if k in gap_of and k not in have]
         if gid == "sources" and missing:
             out.append('<section id="gaps" class="sp-sec sv-sec sv-s-gaps" aria-labelledby="h-gaps"><h2 id="h-gaps">Not yet documented</h2>'
                        '<p>SnakeList has no checked source yet for these topics, so it says nothing about them rather than guess:</p><ul class="sv-gaps">%s</ul>'
@@ -3078,7 +3174,7 @@ PAGE = """<!doctype html>
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="manifest" href="../app/snakelist.webmanifest">
 """ + FONT_PRELOAD_SP + """<link rel="stylesheet" href="sp.css"><link rel="stylesheet" href="sv.css">""" + DS_HEAD + """<script>document.documentElement.className+=" js"</script>
 <script type="application/ld+json">{ld}</script>
-</head><body class="sp-fg">
+</head><body class="sp-fg p18">
 {site_head}
 <main class="sp-main" data-id="{id}" data-sci="{sci_attr}"{lenattr}>{info_json}
 <nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../">SnakeList</a> &rsaquo; <a href="./">All species</a>{crumb_tax} &rsaquo; <span aria-current="page">{h1}</span></nav>
@@ -3089,7 +3185,7 @@ PAGE = """<!doctype html>
 <p class="sp-actnote">{actnote}</p>
 </div></header>
 <div class="fg-lead">{intro}</div>
-<div class="sp-keybox"><h2 class="fg-kh">Key facts</h2>{filtfacts}<dl class="sp-key fg-qf">{keyfacts}</dl></div>
+<section class="sp-keybox p18-qf" aria-labelledby="h-qf"><h2 class="fg-kh" id="h-qf">Quick facts</h2><dl class="sp-key fg-qf">{keyfacts}</dl>{qf_note}<div class="p18-filt"><span class="p18-filt-h">In the SnakeList checklist</span>{filtfacts}</div></section>
 {layout}
 <p class="sp-safe"{safe_hidden}><b>Stay safe:</b> a photo or a web page can never tell you for certain that a snake is harmless. Keep your distance, never handle a wild snake, and get medical help straight away after any bite.</p>
 </article></main>
@@ -3497,6 +3593,123 @@ body.sp-fg .sx-yours .sl-cb-want.is-on{background:var(--cb-wish-on);border-color
 """
 # v7.04 pages: the topic cards grouped into field-guide sections (sx_layout), and the contents list as a compact scrolling row of
 # chips on phones and tablets (it was a jump menu) - appended to sv.css
+P18_CSS = """/* ---- p18 species pages (18 Dec): premium field-guide layout. Only body.p18 (the living + fossil species pages built by
+   PAGE; the pro pages and the country/family/genus pages are unchanged). Fonts and palette are SnakeList's own. ---- */
+body.p18{--p18-ink:#1d2a22;--p18-soft:#46584c;--p18-h:#1b5434;--p18-chip:#e8f2e3;--p18-chip-line:#cfe2c7}
+@media (prefers-color-scheme:dark){body.p18{--p18-ink:#e9f2eb;--p18-soft:#c3d8c9;--p18-h:#e3f6dc;--p18-chip:rgba(255,255,255,.08);--p18-chip-line:rgba(255,255,255,.2)}}
+/* hero: photo and title are one panel; the photo fills its half (no floating picture with empty space above and below) */
+@media (min-width:900px){
+body.p18 .fg-split,body.p18 .fg-none,body.p18 .fg-fossil,body.p18 .fg-wide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:'photo title';align-items:stretch;
+  background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--fg-shadow)}
+body.p18 .fg-hero>.sp-photo{grid-area:photo;height:100%;border-radius:25px 0 0 25px;box-shadow:none}
+body.p18 .fg-hero .sp-photo img,body.p18 .fg-hero .sp-sprite{height:100%;min-height:440px;aspect-ratio:auto!important}
+body.p18 .fg-hero .fg-noph,body.p18 .fg-hero .sp-fossilfig{display:flex}
+body.p18 .fg-hero .p18-lo img{position:relative;z-index:1;object-fit:contain;background:none}
+body.p18 .fg-card h1{font-size:clamp(30px,3.3vw,44px)}
+body.p18 .fg-hero .fg-noph>div,body.p18 .fg-hero .sp-fossilfig>div{flex:1;aspect-ratio:auto!important;min-height:400px;padding:28px}
+body.p18 .fg-hero>.fg-card{grid-area:title;margin:0!important;max-width:none;border:0;border-radius:0 25px 25px 0;box-shadow:none;background:none;padding:32px 36px 26px;
+  display:flex;flex-direction:column;justify-content:center}
+}
+@media (max-width:899px){
+body.p18 .fg-hero{display:block!important;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--fg-shadow)}
+body.p18 .fg-hero>.sp-photo{border-radius:21px 21px 0 0;box-shadow:none}
+body.p18 .fg-hero .sp-photo img{aspect-ratio:4/3!important}
+body.p18 .fg-hero .p18-lo img{aspect-ratio:3/2!important;object-fit:cover}
+body.p18 .fg-hero .sp-photo figcaption{position:static!important;max-width:none!important;border-radius:0!important;padding:7px 14px!important;background:#163a28!important;font-size:11.5px}
+body.p18 .fg-hero>.fg-card{margin:0!important;border:0;border-radius:0 0 22px 22px;box-shadow:none;background:none;padding:18px 18px 16px}
+body.p18 .fg-hero .fg-noph>div,body.p18 .fg-hero .sp-fossilfig>div{padding:26px 18px!important}
+}
+body.p18 .fg-card h1{color:var(--p18-h)}
+body.p18 .fg-card>.sp-fossil-flag{align-self:flex-start;max-width:100%}
+body.p18 .p18-bg{display:none}
+body.p18 .p18-lo .p18-bg{display:block;position:absolute;inset:-24px;background:center/cover no-repeat;filter:blur(22px) saturate(.9) brightness(.62);z-index:0;pointer-events:none}
+body.p18 .p18-lo{overflow:hidden;isolation:isolate}
+body.p18 .p18-lo figcaption,body.p18 .p18-lo .sp-want,body.p18 .p18-lo>a,body.p18 .p18-lo>button{z-index:2}
+body.p18 .fg-card .sp-sci{color:var(--p18-soft)}
+body.p18 .fg-badges{gap:6px}
+body.p18 .fg-b{font-size:12px;padding:4px 11px}
+body.p18 .p18-dgb{text-decoration:none;gap:6px}
+body.p18 .p18-dgb.dg-kf-medical{background:var(--dg-med);color:var(--dg-med-ink);border-color:var(--dg-med-line)}
+body.p18 .p18-dgb.dg-kf-injury{background:var(--dg-inj);color:var(--dg-inj-ink);border-color:var(--dg-inj-line)}
+body.p18 .p18-dgb.dg-kf-low{background:var(--dg-low);color:var(--dg-low-ink);border-color:var(--dg-low-line)}
+body.p18 .p18-dgb.dg-kf-unknown{background:var(--dg-unk);color:var(--dg-unk-ink);border-color:var(--dg-unk-line)}
+body.p18 .p18-dgb::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+body.p18 .p18-dgk{font-weight:500;opacity:.85}
+body.p18 .fg-fam{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--p18-soft)}
+body.p18 .fg-fam a{display:inline-flex;align-items:center;padding:3px 11px;border:1px solid var(--p18-chip-line);border-radius:999px;background:var(--p18-chip);text-decoration:none}
+body.p18 .fg-fam a:hover{border-color:var(--link)}
+body.p18 .p18-fam{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:6px 0 14px}
+body.p18 .p18-tx{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+body.p18 .p18-tx small{font-size:13px;color:var(--p18-soft)}
+body.p18 .p18-txl,body.p18 .sx-meta dt{font:700 11.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body.p18 .sx-meta{grid-template-columns:62px minmax(0,1fr);column-gap:0}
+body.p18 .fg-hero .p18-lo .p18-bg{filter:blur(22px) saturate(.85) brightness(.82)}
+@media (max-width:899px){body.p18 .fg-hero .p18-lo .p18-bg{display:none!important}}
+/* p18 (lead review): a small photo fills its half (cover) whenever that enlarges it at most ~1.6x (panel <= 870x580 for a
+   540x360 photo); only a taller panel keeps the whole photo over its blurred copy. The title half gets more room on these
+   pages, so the panel is shorter and the photo fills it on almost all of them. */
+@media (min-width:900px){
+body.p18 .fg-hero:has(.p18-lo){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+body.p18 .fg-hero:has(.p18-lo)>.fg-card{padding:28px 30px 22px}
+body.p18 .fg-hero .p18-lo{container:p18ph/size;min-height:400px}
+}
+@container p18ph (max-height:580px) and (max-width:870px){
+body.p18 .fg-hero .p18-lo img{object-fit:cover}
+body.p18 .fg-hero .p18-lo .p18-bg{display:none}
+}
+body.p18 .fg-qf a.dg-kf{border-radius:10px;padding:3px 10px;line-height:1.35}
+/* the lead */
+body.p18 .fg-lead{margin:30px auto 0;max-width:760px}
+body.p18 .fg-lead .sp-intro{color:var(--p18-ink);font-size:19px}
+/* quick facts: one size of tile, a source label under each fact */
+body.p18 .p18-qf{margin-top:28px;padding:22px 24px 18px}
+body.p18 .p18-qf .fg-kh{margin:0 0 14px;font:700 24px/1.2 Fraunces,Georgia,serif;text-transform:none;letter-spacing:-.01em;color:var(--p18-h)}
+body.p18 .p18-qf .fg-qf{grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:12px;margin:0}
+body.p18 .p18-qf .fg-qf>div{display:flex;flex-direction:column;min-height:96px;padding:14px 16px 12px 58px;border-radius:16px;background:var(--bg)}
+body.p18 .p18-qf .fg-qf>div[data-k]{grid-column:auto}
+body.p18 .p18-qf .fg-qf dd{color:var(--p18-ink);flex:1}
+body.p18 .p18-qf .fg-qf dd small{color:var(--p18-soft);font-weight:500}
+body.p18 .p18-qs{display:block;margin-top:8px;padding-top:6px;border-top:1px solid var(--line);font:500 11.5px/1.35 Inter,system-ui,sans-serif;color:var(--muted)}
+body.p18 .p18-qs a{color:var(--muted);text-decoration:none;font-weight:600}body.p18 .p18-qs a:hover{color:var(--link);text-decoration:underline}
+body.p18 .p18-qf-nd{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:none}
+body.p18 .p18-filt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+body.p18 .p18-filt-h{font:700 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body.p18 .p18-filt .sp-ftop{padding:0}
+body.p18 .p18-filt .sp-fkey{flex-basis:100%}
+body.p18 .fg-qf div[data-k=family]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Ccircle cx='5' cy='19' r='2.5'/%3E%3Ccircle cx='19' cy='19' r='2.5'/%3E%3Cpath d='M12 7.5V12M12 12l-6 4.6M12 12l6 4.6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Ccircle cx='5' cy='19' r='2.5'/%3E%3Ccircle cx='19' cy='19' r='2.5'/%3E%3Cpath d='M12 7.5V12M12 12l-6 4.6M12 12l6 4.6'/%3E%3C/svg%3E")}
+body.p18 .fg-qf div[data-k=danger]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.8 19.5h18.4z'/%3E%3Cpath d='M12 10v4.5M12 17.2v.1'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.8 19.5h18.4z'/%3E%3Cpath d='M12 10v4.5M12 17.2v.1'/%3E%3C/svg%3E")}
+/* sections: encyclopedia headings, readable body text, sources at the foot */
+body.p18 .sv-layout{margin-top:30px;gap:30px}
+body.p18 .sv-secs .sp-sec{padding:26px 34px 26px;margin-bottom:20px}
+body.p18 .sv-secs .sp-sec>h2{font-size:28px;color:var(--p18-h);margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+body.p18 .sv-secs .sp-sec>h2::before{width:6px;height:24px}
+body.p18 .sv-secs .sp-sec p,body.p18 .sv-secs .sp-sec li,body.p18 .sv-secs .sv-dl dd{color:var(--p18-ink)}
+body.p18 .sv-secs .sp-sec p{font-size:16.5px;line-height:1.7}
+body.p18 .sv-secs .sp-sec .sp-note,body.p18 .sv-secs .sp-sec p.sp-note{color:var(--p18-soft);font-size:14px;line-height:1.55}
+body.p18 .sv-secs .sp-sec h3,body.p18 .sx-h3{color:var(--p18-h)}
+body.p18 .sx-sub+.sx-sub{margin-top:24px;padding-top:20px}
+body.p18 .p18-src{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:20px 0 0!important;padding-top:14px;border-top:1px dashed var(--line);font-size:12.5px!important;line-height:1.4!important;max-width:none!important}
+body.p18 .p18-src span{margin-right:4px;font:700 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body.p18 .p18-src a{display:inline-flex;padding:3px 10px;border:1px solid var(--p18-chip-line);border-radius:999px;background:var(--p18-chip);color:var(--p18-soft)!important;font-weight:600;text-decoration:none}
+body.p18 .p18-src a:hover{border-color:var(--link);color:var(--link)!important}
+/* references: numbered, the publisher as a label, then the full citation */
+body.p18 .p18-refs{padding-left:2.2em}
+body.p18 .p18-refs li{margin:0 0 9px;padding-left:2px;font-size:14.5px;line-height:1.5}
+body.p18 .p18-refs li::marker{color:var(--muted);font-weight:700}
+body.p18 .p18-rl{display:inline-block;margin:0 8px 2px 0;padding:1px 8px;border-radius:6px;background:var(--p18-chip);border:1px solid var(--p18-chip-line);font:700 11px/1.6 Inter,system-ui,sans-serif;color:var(--p18-soft);vertical-align:1px}
+body.p18 .p18-refs li:target{background:var(--sv-em-soft);border-radius:8px;outline:6px solid var(--sv-em-soft)}
+@media (max-width:760px){
+body.p18 .fg-lead{margin-top:22px}body.p18 .fg-lead .sp-intro{font-size:17.5px}
+body.p18 .p18-qf{padding:16px 14px 14px}body.p18 .p18-qf .fg-kh{font-size:22px}
+body.p18 .p18-qf .fg-qf{grid-template-columns:1fr 1fr;gap:8px}
+body.p18 .p18-qf .fg-qf>div{min-height:0;padding:12px 12px 10px}
+body.p18 .fg-qf>div::before,body.p18 .fg-qf>div::after{display:none}
+body.p18 .sv-secs .sp-sec{padding:20px 16px 20px}
+body.p18 .sv-secs .sp-sec>h2{font-size:23px;margin-bottom:14px;padding-bottom:10px}
+body.p18 .sv-secs .sp-sec p{font-size:16px}
+}
+@media (max-width:359px){body.p18 .p18-qf .fg-qf{grid-template-columns:1fr}}
+"""
 SX_SV_CSS = """/* ---- v7.04 pages: grouped sections; on phones the contents list is one scrolling row ---- */
 body.sp-fg .sv-secs .sx-g{padding-bottom:20px}
 body.sp-fg .sx-sub+.sx-sub,body.sp-fg .sx-g>h2+.sx-sub+.sx-sub{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
