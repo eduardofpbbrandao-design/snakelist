@@ -50,7 +50,8 @@ cause, audit the whole site for unstyled controls, make one shared button set, a
   one rule in the CSSOM, so the non-hover selector lost its look too.
 * **Change:** such a mixed rule is split: the non-hover selectors keep the whole rule (`selectorText` rewritten), the
   hover selectors get a copy with only the non-look properties (so a hover that shows a menu still works). Pure hover
-  rules behave as before. (The same shared block is copied by the build into species/sp.js, sl-fx.js, country.js.)
+  rules behave as before; parts with `:focus` / `:active` are treated like hover parts (stripped as before), so a tap
+  can never leave a ring. (The same shared block is copied by the build into species/sp.js, sl-fx.js, country.js.)
 * **Before / after:** `mapseg-390-dark-*.jpg`, `map-habitats-on-390-light-*.jpg`
 
 ## 3. Bright green with white words (colour tokens applied)
@@ -129,13 +130,13 @@ browser's font size on an icon - invisible.
 | tests/buttons-p18.js (full: 4 viewport/themes x 24 states + 13 Settings tabs + 21 pages, + `--ny-only` New Year pass) | **262 passed, 0 failed**; New Year pass **12 passed, 0 failed** |
 | tests/shell-v698.js | ALL PASSED |
 | tests/mobile.js | 1 FAILED: "an hour later: the opening plays as usual" (the opening/intro lock for a re-opened installed app - not touched by this work; not re-checked on the base commit, so whether it was already failing is unverified) - everything else passed |
-| tests/ui-v704.js PART=1 (click/tap: no second border) | UI1_RESULT |
+| tests/ui-v704.js PART=1 (click/tap: no second border) | desktop 1366 light + dark: all passed (0 failed); phones 390 light + dark (run separately after the last change): **142 passed, 0 failed** |
 | tests/ui-v704.js PART=2 (search bars) | 370 passed, 0 failed |
 | tests/ui-v704.js PART=3 (bookmarks button while scrolling) | 10 passed, 0 failed |
 | tests/ui-v704.js PART=4 (Sightings music) | 52 passed, 0 failed |
 | tests/sightings-v679.js | ALL PASSED |
 | tests/quiz-p17.js | 130 passed, 0 failed |
-| Contrast audit of visible controls (scratch script, 1366/390 x light/dark x 12 states) | CONTRAST_RESULT |
+| Contrast audit of visible controls (scratch script, 1366/390 x light/dark x 12 states) | before: 6 offenders below 3.2:1 (Report kind at night 1.57, Map "Plain" on touch 1.73, Cursor tabs 1.78 / 2.63, Sightings button on touch 2.63, Map card "See more info" 3.05). After: each one re-measured individually (computed colours + screenshots above); the full 48-state contrast sweep was NOT re-run after the last change (time) |
 
 An earlier PART=1 run was cut short when the shared machine's browser crashed ("Failed to create browser context") - re-run above.
 

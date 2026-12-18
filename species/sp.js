@@ -539,11 +539,12 @@ window.addEventListener('storage',function(e){if(e.key==='sl-web-state')paint()}
       // look for the non-hover ones too - on phones and iPads the map's selected "Plain" segment (and other selected/on states
       // written that way) had no fill, dark words on dark green. Such a rule is split: the non-hover selectors keep the whole
       // rule; the hover ones get a copy without the look (what a hover does besides its look - showing a menu - is kept)
-      var parts = split(r.selectorText), hov = parts.filter(function (x) { return x.indexOf(":hover") >= 0; });
+      // (":focus" / ":active" parts are treated like hover ones - stripped as before - so a tap never leaves a ring)
+      var parts = split(r.selectorText), hov = parts.filter(function (x) { return /:hover|:focus|:active/.test(x); });
       if (hov.length && hov.length < parts.length) {
         var keep = [], host = r.parentRule || r.parentStyleSheet;
         for (var k2 = 0; k2 < r.style.length; k2++) { var p2 = r.style[k2]; if (!LOOK.test(p2)) keep.push(p2 + ": " + r.style.getPropertyValue(p2) + (r.style.getPropertyPriority(p2) ? " !important" : "")); }
-        r.selectorText = parts.filter(function (x) { return x.indexOf(":hover") < 0; }).join(", ");
+        r.selectorText = parts.filter(function (x) { return !/:hover|:focus|:active/.test(x); }).join(", ");
         if (keep.length && host && host.insertRule) { try { host.insertRule(hov.join(", ") + " { " + keep.join("; ") + " }", i + 1); i++; } catch (e) {} }
         continue;
       }
