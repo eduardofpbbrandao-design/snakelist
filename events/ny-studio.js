@@ -245,7 +245,7 @@
   function step(dt, ph) {
     var g = h * .22;
     for (var i = R.length - 1; i >= 0; i--) {
-      var r = R[i]; r.tr.push(r.x, r.y); if (r.tr.length > 12) r.tr.splice(0, 2);
+      var r = R[i]; r.tr.push(r.x, r.y); while (r.tr.length > 4 && Math.abs(r.tr[1] - r.y) > 64) r.tr.splice(0, 2);   // a short tail, whatever the frame rate
       r.x += r.vx * dt; r.y += r.vy * dt; r.vy += g * .55 * dt;
       if (r.y <= r.ty || r.vy >= -20) { burst(r); R.splice(i, 1); }
     }

@@ -197,6 +197,7 @@
   function check() {
     clearTimeout(timer); hook();
     var t = now(), mid = midnight(), left = mid - t;
+    H.classList.toggle("sl-nyl-eve", left > 0 && inWindow(t));   // newyear2-p18: New Year's Eve (the box's New Year digits, ny-live.css)
     if (!inWindow(t) && left > 0) return;                         // (the window ended / not begun - nothing more)
     if (left > 0) {
       // the countdown box (events/countdown.js) already shows its own big 10 ... 1 for every visitor (v6.51, Eduardo) -

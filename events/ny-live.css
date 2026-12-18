@@ -62,3 +62,28 @@ html.sl-calm.sl-nyl :is(.sl-ev-b-lab, .sl-ev-clock, .sl-ev-b-when, .sl-ev-for) {
 }
 html.sl-calm .sl-nyl-layer, html.sl-calm .sl-nyl-card { transition: none; }
 html.sl-calm .sl-nyl-pop { animation: none; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   newyear2-p18 (18 Dec 2026): the live moment in the New Year identity of the preview (events/ny-studio.css) -
+   a starry midnight card with a gold hairline and EB Garamond (SnakeList's wordmark face) for the greeting, and on
+   New Year's Eve the countdown box's "Time until New Year" digits as midnight tiles. Styling only.
+   --------------------------------------------------------------------------------------------------------------- */
+.sl-nyl-card { overflow: hidden; border-color: rgba(226, 201, 143, .55);
+  background:
+    radial-gradient(1px 1px at 14% 22%, rgba(255, 246, 222, .7) 50%, transparent 51%), radial-gradient(1px 1px at 36% 78%, rgba(214, 222, 240, .5) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 62% 18%, rgba(255, 246, 222, .75) 50%, transparent 51%), radial-gradient(1px 1px at 84% 64%, rgba(214, 222, 240, .5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 26%, rgba(255, 246, 222, .55) 50%, transparent 51%),
+    radial-gradient(80% 120% at 100% 0%, rgba(226, 201, 143, .18), transparent 60%),
+    linear-gradient(180deg, #13214A 0%, #0B1533 75%, #0A1430 100%); }
+.sl-nyl-card::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(244, 222, 159, .85), transparent); }
+.sl-nyl-k { font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .24em; color: #E9CF8E; }
+.sl-nyl-h { margin-top: 2px !important; font: 500 30px/1.12 "EB Garamond", Georgia, serif; letter-spacing: 0; color: #FFF8E8; }
+.sl-nyl-h b { font-weight: 600; color: transparent; background: linear-gradient(180deg, #FFF2CC, #D2AE62 80%); -webkit-background-clip: text; background-clip: text; }
+.sl-nyl-n { font-family: "EB Garamond", Georgia, serif; font-weight: 500; }
+@media (max-width: 700px) { .sl-nyl-h { font-size: 26px; } }
+/* New Year's Eve: the box's digits (it counts to midnight all day) */
+html.sl-nyl-eve .sl-ev-pubwrap .sl-ev-clock .sl-ev-g, html.sl-nyl-eve .sl-ev-banner .sl-ev-clock .sl-ev-g {
+  background: linear-gradient(180deg, #14224A, #0B1533) !important; border-color: rgba(226, 201, 143, .55) !important; box-shadow: 0 4px 12px rgba(11, 21, 51, .25), inset 0 1px 0 rgba(255, 246, 220, .12) !important; }
+html.sl-nyl-eve .sl-ev-pubwrap .sl-ev-clock .sl-ev-num, html.sl-nyl-eve .sl-ev-banner .sl-ev-clock .sl-ev-num {
+  color: #F6E2A6 !important; -webkit-text-fill-color: #F6E2A6; font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+html.sl-nyl-eve .sl-ev-pubwrap .sl-ev-clock .sl-ev-g small, html.sl-nyl-eve .sl-ev-banner .sl-ev-clock .sl-ev-g small { color: #C9D1DC !important; }

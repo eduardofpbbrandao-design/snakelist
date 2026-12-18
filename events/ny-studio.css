@@ -1,7 +1,9 @@
 /* SnakeList - the New Year preview (events/ny-studio.js, newyear2-p18). Its own identity: midnight navy, champagne gold,
    restrained silver, a little emerald; EB Garamond (SnakeList's wordmark face) for the big moments, Inter for the rest.
    Always a night scene, so it looks the same in the light and the dark site themes. */
-html.sl-nys-open, html.sl-nys-open body { overflow: hidden; }
+/* (the page underneath keeps its scroll position: no overflow:hidden on <html>, which jumped it to the top here; the
+   overlay covers everything, and the page's scroll position is put back on close in any case) */
+html.sl-nys-open body { overscroll-behavior: none; }
 .sl-nys {
   --g1: #F4DE9F; --g2: #D2AE62; --g3: #9C7836; --sv: #D6DDE8; --em: #3FAE7C; --nv: #0A1431; --ink: #F7F2E6; --mut: #B9C2D6;
   position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; color: var(--ink); background: #060C20;
