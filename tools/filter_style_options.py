@@ -21,12 +21,16 @@ APP = ROOT / "snakelist-synced.html"
 # ---------------------------------------------------------------- palettes: name -> (light-mode solid, dark-mode solid)
 # light solid: white text on it is >= 5:1;  dark solid: near-black text on it is >= 9:1 (checked in docs/quality/filters-v705.md)
 PAL = {
-    "b": {  # Modern Wildlife: more expressive blue, purple, coral, gold, green, teal
-        "ocean": ("#1f5fbf", "#93bcff"), "sky": ("#076c9f", "#80cdf5"), "purple": ("#6b40c2", "#c7adff"),
-        "coral": ("#bd3e2d", "#ffab99"), "gold": ("#8f5d00", "#ffd273"), "green": ("#11793c", "#74e2a0"),
-        "teal": ("#0a7279", "#6fdbe1"), "rose": ("#b02f69", "#ffa3cc"), "olive": ("#5a6c12", "#d0e47f"),
-        "slate": ("#4a5568", "#c8ced9"), "emerald": ("#047857", "#62d6a8"),
-        "sage": ("#4a6b59", "#b0cdb9"),  # v7.06 pages2: Generally low risk (green-grey, like the species pages' badge)
+    # FC18 (18 Dec 2026, docs/quality/filters-classic-p18.md): Eduardo: "USE NATURAL SNAKELIST COLORS... STOP USING NEON COLORS".
+    # The same names (so MAP / FAM / HAB keep working), retuned to natural, earthy colours: forest, leaf, moss, olive, bark,
+    # ochre, rust, clay, river, slate, stone. These are the colour an option REVEALS when it is picked (at rest every option is
+    # a muted, greyed version of itself). Light: cream text on it >= 4.5:1; dark: near-black text on it >= 7:1.
+    "b": {
+        "ocean": ("#3d6680", "#abc4d4"), "sky": ("#4a7682", "#b2cbd1"), "purple": ("#6a4c66", "#cdb7ca"),
+        "coral": ("#a1452f", "#e4b4a5"), "gold": ("#85661f", "#d9c590"), "green": ("#2f6c44", "#a8cfb2"),
+        "teal": ("#2f6a64", "#a7cdc8"), "rose": ("#97504d", "#dfb8b4"), "olive": ("#5c6829", "#cad19e"),
+        "slate": ("#4e595e", "#c3cacc"), "emerald": ("#2a6950", "#a2cdbb"),
+        "sage": ("#4d6d59", "#b8cebf"),
     },
 }
 
@@ -133,43 +137,55 @@ CONS = {  # code: (light solid for selected fill, dark solid, text on solid ligh
     "EX": ("#2b2b2b", "#c2c6ca"), "DD": ("#5f6160", "#cfd1c9"), "NONE": ("#5f6160", "#cfd1c9"),
 }
 
-SEC_ICON = {  # P17 (16 Dec 2026): one icon set for the big filter buttons - 24x24 grid, 1.9 stroke, round caps and joins,
-    # drawn as outlines (no fills) and checked enlarged (docs/evidence/filters-p17/icons-*.png). Mask images, so they take the tile's text colour.
- # cladogram: a trunk that branches into three lineages (tips as small dots)
- # P18: a real cladogram (root on the left, three tips) - the P17 "trident" read as a candelabra at 18px
- "family": '<path d="M3 13h3M6 7v12M6 7h5M6 19h11.2M11 4v6M11 4h6.2M11 10h6.2"/><circle cx="19" cy="4" r="1.8"/><circle cx="19" cy="10" r="1.8"/><circle cx="19" cy="19" r="1.8"/>',
- "location": '<path d="M12 21.5s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10.5" r="2.4"/>',
- "habitats": '<path d="M2.5 20.5 8.5 12l3.4 4.8M10 20.5l5-6.6 6.5 6.6M2.5 20.5h19"/><path d="M13 10.5c0-4.6 3-7.3 8-7.5 0 4.8-3 7.5-8 7.5zM13 10.5l4-4"/>',
- "traits": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="M12 7.8c-1.4 1.2-1.4 7.2 0 8.4 1.4-1.2 1.4-7.2 0-8.4z"/>',
- # P18: a curved upper jaw, two curved fangs and one drop (the P17 straight bar + drips read as a comb)
- "venom": '<path d="M4 4.5c2.4 1.9 5 2.8 8 2.8s5.6-.9 8-2.8"/><path d="M7.5 6.4c.2 2.9.9 5.3 2 7.3.6-2 .9-4.2.9-6.5M16.5 6.4c-.2 2.9-.9 5.3-2 7.3-.6-2-.9-4.2-.9-6.5"/><path d="M14.5 16c-1.1 1.4-1.8 2.4-1.8 3.3a1.8 1.8 0 0 0 3.6 0c0-.9-.7-1.9-1.8-3.3z"/>',
- "danger": '<path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.2v.01"/>',
- "repro": '<path d="M12 3c3.8 0 6.8 5.6 6.8 10.4a6.8 6.8 0 0 1-13.6 0C5.2 8.6 8.2 3 12 3z"/><path d="M7.4 12.4l2.3 1.9 2.3-2.5 2.3 2.5 2.3-1.9"/>',
- "other": '<path d="M4 6.5h8.5M16.5 6.5H20M4 12h2.5M10.5 12H20M4 17.5h10M18 17.5h2"/><circle cx="14.5" cy="6.5" r="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="16" cy="17.5" r="2"/>',
- "cons": '<path d="M12 2.8 19.5 6v5.4c0 4.6-3.2 8.4-7.5 9.8-4.3-1.4-7.5-5.2-7.5-9.8V6z"/><path d="M8.3 15.7c0-4.6 2.8-7.2 7.4-7.4 0 4.7-2.8 7.4-7.4 7.4zM8.3 15.7l3.7-3.7"/>',
- "mine": '<path d="M6.5 3.5h11a1 1 0 0 1 1 1v16.5l-6.5-4.4-6.5 4.4V4.5a1 1 0 0 1 1-1z"/>',
+SEC_ICON = {  # FC18 (18 Dec 2026): classic, recognisable outline icons - 24x24 grid, one 1.8 stroke, round caps and joins, no
+    # fills, all the same visual size; drawn in one colour (forest by day, sage at night). Mask images: they take the tile's ink.
+ "family": '<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-2.5A1.5 1.5 0 0 1 7.5 12h9a1.5 1.5 0 0 1 1.5 1.5V16"/>',  # a family tree
+ "location": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/>',  # a globe
+ "habitats": '<path d="m2.5 20 7-11.5 4.2 6.8M11.2 20l5.3-8.2 5 8.2M2.5 20h19"/><circle cx="17" cy="5.5" r="2"/>',  # a landscape
+ "traits": '<path d="M12 3a9 9 0 0 0 0 18c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.6" cy="11.4" r=".9"/><circle cx="9.8" cy="7.4" r=".9"/><circle cx="14.4" cy="7.4" r=".9"/>',  # a palette: colours and patterns
+ "venom": '<path d="M12 3.2s-6 6.5-6 10.8a6 6 0 0 0 12 0c0-4.3-6-10.8-6-10.8z"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2.2 2.6"/>',  # a drop
+ "danger": '<path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.2v.01"/>',  # warning
+ "repro": '<path d="M12 3c3.6 0 6.5 5.4 6.5 10a6.5 6.5 0 0 1-13 0C5.5 8.4 8.4 3 12 3z"/>',  # an egg
+ "other": '<path d="M4 6.5h8.5M16.5 6.5H20M4 12h2.5M10.5 12H20M4 17.5h10M18 17.5h2"/><circle cx="14.5" cy="6.5" r="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="16" cy="17.5" r="2"/>',  # sliders
+ "cons": '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1C9.6 14.4 12 13 13 12"/>',  # a leaf
+ "mine": '<path d="M6.5 3.5h11a1 1 0 0 1 1 1v16.5l-6.5-4.4-6.5 4.4V4.5a1 1 0 0 1 1-1z"/>',  # a bookmark
 }
 
 
 # P18 (18 Dec 2026, docs/quality/filters2-p18.md): Eduardo: "The bright yellow-green icon looks too neon... Use the real SnakeList
 # palette". The big buttons now take their own calm, earthy colours (not the vivid chip palette PAL): (light = deep colour for the
 # line icon / badge / open border, dark = soft pastel for the same on the dark surface). Distinct from each other, none saturated.
-SEC_PAL = {
-    "family": ("#2e5f43", "#a6cdb2"),    # forest
-    "location": ("#3a5f86", "#a9c1de"),  # dusk blue
-    "habitats": ("#5d6b2c", "#c6cf98"),  # moss
-    "traits": ("#2f6c70", "#9ccbcb"),    # deep teal
-    "venom": ("#7d3a5a", "#dcaac2"),     # plum
-    "danger": ("#a04a2c", "#e2b3a1"),    # terracotta
-    "repro": ("#87631c", "#d8c294"),     # ochre
-    "other": ("#545e69", "#c3c9d0"),     # slate
-    "cons": ("#17704f", "#93d3b4"),      # emerald
-    "mine": ("#5e4b82", "#c5b8de"),      # heather
+SEC_PAL = {k: ("#355f45", "#b3cfba") for k in ("family", "location", "habitats", "traits", "venom", "danger", "repro", "other", "cons", "mine")}
+# FC18: one colour for all ten big buttons (forest by day, sage at night) - the ten P18 hues read as "random colours"
+
+
+# ---------------------------------------------------------------- FC18 filter design tokens (18 Dec 2026)
+# One set of tokens for every filter in SnakeList: the checklist's sections (#fsecs) and the other tools' filter chips reuse them.
+#   default   = --fc-opt-*         (a cream pill, quiet ink)          muted    = --fc-f-rest (greyed: desaturated, never faded)
+#   hover     = --fc-f-hover       (a little of its colour returns)    selected = the option's own natural colour, --fc-f-on (none)
+#   focus     = --fc-focus ring    disabled = opacity .5 (the only faded state)
+#   single-selected = a group whose options replace each other (Venomous / Non-venomous...) - the same look as selected
+#   multi-selected  = several lit in one group (any of them) - the same look, the section badge says "N selected"
+TOKENS = """html[data-sl-fstyle] {
+  --fc-surface: #fbfcf8; --fc-panel: #f3f5ee; --fc-ink: #1d2a22; --fc-ink-mut: #5a6659; --fc-line: #d8dfd2; --fc-focus: #2f5d43;
+  --fc-accent: #355f45; --fc-accent-ink: #f8f7f0; --fc-tile: #edf1e7; --fc-tile-line: #d6dece; --fc-icon: #355f45; --fc-open: #eaf0e5;
+  --fc-opt-bg: #f6f5ee; --fc-opt-line: #d9dccf; --fc-opt-ink: #3e4a40;
+  --fc-chip-on-bg: #e3ebdf; --fc-chip-on-line: #a9bfa9; --fc-chip-on-ink: #1f3d2b;
+  --fc-veil: rgba(16,20,17,.5); --fc-veil-on: rgba(10,14,11,.3); --fc-photo-edge: rgba(250,248,238,.92);
+  --fc-f-rest: saturate(.2); --fc-f-hover: saturate(.7); --fc-f-on: none; --fc-dur: .18s;
 }
+html[data-sl-theme="dark"][data-sl-fstyle] {
+  --fc-surface: #17392a; --fc-panel: rgba(0,0,0,.2); --fc-ink: #eef4ef; --fc-ink-mut: #b6c4b9; --fc-line: #3b5446; --fc-focus: #b3cfba;
+  --fc-accent: #b3cfba; --fc-accent-ink: #10241a; --fc-tile: #12301f; --fc-tile-line: #2d4a3a; --fc-icon: #b8d2bf; --fc-open: #1d4130;
+  --fc-opt-bg: rgba(255,255,255,.06); --fc-opt-line: rgba(255,255,255,.17); --fc-opt-ink: #d3ddd5;
+  --fc-chip-on-bg: #24493a; --fc-chip-on-line: #4f7562; --fc-chip-on-ink: #e6efe8;
+  --fc-veil: rgba(6,12,9,.56); --fc-veil-on: rgba(6,12,9,.34); --fc-photo-edge: rgba(230,240,232,.85);
+}
+@media (prefers-reduced-motion: reduce) { html[data-sl-fstyle] { --fc-dur: 0s; } }"""
 
 
 def icon_url(markup):
-    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' "
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' "
            "stroke-linecap='round' stroke-linejoin='round'>%s</svg>" % markup.replace('"', "'"))
     return 'url("data:image/svg+xml,' + svg.replace("<", "%3C").replace(">", "%3E").replace("#", "%23") + '")'
 
@@ -205,8 +221,8 @@ def build_css():
     for code, (l, d) in CONS.items():
         w('%s #fsecs .chip[data-cons="%s"] { --vl: %s; --vd: %s; }' % (S, code, l, d))
     # ---- mode switch: --v is the hue for this theme, --on the text on a solid fill
-    w("%s #fsecs { --fs-surf: #fbfcf8; --fs-ink: #18261e; --fs-mut: #52604f; --fs-line: #d9e2d3; --fs-panel: #f3f6ef; --fs-focus: #0b5cad; }" % S)
-    w("%s #fsecs { --fs-surf: #17392a; --fs-ink: #eef4ef; --fs-mut: #b6c4b9; --fs-line: #3b5446; --fs-panel: rgba(0,0,0,.2); --fs-focus: #8cc4ff; }" % D)
+    w(TOKENS)
+    w("%s #fsecs { --fs-surf: var(--fc-surface); --fs-ink: var(--fc-ink); --fs-mut: var(--fc-ink-mut); --fs-line: var(--fc-line); --fs-panel: var(--fc-panel); --fs-focus: var(--fc-focus); }" % S)
     w("%s #fsecs .chip, %s #fsecs .fsec { --v: var(--vl, #4a6b59); --s: var(--sl, #4a6b59); --on: #ffffff; }" % (S, S))
     w("%s #fsecs .chip, %s #fsecs .fsec { --v: var(--vd, #b0cdb9); --s: var(--sd, #b0cdb9); --on: #0d1711; }" % (D, D))
 
@@ -216,21 +232,23 @@ def build_css():
   min-height: 36px !important; height: auto !important; padding: 0 13px !important; margin: 0 !important; box-sizing: border-box !important;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; font-size: 13.5px !important; font-weight: 550 !important;
   line-height: 1.2 !important; letter-spacing: .003em !important; text-shadow: none !important; vertical-align: middle !important;
-  border-width: 1px !important; border-style: solid !important; opacity: 1 !important; filter: none !important; transform: none;
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+  border-width: 1px !important; border-style: solid !important; opacity: 1 !important; transform: none !important;
+  filter: none !important;
+  transition: background-color var(--fc-dur) ease, border-color var(--fc-dur) ease, color var(--fc-dur) ease, box-shadow var(--fc-dur) ease, filter var(--fc-dur) ease !important;
   cursor: pointer; -webkit-tap-highlight-color: transparent; }
 %(C)s .chip-n { font-family: inherit !important; font-variant-numeric: tabular-nums; font-size: 11.5px !important; font-weight: 500 !important;
   letter-spacing: 0 !important; opacity: 1 !important; margin: 0 0 0 1px !important; line-height: 1 !important; }
 %(C)s .chip-label { line-height: inherit !important; }
 %(C)s::before { content: none !important; }
 %(C)s::after { display: none; }
-%(C)s.active { font-weight: 700 !important; }
+/* FC18: muted at rest = a text option's dot or pattern preview is greyed (its pill is already quiet cream); picked = the natural
+   colours; the same weight in both states, so nothing changes size */
+%(C)s:not(.active)::before { filter: var(--fc-f-rest); transition: filter var(--fc-dur) ease; }
+@media (hover: hover) { %(C)s:not(.active):hover::before { filter: var(--fc-f-hover); } }
 %(S)s #fsecs .chip:is(#chip-dg-low, #chip-dg-injury, #chip-dg-medical, #chip-dg-unknown), %(S)s #fsecs .chip:is(#chip-dg-low, #chip-dg-injury, #chip-dg-medical, #chip-dg-unknown).active { font-weight: 620 !important; } /* v7.06 pages2: picked = colour fill + border only, the same weight, so the button never changes size */
-@media (hover: hover) { %(C)s:not(.active):hover { transform: translateY(-1px); } }
-%(C)s:active { transform: translateY(0) scale(.97) !important; }
 %(C)s:focus { outline: none !important; }
-%(C)s:focus-visible { outline: 2.5px solid var(--fs-focus) !important; outline-offset: 2px !important; }
-%(C)s.sl-chip-zero:not(.active), %(C)s.nf-wait:not(.active), %(C)s[aria-disabled="true"] { opacity: .5 !important; }
+%(C)s:focus-visible { outline: 2px solid var(--fc-focus) !important; outline-offset: 2px !important; filter: none !important; }
+%(C)s.sl-chip-zero:not(.active), %(C)s.nf-wait:not(.active), %(C)s[aria-disabled="true"] { opacity: .5 !important; } /* disabled: faded, the only faded state */
 %(S)s #fsecs .chip-row { gap: 8px !important; align-items: center; }
 """ % {"C": C, "S": S})
     # dots: colour characteristics + IUCN keep their real colour
@@ -239,6 +257,24 @@ def build_css():
   box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
 %(D)s #fsecs .chip:is([data-cons], .trait-chip[data-trait="black"], .trait-chip[data-trait="green"], .trait-chip[data-trait="red"])::before { box-shadow: 0 0 0 1.5px rgba(0,0,0,.45); }
 %(S)s #fsecs .trait-chip[data-trait="black"] { --dot: #1c1c1c; }
+/* FC18: a colour characteristic, picked, is filled with that real colour (both themes, cream text) */
+%(S)s #fsecs .trait-chip[data-trait="black"] { --v: #2c2f2b !important; --on: #f6f4ec !important; }
+%(S)s #fsecs .trait-chip[data-trait="green"] { --v: #3d7a46 !important; --on: #f6f4ec !important; }
+%(S)s #fsecs .trait-chip[data-trait="red"] { --v: #a63b2d !important; --on: #f6f4ec !important; }
+%(S)s #fsecs .trait-chip:is([data-trait="brown"], [data-trait="grey"], [data-trait="yellow"], [data-trait="orange"], [data-trait="blue"], [data-trait="white"], [data-trait="purple"])::before {
+  content: "" !important; width: 9px; height: 9px; border-radius: 50%%; flex: none; margin: 0 !important; background: var(--dot); box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
+%(S)s #fsecs .trait-chip[data-trait="brown"] { --dot: #7a5534; } %(S)s #fsecs .trait-chip[data-trait="grey"] { --dot: #8a8d88; }
+%(S)s #fsecs .trait-chip[data-trait="yellow"] { --dot: #d4b23c; } %(S)s #fsecs .trait-chip[data-trait="orange"] { --dot: #c9722e; }
+%(S)s #fsecs .trait-chip[data-trait="blue"] { --dot: #3f6f9e; } %(S)s #fsecs .trait-chip[data-trait="white"] { --dot: #f2f0e8; } %(S)s #fsecs .trait-chip[data-trait="purple"] { --dot: #7a4f86; }
+/* FC18: a pattern characteristic shows a small preview of the real pattern (greyed at rest, its natural browns when picked) */
+%(S)s #fsecs .trait-chip:is([data-trait="striped"], [data-trait="banded"], [data-trait="spotted"], [data-trait="blotched"], [data-trait="checkered"], [data-trait="zigzag"])::before {
+  content: "" !important; width: 18px; height: 12px; border-radius: 4px; flex: none; margin: 0 !important; box-shadow: 0 0 0 1px rgba(0,0,0,.18); background: var(--pat); }
+%(S)s #fsecs .trait-chip[data-trait="striped"] { --pat: repeating-linear-gradient(0deg, #5b4a2e 0 2px, #d8c79c 2px 4px); }
+%(S)s #fsecs .trait-chip[data-trait="banded"] { --pat: repeating-linear-gradient(90deg, #2f2a22 0 3px, #d9c9a0 3px 6px); }
+%(S)s #fsecs .trait-chip[data-trait="spotted"] { --pat: radial-gradient(circle at 3px 3px, #3b3125 1.6px, transparent 2px) 0 0 / 6px 6px, #cdbb8e; }
+%(S)s #fsecs .trait-chip[data-trait="blotched"] { --pat: radial-gradient(ellipse 4px 3px at 4px 6px, #4d3b25 90%%, transparent) 0 0 / 9px 12px, #c9b588; }
+%(S)s #fsecs .trait-chip[data-trait="checkered"] { --pat: repeating-conic-gradient(#3a3226 0 25%%, #d6c59a 0 50%%) 0 0 / 6px 6px; }
+%(S)s #fsecs .trait-chip[data-trait="zigzag"] { --pat: linear-gradient(135deg, #cdbb8e 25%%, transparent 25%%) -3px 0 / 6px 6px, linear-gradient(225deg, #cdbb8e 25%%, transparent 25%%) -3px 0 / 6px 6px, #3d3328; }
 %(D)s #fsecs .trait-chip[data-trait="black"] { --dot: #0a0a0a; }
 %(S)s #fsecs .trait-chip[data-trait="green"] { --dot: #2f9a4c; }
 %(S)s #fsecs .trait-chip[data-trait="red"] { --dot: #cf3a2c; }
@@ -246,48 +282,45 @@ def build_css():
 %(D)s #fsecs .chip[data-cons="EW"] { --cc: #a0558a; }
 """ % {"C": C, "S": S, "D": D})
 
-    # ---- photo buttons (types, continents, photo families, habitats): keep the photo, a calm dark veil, colour wash when picked
+    # ---- photo buttons (types, continents, photo families, habitats). FC18: NO colour wash over the photo any more.
+    # At rest the photo is greyed (desaturated) under a neutral veil; picked, the real photo comes back in its own colours with a
+    # lighter neutral veil and a cream edge (the same 1px border, the same weight - nothing moves).
     PH = ":is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat])"
-    w("""%(S)s #fsecs %(PH)s { color: #fff !important; border-color: rgba(255,255,255,.22) !important; font-weight: 600 !important;
-  box-shadow: inset 0 0 0 300px rgba(7,16,11,.52) !important; text-shadow: 0 1px 2px rgba(0,0,0,.55) !important; position: relative; overflow: hidden; }
-%(S)s #fsecs %(PH)s .chip-n { color: rgba(255,255,255,.86) !important; }
+    w("""%(S)s #fsecs %(PH)s { color: #fff !important; border-color: rgba(255,255,255,.2) !important; font-weight: 600 !important;
+  box-shadow: inset 0 0 0 300px var(--fc-veil) !important; text-shadow: 0 1px 2px rgba(0,0,0,.6) !important; position: relative; overflow: hidden; }
+%(S)s #fsecs %(PH)s .chip-n { color: rgba(255,255,255,.88) !important; }
 %(S)s #fsecs %(PH)s .chip-pic-btn { color: #fff !important; }
-@media (hover: hover) { %(S)s #fsecs %(PH)s:not(.active):hover { box-shadow: inset 0 0 0 300px color-mix(in srgb, var(--vl) 55%%, rgba(7,16,11,.6)) !important;
-  border-color: rgba(255,255,255,.5) !important; } }
-%(S)s #fsecs %(PH)s.active { box-shadow: inset 0 0 0 300px color-mix(in srgb, var(--vl) 86%%, transparent) !important; font-weight: 750 !important;
-  border-color: color-mix(in srgb, var(--vl) 70%%, #fff) !important; }
+@media (hover: hover) { %(S)s #fsecs %(PH)s:not(.active):hover { border-color: rgba(255,255,255,.45) !important; } }
+%(S)s #fsecs %(PH)s:not(.active) { filter: var(--fc-f-rest) !important; }
+@media (hover: hover) { %(S)s #fsecs %(PH)s:not(.active):hover { filter: var(--fc-f-hover) !important; } }
+%(S)s #fsecs %(PH)s.active { filter: none !important; box-shadow: inset 0 0 0 300px var(--fc-veil-on) !important; border-color: var(--fc-photo-edge) !important; }
 %(S)s #fsecs %(PH)s.active .chip-n { color: #fff !important; }
 """ % {"S": S, "PH": PH})
 
     NP = ":not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat])"  # text buttons (not photo buttons)
-    # ---- design B: Modern Wildlife - tinted pills with coloured words; picked = vivid solid with a soft coloured glow
+    # ---- text options. FC18: at rest a cream pill with quiet ink (a hint of its own colour) and greyed by --fc-f-rest; picked =
+    # filled with its natural colour (--v), cream text, no glow. One weight in both states.
     B = 'html[data-sl-fstyle="b"] #fsecs .chip'
-    BD = 'html[data-sl-theme="dark"][data-sl-fstyle="b"] #fsecs .chip'
     w("""%(B)s { border-radius: 999px !important; }
-%(B)s%(NP)s { background: color-mix(in srgb, var(--v) 9%%, #fff) !important; border-color: color-mix(in srgb, var(--v) 24%%, #fff) !important;
-  color: color-mix(in srgb, var(--v) 82%%, #000) !important; box-shadow: none !important; }
-%(B)s%(NP)s .chip-n { color: color-mix(in srgb, var(--v) 62%%, #3a3a3a) !important; }
-@media (hover: hover) { %(B)s%(NP)s:not(.active):hover { background: color-mix(in srgb, var(--v) 16%%, #fff) !important;
-  border-color: color-mix(in srgb, var(--v) 45%%, #fff) !important; } }
-%(B)s%(NP)s.active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important;
-  box-shadow: 0 4px 14px -5px color-mix(in srgb, var(--v) 85%%, transparent) !important; }
-%(B)s%(NP)s.active .chip-n { color: var(--on) !important; opacity: 1 !important; }
-@media (hover: hover) { %(B)s%(NP)s.active:hover { background: color-mix(in srgb, var(--v) 88%%, #000) !important; } }
-%(BD)s%(NP)s { background: color-mix(in srgb, var(--v) 10%%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--v) 30%%, var(--fs-surf)) !important;
-  color: color-mix(in srgb, var(--v) 78%%, #fff) !important; }
-%(BD)s%(NP)s .chip-n { color: color-mix(in srgb, var(--v) 78%%, #fff) !important; }
-@media (hover: hover) { %(BD)s%(NP)s:not(.active):hover { background: color-mix(in srgb, var(--v) 15%%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--v) 55%%, var(--fs-surf)) !important; } }
-%(BD)s%(NP)s.active { background: var(--v) !important; color: var(--on) !important; box-shadow: 0 0 0 0 transparent, 0 4px 16px -6px color-mix(in srgb, var(--v) 70%%, transparent) !important; }
-%(BD)s%(NP)s.active .chip-n { color: var(--on) !important; opacity: 1 !important; }
-@media (hover: hover) { %(BD)s%(NP)s.active:hover { background: color-mix(in srgb, var(--v) 86%%, #fff) !important; } }
-""" % {"B": B, "BD": BD, "NP": NP})
+%(B)s%(NP)s { background: var(--fc-opt-bg) !important; border-color: var(--fc-opt-line) !important;
+  color: color-mix(in srgb, var(--v) 45%%, var(--fc-opt-ink)) !important; box-shadow: none !important; }
+%(B)s%(NP)s .chip-n { color: var(--fc-ink-mut) !important; }
+@media (hover: hover) { %(B)s%(NP)s:not(.active):hover { border-color: color-mix(in srgb, var(--v) 45%%, var(--fc-opt-line)) !important; } }
+%(B)s%(NP)s.active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important; box-shadow: none !important; }
+%(B)s%(NP)s.active .chip-n { color: var(--on) !important; opacity: .85 !important; }
+@media (hover: hover) { %(B)s%(NP)s.active:hover { background: color-mix(in srgb, var(--v) 90%%, var(--fc-ink)) !important; } }
+""" % {"B": B, "NP": NP})
 
     # dark: the count on a picked button follows the button's text (the dark rules above are heavier)
     w("%s #fsecs .chip.active .chip-n { color: var(--on) !important; opacity: 1 !important; }" % ('html[data-sl-theme="dark"][data-sl-fstyle] body'))
     w("html[data-sl-fstyle] body #fsecs .chip.active .chip-n { color: var(--on) !important; opacity: 1 !important; }")
     # conservation picked = the IUCN colour itself (map / species pages)
     w("""%(S)s #fsecs .chip[data-cons].active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important; }
-%(S)s #fsecs .chip:is([data-cons], .trait-chip).active::before { background: currentColor !important; box-shadow: none !important; opacity: .9; }""" % {"S": S})
+%(S)s #fsecs .chip[data-cons].active::before { background: currentColor !important; box-shadow: none !important; opacity: .9; }
+%(S)s #fsecs .trait-chip.active::before { box-shadow: 0 0 0 1.5px rgba(246,244,236,.9) !important; }
+%(S)s #fsecs .trait-chip.active:is([data-trait="black"], [data-trait="green"], [data-trait="red"])::before { background: var(--on) !important; }
+%(S)s #fsecs .trait-chip:not(.active):is([data-trait="black"], [data-trait="green"], [data-trait="red"]) { color: var(--fc-opt-ink) !important; }
+html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .trait-chip.active:is([data-trait="black"], [data-trait="green"], [data-trait="red"]) { border-color: rgba(246,244,236,.75) !important; }""" % {"S": S})
 
     # ---- shared panel layout: section headings with an icon tile, group headings, quieter notes
     w("""%(S)s #fsecs .fsec > summary { gap: 10px; }
@@ -346,8 +379,11 @@ def build_css():
     # active-filter pills above the list + the Filters button badge: one calm accent, consistent with the options
     w("""%(S)s .fbar-pill { border-radius: 10px !important; min-height: 34px !important; background: var(--fs-pill-bg, #e3efe6) !important; border: 1px solid var(--fs-pill-line, #9cc5aa) !important;
   color: var(--fs-pill-ink, #14432b) !important; font-weight: 650 !important; }
-html[data-sl-fstyle="b"] .fbar-pill { border-radius: 999px !important; --fs-pill-bg: #e6eefc; --fs-pill-line: #a9c2ee; --fs-pill-ink: #173f80; }
-html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a40; --fs-pill-line: #3d5a8a; --fs-pill-ink: #d3e2ff; }
+html[data-sl-fstyle="b"] .fbar-pill { border-radius: 999px !important; --fs-pill-bg: var(--fc-chip-on-bg); --fs-pill-line: var(--fc-chip-on-line); --fs-pill-ink: var(--fc-chip-on-ink); }
+/* FC18: one picked filter = one pill with an x - its x is the remove target (sage, like the rest of the filters) */
+html[data-sl-fstyle] .fbar-pill i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%%; margin-right: -4px; opacity: 1 !important; font-size: 14px !important; color: var(--fc-ink-mut); }
+@media (hover: hover) { html[data-sl-fstyle] .fbar-pill:hover i { background: color-mix(in srgb, var(--fc-ink) 10%%, transparent); color: var(--fc-ink); } }
+html[data-sl-fstyle] .fbar-pill:focus-visible { outline: 2px solid var(--fc-focus) !important; outline-offset: 2px; }
 """ % {"S": S})
     out.append(P17_CSS % {"S": S, "D": D})
     return "\n".join(out) + "\n"
@@ -363,24 +399,20 @@ P17_CSS = """/* ==== P17 big filter buttons (P18, 18 Dec 2026: calm palette - do
    At rest a big button is the plain filter surface with a hairline; its colour lives in a soft tinted tile holding a deep line
    icon (pastel line icon at night). Hover warms the border; open = a calm tint of its colour + a coloured border (same size,
    same weight, no tick); a section with filters on keeps a coloured border + its quiet "N selected" badge. */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: var(--fs-surf) !important;
-  border-color: color-mix(in srgb, var(--s) 16%%, var(--fs-line)) !important; }
-@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: color-mix(in srgb, var(--s) 5%%, var(--fs-surf)) !important;
-  border-color: color-mix(in srgb, var(--s) 50%%, var(--fs-surf)) !important; } }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--s) 70%%, var(--fs-surf)) !important; }
-/* the open one: a calm tint of its colour, the same size and weight as at rest (v7.06 made it bold, so the row moved by 1-2px) */
-html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 14%%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--s) 65%%, var(--fs-surf)) !important; }
-html[data-sl-theme="dark"][data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 20%%, var(--fs-surf)) !important; }
+/* FC18 (18 Dec 2026): Eduardo: "CLASSIC, BASIC, NATURAL, ELEGANT AND PROFESSIONAL". All ten big buttons are one family now:
+   the filter surface with a neutral hairline, a small cream/sage tile (never brighter than the button) with a forest line icon
+   (sage at night). Hover = a forest hairline; open = a soft sage fill + forest hairline; filters on = forest hairline + badge.
+   Same size and weight in every state, no tick, no glow, no extra border. */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: var(--fc-surface) !important; border-color: var(--fc-line) !important; }
+@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: var(--fc-surface) !important;
+  border-color: color-mix(in srgb, var(--fc-accent) 55%%, var(--fc-surface)) !important; } }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--fc-accent) 75%%, var(--fc-surface)) !important; }
+html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: var(--fc-open) !important; border-color: color-mix(in srgb, var(--fc-accent) 70%%, var(--fc-surface)) !important; }
 html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !important; }
-%(S)s #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--s) 13%%, var(--fs-surf)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 18%%, transparent) !important; }
-%(D)s #fsecs .fsec > summary::before { background: color-mix(in srgb, var(--s) 17%%, var(--fs-surf)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 22%%, transparent) !important; }
-%(S)s #fsecs > .fsec.sl-fghost > summary::before { background: color-mix(in srgb, var(--s) 22%%, var(--fs-surf)) !important; }
-%(S)s #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--s) !important; }
-%(S)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--s) !important; color: var(--on) !important; }
-%(D)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: color-mix(in srgb, var(--s) 24%%, var(--fs-surf)) !important; color: var(--s) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 40%%, transparent); }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: color-mix(in srgb, var(--s) 60%%, var(--fs-mut)); opacity: .9; }
+%(S)s #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 8px; background: var(--fc-tile) !important; box-shadow: inset 0 0 0 1px var(--fc-tile-line) !important; }
+%(S)s #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--fc-icon) !important; }
+%(S)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--fc-accent) !important; color: var(--fc-accent-ink) !important; box-shadow: none !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: var(--fc-ink-mut); opacity: .9; }
 @keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
@@ -463,7 +495,26 @@ JS = r"""<script id="sl-fstyle-js">
       h.setAttribute("data-step", c.getAttribute("data-step") || "0"); row.insertBefore(h, c);
     });
   }
+  // FC18 (18 Dec 2026): one short line in each section saying how its buttons combine (any of them, or one at a time)
+  var RULES = [
+    ["#family-chips", "Pick any: shows snakes in any of the picked types and families."],
+    ["#continent-chips", "Pick any: shows snakes found in any of the picked continents (the same for countries, states and cities). A continent and a country together show snakes found in both."],
+    ["#habitat-chips", "Pick any: shows snakes living in any of the picked habitats and regions."],
+    ["#trait-chips", "Colours: any of the picked colours. Patterns: any of the picked patterns. A colour, a pattern and body features together must all match. Constrictor or Non-constrictor: one at a time."],
+    ["#cons-none", "Pick any: shows snakes with any of the picked statuses."],
+    ["#chip-popular", "Each button narrows the list. Opposite pairs replace each other: Well known or Less well known, Often or Rarely recorded, Has photo or No photos."]
+  ];
+  function rules() {
+    RULES.forEach(function (r) {
+      var el = D.querySelector(r[0]); if (!el) return;
+      var host = r[0] === "#chip-popular" || r[0] === "#continent-chips" ? el.closest(".filter-group") : el.closest(".filter-group") || el;
+      if (!host || host.parentNode.querySelector(":scope > .sl-fc-rule")) return;
+      var n = D.createElement("p"); n.className = "place-note nf-hint sl-fc-rule"; n.textContent = r[1];
+      host.parentNode.insertBefore(n, host.nextSibling);
+    });
+  }
   function run() {
+    rules();
     grp([["How common", ["chip-common", "chip-uncommon", "chip-rare"]], ["Special lists", ["chip-popular", "chip-newsp", "chip-extinct"]],
          ["Not native", ["chip-exotic", "chip-invasive"]], ["Photos", ["chip-hasphoto", "chip-nophoto"]]]);
     grp([["Hunting", ["chip-constrictor", "chip-nonconstrictor", "chip-snakeeater"]]]); // (Venom moved to its own section in v7.06)
@@ -631,7 +682,7 @@ P17_JS = r"""<script id="sl-fp17-js">
   if (bar) bar.classList.add("sl-fp17");
   function paintAll() {
     var s = secs(), every = s.length && s.every(function (d) { return d.open; });
-    var html = svg(every ? IC.none : IC.all) + "<span>" + (every ? "Hide all sections" : "Show all sections") + "</span>";
+    var html = svg(every ? IC.none : IC.all) + "<span>" + (every ? "Collapse all sections" : "Expand all sections") + "</span>";
     if (bAll.innerHTML !== html) bAll.innerHTML = html;
     bAll.setAttribute("aria-expanded", String(!!every));
   }
