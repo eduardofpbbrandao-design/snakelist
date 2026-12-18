@@ -574,7 +574,10 @@ export function create(T, host, O) {
     // tips. Colour is baked into the vertices: deep shadow green inside and under each tier (ambient occlusion), fresh
     // green at the tips. Everything is ONE mesh (one draw call) - the old tree was ~10 meshes and 1 500 leaf clumps.
     const tiers = 7, top = TREE.base + TREE.h, NL = phoneish ? 12 : 16;
-    const deep = col(0x0a3424), dark = col(0x145a38), mid = col(0x2a8a4a), tip = col(0x62be5a), tipHi = col(0x9ad873);   // (v7.05) fresher, richer greens
+    // ===== P18 polish2: natural fir branches (fronds) over the old lobed shells =====
+    const FRONDS_OFF = !!window.XM_CABIN_OLDTREE;   // (a switch for side-by-side checks only)
+    const deep = col(0x0a3424), dark = col(FRONDS_OFF ? 0x145a38 : 0x0f4229), mid = col(FRONDS_OFF ? 0x2a8a4a : 0x1c5e36), tip = col(FRONDS_OFF ? 0x62be5a : 0x2f7a42), tipHi = col(FRONDS_OFF ? 0x9ad873 : 0x3f8a4c);   // (v7.05) fresher, richer greens (P18 polish2: deeper when the fronds are on)
+    // ===== /P18 polish2 =====
     // needles: a herringbone along the middle of each lobe (u = across the lobe, v = from the trunk to the tip)
     const needleCv = document.createElement("canvas"); needleCv.width = 128; needleCv.height = 256;
     { const g = needleCv.getContext("2d"); g.fillStyle = "#c8c8c8"; g.fillRect(0, 0, 128, 256); srand(3);
@@ -615,7 +618,7 @@ export function create(T, host, O) {
           } else c.copy(deep).multiplyScalar(.55);
           cols.push(c.r, c.g, c.b);
           // spots for decorations: branch tips (ornaments hang just under them) and along the ribs (lights)
-          if (outer && i < NA && (i % NL === NL / 2)) {
+          if (FRONDS_OFF && outer && i < NA && (i % NL === NL / 2)) {   // (P18 polish2: the fronds give the spots now)
             const sp = (tt, k) => { const r2 = R * tt + .03, y2 = yRim + hgt * Math.pow(1 - tt, 1.7) - droop * tt * tt * tt + .045 * tt * (1 - tt * .6) - .015;
               spots.push({ p: new T.Vector3(Math.cos(a) * r2, y2, Math.sin(a) * r2), a, f, y: y2, out: 1, tip: k }); };
             if (j === M - 1) sp(.9, 1);
@@ -630,8 +633,9 @@ export function create(T, host, O) {
       const f = k / (tiers - 1);
       const R = lerp(1.42, .36, Math.pow(f, .9)), yRim = TREE.base + .2 + f * (TREE.h - 1.05), hgt = lerp(.82, .6, f);
       const L = Math.round(lerp(17, 8, f)), droop = lerp(.26, .12, f), off = k * .9;
-      shell(R, yRim, hgt, L, off, droop, f, false);
-      shell(R * .8, yRim + hgt * .28, hgt * .82, L, off + PI / L, droop * .8, f, true);
+      const CK = FRONDS_OFF ? 1 : .8;   // (P18 polish2: the shells are the tree's shaded inside; the fronds reach past them)
+      shell(R * CK, yRim, hgt, L, off, droop, f, false);
+      shell(R * .8 * CK, yRim + hgt * .28, hgt * .82, L, off + PI / L, droop * .8, f, true);
     }
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new T.Float32BufferAttribute(cols, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
@@ -642,6 +646,7 @@ export function create(T, host, O) {
     const merged = mergeIndexed([g, lead]);
     const mat = std({ vertexColors: true, map: needle, bumpMap: needleB, bumpScale: .28, roughness: .78 });
     const m = new T.Mesh(merged, mat); m.castShadow = true; m.receiveShadow = true; tree.add(m); pickable(m, "tree", "tree");
+    if (!FRONDS_OFF) buildFronds(top);
     // the trunk and a wooden tub with brass bands (the stand)
     const trunk = mesh(new T.CylinderGeometry(.1, .14, .9, 10), std({ map: BARK, color: 0x8a6a50 }), 0, .45, 0); tree.add(trunk);
     const tubM = std({ map: PLANKS, color: 0xa07858, roughness: .7 }), bandM = std({ color: 0xc8a050, metalness: .7, roughness: .35 });
@@ -652,6 +657,102 @@ export function create(T, host, O) {
     glow(tree, 0, 1.55, .25, 3.1, 0xffb35a, .19).raycast = () => {};
     spots.sort((a, b) => a.y - b.y);
   })();
+  // ===== P18 polish2: the tree's branches =====
+  // Eduardo (18 Dec) wanted a more natural tree. The old one was smooth lobes, like big leaves. Now every bough is a real
+  // fir spray: a painted twig with side branchlets and needles (cut out with alphaTest), bent along its length (it
+  // rises from the trunk, then droops), arched across its width, with two side sprays. Whorls of boughs go up the trunk
+  // (golden-angle turned, so no columns), with shorter inner boughs between them for depth; colour is baked per vertex:
+  // dark near the trunk and under each whorl, fresh green at the tips, a little different on every bough. All boughs
+  // are ONE mesh (one draw call; about 9k triangles on a computer, 6k on a phone). The old lobed shells stay inside,
+  // smaller and darker, as the shaded depth of the tree. The decoration spots (baubles, lights, garland) now sit on the
+  // boughs' tips and along them.
+  function buildFronds(top) {
+    const TW = phoneish ? 128 : 256, TH = TW * 2;
+    const cv = document.createElement("canvas"); cv.width = TW; cv.height = TH;
+    { const g = cv.getContext("2d"), k = TW / 256; srand(77); g.lineCap = "round";
+      const greens = ["#245a26", "#2b682a", "#34762f", "#3e8434", "#2f6c2c"], fresh = ["#68a040", "#76ae48", "#86ba50"];
+      // a twig with needles from (x0,y0) to (x1,y1); needles point forward along it
+      const twig = (x0, y0, x1, y1, w, nl, dens) => {
+        g.strokeStyle = "#4a3422"; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+        const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, n = Math.round(L * dens);
+        for (let i = 0; i < n; i++) {
+          const t = rnd(), x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+          [-1, 1].forEach((sd) => {
+            const an = (.75 + rnd() * .45) * sd, ca = Math.cos(an), sa = Math.sin(an), l = nl * (.7 + rnd() * .5) * (1 - t * .35);
+            const dx = ux * ca - uy * sa, dy = ux * sa + uy * ca;
+            g.strokeStyle = t > .78 && rnd() < .7 ? fresh[(rnd() * 3) | 0] : greens[(rnd() * 5) | 0];
+            g.lineWidth = (1.6 + rnd() * 1.3) * k; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * l, y + dy * l); g.stroke();
+          });
+        }
+        // a few needles lying over the top of the twig (so it is not a bare stick seen from above)
+        for (let i = 0; i < n * .5; i++) { const t = rnd(), x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, an = (rnd() - .5) * .8, l = nl * .6;
+          g.strokeStyle = greens[(rnd() * 5) | 0]; g.lineWidth = 1.5 * k; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (ux * Math.cos(an) - uy * Math.sin(an)) * l, y + (ux * Math.sin(an) + uy * Math.cos(an)) * l); g.stroke(); }
+      };
+      const cx = TW / 2, yB = TH - 4 * k, yT = 10 * k;
+      // side branchlets first (under the main twig), alternating, shorter towards the tip
+      for (let j = 0; j < 9; j++) {
+        const t = .12 + j * .088, y = yB + (yT - yB) * t, sd = j % 2 ? 1 : -1, len = TW * .44 * (1 - t * .62) * (.85 + rnd() * .3);
+        const ex = cx + sd * len * .8, ey = y - len * .62;
+        twig(cx, y, ex, ey, 2.2 * k, 19 * k, .62 / k);
+        if (j < 6) { const t2 = .5, mx = cx + (ex - cx) * t2, my = y + (ey - y) * t2; twig(mx, my, mx + sd * len * .28, my - len * .42, 1.4 * k, 13 * k, .62 / k); }
+      }
+      twig(cx, yB, cx, yT, 3.4 * k, 22 * k, .7 / k);
+    }
+    const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = maxAniso;
+    const fmat = new T.MeshStandardMaterial({ map: tex, alphaTest: .42, side: T.DoubleSide, vertexColors: true, roughness: .82, metalness: 0 });   // (no moonlit rim: on thin sprays it turned the needles blue-grey)
+    const P = [], C = [], U = [], I = [];
+    const c = new T.Color(), cDark = col(0x34442a), cLit = col(0xe6edc4);
+    srand(91);
+    // one spray: from point (bx, by, bz), heading azimuth a, rising at el, length L, width W, drooping by dr
+    const spray = (bx, by, bz, a, el, L, W, dr, arch, ao0, tint, f, spotK) => {
+      const S = 5, base = P.length / 3, ca = Math.cos(a), sa = Math.sin(a);
+      for (let j = 0; j <= S; j++) {
+        const t = j / S, h = L * t, x = bx + ca * h * Math.cos(el), z = bz + sa * h * Math.cos(el), y = by + h * Math.sin(el) - dr * t * t;
+        const w = W * (.55 + .45 * Math.sin(Math.min(1, t * 1.6 + .2) * PI / 2));
+        for (let q = -1; q <= 1; q++) {
+          P.push(x - sa * q * w / 2, y - Math.abs(q) * w * arch, z + ca * q * w / 2);
+          U.push((q + 1) / 2, t);
+          const ao = lerp(ao0, 1, Math.pow(t, .8)) * (q ? .86 : 1);
+          c.copy(cDark).lerp(cLit, ao).multiply(tint); C.push(c.r, c.g, c.b);
+        }
+        if (spotK && j === S) spots.push({ p: new T.Vector3(x, y + .01, z), a, f, y: y + .01, out: 1, tip: 1 });
+        if (spotK > 1 && j === 2) spots.push({ p: new T.Vector3(x, y + .01, z), a, f, y: y + .01, out: 1, tip: 0 });
+      }
+      for (let j = 0; j < S; j++) for (let q = 0; q < 2; q++) { const A = base + j * 3 + q, B = A + 3; I.push(A, B, A + 1, A + 1, B, B + 1); }
+    };
+    const bough = (y, a, L, f, ao0, main) => {
+      const tint = new T.Color(1 + (rnd() - .5) * .14, 1 + (rnd() - .5) * .1, 1 + (rnd() - .5) * .14);
+      const el = lerp(.2, .42, f) + (rnd() - .5) * .12, dr = L * lerp(.34, .2, f) * (.8 + rnd() * .4), W = L * .62;
+      const r0 = .04;
+      spray(Math.cos(a) * r0, y, Math.sin(a) * r0, a, el, L, W, dr, .18, ao0, tint, f, main ? 2 : 0);
+      // two side sprays from a third of the way out, turned off to each side and a little lower
+      [-1, 1].forEach((sd) => { const h = L * .34, sx = Math.cos(a) * (r0 + h * Math.cos(el)), sz = Math.sin(a) * (r0 + h * Math.cos(el)), sy = y + h * Math.sin(el) - dr * .12;
+        spray(sx, sy, sz, a + sd * (.5 + rnd() * .2), el * .6, L * (.56 + rnd() * .12), W * .62, dr * .5, .14, lerp(ao0, 1, .35), tint, f, main ? 1 : 0); });
+    };
+    const whorls = phoneish ? 12 : 14, y0 = TREE.base + .34, y1 = top - .22;
+    let ang = 0;
+    for (let k = 0; k < whorls; k++) {
+      const f = k / (whorls - 1), y = lerp(y0, y1, Math.pow(f, .92));
+      const Rr = lerp(1.38, .2, Math.pow(f, .95));                       // the tree's outline at this height
+      const n = Math.max(5, Math.round(lerp(phoneish ? 13 : 16, 6, f)));
+      const ao0 = lerp(.3, .5, f);
+      for (let i = 0; i < n; i++) { ang += 2.39996; bough(y + (rnd() - .5) * .06, ang + (rnd() - .5) * .25, Rr * (.88 + rnd() * .2), f, ao0, true); }
+      // shorter, darker inner boughs half a whorl up (they fill the gaps and give the tree its depth)
+      if (k < whorls - 1) { const fy = (k + .5) / (whorls - 1), yy = lerp(y0, y1, Math.pow(fy, .92)), Ri = lerp(1.38, .2, Math.pow(fy, .95)) * .72;
+        for (let i = 0; i < Math.max(3, n - 3); i++) { ang += 2.39996; bough(yy, ang, Ri * (.85 + rnd() * .2), fy, ao0 * .8, false); } }
+    }
+    // the leader: a few short sprays pointing up round the top
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .3, tint = new T.Color(1, 1, 1); spray(Math.cos(a) * .02, top - .42 + (i % 2) * .08, Math.sin(a) * .02, a, 1.15, .4, .17, -.02, .1, .6, tint, 1, 0); }
+    [0, PI / 2].forEach((a) => spray(0, top - .6, 0, a, 1.52, .66, .15, 0, .05, .7, new T.Color(1, 1, 1), 1, 0));   // the leader itself (two crossed sprays)
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("color", new T.Float32BufferAttribute(C, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2));
+    g.setIndex(I); g.computeVertexNormals();
+    // the boughs' normals: bent mostly outwards (a flat spray facing up caught only the cool blue sky light and looked grey)
+    { const N = g.attributes.normal, Pp = g.attributes.position, v = new T.Vector3(), o = new T.Vector3();
+      for (let i = 0; i < N.count; i++) { v.set(N.getX(i), N.getY(i), N.getZ(i)); if (v.y < 0) v.negate(); o.set(Pp.getX(i), 0, Pp.getZ(i)).normalize(); v.lerp(o, .72); v.y *= .55; v.normalize(); N.setXYZ(i, v.x, v.y, v.z); } }
+    const fm = new T.Mesh(g, fmat); fm.castShadow = true; fm.receiveShadow = true; fm.userData.p18 = "fronds"; tree.add(fm); pickable(fm, "tree", "tree");
+  }
+  // ===== /P18 polish2 =====
   // merge indexed geometries that share position / colour / uv (and normals) into one
   function mergeIndexed(list) {
     const P = [], N = [], C = [], U = [], I = []; let o = 0;
@@ -777,10 +878,11 @@ export function create(T, host, O) {
       const ms = bcs.map((c) => std({ color: col(c), roughness: d.frost ? .5 : .12, metalness: d.frost ? 0 : .45, envMapIntensity: 1.5 }));
       const capM = std({ color: 0xd8b25a, metalness: .8, roughness: .3 });
       const byM = ms.map(() => []), capL = [], thrL = [];
-      for (let i = 0; i < 34; i++) {
-        const s = pick((x) => x.f < .92 && x.tip, .27); if (!s) break;
+      for (let i = 0; i < 42; i++) {
+        const s = pick((x) => x.f < .92 && x.tip, .24); if (!s) break;
         // each bauble hangs on a short gold thread just under a branch tip (v6.99: attached, not floating)
-        const r = lerp(.125, .085, s.f), drop = .05 + (i % 3) * .015, y = s.p.y - drop - r;
+        // (P18 polish2: real bauble sizes - about 8 to 15 cm across, a few bigger low down - they were 17 to 25 cm)
+        const r = lerp(.072, .05, s.f) * (i % 5 === 0 ? 1.25 : i % 3 === 0 ? .85 : 1), drop = .05 + (i % 3) * .015, y = s.p.y - drop - r;
         byM[i % ms.length].push({ x: s.p.x, y, z: s.p.z, s: r }); capL.push({ x: s.p.x, y: y + r * 1.02, z: s.p.z, s: r });
         thrL.push({ x: s.p.x, y: s.p.y - drop / 2 + .01, z: s.p.z, sx: 1, sz: 1, sy: drop + .02 });
       }
@@ -794,8 +896,8 @@ export function create(T, host, O) {
       const SL = [], cols = [0x1f9a5a, 0xc62b3b, 0xe2b13c, 0x1f9a5a, 0xe2b13c, 0xc62b3b];
       for (let i = 0; i < 12; i++) {
         const s = pick((x) => x.f < .86 && x.f > .04, .36); if (!s) break;
-        const sc = lerp(1.55, 1.15, s.f);
-        SL.push({ x: s.p.x * 1.02, y: s.p.y - .1 * sc, z: s.p.z * 1.02, ry: PI / 2 - s.a, rz: (i % 3 - 1) * .25, s: sc, c: cols[i % cols.length] });
+        const sc = lerp(.95, .75, s.f);   // (P18 polish2: about 15-19 cm across, was 23-31 cm)
+        SL.push({ x: s.p.x * 1.05, y: s.p.y - .1 * sc, z: s.p.z * 1.05, ry: PI / 2 - s.a, rz: (i % 3 - 1) * .25, s: sc, c: cols[i % cols.length] });
       }
       const im = inst(snakeOrnGeo(), SNAKE_M, SL, { noReceive: true });
       // (v7.02) a close-up spot on the first one (for checking the look; not one of the page's views)
@@ -806,7 +908,7 @@ export function create(T, host, O) {
     (d.orns || []).forEach((k, i) => {
       const s = pick((x) => x.f < .85 && x.f > .05, .42); if (!s) return;
       const sp = new T.Sprite(new T.SpriteMaterial({ map: ornTex(k), transparent: true, alphaTest: .05 }));
-      const sz = lerp(.36, .28, s.f); sp.scale.set(sz, sz, sz); sp.center.set(.5, .92);
+      const sz = lerp(.27, .21, s.f); sp.scale   /* (P18 polish2: was .36-.28) */.set(sz, sz, sz); sp.center.set(.5, .92);
       sp.position.copy(s.p).multiplyScalar(1.03); sp.position.y = s.p.y + .02; decoG.add(sp);
       void i;
     });
@@ -815,7 +917,7 @@ export function create(T, host, O) {
       // (P18 cabinart) the garland follows the tree's own outline (it floated in a wide hoop outside the branches), weaving
       // a little in and out of the boughs, and is a finer cord
       const radY = (y) => { let m = 0; for (const sp of spots) if (Math.abs(sp.y - y) < .16) m = Math.max(m, Math.hypot(sp.p.x, sp.p.z)); return m || .3; };
-      const pts = []; for (let i = 0; i <= 200; i++) { const t = i / 200, y = TREE.base + TREE.h - .55 - t * (TREE.h - .75), a = t * TAU * 3.4 + .8, R = radY(y) * (.93 + .05 * Math.sin(a * 4.3)); pts.push(new T.Vector3(Math.cos(a) * R, y - Math.abs(Math.sin(a * 2)) * .04, Math.sin(a) * R)); }
+      const pts = []; for (let i = 0; i <= 200; i++) { const t = i / 200, y = TREE.base + TREE.h - .55 - t * (TREE.h - .75), a = t * TAU * 3.4 + .8, R = radY(y) * (.8 + .05 * Math.sin(a * 4.3));   /* (P18 polish2: .93 -> .8, it lies in the boughs) */ pts.push(new T.Vector3(Math.cos(a) * R, y - Math.abs(Math.sin(a * 2)) * .04, Math.sin(a) * R)); }
       const tube = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 480, .011, 6, false), std({ color: 0xffcf5a, metalness: .75, roughness: .28, emissive: 0x553300, emissiveIntensity: .3 }));
       decoG.add(tube);
     } else if (d.ribbon === "red") {
@@ -829,7 +931,7 @@ export function create(T, host, O) {
       for (let r = 0; r < 5; r++) {
         const y0 = TREE.base + .62 + r * .5, R0 = rad(y0); if (!R0) continue;
         const swags = 6 - r, N = Math.round(R0 * 70);
-        for (let i = 0; i < N; i++) { const t = i / N, a = t * TAU + r * .9, sag = Math.sin((t * swags % 1) * PI), R = R0 * (.9 + sag * .07) * (1 + .02 * r); BL.push({ x: Math.cos(a) * R, y: y0 - sag * .2, z: Math.sin(a) * R, s: i % 3 ? .0145 : .02, red: i % 3 !== 0 }); }
+        for (let i = 0; i < N; i++) { const t = i / N, a = t * TAU + r * .9, sag = Math.sin((t * swags % 1) * PI), R = R0 * (.8 + sag * .07) * (1 + .02 * r);   /* (P18 polish2: .9 -> .8) */ BL.push({ x: Math.cos(a) * R, y: y0 - sag * .2, z: Math.sin(a) * R, s: i % 3 ? .0145 : .02, red: i % 3 !== 0 }); }
       }
       const im = inst(BEAD_G, BEAD_M, BL, { noCast: true });
       if (im) { const cr = col(0x9e1b32), pc = col(0xe0b04e); BL.forEach((L, i) => im.setColorAt(i, L.red ? cr : pc)); decoG.add(im); }
@@ -1444,26 +1546,79 @@ export function create(T, host, O) {
     blot(ROOM, 2.0, .55, 1.0, 1.0, .5);
   })();
   // a deep cranberry sofa facing the fire, the side table in front of it like a coffee table (v6.98 v2; baked)
+  // ===== P18 polish2: the sofa, rebuilt to match the club armchair =====
+  // Eduardo (18 Dec): the red sofa looked like a toy next to the new armchair (seat 78 cm high, slab cushions, a
+  // stretched basket-weave print, bright orange-red). Now it is built at real sizes like the armchair: seat 47 cm,
+  // arms 70 cm, back 98 cm, 2.0 x 0.92 m. A frame with a piped top seam; two crowned seat cushions and two plump back
+  // cushions, each with piped seams and a little gap between them; rolled arms with piped round fronts; turned walnut
+  // legs. The fabric is a deep cranberry chenille: a woven texture laid on in real-world size (no stretching on the
+  // long pieces) with its own bump map and a soft sheen. The cushions, throw and blanket stay, moved onto the new seat.
+  const sofaPaint = (mono) => (g, w, h) => {
+    g.fillStyle = mono ? "#808080" : "#6c1d24"; g.fillRect(0, 0, w, h); srand(mono ? 58 : 57);
+    // a fine basket weave (2 over 2), shaded thread by thread
+    for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) { const o = ((x >> 2) + (y >> 2)) % 2, v = rnd() * .06;
+      g.fillStyle = mono ? (o ? "rgba(255,255,255," + (.14 + v) + ")" : "rgba(0,0,0," + (.14 + v) + ")") : (o ? "rgba(255,190,170," + (.05 + v * .6) + ")" : "rgba(40,0,6," + (.1 + v) + ")");
+      if (o) g.fillRect(x, y + .5, 4, 3); else g.fillRect(x + .5, y, 3, 4); }
+    // chenille slubs and soft cloudy variation
+    for (let i = 0; i < 18; i++) { const x = rnd() * w, y = rnd() * h, r = 18 + rnd() * 30; for (let ox = -w; ox <= w; ox += w) for (let oy = -h; oy <= h; oy += h) { g.fillStyle = radial(g, x + ox, y + oy, r, [[0, mono ? "rgba(255,255,255,.06)" : (rnd() < .5 ? "rgba(255,170,150,.06)" : "rgba(30,0,4,.08)")], [1, "rgba(0,0,0,0)"]]); g.fillRect(x + ox - r, y + oy - r, 2 * r, 2 * r); } }
+    for (let i = 0; i < 700; i++) { g.fillStyle = mono ? "rgba(255,255,255,.22)" : "rgba(255,200,180,.07)"; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 4, 1); }
+  };
+  const SOFA_T = paint(256, 256, sofaPaint(false), { repeat: [1, 1] }), SOFA_B = paint(256, 256, sofaPaint(true), { repeat: [1, 1], linear: true });
   (function sofa() {
     const so = new T.Group(); so.position.set(1.95, 0, 1.62); so.rotation.y = PI - .2; ROOM.add(so);
-    const fab = std({ map: WEAVE, roughness: .92 }), legM = std({ color: 0x4a2a16, roughness: .6 });
-    so.add(mesh(rbox(2.1, .38, .95, .14), fab, 0, .4, 0));                                          // base
-    [-.5, .5].forEach((x) => so.add(mesh(rbox(.98, .2, .8, .1), fab, x, .68, .1)));                  // seat cushions
-    so.add(mesh(rbox(2.1, .72, .26, .13), fab, 0, .92, -.36));                                       // back
-    [-.5, .5].forEach((x) => { const c = mesh(rbox(.95, .5, .22, .11), fab, x, 1.02, -.2); c.rotation.x = -.18; so.add(c); });   // back cushions
-    [-1, 1].forEach((sd) => so.add(mesh(rbox(.26, .62, .95, .12), fab, sd * 1.06, .6, 0)));          // arms
-    [[-.95, -.38], [.95, -.38], [-.95, .38], [.95, .38]].forEach((l) => so.add(mesh(new T.CylinderGeometry(.05, .035, .22, 10), legM, l[0], .11, l[1])));
-    const p1 = mesh(rbox(.46, .4, .15, .12, 8), std({ map: FLAKEPIL, roughness: 1 }), -.72, .95, -.02); p1.rotation.set(-.2, .3, .12); so.add(p1);   // (cabin2: a snowflake cushion) (P18 cabinart: un-commented - it was never added)
+    const fabM = (c) => { const m = new T.MeshPhysicalMaterial({ map: SOFA_T, bumpMap: SOFA_B, bumpScale: .45, color: c == null ? 0xffffff : c, roughness: .86, metalness: 0, sheen: .4, sheenRoughness: .55, sheenColor: col(0xb8645c) }); m.onBeforeCompile = rimHook; return m; };
+    const fab = fabM(), pipeM = fabM(0x8a6a66), legM = std({ color: 0x4a2c18, roughness: .42 });
+    const pipe = (w, d, cr, x, y, z0, r) => { const sh = new T.Shape(), hw = w / 2 - cr, hd = d / 2 - cr; sh.absarc(hw, hd, cr, 0, PI / 2); sh.absarc(-hw, hd, cr, PI / 2, PI); sh.absarc(-hw, -hd, cr, PI, PI * 1.5); sh.absarc(hw, -hd, cr, PI * 1.5, TAU);
+      const pts = sh.getSpacedPoints(72).map((q) => new T.Vector3(q.x + x, y, z0 - q.y)); return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts, true), 110, r || .007, 6, true), pipeM, 0, 0, 0, { noCast: true }); };
+    // a cushion: a rounded box whose top (or front) puffs up in the middle
+    const cushion = (w, h, d, r, ax, amt) => { const g = rbox(w, h, d, r, 14), P = g.attributes.position;
+      for (let i = 0; i < P.count; i++) { const x = P.getX(i) / (w / 2), y = P.getY(i) / (h / 2), z = P.getZ(i) / (d / 2);
+        if (ax === "y" && y > 0) P.setY(i, P.getY(i) + amt * Math.max(0, 1 - x * x) * Math.max(0, 1 - z * z));
+        if (ax === "z" && z > 0) P.setZ(i, P.getZ(i) + amt * Math.max(0, 1 - x * x) * Math.max(0, 1 - y * y)); }
+      g.computeVertexNormals(); return g; };
+    // the frame, with a piped seam along its top
+    so.add(mesh(rbox(2.0, .27, .88, .06, 8), fab, 0, .275, 0));
+    so.add(pipe(2.0, .88, .06, 0, .408, 0));
+    // two seat cushions (a 1.5 cm gap between them), crowned, piped top and bottom
+    [-.418, .418].forEach((x) => { so.add(mesh(cushion(.82, .13, .68, .05, "y", .026), fab, x, .475, .08));
+      so.add(pipe(.82, .68, .05, x, .54, .08, .006)); so.add(pipe(.82, .68, .05, x, .412, .08, .006)); });
+    // the back frame, and two plump back cushions leaning back a little, piped round their fronts
+    so.add(mesh(rbox(2.0, .6, .2, .07, 8), fab, 0, .68, -.36));
+    [-.418, .418].forEach((x) => { const bk = new T.Group(); bk.position.set(x, .74, -.22); bk.rotation.x = -.16; so.add(bk);
+      bk.add(mesh(cushion(.82, .44, .15, .06, "z", .045), fab, 0, 0, 0));
+      const sh = pipe(.82, .44, .06, 0, 0, 0, .006); sh.rotation.x = PI / 2; sh.position.z = .075; bk.add(sh); });
+    // rolled arms: an upholstered panel, a soft scroll along the top, a piped round front
+    [-1, 1].forEach((sd) => {
+      so.add(mesh(rbox(.17, .34, .88, .05, 8), fab, sd * .915, .56, 0));
+      const roll = new T.CylinderGeometry(.095, .095, .88, 24, 1); roll.rotateX(PI / 2);   // (a flat round front, piped)
+      so.add(mesh(roll, fab, sd * .92, .69, .01));
+      const ring = mesh(new T.TorusGeometry(.092, .008, 6, 28), pipeM, sd * .92, .69, .45, { noCast: true }); so.add(ring);
+    });
+    // turned walnut legs (the armchair's)
+    { const prof = [[.0001, 0], [.022, 0], [.026, .02], [.032, .05], [.03, .09], [.038, .115], [.04, .14], [.0001, .14]].map((q) => new T.Vector2(q[0], q[1]));
+      [[-.93, .38], [.93, .38], [-.93, -.38], [.93, -.38]].forEach((l) => so.add(mesh(new T.LatheGeometry(prof, 14), legM, l[0], 0, l[1]))); }
+    // the cushions, the throw and the blanket, on the new seat
+    const p1 = mesh(rbox(.42, .38, .14, .12, 8), std({ map: FLAKEPIL, roughness: 1 }), -.62, .73, -.1); p1.rotation.set(-.22, .3, .1); so.add(p1);   // (cabin2: a snowflake cushion)
     const creamM = std({ color: 0xf2e6d0, roughness: 1 });
-    const p2 = mesh(rbox(.42, .38, .14, .12, 8), creamM, .7, .93, -.02); p2.rotation.set(-.2, -.3, -.1); so.add(p2);
-    // a plaid throw draped over the arm (it folds down over the outside of the arm)
-    { const tg = new T.PlaneGeometry(1, .9, 10, 8), P = tg.attributes.position; for (let v = 0; v < P.count; v++) { const x = P.getX(v), y = P.getY(v), u = x + .5; const ang = clamp((u - .3) / .4, 0, 1) * PI / 2; const R0 = .16; let px, py; if (u < .3) { px = -.3 + u; py = 0; } else if (u > .7) { px = R0; py = -(u - .7) - R0 * .9; } else { px = Math.sin(ang) * R0; py = -(1 - Math.cos(ang)) * R0; } P.setXYZ(v, px, py + Math.sin(y * 9 + x * 4) * .012, y); }
-      tg.computeVertexNormals(); const th = mesh(tg, std({ map: CABLE, color: 0xb9e0cf, roughness: 1, side: T.DoubleSide }), .98, .95, .05); so.add(th); }   // (cabin2: a sage cable-knit throw)
+    const p2 = mesh(rbox(.4, .36, .13, .12, 8), creamM, .6, .72, -.1); p2.rotation.set(-.22, -.3, -.08); so.add(p2);
+    // a sage cable-knit throw draped over the right arm (it folds down over the outside of the arm)
+    // (its inner end now slopes down onto the seat cushion instead of floating level with the arm)
+    { const tg = new T.PlaneGeometry(1, .56, 12, 8), P = tg.attributes.position; for (let v = 0; v < P.count; v++) { const x = P.getX(v), y = P.getY(v), u = x + .5; const ang = clamp((u - .3) / .4, 0, 1) * PI / 2; const R0 = .16; let px, py; if (u < .3) { const q = (.3 - u) / .3; px = -.3 + u; py = -.25 * Math.sin(q * PI / 2); } else if (u > .7) { px = R0; py = -(u - .7) - R0 * .9; } else { px = Math.sin(ang) * R0; py = -(1 - Math.cos(ang)) * R0; } P.setXYZ(v, px, Math.max(py, -.62) + Math.sin(y * 9 + x * 4) * .012, y); }
+      tg.computeVertexNormals(); so.add(mesh(tg, std({ map: CABLE, color: 0xb9e0cf, roughness: 1, side: T.DoubleSide }), .9, .812, .2)); }
     // (cabin2) a folded cream knitted blanket on the left seat
-    { const fb = mesh(rbox(.62, .1, .46, .045, 6), std({ map: CABLE, roughness: 1 }), -.42, .83, .12); fb.rotation.y = .12; so.add(fb); }
+    { const fb = mesh(rbox(.6, .09, .44, .04, 6), std({ map: CABLE, roughness: 1 }), -.4, .6, .14); fb.rotation.y = .12; so.add(fb); }
     bake(so);
-    blot(ROOM, 1.95, 1.62, 2.7, 1.5, .5);
+    // the fabric laid on at its real size: each vertex takes the two coordinates across its face (a box projection),
+    // so the weave is the same size on the long frame as on a cushion (rbox UVs stretch a texture over each face)
+    so.children.forEach((m) => { if (!m.isMesh || (m.material !== fab && m.material !== pipeM)) return;
+      const P = m.geometry.attributes.position, N = m.geometry.attributes.normal, U = m.geometry.attributes.uv, k = 3.2;
+      for (let i = 0; i < P.count; i++) { const ax = Math.abs(N.getX(i)), ay = Math.abs(N.getY(i)), az = Math.abs(N.getZ(i));
+        if (ax >= ay && ax >= az) U.setXY(i, P.getZ(i) * k, P.getY(i) * k); else if (ay >= az) U.setXY(i, P.getX(i) * k, P.getZ(i) * k); else U.setXY(i, P.getX(i) * k, P.getY(i) * k); }
+      U.needsUpdate = true; });
+    so.userData.p18 = "sofa";
+    blot(ROOM, 1.95, 1.62, 2.6, 1.4, .55);
   })();
+  // ===== /P18 polish2 =====
   // a floor lamp in the corner behind the tree: a glowing linen shade (emissive + soft halos, no extra light)
   (function lamp() {
     const lp = new T.Group(); lp.position.set(-4.35, 0, -3.45); ROOM.add(lp);
