@@ -57,6 +57,15 @@ const URL0 = process.argv[2] || 'http://127.0.0.1:9431/', OUT = process.argv[3] 
     g.el += elc;
     big.push({ at: Math.round((e.ts - T0) / 1000), ms: Math.round(e.dur / 1000), what: e.name, who, el: elc });
   }
+  // top-level script work (outermost FunctionCall / EvaluateScript / TimerFire / FireAnimationFrame / EventDispatch), by function
+  const topJs = {}; let endTop = 0;
+  for (const e of ev) {
+    if (!/^(FunctionCall|EvaluateScript|TimerFire|FireAnimationFrame|EventDispatch|RunMicrotasks)$/.test(e.name) || e.ts < endTop) continue;
+    endTop = e.ts + e.dur;
+    const d = (e.args && e.args.data) || {};
+    const k = e.name + ' ' + (e.name === 'FunctionCall' ? fnOf(e) : e.name === 'EvaluateScript' ? (d.url || '').replace(/^https?:\/\/[^/]+\//, '') + ':' + d.lineNumber : (d.type || ''));
+    const g = topJs[k] || (topJs[k] = { n: 0, ms: 0 }); g.n++; g.ms += e.dur / 1000;
+  }
   const tot = { style: 0, styleN: 0, layout: 0, layoutN: 0 };
   for (const b of big) { if (b.what === 'Layout') { tot.layout += b.ms; tot.layoutN++; } else { tot.style += b.ms; tot.styleN++; } }
   // (INV=1) what invalidated the document before each big style recalc (> 3,000 elements)
@@ -73,7 +82,7 @@ const URL0 = process.argv[2] || 'http://127.0.0.1:9431/', OUT = process.argv[3] 
       }
     }
   }
-  const r = { usable, totals: tot, inv: Object.entries(inv).sort((a, b) => b[1].ms - a[1].ms).slice(0, 60).map(([k, v]) => [Math.round(v.ms), v.n, k]),
+  const r = { usable, totals: tot, topJs: Object.entries(topJs).sort((a, b) => b[1].ms - a[1].ms).slice(0, 30).map(([k, v]) => [Math.round(v.ms), v.n, k]), inv: Object.entries(inv).sort((a, b) => b[1].ms - a[1].ms).slice(0, 60).map(([k, v]) => [Math.round(v.ms), v.n, k]),
     groups: Object.entries(groups).sort((a, b) => b[1].ms - a[1].ms).slice(0, 45).map(([k, v]) => [Math.round(v.ms), v.n, k]),
     biggest: big.sort((a, b) => b.ms - a.ms).slice(0, 30) };
   console.log(JSON.stringify(r, null, 0).replace(/\],\[/g, '],\n[').replace(/\},\{/g, '},\n{'));
