@@ -10,7 +10,7 @@ Writes three blocks into snakelist-synced.html (replacing them if they are alrea
   <style id="sl-fstyle-css">      the design B rules.
   <script id="sl-fstyle-js">      small group headings inside "Other filters", "Characteristics" and "Habitats".
 
-The colour of every filter option is chosen by hand in the tables below (MAP, FAM, HAB, SEC_HUE).
+The colour of every filter option is chosen by hand in the tables below (MAP, FAM, HAB, SEC_PAL).
 Run:  python3 tools/filter_style_options.py   then   python3 build-site.py
 """
 import re, sys, pathlib
@@ -136,24 +136,35 @@ CONS = {  # code: (light solid for selected fill, dark solid, text on solid ligh
 SEC_ICON = {  # P17 (16 Dec 2026): one icon set for the big filter buttons - 24x24 grid, 1.9 stroke, round caps and joins,
     # drawn as outlines (no fills) and checked enlarged (docs/evidence/filters-p17/icons-*.png). Mask images, so they take the tile's text colour.
  # cladogram: a trunk that branches into three lineages (tips as small dots)
- "family": '<path d="M12 21v-5.5M12 15.5 6 9.5M12 15.5l6-6M12 15.5V8"/><circle cx="6" cy="7.5" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="7.5" r="2"/>',
+ # P18: a real cladogram (root on the left, three tips) - the P17 "trident" read as a candelabra at 18px
+ "family": '<path d="M3 13h3M6 7v12M6 7h5M6 19h11.2M11 4v6M11 4h6.2M11 10h6.2"/><circle cx="19" cy="4" r="1.8"/><circle cx="19" cy="10" r="1.8"/><circle cx="19" cy="19" r="1.8"/>',
  "location": '<path d="M12 21.5s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10.5" r="2.4"/>',
  "habitats": '<path d="M2.5 20.5 8.5 12l3.4 4.8M10 20.5l5-6.6 6.5 6.6M2.5 20.5h19"/><path d="M13 10.5c0-4.6 3-7.3 8-7.5 0 4.8-3 7.5-8 7.5zM13 10.5l4-4"/>',
  "traits": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="M12 7.8c-1.4 1.2-1.4 7.2 0 8.4 1.4-1.2 1.4-7.2 0-8.4z"/>',
- "venom": '<path d="M3.5 4.5h17M6 4.5c.4 3.6 1.6 6.4 3.4 8.6.6-2.9.8-5.8.6-8.6M18 4.5c-.4 3.6-1.6 6.4-3.4 8.6-.6-2.9-.8-5.8-.6-8.6"/><path d="M12 14.8c-1.3 1.6-2.1 2.8-2.1 3.8a2.1 2.1 0 0 0 4.2 0c0-1-.8-2.2-2.1-3.8z"/>',
+ # P18: a curved upper jaw, two curved fangs and one drop (the P17 straight bar + drips read as a comb)
+ "venom": '<path d="M4 4.5c2.4 1.9 5 2.8 8 2.8s5.6-.9 8-2.8"/><path d="M7.5 6.4c.2 2.9.9 5.3 2 7.3.6-2 .9-4.2.9-6.5M16.5 6.4c-.2 2.9-.9 5.3-2 7.3-.6-2-.9-4.2-.9-6.5"/><path d="M14.5 16c-1.1 1.4-1.8 2.4-1.8 3.3a1.8 1.8 0 0 0 3.6 0c0-.9-.7-1.9-1.8-3.3z"/>',
  "danger": '<path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.2v.01"/>',
  "repro": '<path d="M12 3c3.8 0 6.8 5.6 6.8 10.4a6.8 6.8 0 0 1-13.6 0C5.2 8.6 8.2 3 12 3z"/><path d="M7.4 12.4l2.3 1.9 2.3-2.5 2.3 2.5 2.3-1.9"/>',
  "other": '<path d="M4 6.5h8.5M16.5 6.5H20M4 12h2.5M10.5 12H20M4 17.5h10M18 17.5h2"/><circle cx="14.5" cy="6.5" r="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="16" cy="17.5" r="2"/>',
  "cons": '<path d="M12 2.8 19.5 6v5.4c0 4.6-3.2 8.4-7.5 9.8-4.3-1.4-7.5-5.2-7.5-9.8V6z"/><path d="M8.3 15.7c0-4.6 2.8-7.2 7.4-7.4 0 4.7-2.8 7.4-7.4 7.4zM8.3 15.7l3.7-3.7"/>',
  "mine": '<path d="M6.5 3.5h11a1 1 0 0 1 1 1v16.5l-6.5-4.4-6.5 4.4V4.5a1 1 0 0 1 1-1z"/>',
 }
-SEC_HUE = {  # section -> colour for its button tint, icon tile, open state and "N selected" badge
-    # P17: ten distinct colours in one family (no two neighbours alike, no two sections the same - before, Characteristics
-    # and Danger were both coral, Venom and Conservation both rose)
-    "family": "olive", "location": "ocean", "habitats": "green",
-    "traits": "teal", "venom": "rose", "danger": "coral",
-    "repro": "gold", "other": "slate", "cons": "emerald",
-    "mine": "purple",
+
+
+# P18 (18 Dec 2026, docs/quality/filters2-p18.md): Eduardo: "The bright yellow-green icon looks too neon... Use the real SnakeList
+# palette". The big buttons now take their own calm, earthy colours (not the vivid chip palette PAL): (light = deep colour for the
+# line icon / badge / open border, dark = soft pastel for the same on the dark surface). Distinct from each other, none saturated.
+SEC_PAL = {
+    "family": ("#2e5f43", "#a6cdb2"),    # forest
+    "location": ("#3a5f86", "#a9c1de"),  # dusk blue
+    "habitats": ("#5d6b2c", "#c6cf98"),  # moss
+    "traits": ("#2f6c70", "#9ccbcb"),    # deep teal
+    "venom": ("#7d3a5a", "#dcaac2"),     # plum
+    "danger": ("#a04a2c", "#e2b3a1"),    # terracotta
+    "repro": ("#87631c", "#d8c294"),     # ochre
+    "other": ("#545e69", "#c3c9d0"),     # slate
+    "cons": ("#17704f", "#93d3b4"),      # emerald
+    "mine": ("#5e4b82", "#c5b8de"),      # heather
 }
 
 
@@ -189,8 +200,8 @@ def build_css():
     for h, ids in groups.items():
         sels = ", ".join('.chip[data-habitat="%d"], .chip[data-of="%d"]' % (x, x) for x in ids)
         w("%s #habitat-chips :is(%s) { --vl: var(--hl-%s); --vd: var(--hd-%s); }" % (P, sels, h, h))
-    for sec, h in SEC_HUE.items():
-        w('%s #fsecs .fsec[data-sec="%s"] { --sl: var(--hl-%s); --sd: var(--hd-%s); }' % (P, sec, h, h))
+    for sec, (l, d) in SEC_PAL.items():  # P18: calm section colours (SEC_HUE was the vivid chip palette)
+        w('%s #fsecs .fsec[data-sec="%s"] { --sl: %s; --sd: %s; }' % (P, sec, l, d))
     for code, (l, d) in CONS.items():
         w('%s #fsecs .chip[data-cons="%s"] { --vl: %s; --vd: %s; }' % (S, code, l, d))
     # ---- mode switch: --v is the hue for this theme, --on the text on a solid fill
@@ -347,18 +358,29 @@ html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a4
 # no tick, no extra border), a short fade when a panel opens, the hover preview (#sl-fprev), the management row
 # (#sl-fmgmt: Show all sections / Hide all sections, Clear all filters) and, in the phone Filters sheet, one line under each
 # section name saying what is inside.
-P17_CSS = """/* ==== P17 big filter buttons ==== */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: color-mix(in srgb, var(--s) 7%%, var(--fs-surf)) !important;
-  border-color: color-mix(in srgb, var(--s) 28%%, var(--fs-surf)) !important; }
-@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: color-mix(in srgb, var(--s) 13%%, var(--fs-surf)) !important;
-  border-color: color-mix(in srgb, var(--s) 55%%, var(--fs-surf)) !important; } }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: var(--s) !important; }
-/* the open one: filled with its colour, the same size and weight as at rest (v7.06 made it bold, so the row moved by 1-2px) */
-html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 20%%, var(--fs-surf)) !important; border-color: var(--s) !important; }
+P17_CSS = """/* ==== P17 big filter buttons (P18, 18 Dec 2026: calm palette - docs/quality/filters2-p18.md) ==== */
+/* P18: Eduardo: "STOP USING NEON-LOOKING COLORS FOR THESE BUTTONS... Do not use a huge fluorescent icon background."
+   At rest a big button is the plain filter surface with a hairline; its colour lives in a soft tinted tile holding a deep line
+   icon (pastel line icon at night). Hover warms the border; open = a calm tint of its colour + a coloured border (same size,
+   same weight, no tick); a section with filters on keeps a coloured border + its quiet "N selected" badge. */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: var(--fs-surf) !important;
+  border-color: color-mix(in srgb, var(--s) 16%%, var(--fs-line)) !important; }
+@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: color-mix(in srgb, var(--s) 5%%, var(--fs-surf)) !important;
+  border-color: color-mix(in srgb, var(--s) 50%%, var(--fs-surf)) !important; } }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--s) 70%%, var(--fs-surf)) !important; }
+/* the open one: a calm tint of its colour, the same size and weight as at rest (v7.06 made it bold, so the row moved by 1-2px) */
+html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 14%%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--s) 65%%, var(--fs-surf)) !important; }
+html[data-sl-theme="dark"][data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 20%%, var(--fs-surf)) !important; }
 html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !important; }
-%(S)s #fsecs .fsec > summary::before { width: 28px; height: 28px; border-radius: 8px; background: var(--s) !important; box-shadow: none !important; }
-%(S)s #fsecs .fsec > summary .fsec-t::before { left: -33px; width: 18px; height: 18px; margin-top: -9px; background: var(--on) !important; }
+%(S)s #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--s) 13%%, var(--fs-surf)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 18%%, transparent) !important; }
+%(D)s #fsecs .fsec > summary::before { background: color-mix(in srgb, var(--s) 17%%, var(--fs-surf)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 22%%, transparent) !important; }
+%(S)s #fsecs > .fsec.sl-fghost > summary::before { background: color-mix(in srgb, var(--s) 22%%, var(--fs-surf)) !important; }
+%(S)s #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--s) !important; }
 %(S)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--s) !important; color: var(--on) !important; }
+%(D)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: color-mix(in srgb, var(--s) 24%%, var(--fs-surf)) !important; color: var(--s) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 40%%, transparent); }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: color-mix(in srgb, var(--s) 60%%, var(--fs-mut)); opacity: .9; }
 @keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
@@ -383,26 +405,31 @@ html[data-sl-fstyle].sl-fs-mode #fsecs > .sl-fmgmt :is(#sl-fm-clear, .sl-fm-sep)
 html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t { flex: 1 1 0; min-width: 0; }
 html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after { content: attr(data-sub); display: block; margin-top: 2px; overflow: hidden; white-space: nowrap;
   text-overflow: ellipsis; font: 500 12.5px/1.3 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fs-mut); letter-spacing: 0; }
-/* the hover preview (mouse only): built from the real buttons inside the section, under the row of big buttons */
-#sl-fprev { --p-surf: #fbfcf8; --p-ink: #18261e; --p-mut: #52604f; --p-line: #d9e2d3;
-  position: fixed; z-index: 45; left: 0; top: 0; box-sizing: border-box; width: max-content; max-width: min(460px, calc(100vw - 24px)); padding: 12px 14px 13px;
-  border-radius: 14px; background: var(--p-surf); border: 1px solid var(--p-line); border-top: 3px solid var(--c, #4a6b59); color: var(--p-ink);
-  box-shadow: 0 14px 34px -10px rgba(15,40,25,.32), 0 2px 6px rgba(15,40,25,.08); pointer-events: none;
+/* the preview (P18: a refined list - icon tile + name, then what is inside with live counts; mouse hover and keyboard focus) */
+#sl-fprev { --p-surf: #fbfcf8; --p-ink: #18261e; --p-mut: #5b6858; --p-line: #dde5d7;
+  position: fixed; z-index: 45; left: 0; top: 0; box-sizing: border-box; width: 300px; max-width: calc(100vw - 24px); padding: 12px 14px 12px;
+  border-radius: 14px; background: var(--p-surf); border: 1px solid var(--p-line); color: var(--p-ink);
+  box-shadow: 0 16px 36px -14px rgba(15,40,25,.30), 0 2px 6px rgba(15,40,25,.06); pointer-events: none;
   opacity: 0; transform: translateY(-4px); transition: opacity .14s ease, transform .14s ease; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-mut: #b6c4b9; --p-line: #3b5446; box-shadow: 0 16px 36px -10px rgba(0,0,0,.6); }
+#sl-fprev.sl-fp-2 { width: 440px; }
+html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-mut: #b6c4b9; --p-line: #36513f; box-shadow: 0 18px 38px -12px rgba(0,0,0,.6); }
 #sl-fprev[hidden] { display: none; }
 #sl-fprev.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { #sl-fprev { transition: none; transform: none; } }
-#sl-fprev .sl-fp-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 9px; }
+#sl-fprev .sl-fp-h { display: flex; align-items: center; gap: 9px; margin: 0 0 8px; padding: 0 0 9px; border-bottom: 1px solid var(--p-line); }
+#sl-fprev .sl-fp-i { width: 24px; height: 24px; border-radius: 7px; flex: none; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--c, #4a6b59) 14%%, var(--p-surf)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, #4a6b59) 20%%, transparent); }
+#sl-fprev .sl-fp-i::before { content: ""; width: 15px; height: 15px; background: var(--c, #4a6b59); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 #sl-fprev .sl-fp-t { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
-#sl-fprev .sl-fp-k { font-weight: 500; font-size: 12px; line-height: 1.2; color: var(--p-mut); margin-left: auto; }
-#sl-fprev .sl-fp-row { display: flex; flex-wrap: wrap; gap: 6px; }
-#sl-fprev .sl-fp-c { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1;
-  white-space: nowrap; background: color-mix(in srgb, var(--cc, #4a6b59) 10%%, var(--p-surf)); border: 1px solid color-mix(in srgb, var(--cc, #4a6b59) 26%%, var(--p-surf));
-  color: color-mix(in srgb, var(--cc, #4a6b59) 72%%, var(--p-ink)); }
-#sl-fprev .sl-fp-c i { width: 7px; height: 7px; border-radius: 50%%; background: var(--cc, #4a6b59); flex: none; }
-#sl-fprev .sl-fp-c b { font-weight: 500; font-size: 11.5px; color: var(--p-mut); font-variant-numeric: tabular-nums; }
-#sl-fprev .sl-fp-m { margin: 9px 0 0; font-size: 12px; line-height: 1.3; color: var(--p-mut); }
+#sl-fprev .sl-fp-k { font-weight: 500; font-size: 11.5px; line-height: 1.2; color: var(--p-mut); margin-left: auto; white-space: nowrap; }
+#sl-fprev .sl-fp-l { display: grid; grid-template-columns: 1fr; column-gap: 18px; margin: 0; padding: 0; list-style: none; }
+#sl-fprev.sl-fp-2 .sl-fp-l { grid-template-columns: 1fr 1fr; grid-auto-flow: column; }
+#sl-fprev .sl-fp-c { display: flex; align-items: center; gap: 8px; min-height: 26px; font-size: 12.5px; font-weight: 550; line-height: 1.2; min-width: 0; }
+#sl-fprev .sl-fp-c i { width: 7px; height: 7px; border-radius: 50%%; background: var(--cc, var(--c, #4a6b59)); flex: none; opacity: .85; }
+#sl-fprev .sl-fp-c span { line-height: 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+#sl-fprev .sl-fp-c b { line-height: 16px; margin-left: auto; padding-left: 6px; font-weight: 500; font-size: 11.5px; color: var(--p-mut); font-variant-numeric: tabular-nums; }
+#sl-fprev .sl-fp-m { margin: 7px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--p-line); font-size: 11.5px; line-height: 1.35; color: var(--p-mut); }
+#sl-fprev .sl-fp-m b { font-weight: 600; color: var(--p-ink); }
 """
 
 
@@ -465,36 +492,64 @@ P17_JS = r"""<script id="sl-fp17-js">
   function dark() { return D.documentElement.getAttribute("data-sl-theme") === "dark"; }
   function name(c) { var k = c.cloneNode(true); [].forEach.call(k.querySelectorAll(".chip-n, .chip-pic-btn, svg, img"), function (e) { e.remove(); });
     return k.textContent.replace(/[\u00d7\u2715\u2716]/g, "").replace(/\s+/g, " ").trim(); }
-  // what a section holds: its real buttons (not the hidden ones, not picked places), in their own colours
+  // what a section holds: its real buttons (not the hidden ones, not picked places) - P18: per section, the most useful list
+  var TYPEFAM = { Boa: "Boidae", Colubrid: "Colubridae", Elapid: "Elapidae", Python: "Pythonidae", Viper: "Viperidae" };
+  function num(c) { var n = c && c.querySelector(".chip-n"); return n ? n.textContent.trim() : ""; }
+  function val(n) { return parseInt(String(n).replace(/[^\d]/g, ""), 10) || 0; }
   function items(d) {
     var sec = d.dataset.sec, out = [], cs;
+    if (sec === "family") { // the scientific family names with their live counts: the five big ones first, then the largest others
+      var big = [], rest = [];
+      [].forEach.call(d.querySelectorAll("#type-chips .chip"), function (c) { var f = TYPEFAM[name(c)]; if (f) big.push({ t: f, n: num(c) }); });
+      [].forEach.call(d.querySelectorAll("#family-chips .chip[data-family]"), function (c) { var n = num(c); if (val(n) > 0) rest.push({ t: c.getAttribute("data-family"), n: n }); });
+      var by = function (a, b) { return val(b.n) - val(a.n); };
+      return big.sort(by).concat(rest.sort(by));
+    }
+    if (sec === "location") {
+      [].forEach.call(d.querySelectorAll("#continent-chips .chip[data-continent]"), function (c) { out.push({ t: name(c), n: num(c) }); });
+      return out.sort(function (a, b) { return val(b.n) - val(a.n); });
+    }
+    if (sec === "habitats") { // the 22 habitats and regions (the first ones are shown in the section, the rest behind "more")
+      [].forEach.call(d.querySelectorAll("#habitat-chips .hab-chip[data-habitat]"), function (c) { if (+c.getAttribute("data-habitat") >= 277) out.push({ t: name(c), n: num(c) }); });
+      if (out.length) return out;
+    }
     if (sec === "traits" && W.SL_TRAIT_LIST) {
       var L = {}; W.SL_TRAIT_LIST().forEach(function (t) { L[t.key] = t.label; });
-      TRY.forEach(function (k) { if (L[k]) out.push({ t: L[k], c: (TRAITC[k] || [])[dark() ? 1 : 0] || "", n: "" }); });
+      TRY.forEach(function (k) { if (L[k]) out.push({ t: L[k], c: /^(black|green|red)$/.test(k) ? (TRAITC[k] || [])[dark() ? 1 : 0] || "" : "", n: "" }); });
     }
     [].forEach.call(d.querySelectorAll(".chip"), function (c) {
       if (c.closest(SKIP) || c.hasAttribute("data-of")) return;
       var h = c.parentElement.closest("[hidden]"); if (h && h !== d && d.contains(h)) return;
       var t = name(c); if (!t || /^All\b/.test(t)) return;
       cs = getComputedStyle(c);
-      var n = c.querySelector(".chip-n");
-      out.push({ t: t, c: (cs.getPropertyValue("--v") || "").trim(), n: n ? n.textContent.trim() : "" });
+      out.push({ t: t, c: c.hasAttribute("data-cons") ? (cs.getPropertyValue("--v") || "").trim() : "", n: num(c) });
     });
     return out;
   }
+  var topC = null; // the countries with the most species in SnakeList (all species, worked out once)
+  function countries() {
+    if (topC) return topC; var m = {};
+    [].forEach.call(D.querySelectorAll("#grid .card[data-countries]"), function (c) { c.getAttribute("data-countries").split("|").forEach(function (k) { if (k) m[k] = (m[k] || 0) + 1; }); });
+    topC = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 4).map(function (k) { return [k, m[k]]; });
+    return topC;
+  }
   function more(d, shown, all) {
-    if (d.dataset.sec === "family") { var f = D.querySelectorAll("#family-chips .chip").length; return f ? "and all " + f + " snake families" : ""; }
-    if (d.dataset.sec === "traits") return "and many more to search - colours, patterns, body shapes";
-    if (d.dataset.sec === "location") return "and every country, state, city and smaller area";
+    var sec = d.dataset.sec;
+    if (sec === "family") return all > shown ? "and " + (all - shown) + " more snake families" : "";
+    if (sec === "traits") return "and many more to search - colours, patterns, body shapes";
+    if (sec === "location") { var c = countries(); return c.length ? "Most species: " + c.map(function (x) { return x[0] + " " + x[1].toLocaleString("en-US"); }).join(" \u00b7 ") : "and every country, state and city"; }
+    if (sec === "habitats") return all > shown ? "and " + (all - shown) + " more habitats and regions" : "";
     return all > shown ? "and " + (all - shown) + " more" : "";
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
 
-  // ---------- the hover preview ----------
+  // ---------- the preview: mouse resting on a closed big button, or keyboard focus on it ----------
+  // P18: it starts only after a REAL pointer movement onto a button (Chrome re-sends the mouse position when the layout moves
+  // under a still mouse - e.g. after "Clear all filters" - and that used to pop up the Location preview by itself)
   var fine = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)");
-  var pop = null, timer = 0, cur = null;
+  var pop = null, timer = 0, cur = null, pend = null, lx = null, ly = null;
   function hide() {
-    clearTimeout(timer); timer = 0; cur = null;
+    clearTimeout(timer); timer = 0; cur = null; pend = null;
     if (pop && !pop.hidden) { pop.classList.remove("on"); pop.hidden = true; }
   }
   function place(d) {
@@ -505,26 +560,38 @@ P17_JS = r"""<script id="sl-fp17-js">
     if (y + h > W.innerHeight - 8) { var top = fsecs.getBoundingClientRect().top - h - 8; if (top > 8) y = top; }
     pop.style.left = Math.round(x) + "px"; pop.style.top = Math.round(y) + "px";
   }
-  function show(d) {
+  function show(d, kb) {
     if (!pop) { pop = D.createElement("div"); pop.id = "sl-fprev"; pop.setAttribute("aria-hidden", "true"); pop.hidden = true; D.body.appendChild(pop); }
-    var all = items(d), list = all.slice(0, 7), cs = getComputedStyle(d);
+    var all = items(d), list = all.slice(0, 8), cs = getComputedStyle(d), m = more(d, list.length, all.length);
     var t = (d.querySelector(".fsec-t") || {}).textContent || "";
     pop.style.setProperty("--c", (cs.getPropertyValue("--s") || "").trim() || "#4a6b59");
-    pop.innerHTML = '<div class="sl-fp-h"><span class="sl-fp-t">' + esc(t) + '</span><span class="sl-fp-k">Click to open</span></div>' +
-      '<div class="sl-fp-row">' + list.map(function (x) { return '<span class="sl-fp-c"' + (x.c ? ' style="--cc:' + esc(x.c) + '"' : "") + "><i></i>" + esc(x.t) + (x.n ? " <b>" + esc(x.n) + "</b>" : "") + "</span>"; }).join("") + "</div>" +
-      (more(d, list.length, all.length) ? '<p class="sl-fp-m">' + esc(more(d, list.length, all.length)) + "</p>" : "");
+    pop.style.setProperty("--ico", (cs.getPropertyValue("--fs-ico") || "").trim() || "none");
+    pop.classList.toggle("sl-fp-2", list.length > 4);
+    pop.innerHTML = '<div class="sl-fp-h"><span class="sl-fp-i"></span><span class="sl-fp-t">' + esc(t) + '</span><span class="sl-fp-k">' + (kb ? "Enter to open" : "Click to open") + "</span></div>" +
+      '<ul class="sl-fp-l"' + (list.length > 4 ? ' style="grid-template-rows:repeat(' + Math.ceil(list.length / 2) + ',auto)"' : "") + ">" + list.map(function (x) { return '<li class="sl-fp-c"' + (x.c ? ' style="--cc:' + esc(x.c) + '"' : "") + "><i></i><span>" + esc(x.t) + "</span>" + (x.n ? "<b>" + esc(x.n) + "</b>" : "") + "</li>"; }).join("") + "</ul>" +
+      (m ? '<p class="sl-fp-m">' + esc(m) + "</p>" : "");
     pop.hidden = false; place(d); cur = d;
     requestAnimationFrame(function () { if (cur === d) pop.classList.add("on"); });
   }
-  function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
-  fsecs.addEventListener("mouseover", function (e) {
-    if (!fine || !fine.matches || sheet()) return;
-    var d = target(e); if (!d || d === cur) return;
+  function arm(d, ms, still, kb) {
     hide();
-    if (d.open || d.classList.contains("sl-fghost") || !d.dataset.sec) return;
-    timer = setTimeout(function () { if (d.matches(":hover") && !d.open && !sheet()) show(d); }, 420);
+    if (d.open || d.classList.contains("sl-fghost") || !d.dataset.sec || sheet()) return;
+    pend = d; timer = setTimeout(function () { pend = null; timer = 0; if (still() && !d.open && !sheet()) show(d, kb); }, ms);
+  }
+  function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
+  D.addEventListener("mousemove", function (e) {
+    var moved = e.clientX !== lx || e.clientY !== ly; lx = e.clientX; ly = e.clientY;
+    if (!moved || !fine || !fine.matches || sheet()) return;
+    var d = target(e); if (!d || d === cur || d === pend) return;
+    arm(d, 420, function () { return d.matches(":hover"); }, false);
+  }, { passive: true });
+  fsecs.addEventListener("mouseout", function (e) { var d = target(e); if (!d || (d !== cur && d !== pend)) return; if (e.relatedTarget && d.contains(e.relatedTarget)) return; hide(); });
+  fsecs.addEventListener("focusin", function (e) {
+    var s = e.target; if (!s.matches || !s.matches("#fsecs > .fsec > summary")) return;
+    var ok = false; try { ok = s.matches(":focus-visible"); } catch (x) {} if (!ok) return;
+    var d = s.parentNode; arm(d, 450, function () { return D.activeElement === s; }, true);
   });
-  fsecs.addEventListener("mouseout", function (e) { var d = target(e); if (!d) return; if (e.relatedTarget && d.contains(e.relatedTarget)) return; hide(); });
+  fsecs.addEventListener("focusout", function (e) { var d = target(e); if (d && (d === cur || d === pend)) hide(); });
   fsecs.addEventListener("pointerdown", hide, true);
   W.addEventListener("scroll", hide, { passive: true });
   W.addEventListener("resize", hide);

@@ -8505,6 +8505,95 @@ html.sl-fs-mode .sl-root #sl-fsheet button.gx-pickbtn { min-height: 44px; }
   .heat-panel .mx-bar + .globe-row > .globe-stage:not(.full) { border-top-left-radius: 12px; border-top-right-radius: 12px; }
 }
 </style>
+<style id="sl-present-css">
+/* P17 Presentation mode (see sl-present-early in the head): the optional things that come up by themselves stay away.
+   (The modal ones - level choice, tutorial, Christmas welcome, What's new - never open at all: their turn is closed.) */
+html.sl-present .sl-nudge, html.sl-present .keep-nudge, html.sl-present #sl-idea, html.sl-present .sl-tour-tip,
+html.sl-present .sl-coach-tip, html.sl-present .sl-ev-toast, html.sl-present #sl-welcome, html.sl-present .xm-pt,
+html.sl-present .xm-pt-ring, html.sl-present #xm-welcome, html.sl-present #sl-fest-banner, html.sl-present #slp-card { display: none !important; }
+/* the small pill at the very top of the page (it scrolls away with it, so it never sits over the content): says the mode is on,
+   Exit turns it off, x puts the pill away for this visit (Settings still has the switch) */
+.sl-pres-pill { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); z-index: 2147482000; display: inline-flex; align-items: center; gap: 2px;
+  height: 22px; padding: 0 2px 0 9px; border-radius: 11px; background: rgba(10, 26, 17, .72); color: #d6ecd2; font: 500 11.5px/1 'Inter', system-ui, sans-serif;
+  letter-spacing: .01em; white-space: nowrap; box-shadow: 0 1px 6px rgba(0, 0, 0, .25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: .55; transition: opacity .2s; }
+.sl-pres-pill:hover, .sl-pres-pill:focus-within { opacity: 1; }
+.sl-pres-pill .sl-pres-dot { width: 6px; height: 6px; border-radius: 50%; background: #8fd46c; margin-right: 6px; flex: none; }
+.sl-pres-pill button { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; height: 18px; padding: 0 8px; border-radius: 9px;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.sl-pres-pill .sl-pres-exit { color: #0e2f1e; background: #8fd46c; font-weight: 600; margin-left: 6px; }
+.sl-pres-pill .sl-pres-exit:hover { background: #a5e486; }
+.sl-pres-pill .sl-pres-hide { width: 18px; padding: 0; font-size: 14px; }
+.sl-pres-pill .sl-pres-hide:hover { background: rgba(255, 255, 255, .12); }
+.sl-pres-pill button:focus-visible { outline: 2px solid #c9f0b6; outline-offset: 1px; }
+@media print { .sl-pres-pill { display: none !important; } }
+</style>
+<style id="sl-classvideo-css">
+/* VID-POMPOM (P17): the class video player - only ever built when CLASS_VIDEO.enabled (see sl-classvideo-js) */
+.sl-cv-hit { fill: transparent; pointer-events: all; cursor: pointer; }
+.sl-cv-hit.sl-cv-dbg { stroke: #ff2bd6; stroke-width: .9; fill: rgba(255, 43, 214, .18); }
+.sl-cv-key { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; padding: 0; margin: 0; border: 0; overflow: hidden; clip-path: inset(50%);
+  background: transparent; color: transparent; z-index: 2147482500; }
+.sl-cv-key:focus { clip-path: none; width: var(--sz, 28px); height: var(--sz, 28px); border-radius: 50%; outline: 3px solid #ffd76a; outline-offset: 0; box-shadow: 0 0 0 6px rgba(0, 0, 0, .35); }
+.sl-cv { position: fixed; inset: 0; z-index: 2147483600; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+  font-family: 'Inter', system-ui, sans-serif; color: #e6f2e2; overscroll-behavior: contain; }
+.sl-cv[hidden] { display: none; }
+.sl-cv-bd { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(18, 48, 30, .94), rgba(4, 12, 8, .97) 70%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sl-cv-box { position: relative; width: min(100%, calc((100vh - 170px) * 16 / 9), 1280px); display: flex; flex-direction: column; gap: 12px; }
+.sl-cv-top { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.sl-cv-brand { display: inline-flex; align-items: baseline; font: 600 26px/1 'SL Mark', 'EB Garamond', serif; color: #9fe08a; letter-spacing: .01em; white-space: nowrap; }
+.sl-cv-brand svg { height: .79em; width: auto; overflow: visible; margin-right: 1px; }
+.sl-cv-brand em { font-style: normal; font-weight: 500; }
+.sl-cv-t { flex: 1 1 auto; min-width: 0; font-size: 13px; color: #a9c9a4; letter-spacing: .08em; text-transform: uppercase; padding-left: 12px; border-left: 1px solid rgba(169, 201, 164, .3); }
+.sl-cv-btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; font: 600 14px/1 'Inter', system-ui, sans-serif; color: #e6f2e2; background: transparent; border-radius: 10px; }
+.sl-cv-btn svg { width: 20px; height: 20px; flex: none; }
+.sl-cv-btn:focus-visible { outline: 3px solid #c9f0b6; outline-offset: 2px; }
+.sl-cv-x { width: 40px; height: 40px; background: rgba(255, 255, 255, .08); }
+.sl-cv-x:hover { background: rgba(255, 255, 255, .16); }
+.sl-cv-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(159, 224, 138, .16); }
+.sl-cv-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+.sl-cv-player { display: flex; flex-direction: column; gap: 8px; }
+.sl-cv-player:fullscreen { position: relative; width: 100vw; height: 100vh; gap: 0; background: #000; }
+.sl-cv-player:fullscreen .sl-cv-stage { flex: 1 1 auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+.sl-cv-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 64px; padding: 0 28px 0 22px; border-radius: 32px; font-size: 17px;
+  background: #8fd46c; color: #0e2f1e; box-shadow: 0 10px 34px rgba(0, 0, 0, .45); }
+.sl-cv-big svg { width: 26px; height: 26px; }
+.sl-cv-big:hover { background: #a5e486; }
+.sl-cv-big[hidden], .sl-cv-end[hidden] { display: none; }
+.sl-cv-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(5, 16, 10, .82); text-align: center; padding: 20px; }
+.sl-cv-end p { margin: 0; font: 600 clamp(20px, 3vw, 30px)/1.2 'EB Garamond', serif; color: #e6f2e2; }
+.sl-cv-end-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.sl-cv-ret { height: 52px; padding: 0 26px; border-radius: 26px; font-size: 16px; background: #8fd46c; color: #0e2f1e; }
+.sl-cv-ret:hover { background: #a5e486; }
+.sl-cv-again { height: 52px; padding: 0 22px; border-radius: 26px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(230, 242, 226, .28); }
+.sl-cv-again:hover { background: rgba(255, 255, 255, .18); }
+.sl-cv-bar { display: flex; align-items: center; gap: 6px; padding: 4px 2px 0; }
+.sl-cv-bar .sl-cv-btn { width: 40px; height: 40px; }
+.sl-cv-bar .sl-cv-btn:hover { background: rgba(255, 255, 255, .1); }
+.sl-cv-time { font: 500 12.5px/1 'Inter', system-ui, sans-serif; color: #b9d4b4; font-variant-numeric: tabular-nums; min-width: 86px; text-align: center; }
+.sl-cv-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #8fd46c var(--p, 0%), rgba(255, 255, 255, .2) var(--p, 0%)); cursor: pointer; margin: 0; }
+.sl-cv-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #e6f2e2; border: 0; }
+.sl-cv-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #e6f2e2; border: 0; }
+.sl-cv-range:focus-visible { outline: 3px solid #c9f0b6; outline-offset: 4px; }
+.sl-cv-seek { flex: 1 1 auto; min-width: 60px; }
+.sl-cv-vol { width: 92px; flex: none; }
+.sl-cv-player:fullscreen .sl-cv-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); transition: opacity .3s; }
+.sl-cv-player:fullscreen.sl-cv-idle .sl-cv-bar { opacity: 0; }
+.sl-cv-player:fullscreen.sl-cv-idle { cursor: none; }
+@media (max-width: 600px) {
+  .sl-cv { padding: 12px; }
+  .sl-cv-box { width: 100%; }
+  .sl-cv-brand { font-size: 22px; }
+  .sl-cv-t { font-size: 11.5px; padding-left: 10px; }
+  .sl-cv-vol { display: none; }
+  .sl-cv-time { min-width: 0; font-size: 11.5px; }
+  .sl-cv-big { height: 56px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sl-cv-player:fullscreen .sl-cv-bar { transition: none; } }
+</style>
+<style id="sl-p17fix-css">
+/* P17 rehearsal fixes (17 Dec 2026): in Presentation mode the floating Bookmarks button stays away (it covered card buttons) */
+html.sl-present #bm-corner { display: none !important; }
+</style>
 <style id="sl-fstyle-css">
 /* ==== v7.05 FILTER DESIGN B "MODERN WILDLIFE" (everyone's filter look since 13 Dec 2026) ====================
    Generated by tools/filter_style_options.py (edit that, then run it). Every rule is scoped by html[data-sl-fstyle],
@@ -8579,16 +8668,16 @@ html[data-sl-fstyle="b"] #habitat-chips :is(.chip[data-habitat="285"], .chip[dat
 html[data-sl-fstyle="b"] #habitat-chips :is(.chip[data-habitat="286"], .chip[data-of="286"], .chip[data-habitat="293"], .chip[data-of="293"]) { --vl: var(--hl-sky); --vd: var(--hd-sky); }
 html[data-sl-fstyle="b"] #habitat-chips :is(.chip[data-habitat="287"], .chip[data-of="287"]) { --vl: var(--hl-purple); --vd: var(--hd-purple); }
 html[data-sl-fstyle="b"] #habitat-chips :is(.chip[data-habitat="289"], .chip[data-of="289"], .chip[data-habitat="292"], .chip[data-of="292"], .chip[data-habitat="298"], .chip[data-of="298"]) { --vl: var(--hl-rose); --vd: var(--hd-rose); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="family"] { --sl: var(--hl-olive); --sd: var(--hd-olive); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="location"] { --sl: var(--hl-ocean); --sd: var(--hd-ocean); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="habitats"] { --sl: var(--hl-green); --sd: var(--hd-green); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="traits"] { --sl: var(--hl-teal); --sd: var(--hd-teal); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="venom"] { --sl: var(--hl-rose); --sd: var(--hd-rose); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="danger"] { --sl: var(--hl-coral); --sd: var(--hd-coral); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="repro"] { --sl: var(--hl-gold); --sd: var(--hd-gold); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="other"] { --sl: var(--hl-slate); --sd: var(--hd-slate); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="cons"] { --sl: var(--hl-emerald); --sd: var(--hd-emerald); }
-html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="mine"] { --sl: var(--hl-purple); --sd: var(--hd-purple); }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="family"] { --sl: #2e5f43; --sd: #a6cdb2; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="location"] { --sl: #3a5f86; --sd: #a9c1de; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="habitats"] { --sl: #5d6b2c; --sd: #c6cf98; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="traits"] { --sl: #2f6c70; --sd: #9ccbcb; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="venom"] { --sl: #7d3a5a; --sd: #dcaac2; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="danger"] { --sl: #a04a2c; --sd: #e2b3a1; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="repro"] { --sl: #87631c; --sd: #d8c294; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="other"] { --sl: #545e69; --sd: #c3c9d0; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="cons"] { --sl: #17704f; --sd: #93d3b4; }
+html[data-sl-fstyle="b"] #fsecs .fsec[data-sec="mine"] { --sl: #5e4b82; --sd: #c5b8de; }
 html[data-sl-fstyle] #fsecs .chip[data-cons="LC"] { --vl: #2e7d32; --vd: #7fd38a; }
 html[data-sl-fstyle] #fsecs .chip[data-cons="NT"] { --vl: #5f7a00; --vd: #c8de5a; }
 html[data-sl-fstyle] #fsecs .chip[data-cons="VU"] { --vl: #8a6d00; --vd: #f2d43a; }
@@ -8696,11 +8785,11 @@ html[data-sl-fstyle] #fsecs .ml-tools button { min-height: 34px !important; padd
 html[data-sl-fstyle] #fsecs .ml-tools button[aria-pressed="true"] { background: color-mix(in srgb, var(--s) 14%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--s) 55%, var(--fs-surf)) !important; }
 html[data-sl-fstyle] #fsecs .ml-tools button:focus-visible { outline: 2.5px solid var(--fs-focus) !important; outline-offset: 2px !important; }
 
-html[data-sl-fstyle] #fsecs .fsec[data-sec="family"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-5.5M12 15.5 6 9.5M12 15.5l6-6M12 15.5V8'/%3E%3Ccircle cx='6' cy='7.5' r='2'/%3E%3Ccircle cx='12' cy='6' r='2'/%3E%3Ccircle cx='18' cy='7.5' r='2'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="family"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13h3M6 7v12M6 7h5M6 19h11.2M11 4v6M11 4h6.2M11 10h6.2'/%3E%3Ccircle cx='19' cy='4' r='1.8'/%3E%3Ccircle cx='19' cy='10' r='1.8'/%3E%3Ccircle cx='19' cy='19' r='1.8'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="location"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21.5s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10.5' r='2.4'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="habitats"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 20.5 8.5 12l3.4 4.8M10 20.5l5-6.6 6.5 6.6M2.5 20.5h19'/%3E%3Cpath d='M13 10.5c0-4.6 3-7.3 8-7.5 0 4.8-3 7.5-8 7.5zM13 10.5l4-4'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="traits"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Cpath d='M12 7.8c-1.4 1.2-1.4 7.2 0 8.4 1.4-1.2 1.4-7.2 0-8.4z'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="venom"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 4.5h17M6 4.5c.4 3.6 1.6 6.4 3.4 8.6.6-2.9.8-5.8.6-8.6M18 4.5c-.4 3.6-1.6 6.4-3.4 8.6-.6-2.9-.8-5.8-.6-8.6'/%3E%3Cpath d='M12 14.8c-1.3 1.6-2.1 2.8-2.1 3.8a2.1 2.1 0 0 0 4.2 0c0-1-.8-2.2-2.1-3.8z'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="venom"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.5c2.4 1.9 5 2.8 8 2.8s5.6-.9 8-2.8'/%3E%3Cpath d='M7.5 6.4c.2 2.9.9 5.3 2 7.3.6-2 .9-4.2.9-6.5M16.5 6.4c-.2 2.9-.9 5.3-2 7.3-.6-2-.9-4.2-.9-6.5'/%3E%3Cpath d='M14.5 16c-1.1 1.4-1.8 2.4-1.8 3.3a1.8 1.8 0 0 0 3.6 0c0-.9-.7-1.9-1.8-3.3z'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="danger"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9.5v4.5M12 17.2v.01'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="repro"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3.8 0 6.8 5.6 6.8 10.4a6.8 6.8 0 0 1-13.6 0C5.2 8.6 8.2 3 12 3z'/%3E%3Cpath d='M7.4 12.4l2.3 1.9 2.3-2.5 2.3 2.5 2.3-1.9'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="other"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h8.5M16.5 6.5H20M4 12h2.5M10.5 12H20M4 17.5h10M18 17.5h2'/%3E%3Ccircle cx='14.5' cy='6.5' r='2'/%3E%3Ccircle cx='8.5' cy='12' r='2'/%3E%3Ccircle cx='16' cy='17.5' r='2'/%3E%3C/svg%3E"); }
@@ -8730,18 +8819,29 @@ html[data-sl-fstyle] .fbar-pill { border-radius: 10px !important; min-height: 34
 html[data-sl-fstyle="b"] .fbar-pill { border-radius: 999px !important; --fs-pill-bg: #e6eefc; --fs-pill-line: #a9c2ee; --fs-pill-ink: #173f80; }
 html[data-sl-theme="dark"][data-sl-fstyle="b"] .fbar-pill { --fs-pill-bg: #1c2a40; --fs-pill-line: #3d5a8a; --fs-pill-ink: #d3e2ff; }
 
-/* ==== P17 big filter buttons ==== */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: color-mix(in srgb, var(--s) 7%, var(--fs-surf)) !important;
-  border-color: color-mix(in srgb, var(--s) 28%, var(--fs-surf)) !important; }
-@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: color-mix(in srgb, var(--s) 13%, var(--fs-surf)) !important;
-  border-color: color-mix(in srgb, var(--s) 55%, var(--fs-surf)) !important; } }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: var(--s) !important; }
-/* the open one: filled with its colour, the same size and weight as at rest (v7.06 made it bold, so the row moved by 1-2px) */
-html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 20%, var(--fs-surf)) !important; border-color: var(--s) !important; }
+/* ==== P17 big filter buttons (P18, 18 Dec 2026: calm palette - docs/quality/filters2-p18.md) ==== */
+/* P18: Eduardo: "STOP USING NEON-LOOKING COLORS FOR THESE BUTTONS... Do not use a huge fluorescent icon background."
+   At rest a big button is the plain filter surface with a hairline; its colour lives in a soft tinted tile holding a deep line
+   icon (pastel line icon at night). Hover warms the border; open = a calm tint of its colour + a coloured border (same size,
+   same weight, no tick); a section with filters on keeps a coloured border + its quiet "N selected" badge. */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: var(--fs-surf) !important;
+  border-color: color-mix(in srgb, var(--s) 16%, var(--fs-line)) !important; }
+@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: color-mix(in srgb, var(--s) 5%, var(--fs-surf)) !important;
+  border-color: color-mix(in srgb, var(--s) 50%, var(--fs-surf)) !important; } }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--s) 70%, var(--fs-surf)) !important; }
+/* the open one: a calm tint of its colour, the same size and weight as at rest (v7.06 made it bold, so the row moved by 1-2px) */
+html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 14%, var(--fs-surf)) !important; border-color: color-mix(in srgb, var(--s) 65%, var(--fs-surf)) !important; }
+html[data-sl-theme="dark"][data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: color-mix(in srgb, var(--s) 20%, var(--fs-surf)) !important; }
 html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !important; }
-html[data-sl-fstyle] #fsecs .fsec > summary::before { width: 28px; height: 28px; border-radius: 8px; background: var(--s) !important; box-shadow: none !important; }
-html[data-sl-fstyle] #fsecs .fsec > summary .fsec-t::before { left: -33px; width: 18px; height: 18px; margin-top: -9px; background: var(--on) !important; }
+html[data-sl-fstyle] #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--s) 13%, var(--fs-surf)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 18%, transparent) !important; }
+html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .fsec > summary::before { background: color-mix(in srgb, var(--s) 17%, var(--fs-surf)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 22%, transparent) !important; }
+html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary::before { background: color-mix(in srgb, var(--s) 22%, var(--fs-surf)) !important; }
+html[data-sl-fstyle] #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--s) !important; }
 html[data-sl-fstyle] #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--s) !important; color: var(--on) !important; }
+html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .fsec > summary .fsec-n:not([hidden]) { background: color-mix(in srgb, var(--s) 24%, var(--fs-surf)) !important; color: var(--s) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 40%, transparent); }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: color-mix(in srgb, var(--s) 60%, var(--fs-mut)); opacity: .9; }
 @keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
@@ -8766,116 +8866,32 @@ html[data-sl-fstyle].sl-fs-mode #fsecs > .sl-fmgmt :is(#sl-fm-clear, .sl-fm-sep)
 html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t { flex: 1 1 0; min-width: 0; }
 html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after { content: attr(data-sub); display: block; margin-top: 2px; overflow: hidden; white-space: nowrap;
   text-overflow: ellipsis; font: 500 12.5px/1.3 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fs-mut); letter-spacing: 0; }
-/* the hover preview (mouse only): built from the real buttons inside the section, under the row of big buttons */
-#sl-fprev { --p-surf: #fbfcf8; --p-ink: #18261e; --p-mut: #52604f; --p-line: #d9e2d3;
-  position: fixed; z-index: 45; left: 0; top: 0; box-sizing: border-box; width: max-content; max-width: min(460px, calc(100vw - 24px)); padding: 12px 14px 13px;
-  border-radius: 14px; background: var(--p-surf); border: 1px solid var(--p-line); border-top: 3px solid var(--c, #4a6b59); color: var(--p-ink);
-  box-shadow: 0 14px 34px -10px rgba(15,40,25,.32), 0 2px 6px rgba(15,40,25,.08); pointer-events: none;
+/* the preview (P18: a refined list - icon tile + name, then what is inside with live counts; mouse hover and keyboard focus) */
+#sl-fprev { --p-surf: #fbfcf8; --p-ink: #18261e; --p-mut: #5b6858; --p-line: #dde5d7;
+  position: fixed; z-index: 45; left: 0; top: 0; box-sizing: border-box; width: 300px; max-width: calc(100vw - 24px); padding: 12px 14px 12px;
+  border-radius: 14px; background: var(--p-surf); border: 1px solid var(--p-line); color: var(--p-ink);
+  box-shadow: 0 16px 36px -14px rgba(15,40,25,.30), 0 2px 6px rgba(15,40,25,.06); pointer-events: none;
   opacity: 0; transform: translateY(-4px); transition: opacity .14s ease, transform .14s ease; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-mut: #b6c4b9; --p-line: #3b5446; box-shadow: 0 16px 36px -10px rgba(0,0,0,.6); }
+#sl-fprev.sl-fp-2 { width: 440px; }
+html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-mut: #b6c4b9; --p-line: #36513f; box-shadow: 0 18px 38px -12px rgba(0,0,0,.6); }
 #sl-fprev[hidden] { display: none; }
 #sl-fprev.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { #sl-fprev { transition: none; transform: none; } }
-#sl-fprev .sl-fp-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 9px; }
+#sl-fprev .sl-fp-h { display: flex; align-items: center; gap: 9px; margin: 0 0 8px; padding: 0 0 9px; border-bottom: 1px solid var(--p-line); }
+#sl-fprev .sl-fp-i { width: 24px; height: 24px; border-radius: 7px; flex: none; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--c, #4a6b59) 14%, var(--p-surf)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, #4a6b59) 20%, transparent); }
+#sl-fprev .sl-fp-i::before { content: ""; width: 15px; height: 15px; background: var(--c, #4a6b59); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 #sl-fprev .sl-fp-t { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
-#sl-fprev .sl-fp-k { font-weight: 500; font-size: 12px; line-height: 1.2; color: var(--p-mut); margin-left: auto; }
-#sl-fprev .sl-fp-row { display: flex; flex-wrap: wrap; gap: 6px; }
-#sl-fprev .sl-fp-c { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1;
-  white-space: nowrap; background: color-mix(in srgb, var(--cc, #4a6b59) 10%, var(--p-surf)); border: 1px solid color-mix(in srgb, var(--cc, #4a6b59) 26%, var(--p-surf));
-  color: color-mix(in srgb, var(--cc, #4a6b59) 72%, var(--p-ink)); }
-#sl-fprev .sl-fp-c i { width: 7px; height: 7px; border-radius: 50%; background: var(--cc, #4a6b59); flex: none; }
-#sl-fprev .sl-fp-c b { font-weight: 500; font-size: 11.5px; color: var(--p-mut); font-variant-numeric: tabular-nums; }
-#sl-fprev .sl-fp-m { margin: 9px 0 0; font-size: 12px; line-height: 1.3; color: var(--p-mut); }
+#sl-fprev .sl-fp-k { font-weight: 500; font-size: 11.5px; line-height: 1.2; color: var(--p-mut); margin-left: auto; white-space: nowrap; }
+#sl-fprev .sl-fp-l { display: grid; grid-template-columns: 1fr; column-gap: 18px; margin: 0; padding: 0; list-style: none; }
+#sl-fprev.sl-fp-2 .sl-fp-l { grid-template-columns: 1fr 1fr; grid-auto-flow: column; }
+#sl-fprev .sl-fp-c { display: flex; align-items: center; gap: 8px; min-height: 26px; font-size: 12.5px; font-weight: 550; line-height: 1.2; min-width: 0; }
+#sl-fprev .sl-fp-c i { width: 7px; height: 7px; border-radius: 50%; background: var(--cc, var(--c, #4a6b59)); flex: none; opacity: .85; }
+#sl-fprev .sl-fp-c span { line-height: 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+#sl-fprev .sl-fp-c b { line-height: 16px; margin-left: auto; padding-left: 6px; font-weight: 500; font-size: 11.5px; color: var(--p-mut); font-variant-numeric: tabular-nums; }
+#sl-fprev .sl-fp-m { margin: 7px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--p-line); font-size: 11.5px; line-height: 1.35; color: var(--p-mut); }
+#sl-fprev .sl-fp-m b { font-weight: 600; color: var(--p-ink); }
 
-</style>
-<style id="sl-present-css">
-/* P17 Presentation mode (see sl-present-early in the head): the optional things that come up by themselves stay away.
-   (The modal ones - level choice, tutorial, Christmas welcome, What's new - never open at all: their turn is closed.) */
-html.sl-present .sl-nudge, html.sl-present .keep-nudge, html.sl-present #sl-idea, html.sl-present .sl-tour-tip,
-html.sl-present .sl-coach-tip, html.sl-present .sl-ev-toast, html.sl-present #sl-welcome, html.sl-present .xm-pt,
-html.sl-present .xm-pt-ring, html.sl-present #xm-welcome, html.sl-present #sl-fest-banner, html.sl-present #slp-card { display: none !important; }
-/* the small pill at the very top of the page (it scrolls away with it, so it never sits over the content): says the mode is on,
-   Exit turns it off, x puts the pill away for this visit (Settings still has the switch) */
-.sl-pres-pill { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); z-index: 2147482000; display: inline-flex; align-items: center; gap: 2px;
-  height: 22px; padding: 0 2px 0 9px; border-radius: 11px; background: rgba(10, 26, 17, .72); color: #d6ecd2; font: 500 11.5px/1 'Inter', system-ui, sans-serif;
-  letter-spacing: .01em; white-space: nowrap; box-shadow: 0 1px 6px rgba(0, 0, 0, .25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: .55; transition: opacity .2s; }
-.sl-pres-pill:hover, .sl-pres-pill:focus-within { opacity: 1; }
-.sl-pres-pill .sl-pres-dot { width: 6px; height: 6px; border-radius: 50%; background: #8fd46c; margin-right: 6px; flex: none; }
-.sl-pres-pill button { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; height: 18px; padding: 0 8px; border-radius: 9px;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
-.sl-pres-pill .sl-pres-exit { color: #0e2f1e; background: #8fd46c; font-weight: 600; margin-left: 6px; }
-.sl-pres-pill .sl-pres-exit:hover { background: #a5e486; }
-.sl-pres-pill .sl-pres-hide { width: 18px; padding: 0; font-size: 14px; }
-.sl-pres-pill .sl-pres-hide:hover { background: rgba(255, 255, 255, .12); }
-.sl-pres-pill button:focus-visible { outline: 2px solid #c9f0b6; outline-offset: 1px; }
-@media print { .sl-pres-pill { display: none !important; } }
-</style>
-<style id="sl-classvideo-css">
-/* VID-POMPOM (P17): the class video player - only ever built when CLASS_VIDEO.enabled (see sl-classvideo-js) */
-.sl-cv-hit { fill: transparent; pointer-events: all; cursor: pointer; }
-.sl-cv-hit.sl-cv-dbg { stroke: #ff2bd6; stroke-width: .9; fill: rgba(255, 43, 214, .18); }
-.sl-cv-key { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; padding: 0; margin: 0; border: 0; overflow: hidden; clip-path: inset(50%);
-  background: transparent; color: transparent; z-index: 2147482500; }
-.sl-cv-key:focus { clip-path: none; width: var(--sz, 28px); height: var(--sz, 28px); border-radius: 50%; outline: 3px solid #ffd76a; outline-offset: 0; box-shadow: 0 0 0 6px rgba(0, 0, 0, .35); }
-.sl-cv { position: fixed; inset: 0; z-index: 2147483600; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
-  font-family: 'Inter', system-ui, sans-serif; color: #e6f2e2; overscroll-behavior: contain; }
-.sl-cv[hidden] { display: none; }
-.sl-cv-bd { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(18, 48, 30, .94), rgba(4, 12, 8, .97) 70%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.sl-cv-box { position: relative; width: min(100%, calc((100vh - 170px) * 16 / 9), 1280px); display: flex; flex-direction: column; gap: 12px; }
-.sl-cv-top { display: flex; align-items: center; gap: 12px; min-height: 40px; }
-.sl-cv-brand { display: inline-flex; align-items: baseline; font: 600 26px/1 'SL Mark', 'EB Garamond', serif; color: #9fe08a; letter-spacing: .01em; white-space: nowrap; }
-.sl-cv-brand svg { height: .79em; width: auto; overflow: visible; margin-right: 1px; }
-.sl-cv-brand em { font-style: normal; font-weight: 500; }
-.sl-cv-t { flex: 1 1 auto; min-width: 0; font-size: 13px; color: #a9c9a4; letter-spacing: .08em; text-transform: uppercase; padding-left: 12px; border-left: 1px solid rgba(169, 201, 164, .3); }
-.sl-cv-btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; font: 600 14px/1 'Inter', system-ui, sans-serif; color: #e6f2e2; background: transparent; border-radius: 10px; }
-.sl-cv-btn svg { width: 20px; height: 20px; flex: none; }
-.sl-cv-btn:focus-visible { outline: 3px solid #c9f0b6; outline-offset: 2px; }
-.sl-cv-x { width: 40px; height: 40px; background: rgba(255, 255, 255, .08); }
-.sl-cv-x:hover { background: rgba(255, 255, 255, .16); }
-.sl-cv-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(159, 224, 138, .16); }
-.sl-cv-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
-.sl-cv-player { display: flex; flex-direction: column; gap: 8px; }
-.sl-cv-player:fullscreen { position: relative; width: 100vw; height: 100vh; gap: 0; background: #000; }
-.sl-cv-player:fullscreen .sl-cv-stage { flex: 1 1 auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
-.sl-cv-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 64px; padding: 0 28px 0 22px; border-radius: 32px; font-size: 17px;
-  background: #8fd46c; color: #0e2f1e; box-shadow: 0 10px 34px rgba(0, 0, 0, .45); }
-.sl-cv-big svg { width: 26px; height: 26px; }
-.sl-cv-big:hover { background: #a5e486; }
-.sl-cv-big[hidden], .sl-cv-end[hidden] { display: none; }
-.sl-cv-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(5, 16, 10, .82); text-align: center; padding: 20px; }
-.sl-cv-end p { margin: 0; font: 600 clamp(20px, 3vw, 30px)/1.2 'EB Garamond', serif; color: #e6f2e2; }
-.sl-cv-end-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.sl-cv-ret { height: 52px; padding: 0 26px; border-radius: 26px; font-size: 16px; background: #8fd46c; color: #0e2f1e; }
-.sl-cv-ret:hover { background: #a5e486; }
-.sl-cv-again { height: 52px; padding: 0 22px; border-radius: 26px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(230, 242, 226, .28); }
-.sl-cv-again:hover { background: rgba(255, 255, 255, .18); }
-.sl-cv-bar { display: flex; align-items: center; gap: 6px; padding: 4px 2px 0; }
-.sl-cv-bar .sl-cv-btn { width: 40px; height: 40px; }
-.sl-cv-bar .sl-cv-btn:hover { background: rgba(255, 255, 255, .1); }
-.sl-cv-time { font: 500 12.5px/1 'Inter', system-ui, sans-serif; color: #b9d4b4; font-variant-numeric: tabular-nums; min-width: 86px; text-align: center; }
-.sl-cv-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #8fd46c var(--p, 0%), rgba(255, 255, 255, .2) var(--p, 0%)); cursor: pointer; margin: 0; }
-.sl-cv-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #e6f2e2; border: 0; }
-.sl-cv-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #e6f2e2; border: 0; }
-.sl-cv-range:focus-visible { outline: 3px solid #c9f0b6; outline-offset: 4px; }
-.sl-cv-seek { flex: 1 1 auto; min-width: 60px; }
-.sl-cv-vol { width: 92px; flex: none; }
-.sl-cv-player:fullscreen .sl-cv-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); transition: opacity .3s; }
-.sl-cv-player:fullscreen.sl-cv-idle .sl-cv-bar { opacity: 0; }
-.sl-cv-player:fullscreen.sl-cv-idle { cursor: none; }
-@media (max-width: 600px) {
-  .sl-cv { padding: 12px; }
-  .sl-cv-box { width: 100%; }
-  .sl-cv-brand { font-size: 22px; }
-  .sl-cv-t { font-size: 11.5px; padding-left: 10px; }
-  .sl-cv-vol { display: none; }
-  .sl-cv-time { min-width: 0; font-size: 11.5px; }
-  .sl-cv-big { height: 56px; font-size: 16px; }
-}
-@media (prefers-reduced-motion: reduce) { .sl-cv-player:fullscreen .sl-cv-bar { transition: none; } }
-</style>
-<style id="sl-p17fix-css">
-/* P17 rehearsal fixes (17 Dec 2026): in Presentation mode the floating Bookmarks button stays away (it covered card buttons) */
-html.sl-present #bm-corner { display: none !important; }
 </style>
 </head>
 <body>
@@ -44889,189 +44905,6 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 
 
 
-<script id="sl-fstyle-js">
-// v7.05 filter design B: small group headings inside "Other filters", "Characteristics" and "Habitats".
-// Chips keep their ids, classes and handlers.
-(function () {
-  var D = document;
-  function grp(groups) {
-    var first = D.getElementById(groups[0][1][0]); var row = first && first.closest(".chip-row");
-    if (!row || row.querySelector(".slx-grp")) return;
-    groups.forEach(function (g) {
-      var box = D.createElement("div"); box.className = "slx-grp"; box.setAttribute("role", "group"); box.setAttribute("aria-label", g[0]);
-      var h = D.createElement("span"); h.className = "slx-g"; h.setAttribute("aria-hidden", "true"); h.textContent = g[0]; box.appendChild(h);
-      g[1].forEach(function (id) { var c = D.getElementById(id); if (c && c.closest(".chip-row") === row) box.appendChild(c); });
-      if (box.children.length > 1) row.appendChild(box);
-    });
-    [].slice.call(row.children).forEach(function (c) { if (!c.classList.contains("slx-grp")) row.appendChild(c); });
-  }
-  function hab() {
-    var row = D.querySelector("#habitat-chips .hab-sec > .chip-row"); if (!row || row.querySelector(".slx-hg")) return;
-    [[277, "Ecosystems"], [283, "Ground, water & people"], [288, "Regions"]].forEach(function (x) {
-      var c = row.querySelector('.chip[data-habitat="' + x[0] + '"]'); if (!c) return;
-      var h = D.createElement("span"); h.className = "slx-hg slx-g"; h.setAttribute("aria-hidden", "true"); h.textContent = x[1];
-      h.setAttribute("data-step", c.getAttribute("data-step") || "0"); row.insertBefore(h, c);
-    });
-  }
-  function run() {
-    grp([["How common", ["chip-common", "chip-uncommon", "chip-rare"]], ["Special lists", ["chip-popular", "chip-newsp", "chip-extinct"]],
-         ["Not native", ["chip-exotic", "chip-invasive"]], ["Photos", ["chip-hasphoto", "chip-nophoto"]]]);
-    grp([["Hunting", ["chip-constrictor", "chip-nonconstrictor", "chip-snakeeater"]]]); // (Venom moved to its own section in v7.06)
-    hab();
-  }
-  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", run); else run();
-  window.addEventListener("load", function () { setTimeout(run, 0); });
-})();
-</script>
-<script id="sl-fp17-js">
-// P17 (16 Dec 2026, docs/quality/filters-p17.md): the big filter buttons.
-//  - a mouse resting on a closed one shows a small preview of what is inside (#sl-fprev), built from the real buttons in
-//    that section; it sits under the row of big buttons (never over them), never takes a click, and goes when the mouse does
-//  - a click opens one panel at a time (the one open before closes) unless "Show all sections" opened them all
-//  - the management row above them: "Show all sections" / "Hide all sections" and "Clear all filters" (only when one is on)
-//  - in the phone Filters sheet each section name gets one line saying what is inside (touch screens have no hover)
-(function () {
-  var D = document, W = window, fsecs = D.getElementById("fsecs"); if (!fsecs) return;
-  var TRAITC = {"black":["#4a5568","#c8ced9"],"green":["#11793c","#74e2a0"],"red":["#b02f69","#ffa3cc"],"striped":["#8f5d00","#ffd273"],"banded":["#5a6c12","#d0e47f"],"rattle":["#bd3e2d","#ffab99"],"horned":["#6b40c2","#c7adff"],"keeled":["#0a7279","#6fdbe1"],"tree":["#11793c","#74e2a0"]}, TRY = ["black", "green", "red", "striped", "banded", "rattle", "horned", "keeled"];
-  var SKIP = "#country-chips, #place-chips, #city-chips, #gx-chips, #len-active, #trait-chips";
-  function secs() { return [].slice.call(fsecs.querySelectorAll(":scope > .fsec:not(.sl-fghost)")); }
-  function sheet() { return D.documentElement.classList.contains("sl-fs-mode"); }
-  function dark() { return D.documentElement.getAttribute("data-sl-theme") === "dark"; }
-  function name(c) { var k = c.cloneNode(true); [].forEach.call(k.querySelectorAll(".chip-n, .chip-pic-btn, svg, img"), function (e) { e.remove(); });
-    return k.textContent.replace(/[\u00d7\u2715\u2716]/g, "").replace(/\s+/g, " ").trim(); }
-  // what a section holds: its real buttons (not the hidden ones, not picked places), in their own colours
-  function items(d) {
-    var sec = d.dataset.sec, out = [], cs;
-    if (sec === "traits" && W.SL_TRAIT_LIST) {
-      var L = {}; W.SL_TRAIT_LIST().forEach(function (t) { L[t.key] = t.label; });
-      TRY.forEach(function (k) { if (L[k]) out.push({ t: L[k], c: (TRAITC[k] || [])[dark() ? 1 : 0] || "", n: "" }); });
-    }
-    [].forEach.call(d.querySelectorAll(".chip"), function (c) {
-      if (c.closest(SKIP) || c.hasAttribute("data-of")) return;
-      var h = c.parentElement.closest("[hidden]"); if (h && h !== d && d.contains(h)) return;
-      var t = name(c); if (!t || /^All\b/.test(t)) return;
-      cs = getComputedStyle(c);
-      var n = c.querySelector(".chip-n");
-      out.push({ t: t, c: (cs.getPropertyValue("--v") || "").trim(), n: n ? n.textContent.trim() : "" });
-    });
-    return out;
-  }
-  function more(d, shown, all) {
-    if (d.dataset.sec === "family") { var f = D.querySelectorAll("#family-chips .chip").length; return f ? "and all " + f + " snake families" : ""; }
-    if (d.dataset.sec === "traits") return "and many more to search - colours, patterns, body shapes";
-    if (d.dataset.sec === "location") return "and every country, state, city and smaller area";
-    return all > shown ? "and " + (all - shown) + " more" : "";
-  }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
-
-  // ---------- the hover preview ----------
-  var fine = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)");
-  var pop = null, timer = 0, cur = null;
-  function hide() {
-    clearTimeout(timer); timer = 0; cur = null;
-    if (pop && !pop.hidden) { pop.classList.remove("on"); pop.hidden = true; }
-  }
-  function place(d) {
-    var s = d.querySelector(":scope > summary"), r = s.getBoundingClientRect(), bottom = r.bottom;
-    // under the whole row of big buttons (closed ones and the copies of open ones), so it never covers one
-    [].forEach.call(fsecs.querySelectorAll(":scope > .fsec:not([open]), :scope > .sl-fghost"), function (e) { var b = e.getBoundingClientRect(); if (b.height && b.bottom > bottom) bottom = b.bottom; });
-    var w = pop.offsetWidth, h = pop.offsetHeight, x = Math.max(12, Math.min(r.left, W.innerWidth - w - 12)), y = bottom + 8;
-    if (y + h > W.innerHeight - 8) { var top = fsecs.getBoundingClientRect().top - h - 8; if (top > 8) y = top; }
-    pop.style.left = Math.round(x) + "px"; pop.style.top = Math.round(y) + "px";
-  }
-  function show(d) {
-    if (!pop) { pop = D.createElement("div"); pop.id = "sl-fprev"; pop.setAttribute("aria-hidden", "true"); pop.hidden = true; D.body.appendChild(pop); }
-    var all = items(d), list = all.slice(0, 7), cs = getComputedStyle(d);
-    var t = (d.querySelector(".fsec-t") || {}).textContent || "";
-    pop.style.setProperty("--c", (cs.getPropertyValue("--s") || "").trim() || "#4a6b59");
-    pop.innerHTML = '<div class="sl-fp-h"><span class="sl-fp-t">' + esc(t) + '</span><span class="sl-fp-k">Click to open</span></div>' +
-      '<div class="sl-fp-row">' + list.map(function (x) { return '<span class="sl-fp-c"' + (x.c ? ' style="--cc:' + esc(x.c) + '"' : "") + "><i></i>" + esc(x.t) + (x.n ? " <b>" + esc(x.n) + "</b>" : "") + "</span>"; }).join("") + "</div>" +
-      (more(d, list.length, all.length) ? '<p class="sl-fp-m">' + esc(more(d, list.length, all.length)) + "</p>" : "");
-    pop.hidden = false; place(d); cur = d;
-    requestAnimationFrame(function () { if (cur === d) pop.classList.add("on"); });
-  }
-  function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
-  fsecs.addEventListener("mouseover", function (e) {
-    if (!fine || !fine.matches || sheet()) return;
-    var d = target(e); if (!d || d === cur) return;
-    hide();
-    if (d.open || d.classList.contains("sl-fghost") || !d.dataset.sec) return;
-    timer = setTimeout(function () { if (d.matches(":hover") && !d.open && !sheet()) show(d); }, 420);
-  });
-  fsecs.addEventListener("mouseout", function (e) { var d = target(e); if (!d) return; if (e.relatedTarget && d.contains(e.relatedTarget)) return; hide(); });
-  fsecs.addEventListener("pointerdown", hide, true);
-  W.addEventListener("scroll", hide, { passive: true });
-  W.addEventListener("resize", hide);
-  D.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
-
-  // ---------- a click on a big button: one panel at a time, and the row never moves ----------
-  // (v7.06 put a copy of the open button in its place - but only a frame after the panel had opened, so for a frame or more
-  // the row closed up and the buttons after it jumped left and up, then back. Now the panel opens and its copy appears in
-  // the same moment, and closing takes the copy away in the same moment too.)
-  function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
-  fsecs.addEventListener("click", function (e) {
-    var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); if (!s) return;
-    var d = s.parentNode; hide();
-    if (sheet()) return; // (the phone sheet is a plain list: the browser opens and closes it)
-    if (d.classList.contains("sl-fghost")) {
-      var real = d.__slOf; if (!real) return;
-      e.preventDefault(); e.stopPropagation();
-      real.open = false; ghostSync();
-      var rs = real.querySelector(":scope > summary"); try { (rs || real).focus({ preventScroll: true }); } catch (x) {}
-      return;
-    }
-    e.preventDefault();
-    if (d.open) { d.open = false; ghostSync(); return; }
-    var open = secs().filter(function (o) { return o.open; });
-    if (open.length === 1) open[0].open = false; // (several open = "Show all sections" or the filter search: leave them)
-    d.open = true; ghostSync();
-  }, true);
-
-  // ---------- the management row ----------
-  var IC = { all: '<path d="m7 15 5 5 5-5M7 9l5-5 5 5"/>', none: '<path d="m7 20 5-5 5 5M7 4l5 5 5-5"/>', clear: '<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/>' };
-  function svg(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; }
-  var row = D.createElement("div"); row.className = "sl-fmgmt"; row.id = "sl-fmgmt"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Filter sections");
-  row.innerHTML = '<button type="button" id="sl-fm-all" aria-controls="fsecs" aria-expanded="false"></button><span class="sl-fm-sep" aria-hidden="true"></span>' +
-    '<button type="button" id="sl-fm-clear" disabled>' + svg(IC.clear) + "<span>Clear all filters</span></button>";
-  fsecs.insertBefore(row, fsecs.firstChild);
-  var bAll = row.querySelector("#sl-fm-all"), bClr = row.querySelector("#sl-fm-clear"), bar = D.getElementById("fbar");
-  if (bar) bar.classList.add("sl-fp17");
-  function paintAll() {
-    var s = secs(), every = s.length && s.every(function (d) { return d.open; });
-    var html = svg(every ? IC.none : IC.all) + "<span>" + (every ? "Hide all sections" : "Show all sections") + "</span>";
-    if (bAll.innerHTML !== html) bAll.innerHTML = html;
-    bAll.setAttribute("aria-expanded", String(!!every));
-  }
-  function paintClear() { var on = !!(bar && bar.classList.contains("on")); if (bClr.disabled === on) bClr.disabled = !on; }
-  bAll.addEventListener("click", function () {
-    hide();
-    var s = secs(), every = s.every(function (d) { return d.open; }), y = bAll.getBoundingClientRect().top;
-    s.forEach(function (d) { if (d.open === every) d.open = !every; });
-    ghostSync();
-    // the button keeps its place on the screen (closing everything above it would otherwise move the page)
-    requestAnimationFrame(function () { var dy = bAll.getBoundingClientRect().top - y; if (Math.abs(dy) > 1 && !fsecs.closest("#sl-fsheet")) W.scrollBy(0, dy); paintAll(); });
-    paintAll();
-  });
-  bClr.addEventListener("click", function () { var r = D.getElementById("fbar-reset"); if (r) r.click(); setTimeout(paintClear, 1400); });
-  fsecs.addEventListener("toggle", function () { requestAnimationFrame(paintAll); }, true);
-  if (bar && W.MutationObserver) new MutationObserver(paintClear).observe(bar, { attributes: true, attributeFilter: ["class"] });
-  paintAll(); paintClear();
-
-  // ---------- phones: one line under each section name ----------
-  function subs() {
-    secs().forEach(function (d) {
-      var t = d.querySelector(":scope > summary .fsec-t"); if (!t) return;
-      var it = items(d).slice(0, 4).map(function (x) { return x.t; });
-      var v = it.length ? it.join(", ") + "\u2026" : "";
-      if (v && t.getAttribute("data-sub") !== v) t.setAttribute("data-sub", v);
-    });
-  }
-  function soon() { (W.requestIdleCallback || function (f) { return setTimeout(f, 200); })(subs, { timeout: 2500 }); }
-  if (D.readyState === "complete") soon(); else W.addEventListener("load", function () { setTimeout(soon, 600); });
-  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sl-fbtn")) subs(); }, true);
-})();
-</script>
-
 
 <script id="sl-present-js">
 // P17 Presentation mode - the part that needs the page: the Settings switch (Settings > Display > Presentation mode) and the
@@ -45352,6 +45185,230 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     }, 250);
     was = now;
   }).observe(p, { attributes: true, attributeFilter: ["hidden"] });
+})();
+</script>
+
+
+<script id="sl-fstyle-js">
+// v7.05 filter design B: small group headings inside "Other filters", "Characteristics" and "Habitats".
+// Chips keep their ids, classes and handlers.
+(function () {
+  var D = document;
+  function grp(groups) {
+    var first = D.getElementById(groups[0][1][0]); var row = first && first.closest(".chip-row");
+    if (!row || row.querySelector(".slx-grp")) return;
+    groups.forEach(function (g) {
+      var box = D.createElement("div"); box.className = "slx-grp"; box.setAttribute("role", "group"); box.setAttribute("aria-label", g[0]);
+      var h = D.createElement("span"); h.className = "slx-g"; h.setAttribute("aria-hidden", "true"); h.textContent = g[0]; box.appendChild(h);
+      g[1].forEach(function (id) { var c = D.getElementById(id); if (c && c.closest(".chip-row") === row) box.appendChild(c); });
+      if (box.children.length > 1) row.appendChild(box);
+    });
+    [].slice.call(row.children).forEach(function (c) { if (!c.classList.contains("slx-grp")) row.appendChild(c); });
+  }
+  function hab() {
+    var row = D.querySelector("#habitat-chips .hab-sec > .chip-row"); if (!row || row.querySelector(".slx-hg")) return;
+    [[277, "Ecosystems"], [283, "Ground, water & people"], [288, "Regions"]].forEach(function (x) {
+      var c = row.querySelector('.chip[data-habitat="' + x[0] + '"]'); if (!c) return;
+      var h = D.createElement("span"); h.className = "slx-hg slx-g"; h.setAttribute("aria-hidden", "true"); h.textContent = x[1];
+      h.setAttribute("data-step", c.getAttribute("data-step") || "0"); row.insertBefore(h, c);
+    });
+  }
+  function run() {
+    grp([["How common", ["chip-common", "chip-uncommon", "chip-rare"]], ["Special lists", ["chip-popular", "chip-newsp", "chip-extinct"]],
+         ["Not native", ["chip-exotic", "chip-invasive"]], ["Photos", ["chip-hasphoto", "chip-nophoto"]]]);
+    grp([["Hunting", ["chip-constrictor", "chip-nonconstrictor", "chip-snakeeater"]]]); // (Venom moved to its own section in v7.06)
+    hab();
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", run); else run();
+  window.addEventListener("load", function () { setTimeout(run, 0); });
+})();
+</script>
+<script id="sl-fp17-js">
+// P17 (16 Dec 2026, docs/quality/filters-p17.md): the big filter buttons.
+//  - a mouse resting on a closed one shows a small preview of what is inside (#sl-fprev), built from the real buttons in
+//    that section; it sits under the row of big buttons (never over them), never takes a click, and goes when the mouse does
+//  - a click opens one panel at a time (the one open before closes) unless "Show all sections" opened them all
+//  - the management row above them: "Show all sections" / "Hide all sections" and "Clear all filters" (only when one is on)
+//  - in the phone Filters sheet each section name gets one line saying what is inside (touch screens have no hover)
+(function () {
+  var D = document, W = window, fsecs = D.getElementById("fsecs"); if (!fsecs) return;
+  var TRAITC = {"black":["#4a5568","#c8ced9"],"green":["#11793c","#74e2a0"],"red":["#b02f69","#ffa3cc"],"striped":["#8f5d00","#ffd273"],"banded":["#5a6c12","#d0e47f"],"rattle":["#bd3e2d","#ffab99"],"horned":["#6b40c2","#c7adff"],"keeled":["#0a7279","#6fdbe1"],"tree":["#11793c","#74e2a0"]}, TRY = ["black", "green", "red", "striped", "banded", "rattle", "horned", "keeled"];
+  var SKIP = "#country-chips, #place-chips, #city-chips, #gx-chips, #len-active, #trait-chips";
+  function secs() { return [].slice.call(fsecs.querySelectorAll(":scope > .fsec:not(.sl-fghost)")); }
+  function sheet() { return D.documentElement.classList.contains("sl-fs-mode"); }
+  function dark() { return D.documentElement.getAttribute("data-sl-theme") === "dark"; }
+  function name(c) { var k = c.cloneNode(true); [].forEach.call(k.querySelectorAll(".chip-n, .chip-pic-btn, svg, img"), function (e) { e.remove(); });
+    return k.textContent.replace(/[\u00d7\u2715\u2716]/g, "").replace(/\s+/g, " ").trim(); }
+  // what a section holds: its real buttons (not the hidden ones, not picked places) - P18: per section, the most useful list
+  var TYPEFAM = { Boa: "Boidae", Colubrid: "Colubridae", Elapid: "Elapidae", Python: "Pythonidae", Viper: "Viperidae" };
+  function num(c) { var n = c && c.querySelector(".chip-n"); return n ? n.textContent.trim() : ""; }
+  function val(n) { return parseInt(String(n).replace(/[^\d]/g, ""), 10) || 0; }
+  function items(d) {
+    var sec = d.dataset.sec, out = [], cs;
+    if (sec === "family") { // the scientific family names with their live counts: the five big ones first, then the largest others
+      var big = [], rest = [];
+      [].forEach.call(d.querySelectorAll("#type-chips .chip"), function (c) { var f = TYPEFAM[name(c)]; if (f) big.push({ t: f, n: num(c) }); });
+      [].forEach.call(d.querySelectorAll("#family-chips .chip[data-family]"), function (c) { var n = num(c); if (val(n) > 0) rest.push({ t: c.getAttribute("data-family"), n: n }); });
+      var by = function (a, b) { return val(b.n) - val(a.n); };
+      return big.sort(by).concat(rest.sort(by));
+    }
+    if (sec === "location") {
+      [].forEach.call(d.querySelectorAll("#continent-chips .chip[data-continent]"), function (c) { out.push({ t: name(c), n: num(c) }); });
+      return out.sort(function (a, b) { return val(b.n) - val(a.n); });
+    }
+    if (sec === "habitats") { // the 22 habitats and regions (the first ones are shown in the section, the rest behind "more")
+      [].forEach.call(d.querySelectorAll("#habitat-chips .hab-chip[data-habitat]"), function (c) { if (+c.getAttribute("data-habitat") >= 277) out.push({ t: name(c), n: num(c) }); });
+      if (out.length) return out;
+    }
+    if (sec === "traits" && W.SL_TRAIT_LIST) {
+      var L = {}; W.SL_TRAIT_LIST().forEach(function (t) { L[t.key] = t.label; });
+      TRY.forEach(function (k) { if (L[k]) out.push({ t: L[k], c: /^(black|green|red)$/.test(k) ? (TRAITC[k] || [])[dark() ? 1 : 0] || "" : "", n: "" }); });
+    }
+    [].forEach.call(d.querySelectorAll(".chip"), function (c) {
+      if (c.closest(SKIP) || c.hasAttribute("data-of")) return;
+      var h = c.parentElement.closest("[hidden]"); if (h && h !== d && d.contains(h)) return;
+      var t = name(c); if (!t || /^All\b/.test(t)) return;
+      cs = getComputedStyle(c);
+      out.push({ t: t, c: c.hasAttribute("data-cons") ? (cs.getPropertyValue("--v") || "").trim() : "", n: num(c) });
+    });
+    return out;
+  }
+  var topC = null; // the countries with the most species in SnakeList (all species, worked out once)
+  function countries() {
+    if (topC) return topC; var m = {};
+    [].forEach.call(D.querySelectorAll("#grid .card[data-countries]"), function (c) { c.getAttribute("data-countries").split("|").forEach(function (k) { if (k) m[k] = (m[k] || 0) + 1; }); });
+    topC = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 4).map(function (k) { return [k, m[k]]; });
+    return topC;
+  }
+  function more(d, shown, all) {
+    var sec = d.dataset.sec;
+    if (sec === "family") return all > shown ? "and " + (all - shown) + " more snake families" : "";
+    if (sec === "traits") return "and many more to search - colours, patterns, body shapes";
+    if (sec === "location") { var c = countries(); return c.length ? "Most species: " + c.map(function (x) { return x[0] + " " + x[1].toLocaleString("en-US"); }).join(" \u00b7 ") : "and every country, state and city"; }
+    if (sec === "habitats") return all > shown ? "and " + (all - shown) + " more habitats and regions" : "";
+    return all > shown ? "and " + (all - shown) + " more" : "";
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+
+  // ---------- the preview: mouse resting on a closed big button, or keyboard focus on it ----------
+  // P18: it starts only after a REAL pointer movement onto a button (Chrome re-sends the mouse position when the layout moves
+  // under a still mouse - e.g. after "Clear all filters" - and that used to pop up the Location preview by itself)
+  var fine = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)");
+  var pop = null, timer = 0, cur = null, pend = null, lx = null, ly = null;
+  function hide() {
+    clearTimeout(timer); timer = 0; cur = null; pend = null;
+    if (pop && !pop.hidden) { pop.classList.remove("on"); pop.hidden = true; }
+  }
+  function place(d) {
+    var s = d.querySelector(":scope > summary"), r = s.getBoundingClientRect(), bottom = r.bottom;
+    // under the whole row of big buttons (closed ones and the copies of open ones), so it never covers one
+    [].forEach.call(fsecs.querySelectorAll(":scope > .fsec:not([open]), :scope > .sl-fghost"), function (e) { var b = e.getBoundingClientRect(); if (b.height && b.bottom > bottom) bottom = b.bottom; });
+    var w = pop.offsetWidth, h = pop.offsetHeight, x = Math.max(12, Math.min(r.left, W.innerWidth - w - 12)), y = bottom + 8;
+    if (y + h > W.innerHeight - 8) { var top = fsecs.getBoundingClientRect().top - h - 8; if (top > 8) y = top; }
+    pop.style.left = Math.round(x) + "px"; pop.style.top = Math.round(y) + "px";
+  }
+  function show(d, kb) {
+    if (!pop) { pop = D.createElement("div"); pop.id = "sl-fprev"; pop.setAttribute("aria-hidden", "true"); pop.hidden = true; D.body.appendChild(pop); }
+    var all = items(d), list = all.slice(0, 8), cs = getComputedStyle(d), m = more(d, list.length, all.length);
+    var t = (d.querySelector(".fsec-t") || {}).textContent || "";
+    pop.style.setProperty("--c", (cs.getPropertyValue("--s") || "").trim() || "#4a6b59");
+    pop.style.setProperty("--ico", (cs.getPropertyValue("--fs-ico") || "").trim() || "none");
+    pop.classList.toggle("sl-fp-2", list.length > 4);
+    pop.innerHTML = '<div class="sl-fp-h"><span class="sl-fp-i"></span><span class="sl-fp-t">' + esc(t) + '</span><span class="sl-fp-k">' + (kb ? "Enter to open" : "Click to open") + "</span></div>" +
+      '<ul class="sl-fp-l"' + (list.length > 4 ? ' style="grid-template-rows:repeat(' + Math.ceil(list.length / 2) + ',auto)"' : "") + ">" + list.map(function (x) { return '<li class="sl-fp-c"' + (x.c ? ' style="--cc:' + esc(x.c) + '"' : "") + "><i></i><span>" + esc(x.t) + "</span>" + (x.n ? "<b>" + esc(x.n) + "</b>" : "") + "</li>"; }).join("") + "</ul>" +
+      (m ? '<p class="sl-fp-m">' + esc(m) + "</p>" : "");
+    pop.hidden = false; place(d); cur = d;
+    requestAnimationFrame(function () { if (cur === d) pop.classList.add("on"); });
+  }
+  function arm(d, ms, still, kb) {
+    hide();
+    if (d.open || d.classList.contains("sl-fghost") || !d.dataset.sec || sheet()) return;
+    pend = d; timer = setTimeout(function () { pend = null; timer = 0; if (still() && !d.open && !sheet()) show(d, kb); }, ms);
+  }
+  function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
+  D.addEventListener("mousemove", function (e) {
+    var moved = e.clientX !== lx || e.clientY !== ly; lx = e.clientX; ly = e.clientY;
+    if (!moved || !fine || !fine.matches || sheet()) return;
+    var d = target(e); if (!d || d === cur || d === pend) return;
+    arm(d, 420, function () { return d.matches(":hover"); }, false);
+  }, { passive: true });
+  fsecs.addEventListener("mouseout", function (e) { var d = target(e); if (!d || (d !== cur && d !== pend)) return; if (e.relatedTarget && d.contains(e.relatedTarget)) return; hide(); });
+  fsecs.addEventListener("focusin", function (e) {
+    var s = e.target; if (!s.matches || !s.matches("#fsecs > .fsec > summary")) return;
+    var ok = false; try { ok = s.matches(":focus-visible"); } catch (x) {} if (!ok) return;
+    var d = s.parentNode; arm(d, 450, function () { return D.activeElement === s; }, true);
+  });
+  fsecs.addEventListener("focusout", function (e) { var d = target(e); if (d && (d === cur || d === pend)) hide(); });
+  fsecs.addEventListener("pointerdown", hide, true);
+  W.addEventListener("scroll", hide, { passive: true });
+  W.addEventListener("resize", hide);
+  D.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+
+  // ---------- a click on a big button: one panel at a time, and the row never moves ----------
+  // (v7.06 put a copy of the open button in its place - but only a frame after the panel had opened, so for a frame or more
+  // the row closed up and the buttons after it jumped left and up, then back. Now the panel opens and its copy appears in
+  // the same moment, and closing takes the copy away in the same moment too.)
+  function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
+  fsecs.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); if (!s) return;
+    var d = s.parentNode; hide();
+    if (sheet()) return; // (the phone sheet is a plain list: the browser opens and closes it)
+    if (d.classList.contains("sl-fghost")) {
+      var real = d.__slOf; if (!real) return;
+      e.preventDefault(); e.stopPropagation();
+      real.open = false; ghostSync();
+      var rs = real.querySelector(":scope > summary"); try { (rs || real).focus({ preventScroll: true }); } catch (x) {}
+      return;
+    }
+    e.preventDefault();
+    if (d.open) { d.open = false; ghostSync(); return; }
+    var open = secs().filter(function (o) { return o.open; });
+    if (open.length === 1) open[0].open = false; // (several open = "Show all sections" or the filter search: leave them)
+    d.open = true; ghostSync();
+  }, true);
+
+  // ---------- the management row ----------
+  var IC = { all: '<path d="m7 15 5 5 5-5M7 9l5-5 5 5"/>', none: '<path d="m7 20 5-5 5 5M7 4l5 5 5-5"/>', clear: '<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/>' };
+  function svg(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; }
+  var row = D.createElement("div"); row.className = "sl-fmgmt"; row.id = "sl-fmgmt"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Filter sections");
+  row.innerHTML = '<button type="button" id="sl-fm-all" aria-controls="fsecs" aria-expanded="false"></button><span class="sl-fm-sep" aria-hidden="true"></span>' +
+    '<button type="button" id="sl-fm-clear" disabled>' + svg(IC.clear) + "<span>Clear all filters</span></button>";
+  fsecs.insertBefore(row, fsecs.firstChild);
+  var bAll = row.querySelector("#sl-fm-all"), bClr = row.querySelector("#sl-fm-clear"), bar = D.getElementById("fbar");
+  if (bar) bar.classList.add("sl-fp17");
+  function paintAll() {
+    var s = secs(), every = s.length && s.every(function (d) { return d.open; });
+    var html = svg(every ? IC.none : IC.all) + "<span>" + (every ? "Hide all sections" : "Show all sections") + "</span>";
+    if (bAll.innerHTML !== html) bAll.innerHTML = html;
+    bAll.setAttribute("aria-expanded", String(!!every));
+  }
+  function paintClear() { var on = !!(bar && bar.classList.contains("on")); if (bClr.disabled === on) bClr.disabled = !on; }
+  bAll.addEventListener("click", function () {
+    hide();
+    var s = secs(), every = s.every(function (d) { return d.open; }), y = bAll.getBoundingClientRect().top;
+    s.forEach(function (d) { if (d.open === every) d.open = !every; });
+    ghostSync();
+    // the button keeps its place on the screen (closing everything above it would otherwise move the page)
+    requestAnimationFrame(function () { var dy = bAll.getBoundingClientRect().top - y; if (Math.abs(dy) > 1 && !fsecs.closest("#sl-fsheet")) W.scrollBy(0, dy); paintAll(); });
+    paintAll();
+  });
+  bClr.addEventListener("click", function () { var r = D.getElementById("fbar-reset"); if (r) r.click(); setTimeout(paintClear, 1400); });
+  fsecs.addEventListener("toggle", function () { requestAnimationFrame(paintAll); }, true);
+  if (bar && W.MutationObserver) new MutationObserver(paintClear).observe(bar, { attributes: true, attributeFilter: ["class"] });
+  paintAll(); paintClear();
+
+  // ---------- phones: one line under each section name ----------
+  function subs() {
+    secs().forEach(function (d) {
+      var t = d.querySelector(":scope > summary .fsec-t"); if (!t) return;
+      var it = items(d).slice(0, 4).map(function (x) { return x.t; });
+      var v = it.length ? it.join(", ") + "\u2026" : "";
+      if (v && t.getAttribute("data-sub") !== v) t.setAttribute("data-sub", v);
+    });
+  }
+  function soon() { (W.requestIdleCallback || function (f) { return setTimeout(f, 200); })(subs, { timeout: 2500 }); }
+  if (D.readyState === "complete") soon(); else W.addEventListener("load", function () { setTimeout(soon, 600); });
+  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sl-fbtn")) subs(); }, true);
 })();
 </script>
 
