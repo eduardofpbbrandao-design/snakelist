@@ -1620,7 +1620,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                 (' style="object-position:50%% %d%%"' % round(min(max(hy, 0.12), 0.88) * 100)) if hy is not None else "",
                 photo_credit(p))
             if not wide:  # p18 species: SnakeList's own 540 px copy is not blown up to fill the hero - it is shown whole, over a soft blurred copy of itself
-                ph = ph.replace("<figcaption>", '<img class="p18-bg" src="../species-photos/t/%d-%d.webp" alt="" aria-hidden="true" decoding="async"><figcaption>' % (p[0], p[1]), 1)
+                ph = ph.replace("<figcaption>", '<span class="p18-bg" aria-hidden="true" style="background-image:url(../species-photos/t/%d-%d.webp)"></span><figcaption>' % (p[0], p[1]), 1)
                 ph = ph.replace('<figure class="sp-photo fg-ph">', '<figure class="sp-photo fg-ph p18-lo">', 1)
         elif p:
             hero_cls = "fg-split"
@@ -3604,7 +3604,7 @@ body.p18 .fg-split,body.p18 .fg-none,body.p18 .fg-fossil,body.p18 .fg-wide{displ
 body.p18 .fg-hero>.sp-photo{grid-area:photo;height:100%;border-radius:25px 0 0 25px;box-shadow:none}
 body.p18 .fg-hero .sp-photo img,body.p18 .fg-hero .sp-sprite{height:100%;min-height:440px;aspect-ratio:auto!important}
 body.p18 .fg-hero .fg-noph,body.p18 .fg-hero .sp-fossilfig{display:flex}
-body.p18 .fg-hero .p18-lo img:not(.p18-bg){position:relative;z-index:1;object-fit:contain;background:none}
+body.p18 .fg-hero .p18-lo img{position:relative;z-index:1;object-fit:contain;background:none}
 body.p18 .fg-card h1{font-size:clamp(30px,3.3vw,44px)}
 body.p18 .fg-hero .fg-noph>div,body.p18 .fg-hero .sp-fossilfig>div{flex:1;aspect-ratio:auto!important;min-height:400px;padding:28px}
 body.p18 .fg-hero>.fg-card{grid-area:title;margin:0!important;max-width:none;border:0;border-radius:0 25px 25px 0;box-shadow:none;background:none;padding:32px 36px 26px;
@@ -3614,7 +3614,7 @@ body.p18 .fg-hero>.fg-card{grid-area:title;margin:0!important;max-width:none;bor
 body.p18 .fg-hero{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--fg-shadow)}
 body.p18 .fg-hero>.sp-photo{border-radius:21px 21px 0 0;box-shadow:none}
 body.p18 .fg-hero .sp-photo img{aspect-ratio:4/3!important}
-body.p18 .fg-hero .p18-lo img:not(.p18-bg){aspect-ratio:3/2!important;object-fit:cover}
+body.p18 .fg-hero .p18-lo img{aspect-ratio:3/2!important;object-fit:cover}
 body.p18 .fg-hero .sp-photo figcaption{position:static!important;max-width:none!important;border-radius:0!important;padding:7px 14px!important;background:#163a28!important;font-size:11.5px}
 body.p18 .fg-hero>.fg-card{margin:0!important;border:0;border-radius:0 0 22px 22px;box-shadow:none;background:none;padding:18px 18px 16px}
 body.p18 .fg-hero .fg-noph>div,body.p18 .fg-hero .sp-fossilfig>div{padding:26px 18px!important}
@@ -3622,7 +3622,7 @@ body.p18 .fg-hero .fg-noph>div,body.p18 .fg-hero .sp-fossilfig>div{padding:26px 
 body.p18 .fg-card h1{color:var(--p18-h)}
 body.p18 .fg-card>.sp-fossil-flag{align-self:flex-start;max-width:100%}
 body.p18 .p18-bg{display:none}
-body.p18 .p18-lo .p18-bg{display:block;position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px)!important;min-height:0!important;max-width:none;object-fit:cover;filter:blur(22px) saturate(.9) brightness(.62);z-index:0;pointer-events:none}
+body.p18 .p18-lo .p18-bg{display:block;position:absolute;inset:-24px;background:center/cover no-repeat;filter:blur(22px) saturate(.9) brightness(.62);z-index:0;pointer-events:none}
 body.p18 .p18-lo{overflow:hidden;isolation:isolate}
 body.p18 .p18-lo figcaption,body.p18 .p18-lo .sp-want,body.p18 .p18-lo>a,body.p18 .p18-lo>button{z-index:2}
 body.p18 .fg-card .sp-sci{color:var(--p18-soft)}

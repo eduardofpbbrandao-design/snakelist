@@ -64,7 +64,8 @@ function speciesPage(id) {
     const rg = (h.split('id="range"')[1] || '').split('id="habitat"')[0] || '';
     ok(want.every((n) => new RegExp('>' + n + '</a></b> <small class="sp-terr sp-pubr">published range</small>').test(h)), id + ' page: ' + want.join(', ') + ' marked "published range" in the country list');
     ok(/Countries where it lives/.test(h) && /more from its published range/.test(h), id + ' page: heading says where it lives (records + published range)');
-    ok(/according to The Reptile Database/.test(h) && /<li id="src-\d+"><a href="https:\/\/reptile-database\.reptarium\.cz\/[A-Z][a-z]+\/[a-z-]+"/.test(h), id + ' page: map note credits The Reptile Database, reference links the species account');
+    // p18 species: a reference may start with its publisher label (<span class="p18-rl">)
+    ok(/according to The Reptile Database/.test(h) && /<li id="src-\d+">(?:<span class="p18-rl">[^<]*<\/span><span class="p18-rx">)?<a href="https:\/\/reptile-database\.reptarium\.cz\/[A-Z][a-z]+\/[a-z-]+"/.test(h), id + ' page: map note credits The Reptile Database, reference links the species account');
     const L = D.species[id];
     if (L.some((e) => e.also.includes('gard'))) ok(/zenodo\.org\/records\/6499637/.test(h), id + ' page: GARD range maps listed as a source');
   }

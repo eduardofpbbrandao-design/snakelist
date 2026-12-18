@@ -54,7 +54,7 @@ function ok(c, m) { if (c) pass++; else { fail++; console.log('FAIL', m); } }
           dgBadge: !!document.querySelector('.fg-badges .p18-dgb'), fossil: !!document.querySelector('.fg-fossil'),
           sw: document.documentElement.scrollWidth, iw: innerWidth,
           tocPos: getComputedStyle(document.querySelector('.sv-toc')).position,
-          heroImg: (() => { const i = document.querySelector('.fg-hero .sp-photo img:not(.p18-bg)'); return i ? [i.naturalWidth, i.getBoundingClientRect().height] : null; })(),
+          heroImg: (() => { const i = document.querySelector(".fg-hero .sp-photo img"); return i ? [i.naturalWidth, i.getBoundingClientRect().height] : null; })(),
           titles: q('[title]').filter(e => !/^(svg|title|link|style|abbr)$/i.test(e.tagName) && e.closest('main')).length,
         };
       });

@@ -100,7 +100,8 @@ ok(/Sitemap: https:\/\/snakelist\.com\/sitemap\.xml/.test(rd('robots.txt')) && /
 // ---------------------------------------------------------------- Ahaetulla prasina's page, statically
 const AP = rd('species/asian-vine-snake-ahaetulla-prasina.html'), APt = plain(AP);
 ok(/It is mildly venomous/.test(APt), 'page intro: "mildly venomous"');
-ok(/Key facts Mildly venomous/.test(APt), 'page key-fact tag: "Mildly venomous"');
+// p18 species: the checklist tags moved from under "Key facts" to the foot of "Quick facts" ("In the SnakeList checklist")
+ok(/In the SnakeList checklist Mildly venomous/.test(APt), 'page key-fact tag: "Mildly venomous"');
 ok(/Venom and safety Mildly venomous/.test(APt), 'page safety text: "Mildly venomous"');
 ok(!/Non-venomous|Not venomous/.test(APt.split('Similar and related snakes')[0]), 'page: no "Non-venomous" / "Not venomous" about it anywhere above the related species');
 // v7.07 ranges: 6 countries of its Reptile Database range (confirmed by GARD) were added to the card; India (named only by
