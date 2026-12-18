@@ -1,0 +1,220 @@
+/* SnakeList - the New Year preview (events/ny-studio.js, newyear2-p18). Its own identity: midnight navy, champagne gold,
+   restrained silver, a little emerald; EB Garamond (SnakeList's wordmark face) for the big moments, Inter for the rest.
+   Always a night scene, so it looks the same in the light and the dark site themes. */
+html.sl-nys-open, html.sl-nys-open body { overflow: hidden; }
+.sl-nys {
+  --g1: #F4DE9F; --g2: #D2AE62; --g3: #9C7836; --sv: #D6DDE8; --em: #3FAE7C; --nv: #0A1431; --ink: #F7F2E6; --mut: #B9C2D6;
+  position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; color: var(--ink); background: #060C20;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: grid; grid-template-rows: auto 1fr auto; opacity: 0; transition: opacity .45s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sl-nys.in { opacity: 1; }
+.sl-nys.out { opacity: 0; transition: opacity .35s ease; }
+.sl-nys.nys-still, .sl-nys.nys-still * { transition: none !important; animation: none !important; }
+.sl-nys .nys-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nys-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* a warm light that blooms for a moment at midnight */
+.nys-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(60% 45% at 50% 38%, rgba(246, 220, 156, .32), rgba(246, 220, 156, 0) 70%); }
+.sl-nys[data-phase="midnight"] .nys-glow { animation: nys-bloom 2.6s ease-out both; }
+@keyframes nys-bloom { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the hanging lights and the ribbon */
+.nys-lights, .nys-ribbon { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; }
+.nys-lights { height: 120px; }
+.nys-ribbon { height: 70px; top: -4px; opacity: .95; }
+.nys-lights .w path { fill: none; stroke: #2A3550; stroke-width: 1.2; }
+.nys-lights .b path { stroke: #3A4560; stroke-width: 1.6; }
+.nys-lights .b circle { fill: #FFE7B0; filter: drop-shadow(0 0 4px rgba(255, 220, 150, .75)); animation: nys-tw 3.2s ease-in-out infinite; animation-delay: var(--d); }
+.nys-lights .b.s circle { fill: #EEF2FA; filter: drop-shadow(0 0 4px rgba(230, 236, 250, .7)); }
+.nys-lights .b.e circle { fill: #8FE0B6; filter: drop-shadow(0 0 4px rgba(120, 220, 170, .6)); }
+@keyframes nys-tw { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.nys-ribbon .sw { fill: none; stroke: url(#nys-rg); stroke-width: 5; stroke-linecap: round; }
+.nys-ribbon .sw2 { fill: none; stroke: rgba(255, 246, 220, .45); stroke-width: 1; }
+.nys-ribbon .rb { fill: url(#nys-rg); } .nys-ribbon .rb2 { fill: #B88F45; } .nys-ribbon .rk { fill: #E7C77E; stroke: #8E6B2E; stroke-width: 1; }
+.sl-nys[data-phase="normal"] .nys-lights, .sl-nys[data-phase="normal"] .nys-ribbon { opacity: 0; transform: translateY(-30px); transition: opacity 1.2s ease, transform 1.2s ease; }
+
+/* the top line: what this is + close */
+.nys-top { position: relative; z-index: 3; display: flex; align-items: flex-start; justify-content: center; padding: 76px 16px 0; min-height: 44px; }
+.nys-chip { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; font-size: 12.5px; line-height: 1.2; letter-spacing: .02em; color: var(--mut);
+  background: rgba(10, 20, 49, .62); border: 1px solid rgba(226, 201, 143, .28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-align: center; }
+.nys-chip span { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: linear-gradient(180deg, var(--g1), var(--g2)); color: #2A1E08; font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.nys-x { position: absolute; right: 16px; top: 66px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(226, 201, 143, .35); background: rgba(10, 20, 49, .7); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer; padding: 0; outline: none; }
+.nys-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.nys-x:hover { background: rgba(30, 44, 86, .9); border-color: var(--g2); }
+.sl-nys button:focus-visible { outline: 2px solid var(--g1); outline-offset: 3px; }
+
+/* the stage */
+.nys-stage { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2.4vh, 26px); padding: 8px 16px 0; min-height: 0; }
+.nys-logo { position: relative; display: inline-flex; align-items: center; line-height: 1; transition: transform .8s ease, opacity .8s ease; }
+.nys-logo .sl-titletext { font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: clamp(38px, 5.4vw, 64px); color: #A8E294; letter-spacing: .005em; display: inline-flex; align-items: baseline; white-space: nowrap;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
+.nys-logo .sl-titletext em { font-style: normal; font-weight: 500; }
+.nys-logo .sl-titletext, .nys-logo .sl-titletext em, .nys-logo .sl-titletext .hl { color: #A8E294 !important; -webkit-text-fill-color: #A8E294 !important; background: none !important; }
+.sl-nys { outline: none; }
+.sl-nys button:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.nys-logo svg.snake-s { width: auto; height: 1.08em; margin-right: -.06em; align-self: center; transform: translateY(.1em); overflow: visible; }
+.nys-logo svg:not(.snake-s) { height: .62em; width: auto; }
+.nys-yr { transition: opacity .6s ease; position: absolute; right: -.2em; top: -.95em; font: 700 clamp(14px, 1.5vw, 19px)/1 Inter, system-ui, sans-serif; letter-spacing: .16em; color: transparent;
+  background: linear-gradient(180deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; }
+
+.nys-centre { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 56px); }
+.nys-clockwrap { width: clamp(160px, 27vh, 236px); aspect-ratio: 1; flex: none; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .45)); transition: width .6s ease, opacity .9s ease; }
+.nys-clock { width: 100%; height: 100%; display: block; }
+.nys-clock .tk path { stroke: rgba(214, 221, 232, .45); stroke-width: .8; }
+.nys-clock .tk path.bg { stroke: var(--g1); stroke-width: 1.8; }
+.nys-clock .nm text { fill: #E9DDBA; font: 600 10.5px "EB Garamond", Georgia, serif; text-anchor: middle; letter-spacing: .02em; }
+.nys-clock .brand { fill: rgba(226, 201, 143, .6); font: 600 6.4px Inter, sans-serif; letter-spacing: .32em; text-anchor: middle; }
+.nys-clock .sb { fill: none; stroke: #123A2E; stroke-width: 7.4; stroke-linecap: round; }
+.nys-clock .ss { fill: none; stroke: url(#nys-snk); stroke-width: 5.6; stroke-linecap: round; }
+.nys-clock .sl { fill: none; stroke: #E2C98F; stroke-width: 1.3; stroke-dasharray: 1.2 5.6; stroke-linecap: round; opacity: .85; }
+.nys-clock .sh { fill: #2F9E6E; stroke: #123A2E; stroke-width: 1.2; }
+.nys-clock .se { fill: #0A1430; }
+.nys-clock .st { fill: none; stroke: #C2453B; stroke-width: .9; stroke-linecap: round; }
+.nys-clock .hands path { stroke-linecap: round; transition: transform .25s cubic-bezier(.4, 2.1, .6, 1); }
+.nys-clock .hh { stroke: var(--g1); stroke-width: 4.2; } .nys-clock .hm { stroke: var(--g1); stroke-width: 2.8; } .nys-clock .hs { stroke: #4CC38A; stroke-width: 1.1; }
+.nys-clock .hands { transition: opacity .4s ease; }
+.nys-clock .ten { opacity: 0; transition: opacity .3s ease; }
+.nys-clock .tn { fill: #FFF7E2; font: 600 64px "EB Garamond", Georgia, serif; text-anchor: middle; }
+.sl-nys[data-phase="ten"] .nys-clock .ten { opacity: 1; }
+.sl-nys[data-phase="ten"] .nys-clockwrap { width: clamp(190px, 36vh, 300px); }
+.sl-nys[data-phase="ten"] .nys-cd { display: none; }
+/* midnight + fireworks: one centred composition - the year turning, the words, the show around it */
+.sl-nys[data-phase="midnight"] .nys-clockwrap, .sl-nys[data-phase="fireworks"] .nys-clockwrap { display: none; }
+.sl-nys[data-phase="midnight"] .nys-info, .sl-nys[data-phase="fireworks"] .nys-info { align-items: center; text-align: center; }
+.sl-nys[data-phase="midnight"] .nys-where, .sl-nys[data-phase="fireworks"] .nys-where { text-align: center; }
+.sl-nys[data-phase="midnight"] .nys-yr, .sl-nys[data-phase="fireworks"] .nys-yr { opacity: 0; }
+.sl-nys[data-phase="ten"] .nys-clock .hands, .sl-nys[data-phase="ten"] .nys-clock .nm, .sl-nys[data-phase="ten"] .nys-clock .brand { opacity: .14; }
+
+.nys-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; max-width: 560px; }
+.nys-k { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--g1); }
+.nys-cd { display: flex; align-items: flex-start; gap: 6px; font-variant-numeric: tabular-nums; }
+.nys-cd .u { display: flex; flex-direction: column; align-items: center; min-width: 1.5em; }
+.nys-cd b { font: 500 clamp(52px, 7vw, 92px)/1 "EB Garamond", Georgia, serif; color: #FFF8E8; font-variant-numeric: tabular-nums lining-nums; letter-spacing: .01em; }
+.nys-cd i { font-style: normal; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mut); margin-top: 4px; }
+.nys-cd .c { font: 400 clamp(40px, 5vw, 70px)/1 "EB Garamond", Georgia, serif; color: rgba(226, 201, 143, .6); padding: 0 2px; }
+.nys-where { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--mut); max-width: 46ch; }
+.nys-yr2 { display: none; position: relative; height: 1.05em; overflow: hidden; font: 500 clamp(56px, 8vw, 104px)/1 "EB Garamond", Georgia, serif; }
+.nys-yr2 span { display: block; }
+.nys-yr2 .o { color: rgba(214, 221, 232, .5); }
+.nys-yr2 .n { color: transparent; background: linear-gradient(180deg, #FFF2CC, var(--g2) 70%, var(--g3)); -webkit-background-clip: text; background-clip: text; }
+.nys-hny { display: none; margin: 0; font: 500 clamp(34px, 4.6vw, 60px)/1.05 "EB Garamond", Georgia, serif; color: #FFF8E8; letter-spacing: .01em; }
+.nys-hny span { color: transparent; background: linear-gradient(180deg, #FFF2CC, var(--g2) 75%); -webkit-background-clip: text; background-clip: text; }
+
+/* midnight: the digits give way to the year turning, then the greeting */
+.sl-nys[data-phase="midnight"] .nys-cd, .sl-nys[data-phase="fireworks"] .nys-cd, .sl-nys[data-phase="greeting"] .nys-cd, .sl-nys[data-phase="after"] .nys-cd { display: none; }
+.sl-nys[data-phase="midnight"] .nys-yr2, .sl-nys[data-phase="fireworks"] .nys-yr2 { display: block; }
+.sl-nys[data-phase="midnight"] .nys-yr2 span { animation: nys-roll 1.6s cubic-bezier(.6, 0, .2, 1) .2s both; }
+.sl-nys[data-phase="fireworks"] .nys-yr2 span { transform: translateY(-100%); }
+@keyframes nys-roll { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+.sl-nys[data-phase="midnight"] .nys-hny, .sl-nys[data-phase="fireworks"] .nys-hny { display: block; animation: nys-up .9s ease 1.3s both; }
+.sl-nys[data-phase="fireworks"] .nys-hny { animation: none; }
+@keyframes nys-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sl-nys.nys-jump .nys-hny { animation: none !important; }
+
+/* the greeting card */
+.nys-card, .nys-normal { display: none; position: relative; max-width: 520px; width: 100%; box-sizing: border-box; padding: 24px 26px 22px; border-radius: 20px; text-align: center;
+  background: linear-gradient(180deg, rgba(20, 34, 74, .86), rgba(10, 20, 49, .92)); border: 1px solid rgba(226, 201, 143, .45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 246, 220, .12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.nys-card::before { content: ""; position: absolute; left: 22px; right: 22px; top: 8px; height: 1px; background: linear-gradient(90deg, transparent, rgba(244, 222, 159, .7), transparent); }
+.nys-card p, .nys-normal p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.55; color: #DCE2EE; }
+.nys-card .nys-card-k { margin-bottom: 6px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--g1); font-weight: 600; }
+.nys-card-h { font: 500 clamp(30px, 3.6vw, 42px)/1.1 "EB Garamond", Georgia, serif !important; color: #FFF8E8 !important; margin: 0 0 10px !important; }
+.sl-nys[data-phase="greeting"] .nys-card, .sl-nys[data-phase="after"] .nys-card { display: block; animation: nys-up .7s ease both; }
+.sl-nys[data-phase="greeting"] .nys-centre, .sl-nys[data-phase="after"] .nys-centre { display: none; }
+.sl-nys[data-phase="greeting"] .nys-logo, .sl-nys[data-phase="after"] .nys-logo { transform: scale(.9); }
+
+/* back to normal (2 Jan): dawn over the forest, the decorations put away */
+.sl-nys[data-phase="normal"] .nys-normal { display: block; animation: nys-up .7s ease both; }
+.sl-nys[data-phase="normal"] .nys-centre { display: none; }
+.sl-nys[data-phase="normal"] .nys-yr { opacity: 0; }
+.sl-nys[data-phase="normal"] .nys-normal { background: linear-gradient(180deg, rgba(245, 241, 230, .95), rgba(232, 238, 228, .95)); border-color: rgba(31, 122, 85, .35); }
+.sl-nys[data-phase="normal"] .nys-normal p { color: #2B3A33; }
+.sl-nys[data-phase="normal"] .nys-normal .nys-k { color: #1F7A55; margin-bottom: 6px; }
+.sl-nys[data-phase="normal"] .nys-normal .nys-card-h { color: #173826 !important; }
+.sl-nys[data-phase="normal"] .nys-chip { background: rgba(255, 255, 255, .55); color: #2B3A33; border-color: rgba(31, 122, 85, .25); }
+.sl-nys[data-phase="normal"] .nys-x { background: rgba(255, 255, 255, .7); color: #173826; border-color: rgba(31, 122, 85, .3); }
+.sl-nys[data-phase="normal"] .nys-logo .sl-titletext, .sl-nys[data-phase="normal"] .nys-logo .sl-titletext em { color: #2E7D32 !important; -webkit-text-fill-color: #2E7D32 !important; text-shadow: none; }
+
+.nys-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font: 600 15px/1 Inter, system-ui, sans-serif; cursor: pointer;
+  border: 1px solid rgba(226, 201, 143, .45); background: rgba(10, 20, 49, .5); color: var(--ink); }
+.nys-btn.nys-primary { background: linear-gradient(180deg, var(--g1), var(--g2)); color: #24190A; border-color: transparent; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+.nys-btn.nys-primary:hover { filter: brightness(1.05); }
+.sl-nys[data-phase="normal"] .nys-btn.nys-primary { background: #1F7A55; color: #fff; }
+
+/* the simulated-time bar */
+.nys-bar { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 16px max(14px, env(safe-area-inset-bottom)); }
+.nys-now { margin: 0; font-size: 12.5px; color: var(--mut); font-variant-numeric: tabular-nums; text-align: center; }
+.nys-now span { text-transform: uppercase; letter-spacing: .16em; font-size: 10.5px; color: rgba(226, 201, 143, .85); margin-right: 4px; }
+.nys-now b { color: var(--ink); font-weight: 600; }
+.nys-scenes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; border-radius: 18px; background: rgba(8, 16, 40, .72); border: 1px solid rgba(214, 221, 232, .14);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: 100%; box-sizing: border-box; }
+.nys-sc { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; min-width: 96px; padding: 5px 12px; border-radius: 12px; border: 1px solid transparent;
+  background: transparent; color: #DCE2EE; cursor: pointer; font: inherit; line-height: 1.15; }
+.nys-sc b { font-size: 13.5px; font-weight: 600; }
+.nys-sc small { font-size: 11px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.nys-sc:hover { background: rgba(214, 221, 232, .08); }
+.nys-sc[aria-pressed="true"] { background: linear-gradient(180deg, var(--g1), var(--g2)); color: #24190A; }
+.nys-sc[aria-pressed="true"] small { color: #4A3714; }
+
+/* tablets and phones: the smaller the screen, the simpler the stage */
+@media (max-width: 900px) {
+  .nys-centre { flex-direction: column; gap: 14px; }
+  .nys-info { align-items: center; text-align: center; }
+  .nys-where { text-align: center; }
+}
+@media (max-width: 600px) {
+  .nys-top { padding-top: 62px; justify-content: flex-start; padding-right: 70px; }
+  .nys-x { top: 54px; }
+  .nys-chip { font-size: 11.5px; text-align: left; }
+  .nys-lights { height: 90px; }
+  .nys-clockwrap { width: clamp(120px, 30vw, 160px); }
+  .sl-nys[data-phase="ten"] .nys-clockwrap { width: clamp(170px, 50vw, 220px); }
+  .nys-cd b { font-size: clamp(44px, 14vw, 60px); }
+  .nys-cd .c { font-size: clamp(34px, 10vw, 46px); }
+  .nys-where { font-size: 13px; }
+  .nys-scenes { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; gap: 4px; }
+  .nys-sc { min-width: 0; padding: 5px 4px; }
+  .nys-sc b { font-size: 12.5px; }
+  .nys-card, .nys-normal { padding: 20px 18px 18px; }
+}
+/* short phones (e.g. 320 x 568-640): fewer lines, so nothing overlaps; the stage scrolls as a last resort */
+@media (max-width: 600px) and (max-height: 760px) {
+  .nys-stage { overflow-y: auto; justify-content: safe center; gap: 8px; }
+  .nys-top { padding-top: 50px; }
+  .nys-x { top: 44px; }
+  .nys-lights { height: 72px; }
+  .nys-chip { padding: 4px 10px 4px 4px; }
+  .nys-now { display: none; }
+  .nys-logo .sl-titletext { font-size: 34px; }
+  .nys-clockwrap { width: 112px; }
+  .sl-nys[data-phase="ten"] .nys-clockwrap { width: 160px; }
+  .nys-cd b { font-size: 46px; } .nys-cd .c { font-size: 34px; }
+  .sl-nys[data-phase="greeting"] .nys-logo, .sl-nys[data-phase="after"] .nys-logo, .sl-nys[data-phase="normal"] .nys-logo { display: none; }
+  .nys-card p, .nys-normal p { font-size: 14px; margin-bottom: 10px; }
+  .nys-card, .nys-normal { padding: 16px 14px 14px; }
+  .nys-sc { min-height: 44px; padding: 4px 2px; }
+  .nys-sc b { font-size: 12px; } .nys-sc small { font-size: 10.5px; }
+  .nys-bar { padding-top: 6px; }
+}
+@media (max-width: 360px) { .nys-chip { font-size: 11px; } .nys-chip span { padding: 3px 7px; } }
+@media (max-height: 520px) {
+  /* a phone held sideways: one row, the clock beside the words, no garland row taking height */
+  .nys-top { padding-top: 10px; justify-content: flex-start; }
+  .nys-x { top: 6px; }
+  .nys-lights, .nys-ribbon { opacity: .55; }
+  .nys-centre { flex-direction: row; }
+  .nys-info { align-items: flex-start; text-align: left; }
+  .nys-clockwrap, .sl-nys[data-phase="ten"] .nys-clockwrap { width: 120px; }
+  .nys-logo .sl-titletext { font-size: 30px; }
+  .nys-stage { gap: 6px; }
+  .nys-cd b { font-size: 46px; } .nys-cd .c { font-size: 34px; }
+  .nys-hny { font-size: 30px; } .nys-yr2 { font-size: 48px; }
+  .nys-scenes { display: flex; flex-wrap: nowrap; }
+  .nys-sc { min-width: 0; padding: 4px 8px; }
+  .nys-now { display: none; }
+  .nys-card, .nys-normal { padding: 14px 18px; }
+  .nys-card p, .nys-normal p { margin-bottom: 8px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .sl-nys, .sl-nys * { animation: none !important; transition: none !important; } }
