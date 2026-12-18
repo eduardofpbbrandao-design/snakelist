@@ -140,7 +140,8 @@ const LS = (p, k) => p.evaluate(k => JSON.parse(localStorage.getItem(k) || 'null
       if (k !== 'pro') {
         ok(r.pos === 'sticky', L + 'contents list is sticky');
         if (vp.w < 1000) ok(r.rowScroll === 'auto' && r.rowFlex === 'nowrap', L + 'contents list is one scrolling row on a phone/tablet');
-        const order = ['overview', 'where', 'size', 'taxonomy', 'diet-behaviour', 'life-cycle', 'conservation', 'venom', 'facts', 'similar', 'media', 'yours', 'gaps', 'sources'];
+        // p18 species (18 Dec): the order changed on purpose - Family & taxonomy after Did you know; Venom is part of Danger to humans
+        const order = ['overview', 'where', 'size', 'diet-behaviour', 'life-cycle', 'conservation', 'danger', 'facts', 'taxonomy', 'similar', 'media', 'yours', 'gaps', 'sources'];
         const seq = r.ids.filter(i => order.includes(i)).map(i => order.indexOf(i));
         ok(seq.every((v, i) => !i || v > seq[i - 1]) && r.ids[r.ids.length - 1] === 'sources', L + 'sections in field-guide order: ' + r.ids.join(','));
       }

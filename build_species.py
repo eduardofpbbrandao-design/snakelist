@@ -1886,9 +1886,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             svs("range", "Distribution", "Distribution", None)
             # Habitat (a sourced account, or the labelled estimate from where it is recorded)
             hab_h = paras("habitat")
-            if not hab_h:  # (the estimate again, without counting it twice in the content audit)
-                _hs = HAB_STATS.copy(); hab_h = '<p class="sp-note"><b>No species-specific source yet.</b></p>' + hab_html(c, gone); HAB_STATS.clear(); HAB_STATS.update(_hs)
-            svs("habitat", "Habitat", "Habitat", hab_h)
+            # p18 species: without a sourced habitat text there is no Habitat heading with "no source" under it - it is named once in
+            # "Not yet documented" (the app's range-based habitat estimate stays in the Quick facts' checklist details, labelled)
+            if hab_h: svs("habitat", "Habitat", "Habitat", hab_h)
+            else: GAPS.append(("Habitat", "the kinds of places it lives in, from a checked source"))
             # Behaviour
             beh_h = paras("activity", "Activity") or (("<h3>Activity</h3><p>%s.</p>" % fact("activity")) if F.get("activity") else "")
             beh_h += paras("behaviour", "Behaviour" if beh_h else None)
@@ -1976,7 +1977,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                 fang = [(t, x) for x in fi1["text"] for t in re.split(r"(?<=[.!?])\s+(?=[A-Z])", x["text"]) if re.search(r"venomous|\bfangs?\b", t, re.I)]
                 if fang: ven_h += "<p>%s%s</p>" % (R.rich(fang[0][0]), R.cite(["fam-" + k for k in fang[0][1].get("src") or []]))
             ven_h += paras("teeth", "Teeth and fangs")
-            vs = [(t, k) for t, k in sents_matching(r"\bvenom|antivenom|\bbites?\b", ["behaviour", "overview", "conservation"]) if not re.search(r"\bprey\b.*\bbite", t, re.I)][:3]
+            vs = [(t, k) for t, k in sents_matching(r"\bvenom|antivenom|\bbites?\b", ["behaviour", "overview", "conservation"]) if not re.search(r"\bprey\b.*\bbite", t, re.I)
+                  # p18 species: Venom now sits inside Danger to humans, which never calls a snake "harmless" on its own; these
+                  # sentences are repeats from its Behaviour/Overview text (still shown there), so such a sentence is not repeated here
+                  and not re.search(r"(?<!not )(?<!never )\bharmless", t, re.I)][:3]
             if vs: ven_h += "<h3>From its account</h3>" + "".join("<p>%s%s</p>" % (R.rich(t), R.cite(k)) for t, k in vs)
             ven_h += ('<p class="sp-note">Venom status comes from SnakeList&rsquo;s checklist (by family and genus%s). SnakeList gives no &ldquo;most venomous&rdquo; '
                       'rankings: venom strength in the laboratory is not the same as danger to people.</p>') % (", with the source above" if vsrc else "")
