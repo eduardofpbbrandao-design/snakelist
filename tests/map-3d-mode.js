@@ -66,7 +66,8 @@ const SAT = png(70, 110, 60), DEM = png(128, 40, 0) /* terrarium: 40 m */, PHOTO
     const inBar = await p.evaluate(() => { const g = document.getElementById('td-toggle').closest('#mx-bar .mx-g'); return !!g && g.getAttribute('data-g') === 'view'; });
     ok(inBar, `${label}: the 3D button is in the map's toolbar (View), not over the map`);
     ok(!geo.lapZoom && !geo.lapKey && !geo.lapHint && !geo.lapAttr, `${label}: it overlaps no zoom button, colour key, hint or map credit`);
-    ok(geo.w >= 40 && geo.h >= 34 && geo.w <= 90, `${label}: compact and still easy to tap (${Math.round(geo.w)} x ${Math.round(geo.h)})`);
+    // (P18 polish2: on a phone the toolbar's tools fill a 4-per-row grid, so a tool is up to a quarter of the row wide)
+    ok(geo.w >= 40 && geo.h >= 34 && geo.w <= (label === 'phone' ? 120 : 90), `${label}: compact and still easy to tap (${Math.round(geo.w)} x ${Math.round(geo.h)})`);
     if (SHOTS) await (await p.$('#globe-stage')).screenshot({ path: `${SHOTS}/3d-${label}-off.png` });
 
     // ---- pressing it: the map itself goes 3D, over the same place ----

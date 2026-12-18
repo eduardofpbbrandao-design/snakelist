@@ -169,3 +169,25 @@ care in the card photo code. Next steps are in the checklist row.
 
 See the final report for the full list with results. `tests/polish2-p18.js` (new) covers the map at 10 sizes, the toolbar
 words and grid, the badges, the home row at 6 widths, and the Cabin's boughs, sofa, bauble sizes and page errors.
+
+Results on this branch:
+
+| Test | Result |
+|---|---|
+| polish2-p18 (new) | 138 passed, 0 failed |
+| cabinart-p18, cabin-3d, cabin-v698 | all passed |
+| cabinux-p18 | all passed on a re-run (the first run failed "Corn Snake can be found on the screen" twice; it passed on base and on the re-run, so it is a timing problem) |
+| mobile-p18 / mobile | 221 / 73 passed, 0 failed |
+| map-v704, mapsight-p17, map-v678, map-see-area, map-sightings, map-borders, map-place-species, first-photo-and-map-arrow (122) | all passed |
+| map-v668-toolbar, map-bookmarks, map-3d-mode, map-g19-g21 | all passed after updating the tests (see below) |
+| map-h5-redesign | 1 failed: "desktop: four groups in order". The same check fails on base v7.10, so it was already failing |
+| map-v679 | 5 failed. The same 5 fail on base, so they were already failing |
+| map-clusters | 2 failed ("preview: panel docked", "1 / 2 photo counter"). Both also fail on base, so they were already failing |
+
+Tests changed because of the phone toolbar's two-row 4+3 grid (the layout is intentional, so these are not app bugs):
+- map-v668-toolbar and map-h5-redesign: the toolbar can now be up to 165 px tall at 440 px or narrower (it was 112).
+- map-3d-mode: on a phone the 3D button can be up to 120 px wide, because the tools now share a 4-per-row grid.
+- map-bookmarks: the test now reads the map's top after it scrolls the toolbar row. The toolbar still ends above the map
+  (105 vs 111 px).
+- map-g19-g21: the map now starts 53 px lower on a phone. That put the tap point under the bottom tab bar, so the tap
+  went to the tab bar instead. The test now scrolls the map into view when the point is covered.
