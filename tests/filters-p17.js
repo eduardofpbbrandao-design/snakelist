@@ -49,13 +49,13 @@ const sum = (sec) => `#fsecs > .fsec[data-sec="${sec}"]:not(.sl-fghost) > summar
   // 1. icons + colours
   const look = await p.evaluate((SECS) => SECS.map((s) => { const d = document.querySelector(`#fsecs > .fsec[data-sec="${s}"]`); const cs = getComputedStyle(d); const t = d.querySelector('.fsec-t');
     const ib = getComputedStyle(t, '::before'), tile = getComputedStyle(d.querySelector('summary'), '::before');
-    return { s, ico: cs.getPropertyValue('--fs-ico').trim(), mask: ib.webkitMaskImage || ib.maskImage, iw: ib.width, tw: tile.width, hue: cs.getPropertyValue('--s').trim(), bg: cs.backgroundColor }; }), SECS);
+    return { s, ico: cs.getPropertyValue('--fs-ico').trim(), mask: ib.webkitMaskImage || ib.maskImage, iw: ib.width, tw: tile.width, hue: cs.getPropertyValue('--s').trim(), bg: cs.backgroundColor, tile: tile.backgroundColor }; }), SECS);
   ok(look.every((x) => /^url\("data:image\/svg\+xml/.test(x.ico) && /svg/.test(x.mask)), 'icons: all 10 big buttons have their icon (inline SVG mask)');
   ok(new Set(look.map((x) => x.ico)).size === 10, 'icons: 10 different icons');
   ok(look.every((x) => x.ico.includes("stroke-width='1.9'") && x.ico.includes("stroke-linecap='round'") && x.ico.includes("viewBox='0 0 24 24'")), 'icons: one style (24 grid, 1.9 stroke, round caps)');
-  ok(look.every((x) => x.iw === '18px' && x.tw === '28px'), 'icons: 18px icon on a 28px tile (' + look[0].iw + ' / ' + look[0].tw + ')');
+  ok(look.every((x) => x.iw === '18px' && x.tw === '30px'), 'icons: 18px icon on a 30px tile (P18: was 28) (' + look[0].iw + ' / ' + look[0].tw + ')');
   ok(new Set(look.map((x) => x.hue)).size === 10, 'colours: every big button has its own colour (' + look.map((x) => x.s + '=' + x.hue).join(' ') + ')');
-  ok(new Set(look.map((x) => x.bg)).size === 10, 'colours: tinted in that colour (10 different backgrounds)');
+  ok(new Set(look.map((x) => x.tile)).size === 10, 'colours: each icon tile tinted in its colour (10 different tiles; P18: the buttons themselves are the plain surface - no neon)');
   // labels centred, no tick
   const geo = await p.evaluate(() => [...document.querySelectorAll('#fsecs > .fsec > summary')].map((s) => { const a = s.getBoundingClientRect(), t = s.querySelector('.fsec-t').getBoundingClientRect(); return Math.abs((a.top + a.height / 2) - (t.top + t.height / 2)); }));
   ok(Math.max(...geo) <= 1, 'labels vertically centred in the big buttons (max off-centre ' + Math.max(...geo).toFixed(2) + 'px)');
@@ -74,7 +74,7 @@ const sum = (sec) => `#fsecs > .fsec[data-sec="${sec}"]:not(.sl-fghost) > summar
   ok(await p.evaluate(() => document.getElementById('sl-fprev').hidden), 'preview: goes when the mouse leaves');
   bb = await (await p.$(sum('family'))).boundingBox(); await p.mouse.move(bb.x + 50, bb.y + 20); await p.waitForTimeout(900);
   pv = await p.evaluate(() => document.getElementById('sl-fprev').textContent);
-  ok(/Boa/.test(pv) && /Colubrid/.test(pv) && /families/.test(pv) && /\d/.test(pv), 'preview: Snake family shows types with counts and the number of families (' + pv.slice(0, 80) + ')');
+  ok(/Boidae/.test(pv) && /Colubridae/.test(pv) && /families/.test(pv) && /\d/.test(pv), 'preview: Snake family shows its families with counts and the number of other families (P18) (' + pv.slice(0, 80) + ')');
   bb = await (await p.$(sum('habitats'))).boundingBox(); await p.mouse.move(bb.x + 50, bb.y + 20); await p.waitForTimeout(900);
   pv = await p.evaluate(() => document.getElementById('sl-fprev').textContent);
   ok(/Rainforests/.test(pv), 'preview: Habitats shows habitat names (' + pv.slice(0, 70) + ')');
