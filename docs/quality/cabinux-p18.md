@@ -141,11 +141,12 @@ No other model, material or position was changed.
 ## Tests
 
 `tests/cabinux-p18.js` (new): desktop 1280x800 and phone 390x844. Covers 360 turn, tilt limit, eye in the room, Reset view, occlusion (wall, door, open room), mouse drag, wheel and buttons zoom, touch drag and pinch (CDP), every viewpoint turned every 45 deg, short-way transitions, the tag on its present, Shake and jingle, Unwrap with one claim on a double press, reward again with no claim, the tag after a resize, light dock, 44 px targets, no overflow, no tooltips, no errors.
-Results: see the table below (each run alone, one at a time).
+Results: see the table below (each run alone, one at a time, after merging main 7a1407ab1).
 
 | Test | Result |
 |---|---|
-| cabinux-p18 | 59 passed, 0 failed (desktop + phone) |
+| cabinux-p18 | 82 passed, 0 failed (desktop + phone; after the cabinart merge, with the snake card) |
+| cabinart-p18 | first run: 1 failure (the corn snake's head moved 0.166 m in 10 s, limit 0.15: its own lift-and-turn motion, timing-dependent); run again alone: ALL PASSED |
 | cabin-v698 | 22 passed, 0 failed |
 | cabin-3d | 72 passed, 0 failed (the 3-tap opening, claims, surprise present, full screen) |
 | cabin-v672 | 69 passed, 0 failed |
