@@ -3254,6 +3254,7 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
     var r = C.root, c = r && r.querySelector(".xc-snk"); if (!c || c.hidden || !G3) return;
     var st = r.querySelector(".xc-stage"), W = st.clientWidth, H = st.clientHeight, op = c.offsetParent; if (!op) return;
     // (the card's box is the scene, which can be wider than the stage it is cropped to: everything is measured from the stage)
+    if (op.scrollLeft || op.scrollTop) { op.scrollLeft = 0; op.scrollTop = 0; }   // (lead p18: older browsers without overflow: clip)
     var sr = st.getBoundingClientRect(), pr = op.getBoundingClientRect(), cr = G3.canvas.getBoundingClientRect();
     if (W <= 760 || H <= 460) {   // (a phone: a sheet at the bottom of the room)
       c.classList.add("is-sheet"); c.style.transform = "";
