@@ -44408,8 +44408,11 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     }
     setTimeout(go, 300);
   })();
-  // a link to snakelist.com/#plus opens the page
-  if (location.hash === "#plus") { var w0 = 0, wt = setInterval(function () { if (W.__introDone || ++w0 > 120) { clearInterval(wt); try { history.replaceState({ slPlus: 1 }, "", location.href); } catch (e) {} open(); } }, 250); }
+  // a link to snakelist.com/#plus opens the page - but a refresh (or Back/Forward into the page) never does: the #plus
+  // left in the address from an earlier visit made every reload glitch straight into Plus (Eduardo, 18 Dec)
+  var navT = ""; try { var ne = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; navT = ne ? ne.type : (performance.navigation && performance.navigation.type === 1 ? "reload" : ""); } catch (e) {}
+  if (location.hash === "#plus" && (navT === "reload" || navT === "back_forward")) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  else if (location.hash === "#plus") { var w0 = 0, wt = setInterval(function () { if (W.__introDone || ++w0 > 120) { clearInterval(wt); try { history.replaceState({ slPlus: 1 }, "", location.href); } catch (e) {} open(); } }, 250); }
   W.SL_PLUS = { active: function () { return info().active; }, info: info, on: function (f) { fns.push(f); return function () { fns = fns.filter(function (x) { return x !== f; }); }; },
     open: open, close: close, knownFor: knownFor, refresh: function () { changed(); } };
   changed(true);
