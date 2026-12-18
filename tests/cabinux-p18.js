@@ -94,9 +94,13 @@ const inRoom = (e) => Math.abs(e[0]) <= 4.56 && e[2] >= -3.56 && e[2] <= 3.71 &&
 
       /* full look-around with the keyboard */
       await p.focus('#xm-cabin .xc-stage .xc-hot');
-      for (let i = 0; i < 26; i++) await p.keyboard.press('ArrowLeft');
+      for (let i = 0; i < 13; i++) await p.keyboard.press('ArrowLeft');
+      const k0 = await p.evaluate(() => XM.cabin.three().look());
+      for (let i = 0; i < 13; i++) await p.keyboard.press('ArrowLeft');
       const k1 = await p.evaluate(() => XM.cabin.three().look());
-      ok(k1.ty > 3.4 || k1.ty < -2.8, vp + ': the arrow keys turn on past the old 43 degree stop, all the way round (wanted ' + (k1.ty * 180 / Math.PI).toFixed(0) + ' deg, wrapped)');
+      const wrapd = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+      // 13 presses of 0.14 rad = 104 deg (the old stop was 43); 26 = 209 deg, the same as -151 deg (kept wrapped)
+      ok(Math.abs(k0.ty - 1.82) < .02 && Math.abs(wrapd(k1.ty - 3.64)) < .02, vp + ': the arrow keys turn on past the old 43 degree stop, all the way round (' + (k0.ty * 180 / Math.PI).toFixed(0) + ' deg, then ' + (k1.ty * 180 / Math.PI).toFixed(0) + ' = 209 deg wrapped)');
       for (let i = 0; i < 30; i++) await p.keyboard.press('ArrowUp');
       await waitLook(p);
       const k2 = await p.evaluate(() => { const g = XM.cabin.three(), c = g.camera(); return { look: g.look(), eye: c.eye, dir: c.dir }; });
