@@ -45697,7 +45697,9 @@ html[data-sl-fstyle] {
   --fc-accent: #355f45; --fc-accent-ink: #f8f7f0; --fc-tile: #edf1e7; --fc-tile-line: #d6dece; --fc-icon: #355f45; --fc-open: #eaf0e5;
   --fc-opt-bg: #f6f5ee; --fc-opt-line: #d9dccf; --fc-opt-ink: #3e4a40;
   --fc-chip-on-bg: #e3ebdf; --fc-chip-on-line: #a9bfa9; --fc-chip-on-ink: #1f3d2b;
-  --fc-veil: rgba(16,20,17,.5); --fc-veil-on: rgba(10,14,11,.3); --fc-photo-edge: rgba(250,248,238,.92);
+  --fc-veil: rgba(16,20,17,.5); --fc-veil-on: rgba(10,14,11,.38); --fc-photo-edge: rgba(250,248,238,.95);
+  --fc-ph-veil: rgba(238,242,233,.8); --fc-ph-ink: #1d2a22; --fc-ph-ink-mut: #4b5a4d; --fc-ph-line: #cfd8c9; --fc-ph-ring: #2f5d43;
+  --fc-ph-rest: grayscale(.85); --fc-ph-hover: grayscale(.4);
   --fc-f-rest: saturate(.2); --fc-f-hover: saturate(.7); --fc-f-on: none; --fc-dur: .18s;
 }
 html[data-sl-theme="dark"][data-sl-fstyle] {
@@ -45705,7 +45707,8 @@ html[data-sl-theme="dark"][data-sl-fstyle] {
   --fc-accent: #b3cfba; --fc-accent-ink: #10241a; --fc-tile: #12301f; --fc-tile-line: #2d4a3a; --fc-icon: #b8d2bf; --fc-open: #1d4130;
   --fc-opt-bg: rgba(0,0,0,.2); --fc-opt-line: rgba(255,255,255,.16); --fc-opt-ink: #e8efe9;
   --fc-chip-on-bg: #24493a; --fc-chip-on-line: #4f7562; --fc-chip-on-ink: #e6efe8;
-  --fc-veil: rgba(6,12,9,.56); --fc-veil-on: rgba(6,12,9,.34); --fc-photo-edge: rgba(230,240,232,.85);
+  --fc-veil: rgba(6,12,9,.56); --fc-veil-on: rgba(6,12,9,.4); --fc-photo-edge: rgba(240,244,236,.9);
+  --fc-ph-veil: rgba(34,62,48,.8); --fc-ph-ink: #e8efe9; --fc-ph-ink-mut: #c3cfc6; --fc-ph-line: rgba(255,255,255,.14); --fc-ph-ring: #b3cfba;
 }
 @media (prefers-reduced-motion: reduce) { html[data-sl-fstyle] { --fc-dur: 0s; } }
 html[data-sl-fstyle] #fsecs { --fs-surf: var(--fc-surface); --fs-ink: var(--fc-ink); --fs-mut: var(--fc-ink-mut); --fs-line: var(--fc-line); --fs-panel: var(--fc-panel); --fs-focus: var(--fc-focus); }
@@ -45763,15 +45766,16 @@ html[data-sl-fstyle] #fsecs .trait-chip[data-trait="red"] { --dot: #cf3a2c; }
 html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .chip[data-cons="EX"] { --cc: #0a0a0a; }
 html[data-sl-theme="dark"][data-sl-fstyle] #fsecs .chip[data-cons="EW"] { --cc: #a0558a; }
 
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) { color: #fff !important; border-color: rgba(255,255,255,.2) !important; font-weight: 600 !important;
-  box-shadow: inset 0 0 0 300px var(--fc-veil) !important; text-shadow: 0 1px 2px rgba(0,0,0,.6) !important; position: relative; overflow: hidden; }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) .chip-n { color: rgba(255,255,255,.88) !important; }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) .chip-pic-btn { color: #fff !important; }
-@media (hover: hover) { html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]):not(.active):hover { border-color: rgba(255,255,255,.45) !important; } }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]):not(.active) { filter: var(--fc-f-rest) !important; }
-@media (hover: hover) { html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]):not(.active):hover { filter: var(--fc-f-hover) !important; } }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]).active { filter: none !important; box-shadow: inset 0 0 0 300px var(--fc-veil-on) !important; border-color: var(--fc-photo-edge) !important; }
-html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]).active .chip-n { color: #fff !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) { font-weight: 600 !important; position: relative; overflow: hidden; border-color: var(--fc-ph-line) !important;
+  color: var(--fc-ph-ink) !important; text-shadow: none !important; box-shadow: inset 0 0 0 300px var(--fc-ph-veil) !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) .chip-n { color: var(--fc-ph-ink-mut) !important; text-shadow: none !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]) .chip-pic-btn { color: inherit !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]):not(.active) { filter: var(--fc-ph-rest) !important; }
+@media (hover: hover) { html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]):not(.active):hover { filter: var(--fc-ph-hover) !important; border-color: var(--fc-ph-ring) !important; } }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]).active { filter: none !important; color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 6px rgba(0,0,0,.35) !important;
+  border-color: var(--fc-ph-ring) !important;
+  box-shadow: inset 0 0 0 1px var(--fc-ph-ring), inset 0 0 0 2.5px var(--fc-photo-edge), inset 0 0 0 300px var(--fc-veil-on) !important; }
+html[data-sl-fstyle] #fsecs :is(#type-chips .chip[data-type], #continent-chips .chip[data-continent], .family-row .chip.fam-photo, #habitat-chips .chip.hab-chip[data-habitat]).active .chip-n { color: rgba(255,255,255,.92) !important; text-shadow: inherit !important; }
 
 html[data-sl-fstyle="b"] #fsecs .chip { border-radius: 999px !important; }
 html[data-sl-fstyle="b"] #fsecs .chip:not(#type-chips .chip):not(#continent-chips .chip):not(.fam-photo):not(.hab-chip[data-habitat]) { background: var(--fc-opt-bg) !important; border-color: var(--fc-opt-line) !important;
@@ -45826,7 +45830,7 @@ html[data-sl-fstyle] #fsecs .fsec[data-sec="habitats"] { --fs-ico: url("data:ima
 html[data-sl-fstyle] #fsecs .fsec[data-sec="traits"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 0 0 0 18c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z'/%3E%3Ccircle cx='7.6' cy='11.4' r='.9'/%3E%3Ccircle cx='9.8' cy='7.4' r='.9'/%3E%3Ccircle cx='14.4' cy='7.4' r='.9'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="venom"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.2s-6 6.5-6 10.8a6 6 0 0 0 12 0c0-4.3-6-10.8-6-10.8z'/%3E%3Cpath d='M9.3 14.6a2.8 2.8 0 0 0 2.2 2.6'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="danger"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9.5v4.5M12 17.2v.01'/%3E%3C/svg%3E"); }
-html[data-sl-fstyle] #fsecs .fsec[data-sec="repro"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3.6 0 6.5 5.4 6.5 10a6.5 6.5 0 0 1-13 0C5.5 8.4 8.4 3 12 3z'/%3E%3C/svg%3E"); }
+html[data-sl-fstyle] #fsecs .fsec[data-sec="repro"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.2c-2.9 0-5.5 5.2-5.5 9.6a5.5 5.5 0 0 0 11 0c0-4.4-2.6-9.6-5.5-9.6z'/%3E%3Cpath d='M18.4 10.6c-1.5 0-2.7 2.5-2.7 4.6a2.7 2.7 0 0 0 5.4 0c0-2.1-1.2-4.6-2.7-4.6z'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="other"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h8.5M16.5 6.5H20M4 12h2.5M10.5 12H20M4 17.5h10M18 17.5h2'/%3E%3Ccircle cx='14.5' cy='6.5' r='2'/%3E%3Ccircle cx='8.5' cy='12' r='2'/%3E%3Ccircle cx='16' cy='17.5' r='2'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="cons"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z'/%3E%3Cpath d='M2 21c0-3 1.9-5.4 5.2-6.1C9.6 14.4 12 13 13 12'/%3E%3C/svg%3E"); }
 html[data-sl-fstyle] #fsecs .fsec[data-sec="mine"] { --fs-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h11a1 1 0 0 1 1 1v16.5l-6.5-4.4-6.5 4.4V4.5a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
@@ -45879,10 +45883,12 @@ html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { col
 /* FC18: on the desktop row the "N selected" count is a small badge on the icon tile's corner - it no longer widens the button,
    so picking the first filter of a section never pushes the buttons after it sideways (screen readers still hear "N selected") */
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary { position: relative; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden]) { position: absolute !important; left: calc(var(--fc-tile-x, 14px) + 20px); top: 1px;
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden]) { position: absolute !important; left: 38px; top: -5px;
   min-width: 18px; min-height: 18px !important; height: 18px; padding: 0 5px !important; box-sizing: border-box; justify-content: center; margin: 0 !important;
-  font-size: 0 !important; line-height: 0 !important; box-shadow: 0 0 0 2px var(--fc-surface) !important; pointer-events: none; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden])::after { content: attr(data-n); font: 700 10.5px/1 Inter, system-ui, sans-serif; }
+  font-size: 0 !important; line-height: 0 !important; box-shadow: 0 0 0 1.5px var(--fc-surface) !important; pointer-events: none; z-index: 1; }
+/* (the open button's copy sits on the sage "open" fill: its ring takes that colour) */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fghost > summary .fsec-n:not([hidden]) { box-shadow: 0 0 0 1.5px var(--fc-open) !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden])::after { content: attr(data-n); font: 700 11px/1 Inter, system-ui, sans-serif; }
 @keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }

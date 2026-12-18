@@ -72,3 +72,8 @@ See the lead report for numbers. Old tests updated ONLY where they asserted what
 - The desktop count badge sits on the tile corner; it is small (18 px). The open panel's header still says "N selected" in words.
 - The pattern previews are small CSS drawings (not photos) in neutral browns, not each snake's real colours.
 - Scroll compensation when the picked-filters bar appears only applies to clicks inside the filters (2.5 s window); at the very bottom of a short page it cannot scroll further.
+
+## Lead review fixes (18 Dec, second pass)
+1. Photo options (Types, family photos, continents, habitats): unpicked = `grayscale(.85)` photo under a soft light sage veil (rgba(238,242,233,.8)) with dark ink by day; a sage-grey veil (rgba(34,62,48,.8)) with light ink at night - worst-case contrast over a black or white photo 8.2:1 (tested). Picked = the full natural photo, a neutral darkening only (rgba(10,14,11,.38)), white words with a soft shadow, and a calm ring drawn inside the box: 2px forest (1px border + 1px inset; sage at night) + a 1.5px cream inner edge. Inset shadows only, so the box is identical (tested: 48 boxes unchanged). Evidence: `cmp-photo-chips-states.png` (1366 + 390, light + dark), `cmp-family-multi-light.png`, `cmp-family-multi-dark.png`.
+2. Reproduction icon: two eggs (narrow tops, broad bases, a big and a small one) instead of one oval that read as "0"; same 1.8 stroke and size.
+3. Count badge: 18x18px at the tile's top-right corner (left 38px, top -5px of the button), 11px number, 1.5px ring in the button-surface colour (the open-fill colour on the open button's copy); overlap with the 18px icon glyph box measured 4px2 (a corner, the glyphs never reach it).

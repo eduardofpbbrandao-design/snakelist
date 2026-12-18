@@ -79,7 +79,15 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
   await p.click(sum('family')); await p.waitForTimeout(700);
   // muted -> natural (photo buttons)
   const f0 = await p.evaluate(() => getComputedStyle(document.querySelector('#type-chips .chip[data-type="Viper"]')).filter);
-  ok(/saturate\(0\.2\)/.test(f0), 'unselected photo button is greyed (filter ' + f0 + ')');
+  ok(/grayscale\(0\.85\)/.test(f0), 'unselected photo button is greyed (filter ' + f0 + ')');
+  // lead review: the unpicked words stay readable whatever the photo is - worst case worked out over a black and a white photo
+  const phc = await p.evaluate(() => { const c = document.querySelector('#type-chips .chip[data-type="Boa"]'), cs = getComputedStyle(c);
+    const m = cs.boxShadow.match(/rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/), ink = cs.color.match(/[\d.]+/g).map(Number);
+    const v = m.slice(1, 4).map(Number), a = m[4] == null ? 1 : +m[4];
+    const L = (c) => { const x = c.map((u) => { u /= 255; return u <= 0.03928 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4); }); return 0.2126 * x[0] + 0.7152 * x[1] + 0.0722 * x[2]; };
+    const cr = (x, y) => { const a1 = L(x), b1 = L(y); return (Math.max(a1, b1) + 0.05) / (Math.min(a1, b1) + 0.05); };
+    return Math.min(...[0, 255].map((bg) => cr(ink, v.map((u) => u * a + bg * (1 - a))))); });
+  ok(phc >= 4.5, 'unpicked photo button: words readable over any photo (worst contrast ' + phc.toFixed(2) + ':1)');
   const before = await boxes(p, '#fsecs .fsec[data-sec="family"] .chip, #fsecs > .fsec:not([open]) > summary');
   await p.click('#type-chips .chip[data-type="Viper"]'); await p.waitForTimeout(600); await p.mouse.move(3, 3); await p.waitForTimeout(300);
   const after = await boxes(p, '#fsecs .fsec[data-sec="family"] .chip, #fsecs > .fsec:not([open]) > summary');
@@ -87,8 +95,17 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
   ok(before.length === after.length && moved === 0, 'no layout shift: ' + before.length + ' chips and big buttons keep their boxes after a click (' + moved + ' moved)');
   const f1 = await p.evaluate(() => getComputedStyle(document.querySelector('#type-chips .chip[data-type="Viper"]')).filter);
   ok(f1 === 'none', 'picked photo button shows its natural colours (filter ' + f1 + ')');
+  const ring = await p.evaluate(() => getComputedStyle(document.querySelector('#type-chips .chip[data-type="Viper"]')).boxShadow);
+  ok(/rgb\(47, 93, 67\) 0px 0px 0px 1px inset/.test(ring) && /0px 0px 0px 2.5px inset/.test(ring), 'picked photo button: a forest ring + a cream inner edge, drawn inside the box (' + ring.slice(0, 90) + ')');
+  // the count badge: at the tile's top-right corner, off the icon glyph, at least 18px
+  const bd = await p.evaluate(() => { const s = document.querySelector('#fsecs > .fsec.sl-fghost > summary') || document.querySelector('#fsecs > .fsec[data-sec="family"] > summary');
+    const n = s.querySelector('.fsec-n'), r = n.getBoundingClientRect(), sr = s.getBoundingClientRect(), g = s.querySelector('.fsec-t'), gr = g.getBoundingClientRect(), gb = getComputedStyle(g, '::before');
+    const gl = gr.left + parseFloat(gb.left), gt = gr.top + gr.height / 2 - parseFloat(gb.height) / 2, gw = parseFloat(gb.width);
+    const over = Math.max(0, Math.min(r.right, gl + gw) - Math.max(r.left, gl)) * Math.max(0, Math.min(r.bottom, gt + gw) - Math.max(r.top, gt));
+    return { w: r.width, h: r.height, over, txt: getComputedStyle(n, '::after').content, ring: getComputedStyle(n).boxShadow }; });
+  ok(bd.w >= 18 && bd.h >= 18 && bd.over <= 4 && /1.5px/.test(bd.ring) && bd.txt === '"1"', 'count badge: ' + bd.w + 'x' + bd.h + 'px at the tile corner, overlap with the icon glyph ' + bd.over.toFixed(1) + 'px2, 1.5px ring (' + bd.ring + ')');
   const bs = await p.evaluate(() => { const s = getComputedStyle(document.querySelector('#type-chips .chip[data-type="Viper"]')); return s.boxShadow; });
-  const veil = (bs.match(/rgba?\((\d+), (\d+), (\d+)/) || []).slice(1).map((v) => v / 255);
+  const veil = (bs.match(/rgba?\((\d+), (\d+), (\d+)[^)]*\) 0px 0px 0px 300px/) || []).slice(1).map((v) => v / 255); // (the 300px inset = the veil)
   ok(veil.length === 3 && sat(veil) < 0.05, 'picked photo: a neutral veil only, no coloured overlay (' + bs.slice(0, 60) + ')');
   // multi OR
   await p.click('#type-chips .chip[data-type="Elapid"]'); await p.waitForTimeout(700);
