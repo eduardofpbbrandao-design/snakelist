@@ -20,6 +20,41 @@ Last updated: 2 Dec 2026, v6.59 live.
 | Memory toward ~100 MB (Eduardo measured 700 MB) | P0 | IMPLEMENTING (helper) |
 | Plus sandbox test with Eduardo: checkout → webhook → unlock → reload → cancel → renewal | P0 | waiting for Eduardo's retry |
 
+## Requests of 18 Dec 2026 — visual quality + Cabin + New Year + mobile/tablet overhaul (all items)
+
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| D18-SHOTS | Eduardo's screenshots (Cabin, filter button, Today bubble, white button, v7.09 mobile) — not received in Claude Code; working from his written descriptions | ASKED TO RE-SEND | |
+| D18-WHITEBTN | "Have a photo? Send it to SnakeList" is an unstyled white button: find root cause, fix, audit the whole site for unstyled buttons/inputs/selects/uploads; shared button components | NOT STARTED | |
+| D18-COLORS | Colour system: design tokens (primary/secondary/accent/surface/text/border/hover/selected/disabled/semantic/seasonal), replace clashing/too bright/too dark colours, tasteful variety | NOT STARTED | |
+| D18-FILTERNEON | Big filter category buttons: no neon (e.g. bright yellow-green Snake family tile), real SnakeList palette, elegant icons/arrows/borders/hover/active; hover preview lists real contents (Snake family -> Viperidae, Elapidae, Colubridae, Pythonidae, Boidae...); touch equivalent; no click glitches | NOT STARTED | |
+| D18-CABIN-ART | Cabin: architecture (walls, beams, floor, windows, fireplace, chimney), materials/textures (roughness, normals, variation), fireplace + fire + embers + flicker, furniture (armchair too chunky), rugs, tree (branches, ornaments, lights, garland, star), varied presents, delicate cozy details (blankets, pillows, candles, wreaths, garlands, window light, snow outside, bookshelf, wildlife decor), fewer but excellent objects | NOT STARTED | |
+| D18-CABIN-360 | Cabin: full 360-degree look-around (left/right/up/down, zoom, reset, mouse+touch), no passing through walls, can't leave the cabin | NOT STARTED | |
+| D18-CABIN-SNAKES | Cabin: a few believable animated snakes (resting near warmth, arboreal on a branch, one exploring, a Christmas SnakeList mascot); tap -> species, fact, link, 3D; subtle UI | NOT STARTED | |
+| D18-CABIN-CLIP | Cabin: nothing floats, clips, disappears; buttons never through walls; labels aligned; test the full 360 view | NOT STARTED | |
+| D18-CABIN-UI | Cabin buttons (Room, Tree, Fireplace, Presents, Warm up the fire, Advent, Exit) in SnakeList style (not dark bar / black labels), adaptive/compact while exploring | NOT STARTED | |
+| D18-TODAY | Redesign the red "TODAY — tap to open" bubble: premium festive tag/ribbon, readable, accessible | NOT STARTED | |
+| D18-PRESENTS | Present interactions: Shake + Unwrap, ribbon/paper animation, sound, reveal, camera; no freezing; reward eligibility kept, no duplicate claims | NOT STARTED | |
+| D18-NY | New Year previews: own identity (midnight sky, navy, gold/silver, emerald), elegant fireworks, decorations (hanging lights, ribbons, confetti, clock), countdown (Europe/Lisbon) -> HAPPY NEW YEAR 2027!, interactive preview with simulated time (countdown, Eve, midnight, fireworks, greeting, back to normal) without touching rewards | NOT STARTED | |
+| D18-SPECIES | Species pages: premium encyclopedia layout and better real content (ID, range, habitat, size, behaviour, diet, reproduction, conservation, danger, facts, 3D, map, references); no invented facts | NOT STARTED | |
+| D18-3D | 3D snakes: real improvements to representative models (colours, patterns, eyes, anatomy, scales, heads, teeth, movement, habitats, lighting, textures, controls, performance); no false accuracy claims | NOT STARTED | |
+| D18-UX | UX across the site: simplify confusing flows; small details (alignment, padding, heights, radius, wrapping, cropping, shadows, hover, fonts, duplicates, overflow, icons) | NOT STARTED | |
+| D18-IDEAS | Own improvement ideas, implemented where useful | NOT STARTED | |
+| M18-GEAR | Mobile header: Settings gear next to Audio (when space allows, based on real space), Plus further left, tighter gaps, tap targets kept; compact menu only if truly needed | NOT STARTED | |
+| M18-TABS | Mobile nav tabs: NO underline under selected tab; desktop-like icons/labels/selected background; no jump; good handling of many destinations | NOT STARTED | |
+| M18-PANELS | Mobile homepage: not too many big panels (Christmas panel + Festivals preview stack); one seasonal panel, others compact/collapsible/dismissible; Homepage Panel settings (visible/hidden/order/max/compact/promos) on all devices | NOT STARTED | |
+| M18-FLOAT | "See snakes from: United Kingdom" floating panel must never cover cards/buttons; in-flow or managed; stays dismissed | NOT STARTED | |
+| M18-CARDS | Species cards responsive: 1 per row on narrow phones, 1-2 wider phones, 2+ tablets; nothing cut off | NOT STARTED | |
+| M18-SEARCH | Search + Filters as one control system on phones; filter sheet clean, Clear/Reset/hide categories, collapsible | NOT STARTED | |
+| M18-TYPE | Responsive type scale (no tiny text, no awkward heading wraps), fonts load, respects text-size setting | NOT STARTED | |
+| M18-XMAS | Christmas panel compact on mobile (countdown clear, decorations not over text); snow natural on mobile | NOT STARTED | |
+| M18-MAP | Map on phones/tablets: no cutoff, controls not overlapping, bottom sheet for results, tablets use the space | NOT STARTED | |
+| M18-SIGHT | Sightings on mobile: field-journal feel, easy add/edit/view, map shares main map, nothing covered | NOT STARTED | |
+| M18-3D | 3D viewer on mobile: performance, controls not covering the snake, fullscreen, See Bite, habitats | NOT STARTED | |
+| M18-CABIN | Cabin on mobile: entrance, camera, touch, frame rate, no clipping, presents easy to tap | NOT STARTED | |
+| M18-PAGES | All other pages on phones/tablets/foldables/landscape: no overflow, no empty tablet space, no crowding | NOT STARTED | |
+| M18-PERF | Mobile performance: images, JS, fonts, animations, map, 3D, decorations, video lazy | NOT STARTED | |
+
 ## Requests of 16 Dec 2026 — class presentation on 17 Dec (all items)
 
 | ID | Request | Status | Evidence |
