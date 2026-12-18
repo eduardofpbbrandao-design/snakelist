@@ -3262,15 +3262,19 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
     var pre = function () {
       UNWRAP = d; var e = r.querySelector('.xc-pr[data-day="' + d + '"]'); if (e) e.classList.add("is-unwrapping");
       // (P18 cabinux) never wait on the animation for ever (a paused or covered room still goes on to the reward)
-      return Promise.race([G3.unwrap(d), new Promise(function (res) { setTimeout(res, 3200); })]);
+      return Promise.race([G3.unwrap(d), new Promise(function (res) { setTimeout(res, window.XM_CABIN_STEP ? 30000 : 3200); })]);   // (a fixed test step: frame by frame, slower in real time)
     };
-    var done = function () { BUSY = 0; UNWRAP = 0; host3()._k = ""; renderGifts(); paint(); G3.resetGift(d); setTimeout(easeBack, 700); };
+    var done = function () { BUSY = 0; UNWRAP = 0; r.classList.remove("xc-opening"); host3()._k = ""; renderGifts(); paint(); G3.resetGift(d); setTimeout(easeBack, 700); };
     // (v6.99) once the reward has been looked at and closed, the camera eases back to the room's view
     var easeBack = function () {
       if (!G3 || !C.root || C.root.hidden) return;
       if (document.querySelector(".sl-ev-reveal") || BUSY) { setTimeout(easeBack, 400); return; }
       if (!TUG && G3.viewName() === "gift:" + d) G3.view("main");
     };
+    // (P18 cabinux) kept looking wrapped from the start: the calendar redraws everything as soon as the claim is saved -
+    // before pre() runs - and that redraw used to swap the present for its opened box at once, so the unwrapping (bow,
+    // lid, light) was never seen
+    UNWRAP = d; r.classList.add("xc-opening");   // (the dock stays out of the picture while it unwraps)
     if (a.A.door) a.A.door(d, pre).then(done, done); else { a.A.open(); done(); }
   }
   /* (P18 cabinux) Shake: a gentle shake and a soft jingle (only with SnakeList's sounds on) - it does not count towards

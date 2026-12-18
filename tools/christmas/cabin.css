@@ -451,7 +451,7 @@ body.xm-cabin-on #bm-corner { display: none !important; }   /* the floating Book
 .xc-dock { display: none; }
 .xc.xc-3d .xc-dock { display: flex; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; flex-direction: column; align-items: center; gap: 8px; max-width: calc(100% - 20px); transition: opacity .35s ease, transform .35s ease; }
 .xc.xc-3d .xc-dock[hidden] { display: none; }
-.xc.xc-3d.xc-intro .xc-dock, .xc.xc-3d.xc-3d-warm .xc-dock { opacity: 0; pointer-events: none; }
+.xc.xc-3d.xc-intro .xc-dock, .xc.xc-3d.xc-3d-warm .xc-dock, .xc.xc-3d.xc-opening .xc-dock { opacity: 0; pointer-events: none; }
 .xc.xc-3d .xc-views { position: static; transform: none; left: auto; bottom: auto; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--xc-cream); border: 1px solid var(--xc-line); box-shadow: var(--xc-sh); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); max-width: 100%; }
 .xc.xc-3d .xc-vw { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px; background: transparent; color: var(--xc-ink); font: 600 14px/1 Inter, sans-serif; letter-spacing: .005em; transition: background .2s ease, color .2s ease, padding .25s ease, box-shadow .2s ease; }
 .xc.xc-3d .xc-vw svg { flex: none; color: var(--xc-em-2); transition: color .2s ease; }
@@ -465,6 +465,7 @@ body.xm-cabin-on #bm-corner { display: none !important; }   /* the floating Book
 .xc.xc-3d .xc-vw.xc-ctx svg { color: #7A3A12; }
 @media (hover: hover) { .xc.xc-3d .xc-vw.xc-ctx:hover { background: linear-gradient(180deg, #F6E1AA, #E0BE6E); } }
 .xc.xc-3d .xc-vw.xc-ctx[hidden] { display: none; }
+@media (min-width: 1000px) { .xc.xc-3d .xc-dock .xc-ctx { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); white-space: nowrap; } .xc.xc-3d .xc-dock .xc-ctx:active { transform: translateY(calc(-50% + 1px)); } }   /* wide: the action beside the places (not over the fire), without moving them */
 /* exploring: the dock folds to its icons and steps back */
 .xc.xc-3d.xc-exploring .xc-dock { opacity: .55; }
 .xc.xc-3d.xc-exploring .xc-ctx, .xc.xc-3d.xc-far .xc-ctx { display: none; }
@@ -544,7 +545,7 @@ body.xm-cabin-on #bm-corner { display: none !important; }   /* the floating Book
   .xc.xc-3d .xc-views { gap: 2px; padding: 4px; }
   .xc.xc-3d .xc-vw { min-height: 44px; padding: 0 11px 0 9px; gap: 5px; font-size: 13px; }
   .xc.xc-3d .xc-camc { right: 8px; top: 8px; }
-  .xc.xc-3d .xc-hint3d { max-width: calc(100% - 24px); top: auto; bottom: 120px; font-size: 13px; }
+  .xc.xc-3d .xc-hint3d { top: 10px; width: max-content; max-width: calc(100% - 24px); padding: 8px 14px; border-radius: 16px; font-size: 13px; text-wrap: balance; }
   .xc.xc-3d .xc-tugbar { bottom: 10px; padding: 8px 8px 8px 14px; border-radius: 20px; font-size: 13.5px; }
   .xc-gtag-c { padding: 7px 11px 7px 20px; min-width: 84px; }
   .xc-gtag-c b { font-size: 15.5px; }
@@ -552,9 +553,18 @@ body.xm-cabin-on #bm-corner { display: none !important; }   /* the floating Book
 @media (max-width: 400px) {
   .xc.xc-3d .xc-vw:not(.xc-ctx) { padding: 0 10px; gap: 0; }
   .xc.xc-3d .xc-vw:not(.xc-ctx) svg { display: none; }   /* the 4 places' words fit a 320-390 px screen; icons come back from 401 px */
-  .xc.xc-3d .xc-tugbar { width: calc(100% - 16px); }
-  .xc-tugbtns { flex: 1 1 100%; justify-content: center; }
+  .xc.xc-3d .xc-tugbar { width: calc(100% - 16px); display: grid; grid-template-columns: 1fr auto; padding: 8px 8px 8px 14px; gap: 6px 8px; }
+  .xc.xc-3d .xc-tugbar[hidden] { display: none; }
+  .xc-tugt { grid-column: 1; grid-row: 1; justify-content: space-between; }
+  .xc.xc-3d .xc-tugx { grid-column: 2; grid-row: 1; }
+  .xc-tugbtns { grid-column: 1 / 3; grid-row: 2; }
   .xc-tugbtns .xc-tb { flex: 1; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .xc-gtag.is-open .xc-gtag-c { animation: none; } .xc.xc-3d .xc-dock, .xc.xc-3d .xc-vw { transition: none; } }
 /* ================= end P18 cabinux ================= */
+/* (P18 cabinux) tablets: the progress line no longer squeezes into three lines between the title and the buttons */
+@media (min-width: 641px) and (max-width: 1060px) {
+  .xc-top { gap: 8px 12px; }
+  .xc-title { flex: 1 1 auto; }
+  .xc-prog { order: 1; flex: 1 1 100%; text-align: left; }
+}
