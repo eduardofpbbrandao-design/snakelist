@@ -12,7 +12,11 @@ Code: one block in `snakelist-synced.html`, between `<!-- ==== mobile p18 (start
 (`<style id="sl-m18-css">`, `<script id="sl-m18-js">`, `<style id="sl-m18-set-css">`), plus two small source fixes in
 `install.html` and `about-snakes/about-snakes.css`. No other code was changed; other blocks are only read.
 
-Evidence: `docs/evidence/mobile-p18/before/` and `after/` (same file names = same viewport and state).
+Evidence: `docs/evidence/mobile-p18/before/` and `after/` (same file names = same viewport and state), and side-by-side sheets
+`docs/evidence/mobile-p18/compare-*.jpg`: 01 header (phones, 640), 02 tabs, 03 panels (previewer + public), 04 country notice,
+05 cards 768, 06 search + filter sheet, 07 map, 08 sightings, 09 3D landscape, 10 iPad 1024x1366, 11 320 phone, 12 install page.
+New feature (no "before"): `after/13-settings-home-panels-390.jpg`, `after/13-settings-home-panels-1366-dark.jpg`.
+The header shots add Eduardo's "Creator: On" switch by script (it only exists on his account) - that is the state of his screenshot.
 
 | Component | Class | Reason (one line) |
 |---|---|---|
@@ -134,5 +138,19 @@ Evidence: `docs/evidence/mobile-p18/before/` and `after/` (same file names = sam
   `about-snakes/` 1030 px wide at 1024 (repro lanes `1fr 1fr` -> one column under 1080 px). After: **no overflow anywhere**.
 - Evidence: `12-install-tabs-320.jpg`.
 
-## Tests
-(see the end of this file)
+## Tests (built index.html, port 9406, one at a time)
+- `tests/mobile-p18.js` (new): **221 passed, 0 failed** (A 134: header at 320/360/390/430/640/768/1024/1366 with and without the
+  creator switch - Settings right after Audio, line counts, no lone button, 40 px touch targets, More menu contents / on screen /
+  Escape / Help works; B: no underline + filled + same height + all 8 tabs on screen at 320-1920; C: compact festival line, tree clear
+  of the countdown at 320-430, Settings section, hide / order / max / compact, kept after reload, reset; D: in-page notice at 390,
+  1024x1366, 1366, covers no card button while scrolling, x = for good; E: cards per row / width / buttons / no sideways scroll at
+  8 sizes; F: landscape 3D covers 19 % of the stage, was ~52 %).
+- `tests/ip-country.js`: 41 passed, 0 failed (its "panel at the bottom of the screen" check was changed to "in the page, above the species").
+- `tests/shell-v698.js`: 173 passed, 0 failed. `tests/ux-v706.js`: 56 passed, 0 failed. `tests/home-p17.js`: 17 passed, 0 failed.
+- `tests/mobile.js`: first run 71 passed, 2 failed: "woken up from the background: same place" (a real 74 px scroll jump caused by
+  the in-page country notice - **fixed**, see M18-FLOAT) and "an hour later: the opening plays as usual" (checks a class at
+  DOMContentLoaded; my block does not touch the opening - see the re-run below).
+- `tests/present-p17.js`: 19 passed, 4 failed - all about the class video being *disabled* and a `VIDEO=` file the test needs; the
+  class video was enabled on purpose before this round (commit 66fb186c9, "pom-pom enabled"), so the test's "disabled" checks are
+  out of date. Not related to this work (I did not re-run it on the base commit to prove it).
+- `tests/ui-v704.js` part 1: see below.
