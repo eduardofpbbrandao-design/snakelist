@@ -45572,6 +45572,15 @@ html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
   .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-bar::-webkit-scrollbar { display: none; }
   .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-bar > * { flex: none; flex-wrap: nowrap; }
   .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-hdb { top: auto; bottom: 8px; right: 66px; }
+  .sl3d-ov .sp3d-stage.sp3d-lay > .sp3d-hdb button { background: rgba(14, 30, 20, .74); color: #fff; border-color: rgba(255, 255, 255, .28); }
+}
+
+/* M18-PAGES: a phone on its side (844 x 390): the SnakeList Plus card was a 4-line block taking a third of the first screen -
+   now one line like on a phone held upright */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+  .sl-root .sl-header > .slp-card:not([hidden]) { padding: 8px 10px 8px 12px; gap: 10px; margin: 8px 0 4px; flex-wrap: nowrap; }
+  .sl-root .sl-header > .slp-card .slp-cic, .sl-root .sl-header > .slp-card .slp-ctx small { display: none; }
+  .sl-root .sl-header > .slp-card .slp-cbtns { width: auto; flex: none; }
 }
 
 /* M18-CARDS: columns chosen by the width there really is, not by device: one card per row up to ~560 px, two from there,
