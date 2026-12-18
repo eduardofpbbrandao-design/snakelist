@@ -168,6 +168,18 @@ body.p18 .p18-txl,body.p18 .sx-meta dt{font:700 11.5px/1.3 Inter,system-ui,sans-
 body.p18 .sx-meta{grid-template-columns:62px minmax(0,1fr);column-gap:0}
 body.p18 .fg-hero .p18-lo .p18-bg{filter:blur(22px) saturate(.85) brightness(.82)}
 @media (max-width:899px){body.p18 .fg-hero .p18-lo .p18-bg{display:none!important}}
+/* p18 (lead review): a small photo fills its half (cover) whenever that enlarges it at most ~1.6x (panel <= 870x580 for a
+   540x360 photo); only a taller panel keeps the whole photo over its blurred copy. The title half gets more room on these
+   pages, so the panel is shorter and the photo fills it on almost all of them. */
+@media (min-width:900px){
+body.p18 .fg-hero:has(.p18-lo){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+body.p18 .fg-hero:has(.p18-lo)>.fg-card{padding:28px 30px 22px}
+body.p18 .fg-hero .p18-lo{container:p18ph/size;min-height:400px}
+}
+@container p18ph (max-height:580px) and (max-width:870px){
+body.p18 .fg-hero .p18-lo img{object-fit:cover}
+body.p18 .fg-hero .p18-lo .p18-bg{display:none}
+}
 body.p18 .fg-qf a.dg-kf{border-radius:10px;padding:3px 10px;line-height:1.35}
 /* the lead */
 body.p18 .fg-lead{margin:30px auto 0;max-width:760px}
