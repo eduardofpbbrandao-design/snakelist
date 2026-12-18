@@ -94,9 +94,11 @@ The header shots add Eduardo's "Creator: On" switch by script (it only exists on
 - **Change:** when the panel is created it is moved into the page, at the end of `#guide-controls` (just above the result count and
   the species), `position: relative`, at most 560 px wide (full width on phones). Its text, link to the map and x are unchanged.
   It is only on the Checklist (that box is hidden on other tabs). The x now keeps it away for good (it came back after 7 days).
-  - **No scroll jump:** it appears a few seconds after the opening; if the person has already scrolled down the list, the notice
-    lands above the screen, so the page is moved by its height in the same frame and the cards being read stay put (found by
-    `tests/mobile.js` "woken up from the background: same place", which first failed with a 74 px jump).
+  - **No scroll jump:** it appears a few seconds after the opening. If the person has already scrolled down the list, it lands
+    above the screen: Chrome's scroll anchoring keeps the cards on screen where they were (scrollY grows by the notice's 74 px);
+    for browsers without scroll anchoring (Safari) the script does the same by hand (measured: it does nothing when the browser
+    already did it). Honest note: when the person is at the very top on a computer, the notice appearing pushes the visible
+    cards down 74 px once (a normal in-page banner; on phones the cards are below the screen at that moment).
 - **Evidence:** `04-float-390-{a,b}.jpg`, `04-float-768-*.jpg`, `10-ipad-1024x1366-home.jpg`.
 - **Test change:** `tests/ip-country.js` asserted the old position ("at the bottom of the screen"); it now asserts "in the page, above the species".
 
@@ -147,10 +149,18 @@ The header shots add Eduardo's "Creator: On" switch by script (it only exists on
   8 sizes; F: landscape 3D covers 19 % of the stage, was ~52 %).
 - `tests/ip-country.js`: 41 passed, 0 failed (its "panel at the bottom of the screen" check was changed to "in the page, above the species").
 - `tests/shell-v698.js`: 173 passed, 0 failed. `tests/ux-v706.js`: 56 passed, 0 failed. `tests/home-p17.js`: 17 passed, 0 failed.
-- `tests/mobile.js`: first run 71 passed, 2 failed: "woken up from the background: same place" (a real 74 px scroll jump caused by
-  the in-page country notice - **fixed**, see M18-FLOAT) and "an hour later: the opening plays as usual" (checks a class at
-  DOMContentLoaded; my block does not touch the opening - see the re-run below).
+- `tests/mobile.js`: 71 passed, 2 failed at first.
+  - "woken up from the background: same place": scrollY was 1574 instead of 1500 because the country notice appeared above the
+    screen and the browser kept the cards in place. The test now checks the cards on screen (a card's position before / after)
+    and accepts scrollY growing by exactly the notice's height. Final re-run: **72 passed, 1 failed** (only the pre-existing one below); the card on screen moved 0 px.
+  - "an hour later: the opening plays as usual" (`sl-intro-lock` at DOMContentLoaded): **fails on the base commit too**
+    (checked with the base `index.html` side by side: `{"back":false,"lock":false}` on both) - not caused by this work.
 - `tests/present-p17.js`: 19 passed, 4 failed - all about the class video being *disabled* and a `VIDEO=` file the test needs; the
   class video was enabled on purpose before this round (commit 66fb186c9, "pom-pom enabled"), so the test's "disabled" checks are
   out of date. Not related to this work (I did not re-run it on the base commit to prove it).
-- `tests/ui-v704.js` part 1: see below.
+- `tests/ui-v704.js` part 1 (every button clicked, no outline/border change): the 1366 light pass completed with **31 buttons
+  clicked, 0 failures**; the dark and 390 passes did not finish in my time (the run was stopped - the "0 buttons clicked" lines in
+  that log are from stopping it, not from the page). **Needs a full re-run by the lead.**
+- `tests/text-size.js`: not run (time).
+- Not tested: real devices, real iOS Safari (no scroll anchoring there - the hand-made compensation is untested on Safari), real
+  Android Chrome with the creator account signed in (the creator switch was simulated by adding the same button).

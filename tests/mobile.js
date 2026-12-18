@@ -226,10 +226,16 @@ const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.joi
       await enter(p);
       await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(500);
       const y0 = await p.evaluate(() => scrollY);
+      // (mobile p18: "same place" = the same cards on screen. The "See snakes from" notice is now part of the page above the
+      // species; if it appears while the list is scrolled, the page keeps the cards where they were, so scrollY grows by its height)
+      const a0 = await p.evaluate(() => { const c = [...document.querySelectorAll('#grid .card')].find((x) => { const r = x.getBoundingClientRect(); return r.top > 0 && r.top < innerHeight; }); if (c) c.setAttribute('data-zz-anchor', '1'); return c ? c.getBoundingClientRect().top : null; });
       await cdp.send('Page.enable'); await cdp.send('Page.setWebLifecycleState', { state: 'frozen' }); await p.waitForTimeout(1500);
       await cdp.send('Page.setWebLifecycleState', { state: 'active' }); await p.waitForTimeout(1500);
       const r = await p.evaluate(() => ({ y: scrollY, intro: !!document.querySelector('#intro:not([hidden]):not(.intro-gone)') && getComputedStyle(document.getElementById('intro')).display !== 'none', lock: document.documentElement.classList.contains('sl-intro-lock'), away: !!localStorage.getItem('sl-hidden-at') }));
-      ok(Math.abs(r.y - y0) < 5 && !r.lock && !r.intro, 'woken up from the background: same place, no opening ' + JSON.stringify(r));
+      const a1 = await p.evaluate(() => { const c = document.querySelector('[data-zz-anchor]'); return c ? c.getBoundingClientRect().top : null; });
+      const ipcH = await p.evaluate(() => { const e = document.getElementById('sl-ipc'); return e && !e.hidden && e.closest('#guide-controls') ? e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginTop) + parseFloat(getComputedStyle(e).marginBottom) : 0; });
+      r.anchorMoved = a0 == null || a1 == null ? null : Math.round(a1 - a0); r.notice = Math.round(ipcH);
+      ok((Math.abs(r.y - y0) < 5 || Math.abs(r.y - y0 - ipcH) < 5) && (r.anchorMoved == null || Math.abs(r.anchorMoved) < 5) && !r.lock && !r.intro, 'woken up from the background: same place, no opening ' + JSON.stringify(r));
       await ctx.close();
     }
     // ---------------------------------------------------------------- the "mobile" preview
