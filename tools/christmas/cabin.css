@@ -436,3 +436,125 @@ html.xc-fs-on, html.xc-fs-on body { overflow: hidden !important; }
 .xc-lite[hidden] { display: none; }
 .xc-lite-go { min-height: 32px; padding: 0 12px; border: 1px solid rgba(255,233,168,.4); border-radius: 999px; background: transparent; color: #FFE9A8; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
 .xc-lite-go:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
+
+/* ================= P18 cabinux (18 Dec 2026): the 3D Cabin's buttons and labels in SnakeList's own style =================
+   Eduardo: no dark navigation bar or black floating labels. Everything that floats over the room is a soft frosted
+   cream pill (readable over the bright fire and the dark corners alike), forest-green text, the selected place in deep
+   emerald, the festive action in gold; Inter for buttons, Fraunces for the gift tag. 44 px touch targets. While you
+   drag to look round, the dock folds to its icons and fades back (xc-exploring). */
+.xc { --xc-cream: rgba(255, 250, 238, .9); --xc-cream-2: rgba(255, 250, 238, .74); --xc-ink: #1E3A2A; --xc-ink-2: #4A5F50; --xc-em: #1F5C40; --xc-em-2: #2A7651; --xc-gold: #C9A24B; --xc-gold-2: #E4C57A; --xc-line: rgba(126, 99, 44, .28); --xc-sh: 0 6px 20px rgba(24, 14, 4, .28), 0 1px 3px rgba(24, 14, 4, .2); }
+body.xm-cabin-on #bm-corner { display: none !important; }   /* the floating Bookmarks pill covered the Cabin's own buttons */
+.xc.xc-3d .xc-stage { touch-action: none; overscroll-behavior: contain; }   /* the room takes drags and pinches (look round, zoom); the page scrolls outside it */
+.xc.xc-3d .xc-pr .xc-tag { display: none; }   /* (3D) today's tag is .xc-gtag, hung from the present itself */
+
+/* the dock: the place's own action over the viewpoints */
+.xc-dock { display: none; }
+.xc.xc-3d .xc-dock { display: flex; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; flex-direction: column; align-items: center; gap: 8px; max-width: calc(100% - 20px); transition: opacity .35s ease, transform .35s ease; }
+.xc.xc-3d .xc-dock[hidden] { display: none; }
+.xc.xc-3d.xc-intro .xc-dock, .xc.xc-3d.xc-3d-warm .xc-dock { opacity: 0; pointer-events: none; }
+.xc.xc-3d .xc-views { position: static; transform: none; left: auto; bottom: auto; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--xc-cream); border: 1px solid var(--xc-line); box-shadow: var(--xc-sh); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); max-width: 100%; }
+.xc.xc-3d .xc-vw { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px; background: transparent; color: var(--xc-ink); font: 600 14px/1 Inter, sans-serif; letter-spacing: .005em; transition: background .2s ease, color .2s ease, padding .25s ease, box-shadow .2s ease; }
+.xc.xc-3d .xc-vw svg { flex: none; color: var(--xc-em-2); transition: color .2s ease; }
+.xc.xc-3d .xc-vw[aria-pressed="true"] { background: linear-gradient(180deg, var(--xc-em-2), var(--xc-em)); color: #FFF8EA; box-shadow: inset 0 0 0 1px rgba(228, 197, 122, .55), 0 2px 6px rgba(20, 50, 34, .3); }
+.xc.xc-3d .xc-vw[aria-pressed="true"] svg { color: var(--xc-gold-2); }
+.xc.xc-3d .xc-vw:focus-visible { outline: 3px solid var(--xc-gold); outline-offset: 2px; }
+@media (hover: hover) { .xc.xc-3d .xc-vw:not([aria-pressed="true"]):not(.xc-ctx):hover { background: rgba(42, 118, 81, .1); } }
+.xc.xc-3d .xc-vw:active { transform: translateY(1px); }
+/* the festive action: gold, on its own above the dock */
+.xc.xc-3d .xc-vw.xc-ctx { min-height: 44px; padding: 0 20px 0 15px; background: linear-gradient(180deg, #F2D998, #D9B460); color: #3A2A08; border: 1px solid rgba(122, 88, 20, .45); box-shadow: var(--xc-sh), inset 0 1px 0 rgba(255, 255, 255, .55); font-weight: 700; }
+.xc.xc-3d .xc-vw.xc-ctx svg { color: #7A3A12; }
+@media (hover: hover) { .xc.xc-3d .xc-vw.xc-ctx:hover { background: linear-gradient(180deg, #F6E1AA, #E0BE6E); } }
+.xc.xc-3d .xc-vw.xc-ctx[hidden] { display: none; }
+/* exploring: the dock folds to its icons and steps back */
+.xc.xc-3d.xc-exploring .xc-dock { opacity: .55; }
+.xc.xc-3d.xc-exploring .xc-ctx, .xc.xc-3d.xc-far .xc-ctx { display: none; }
+.xc.xc-3d.xc-exploring .xc-vw:not(.xc-ctx) span { display: none; }
+.xc.xc-3d.xc-exploring .xc-vw:not(.xc-ctx) { padding: 0 13px; }
+
+/* the camera's own controls: zoom in / out, and Reset view once you have looked away */
+.xc-camc { display: none; }
+.xc.xc-3d .xc-camc { display: flex; position: absolute; right: 12px; top: 12px; z-index: 20; flex-direction: column; align-items: flex-end; gap: 8px; transition: opacity .3s ease; }
+.xc.xc-3d.xc-intro .xc-camc, .xc.xc-3d.xc-3d-warm .xc-camc { opacity: 0; pointer-events: none; }
+.xc-cb { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; height: 44px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--xc-line); background: var(--xc-cream); color: var(--xc-ink); box-shadow: var(--xc-sh); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 600 13.5px/1 Inter, sans-serif; cursor: pointer; transition: background .2s ease, opacity .2s ease; }
+.xc-cb svg { color: var(--xc-em-2); }
+.xc-cb[hidden] { display: none; }
+.xc-cb:disabled { opacity: .45; cursor: default; }
+.xc-cb:focus-visible { outline: 3px solid var(--xc-gold); outline-offset: 2px; }
+@media (hover: hover) { .xc-cb:not(:disabled):hover { background: #FFFDF6; } }
+.xc-cb.xc-reset { padding: 0 15px 0 12px; }
+.xc-cb.xc-reset span { white-space: nowrap; }
+@media (hover: none), (pointer: coarse) { .xc-cb.xc-zin, .xc-cb.xc-zout { display: none; } }   /* touch: pinch instead */
+
+/* the present card: what to do, three marks, Shake and Unwrap, and a way back */
+.xc.xc-3d .xc-tugbar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); padding: 8px 8px 8px 18px; border-radius: 22px; background: var(--xc-cream); border: 1px solid var(--xc-line); color: var(--xc-ink); box-shadow: var(--xc-sh); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 600 14px/1.25 Inter, sans-serif; }
+.xc.xc-3d .xc-tugbar[hidden] { display: none; }
+.xc-tugt { display: inline-flex; align-items: center; gap: 10px; }
+.xc-tugt b { font-weight: 650; }
+.xc.xc-3d .xc-pips i { border-color: var(--xc-gold); width: 10px; height: 10px; }
+.xc.xc-3d .xc-pips i.on { background: var(--xc-gold); }
+.xc-tugbtns { display: inline-flex; gap: 6px; }
+.xc-tb { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px; border: 1px solid rgba(42, 118, 81, .35); background: #fff; color: var(--xc-em); font: 650 14px/1 Inter, sans-serif; cursor: pointer; }
+.xc-tb svg { color: var(--xc-em-2); }
+.xc-tb.xc-tunwrap { background: linear-gradient(180deg, var(--xc-em-2), var(--xc-em)); border-color: rgba(228, 197, 122, .6); color: #FFF8EA; }
+.xc-tb.xc-tunwrap svg { color: var(--xc-gold-2); }
+.xc-tb:focus-visible { outline: 3px solid var(--xc-gold); outline-offset: 2px; }
+@media (hover: hover) { .xc-tb:not(.xc-tunwrap):hover { background: #F3F8F2; } .xc-tb.xc-tunwrap:hover { filter: brightness(1.08); } }
+.xc-tb:active { transform: translateY(1px); }
+.xc.xc-3d .xc-tugx { width: 44px; height: 44px; background: rgba(30, 58, 42, .07); color: var(--xc-ink); }
+.xc.xc-3d .xc-tugx:focus-visible { outline: 3px solid var(--xc-gold); outline-offset: 2px; }
+
+/* the gift tag: a small card-stock tag on a gold thread, tied to today's present (not a red speech bubble) */
+.xc-gtag { display: none; }
+.xc.xc-3d .xc-gtag { display: block; position: absolute; left: 0; top: 0; z-index: 18; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: opacity .3s ease; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 5px 7px rgba(30, 14, 2, .4)) drop-shadow(0 1px 1px rgba(30, 14, 2, .3)); }   /* (on the 0-size anchor: a clip-path on the card would cut its own shadow off) */
+.xc.xc-3d .xc-gtag[hidden], .xc.xc-3d.xc-intro .xc-gtag, .xc.xc-3d.xc-3d-warm .xc-gtag { display: none; }
+.xc.xc-3d .xc-gtag.is-off { opacity: 0; pointer-events: none; }
+.xc-gtag::before { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--xc-gold); box-shadow: 0 0 0 1.5px rgba(90, 60, 10, .35); }   /* the knot on the ribbon */
+.xc-gtag::after { content: ""; position: absolute; left: -1px; bottom: 0; width: 27px; height: 47px; border-left: 2px solid #B08A36; border-top: 2px solid #B08A36; border-radius: 27px 0 0 0 / 47px 0 0 0; }   /* the thread, from the knot up to the tag's hole */
+.xc-gtag-c { position: absolute; left: 14px; bottom: 26px; display: grid; justify-items: start; gap: 2px; padding: 8px 13px 8px 22px; min-width: 92px; color: #6B1F24;
+  background: linear-gradient(160deg, #FFFBF1 0%, #F7ECD3 100%); border: 1px solid rgba(150, 112, 40, .45);
+  clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 50%);
+  transform-origin: 0 50%; transform: rotate(-7deg); text-align: left; }
+.xc-gtag-c::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #E9DCC0; box-shadow: inset 0 1px 1.5px rgba(70, 40, 5, .45), 0 0 0 1.5px var(--xc-gold); }   /* the punched hole */
+.xc-gtag-c::after { content: ""; position: absolute; inset: 3px 4px 3px 15px; border: 1px dashed rgba(184, 140, 56, .55); border-radius: 2px; pointer-events: none; }
+.xc-gtag-c b { font: italic 600 17px/1.05 Fraunces, Georgia, serif; letter-spacing: .01em; color: #8A1F2B; }
+.xc-gtag-c small { font: 650 10.5px/1.2 Inter, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--xc-em); white-space: nowrap; }
+.xc-gtag:not(.is-open) .xc-gtag-c b { color: var(--xc-em); }
+.xc-gtag.is-open .xc-gtag-c { animation: xc-tagsway 4.2s ease-in-out infinite; }
+@keyframes xc-tagsway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(-3.5deg); } }
+.xc-gtag:focus-visible { outline: none; }
+.xc-gtag:focus-visible .xc-gtag-c { outline: 3px solid var(--xc-gold); outline-offset: 3px; }
+@media (hover: hover) { .xc-gtag:hover .xc-gtag-c { background: linear-gradient(160deg, #FFFFFA 0%, #FAF1DC 100%); } }
+
+/* the hover / focus label of a thing, the first hint, Skip: the same cream pill */
+.xc.xc-3d .xc-prompt { padding: 7px 14px; background: var(--xc-cream); border: 1px solid var(--xc-line); color: var(--xc-ink); font: 600 13.5px/1.2 Inter, sans-serif; box-shadow: var(--xc-sh); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.xc.xc-3d .xc-hint3d { top: 12px; max-width: calc(100% - 140px); white-space: normal; text-align: center; padding: 9px 16px; border-radius: 999px; background: var(--xc-cream); border: 1px solid var(--xc-line); color: var(--xc-ink); font: 600 13.5px/1.3 Inter, sans-serif; box-shadow: var(--xc-sh); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.xc-hint-t { display: none; }
+@media (hover: none), (pointer: coarse) { .xc-hint-m { display: none; } .xc-hint-t { display: inline; } }
+.xc.xc-3d .xc-skip { min-height: 44px; background: var(--xc-cream); border: 1px solid var(--xc-line); color: var(--xc-ink); box-shadow: var(--xc-sh); }
+.xc.xc-3d.xc-3d-warm .xc-load { background: var(--xc-cream); color: var(--xc-ink); border: 1px solid var(--xc-line); }
+.xc.xc-3d.xc-3d-warm .xc-load i { border-color: rgba(31, 92, 64, .25); border-top-color: var(--xc-em-2); }
+
+/* full screen: a deep forest frame instead of near-black */
+.xc.xc-fs { background: radial-gradient(120% 90% at 50% 0%, #1E3B2C 0%, #10231A 70%); }
+
+/* phones and small tablets */
+@media (max-width: 760px) {
+  .xc.xc-3d .xc-dock { bottom: 10px; gap: 6px; max-width: calc(100% - 12px); }
+  .xc.xc-3d .xc-views { gap: 2px; padding: 4px; }
+  .xc.xc-3d .xc-vw { min-height: 44px; padding: 0 11px 0 9px; gap: 5px; font-size: 13px; }
+  .xc.xc-3d .xc-camc { right: 8px; top: 8px; }
+  .xc.xc-3d .xc-hint3d { max-width: calc(100% - 24px); top: auto; bottom: 120px; font-size: 13px; }
+  .xc.xc-3d .xc-tugbar { bottom: 10px; padding: 8px 8px 8px 14px; border-radius: 20px; font-size: 13.5px; }
+  .xc-gtag-c { padding: 7px 11px 7px 20px; min-width: 84px; }
+  .xc-gtag-c b { font-size: 15.5px; }
+}
+@media (max-width: 400px) {
+  .xc.xc-3d .xc-vw:not(.xc-ctx) { padding: 0 10px; gap: 0; }
+  .xc.xc-3d .xc-vw:not(.xc-ctx) svg { display: none; }   /* the 4 places' words fit a 320-390 px screen; icons come back from 401 px */
+  .xc.xc-3d .xc-tugbar { width: calc(100% - 16px); }
+  .xc-tugbtns { flex: 1 1 100%; justify-content: center; }
+  .xc-tugbtns .xc-tb { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .xc-gtag.is-open .xc-gtag-c { animation: none; } .xc.xc-3d .xc-dock, .xc.xc-3d .xc-vw { transition: none; } }
+/* ================= end P18 cabinux ================= */

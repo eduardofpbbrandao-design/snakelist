@@ -1791,7 +1791,7 @@ export function create(T, host, O) {
     heroFx.visible = !!hero && hero.st === "open";
     rebuildPicks(); dirty = true;
   }
-  function rebuildPicks() { picksAll = picks.concat(Object.keys(GIFTS).map((d) => GIFTS[d].g)); }
+  function rebuildPicks() { picksAll = picks.concat(Object.keys(GIFTS).map((d) => GIFTS[d].g)); SOLIDS = null; }   // (P18 cabinux: the presents hide labels too)
   let picksAll = picks.slice();
   // the today's-present light: a soft warm pool on the floor under it
   const heroGlow = blot(ROOM, SLOTS[0].x, SLOTS[0].z, 1.9, 1.9, 0);
@@ -1837,7 +1837,7 @@ export function create(T, host, O) {
     const chim = new T.Mesh(rbox(1.0, 2.6, .9, .08, 6), std({ map: STONE, color: 0xa99f9a, roughness: .9 })); chim.position.set(FIRE.x, RIDGE - .2, -RD + .6); chim.castShadow = true; OUT.add(chim);
     const chimSnow = new T.Mesh(rbox(1.15, .2, 1.05, .1, 6), snowM); chimSnow.position.set(FIRE.x, RIDGE + 1.12, -RD + .6); OUT.add(chimSnow);
     // the door: a wooden door with a wreath, hinged on the left (it swings in as you arrive)
-    door.position.set(-.62, 0, RD + .06); OUT.add(door);
+    door.position.set(-.62, 0, RD + .06); ROOM.add(door);   // (P18 cabinux: in the room's group, so it is there when you turn round inside - it was hidden with the outside, leaving a black hole)
     const DW = 1.24, DH = 2.35;
     doorLeaf.position.set(0, 0, 0); door.add(doorLeaf);
     const dm = std({ color: 0x7e2a24, roughness: .65 });
@@ -2010,7 +2010,28 @@ export function create(T, host, O) {
     snakehead: { p: SNAKE.head.toArray().map((v, i) => v + [-.32 * SNAKE.dir.z + .25 * SNAKE.dir.x, .1, .32 * SNAKE.dir.x + .25 * SNAKE.dir.z][i]), t: SNAKE.head.toArray(), fov: 40 }
   };
   const cam = { p: new T.Vector3(...VIEWS.main.p), t: new T.Vector3(...VIEWS.main.t), fov: 50 };
-  let tween = null, viewName = "main", look = { yaw: 0, pitch: 0, ty: 0, tp: 0 };
+  /* ---- P18 cabinux: free look-around ----
+     look = the turn away from the current view (yaw: any amount - a full 360; pitch: up/down, held so the total stays
+     within +-PITCH_MAX of level), a limited zoom (the field of view times zoom: the camera itself never moves, so it can
+     never go into a wall or a thing) and, after a flick, a little momentum that dies away. t* = where it eases to. */
+  let tween = null, viewName = "main", look = { yaw: 0, pitch: 0, ty: 0, tp: 0, zoom: 1, tz: 1, vy: 0, vp: 0 };
+  const PITCH_MAX = 1.15, ZOOM_MIN = .5, ZOOM_MAX = 1.18;
+  // the camera always stays inside the room (with a margin from the logs, the floor and the ceiling's beams)
+  const BOUND = { x: RW - .45, z0: -RD + .45, z1: RD - .3, y0: .45, y1: WALL_H - .1 };
+  function inRoom(p) { p.x = clamp(p.x, -BOUND.x, BOUND.x); p.z = clamp(p.z, BOUND.z0, BOUND.z1); p.y = clamp(p.y, BOUND.y0, BOUND.y1); return p; }
+  const wrapPI = (a) => a - TAU * Math.round(a / TAU);
+  function angOf(p, t) { const dx = t.x - p.x, dy = t.y - p.y, dz = t.z - p.z, d = Math.hypot(dx, dy, dz) || 1; return { yaw: Math.atan2(dx, dz), pitch: Math.asin(clamp(dy / d, -1, 1)), dist: d }; }
+  function dirOf(yaw, pitch, out) { return (out || new T.Vector3()).set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); }
+  // where the camera really looks now (the view + the turn), as angles
+  function lookAng() { const a = angOf(cam.p, cam.t); return { yaw: a.yaw + look.yaw, pitch: clamp(a.pitch + look.pitch, -PITCH_MAX, PITCH_MAX), dist: a.dist }; }
+  // turning right round from a spot near a wall would put your nose on the logs: the further you turn away from the
+  // view (from 40 to 115 degrees), the more the eye steps back towards the middle of the room - smoothly, with the turn
+  const MID = new T.Vector3(.1, 1.9, .6), eyeV = new T.Vector3();
+  function eye() {
+    eyeV.copy(cam.p); if (!inside || (tween && tween.path)) return eyeV;
+    const u = clamp((Math.abs(wrapPI(look.yaw)) - .7) / 1.3, 0, 1), s = u * u * (3 - 2 * u);
+    return s ? eyeV.lerp(MID, s * clamp((cam.p.distanceTo(MID) - .6) / cam.p.distanceTo(MID), 0, .62)) : eyeV;
+  }
   let aspect = 1.6;
   // on a tall (phone) screen a view is pulled back and widened so the important things still fit
   function fitted(v) {
@@ -2022,6 +2043,7 @@ export function create(T, host, O) {
       const dir = p.clone().sub(t).normalize(); p.addScaledVector(dir, .9 * k);
       if (p.z > RD - .25 && v.p[2] < RD) p.z = RD - .25;   // (v7.05: only views inside the room stay inside)
     }
+    if (v.p[2] < RD) inRoom(p);   // (P18 cabinux) a pulled-back phone view never ends in a wall
     return { p, t, fov };
   }
   function giftView(d) {
@@ -2033,14 +2055,34 @@ export function create(T, host, O) {
     // presents tucked in under the tree are seen from higher up, over the ones in front
     const tuck = Math.max(0, 2.5 - Math.hypot(c.x - TREE.x, c.z - TREE.z));
     const p = c.clone().addScaledVector(from, dist + tuck * .25); p.y = c.y + .55 + G.slot.h * .5 + tuck * .7;
+    inRoom(p);   // (P18 cabinux)
     return { p, t: c.clone().add(new T.Vector3(0, .05, 0)), fov: aspect < 1 ? 58 : 46 };
+  }
+  /* (P18 cabinux) a move between two viewing spots: the camera glides along a line - or, when a thing stands in the way
+     (the tree, the armchair, the fireplace), along a curve over the middle of the room - and turns its head by the
+     shortest way (a person who had turned right round is not spun back the long way). The look-around in progress is
+     folded into the start, so nothing jumps. */
+  const segRay = new T.Raycaster();
+  function blocked(a, b) {
+    const d = b.clone().sub(a), L = d.length(); if (L < .05) return false;
+    segRay.set(a, d.divideScalar(L)); segRay.near = .05; segRay.far = L - .05;
+    return segRay.intersectObjects(solids(), false).length > 0;
   }
   function goTo(target, dur, path) {
     return new Promise((res) => {
-      const from = { p: cam.p.clone(), t: cam.t.clone(), fov: cam.fov };
-      look.ty = 0; look.tp = 0;
-      if (reduced() || !dur) { cam.p.copy(target.p); cam.t.copy(target.t); cam.fov = target.fov; look.yaw = look.pitch = 0; tween = null; dirty = true; res(); return; }
-      tween = { from, to: target, t0: clock(), dur, path, res, wait: !!path };
+      const a = lookAng(); cam.p.copy(eye());
+      const from = { p: cam.p.clone(), t: cam.t.clone(), fov: cam.fov * look.zoom, yaw: a.yaw, pitch: a.pitch, dist: a.dist };
+      look.yaw = look.ty = look.pitch = look.tp = look.vy = look.vp = 0; look.zoom = look.tz = 1;
+      cam.fov = from.fov; cam.t.copy(cam.p).addScaledVector(dirOf(a.yaw, a.pitch), a.dist);
+      if (reduced() || !dur) { cam.p.copy(target.p); cam.t.copy(target.t); cam.fov = target.fov; tween = null; dirty = true; res(); return; }
+      const ta = angOf(target.p, target.t);
+      from.t.copy(cam.t);
+      let via = null;
+      if (!path && inside && blocked(from.p, target.p)) {
+        // over the room's middle, a little above head height
+        via = from.p.clone().lerp(target.p, .5); via.lerp(new T.Vector3(.2, 2.25, 1.4), .65); inRoom(via);
+      }
+      tween = { from, to: target, ta, via, t0: clock(), dur: via ? dur * 1.15 : dur, path, res, wait: !!path };
     });
   }
   function view(name, o) {
@@ -2073,7 +2115,7 @@ export function create(T, host, O) {
     const pr0 = renderer.getPixelRatio(), walkPR = pr0 > 1.1 ? Math.max(1, pr0 * .75) : pr0;
     setPR(walkPR);
     const p = goTo(tgt, short ? 3200 : 5600, { curve, door: true, short });
-    return p.then(() => { inside = true; showOut(false); setPR(levelPR()); dirty = true; });
+    return p.then(() => { inside = true; showOut(false); setPR(levelPR()); doorLeaf.rotation.y = 0; dirty = true; });   // (P18 cabinux: the door closes behind you)
   }
   function updateTween(now) {
     if (!tween) return false;
@@ -2096,8 +2138,14 @@ export function create(T, host, O) {
       if (OUT.visible) lightRoles(clamp((cam.p.z - RD) / 3, 0, 1));   // (v7.02) the lights turn indoor as we near the door
       if (cam.p.z < RD + .2 && OUT.visible) showOut(false);
     } else {
-      cam.p.lerpVectors(tween.from.p, tween.to.p, e); cam.t.lerpVectors(tween.from.t, tween.to.t, e); cam.fov = lerp(tween.from.fov, tween.to.fov, e);
-      look.yaw *= 1 - e * .2; look.pitch *= 1 - e * .2;
+      // (P18 cabinux) position along the line (or the curve via the room's middle), the head turning by the shortest way
+      const F = tween.from, Tt = tween.to;
+      if (tween.via) { const u = 1 - e; cam.p.copy(F.p).multiplyScalar(u * u).addScaledVector(tween.via, 2 * u * e).addScaledVector(Tt.p, e * e); }
+      else cam.p.lerpVectors(F.p, Tt.p, e);
+      const yaw = F.yaw + wrapPI(tween.ta.yaw - F.yaw) * e, pitch = lerp(F.pitch, tween.ta.pitch, e), dist = lerp(F.dist, tween.ta.dist, e);
+      cam.t.copy(cam.p).addScaledVector(dirOf(yaw, pitch, v3), dist);
+      if (k >= 1) cam.t.copy(Tt.t);
+      cam.fov = lerp(F.fov, Tt.fov, e);
     }
     if (k >= 1) { const r = tween.res; tween = null; if (Math.abs(look.yaw) < .002) look.yaw = 0; r(); }
     return true;
@@ -2114,20 +2162,49 @@ export function create(T, host, O) {
     return null;
   }
   let down = null, hover = null, lastMoveHover = 0;
+  /* (P18 cabinux) mouse / touch: drag = look around (grab the room: drag right and the room follows the finger), a
+     flick keeps turning a little, two fingers pinch = zoom, the wheel = zoom (in the page, the wheel scrolls the page
+     again once the zoom is at its end), a tap or click = pick. O.onExplore(true/false) lets the page make its buttons
+     compact while someone is looking round. */
+  const ptrs = new Map(); let pinch = null, exploring = false, exploreT = 0;
+  function explore(on) {
+    clearTimeout(exploreT);
+    if (on) { if (!exploring) { exploring = true; O.onExplore && O.onExplore(true); } }
+    else exploreT = setTimeout(() => { exploring = false; O.onExplore && O.onExplore(false); }, 900);
+  }
+  const lookable = () => inside && !(tween && tween.path) && !PREVIEW;
   canvas.addEventListener("pointerdown", (e) => {
     if (e.button && e.button !== 0) return;
-    down = { x: e.clientX, y: e.clientY, id: e.pointerId, yaw: look.yaw, pitch: look.pitch, moved: false, t: performance.now(), type: e.pointerType, hit: hitAt(e.clientX, e.clientY) };
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2 && lookable()) {
+      const q = [...ptrs.values()]; pinch = { d0: Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) || 1, z0: look.tz };
+      if (down) { down.moved = true; down.pinched = true; } explore(true); return;
+    }
+    if (ptrs.size > 2) return;
+    down = { x: e.clientX, y: e.clientY, id: e.pointerId, yaw: look.ty, pitch: look.tp, moved: false, t: performance.now(), type: e.pointerType, hit: hitAt(e.clientX, e.clientY), lt: performance.now(), lx: e.clientX, ly: e.clientY };
+    look.vy = look.vp = 0;
     try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
   });
   canvas.addEventListener("pointermove", (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && ptrs.size >= 2) {
+      const q = [...ptrs.values()], d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) || 1;
+      look.tz = clamp(pinch.z0 * pinch.d0 / d, ZOOM_MIN, ZOOM_MAX); if (reduced()) look.zoom = look.tz; dirty = true; return;
+    }
     if (down && down.id === e.pointerId) {
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (!down.moved && Math.hypot(dx, dy) > 7) { down.moved = true; canvas.classList.add("xc-dragging"); setHover(null); }
-      if (down.moved) {
+      if (down.moved && !down.pinched) {
         // a drag on a present that is being opened is a tug, not a look
         if (down.hit && down.hit.kind === "gift" && O.isTugging && O.isTugging(down.hit.id)) { if (!down.tugged && Math.hypot(dx, dy) > 34) { down.tugged = true; O.onPick && O.onPick("gift", down.hit.id, "drag"); } return; }
-        const r = canvas.getBoundingClientRect(), sens = 2.2 * (cam.fov / 50);
-        look.ty = clamp(down.yaw - dx / r.width * sens, -.75, .75); look.tp = clamp(down.pitch - dy / r.height * sens * .6, -.32, .28);
+        if (!lookable()) return;
+        explore(true);
+        const r = canvas.getBoundingClientRect(), sens = 2.3 * (cam.fov * look.zoom / 50);
+        const ny = down.yaw + dx / r.width * sens, np = down.pitch + dy / r.height * sens * .75;
+        // the flick's speed (radians per ms), smoothed
+        const now = performance.now(), dtm = Math.max(1, now - down.lt);
+        down.vy = lerp(down.vy || 0, (ny - look.ty) / dtm, .5); down.vp = lerp(down.vp || 0, (np - look.tp) / dtm, .5); down.lt = now;
+        look.ty = ny; look.tp = np;
         if (reduced()) { look.yaw = look.ty; look.pitch = look.tp; }
         dirty = true;
       }
@@ -2139,12 +2216,25 @@ export function create(T, host, O) {
     }
   });
   const endDrag = (e) => {
+    ptrs.delete(e.pointerId);
+    if (pinch && ptrs.size < 2) { pinch = null; explore(false); }
     if (!down || down.id !== e.pointerId) return;
     const d = down; down = null; canvas.classList.remove("xc-dragging");
+    if (d.moved) {
+      // keep turning for a moment after a flick (not after a slow drag that stopped, not with reduced motion)
+      if (!d.pinched && !reduced() && performance.now() - d.lt < 90) { look.vy = clamp(d.vy || 0, -.006, .006); look.vp = clamp(d.vp || 0, -.003, .003); }
+      explore(false);
+    }
     if (!d.moved && performance.now() - d.t < 900) { const h = hitAt(e.clientX, e.clientY) || d.hit; if (h) O.onPick && O.onPick(h.kind, h.id, d.type === "touch" ? "tap" : "click"); else O.onPick && O.onPick("none", null, "click"); }
   };
   canvas.addEventListener("pointerup", endDrag);
-  canvas.addEventListener("pointercancel", (e) => { if (down && down.id === e.pointerId) { down = null; canvas.classList.remove("xc-dragging"); } });
+  canvas.addEventListener("pointercancel", (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (down && down.id === e.pointerId) { down = null; canvas.classList.remove("xc-dragging"); explore(false); } });
+  canvas.addEventListener("wheel", (e) => {
+    if (!lookable() || e.deltaY === 0) return;
+    const nz = clamp(look.tz * Math.exp((e.ctrlKey ? 2.2 : 1) * e.deltaY * (e.deltaMode === 1 ? .05 : .0016)), ZOOM_MIN, ZOOM_MAX);
+    if (Math.abs(nz - look.tz) < 1e-4 && !(O.fullscreen && O.fullscreen())) return;   // at the end: let the page scroll
+    e.preventDefault(); look.tz = nz; if (reduced()) look.zoom = nz; explore(true); explore(false); dirty = true;
+  }, { passive: false });
   canvas.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !down) setHover(null); });
   // the outline: the hovered thing drawn again slightly bigger, from behind, in a soft warm cream (an "inverted hull")
   const outlineMat = new T.MeshBasicMaterial({ color: 0xfff0c8, side: T.BackSide, transparent: true, opacity: .55, depthWrite: false, toneMapped: false });
@@ -2205,9 +2295,19 @@ export function create(T, host, O) {
     return new Promise((res) => {
       const lid = G.parts.lid, y0 = lid.position.y;
       const burst = glow(G.g, 0, G.slot.h + .1, 0, .1, 0xffe2a0, 0);
+      /* (P18 cabinux) the ribbon unties first - the bow loosens, turns and shrinks away, the bands slip down the
+         sides - while the camera leans in a little (a gentle zoom; it eases back with the next view) */
+      const bow = G.parts.bow, rb = G.parts.ribbons || [], bs0 = bow ? bow.scale.x : 1, by0 = bow ? bow.position.y : 0, ry0 = rb.map((r) => r.position.y);
+      look.vy = look.vp = 0; look.tz = Math.max(ZOOM_MIN, Math.min(look.tz, 1) * .84);
+      anim(520, (k) => {
+        const e = ease(k);
+        if (bow) { bow.scale.setScalar(Math.max(.001, bs0 * (1 - e))); bow.rotation.y += .05; bow.position.y = by0 + .04 * e; }
+        rb.forEach((r, i) => { r.scale.y = Math.max(.001, 1 - e); r.position.y = ry0[i] * (1 - e); });
+      }, () => { if (bow) bow.visible = false; rb.forEach((r) => { r.visible = false; }); });
       // (v6.99) the lid lifts straight up, then glides to the side and tilts down to rest - one smooth curve - while a
       // warm light rises out of the box
-      anim(1100, (k) => {
+      anim(1450, (k) => {
+        k = clamp((k - .28) / .72, 0, 1);   // (P18 cabinux: after the ribbon)
         const up = ease(clamp(k / .45, 0, 1)), side = ease(clamp((k - .25) / .75, 0, 1));
         lid.position.y = y0 + up * .32 + side * .05 - side * side * .3; lid.position.x = side * (G.slot.w * .5 + .22); lid.rotation.z = -side * .55;
         burst.material.opacity = Math.sin(clamp(k * 1.1, 0, 1) * PI) * .75; burst.scale.setScalar(.5 + ease(k) * 1.5); burst.position.y = G.slot.h + .05 + k * .25;
@@ -2240,6 +2340,61 @@ export function create(T, host, O) {
     if (behind) return null;
     return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
   }
+  /* (P18 cabinux) what can hide a label: every solid thing of the room (walls, floor, beams, the tree, the fireplace,
+     the furniture, the presents) - not glows, snow, sparks or see-through bits. Collected once, again when the
+     presents change. A label is hidden when a ray from the camera to its point meets one of them first. */
+  let SOLIDS = null;
+  function solids() {
+    if (SOLIDS) return SOLIDS;
+    SOLIDS = [];
+    ROOM.updateMatrixWorld(true);
+    ROOM.traverse((o) => {
+      if (!o.isMesh || o.isPoints || o.isSprite || !o.geometry) return;
+      for (let q = o; q; q = q.parent) if (q.visible === false) return;
+      const m = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (!m || (m.transparent && !m.alphaTest) || m.blending === T.AdditiveBlending || m.depthWrite === false || m.side === T.BackSide) return;
+      if (o === vignette || (o.parent && o.parent.isCamera)) return;
+      SOLIDS.push(o);
+    });
+    return SOLIDS;
+  }
+  const occRay = new T.Raycaster(), occP = new T.Vector3();
+  // is the world point p hidden from the camera (or behind it)? `own`: a group whose own parts do not count
+  function hidden(p, own) {
+    occP.copy(p).project(camera); if (occP.z > 1 || occP.z < -1) return true;
+    const d = occP.copy(p).sub(camera.position), L = d.length(); if (L < .05) return false;
+    occRay.set(camera.position, d.divideScalar(L)); occRay.near = camera.near; occRay.far = L - .06;
+    const hs = occRay.intersectObjects(solids(), false);
+    for (const h of hs) { if (own) { let o = h.object, mine = false; while (o) { if (o === own) { mine = true; break; } o = o.parent; } if (mine) continue; } return true; }
+    return false;
+  }
+  function objOf(kind, id) {
+    return kind === "gift" ? GIFTS[id] && GIFTS[id].g : kind === "tree" ? tree : kind === "fire" || kind === "mantel" ? fire : kind === "advent" ? advent : kind === "stockings" ? stockG : kind === "plush" ? plush : null;
+  }
+  // a thing's label point: the middle of the top of its box (a present: the top of its lid, just in front of the bow)
+  function labelPoint(kind, id) {
+    const o = objOf(kind, id); if (!o) return null;
+    if (kind === "gift") { const G = GIFTS[id]; return G.g.localToWorld(new T.Vector3(G.slot.w * .26, G.slot.h + .015, G.slot.d * .3)); }
+    if (kind === "tree") return new T.Vector3(TREE.x, TREE.base + TREE.h * .55, TREE.z + .9);
+    if (kind === "mantel") return new T.Vector3(FIRE.x, 2.05, FIRE.z + .5);
+    if (kind === "fire") return new T.Vector3(FIRE.x, 1.2, FIRE.z + .55);
+    box3.setFromObject(o); return box3.getCenter(new T.Vector3()).setY(box3.max.y);
+  }
+  // can the thing be seen? its label point, or (for a present partly behind another) its middle
+  function seen(kind, id) {
+    const p = labelPoint(kind, id); if (!p) return false;
+    const own = objOf(kind, id);
+    if (!hidden(p, own)) return true;
+    if (kind === "gift") { const G = GIFTS[id]; return !hidden(G.g.localToWorld(new T.Vector3(0, G.slot.h * .55, G.slot.d * .5)), own); }
+    return false;
+  }
+  // a point's place on the screen (null when behind the camera or off the room's frame by more than `m` px)
+  function screenOf(p, m) {
+    occP.copy(p).project(camera); if (occP.z > 1) return null;
+    const x = (occP.x + 1) / 2 * cw, y = (1 - occP.y) / 2 * ch; m = m == null ? 0 : m;
+    if (x < -m || y < -m || x > cw + m || y > ch + m) return null;
+    return { x, y };
+  }
   function pointOf(kind, id) {
     // a point on the screen where that thing really is on top (for tests and the keyboard): sample its box
     const b = project(kind, id); if (!b) return null;
@@ -2253,7 +2408,7 @@ export function create(T, host, O) {
   }
 
   /* ---------------- frame loop, adaptive quality ---------------- */
-  let cw = 0, ch = 0, running = false, raf = 0, last = 0, sm = 16, t0 = clock(), frames = [], paused = false, camMoved = true;
+  let cw = 0, ch = 0, running = false, raf = 0, last = 0, sm = 16, t0 = clock(), frames = [], paused = false, camMoved = true, projDirty = true;
   const lastCam = new T.Matrix4();
   function setShadows(sh) {
     if (renderer.shadowMap.enabled === sh) return;
@@ -2280,7 +2435,7 @@ export function create(T, host, O) {
   function resize() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1;
     cw = host.clientWidth; ch = host.clientHeight;
-    aspect = w / h; vignette.material.uniforms.asp.value = aspect; renderer.setSize(w, h, false); camera.aspect = aspect; camera.updateProjectionMatrix(); dirty = true;
+    aspect = w / h; vignette.material.uniforms.asp.value = aspect; renderer.setSize(w, h, false); camera.aspect = aspect; camera.updateProjectionMatrix(); dirty = true; projDirty = true;   // (P18 cabinux: the labels follow a resize too)
     if (!tween && inside) { const v = /^gift:/.test(viewName) ? giftView(+viewName.slice(5)) : VIEWS[viewName] && fitted(VIEWS[viewName]); if (v) { cam.p.copy(v.p); cam.t.copy(v.t); cam.fov = v.fov; } }
   }
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => resize()) : null; if (ro) ro.observe(host); else window.addEventListener("resize", resize);
@@ -2299,18 +2454,30 @@ export function create(T, host, O) {
     anims.forEach((a) => { if (hitch) a.t0 += dt - 50; });
     const t = (now - t0) / 1000, rm = reduced();
     const moving = updateTween(now);
-    // look-around: ease towards the drag's angles
-    look.yaw += (look.ty - look.yaw) * (rm ? 1 : .18); look.pitch += (look.tp - look.pitch) * (rm ? 1 : .18);
+    // (P18 cabinux) look-around: momentum after a flick, then a smooth, frame-rate independent ease to the wanted turn
+    {
+      const D_ = Math.min(dt, 100);
+      if (!down && (look.vy || look.vp)) { look.ty += look.vy * D_; look.tp += look.vp * D_; const f = Math.exp(-D_ / 240); look.vy *= f; look.vp *= f; if (Math.abs(look.vy) < 2e-6 && Math.abs(look.vp) < 2e-6) look.vy = look.vp = 0; }
+      // the turn up/down: the total (the view's own tilt + the turn) stays within +-PITCH_MAX
+      const bp = angOf(cam.p, cam.t).pitch; look.tp = clamp(look.tp, -PITCH_MAX - bp, PITCH_MAX - bp);
+      // a full turn round is the same as none: keep the numbers small (both together, so nothing moves)
+      if (Math.abs(look.ty) > PI && !down) { const s2 = TAU * Math.round(look.ty / TAU); look.ty -= s2; look.yaw -= s2; }
+      const kk = rm ? 1 : 1 - Math.exp(-D_ / 60);
+      look.yaw += (look.ty - look.yaw) * kk; look.pitch += (look.tp - look.pitch) * kk; look.zoom += (look.tz - look.zoom) * kk;
+      if (Math.abs(look.ty - look.yaw) < 1e-5) look.yaw = look.ty; if (Math.abs(look.tp - look.pitch) < 1e-5) look.pitch = look.tp; if (Math.abs(look.tz - look.zoom) < 1e-5) look.zoom = look.tz;
+    }
     for (let i = anims.length - 1; i >= 0; i--) { const a = anims[i], k = clamp((now - a.t0) / a.dur, 0, 1); a.fn(k); if (k >= 1) { anims.splice(i, 1); a.done && a.done(); } }
     // (cabin2) the entrance preview: the cabin outside while the room is still being made ready - a slow, gentle drift
     if (PREVIEW && !tween) { const o = VIEWS.out; cam.p.set(o.p[0] + Math.sin(t * .23) * .35, o.p[1] + Math.sin(t * .31) * .08, o.p[2]); cam.t.set(...o.t); }
     // camera
-    fwd.copy(cam.t).sub(cam.p); const dist = fwd.length(); fwd.normalize();
-    fwd.applyAxisAngle(upv, look.yaw); rt.crossVectors(fwd, upv).normalize(); fwd.applyAxisAngle(rt, look.pitch);
-    camera.position.copy(cam.p); camera.lookAt(v3.copy(cam.p).addScaledVector(fwd, dist));
-    if (Math.abs(camera.fov - cam.fov) > .01) { camera.fov = cam.fov; camera.updateProjectionMatrix(); }
+    // (P18 cabinux) the view's direction turned by the look-around; inside, the camera is held within the room
+    if (inside && !(tween && tween.path)) inRoom(cam.p);
+    { const la = lookAng(), ep = eye(); dirOf(la.yaw, la.pitch, fwd); camera.position.copy(ep); camera.lookAt(v3.copy(ep).addScaledVector(fwd, la.dist)); }
+    const fvz = clamp(cam.fov * look.zoom, 18, 92);
+    let projCh = projDirty; projDirty = false;
+    if (Math.abs(camera.fov - fvz) > .01) { camera.fov = fvz; camera.updateProjectionMatrix(); projCh = true; }
     camera.updateMatrixWorld();
-    camMoved = !camera.matrixWorld.equals(lastCam); if (camMoved) lastCam.copy(camera.matrixWorld);
+    camMoved = !camera.matrixWorld.equals(lastCam) || projCh; if (camMoved) lastCam.copy(camera.matrixWorld);
     // living things: flames, fire light, snow, twinkle, smoke, the star turning slowly
     if (!rm) {
       flames.forEach((f, i) => { f.material.uniforms.t.value = t; f.rotation.y = Math.atan2(camera.position.x - (FIRE.x + f.position.x), camera.position.z - (FIRE.z + f.position.z)); void i; });
@@ -2546,9 +2713,18 @@ export function create(T, host, O) {
     stats() { const i = renderer.info; return { calls: i.render.calls, triangles: i.render.triangles, points: i.render.points, programs: (i.programs || []).length, textures: i.memory.textures, geometries: i.memory.geometries }; },
     projectPoint(x, y, z) { const r = { width: cw, height: ch }; v3.set(x, y, z).project(camera); if (v3.z > 1) return null; return { x: (v3.x + 1) / 2 * r.width, y: (1 - v3.y) / 2 * r.height }; },
     skip() { tween = null; return enter(false); },
-    setHover, viewName: () => viewName, look: () => ({ yaw: look.yaw, pitch: look.pitch }), lookBy(dy, dp) { look.ty = clamp(look.ty + dy, -.75, .75); look.tp = clamp(look.tp + dp, -.32, .28); },
+    setHover, viewName: () => viewName,
+    // (P18 cabinux) the look-around: read it, turn by an amount (arrow keys), set it (tests), zoom, and back to the view
+    look: () => ({ yaw: look.yaw, pitch: look.pitch, zoom: look.zoom, ty: look.ty, tp: look.tp, tz: look.tz, away: Math.abs(wrapPI(look.ty)) > .06 || Math.abs(look.tp) > .06 || Math.abs(look.tz - 1) > .03, far: Math.abs(wrapPI(look.yaw)) > .85 || Math.abs(look.pitch) > .6 }),
+    lookBy(dy, dp) { if (!inside || (tween && tween.path)) return; look.vy = look.vp = 0; look.ty += dy; look.tp += dp; if (reduced()) { look.yaw = look.ty; look.pitch = look.tp; } dirty = true; },
+    setLook(yaw, pitch, zoom, instant) { look.vy = look.vp = 0; look.ty = yaw; look.tp = pitch; if (zoom != null) look.tz = clamp(zoom, ZOOM_MIN, ZOOM_MAX); if (instant) { look.yaw = look.ty; look.pitch = look.tp; look.zoom = look.tz; } dirty = true; },
+    zoomBy(f) { if (!inside) return; look.tz = clamp(look.tz * f, ZOOM_MIN, ZOOM_MAX); if (reduced()) look.zoom = look.tz; dirty = true; },
+    resetLook() { look.vy = look.vp = 0; look.yaw = wrapPI(look.yaw); look.ty = look.tp = 0; look.tz = 1; if (reduced()) { look.yaw = look.pitch = 0; look.zoom = 1; } dirty = true; },
+    zoomRange: () => [ZOOM_MIN, ZOOM_MAX], exploring: () => exploring || !!down,
+    seen, labelPoint, screenOf, solidCount: () => solids().length, hidden: (x, y, z) => hidden(new T.Vector3(x, y, z)),
     busy: () => !!tween, quality: () => ({ level: lv, levels: LV.length, pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled, gpu: gpuName, software }), setQuality: setLevel,
-    camera: () => ({ p: cam.p.toArray().map((x) => +x.toFixed(2)), t: cam.t.toArray().map((x) => +x.toFixed(2)), fov: cam.fov, inside }),
+    camera: () => ({ p: cam.p.toArray().map((x) => +x.toFixed(2)), t: cam.t.toArray().map((x) => +x.toFixed(2)), fov: cam.fov, inside,
+      eye: camera.position.toArray().map((x) => +x.toFixed(3)), dir: camera.getWorldDirection(new T.Vector3()).toArray().map((x) => +x.toFixed(4)) }),   // (P18 cabinux: where the eye really is and looks)
     hit: hitAt, scene: () => scene,
     // (v7.02) does the tree's topper fit? Its bounding box against the leader's tip, every roof beam and the ceiling,
     // plus (for the current camera) the gap on screen between the topper and the nearest cross tie
