@@ -1678,7 +1678,7 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
     var prev = D.activeElement;
     function close() {
       lsSet(WKEY, "1"); wOpen = false; D.documentElement.classList.remove("xm-welcome-open");
-      w.classList.add("xm-out"); setTimeout(function () { w.remove(); }, 200);
+      w.classList.add("xm-out"); setTimeout(function () { w.remove(); D.documentElement.classList.remove("xm-wl-up"); }, 200);
       D.removeEventListener("keydown", key, true);
       try { if (prev && prev.focus && D.contains(prev)) prev.focus({ preventScroll: true }); } catch (e) {}
     }
@@ -1689,7 +1689,7 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
     w.addEventListener("click", function (e) { var b = e.target.closest("[data-news]"); if (!b) return; close(); var n = NEWS[+b.getAttribute("data-news")]; setTimeout(n[3], 260); });
     D.addEventListener("keydown", key, true);
     D.body.appendChild(w); wOpen = true; lsSet(WKEY, "1"); // (G33: seen once shown - never again by itself, even after a reload)
-    D.documentElement.classList.add("xm-welcome-open");
+    D.documentElement.classList.add("xm-welcome-open", "xm-wl-up"); // (P18 perf: xm-wl-up = the welcome is on the page, until it has faded out - xmas.css hides the pill with it)
     if (window.SL_promptShown) window.SL_promptShown();
     try { w.querySelector(".xm-wl-go").focus({ preventScroll: true }); } catch (e) {}
   }
@@ -2618,6 +2618,12 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
       panel("xc-dlg-plus", "Your Plus snake", "A SnakeList Plus decoration: choose any snake species and it hangs on your tree in its own colours.") +
       '<div class="xm-panel-wrap xc-open" role="dialog" aria-modal="true" aria-label="Opening a present" hidden><div class="xm-panel-bg"></div><div class="xm-panel xc-ob"></div></div>';
     C.root = r;
+    // P18 perf: html.xc-panel-on while one of the Cabin's dialogs is open (xmas.css hides the Christmas pill with it). It replaces
+    // body:has(.xm-panel-wrap:not([hidden])), which made the browser restyle the whole page whenever anything was shown or hidden.
+    if (window.MutationObserver) new MutationObserver(function () {
+      var on = !!r.querySelector(".xm-panel-wrap:not([hidden])"), de = D.documentElement;
+      if (de.classList.contains("xc-panel-on") !== on) de.classList.toggle("xc-panel-on", on);
+    }).observe(r, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
     r.querySelector(".xc-back").onclick = function () { closeCabin(); var g = D.getElementById("tab-guide"); if (g && !g.classList.contains("active")) g.click(); var t = D.querySelector(".tabs"); if (t) try { t.scrollIntoView({ block: "start" }); } catch (e) {} };
     r.querySelector(".xc-more").onclick = function () { showDlg("more"); };
     r.querySelector(".xc-full").onclick = toggleFull;

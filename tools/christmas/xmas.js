@@ -1677,7 +1677,7 @@
     var prev = D.activeElement;
     function close() {
       lsSet(WKEY, "1"); wOpen = false; D.documentElement.classList.remove("xm-welcome-open");
-      w.classList.add("xm-out"); setTimeout(function () { w.remove(); }, 200);
+      w.classList.add("xm-out"); setTimeout(function () { w.remove(); D.documentElement.classList.remove("xm-wl-up"); }, 200);
       D.removeEventListener("keydown", key, true);
       try { if (prev && prev.focus && D.contains(prev)) prev.focus({ preventScroll: true }); } catch (e) {}
     }
@@ -1688,7 +1688,7 @@
     w.addEventListener("click", function (e) { var b = e.target.closest("[data-news]"); if (!b) return; close(); var n = NEWS[+b.getAttribute("data-news")]; setTimeout(n[3], 260); });
     D.addEventListener("keydown", key, true);
     D.body.appendChild(w); wOpen = true; lsSet(WKEY, "1"); // (G33: seen once shown - never again by itself, even after a reload)
-    D.documentElement.classList.add("xm-welcome-open");
+    D.documentElement.classList.add("xm-welcome-open", "xm-wl-up"); // (P18 perf: xm-wl-up = the welcome is on the page, until it has faded out - xmas.css hides the pill with it)
     if (window.SL_promptShown) window.SL_promptShown();
     try { w.querySelector(".xm-wl-go").focus({ preventScroll: true }); } catch (e) {}
   }

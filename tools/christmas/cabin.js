@@ -899,6 +899,12 @@
       panel("xc-dlg-plus", "Your Plus snake", "A SnakeList Plus decoration: choose any snake species and it hangs on your tree in its own colours.") +
       '<div class="xm-panel-wrap xc-open" role="dialog" aria-modal="true" aria-label="Opening a present" hidden><div class="xm-panel-bg"></div><div class="xm-panel xc-ob"></div></div>';
     C.root = r;
+    // P18 perf: html.xc-panel-on while one of the Cabin's dialogs is open (xmas.css hides the Christmas pill with it). It replaces
+    // body:has(.xm-panel-wrap:not([hidden])), which made the browser restyle the whole page whenever anything was shown or hidden.
+    if (window.MutationObserver) new MutationObserver(function () {
+      var on = !!r.querySelector(".xm-panel-wrap:not([hidden])"), de = D.documentElement;
+      if (de.classList.contains("xc-panel-on") !== on) de.classList.toggle("xc-panel-on", on);
+    }).observe(r, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
     r.querySelector(".xc-back").onclick = function () { closeCabin(); var g = D.getElementById("tab-guide"); if (g && !g.classList.contains("active")) g.click(); var t = D.querySelector(".tabs"); if (t) try { t.scrollIntoView({ block: "start" }); } catch (e) {} };
     r.querySelector(".xc-more").onclick = function () { showDlg("more"); };
     r.querySelector(".xc-full").onclick = toggleFull;
