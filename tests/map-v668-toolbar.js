@@ -103,7 +103,8 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: SHOTS + '/v
     ok(L.sx <= L.vw && L.scroll <= 1, w + 'px: no sideways scroll, on the page or in the bar');
     ok(L.bs.every(b => b.l >= L.br[0] - 1 && b.r <= L.br[1] + 1), w + 'px: every tool fully inside the bar (' + L.bs.length + ')');
     ok(L.bs.filter(b => !b.seg).every(b => b.h >= 44 && b.w >= 30) && L.bs.filter(b => b.seg).every(b => b.h >= 30), w + 'px: comfortable to tap (tools ' + Math.min(...L.bs.filter(b => !b.seg).map(b => Math.round(b.w))) + 'px wide at least, 44px+ high)');
-    ok(L.br[2] <= 112, w + 'px: the bar takes ' + Math.round(L.br[2]) + 'px of height');
+    // (P18 polish2: the tools' words are 11.5 px now - they were 9.5-10 px - so under a 420 px bar they sit in two rows, 4 + 3)
+    ok(L.br[2] <= (L.br[1] - L.br[0] <= 420 ? 165 : 112), w + 'px: the bar takes ' + Math.round(L.br[2]) + 'px of height');
     const labels = await p.evaluate(() => ['layers-btn', 'globe-full', 'globe-bm', 'nm-toggle'].map(id => getComputedStyle(document.getElementById(id), '::after').content));
     ok(labels.every(c => c && c !== 'none' && c !== 'normal'), w + 'px: icons have their words (' + labels.join(', ') + ')');
     await shot(p, 'phone-' + w + '-bar');

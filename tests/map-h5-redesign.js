@@ -127,7 +127,8 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     const L = await layout(p);
     // (v6.68: a phone's own layout - the colour choice across the width, then one row of tools with an icon over a word, all in
     // sight: nothing to scroll sideways for)
-    ok(L.barAbove && L.barH <= (w < 340 ? 160 : 112), w + ' px: the toolbar sits above the map (' + L.barH + ' px tall)');
+    // (P18 polish2: the tools' words are 11.5 px now, so up to ~430 px the tools sit in two rows, 4 + 3)
+    ok(L.barAbove && L.barH <= (w <= 440 ? 165 : 112), w + ' px: the toolbar sits above the map (' + L.barH + ' px tall)');
     ok(!L.inBarScroll && await p.evaluate(() => { const br = document.getElementById('mx-bar').getBoundingClientRect(); return [...document.querySelectorAll('#mx-bar .mx-b')].filter(b => b.offsetParent).every(b => { const r = b.getBoundingClientRect(); return r.left >= br.left - 1 && r.right <= br.right + 1; }); }), w + ' px: every tool in sight, no sideways scrolling');
     ok(L.over.length === 0 && L.zoom.length === 3, w + ' px: only the zoom group is over the map (' + L.over.join(',') + ')');
     ok(!L.sideways, w + ' px: the page never scrolls sideways');
@@ -149,7 +150,7 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
       return { h: Math.round(b.height), left: Math.round(b.left), right: Math.round(innerWidth - b.right), zoomClear: z.top >= b.bottom - 1 || z.bottom <= b.top + 1, exitShown: x.left >= b.left && x.right <= b.right && x.bottom <= innerHeight,
         above: b.bottom <= cv.top + 1 }; });
     // (v7.04: and above the map, not over it - changed on purpose)
-    ok(F.h <= (w < 340 ? 160 : 112) && F.left >= 0 && F.right >= 0 && F.zoomClear && F.above, w + ' px, full screen: the toolbar across the top above the map, clear of the zoom group ' + JSON.stringify(F));
+    ok(F.h <= (w <= 440 ? 165 : 112) && F.left >= 0 && F.right >= 0 && F.zoomClear && F.above, w + ' px, full screen: the toolbar across the top above the map, clear of the zoom group ' + JSON.stringify(F));
     ok(F.exitShown, w + ' px, full screen: Exit is in sight without scrolling the row');
     await shot(p, 'phone' + w + '-full');
     await p.click('#globe-full'); await p.waitForTimeout(800);
