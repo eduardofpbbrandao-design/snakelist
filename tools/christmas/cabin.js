@@ -928,6 +928,13 @@
       var ps = t.closest("[data-sp]"); if (ps) { plusChoose(ps); return; }
       var dc = t.closest("[data-deco]"); if (dc) { pickDeco(dc.getAttribute("data-deco")); return; }
     });
+    if (!window.__xcSnkEsc) {   // (lead p18: Escape closes the snake's card even when the focus is outside the room, e.g. on the page after the 3D viewer closed)
+      window.__xcSnkEsc = true;
+      document.addEventListener("keydown", function (e) {
+        var rr = C.root; if (e.key !== "Escape" || !SNK_ID || !rr || rr.contains(e.target) || document.querySelector(".sl3d-bd, dialog[open]")) return;
+        snakeCard(null, true); e.stopPropagation();
+      });
+    }
     r.addEventListener("keydown", function (e) {
       var ht = e.target.closest && e.target.closest(".xc-hot");
       if (ht && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hotAct(ht.getAttribute("data-hot")); }
