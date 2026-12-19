@@ -1,0 +1,67 @@
+{
+  "id": "arrhyton-procerum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hedges & Garrido, 1992",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cuba.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hedges & Garrido (1992): “Cuban snakes of the genus Arrhyton: two new species and a reconsideration of A” redimitum Cope. Herpetologica 48: 168-177.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 11.4 km ESE Playa Girón, Matanzas Prov, Cuba, 0 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *procerum* comes from the Latin procerus, meaning long and slender, in reference to the distinctive habitus of this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Arrhyton procerum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Arrhyton&species=procerum"
+    },
+    "desc": {
+      "title": "Hedges, S. B. and O. H. Garrido. 1992. Cuban snakes of the genus Arrhyton: two new species and a reconsideration of A. redimitum Cope. Herpetologica 48: 168-177",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

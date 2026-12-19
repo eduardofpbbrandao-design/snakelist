@@ -1,0 +1,65 @@
+{
+  "id": "tropidonophis-punctiventris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boettger, 1895)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Halmahera, Northern Maluku islands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boettger, 1895) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Konorra, Halmahera.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus punctiventris*",
+      "*Natrix punctiventris*",
+      "*Amphiesma punctiventris*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidonophis punctiventris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidonophis&species=punctiventris"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

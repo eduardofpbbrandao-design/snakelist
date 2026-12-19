@@ -1,0 +1,73 @@
+{
+  "id": "polemon-ater",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Portillo et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Democratic Republic of the Congo (Zaire: Lualaba), Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Portillo et al. (2019): “A Cryptic New Species of Polemon (Squamata: Lamprophiidae, Aparallactinae) from the Miombo Woodlands of Central and East Africa” Copeia 107 (1): 22-36.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Democratic Republic of the Congo, Lualaba Province, Fungurume, 10.5338°S, 26.3375°E, 1189 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "polemon-christyi",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Miodon gabonensis christyi*",
+      "*Miodon christyi*",
+      "*Miodon collaris christyi*",
+      "*Polemon christyi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Polemon ater",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Polemon&species=ater"
+    },
+    "desc": {
+      "title": "Portillo, Frank; William R. Branch, Colin R. Tilbury, Zoltán T. Nagy, Daniel F. Hughes, Chifundera Kusamba, Wandege M. Muninga, Mwenebatu M. Aristote, Mathias Behangana, Eli Greenbaum 2019. A Cryptic New Species of Polemon (Squamata: Lamprophiidae, Aparallactinae) from the Miombo Woodlands of Central and East Africa. Copeia 107 (1): 22-36",
+      "url": "https://doi.org/10.1643/CH-18-098"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "similar",
+    "type"
+  ]
+}

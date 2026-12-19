@@ -1,0 +1,60 @@
+{
+  "id": "atractus-multidentatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Passos et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela (Mérida, north versant of the Cordillera de Mérida).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Passos et al. (2009): “Description of two new species from Venezuela in the highly diverse dipsadine genus Atractus (Serpentes: Colubridae)” Amphibia-Reptilia 30 (2): 233-243.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from quebrada El Paraiso, La Vega (8° 32′ N, 71° 14′ W, ca. 1000 m elevation), State of Mérida, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus multidentatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=multidentatus"
+    },
+    "desc": {
+      "title": "Passos, Paulo; Rivas Fuenmayor, Gilson; Barrio-Amorós, Cesar 2009. Description of two new species from Venezuela in the highly diverse dipsadine genus Atractus (Serpentes: Colubridae). Amphibia-Reptilia 30 (2): 233-243",
+      "url": "http://booksandjournals.brillonline.com/content/journals/15685381"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

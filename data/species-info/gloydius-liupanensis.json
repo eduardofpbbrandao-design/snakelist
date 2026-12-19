@@ -1,0 +1,65 @@
+{
+  "id": "gloydius-liupanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 1989",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Gansu), 2300 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Liupan Mountains in the Ningxia Huizo Region, east of the Qingyang area in der Province Gansu. Only known from the type locality.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *liupanensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Gloydius halys liupanensis*",
+      "*Gloydius strauchi liupanensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gloydius liupanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=liupanensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

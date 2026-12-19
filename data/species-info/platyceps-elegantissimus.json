@@ -1,0 +1,82 @@
+{
+  "id": "platyceps-elegantissimus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1878)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Israel, southwestern Jordan, Saudi Arabia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 660 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1878) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from east of Al Muwaylih (NW Saudi Arabia).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *elegantissimus* comes from Latin elegantissimus, superlative of Latin elegantis, elegant, fine, handsome; tasteful.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamensis elegantissimus*",
+      "*Coluber elegantissimus*",
+      "*Haemorrhois elegantissimus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps elegantissimus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=elegantissimus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

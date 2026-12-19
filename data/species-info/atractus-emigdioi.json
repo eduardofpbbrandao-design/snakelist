@@ -1,0 +1,65 @@
+{
+  "id": "atractus-emigdioi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "González-Sponga, 1971",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela (Trujillo, Mérida)).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 415 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Campamento MOP, 19 km de Bocono en la via Bocono-Trujilo, Estodao Trujilo, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *emigdioi* honours Emigdio González Sponga, the collector of the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus emigdioi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=emigdioi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

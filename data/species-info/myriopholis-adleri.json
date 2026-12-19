@@ -1,0 +1,83 @@
+{
+  "id": "myriopholis-adleri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hahn & Wallach, 1998)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Chad, Senegal, Burkina Faso, Central African Republic, Cameroon, Mali, Benin, Niger, Ghana, Sudan (Jumhūriyyat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hahn & Wallach (1998): “Comments on the systematics of Old World Leptotyphlops (Serpentes: Leptotyphlopidae), with description of a new species” Hamadryad 23: 50-62.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hahn & Wallach, 1998) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bongor, Chad (10° 17’ N, 15° 22’ E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *adleri* honours Dr. Kraig Kerr Adler (b. 1940) former Professor of Biology at Cornell University.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops adleri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myriopholis adleri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myriopholis&species=adleri"
+    },
+    "desc": {
+      "title": "Hahn D. E. & V. WALLACH, 1998. Comments on the systematics of Old World Leptotyphlops (Serpentes: Leptotyphlopidae), with description of a new species. Hamadryad 23: 50-62",
+      "url": "https://hamadryad.org/index.php/journal"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "micrurus-stuarti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Roze, 1967",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guatemala (from San Marcos to at least Suchitepequez).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Finca La Paz, San Marcos, Guatemala, 1345 meters.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *stuarti* honours Laurence C. Stuart, the late biologist from the University of Michigan, whose contributions to the natural history of Guatemala and Central America are among the best for any Latin American country (Roze 1996: 221).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus stuarti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=stuarti"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "dendrelaphis-binhi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Binh Thuan, Ninh Thuan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2023): “A new snake of the genus Dendrelaphis Boulenger, 1890 (Squamata: Colubridae) from the coastal area of southern Vietnam” Zootaxa 5318 (1): 130-144.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *binhi* honours Dr. Ngô Văn Bὶnh, a Vietnamese herpetologist who passed away suddenly in 2023 at the age of 49 by a serious stroke.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 936 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 154–158 ventrals in males; 105 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrelaphis binhi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrelaphis&species=binhi"
+    },
+    "desc": {
+      "title": "NGUYEN, S. N., NGUYEN, V. D. H., VAN LE, M. A. N. H., NGUYEN, L. T., THI-DIEU-HIEN, V. O., VO, B. D.,... & MURPHY, R. W. 2023. A new snake of the genus Dendrelaphis Boulenger, 1890 (Squamata: Colubridae) from the coastal area of southern Vietnam. Zootaxa 5318 (1): 130-144",
+      "url": "https://doi.org/10.11646/zootaxa.5318.1.6"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size"
+  ]
+}

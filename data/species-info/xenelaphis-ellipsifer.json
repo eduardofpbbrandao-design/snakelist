@@ -1,0 +1,48 @@
+{
+  "id": "xenelaphis-ellipsifer",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1900",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Sumatra, Borneo), Malaysia (Malaya and East Malaysia; Sarawak).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *ellipsifer* comes from Latin ellips = ellipse, -fer= bearing, related to the elliptical markings on the back.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xenelaphis ellipsifer",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xenelaphis&species=ellipsifer"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

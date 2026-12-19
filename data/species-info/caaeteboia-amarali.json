@@ -1,0 +1,100 @@
+{
+  "id": "caaeteboia-amarali",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wettstein, 1930)",
+  "facts": {
+    "diet": {
+      "text": "Frogs and lizards",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Bahia, Minas Gerais, Parana, Santa Catarina, Espírito Santo, Rio de Janeiro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Frogs and lizards.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wettstein, 1930) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bello Horizonte, Minas Gerais, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *amarali* honours Dr. Afranio do Amaral (1894-1982), physician, zoologist, herpetologist and Director of the Instituto Butantan (1919-1921 and 1928-1938). Amaral was even on the cover of Time magazine in the January 28, 1929 issue.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis amarali*",
+      "*Liophis amarali incertae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Caaeteboia amarali",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Caaeteboia&species=amarali"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "geophis-ruthveni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Werner, 1925",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "North-central Costa Rica, 85-1600 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *ruthveni* honours Alexander Grant Ruthven (1882-1971), American herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Catastoma ruthveni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis ruthveni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=ruthveni"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "letheobia-somalica",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1895)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ethiopia (apparently endemic) (but types were collected at 600 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Ethiopian montane grassland and woodland, but entering Somali Acacia-Commiphora bushland and thicket along eastern drainage lines.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1895) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Beearso, Galla or Western Somali-land (06°53’N, 42°18’E, elevation 600 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *somalica* comes from its distribution in Somalia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops somalicus*",
+      "*Typhlops acutirostris*",
+      "*Tphlops somsalicu*",
+      "*Rhinotyphlops somalicus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia somalica",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=somalica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

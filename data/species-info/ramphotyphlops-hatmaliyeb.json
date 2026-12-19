@@ -1,0 +1,51 @@
+{
+  "id": "ramphotyphlops-hatmaliyeb",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wynn et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Micronesia: Caroline Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wynn et al. (2012): “The unexpected discovery of blind snakes (Serpentes: Typhlopidae) in Micronesia: two new species of Ramphotyphlops from the Caroline Islands” Zootaxa 3172: 39–54.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Giilab (= Gielap, Gielop) Island, Ulithi, Caroline Islands (Federated States of Micronesia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ramphotyphlops hatmaliyeb",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ramphotyphlops&species=hatmaliyeb"
+    },
+    "desc": {
+      "title": "WYNN, ADDISON H.; ROBERT P. REYNOLDS, DONALD W. BUDEN, MARJORIE FALANRUW & BRIAN LYNCH 2012. The unexpected discovery of blind snakes (Serpentes: Typhlopidae) in Micronesia: two new species of Ramphotyphlops from the Caroline Islands. Zootaxa 3172: 39–54",
+      "url": "http://www.mapress.com/zootaxa/2012/f/z03172p054f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

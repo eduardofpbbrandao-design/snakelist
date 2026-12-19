@@ -1,0 +1,72 @@
+{
+  "id": "cubatyphlops-epactius",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Thomas, 1968)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cayman Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Thomas, 1968) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 5.4 mi E West End, southern coastal platform, Cayman Brac, Cayman Islands.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *epactius* comes from Greek epaktios, meaning \"on the shore.\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops biminiensis epactia*",
+      "*Typhlops epactia*",
+      "*Typhlops epactius*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cubatyphlops epactius",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cubatyphlops&species=epactius"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

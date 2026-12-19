@@ -1,0 +1,53 @@
+{
+  "id": "atractus-albuquerquei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cunha & Nascimento, 1983",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Rondonia, Pará, Acre, Goiás, Mato Grosso, and Mato Grosso do Sul), northern Bolivia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *albuquerquei* honours Dr. Dalcy de Oliveira Albuquerque, entomologist in Rio de Janeiro and director of the Museu Paraense Emílio Goeldi (1962-1968).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus albuquerquei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=albuquerquei"
+    },
+    "wp": {
+      "title": "Atractus albuquerquei",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atractus_albuquerquei"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

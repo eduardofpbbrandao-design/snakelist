@@ -1,0 +1,65 @@
+{
+  "id": "tantilla-brevicauda",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Mertens, 1952",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "El Salvador, south-central Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1200–1800 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from EI Grito, Finca Los Angeles, Cumbre de Jayaque, 1510 m elevation, Depto. La Libertad, EI Salvador.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *brevicauda* comes from Latin “brevis, -e” = short and “cauda, -ae” = tail.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla brevicauda",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=brevicauda"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

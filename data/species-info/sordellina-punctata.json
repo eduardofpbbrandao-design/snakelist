@@ -1,0 +1,59 @@
+{
+  "id": "sordellina-punctata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters, 1880)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (coastal areas of Santa Catarina, Sao Paulo, Parana, Rio de Janeiro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters, 1880) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Xenodon punctatus*",
+      "*Pseudoxyrhopus punctatus*",
+      "*Liophis rehi*",
+      "*Sordellina brandon*",
+      "*Sordellina pauloensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sordellina punctata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sordellina&species=punctata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

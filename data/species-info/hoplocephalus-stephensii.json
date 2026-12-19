@@ -1,0 +1,58 @@
+{
+  "id": "hoplocephalus-stephensii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Krefft, 1869",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (New South Wales, Queensland).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *stephensii* honours William John Stephens (1829-1890), a teacher and scholar who, after taking a B.A. (1852) and M.A. (1855) at Oxford, was appointed to be the first Headmaster of Sydney Grammar School.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hoplocephalus stephensii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hoplocephalus&species=stephensii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

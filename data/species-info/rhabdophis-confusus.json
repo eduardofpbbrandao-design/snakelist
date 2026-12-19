@@ -1,0 +1,62 @@
+{
+  "id": "rhabdophis-confusus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "David & Vogel, 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Hainan Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "David & Vogel (2021): “TAXONOMIC COMPOSITION OF THE Rhabdophis subminiatus (SCHLEGEL, 1837) SPECIES COMPLEX (REPTILIA: NATRICIDAE) WITH THE DESCRIPTION OF A NEW SPECIES FROM CHINA” Taprobanica 10 (2): 89–120.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 144–158 ventrals; 56–79 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhabdophis confusus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhabdophis&species=confusus"
+    },
+    "desc": {
+      "title": "David, Patrick & Gernot Vogel 2021. TAXONOMIC COMPOSITION OF THE Rhabdophis subminiatus (SCHLEGEL, 1837) SPECIES COMPLEX (REPTILIA: NATRICIDAE) WITH THE DESCRIPTION OF A NEW SPECIES FROM CHINA. Taprobanica 10 (2): 89–120",
+      "url": "https://doi.org/10/gnktzj"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

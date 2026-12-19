@@ -1,0 +1,68 @@
+{
+  "id": "acutotyphlops-subocularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Waite, 1897)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea, Bismarck Archipelago ((Duke of York, New Britain, New Ireland, Umboi), 0–1,065 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Waite, 1897) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Duke of York Island, ENB Province.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops subocularis*",
+      "*Typhlops subucularis*",
+      "*Typhlops keasti*",
+      "*Ramphotyphlops keasti*",
+      "*Typhlina subocularis*",
+      "*Ramphotyphlops subocularis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Acutotyphlops subocularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Acutotyphlops&species=subocularis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

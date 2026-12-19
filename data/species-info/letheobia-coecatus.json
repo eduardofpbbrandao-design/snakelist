@@ -1,0 +1,68 @@
+{
+  "id": "letheobia-coecatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Jan, 1864)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ghana, Ivory Coast, Guinea (Conakry).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Jan, 1864) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *coecatus* comes from Latin caecus, coecus = blind or obscured.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops (Typhlops) coecatus*",
+      "*Typhlops caecatus*",
+      "*Typhlops coecatus*",
+      "*Letheobia coecata*",
+      "*Letheobia caecata*",
+      "*Afrotyphlops coecatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia coecatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=coecatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "boaedon-lineatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Duméril et al., 1854",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mali, Central African Republic, Cameroon, Democratic Republic of the Congo (Zaire, except in the south), Senegal, Gambia, Guinea-Bissau, Guinea (Conakry), Burkina Faso, Ghana, Togo, Benin, Niger, Nigeria, Cameroon, Chad, Sierra Leone, Liberia, Ivory Coast, Republic of South Sudan (RSS), Sudan (Jumhūriyyat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cote-D'or (Gold Coast),.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lineatus* comes from Latin “linea”, meaning stripe or line.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Boaedon lineatum*",
+      "*Boaedon quadrilineatum*",
+      "*Alopecion variegatum*",
+      "*Boodon lineatus*",
+      "*Boodon lineatus var*",
+      "*Boaedon lineatus lineatus*",
+      "*Lamprophis lineatus*",
+      "*Boaedon cf*",
+      "*Boaedon angolensis*",
+      "*Boaedon variegatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Boaedon lineatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boaedon&species=lineatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

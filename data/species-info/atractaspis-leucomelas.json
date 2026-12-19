@@ -1,0 +1,79 @@
+{
+  "id": "atractaspis-leucomelas",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1895",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ethiopia, Somalia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 575 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ogaden, Ethiopia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *leucomelas* comes from Greek leuco (λευκο), white + Greek melas (μέλας), black.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: dorsal scales in 23 rows; 243 ventrals; 27 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractaspis leucomelas",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractaspis&species=leucomelas"
+    },
+    "wp": {
+      "title": "Atractaspis leucomelas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atractaspis_leucomelas"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

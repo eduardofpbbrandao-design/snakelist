@@ -1,0 +1,40 @@
+{
+  "id": "macrocalamus-emas",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Quah et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "West Malaysia (Pahang: Cameron Highlands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Gunung Brinchang, Cameron Highlands, Pahang, West Malaysia (04°31.105N 101°22.571E; at 1811 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Macrocalamus emas",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Macrocalamus&species=emas"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "psammophis-phillipsii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hallowell, 1844)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Gambia, Senegal, Guinea Bissau, Guinea, Sierra Leone, Liberia, southern Mali, Ivory Coast, Ghana, Togo, Benin, Nigeria, Tanzania (iNaturalist), Republic of South Sudan (RSS).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 0–1200 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hallowell (1844): “Description of new species of African reptiles” Proc. Acad. Nat. Sci. Philad. 1844: 169-172.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hallowell, 1844) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *phillipsii* honours John S. Phillips, Esq.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "psammophis-sibilans",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    },
+    {
+      "id": "psammophis-mossambicus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Coluber phillipsii*",
+      "*Psammophis irregularis*",
+      "*Psammophis notosticta*",
+      "*Psammophis regularis*",
+      "*Psammophis sibilans*",
+      "*Psammophis sibilans phillipsii*",
+      "*Psammophis phillipsi*",
+      "*Psammophis cf*",
+      "*Psammophis philippsii*",
+      "*Psammophis philllipsi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis phillipsii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=phillipsii"
+    },
+    "desc": {
+      "title": "Hallowell, E. 1844. Description of new species of African reptiles. Proc. Acad. Nat. Sci. Philad. 1844: 169-172",
+      "url": "http://www.biodiversitylibrary.org/bibliography/6885"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "similar"
+  ]
+}

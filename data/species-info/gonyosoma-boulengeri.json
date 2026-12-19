@@ -1,0 +1,82 @@
+{
+  "id": "gonyosoma-boulengeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Mocquard, 1897)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Vietnam (Ha Tinh, Vinh-Phu, Bac-Thai, Yen-Bai, Phu Yen, Quang Binh), China (Guangxi, Hainan, Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Mocquard, 1897) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Baie d’Along, Isle de Norway (= Bai Tu Long?, Ha Long Bay), Gulf of Tonkin, Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *boulengeri* honours George Albert Boulenger (1858-1937), herpetologist at the British Museum of Natural History, London.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhynchophis boulengeri*",
+      "*Proboscidophis versicolor*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gonyosoma boulengeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gonyosoma&species=boulengeri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

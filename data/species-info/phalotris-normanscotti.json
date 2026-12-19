@@ -1,0 +1,52 @@
+{
+  "id": "phalotris-normanscotti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cabral & Cacciali, 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Paraguay (Boquerón).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cabral & Cacciali (2015): “A New Species of Phalotris (Serpentes: Dipsadidae) from the Paraguayan Chaco” Herpetologica 72 (1): 72-77.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 3 km S of Filadelfia, 22°22’45’’S, 60°01’48’’W (all datum 5 WGS84), 138 m elevation (asl), Boquerón Department, Paraguay.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Phalotris normanscotti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Phalotris&species=normanscotti"
+    },
+    "desc": {
+      "title": "Cabral, Hugo and Pier Cacciali 2015. A New Species of Phalotris (Serpentes: Dipsadidae) from the Paraguayan Chaco. Herpetologica 72 (1): 72-77.",
+      "url": "https://doi.org/10.1655/HERPETOLOGICA-D-14-00021"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

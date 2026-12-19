@@ -1,0 +1,59 @@
+{
+  "id": "dendrolycus-elapoides",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1874)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Cameroon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1874) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycophidium elapoides*",
+      "*Lycophidion elapoides*",
+      "*Dendrolycus elapoides elapoides*",
+      "*Dendrolycus elapoides angusticinctus*",
+      "*Lycophidion elapoides angusticinctum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrolycus elapoides",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrolycus&species=elapoides"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

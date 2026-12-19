@@ -1,0 +1,78 @@
+{
+  "id": "oligodon-saiyok",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Sumontha et al., 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Thailand (Kanchanaburi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sumontha et al. (2017): “Oligodon saiyok, a new limestone-dwelling kukri snake (Serpentes: Colubridae) from Kanchanaburi Province, western Thailand” Zootaxa 4294 (3): 316–328.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Wat Tham Benjarat Nakhon (= Benjarat Nakhon Cave Temple), Sai Yok District, Kanchanaburi Province, western Thailand.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of 626.1 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 181–187 ventrals; 38–43 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon saiyok",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=saiyok"
+    },
+    "desc": {
+      "title": "SUMONTHA, MONTRI; KIRATI KUNYA, SIRIWAT DANGSRI & OLIVIER S. G. PAUWELS 2017. Oligodon saiyok, a new limestone-dwelling kukri snake (Serpentes: Colubridae) from Kanchanaburi Province, western Thailand. Zootaxa 4294 (3): 316–328",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4294.3.2"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

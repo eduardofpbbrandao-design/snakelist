@@ -1,0 +1,66 @@
+{
+  "id": "gloydius-changdaoensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Li, 1999",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Daheishan Is., Changdao County; Zifu Peninsula and Jia Is., Yantai City, Shandong Province), lijianlii (invalid): China (N coast Shandong peninsula); Type locality: Daheishan Island (37°58'N, 121°35'E;.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 174 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Daheishan Island, Changdao County, Shandong Province, China.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *changdaoensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Gloydius saxatilis changdaoensis*",
+      "*Gloydius lijianlii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gloydius changdaoensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=changdaoensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "liopholidophis-varius",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Fischer, 1884)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Fischer, 1884) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 120 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "liopholidophis-sexlineatus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Leptophis varius*",
+      "*Tropidonotus sexlineatus*",
+      "*Liopholidophis pinguis*",
+      "*Philodryas pallidus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liopholidophis varius",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liopholidophis&species=varius"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "similar"
+  ]
+}

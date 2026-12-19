@@ -1,0 +1,93 @@
+{
+  "id": "rhadinella-stadelmani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Stuart & Bailey, 1941)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northwestern Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stuart & Bailey (1941): “Three new species of the genus Rhadinaea from Guatemala” Occasional Papers of the Museum of Zoology, University of Michigan (442): 1-11.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Stuart & Bailey, 1941) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Todos Santos, Huehuetenango, Guatemala, 2438 m (8000 ft.) elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *stadelmani* honours the collector of the types, Raymond Stadelman.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "rhadinella-hempsteadae",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Rhadinaea stadelmani*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinella stadelmani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinella&species=stadelmani"
+    },
+    "desc": {
+      "title": "Stuart, L. C. & Bailey, Joseph R. 1941. Three new species of the genus Rhadinaea from Guatemala. Occasional Papers of the Museum of Zoology, University of Michigan (442): 1-11",
+      "url": "https://deepblue.lib.umich.edu/handle/2027.42/49534"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

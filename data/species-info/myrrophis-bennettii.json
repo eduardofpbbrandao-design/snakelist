@@ -1,0 +1,83 @@
+{
+  "id": "myrrophis-bennettii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Gray, 1842)",
+  "facts": {
+    "diet": {
+      "text": "Fish",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern China (Hianan, Guangdong, Fujian, Hong Kong), Vietnam, Taiwan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Fish.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Gray, 1842) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bennettii* honours Dr. George Bennett (1804-1893), a surgeon, botanist, zoologist and the first Curator and Secretary of the Australian Museum (1835).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hypsirhina maculata*",
+      "*Hypsirhina bennettii*",
+      "*Enhydris bennettii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myrrophis bennettii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myrrophis&species=bennettii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "naming"
+  ]
+}

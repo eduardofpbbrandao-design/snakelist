@@ -1,0 +1,54 @@
+{
+  "id": "imantodes-guane",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Missassi & Prudente, 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Santander: west of Andes).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Missassi & Prudente (2015): “A new species of Imantodes Duméril, 1853 (Serpentes, Dipsadidae) from the Eastern Cordillera of Colombia” Zootaxa 3980 (4): 562–574.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 227–236 ventrals; 147–148 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Imantodes guane",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Imantodes&species=guane"
+    },
+    "desc": {
+      "title": "Missassi, Alexandre F. R. & ANA L. C. PRUDENTE 2015. A new species of Imantodes Duméril, 1853 (Serpentes, Dipsadidae) from the Eastern Cordillera of Colombia. Zootaxa 3980 (4): 562–574",
+      "url": "https://doi.org/10.11646/zootaxa.3980.4.6"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

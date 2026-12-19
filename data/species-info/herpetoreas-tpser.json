@@ -1,0 +1,82 @@
+{
+  "id": "herpetoreas-tpser",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ren et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern China (southeastern Xizang Autonomous Region = Tibet, Mêdog County).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1087–2280 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ren et al. (2022): “Taxonomic Review of the Genus Herpetoreas (Serpentes: Natricidae), with the Description of a New Species from Tibet, China” Diversity 14: 79 (38 pp.).",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Beibeng Town to De’ergong Village, Mêdog County, Nyingchi City, Xizang Autonomous Region, China (ca. 1300 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 153–167 ventrals; 79–97 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amphiesma khasiensis*",
+      "*Amphiesma parallela*",
+      "*Amphiesma parallelum*",
+      "*Hebius parallelum*",
+      "*Herpetoreas cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Herpetoreas tpser",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Herpetoreas&species=tpser"
+    },
+    "desc": {
+      "title": "Ren, J.-L.; Jiang, K.; Huang, J.-J.; David, P.; Li, J.-T. 2022. Taxonomic Review of the Genus Herpetoreas (Serpentes: Natricidae), with the Description of a New Species from Tibet, China. Diversity 14: 79 (38 pp.)",
+      "url": "https://doi.org/10.3390/d14020079"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

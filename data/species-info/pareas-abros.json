@@ -1,0 +1,57 @@
+{
+  "id": "pareas-abros",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Poyarkov et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Quang Nam, Thua Thien–Hue provinces).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from montane evergreen tropical forest near the offsprings of the Paete River, within the Song Thanh N.P, La Dee Commune, Nam Giang District, Quang Nam Province, central Vietnam (N 15.53353, E 107.38434; elevation 1083 m asl.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *abros* comes from latinized “abros”, an adjective in nominative singular derived from the classical Greek word “abros” (aβρός), meaning “cute”, “handsome”, and “delicate”.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 15 scale rows at midbody; 180–184 ventrals; 83–95 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas abros",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=abros"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

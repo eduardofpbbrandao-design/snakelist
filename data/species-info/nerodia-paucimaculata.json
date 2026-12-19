@@ -1,0 +1,81 @@
+{
+  "id": "nerodia-paucimaculata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Tinkle & Conant, 1961)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "USA (central Texas: Colorado River drainage from the Coke and Runnels counties line to near Bend, San Saba County on the Colorado River and in the Concho River from San Angelo to its confluence with the Colorado).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 652 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Tinkle & Conant, 1961) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from The Colorado River south of the city limits of Robert Lee, Coke County, Texas.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *paucimaculata* comes from Latin pauci-, few, little + Latin maculata, spotted.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Natrix harteri paucimaculata*",
+      "*Nerodia harteri paucimaculata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Nerodia paucimaculata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Nerodia&species=paucimaculata"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

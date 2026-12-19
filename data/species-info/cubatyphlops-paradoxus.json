@@ -1,0 +1,63 @@
+{
+  "id": "cubatyphlops-paradoxus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Thomas, 1968)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Bahama Is.: Great Inagua I.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Thomas, 1968) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 7.5 miles N of Mathew Town, Great Inagua.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *paradoxus* comes from the Greek adjective paradoxos meaning unexpected or contrary to opinion in reference to the fact that the reptile fauna of Inagua had been generally presumed to be completely known.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops biminiensis paradoxus*",
+      "*Typhlops paradoxus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cubatyphlops paradoxus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cubatyphlops&species=paradoxus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

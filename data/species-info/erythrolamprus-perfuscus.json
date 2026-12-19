@@ -1,0 +1,73 @@
+{
+  "id": "erythrolamprus-perfuscus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cope, 1862)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Lesser Antilles: Barbados.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cope, 1862) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *perfuscus* comes from Latin per- = through, very, and Latin fuscus = dark, swarthy, dusky, for the dark color of the species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis perfuscus*",
+      "*Dromicus perfuscus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus perfuscus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=perfuscus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "naming"
+  ]
+}

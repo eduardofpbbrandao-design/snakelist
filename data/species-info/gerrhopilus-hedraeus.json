@@ -1,0 +1,65 @@
+{
+  "id": "gerrhopilus-hedraeus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Savage, 1950)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (including Mindanao, Cebu, Camotes, Negros, Luzon, Bohol and Mindoro Islands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Savage, 1950) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 1500 ft. above Luzuriaga, ca. 6 miles southwest of Dumaguete, Oriental Negros, Philippines.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops hedraea*",
+      "*Typhlops hedraeus*",
+      "*Gerrhopilus carolinehoserae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gerrhopilus hedraeus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gerrhopilus&species=hedraeus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

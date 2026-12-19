@@ -1,0 +1,52 @@
+{
+  "id": "malayotyphlops-denrorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wynn et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippine Islnds (Luzon).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wynn et al. (2016): “Two New Species of Malayotyphlops from the Northern Philippines, with Redescriptions of Malayotyphlops luzonensis (Taylor) and Malayotyphlops ruber (Boettger)” Journal of Herpetology 50 (1): 157-168.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Luzon island, Isabela Province, Municipality of San Mariano, Sierra Madre Mountain Range, Apaya Creek area, Barangay Dibuluan, Sitio Apaya (17.029° N, 122.1928° E; datum: WGS 84; Fig. 1 in WYNN et al. 2016).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Malayotyphlops denrorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Malayotyphlops&species=denrorum"
+    },
+    "desc": {
+      "title": "Wynn, Addison H.; Arvin C. Diesmos, and Rafe M. Brown 2016. Two New Species of Malayotyphlops from the Northern Philippines, with Redescriptions of Malayotyphlops luzonensis (Taylor) and Malayotyphlops ruber (Boettger). Journal of Herpetology 50 (1): 157-168.",
+      "url": "http://www.bioone.org/doi/pdf/10.1670/14-104"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

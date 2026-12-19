@@ -1,0 +1,77 @@
+{
+  "id": "lycodon-fausti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gaulke, 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Panay).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gaulke (2002): “A new species of Lycodon from Panay Island, Philippines (Reptilia, Serpentes, Colubridae)” Spixiana 25 (1): 85-92.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Barangay Guia, Municipality Pandan, Antique Province, NW Panay Peninsula, Philippines.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fausti* honours Richard Faust, former president of the Zoological Society Frankfurt until his death in November 2000.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 135 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodon fausti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=fausti"
+    },
+    "desc": {
+      "title": "Gaulke, M. 2002. A new species of Lycodon from Panay Island, Philippines (Reptilia, Serpentes, Colubridae). Spixiana 25 (1): 85-92",
+      "url": "http://www.biodiversitylibrary.org/item/89773"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

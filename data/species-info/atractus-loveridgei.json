@@ -1,0 +1,67 @@
+{
+  "id": "atractus-loveridgei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Amaral, 1930",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Antioquia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Amaral (1930): “Studies of neotropical Ophidia XVI” Two new snakes from Central Colombia. Bull. Antivenin Inst. America 4: 27-28.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Jericó, Dep. de Antioquia, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *loveridgei* honours Arthur Loveridge (1891-1980), American herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus loveridgei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=loveridgei"
+    },
+    "desc": {
+      "title": "Amaral,A. do 1930. Studies of neotropical Ophidia XVI. Two new snakes from Central Colombia. Bull. Antivenin Inst. America 4: 27-28"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "bogertophis-subocularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Brown, 1902)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "USA (southern New Mexico, western Texas), Mexico (northeastern Chihuahua, Coahuila, northeastern Durango, Nuevo León).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Brown (1902): “A new species of Coluber from western Texas” Proceedings of the Academy of Natural Sciences of Philadelphia 53(3): 492–495.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Brown, 1902) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mexico: 90.5 mi N of City of Durango, Durango; R. Arndt and W. Sherbrooke; June 26, 1963.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *subocularis* comes from Latin subocularis, from under/below the eye.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "bogertophis-rosaliae",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Coluber subocularis*",
+      "*Elaphe subocularis*",
+      "*Elaphe sclerotica*",
+      "*Bogertophis subocularis amplinotus*",
+      "*Elaphe subocularis amplinotus*",
+      "*Bogertophis subocularis subocularis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bogertophis subocularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bogertophis&species=subocularis"
+    },
+    "desc": {
+      "title": "Brown, A.E. 1902. A new species of Coluber from western Texas. Proceedings of the Academy of Natural Sciences of Philadelphia 53(3): 492–495",
+      "url": "https://biodiversitylibrary.org/page/26290463"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

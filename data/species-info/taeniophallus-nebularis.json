@@ -1,0 +1,76 @@
+{
+  "id": "taeniophallus-nebularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schargel et al., 2005",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Venezuela (Peninsula de Paria), elevation 800.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Schargel et al. (2005): “An Enigmatic New Snake from Cloud Forest of the Península de Paria, Venezuela (Colubridae: Genus Taeniophallus?)” American Museum Novitates 3484:1-22.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from from trail between Las Melenas and Cerro Humo, 800 m elevation (108399N, 628349W), Peninsula de Paria, Estado Sucre, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nebularis* comes from the Latin noun nebula (mist, fog), thus nebularis meaning ‘‘belonging to the mist’’. The suffix (a variant of -alis), for stems ending in l, is declined -aris (masculine and feminine), -are (neuter).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Myersinia nebularis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Taeniophallus nebularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Taeniophallus&species=nebularis"
+    },
+    "desc": {
+      "title": "Schargel, Walter E., Gilson Rivas Fuenmayor and Charles W. Myers 2005. An Enigmatic New Snake from Cloud Forest of the Península de Paria, Venezuela (Colubridae: Genus Taeniophallus?). American Museum Novitates 3484:1-22.",
+      "url": "https://hdl.handle.net/2246/9"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

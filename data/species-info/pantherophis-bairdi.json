@@ -1,0 +1,98 @@
+{
+  "id": "pantherophis-bairdi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Yarrow, 1880)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "USA (SW/central Texas) south to, Mexico (Coahuila, Nuevo Leon, Tamaulipas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Yarrow (1880): “Coluber bairdi sp” nov. In: Cope, E.D., On the zoological position of Texas. Bull. US Natl. Mus., No.17: 41.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Yarrow, 1880) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from USA: Texas, Jeff Davis County, Apache Mountains, Fort Davis (Yarrow,1880).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bairdi* honours Spencer Fullerton Baird (1823-1887), American naturalist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber bairdi*",
+      "*Elaphis obsoletus var*",
+      "*Elaphe obsoleta bairdi*",
+      "*Elaphe bairdi*",
+      "*Pituophis bairdi*",
+      "*Scotophis bairdi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pantherophis bairdi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pantherophis&species=bairdi"
+    },
+    "desc": {
+      "title": "Yarrow, H.C. 1880. Coluber bairdi sp. nov. In: Cope, E.D., On the zoological position of Texas. Bull. US Natl. Mus., No.17: 41",
+      "url": "http://www.biodiversitylibrary.org/bibliography/7548"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "amerotyphlops-illusorium",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Graboski et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Bahia: Fazenda Nova Alegria).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Fazenda Nova Alegria (16° 31′ 50.7′′ S, 39° 07′ 06.7′′ W, c. 30 m a.s.l.), municipality of Trancoso, state of Bahia, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 229 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Amerotyphlops illusorium",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Amerotyphlops&species=illusorium"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

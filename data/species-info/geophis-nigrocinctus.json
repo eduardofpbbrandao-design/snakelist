@@ -1,0 +1,77 @@
+{
+  "id": "geophis-nigrocinctus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Duellman, 1959",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Michoacán: Sierra de Coalcoman, Jalisco: Sierra de Manantlán), above 1900 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Duellman (1959): “Two new snakes, genus Geophis, from Michoacán, Mexico” Occasional Papers of the Museum of Zoology, University of Michigan (605): 1-9.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dos Aguas, Michoacán, México, 2100 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nigrocinctus* comes from Latin “niger” and “cinctus”, which mean \"black\" and \"belt\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15 rows; 161–170 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis nigrocinctus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=nigrocinctus"
+    },
+    "desc": {
+      "title": "Duellman, William E. 1959. Two new snakes, genus Geophis, from Michoacán, Mexico. Occasional Papers of the Museum of Zoology, University of Michigan (605): 1-9",
+      "url": "https://deepblue.lib.umich.edu/handle/2027.42/49534"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

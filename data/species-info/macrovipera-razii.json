@@ -1,0 +1,86 @@
+{
+  "id": "macrovipera-razii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Oraie et al., 2018",
+  "facts": {
+    "diet": {
+      "text": "Birds such as Ammoperdix grisegularis",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Iran (Kerman, central Zagros).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Birds such as Ammoperdix grisegularis.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Oraie et al. (2018): “Molecular and morphological analyses have revealed a new species of blunt-nosed viper of the genus Macrovipera in Iran” Salamandra 54 (4): 233-248.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 105 km on the road from Jiroft to Bam near Bab-Gorgi village and Valley, Kerman Province, 29°05’054’’ N, 57°34’120’’ E; elevation 3150 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Montivipera razii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Macrovipera razii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Macrovipera&species=razii"
+    },
+    "desc": {
+      "title": "Oraie, H., E. Rastegar-Pouyani, A. Khosravani, N. Moradi, A. Akbari, M. E. Sehhatisabet, S. Shafiei, N. Stümpel & U. Joger 2018. Molecular and morphological analyses have revealed a new species of blunt-nosed viper of the genus Macrovipera in Iran. Salamandra 54 (4): 233-248",
+      "url": "http://www.salamandra-journal.com/index.php/home/contents/2018-vol-54/1915-oraie-h-e-rastegar-pouyani-a-khosravani-n-moradi-a-akbari-m-e-sehhatisabet-s-shafiei-n-stuempel-u-joger/file"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "type"
+  ]
+}

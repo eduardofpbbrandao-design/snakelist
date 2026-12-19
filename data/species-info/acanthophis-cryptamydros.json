@@ -1,0 +1,104 @@
+{
+  "id": "acanthophis-cryptamydros",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Maddock et al., 2015",
+  "facts": {
+    "diet": {
+      "text": "Frogs, lizards, and mammals",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Western Australia: Kimberley region).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Frogs, lizards, and mammals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Maddock et al. (2015): “A new species of death adder (Acanthophis: Serpentes: Elapidae) from north-western Australia” Zootaxa 4007 (3): 301–326.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 1 km north-west of Theda Station homestead, Western Australia (14°46'59.10\"S, 126°29'22.02\"E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 645 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 22 or 23 scale rows at midbody; 125–139 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Acanthophis lancasteri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Acanthophis cryptamydros",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Acanthophis&species=cryptamydros"
+    },
+    "desc": {
+      "title": "MADDOCK, SIMON T.; RYAN J. ELLIS, PAUL DOUGHTY, LAWRENCE A. SMITH & WOLFGANG WÜSTER 2015. A new species of death adder (Acanthophis: Serpentes: Elapidae) from north-western Australia. Zootaxa 4007 (3): 301–326",
+      "url": "http://www.mapress.com/zootaxa/2015/f/zt04007p326.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "diet",
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "isanophis-boonsongi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Taylor & Elbel, 1958)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Thailand.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Aquatic.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Taylor & Elbel, 1958) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Phu Lang (mountain), Ban Khok (subvillage), Na Phung (village), Dan Sai (district), Loei (province), Thailand.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *boonsongi* honours Dr. Boonsong Lekagul who has so generously provided the University of Kansas with Thailand amphibians and reptiles.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Parahelicops boonsongi*",
+      "*Opisthotropis boonsongi*",
+      "*Opisthotrophis boonsongi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Isanophis boonsongi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Isanophis&species=boonsongi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

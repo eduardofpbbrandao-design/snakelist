@@ -1,0 +1,59 @@
+{
+  "id": "afrotyphlops-brevis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Scortecci, 1929)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Republic of South Sudan (RSS), southern Ethiopia, Uganda, northern Kenya, N/southern Somalia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Scortecci, 1929) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *brevis* comes from Latin “brevis, -e” = short.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops brevis*",
+      "*Typhlops schlegelii brevis*",
+      "*Rhinotyphlops schlegelii brevis*",
+      "*Rhinotyphlops brevis*",
+      "*Megatyphlops brevis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Afrotyphlops brevis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Afrotyphlops&species=brevis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

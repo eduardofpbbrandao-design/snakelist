@@ -1,0 +1,68 @@
+{
+  "id": "tantilla-johnsoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wilson et al., 1999",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (southeastern Chiapas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wilson et al. (1999): “Another new species of Tantilla of the taeniata group from Chiapas, Mexico” Journal of Herpetology 33 (1): 1-5.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Musté, Municipia Motozintla, Chiapas, México, approx. elevation 450 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *johnsoni* honours Jerry D. Johnson, a friend and colleague of the authors.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla johnsoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=johnsoni"
+    },
+    "desc": {
+      "title": "Wilson,L.D.; VAUGHN,R.K. & DIXON,J.R. 1999. Another new species of Tantilla of the taeniata group from Chiapas, Mexico. Journal of Herpetology 33 (1): 1-5",
+      "url": "https://doi.org/10.2307/1565535"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

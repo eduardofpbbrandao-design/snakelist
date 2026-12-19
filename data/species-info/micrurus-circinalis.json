@@ -1,0 +1,66 @@
+{
+  "id": "micrurus-circinalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Duméril et al., 1854)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Trinidad, adjacent mainland Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Duméril et al., 1854) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The lectotype, the specimen the name is based on, is a female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Elaps circinalis*",
+      "*Elaps riisei*",
+      "*Elaps riisii*",
+      "*Elaps corallinus*",
+      "*Micrurus psyches circinalis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus circinalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=circinalis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "aspidura-drummondhayi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1904",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1904): “Description of a new snake” Spol. Zeyl. 2: 95.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Balangoda district, Ceylon.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *drummondhayi* honours Henry Maurice Drummond-Hay (1869-1932), a planter who lived in Ceylon (Sri Lanka) and devoted his time to herpetology and other areas of natural history.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Aspidura drummond*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aspidura drummondhayi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aspidura&species=drummondhayi"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1904. Description of a new snake. Spol. Zeyl. 2: 95"
+    },
+    "wp": {
+      "title": "Aspidura drummondhayi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aspidura_drummondhayi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

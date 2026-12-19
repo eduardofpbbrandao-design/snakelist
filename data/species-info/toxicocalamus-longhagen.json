@@ -1,0 +1,70 @@
+{
+  "id": "toxicocalamus-longhagen",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Roberts et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Apparently only known from the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Roberts et al. (2022): “A new species of New Guinea Worm-Eating Snake (Serpentes, Elapidae, Toxicocalamus Boulenger, 1896) from Western Highlands Province, Papua New Guinea” Zoosystematics and Evolution 98(2): 399-409.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dobel, Mt. Hagen Town, -5.837603, 144.278022, 1,650 meters a.s.l.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 200 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Toxicocalamus longhagen",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Toxicocalamus&species=longhagen"
+    },
+    "desc": {
+      "title": "Roberts JR, Iova B, Austin CC 2022. A new species of New Guinea Worm-Eating Snake (Serpentes, Elapidae, Toxicocalamus Boulenger, 1896) from Western Highlands Province, Papua New Guinea. Zoosystematics and Evolution 98(2): 399-409",
+      "url": "https://doi.org/10.3897/zse.98.90520"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "identification",
+    "type"
+  ]
+}

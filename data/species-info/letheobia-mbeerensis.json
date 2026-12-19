@@ -1,0 +1,51 @@
+{
+  "id": "letheobia-mbeerensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Malonza et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Kenya.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Malonza et al. (2016): “A new species of Letheobia (Serpentes: Typhlopidae) from central Kenya” Zootaxa 4093 (1): 143-150.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kenya, Embu County, Siakago-Mbeere (00°35’ S; 037°38’ E; 1221 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia mbeerensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=mbeerensis"
+    },
+    "desc": {
+      "title": "MALONZA, PATRICK K.; AARON M. BAUER, JACOB M. NGWAVA 2016. A new species of Letheobia (Serpentes: Typhlopidae) from central Kenya. Zootaxa 4093 (1): 143-150",
+      "url": "http://mapress.com/j/zt/article/view/zootaxa.4093.1.10"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "oxyuranus-temporalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Doughty et al., 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Australia (Western Australia, Northern Territory).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Doughty et al. (2007): “A new species of taipan (Elapidae: Oxyuranus) from central Australia” Zootaxa 1422: 45-58.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oxyuranus temporalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oxyuranus&species=temporalis"
+    },
+    "desc": {
+      "title": "DOUGHTY, PAUL; BRAD MARYAN, STEPHEN C. DONNELLAN & MARK N. HUTCHINSON 2007. A new species of taipan (Elapidae: Oxyuranus) from central Australia. Zootaxa 1422: 45-58",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

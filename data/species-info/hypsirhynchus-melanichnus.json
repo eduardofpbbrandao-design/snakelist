@@ -1,0 +1,82 @@
+{
+  "id": "hypsirhynchus-melanichnus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cope, 1862)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Hispaniola (Haiti, western Dominican Republic).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cope, 1862) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Near Jérémie, Département de la Grand'Anse, Haiti.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *melanichnus* comes from Greek μελάνος (= black) and ιχνος (= mark), presumably in reference to the black spots on some individuals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Alsophis melanichnus*",
+      "*Ocyophis melanichnus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hypsirhynchus melanichnus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hypsirhynchus&species=melanichnus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

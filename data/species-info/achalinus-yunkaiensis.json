@@ -1,0 +1,71 @@
+{
+  "id": "achalinus-yunkaiensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wang et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Guangdong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Leaf litter in well-preserved montane evergreen broadleaf forest (900–1,600 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wang et al. (2019): “A new species of the genus Achalinus from southwestern Guangdong Province, China (Squamata: Xenodermatidae)” Zootaxa 4674 (4): 471-481.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dawuling Forestry Station (22.27580°N, 111.19524°E; 1,500 m a.s.l.), Maoming City, Guangdong Province, China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 23 rows; 151–162 ventrals; 49–56 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus yunkaiensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=yunkaiensis"
+    },
+    "desc": {
+      "title": "WANG, JIAN; YAO LI, ZHAO-CHI ZENG, ZHI-TONG LYU, YIK-HEI SUNG, YOU-YU LI, CHAO-YU LIN, YING-YONG WANG 2019. A new species of the genus Achalinus from southwestern Guangdong Province, China (Squamata: Xenodermatidae). Zootaxa 4674 (4): 471-481",
+      "url": "https://doi.org/10.11646/zootaxa.4674.4.6"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

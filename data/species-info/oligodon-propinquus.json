@@ -1,0 +1,40 @@
+{
+  "id": "oligodon-propinquus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Jan, 1862",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Java).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *propinquus* comes from Latin prop(e) = \"near\" + (h)inc \"hence\" + -uus, meaning closeness.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon propinquus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=propinquus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

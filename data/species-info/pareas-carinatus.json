@@ -1,0 +1,63 @@
+{
+  "id": "pareas-carinatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wagler, 1830",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Java, Lombok, Sumatra, Bali, Borneo), Malaysia (Malaya and East Malaysia), Burma (Myanmar), Thailand, Vietnam, Laos, Cambodia, China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Suan Phueng District, Ratchaburi Province, Thailand.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amblycephalus carinatus*",
+      "*Pareas carinata*",
+      "*Dipsas carinata*",
+      "*Leptognathus carinatus*",
+      "*Amblycephalus carinatus carinatus*",
+      "*Pareas carinatus carinatus*",
+      "*Pareas (Pareas) carinatus*",
+      "*Pareas carinatus tenasserimicus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas carinatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=carinatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

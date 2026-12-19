@@ -1,0 +1,70 @@
+{
+  "id": "achalinus-ningshanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Yang et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Shaanxi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Yang et al. (2022): “A new species of the genus Achalinus (Squamata: Xenodermidae) from Ningshan County, Shaanxi Province, China” Zootaxa 5190 (1): 127-140.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Xunyangba Town (33.5434 N, 108.5439 E, 1372 m a. s. l.), Ningshan County, Shaanxi Province, China.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Achalinus ningshanensis ningshanensis*",
+      "*Achalinus ningshanensis occidentalis*",
+      "*Achalinus spinalis*",
+      "*Achalinus sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus ningshanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=ningshanensis"
+    },
+    "desc": {
+      "title": "YANG, D. C., HUANG, R. Y., JIANG, K., BURBRINK, F. T., GONG, Y. A., YU, J.,... & HUANG, S. 2022. A new species of the genus Achalinus (Squamata: Xenodermidae) from Ningshan County, Shaanxi Province, China. Zootaxa 5190 (1): 127-140",
+      "url": "https://doi.org/10.11646/zootaxa.5190.1.5"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

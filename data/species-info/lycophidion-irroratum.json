@@ -1,0 +1,65 @@
+{
+  "id": "lycophidion-irroratum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Leach, 1819)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sierra Leone, Liberia, Ivory Coast, Ghana, Togo, Benin, Central African Republic, Cameroon, northern Democratic Republic of the Congo (Zaire), Gambia, Guinea (Conakry), Nigeria, southern Mali, Republic of South Sudan (RSS).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Leach, 1819) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *irroratum* comes from Latin irroratus for covered with dew, sprinkled.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber irroratus*",
+      "*Metoporhina irrorata*",
+      "*Lycophidium irroratum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion irroratum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=irroratum"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

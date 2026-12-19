@@ -1,0 +1,69 @@
+{
+  "id": "trimeresurus-arunachalensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Captain et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Arunachal Pradesh).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Captain et al. (2019): “A New Species of Pitviper (Serpentes: Viperidae: Trimeresurus Lacepède, 1804) from West Kameng District, Arunachal Pradesh, India” Russ. J. Herpetol. 26 (2): 111-122.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Ramda, West Kameng, Arunachal Pradesh, north-eastern India (Assam, Arunachal Pradesh, 27°15’ N 92°46’ E; 1876 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *arunachalensis* honours Arunachal Pradesh, India, a state that has yielded many notable herpetological discoveries.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Himalayophis arunachalensis*",
+      "*Trimeresurus (Himalayophis) arunachalensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus arunachalensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=arunachalensis"
+    },
+    "desc": {
+      "title": "Captain, Ashok; V. Deepak, Rohan Pandit, Bharat Bhatt, Ramana Athreya 2019. A New Species of Pitviper (Serpentes: Viperidae: Trimeresurus Lacepède, 1804) from West Kameng District, Arunachal Pradesh, India. Russ. J. Herpetol. 26 (2): 111-122",
+      "url": "http://rjh.folium.ru/index.php/rjh/issue/view/97/showToc"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

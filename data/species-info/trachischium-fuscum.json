@@ -1,0 +1,69 @@
+{
+  "id": "trachischium-fuscum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Blyth, 1855)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Nepal, India (Jammu & Kashmir, northern West Bengal, Uttarakhand, Sikkim, Assam, eastern Arunachal Pradesh), Bhutan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Blyth, 1855) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fuscum* comes from Latin fusca, fuscus, fuscum = dark, blackish, for its dark color.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Calamaria fusca*",
+      "*Calamaria obscuro*",
+      "*Trachischium rugosum*",
+      "*Ablabes fuscus*",
+      "*Ablabes gilgiticus*",
+      "*Eminophis lineolata*",
+      "*Trachischium fusca*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trachischium fuscum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trachischium&species=fuscum"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

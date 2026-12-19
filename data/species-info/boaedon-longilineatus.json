@@ -1,0 +1,48 @@
+{
+  "id": "boaedon-longilineatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Trape & Mediannikov, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Chad, northern Cameroon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Fieng-bac (09°51’01\"N, 15°04’38\"E; altitude 326 m) près de Fianga (Tchad, région du Mayo-Kebbi Est).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *longilineatus* comes from the characteristic yellow-orange line which starts from the rostral and continues without interruption at the level of the neck to the flanks of the animal, from Latin longus (long), and Latin “linea”, meaning stripe or line.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Boaedon longilineatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boaedon&species=longilineatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

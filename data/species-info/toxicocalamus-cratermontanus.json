@@ -1,0 +1,62 @@
+{
+  "id": "toxicocalamus-cratermontanus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kraus, 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Chimbu Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Midelevation primary rain forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kraus (2017): “Two New Species of Toxicocalamus (Squamata: Elapidae) from Papua New Guinea” Journal of Herpetology 51 (4): 574-581.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 9.6 km east of Haia, Crater Mountain Wildlife Management Area, 6.7239°S, 145.0931°E, 920 m elevation, Chimbu Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Toxicocalamus cratermontanus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Toxicocalamus&species=cratermontanus"
+    },
+    "desc": {
+      "title": "Kraus, Fred 2017. Two New Species of Toxicocalamus (Squamata: Elapidae) from Papua New Guinea. Journal of Herpetology 51 (4): 574-581",
+      "url": "http://www.bioone.org/doi/full/10.1670/17-035"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

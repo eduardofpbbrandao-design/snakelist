@@ -1,0 +1,73 @@
+{
+  "id": "atheris-acuminata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley, 1998",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Uganda.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley (1998): “A review of the genus Atheris Cope (Serpentes: Viperidae), with the description of a new species from Uganda” The Herpetological Journal 8: 117-135.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from forest near Nsere Lodge, Kyambura Game Reserve, Ankole District, W Uganda (00° o9’ S, 30° 08’), alt. ca. 950 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *acuminata* comes from Latin acuminare (to sharpen), referring to the elongate dorsal scales on the back of the head and anterior body, which taper in long hollow curves to a sharp point.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atheris acuminata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atheris&species=acuminata"
+    },
+    "desc": {
+      "title": "Broadley, D.G. 1998. A review of the genus Atheris Cope (Serpentes: Viperidae), with the description of a new species from Uganda. The Herpetological Journal 8: 117-135.",
+      "url": "https://www.thebhs.org/publications/the-herpetological-journal"
+    },
+    "wp": {
+      "title": "Atheris acuminata",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atheris_acuminata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

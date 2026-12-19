@@ -1,0 +1,62 @@
+{
+  "id": "ramphotyphlops-mollyozakiae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wallach, 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Thailand (Nakhon Ratchasima).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (2021): “Addendum to the description of the new species Ramphotyphlops mollyozakiae Wallach, 2020 (Serpentes: Typhlopidae)” Podarcis n.s. 12(2): 22–23.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from not given; the paratype is from Pak Thong Chai, Nakhon Ratchasima.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ramphotyphlops ozakiae*",
+      "*Indotyphlops ozakiae*",
+      "*Typhlops ozakiae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ramphotyphlops mollyozakiae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ramphotyphlops&species=mollyozakiae"
+    },
+    "desc": {
+      "title": "WALLACH, VAN. 2021. Addendum to the description of the new species Ramphotyphlops mollyozakiae Wallach, 2020 (Serpentes: Typhlopidae). Podarcis n.s. 12(2): 22–23.",
+      "url": "http://www.podarcis.nl/Podarcis/ArticlesNewSeriesUK/PodarcisUK_167.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

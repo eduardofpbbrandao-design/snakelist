@@ -1,0 +1,77 @@
+{
+  "id": "oligodon-booliati",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Leong & Grismer, 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "West Malaysia (Pulau Tioman).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Leong & Grismer (2004): “A new species of Kukri snake, Oligodon (Colubridae), from Pulau Tioman, West Malaysia” Asiatic Herpetological Research 10: 12-16.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from primary forest along the Tekek-Juara trail, ca. 150 m elevation, Pulau Tioman (Pahang, Peninsular Malaysia).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *booliati* honours Lim Boo Liat, of the Department of Wildlife and National Parks (Peninsular Malaysia), whose contributions to our better understanding of Malaysia's natural history dates back to the 1950's.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 143–153 ventrals; 54–60 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon booliati",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=booliati"
+    },
+    "desc": {
+      "title": "Leong, Tzi Ming and L. Lee Grismer 2004. A new species of Kukri snake, Oligodon (Colubridae), from Pulau Tioman, West Malaysia. Asiatic Herpetological Research 10: 12-16",
+      "url": "https://www.biodiversitylibrary.org/page/50062768"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

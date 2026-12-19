@@ -1,0 +1,49 @@
+{
+  "id": "calamaria-garoensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bharali et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Garo hills, northeastern Meghalaya).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Oragitok (25.5460° N, 90.3240° E; alt. 783 m a.s.l. Fig. 8) Rongram Block, West Garo Hills, Meghalaya, India.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 13–13–13 rows; 165–187 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria garoensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=garoensis"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "erythrolamprus-atraventer",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Dixon & Thomas, 1985)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Sao Paulo, Rio de Janeiro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dixon & Thomas (1985): “A new species of South American water snake (genus Liophis) from southeastern Brazil” Herpetologica 41 (3): 259-262.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Dixon & Thomas, 1985) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Boracéia, São Paulo, Brazil (28° 38’ S, 45° 50’ W), elevation 900 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *atraventer* comes from its color, Latin “ater, atra, atrum” = dark or black, and Latin “venter” = belly or stomach.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis atraventer*",
+      "*Liophis atriventer*",
+      "*Leimadophis atraventer*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus atraventer",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=atraventer"
+    },
+    "desc": {
+      "title": "Dixon J R; Thomas R A 1985. A new species of South American water snake (genus Liophis) from southeastern Brazil. Herpetologica 41 (3): 259-262",
+      "url": "https://www.jstor.org/stable/3892271"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

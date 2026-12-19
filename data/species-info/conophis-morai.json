@@ -1,0 +1,68 @@
+{
+  "id": "conophis-morai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pérez-Higareda et al., 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Mexico (Los Tuxtlas, Veracruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pérez-Higareda et al. (2002): “A new species of Conophis (Reptilia: Serpentes) from Los Tuxtlas, an area of high endemism in southern Veracruz, Mexico” Bull. Maryland Herp. Soc. 38 (1): 27-32.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ejido Ruiz Cortines on the southeastern slope of San Martín Tuxtla Volcano, elevation 1050 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *morai* honours Biologist Roberto Mora, collector and donor of the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Conophis morai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Conophis&species=morai"
+    },
+    "desc": {
+      "title": "Pérez-Higareda, Gonzalo, Marco A. López-Luna and Hobart M. Smith 2002. A new species of Conophis (Reptilia: Serpentes) from Los Tuxtlas, an area of high endemism in southern Veracruz, Mexico. Bull. Maryland Herp. Soc. 38 (1): 27-32",
+      "url": "https://www.biodiversitylibrary.org/page/54707848"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

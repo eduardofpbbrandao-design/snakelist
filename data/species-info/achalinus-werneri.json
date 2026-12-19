@@ -1,0 +1,61 @@
+{
+  "id": "achalinus-werneri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "van Denburgh, 1912",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Japan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Nase, Amani O-shima, Loo Choo Islands, Japan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Achalinus loochooensis*",
+      "*Achalinus spinalis werneri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus werneri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=werneri"
+    },
+    "wp": {
+      "title": "Achalinus werneri",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Achalinus_werneri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

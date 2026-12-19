@@ -1,0 +1,77 @@
+{
+  "id": "hebius-johannis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1908)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern China (Yunnan, Sichuan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1908): “Description of a new snake from Yunnan” Ann. Mag. Nat. Hist. (8) 2 (9): 244.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1908) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *johannis* honours Rev. John Graham who sent three specimens of this snake to Boulenger.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus johannis*",
+      "*Natrix johannis*",
+      "*Amphiesma johannis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius johannis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=johannis"
+    },
+    "desc": {
+      "title": "Boulenger, GEORGE A. 1908. Description of a new snake from Yunnan. Ann. Mag. Nat. Hist. (8) 2 (9): 244.",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

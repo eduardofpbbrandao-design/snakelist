@@ -1,0 +1,61 @@
+{
+  "id": "achalinus-yangdatongi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hou et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan, Guizhou).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hou et al. (2021): “Two new species and a new country record of the genus Achalinus (Reptilia: Squamata: Xenodermidae) from China” Zootaxa 4950 (3): 528-546.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Xiaoqiaogou (23.361°N, 104.686°E; 1609 m a.s.l.), Xichou County, Wenshan, Yunnan Province, China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 161 ventrals; 82 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus yangdatongi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=yangdatongi"
+    },
+    "desc": {
+      "title": "HOU, S. B., WANG, K., GUO, P., CHEN, J. M., YUAN, Z. Y., & CHE, J. 2021. Two new species and a new country record of the genus Achalinus (Reptilia: Squamata: Xenodermidae) from China. Zootaxa 4950 (3): 528-546",
+      "url": "https://doi.org/10.11646/zootaxa.4950.3.6"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

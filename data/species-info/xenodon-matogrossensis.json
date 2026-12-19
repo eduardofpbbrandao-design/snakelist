@@ -1,0 +1,93 @@
+{
+  "id": "xenodon-matogrossensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Scrocchi & Cruz, 1993)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Mato Grosso).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Scrocchi & Cruz (1993): “Description of a new species of the genus Lystrophis Cope and a revalidation of Lystrophis pulcher (Jan, 1863), (Serpentes; Colubridae)” Pap. Avul. Zool., Sao Paulo 38 (10): 171-185.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Scrocchi & Cruz, 1993) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mato Grosso do Sul, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *matogrossensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "xenodon-pulcher",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Lystrophis matogrossensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xenodon matogrossensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xenodon&species=matogrossensis"
+    },
+    "desc": {
+      "title": "Scrocchi G J. Cruz F B. 1993. Description of a new species of the genus Lystrophis Cope and a revalidation of Lystrophis pulcher (Jan, 1863), (Serpentes; Colubridae). Pap. Avul. Zool., Sao Paulo 38 (10): 171-185.",
+      "url": "https://www.revistas.usp.br/paz/issue/archive"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

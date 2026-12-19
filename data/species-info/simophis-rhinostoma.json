@@ -1,0 +1,71 @@
+{
+  "id": "simophis-rhinostoma",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schlegel, 1837)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Bahia, Minas Gerais, Goiás, Sao Paulo, Mato Grosso, Mato Grosso do Sul, Paraná), Paraguay.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schlegel, 1837) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rhinostoma* comes from Greek rhinos (ρύγχος), snout, nose + Greek stoma (στόμα), mouth; foremost part, face, front.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Heterodon rhinostoma*",
+      "*Rhinostoma schlegelii*",
+      "*Rhinaspis proboscideus*",
+      "*Simophis rohdii*",
+      "*Rhinostoma nasuum*",
+      "*Simophis rhinostoma rhinostoma*",
+      "*Simophis rhinostoma rhodei*",
+      "*Simophis rohdei*",
+      "*Simophis rhinostomus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Simophis rhinostoma",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Simophis&species=rhinostoma"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

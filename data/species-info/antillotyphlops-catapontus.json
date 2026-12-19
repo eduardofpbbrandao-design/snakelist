@@ -1,0 +1,72 @@
+{
+  "id": "antillotyphlops-catapontus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Thomas, 1966)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Puerto Rico Bank.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Thomas, 1966) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Vicinity of the Settlement, Anegada, British Virgin Islands.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *catapontus* comes from Greek καταποντίζω (= to sink in the sea) in reference to the type locality on Anegada, the “drowned” island at the northeast extreme of the Virgin Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops richardi catapontus*",
+      "*Typhlops richardi capapontus*",
+      "*Typhlops catapontus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Antillotyphlops catapontus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Antillotyphlops&species=catapontus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "antillotyphlops-hypomethes",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hedges & Thomas, 1991)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Puerto Rico Bank.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hedges & Thomas, 1991) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from University of Puerto Rico Campus (faculty housing), Rio Piedras, San Juan, Puerto Rico.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hypomethes* comes from the Greek promethes (= forethinking) and epimethes (= afterthinking) to mean below thinking, a double allusion to having been passed over (not thought about) and to the occurrence of the topo-typical population on a university campus.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops hypomethes*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Antillotyphlops hypomethes",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Antillotyphlops&species=hypomethes"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

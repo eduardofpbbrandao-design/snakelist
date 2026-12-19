@@ -1,0 +1,84 @@
+{
+  "id": "letheobia-uluguruensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Barbour & Loveridge, 1928)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Tanzania (Uluguru Mountains).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 760–850 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Barbour & Loveridge (1928): “A comparative study of the herpetological fauna of the Uluguru and Usambara mountains, Tanzania Territory with descriptions of new species” Mem. Mus. comp. Zool. Cambridge (Massachusetts), 50 (2): 85-265.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Barbour & Loveridge, 1928) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *uluguruensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops uluguruensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia uluguruensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=uluguruensis"
+    },
+    "desc": {
+      "title": "Barbour, T. & LOVERIDGE.A. 1928. A comparative study of the herpetological fauna of the Uluguru and Usambara mountains, Tanzania Territory with descriptions of new species. Mem. Mus. comp. Zool. Cambridge (Massachusetts), 50 (2): 85-265",
+      "url": "http://www.biodiversitylibrary.org/bibliography/49344"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

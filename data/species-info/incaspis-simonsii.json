@@ -1,0 +1,86 @@
+{
+  "id": "incaspis-simonsii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1900)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Peru, southern Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1900) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cajamarca, Dep. de Cajamarca, Peru.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *simonsii* honours Perry O. Simons (1869-1901), an American who collected in the Neotropics, including Peru (1899-1900) and Bolivia (1901). He was murdered by his guide while crossing the Andes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Philodryas simonsii*",
+      "*Leimadophis simonsii*",
+      "*Dromicus inca*",
+      "*Dromicus angustilineatus*",
+      "*Incaspis cercostropha*",
+      "*Liophis angustilineatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Incaspis simonsii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Incaspis&species=simonsii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

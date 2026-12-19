@@ -1,0 +1,82 @@
+{
+  "id": "gloydius-stejnegeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Rendahl, 1933)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China, southeastern Mongolia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Rendahl, 1933) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *stejnegeri* honours Leonhard Hess Stejneger (1851-1943), Norwegian-born herpetologist who moved to the US in 1881 and became curator of reptiles at the Smithsonian Institution in 1889.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 625 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 23 scale rows at midbody; 147–165 ventrals; 39–46 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ancistrodon halys stejnegeri*",
+      "*Gloydius halys stejnegeri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gloydius stejnegeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=stejnegeri"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size"
+  ]
+}

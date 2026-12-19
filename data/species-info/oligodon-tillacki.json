@@ -1,0 +1,89 @@
+{
+  "id": "oligodon-tillacki",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bandara et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western India (Andhra Pradesh, Gujarat, Madhya Pradesh, Uttar Pradesh, Himachal Pradesh, Jammu and Kashmir, Maharashtra, Uttarakhand, Punjab).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bandara et al. (2022): “Taxonomic Composition of the Oligodon arnensis (Shaw 1802) Species Complex (Squamata: Colubridae) with the Description of a New Species from India Herpetologica Mar 2022 Vol” 78, No. 1: 51-73.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kurduvadi (18805050.9400N, 75825029.6500E, datum 1⁄4 WGS84; 518 m a.s.l.), Solapur, Maharashtra, India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tillacki* honours Dr. Frank Tillack, a renowned herpetologist and the Collection Manager (Herpetofauna) of ZMB for his enormous contribution to the herpetological research, especially on the systematic research on snake fauna.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 650 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 180–190 ventrals in males; 46–52 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Simotes russellii*",
+      "*Simotes russellii var*",
+      "*Simotes arnensis*",
+      "*Oligodon arnensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon tillacki",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=tillacki"
+    },
+    "desc": {
+      "title": "Bandara, Sanjaya K.; S.R. Ganesh, A. Suneth Kanishka, A. Dineth Danushka, Vivek R. Sharma, Patrick D. Campbell, Ivan Ineich, Gernot Vogel & A.A. Thasun Amarasinghe 2022. Taxonomic Composition of the Oligodon arnensis (Shaw 1802) Species Complex (Squamata: Colubridae) with the Description of a New Species from India Herpetologica Mar 2022 Vol. 78, No. 1: 51-73",
+      "url": "https://www.bioone.org/journals/herpetologica/volume-78/issue-1/Herpetologica-D-21-00026.1/Taxonomic-Composition-of-the-Oligodon-arnensis-Shaw-1802-Species-Complex/10.1655/Herpetologica-D-21-00026.1.full"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

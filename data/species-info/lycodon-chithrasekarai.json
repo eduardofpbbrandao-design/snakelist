@@ -1,0 +1,66 @@
+{
+  "id": "lycodon-chithrasekarai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wickramasinghe et al., 2020)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wickramasinghe et al. (2020): “A new species of Dryocalamus (Serpentes: Colubridae) endemic to the rainforests of southwestern Sri Lanka” Zootaxa 4748 (2): 248–260.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wickramasinghe et al., 2020) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Uda Pawanalla Police Post, Sripada (Peak Wilderness), Ratnapura District, Sabaragamuwa Province, Sri Lanka (06°47’42.3’’N, 080°27’40.4’’E; elevation 655 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dryocalamus chithrasekarai*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodon chithrasekarai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=chithrasekarai"
+    },
+    "desc": {
+      "title": "WICKRAMASINGHE, L.J. MENDIS; DULAN RANGA VIDANAPATHIRANA, VISHAN PUSHPAMAL, NETHU WICKRAMASINGHE 2020. A new species of Dryocalamus (Serpentes: Colubridae) endemic to the rainforests of southwestern Sri Lanka. Zootaxa 4748 (2): 248–260",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4748.2.2"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

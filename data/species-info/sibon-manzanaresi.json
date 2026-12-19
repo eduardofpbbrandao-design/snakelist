@@ -1,0 +1,78 @@
+{
+  "id": "sibon-manzanaresi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "McCranie, 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Honduras (Mosquitia region).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "McCranie (2007): “A second new species of Sibon (Squamata: Colubridae) from La Mosquitia, Northeastern Honduras” Herpetologica 63 (2): 213-218.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from San San Hil, 14° 56.809’ N, 84° 30.715’ W, 300 elevation, Departamento de Gracias a Dios, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *manzanaresi* honours Tomás Manzanares who collected the first specimen of this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibon manzanaresi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibon&species=manzanaresi"
+    },
+    "desc": {
+      "title": "McCranie, J.R. 2007. A second new species of Sibon (Squamata: Colubridae) from La Mosquitia, Northeastern Honduras. Herpetologica 63 (2): 213-218",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

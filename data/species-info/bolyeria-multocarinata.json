@@ -1,0 +1,67 @@
+{
+  "id": "bolyeria-multocarinata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boie, 1827)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Round Island (off the coast of Mauritius).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boie, 1827) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *multocarinata* comes from Latin multi, many things (pl.); much; many + Latin carinata, keeled, ridged.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Eryx multocarinata*",
+      "*Platygaster multicarinatus*",
+      "*Bolyeria multicarinata*",
+      "*Bolieria multicarinata*",
+      "*Bolyeria multomaculata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bolyeria multocarinata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bolyeria&species=multocarinata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

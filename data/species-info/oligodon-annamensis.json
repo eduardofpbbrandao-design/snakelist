@@ -1,0 +1,60 @@
+{
+  "id": "oligodon-annamensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Leviton, 1953",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Lam Dong, Dak Lak, Annam), Cambodia, Thailand (Chanthaburi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Leviton (1953): “A new snake of the genus Oligodon from Annam” J. Washington Acad. Sci. 43 (12): 422-424.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Station Agricale, Blao, Haut Donai, Annam (Vietnam).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon annamensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=annamensis"
+    },
+    "desc": {
+      "title": "Leviton, Alan E. 1953. A new snake of the genus Oligodon from Annam. J. Washington Acad. Sci. 43 (12): 422-424",
+      "url": "http://biodiversitylibrary.org/page/39745112"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

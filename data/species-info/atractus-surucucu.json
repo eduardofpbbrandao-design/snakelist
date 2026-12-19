@@ -1,0 +1,77 @@
+{
+  "id": "atractus-surucucu",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Prudente, 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Brazil (Roraima).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Prudente (2008): “New Species of Atractus Wagler, 1828 (Serpentes: Dipsadinae) from Guyana Plateau in Northern Brazil” Journal of Herpetology 42 (4): 723.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Serra do Surucucu, a mountain slope at 1,000 m in the State of Roraima, 02°47’N, 63°40’W.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 200–207 ventrals; 25–26 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Atractus surucuru*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus surucucu",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=surucucu"
+    },
+    "desc": {
+      "title": "Prudente, Ana L.C and Paulo Passos 2008. New Species of Atractus Wagler, 1828 (Serpentes: Dipsadinae) from Guyana Plateau in Northern Brazil. Journal of Herpetology 42 (4): 723",
+      "url": "https://www.researchgate.net/publication/232672509_New_Species_of_Atractus_Wagler_1828_Serpentes_Dipsadinae_from_Guyana_Plateau_in_Northern_Brazil"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

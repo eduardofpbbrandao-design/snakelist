@@ -1,0 +1,40 @@
+{
+  "id": "epictia-antoniogarciai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Koch et al., 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Cajamarca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from vicinities of Santa Rosa de la Yunga Village, Jaén Province, Cajamarca Region, Peru (S 05°25’53.3’’, W 078°33’47.0’’, elevation 1268 m.a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Epictia antoniogarciai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epictia&species=antoniogarciai"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

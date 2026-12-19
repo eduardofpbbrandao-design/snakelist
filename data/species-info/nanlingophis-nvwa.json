@@ -1,0 +1,69 @@
+{
+  "id": "nanlingophis-nvwa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Chen et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (northern Guangdong: Tianjingshan National Forest Park, southern Hunan: Mangshan National Nature Reserve).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Chen et al. (2026): “A new genus and species of Dipsadidae (Reptilia: Squamata: Serpentes) from Guangdong and Hunan Provinces in Southern China” Zootaxa, 5849 (2), 213–226.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Shaoguan city, northern Guangdong province, China (113.06137526°E, 24.72482887°N), 599 m in elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nvwa* honours “Nüwa”, a significant deity in Chinese mythology traditionally revered as the creator and protector of life.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 163 ventrals; 98 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Nanlingophis nvwa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Nanlingophis&species=nvwa"
+    },
+    "desc": {
+      "title": "Chen, H.-L., Zhang, L., Liu, G.-X., Liu, Z.-F., Kwok, C.-T., Vogel, G., Wang, J.-Y., Wu, Z.-J. & Chen, Z.-N. 2026. A new genus and species of Dipsadidae (Reptilia: Squamata: Serpentes) from Guangdong and Hunan Provinces in Southern China. Zootaxa, 5849 (2), 213–226",
+      "url": "https://doi.org/10.11646/zootaxa.5849.2.5"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

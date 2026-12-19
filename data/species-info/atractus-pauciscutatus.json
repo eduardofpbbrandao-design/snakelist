@@ -1,0 +1,68 @@
+{
+  "id": "atractus-pauciscutatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schmidt & Walker, 1943",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Junin).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Schmidt & Walker (1943): “Three new snakes from the Peruvian Andes” Field Museum of Natural History, Chicago - Zoological Series 24 (28): 325-329.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Carpapata, upper Chanchamayo Valley, northeast of Tarma, Dep. de Junín, Peru.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pauciscutatus* comes from Latin paucus, little, small in quantity/extent; few and Latin scutatus, armed with a shield.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus pauciscutatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=pauciscutatus"
+    },
+    "desc": {
+      "title": "Schmidt, K. P.; W. F. Walker, Jr. 1943. Three new snakes from the Peruvian Andes. Field Museum of Natural History, Chicago - Zoological Series 24 (28): 325-329",
+      "url": "http://www.biodiversitylibrary.org/bibliography/42255"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

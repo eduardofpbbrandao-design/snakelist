@@ -1,0 +1,77 @@
+{
+  "id": "atractus-matthewi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Markezich & Barrio-Amorós, 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Venezuela (Anzoátegui).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Markezich & Barrio-Amorós (2004): “A new species of Atractus (Serpentes: Colubridae) from northeastern Venezuela” Bull. Maryland Herp. Soc. 40:111–121.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *matthewi* honours Matthew L. Markezich, the son of ALM who has remained a constant source of help and inspiration to his father.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–17 rows; 160–168 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Atractus nororientalis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus matthewi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=matthewi"
+    },
+    "desc": {
+      "title": "Markezich, A. L. and C. L. Barrio-Amorós 2004. A new species of Atractus (Serpentes: Colubridae) from northeastern Venezuela. Bull. Maryland Herp. Soc. 40:111–121",
+      "url": "https://www.biodiversitylibrary.org/page/54764471"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

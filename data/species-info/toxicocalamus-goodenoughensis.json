@@ -1,0 +1,68 @@
+{
+  "id": "toxicocalamus-goodenoughensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Roberts & Austin, 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Milne Bay Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Roberts & Austin (2020): “A New Species of New Guinea Worm-Eating Snake (Elapidae: Toxicocalamus Boulenger, 1896), with Comments on Postfrontal Bone Variation Based on Micro-computed Tomography” Journal of Herpetology 54 (4): 446-459.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from low-elevation camp along the banks of the Blawin River among mixture of bush and gardens (-9.2650667, 150.2238833, elevation 147 m), Goodenough Island, Milne Bay Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 178–186 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Toxicocalamus goodenoughensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Toxicocalamus&species=goodenoughensis"
+    },
+    "desc": {
+      "title": "Roberts, Jackson R.; Christopher C. Austin 2020. A New Species of New Guinea Worm-Eating Snake (Elapidae: Toxicocalamus Boulenger, 1896), with Comments on Postfrontal Bone Variation Based on Micro-computed Tomography. Journal of Herpetology 54 (4): 446-459",
+      "url": "https://doi.org/10.1670/20-043"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

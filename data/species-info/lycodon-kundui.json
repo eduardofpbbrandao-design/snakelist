@@ -1,0 +1,66 @@
+{
+  "id": "lycodon-kundui",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith, 1943",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (= Burma) (Pegu Division).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only known from the type specimen, collected before 1943.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Gyobyu, Taikkyi Township, Pegu district.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *kundui* honours Kamakya Prasad Kundu of the Harcourt Butler Institute of Public Health, Rangoon, who provided the type specimen.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodon kundui",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=kundui"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

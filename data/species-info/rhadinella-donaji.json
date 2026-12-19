@@ -1,0 +1,52 @@
+{
+  "id": "rhadinella-donaji",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Campbell, 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Campbell (2015): “A new species of Rhadinella (Serpentes: Colubridae) from the Pacific versant of Oaxaca, Mexico” Zootaxa 3918 (3): 397–405.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 13.6 km SW Villa Sola de Vega, 16.454873 N, -97.002701 W, 2195 m elevation, Oaxaca, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinella donaji",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinella&species=donaji"
+    },
+    "desc": {
+      "title": "CAMPBELL, JONATHAN A. 2015. A new species of Rhadinella (Serpentes: Colubridae) from the Pacific versant of Oaxaca, Mexico. Zootaxa 3918 (3): 397–405",
+      "url": "http://www.mapress.com/zootaxa/2015/f/z03918p405f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

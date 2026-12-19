@@ -1,0 +1,74 @@
+{
+  "id": "alluaudina-mocquardi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Angel, 1939",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 500 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from d'une grotte totalement obscure de la Mananjeba (district d'Ambilobe), Nord de Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *mocquardi* honours Francois Mocquard (1834-1917), French herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Alluaudina mocquardi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Alluaudina&species=mocquardi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "habitat",
+    "naming",
+    "size",
+    "type"
+  ]
+}

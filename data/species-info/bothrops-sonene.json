@@ -1,0 +1,52 @@
+{
+  "id": "bothrops-sonene",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Carrasco et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Madre de Dios), Bolivia (Beni).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Carrasco et al. (2019): “A new species of Bothrops (Serpentes: Viperidae: Crotalinae) from Pampas del Heath, southeastern Peru, with comments on the systematics of the Bothrops neuwiedi species group” Zootaxa 4565 (3): 301–344.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bothrops gr*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrops sonene",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=sonene"
+    },
+    "desc": {
+      "title": "CARRASCO, PAOLA A.; FELIPE G. GRAZZIOTIN, ROY SANTA CRUZ FARFÁN, CLAUDIA KOCH, JOSÉ ANTONIO OCHOA, GUSTAVO J. SCROCCHI, GERARDO C. LEYNAUD, JUAN C. CHAPARRO 2019. A new species of Bothrops (Serpentes: Viperidae: Crotalinae) from Pampas del Heath, southeastern Peru, with comments on the systematics of the Bothrops neuwiedi species group. Zootaxa 4565 (3): 301–344",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4565.3.1"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

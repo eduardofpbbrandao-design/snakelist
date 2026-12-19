@@ -1,0 +1,72 @@
+{
+  "id": "meizodon-semiornatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters, 1854)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "From the Republic of South Africa through East Africa as far as southern Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Zimbabwe, Mozambique, Ethiopia, Somalia, Kenya, Tanzania, Eswatini (Swaziland), Botswana, Zambia, Uganda, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters, 1854) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Koalem, Sudan (Jumhūriyyat), Republic of South Sudan (RSS).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coronella semiornata*",
+      "*Coronella inornata*",
+      "*Coronella scheffleri*",
+      "*Zamenis citernii*",
+      "*Coronella semiornata semiornata*",
+      "*Coluber citernii*",
+      "*Meizodon semiornata semiornata*",
+      "*Meizodon semiornatus semiornatus*",
+      "*Meizodon semiornatus tchadensis*",
+      "*Zamenis tchadensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Meizodon semiornatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Meizodon&species=semiornatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

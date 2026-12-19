@@ -1,0 +1,94 @@
+{
+  "id": "simalia-nauta",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Harvey et al., 2000)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Tanimbar group).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Harvey et al. (2000): “Systematics of pythons of the Morelia amethistina complex (Serpentes: Boidae) with the description of three new species” Herpetological Monographs 14: 139-185.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Harvey et al., 2000) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Yamdena Island, Tanimbar group, Maluku, Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nauta* comes from the Latin word “nauta” for sailor, because the species could have reached its current location only by rafting.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Morelia nauta*",
+      "*Australiasis nauta*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Simalia nauta",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Simalia&species=nauta"
+    },
+    "desc": {
+      "title": "Harvey, Michael B., David B. Barker, Loren K. Ammerman and Paul T. Chippindale 2000. Systematics of pythons of the Morelia amethistina complex (Serpentes: Boidae) with the description of three new species. Herpetological Monographs 14: 139-185",
+      "url": "http://www.jstor.org/stable/1467047"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

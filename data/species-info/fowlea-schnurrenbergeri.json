@@ -1,0 +1,82 @@
+{
+  "id": "fowlea-schnurrenbergeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Kramer, 1977)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Nepal, Pakistan, northern India (Orissa = Odisha, lalpaiguri, West Bengal; Nishangara, Varanasi, Uttar Pradesh, and Pattamundei, Kendrapara, Assam), Bangladesh.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Mostly aquatic (flavipunctatus + schnurrenbergeri).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Kramer, 1977) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Devanandpur, Bhairawa, Nepal, 83° 28’, 27° 30’, 150 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *schnurrenbergeri* honours Hans Oskar Schnurrenberger (1925–1964), Swiss herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Xenochrophis flavipunctatus schnurrenbergeri*",
+      "*Xenochrophis schnurrenbergeri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Fowlea schnurrenbergeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Fowlea&species=schnurrenbergeri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

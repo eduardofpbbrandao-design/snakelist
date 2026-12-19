@@ -1,0 +1,77 @@
+{
+  "id": "helicops-apiaka",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kawashita-Ribeiro et al., 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Mato Grosso).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kawashita-Ribeiro et al. (2013): “A New Snake of the Genus Helicops Wagler, 1830 (Dipsadidae, Xenodontinae) from Brazil” Herpetologica 69 (1): 80-90.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from left margin (downstream) of the Teles Pires River (9°27’04.30’’S; 56°30’51.9’’W, datum SAD 69), municipality of Paranaíta, state of Mato Grosso, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *apiaka* comes from the Apiaká ethnic group, which inhabits the northern region of the Mato Grosso State, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 118–127 ventrals in males; 79–103 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Helicops apiaka",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Helicops&species=apiaka"
+    },
+    "desc": {
+      "title": "Kawashita-Ribeiro, Ricardo Alexandre; Robson Waldemar Ávila, and Drausio Honorio Morais 2013. A New Snake of the Genus Helicops Wagler, 1830 (Dipsadidae, Xenodontinae) from Brazil. Herpetologica 69 (1): 80-90.",
+      "url": "http://www.bioone.org/toc/herp/69/1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

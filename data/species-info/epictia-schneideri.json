@@ -1,0 +1,88 @@
+{
+  "id": "epictia-schneideri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wallach, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Sierra Madre del Sur: Guerrero, including Isla Ixtapa, Oaxaca), elevation 825–1,675 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 825–1,675 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Pine-oak, deciduous, and semi-evergreen forests.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (2016): “Morphological review and taxonomic status of the Epictia phenops species group of Mesoamerica, with description of six new species and discussion of South American Epictia albifrons, E” goudotii, and E. tenella (Serpentes: Leptotyphlopidae: Epictinae). Mesoamerican Herpetology 3 (2): 216-374.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 1.7 km SW Colotlipa, Guerrero, Mexico, 17°23'46\"N, 99°10'48\"W, elevation 825 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops albifrons*",
+      "*Leptotyphlops bakewelli*",
+      "*Leptotyphlops phenops bakewelli*",
+      "*Leptotyphlops phenops phenops*",
+      "*Leptotyphlops goudoti*",
+      "*Leptotyphlops goudoti bakewelli*",
+      "*Leptotyphlops goudotii*",
+      "*Leptotyphlops goudotii phenops*",
+      "*Leptotyphlops goudotti bakewelli*",
+      "*Leptotyphlops gaudoti*",
+      "*Epictia goudotii*",
+      "*Epictia goudoti*",
+      "*Epictia bakewelli*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Epictia schneideri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epictia&species=schneideri"
+    },
+    "desc": {
+      "title": "Wallach, Van. 2016. Morphological review and taxonomic status of the Epictia phenops species group of Mesoamerica, with description of six new species and discussion of South American Epictia albifrons, E. goudotii, and E. tenella (Serpentes: Leptotyphlopidae: Epictinae). Mesoamerican Herpetology 3 (2): 216-374",
+      "url": "http://mesoamericanherpetology.com/index.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "boaedon-fradei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hallermann et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Angola (Moxico and Lunda Sul), northern Botswana, northeastern Namibia, eastern Democratic Republic of Congo (Katanga), Zambia (uncertain), Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hallermann et al. (2020): “A review of the Angolan House snakes, genus Boaedon Duméril, Bibron and Duméril (1854) (Serpentes: Lamprophiidae), with description of three new species in the Boaedon fuliginosus (Boie, 1827) species complex,” African Journal of Herpetology.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from source lake of the Quembo River (−13.13544°, 19.04397°, 1 375 m), Moxico Province, Angola.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Boaedon lineatus lineatus*",
+      "*Boaedon fuliginosus fuliginosus*",
+      "*Boaedon fuliginosus*",
+      "*Boaedon cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Boaedon fradei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boaedon&species=fradei"
+    },
+    "desc": {
+      "title": "Hallermann, Jakob; Luis MP Ceríaco, Andreas Schmitz, Raffael Ernst, Werner Conradie, Luke Verburgt, Mariana P Marques & Aaron M Bauer 2020. A review of the Angolan House snakes, genus Boaedon Duméril, Bibron and Duméril (1854) (Serpentes: Lamprophiidae), with description of three new species in the Boaedon fuliginosus (Boie, 1827) species complex,. African Journal of Herpetology",
+      "url": "https://doi.org/10.1080/21564574.2020.1777470"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

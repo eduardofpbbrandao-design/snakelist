@@ -1,0 +1,78 @@
+{
+  "id": "liopholidophis-rhadinaea",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cadle, 1996",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cadle (1996): “Snakes of the genus Liopholidophis (Colubridae) from Eastern Madagascar: New species, revisionary notes, and an estimate of phylogeny” Bull. Mus. Comp. Zool. Harvard 154 (5): 369-464.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Talatakely, Ranomafana National Park, 950–1,000 m elevation, Fivondronana Ifanadiana, Fianarantsoa Province, Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 928 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 170–179 ventrals in males; 126–135 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liopholidophis rhadinaea",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liopholidophis&species=rhadinaea"
+    },
+    "desc": {
+      "title": "Cadle, J. E. 1996. Snakes of the genus Liopholidophis (Colubridae) from Eastern Madagascar: New species, revisionary notes, and an estimate of phylogeny. Bull. Mus. Comp. Zool. Harvard 154 (5): 369-464.",
+      "url": "http://www.biodiversitylibrary.org/bibliography/2803"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "size",
+    "type"
+  ]
+}

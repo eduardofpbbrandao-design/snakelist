@@ -1,0 +1,60 @@
+{
+  "id": "amerotyphlops-arenensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Graboski et al., 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Paraíba, Pernambuco).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Graboski et al. (2015): “A new species of Amerotyphlops from Northeastern Brazil, with comments on distribution of related species” Zootaxa 3920 (3): 443–452.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Reserva Ecológica Mata do Pau Ferro (06° 58'12'' S, 35° 42'15'' W; ca. 600 m), municipality of Areia, state of Paraíba, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 233 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Amerotyphlops arenensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Amerotyphlops&species=arenensis"
+    },
+    "desc": {
+      "title": "GRABOSKI, ROBERTA; GENTIL ALVES PEREIRA FILHO, ARIANE AUXILIADORA ARAÚJO DA SILVA, ANA LÚCIA DA COSTA PRUDENTE, HUSSAM ZAHER 2015. A new species of Amerotyphlops from Northeastern Brazil, with comments on distribution of related species. Zootaxa 3920 (3): 443–452",
+      "url": "https://www.academia.edu/30080921/"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

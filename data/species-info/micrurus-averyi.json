@@ -1,0 +1,56 @@
+{
+  "id": "micrurus-averyi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schmidt, 1939",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Guyana, Brazil (Roraima, Amazonas, Pará).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from British Guiana, Courantyne District, near the Brazilian border, at Lat. 1° 40' N. and Long. 58° W.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *averyi* honours Sewell Lee Avery (1873-1960), American financier, head of the Commercial Club of Chicago, and Chairman of Montgomery Ward and Co. (a group of 575 retail outlets in the USA) (1931-1955).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus averyi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=averyi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

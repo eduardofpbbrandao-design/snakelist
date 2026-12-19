@@ -1,0 +1,52 @@
+{
+  "id": "calamaria-alcalai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Weinell et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Occidental Mindoro Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Weinell et al. (2020): “A new species of reed snake, genus Calamaria (Colubridae: Calamariinae), from Mindoro Island, Philippines” Philippine Journal of Systematic Biology, DOI 10.26757/pjsb2020b14006.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Philippines, Occidental Mindoro Province, Municipality of Sablayan, Barangay Batong Buhay, Sitio Palbong (12.865 ºN, 120.902 ºE), 130 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria alcalai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=alcalai"
+    },
+    "desc": {
+      "title": "Weinell, J. L., Leviton, A. E., & Brown, R. M. 2020. A new species of reed snake, genus Calamaria (Colubridae: Calamariinae), from Mindoro Island, Philippines. Philippine Journal of Systematic Biology, DOI 10.26757/pjsb2020b14006",
+      "url": "https://www.researchgate.net/profile/Jeffrey-Weinell/publication/349159073_A_new_species_of_reed_snake_genus_Calamaria_Colubridae_Calamariinae_from_Mindoro_Island_Philippines/links/6023406792851c4ed55eb632/A-new-species-of-reed-snake-genus-Calamaria-"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

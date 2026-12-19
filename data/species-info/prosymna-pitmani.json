@@ -1,0 +1,78 @@
+{
+  "id": "prosymna-pitmani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Battersby, 1951",
+  "facts": {
+    "diet": {
+      "text": "Reptile eggs",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Tanzania south to southern Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Reptile eggs.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Battersby (1951): “Description of a new species of snake Prosymna pitmani, sp” n., from Tanganyika Territory and notes on the genus. Ann. Mag. nat. Hist. (12) 4: 828-829.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pitmani* honours Lieutenant Colonel Charles Robert Senhouse Pitman (1890-1975), an ornithologist and a herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Prosymna pitmani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Prosymna&species=pitmani"
+    },
+    "desc": {
+      "title": "Battersby, J. C. 1951. Description of a new species of snake Prosymna pitmani, sp. n., from Tanganyika Territory and notes on the genus. Ann. Mag. nat. Hist. (12) 4: 828-829",
+      "url": "https://doi.org/10.1080/00222935108654212"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "naming"
+  ]
+}

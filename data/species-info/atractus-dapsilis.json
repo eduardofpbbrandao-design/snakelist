@@ -1,0 +1,71 @@
+{
+  "id": "atractus-dapsilis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Melo-Sampaio et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Par\u0019a, Amazonas), Suriname.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Melo-Sampaio et al. (2019): “Systematic review of Atractus schach (Serpentes: Dipsadidae) species complex from the Guiana Shield with description of three new species” Systematics and Biodiversity, 17:3, 207-229, DOI: 10.1080/14772000.2019.1611674.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Platô Te\u0019ofilo, Flona Sarac\u0019a-Taquera (1\u0014°42' 51.6\" S, 56\u0014°24' 34.0\" W), alt. 97 m asl, Oriximin\u0019a, Par\u0019a, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 167–182 ventrals in females; 21–26 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Atractus badius var*",
+      "*Atractus schach*",
+      "*Atractus snethlageae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus dapsilis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=dapsilis"
+    },
+    "desc": {
+      "title": "Melo-Sampaio, Paulo Roberto; Paulo Passos, Antoine Fouquet, Ana Lucia Da Costa Prudente & Omar Torres-Carvajal 2019. Systematic review of Atractus schach (Serpentes: Dipsadidae) species complex from the Guiana Shield with description of three new species. Systematics and Biodiversity, 17:3, 207-229, DOI: 10.1080/14772000.2019.1611674",
+      "url": "https://doi.org/10.1080/14772000.2019.1611674"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

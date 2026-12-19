@@ -1,0 +1,54 @@
+{
+  "id": "thermophis-shangrila",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Peng et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (northern Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Terrestrial.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Peng et al. (2014): “A New Species of the Genus Thermophis (Serpentes: Colubridae) from Shangri-La, Northern Yunnan, China, with a Proposal for an Eclectic Rule for Species Delimitation” Asian Herpetological Research 5 (4): 228-239 doi 10.3724/SP.J.1245.2014.00228.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Thermophis shangrila",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thermophis&species=shangrila"
+    },
+    "desc": {
+      "title": "PENG, Lifang; Changhu LU; Song HUANG; Peng GUO; Yaping ZHANG 2014. A New Species of the Genus Thermophis (Serpentes: Colubridae) from Shangri-La, Northern Yunnan, China, with a Proposal for an Eclectic Rule for Species Delimitation. Asian Herpetological Research 5 (4): 228-239 doi 10.3724/SP.J.1245.2014.00228",
+      "url": "http://pub.chinasciencejournal.com:80/AsianHerpetologicalResearch/35172.jhtml"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

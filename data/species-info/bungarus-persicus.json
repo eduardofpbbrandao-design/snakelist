@@ -1,0 +1,68 @@
+{
+  "id": "bungarus-persicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Abtin et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Iran (Baluchistan, Hormozgan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Abtin et al. (2014): “A New Species of Krait, Bungarus (Reptilia, Elapidae, Bungarinae) and the First Record of that Genus in Iran” Russ. J. Herpetol. 21 (4): 243-250.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from north of Sarbaz, Baluchistan, Iran (ca. 26.652620, 61.253214, but see ICUN map which shows a different locallity); paratype from 26°44’52.6’’ N 62°39’53’’ E.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *persicus* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bungarus sindanus persicus*",
+      "*Bungarus percicus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bungarus persicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=persicus"
+    },
+    "desc": {
+      "title": "Abtin, Elham; Göran Nilson, Asghar Mobaraki, Ashraf Ali Hosseini, Mousa Dehgannejhad 2014. A New Species of Krait, Bungarus (Reptilia, Elapidae, Bungarinae) and the First Record of that Genus in Iran. Russ. J. Herpetol. 21 (4): 243-250"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

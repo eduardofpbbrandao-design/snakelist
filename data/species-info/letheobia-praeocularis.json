@@ -1,0 +1,86 @@
+{
+  "id": "letheobia-praeocularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Stejneger, 1894)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Zaire (Leopoldville), Cameroon, Angola, Nigeria, western Democratic Republic of the Congo (= Zaire), Congo (Brazzaville), Central African Republic, Togo, Benin.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stejneger (1894): “Description of a new species of blind snake (Typhlopidae) from the Congo Free State” Proc. US Natl. Mus. 16: 709-710.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Stejneger, 1894) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Leopoldville, or Stanley Pool, Congo Free State.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *praeocularis* comes from Latin prae (before, but also very) and oculus = eye, for the specific preocular that is not in contact with supralabials.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops praeocularis*",
+      "*Typhlops praeocularis lundensis*",
+      "*Typhlops praeocularis praeocularis*",
+      "*Rhinotyphlops praeocularis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia praeocularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=praeocularis"
+    },
+    "desc": {
+      "title": "Stejneger, L. 1894. Description of a new species of blind snake (Typhlopidae) from the Congo Free State. Proc. US Natl. Mus. 16: 709-710",
+      "url": "https://www.biodiversitylibrary.org/page/15781105"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

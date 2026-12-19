@@ -1,0 +1,78 @@
+{
+  "id": "gloydius-blomhoffii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boie, 1826)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Japan (main islands, Sadogasbima, Izu Oshima, Hachijojima, Awajishima, Oki, Goto Archipelago, Amakusa, Mageshima, Tanegashima, Yakushima), Russia (Kunashir Island, Kuril Archipelago).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boie, 1826) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *blomhoffii* honours the collector, Blomhoff, who was also director of the Dutch factory on Decima for more than 10 years during the early part of the 19th century.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trigonocephalus blomhoffi*",
+      "*Trigonocephalus (Halys) affinis*",
+      "*Trigonocephalus blomhoffi var*",
+      "*Halys bloomhoffi*",
+      "*Halys blomhoffi*",
+      "*Ancistrodon blomhoffi*",
+      "*Agkistrodon blomhoffi*",
+      "*Agkistrodon blomhoffii affinis*",
+      "*Ancistrodon halys blomhoffii*",
+      "*Agkistrodon halys blomhoffii*",
+      "*Ancistrodon halys blomhoffi*",
+      "*Agkistrodon blomhoffi blomhoffi*",
+      "*Gloydius blomhoffii blomhoffii*",
+      "*Agkistrodon blomhoffii*",
+      "*Agkistrodon blomhoffii blomhoffii*",
+      "*Gloydius blomhoffi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gloydius blomhoffii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=blomhoffii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

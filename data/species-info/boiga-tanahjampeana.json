@@ -1,0 +1,68 @@
+{
+  "id": "boiga-tanahjampeana",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Orlov & Ryabov, 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Tanahjampea island, Sulawesi Selatan Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Orlov & Ryabov (2002): “A new species of the genus Boiga (Serpentes, Colubridae, Colubrinae) from Tanahjampea Island and description of \"black form\" of Boiga cynodon Complex from Sumatra (Indonesia)” Russ. J. Herpetol. 9 (1): 33-56.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tanahjampea Island, Sulawesi Selatan Province, Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tanahjampeana* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Boiga tanahjampeana",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boiga&species=tanahjampeana"
+    },
+    "desc": {
+      "title": "Orlov, Nikolai L. and Sergei A. Ryabov 2002. A new species of the genus Boiga (Serpentes, Colubridae, Colubrinae) from Tanahjampea Island and description of \"black form\" of Boiga cynodon Complex from Sumatra (Indonesia). Russ. J. Herpetol. 9 (1): 33-56",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/index"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

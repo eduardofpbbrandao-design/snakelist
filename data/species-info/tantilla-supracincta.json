@@ -1,0 +1,66 @@
+{
+  "id": "tantilla-supracincta",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters, 1863)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Nicaragua, Costa Rica, Panama, Ecuador, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters, 1863) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *supracincta* comes from Latin supra, above, beyond; over and Latin cinctus, surrounded, encircled.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Homalocranion supracinctum*",
+      "*Tantilla annulata*",
+      "*Homalocranium annulatum*",
+      "*Tantilla semicincta*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla supracincta",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=supracincta"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

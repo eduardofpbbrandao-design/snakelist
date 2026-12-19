@@ -1,0 +1,64 @@
+{
+  "id": "tropidophis-pilsbryi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bailey, 1937",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Cuba (Santiago de Cuba and Guantânamo provinces).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cayo del Rey, near Miranda, Santiago de Cuba Province, Cuba.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pilsbryi* honours Dr. Henry Augustus Pilsbry (1862-1957), a conchologist and malacologist, an expert on barnacles, and a leading light in the Philadelphia Academy of Sciences.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidophis maculatus pilsbryi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidophis pilsbryi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidophis&species=pilsbryi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

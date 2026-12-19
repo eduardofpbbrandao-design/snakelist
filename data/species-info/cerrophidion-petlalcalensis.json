@@ -1,0 +1,86 @@
+{
+  "id": "cerrophidion-petlalcalensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "López-Luna et al., 1999",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Veracruz, Oaxaca, Puebla).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Terrestrial.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "López-Luna et al. (1999): “A new species of montane pitviper from Veracruz, México” Herpetologica 55 (3): 382-389.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cerro de Petlalcala, Municipio San Andres Tenejapan, Veracruz, Mexico (2100 m elevation), 18°47’N, 97°06’W.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *petlalcalensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Cerrophidion petlalcalense*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cerrophidion petlalcalensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cerrophidion&species=petlalcalensis"
+    },
+    "desc": {
+      "title": "López-Luna, Marco Antonio, Richard C. Vogt and Miguel Angel de la Torre-Loranca. 1999. A new species of montane pitviper from Veracruz, México. Herpetologica 55 (3): 382-389",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

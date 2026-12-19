@@ -1,0 +1,77 @@
+{
+  "id": "tantilla-boipiranga",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Sawaya & Sazima, 2003",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Brazil (Minas Gerais).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sawaya & Sazima (2003): “A new species of Tantilla (Serpentes: Colubridae) from southeastern Brazil” Herpetologica 59 (1): 119-126.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from montane fields of the Serra do Cipó, Santana do Riacho, Minas Gerais, SE Brazil (19° 17’ S, 43° 36’ W), elevation 1200 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *boipiranga* comes from the words “boi” (= snake) and “piranga” (= red) in the Tupi native Brazilian language.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 143–160 ventrals in males; 56–70 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla boipiranga",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=boipiranga"
+    },
+    "desc": {
+      "title": "Sawaya, R.J. & Sazima, I. 2003. A new species of Tantilla (Serpentes: Colubridae) from southeastern Brazil. Herpetologica 59 (1): 119-126",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

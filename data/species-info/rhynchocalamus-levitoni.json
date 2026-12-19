@@ -1,0 +1,76 @@
+{
+  "id": "rhynchocalamus-levitoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Torki, 2017)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Iran (Illam).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Torki (2017): “Description of a new species of Lytorhynchus (Squamata: Colubridae) from Iran” Zoology in the Middle East 63 (2): 109, DOI: 10.1080/09397140.2017.1299319.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Torki, 2017) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 1200-1400 m a.s.l. on the western slope of the Kabi-Koh mountains, Abdanan region, Illam Province, south- western Iran (33°02’N, 47°18’E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lytorhynchus levitoni*",
+      "*Rhynchocalamus ilamensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhynchocalamus levitoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhynchocalamus&species=levitoni"
+    },
+    "desc": {
+      "title": "Torki, Farhang 2017. Description of a new species of Lytorhynchus (Squamata: Colubridae) from Iran. Zoology in the Middle East 63 (2): 109, DOI: 10.1080/09397140.2017.1299319",
+      "url": "http://dx.doi.org/10.1080/09397140.2017.1299319"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

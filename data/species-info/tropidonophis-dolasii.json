@@ -1,0 +1,69 @@
+{
+  "id": "tropidonophis-dolasii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kraus & Allison, 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Milne May).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kraus & Allison (2004): “A new species of Tropidonophis (Serpentes: Colubridae: Natricinae) from the D'Entrecasteaux Islands, Papua New Guinea” Proc. Biol. Soc. Washington 117 (3):303-310.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from E slope of Oya Tabu (Mt. Kikeran), Fergusson Is. Milne May Prov.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 15 scale rows at midbody; 161–162 ventrals; 63 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidonophis dolasii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidonophis&species=dolasii"
+    },
+    "desc": {
+      "title": "Kraus, F.; Allison A. 2004. A new species of Tropidonophis (Serpentes: Colubridae: Natricinae) from the D'Entrecasteaux Islands, Papua New Guinea. Proc. Biol. Soc. Washington 117 (3):303-310.",
+      "url": "http://archive.org/stream/proceedingsofb1172004biol#page/302/mode/2up"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

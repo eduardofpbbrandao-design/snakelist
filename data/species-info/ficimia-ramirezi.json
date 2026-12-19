@@ -1,0 +1,56 @@
+{
+  "id": "ficimia-ramirezi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith & Langebartel, 1949",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mexico: 1 league N Niltepec, Oaxaca.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ramirezi* honours Juan Ramirez (?), a resident of Tehuantepec, who collected the type and assisted the senior author when visiting the Tehuantepec area nearly 10 years ago...”...”].",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ficimia ramirezi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ficimia&species=ramirezi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

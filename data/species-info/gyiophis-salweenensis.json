@@ -1,0 +1,60 @@
+{
+  "id": "gyiophis-salweenensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Quah et al., 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (Mon).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Quah et al. (2017): “A new species of Mud Snake (Serpentes, Homalopsidae, Gyiophis Murphy & Voris, 2014) from Myanmar with a first molecular phylogenetic assessment of the genus” Zootaxa 4238 (4): 571–582.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from close to Sanpel Cave, Mawlamyine, Mon State, Myanmar (N16°22.427, E97°46.388; 44 m in elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 416 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gyiophis salweenensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gyiophis&species=salweenensis"
+    },
+    "desc": {
+      "title": "QUAH, EVAN S.H.; L. LEE GRISMER, PERRY L., JR. WOOD, MYINT KYAW THURA, THAW ZIN, HTET KYAW, NGWE LWIN, MARTA S. GRISMER, MATTHEW L. MURDOCH 2017. A new species of Mud Snake (Serpentes, Homalopsidae, Gyiophis Murphy & Voris, 2014) from Myanmar with a first molecular phylogenetic assessment of the genus. Zootaxa 4238 (4): 571–582",
+      "url": "http://mapress.com/j/zt/article/view/zootaxa.4238.4.5"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "haitiophis-anomalus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters, 1863)",
+  "facts": {
+    "diet": {
+      "text": "Anoles and other animals",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Hispaniola (Haiti, western Dominican Republic), Ile de la Tortue, Isla Beata.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Anoles and other animals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters, 1863) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 207–215 ventrals; 113–130 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis anomalus*",
+      "*Dromicus (Alsophis) anomalus*",
+      "*Dromicus anomalus*",
+      "*Alsophis anomalus*",
+      "*Ocyophis anomalus*",
+      "*Caraiba anomala*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Haitiophis anomalus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Haitiophis&species=anomalus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "diet",
+    "distribution",
+    "identification"
+  ]
+}

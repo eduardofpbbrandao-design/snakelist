@@ -1,0 +1,78 @@
+{
+  "id": "calamaria-thanhi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ziegler & Quyet, 2005",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Quang Binh province, Central Truong Son, Annamite mountain range).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "A primary limestone forest cave.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ziegler & Quyet (2005): “A new species of reed snake, Calamaria (Squamata: Colubridae), from the Central Truong Son (Annamite mountain range), Vietnam” Zootaxa 1042: 27-38.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from adjacent to Phong Nha - Ke Bang National Park, Dan Hoa Commune, Minh Hoa District, Quang Binh Province, Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *thanhi* honours Vu Ngoc Thanh, Vietnamese zoologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria thanhi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=thanhi"
+    },
+    "desc": {
+      "title": "Ziegler, T.; Quyet, Le Khac 2005. A new species of reed snake, Calamaria (Squamata: Colubridae), from the Central Truong Son (Annamite mountain range), Vietnam. Zootaxa 1042: 27-38",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

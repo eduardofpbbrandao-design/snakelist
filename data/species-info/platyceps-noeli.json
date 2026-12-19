@@ -1,0 +1,59 @@
+{
+  "id": "platyceps-noeli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schätti et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Pakistan (Baluchistan: Quetta District).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Spin Karez (Spinkares, Spinkarez), Quetta District, Baluchistan, 30°13′N 67°09′E, ca. 2,000 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–13 rows; 199–204 ventrals; 108–112 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis rhodorhachis*",
+      "*Coluber rhodorachis*",
+      "*Coluber rhodorachis ladacensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps noeli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=noeli"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

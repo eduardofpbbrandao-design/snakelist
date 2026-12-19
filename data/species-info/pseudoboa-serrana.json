@@ -1,0 +1,68 @@
+{
+  "id": "pseudoboa-serrana",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Morato et al., 1995",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Brazil (Rio de Janeiro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Morato et al. (1995): “A new species of Pseudoboa Schneider, 1801 from southeastern Brazil (Serpentes: Colubridae: Xenodontinae: Pseudoboini)” Biociências 3 (2): 253-264.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Brazil: Rio de Janeiro: Teresópolis: Serra des Órgaos (Parque Nacional) (22°27'S; 42°58'W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *serrana* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudoboa serrana",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudoboa&species=serrana"
+    },
+    "desc": {
+      "title": "Morato, S.A.A., J.C. de MOURA-LEITE, A.L.C. PRUDENTE & R.S. BÉRNILS 1995. A new species of Pseudoboa Schneider, 1801 from southeastern Brazil (Serpentes: Colubridae: Xenodontinae: Pseudoboini). Biociências 3 (2): 253-264",
+      "url": "https://www.researchgate.net/publication/237102330_New_species_of_Pseudoboa_Schneider_1801_from_Southeastern_Brazil"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

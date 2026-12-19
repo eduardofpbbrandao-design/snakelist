@@ -1,0 +1,60 @@
+{
+  "id": "cylindrophis-opisthorhodus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1897",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Lombok, Sumbawa, Flores, Komodo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1897): “List of the reptiles and batrachians collected by Mr” Alfred Everett in Lombok, Flores, Sumba and Saru, with descriptions of new species. Ann. Mag. Nat. Hist. (6) 19: 503-509.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lombok, 1500 feet elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cylindrophis opisthorhodus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cylindrophis&species=opisthorhodus"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1897. List of the reptiles and batrachians collected by Mr. Alfred Everett in Lombok, Flores, Sumba and Saru, with descriptions of new species. Ann. Mag. Nat. Hist. (6) 19: 503-509",
+      "url": "https://www.biodiversitylibrary.org/page/19267991"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

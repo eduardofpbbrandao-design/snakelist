@@ -1,0 +1,52 @@
+{
+  "id": "colubroelaps-nguyenvansangi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Orlov et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Lam Dong, Binh Phuoc).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Orlov et al. (2009): “A New Genus and Species of Colubrid Snake (Squamata, Ophidia, Colubridae) from South Vietnam (Lam Dong Province)” Russ. J. Herpetol. 16 (3): 228-240.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Loc Bac Forest Enterprise, Lam Dong Province, southern Vietnam (elevation 720 m, 11°47’07’’ N, 107° 36’ 14’’ E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Colubroelaps nguyenvansangi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Colubroelaps&species=nguyenvansangi"
+    },
+    "desc": {
+      "title": "Orlov, Nikolai L.; Vladimir E. Kharin, Natalia B. Ananjeva, Nguyen Thien Tao, and Nguyen Quang Truong 2009. A New Genus and Species of Colubrid Snake (Squamata, Ophidia, Colubridae) from South Vietnam (Lam Dong Province). Russ. J. Herpetol. 16 (3): 228-240",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/issue/view/12/showToc"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

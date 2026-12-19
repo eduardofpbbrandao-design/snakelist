@@ -1,0 +1,69 @@
+{
+  "id": "brachyorrhos-pygmaeus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Murphy & Voris, 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Seram Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Murphy & Voris (2020): “A new species of Brachyorrhos from Seram, Indonesia and notes on fangless homalopsids (Squamata, Serpentes)” Philippine Journal of Systematic Biology 14 (2): 1-8.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Seram Island, Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 143 ventrals; 22 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Brachyorrhos pygmaeus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Brachyorrhos&species=pygmaeus"
+    },
+    "desc": {
+      "title": "Murphy, John C. and Harold K. Voris 2020. A new species of Brachyorrhos from Seram, Indonesia and notes on fangless homalopsids (Squamata, Serpentes). Philippine Journal of Systematic Biology 14 (2): 1-8",
+      "url": "http://dx.doi.org/10.26757/pjsb2020b14015"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

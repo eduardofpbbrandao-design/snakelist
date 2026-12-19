@@ -1,0 +1,74 @@
+{
+  "id": "amerotyphlops-tasymicris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Thomas, 1974)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Lesser Antilles: Grenada.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Thomas (1974): “A new species of Lesser Antillean Typhlops (Serpentes: Typhlopidae)” Occas. Pap. Mus. Zool. Louisiana State Univ. 46:1-5.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Thomas, 1974) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 1 mi. E Vincennes, St. David Parish, Grenada.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops tasymicris*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Amerotyphlops tasymicris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Amerotyphlops&species=tasymicris"
+    },
+    "desc": {
+      "title": "Thomas, R. 1974. A new species of Lesser Antillean Typhlops (Serpentes: Typhlopidae). Occas. Pap. Mus. Zool. Louisiana State Univ. 46:1-5.",
+      "url": "http://www.museum.lsu.edu/OccPap/46.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

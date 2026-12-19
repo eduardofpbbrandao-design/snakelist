@@ -1,0 +1,83 @@
+{
+  "id": "aparallactus-niger",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1897",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guinea (Conakry), Sierra Leone, Liberia, Ivory Coast.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1897): “Description of a new snake from Sierra Leone” Ann. Mag. nat. Hist. (6) 19: 154.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *niger* comes from Latin niger, nigra, nigrum = black.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: dorsal scales in 15 rows; 164 ventrals; 60 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rouleophis chevalieri*",
+      "*Elapops niger*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aparallactus niger",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aparallactus&species=niger"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1897. Description of a new snake from Sierra Leone. Ann. Mag. nat. Hist. (6) 19: 154",
+      "url": "https://www.biodiversitylibrary.org/page/19267630"
+    },
+    "wp": {
+      "title": "Aparallactus niger",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aparallactus_niger"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

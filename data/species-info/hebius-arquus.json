@@ -1,0 +1,67 @@
+{
+  "id": "hebius-arquus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(David & Vogel, 2010)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Borneo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "David & Vogel (2010): “A new species of Natricine snake genus Amphiesma from Borneo (Squamata: Natricidae)” Russ. J. Herpetol. 17 (2): 121-127.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (David & Vogel, 2010) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amphiesma arquus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius arquus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=arquus"
+    },
+    "desc": {
+      "title": "David, Patrick and Gernot Vogel. 2010. A new species of Natricine snake genus Amphiesma from Borneo (Squamata: Natricidae). Russ. J. Herpetol. 17 (2): 121-127",
+      "url": "http://rjh.folium.ru/contents/2010/2010-17-2.php"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

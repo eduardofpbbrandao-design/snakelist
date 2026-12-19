@@ -1,0 +1,52 @@
+{
+  "id": "ovophis-medogensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liao et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Xizang Autonomous Region).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liao et al. (2026): “A New Species of the Genus Ovophis Burger in Hoge & Romano-Hoge, 1981 (Serpentes, Viperidae) from Xizang, China” Asian Herpetological Research.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Gelin Village, Medog County, Xizang Autonomous Region, China (95.16208958 E, 29.20668381 N; elevation 1747 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ovophis medogensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ovophis&species=medogensis"
+    },
+    "desc": {
+      "title": "LIAO, Linghong; Shi Shengchao, Luo Zhonghao, et al. 2026. A New Species of the Genus Ovophis Burger in Hoge & Romano-Hoge, 1981 (Serpentes, Viperidae) from Xizang, China. Asian Herpetological Research",
+      "url": "https://doi.org/10.3724/ahr.2095-0357.2025.0067"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

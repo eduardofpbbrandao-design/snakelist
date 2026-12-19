@@ -1,0 +1,79 @@
+{
+  "id": "cylindrophis-subocularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kieckbusch et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (central Java).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Known from only 8 specimens collected around 1937.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kieckbusch et al. (2016): “An inconspicuous, conspicuous new species of Asian pipesnake, genus Cylindrophis (Reptilia: Squamata: Cylindrophiidae), from the south coast of Jawa Tengah, Java, Indonesia, and an overview of the tangled taxonomic history of C” ruffus (Laurenti, 1768). Zootaxa 4093 (1): 001–025.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Grabag, Purworejo Regency (formerly Koetoardjo), Central Java Province (Jawa Tengah), Java, Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "cylindrophis-ruffus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Cylindrophis subocularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cylindrophis&species=subocularis"
+    },
+    "desc": {
+      "title": "KIECKBUSCH, MAX; SVEN MECKE, LUKAS HARTMANN, LISA EHRMANTRAUT, MARK O’SHEA & HINRICH KAISER 2016. An inconspicuous, conspicuous new species of Asian pipesnake, genus Cylindrophis (Reptilia: Squamata: Cylindrophiidae), from the south coast of Jawa Tengah, Java, Indonesia, and an overview of the tangled taxonomic history of C. ruffus (Laurenti, 1768). Zootaxa 4093 (1): 001–025",
+      "url": "http://biotaxa.org/Zootaxa/article/view/zootaxa.4093.1.1"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "similar",
+    "type"
+  ]
+}

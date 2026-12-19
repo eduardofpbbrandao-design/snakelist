@@ -1,0 +1,71 @@
+{
+  "id": "fordonia-hoani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Chau et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Coastal southern Vietnam (Ca Mau Province, Vinh Long Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Chau et al. (2026): “Integrative Taxonomy and DNA Barcoding Reveal a New Species of Crab-Eating Snake, Fordonia Gray (Squamata, Homalopsidae) from Vietnam” Russian Journal of Herpetology, 33(1), 1-12.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from CGMBR (10°24\u000236.4\u0002\u0002 N 106°58\u000222.4\u0002\u0002 E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 145–152 ventrals; 29–32 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "fordonia-leucobalia",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Fordonia hoani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Fordonia&species=hoani"
+    },
+    "desc": {
+      "title": "Chau, P. H., Nguyen, V. D. H., Dang, K. D., Nguyen, T. M. N., Lam, N. Q., Tran, T. G.,... & Nguyen, T. T. P. 2026. Integrative Taxonomy and DNA Barcoding Reveal a New Species of Crab-Eating Snake, Fordonia Gray (Squamata, Homalopsidae) from Vietnam. Russian Journal of Herpetology, 33(1), 1-12",
+      "url": "https://doi.org/10.30906/1026-2296-2026-33-1-1-12"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "similar",
+    "type"
+  ]
+}

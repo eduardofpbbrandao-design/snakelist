@@ -1,0 +1,97 @@
+{
+  "id": "tantilla-alticola",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1903)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Nicaragua, Costa Rica, Panama, northwestern Colombia (Nariño, Valle del Cauca, Cauca, Tolima), Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 91–2743 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1903): “Descriptions of new snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (7) 12: 350-354.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1903) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from from Santa Rita, north of Medellin, Colombia, 9000 feet = 2743 m, collected by Mr. A. E. Pratt.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *alticola* comes from Latin alticola, dwelling in, inhabiting, living among high up or on the top.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Homalocranium alticola*",
+      "*Homalocranium jani*",
+      "*Homalocranium fuscum*",
+      "*Homalocranium coralliventre*",
+      "*Tantilla costaricensis*",
+      "*Tantilla schistosa costaricensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla alticola",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=alticola"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1903. Descriptions of new snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (7) 12: 350-354",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

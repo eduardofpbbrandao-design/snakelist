@@ -1,0 +1,69 @@
+{
+  "id": "gonionotophis-grantii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1863)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guinea-Bissau, Guinea (Conakry), Ivory Coast, Ghana, Togo, Benin (uncertain), Nigeria, Cameroon, Central African Republic, Senegal, Mali, southwestern Chad (near boder of Cameroon).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1863): “Third account of new species of snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (3) 12: 348 - 365.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1863) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Simocephalus grantii*",
+      "*Gonyonotus grantii*",
+      "*Gonionotophis granti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gonionotophis grantii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gonionotophis&species=grantii"
+    },
+    "desc": {
+      "title": "Günther. A. 1863. Third account of new species of snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (3) 12: 348 - 365",
+      "url": "https://www.biodiversitylibrary.org/item/88262#page/9/mode/1up"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

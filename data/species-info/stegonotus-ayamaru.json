@@ -1,0 +1,62 @@
+{
+  "id": "stegonotus-ayamaru",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kaiser et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (West Papua).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Lowland primary rainforest Only known from the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kaiser et al. (2019): “A new species of Indo-Papuan groundsnake, genus Stegonotus Duméril et al., 1854 (Serpentes, Colubridae), from the Bird’s Head Peninsula of West Papua, Indonesia, with comments on differentiating morphological characters” Zootaxa 4590 (2): 201-230.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Stegonotus ayamaru",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Stegonotus&species=ayamaru"
+    },
+    "desc": {
+      "title": "KAISER, CHRISTINE M.; MARK O’SHEA, HINRICH KAISER 2019. A new species of Indo-Papuan groundsnake, genus Stegonotus Duméril et al., 1854 (Serpentes, Colubridae), from the Bird’s Head Peninsula of West Papua, Indonesia, with comments on differentiating morphological characters. Zootaxa 4590 (2): 201-230",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4590.2.1"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

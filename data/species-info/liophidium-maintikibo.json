@@ -1,0 +1,48 @@
+{
+  "id": "liophidium-maintikibo",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Franzen et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Madagascar (deciduous forest of Kirindy).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Kirindy research station (20◦ 03′ S, 44◦ 39′ E), elevation below 100 m, about 60 km north of Morondava (district of Morondava, region of Menabe, Toliara Province), western Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liophidium maintikibo",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liophidium&species=maintikibo"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

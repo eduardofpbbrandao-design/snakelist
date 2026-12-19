@@ -1,0 +1,93 @@
+{
+  "id": "bothriechis-guifarroi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Townsend et al., 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (Atlántida), elevation 1,015–1,450 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1,015–1,450 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Townsend et al. (2013): “A relict lineage and new species of green palm-pitviper (Squamata, Viperidae, Bothriechis) from the Chortís Highlands of Mesoamerica” ZooKeys 298 (2013): 77-105.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from La Liberacíon, 15.5302°N, 87.2939°W (DD), 1,015 m elevation, Refugio de Vida Silvestre Texíguat, Departamento de Atlántida, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bothrops nigroviridis*",
+      "*Bothriechis marchi*",
+      "*Bothrops marchii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothriechis guifarroi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothriechis&species=guifarroi"
+    },
+    "desc": {
+      "title": "Townsend, Josiah; Melissa Medina-Flores, Larry Wilson, Robert Jadin, James Austin 2013. A relict lineage and new species of green palm-pitviper (Squamata, Viperidae, Bothriechis) from the Chortís Highlands of Mesoamerica. ZooKeys 298 (2013): 77-105",
+      "url": "https://doi.org/10.3897/zookeys.298.4834"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

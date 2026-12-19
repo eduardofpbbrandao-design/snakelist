@@ -1,0 +1,92 @@
+{
+  "id": "aipysurus-mosaicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Sanders et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (northern Western Australia, Northern Territory, Queensland).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sanders et al. (2012): “Aipysurus mosaicus, a new species of egg-eating sea snake (Elapidae: Hydrophiinae), with a redescription of Aipysurus eydouxii (Gray, 1849)” Zootaxa 3431: 1–18.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Gulf of Carpentaria near Weipa, Australia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 170 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Aipysurus eydouxii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aipysurus mosaicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aipysurus&species=mosaicus"
+    },
+    "desc": {
+      "title": "SANDERS, KATE L.; ARNE R. RASMUSSEN, JOHAN ELMBERG, MUMPUNI, MICHAEL GUINEA, PETER BLIAS, MICHAEL S.Y. LEE & BRYAN G. FRY 2012. Aipysurus mosaicus, a new species of egg-eating sea snake (Elapidae: Hydrophiinae), with a redescription of Aipysurus eydouxii (Gray, 1849). Zootaxa 3431: 1–18",
+      "url": "http://www.mapress.com/zootaxa/2012/f/z03431p018f.pdf"
+    },
+    "wp": {
+      "title": "Aipysurus mosaicus",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aipysurus_mosaicus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

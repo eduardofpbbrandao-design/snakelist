@@ -1,0 +1,60 @@
+{
+  "id": "elaphe-zoigeensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Huang et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Sichuan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Huang et al. (2012): “A New Species of the Genus Elaphe (Squamata: Colubridae) from Zoige County, Sichuan, China” Asian Herpetological Research 3 (1): 38–45.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 20 m from the mouth of Jiangzha Hot Spring (3200 m elevation, N 34°12’18’’, E 102°42’48’’) in Zoige County, Sichuan, China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Elaphe zoigeensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elaphe&species=zoigeensis"
+    },
+    "desc": {
+      "title": "HUANG, Song; Li DING, Frank T. BURBRINK,, Jun YANG, Jietang HUANG, Chen LING, Xin CHEN, and Yaping ZHANG 2012. A New Species of the Genus Elaphe (Squamata: Colubridae) from Zoige County, Sichuan, China. Asian Herpetological Research 3 (1): 38–45",
+      "url": "http://www.ahr-journal.com/"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

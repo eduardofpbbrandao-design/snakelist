@@ -1,0 +1,67 @@
+{
+  "id": "lycophidion-laterale",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hallowell, 1857",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Senegal, Gambia, Guinea (Conakry), Ivory Coast, Ghana, Togo, Nigeria, Cameroon, W/central Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Gabon (PAUWELS et al. 2002), Central African Republic, northern Angola, western Uganda, Republic of South Sudan (RSS), Equatorial Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *laterale* comes from Latin lateralis for of the side.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 144–165 ventrals in males; 30–36 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycophidium laterale*",
+      "*Lycophidium polylepis*",
+      "*Lycophidion polylepis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion laterale",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=laterale"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

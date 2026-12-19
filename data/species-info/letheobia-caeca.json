@@ -1,0 +1,70 @@
+{
+  "id": "letheobia-caeca",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Duméril, 1856)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Gabon, Ghana, W/C/eastern Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Cameroon, Equatorial Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Duméril, 1856) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *caeca* comes from Latin caecus (also coecus) = blind, invisible.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Onychocephalus caecus*",
+      "*Typhlops coecus*",
+      "*Typhlops acutirostratus*",
+      "*Typhlops caecus caecus*",
+      "*Typhlops caecus*",
+      "*Rhinotyphlops caecus*",
+      "*Letheobia caecus*",
+      "*Letheobia acutirostratus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia caeca",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=caeca"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "herpetoreas-pealii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Sclater, 1891)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Assam, Arunachal Pradesh).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sclater (1891): “Notes on a collection of snakes in the Indian Museum, with descriptions of several new species” J. Asiat. Soc. Bengal LX: 230-250.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Sclater, 1891) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Sibsagar district of Assam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pealii* honours Samuel Edward Peal (1834 –1897), a tea planter based in the upper Assam district of Sibsagar in erstwhile British India, and collector of the types.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus pealii*",
+      "*Natrix pealii*",
+      "*Paranatrix pealii*",
+      "*Amphiesma pealii*",
+      "*Hebius pealii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Herpetoreas pealii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Herpetoreas&species=pealii"
+    },
+    "desc": {
+      "title": "Sclater,W.L. 1891. Notes on a collection of snakes in the Indian Museum, with descriptions of several new species. J. Asiat. Soc. Bengal LX: 230-250",
+      "url": "http://www.biodiversitylibrary.org/bibliography/51678"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

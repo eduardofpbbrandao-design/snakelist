@@ -1,0 +1,68 @@
+{
+  "id": "naja-senegalensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Trape et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Senegal, Gambia, Mali, Guinea, Burkina Faso, southern Niger, western Nigeria, northern Benin, northern Ghana, Guinea-Bissau, Ivory Coast.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Trape et al. (2009): “Phylogeography and systematic revision of the Egyptian cobra (Serpentes: Elapidae: Naja haje) species complex, with the description of a new species from West Africa” Zootaxa 2236: 1–25.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Dielmo (13°43’N,16°25’W).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Uraeus senegalensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Naja senegalensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=senegalensis"
+    },
+    "desc": {
+      "title": "Trape, J.F.; Chirio, L.; Broadley, D.G. & Wüster, W. 2009. Phylogeography and systematic revision of the Egyptian cobra (Serpentes: Elapidae: Naja haje) species complex, with the description of a new species from West Africa. Zootaxa 2236: 1–25",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

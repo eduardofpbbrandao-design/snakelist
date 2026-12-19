@@ -1,0 +1,52 @@
+{
+  "id": "eirenis-yassujicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Fathinia et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Iran (Kohgilouyeh & Boyer Ahmad Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Fathinia et al. (2019): “A new species of Eirenis (Ophidia: Colubridae) from highland habitats in southern Iran” Zool. Middle East 65 (4): 319–329.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Damkoreh Region (30.63057N and 51.41985E), Dasht-e- Room, Kohgilouyeh & Boyer Ahmad Province, Iran.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eirenis yassujicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eirenis&species=yassujicus"
+    },
+    "desc": {
+      "title": "Fathinia, Behzad; Eskandar Rastegar-Pouyani & Arya Shafaeipour 2019. A new species of Eirenis (Ophidia: Colubridae) from highland habitats in southern Iran. Zool. Middle East 65 (4): 319–329",
+      "url": "https://doi.org/10.1080/09397140.2019.1663914"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

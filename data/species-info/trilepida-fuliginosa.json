@@ -1,0 +1,93 @@
+{
+  "id": "trilepida-fuliginosa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Passos et al., 2006)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Goiás, Minas Gerais, Maranhão).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Passos et al. (2006): “Redescription of Leptotyphlops koppesi Amaral, 1954, and description of a new species of the Leptotyphlops dulcis group from Central Brazil (Serpentes: Leptotyphlopidae)” Amphibia-Reptilia 27 (3): 347-357.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Passos et al., 2006) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Rio Preto during the fauna rescue of the Queimados Hydroelectric Plant, between Municipalities of Luziânia (16°15’ S, 46°57’ W), State of Goiás, and Unaí (16°21’ S, 46°54’ W), State of Minas Gerais, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fuliginosa* comes from the Latin adjective “fuliginosus” meaning brown or dark brown colouration.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 303 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops fuliginosus*",
+      "*Leptotyphlops koppesi*",
+      "*Tricheilostoma fuliginosum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trilepida fuliginosa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trilepida&species=fuliginosa"
+    },
+    "desc": {
+      "title": "Passos, Paulo; Caramaschi, Ulisses; Pinto, Roberta R. 2006. Redescription of Leptotyphlops koppesi Amaral, 1954, and description of a new species of the Leptotyphlops dulcis group from Central Brazil (Serpentes: Leptotyphlopidae). Amphibia-Reptilia 27 (3): 347-357",
+      "url": "http://booksandjournals.brillonline.com/content/journals/15685381"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

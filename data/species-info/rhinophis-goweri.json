@@ -1,0 +1,67 @@
+{
+  "id": "rhinophis-goweri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Aengals & Ganesh, 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Bodamalai hills, Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Aengals & Ganesh (2013): “Rhinophis goweri — A New Species of Shieldtail Snake from the Southern Eastern Ghats, India” Russ. J. Herpetol. 20 (1): 61-65.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Noolathu Kombai, Bodamalai hills (11°28’ N 78°10’ E; ca. 980 m elevation) situated between Namakkal and Salem districts in Tamil Nadu state, India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis goweri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=goweri"
+    },
+    "desc": {
+      "title": "Aengals, R.; S. R. Ganesh 2013. Rhinophis goweri — A New Species of Shieldtail Snake from the Southern Eastern Ghats, India. Russ. J. Herpetol. 20 (1): 61-65",
+      "url": "http://rjh.folium.ru/index.php/rjh/issue/view/63/showToc"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

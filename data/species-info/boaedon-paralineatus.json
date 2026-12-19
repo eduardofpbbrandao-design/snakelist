@@ -1,0 +1,48 @@
+{
+  "id": "boaedon-paralineatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Trape & Mediannikov, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Chad, Central African Republic, Nigeria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Baïbokoum (Tchad, région du Logone Oriental) devant sa maison (07°44’57\"N, 15°41’28\"E; elevation 491 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *paralineatus* comes from the similarity to Boaedon lineatus, from Greek para (παρά), beside, near, resembling.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Boaedon paralineatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boaedon&species=paralineatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

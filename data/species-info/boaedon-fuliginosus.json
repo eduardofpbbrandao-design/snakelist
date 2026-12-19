@@ -1,0 +1,84 @@
+{
+  "id": "boaedon-fuliginosus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boie, 1827)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Morocco, Western Sahara, Botswana, Republic of South Africa, Savanna regions of sub-Saharan Africa from Mauritania, Senegal, Guinea-Bissau, Burkina Faso, Togo, Benin, Sierra Leone, Niger, Nigeria, Cameroon, Chad, Central African Republic and Mali, Gambia (HÅKANSSON 1981), Liberia, Ivory Coast, Ghana, São Tomé und Principé (Gulf of Guinea), Guinea, Malawi, Neotype locality: Zemio in southern Central African Republic, unicolor (invalid): Ghana; Type locality: Accra, Greater Accra, Ghana, Africa.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boie, 1827) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Accra, Greater Accra, Ghana, Africa.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fuliginosus* comes from the Latin adjective “fuliginosus” meaning brown or dark brown colouration.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycodon fuliginosus*",
+      "*Boaedon unicolor*",
+      "*Boaedon quadrilineatum*",
+      "*Boodon bipraeocularis*",
+      "*Boodon fuliginosus*",
+      "*Boaedon fuliginosum*",
+      "*Boaedon fuliginosus fuliginosus*",
+      "*Lamprophis fuliginosus*",
+      "*Lamprophis arabicus*",
+      "*Lamprophis fuliginosus arabicus*",
+      "*Boaedon cf*",
+      "*Lamprophis fuliginiosus*",
+      "*Lamprophis fulginosus*",
+      "*Boaedon fulginosus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Boaedon fuliginosus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boaedon&species=fuliginosus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

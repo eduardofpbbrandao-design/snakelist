@@ -1,0 +1,68 @@
+{
+  "id": "micrurus-silviae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Di Bernardo et al., 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Rio Grande do Sul), Paraguay, Argentina (Corrientes, Misiones).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Di Bernardo et al. (2007): “A new species of coralsnake (Micrurus: Elapidae) from southern Brazil” Zootaxa 1447: 1–26.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Passo Fundo Municipality, Miranda Stream (within the drainage basin of the Companhia Riograndense de Saneamento—CORSAN dam), in the W-NW of Rio Grande do Sul.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *silviae* honours Silvia Di Bernardo, a promising herpetologist who died suddenly in July 2002.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus silviae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=silviae"
+    },
+    "desc": {
+      "title": "DI-BERNARDO, MARCOS; MARCIO BORGES-MARTINS & NELSON JORGE DA SILVA, JR. 2007. A new species of coralsnake (Micrurus: Elapidae) from southern Brazil. Zootaxa 1447: 1–26",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

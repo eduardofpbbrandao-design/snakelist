@@ -1,0 +1,67 @@
+{
+  "id": "tantilla-psittaca",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "McCranie, 2011",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Honduras.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "McCranie (2011): “A new species of Tantilla of the taeniata species group (Reptilia, Squamata, Colubridae, Colubrinae) from northeastern Honduras” Zootaxa 3037: 37–44.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Rawa Kiamp (15°06’N, 84°26’W, 60 m elevation) along Río Siksatingni, department of Gracias a Dios, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla psittaca",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=psittaca"
+    },
+    "desc": {
+      "title": "McCranie J R 2011. A new species of Tantilla of the taeniata species group (Reptilia, Squamata, Colubridae, Colubrinae) from northeastern Honduras. Zootaxa 3037: 37–44",
+      "url": "http://www.mapress.com/zootaxa/2011/f/z03037p044f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "nyctophilopython-oenpelliensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Gow, 1977)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Northern Territory).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gow (1977): “A new species of python from Amhem Land” Australian Zoologist 19: 133—139.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Gow, 1977) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 6.5 km south-west of Oenpelli (12°21’S, 133°01’E), NT, Australia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Python oenpelliensis*",
+      "*Morelia oenpelliensis*",
+      "*Simalia oenpelliensis*",
+      "*Nyctophylopython oenpelliensis*",
+      "*Nawaran oenpelliensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Nyctophilopython oenpelliensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Nyctophilopython&species=oenpelliensis"
+    },
+    "desc": {
+      "title": "Gow, G.F. 1977. A new species of python from Amhem Land. Australian Zoologist 19: 133—139"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

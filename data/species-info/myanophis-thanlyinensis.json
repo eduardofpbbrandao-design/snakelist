@@ -1,0 +1,68 @@
+{
+  "id": "myanophis-thanlyinensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Köhler et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (Yangon).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Köhler et al. (2021): “A new genus and species of mud snake from Myanmar (Reptilia, Squamata, Homalopsidae)” Zootaxa 4915 (3): 301-325.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from wetlands near campus of East Yangon University (16.74255, 96.28307; 6 m a.s.l.), Thanlyin, Yangon, Myanmar.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 21–21–19 rows; 125–126 ventrals in males; 38–39 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myanophis thanlyinensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myanophis&species=thanlyinensis"
+    },
+    "desc": {
+      "title": "Köhler G, Khaing KPP, Than NL, Baranski D, Schell T, Greve C, Janke A, Pauls SU 2021. A new genus and species of mud snake from Myanmar (Reptilia, Squamata, Homalopsidae). Zootaxa 4915 (3): 301-325",
+      "url": "https://doi.org/10.11646/zootaxa.4915.3.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

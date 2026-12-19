@@ -1,0 +1,62 @@
+{
+  "id": "madagascarophis-fuchsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Glaw et al., 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Madagascar (dry forests of the limestone massif Montagne des Français).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Glaw et al. (2013): “Resolving an enigma by integrative taxonomy: Madagascarophis fuchsi (Serpentes: Lamprophiidae), a new opisthoglyphous and microendemic snake from northern Madagascar” Zootaxa 3630 (2): 317–332.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Madagascarophis fuchsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Madagascarophis&species=fuchsi"
+    },
+    "desc": {
+      "title": "GLAW, FRANK; CHRISTOPH KUCHARZEWSKI, JÖRN KÖHLER, MIGUEL VENCES, ZOLTÁN T. NAGY 2013. Resolving an enigma by integrative taxonomy: Madagascarophis fuchsi (Serpentes: Lamprophiidae), a new opisthoglyphous and microendemic snake from northern Madagascar. Zootaxa 3630 (2): 317–332",
+      "url": "http://dx.doi.org/10.11646/zootaxa.3630.2.7"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

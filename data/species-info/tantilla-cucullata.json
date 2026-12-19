@@ -1,0 +1,87 @@
+{
+  "id": "tantilla-cucullata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Minton, 1956",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "USA (two disjunct populations in the Chisos and Davis mountains of Trans-Pecos, Texas), Mexico (Coahuila, Chihuahua).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Minton (1956): “A new snake of the genus Tantilla from west Texas” Fieldiana: Zoology 34 (39): 449-452.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Texas, Brewster County, six miles south-southeast of Alpine; elevation about 5,000 feet.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *cucullata* comes from Latin cucullus = cap or hood, referring to the head flaps in this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 167 ventrals; 82 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tantilla diabola*",
+      "*Tantilla rubra diabola*",
+      "*Tantilla rubra cucullata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla cucullata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=cucullata"
+    },
+    "desc": {
+      "title": "Minton, S.A. Jr. 1956. A new snake of the genus Tantilla from west Texas. Fieldiana: Zoology 34 (39): 449-452",
+      "url": "https://www.biodiversitylibrary.org/item/21265#page/5/mode/1up"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

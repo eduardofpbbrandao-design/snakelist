@@ -1,0 +1,93 @@
+{
+  "id": "arcanumophis-problematicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Myers, 1986)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Puno).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 275 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Myers (1986): “An enigmatic new snake from the Peruvian Andes, with notes on the Xenodontini (Colubridae: Xenodontinae)” American Museum Novitates (2853): 1-12.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Myers, 1986) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from at 1520 m above sea level at San Juan, Tambopata, Sandia, Department of Puno, Peru. (=San Juan del Oro, about 30 km ENE of the town of Sandia, on the west bank of the Río Tambopata—at 14˚13' S, 69˚10' W.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *problematicus* comes from the Greek problematikos (problematical),an adjective used in reference to uncertain kinship.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis problematicus*",
+      "*Erythrolamprus problematicus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Arcanumophis problematicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Arcanumophis&species=problematicus"
+    },
+    "desc": {
+      "title": "Myers, C W 1986. An enigmatic new snake from the Peruvian Andes, with notes on the Xenodontini (Colubridae: Xenodontinae). American Museum Novitates (2853): 1-12",
+      "url": "https://digitallibrary.amnh.org/handle/2246/5200"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

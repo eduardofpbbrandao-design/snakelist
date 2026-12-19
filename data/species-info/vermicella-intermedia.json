@@ -1,0 +1,60 @@
+{
+  "id": "vermicella-intermedia",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Keogh & Smith, 1996",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Northern Territory, Western Australia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Keogh & Smith (1996): “Taxonomy and natural history of the Australian bandy-bandy snakes (Elapidae: Vermicella) with a description of two new species” Journal of Zoology 240: 677-701.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Humpty Doo District of the Northern Territory (12\"38'S, 131\"15'E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Vermicella intermedia",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Vermicella&species=intermedia"
+    },
+    "desc": {
+      "title": "Keogh, J.S.; Smith, S.A. 1996. Taxonomy and natural history of the Australian bandy-bandy snakes (Elapidae: Vermicella) with a description of two new species. Journal of Zoology 240: 677-701",
+      "url": "https://doi.org/10.1111/j.1469-7998.1996.tb05315.x"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

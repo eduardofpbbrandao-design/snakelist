@@ -1,0 +1,73 @@
+{
+  "id": "rhinotyphlops-lalandei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schlegel, 1839)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Republic of South Africa, southwestern Zimbabwe, Mozambique, eastern Botswana, Namibia (uncertain), Eswatini (Swaziland), Lesotho.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schlegel, 1839) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Vorgebirge der guten Hoffnung.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Onychocephalus delalandii*",
+      "*Onychophis franklinii*",
+      "*Onychophis fordii*",
+      "*Onychophis lalandeii*",
+      "*Typhlops smithi*",
+      "*Typhlops lalandei paucisquamosa*",
+      "*Typhlops (Onychocephalus) delalandei*",
+      "*Typhlops delalandii*",
+      "*Typhlops delalandei var*",
+      "*Typhlops lalandei*",
+      "*Rhinotyphlops lalandii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinotyphlops lalandei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinotyphlops&species=lalandei"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

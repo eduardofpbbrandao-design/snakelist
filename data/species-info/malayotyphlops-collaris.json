@@ -1,0 +1,75 @@
+{
+  "id": "malayotyphlops-collaris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wynn & Leviton, 1993)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Luzon: Caramoan Peninsula).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wynn & Leviton (1993): “Two new species of blind snake, genus Typhlops (Reptilia: Squamata: Typhlopidae), from the Philippine Archipelago” Proc. Biol. Soc. Washington 106 (1): 34-45.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wynn & Leviton, 1993) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Anuling Mt. (150 m elevation), Caramoan Municipality, Camarines Sur, Luzon Island, Philippines.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops collaris*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Malayotyphlops collaris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Malayotyphlops&species=collaris"
+    },
+    "desc": {
+      "title": "Wynn A H. LEVITON A E. 1993. Two new species of blind snake, genus Typhlops (Reptilia: Squamata: Typhlopidae), from the Philippine Archipelago. Proc. Biol. Soc. Washington 106 (1): 34-45.",
+      "url": "http://www.biodiversitylibrary.org/page/34573854"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

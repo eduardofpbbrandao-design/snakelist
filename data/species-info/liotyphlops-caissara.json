@@ -1,0 +1,52 @@
+{
+  "id": "liotyphlops-caissara",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Centeno et al., 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (São Paulo: Anchieta Island, Ilha de São Sebastião).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Centeno et al. (2010): “A new species of Liotyphlops (Serpentes: Anomalepididae) from the Atlantic Coastal Forest in southeastern Brazil” Herpetologica 66 (1): 86-91.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Trilha da Água Branca in Ilha de São Sebastião (23° 50’ 45’’ S, 45° 21’ 12’’ W; Fig. 1), municipality of Ilhabela, São Paulo state, southeastern Brazil, 300 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liotyphlops caissara",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liotyphlops&species=caissara"
+    },
+    "desc": {
+      "title": "Centeno, Fernanda C., Ricardo J. Sawaya and Valdir J. Germano. 2010. A new species of Liotyphlops (Serpentes: Anomalepididae) from the Atlantic Coastal Forest in southeastern Brazil. Herpetologica 66 (1): 86-91",
+      "url": "http://www.bioone.org/loi/herp"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "dipsas-oswaldobaezi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Arteaga et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (Loja, El Oro), northwestern Peru (Tumbes).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 39–1289 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Arteaga et al. (2018): “Systematics of South American snail-eating snakes (Serpentes, Dipsadini), with the description of five new species from Ecuador and Peru” ZooKeys 766: 79-147.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Quebrada El Faique, province of Loja, Ecuador (S4.17889, W80.04226; 1004 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "dipsas-oligozonata",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Dipsas oswaldobaezi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=oswaldobaezi"
+    },
+    "desc": {
+      "title": "Arteaga A, Salazar-Valenzuela D, Mebert K, Peñafiel N, Aguiar G, Sánchez-Nivicela JC, Pyron RA, Colston TJ, Cisneros-Heredia DF, Yánez-Muñoz MH, Venegas PJ, Guayasamin JM, Torres-Carvajal O 2018. Systematics of South American snail-eating snakes (Serpentes, Dipsadini), with the description of five new species from Ecuador and Peru. ZooKeys 766: 79-147",
+      "url": "https://doi.org/10.3897/zookeys.766.24523"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "similar",
+    "type"
+  ]
+}

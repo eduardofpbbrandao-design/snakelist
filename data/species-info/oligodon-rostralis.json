@@ -1,0 +1,61 @@
+{
+  "id": "oligodon-rostralis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Vietnam (Lam Dong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2020): “A new species of Oligodon Fitzinger, 1826 from the Langbian Plateau, southern Vietnam, with additional information on Oligodon annamensis Leviton, 1953 (Squamata: Colubridae)” PeerJ 8: e8332.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bidoup–Nui Ba National Park, ca. 6 km northwards from Da Nhim village, Da Chais Commune, Lac Duong District, Lam Dong Province, southern Vietnam (12.1518°N, 108.5279°E; elevation 1,622 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 13 scale rows at midbody; 167 ventrals in male; 47 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon rostralis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=rostralis"
+    },
+    "desc": {
+      "title": "Nguyen HN, Tran BV, Nguyen LH, Neang T, Yushchenko PV, Poyarkov NA. 2020. A new species of Oligodon Fitzinger, 1826 from the Langbian Plateau, southern Vietnam, with additional information on Oligodon annamensis Leviton, 1953 (Squamata: Colubridae). PeerJ 8: e8332",
+      "url": "https://doi.org/10.7717/peerj.8332"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

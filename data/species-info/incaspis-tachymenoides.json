@@ -1,0 +1,83 @@
+{
+  "id": "incaspis-tachymenoides",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schmidt & Walker, 1943)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Chile, coastal southern Peru (from sea level to 10,000 ft.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schmidt & Walker, 1943) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chucurapí, near Mollendo, Dep. de Arequipa, Peru.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tachymenoides* comes from Latin Tachymenis, a snake genus due to Wiegmann, 1835 + Greek -oides (-οειδής), suffix indicating likeness.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dromicus tachymenoides*",
+      "*Liophis tachymenoides*",
+      "*Philodryas tachymenoides*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Incaspis tachymenoides",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Incaspis&species=tachymenoides"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "opisthotropis-laui",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Yang et al., 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Guangdong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Yang et al. (2013): “A new species of the genus Opisthotropis Günther, 1872 (Squamata: Colubridae: Natricinae) from Guangdong Province, China” Zootaxa 3646 (3): 289–296.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Beifengshan Forest Park, Mt. Gudou, Jiangmen City, Guangdong Province, China (22°14'20'' N, 112°55'05'' E, ca. 300 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 152 ventrals; 53 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis laui",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=laui"
+    },
+    "desc": {
+      "title": "YANG, JIAN-HUAN; YIK-HEI SUNG & BOSCO PUI-LOK CHAN 2013. A new species of the genus Opisthotropis Günther, 1872 (Squamata: Colubridae: Natricinae) from Guangdong Province, China. Zootaxa 3646 (3): 289–296",
+      "url": "http://dx.doi.org/10.11646/zootaxa.3646.3.7"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

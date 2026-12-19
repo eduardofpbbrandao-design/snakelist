@@ -1,0 +1,71 @@
+{
+  "id": "malayotyphlops-ruficauda",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Gray, 1845)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Luzon, Tablas, Marinduque).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Gray, 1845) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ruficauda* comes from Latin “rufus” = red and “cauda” = tail.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Anilios ruficauda*",
+      "*Typhlops (Anilios) ruficauda*",
+      "*Typhlops jagorii*",
+      "*Typhlops dichromatus*",
+      "*Typhlops petersii*",
+      "*Typhlops ruficauda*",
+      "*Typhlops jagori*",
+      "*Typhlops ruficaudus*",
+      "*Malayotyphlops ruficaudus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Malayotyphlops ruficauda",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Malayotyphlops&species=ruficauda"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

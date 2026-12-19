@@ -1,0 +1,76 @@
+{
+  "id": "limaformosa-guirali",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Mocquard, 1887)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Liberia, Sierra Leone, Ivory Coast, Ghana, Togo, Benin (uncertain), Guinea (Conakry), Nigeria, Cameroon, Central African Republic, northern Zaire, Gabon, Congo (Brazzaville) (uncertain), Equatorial Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Mocquard, 1887) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Niger River, Nigeria.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *guirali* honours Leon Guiral (1858-1885), former French naval quartermaster and a member of de Brazza's expeditions in the French Congo.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Heterolepis guirali*",
+      "*Heterolepis bicarinatus*",
+      "*Simocephalus guirali*",
+      "*Simocephalus baumanni*",
+      "*Mehelya guirali*",
+      "*Gonionotophis guirali*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Limaformosa guirali",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Limaformosa&species=guirali"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "oxyrhopus-clathratus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Duméril et al., 1854",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Brazil (from southern Minas Gerais to Rio Grande do Sul and Misiones; Bahia, Espírito Santo, Paraná, Rio de Janeiro, Santa Catarina, São Paulo), Argentina (Misiones).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *clathratus* comes from Latin from clāthrī +‎ -ātus meaning grated, latticed (with bars); a reference to the dorsal pattern of the species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Oxyrhopus doliatus var*",
+      "*Clelia clathrata pulcherrima*",
+      "*Pseudoboa formosa clathrata*",
+      "*Cloelia clathrata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oxyrhopus clathratus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oxyrhopus&species=clathratus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

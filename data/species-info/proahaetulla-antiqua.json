@@ -1,0 +1,52 @@
+{
+  "id": "proahaetulla-antiqua",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Mallik et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Mallik et al. (2019): “Discovery of a deeply divergent new lineage of vine snake (Colubridae: Ahaetuliinae: Proahaetulla gen” nov. ) from the southern Western Ghats of Peninsular India with a revised key for Ahaetuliinae. PLoS ONE 14 (7): e0218851.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Agasthiyar peak (8 ̊37’09’’N 77 ̊14’57’’E), Agasthyamalai hills, Kalakad Mundanthurai tiger reserve, Tamil Nadu, India.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Proahaetulla antiqua",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Proahaetulla&species=antiqua"
+    },
+    "desc": {
+      "title": "Mallik AK, Achyuthan NS, Ganesh SR, Pal SP, Vijayakumar SP, Shanker K 2019. Discovery of a deeply divergent new lineage of vine snake (Colubridae: Ahaetuliinae: Proahaetulla gen. nov. ) from the southern Western Ghats of Peninsular India with a revised key for Ahaetuliinae. PLoS ONE 14 (7): e0218851",
+      "url": "https://doi.org/10.1371/journal.pone.0218851"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

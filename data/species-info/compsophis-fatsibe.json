@@ -1,0 +1,89 @@
+{
+  "id": "compsophis-fatsibe",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Mercurio & Andreone, 2005)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Madagascar (rainforests of the Anjanaharibe-Sud and Tsaratanana massifs).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Mercurio & Andreone, 2005) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from western slope of Anjanaharibe-Sud Massif, Valley of Analabe River, 14°46.62’S, 49°26.60’E, 1050 m elevation, Befandriana Fivondronana, Mahajanga Faritany (Majunga Province), Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fatsibe* comes from the Malagasy name “fatsibe”, which is composed by two words: “fatsy”, meaning spine, and the suffix “be”, meaning “big” or “large sized”.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Geodipsas fatsibe*",
+      "*Compsophis (Geodipsas) fatsibe*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Compsophis fatsibe",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Compsophis&species=fatsibe"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

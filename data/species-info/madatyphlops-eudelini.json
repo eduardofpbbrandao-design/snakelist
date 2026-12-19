@@ -1,0 +1,69 @@
+{
+  "id": "madatyphlops-eudelini",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hawlitschek et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mayotte.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hawlitschek et al. (2021): “Morphological, osteological, and genetic data support a new species of Madatyphlops (Serpentes: Typhlopidae) endemic to Mayotte Island, Comoros Archipelago” The Anatomical Record 2021: 1-15.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Type locality: 12.88177°S, 45.16921°E, 585 m a.s.l, on a trail in primary humid forest on the ascent of Mt. Benara from Bandrele, Mayotte (a French oversea department, Comoros Archipelago).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 190.7 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "indotyphlops-braminus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Madatyphlops eudelini",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Madatyphlops&species=eudelini"
+    },
+    "desc": {
+      "title": "Hawlitschek, O., Scherz, M. D., Webster, K. C., Ineich, I., & Glaw, F. 2021. Morphological, osteological, and genetic data support a new species of Madatyphlops (Serpentes: Typhlopidae) endemic to Mayotte Island, Comoros Archipelago. The Anatomical Record 2021: 1-15",
+      "url": "https://doi.org/10.1002/ar.24589"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "similar",
+    "size",
+    "type"
+  ]
+}

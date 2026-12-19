@@ -1,0 +1,68 @@
+{
+  "id": "tropidophis-fuscus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hedges & Garrido, 1992",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cuba (Holguin, Guantánamo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hedges & Garrido (1992): “A new species of Tropidophis from Cuba (Serpentes: Tropidophiidae)” Copeia 1992 (4): 820-825.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Minas Amores (21.7 kin NW, 7.7 kin SE Baracoa, by road), Guantánamo Province, Cuba, 76 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fuscus* comes from Latin “fuscus”, meaning dark or dusky, in allusion to the dark dorsal coloration of this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidophis fuscus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidophis&species=fuscus"
+    },
+    "desc": {
+      "title": "Hedges, S. B. and O. H. Garrido. 1992. A new species of Tropidophis from Cuba (Serpentes: Tropidophiidae). Copeia 1992 (4): 820-825",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

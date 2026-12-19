@@ -1,0 +1,96 @@
+{
+  "id": "amblyodipsas-dimidiata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1888)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Tanzania (Dodoma, Ugogo, Mpwapwa).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1888) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mpwapwa, Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *dimidiata* comes from the Latin word dimidius, meaning \"divided\" or \"halved,\" derived from di- (apart) and medius (middle).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its Wikipedia article, citing published descriptions, gives a total length of up to 47 cm.",
+        "src": [
+          "wp"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: 192–215 ventrals; 20–27 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhinocalamus dimidiatus*",
+      "*Rhinocalamus (Calamelaps) dimidiata*",
+      "*Calamelaps dimidiata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Amblyodipsas dimidiata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Amblyodipsas&species=dimidiata"
+    },
+    "wp": {
+      "title": "Amblyodipsas dimidiata",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amblyodipsas_dimidiata"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

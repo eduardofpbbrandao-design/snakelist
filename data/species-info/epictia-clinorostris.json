@@ -1,0 +1,62 @@
+{
+  "id": "epictia-clinorostris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Arredondo & Zaher, 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Brazil (southeastern Mato Grosso, western Goiás).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Arredondo & Zaher (2010): “A New Species of Epictia (Serpentes: Leptotyphlopidae) from Central Brazil” South American J. Herp. 5 (3): 189–198.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *clinorostris* comes from the Greek word “clino-” (= slope) and the Latin word “rostrum” (= snout), referring to the sloped snout in lateral view characteristic of the species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "epictia-tenella",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Epictia clinorostris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epictia&species=clinorostris"
+    },
+    "desc": {
+      "title": "Arredondo, Juan Camilo and Hussam Zaher 2010. A New Species of Epictia (Serpentes: Leptotyphlopidae) from Central Brazil. South American J. Herp. 5 (3): 189–198",
+      "url": "http://www.bioone.org/doi/abs/10.2994/057.005.0304?journalCode=sajh"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar"
+  ]
+}

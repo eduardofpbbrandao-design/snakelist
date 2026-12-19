@@ -1,0 +1,68 @@
+{
+  "id": "anomalepis-colombia",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Marx, 1953",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Caldas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Marx (1953): “A new worm snake from Colombia, genus Anomalepis” Fieldiana: Zoology 34: 197-198.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from La Selva, Pueblo Rico, 1700 m elevation, Departamento de Caldas, Colombia (05º25’23N, 74º57’44W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *colombia* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Anomalepis colombia",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Anomalepis&species=colombia"
+    },
+    "desc": {
+      "title": "Marx,H. 1953. A new worm snake from Colombia, genus Anomalepis. Fieldiana: Zoology 34: 197-198",
+      "url": "http://www.biodiversitylibrary.org/bibliography/42256"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

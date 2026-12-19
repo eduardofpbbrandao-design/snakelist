@@ -1,0 +1,88 @@
+{
+  "id": "achalinus-zugorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Miller et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Ha Giang), China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only known from a single specimen.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Miller et al. (2020): “Discovery of a New Species of Enigmatic Odd-Scaled Snake (Serpentes: Xenodermidae: Achalinus) from Ha Giang Province, Vietnam” Copeia 108 (4): 796-808.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lùng Càng Village, Minh Ngoc Commune, Bac Me District, Ha Giang Province, Vietnam, 22.7162208N, 105.1892788E (WGS 84), 228 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *zugorum* honours George R. Zug and Patricia B. Zug.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 458 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 25–23–23 rows; 173 ventrals; 70 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus zugorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=zugorum"
+    },
+    "desc": {
+      "title": "Miller, Aryeh H.; Hayden R. Davis, Anh Mai Luong, Quyen Hanh Do, Cuong The Pham, Thomas Ziegler, Justin L. Lee, Kevin De Queiroz, R. Graham Reynolds, Truong Quang Nguyen 2020. Discovery of a New Species of Enigmatic Odd-Scaled Snake (Serpentes: Xenodermidae: Achalinus) from Ha Giang Province, Vietnam. Copeia 108 (4): 796-808",
+      "url": "https://doi.org/10.1643/CH2020060"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

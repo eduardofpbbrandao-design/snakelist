@@ -1,0 +1,71 @@
+{
+  "id": "siagonodon-septemstriatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schneider, 1801)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Brazil (Para, Amazonas, Roraïma), Guyana, French Guiana, southeastern Venezuela, Bolivia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schneider, 1801) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *septemstriatus* comes from the seven (Latin: septem) stripes (Latin: stria) that are characteristic for this species (or at least some specimens).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Anguis septem*",
+      "*Leptotyphlops tatacua*",
+      "*Typhlops senptemstriatus*",
+      "*Catodon septem*",
+      "*Stenostoma (Catodon) septemstriatum*",
+      "*Glauconia septemstriata*",
+      "*Leptotyphlops septemstriatus*",
+      "*Leptotyphlops septemstriata*",
+      "*Leptotyphlops septemlineata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Siagonodon septemstriatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Siagonodon&species=septemstriatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

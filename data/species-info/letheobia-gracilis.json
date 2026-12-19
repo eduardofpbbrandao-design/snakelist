@@ -1,0 +1,95 @@
+{
+  "id": "letheobia-gracilis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Sternfeld, 1910)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Zambia, western Tanzania, southern Democratic Republic of the Congo (Zaire), Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 700–1400 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Savanna.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Sternfeld, 1910) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kitungulu, Urungu, Tanzania, (ca. 04°32’S, 34°13’E, elevation 1370 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gracilis* comes from Latin “gracilis”, meaning small or lanky, or gracile.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops gracilis*",
+      "*Typhlops lumbriciformis*",
+      "*Typhlops leptosoma*",
+      "*Typhlops katangensis*",
+      "*Typhlops kibarae*",
+      "*Typhlops gracilis leptosoma*",
+      "*Rhinotyphlops gracilis*",
+      "*Letheobia katangensis*",
+      "*Letheobia leptosoma*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia gracilis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=gracilis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

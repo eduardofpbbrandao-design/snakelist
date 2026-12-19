@@ -1,0 +1,71 @@
+{
+  "id": "platyceps-rogersi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Anderson, 1893)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Libya, Egypt (incl. Sinai), Israel, Palestine (West Bank), Jordan, Lebanon, Syria, eastern Iraq, Saudi Arabia (uncertain).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Anderson (1893): “On a new species of Zamenis and a new species of Bufo from Egypt” Ann. Mag. nat. Hist. (6) 12: 439-440.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Anderson, 1893) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis rogersi*",
+      "*Coluber rogersi*",
+      "*Haemorrhois rogersi*",
+      "*Platyceps cf*",
+      "*Platyceps karelini rogersi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps rogersi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=rogersi"
+    },
+    "desc": {
+      "title": "Anderson,J. 1893. On a new species of Zamenis and a new species of Bufo from Egypt. Ann. Mag. nat. Hist. (6) 12: 439-440",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

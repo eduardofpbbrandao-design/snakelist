@@ -1,0 +1,83 @@
+{
+  "id": "pseudalsophis-slevini",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(van Denburgh, 1912)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Galapagos Archipelago (Pinzón, Fernandina, Isabela, Pinzón, Ecuador).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 323 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (van Denburgh, 1912) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Duncan Island, Galapagos Archipelago.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *slevini* honours Dr. Joseph Richard Slevin (1881-1957), who came from a family tradition of naturalists: his father was an ornithologist and a member of the California Academy of Sciences.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dromicus slevini*",
+      "*Antillophis steindachneri*",
+      "*Antillophis slevini*",
+      "*Alsophis slevini*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudalsophis slevini",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudalsophis&species=slevini"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "eunectes-deschauenseei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Dunn & Conant, 1936",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Brazil (Marajo I; Pará:, Amapá), French Guiana.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dunn & Conant (1936): “Notes on anacondas, with descriptions of two new species” Proc. Acad. Nat. Sci. Philadelphia 88: 503-506.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Marajo, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *deschauenseei* honours Rodolphe Meyer de Schauensee, who donated a specimen to the Philadelphia Zoo in 1924. This species is not listed by GASC & RODRIGUES 1980.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eunectes deschauenseei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eunectes&species=deschauenseei"
+    },
+    "desc": {
+      "title": "Dunn,E.R. & Conant,R. 1936. Notes on anacondas, with descriptions of two new species. Proc. Acad. Nat. Sci. Philadelphia 88: 503-506",
+      "url": "http://www.jstor.org"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

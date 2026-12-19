@@ -1,0 +1,77 @@
+{
+  "id": "mastigodryas-moratoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Montingelli & Zaher, 2011",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Roraima, Amazonas), Guyana.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Montingelli & Zaher (2011): “New Species of Mastigodryas Amaral, 1934 from Brazilian Amazonia and Guyana (Serpentes: Colubridae)” Journal of Herpetology 45 (1): 111-119.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from approximately 50 m elevation, on the north bank of the Negro River in Tapera, State of Roraima, Amazonas, Brazil (00°25’S, 64°35’W.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mastigodryas moratoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mastigodryas&species=moratoi"
+    },
+    "desc": {
+      "title": "Montingelli, Giovanna G. and Hussam Zaher 2011. New Species of Mastigodryas Amaral, 1934 from Brazilian Amazonia and Guyana (Serpentes: Colubridae). Journal of Herpetology 45 (1): 111-119.",
+      "url": "http://www.bioone.org/doi/abs/10.1670/09-170.1"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "chilabothrus-granti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Stull, 1933)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Puerto Rico, British Virgin Islands (Great Camanoe, Guana, Necker, St Thomas, Tortola & Virgin Gorda), Virgin Islands (US): Culebra, St. Thomas, Tortola, Cayo Diablo.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "This is the most common snake in the British Virgin Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Stull, 1933) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Epicrates inornatus granti*",
+      "*Epicrates monensis granti*",
+      "*Epicrates granti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chilabothrus granti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chilabothrus&species=granti"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution"
+  ]
+}

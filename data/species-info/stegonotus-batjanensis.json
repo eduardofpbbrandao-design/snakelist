@@ -1,0 +1,76 @@
+{
+  "id": "stegonotus-batjanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1865)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Ambon, Halmahera,Morotai, Batjan = Bacan, Batanta, Salawati, northern Maluku islands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1865): “Fourth account of new Species of Snakes in the Collection of the British Museum” Ann. Mag. Nat. Hist. (3) 15: 89-98.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1865) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptophis batjanensis*",
+      "*Coluber (Lielaphis) batjanensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Stegonotus batjanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Stegonotus&species=batjanensis"
+    },
+    "desc": {
+      "title": "Günther, A. 1865. Fourth account of new Species of Snakes in the Collection of the British Museum. Ann. Mag. Nat. Hist. (3) 15: 89-98.",
+      "url": "https://www.biodiversitylibrary.org/page/22251637"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "lycophidion-jacksoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1893",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Ethiopia, northeastern Democratic Republic of Congo (Zaire), Uganda, western Kenya, Rwanda, Burundi, western Tanzania (SE to the Uzungwa mountains and Morogoro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kilimanjaro, Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 173–199 ventrals in males; 36–45 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycophidium abyssinicum*",
+      "*Lycophidion irroratum*",
+      "*Lycophidion capense jacksoni*",
+      "*Lycophidion jacksoni jacksoni*",
+      "*Lycophidion jacksoni occidentale*",
+      "*Lycophidion capense*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion jacksoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=jacksoni"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

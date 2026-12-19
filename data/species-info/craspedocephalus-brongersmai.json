@@ -1,0 +1,68 @@
+{
+  "id": "craspedocephalus-brongersmai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hoge, 1969)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Simalur).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hoge, 1969) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Procedente de Lugu, Simalur, Sumatra.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *brongersmai* honours Leo Daniel Brongersma (1907-1994).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus brongersmai*",
+      "*Trimeresurus (Craspedocephalus) brongersmai*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Craspedocephalus brongersmai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Craspedocephalus&species=brongersmai"
+    },
+    "desc": {
+      "title": "Hoge, A.R.; De Lemos Romano, S.A. 1974. Notes on Trimeresurus brongersmai HOGE, 1969 (Serpentes: Viperidae: Crotalinae). Mem. Inst. Butantan 38: 147-158",
+      "url": "http://bibliotecadigital.butantan.gov.br/colecao/memorias-do-instituto-butantan"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

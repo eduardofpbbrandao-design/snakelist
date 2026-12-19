@@ -1,0 +1,70 @@
+{
+  "id": "protobothrops-kelomohy",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Sumontha et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Thailand (Chiang Mai).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sumontha et al. (2020): “Protobothrops kelomohy sp” nov. (Squamata: Viperidae), the Second Known Species of Lance-Headed Pit Viper from Thailand. Tropical Natural History 20 (1): 43-59.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Sop Khong Subdistrict, Omkoi District, Chiang Mai Province, northern Thailand (600 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 1310 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 23–23–17 rows; 231–234 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Protobothrops kelomohy",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Protobothrops&species=kelomohy"
+    },
+    "desc": {
+      "title": "Sumontha, M., Vasaruchapong, T., Chomngam, N., Suntrarachun, S., Pawangkhanant, P., Sompan, W., Smits, T., Kunya, K., & Chanhome, L. 2020. Protobothrops kelomohy sp. nov. (Squamata: Viperidae), the Second Known Species of Lance-Headed Pit Viper from Thailand. Tropical Natural History 20 (1): 43-59",
+      "url": "https://li01.tci-thaijo.org/index.php/tnh/article/view/208081"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

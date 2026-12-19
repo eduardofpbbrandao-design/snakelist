@@ -1,0 +1,75 @@
+{
+  "id": "epictia-bakewelli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Oliver, 1937)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Coastal and foothill regions on Pacific slopes from Colima and Michoacan southward to the Isthmus of Tehuantepec; Colima, Guerrero, Michoacan, and Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Oliver, 1937) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Paso del Rio, Colima.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Stenostoma albifrons*",
+      "*Glauconia albifrons*",
+      "*Leptotyphlops albifrons*",
+      "*Leptotyphlops bakewelli*",
+      "*Leptotyphlops phenops*",
+      "*Leptotyphlops phenops bakewelli*",
+      "*Leptotyphlops ater bakewelli*",
+      "*Leptotyphlops gadowi*",
+      "*Leptotyphlops phenops cf*",
+      "*Leptotyphlops goudotii bakewelli*",
+      "*Stenostoma phenops*",
+      "*Leptotyphlops phenops phenops*",
+      "*Leptotyphlops goudoti*",
+      "*Leptotyphlops goudoti bakewelli*",
+      "*Leptotyphlops goudotii*",
+      "*Leptotyphlops goudotii phenops*",
+      "*Leptotyphlops goudotti bakewelli*",
+      "*Leptotyphlops gadovi*",
+      "*Epictia goudotii*",
+      "*Epictia goudoti*",
+      "*Epictia goudotii bakewelli*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Epictia bakewelli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epictia&species=bakewelli"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

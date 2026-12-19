@@ -1,0 +1,68 @@
+{
+  "id": "rhadinella-schistosa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith, 1941",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (central Veracruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Smith (1941): “A new genus of Mexican snakes related to Rhadinaea” Copeia 1941 (1): 7-10.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cuautlapan, Veracruz.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhadinaea schistosa*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinella schistosa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinella&species=schistosa"
+    },
+    "desc": {
+      "title": "Smith, H.M. 1941. A new genus of Mexican snakes related to Rhadinaea. Copeia 1941 (1): 7-10",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

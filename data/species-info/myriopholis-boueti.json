@@ -1,0 +1,70 @@
+{
+  "id": "myriopholis-boueti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Chabanaud, 1917)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Senegal, Mauritania, Mali, Chad, Burkina Faso, Niger, Sudan (Jumhūriyyat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Chabanaud, 1917) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *boueti* honours Dr. Georges Bouet (1869-1957), a physician and ornithologist who worked in Madagascar (1900-1904) and in French West Africa (1906-1930).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Glauconia boueti*",
+      "*Glauconia debilis*",
+      "*Glauconia natatrix*",
+      "*Leptotyphlops narirostris boueti*",
+      "*Leptotyphlops debilis*",
+      "*Leptotyphlops natatrix*",
+      "*Myriopholis natatrix*",
+      "*Leptotyphlops boueti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myriopholis boueti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myriopholis&species=boueti"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

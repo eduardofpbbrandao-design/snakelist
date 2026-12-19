@@ -1,0 +1,85 @@
+{
+  "id": "rhadinaea-vermiculaticeps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cope, 1860)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "West-central Panama.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cope (1860): “Catalogue of the Colubridae in the Museum of the Academy of Natural Sciences of Philadelphia, with notes and descriptions of new species” Part II. Proc. Acad. Nat. Sci. Philadelphia 12: 241-266.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cope, 1860) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from New Granada (Colombia), Cocuyas de Veraguas.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *vermiculaticeps* comes from Latin vermiculi, grub, larva, worm, and Latin caput, -ceps = head, possibly for the wormlike pattern on the head of this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Taeniophis vermiculaticeps*",
+      "*Enicognathus taeniolatus*",
+      "*Liophis vermimaculaticeps*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinaea vermiculaticeps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinaea&species=vermiculaticeps"
+    },
+    "desc": {
+      "title": "Cope, E.D. 1860. Catalogue of the Colubridae in the Museum of the Academy of Natural Sciences of Philadelphia, with notes and descriptions of new species. Part II. Proc. Acad. Nat. Sci. Philadelphia 12: 241-266",
+      "url": "http://www.biodiversitylibrary.org/page/1801698"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "indotyphlops-meszoelyi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wallach, 1999)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Darjeeling).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (1999): “Typhlops meszoelyi, A new species of blind snake from northeastern India (Serpentes: Typhlopidae)” Herpetologica 55 (2): 185-191.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wallach, 1999) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Darjeeling, 27° 02' N, 88° 16' E, 2285 m, West Bengal Province, India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *meszoelyi* honours Charles A.M. Meszoely of the Center for Vertebrate Studies at northeastern University.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops meszoelyi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Indotyphlops meszoelyi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=meszoelyi"
+    },
+    "desc": {
+      "title": "Wallach, Van 1999. Typhlops meszoelyi, A new species of blind snake from northeastern India (Serpentes: Typhlopidae). Herpetologica 55 (2): 185-191",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

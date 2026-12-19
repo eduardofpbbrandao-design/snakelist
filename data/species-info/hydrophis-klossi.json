@@ -1,0 +1,94 @@
+{
+  "id": "hydrophis-klossi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1912",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean, western Malaysia, Thailand (incl. Phuket), Vietnam, Cambodia, Indonesia (Sumatra, Borneo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 900 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Thuala, Selangor, Malay Peninsula.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *klossi* honours Cecil Boden Kloss (1877-1949), director of the Raffles Museum in Singapore from 1923 to 1932.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hydrophis (Mediohydrophis) klossi*",
+      "*Mediohydrophis klossi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis klossi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=klossi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "habitat",
+    "naming",
+    "size",
+    "type"
+  ]
+}

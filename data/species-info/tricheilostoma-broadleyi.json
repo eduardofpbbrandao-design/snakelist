@@ -1,0 +1,84 @@
+{
+  "id": "tricheilostoma-broadleyi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wallach & Hahn, 1997)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "South-central Ivory Coast (Cote d'Ivoire), 300 - 500 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach & Hahn (1997): “Leptotyphlops broadleyi, a new species of worm snake from Cote d'Ivoire (Serpentes: Leptotyphlopidae)” African Journal of Herpetology 46 (2): 103-109.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wallach & Hahn, 1997) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tropical Ecology Station, Lamto, 300 m north of the Bandama River, Toumodi Department, Cote d'Ivoire.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *broadleyi* honours Donald G. Broadley (1932-2016), famous African herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops broadleyi*",
+      "*Guinea broadleyi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tricheilostoma broadleyi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tricheilostoma&species=broadleyi"
+    },
+    "desc": {
+      "title": "Wallach, V. & D. E. Hahn 1997. Leptotyphlops broadleyi, a new species of worm snake from Cote d'Ivoire (Serpentes: Leptotyphlopidae). African Journal of Herpetology 46 (2): 103-109.",
+      "url": "http://www.tandfonline.com/loi/ther20"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

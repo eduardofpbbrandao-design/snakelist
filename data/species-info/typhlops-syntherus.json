@@ -1,0 +1,60 @@
+{
+  "id": "typhlops-syntherus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Thomas, 1965",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Hispaniola (southeastern Haiti, southwestern Dominican Republic).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Thomas (1965): “A new species of Typhlops from the Barahona Peninsula of Hispaniola” Copeia 1965 (4): 436-439.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from S km N Pedernales, Pedernales Province, República Dominicana.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Typhlops syntherus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Typhlops&species=syntherus"
+    },
+    "desc": {
+      "title": "Thomas, R. 1965. A new species of Typhlops from the Barahona Peninsula of Hispaniola. Copeia 1965 (4): 436-439",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

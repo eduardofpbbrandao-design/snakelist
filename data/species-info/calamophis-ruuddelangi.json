@@ -1,0 +1,84 @@
+{
+  "id": "calamophis-ruuddelangi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Murphy, 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "West Papua New Guinea, Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ambuaki in the Tamrau Mountains (~ 0°46'S, 132°57'E) West Papua.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ruuddelangi* honours Ruud de Lang for his work on the herpetofauna of Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 143–145 ventrals; 21–23 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "calamophis-jobiensis",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Brachyorrhos jobiensis*",
+      "*Calamophis jobiensis*",
+      "*Brachyorrhos albus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamophis ruuddelangi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamophis&species=ruuddelangi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "identification",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

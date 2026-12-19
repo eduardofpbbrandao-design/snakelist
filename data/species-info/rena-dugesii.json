@@ -1,0 +1,70 @@
+{
+  "id": "rena-dugesii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Bocourt, 1881)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Sinaloa, Colima, Zacatecas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Bocourt, 1881) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Colima, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *dugesii* honours Alfred Dugès, the father of Mexican herpetology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Catodon dugesis*",
+      "*Stenostoma tenuiculum*",
+      "*Rena tenuicula*",
+      "*Leptotyphlops humilis tenuiculus*",
+      "*Leptotyphlops humilis dugesi*",
+      "*Leptotyphlops humilis dugesii*",
+      "*Leptotyphlops dugesii*",
+      "*Rena humilis dugesii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rena dugesii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rena&species=dugesii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "synophis-calamitus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hillis, 1990",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (Pichincha, Tandayapa).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 223 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hillis (1990): “A new species of xenodontine colubrid snake of the genus Synophis from Ecuador and the phylogeny of the genera Synophis and Emmochliophis” Occasional Papers of the Museum of Natural History (University of Kansas), (135):1-9.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 4 km SE Tandayapa, Pichincha Province, Ecuador, elevation 1890 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Synophis calamitus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Synophis&species=calamitus"
+    },
+    "desc": {
+      "title": "Hillis, D. M. 1990. A new species of xenodontine colubrid snake of the genus Synophis from Ecuador and the phylogeny of the genera Synophis and Emmochliophis. Occasional Papers of the Museum of Natural History (University of Kansas), (135):1-9",
+      "url": "http://www.biodiversitylibrary.org/bibliography/4672"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

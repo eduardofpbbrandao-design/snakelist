@@ -1,0 +1,84 @@
+{
+  "id": "prosymna-ruspolii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1896)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Ethiopia, southern Somalia, Kenya, Tanzania (GRAVLUND 2000,).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 198 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1896) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Magala Umberto I, Ganale Doria.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ruspolii* honours Prince Eugenio Ruspoli (Țigănești, 6 January 1866 – near Burgi, Somalia, 4 December 1893), an Italian explorer and naturalist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Asthenophis ruspolii*",
+      "*Prosymna agrestis*",
+      "*Prosymna ambigua ruspolii*",
+      "*Prosymna ruspolii keniensis*",
+      "*Prosymna ruspolii kiniensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Prosymna ruspolii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Prosymna&species=ruspolii"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

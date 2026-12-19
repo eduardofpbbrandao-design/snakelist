@@ -1,0 +1,65 @@
+{
+  "id": "hypsirhynchus-scalaris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cope, 1862",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Hispaniola (Haiti, Dominican Republic).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Haiti, Tiburon Peninsula.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *scalaris* comes from Latin scalaris, of or belonging to a flight of steps or a ladder, presumably in reference to elements of the dorsal pattern.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hypsirhynchus ferox scalaris*",
+      "*Hypsirhynchus ferox*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hypsirhynchus scalaris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hypsirhynchus&species=scalaris"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

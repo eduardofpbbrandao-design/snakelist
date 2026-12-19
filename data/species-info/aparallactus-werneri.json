@@ -1,0 +1,82 @@
+{
+  "id": "aparallactus-werneri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1895",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Tanzania (Usambara and Uluguru Mts.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1895): “Descriptions of two new snakes from Usambara, German East Africa” Ann. Mag. nat. Hist. (6) 16: 171-173.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Usambara Mts, Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *werneri* honours Professor Dr. Franz Josef Maria Werner (1867-1939), an Austrian explorer, zoologist, and herpetologist who worked at Naturhistorisches Museum Wien.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: 147–160 ventrals; 32–41 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aparallactus werneri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aparallactus&species=werneri"
+    },
+    "desc": {
+      "title": "Boulenger,G.A. 1895. Descriptions of two new snakes from Usambara, German East Africa. Ann. Mag. nat. Hist. (6) 16: 171-173",
+      "url": "https://www.biodiversitylibrary.org/page/25122651"
+    },
+    "wp": {
+      "title": "Aparallactus werneri",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aparallactus_werneri"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

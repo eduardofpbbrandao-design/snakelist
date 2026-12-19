@@ -1,0 +1,60 @@
+{
+  "id": "gerrhopilus-sumatranus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wynn, 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (southeastern Sumatra).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wynn (2021): “A new species of Gerrhopilus (family: Gerrhopilidae), with comments on the taxonomic status of Gerrhopilus ater suturalis (Brongersma)” The Anatomical Record, 304(10): 2243-2248.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Indonesia: Sumatra, 10 km north of Lubuklinggau, 03\u0014 120 S, 102\u0014 500 E.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *sumatranus* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gerrhopilus sumatranus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gerrhopilus&species=sumatranus"
+    },
+    "desc": {
+      "title": "Wynn, A. H. 2021. A new species of Gerrhopilus (family: Gerrhopilidae), with comments on the taxonomic status of Gerrhopilus ater suturalis (Brongersma). The Anatomical Record, 304(10): 2243-2248",
+      "url": "https://doi.org/10.1002/ar.24726"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

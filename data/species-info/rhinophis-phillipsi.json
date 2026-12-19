@@ -1,0 +1,83 @@
+{
+  "id": "rhinophis-phillipsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Nicholls, 1929)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka (Maousakanda estate, Gammaduva, East Matale).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nicholls (1929): “A new species of Earth Snake of the genus Silybura” Spolia Zeylan., Colombo, 15 (2):153-155.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Nicholls, 1929) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‚Meniakanda Group, Gammaduva, in the East Matale Hills, Ceylon.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *phillipsi* honours Major William Watt Addison Phillips (1892-1981), a tea and rubber planter and naturalist in Ceylon (now Sri Lanka).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Silybura phillipsi*",
+      "*Uropeltis phillipsi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis phillipsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=phillipsi"
+    },
+    "desc": {
+      "title": "Nicholls, Lucius 1929. A new species of Earth Snake of the genus Silybura. Spolia Zeylan., Colombo, 15 (2):153-155"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

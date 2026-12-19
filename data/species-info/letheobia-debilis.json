@@ -1,0 +1,98 @@
+{
+  "id": "letheobia-debilis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Joger, 1990)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central African Republic, Republic of South Sudan (RSS).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 450–800 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Lowland rain forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Joger (1990): “The herpetofauna of the Central African Republic, with description of a new species of Rhinotyphlops (Serpentes: Typhlopidae)” in: PETERS & HUTTERER: Vertebrates in the Tropics: 85-102.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Joger, 1990) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Bangui, Central African Republic (04°23’N, 18°33’E, elevation 450 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *debilis* comes from Latin debilis = weak.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhinotyphlops debilis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia debilis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=debilis"
+    },
+    "desc": {
+      "title": "Joger, U. 1990. The herpetofauna of the Central African Republic, with description of a new species of Rhinotyphlops (Serpentes: Typhlopidae). in: PETERS & HUTTERER: Vertebrates in the Tropics: 85-102"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

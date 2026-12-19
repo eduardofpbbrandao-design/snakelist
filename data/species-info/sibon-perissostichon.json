@@ -1,0 +1,97 @@
+{
+  "id": "sibon-perissostichon",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Köhler et al., 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Panama.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "This species is known from a single specimen only.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Köhler et al. (2010): “A new species of Sibon (Squamata: Colubridae) from western Panama” Herpetologica 66 (1): 80-85.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Lost and Found Ecohostel, Reserva Forestal La Fortuna, 8° 40.47’ N, 82° 12.97’ W, 1434 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 15 scale rows at midbody; 186 ventrals; 108 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Sibon perrisostichon*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibon perissostichon",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibon&species=perissostichon"
+    },
+    "desc": {
+      "title": "Köhler, Gunther, Sebastian Lotzkat and Andreas Hertz. 2010. A new species of Sibon (Squamata: Colubridae) from western Panama. Herpetologica 66 (1): 80-85",
+      "url": "http://www.bioone.org/loi/herp"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

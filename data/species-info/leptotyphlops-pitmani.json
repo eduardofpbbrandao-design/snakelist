@@ -1,0 +1,62 @@
+{
+  "id": "leptotyphlops-pitmani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley & Wallach, 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Uganda.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bisu, W Budongo Forest, Bunyoro, Uganda (01°44’N, 31°26’E, 1600 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pitmani* honours Charles Robert Senhouse Pitman (1890–1975), author of ‘A Guide to the Snakes of Uganda’, whose efforts contributed greatly to the accumulation of Ugandan material in the museums in London, Liverpool, Bulawayo and Kampala.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops scutifrons pitmani*",
+      "*Glauconia emini*",
+      "*Leptotyphlops conjuncta*",
+      "*Leptotyphlops conjuncta conjuncta*",
+      "*Leptotyphlops conjunctus conjunctus*",
+      "*Leptotyphlops emini emini*",
+      "*Leptotyphlops conjunctus*",
+      "*Leptotyphlops scutifrons*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptotyphlops pitmani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptotyphlops&species=pitmani"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

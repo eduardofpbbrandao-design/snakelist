@@ -1,0 +1,99 @@
+{
+  "id": "atractaspis-irregularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Reinhardt, 1843)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guinea (Conakry), Liberia, Ivory Coast, Ghana, Togo, Nigeria, Democratic Republic of the Congo (Zaire), Congo (Brazzaville), northern Angola, Ethiopia (Mount Bizen), Eritrea, Kenya, northeastern Tanzania, Uganda, Rwanda, Republic of South Sudan (RSS), Central African Republic, Cameroon, Gambia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Reinhardt, 1843) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Fort Hall, Kenya.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its Wikipedia article, citing published descriptions, gives a total length of up to 56 cm.",
+        "src": [
+          "wp"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: dorsal scales in 25 or 27 rows; 220–257 ventrals; 22–28 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Elaps irregularis*",
+      "*Atractaspis bipostocularis*",
+      "*Atractaspis conradsi*",
+      "*Atractaspis caudalis*",
+      "*Atractaspis babaulti*",
+      "*Atractaspis schoutedeni*",
+      "*Atractaspis irregularis loveridgei*",
+      "*Atractaspis irregularis conradsi*",
+      "*Atractaspis coalescens*",
+      "*Atractaspis irregularis irregularis*",
+      "*Atractaspis irregularis angeli*",
+      "*Atractaspis irregularis bipostocularis*",
+      "*Atractaspis irregularis parkeri*",
+      "*Atractaspis irregularis uelensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractaspis irregularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractaspis&species=irregularis"
+    },
+    "wp": {
+      "title": "Atractaspis irregularis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atractaspis_irregularis"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

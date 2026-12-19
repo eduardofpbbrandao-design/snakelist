@@ -1,0 +1,60 @@
+{
+  "id": "tropidodipsas-papavericola",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Grünwald et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Guerrero).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Grünwald et al. (2021): “Two new species of snail-eating snakes of the genus Tropidodipsas (Serpentes, Dipsadidae) from southern Mexico, with notes on related species” Herpetozoa 34: 233-257.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mexico: Guerrero, 12.5 km S of Puerto del Gallo on road from Nuevo Dehli to Puerto del Gallo, Municipio de Atoyac de Álvarez, 1914 m a.s.l.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *papavericola* comes from papaver + cola, referring to the living among poppy plants (genus Papaver) which are illegally planted throughout the range of this species for the extraction of opium gum.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidodipsas papavericola",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidodipsas&species=papavericola"
+    },
+    "desc": {
+      "title": "Grünwald CI, Toribio-Jiménez S, Montaño-Ruvalcaba C, Franz-Chávez H, Peñaloza-Montaño MA, Barrera-Nava EY, Jones JM, Rodriguez CM, Hughes IM, Strickland JL, Reyes-Velasco J 2021. Two new species of snail-eating snakes of the genus Tropidodipsas (Serpentes, Dipsadidae) from southern Mexico, with notes on related species. Herpetozoa 34: 233-257",
+      "url": "https://doi.org/10.3897/herpetozoa.34.e69176"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

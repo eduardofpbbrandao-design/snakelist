@@ -1,0 +1,82 @@
+{
+  "id": "cubatyphlops-contorhinus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Thomas & Hedges, 2007)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Extreme eastern Cuba.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Thomas & Hedges (2007): “Eleven new species of snakes of the genus Typhlops (Serpentes: Typhlopidae) from Hispaniola and Cuba” Zootaxa 1400: 1-26.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Thomas & Hedges, 2007) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 4.9 km S La Tinta, Guantánamo Province, Cuba, 5 meters elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops contorhinus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cubatyphlops contorhinus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cubatyphlops&species=contorhinus"
+    },
+    "desc": {
+      "title": "THOMAS R. & S.B. HEDGES 2007. Eleven new species of snakes of the genus Typhlops (Serpentes: Typhlopidae) from Hispaniola and Cuba. Zootaxa 1400: 1-26",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

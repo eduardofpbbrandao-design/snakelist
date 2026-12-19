@@ -1,0 +1,76 @@
+{
+  "id": "xenocalamus-transvaalensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Methuen, 1919",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Republic of South Africa (northern Transvaal, Zululand), southern Mozambique, Botswana, Zimbabwe.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Methuen (1919): “Descriptions of a new snake from the Transvaal, together with a new diagnosis and key of the genus Xenocalamus, and of some Batrachia from Madagascar” Proc. Zool. Soc. London 349-355.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from N'Jelele River, Transvaal.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *transvaalensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amblyodipsas transvaalensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xenocalamus transvaalensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xenocalamus&species=transvaalensis"
+    },
+    "desc": {
+      "title": "Methuen, P.A. 1919. Descriptions of a new snake from the Transvaal, together with a new diagnosis and key of the genus Xenocalamus, and of some Batrachia from Madagascar. Proc. Zool. Soc. London 349-355",
+      "url": "https://www.biodiversitylibrary.org/page/31252955"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

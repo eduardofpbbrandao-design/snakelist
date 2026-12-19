@@ -1,0 +1,62 @@
+{
+  "id": "oligodon-saintgironsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "David et al., 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Vietnam (Dong Nai Province), Cambodia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "David et al. (2008): “A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from southern Vietnam and Cambodia” Zootaxa 1939: 19–37.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17–18 scale rows at midbody; 62 ventrals; 28–29 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon saintgironsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=saintgironsi"
+    },
+    "desc": {
+      "title": "David, P.; Vogel, G. & Pauwels, O.S.G. 2008. A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from southern Vietnam and Cambodia. Zootaxa 1939: 19–37",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

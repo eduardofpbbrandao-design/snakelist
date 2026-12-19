@@ -1,0 +1,80 @@
+{
+  "id": "eirenis-barani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schmidtler, 1988",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Turkey (southern Anatolia: Adana), northwestern Syria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Schmidtler (1988): “Eirenis barani n.sp” aus dem mediterranen Süden der Türkei. Salamandra 24 (4): 203-214.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Akdam, 35 km W Kozan (Prov. Adana), ca. 650 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *barani* honours Professor Dr. Ibrahim Baran (b. 1940), Turkish herpetologist, formerly at Dokuz Eylül University, Izmir, Turkey.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Eirenis (Pediophis) barani*",
+      "*Eirenis barani barani*",
+      "*Eirenis (Pediophis) barani barani*",
+      "*Eirenis barani bischofforum*",
+      "*Eirenis (Pediophis) barani bischofforum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eirenis barani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eirenis&species=barani"
+    },
+    "desc": {
+      "title": "Schmidtler, J.F. 1988. Eirenis barani n.sp. aus dem mediterranen Süden der Türkei. Salamandra 24 (4): 203-214",
+      "url": "http://salamandra-journal.com/index.php/home/contents/1988-vol-24/schmidtler-j-f-2"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

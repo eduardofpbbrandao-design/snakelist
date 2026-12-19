@@ -1,0 +1,92 @@
+{
+  "id": "hierophis-cypriensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schätti, 1985)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cyprus.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 869 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Schätti (1985): “Eine neue Zornnatter aus Zypern, Coluber cypriensis n” sp. (Reptilia, Serpentes, Colubridae). Revue Suisse de Zoologie 92 (2): 471-477.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schätti, 1985) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Between Arakapàs and Kalokhorio, Limassol, Cyprus.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *cypriensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber cypriensis*",
+      "*Dolichophis cypriensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hierophis cypriensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hierophis&species=cypriensis"
+    },
+    "desc": {
+      "title": "Schätti B 1985. Eine neue Zornnatter aus Zypern, Coluber cypriensis n. sp. (Reptilia, Serpentes, Colubridae). Revue Suisse de Zoologie 92 (2): 471-477",
+      "url": "http://www.biodiversitylibrary.org/bibliography/8981"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "naming",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "lycophidion-depressirostre",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Laurent, 1968",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Central African Republic, Somalia, Kenya, Tanzania, Uganda, southern Ethiopia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Torit, Sudan (Jumhūriyyat), Republic of South Sudan (RSS).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *depressirostre* comes from Latin depressa, flattened and Latin rostris, beak, snout.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 153–165 ventrals in males; 31–40 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycophidion jacksoni*",
+      "*Lycophidion capense*",
+      "*Lycophidion capense uzungwensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion depressirostre",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=depressirostre"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

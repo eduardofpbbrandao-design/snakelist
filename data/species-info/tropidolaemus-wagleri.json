@@ -1,0 +1,79 @@
+{
+  "id": "tropidolaemus-wagleri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boie, 1827)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Vietnam (uncertain) (Minh Hai and Song Be) (Orlov et al., 2003), southern Thailand (Phang Nga, Pattani, Surat Thani, Nakhon Si Tammarat, Narathiwat, and Yala (Nabhitabhata et al., 2004)., West Malaysia (incl. Pulau Pangkor), Singapore, Indonesia (Sumatra, Bangka, Mentawei Archipelago, Natuna Islands, Nias, and Riau Archipelago).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boie, 1827) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *wagleri* honours Johann Georg Wagler (1800-1832), German physician and zoologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Cophias wagleri*",
+      "*Trigonocephalus wagleri*",
+      "*Trimesurus maculatus*",
+      "*Trimesurus sumatranus*",
+      "*Trigonocephalus sumatranus var*",
+      "*Trigonocephalus formosus*",
+      "*Trimeresurus sumatranus*",
+      "*Tropidolaemus maculatus*",
+      "*Tropidolaemus sumatranus*",
+      "*Trimeresurus wagleri*",
+      "*Trimeresurus subannulatus var*",
+      "*Bothrops wagleri*",
+      "*Lachesis wagleri*",
+      "*Lachesis wagleri var*",
+      "*Trimeresurus wagleri wagleri*",
+      "*Lachesis sumatranus*",
+      "*Trimeresurus (Tropidolaemus) wagleri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidolaemus wagleri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidolaemus&species=wagleri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "candoia-aspera",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1877)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia, New Guinea (West Papua, Batanta, Misool, Waigeu; Biak and Japen islands; Seleo Island; Valise Island; Karkar Island; Umboi Island; islands in the Manus Group (Admiralty Islands); New Britain, Duke of York, New Ireland, and New Hanover in the Bismarck Archipelago).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1877) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Duke of York Island, Bismarck Archipelago.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *aspera* comes from Latin “aspera” = rough.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Erebophis aspera*",
+      "*Erebophis asper*",
+      "*Enygrus asper*",
+      "*Enygrus asper schmidti*",
+      "*Candoia aspera aspera*",
+      "*Candoia aspera schmidti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Candoia aspera",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Candoia&species=aspera"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

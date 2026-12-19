@@ -1,0 +1,67 @@
+{
+  "id": "helicops-nentur",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Costa et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Minas Gerais).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Costa et al. (2016): “A New Species of Helicops (Serpentes: Dipsadidae: Hydropsini) from Southeastern Brazil” Herpetologica 72 (2): 157-166.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from swamp in Fazenda Papa Capim (18.329398uS, 42.092017uW, 260 m above sea level; São José da Safira, state of Minas Gerais, Brazil (all cases, datum 5 WGS84) (for a map see Fig. 5 in Costa et al. 2016).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Helicops nentur",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Helicops&species=nentur"
+    },
+    "desc": {
+      "title": "Costa, Henrique C.; Diego J. Santana, Fernando Leal, Ricardo Koroiva, and Paulo C.A. Garcia 2016. A New Species of Helicops (Serpentes: Dipsadidae: Hydropsini) from Southeastern Brazil. Herpetologica 72 (2): 157-166",
+      "url": "https://doi.org/10.1655/HERPETOLOGICA-D-15-00059"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

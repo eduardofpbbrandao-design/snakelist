@@ -1,0 +1,70 @@
+{
+  "id": "gonyosoma-hainanense",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Peng et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Hainan Province: Diaoluoshan Mountains, Jianfengling Mountains).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Peng et al. (2021): “A new snake species of the genus Gonyosoma Wagler, 1828 (Serpentes: Colubridae) from Hainan Island, China” Zoological Research, 42(4), 487-491.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–15 rows; 216–221 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhynchophis hainanensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gonyosoma hainanense",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gonyosoma&species=hainanense"
+    },
+    "desc": {
+      "title": "Peng, Li-Fang; Yong Zhang, Song Huang, Frank T. Burbrink, Jin-Min Chen, Mian Hou, Yi-Wu Zhu, Hang Yang, Ji-Chao Wang 2021. A new snake species of the genus Gonyosoma Wagler, 1828 (Serpentes: Colubridae) from Hainan Island, China. Zoological Research, 42(4), 487-491",
+      "url": "http://dx.doi.org/10.24272/j.issn.2095-8137.2021.085"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

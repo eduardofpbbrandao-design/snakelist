@@ -1,0 +1,92 @@
+{
+  "id": "tantilla-excelsa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "McCranie & Smith, 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (Atlántida).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 30–700 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "On the ground on coffee farms, Lowland Moist Forest, Premontane Wet Forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "McCranie & Smith (2017): “A Review of the Tantilla taeniata Species Group (Reptilia: Squamata: Colubridae: Colubrinae) in Honduras, with the Description of Three New Species” Herpetologica Dec 2017, Vol. 73, No. 4: 338-348.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lancetilla (15°44’N, 87°27’W), 30 m elevation, department of Atlántida, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 161–178 ventrals in female; 61 subcaudals in female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tantilla taeniata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla excelsa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=excelsa"
+    },
+    "desc": {
+      "title": "McCranie, James R. and Eric N. Smith 2017. A Review of the Tantilla taeniata Species Group (Reptilia: Squamata: Colubridae: Colubrinae) in Honduras, with the Description of Three New Species. Herpetologica Dec 2017, Vol. 73, No. 4: 338-348.",
+      "url": "https://doi.org/10.1655/Herpetologica-D-16-00080.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

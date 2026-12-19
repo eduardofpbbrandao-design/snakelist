@@ -1,0 +1,89 @@
+{
+  "id": "epictia-pauldwyeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wallach, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama (Pacific coast of central Panama: Colon, Panamá, Panamá Oeste).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 0–250 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Wet tropical lowland rainforest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (2016): “Morphological review and taxonomic status of the Epictia phenops species group of Mesoamerica, with description of six new species and discussion of South American Epictia albifrons, E” goudotii, and E. tenella (Serpentes: Leptotyphlopidae: Epictinae). Mesoamerican Herpetology 3 (2): 216-374.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Curundú, Ciudad de Panama, Canal Zone, Provincia de Panamá, Panama, ca. 8°59'08\"N, 79°32'26\"W, elevation 35 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Stenostoma albifrons*",
+      "*Leptotyphlops goudotii*",
+      "*Leptotyphlops goudoti*",
+      "*Leptotyphlops goudotii goudotii*",
+      "*Leptotyphlops goudottii goudottii*",
+      "*Epictia goudotii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Epictia pauldwyeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epictia&species=pauldwyeri"
+    },
+    "desc": {
+      "title": "Wallach, Van. 2016. Morphological review and taxonomic status of the Epictia phenops species group of Mesoamerica, with description of six new species and discussion of South American Epictia albifrons, E. goudotii, and E. tenella (Serpentes: Leptotyphlopidae: Epictinae). Mesoamerican Herpetology 3 (2): 216-374",
+      "url": "http://mesoamericanherpetology.com/index.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

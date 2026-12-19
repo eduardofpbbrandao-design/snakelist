@@ -1,0 +1,73 @@
+{
+  "id": "elapsoidea-guentherii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bocage, 1866",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "W/E/southern Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Angola, Zambia, Zimbabwe, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Luberizi, Kivu, Zaire.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *guentherii* honours Albert Günther (1830-1914), German-born zoologist at the British Museum.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Elapsoidea guntherii*",
+      "*Elapsoidea hessei*",
+      "*Elapsoidea guentheri*",
+      "*Elapechis guentheri*",
+      "*Elapechis hessii*",
+      "*Elapsoidea sundevallii*",
+      "*Elapsoidea sundevallii decosteri*",
+      "*Elapsoidea decosteri scalaris*",
+      "*Elapsoidea loveridgei scalaris*",
+      "*Elapechis guentherii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Elapsoidea guentherii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elapsoidea&species=guentherii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

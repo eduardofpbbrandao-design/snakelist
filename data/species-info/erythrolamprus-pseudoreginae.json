@@ -1,0 +1,70 @@
+{
+  "id": "erythrolamprus-pseudoreginae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Murphy et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Tobago.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Murphy et al. (2019): “A new species of Erythrolamprus from the oceanic island of Tobago (Squamata, Dipsadidae)” ZooKeys 817: 131-157.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Gilpin Trace Trail, 8.5 km NNW Roxborough, St. John, Tobago (~11°16'55\"N; 60°37'12\"W, about 493 m elevation) at 0900 hrs.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 143–154 ventrals; 76–79 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis sp*",
+      "*Liophis reginae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus pseudoreginae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=pseudoreginae"
+    },
+    "desc": {
+      "title": "Murphy JC, Braswell AL, Charles SP, Auguste RJ, Rivas GA, Borzée A, Lehtinen RM, Jowers MJ 2019. A new species of Erythrolamprus from the oceanic island of Tobago (Squamata, Dipsadidae). ZooKeys 817: 131-157",
+      "url": "https://doi.org/10.3897/zookeys.817.30811"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "type"
+  ]
+}

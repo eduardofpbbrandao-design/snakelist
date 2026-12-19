@@ -1,0 +1,76 @@
+{
+  "id": "sibynophis-bistrigatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1868)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (= Burma), India (Nicobar Islands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1868): “Sixth account of new species of snakes in the collection of the British Museum” Ann. Mag. nat. Hist. (4) 1: 413-429.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1868) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bistrigatus* comes from Latin bi- = two, and Latin striga, row or strip of anything + Latin atus, having the nature of, for the black lateral stripes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ablabes bistrigatus*",
+      "*Polyodontophis bistrigatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibynophis bistrigatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibynophis&species=bistrigatus"
+    },
+    "desc": {
+      "title": "Günther, A. 1868. Sixth account of new species of snakes in the collection of the British Museum. Ann. Mag. nat. Hist. (4) 1: 413-429",
+      "url": "https://www.biodiversitylibrary.org/page/27741116"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

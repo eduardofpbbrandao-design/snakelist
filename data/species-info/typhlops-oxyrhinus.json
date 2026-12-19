@@ -1,0 +1,48 @@
+{
+  "id": "typhlops-oxyrhinus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Domínguez & Díaz, 2011",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cuba (Guantánamo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bayate (75°21’47’’N, 20°20’07’’W, 338 m elevation), El Salvador Municipality, Guantánamo Province, Cuba.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *oxyrhinus* comes from Greek oxys = sharply pointed and rhinus = snout, in allusion to head with sharply pointed snout.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Typhlops oxyrhinus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Typhlops&species=oxyrhinus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

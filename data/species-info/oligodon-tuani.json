@@ -1,0 +1,61 @@
+{
+  "id": "oligodon-tuani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Lam Dong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2022): “A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from Langbian Plateau, Vietnam” Zootaxa 5196 (4): 555-566.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tuani* honours Mr. Tuan Minh Nguyen (Lam Dong Province, Vietnam) in recognition for his contributions to the authors including the type series of the new species and many other important samples of reptiles in recent years.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 15 scale rows at midbody; 173–179 ventrals in males; 58 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon tuani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=tuani"
+    },
+    "desc": {
+      "title": "NGUYEN, S. N., VAN LE, M. A. N. H., THI-DIEU-HIEN, V. O., & MURPHY, R. W. 2022. A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from Langbian Plateau, Vietnam. Zootaxa 5196 (4): 555-566",
+      "url": "https://doi.org/10.11646/zootaxa.5196.4.5"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

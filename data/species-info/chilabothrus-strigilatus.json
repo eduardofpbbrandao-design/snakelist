@@ -1,0 +1,88 @@
+{
+  "id": "chilabothrus-strigilatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cope, 1862)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Bahamas.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cope, 1862) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Alligator Cay, Bennett's Harbour, Cat Island, Bahama Islands.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *strigilatus* comes from the Latin strigilis (= scraper) and -atus (= having); the meaning is unknown.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Homalochilus strigilatus*",
+      "*Epicrates versicolor*",
+      "*Epicrates strigilatus*",
+      "*Epicrates striatus strigilatus*",
+      "*Epicrates strigilatus ailurus*",
+      "*Epicrates striatus ailurus*",
+      "*Chilabothrus strigilatus ailurus*",
+      "*Epicrates strigilatus fosteri*",
+      "*Epicrates striatus fosteri*",
+      "*Chilabothrus strigilatus cf*",
+      "*Chilabothrus strigilatus fosteri*",
+      "*Epicrates strigilatus fowleri*",
+      "*Epicrates striatus fowleri*",
+      "*Chilabothrus strigilatus fowleri*",
+      "*Epicrates strigilatus mccraniei*",
+      "*Epicrates striatus mccraniei*",
+      "*Chilabothrus strigilatus mccraniei*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chilabothrus strigilatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chilabothrus&species=strigilatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

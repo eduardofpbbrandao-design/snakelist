@@ -1,0 +1,67 @@
+{
+  "id": "heurnia-ventromaculata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Jong, 1926",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Irian Jaya).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Jong (1926): “Heurnia ventromaculata n.g” n. sp. und Cantoria annulata n. sp., wei neue Schlangen von Neu-Guinea. Zool. Anz. 67: 302-304.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Pionierbivak, Mamberamo River, NW New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Heurnia ventro*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Heurnia ventromaculata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Heurnia&species=ventromaculata"
+    },
+    "desc": {
+      "title": "Jong,J.K. de 1926. Heurnia ventromaculata n.g. n. sp. und Cantoria annulata n. sp., wei neue Schlangen von Neu-Guinea. Zool. Anz. 67: 302-304"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

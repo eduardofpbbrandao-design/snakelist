@@ -1,0 +1,60 @@
+{
+  "id": "typhlops-sylleptor",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Thomas & Hedges, 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Haiti (karst region between Baradères and Pestel in low but hilly, mesic habitat (375–420 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Thomas & Hedges (2007): “Eleven new species of snakes of the genus Typhlops (Serpentes: Typhlopidae) from Hispaniola and Cuba” Zootaxa 1400: 1-26.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 8.0 km WSW Baradères, Dépt. de la Grande Anse, Haiti, 420 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Typhlops sylleptor",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Typhlops&species=sylleptor"
+    },
+    "desc": {
+      "title": "THOMAS R. & S.B. HEDGES 2007. Eleven new species of snakes of the genus Typhlops (Serpentes: Typhlopidae) from Hispaniola and Cuba. Zootaxa 1400: 1-26",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

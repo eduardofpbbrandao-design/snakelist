@@ -1,0 +1,89 @@
+{
+  "id": "dipsas-oreas",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cope, 1868)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador, northern Peru (southern Chimborazo and Guayas Provinces south to Loja Province, south along the western slopes of the Andes to at least the Río Zaña in northern Peru) (CADLE & MYERS 2003, CADLE 2005).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cope, 1868) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from From the elevated valley of Quito.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *oreas* comes from Greek oreos (όρεος), mountain, hill.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptognathus oreas*",
+      "*Leptognathus andrei*",
+      "*Leptognathus andiana*",
+      "*Leptognathus mikani*",
+      "*Sibynomorphus mikanii oreas*",
+      "*Dipsas mikanii oreas*",
+      "*Sibynomorphus andianus*",
+      "*Dipsas oreas elegans*",
+      "*Dipsas oreas ellipsifera*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsas oreas",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=oreas"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

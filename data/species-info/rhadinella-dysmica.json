@@ -1,0 +1,61 @@
+{
+  "id": "rhadinella-dysmica",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Campillo et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Guerrero, Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Campillo et al. (2016): “A new species of Rhadinella (Serpentes: Colubridae) from the Sierra Madre del Sur of Guerrero, Mexico” Zootaxa 4103 (2): 165-173.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near cueva de Tepozonales (17.2853 N, –99.3662 W; 432 m elevation), Cuajilotla, 20 km S Mochitlán, Guerrero, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 172 ventrals; 66 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinella dysmica",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinella&species=dysmica"
+    },
+    "desc": {
+      "title": "CAMPILLO, GUSTAVO; LUIS FERNANDO DÁVILA-GALAVÍZ, OSCAR FLORES-VILLELA, JONATHAN A. CAMPBELL 2016. A new species of Rhadinella (Serpentes: Colubridae) from the Sierra Madre del Sur of Guerrero, Mexico. Zootaxa 4103 (2): 165-173",
+      "url": "http://mapress.com/j/zt/article/view/zootaxa.4103.2.6"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

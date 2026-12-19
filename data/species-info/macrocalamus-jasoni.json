@@ -1,0 +1,77 @@
+{
+  "id": "macrocalamus-jasoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Grandison, 1972",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "West Malaysia (only known from the type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 760 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Grandison (1972): “The Gunong Benom Expedition 1967” 5. Reptiles and amphibians of Gunong Benom with a description of a new species of Macrocalamus. Bull. Br. Mus. nat. Hist. (Zool.), London, 23: 45-101.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from On track below camp 5 at about 5888 ft, Gunong Benom, C. Pahang, W Malaysia = Mt Benom, 1770 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *jasoni* honours John Jason Gathorne-Hardy (b. 1968) whose father was involved with the Gunong Benom expedition (1967) during which the snake holotype was collected.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Macrocalamus jasoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Macrocalamus&species=jasoni"
+    },
+    "desc": {
+      "title": "Grandison, A.G.C. 1972. The Gunong Benom Expedition 1967. 5. Reptiles and amphibians of Gunong Benom with a description of a new species of Macrocalamus. Bull. Br. Mus. nat. Hist. (Zool.), London, 23: 45-101.",
+      "url": "https://www.biodiversitylibrary.org/page/26496875"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

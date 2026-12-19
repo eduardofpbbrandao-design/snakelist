@@ -1,0 +1,73 @@
+{
+  "id": "eirenis-nigrofasciatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Nikolsky, 1907)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "S/western Iran, adjacent northeastern Iraq (Doczenko 1989).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Nikolsky, 1907) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‘Urbs Dizful (Arabistan)’ [around Dezful (32°23′12′′N, 48°23′38′′E), Khuzestan province, south-western Iran.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nigrofasciatus* comes from Latin nigro, black, dark, and Latin fascia = band, girdle, stripe.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Contia persica nigrofasciata*",
+      "*Eirenis persicus nigrofasciatus*",
+      "*Eirenis (Pseudocyclophis) nigrofasciatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eirenis nigrofasciatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eirenis&species=nigrofasciatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

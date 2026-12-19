@@ -1,0 +1,76 @@
+{
+  "id": "chironius-gouveai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Entiauspe-Neto et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Rio Grande do Sul, Santa Catarina, Paraná), Argentina (Misiones along border to Uruguay), northwestern Uruguay.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Entiauspe-Neto et al. (2020): “Taxonomic Revision of Chironius bicarinatus (Wied 1820) (Serpentes: Colubridae), with Description of a New Species” Herpetological Monographs 34 (1): 98–115.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tapes (30°28’46.7’’S; 51°23’46.1’’W), Rio Grande do Sul, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 153–165 ventrals in males; 103–146 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Chironius bicarinatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chironius gouveai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chironius&species=gouveai"
+    },
+    "desc": {
+      "title": "Entiauspe-Neto, Omar Machado; Mariana Lúcio Lyra, Claudia Koch, Fernando Marques Quintela, Arthur Diesel Abegg, Daniel Loebmann 2020. Taxonomic Revision of Chironius bicarinatus (Wied 1820) (Serpentes: Colubridae), with Description of a New Species. Herpetological Monographs 34 (1): 98–115.",
+      "url": "https://doi.org/10.1655/HERPMONOGRAPHS-D-19-00013.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "mehelya-egbensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Dunger, 1966",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Nigeria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 235 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dunger (1966): “A new species of the colubrid genus Mehelya from Nigeria” American Museum Novitates 2268: 1-8.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Egbe, Nigeria (latitude 8˚14'N, longitude 5˚31'E.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *egbensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Gonionotophis egbensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mehelya egbensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mehelya&species=egbensis"
+    },
+    "desc": {
+      "title": "Dunger, G.T. 1966. A new species of the colubrid genus Mehelya from Nigeria. American Museum Novitates 2268: 1-8.",
+      "url": "https://hdl.handle.net/2246/9"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "naming",
+    "size",
+    "type"
+  ]
+}

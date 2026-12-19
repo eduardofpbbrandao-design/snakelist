@@ -1,0 +1,87 @@
+{
+  "id": "tantilla-tecta",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Campbell & Smith, 1997",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Campbell & Smith (1997): “A new species of Tantilla (Serpentes: Colubridae) from northeastern Guatemala” Proc. Biol. Soc. Washington 110 (3): 332-337.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from slope flanking the NE side of Laguna Yaxhá, Petén, Guatemala (17° 03’ 43’’ N, 89° 23’ 12’’ W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tecta* comes from Latin tecta, covered, roofed; hidden, secret; concealed/disguised.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 158–159 ventrals in females; 54 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla tecta",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=tecta"
+    },
+    "desc": {
+      "title": "Campbell,J.A. & Smith,E. N. 1997. A new species of Tantilla (Serpentes: Colubridae) from northeastern Guatemala. Proc. Biol. Soc. Washington 110 (3): 332-337",
+      "url": "http://www.biodiversitylibrary.org/bibliography/3622"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

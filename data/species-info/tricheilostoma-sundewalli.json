@@ -1,0 +1,72 @@
+{
+  "id": "tricheilostoma-sundewalli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Jan, 1862)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ghana, Togo, Central African Republic, Congo (Brazzaville) (uncertain), Cameroon, Equatorial Guinea (Macias Nguema = Bioko = Fernando Po), Nigeria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Jan, 1862) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *sundewalli* honours Dr. Carl Jakob Sundevall (sometimes Sundewall) (1801-1875), a zoologist, ornithologist, and arachnologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Glauconia sundevalli*",
+      "*Leptotyphlops sundevalli*",
+      "*Leptotyphlops sundevalli sundevalli*",
+      "*Leptotyphlops sundewalli*",
+      "*Guinea sundewalli*",
+      "*Tricheilostoma sundewalli gestri*",
+      "*Glauconia gestri*",
+      "*Leptotyphlops gestri*",
+      "*Leptotyphlops sundewalli gestri*",
+      "*Guinea sundewalli gestri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tricheilostoma sundewalli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tricheilostoma&species=sundewalli"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

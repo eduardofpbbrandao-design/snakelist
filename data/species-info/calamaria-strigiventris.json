@@ -1,0 +1,78 @@
+{
+  "id": "calamaria-strigiventris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Poyarkov et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Vietnam (Langbian Plateau: Biduop-Nui Ba NP).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1970–2030 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Poyarkov et al. (2019): “A New Species of the Genus Calamaria Boie, 1827 from the Highlands of the Langbian Plateau, Southern Vietnam (Squamata: Colubridae)” Russ. J. Herpetol. 26 (6): 335-348.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from high-elevation elfin montane evergreen forest on the summit of Bidoup Mt. in Biduop-Nui Ba NP, Da Chais Commune, Lac Duong District, Lam Dong Province, Langbian Plateau, southern Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 13–13–13 rows; 130–183 ventrals; 20–33 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Calamaria strigventris*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria strigiventris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=strigiventris"
+    },
+    "desc": {
+      "title": "Poyarkov, Nikolay A.; Jr., Tan Van Nguyen, Nikolai L. Orlov, Gernot Vogel 2019. A New Species of the Genus Calamaria Boie, 1827 from the Highlands of the Langbian Plateau, Southern Vietnam (Squamata: Colubridae). Russ. J. Herpetol. 26 (6): 335-348",
+      "url": "http://rjh.folium.ru/index.php/rjh/issue/view/101/showToc"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "geophis-bellus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Myers, 2003",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama (Panamá).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 600–800 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Myers (2003): “Rare Snakes—Five New Species from Eastern Panama: Reviews of Northern Atractus and Southern Geophis (Colubridae: Dipsadinae)” American Museum Novitates 3391: 1-47.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near community of Altos de Pacora (east of Cerro Jefe), Province of Panamá, central Panama.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bellus* comes from the Latin adjective meaning ‘‘pretty’’ and ‘‘charming’’, referring to the appearance of this elegant little snake in life.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis bellus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=bellus"
+    },
+    "desc": {
+      "title": "Myers, C.W. 2003. Rare Snakes—Five New Species from Eastern Panama: Reviews of Northern Atractus and Southern Geophis (Colubridae: Dipsadinae). American Museum Novitates 3391: 1-47",
+      "url": "https://digitallibrary.amnh.org/bitstream/handle/2246/2881//v2/dspace/ingest/pdfSource/nov/N3391.pdf?sequence=1&amp;isAllowed=y"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

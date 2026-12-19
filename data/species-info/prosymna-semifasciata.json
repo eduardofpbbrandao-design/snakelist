@@ -1,0 +1,67 @@
+{
+  "id": "prosymna-semifasciata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley, 1995",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley (1995): “A new species of Prosymna Gray (Serpentes: Colubridae) from coastal forest in southeastern Tanzania” Arnoldia Zimbabwe 10 (4): 29-32.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kwamgumi Forest Reserve, Muheza District, Tanga Region, Tanzania (4° 56’ S, 38° 44’ E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *semifasciata* comes from Latin semi-fasciata = half banded, from the distinctive black dorsal crossbars.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Prosymna semifasciata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Prosymna&species=semifasciata"
+    },
+    "desc": {
+      "title": "Broadley, D.G. 1995. A new species of Prosymna Gray (Serpentes: Colubridae) from coastal forest in southeastern Tanzania. Arnoldia Zimbabwe 10 (4): 29-32"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

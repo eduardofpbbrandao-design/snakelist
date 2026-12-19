@@ -1,0 +1,78 @@
+{
+  "id": "lycodon-flavicollis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Mukherjee & Bhupathy, 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Tamil Nadu: Western Ghats, Anaikatti Hills, Telangana, Andhra Pradesh, Karnataka).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Mukherjee & Bhupathy (2007): “A new species of wolf snake (Serpentes: Colubridae: Lycodon) from Anaikatti Hills, Western Ghats, Tamil Nadu, India” Russ. J. Herpetol. 14 (1):21-26.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mangarai village located on the periphery of the Anaikatti Reserve Forest (600 m elevation 11°05 N 76°47 E), Western Ghats, Coimbatore District, Tamil Nadu State, southwestern India.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 440 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 210–224 ventrals; 65–72 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodon flavicollis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=flavicollis"
+    },
+    "desc": {
+      "title": "Mukherjee, Debanik and S. Bhupathy 2007. A new species of wolf snake (Serpentes: Colubridae: Lycodon) from Anaikatti Hills, Western Ghats, Tamil Nadu, India. Russ. J. Herpetol. 14 (1):21-26.",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/issue/view/50/showToc"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

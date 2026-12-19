@@ -1,0 +1,48 @@
+{
+  "id": "echis-megalocephalus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cherlin, 1990",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eritrea (Dahhlah); Indian Ocean Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *megalocephalus* comes from Greek μεγάλος (megalos) = big and Greek kéfale (κεφάλη), head, for the relatively large head.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Echis megalocephalus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Echis&species=megalocephalus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

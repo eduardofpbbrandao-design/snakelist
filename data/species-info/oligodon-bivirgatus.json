@@ -1,0 +1,52 @@
+{
+  "id": "oligodon-bivirgatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Qian et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Hainan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Qian et al. (2021): “A new species of Oligodon H” Boie in Fitzinger, 1826 (Squamata: Colubridae) from Hainan Island, China. Zootaxa 4933 (3): 403-421.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from China, Hainan, Shangxi Nature Reserve (18.834167° N, 110.130833° E), 319 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon bivirgatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=bivirgatus"
+    },
+    "desc": {
+      "title": "QIAN, T., QI, S., SHI, J., LU, Y., JENKINS, R. W., MO, Y., & LI, P. 2021. A new species of Oligodon H. Boie in Fitzinger, 1826 (Squamata: Colubridae) from Hainan Island, China. Zootaxa 4933 (3): 403-421",
+      "url": "https://doi.org/10.11646/zootaxa.4933.3.7"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

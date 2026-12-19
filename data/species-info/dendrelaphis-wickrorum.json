@@ -1,0 +1,51 @@
+{
+  "id": "dendrelaphis-wickrorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Danushka et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Danushka et al. (2020): “A new species of Dendrelaphis Boulenger, 1890 (Reptilia: Colubridae) from the wet zone of Sri Lanka with a redescription of Dendrelaphis bifrenalis (Boulenger, 1890)” Taprobanica 9 (1): 83-102.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Punduloya, 4,000 ft, Ceylon (= Pundaluoya, Sri Lanka, 7 ̊00'47'' N, 80 ̊39'47'' E; alt. 1,060 m a.s.l.), Nuwara Eliya District, Central Province, Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrelaphis wickrorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrelaphis&species=wickrorum"
+    },
+    "desc": {
+      "title": "Danushka, A.D. et al. 2020. A new species of Dendrelaphis Boulenger, 1890 (Reptilia: Colubridae) from the wet zone of Sri Lanka with a redescription of Dendrelaphis bifrenalis (Boulenger, 1890). Taprobanica 9 (1): 83-102",
+      "url": "http://www.taprobanica.org/"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

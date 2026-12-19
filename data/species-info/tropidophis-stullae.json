@@ -1,0 +1,68 @@
+{
+  "id": "tropidophis-stullae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Grant, 1940",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Jamaica (known only from the type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Grant (1940): “Notes on the reptiles and amphibians of Jamaica, with diagnoses of new species and subspecies” In: Jamaica Today. Hazell, Watson, and Viney, London and Aylesbury, p.151-157.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Portland Point, Clarendon Parish, Jamaica.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidophis maculatus stulli*",
+      "*Tropidophis haetianus stullae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidophis stullae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidophis&species=stullae"
+    },
+    "desc": {
+      "title": "Grant C. 1940. Notes on the reptiles and amphibians of Jamaica, with diagnoses of new species and subspecies. In: Jamaica Today. Hazell, Watson, and Viney, London and Aylesbury, p.151-157."
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

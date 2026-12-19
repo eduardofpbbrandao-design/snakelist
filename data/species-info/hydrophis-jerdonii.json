@@ -1,0 +1,88 @@
+{
+  "id": "hydrophis-jerdonii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Gray, 1849)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean (Sri Lanka, India, Myanmar (= Burma), Mergui Archipelago), Coast of Taiwan (China), South China Sea, Bay of Bengal (to Sri Lanka Lanka), Along coasts of western Malaysia to Gulf of Thailand, Gulf of Siam, Indonesia (Borneo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Gray, 1849) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Madras, India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *jerdonii* honours Thomas Claverhill Jerdon (1811-1872), British physician, zoologist, and botanist who became an Assistant Surgeon in the East India Company.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Distira jerdonii*",
+      "*Kerilia jerdonii*",
+      "*Kerilia jerdoni*",
+      "*Kerilia jerdonii siamensis*",
+      "*Hydrophis siamensis*",
+      "*Hydrophis torquatus siamensis*",
+      "*Kerilia jerdoni siamensis*",
+      "*Hydrophis jerdonii siamensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis jerdonii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=jerdonii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

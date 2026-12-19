@@ -1,0 +1,88 @@
+{
+  "id": "montaspis-gilvomaculata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bourquin, 1991",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Republic of South Africa (Natal Drakensberg), Lesotho?.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1870–2860 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 412 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bourquin (1991): “A new genus and species of snake from the Natal Drakensberg, South Africa” Annals Transvaal Mus. 35 (12) 1991: 199-203.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Organ Pipes Pass, near the 'The Camel', Cathedral Peak Forest Reserve, Natal, South Africa, 28˚ 00'35\" S, 29˚11'11\" E; at ca. 2860 m above sea level.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Montaspis gilvomaculata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Montaspis&species=gilvomaculata"
+    },
+    "desc": {
+      "title": "Bourquin, O. 1991. A new genus and species of snake from the Natal Drakensberg, South Africa. Annals Transvaal Mus. 35 (12) 1991: 199-203",
+      "url": "https://journals.co.za/loi/nfi.annalstm"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "habitat",
+    "size",
+    "type"
+  ]
+}

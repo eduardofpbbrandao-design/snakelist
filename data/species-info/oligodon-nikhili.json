@@ -1,0 +1,76 @@
+{
+  "id": "oligodon-nikhili",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Whitaker & Dattatri, 1982",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Whitaker & Dattatri (1982): “A new species of Oligodon from the Palni Hills, south India (Serpentes: Colubridae)” J. Bombay Nat. Hist. Soc. 79 (3): 630-631.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tiger shola, 1500 mts, a few kilometers below Shembaganur on the Kodaikanal ghat road, Palni Hills, Tamil Nadu, South India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nikhili* comes from the three-year old son of R.W., Nikhil, who was left at the roadside to play at \"snake hunting”.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Oligodon nikhilii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon nikhili",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=nikhili"
+    },
+    "desc": {
+      "title": "Whitaker R; Dattatri S 1982. A new species of Oligodon from the Palni Hills, south India (Serpentes: Colubridae). J. Bombay Nat. Hist. Soc. 79 (3): 630-631",
+      "url": "http://www.biodiversitylibrary.org/item/95250"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

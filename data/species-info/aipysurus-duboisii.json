@@ -1,0 +1,80 @@
+{
+  "id": "aipysurus-duboisii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bavay, 1869",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Northern Territory, Queensland, New South Wales, Western Australia), Timor Sea (Indonesia), New Caledonia, Loyalty Islands, Lifou (= Lifu), southern Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lifu (as Lifou), Loyalty Ils, New Caledonia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *duboisii* honours Charles Frederic Dubois (1804-1867), Belgian naturalist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Aipysurus australis*",
+      "*Pelagophis lubricus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aipysurus duboisii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aipysurus&species=duboisii"
+    },
+    "wp": {
+      "title": "Aipysurus duboisii",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aipysurus_duboisii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

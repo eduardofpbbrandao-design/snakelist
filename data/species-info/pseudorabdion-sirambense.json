@@ -1,0 +1,43 @@
+{
+  "id": "pseudorabdion-sirambense",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Doria & Petri, 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Sumatra).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Doria & Petri (2010): “PSEUDORABDION IN THE MUSEUM OF GENOVA WITH DESCRIPTION OF TWO NEW SPECIES FROM SUMATRA AND A REVISED KEY TO THE GENUS” Annali del Museo Civico di storia naturale “G. Doria” 102: 187-201.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudorabdion sirambense",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudorabdion&species=sirambense"
+    },
+    "desc": {
+      "title": "Doria, G. & Petri, M. 2010. PSEUDORABDION IN THE MUSEUM OF GENOVA WITH DESCRIPTION OF TWO NEW SPECIES FROM SUMATRA AND A REVISED KEY TO THE GENUS. Annali del Museo Civico di storia naturale “G. Doria” 102: 187-201"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

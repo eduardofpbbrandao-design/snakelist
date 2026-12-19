@@ -1,0 +1,85 @@
+{
+  "id": "atractus-mariselae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Lancini, 1969",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela (Trujillo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1225 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 325 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Lancini (1969): “Atractus mariselae, una nueva especie de serpiente minadora de los Andes de Venezuela (Serpentes: Colubridae)” Publ. Ocas. Cien. Nat. Caracas Zool. 15: 1-6.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Boconó, Estado Trujillo, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *mariselae* honours Marisela Urosa Zambrano.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus mariselae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=mariselae"
+    },
+    "desc": {
+      "title": "Lancini, A.R. 1969. Atractus mariselae, una nueva especie de serpiente minadora de los Andes de Venezuela (Serpentes: Colubridae). Publ. Ocas. Cien. Nat. Caracas Zool. 15: 1-6"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "size",
+    "type"
+  ]
+}

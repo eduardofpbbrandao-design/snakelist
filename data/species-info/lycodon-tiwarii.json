@@ -1,0 +1,67 @@
+{
+  "id": "lycodon-tiwarii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Biswas & Sanyal, 1965",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Andaman Islands, Nicobar Islands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Biswas & Sanyal (1965): “A new species of wolf-snake of the genus Lycodon Boie (Reptilia: Serpentes: Colubridae) from the Andaman and Nicobar Islands” Proceedings of the Zoological Society of Calcutta 18 (2): 137-141.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tiwarii* honours Dr. Krishna Kant Tiwari, a zoologist and carcinologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycodon tiwari*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodon tiwarii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=tiwarii"
+    },
+    "desc": {
+      "title": "Biswas, S. & SANYAL,D.P. 1965. A new species of wolf-snake of the genus Lycodon Boie (Reptilia: Serpentes: Colubridae) from the Andaman and Nicobar Islands. Proceedings of the Zoological Society of Calcutta 18 (2): 137-141"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

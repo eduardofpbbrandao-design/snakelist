@@ -1,0 +1,68 @@
+{
+  "id": "tantilla-tjiasmantoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Koch & Venegas, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Libertad).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Koch & Venegas (2016): “A large and unusually colored new snake species of the genus Tantilla (Squamata; Colubridae) from the” PeerJ 4:e2767; DOI 10.7717/peerj.2767.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Pías, Province Pataz, Department of La Libertad, Peru (07°53′56.6′′S, 77°34′43.8′′W, 1,726 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 513 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla tjiasmantoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=tjiasmantoi"
+    },
+    "desc": {
+      "title": "Koch, C. and Venegas, P. 2016. A large and unusually colored new snake species of the genus Tantilla (Squamata; Colubridae) from the. PeerJ 4:e2767; DOI 10.7717/peerj.2767",
+      "url": "https://peerj.com/articles/2767/"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

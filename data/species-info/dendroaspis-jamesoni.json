@@ -1,0 +1,103 @@
+{
+  "id": "dendroaspis-jamesoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Traill, 1843)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ghana, Togo, Nigeria, Cameroon, Guinea (DOUCET 1963), Gabon, Principé (Gulf of Guinea), Benin, Central African Republic, Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Kenya, Uganda, Rwanda, Burundi, Equatorial Guinea, Angola, Republic of South Sudan (RSS), Zambia, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Traill (1843): “Description of the Elaps jamesoni, a new species of serpent from Demerara” Edinburgh new. phil. J., 34 (67): 53-55.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Traill, 1843) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kaimosi Forest, near the Friends’ Africa Mission, kakamega district, Nyanza Province, Kenya Colony.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *jamesoni* honours Professor Robert Jameson (1774-1854), British mineralogist, geologist, and naturalist and later Regius Professor of Natural History, Edinburgh University (1804-1854).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Elaps jamesoni*",
+      "*Dendraspis angusticeps*",
+      "*Dendraphis jamesoni*",
+      "*Dendraspis welwitschii*",
+      "*Dinophis fasciolatus*",
+      "*Dendraspis jamesonii*",
+      "*Dendraspis neglectus*",
+      "*Dendroaspis jamesoni jamesoni*",
+      "*Dendroaspis jamesoni kaimosae*",
+      "*Dendroaspis jamesonii jamesonii*",
+      "*Dendroaspis jamesonii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendroaspis jamesoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendroaspis&species=jamesoni"
+    },
+    "desc": {
+      "title": "Traill, T.S. 1843. Description of the Elaps jamesoni, a new species of serpent from Demerara. Edinburgh new. phil. J., 34 (67): 53-55",
+      "url": "http://biodiversitylibrary.org/page/15031202"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

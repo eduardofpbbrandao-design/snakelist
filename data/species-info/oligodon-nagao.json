@@ -1,0 +1,68 @@
+{
+  "id": "oligodon-nagao",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "David et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Vietnam (Cao Bang, Ninh Binh), Laos (Khammouane), southwestern China (Guangxi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "David et al. (2012): “A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from northern Vietnam, southern China and central Laos” Zootaxa 3498: 45–62.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Huu Lien forest, Huu Lung District, Lang Son Province, Vietnam, at elevation of about 300 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nagao* comes from the Nagao Natural Environment Foundation, Japan, for the support of natural sciences research and conservation in developing countries in Asia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon nagao",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=nagao"
+    },
+    "desc": {
+      "title": "DAVID, PATRICK; TRUONG QUANG NGUYEN, TAO THIEN NGUYEN, KE JIANG, TIANBO CHEN, ALEXANDRE TEYNIÉ & THOMAS ZIEGLER 2012. A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from northern Vietnam, southern China and central Laos. Zootaxa 3498: 45–62",
+      "url": "http://www.mapress.com/zootaxa/2012/f/z03498p062f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

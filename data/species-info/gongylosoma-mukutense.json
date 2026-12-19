@@ -1,0 +1,68 @@
+{
+  "id": "gongylosoma-mukutense",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Grismer et al., 2003",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Malaysia (Pulau Tioman).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Grismer et al. (2003): “A NEW SPECIES OF GONGYLOSOMA (SQUAMATA: COLUBRIDAE) FROM PULAU TIOMAN, WEST MALAYSIA” Herpetologica 59 (4): 565-572.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from coast 0.5 km south of Kampung Mukut on the trail to Sungai Raya, Pulau Tioman (02° 43-54’ N, 104° 07-3.5’ E), Pahang, West Malaysia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *mukutense* comes from the small village of Mukut which constitutes the type locality.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gongylosoma mukutense",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gongylosoma&species=mukutense"
+    },
+    "desc": {
+      "title": "Grismer, L.L.; Indraneil Das, and Tzi Ming Leong 2003. A NEW SPECIES OF GONGYLOSOMA (SQUAMATA: COLUBRIDAE) FROM PULAU TIOMAN, WEST MALAYSIA. Herpetologica 59 (4): 565-572",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

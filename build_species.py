@@ -322,6 +322,7 @@ def hab_kind(h):
 APP = [""]
 MODELS = {}       # "Explore in 3D": each species' model profile (species/3d/models.json), for its JSON-LD
 THIN_PAGES = set()  # species pages kept out of search (see "thin" in pages())
+THIN_IDS = []  # D19-THIN: their card ids (written to $SL_THIN_OUT for tools/species_accounts.py)
 PAGE_LASTMOD = {} # species page URL -> the day its content last changed (data/page-dates.json), for sitemap.xml
 PAGE_GONE = set()  # seo-p19: the species pages of extinct / fossil snakes (build-site.py lists them in sitemap-extinct.xml)
 CITIES = {}
@@ -2389,8 +2390,12 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # no fossil-record source) is only SnakeList's checklist data in a template. It stays a page (the app and the lists link
         # to it) but is kept out of search results and the sitemap ("noindex,follow"), and tools/add_adsense.py shows no ads on it.
         # It becomes indexable by itself once it gets a photo or a reviewed account.
-        thin = not info and (not photo if not c["fossil"] else not (PB or FI.get("sources")))
-        if thin: THIN_PAGES.add(page_name(c)); HAB_STATS["noindex_thin_pages"] += 1
+        # D19-THIN: an account written by tools/species_accounts.py counts only when it is "ready" (enough sourced,
+        # species-specific sections - see docs/quality/thinpages-p19.md); hand-reviewed accounts (no "generator") always count.
+        # SL_THIN_IGNORE_GEN=1 (used by that tool) ignores generated accounts, so it can list every candidate again.
+        info_ok = bool(info) and (not info.get("generator") or (info.get("ready") and not os.environ.get("SL_THIN_IGNORE_GEN")))
+        thin = not info_ok and (not photo if not c["fossil"] else not (PB or FI.get("sources")))
+        if thin: THIN_PAGES.add(page_name(c)); HAB_STATS["noindex_thin_pages"] += 1; THIN_IDS.append(c["id"])  # D19-THIN
         # the hero card: what kind of snake it is at a glance, and its family and genus
         hero_badges = ""
         if not c["fossil"]:
@@ -2583,6 +2588,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         site_head=site_header("../", "species"), site_foot=site_footer("../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it.")))
     credits_page(cards, esc)
     reg_urls = build_regions.build(cards, by_id, INFO, invasive, iso, harm)
+    if os.environ.get("SL_THIN_OUT"):  # D19-THIN
+        with open(os.environ["SL_THIN_OUT"], "w") as fh: json.dump(sorted(set(THIN_IDS)), fh)
     out = [SITE + "species/"] + [SITE + "species/" + page_name(c) for c in links if page_name(c) not in THIN_PAGES] + hubs(cards, esc, img_of, invasive) + reg_urls + [SITE + "species/photo-credits.html"]
     # v6.20 content audit: what this build changed or found, for tools/species-content-audit.md
     with open("data/content-audit.json", "w", encoding="utf-8") as fh: json.dump(dict(sorted(HAB_STATS.items())), fh, indent=1)

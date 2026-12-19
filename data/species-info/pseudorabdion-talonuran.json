@@ -1,0 +1,85 @@
+{
+  "id": "pseudorabdion-talonuran",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Brown et al., 1999",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Panay).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Brown et al. (1999): “Description of a new species of Pseudorabdion (Serpentes: Colubridae) from Panay Island, Philippines with a revised key to the genus” Asiatic Herpetological Research 8: 07-12.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Western foothills of Mt. Madja-as (11°23’N, 122°09’ E, elev. 1500 m), Barangay Allojipan, Municipality of Culasi, Antique Province, Panay Island, Philippines.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *talonuran* comes from the words “talon” (= forest) and “uran” (= rain) in the Philippine dialect Caray-a, in reference to the high elevation rain forest habitat where the new species was collected on Mt. Madja-as.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 139–146 ventrals; 36–39 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Pseudorabdion cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudorabdion talonuran",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudorabdion&species=talonuran"
+    },
+    "desc": {
+      "title": "Brown, Rafe M.; Leviton,A.E. & Sison,R.V. 1999. Description of a new species of Pseudorabdion (Serpentes: Colubridae) from Panay Island, Philippines with a revised key to the genus. Asiatic Herpetological Research 8: 07-12",
+      "url": "http://biodiversitylibrary.org/bibliography/2804#/summary"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

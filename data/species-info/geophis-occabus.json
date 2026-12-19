@@ -1,0 +1,67 @@
+{
+  "id": "geophis-occabus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pavón-Vázquez et al., 2011",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Guerrero: western Sierra Madre del Sur).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pavón-Vázquez et al. (2011): “A New Species of the Geophis sieboldi Group (Squamata: Colubridae) Exhibiting Color Pattern Polymorphism from Guerrero, Mexico” Herpetologica 67 (3): 332-343.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from El Molote, municipality of Atoyac de Álvarez, Guerrero, Mexico (17°25’14.4’’N, 100°10’15.7’’W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis occabus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=occabus"
+    },
+    "desc": {
+      "title": "Pavón-Vázquez, Carlos J.; Uri O. García-Vázquez, Jean C. Blancas-Hernández, and Adrián Nieto-Montes de Oca 2011. A New Species of the Geophis sieboldi Group (Squamata: Colubridae) Exhibiting Color Pattern Polymorphism from Guerrero, Mexico. Herpetologica 67 (3): 332-343",
+      "url": "http://www.bioone.org/doi/abs/10.1655/HERPETOLOGICA-D-11-00003.1"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

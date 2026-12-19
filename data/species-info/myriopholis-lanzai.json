@@ -1,0 +1,92 @@
+{
+  "id": "myriopholis-lanzai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Libya (Ghat Oasis), Chad.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley et al. (2014): “A NEW SPECIES OF Myriopholis FROM GHAT OASIS, SOUTH-WESTERN LIBYA (SQUAMATA: LEPTOTYPHLOPIDAE)” Arnoldia Zimbabwe 10 (30): 351-359.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ghat Oasis, south-west Fezzan, Libya (24°59'N: 10° 11E) at 700m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a female.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lanzai* honours Benedetto Lanza (1924-2016), herpetologist at the University of Florence.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "myriopholis-cairi",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    },
+    {
+      "id": "myriopholis-algeriensis",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops macrorhynchus*",
+      "*Leptotyphlops macrorhynchus macrorhynchus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myriopholis lanzai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myriopholis&species=lanzai"
+    },
+    "desc": {
+      "title": "Broadley, D.G., Wade, E. & Wallach, V. 2014. A NEW SPECIES OF Myriopholis FROM GHAT OASIS, SOUTH-WESTERN LIBYA (SQUAMATA: LEPTOTYPHLOPIDAE). Arnoldia Zimbabwe 10 (30): 351-359"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

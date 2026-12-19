@@ -1,0 +1,61 @@
+{
+  "id": "plagiopholis-yangi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Malipo County, Wenshan Prefecture, Yunnan), probably northern Vietnam (Ha Giang Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2026): “A new species of Plagiopholis Boulenger, 1893 (Serpentes, Pseudoxenodontinae) from southeastern Yunnan, China” Evolutionary Systematics, 10, 85-92.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Xiajinchang Township, Malipo County, Wenshan Prefecture, Yunnan Province, China (23°13'24\"N, 104°48'11\"E; 1,450 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 116 ventrals in male; 32 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Plagiopholis yangi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Plagiopholis&species=yangi"
+    },
+    "desc": {
+      "title": "Liu, S., Hou, M., & Rao, D. 2026. A new species of Plagiopholis Boulenger, 1893 (Serpentes, Pseudoxenodontinae) from southeastern Yunnan, China. Evolutionary Systematics, 10, 85-92",
+      "url": "http://dx.doi.org/10.3897/evolsyst.10.188735"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

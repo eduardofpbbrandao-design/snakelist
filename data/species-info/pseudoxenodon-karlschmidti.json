@@ -1,0 +1,69 @@
+{
+  "id": "pseudoxenodon-karlschmidti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pope, 1928",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern China (Fujian, Guangdong, Guangxi, Guizhou, Hainan), northern Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from China, Fukien, Ch'unganhsien.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *karlschmidti* honours Karl Patterson Schmidt (1890-1957), American herpetologist who worked at the American Museum of Natural History in New York and later at the Field Museum of Natural History in Chicago.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Pseudoxenodon karlschmidti karlschmidti*",
+      "*Pseudoxenodon karlschmidti popei*",
+      "*Pseudoxenodon popei*",
+      "*Pseudoxenodon karlschmidti sinii*",
+      "*Pseudoxenodon sinii*",
+      "*Pseudoxenodon angusticeps sikiangensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudoxenodon karlschmidti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudoxenodon&species=karlschmidti"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

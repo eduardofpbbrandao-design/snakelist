@@ -1,0 +1,80 @@
+{
+  "id": "lycodon-semicarinatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cope, 1860)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Japan (Okinawa shima, Amami-oshima).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cope (1860): “Catalogue of the Colubridae in the Museum of the Academy of Natural Sciences of Philadelphia, with notes and descriptions of new species” Part II. Proc. Acad. Nat. Sci. Philadelphia 12: 241-266.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cope, 1860) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *semicarinatus* comes from Latin semi = half + Latin carinata, keeled, ridged.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Eumesodon semicarinatus*",
+      "*Dinodon semicarinatus*",
+      "*Lepidocephalus fasciatus*",
+      "*Dinodon semicarinatum*",
+      "*Dinodon japonicus*",
+      "*Lycodon semicarinatum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodon semicarinatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=semicarinatus"
+    },
+    "desc": {
+      "title": "Cope, E.D. 1860. Catalogue of the Colubridae in the Museum of the Academy of Natural Sciences of Philadelphia, with notes and descriptions of new species. Part II. Proc. Acad. Nat. Sci. Philadelphia 12: 241-266",
+      "url": "http://www.biodiversitylibrary.org/page/1801698"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

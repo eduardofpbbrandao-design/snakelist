@@ -1,0 +1,80 @@
+{
+  "id": "psammophis-praeornatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schlegel, 1837)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Senegal, Guinea-Bissau, Mali, Burkina Faso, Ivory Coast, Ghana, Togo, Benin, southern Niger, Nigeria, Cameroon, Central African Republic, Sudan (Jumhūriyyat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 236 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schlegel, 1837) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Walo, Senegal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dendrophis praeornatus*",
+      "*Philodendros praeornata*",
+      "*Oxyrhopus praeornatus*",
+      "*Chrysopelea praeornata*",
+      "*Dromophis praeornatus*",
+      "*Dromophis praeornatus praeornatus*",
+      "*Psammophis praeornatus gribinguiensis*",
+      "*Dromophis praeornatus var*",
+      "*Dromophis praeornatus gribinguiensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis praeornatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=praeornatus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

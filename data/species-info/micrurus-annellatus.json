@@ -1,0 +1,67 @@
+{
+  "id": "micrurus-annellatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Peters, 1871",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Peru, western Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Peru, Puno, about 10 km. north of Santo Domingo Mine, Camp 4; elevation about 2,000 meters.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Micrurus annellatus annellatus*",
+      "*Elaps annellatus*",
+      "*Micrurus annellatus montanus*",
+      "*Micrurus annelatus*",
+      "*Micrurus annellatus balzanii*",
+      "*Elaps balzanii*",
+      "*Elaps regularis*",
+      "*Micrurus balzanii*",
+      "*Micrurus balzani*",
+      "*Micrurus annellatus balzani*",
+      "*Micrurus annellatus bolivianus*",
+      "*Micrurus bolivianus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus annellatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=annellatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

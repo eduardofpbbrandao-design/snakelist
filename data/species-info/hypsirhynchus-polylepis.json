@@ -1,0 +1,78 @@
+{
+  "id": "hypsirhynchus-polylepis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Buden, 1966)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Jamaica.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Buden (1966): “An evaluation of Jamaican Dromicus (Serpentes, Colubridae) with the description of a new species” Breviora (238): 1-10.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Buden, 1966) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Port Antonio, Portland Parish, Jamaica.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dromicus polylepis*",
+      "*Darlingtonia polylepis*",
+      "*Arrhyton polylepis*",
+      "*Schwartzophis polylepis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hypsirhynchus polylepis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hypsirhynchus&species=polylepis"
+    },
+    "desc": {
+      "title": "Buden, D. W. 1966. An evaluation of Jamaican Dromicus (Serpentes, Colubridae) with the description of a new species. Breviora (238): 1-10",
+      "url": "http://www.mcz.harvard.edu/Publications/search_pubs.html?publication=Breviora"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "siphlophis-ayauma",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Sheehy Iii et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sheehy Iii et al. (2014): “A New Species of Siphlophis (Serpentes: Dipsadidae: Xenodontinae) from the Eastern Andean Slopes of Ecuador” South American J. Herp. 9 (1): 30-45.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from El Topo, Cantón Baños, Provincia de Tungurahua, Ecuador, 1594 m elevation (1.355715°S, 78.21052°W).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 930 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 190–200 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Siphlophis ayauma",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Siphlophis&species=ayauma"
+    },
+    "desc": {
+      "title": "Sheehy, Coleman M.; Mario H. Yánez-Muñoz, Jorge H. Valencia, and Eric N. Smith 2014. A New Species of Siphlophis (Serpentes: Dipsadidae: Xenodontinae) from the Eastern Andean Slopes of Ecuador. South American J. Herp. 9 (1): 30-45.",
+      "url": "http://www.bioone.org/doi/abs/10.2994/SAJH-D-12-00031.1?ai=vq&amp;ui=29q2&amp;af=H"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "habitat",
+    "identification",
+    "size",
+    "type"
+  ]
+}

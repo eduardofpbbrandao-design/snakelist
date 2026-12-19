@@ -1,0 +1,82 @@
+{
+  "id": "kualatahan-pahangensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Tweedie, 1946)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "West Malaysia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Tweedie (1946): “A new snake from the Malay Peninsula” Ann. Mag. nat. Hist. (11) 13 (98): 142-144.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Tweedie, 1946) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kuala Ta-han, Tembeling River, in the state of Pahang elevation ca. 150–300 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pahangensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Enhydris pahangensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Kualatahan pahangensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Kualatahan&species=pahangensis"
+    },
+    "desc": {
+      "title": "Tweedie, M.W. F. 1946. A new snake from the Malay Peninsula. Ann. Mag. nat. Hist. (11) 13 (98): 142-144.",
+      "url": "https://doi.org/10.1080/00222934608654536"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

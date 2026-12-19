@@ -1,0 +1,78 @@
+{
+  "id": "atractus-altagratiae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Passos & Fernandes, 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Brazil (central Amazon).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Passos & Fernandes (2008): “A new species of the colubrid snake genus Atractus (Reptilia: Serpentes) from the central Amazon of Brazil” Zootaxa 1849: 59–66.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from upper Cururú River (07°12’S, 58°04’W; ca. 44 m elevation), tributary of Teles Pires River, Municipality of Itaituba, State of Pará, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of 240 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 139 ventrals; 27 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus altagratiae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=altagratiae"
+    },
+    "desc": {
+      "title": "Passos, P. & Fernandes, R. 2008. A new species of the colubrid snake genus Atractus (Reptilia: Serpentes) from the central Amazon of Brazil. Zootaxa 1849: 59–66",
+      "url": "https://www.academia.edu/12699893/"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

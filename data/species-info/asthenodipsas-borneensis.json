@@ -1,0 +1,101 @@
+{
+  "id": "asthenodipsas-borneensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Quah et al., 2020",
+  "facts": {
+    "diet": {
+      "text": "Snails",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "East Malaysia (Borneo: Sabah).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Snails.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Quah et al. (2020): “A taxonomic revision of Asthenodipsas malaccana Peters, 1864 (Squamata: Pareidae) with a description of a new species from Borneo” Zootaxa 4729 (1): 1-24.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mendolong camp watershed, Sipitang District, Sabah, East Malaysia (4°54’N 115°45’E, 748 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 441 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 166–179 ventrals; 35–48 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Asthenodipsas malaccanus*",
+      "*Amblycephalus malaccanus*",
+      "*Internatus malaccanus*",
+      "*Pareas malaccanus*",
+      "*Pareas carinatus*",
+      "*Asthenodipsas (Asthenodipsas) borneensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Asthenodipsas borneensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Asthenodipsas&species=borneensis"
+    },
+    "desc": {
+      "title": "QUAH, EVAN S.H.; L. LEE GRISMER, KELVIN K.P. LIM, M.S. SHAHRUL ANUAR, KIN ONN CHAN 2020. A taxonomic revision of Asthenodipsas malaccana Peters, 1864 (Squamata: Pareidae) with a description of a new species from Borneo. Zootaxa 4729 (1): 1-24",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4729.1.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "diet",
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

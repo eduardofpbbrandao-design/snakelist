@@ -1,0 +1,68 @@
+{
+  "id": "cryophis-hallbergi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bogert & Duellman, 1963",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bogert & Duellman (1963): “A new genus and species of colubrid snake from the Mexican state of Oaxaca” American Museum Novitates (2162): 1-15.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 6 km south of Campamento Vista Hermosa, 1865 m,.., Ixtlán, Oaxaca.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hallbergi* honours Professor Dr. Thomas Boone Hallberg (b. 1923), an American botanist who has lived for over 50 years in Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cryophis hallbergi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cryophis&species=hallbergi"
+    },
+    "desc": {
+      "title": "Bogert, Charles M.; Duellman, William E. 1963. A new genus and species of colubrid snake from the Mexican state of Oaxaca. American Museum Novitates (2162): 1-15",
+      "url": "https://hdl.handle.net/2246/9"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "letheobia-swahilica",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Broadley & Wallach, 2007)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Kenya, northern Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Coastal forest and environs.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley & Wallach (2007): “A review of East and Central African species of Letheobia Cope, revived from the synonymy of Rhinotyphlops Fitzinger, with descriptions of five new species (Serpentes: Typhlopidae)” Zootaxa 1515: 31–68.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Broadley & Wallach, 2007) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from from old village of Ngatana, ca. one mile northwest from new village of Wema, in the lower Tana River, Coast Region, Kenya (02°30’S, 40°15’E, elevation 50 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *swahilica* comes from the Swahili people of the coastal strip opposite Zanzibar Island.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops pallidus*",
+      "*Rhinotyphlops pallidus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia swahilica",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=swahilica"
+    },
+    "desc": {
+      "title": "Broadley, Donald G. & Wallach, V. 2007. A review of East and Central African species of Letheobia Cope, revived from the synonymy of Rhinotyphlops Fitzinger, with descriptions of five new species (Serpentes: Typhlopidae). Zootaxa 1515: 31–68",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

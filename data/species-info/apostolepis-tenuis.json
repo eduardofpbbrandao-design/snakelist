@@ -1,0 +1,76 @@
+{
+  "id": "apostolepis-tenuis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ruthven, 1927",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Bolivia (Beni), Brazil (França et al. 2020).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ruthven (1927): “Description of an apparently new species of Apostolepis from Bolivia” Occasional Papers of the Museum of Zoology, University of Michigan (188): 1-2.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Buena Vista, Santa Cruz, Bolivia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tenuis* comes from Latin tenuis = slender.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Apostolepis ambiniger*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Apostolepis tenuis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Apostolepis&species=tenuis"
+    },
+    "desc": {
+      "title": "Ruthven, Alexander G. 1927. Description of an apparently new species of Apostolepis from Bolivia. Occasional Papers of the Museum of Zoology, University of Michigan (188): 1-2",
+      "url": "https://deepblue.lib.umich.edu/handle/2027.42/49534"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

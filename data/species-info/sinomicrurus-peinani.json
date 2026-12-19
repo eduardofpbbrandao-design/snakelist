@@ -1,0 +1,61 @@
+{
+  "id": "sinomicrurus-peinani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Guangxi), Vietnam (Cao Bằng and Vinh Phuc).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2020): “A New Species of the Genus Sinomicrurus (Serpentes: Elapidae) From China and Vietnam” Zool Res 41 (2): 194-198.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cangwu County (N23.65°, E111.56°), Guangxi, China, elevation of ~30 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 209–220 ventrals in males; 28–32 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sinomicrurus peinani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sinomicrurus&species=peinani"
+    },
+    "desc": {
+      "title": "Liu, Qin; Jiao-Wen Yan, Shao-Bing Hou, Ping Wang, Sang Ngoc Nguyen, Robert W Murphy, Jing Che, Peng Guo 2020. A New Species of the Genus Sinomicrurus (Serpentes: Elapidae) From China and Vietnam. Zool Res 41 (2): 194-198",
+      "url": "http://dx.doi.org/10.24272/j.issn.2095-8137.2020.023"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

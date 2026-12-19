@@ -1,0 +1,49 @@
+{
+  "id": "homalopsis-hardwickii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gray, 1842",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern India (uncertain).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *hardwickii* honours Major-General Thomas Hardwicke (1756-1835) who served in the Bengal army of the Honourable East India Company.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 39 scale rows at midbody; 159 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Homalopsis hardwickii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Homalopsis&species=hardwickii"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

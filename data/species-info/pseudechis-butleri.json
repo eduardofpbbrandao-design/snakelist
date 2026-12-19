@@ -1,0 +1,68 @@
+{
+  "id": "pseudechis-butleri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith, 1982",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Western Australia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Smith (1982): “Variation in Pseudechis australis (Serpentes: Elapidae) in Western Australia and description of a new species of Pseudechis” Rec. West. Austr. Mus. 10 (1): 35-45.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 19 km SE of Yalgoo, Western Australia, in 28˚29'S, 116˚49'E.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *butleri* honours Dr. William Henry \"Harry\" Butler (b. 1930) who trained as a teacher but worked as a consultant and collector (1963), undertaking a major study of Western Australian fauna.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudechis butleri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudechis&species=butleri"
+    },
+    "desc": {
+      "title": "Smith L A 1982. Variation in Pseudechis australis (Serpentes: Elapidae) in Western Australia and description of a new species of Pseudechis. Rec. West. Austr. Mus. 10 (1): 35-45",
+      "url": "http://www.museum.wa.gov.au/research/records-supplements/#records"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

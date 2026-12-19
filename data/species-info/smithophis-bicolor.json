@@ -1,0 +1,68 @@
+{
+  "id": "smithophis-bicolor",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Blyth, 1855)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Mizoram, Meghalaya; Arunachal Pradesh, Maharashtra), northern Myanmar (= Burma), China (western Yunnan), Bangladesh, Bhutan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Blyth, 1855) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Asám (= Assam), India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bicolor* comes from Latin bicolor, of two colors, presumably named after the two predominant colors in the species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Calamaria bicolor*",
+      "*Ablabes bicolor*",
+      "*Grotea bicolor*",
+      "*Pseudocyclophis bicolor*",
+      "*Rhabdops bicolor*",
+      "*Rhabdhops bicolor*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Smithophis bicolor",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Smithophis&species=bicolor"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

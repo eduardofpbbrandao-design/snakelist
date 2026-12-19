@@ -1,0 +1,67 @@
+{
+  "id": "enulius-oligostichus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith et al., 1967",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Nayarit, Jalisco, Sinaloa).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Smith et al. (1967): “A new snake of the genus Enulius from Mexico” Nat. Hist. Misc. Chicago Acad. Sci., 186: 1-4.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mexico: Rt. 54, between San Blas and Rt. 15, Nayarit.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *oligostichus* comes from the Greek words oligos, meaning few, and stichos, a row of things (fide Jaeger's Source Book of Biological Names and Terms), applied in reference to the reduced number of scalerows characteristic of the species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Enulius oligostichus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Enulius&species=oligostichus"
+    },
+    "desc": {
+      "title": "Smith, H.M.; Arndt, R.G. & Sherbrook, W.C. 1967. A new snake of the genus Enulius from Mexico. Nat. Hist. Misc. Chicago Acad. Sci., 186: 1-4"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "dendrophidion-atlantica",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Freire et al., 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Brazil (Alagoas, Pernambuco, Paraiba, Ceará).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Freire et al. (2010): “A new species of Dendrophidion (Serpentes: Colubridae) from the Atlantic Rain Forest of Northeastern Brazil” Zootaxa 2719: 62–68.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mata do Engenho Coimbra (08°59’S, 35°53’W; 526 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 154–163 ventrals; 140–160 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrophidion atlantica",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrophidion&species=atlantica"
+    },
+    "desc": {
+      "title": "FREIRE, ELIZA MARIA XAVIER; ULISSES CARAMASCHI & UBIRATAN GONÇALVES 2010. A new species of Dendrophidion (Serpentes: Colubridae) from the Atlantic Rain Forest of Northeastern Brazil. Zootaxa 2719: 62–68",
+      "url": "http://www.mapress.com/zootaxa/2010/f/z02719p068f.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

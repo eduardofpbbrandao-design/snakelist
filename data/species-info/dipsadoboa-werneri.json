@@ -1,0 +1,106 @@
+{
+  "id": "dipsadoboa-werneri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1897)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Tanzania (Usambara Mountains).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1897): “Description of a new snake from Usambara, German East Africa” Ann. Mag. nat. Hist. (6) 19: 281.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1897) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Usambara Mountains, Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *werneri* honours Professor Dr. Franz Josef Maria Werner (1867-1939), an Austrian explorer, zoologist, and herpetologist who worked at Naturhistorisches Museum Wien.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–13 rows; 221–229 ventrals; 102–111 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptodira werneri*",
+      "*Dipsas obtusa*",
+      "*Dipsadomorphus reticulatus*",
+      "*Crotaphopeltis werneri*",
+      "*Crotaphopeltis werneri werneri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsadoboa werneri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsadoboa&species=werneri"
+    },
+    "desc": {
+      "title": "Boulenger, G. A. 1897. Description of a new snake from Usambara, German East Africa. Ann. Mag. nat. Hist. (6) 19: 281",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

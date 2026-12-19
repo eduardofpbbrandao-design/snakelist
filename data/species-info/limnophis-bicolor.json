@@ -1,0 +1,86 @@
+{
+  "id": "limnophis-bicolor",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1865",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Angola, southern Zambia (Okavango and Zambezi drainage basins), E/southern Democratic Republic of the Congo (Zaire), Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1000–1800 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1865): “Fourth account of new Species of Snakes in the Collection of the British Museum” Ann. Mag. Nat. Hist. (3) 15: 89-98.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from the province Duque de Bragance (Angola).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bicolor* comes from Latin bicolor, of two colors.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Helicops bicolor*",
+      "*Glypholycus bicolor*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Limnophis bicolor",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Limnophis&species=bicolor"
+    },
+    "desc": {
+      "title": "Günther, A. 1865. Fourth account of new Species of Snakes in the Collection of the British Museum. Ann. Mag. Nat. Hist. (3) 15: 89-98.",
+      "url": "https://www.biodiversitylibrary.org/page/22251637"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

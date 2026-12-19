@@ -1,0 +1,92 @@
+{
+  "id": "sundatyphlops-polygrammicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schlegel, 1839)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Timor, Sumba, Lombok, Flores, Sumbawa, Komodo), Timor-Leste.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schlegel, 1839) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Timor, Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops polygrammicus*",
+      "*Typhlops (Pseudotyphlops) polygrammicus*",
+      "*Argyophis polygrammicus*",
+      "*Typhlops florensis*",
+      "*Typhlops florensis undecimlineatus*",
+      "*Typhlops soensis*",
+      "*Typhlops polygrammicus polygrammicus*",
+      "*Typhlina polygrammica*",
+      "*Ramphotyphlops polygrammicus*",
+      "*Ramphotyphlops polygrammicus soensis*",
+      "*Anilios polygrammicus*",
+      "*Sundatyphlops polygrammicus brongersmai*",
+      "*Typhlops florensis brongersmai*",
+      "*Tphlops polygrammicus brongersmai*",
+      "*Typhlina polygrammica brongersmai*",
+      "*Ramphotyphlops polygrammicus brongersmai*",
+      "*Sundatyphlops polygrammicus elberti*",
+      "*Typhlops elberti*",
+      "*Typhlops florensis elberti*",
+      "*Typhlops polygrammicus elberti*",
+      "*Typhlina polygrammica elberti*",
+      "*Ramphotyphlops polygrammicus elberti*",
+      "*Sundatyphlops polygrammicus florensis*",
+      "*Tyyphiops floris*",
+      "*Typhlops florensis florensis*",
+      "*Typhlops polygrammicus florensis*",
+      "*Typhlina polygrammica florensis*",
+      "*Ramphotyphlops polygrammicus florensis*",
+      "*Sundatyphlops polygrammicus undecimlineatus*",
+      "*Typhlops polygrammicus undecimlineatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sundatyphlops polygrammicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sundatyphlops&species=polygrammicus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

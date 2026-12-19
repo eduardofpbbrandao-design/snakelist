@@ -1,0 +1,52 @@
+{
+  "id": "emydocephalus-orarius",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nankivell et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Western Australia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nankivell et al. (2020): “A new species of turtle-headed sea Snake (Emydocephalus: Elapidae) endemic to Western Australia” Zootaxa 4758 (1): 141–156.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Emydocephalus orarus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Emydocephalus orarius",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Emydocephalus&species=orarius"
+    },
+    "desc": {
+      "title": "NANKIVELL, JAMES H.; CLAIRE GOIRAN, MATHEW HOURSTON, RICHARD SHINE, ARNE R. RASMUSSEN, VICKI A. THOMSON, KATE L. SANDERS 2020. A new species of turtle-headed sea Snake (Emydocephalus: Elapidae) endemic to Western Australia. Zootaxa 4758 (1): 141–156",
+      "url": "https://doi.org/10.11646/zootaxa.4758.1.6"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "thrasops-schmidti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Loveridge, 1936",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Kenya (Kenya highlands from Mount Kenya south to Nairobi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Montane Forest, fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Meru Forest, Mount Kenya, Kenya.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *schmidti* honours Karl Patterson Schmidt (1890-1957), American herpetologist who died from a Boomslang bite (Dispholidus typus; see Davis 1957 and RESETAR & VORIS 1997 for biographical notes).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Thrasops jacksonii schmidti*",
+      "*Thrasops rothschildi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Thrasops schmidti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thrasops&species=schmidti"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

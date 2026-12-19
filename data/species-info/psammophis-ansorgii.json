@@ -1,0 +1,93 @@
+{
+  "id": "psammophis-ansorgii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1905",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Angola (central highlands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 2286 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Montane grassland at 1800 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 700 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1905): “A list of the batrachians and reptiles collected by Dr” W. J. Ansorge in Angola with descriptions of new species. Ann. Mag. Nat. Hist. (7) 16: 105-115.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ansorgii* honours Dr. William John Ansorge (1850-1913), an explorer, collector, and writer in Africa who wrote Under the Aftican Sun (1899).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Psammophis jallae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis ansorgii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=ansorgii"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1905. A list of the batrachians and reptiles collected by Dr. W. J. Ansorge in Angola with descriptions of new species. Ann. Mag. Nat. Hist. (7) 16: 105-115",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "size"
+  ]
+}

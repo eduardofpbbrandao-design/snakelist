@@ -1,0 +1,121 @@
+{
+  "id": "opisthotropis-kikuzatoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Okada & Takara, 1958)",
+  "facts": {
+    "diet": {
+      "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Japan (Ryukyu Islands: Kumejima Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Aquatic, inhabiting flowing streams.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 533 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Okada & Takara (1958): “A new species of Liopeltis (Ophidia, Colubridae) from Ryukyu Islands” Bulletin of the Biogeographical Society of Japan 20 (3): 1-3.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Okada & Takara, 1958) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kumejima Island, Okinawa Prefecture, Japan.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *kikuzatoi* honours Kiyotasu Kikuzato, the collector of the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liopeltis kikuzatoi*",
+      "*Opheodrys kikuzatoi*",
+      "*Eurypholis kikuzatoi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis kikuzatoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=kikuzatoi"
+    },
+    "desc": {
+      "title": "Okada, Y. & Takara, T. 1958. A new species of Liopeltis (Ophidia, Colubridae) from Ryukyu Islands. Bulletin of the Biogeographical Society of Japan 20 (3): 1-3"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat",
+    "naming",
+    "size",
+    "type"
+  ]
+}

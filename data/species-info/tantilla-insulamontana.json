@@ -1,0 +1,48 @@
+{
+  "id": "tantilla-insulamontana",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wilson & Mena, 1980",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Ecuador (intermediate elevations of the Hoya de Jubones, Pacific drainage).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Rio Minas, 15.1 km W Santa Isabel, elevation ca. 1250 m elevation, Prov. Azuay, Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla insulamontana",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=insulamontana"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

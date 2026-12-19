@@ -1,0 +1,67 @@
+{
+  "id": "telescopus-tripolitanus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Werner, 1909)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Morocco, Western Sahara, Mauritania, Senegal, Mali, Burkina Faso, Niger, northern Nigeria (TRAPE & MANÉ 2002, 2006), Central African Republic (Birao, L. Chirio, pers. comm., 23 Aug 2013), Libya, Republic of South Sudan (RSS), Sudan (Jumhūriyyat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Werner, 1909) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tripolitanus* comes from Latin for Tripoli, the type locality.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptodira tripolitana*",
+      "*Tarbophis guidimakaensis*",
+      "*Pseudotarbophis gabesi*",
+      "*Pseudotarbophis gabesiensis*",
+      "*Telescopus guidimakaensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus tripolitanus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=tripolitanus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

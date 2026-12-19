@@ -1,0 +1,60 @@
+{
+  "id": "thamnodynastes-silvai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Trevine et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Loreto), Colombia, Brazil, Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Trevine et al. (2021): “A new species of Thamnodynastes Wagler, 1830 from western Amazonia, with notes on morphology for members of the Thamnodynastes pallidus group (Serpentes, Dipsadidae, Tachymenini)” Zootaxa 4952 (2): 235–256.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from province of Mariscal Ramón Castilla, district of Ramón Castilla, department of Loreto, Peru.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *silvai* honours the late Juan Silva Haad, physician at the hospital of Leticia for many years, who maintained a snake collection for over 50 years.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Thamnodynastes silvai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thamnodynastes&species=silvai"
+    },
+    "desc": {
+      "title": "TREVINE, VIVIAN C.; JOSÉ RANCÉS CAICEDO-PORTILLA, MARINUS HOOGMOED, ROBERT A. THOMAS, FRANCISCO L. FRANCO, GIOVANNA G. MONTINGELLI, MARIELA OSORNO-MUÑOZ, HUSSAM ZAHER 2021. A new species of Thamnodynastes Wagler, 1830 from western Amazonia, with notes on morphology for members of the Thamnodynastes pallidus group (Serpentes, Dipsadidae, Tachymenini). Zootaxa 4952 (2): 235–256",
+      "url": "https://doi.org/10.11646/zootaxa.4952.2.2"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

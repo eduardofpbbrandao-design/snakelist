@@ -1,0 +1,75 @@
+{
+  "id": "psammophis-leithii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1869",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Pakistan, Afghanistan (LEVITON 1959: 461), western India (Himachal Pradesh, Gujarat, Rajasthan, Uttar Pradesh, Punjab, Jammu, Kashmir, Madhya Pradesh, Maharashtra, Andhra Pradesh).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *leithii* honours Dr. Andrew H. Leith, a physician employed in Bombay as Sanitary Commissioner.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 167–187 ventrals; 98–109 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Taphrometopon leithii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis leithii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=leithii"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "naming"
+  ]
+}

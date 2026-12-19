@@ -1,0 +1,51 @@
+{
+  "id": "rhabdophis-akraios",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Doria et al., 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Sumatra).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Doria et al. (2013): “RHABDOPHIS IN THE MUSEUM OF GENOVA WITH DESCRIPTION AND MOLECULAR ANALYSIS OF A NEW SPECIES FROM SUMATRA (REPTILIA, SERPENTES, COLUBRIDAE, NATRICINAE)” Annali del Museo Civico di storia naturale “G. Doria” 105: 139-153.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Indonesia, Sumatra Island, Province of Sumatera Barat, Mount Singalang.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhabdophis akraios",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhabdophis&species=akraios"
+    },
+    "desc": {
+      "title": "Doria, Giuliano; Massimo Petri, aDriana Bellati, MiCaela tiso & Erika Pistarino 2013. RHABDOPHIS IN THE MUSEUM OF GENOVA WITH DESCRIPTION AND MOLECULAR ANALYSIS OF A NEW SPECIES FROM SUMATRA (REPTILIA, SERPENTES, COLUBRIDAE, NATRICINAE). Annali del Museo Civico di storia naturale “G. Doria” 105: 139-153"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

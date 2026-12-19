@@ -1,0 +1,86 @@
+{
+  "id": "ialtris-parishi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cochran, 1932",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Hispaniola (Haiti), Ile de la Tortue.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cochran (1932): “A new snake, laltris parishi, from the Republic of Haiti” Proc. Biol. Soc. Washington 45:189-190.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 10 mi. E Baradères, Département de la Grand'Anse, Haiti.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *parishi* honours Lee H. Parish (d. 1931), who was on the 1930 Parish-Smithsonian Expedition to Haiti, led by Alexander Wetmore and, financed by Semmes W. Parish.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Alsophis parishi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ialtris parishi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ialtris&species=parishi"
+    },
+    "desc": {
+      "title": "Cochran, D. M. 1932. A new snake, laltris parishi, from the Republic of Haiti. Proc. Biol. Soc. Washington 45:189-190.",
+      "url": "http://www.biodiversitylibrary.org/bibliography/3622"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

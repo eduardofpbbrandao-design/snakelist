@@ -1,0 +1,66 @@
+{
+  "id": "dasypeltis-gansi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Trape & Mané, 2006",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Senegal, Gambia, Guinea-Bissau, Guinea (Conakry), southern Mali, Burkina Faso, southwestern Niger, Benin, Nigeria, Cameroon, Chad, Togo, Ivory Coast, Ghana, Republic of South Sudan (RSS), Sudan (Jumhūriyyat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mahamouda Chérif (12°58’N, 16°30’W), Basse Casamance, Sénégal.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gansi* honours Carl Gans (1923-2009), German-born American herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dasypeltis gansi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dasypeltis&species=gansi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

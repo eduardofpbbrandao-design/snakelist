@@ -1,0 +1,117 @@
+{
+  "id": "conopsis-nasus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1858)",
+  "facts": {
+    "diet": {
+      "text": "Invertebrates",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Oaxaca, Chihuahua, Aguascalientes, Distrito Federal, Durango, Guanajuato, Hidalgo, Jalisco, Estado de Mexico, Michoacan, Morelos, Nayarit, Puebla, Queretaro, San Luis Potosi, Sinaloa, Tlaxcala, Veracruz and Zacatecas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Invertebrates.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1515–2950 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1858) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Milpas, Durango (neotype locality); see comment.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 330 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 120–127 ventrals; 29–39 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Conophis nasus*",
+      "*Oxyrhina (Exorhina) maculata*",
+      "*Oxyrhina maculata anomala*",
+      "*Conopsis maculatus*",
+      "*Ficimia nasus*",
+      "*Ficimia maculata*",
+      "*Contia nasus*",
+      "*Conopsis nasus heliae*",
+      "*Conopsis nasus labialis*",
+      "*Gyalopion atavus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Conopsis nasus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Conopsis&species=nasus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat",
+    "identification",
+    "size",
+    "type"
+  ]
+}

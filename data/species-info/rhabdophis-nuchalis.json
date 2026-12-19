@@ -1,0 +1,86 @@
+{
+  "id": "rhabdophis-nuchalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1891)",
+  "facts": {
+    "diet": {
+      "text": "Earthworms and firefly larva",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern India (Nagaland), Myanmar (= Burma), Vietnam, China (Hubei, Sichuan, Guizhou, Shaanxi, Shanxi, Gansu, Guangxi, eastern Tibet, Yunnan, Guangdong), China, 30°42’N, 111°17’E].",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Earthworms and firefly larva.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1200–2750 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1891) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus nuchalis*",
+      "*Natrix swinhonis nuchalis*",
+      "*Natrix nuchalis*",
+      "*Rhabdophis nuchalis nuchalis*",
+      "*Nuchisulcophis nuchalis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhabdophis nuchalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhabdophis&species=nuchalis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat"
+  ]
+}

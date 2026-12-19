@@ -1,0 +1,78 @@
+{
+  "id": "sibon-linearis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pérez-Higareda et al., 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Los Tuxtlas, Veracruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pérez-Higareda et al. (2002): “A new snake related to Sibon sanniola (Serpentes: Dipsadidae) from Los Tuxtlas, Veracruz, Mexico” Bull. Maryland Herp. Soc. 38(2):62-65.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Balzapote, municipality of San Andrés Tuxtla, Veracruz, México, 100 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *linearis* comes from the Latin word linearis, meaning \"of a line.\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibon linearis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibon&species=linearis"
+    },
+    "desc": {
+      "title": "Pérez-Higareda, Gonzalo, Marco A. López-Luna, and Hobart M. Smith 2002. A new snake related to Sibon sanniola (Serpentes: Dipsadidae) from Los Tuxtlas, Veracruz, Mexico. Bull. Maryland Herp. Soc. 38(2):62-65",
+      "url": "https://www.biodiversitylibrary.org/bibliography/140312#/summary"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "hydrophis-inornatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Gray, 1849)",
+  "sections": {
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Gray, 1849) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *inornatus* comes from the Latin in- \"without\" + ornatus \"decorate, furnish\", in reference to the relative lack of a recognizable dorsal pattern in this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Chitulia inornata*",
+      "*Chitulia fasciata*",
+      "*Thalassophis schlegelii*",
+      "*Hydrophis manilae*",
+      "*Hydrophis controversus*",
+      "*Hydrophis longiceps*",
+      "*Distira ornata*",
+      "*Distira cyanosoma*",
+      "*Chitulia ornata*",
+      "*Hydrophis ornatus inornatus*",
+      "*Hydrophis (Aturia) inornatus*",
+      "*Aturia inornata*",
+      "*Hydrophis inornata*",
+      "*Chitulia (Chitulia) inornata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis inornatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=inornatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "naming"
+  ]
+}

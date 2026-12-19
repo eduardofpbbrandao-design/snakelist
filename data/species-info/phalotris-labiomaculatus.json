@@ -1,0 +1,59 @@
+{
+  "id": "phalotris-labiomaculatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "de Lema, 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Brazil (Maranhao, Tocantins, Piauí).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "de Lema (2002): “New species of Phalotris from northern Brazil with notes on the nasutus group (Serpentes: Elapomorphinae)” Comunicacoes do Museu de Ciencias e Tecnologia da PUCRS Serie Zoologia, 15(2): 201-214.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Esperanya Farm, at Buriti Grande, Porto Franco Municipality, State of Maranhao, Brazil (6.20°5' S - 47.24° W),on Serra da Desordem, at the Cerrado morphoclimatic domain.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Phalotris labiomaculatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Phalotris&species=labiomaculatus"
+    },
+    "desc": {
+      "title": "DE LEMA, T. 2002. New species of Phalotris from northern Brazil with notes on the nasutus group (Serpentes: Elapomorphinae). Comunicacoes do Museu de Ciencias e Tecnologia da PUCRS Serie Zoologia, 15(2): 201-214."
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

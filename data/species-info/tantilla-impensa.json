@@ -1,0 +1,78 @@
+{
+  "id": "tantilla-impensa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Campbell, 1998",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guatemala (Alta Verapaz, Izabal, Huehuetenango), Honduras (), Mexico (eastern Chiapas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 0–1600 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Campbell (1998): “Comments on the identities of certain Tantilla (Squamata: Colubridae) from Guatemala, with descriptions of two new species” Scientific Papers, Natural History Museum, University of Kansas, (7):1-14.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Aldea San Miguelito, Sierra de Caral, Municipio de Morales, Izabal, Guatemala, 460 m elevation (15°22’ N, 88° 43’ W).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 163–165 ventrals in males; 68–72 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla impensa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=impensa"
+    },
+    "desc": {
+      "title": "Campbell, Jonathan A. 1998. Comments on the identities of certain Tantilla (Squamata: Colubridae) from Guatemala, with descriptions of two new species. Scientific Papers, Natural History Museum, University of Kansas, (7):1-14.",
+      "url": "https://doi.org/10.5962/bhl.title.16234"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

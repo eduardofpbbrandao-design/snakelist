@@ -1,0 +1,71 @@
+{
+  "id": "synophis-insulomontanus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Torres-Carvajal et al., 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Huánuco).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Known only from the holotype and paratypes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Torres-Carvajal et al. (2015): “Description and phylogeny of three new species of Synophis (Colubridae, Dipsadinae) from the tropical Andes in Ecuador and Peru” ZooKeys 546: 153-179.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Peru: Departamento Huánuco: Provincia Puerto Inca: Distrito Llullapichis: Campamento Peligroso-Reserva Comunal El Sira (9°25'34.22\"S, 74°44'6.60\"W, 1507 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 151–152 ventrals in males; 108–109 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Synophis insulomontanus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Synophis&species=insulomontanus"
+    },
+    "desc": {
+      "title": "Torres-Carvajal O, Echevarría LY, Venegas PJ, Chávez G, Camper JD 2015. Description and phylogeny of three new species of Synophis (Colubridae, Dipsadinae) from the tropical Andes in Ecuador and Peru. ZooKeys 546: 153-179",
+      "url": "http://dx.doi.org/10.3897/zookeys.546.6533"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

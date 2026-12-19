@@ -1,0 +1,68 @@
+{
+  "id": "geophis-downsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Savage, 1981",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Costa Rica (extreme eastern Puntarenas), 1100-1200 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Savage (1981): “A new species of the secretive colubrid snake genus Geophis from Costa Rica” Copeia 1981 (3): 549-553.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Las Cruces Field Station and Botanical Garden, 4 km south of San Vito de Jaba, Canton Corredores, Puntarenas, Costa Rica, 1200 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *downsi* honours Dr. Floyd Leslie Downs (b. 1938), American zoologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis downsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=downsi"
+    },
+    "desc": {
+      "title": "Savage J M 1981. A new species of the secretive colubrid snake genus Geophis from Costa Rica. Copeia 1981 (3): 549-553",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

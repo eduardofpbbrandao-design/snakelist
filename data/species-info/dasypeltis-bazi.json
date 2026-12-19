@@ -1,0 +1,68 @@
+{
+  "id": "dasypeltis-bazi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Saleh & Sarhan, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Egypt (Faiyum).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Saleh & Sarhan (2016): “The egg-eating snake (Colubridae: Dasypeltis) of Faiyum, Egypt, with the description of a new species” Bull. Soc. Herp. France 160: 25-48.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Abu-Gandir, Faiyum Governorate, Egypt (29°15’ 12’’ N, 30°40 ́35’’ E.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dasypeltis scabra*",
+      "*Dasypeltis cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dasypeltis bazi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dasypeltis&species=bazi"
+    },
+    "desc": {
+      "title": "SALEH, Mostafa & Moustafa SARHAN 2016. The egg-eating snake (Colubridae: Dasypeltis) of Faiyum, Egypt, with the description of a new species. Bull. Soc. Herp. France 160: 25-48"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

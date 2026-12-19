@@ -1,0 +1,88 @@
+{
+  "id": "naja-multifasciata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Werner, 1902)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "W/central Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Cameroon, Gabon, Angola, Equatorial Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 550 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Werner, 1902) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from der oberen Maringa, Congo.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *multifasciata* comes from Latin multi= many and fascia = band.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Naia multifasciata*",
+      "*Paranaja multifasciata*",
+      "*Naja (Boulengerina) multifasciata*",
+      "*Boulengerina multifasciata*",
+      "*Paranaja multifasciata anomala*",
+      "*Naja anomala*",
+      "*Naia anomala*",
+      "*Naja multifasciata duttoni*",
+      "*Paranaja multifasciata duttoni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Naja multifasciata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=multifasciata"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

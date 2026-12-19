@@ -1,0 +1,87 @@
+{
+  "id": "lycodonomorphus-whytii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1897)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Tanzania, Mozambique.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1897): “A list of the reptiles and batrachians collected in northern Nyasssaland by Mr” Alex Whyte, F.Z.S., and presented to the British Museum by Sir Harry H. Johnston, K.C.B., with descriptions of new species. Proc. Zool. Soc. London 1897: 800-803.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1897) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Fort Hill = Chipata, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *whytii* honours the collector of the types, “Mr. Alex.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Glypholycus whytii*",
+      "*Ablabophis whytii*",
+      "*Ablabophis rufulus whytii*",
+      "*Lycodonomorphus rufulus whytii*",
+      "*Lycodonomorphus whytei*",
+      "*Lycodonomorphus whytii whytii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodonomorphus whytii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodonomorphus&species=whytii"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1897. A list of the reptiles and batrachians collected in northern Nyasssaland by Mr. Alex Whyte, F.Z.S., and presented to the British Museum by Sir Harry H. Johnston, K.C.B., with descriptions of new species. Proc. Zool. Soc. London 1897: 800-803",
+      "url": "https://www.biodiversitylibrary.org/page/30988019"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

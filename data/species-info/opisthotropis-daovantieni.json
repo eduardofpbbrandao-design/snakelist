@@ -1,0 +1,104 @@
+{
+  "id": "opisthotropis-daovantieni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Orlov et al., 1998",
+  "facts": {
+    "diet": {
+      "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Vietnam (probably limited to the northern part of Tai Nguyen Plateau in the Annam Mountains).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Aquatic, inhabiting flowing streams.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Orlov et al. (1998): “A new species of Mountain Stream Snake, genus Opisthotropis GÜNTER, 1872 (Serpentes: Colubridae: Natricinae), from the Tropical rain Forest of southern Vietnam” Russ. J. Herpetol. 5 (1): 61-64.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Buoenloy, (14° 20'N, 108° 36'E), 750 m elevation, Ankhe district, Gia Lai Prov, S Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *daovantieni* honours Professor Dao Van Tien (1920-1995) of Hanoi University in recognition of his numerous publications on Vietnamese vertebrates, and particularly those on reptiles and amphibians.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Smithophis daovantieni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis daovantieni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=daovantieni"
+    },
+    "desc": {
+      "title": "Orlov, N., DAREVSKY, I. S. & R. W. MURPHY 1998. A new species of Mountain Stream Snake, genus Opisthotropis GÜNTER, 1872 (Serpentes: Colubridae: Natricinae), from the Tropical rain Forest of southern Vietnam. Russ. J. Herpetol. 5 (1): 61-64.",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/index"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

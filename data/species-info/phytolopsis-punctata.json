@@ -1,0 +1,64 @@
+{
+  "id": "phytolopsis-punctata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gray, 1849",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "West Malaysia, Sarawak, Singapore, Indonesia (Bangka, Belitung, Kalimantan/Borneo, Sumatra), Brunei Darussalam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 25–27 rows; 148–160 ventrals; 36–48 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Eurostus heteraspis*",
+      "*Homalopsis deissneri*",
+      "*Tachyplotus hedemanni*",
+      "*Pythonopsis borneensis*",
+      "*Pythonopsis punctata*",
+      "*Hypsirhina hageni*",
+      "*Hypsirhina punctata*",
+      "*Enhydris punctata*",
+      "*Phytolopsis punctate*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Phytolopsis punctata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Phytolopsis&species=punctata"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

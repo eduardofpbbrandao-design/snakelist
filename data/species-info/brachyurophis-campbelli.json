@@ -1,0 +1,99 @@
+{
+  "id": "brachyurophis-campbelli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Kinghorn, 1929)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (northeastern Queensland).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Burrowing.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kinghorn (1929): “Two new snakes from Australia” Rec. Austral. Mus. 17 (4): 190 - 191.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Kinghorn, 1929) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Almaden, Queensland.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *campbelli* honours the collector of the type, Mr. W.D. Campbell.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhynchoelaps campbelli*",
+      "*Rhynchelaps wood*",
+      "*Brachyurophis wood*",
+      "*Brachyurophis woodjonesii*",
+      "*Simoselaps semifasciatus campbelli*",
+      "*Simoselaps semifasciatus woodjonesi*",
+      "*Simoselaps semifasciatus woodjonesii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Brachyurophis campbelli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Brachyurophis&species=campbelli"
+    },
+    "desc": {
+      "title": "Kinghorn, J.R. 1929. Two new snakes from Australia. Rec. Austral. Mus. 17 (4): 190 - 191",
+      "url": "http://australianmuseum.net.au/journal/Kinghorn-1929-Rec-Aust-Mus-174-190192"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

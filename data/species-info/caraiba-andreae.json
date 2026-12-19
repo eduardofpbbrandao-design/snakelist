@@ -1,0 +1,95 @@
+{
+  "id": "caraiba-andreae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Reinhardt & Lütken, 1862)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cuba, Isla de la Juventud.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Reinhardt & Lütken, 1862) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *andreae* honours Captain Andrea, Danish ship master who collected several examples of this snake in Isla de la Juventud, Cuba.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 131–157 ventrals; 90–120 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis andreae*",
+      "*Dromicus cubensis*",
+      "*Leimadophis andreae andreae*",
+      "*Dromicus andreae*",
+      "*Antillophis andreai*",
+      "*Antillophis andreae*",
+      "*Caraiba andreai*",
+      "*Caraiba andreae andreae*",
+      "*Antillophis andreai andreai*",
+      "*Caraiba andreae melopyrrha*",
+      "*Dromicus andreae melopyrrha*",
+      "*Antillophis andreai melopyrrha*",
+      "*Caraiba andreae morenoi*",
+      "*Antillophis andreae morenoi*",
+      "*Antillophis andreai morenoi*",
+      "*Caraiba andreae nebulatus*",
+      "*Leimadophis nebulatus*",
+      "*Antillophis andreai nebulatus*",
+      "*Caraiba andreae orientalis*",
+      "*Leimadophis andreae orientalis*",
+      "*Antillophis andreai orientalis*",
+      "*Caraiba andreae peninsulae*",
+      "*Dromicus andreae peninsulae*",
+      "*Antillophis andreai peninsulae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Caraiba andreae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Caraiba&species=andreae"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "naming"
+  ]
+}

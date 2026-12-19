@@ -1,0 +1,77 @@
+{
+  "id": "hydrophis-spiralis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Shaw, 1802)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean: Persian Gulf, Oman, United Arab Emirates, Iran, Pakistan, Sri Lanka, India (Gujarat), Indonesia (Borneo), Malaysia, Philippines, China, Papua New Guinea, New Caledonia/Loyalty Islands, Thailand, Vietnam, Myanmar, Singapore.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Shaw, 1802) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hydrus spiralis*",
+      "*Hydrophis brugmansii*",
+      "*Hydrophis melanurus*",
+      "*Hydrophis sublaevis*",
+      "*Hydrophis robusta*",
+      "*Hydrophis rappii*",
+      "*Hydrophis temporalis*",
+      "*Hydrophis bishopii*",
+      "*Hydrophis aurifasciata*",
+      "*Hydrophis melanocinctus*",
+      "*Distira brugmansi*",
+      "*Leioselasma spiralis*",
+      "*Leiocephalus spiralis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis spiralis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=spiralis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

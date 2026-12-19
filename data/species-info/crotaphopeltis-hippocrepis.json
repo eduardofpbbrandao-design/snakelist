@@ -1,0 +1,67 @@
+{
+  "id": "crotaphopeltis-hippocrepis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Reinhardt, 1843)",
+  "sections": {
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Reinhardt, 1843) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Danish settlement on the coast of Guinea, near Accra, Ghana.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hippocrepis* comes from the Greek hippo- (meaning \"horse\") and krēpis (meaning \"high-boot\" or \"boot\"), likely due to the light horseshoe-shaped patch at the posterior end of the head and neck.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dipsas hippocrepis*",
+      "*Heterurus hippocrepis*",
+      "*Leptodeira hippocrepis*",
+      "*Leptodira hotamboeia*",
+      "*Leptodira hitamboeia*",
+      "*Crotaphopeltis hotamboeia*",
+      "*Crotaphopeltis acarina*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotaphopeltis hippocrepis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotaphopeltis&species=hippocrepis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

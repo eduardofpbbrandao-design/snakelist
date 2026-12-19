@@ -1,0 +1,60 @@
+{
+  "id": "smithophis-atemporalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Giri et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Mizoram), Bangladesh.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Giri et al. (2019): “A new genus and species of natricine snake from northeast India” Zootaxa 4603 (2): 241-264.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mizoram University Campus, Aizawl, India, (23.76338°N, 93.09916°E, 833 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhabdops bicolor*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Smithophis atemporalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Smithophis&species=atemporalis"
+    },
+    "desc": {
+      "title": "GIRI, VARAD B.; DAVID J. GOWER, ABHIJIT DAS, H.T. LALREMSANGA, SAMUEL LALRONUNGA, ASHOK CAPTAIN, V. DEEPAK 2019. A new genus and species of natricine snake from northeast India. Zootaxa 4603 (2): 241-264",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4603.2.2"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "leptodeira-annulata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Linnaeus, 1758)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama, Colombia (incl. Valle del Cauca), Venezuela, French Guiana, Guyana, Brazil (Paraná, Amapá, Amazonas, Pará, Rondonia, Roraima, Espírito Santo, Bahia, southern Ceará, Rio de Janeiro, Acre, Rio Grande do Norte, Pernambuco, Piauí, Sergipe), Bolivia (Beni), Paraguay, northern Peru (Pasco etc.), Argentina (Corrientes, Entre Rios, Santa Fe, Chaco, Formosa, Salta, Tycumán), Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Linnaeus, 1758) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *annulata* comes from the diminutive form of Latin “anus” = ring.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber annulatus*",
+      "*Sibon annulatus*",
+      "*Dipsas annulata*",
+      "*Dipsas septentrionalis*",
+      "*Eteirodipsas annulata var*",
+      "*Leptodira annulata var*",
+      "*Dipsas approximans*",
+      "*Sibon annulatum*",
+      "*Leptodeira polysticta*",
+      "*Leptodeira ocellata*",
+      "*Leptodeira personata*",
+      "*Leptodeira rhombifera*",
+      "*Leptodira annulata*",
+      "*Leptodira albofusca*",
+      "*Leptodira nycthemera*",
+      "*Leptodeira annulata annulata*",
+      "*Leptodeira annulata polysticta*",
+      "*Leptodeira annulata septentrionalis*",
+      "*Leptodeira septentrionalis*",
+      "*Leptodeira maculata*",
+      "*Leptodeira anullata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptodeira annulata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptodeira&species=annulata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

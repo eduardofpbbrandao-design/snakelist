@@ -1,0 +1,68 @@
+{
+  "id": "crotalus-lutosus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Klauber, 1930",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "USA (Great Basin between the Rocky Mountains and the Sierra Nevada).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 10 miles northwest of Abraham on the road to Joy, Millard County, Utah. Altitude approximately 4650 ft.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lutosus* comes from Latin lutosus, muddy.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Crotalus confluentus lutosus*",
+      "*Crotalus viridis abyssus*",
+      "*Crotalus viridis lutosus*",
+      "*Crotalus oreganus abyssus*",
+      "*Crotalus oreganus lutosus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotalus lutosus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotalus&species=lutosus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

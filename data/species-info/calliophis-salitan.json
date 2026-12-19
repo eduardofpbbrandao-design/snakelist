@@ -1,0 +1,69 @@
+{
+  "id": "calliophis-salitan",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Brown et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippine Islands (Dinagat Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Brown et al. (2018): “A New Species of Long-glanded Coralsnake of the Genus Calliophis (Squamata: Elapidae) from Dinagat Island, with Notes on the Biogeography and Species Diversity of Philippine Calliophis and Hemibungarus” Herpetologica In-Press.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mt. Cambinlia, sitio Cambinlia (Sudlon), Barangay Santiago, Municipality Loreto, Dinagat Islands Province, Dinagat Island, Mindanao PAIC, Philippines, 195 m elevation (10.3436833° N, 125.6181167°E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 13 rows; 229 ventrals; 54 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Maticora salitan*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calliophis salitan",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calliophis&species=salitan"
+    },
+    "desc": {
+      "title": "Brown, Rafe M.; Utpal Smart, Alan E. Leviton, and Eric N. Smith 2018. A New Species of Long-glanded Coralsnake of the Genus Calliophis (Squamata: Elapidae) from Dinagat Island, with Notes on the Biogeography and Species Diversity of Philippine Calliophis and Hemibungarus. Herpetologica In-Press",
+      "url": "http://www.hljournals.org/doi/10.1655/Herpetologica-D-17-00008"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

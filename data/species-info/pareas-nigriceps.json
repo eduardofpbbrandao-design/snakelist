@@ -1,0 +1,94 @@
+{
+  "id": "pareas-nigriceps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Guo & Deng, 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan: Gaoligong Mountains).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Guo & Deng (2009): “A new species of Pareas (Serpentes: Colubridae: Pareatinae) from the Gaoligong Mountains, southwestern China” Zootaxa 2008: 53-60.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Xiaohei Hill, Gaoligong Mountains National Nature Reserve (24.83671°N 98.76185°E, 2067 m a.s.l.), Longling County, Baoshan District, Yunnan province, Perople’s Republic of China.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 175 ventrals; 76 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Pareas (Eberhardtia) nigriceps*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas nigriceps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=nigriceps"
+    },
+    "desc": {
+      "title": "Guo, Keji & Deng, Xuejiang 2009. A new species of Pareas (Serpentes: Colubridae: Pareatinae) from the Gaoligong Mountains, southwestern China. Zootaxa 2008: 53-60",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "plagiopholis-delacouri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Angel, 1929",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Laos, Vietnam (Lao Cai, Vinh Phuc).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chieng-kuang (= Xiengkhouang Province), Laos.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *delacouri* honours Dr. Jean Theodore Delacour (1890-1985), a French-American ornithologist who was born in Paris and died in Los Angeles.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trirhinopholis nuchalis*",
+      "*Trirhinopholis styani*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Plagiopholis delacouri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Plagiopholis&species=delacouri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

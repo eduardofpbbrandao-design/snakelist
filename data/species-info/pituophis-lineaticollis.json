@@ -1,0 +1,71 @@
+{
+  "id": "pituophis-lineaticollis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cope, 1861)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Mexico (Michoacán, Jalisco, Puebla, Veracruz), Guatemala, brevilineata (invalid): Type locality: Tancítaro, 6000 ft., Michoacan, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cope, 1861) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tancítaro, 6000 ft, Michoacan, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Arizona lineaticollis*",
+      "*Pituophis deppi pholidostictus*",
+      "*Coluber lineaticollis*",
+      "*Epiglottophis lineaticollis*",
+      "*Pituophis deppei brevilineata*",
+      "*Pituophis deppei*",
+      "*Pituophis lineaticollis lineaticollis*",
+      "*Pituophis lineaticollis gibsoni*",
+      "*Pituophis deppei gibsoni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pituophis lineaticollis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pituophis&species=lineaticollis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

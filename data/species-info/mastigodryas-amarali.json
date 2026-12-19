@@ -1,0 +1,103 @@
+{
+  "id": "mastigodryas-amarali",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Stuart, 1938)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Margarita Island, Trinidad, Tobago, northeastern Venezuela (Nueva Esparta, Sucre, Bolivar, Guárico, Monagas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 897 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stuart (1938): “Studies on Neotropical Colubrinae VI” A new species of Eudryas from South America. Copeia 1938 (1): 7-8.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Stuart, 1938) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Isla Margarita, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *amarali* honours Dr. Afranio do Amaral (1894-1982), physician, zoologist, herpetologist and Director of the Instituto Butantan (1919-1921 and 1928-1938).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Eudryas amarali*",
+      "*Dryadophis amarali*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mastigodryas amarali",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mastigodryas&species=amarali"
+    },
+    "desc": {
+      "title": "Stuart, L. C. 1938. Studies on Neotropical Colubrinae VI. A new species of Eudryas from South America. Copeia 1938 (1): 7-8",
+      "url": "https://doi.org/10.2307/1435514"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "size",
+    "type"
+  ]
+}

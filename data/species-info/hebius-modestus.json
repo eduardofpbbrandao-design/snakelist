@@ -1,0 +1,90 @@
+{
+  "id": "hebius-modestus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1875)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Meghalaya; Mizoram, Arunachal Pradesh), Myanmar (= Burma: Kachin; Shan), China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1875) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Khasi Hills, India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *modestus* comes from Latin modestus, restrained, mild; modest; reserved, possibly for the small size or inconspicuous coloration.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 143–163 ventrals; 104–122 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus modestus*",
+      "*Tropidonotus johannis*",
+      "*Nerodia modesta*",
+      "*Natrix modesta*",
+      "*Natrix modesta modesta*",
+      "*Amphiesma modesta*",
+      "*Paranatrix modesta*",
+      "*Amphiesma modestum*",
+      "*Hebius modestum*",
+      "*Amphiesma modestus*",
+      "*Hebius modesta*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius modestus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=modestus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

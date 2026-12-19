@@ -1,0 +1,76 @@
+{
+  "id": "tantilla-tritaeniata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith & Williams, 1966",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (Las Islas de la Bahia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Smith & Williams (1966): “A new snake (Tantilla) from Las Islas de la Bahia, Honduras” Southwestern Naturalist 11: 483-487.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Isla Bonacca (= Isla de Guanaja), Islas de la Bahia, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tritaeniata* comes from Latin tri-, consisting of, having, etc., three of the things named + Latin taenia, ribbon, tape, band + Latin -atus, having the nature of.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tantilla taeniata tritaeniata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla tritaeniata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=tritaeniata"
+    },
+    "desc": {
+      "title": "Smith, Hobart M. & Williams, Keneth L. 1966. A new snake (Tantilla) from Las Islas de la Bahia, Honduras. Southwestern Naturalist 11: 483-487",
+      "url": "http://www.jstor.org/journals/00384909.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

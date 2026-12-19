@@ -1,0 +1,77 @@
+{
+  "id": "tantilla-robusta",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Canseco-Márquez et al., 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Puebla).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 930 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Canseco-Márquez et al. (2002): “A new species of large Tantilla (Squamata: Colubridae) from the Sierra Madre Oriental of Puebla, Mexico” Herpetologica 58 (4): 492-497.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Octimaxal Norte, 930 m elevation, Municipio de Cuetzalan del Progreso, Sierra Norte de Puebla, Mexico (20° 02.743’ N, 97° 30.103’ W).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tantilla morgani*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla robusta",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=robusta"
+    },
+    "desc": {
+      "title": "Canseco-Márquez, L.; Mendelson III, J.R. & Gutiérrez-Mayén, G. 2002. A new species of large Tantilla (Squamata: Colubridae) from the Sierra Madre Oriental of Puebla, Mexico. Herpetologica 58 (4): 492-497",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

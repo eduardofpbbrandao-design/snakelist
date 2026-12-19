@@ -1,0 +1,76 @@
+{
+  "id": "tantilla-berguidoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Batista et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama (Darién).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Batista et al. (2016): “A new species of centipede snake of the genus Tantilla (Squamata: Colubridae) from an isolated premontane forest in eastern Panama” Mesoamerican Herpetology 3(4): 949–960.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Panama, Provincia de Darién, Serranía de Majé, Cerro Chucantí (8.79904°N, 78.46158°W; elevation 1,376 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 152 ventrals; 65 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla berguidoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=berguidoi"
+    },
+    "desc": {
+      "title": "Batista, Abel, Konrad Mebert, Sebastian Lotzkat and Larry David Wilson. 2016. A new species of centipede snake of the genus Tantilla (Squamata: Colubridae) from an isolated premontane forest in eastern Panama. Mesoamerican Herpetology 3(4): 949–960",
+      "url": "http://mesoamericanherpetology.com/index.html"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

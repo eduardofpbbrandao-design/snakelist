@@ -1,0 +1,66 @@
+{
+  "id": "letheobia-pauwelsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wallach, 2005",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Gabon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (2005): “Letheobia pauwelsi, a new species of blindsnake from Gabon (Serpentes: Typhlopidae)” African Journal of Herpetology 54(1): 85-91.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Eastern base of Mont Iboundji, Département de Offoué-Onoy, Ogooué-Lolo Province, central Gabon, ca. 1°08' S, 11°52' E, 580 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia pauwelsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=pauwelsi"
+    },
+    "desc": {
+      "title": "Wallach, V. 2005. Letheobia pauwelsi, a new species of blindsnake from Gabon (Serpentes: Typhlopidae). African Journal of Herpetology 54(1): 85-91",
+      "url": "http://www.tandfonline.com/loi/ther20"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

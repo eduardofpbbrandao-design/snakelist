@@ -1,0 +1,86 @@
+{
+  "id": "uropeltis-pulneyensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Beddome, 1863)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Palni and Travancore hills, Madura district, 5,000—7,000 feet, Kerala, Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Beddome (1863): “Descriptions of new species of the family Uropeltidae from Southern India, with notes on other little-known species” Proc. Zool. Soc. London 1863: 225-229.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Beddome, 1863) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Pulneys at an elevation of 7,000 to 8,000 feet.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pulneyensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Plectrurus pulneyensis*",
+      "*Rhinophis pulneyensis*",
+      "*Silybura guentheri*",
+      "*Silybura pulneyensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Uropeltis pulneyensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Uropeltis&species=pulneyensis"
+    },
+    "desc": {
+      "title": "Beddome, RICHARD HENRY 1863. Descriptions of new species of the family Uropeltidae from Southern India, with notes on other little-known species. Proc. Zool. Soc. London 1863: 225-229.",
+      "url": "http://www.biodiversitylibrary.org/bibliography/44963"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

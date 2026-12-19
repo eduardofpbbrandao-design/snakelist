@@ -1,0 +1,77 @@
+{
+  "id": "hebius-optatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hu & Zhao, 1966)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern China (eastward to Hunan and southward to Guangxi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hu & Zhao (1966): “Three new species of reptiles from Szechwan (in Chinese with English abstract)” Acta Zootaxon. Sinica, Peking, 3 (2): 158-164.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hu & Zhao, 1966) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Liangfeng Gang, Mt. Omei, Sichuan Prov.: 700 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Natrix optata*",
+      "*Amphiesma optatum*",
+      "*Amphiesma optata*",
+      "*Hebius optatum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius optatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=optatus"
+    },
+    "desc": {
+      "title": "Hu, Shu-QIN & Zhao, Ermi 1966. Three new species of reptiles from Szechwan (in Chinese with English abstract). Acta Zootaxon. Sinica, Peking, 3 (2): 158-164"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

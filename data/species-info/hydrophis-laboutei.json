@@ -1,0 +1,86 @@
+{
+  "id": "hydrophis-laboutei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Rasmussen & Ineich, 2000",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "New Caledonia, possibly Australia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 610 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Rasmussen & Ineich (2000): “Sea snakes of New Caledonia and surrounding waters (Serpentes: Elapidae): first report on the occurence of Lapemis curtus and description of new species from the genus Hydrophis” Hamadryad 25 (2): 91-99.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chesterfield Reefs, New Caledonia (20°21.98’S, 161°04.87’E), most likely caught at a depth of 62 meters.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Chitulia laboutei*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis laboutei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=laboutei"
+    },
+    "desc": {
+      "title": "Rasmussen, A. R. & I. INEICH 2000. Sea snakes of New Caledonia and surrounding waters (Serpentes: Elapidae): first report on the occurence of Lapemis curtus and description of new species from the genus Hydrophis. Hamadryad 25 (2): 91-99",
+      "url": "https://hamadryad.org/index.php/journal/article/view/58/55"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "habitat",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "saphenophis-sneiderni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Myers, 1973",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (incl. Valle del Cauca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Myers (1973): “A new genus for Andean snakes related to Lygophis boursieri and a new species (Colubridae)” American Museum Novitates (2522): 1-37.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from El Tambo, Cauca, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *sneiderni* honours Kjell von Sneidern (1910-2000), a Swedish naturalist and taxidermist who worked as a collector in Colombia for the Philadelphia Academy of Natural Sciences.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Saphenophis sneiderni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Saphenophis&species=sneiderni"
+    },
+    "desc": {
+      "title": "Myers, Charles W. 1973. A new genus for Andean snakes related to Lygophis boursieri and a new species (Colubridae). American Museum Novitates (2522): 1-37",
+      "url": "https://hdl.handle.net/2246/9"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

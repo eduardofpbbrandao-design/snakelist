@@ -1,0 +1,66 @@
+{
+  "id": "madagascarophis-ocellatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Domergue, 1987",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar (au sud de l' Onilahy, le plateau Karimbola (Androy) et le plateau mahafaly; au nord de l’Onilahy, région de Tulear (Andatabo, lfaty).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from hameau de Zampongotra, plateau Karimbola (pays Antandroy), vers la bifurcation de la piste Beloha-Marolinta-Ampotaka. Fourrés épineux à Didiéréacées; Alluaudia procera (= « fantsilotra») et Tamarindus indica (« kily »); sol de sables roux; altitude 156 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ocellatus* comes from Latin ocellus = eye, referring to the ocellated pattern of this snake.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Madagascarophis ocellatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Madagascarophis&species=ocellatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

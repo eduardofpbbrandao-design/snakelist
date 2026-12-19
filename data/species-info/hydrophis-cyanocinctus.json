@@ -1,0 +1,84 @@
+{
+  "id": "hydrophis-cyanocinctus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Daudin, 1803",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean (Persian Gulf, Iran, Pakistan, India (Kerala, Gujarat), Bangladesh, Myanmar (= Burma), Thailand, Malaysia, Philippines (Visayan Sea, Panay, Cebu etc.), Sri Lanka, South China sea (incl. Hainan, Fujian), East China Sea (incl. Taiwan), Coastal regions of Shandong and Liaoning (China), Vietnam, Coasts of Persian Gulf (Oman, United Arab Emirates, Qatar), east through South Asia, Indonesia (Java, Aru Islands, Borneo), Papua New Guinea, Korea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *cyanocinctus* comes from Greek kyanos = blue, and Latin cinctus, surrounded, encircled, presumably after the bands abround the body, although they are typically not blue.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leioselasma striata*",
+      "*Hydrophis chittal*",
+      "*Hydrophis striata*",
+      "*Hydrophis subannulata*",
+      "*Hydrophis aspera*",
+      "*Hydrophis westermani*",
+      "*Hydrophis westermanni*",
+      "*Hydrophis trachyceps*",
+      "*Hydrophis crassicollis*",
+      "*Hydrophis tuberculata*",
+      "*Hydrophis tenuicollis*",
+      "*Hydrophis taprobanica*",
+      "*Hydrophis phipsoni*",
+      "*Hydrophis cyanocincta*",
+      "*Distira cyanocincta*",
+      "*Distira sabavacensis*",
+      "*Disteira cyanocincta*",
+      "*Leioselasma cyanocincta*",
+      "*Leioselasma cyanocinctus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis cyanocinctus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=cyanocinctus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

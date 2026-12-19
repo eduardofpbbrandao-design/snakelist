@@ -1,0 +1,69 @@
+{
+  "id": "geophis-damiani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wilson et al., 1998",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (slopes of Cerro Texiguat), 1680-1750 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wilson et al. (1998): “A new species of Geophis of the sieboldi group (Reptilia: Squamata: Colubridae) from northern Honduras” Proc. Biol. Soc. Washington 111: 410-417.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 2.5 airline km NNE La Fortuna (15 26'N, 87 18'W), 1750 m elevation, Departmento de Yoro, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 136–143 ventrals; 34–41 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis damiani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=damiani"
+    },
+    "desc": {
+      "title": "Wilson,L.D.; McCranie,J.R. & Williams,K.L. 1998. A new species of Geophis of the sieboldi group (Reptilia: Squamata: Colubridae) from northern Honduras. Proc. Biol. Soc. Washington 111: 410-417",
+      "url": "http://www.biodiversitylibrary.org/bibliography/3622"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

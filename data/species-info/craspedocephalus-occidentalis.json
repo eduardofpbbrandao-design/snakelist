@@ -1,0 +1,79 @@
+{
+  "id": "craspedocephalus-occidentalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Pope & Pope, 1933)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Kerala, central Western Ghats).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pope & Pope (1933): “A study of the green pit-vipers of southeastern Asia and Malaysia, commonly identified as Trimeresurus gramineus (SHAW), with description of a new species from Peninsular India” Amer. Mus. Novitates 620: 1-12.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Pope & Pope, 1933) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus occidentalis*",
+      "*Peltopelor occidentalis*",
+      "*Craspedocephalus (Peltopelor) occidentalis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Craspedocephalus occidentalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Craspedocephalus&species=occidentalis"
+    },
+    "desc": {
+      "title": "Pope, C.H. & Pope, S.H. 1933. A study of the green pit-vipers of southeastern Asia and Malaysia, commonly identified as Trimeresurus gramineus (SHAW), with description of a new species from Peninsular India. Amer. Mus. Novitates 620: 1-12",
+      "url": "https://digitallibrary.amnh.org/handle/2246/3933"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

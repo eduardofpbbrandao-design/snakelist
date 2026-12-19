@@ -1,0 +1,83 @@
+{
+  "id": "tropidolaemus-huttoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Smith, 1949)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Varushanad Hills, District of Madurai, State of Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Smith (1949): “A new species of pit viper from South India: Trimeresurus huttoni sp” nov. J. Bombay nat. Hist. Soc. 48 (3): 596.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Smith, 1949) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from The high Wavy Mountains, or Meghamalai hills, Theni District, Tamil Nadu; elevation 5200 feet.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *huttoni* honours Mr. Angus F. Hutton who collected the types.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus huttoni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidolaemus huttoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidolaemus&species=huttoni"
+    },
+    "desc": {
+      "title": "Smith, M.A. 1949. A new species of pit viper from South India: Trimeresurus huttoni sp. nov. J. Bombay nat. Hist. Soc. 48 (3): 596",
+      "url": "https://www.biodiversitylibrary.org/page/48732162"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "hypsirhynchus-callilaemus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Gosse, 1851)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Jamaica.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Gosse, 1851) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bluefields, Westmoreland Parish, Jamaica.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Natrix callilaema*",
+      "*Dromicus callilaemus*",
+      "*Leimadophis callilaemus*",
+      "*Arrhyton callilaemum*",
+      "*Darlingtonia callilaema*",
+      "*Schwartzophis callilaemum*",
+      "*Schwartzophis callilaemus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hypsirhynchus callilaemus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hypsirhynchus&species=callilaemus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "opisthotropis-cucae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "David et al., 2011",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "South-central Vietnam (Kon Tum Plateau, Kon Tum Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "David et al. (2011): “A new species of the genus Opisthotropis Günther, 1872 (Squamata: Natricidae) from the highlands of Kon Tum Province, Vietnam” Zootaxa 2758: 43–56.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chu Mom Ray National Park, Sa Thay District, Kon Tum Province (14° 26.227' N, 107° 43.268' E), 740 m elevation, Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis cucae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=cucae"
+    },
+    "desc": {
+      "title": "DAVID, PATRICK; CUONG THE PHAM, TRUONG QUANG NGUYEN & THOMAS ZIEGLER 2011. A new species of the genus Opisthotropis Günther, 1872 (Squamata: Natricidae) from the highlands of Kon Tum Province, Vietnam. Zootaxa 2758: 43–56",
+      "url": "http://www.mapress.com/zootaxa/2011/f/z02758p056f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

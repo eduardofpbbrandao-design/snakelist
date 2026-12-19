@@ -1,0 +1,74 @@
+{
+  "id": "alsophis-sanctonum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Barbour, 1915",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Terre-de-Haut, Îles de Saintes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Terre d’en Haut, Isles des Saintes, near Guadeloupe, French West Indies.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *sanctonum* comes from a Latin defective declension of sanctus, ‘saint’, of Les Saintes, Guadeloupe (Fretey 2023).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 195–206 ventrals; 128–139 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Alsophis leucomelas sanctonum*",
+      "*Alsophis sanctonum sanctonum*",
+      "*Alsophis sanctorum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Alsophis sanctonum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Alsophis&species=sanctonum"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "identification",
+    "naming",
+    "type"
+  ]
+}

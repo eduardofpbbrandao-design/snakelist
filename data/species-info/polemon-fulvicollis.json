@@ -1,0 +1,70 @@
+{
+  "id": "polemon-fulvicollis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Mocquard, 1887)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Gabon, C/eastern Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Uganda, Cameroon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Mocquard, 1887) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fulvicollis* comes from Latin for tawny-necked, from Latin fulvus (= tawny or yellowish brown) and from Latin collum = neck.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Microsoma fulvicollis*",
+      "*Miodon fulvicollis fulvicollis*",
+      "*Miodon fulvicollis*",
+      "*Polemon fulvicollis fulvicollis*",
+      "*Polemon fulvicollis laurenti*",
+      "*Miodon gracilis*",
+      "*Miodon fiuvicollis gracilis*",
+      "*Miodon fulvicollis gracilis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Polemon fulvicollis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Polemon&species=fulvicollis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

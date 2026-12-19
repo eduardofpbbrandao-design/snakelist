@@ -1,0 +1,77 @@
+{
+  "id": "apostolepis-breviceps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Harvey et al., 2001",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Bolivia (Gran Chaco).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 319 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Harvey et al. (2001): “New species of Apostolepis (Squamata: Colubridae) from Gran Chaco in Southern Bolivia” Copeia 2001 (2): 501-507.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from vicinity of Cerro Cortado (i.e, within 5 km), Cordillera Province, Santa Cruz Department, Bolivia, 19°32’S, 62°18’W. Elevation at the Type locality is approximately 400 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *breviceps* comes from Latin “brevis, -e” = short and “-ceps”, a short form of “caput” = head.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Apostolepis breviceps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Apostolepis&species=breviceps"
+    },
+    "desc": {
+      "title": "HARVEY, M. B., L. GONZALES A. & G. J. SCROCCHI 2001. New species of Apostolepis (Squamata: Colubridae) from Gran Chaco in Southern Bolivia. Copeia 2001 (2): 501-507",
+      "url": "http://www.asihcopeiaonline.org/loi/cope"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

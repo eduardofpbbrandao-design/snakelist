@@ -1,0 +1,78 @@
+{
+  "id": "leptotyphlops-incognitus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Broadley & Watson, 1976)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Zambia, southern Malawi, N/eastern Zimbabwe, C/southern Mozambique (including the Bazaruto archipelago), eastern Eswatini (Swaziland), northeastern South Africa.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Broadley & Watson, 1976) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Umtali, Rhodesia (= Mutare, Zimbabwe).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *incognitus* comes from Latin incognitus, meaning “not known”, apparently referring to the poor knowledge that we have of this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Stenostoma nigricans*",
+      "*Glauconia conjuncta*",
+      "*Leptotyphlops conjuncta*",
+      "*Leptotyphlops emini*",
+      "*Leptotyphlops nigricans*",
+      "*Leptotyphlops scutifrons*",
+      "*Leptotyphlops conjunctus*",
+      "*Leptotyphlops conjunctus incognitus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptotyphlops incognitus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptotyphlops&species=incognitus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

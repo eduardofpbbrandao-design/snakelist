@@ -1,0 +1,61 @@
+{
+  "id": "geophis-lorancai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Canseco-Márquez et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Veracruz, Puebla).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Canseco-Márquez et al. (2016): “A new species of earth snake (Dipsadidae, Geophis) from Mexico” ZooKeys 610: 131-145. doi: 10.3897/zookeys.610.8605.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Instituto Tecnológico Superior de Zongolica, vicinity of Atlanca, municipality of Los Reyes, Sierra de Zongolica, Veracruz, Mexico (18°41'48\"N, 97°03'21\"W), 1700 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 130 ventrals in females; 33–35 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis lorancai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=lorancai"
+    },
+    "desc": {
+      "title": "Canseco-Márquez L, Pavón-Vázquez CJ, López-Luna MA, Nieto-Montes de Oca A 2016. A new species of earth snake (Dipsadidae, Geophis) from Mexico. ZooKeys 610: 131-145. doi: 10.3897/zookeys.610.8605",
+      "url": "http://zookeys.pensoft.net/articles.php?id=8605&amp;display_type=list&amp;element_type=9"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

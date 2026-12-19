@@ -1,0 +1,69 @@
+{
+  "id": "omoadiphas-cannula",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "McCranie & Cruz-Díaz, 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (Sierra de Agalta, Olancho).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "McCranie & Cruz-Díaz (2010): “A third new species of snake of the genus Omoadiphas (Reptilia, Squamata, Colubridae, Dipsadinae) from Honduras” Zootaxa 2690: 53–58.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 154 ventrals in male; 47 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Omoadiphas cannula",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Omoadiphas&species=cannula"
+    },
+    "desc": {
+      "title": "MCCRANIE, JAMES R. & GUSTAVO A. CRUZ DÍAZ 2010. A third new species of snake of the genus Omoadiphas (Reptilia, Squamata, Colubridae, Dipsadinae) from Honduras. Zootaxa 2690: 53–58",
+      "url": "http://www.mapress.com/zootaxa/2010/f/z02690p058f.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

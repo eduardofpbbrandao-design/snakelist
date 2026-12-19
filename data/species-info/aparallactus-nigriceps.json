@@ -1,0 +1,89 @@
+{
+  "id": "aparallactus-nigriceps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters, 1854)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Mozambique (around Inhambane).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters, 1854) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nigriceps* comes from the black coloration of the head, from Latin niger, nigra, nigrum = black, and -ceps, a short form of Latin caput = head.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its Wikipedia article, citing published descriptions, gives a total length of up to 25.5 cm.",
+        "src": [
+          "wp"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: dorsal scales in 15 rows; 110–149 ventrals; 21–40 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Uriechis nigriceps*",
+      "*Eucritus atrocephalus*",
+      "*Uriechis atriceps*",
+      "*Aparallactus capensis nigriceps*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aparallactus nigriceps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aparallactus&species=nigriceps"
+    },
+    "wp": {
+      "title": "Aparallactus nigriceps",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aparallactus_nigriceps"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size"
+  ]
+}

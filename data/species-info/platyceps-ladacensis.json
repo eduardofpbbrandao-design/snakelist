@@ -1,0 +1,71 @@
+{
+  "id": "platyceps-ladacensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Anderson, 1871)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Afghanistan, north to southern Turkmenistan, southern Uzbekistan, western Tajikistan, Pakistan (KHAN 2004), northwestern India (Himachal Pradesh).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Anderson (1871): “A list of the reptilian accession to the Indian Museum, Calcutta, from 1865 to 1870, with a description of some new species” J. Asiat. Soc. Bengal, Calcutta, 40, part 11(1): 12-39.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Anderson, 1871) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis ladacensis*",
+      "*Coluber rhodorhachis ladacensis*",
+      "*Coluber ladacensis*",
+      "*Platyceps rhodorhachis ladacensis*",
+      "*Platyceps rhodorhachis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps ladacensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=ladacensis"
+    },
+    "desc": {
+      "title": "Anderson, J. 1871. A list of the reptilian accession to the Indian Museum, Calcutta, from 1865 to 1870, with a description of some new species. J. Asiat. Soc. Bengal, Calcutta, 40, part 11(1): 12-39.",
+      "url": "https://www.biodiversitylibrary.org/page/35630820"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

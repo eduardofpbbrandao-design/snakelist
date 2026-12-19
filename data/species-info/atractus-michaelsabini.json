@@ -1,0 +1,78 @@
+{
+  "id": "atractus-michaelsabini",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Arteaga et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Arteaga et al. (2022): “Leaving no stone unturned: three additional new species of Atractus ground snakes (Serpentes, Colubridae) from Ecuador discovered using a biogeographical approach” ZooKeys 1121: 175–210.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from El Panecillo, El Oro province, Ecuador (S3.46753, W79.48248; 2750 m (unclear from description).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 143–144 ventrals in males; 24–31 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Atractus roulei*",
+      "*Atractus lehmanni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus michaelsabini",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=michaelsabini"
+    },
+    "desc": {
+      "title": "Arteaga A, Quezada A, Vieira J, Guayasamin JM 2022. Leaving no stone unturned: three additional new species of Atractus ground snakes (Serpentes, Colubridae) from Ecuador discovered using a biogeographical approach. ZooKeys 1121: 175–210",
+      "url": "https://doi.org/10.3897/zookeys.1121.86539"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "platyceps-florulentus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Geoffroy Saint-Hilaire, 1827)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Egypt (North Sinai), Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Ethiopia, Eritrea, Somalia, Kenya, Uganda, Cameroon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Geoffroy Saint-Hilaire, 1827) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber florulentus*",
+      "*Zamenis florulentus*",
+      "*Coluber florulentus florulentus*",
+      "*Haemorrhois florulentus*",
+      "*Platyceps florulentus keniensis*",
+      "*Coluber keniensis*",
+      "*Coluber florulentus keniensis*",
+      "*Haemorrhois florulentus keniensis*",
+      "*Platyceps florulentus perreti*",
+      "*Coluber florulentus perreti*",
+      "*Haemorrhois florulentus perreti*",
+      "*Platyceps perreti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps florulentus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=florulentus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

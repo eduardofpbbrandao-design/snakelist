@@ -1,0 +1,70 @@
+{
+  "id": "rhinophis-mendisi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gower, 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Sri Lanka (near Balangoda).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gower (2020): “A new species of Rhinophis Hemprich, 1820 (Serpentes: Uropeltidae) from southwestern Sri Lanka” Zootaxa 4810 (3): 495–510.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *mendisi* honours L.J. Mendis Wickramasinghe, in recognition of his substantial contributions to the discovery, documentation and conservation of Sri Lanka’s herpetofauna.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 180 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhinophis homolepis*",
+      "*Rhinophis trevelyanus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis mendisi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=mendisi"
+    },
+    "desc": {
+      "title": "GOWER, DAVID J. 2020. A new species of Rhinophis Hemprich, 1820 (Serpentes: Uropeltidae) from southwestern Sri Lanka. Zootaxa 4810 (3): 495–510",
+      "url": "https://doi.org/10.11646/zootaxa.4810.3.6"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

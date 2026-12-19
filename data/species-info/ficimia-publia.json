@@ -1,0 +1,60 @@
+{
+  "id": "ficimia-publia",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cope, 1866",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Mexico (Chiapas, Oaxaca, Yucatan, Campeche, Quintana Roo, Jalisco, Morelos, Veracruz, Puebla, Guerrero, Morelos, Colima), Honduras, Belize, southern Guatemala, taylori (invalid): Mexico (Veracruz); Type-locality, \"Rio Chiquito at San Lorenzo, Veracruz.\", wolffsohni (invalid): Belize; Type-locality, \"Gallon Jug, Orange Walk District, British Honduras\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *publia* comes from Latin publia, friend of the people; public.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ficimia ornata*",
+      "*Gyalopium publium*",
+      "*Ficimia olivacea publia*",
+      "*Ficimia publia taylori*",
+      "*Ficimia publia wolffsohni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ficimia publia",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ficimia&species=publia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

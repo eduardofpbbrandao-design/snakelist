@@ -1,0 +1,69 @@
+{
+  "id": "tantilla-ceboruca",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Canseco-Márquez et al., 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Nayarit: Sierra Madre Occidental, Jalisco, Colima).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1,233–2,094 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Canseco-Márquez et al. (2007): “A New Species of Tantilla (Squamata: Colubridae) of the Calamarina Group from Volcán Ceboruco, Nayarit, Mexico” Journal of Herpetology 41 (2): 220-224.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Volcán Ceboruco, Nayarit, Mexico. Carretera Jala-Cerro microhondas, 2,094 m elevation (21.13199°N, 104.50462°W).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla ceboruca",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=ceboruca"
+    },
+    "desc": {
+      "title": "Canseco-Márquez, L.; Eric N. Smith, P. Ponce-Campos, O. Flores-Villela, Jonathan A. Campbell 2007. A New Species of Tantilla (Squamata: Colubridae) of the Calamarina Group from Volcán Ceboruco, Nayarit, Mexico. Journal of Herpetology 41 (2): 220-224",
+      "url": "http://www.bioone.org/loi/hpet"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

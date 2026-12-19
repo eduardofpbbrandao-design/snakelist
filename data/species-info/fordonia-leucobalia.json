@@ -1,0 +1,89 @@
+{
+  "id": "fordonia-leucobalia",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schlegel, 1837)",
+  "facts": {
+    "diet": {
+      "text": "Crustaceans",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Northern Territory, Queensland, Western Australia), Bangladesh, India (Bengal), Indonesia (Borneo, Irian Jaya, Seram = Ceram, Sumatra, Java; Timor, Ambon); Timor-Leste, Malaysia (Malaya and East Malaysia), Myanmar (Burma), Papua New Guinea, Philippines (Mindanao), Singapore, Thailand, Cambodia, Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Crustaceans.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "At least partially coastal and thus considered (partially) “marine”.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schlegel, 1837) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Homalopsis leucobalia*",
+      "*Fordonia unicolor*",
+      "*Hemiodontus leucobalia*",
+      "*Hemiodontus chalybaeus*",
+      "*Fordonia bicolor*",
+      "*Fordonia papuensis*",
+      "*Fordonia varabilis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Fordonia leucobalia",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Fordonia&species=leucobalia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat"
+  ]
+}

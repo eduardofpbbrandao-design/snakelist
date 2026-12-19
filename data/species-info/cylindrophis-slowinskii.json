@@ -1,0 +1,61 @@
+{
+  "id": "cylindrophis-slowinskii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bernstein et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (Kachin).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bernstein et al. (2020): “Molecular phylogeny of Asian pipesnakes, genus Cylindrophis Wagler, 1828 (Squamata: Cylindrophiidae), with the description of a new species from Myanmar” Zootaxa 4851 (3): 535–558.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Indawgyi Wildlife Sanctuary in the vicinity of Lwe Mon Village, west of Indawgyi Lake, Mohnyin Township, Kachin State, Myanmar (ca. 25.1787° N, 96.2917° E, elevation 245 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–19–17 rows; 216–220 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cylindrophis slowinskii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cylindrophis&species=slowinskii"
+    },
+    "desc": {
+      "title": "Bernstein, JUSTIN M.; AARON M. BAUER, JIMMY A. MCGUIRE, EVY ARIDA,<br />HINRICH KAISER, MAX KIECKBUSCH & SVEN MECKE 2020. Molecular phylogeny of Asian pipesnakes, genus Cylindrophis Wagler, 1828 (Squamata: Cylindrophiidae), with the description of a new species from Myanmar. Zootaxa 4851 (3): 535–558",
+      "url": "https://doi.org/10.11646/zootaxa.4851.3.5"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "ptyas-doriae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1888)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan), Myanmar (= Burma) (Kachin Hills), India (Manipur, Assam).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1888) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Monti ad Est di Bhamò: Kakhien Hills (Birmania).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *doriae* honours Marchese Giacomo Doria (1840-1913), Italian zoologist who collected in Persia (Iran) with de Filippi (1862-1863) and in Borneo with Beccari (1865-1866). He founded the Museo Civico di Storia Naturale, Turin (1867-1913), and was its first Director.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Cyclophiops doriae*",
+      "*Ablabes doriae*",
+      "*Ablabes hamptoni*",
+      "*Liopeltis hamptoni*",
+      "*Liopeltis doriae*",
+      "*Eurypholis doriae*",
+      "*Opheodrys hamptoni*",
+      "*Entechinus doriae*",
+      "*Entechinus hamptoni*",
+      "*Cyclophiops hamptoni*",
+      "*Ophiodrys doriae*",
+      "*Opheodrys doriae*",
+      "*Ptyas hamptoni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ptyas doriae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ptyas&species=doriae"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

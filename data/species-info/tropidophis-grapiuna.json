@@ -1,0 +1,70 @@
+{
+  "id": "tropidophis-grapiuna",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Curcio et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Bahia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Curcio et al. (2012): “Taxonomy of the South American Dwarf Boas of the Genus Tropidophis Bibron, 1840, With the Description of Two New Species from the Atlantic Forest (Serpentes: Tropidophiidae)” Herpetological Monographs 26 (1): 80-121.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‘‘Serra da Pedra Lascada,’’ region of Itajuípe, state of Bahia, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidophis grapiuna",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidophis&species=grapiuna"
+    },
+    "desc": {
+      "title": "Curcio, Felipe Franco; Pedro M. Sales Nunes, Antônio Jorge Suzart Argolo, Gabriel Skuk, and Miguel Trefaut Rodrigues 2012. Taxonomy of the South American Dwarf Boas of the Genus Tropidophis Bibron, 1840, With the Description of Two New Species from the Atlantic Forest (Serpentes: Tropidophiidae). Herpetological Monographs 26 (1): 80-121.",
+      "url": "http://www.bioone.org/doi/abs/10.1655/HERPMONOGRAPHS-D-10-00008.1"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

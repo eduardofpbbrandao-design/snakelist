@@ -1,0 +1,68 @@
+{
+  "id": "atractus-vertebralis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1904",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Puno).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1904): “Descriptions of three new snakes” Ann. Mag. Nat. Hist. (7) 13 (78): 450-452.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Santo Domingo, Cordillera de Carabaya, Dep. de Puno, Peru, 6000 ft elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *vertebralis* comes from the Latin vertebra (backbone) plus the suffix -alis (belonging to), in reference to the vertebral stripe.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus vertebralis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=vertebralis"
+    },
+    "desc": {
+      "title": "Boulenger, GEORGE A. 1904. Descriptions of three new snakes. Ann. Mag. Nat. Hist. (7) 13 (78): 450-452",
+      "url": "https://www.biodiversitylibrary.org/page/16108536"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

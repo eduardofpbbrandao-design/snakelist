@@ -1,0 +1,52 @@
+{
+  "id": "caaeteboia-gaeli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Montingelli et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Paraíba).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Montingelli et al. (2020): “A second new species for the rare dipsadid genus Caaeteboia Zaher et al., 2009 (Serpentes: Dipsadidae) from the Atlantic Forest of northeastern Brazil Cuad” herp. 34 (2): 219-230.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Caaeteboia sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Caaeteboia gaeli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Caaeteboia&species=gaeli"
+    },
+    "desc": {
+      "title": "Montingelli, Giovanna Gondim; Barbo, Fausto Erritto; Pereira Filho, Gentil Alves; Santana, Gindomar Gomes; França, Frederico Gustavo Rodrigues; Grazziotin, Felipe Gobbi; Zaher, Hussam 2020. A second new species for the rare dipsadid genus Caaeteboia Zaher et al., 2009 (Serpentes: Dipsadidae) from the Atlantic Forest of northeastern Brazil Cuad. herp. 34 (2): 219-230",
+      "url": "https://www.researchgate.net/publication/344262837_A_second_new_species_for_the_rare_dipsadid_genus_Caaeteboia_Zaher_et_al_2009_Serpentes_Dipsadidae_from_the_Atlantic_Forest_of_northeastern_Brazil"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

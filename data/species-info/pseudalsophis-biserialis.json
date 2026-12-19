@@ -1,0 +1,87 @@
+{
+  "id": "pseudalsophis-biserialis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1860)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador: Galapagos Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1860): “On a new snake from the Galapagos islands” Ann. Mag. Nat. Hist. (3) 6: 78-79.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1860) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Charles Island (Galapagos Islands).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *biserialis* comes from Latin biserialis, having two rows or series.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Herpetodryas biserialis*",
+      "*Dromicus biserialis*",
+      "*Alsophis biserialis biserialis*",
+      "*Alsophis biserialis*",
+      "*Philodryas biserialis biserialis*",
+      "*Alsophis biseralis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudalsophis biserialis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudalsophis&species=biserialis"
+    },
+    "desc": {
+      "title": "Günther, A. 1860. On a new snake from the Galapagos islands. Ann. Mag. Nat. Hist. (3) 6: 78-79",
+      "url": "https://www.biodiversitylibrary.org/page/2267027"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

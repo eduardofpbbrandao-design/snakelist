@@ -1,0 +1,61 @@
+{
+  "id": "madagascarophis-lolo",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ruane et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar (Antsiranana).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ruane et al. (2016): “The Cat-eyed Snakes of Madagascar: Phylogeny and Description of a New Species of Madagascarophis (Serpentes: Lamprophiidae) from the Tsingy of Ankarana” Copeia: September 104 (3): 712-721.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Madagascar, Antsiranana Province, Diana Region, Ankarana National Park, ~4 km northwest of the village of Mahamasina, tsingy karst trail, 102 m elevation, 49.115078° E, 12.942108° S.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 25 scale rows at midbody; 189 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Madagascarophis lolo",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Madagascarophis&species=lolo"
+    },
+    "desc": {
+      "title": "Ruane, Sara; Frank T. Burbrink, Bernard Randriamahatantsoa, and Christopher J. Raxworthy 2016. The Cat-eyed Snakes of Madagascar: Phylogeny and Description of a New Species of Madagascarophis (Serpentes: Lamprophiidae) from the Tsingy of Ankarana. Copeia: September 104 (3): 712-721",
+      "url": "http://www.asihcopeiaonline.org/doi/abs/10.1643/CH-15-346"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

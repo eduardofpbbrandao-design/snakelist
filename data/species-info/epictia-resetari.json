@@ -1,0 +1,90 @@
+{
+  "id": "epictia-resetari",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wallach, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (southern Tamaulipas, northeastern Hidalgo, Veracruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 0–900 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (2016): “Morphological review and taxonomic status of the Epictia phenops species group of Mesoamerica, with description of six new species and discussion of South American Epictia albifrons, E” goudotii, and E. tenella (Serpentes: Leptotyphlopidae: Epictinae). Mesoamerican Herpetology 3 (2): 216-374.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Paso de Ovejas, Veracruz, Mexico, 19°17'00\"N, 96°26'26\"W, elevation 55 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "epictia-vindumi",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Stenostoma phaenops*",
+      "*Glauconia albifrons*",
+      "*Leptotyphlops phenops*",
+      "*Leptotyphlops phenops phenops*",
+      "*Leptotyphlops goudotii phenops*",
+      "*Leptotyphlops goudotii*",
+      "*Stenostoma phenops*",
+      "*Leptotyphlops goudoti*",
+      "*Leptotyphlops goudoti phenops*",
+      "*Leptotyphlops goudotti phenops*",
+      "*Epictia goudotii*",
+      "*Epictia phenops*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Epictia resetari",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epictia&species=resetari"
+    },
+    "desc": {
+      "title": "Wallach, Van. 2016. Morphological review and taxonomic status of the Epictia phenops species group of Mesoamerica, with description of six new species and discussion of South American Epictia albifrons, E. goudotii, and E. tenella (Serpentes: Leptotyphlopidae: Epictinae). Mesoamerican Herpetology 3 (2): 216-374",
+      "url": "http://mesoamericanherpetology.com/index.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "similar",
+    "type"
+  ]
+}

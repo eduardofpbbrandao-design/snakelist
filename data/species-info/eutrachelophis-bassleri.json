@@ -1,0 +1,78 @@
+{
+  "id": "eutrachelophis-bassleri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Myers & McDowell, 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Loreto), Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only known from 13 specimens.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Myers & McDowell (2014): “New Taxa and Cryptic Species of Neotropical Snakes (Xenodontinae), with Commentary on Hemipenes as Generic and Specific Characters” Bulletin of the American Museum of Natural History 385 (1): 1-112.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Pisqui Hills, Río Pisqui, Province of Loreto.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 90 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eutrachelophis bassleri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eutrachelophis&species=bassleri"
+    },
+    "desc": {
+      "title": "Myers, Charles W. and Samuel B. McDowell 2014. New Taxa and Cryptic Species of Neotropical Snakes (Xenodontinae), with Commentary on Hemipenes as Generic and Specific Characters. Bulletin of the American Museum of Natural History 385 (1): 1-112.",
+      "url": "http://digitallibrary.amnh.org/dspace/handle/2246/6472"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

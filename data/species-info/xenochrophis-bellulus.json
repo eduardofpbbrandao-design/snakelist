@@ -1,0 +1,67 @@
+{
+  "id": "xenochrophis-bellulus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Stoliczka, 1871)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (= Burma).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Stoliczka, 1871) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‘‘Prome, near Pegu’’ (now Pyay, Bago Region, Myanmar). Neotyp[e locality: Moyingyi Wetland Wildlife Sanctuary, Bago Region, Myanmar (17°35’27.4’’ N, 96°34’24.5’’ E; 3 m. in elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus bellulus*",
+      "*Tropidonotus trianguligerus*",
+      "*Natrix bellula*",
+      "*Sinonatrix bellula*",
+      "*Xenochrophis bellula*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xenochrophis bellulus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xenochrophis&species=bellulus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

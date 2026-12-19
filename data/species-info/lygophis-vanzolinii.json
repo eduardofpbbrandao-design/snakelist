@@ -1,0 +1,84 @@
+{
+  "id": "lygophis-vanzolinii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Dixon, 1985)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Argentina (Cordoba), mainly above 600 m. elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 748 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dixon (1985): “A review of Liophis anomalus and Liophis elegantissimus, and the description of a new species (Serpentes: Colubridae)” Copeia 1985 (3): 565-573.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Dixon, 1985) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Achiras, Córdoba, Argentina.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis vanzolinii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lygophis vanzolinii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lygophis&species=vanzolinii"
+    },
+    "desc": {
+      "title": "Dixon J R 1985. A review of Liophis anomalus and Liophis elegantissimus, and the description of a new species (Serpentes: Colubridae). Copeia 1985 (3): 565-573",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

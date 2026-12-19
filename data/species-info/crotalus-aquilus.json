@@ -1,0 +1,58 @@
+{
+  "id": "crotalus-aquilus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Klauber, 1952",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Mexico (endemic to the highlands north of the Transverse Volcanic Cordillera: Veracruz, San Luis Potosí, Hidalgo, Querétaro, Guanajuato, Jalisco, Michoacán, Aguascalientes, Zacatecas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Alvarez, San Luis Potosi, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Crotalus triseriatus aquilus*",
+      "*Crotalus triseriatus quadrangularis*",
+      "*Uropsophus aquilus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotalus aquilus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotalus&species=aquilus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

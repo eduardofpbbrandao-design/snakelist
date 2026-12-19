@@ -1,0 +1,54 @@
+{
+  "id": "rhinophis-roshanpererai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wickramasinghe et al., 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka (Badulla District).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wickramasinghe et al. (2017): “A new species of Rhinophis Hemprich, 1820 (Serpentes: Uropeltidae) from the central hills of Sri Lanka” Zootaxa 4263 (1): 153-164.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 175 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis roshanpererai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=roshanpererai"
+    },
+    "desc": {
+      "title": "WICKRAMASINGHE, L. J. MENDIS; DULAN RANGA VIDANAPATHIRANA, M. D. GEHAN RAJEEV, DAVID J. GOWER 2017. A new species of Rhinophis Hemprich, 1820 (Serpentes: Uropeltidae) from the central hills of Sri Lanka. Zootaxa 4263 (1): 153-164",
+      "url": "http://mapress.com/j/zt/article/view/zootaxa.4263.1.7"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}
