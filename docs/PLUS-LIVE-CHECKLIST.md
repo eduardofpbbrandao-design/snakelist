@@ -37,3 +37,11 @@ sandbox with the deployed functions. **Live** = tried with a real card after goi
    off by itself when `events/config.js` gets `mode: "live"` and the live price id.
 
 Live readiness is **not** claimed anywhere in this repo until every Sandbox cell above says verified.
+
+## Live price (19 Dec 2026)
+
+Eduardo gave the live price id **`price_1Uf5QmRp3maaJph4gsOnrtnQ`** (SnakeList Plus, EUR 4.99 / year). It is NOT
+in use yet: the app and the functions still sell the sandbox price `price_1Uhap3Rrk4Su0TFbGHLi2gyQ` while Plus is
+Coming soon. At go-live (DEPLOY.md section B) it must go into BOTH `firebase/functions/.env` `STRIPE_PRICE_ID` and
+`events/config.js` `subscription.stripe.priceId` - the server refuses a checkout whose price differs from its own.
+Before that, check in the Stripe **live** dashboard that this price is EUR 4.99, recurring, every 1 year, active.
