@@ -1,0 +1,1856 @@
+{
+ "_about": "Card photos for the species tools/taxonomy_sync.py added (D19-CAT-PHOTOS), through SnakeList's own photo pipeline.",
+ "species": {
+  "acanthophis-wellsi": {
+   "photo_id": 149298036,
+   "licence": "cc-by",
+   "attribution": "(c) dhfischer, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/90341291",
+   "observer": "dhfischer",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149298036/large.jpg",
+   "taxon_id": 35053,
+   "name": "Acanthophis wellsi",
+   "found": true
+  },
+  "achalinus-dabieshanensis": {
+   "name": "Achalinus dabieshanensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1474172, 0 research-grade results checked)"
+  },
+  "achalinus-jianghuaensis": {
+   "photo_id": 518742501,
+   "licence": "cc-by",
+   "attribution": "(c) camellia_l, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/288451439",
+   "observer": "camellia_l",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/518742501/large.jpg",
+   "taxon_id": 1639193,
+   "name": "Achalinus jianghuaensis",
+   "found": true
+  },
+  "achalinus-nanshanensis": {
+   "name": "Achalinus nanshanensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545925, 0 research-grade results checked)"
+  },
+  "achalinus-quangi": {
+   "name": "Achalinus quangi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499867, 0 research-grade results checked)"
+  },
+  "achalinus-sheni": {
+   "name": "Achalinus sheni",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545924, 0 research-grade results checked)"
+  },
+  "achalinus-vanhoensis": {
+   "name": "Achalinus vanhoensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439540, 0 research-grade results checked)"
+  },
+  "ahaetulla-flavescens": {
+   "photo_id": 611399427,
+   "licence": "cc-by",
+   "attribution": "(c) chintan sheth, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/336448085",
+   "observer": "blueczkfox",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611399427/large.jpg",
+   "taxon_id": 1439533,
+   "name": "Ahaetulla flavescens",
+   "found": true
+  },
+  "ahaetulla-fusca": {
+   "photo_id": 451765433,
+   "licence": "cc-by",
+   "attribution": "(c) Noah Kirkland, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/252371304",
+   "observer": "buggingout365",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/451765433/large.jpg",
+   "taxon_id": 1439532,
+   "name": "Ahaetulla fusca",
+   "found": true
+  },
+  "ahaetulla-longirostris": {
+   "name": "Ahaetulla longirostris",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1632093, 0 research-grade results checked)"
+  },
+  "anguiculus-dicaprioi": {
+   "name": "Anguiculus dicaprioi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1639343, 0 research-grade results checked)"
+  },
+  "apostolepis-quinquelineata": {
+   "name": "Apostolepis quinquelineata",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718898, 0 research-grade results checked)"
+  },
+  "apostolepis-rondoni": {
+   "name": "Apostolepis rondoni",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718900, 0 research-grade results checked)"
+  },
+  "arizona-occidentalis": {
+   "photo_id": 19650864,
+   "licence": "cc-by",
+   "attribution": "(c) Ken-ichi Ueda, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/13397655",
+   "observer": "kueda",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/19650864/large.jpg",
+   "taxon_id": 1675062,
+   "name": "Arizona occidentalis",
+   "found": true
+  },
+  "aspidomorphus-dimorphus": {
+   "name": "Aspidomorphus dimorphus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645634, 0 research-grade results checked)"
+  },
+  "atractus-arangoi": {
+   "name": "Atractus arangoi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439523, 0 research-grade results checked)"
+  },
+  "atractus-dativus": {
+   "name": "Atractus dativus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1633692, 0 research-grade results checked)"
+  },
+  "atractus-muisca": {
+   "name": "Atractus muisca",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1633693, 0 research-grade results checked)"
+  },
+  "atractus-nemosophis": {
+   "name": "Atractus nemosophis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645746, 0 research-grade results checked)"
+  },
+  "atractus-pearti": {
+   "name": "Atractus pearti",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1633694, 0 research-grade results checked)"
+  },
+  "atractus-tritono": {
+   "name": "Atractus tritono",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1633695, 0 research-grade results checked)"
+  },
+  "atractus-uroborus": {
+   "name": "Atractus uroborus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1633696, 0 research-grade results checked)"
+  },
+  "atractus-xaxi": {
+   "name": "Atractus xaxi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645747, 0 research-grade results checked)"
+  },
+  "boa-sigma": {
+   "photo_id": 504497547,
+   "licence": "cc-by",
+   "attribution": "(c) Francisco Farriols Sarabia, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/280871837",
+   "observer": "francisco3_",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/504497547/large.jpeg",
+   "taxon_id": 1367317,
+   "name": "Boa sigma",
+   "found": true
+  },
+  "boaedon-arabicus": {
+   "name": "Boaedon arabicus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1653115, 0 research-grade results checked)"
+  },
+  "boaedon-broadleyi": {
+   "name": "Boaedon broadleyi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718902, 0 research-grade results checked)"
+  },
+  "boaedon-montanus": {
+   "photo_id": 446760753,
+   "licence": "cc-by",
+   "attribution": "(c) Jiro Iguchi, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/249866538",
+   "observer": "jiroiguchi",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/446760753/large.jpeg",
+   "taxon_id": 1474166,
+   "name": "Boaedon montanus",
+   "found": true
+  },
+  "boaedon-subniger": {
+   "name": "Boaedon subniger",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718903, 0 research-grade results checked)"
+  },
+  "boiga-ranawanei": {
+   "photo_id": 768097118,
+   "licence": "cc-by",
+   "attribution": "(c) Thisula Shehan, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/417015153",
+   "observer": "thisula_shehan",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/768097118/large.jpg",
+   "taxon_id": 1439488,
+   "name": "Boiga ranawanei",
+   "found": true
+  },
+  "bothriechis-hussaini": {
+   "name": "Bothriechis hussaini",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545915, 0 research-grade results checked)"
+  },
+  "bothriechis-khwargi": {
+   "name": "Bothriechis khwargi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545914, 0 research-grade results checked)"
+  },
+  "bothriechis-klebbai": {
+   "photo_id": 345827758,
+   "licence": "cc-by",
+   "attribution": "(c) Miguel José Lengua Hernández, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/196428634",
+   "observer": "miguelj_lengua",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345827758/large.jpeg",
+   "taxon_id": 1545913,
+   "name": "Bothriechis klebbai",
+   "found": true
+  },
+  "bothriechis-nigroadspersus": {
+   "photo_id": 122241006,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/74768429",
+   "observer": "myrmecophil",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/122241006/large.jpeg",
+   "taxon_id": 1545912,
+   "name": "Bothriechis nigroadspersus",
+   "found": true
+  },
+  "bothriechis-nitidus": {
+   "photo_id": 60872476,
+   "licence": "cc-by",
+   "attribution": "(c) Jackie T, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/38312119",
+   "observer": "jackietl",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60872476/large.jpeg",
+   "taxon_id": 1545911,
+   "name": "Bothriechis nitidus",
+   "found": true
+  },
+  "bothriechis-rahimi": {
+   "name": "Bothriechis rahimi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545910, 0 research-grade results checked)"
+  },
+  "bothriechis-rasikusumorum": {
+   "photo_id": 71633848,
+   "licence": "cc-by",
+   "attribution": "(c) desertnaturalist, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/45181322",
+   "observer": "desertnaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/71633848/large.jpg",
+   "taxon_id": 1545909,
+   "name": "Bothriechis rasikusumorum",
+   "found": true
+  },
+  "bothriechis-torvus": {
+   "name": "Bothriechis torvus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545908, 0 research-grade results checked)"
+  },
+  "brachyophis-cornii": {
+   "name": "Brachyophis cornii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1644009, 0 research-grade results checked)"
+  },
+  "brachyophis-krameri": {
+   "name": "Brachyophis krameri",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1644008, 0 research-grade results checked)"
+  },
+  "brachyorrhos-albus": {
+   "name": "Brachyorrhos albus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 27574, 0 research-grade results checked)"
+  },
+  "buhoma-marlieri": {
+   "name": "Buhoma marlieri",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695412, 0 research-grade results checked)"
+  },
+  "bungarus-sagittatus": {
+   "name": "Bungarus sagittatus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545907, 0 research-grade results checked)"
+  },
+  "bungarus-wanghaotingi": {
+   "name": "Bungarus wanghaotingi",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "calamaria-annamensis": {
+   "name": "Calamaria annamensis",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "calamaria-berezowskii": {
+   "name": "Calamaria berezowskii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1639184, 0 research-grade results checked)"
+  },
+  "calamaria-jinggangensis": {
+   "name": "Calamaria jinggangensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499861, 0 research-grade results checked)"
+  },
+  "calamaria-synergis": {
+   "name": "Calamaria synergis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1680530, 0 research-grade results checked)"
+  },
+  "chironius-cochranae": {
+   "name": "Chironius cochranae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718879, 0 research-grade results checked)"
+  },
+  "chironius-dracomaris": {
+   "name": "Chironius dracomaris",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545904, 0 research-grade results checked)"
+  },
+  "chironius-nigelnoriegai": {
+   "photo_id": 297520295,
+   "licence": "cc-by",
+   "attribution": "(c) Nicholas, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/171455929",
+   "observer": "nicholasmohammed",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/297520295/large.jpeg",
+   "taxon_id": 1658706,
+   "name": "Chironius nigelnoriegai",
+   "found": true
+  },
+  "chironius-whipala": {
+   "photo_id": 239345580,
+   "licence": "cc-by",
+   "attribution": "(c) desertnaturalist, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/139884114",
+   "observer": "desertnaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/239345580/large.jpg",
+   "taxon_id": 1652266,
+   "name": "Chironius whipala",
+   "found": true
+  },
+  "colubroelaps-adleri": {
+   "name": "Colubroelaps adleri",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1639189, 0 research-grade results checked)"
+  },
+  "crotalus-brunneus": {
+   "name": "Crotalus brunneus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545821, 0 research-grade results checked)"
+  },
+  "crotalus-exiguus": {
+   "name": "Crotalus exiguus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545822, 0 research-grade results checked)"
+  },
+  "cyclocorus-lineatus": {
+   "photo_id": 579184980,
+   "licence": "cc-by",
+   "attribution": "(c) Mark Bulahao, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/320344482",
+   "observer": "mrkbu",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/579184980/large.jpg",
+   "taxon_id": 26852,
+   "name": "Cyclocorus lineatus",
+   "found": true
+  },
+  "cyclocorus-nuchalis": {
+   "photo_id": 183057092,
+   "licence": "cc-by",
+   "attribution": "(c) Casey Clark G. Sumalinog, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/108695389",
+   "observer": "caseyfication",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/183057092/large.jpg",
+   "taxon_id": 26846,
+   "name": "Cyclocorus nuchalis",
+   "found": true
+  },
+  "dasypeltis-loveridgei": {
+   "name": "Dasypeltis loveridgei",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "demansia-cyanochasma": {
+   "photo_id": 24645561,
+   "licence": "cc-by",
+   "attribution": "(c) Steve Doyle, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/16387391",
+   "observer": "phalloides",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/24645561/large.jpg",
+   "taxon_id": 1477365,
+   "name": "Demansia cyanochasma",
+   "found": true
+  },
+  "dendrelaphis-anthracina": {
+   "name": "Dendrelaphis anthracina",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718827, 0 research-grade results checked)"
+  },
+  "dendrelaphis-atra": {
+   "name": "Dendrelaphis atra",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718828, 0 research-grade results checked)"
+  },
+  "dendrelaphis-melanarkys": {
+   "name": "Dendrelaphis melanarkys",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718829, 0 research-grade results checked)"
+  },
+  "dendrelaphis-roseni": {
+   "name": "Dendrelaphis roseni",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1674630, 0 research-grade results checked)"
+  },
+  "dendrelaphis-thasuni": {
+   "name": "Dendrelaphis thasuni",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1637621, 0 research-grade results checked)"
+  },
+  "dinodon-calcarophilus": {
+   "name": "Dinodon calcarophilus",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "dinodon-duytan": {
+   "name": "Dinodon duytan",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "dinodon-latifasciatus": {
+   "name": "Dinodon latifasciatus",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "dinodon-poyarkovi": {
+   "name": "Dinodon poyarkovi",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "dinodon-yunnanensis": {
+   "name": "Dinodon yunnanensis",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "dipsadoboa-riparia": {
+   "name": "Dipsadoboa riparia",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545898, 0 research-grade results checked)"
+  },
+  "dispholidus-pembae": {
+   "name": "Dispholidus pembae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1403132, 0 research-grade results checked)"
+  },
+  "dispholidus-punctatus": {
+   "name": "Dispholidus punctatus",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "duberria-atriventris": {
+   "photo_id": 341616341,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/194355846",
+   "observer": "m_burger",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341616341/large.jpeg",
+   "taxon_id": 1716572,
+   "name": "Duberria atriventris",
+   "found": true
+  },
+  "elaphe-druzei": {
+   "name": "Elaphe druzei",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1474148, 0 research-grade results checked)"
+  },
+  "erythrolamprus-darwinnunezi": {
+   "name": "Erythrolamprus darwinnunezi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1714169, 0 research-grade results checked)"
+  },
+  "fowlea-unicolor": {
+   "photo_id": 461185066,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/257125959",
+   "observer": "m_burger",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/461185066/large.jpeg",
+   "taxon_id": 1439437,
+   "name": "Fowlea unicolor",
+   "found": true
+  },
+  "geophis-berillus": {
+   "name": "Geophis berillus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1474143, 0 research-grade results checked)"
+  },
+  "geophis-cansecoi": {
+   "name": "Geophis cansecoi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1403124, 0 research-grade results checked)"
+  },
+  "gloydius-variegatus": {
+   "name": "Gloydius variegatus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1633665, 0 research-grade results checked)"
+  },
+  "gonyosoma-iadinum": {
+   "name": "Gonyosoma iadinum",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645570, 0 research-grade results checked)"
+  },
+  "grayia-obscura": {
+   "name": "Grayia obscura",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718855, 0 research-grade results checked)"
+  },
+  "hebius-citrinoventer": {
+   "name": "Hebius citrinoventer",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1644236, 0 research-grade results checked)"
+  },
+  "hebius-gilhodesi": {
+   "name": "Hebius gilhodesi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645572, 0 research-grade results checked)"
+  },
+  "hebius-jingdongensis": {
+   "name": "Hebius jingdongensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545888, 0 research-grade results checked)"
+  },
+  "hebius-maximus": {
+   "photo_id": 351190545,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/199167701",
+   "observer": "james_birdtourasia",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/351190545/large.jpeg",
+   "taxon_id": 1474134,
+   "name": "Hebius maximus",
+   "found": true
+  },
+  "hebius-shantianfangi": {
+   "name": "Hebius shantianfangi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1676651, 0 research-grade results checked)"
+  },
+  "hebius-vogeli": {
+   "name": "Hebius vogeli",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1717056, 0 research-grade results checked)"
+  },
+  "helicops-acangussu": {
+   "name": "Helicops acangussu",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1403122, 0 research-grade results checked)"
+  },
+  "hemachatus-nyangensis": {
+   "name": "Hemachatus nyangensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545887, 0 research-grade results checked)"
+  },
+  "herpetoreas-abros": {
+   "name": "Herpetoreas abros",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645575, 0 research-grade results checked)"
+  },
+  "herpetoreas-davidi": {
+   "name": "Herpetoreas davidi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645576, 0 research-grade results checked)"
+  },
+  "herpetoreas-murlen": {
+   "name": "Herpetoreas murlen",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1403115, 0 research-grade results checked)"
+  },
+  "hologerrhum-dermali": {
+   "name": "Hologerrhum dermali",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 29962, 0 research-grade results checked)"
+  },
+  "hologerrhum-philippinum": {
+   "photo_id": 213037686,
+   "licence": "cc-by",
+   "attribution": "(c) Forest Botial-Jarvis, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/125620541",
+   "observer": "tiluchi",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/213037686/large.jpg",
+   "taxon_id": 29961,
+   "name": "Hologerrhum philippinum",
+   "found": true
+  },
+  "hypsiscopus-indonesiensis": {
+   "name": "Hypsiscopus indonesiensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499836, 0 research-grade results checked)"
+  },
+  "hypsiscopus-murphyi": {
+   "photo_id": 463769213,
+   "licence": "cc-by",
+   "attribution": "(c) Utain Pummarin, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/258486960",
+   "observer": "utain",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463769213/large.jpeg",
+   "taxon_id": 1439424,
+   "name": "Hypsiscopus murphyi",
+   "found": true
+  },
+  "hypsiscopus-wettsteini": {
+   "photo_id": 564567605,
+   "licence": "cc-by",
+   "attribution": "(c) jimmy, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/312675399",
+   "observer": "jimmy_need_plant",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/564567605/large.jpg",
+   "taxon_id": 1662570,
+   "name": "Hypsiscopus wettsteini",
+   "found": true
+  },
+  "indotyphlops-combank": {
+   "name": "Indotyphlops combank",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545886, 0 research-grade results checked)"
+  },
+  "indotyphlops-laca": {
+   "name": "Indotyphlops laca",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499835, 0 research-grade results checked)"
+  },
+  "lachesis-rhombeata": {
+   "photo_id": 322908738,
+   "licence": "cc-by",
+   "attribution": "(c) Salomão Janderson Ferreira Bispo, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/184945624",
+   "observer": "salomao_janderson",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/322908738/large.jpg",
+   "taxon_id": 1640847,
+   "name": "Lachesis rhombeata",
+   "found": true
+  },
+  "lampropeltis-floridana": {
+   "photo_id": 109318310,
+   "licence": "cc-by",
+   "attribution": "(c) Court Harding, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/67632303",
+   "observer": "courtharding",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109318310/large.jpg",
+   "taxon_id": 1719031,
+   "name": "Lampropeltis floridana",
+   "found": true
+  },
+  "lampropeltis-nigrita": {
+   "name": "Lampropeltis nigrita",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "leptodeira-approximans": {
+   "photo_id": 454585113,
+   "licence": "cc-by",
+   "attribution": "(c) Antonio W. Salas, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/253840614",
+   "observer": "awsalas",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/454585113/large.jpeg",
+   "taxon_id": 1439422,
+   "name": "Leptodeira approximans",
+   "found": true
+  },
+  "leptodeira-pulchriceps": {
+   "photo_id": 351996267,
+   "licence": "cc-by",
+   "attribution": "(c) Thomaz Ricardo Favreto Sinani, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/199588033",
+   "observer": "trfsinani",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/351996267/large.jpg",
+   "taxon_id": 1439421,
+   "name": "Leptodeira pulchriceps",
+   "found": true
+  },
+  "leptodeira-tarairiu": {
+   "photo_id": 449054806,
+   "licence": "cc-by",
+   "attribution": "(c) Carlos Santana, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/251014923",
+   "observer": "carlossantana1",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/449054806/large.jpeg",
+   "taxon_id": 1403112,
+   "name": "Leptodeira tarairiu",
+   "found": true
+  },
+  "leptophis-bocourti": {
+   "photo_id": 126750140,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/77500166",
+   "observer": "myrmecophil",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/126750140/large.jpg",
+   "taxon_id": 1603567,
+   "name": "Leptophis bocourti",
+   "found": true
+  },
+  "leptophis-bolivianus": {
+   "photo_id": 11989101,
+   "licence": "cc-by",
+   "attribution": "(c) Vincent A. Vos, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/8907574",
+   "observer": "vincentvosriberalta",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/11989101/large.jpg",
+   "taxon_id": 1603566,
+   "name": "Leptophis bolivianus",
+   "found": true
+  },
+  "leptophis-dibernardoi": {
+   "photo_id": 689369121,
+   "licence": "cc-by",
+   "attribution": "(c) Marcello Mastroianni Albuquerque Araújo, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/377004338",
+   "observer": "marcello_ofiologia",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/689369121/large.jpg",
+   "taxon_id": 1603571,
+   "name": "Leptophis dibernardoi",
+   "found": true
+  },
+  "leptophis-liocercus": {
+   "photo_id": 109000391,
+   "licence": "cc-by",
+   "attribution": "(c) Henrique Nogueira, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/67462134",
+   "observer": "herpetonogueira",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109000391/large.jpg",
+   "taxon_id": 1603569,
+   "name": "Leptophis liocercus",
+   "found": true
+  },
+  "leptophis-marginatus": {
+   "photo_id": 253391930,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/147274799",
+   "observer": "sgomez-barboza",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/253391930/large.jpeg",
+   "taxon_id": 1603570,
+   "name": "Leptophis marginatus",
+   "found": true
+  },
+  "leptophis-mystacinus": {
+   "name": "Leptophis mystacinus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1622524, 0 research-grade results checked)"
+  },
+  "leptophis-nigromarginatus": {
+   "photo_id": 324466483,
+   "licence": "cc-by",
+   "attribution": "(c) fern Wildtruth, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/185752438",
+   "observer": "climbing_fern",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/324466483/large.jpg",
+   "taxon_id": 1603574,
+   "name": "Leptophis nigromarginatus",
+   "found": true
+  },
+  "leptophis-occidentalis": {
+   "photo_id": 26893911,
+   "licence": "cc-by",
+   "attribution": "(c) John G. Phillips, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/17652467",
+   "observer": "johngsalamander",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/26893911/large.jpg",
+   "taxon_id": 1603575,
+   "name": "Leptophis occidentalis",
+   "found": true
+  },
+  "leptophis-praestans": {
+   "photo_id": 288327413,
+   "licence": "cc-by",
+   "attribution": "(c) Court Harding, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/166496966",
+   "observer": "courtharding",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/288327413/large.jpg",
+   "taxon_id": 1603573,
+   "name": "Leptophis praestans",
+   "found": true
+  },
+  "leptophis-urostictus": {
+   "photo_id": 251885716,
+   "licence": "cc-by",
+   "attribution": "(c) Sylvain Eichhorn, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/146501796",
+   "observer": "sylvain_eichhorn",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/251885716/large.jpg",
+   "taxon_id": 1603572,
+   "name": "Leptophis urostictus",
+   "found": true
+  },
+  "leptotyphlops-lepezi": {
+   "name": "Leptotyphlops lepezi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1719035, 0 research-grade results checked)"
+  },
+  "letheobia-wrayi": {
+   "name": "Letheobia wrayi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1719038, 0 research-grade results checked)"
+  },
+  "levitonius-mirus": {
+   "name": "Levitonius mirus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1250196, 0 research-grade results checked)"
+  },
+  "liotyphlops-caracasensis": {
+   "name": "Liotyphlops caracasensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1676428, 0 research-grade results checked)"
+  },
+  "liotyphlops-petersii": {
+   "name": "Liotyphlops petersii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1676429, 0 research-grade results checked)"
+  },
+  "liotyphlops-pino": {
+   "name": "Liotyphlops pino",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1688286, 0 research-grade results checked)"
+  },
+  "lycodon-irwini": {
+   "name": "Lycodon irwini",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1719012, 0 research-grade results checked)"
+  },
+  "lycodon-neomaculatus": {
+   "photo_id": 731017069,
+   "licence": "cc-by",
+   "attribution": "(c) Haocong_Cat, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/398498875",
+   "observer": "haocong_cat",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/731017069/large.jpg",
+   "taxon_id": 1623087,
+   "name": "Lycodon neomaculatus",
+   "found": true
+  },
+  "lycodon-walli": {
+   "photo_id": 587394457,
+   "licence": "cc-by",
+   "attribution": "(c) Weiting Liu, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/324526841",
+   "observer": "weitingliu",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/587394457/large.jpg",
+   "taxon_id": 1688175,
+   "name": "Lycodon walli",
+   "found": true
+  },
+  "lytorhynchus-gaddi": {
+   "name": "Lytorhynchus gaddi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1719615, 0 research-grade results checked)"
+  },
+  "masticophis-lineatus": {
+   "name": "Masticophis lineatus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1687042, 0 research-grade results checked)"
+  },
+  "masticophis-piceus": {
+   "photo_id": 277983452,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/160851071",
+   "observer": "hasfitz5",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/277983452/large.jpg",
+   "taxon_id": 1687044,
+   "name": "Masticophis piceus",
+   "found": true
+  },
+  "metlapilcoatlus-nummifer": {
+   "photo_id": 67544067,
+   "licence": "cc-by",
+   "attribution": "(c) Kristof Zyskowski, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/42538736",
+   "observer": "kristofz",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/67544067/large.jpg",
+   "taxon_id": 1119917,
+   "name": "Metlapilcoatlus nummifer",
+   "found": true
+  },
+  "micrurus-anibal": {
+   "name": "Micrurus anibal",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1630589, 0 research-grade results checked)"
+  },
+  "micrurus-apiatus": {
+   "photo_id": 396990860,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/224020286",
+   "observer": "jimmex",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/396990860/large.jpg",
+   "taxon_id": 1646850,
+   "name": "Micrurus apiatus",
+   "found": true
+  },
+  "micrurus-balzani": {
+   "name": "Micrurus balzani",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1689031, 0 research-grade results checked)"
+  },
+  "micrurus-bolivianus": {
+   "name": "Micrurus bolivianus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1689032, 0 research-grade results checked)"
+  },
+  "micrurus-bonita": {
+   "photo_id": 619768694,
+   "licence": "cc-by",
+   "attribution": "(c) Inacio Oliveira, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/340557108",
+   "observer": "negromonte_ion",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/619768694/large.jpg",
+   "taxon_id": 1630588,
+   "name": "Micrurus bonita",
+   "found": true
+  },
+  "micrurus-carvalhoi": {
+   "photo_id": 569095500,
+   "licence": "cc-by",
+   "attribution": "(c) Henrique Nogueira, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/315052751",
+   "observer": "herpetonogueira",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/569095500/large.jpg",
+   "taxon_id": 1557544,
+   "name": "Micrurus carvalhoi",
+   "found": true
+  },
+  "micrurus-frontifasciatus": {
+   "photo_id": 118478150,
+   "licence": "cc-by",
+   "attribution": "(c) Vincent A. Vos, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/72645781",
+   "observer": "vincentvosriberalta",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/118478150/large.jpeg",
+   "taxon_id": 30563,
+   "name": "Micrurus frontifasciatus",
+   "found": true
+  },
+  "micrurus-helleri": {
+   "photo_id": 414255050,
+   "licence": "cc-by",
+   "attribution": "(c) Rajan Rao, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/232628990",
+   "observer": "rajanrao",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/414255050/large.jpg",
+   "taxon_id": 1557545,
+   "name": "Micrurus helleri",
+   "found": true
+  },
+  "micrurus-janisrozei": {
+   "photo_id": 642433034,
+   "licence": "cc-by",
+   "attribution": "(c) Mayane Alves, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/351956781",
+   "observer": "mayanealves",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/642433034/large.jpg",
+   "taxon_id": 1630590,
+   "name": "Micrurus janisrozei",
+   "found": true
+  },
+  "micrurus-michoacanensis": {
+   "name": "Micrurus michoacanensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1672428, 0 research-grade results checked)"
+  },
+  "micrurus-oliveri": {
+   "photo_id": 446053466,
+   "licence": "cc-by",
+   "attribution": "(c) brendanboyd, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/249519246",
+   "observer": "brendanboyd",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/446053466/large.jpeg",
+   "taxon_id": 1672427,
+   "name": "Micrurus oliveri",
+   "found": true
+  },
+  "micrurus-ortoni": {
+   "photo_id": 458570497,
+   "licence": "cc-by",
+   "attribution": "(c) Sergio Alejandro DC, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/255837595",
+   "observer": "sadiazc-bio",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/458570497/large.jpeg",
+   "taxon_id": 1719028,
+   "name": "Micrurus ortoni",
+   "found": true
+  },
+  "myersophis-alpestris": {
+   "name": "Myersophis alpestris",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 29363, 0 research-grade results checked)"
+  },
+  "myriopholis-mackayi": {
+   "name": "Myriopholis mackayi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499831, 0 research-grade results checked)"
+  },
+  "myrrophis-dakkrongensis": {
+   "name": "Myrrophis dakkrongensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1570742, 0 research-grade results checked)"
+  },
+  "naja-fuxi": {
+   "photo_id": 269118814,
+   "licence": "cc-by",
+   "attribution": "(c) luluchouette, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/155673947",
+   "observer": "luluchouette",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/269118814/large.jpeg",
+   "taxon_id": 1438742,
+   "name": "Naja fuxi",
+   "found": true
+  },
+  "ninia-guytudori": {
+   "photo_id": 375566625,
+   "licence": "cc-by",
+   "attribution": "(c) Donna Belder, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/212521848",
+   "observer": "donna90673",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/375566625/large.jpg",
+   "taxon_id": 1545870,
+   "name": "Ninia guytudori",
+   "found": true
+  },
+  "ninia-schmidti": {
+   "photo_id": 598665172,
+   "licence": "cc-by",
+   "attribution": "(c) John G. Phillips, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/330264994",
+   "observer": "johngsalamander",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/598665172/large.jpg",
+   "taxon_id": 1545869,
+   "name": "Ninia schmidti",
+   "found": true
+  },
+  "oligodon-amabilis": {
+   "name": "Oligodon amabilis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1719054, 0 research-grade results checked)"
+  },
+  "oligodon-cicadophagus": {
+   "photo_id": 543308524,
+   "licence": "cc-by",
+   "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/301530851",
+   "observer": "ian_dugdale",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/543308524/large.jpg",
+   "taxon_id": 1635918,
+   "name": "Oligodon cicadophagus",
+   "found": true
+  },
+  "oligodon-russelius": {
+   "photo_id": 739745167,
+   "licence": "cc-by",
+   "attribution": "(c) Rahul kumar, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/402919264",
+   "observer": "rahulwildlife",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/739745167/large.jpg",
+   "taxon_id": 1367339,
+   "name": "Oligodon russelius",
+   "found": true
+  },
+  "oligodon-speleoserpens": {
+   "photo_id": 543230669,
+   "licence": "cc-by",
+   "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/301466727",
+   "observer": "ian_dugdale",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/543230669/large.jpg",
+   "taxon_id": 1630507,
+   "name": "Oligodon speleoserpens",
+   "found": true
+  },
+  "oligodon-transcaspicus": {
+   "name": "Oligodon transcaspicus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1639175, 0 research-grade results checked)"
+  },
+  "oligodon-zhangfujii": {
+   "name": "Oligodon zhangfujii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1719053, 0 research-grade results checked)"
+  },
+  "opheodrys-carinatus": {
+   "name": "Opheodrys carinatus",
+   "found": false,
+   "why": "no iNaturalist species with exactly this name"
+  },
+  "ophiophagus-bungarus": {
+   "photo_id": 414835875,
+   "licence": "cc-by",
+   "attribution": "(c) Ryan van Huyssteen, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/233423524",
+   "observer": "ryanvanhuyssteen",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/414835875/large.jpg",
+   "taxon_id": 1629671,
+   "name": "Ophiophagus bungarus",
+   "found": true
+  },
+  "ophiophagus-kaalinga": {
+   "photo_id": 52770379,
+   "licence": "cc-by",
+   "attribution": "(c) Ashwin Viswanathan, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/33591184",
+   "observer": "ashwinv",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52770379/large.jpeg",
+   "taxon_id": 1629662,
+   "name": "Ophiophagus kaalinga",
+   "found": true
+  },
+  "ophiophagus-salvatana": {
+   "name": "Ophiophagus salvatana",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1629657, 0 research-grade results checked)"
+  },
+  "ovophis-anitae": {
+   "name": "Ovophis anitae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1639388, 0 research-grade results checked)"
+  },
+  "ovophis-jenkinsi": {
+   "name": "Ovophis jenkinsi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1630819, 0 research-grade results checked)"
+  },
+  "ovophis-zhaoermii": {
+   "name": "Ovophis zhaoermii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1639389, 0 research-grade results checked)"
+  },
+  "oxyrhabdium-leporinum": {
+   "photo_id": 686013820,
+   "licence": "cc-by",
+   "attribution": "(c) Jay Paroline, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/375277682",
+   "observer": "jayparoline",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/686013820/large.jpg",
+   "taxon_id": 29174,
+   "name": "Oxyrhabdium leporinum",
+   "found": true
+  },
+  "oxyrhabdium-modestum": {
+   "photo_id": 216444468,
+   "licence": "cc-by",
+   "attribution": "(c) spacegecko, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/127496060",
+   "observer": "spacegecko",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/216444468/large.jpeg",
+   "taxon_id": 29175,
+   "name": "Oxyrhabdium modestum",
+   "found": true
+  },
+  "paikwaophis-kruki": {
+   "name": "Paikwaophis kruki",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499828, 0 research-grade results checked)"
+  },
+  "pantherophis-quadrivittatus": {
+   "photo_id": 17167244,
+   "licence": "cc-by",
+   "attribution": "(c) Riccardo Marchingiglio, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/11983611",
+   "observer": "riccardomarchingiglio",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17167244/large.jpg",
+   "taxon_id": 1660911,
+   "name": "Pantherophis quadrivittatus",
+   "found": true
+  },
+  "pareas-baiseensis": {
+   "name": "Pareas baiseensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499827, 0 research-grade results checked)"
+  },
+  "pareas-capitulatus": {
+   "name": "Pareas capitulatus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1719055, 0 research-grade results checked)"
+  },
+  "pareas-dabieshanensis": {
+   "name": "Pareas dabieshanensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1708635, 0 research-grade results checked)"
+  },
+  "pareas-dulongjiangensis": {
+   "name": "Pareas dulongjiangensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1474125, 0 research-grade results checked)"
+  },
+  "pareas-guanyinshanensis": {
+   "name": "Pareas guanyinshanensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545866, 0 research-grade results checked)"
+  },
+  "pareas-melanops": {
+   "name": "Pareas melanops",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1719056, 0 research-grade results checked)"
+  },
+  "pareas-orientalis": {
+   "name": "Pareas orientalis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1708634, 0 research-grade results checked)"
+  },
+  "phalotris-bilineatus": {
+   "name": "Phalotris bilineatus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1403101, 0 research-grade results checked)"
+  },
+  "phalotris-punctatus": {
+   "name": "Phalotris punctatus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718967, 0 research-grade results checked)"
+  },
+  "phalotris-spegazzinii": {
+   "photo_id": 242439487,
+   "licence": "cc-by",
+   "attribution": "(c) micaharkes, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/141504940",
+   "observer": "micaharkes",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/242439487/large.jpeg",
+   "taxon_id": 1403098,
+   "name": "Phalotris spegazzinii",
+   "found": true
+  },
+  "phalotris-suspectus": {
+   "name": "Phalotris suspectus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1403097, 0 research-grade results checked)"
+  },
+  "philothamnus-chifunderai": {
+   "name": "Philothamnus chifunderai",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545862, 0 research-grade results checked)"
+  },
+  "plagiopholis-acuta": {
+   "name": "Plagiopholis acuta",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718973, 0 research-grade results checked)"
+  },
+  "plagiopholis-maculosa": {
+   "name": "Plagiopholis maculosa",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1712557, 0 research-grade results checked)"
+  },
+  "plagiopholis-pluvialis": {
+   "name": "Plagiopholis pluvialis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1674116, 0 research-grade results checked)"
+  },
+  "platyceps-gallagheri": {
+   "name": "Platyceps gallagheri",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1643102, 0 research-grade results checked)"
+  },
+  "platyceps-hajarensis": {
+   "photo_id": 631502336,
+   "licence": "cc-by",
+   "attribution": "(c) Julien Renoult, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/346456597",
+   "observer": "jujurenoult",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/631502336/large.jpg",
+   "taxon_id": 1643100,
+   "name": "Platyceps hajarensis",
+   "found": true
+  },
+  "platyceps-masirae": {
+   "name": "Platyceps masirae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1643101, 0 research-grade results checked)"
+  },
+  "platyceps-smithii": {
+   "name": "Platyceps smithii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1672945, 0 research-grade results checked)"
+  },
+  "prosymna-collaris": {
+   "name": "Prosymna collaris",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1642247, 0 research-grade results checked)"
+  },
+  "protobothrops-flavirostris": {
+   "name": "Protobothrops flavirostris",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1639380, 0 research-grade results checked)"
+  },
+  "psammophis-trivirgatus": {
+   "photo_id": 336819549,
+   "licence": "cc-by",
+   "attribution": "(c) Theo Busschau, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/191927259",
+   "observer": "theo_busschau",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/336819549/large.jpeg",
+   "taxon_id": 1719136,
+   "name": "Psammophis trivirgatus",
+   "found": true
+  },
+  "pseudalsophis-eibli": {
+   "photo_id": 699267992,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/382124837",
+   "observer": "edwinwilke",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/699267992/large.jpg",
+   "taxon_id": 1693167,
+   "name": "Pseudalsophis eibli",
+   "found": true
+  },
+  "pseudechis-pailsei": {
+   "name": "Pseudechis pailsei",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 35162, 0 research-grade results checked)"
+  },
+  "pseudechis-rossignolii": {
+   "name": "Pseudechis rossignolii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 200596, 0 research-grade results checked)"
+  },
+  "pseudoxenodon-jacobsonii": {
+   "name": "Pseudoxenodon jacobsonii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 145791, 0 research-grade results checked)"
+  },
+  "ptyas-bachmaensis": {
+   "name": "Ptyas bachmaensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1630817, 0 research-grade results checked)"
+  },
+  "ramphotyphlops-erebus": {
+   "name": "Ramphotyphlops erebus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718954, 0 research-grade results checked)"
+  },
+  "rena-klauberi": {
+   "name": "Rena klauberi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1367327, 0 research-grade results checked)"
+  },
+  "rhabdophis-formosanus": {
+   "photo_id": 712381468,
+   "licence": "cc-by",
+   "attribution": "(c) Yu-Chang Chen, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/388928814",
+   "observer": "chenchangchang",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/712381468/large.jpg",
+   "taxon_id": 1545707,
+   "name": "Rhabdophis formosanus",
+   "found": true
+  },
+  "rhabdophis-hmongorum": {
+   "name": "Rhabdophis hmongorum",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545859, 0 research-grade results checked)"
+  },
+  "rhabdophis-kaiyuanensis": {
+   "name": "Rhabdophis kaiyuanensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499825, 0 research-grade results checked)"
+  },
+  "rhabdophis-lateralis": {
+   "photo_id": 48947757,
+   "licence": "cc-by",
+   "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/31282449",
+   "observer": "repta",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48947757/large.jpeg",
+   "taxon_id": 1545858,
+   "name": "Rhabdophis lateralis",
+   "found": true
+  },
+  "rhabdophis-shuichengensis": {
+   "name": "Rhabdophis shuichengensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718955, 0 research-grade results checked)"
+  },
+  "rhabdophis-siamensis": {
+   "photo_id": 447503916,
+   "licence": "cc-by",
+   "attribution": "(c) Noah Kirkland, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/250242963",
+   "observer": "buggingout365",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/447503916/large.jpg",
+   "taxon_id": 1337910,
+   "name": "Rhabdophis siamensis",
+   "found": true
+  },
+  "rhamphiophis-maradiensis": {
+   "name": "Rhamphiophis maradiensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1367326, 0 research-grade results checked)"
+  },
+  "rhinophis-dinarzardae": {
+   "name": "Rhinophis dinarzardae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1651734, 0 research-grade results checked)"
+  },
+  "rhinophis-martin": {
+   "name": "Rhinophis martin",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1651733, 0 research-grade results checked)"
+  },
+  "rhinophis-siruvaniensis": {
+   "name": "Rhinophis siruvaniensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1648516, 0 research-grade results checked)"
+  },
+  "rhynchocalamus-hejazicus": {
+   "name": "Rhynchocalamus hejazicus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1631771, 0 research-grade results checked)"
+  },
+  "sahyadriophis-uttaraghati": {
+   "photo_id": 598172817,
+   "licence": "cc-by",
+   "attribution": "(c) Rohit Naniwadekar, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/329628254",
+   "observer": "rohitnaniwadekar",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/598172817/large.jpg",
+   "taxon_id": 1499806,
+   "name": "Sahyadriophis uttaraghati",
+   "found": true
+  },
+  "sibon-hartwegi": {
+   "photo_id": 453483285,
+   "licence": "cc-by",
+   "attribution": "(c) Catalina Ayala, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/253282259",
+   "observer": "catalina159",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/453483285/large.jpeg",
+   "taxon_id": 1719005,
+   "name": "Sibon hartwegi",
+   "found": true
+  },
+  "sibon-leucomelas": {
+   "photo_id": 170602340,
+   "licence": "cc-by",
+   "attribution": "(c) Tom Kennedy, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/102095564",
+   "observer": "tomkennedy",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/170602340/large.jpg",
+   "taxon_id": 1474104,
+   "name": "Sibon leucomelas",
+   "found": true
+  },
+  "sibon-nigralbus": {
+   "photo_id": 596730548,
+   "licence": "cc-by",
+   "attribution": "(c) Benjamin ZELVELDER, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/329223193",
+   "observer": "bjzelvelder",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/596730548/large.jpg",
+   "taxon_id": 1644581,
+   "name": "Sibon nigralbus",
+   "found": true
+  },
+  "sibynophis-grahami": {
+   "photo_id": 751693889,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/408885651",
+   "observer": "max_tibby",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/751693889/large.jpg",
+   "taxon_id": 1642244,
+   "name": "Sibynophis grahami",
+   "found": true
+  },
+  "sinomicrurus-annularis": {
+   "photo_id": 560327945,
+   "licence": "cc-by",
+   "attribution": "(c) angryphyco, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/310461062",
+   "observer": "angryphyco",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/560327945/large.jpg",
+   "taxon_id": 1367325,
+   "name": "Sinomicrurus annularis",
+   "found": true
+  },
+  "sinomicrurus-boettgeri": {
+   "photo_id": 681587115,
+   "licence": "cc-by",
+   "attribution": "(c) Raymond Fedrick, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/372975899",
+   "observer": "ray_fed",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/681587115/large.jpg",
+   "taxon_id": 1403070,
+   "name": "Sinomicrurus boettgeri",
+   "found": true
+  },
+  "sinomicrurus-gorei": {
+   "name": "Sinomicrurus gorei",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545856, 0 research-grade results checked)"
+  },
+  "sinomicrurus-iwasakii": {
+   "name": "Sinomicrurus iwasakii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1367053, 0 research-grade results checked)"
+  },
+  "smithophis-leptofasciatus": {
+   "name": "Smithophis leptofasciatus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1640325, 0 research-grade results checked)"
+  },
+  "smithophis-mizoramensis": {
+   "name": "Smithophis mizoramensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645574, 0 research-grade results checked)"
+  },
+  "sonora-punctatissima": {
+   "name": "Sonora punctatissima",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1655059, 0 research-grade results checked)"
+  },
+  "spilotes-megalolepis": {
+   "photo_id": 553946040,
+   "licence": "cc-by",
+   "attribution": "(c) Dan Vickers, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/307137911",
+   "observer": "kodiakgarden",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/553946040/large.jpg",
+   "taxon_id": 1545855,
+   "name": "Spilotes megalolepis",
+   "found": true
+  },
+  "stegonotus-dorsalis": {
+   "name": "Stegonotus dorsalis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718979, 0 research-grade results checked)"
+  },
+  "tachymenoides-goodallae": {
+   "name": "Tachymenoides goodallae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718981, 0 research-grade results checked)"
+  },
+  "tachymenoides-harrisonfordi": {
+   "name": "Tachymenoides harrisonfordi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1499821, 0 research-grade results checked)"
+  },
+  "tantilla-carolina": {
+   "name": "Tantilla carolina",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439396, 0 research-grade results checked)"
+  },
+  "tantilla-palamala": {
+   "name": "Tantilla palamala",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718983, 0 research-grade results checked)"
+  },
+  "tantilla-selmae": {
+   "name": "Tantilla selmae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545854, 0 research-grade results checked)"
+  },
+  "telescopus-crocheti": {
+   "name": "Telescopus crocheti",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695400, 0 research-grade results checked)"
+  },
+  "telescopus-forskali": {
+   "name": "Telescopus forskali",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695401, 0 research-grade results checked)"
+  },
+  "telescopus-geniezi": {
+   "name": "Telescopus geniezi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695402, 0 research-grade results checked)"
+  },
+  "telescopus-guentheri": {
+   "name": "Telescopus guentheri",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695403, 0 research-grade results checked)"
+  },
+  "telescopus-insularis": {
+   "name": "Telescopus insularis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695404, 0 research-grade results checked)"
+  },
+  "telescopus-mazuchi": {
+   "name": "Telescopus mazuchi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695405, 0 research-grade results checked)"
+  },
+  "telescopus-reussi": {
+   "name": "Telescopus reussi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695406, 0 research-grade results checked)"
+  },
+  "telescopus-salvadori": {
+   "name": "Telescopus salvadori",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695407, 0 research-grade results checked)"
+  },
+  "telescopus-smidi": {
+   "name": "Telescopus smidi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695408, 0 research-grade results checked)"
+  },
+  "telescopus-somalicus": {
+   "photo_id": 50460904,
+   "licence": "cc-by",
+   "attribution": "(c) Annika Lindqvist, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/32188130",
+   "observer": "annikaml",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50460904/large.jpeg",
+   "taxon_id": 1695399,
+   "name": "Telescopus somalicus",
+   "found": true
+  },
+  "telescopus-urii": {
+   "name": "Telescopus urii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695409, 0 research-grade results checked)"
+  },
+  "telescopus-wangariae": {
+   "name": "Telescopus wangariae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1695410, 0 research-grade results checked)"
+  },
+  "teretrurus-agumbensis": {
+   "name": "Teretrurus agumbensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1661699, 0 research-grade results checked)"
+  },
+  "teretrurus-albiventer": {
+   "name": "Teretrurus albiventer",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1661700, 0 research-grade results checked)"
+  },
+  "teretrurus-hewstoni": {
+   "photo_id": 46128961,
+   "licence": "cc-by",
+   "attribution": "(c) Ashwin Viswanathan, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/29556417",
+   "observer": "ashwinv",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/46128961/large.jpg",
+   "taxon_id": 1403062,
+   "name": "Teretrurus hewstoni",
+   "found": true
+  },
+  "teretrurus-periyarensis": {
+   "name": "Teretrurus periyarensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1661702, 0 research-grade results checked)"
+  },
+  "teretrurus-siruvaniensis": {
+   "name": "Teretrurus siruvaniensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1661704, 0 research-grade results checked)"
+  },
+  "teretrurus-travancoricus": {
+   "photo_id": 241720514,
+   "licence": "cc-by",
+   "attribution": "(c) Ronith Urs, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/141139432",
+   "observer": "ron1th",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/241720514/large.jpeg",
+   "taxon_id": 1403061,
+   "name": "Teretrurus travancoricus",
+   "found": true
+  },
+  "thamnophis-ahumadai": {
+   "photo_id": 331605765,
+   "licence": "cc-by",
+   "attribution": "(c) Ricardo Betancourt Sánchez, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/189436091",
+   "observer": "ricardo_betancourt",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/331605765/large.jpeg",
+   "taxon_id": 1632285,
+   "name": "Thamnophis ahumadai",
+   "found": true
+  },
+  "thelotornis-oatesi": {
+   "photo_id": 182706530,
+   "licence": "cc-by",
+   "attribution": "(c) Cosimo Costanzia di Costigliole, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/108508779",
+   "observer": "cosimo_costanzia",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/182706530/large.jpg",
+   "taxon_id": 1714705,
+   "name": "Thelotornis oatesi",
+   "found": true
+  },
+  "toxicocalamus-loennbergii": {
+   "name": "Toxicocalamus loennbergii",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439391, 0 research-grade results checked)"
+  },
+  "toxicocalamus-nymani": {
+   "name": "Toxicocalamus nymani",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439389, 0 research-grade results checked)"
+  },
+  "trachischium-nyalamense": {
+   "name": "Trachischium nyalamense",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645573, 0 research-grade results checked)"
+  },
+  "trimeresurus-ayeyarwadyensis": {
+   "name": "Trimeresurus ayeyarwadyensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545843, 0 research-grade results checked)"
+  },
+  "trimeresurus-calamitas": {
+   "name": "Trimeresurus calamitas",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439386, 0 research-grade results checked)"
+  },
+  "trimeresurus-ciliaris": {
+   "photo_id": 543310123,
+   "licence": "cc-by",
+   "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/301530941",
+   "observer": "ian_dugdale",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/543310123/large.jpg",
+   "taxon_id": 1545842,
+   "name": "Trimeresurus ciliaris",
+   "found": true
+  },
+  "trimeresurus-cryptographicus": {
+   "photo_id": 730815705,
+   "licence": "cc-by",
+   "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/398389809",
+   "observer": "ian_dugdale",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/730815705/large.jpg",
+   "taxon_id": 1630762,
+   "name": "Trimeresurus cryptographicus",
+   "found": true
+  },
+  "trimeresurus-cyanolabris": {
+   "name": "Trimeresurus cyanolabris",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1592016, 0 research-grade results checked)"
+  },
+  "trimeresurus-erythrochloris": {
+   "photo_id": 543310934,
+   "licence": "cc-by",
+   "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/301530997",
+   "observer": "ian_dugdale",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/543310934/large.jpg",
+   "taxon_id": 1627463,
+   "name": "Trimeresurus erythrochloris",
+   "found": true
+  },
+  "trimeresurus-hongheensis": {
+   "name": "Trimeresurus hongheensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1715236, 0 research-grade results checked)"
+  },
+  "trimeresurus-kirscheyi": {
+   "name": "Trimeresurus kirscheyi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439385, 0 research-grade results checked)"
+  },
+  "trimeresurus-kraensis": {
+   "photo_id": 543309907,
+   "licence": "cc-by",
+   "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/301530930",
+   "observer": "ian_dugdale",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/543309907/large.jpg",
+   "taxon_id": 1592008,
+   "name": "Trimeresurus kraensis",
+   "found": true
+  },
+  "trimeresurus-lanna": {
+   "photo_id": 345601744,
+   "licence": "cc-by",
+   "attribution": "(c) Tristan Jobin, some rights reserved (CC BY)",
+   "observation": "https://www.inaturalist.org/observations/196320502",
+   "observer": "ziggypop74",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345601744/large.jpeg",
+   "taxon_id": 1592009,
+   "name": "Trimeresurus lanna",
+   "found": true
+  },
+  "trimeresurus-loong": {
+   "name": "Trimeresurus loong",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718986, 0 research-grade results checked)"
+  },
+  "trimeresurus-nujiang": {
+   "name": "Trimeresurus nujiang",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1645571, 0 research-grade results checked)"
+  },
+  "trimeresurus-pretiosus": {
+   "name": "Trimeresurus pretiosus",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718987, 0 research-grade results checked)"
+  },
+  "trimeresurus-tenasserimensis": {
+   "photo_id": 556248319,
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "observation": "https://www.inaturalist.org/observations/308323873",
+   "observer": "scott_young",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/556248319/large.jpg",
+   "taxon_id": 1592011,
+   "name": "Trimeresurus tenasserimensis",
+   "found": true
+  },
+  "trimeresurus-uetzi": {
+   "name": "Trimeresurus uetzi",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1545841, 0 research-grade results checked)"
+  },
+  "trimeresurus-whitteni": {
+   "name": "Trimeresurus whitteni",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439384, 0 research-grade results checked)"
+  },
+  "tropidodipsas-guerreroensis": {
+   "name": "Tropidodipsas guerreroensis",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1367324, 0 research-grade results checked)"
+  },
+  "tropidophis-leonae": {
+   "name": "Tropidophis leonae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1474099, 0 research-grade results checked)"
+  },
+  "typhlops-cubae": {
+   "name": "Typhlops cubae",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718990, 0 research-grade results checked)"
+  },
+  "uropeltis-caudomaculata": {
+   "name": "Uropeltis caudomaculata",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1633086, 0 research-grade results checked)"
+  },
+  "uropeltis-guentheri": {
+   "name": "Uropeltis guentheri",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1718991, 0 research-grade results checked)"
+  },
+  "xenopeltis-intermedius": {
+   "name": "Xenopeltis intermedius",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1439381, 0 research-grade results checked)"
+  },
+  "xylophis-chenkaruppan": {
+   "name": "Xylophis chenkaruppan",
+   "found": false,
+   "why": "no research-grade observation with a CC0 / CC BY photo (iNaturalist taxon 1648243, 0 research-grade results checked)"
+  }
+ }
+}

@@ -913,6 +913,7 @@ REMOVED_NO_TARGET = ["dinodon-horridus"]  # cards taken off the list that are no
 INTRO_FILE = "data/introduced-status.json"   # introduced vs invasive, with sources
 FOSSIL_FILE = "data/fossil-additions.json"   # fossil snakes: age, find site, size estimate, debate, sources
 AUTH_FILE = "data/authorities.json"          # verified "Author, year" for species without an account
+TAXO_FILE = "data/taxonomy/names.json"       # D19-CAT: accepted names, older names, additions (tools/taxonomy_sync.py)
 FOSSIL_PBDB_FILE = "data/fossil-pbdb.json"   # fossil ages and find places from the Paleobiology Database (tools/fossil_pbdb.py)
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -1176,6 +1177,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     ISTAT = load_json(INTRO_FILE); FOSSIL = {x["id"]: x for x in (load_json(FOSSIL_FILE) or [])}
     FPB = {k: v for k, v in load_json(FOSSIL_PBDB_FILE).items() if not k.startswith("_")}
     AUTH = {k: v for k, v in load_json(AUTH_FILE).items() if not k.startswith("_")}
+    TAXN = load_json(TAXO_FILE) or {}; TAXS = TAXN.get("species") or {}  # D19-CAT: The Reptile Database names (tools/taxonomy_sync.py)
+    TAX_SNAP = set(r["name"] for r in (load_json(TAXN.get("snapshot_file") or "") or {}).get("species") or []) if TAXN.get("snapshot_file") else set()
     # ---- v6.6x field-guide redesign (H23): hero photo, quick facts, size ruler, related cards, Compare with... ----
     HEADY = load_json("data/photo-head.json")                      # how far down each photo tile the snake's head is (0-1)
     ADULT_LEN = (load_json("data/adult-length.json") or {}).get("species", {})   # sourced typical adult length (cm)
@@ -1798,6 +1801,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                    'parts SnakeList can&rsquo;t explain are left out.</p>') % "".join(ety)
         tx += paras("taxonomy", "Classification notes")
         syn = (info or {}).get("synonyms")
+        TX = TAXS.get(c["id"]) or {}  # D19-CAT
+        if not (syn and syn.get("names")) and not c["fossil"] and TX.get("synonyms") and TX.get("url"):
+            R.add("rdb-syn", {"title": "%s: synonyms" % sci, "publisher": "The Reptile Database", "url": TX["url"]})
+            syn = {"names": ["*%s*" % x for x in TX["synonyms"]], "src": ["rdb-syn"]}
         if syn and syn.get("names"):
             tx += '<details class="sp-det"><summary>Other scientific names it has had (%d)</summary><ul>%s</ul>%s</details>' % (
                 len(syn["names"]), "".join("<li>%s</li>" % R.rich(s) for s in syn["names"]), ('<p class="sp-note">Source%s</p>' % R.cite(syn.get("src"))) if syn.get("src") else "")
@@ -1860,7 +1867,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                      ("Subfamily", SV_ND),
                      ("Genus", ('<a href="genus/%s"><i>%s</i></a> <small class="sv-small">%s living species in SnakeList</small>' % (slugify(c["genus"]), esc(c["genus"]), "{:,}".format(n_gen))) if c["genus"] else SV_ND),
                      ("Species", "<i>%s</i>%s" % (esc(sci), (" " + esc(auth)) if auth else ""))]
-            cls_h = sv_dl(crows) + paras("taxonomy", "Classification notes")
+            if TX.get("original"):  # D19-CAT: RDB's reference for the original description (bibliographic facts)
+                o = TX["original"]
+                crows.append(("Original description", esc(o["text"]) + ((' <a href="%s" rel="noopener">(paper)</a>' % esc(o["url"])) if o.get("url") else "")))
+            cls_h = sv_dl(crows) + paras("taxonomy", "Classification notes") + taxo_note(c, sci, TX, TAXN, TAX_SNAP, esc)
             if syn and syn.get("names"):
                 cls_h += '<details class="sp-det"><summary>Other scientific names it has had (%d)</summary><ul>%s</ul>%s</details>' % (
                     len(syn["names"]), "".join("<li>%s</li>" % R.rich(s) for s in syn["names"]), ('<p class="sp-note">Source%s</p>' % R.cite(syn.get("src"))) if syn.get("src") else "")
@@ -2406,10 +2416,17 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             break
     # an old name taken off the list (tools/remove_cards.py): its page becomes a redirect to the species it is a name of,
     # and a page for a card that is gone with nothing to send you to is removed
+    _all_f = [f for f in os.listdir(OUT) if f.endswith(".html")]
     for _old, _to in ALIAS_MAP.items():
         _c = _by_id.get(_to)
         if _c and _old not in _by_id and os.path.exists("%s/%s.html" % (OUT, _old)):
             open("%s/%s.html" % (OUT, _old), "w", encoding="utf-8").write(REDIRECT.format(name=esc(_c["name"]), url=SITE + "species/" + page_name(_c), page=page_name(_c)))
+        # D19-CAT: ...and its page under its common name ("horseshoe-pitviper-trimeresurus-strigatus"), which would otherwise stay
+        # behind as a stale full page
+        if _c and _old not in _by_id:
+            for _f in _all_f:
+                if _f.endswith("-%s.html" % _old) and _f[:-5] != page_name(_c) and os.path.getsize("%s/%s" % (OUT, _f)) > 3000:
+                    open("%s/%s" % (OUT, _f), "w", encoding="utf-8").write(REDIRECT.format(name=esc(_c["name"]), url=SITE + "species/" + page_name(_c), page=page_name(_c)))
     # v6.20 (SEO hygiene): the old names with no species to send you to (tools/remove_cards.py) pointed their canonical at
     # "species/./" - the All species page's real address is "species/"
     for _f in os.listdir(OUT):
@@ -2455,7 +2472,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         for f, L in fams) + '</div><p id="sx-none" class="sp-muted" hidden>No snake matches that name. Try part of the name, or the scientific name.</p>'
     body = tools + jump + hub_lists + body
     cslugs = json.dumps({n: slugify(n) for n, k in countries}, ensure_ascii=False).replace("</", "<\\/")
-    open(OUT + "/index.html", "w", encoding="utf-8").write(INDEX.format(n="{:,}".format(len(cards)), nliving="{:,}".format(sum(1 for c in cards if not (c["extinct"] or c["fossil"]))), ngone="{:,}".format(sum(1 for c in cards if c["extinct"] or c["fossil"])), body=body, author=AUTHOR, url=SITE + "species/",
+    open(OUT + "/index.html", "w", encoding="utf-8").write(INDEX.format(taxo=index_taxo_note(cards), n="{:,}".format(len(cards)), nliving="{:,}".format(sum(1 for c in cards if not (c["extinct"] or c["fossil"]))), ngone="{:,}".format(sum(1 for c in cards if c["extinct"] or c["fossil"])), body=body, author=AUTHOR, url=SITE + "species/",
         nfam=len([f for f, L in fams if f]), ncountry="{:,}".format(len(countries)), cslugs=cslugs, appback=APP_BACK_JS + SUGG_JS,
         site_head=site_header("../", "species"), site_foot=site_footer("../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it.")))
     credits_page(cards, esc)
@@ -2583,6 +2600,37 @@ def new_species_html(sid, esc):
     h += ("<script>(function(){var s=document.currentScript.parentNode,u=s.getAttribute('data-until');"
           "if(u&&new Date().toISOString().slice(0,10)>=u)s.querySelector('.sp-newsp-tag').hidden=true})()</script></section>")
     return h
+
+
+def index_taxo_note(cards):
+    """D19-CAT: the A-Z page says which checklist the living species follow, with its date and total, counted from the cards"""
+    T = load_json(TAXO_FILE) or {}
+    snap = load_json(T.get("snapshot_file") or "") if T.get("snapshot_file") else {}
+    if not snap.get("species"): return ""
+    names = set(r["name"] for r in snap["species"])
+    liv = [c for c in cards if not (c["extinct"] or c["fossil"])]
+    on = sum(1 for c in liv if c["sci"] in names)
+    return ('<p class="sp-muted sp-taxo">Living species follow <a href="https://reptile-database.reptarium.cz/" rel="noopener">The Reptile Database</a> '
+            '(checklist of %s: %s snake species; October 2026 statistics). %s of SnakeList&rsquo;s %s living species are names on that list%s.</p>') % (
+        fmt_date(snap["date"]), "{:,}".format(snap["total"]), "{:,}".format(on), "{:,}".format(len(liv)),
+        "" if on == len(liv) else "; the other %s are kept while their names are reviewed" % "{:,}".format(len(liv) - on))
+
+
+def taxo_note(c, sci, TX, TAXN, snap, esc):
+    """D19-CAT: where SnakeList's name for a living species comes from - The Reptile Database's dated checklist - and the
+    name SnakeList showed before, or the names merged into it (data/taxonomy/names.json, tools/taxonomy_sync.py)"""
+    if c["fossil"] or c["extinct"] or not TAXN.get("date"): return ""
+    d = fmt_date(TAXN["date"]); tot = "{:,}".format(TAXN["rdb_total"]) if TAXN.get("rdb_total") else ""
+    url = TX.get("url") or "https://reptile-database.reptarium.cz/"
+    if not snap or sci in snap:
+        t = 'Taxonomy: <a href="%s" rel="noopener">The Reptile Database</a>, checklist of %s%s.' % (esc(url), d, (" (%s snake species, October 2026 statistics)" % tot) if tot else "")
+    else:
+        t = ('Taxonomy: <a href="https://reptile-database.reptarium.cz/" rel="noopener">The Reptile Database</a>&rsquo;s checklist of %s does not list '
+             '<i>%s</i> as a species; SnakeList keeps it while that is reviewed.') % (d, esc(sci))
+    if TX.get("formerly"): t += " Listed in SnakeList before as %s." % ", ".join("<i>%s</i>" % esc(x) for x in TX["formerly"])
+    if TX.get("merged"): t += " SnakeList&rsquo;s former card%s for %s %s merged into this one." % ("s" if len(TX["merged"]) > 1 else "", ", ".join("<i>%s</i>" % esc(x) for x in TX["merged"]), "were" if len(TX["merged"]) > 1 else "was")
+    if TX.get("added"): t += " Added to SnakeList on %s." % fmt_date(TX["added"])
+    return '<p class="sp-note sp-taxo">%s</p>' % t
 
 
 def size_class(c, info):
@@ -3209,7 +3257,7 @@ INDEX = """<!doctype html>
 </head><body>
 {site_head}
 <main class="sp-main"><nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../">SnakeList</a> &rsaquo; <span aria-current="page">All species</span></nav>
-<h1>All {n} snake species</h1><p class="sp-muted">{nliving} living species and {ngone} extinct ones (most known only from fossils), in {nfam} families, recorded in {ncountry} countries. Search by name, open a country, or browse by family A-Z.</p>{body}</main>
+<h1>All {n} snake species</h1><p class="sp-muted">{nliving} living species and {ngone} extinct ones (most known only from fossils), in {nfam} families, recorded in {ncountry} countries. Search by name, open a country, or browse by family A-Z.</p>{taxo}{body}</main>
 {site_foot}
 <script>(function(){{var C={cslugs};
 var q=document.getElementById('sx-q'),n=document.getElementById('sx-n'),none=document.getElementById('sx-none'),secs=[].slice.call(document.querySelectorAll('.sx-fam')),t0;
