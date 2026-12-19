@@ -346,7 +346,9 @@ def set_card_family(s, cid, fam):
 def write_taxo_block(s, names):
     """#taxo-data: {"v": date, "syn": {id: "older name|..."}, "acc": {id: accepted name}} - search + genus of renamed cards"""
     data = {"v": names["date"], "src": names["source"],
-            "syn": {k: "|".join(v["synonyms"]) for k, v in sorted(names["species"].items()) if v.get("synonyms")},
+            # older names, plus the names of cards merged into this one (searching "Vipera walser" finds the Adder)
+            "syn": {k: "|".join(dict.fromkeys((v.get("synonyms") or []) + (v.get("merged") or []))) for k, v in sorted(names["species"].items())
+                    if v.get("synonyms") or v.get("merged")},
             "acc": {k: v["accepted"] for k, v in sorted(names["species"].items()) if v.get("formerly")}}
     block = TAXO_TAG + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "</script>\n"
     i = s.find(TAXO_TAG)
