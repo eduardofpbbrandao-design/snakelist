@@ -259,7 +259,7 @@ function fileFor(href) {
   }
 
   // 7. the sitemap and the guide for AI tools list the page
-  const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const sm = [...fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/snakelist\.com\/(sitemap-[a-z]+\.xml)<\/loc>/g)].map((m) => fs.readFileSync(path.join(ROOT, m[1]), 'utf8')).join(''); // seo-p19: the sitemap index's children
   ok(sm.includes('<loc>https://snakelist.com/about-snakes/</loc>'), 'sitemap.xml lists the page');
   ok(fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8').includes('https://snakelist.com/about-snakes/'), 'llms.txt lists the page');
 

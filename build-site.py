@@ -55,6 +55,7 @@ head = f"""<!doctype html>
 <meta name="copyright" content="SnakeList by Eduardo Brandao">
 <meta property="og:site_name" content="SnakeList by Eduardo Brandao">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebApplication","name":"SnakeList","url":"{SITE}","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"{desc}","author":{{"@type":"Person","name":"Eduardo Brandao"}},"creator":{{"@type":"Person","name":"Eduardo Brandao"}},"publisher":{{"@type":"Person","name":"Eduardo Brandao"}},"offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}</script>
+<script type="application/ld+json">[{{"@context":"https://schema.org","@type":"WebSite","@id":"{SITE}#website","name":"SnakeList","url":"{SITE}","inLanguage":"en","publisher":{{"@id":"{SITE}#organization"}}}},{{"@context":"https://schema.org","@type":"Organization","@id":"{SITE}#organization","name":"SnakeList","url":"{SITE}","logo":"{SITE}snakelist-logo.png","founder":{{"@type":"Person","name":"Eduardo Brandao","url":"{SITE}about.html"}}}}]</script>
 <link rel="canonical" href="{SITE}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -316,7 +317,10 @@ site_app = re.sub(r'(<span data-sl-total>)[\d,]+(</span>)', r"\g<1>" + N_TXT + r
 site_app = re.sub(r'(<span data-sl-living>)[\d,]+(</span>)', r"\g<1>" + L_TXT + r"\2", site_app)  # (v7.06: living species)  # the right count from the very first frame
 open("index.html", "w", encoding="utf-8").write(head + site_app + "\n</body>\n</html>\n")
 # every crawler is welcome on the public pages; the AI ones named too, so it's never in doubt
-open("robots.txt", "w").write("User-agent: *\nAllow: /\n\n" + "".join("User-agent: %s\nAllow: /\n\n" % b for b in (
+# seo-p19: the app's source file (snakelist-synced.html, a 14 MB copy of the home page with no canonical) and the developer folders
+# (tools/, design/: test renders, logo drafts, page sources) are public files on GitHub Pages but not pages for search
+_DIS = "".join("Disallow: %s\n" % d for d in ("/snakelist-synced.html", "/tools/", "/design/"))
+open("robots.txt", "w").write("User-agent: *\nAllow: /\n" + _DIS + "\n" + "".join("User-agent: %s\nAllow: /\n" % b + _DIS + "\n" for b in (
     "Googlebot", "Bingbot", "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Applebot")) +
     f"Sitemap: {SITE}sitemap.xml\n")
 # a plain-text guide for AI tools (llmstxt.org): what SnakeList is and where everything is
@@ -328,7 +332,7 @@ The app itself is one large interactive page. Every species also has its own sma
 
 ## Species
 - [All snake species A-Z]({SITE}species/): every species, by family, with links to each species page
-- [Sitemap]({SITE}sitemap.xml): every public page, including all species, country, family and genus pages
+- [Sitemap]({SITE}sitemap.xml): a sitemap index - living species, extinct species, families and genera, places (countries, states and provinces, cities) and the other pages
 - Species pages look like {SITE}species/coastal-taipan-oxyuranus-scutellatus (common name, then scientific name)
 
 ## Browse
@@ -374,9 +378,29 @@ def lastmod(u):
     old = DATES.get(u)
     if not old or old[0] != h: DATES[u] = [h, TODAY]
     return DATES[u][1]
-ALL_URLS = [SITE, SITE + "install.html", SITE + "about-snakelist.html", SITE + "about.html", SITE + "privacy.html", SITE + "terms.html", SITE + "about-snakes/", SITE + "support/"] + SPECIES_URLS
-open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, lastmod(u)) for u in ALL_URLS) + "</urlset>\n")
+# seo-p19: sitemap.xml is a sitemap index; each child lists one kind of page, all built from the catalog by this script (a species
+# added to the app lands in sitemap-species.xml or sitemap-extinct.xml on the next build). Only canonical, indexable pages: the
+# species/hub/region builders return exactly those (no redirect stubs, no noindex thin pages).
+PAGE_URLS = [SITE, SITE + "install.html", SITE + "about-snakelist.html", SITE + "about.html", SITE + "privacy.html", SITE + "terms.html", SITE + "about-snakes/", SITE + "support/"]
+def _kind(u):
+    r = u[len(SITE):]
+    if re.match(r"species/(family|genus)/", r): return "families"
+    if re.match(r"species/(country|region|city|prov)/", r): return "places"
+    if r.startswith("species/") and "/" not in r[8:] and r not in ("species/", "species/photo-credits.html"):
+        return "extinct" if u in build_species.PAGE_GONE else "species"
+    return "pages"
+SITEMAPS = {k: [] for k in ("pages", "species", "extinct", "families", "places")}
+for u in dict.fromkeys(PAGE_URLS + SPECIES_URLS): SITEMAPS[_kind(u)].append(u)
+_lm = {}
+for _k, _L in SITEMAPS.items():
+    assert len(_L) < 50000, "a sitemap holds at most 50,000 URLs - split %s" % _k
+    _rows = [(u, lastmod(u)) for u in _L]
+    _lm[_k] = max((d for _, d in _rows), default=TODAY)
+    open("sitemap-%s.xml" % _k, "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % r for r in _rows) + "</urlset>\n")
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join("  <sitemap><loc>%ssitemap-%s.xml</loc><lastmod>%s</lastmod></sitemap>\n" % (SITE, k, _lm[k]) for k in SITEMAPS if SITEMAPS[k]) + "</sitemapindex>\n")
+print("sitemaps: " + ", ".join("%s %d" % (k, len(v)) for k, v in SITEMAPS.items()))
 json.dump(DATES, open(DATES_FILE, "w"), separators=(",", ":"), sort_keys=True)
 import json
 # the icons' addresses carry their own content hash (?v=): a changed picture is a new address, so the browsers that

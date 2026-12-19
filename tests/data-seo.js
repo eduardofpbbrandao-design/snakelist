@@ -83,7 +83,8 @@ const badStub = stubs.filter(([, t]) => { const tgt = attr(t, /url=([^"]+)"/); c
 ok(!badStub.length, 'old addresses are noindex stubs with canonical + refresh to a page that exists ' + badStub.slice(0, 5).map(([f]) => f).join(' '));
 
 // ---------------------------------------------------------------- sitemap
-const sm = [...rd('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+// seo-p19: sitemap.xml is a sitemap index; its child sitemaps (sitemap-*.xml) hold the URLs
+const sm = [...[...rd('sitemap.xml').matchAll(/<loc>https:\/\/snakelist\.com\/(sitemap-[a-z]+\.xml)<\/loc>/g)].map((m) => rd(m[1])).join('').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 ok(sm.length === new Set(sm).size, 'sitemap.xml has no duplicate URLs (' + sm.length + ')');
 const stubUrls = new Set(stubs.map(([f]) => SITE + 'species/' + f.replace(/\.html$/, '')));
 ok(!sm.some((u) => stubUrls.has(u)), 'sitemap.xml lists no redirect stub');
