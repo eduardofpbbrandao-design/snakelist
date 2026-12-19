@@ -57,7 +57,7 @@ async function search(p, q) {
     ok(C.living.length > 0 && C.living.every((t) => t === C.counts.living.toLocaleString('en-US')), 'every "living species" number on the home page = ' + C.counts.living + ' (' + C.living.join(', ') + ')');
     ok(/species in SnakeList \(/.test(C.line) && C.line.includes(C.counts.living.toLocaleString('en-US') + ' living'), 'the results line gives the total from the cards, not the cards drawn: "' + C.line + '"');
     const idx = fs.readFileSync(path.join(ROOT, 'species/index.html'), 'utf8');
-    ok(/The Reptile Database<\/a> \(checklist of 19 December 2026: 4,252 snake species/.test(idx), 'the A-Z page names the checklist, its date and total');
+    ok(/The Reptile Database<\/a> \(checklist of 19 December 2026, which lists 4,252 snakes/.test(idx), 'the A-Z page names the checklist, its date and total');
     ok(idx.includes('All ' + C.n.toLocaleString('en-US') + ' snake species') && idx.includes(C.counts.living.toLocaleString('en-US') + ' living species'), 'the A-Z page totals = the cards');
     // ---- B: added species
     const pick = [added[0], added[Math.floor(added.length / 2)], added[added.length - 1]];

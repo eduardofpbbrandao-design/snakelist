@@ -2611,7 +2611,7 @@ def index_taxo_note(cards):
     liv = [c for c in cards if not (c["extinct"] or c["fossil"])]
     on = sum(1 for c in liv if c["sci"] in names)
     return ('<p class="sp-muted sp-taxo">Living species follow <a href="https://reptile-database.reptarium.cz/" rel="noopener">The Reptile Database</a> '
-            '(checklist of %s: %s snake species; October 2026 statistics). %s of SnakeList&rsquo;s %s living species are names on that list%s.</p>') % (
+            '(checklist of %s, which lists %s snakes; October 2026 statistics). %s of SnakeList&rsquo;s %s living species are names on that list%s.</p>') % (
         fmt_date(snap["date"]), "{:,}".format(snap["total"]), "{:,}".format(on), "{:,}".format(len(liv)),
         "" if on == len(liv) else "; the other %s are kept while their names are reviewed" % "{:,}".format(len(liv) - on))
 

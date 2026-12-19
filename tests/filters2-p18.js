@@ -68,7 +68,8 @@ async function hoverPreview(p, sec) {
     await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(600);
     if (!dark) {
       // the preview lists real contents for EVERY section
-      const want = { family: [/Colubridae\s*2,0\d\d/, /Viperidae\s*\d/, /Elapidae/, /Boidae/, /Pythonidae/, /more snake families/], location: [/Asia\s*1,\d{3}/, /Africa/, /Most species: [A-Z]/],
+      // D19-CAT (19 Dec 2026): Colubridae grew past 2,100 with the species added from The Reptile Database
+      const want = { family: [/Colubridae\s*2,\d{3}/, /Viperidae\s*\d/, /Elapidae/, /Boidae/, /Pythonidae/, /more snake families/], location: [/Asia\s*1,\d{3}/, /Africa/, /Most species: [A-Z]/],
         habitats: [/Rainforests\s*\d/, /Deserts/, /more habitats and regions/], traits: [/Black/, /Striped/], venom: [/Venomous\s*1,\d{3}/, /Non-venomous/], danger: [/Generally low risk/, /Medically significant venom/],
         repro: [/Lays eggs\s*\d/, /live young/], other: [/Often recorded/, /New species/, /and \d+ more/], cons: [/Least Concern/, /Critically Endangered/], mine: [/Want to see/, /My sightings/] };
       for (const s of SECS) {
