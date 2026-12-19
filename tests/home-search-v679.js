@@ -196,7 +196,7 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: path.join(S
       await search(p, 'arizona');
       ok(await p.evaluate(() => !!document.querySelector('#sl-qplace [data-qname]')), 'HS7: "Show the snakes named arizona" is offered');
       await p.click('#sl-qplace [data-qname]'); await p.waitForTimeout(500);
-      ok(await count(p) === 4, 'HS7: ...and shows the 4 snakes named Arizona (' + await count(p) + ')');
+      ok(await count(p) === 5, 'HS7: ...and shows the 5 snakes named Arizona (D19-CAT added Arizona occidentalis from The Reptile Database) (' + await count(p) + ')');
       await p.click('#sl-qplace [data-qplace]'); await p.waitForTimeout(500);
       ok(await count(p) === await filterCount(p, { placeFilters: ['US:AZ'] }), 'HS7: ...and back to the place');
       // a typo is not changed for you

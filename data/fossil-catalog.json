@@ -6,77 +6,6 @@
   "fetched": "2026-12-19"
  },
  "existing": {
-  "macrovipera-gedulyi": {
-   "sci": "Macrovipera gedulyi",
-   "status": "demoted",
-   "target": "vipera-gedulyi",
-   "why": "Duplicate card: Macrovipera gedulyi and Vipera gedulyi are the same species, Vipera gedulyi Bolkay, 1913 (PBDB: Vipera (Daboia) gedulyi; Zerova 1992). The vipera-gedulyi card is kept.",
-   "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Vipera%20gedulyi",
-   "pbdb": "valid",
-   "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=64917",
-   "authority": "(Bolkay, 1913)",
-   "ref": {
-    "text": "S. Bolkay. 1913. Additions to the Fossil Herpetology of Hungary from the Pannonian and Preglacial Periode. Mitteilungen aus dem Jahrbuche der Kgl. Ungarischen Geologischen Reichsanstalt XXI(7):216-230"
-   },
-   "group": "Viperidae",
-   "occurrences": 3,
-   "range_ma": [
-    8.725,
-    5.09
-   ],
-   "countries": [
-    "Hungary"
-   ]
-  },
-  "morelia-antiqua": {
-   "sci": "Morelia antiqua",
-   "status": "demoted",
-   "target": "morelia-riversleighensis",
-   "why": "Subjective junior synonym of Morelia riversleighensis (Smith & Plane, 1985) according to Scanlon (2001), Memoirs of the Association of Australasian Palaeontologists 25:1-35.",
-   "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Morelia%20antiqua",
-   "pbdb": "subjective synonym of",
-   "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=269372",
-   "current_name": "Morelia riversleighensis",
-   "authority": "Smith & Plane, 1985",
-   "ref": {
-    "text": "M. J. Smith and M. Plane. 1985. Pythonine snakes (Boidae) from the Miocene of Australia. BMR Journal of Australian Geology and Geophysics 9(2):191-195"
-   },
-   "pbdb_extant": true,
-   "group": "Pythonidae",
-   "occurrences": 13,
-   "range_ma": [
-    27.3,
-    11.63
-   ],
-   "countries": [
-    "Australia"
-   ]
-  },
-  "crotalus-potterensis": {
-   "sci": "Crotalus potterensis",
-   "status": "demoted",
-   "target": "crotalus-viridis",
-   "why": "Pleistocene fossils named Crotalus potterensis Miller, 1912 are treated as the living Prairie Rattlesnake, Crotalus viridis (subjective synonym: Holman 2000, Fossil Snakes of North America). It is a fossil record of a living species, not an extinct species.",
-   "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Crotalus%20potterensis",
-   "pbdb": "subjective synonym of",
-   "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=367196",
-   "current_name": "Crotalus viridis",
-   "authority": "Brattstrom, 1953",
-   "ref": {
-    "text": "B. H. Brattstrom. 1953. Records of Pleistocene Reptiles from California. Copeia 1953(3):174-179",
-    "doi": "10.2307/1439926"
-   },
-   "pbdb_extant": true,
-   "group": "Viperidae",
-   "occurrences": 13,
-   "range_ma": [
-    9.4,
-    0.0
-   ],
-   "countries": [
-    "United States"
-   ]
-  },
   "laophis-crotaloides": {
    "sci": "Laophis crotaloides",
    "status": "kept",
@@ -157,7 +86,7 @@
    ]
   },
   "anilioides-minuatos": {
-   "sci": "Anilioides minuatus",
+   "sci": "Anilioides minuatos",
    "status": "corrected (spelling)",
    "pbdb": "misspelling of",
    "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68111",
@@ -214,6 +143,28 @@
    "status": "kept",
    "pbdb": "not in PBDB",
    "note": "PBDB does not list this name; kept on the original description cited on its page"
+  },
+  "macrovipera-gedulyi": {
+   "sci": "Macrovipera gedulyi",
+   "status": "demoted",
+   "target": "vipera-gedulyi",
+   "why": "Duplicate card: Macrovipera gedulyi and Vipera gedulyi are the same species, Vipera gedulyi Bolkay, 1913 (PBDB: Vipera (Daboia) gedulyi; Zerova 1992). The vipera-gedulyi card is kept.",
+   "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Vipera%20gedulyi",
+   "pbdb": "valid",
+   "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=64917",
+   "authority": "(Bolkay, 1913)",
+   "ref": {
+    "text": "S. Bolkay. 1913. Additions to the Fossil Herpetology of Hungary from the Pannonian and Preglacial Periode. Mitteilungen aus dem Jahrbuche der Kgl. Ungarischen Geologischen Reichsanstalt XXI(7):216-230"
+   },
+   "group": "Viperidae",
+   "occurrences": 3,
+   "range_ma": [
+    8.725,
+    5.09
+   ],
+   "countries": [
+    "Hungary"
+   ]
   },
   "rionegrophis-madtsoioides": {
    "sci": "Rionegrophis madtsoioides",
@@ -1818,6 +1769,30 @@
     "Hungary"
    ]
   },
+  "morelia-antiqua": {
+   "sci": "Morelia antiqua",
+   "status": "demoted",
+   "target": "morelia-riversleighensis",
+   "why": "Subjective junior synonym of Morelia riversleighensis (Smith & Plane, 1985) according to Scanlon (2001), Memoirs of the Association of Australasian Palaeontologists 25:1-35.",
+   "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Morelia%20antiqua",
+   "pbdb": "subjective synonym of",
+   "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=269372",
+   "current_name": "Morelia riversleighensis",
+   "authority": "Smith & Plane, 1985",
+   "ref": {
+    "text": "M. J. Smith and M. Plane. 1985. Pythonine snakes (Boidae) from the Miocene of Australia. BMR Journal of Australian Geology and Geophysics 9(2):191-195"
+   },
+   "pbdb_extant": true,
+   "group": "Pythonidae",
+   "occurrences": 13,
+   "range_ma": [
+    27.3,
+    11.63
+   ],
+   "countries": [
+    "Australia"
+   ]
+  },
   "paraungaliophis-pricei": {
    "sci": "Paraungaliophis pricei",
    "status": "kept",
@@ -2042,6 +2017,31 @@
    "status": "kept",
    "pbdb": "not in PBDB",
    "note": "PBDB does not list this name; kept on the original description cited on its page"
+  },
+  "crotalus-potterensis": {
+   "sci": "Crotalus potterensis",
+   "status": "demoted",
+   "target": "crotalus-viridis",
+   "why": "Pleistocene fossils named Crotalus potterensis Miller, 1912 are treated as the living Prairie Rattlesnake, Crotalus viridis (subjective synonym: Holman 2000, Fossil Snakes of North America). It is a fossil record of a living species, not an extinct species.",
+   "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Crotalus%20potterensis",
+   "pbdb": "subjective synonym of",
+   "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=367196",
+   "current_name": "Crotalus viridis",
+   "authority": "Brattstrom, 1953",
+   "ref": {
+    "text": "B. H. Brattstrom. 1953. Records of Pleistocene Reptiles from California. Copeia 1953(3):174-179",
+    "doi": "10.2307/1439926"
+   },
+   "pbdb_extant": true,
+   "group": "Viperidae",
+   "occurrences": 13,
+   "range_ma": [
+    9.4,
+    0.0
+   ],
+   "countries": [
+    "United States"
+   ]
   },
   "palaeoelaphe-kansensis": {
    "sci": "Palaeoelaphe kansensis",
@@ -8688,18 +8688,6 @@
    "authority": "Lartet, 1851",
    "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489679"
   },
-  "Macrovipera gedulyi": {
-   "status": "demoted card: Duplicate card: Macrovipera gedulyi and Vipera gedulyi are the same species, Vipera gedulyi Bolkay, 1913 (PBDB: Vipera (Daboia) gedulyi; Zerova 1992). The vipera-gedulyi card is kept.",
-   "card": "vipera-gedulyi"
-  },
-  "Morelia antiqua": {
-   "status": "demoted card: Subjective junior synonym of Morelia riversleighensis (Smith & Plane, 1985) according to Scanlon (2001), Memoirs of the Association of Australasian Palaeontologists 25:1-35.",
-   "card": "morelia-riversleighensis"
-  },
-  "Crotalus potterensis": {
-   "status": "demoted card: Pleistocene fossils named Crotalus potterensis Miller, 1912 are treated as the living Prairie Rattlesnake, Crotalus viridis (subjective synonym: Holman 2000, Fossil Snakes of North America). It is a fossil record of a living species, not an extinct species.",
-   "card": "crotalus-viridis"
-  },
   "Anilioides minuatus": {
    "status": "current PBDB combination of a SnakeList card",
    "card": "anilioides-minuatos"
@@ -8708,6 +8696,10 @@
    "status": "misspelling",
    "card": "anilioides-minuatos"
   },
+  "Macrovipera gedulyi": {
+   "status": "demoted card: Duplicate card: Macrovipera gedulyi and Vipera gedulyi are the same species, Vipera gedulyi Bolkay, 1913 (PBDB: Vipera (Daboia) gedulyi; Zerova 1992). The vipera-gedulyi card is kept.",
+   "card": "vipera-gedulyi"
+  },
   "Rieppelophis ermannorum": {
    "status": "current PBDB combination of a SnakeList card",
    "card": "messelophis-ermannorum"
@@ -8715,6 +8707,14 @@
   "Coluber planicarinatus": {
    "status": "current PBDB combination of a SnakeList card",
    "card": "nanus-planicarinatus"
+  },
+  "Morelia antiqua": {
+   "status": "demoted card: Subjective junior synonym of Morelia riversleighensis (Smith & Plane, 1985) according to Scanlon (2001), Memoirs of the Association of Australasian Palaeontologists 25:1-35.",
+   "card": "morelia-riversleighensis"
+  },
+  "Crotalus potterensis": {
+   "status": "demoted card: Pleistocene fossils named Crotalus potterensis Miller, 1912 are treated as the living Prairie Rattlesnake, Crotalus viridis (subjective synonym: Holman 2000, Fossil Snakes of North America). It is a fossil record of a living species, not an extinct species.",
+   "card": "crotalus-viridis"
   },
   "Elaphe kansensis": {
    "status": "current PBDB combination of a SnakeList card",
@@ -8803,7 +8803,6 @@
   },
   "Coluber viridiflavus": {
    "why": [
-    "a living species card has this name (PBDB extant status: not recorded)",
     "PBDB does not record whether it is extinct"
    ],
    "authority": "Lacépède, 1789",
@@ -8852,13 +8851,6 @@
    ],
    "authority": "Holman, 1977",
    "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=260474"
-  },
-  "Macrovipera gedulyi": {
-   "why": [
-    "possibly the same species as vipera-gedulyi (same or nearly the same name and year)"
-   ],
-   "authority": "(Bolkay, 1913)",
-   "pbdb_url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=64917"
   },
   "Malpolon laurenti": {
    "why": [
@@ -9061,15 +9053,15 @@
  "counts": {
   "existing_fossil_cards": 169,
   "existing_by_status": {
-   "demoted": 3,
    "kept": 154,
    "corrected (spelling)": 1,
+   "demoted": 3,
    "kept - other current combination": 11
   },
   "added": 135,
   "names_searchable": 26,
   "names_listed": 60,
-  "not_added": 36,
+  "not_added": 35,
   "recently_extinct_living_taxonomy": 6,
   "fossil_species_after_apply": 301
  }

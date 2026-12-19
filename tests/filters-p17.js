@@ -119,7 +119,8 @@ const sum = (sec) => `#fsecs > .fsec[data-sec="${sec}"]:not(.sl-fghost) > summar
   ok(await p.evaluate(() => !document.getElementById('sl-fm-clear').disabled), 'Clear all filters switches on when a filter is on');
   ok(await p.evaluate(() => getComputedStyle(document.getElementById('fbar-reset')).display === 'none' && getComputedStyle(document.getElementById('fbar')).display !== 'none'), 'the bar of picked filters keeps its pills; its own reset is not shown twice');
   await p.click('#sl-fm-clear'); await p.waitForTimeout(2000);
-  ok(await p.evaluate(() => !document.querySelector('#fsecs .chip.active#chip-venom') && document.getElementById('sl-fm-clear').disabled && /4,2\d\d species/.test(document.getElementById('result-count').textContent)), 'Clear all filters clears them (whole list back) and switches itself off');
+  // D19-CAT (19 Dec 2026): the whole list grows with the taxonomy (4,273 -> 4,459 cards), so any 4,xxx total
+  ok(await p.evaluate(() => !document.querySelector('#fsecs .chip.active#chip-venom') && document.getElementById('sl-fm-clear').disabled && /4,\d{3} species/.test(document.getElementById('result-count').textContent)), 'Clear all filters clears them (whole list back) and switches itself off');
   ok(p.errs.length === 0, 'desktop: no page errors ' + p.errs.join(' | '));
   await ctx.close();
   // ---------------- desktop, dark: the preview and the buttons follow the theme

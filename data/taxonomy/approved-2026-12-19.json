@@ -1,0 +1,2015 @@
+{
+ "_about": "The changes from data/taxonomy/review-2026-12-19.json that were reviewed and approved for SnakeList (D19-CAT, 19 Dec 2026), applied by python3 tools/taxonomy_sync.py apply data/taxonomy/approved-2026-12-19.json. Every rename keeps the card id; every merge sends saved data to 'into' (SL_ALIAS). Manual decisions: see 'notes'.",
+ "snapshot": "data/taxonomy/rdb-snakes-2026-12-19.json",
+ "rename": [
+  {
+   "id": "taeniophallus-occipitalis",
+   "to": "Adelphostigma occipitalis",
+   "kind": "genus move",
+   "evidence": "Taeniophallus occipitalis — MYERS & CADLE 1994"
+  },
+  {
+   "id": "taeniophallus-quadriocellatus",
+   "to": "Adelphostigma quadriocellata",
+   "kind": "genus move",
+   "evidence": "Taeniophallus quadriocellatus SANTOS, DI-BERNARDO & DE LEMA 2008"
+  },
+  {
+   "id": "afrotyphlops-mucruso",
+   "to": "Afrotyphlops dinga",
+   "kind": "now part of another species",
+   "evidence": "Afrotyphlops mucruso — HEDGES et al. 2014"
+  },
+  {
+   "id": "ahaetulla-oxyrhyncha",
+   "to": "Ahaetulla oxyrhynca",
+   "kind": "spelling",
+   "evidence": "Ahaetulla oxyrhyncha — MALLIK et al. 2020: 19 (in error)"
+  },
+  {
+   "id": "lamprophis-guttatus",
+   "to": "Alopecion guttatum",
+   "kind": "genus move",
+   "evidence": "Lamprophis guttatus — BOYCOTT 1992"
+  },
+  {
+   "id": "echinanthera-amoena",
+   "to": "Amnisiophis amoenus",
+   "kind": "genus move",
+   "evidence": "Echinanthera amoena — SCHARGEL et al. 2005"
+  },
+  {
+   "id": "hebius-monticola",
+   "to": "Amphiesma monticola",
+   "kind": "genus move",
+   "evidence": "Hebius monticola — GUO et al. 2014"
+  },
+  {
+   "id": "liopeltis-rappi",
+   "to": "Anguiculus rappii",
+   "kind": "genus move",
+   "evidence": "Liopeltis rappi — WALL 1924"
+  },
+  {
+   "id": "antillotyphlops-richardi",
+   "to": "Antillotyphlops richardii",
+   "kind": "spelling",
+   "evidence": "Antillotyphlops richardi — HEDGES et al. 2014"
+  },
+  {
+   "id": "tomodon-orestes",
+   "to": "Apographon orestes",
+   "kind": "genus move",
+   "evidence": "Tomodon orestes HARVEY & MUÑOZ 2004"
+  },
+  {
+   "id": "asthenodipsas-malaccanus",
+   "to": "Asthenodipsas malaccana",
+   "kind": "spelling",
+   "evidence": "Asthenodipsas malaccanus — ISKANDAR & COLIJN 2002"
+  },
+  {
+   "id": "asthenodipsas-tropidonotus",
+   "to": "Asthenodipsas tropidonota",
+   "kind": "spelling",
+   "evidence": "Asthenodipsas tropidonotus — ISKANDAR & COLIJN 2002"
+  },
+  {
+   "id": "atractus-nigricauda",
+   "to": "Atractus nigricaudus",
+   "kind": "spelling",
+   "evidence": "Atractus nigricauda — BÖHME & DENZER 2019 (by implication)"
+  },
+  {
+   "id": "lamprophis-geometricus",
+   "to": "Boaedon geometricus",
+   "kind": "genus move",
+   "evidence": "Lamprophis geometricus — KELLY et al. 2011"
+  },
+  {
+   "id": "lycodonomorphus-subtaeniatus",
+   "to": "Boaedon subtaeniatus",
+   "kind": "genus move",
+   "evidence": "Lycodonomorphus subtaeniatus subtaeniatus LAURENT 1954: 38"
+  },
+  {
+   "id": "lamprophis-erlangeri",
+   "to": "Bofa erlangeri",
+   "kind": "genus move",
+   "evidence": "Lamprophis erlangeri — NECAS 1997"
+  },
+  {
+   "id": "calamaria-palawanensis",
+   "to": "Calamaria palavanensis",
+   "kind": "spelling",
+   "evidence": "Calamaria palawanensis — GARCIA (pers. comm.)"
+  },
+  {
+   "id": "chironius-scurrulus",
+   "to": "Chironius scurrula",
+   "kind": "spelling",
+   "evidence": "Chironius scurrulus (WAGLER) — HOGE & NINA 1964: 72"
+  },
+  {
+   "id": "brygophis-coulangesi",
+   "to": "Compsophis coulangesi",
+   "kind": "genus move",
+   "evidence": "Brygophis coulangesi — DOMERGUE & BOUR 1988 (nom. subst.)"
+  },
+  {
+   "id": "taeniophallus-affinis",
+   "to": "Dibernardia affinis",
+   "kind": "genus move",
+   "evidence": "Taeniophallus affinis — MYERS & CADLE 1994"
+  },
+  {
+   "id": "taeniophallus-bilineatus",
+   "to": "Dibernardia bilineata",
+   "kind": "genus move",
+   "evidence": "Taeniophallus bilineatus — MYERS & CADLE 1994"
+  },
+  {
+   "id": "taeniophallus-persimilis",
+   "to": "Dibernardia persimilis",
+   "kind": "genus move",
+   "evidence": "Taeniophallus persimilis — SCHARGEL et al. 2005"
+  },
+  {
+   "id": "taeniophallus-poecilopogon",
+   "to": "Dibernardia poecilopogon",
+   "kind": "genus move",
+   "evidence": "Taeniophallus poecilopogon — MYERS & CADLE 1994"
+  },
+  {
+   "id": "lycodon-anakradaya",
+   "to": "Dinodon anakradaya",
+   "kind": "genus move",
+   "evidence": "Lycodon anakradaya NGUYEN, DUONG, WOOD & GRISMER 2022"
+  },
+  {
+   "id": "lycodon-banksi",
+   "to": "Dinodon banksi",
+   "kind": "genus move",
+   "evidence": "Lycodon banksi LUU, BONKOWSKI, NGUYEN, LE, CALAME & ZIEGLER 2018"
+  },
+  {
+   "id": "lycodon-butleri",
+   "to": "Dinodon butleri",
+   "kind": "genus move",
+   "evidence": "Lycodon butleri BOULENGER 1900: 336"
+  },
+  {
+   "id": "lycodon-cardamomensis",
+   "to": "Dinodon cardamomensis",
+   "kind": "genus move",
+   "evidence": "Lycodon cardamomensis DALTRY & WÜSTER 2002: 499"
+  },
+  {
+   "id": "lycodon-cathaya",
+   "to": "Dinodon cathaya",
+   "kind": "genus move",
+   "evidence": "Lycodon cathaya WANG, QI, LYU, ZENG & WANG 2020"
+  },
+  {
+   "id": "lycodon-cavernicolus",
+   "to": "Dinodon cavernicolus",
+   "kind": "genus move",
+   "evidence": "Lycodon cavernicolus GRISMER, QUAH, ANUAR M.S., MuiN, WOOD & NOR 2014"
+  },
+  {
+   "id": "lycodon-chapaensis",
+   "to": "Dinodon chapaensis",
+   "kind": "genus move",
+   "evidence": "Lycodon chapaensis — WANG et al. 2020"
+  },
+  {
+   "id": "lycodon-davidi",
+   "to": "Dinodon davidi",
+   "kind": "genus move",
+   "evidence": "Lycodon davidi VOGEL, NGUYEN, KINGSADA & ZIEGLER 2012"
+  },
+  {
+   "id": "lycodon-fasciatus",
+   "to": "Dinodon fasciatus",
+   "kind": "genus move",
+   "evidence": "Lycodon fasciatus — BOULENGER 1890"
+  },
+  {
+   "id": "lycodon-futsingensis",
+   "to": "Dinodon futsingensis",
+   "kind": "genus move",
+   "evidence": "Lycodon futsingensis — VOGEL et al. 2009"
+  },
+  {
+   "id": "lycodon-gammiei",
+   "to": "Dinodon gammiei",
+   "kind": "genus move",
+   "evidence": "Lycodon gammiei — BOULENGER 1890"
+  },
+  {
+   "id": "lycodon-gongshan",
+   "to": "Dinodon gongshan",
+   "kind": "genus move",
+   "evidence": "Lycodon gongshan VOGEL & LUO 2011"
+  },
+  {
+   "id": "lycodon-liuchengchaoi",
+   "to": "Dinodon liuchengchaoi",
+   "kind": "genus move",
+   "evidence": "Lycodon liuchengchaoi ZHANG, JIANG, VOGEL & RAO 2011"
+  },
+  {
+   "id": "lycodon-multifasciatus",
+   "to": "Dinodon multifasciatus",
+   "kind": "genus move",
+   "evidence": "Lycodon ruhstrati multifasciatus — MORI 1984"
+  },
+  {
+   "id": "lycodon-multizonatus",
+   "to": "Dinodon multizonatus",
+   "kind": "genus move",
+   "evidence": "Lycodon multizonatus — LEI et al. 2014"
+  },
+  {
+   "id": "lycodon-obvelatus",
+   "to": "Dinodon obvelatus",
+   "kind": "genus move",
+   "evidence": "Lycodon obvelatus WANG, YU, VOGEL & CHE 2020"
+  },
+  {
+   "id": "lycodon-pictus",
+   "to": "Dinodon pictus",
+   "kind": "genus move",
+   "evidence": "Lycodon pictus JANSSEN, PHAM, NGO, LE, NGUYEN & ZIEGLER 2019"
+  },
+  {
+   "id": "lycodon-rosozonatus",
+   "to": "Dinodon rosozonatus",
+   "kind": "genus move",
+   "evidence": "Lycodon rosozonatus — SILER et al. 2013 (by implication)"
+  },
+  {
+   "id": "lycodon-rufozonatus",
+   "to": "Dinodon rufozonatus",
+   "kind": "genus move",
+   "evidence": "Lycodon rufozonatus — GÜNTHER 1864: 319"
+  },
+  {
+   "id": "lycodon-ruhstrati",
+   "to": "Dinodon ruhstrati",
+   "kind": "genus move",
+   "evidence": "Lycodon ruhstrati — LANZA 1999"
+  },
+  {
+   "id": "lycodon-sealei",
+   "to": "Dinodon sealei",
+   "kind": "genus move",
+   "evidence": "Lycodon subcinctus sealei LEVITON 1955: 195"
+  },
+  {
+   "id": "lycodon-septentrionalis",
+   "to": "Dinodon septentrionalis",
+   "kind": "genus move",
+   "evidence": "Lycodon septentrionalis – BOULENGER 1890"
+  },
+  {
+   "id": "lycodon-serratus",
+   "to": "Dinodon serratus",
+   "kind": "genus move",
+   "evidence": "Lycodon serratus WANG, YU, VOGEL & CHE 2020"
+  },
+  {
+   "id": "lycodon-sidiki",
+   "to": "Dinodon sidiki",
+   "kind": "genus move",
+   "evidence": "Lycodon sidiki WOSTL, HAMIDY, KURNIAWAN & SMITH 2017"
+  },
+  {
+   "id": "lycodon-subcinctus",
+   "to": "Dinodon subcinctus",
+   "kind": "genus move",
+   "evidence": "Lycodon subcinctus SCHLEGEL 1826 (nomen nudum)"
+  },
+  {
+   "id": "lycodon-synaptor",
+   "to": "Dinodon synaptor",
+   "kind": "genus move",
+   "evidence": "Lycodon synaptor VOGEL & DAVID 2010"
+  },
+  {
+   "id": "lycodon-zayuensis",
+   "to": "Dinodon zayuensis",
+   "kind": "genus move",
+   "evidence": "Lycodon zayuensis JIANG, WANG, JIN & CHE in CHE et al. 2020: 691"
+  },
+  {
+   "id": "lycodon-zoosvictoriae",
+   "to": "Dinodon zoosvictoriae",
+   "kind": "genus move",
+   "evidence": "Lycodon zoosvictoriae NEANG, HARTMANN, HUN, SOUTER & FUREY 2014"
+  },
+  {
+   "id": "lycodon-davisonii",
+   "to": "Dryocalamus davisonii",
+   "kind": "genus move",
+   "evidence": "Lycodon davisonii — FIGUEROA et al. 2016"
+  },
+  {
+   "id": "lycodon-nympha",
+   "to": "Dryocalamus nympha",
+   "kind": "genus move",
+   "evidence": "Lycodon nympha — SCHLEGEL 1837: 120"
+  },
+  {
+   "id": "lycodon-subannulatus",
+   "to": "Dryocalamus subannulatus",
+   "kind": "genus move",
+   "evidence": "Lycodon subannulatus — FIGUEROA et al. 2016"
+  },
+  {
+   "id": "lycodon-tristrigatus",
+   "to": "Dryocalamus tristrigatus",
+   "kind": "genus move",
+   "evidence": "Lycodon tristrigatus — FIGUEROA et al. 2016"
+  },
+  {
+   "id": "thamnodynastes-almae",
+   "to": "Dryophylax almae",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes almae FRANCO & FERREIRA 2003"
+  },
+  {
+   "id": "thamnodynastes-ceibae",
+   "to": "Dryophylax ceibae",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes ceibae BAILEY & THOMAS 2007"
+  },
+  {
+   "id": "thamnodynastes-chaquensis",
+   "to": "Dryophylax chaquensis",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes chaquensis BERGNA & ALVAREZ 1993: 7"
+  },
+  {
+   "id": "thamnodynastes-chimanta",
+   "to": "Dryophylax chimanta",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes chimanta ROZE 1958: 305"
+  },
+  {
+   "id": "thamnodynastes-corocoroensis",
+   "to": "Dryophylax corocoroensis",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes corocoroensis GORZULA & AYARZAGÜENA 1996"
+  },
+  {
+   "id": "thamnodynastes-dixoni",
+   "to": "Dryophylax dixoni",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes dixoni BAILEY & THOMAS 2007"
+  },
+  {
+   "id": "thamnodynastes-duida",
+   "to": "Dryophylax duida",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes duida MYERS & DONNELLY 1996"
+  },
+  {
+   "id": "thamnodynastes-gambotensis",
+   "to": "Dryophylax gambotensis",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes gambotensis PÉREZ-SANTOS & MORENO 1989"
+  },
+  {
+   "id": "thamnodynastes-hypoconia",
+   "to": "Dryophylax hypoconia",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes hypoconia — CEI, BERGNA & ALVAREZ 1992"
+  },
+  {
+   "id": "thamnodynastes-marahuaquensis",
+   "to": "Dryophylax marahuaquensis",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes marahuaquensis GORZULA & AYARZAGÜENA 1996"
+  },
+  {
+   "id": "thamnodynastes-nattereri",
+   "to": "Dryophylax nattereri",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes nattereri —BOETTGER 1905: 236"
+  },
+  {
+   "id": "thamnodynastes-paraguanae",
+   "to": "Dryophylax paraguanae",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes paraguanae BAILEY & THOMAS 2007"
+  },
+  {
+   "id": "thamnodynastes-phoenix",
+   "to": "Dryophylax phoenix",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes phoenix FRANCO, TREVINE, MONTINGELLI & ZAHER 2017"
+  },
+  {
+   "id": "thamnodynastes-ramonriveroi",
+   "to": "Dryophylax ramonriveroi",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes ramonriveroi MANZANILLA & SÁNCHEZ 2005"
+  },
+  {
+   "id": "thamnodynastes-yavi",
+   "to": "Dryophylax yavi",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes yavi MYERS & DONNELLY 1996"
+  },
+  {
+   "id": "lycodonomorphus-inornatus",
+   "to": "Elaiophis inornatus",
+   "kind": "genus move",
+   "evidence": "Lycodonomorphus inornatus — KELLY et al. 2011"
+  },
+  {
+   "id": "elaphe-hodgsoni",
+   "to": "Elaphe hodgsonii",
+   "kind": "spelling",
+   "evidence": "Elaphe hodgsoni SHAW 1939"
+  },
+  {
+   "id": "euprepiophis-conspicillata",
+   "to": "Euprepiophis conspicillatus",
+   "kind": "spelling",
+   "evidence": "Euprepiophis conspicillata — TANG et al. 2021"
+  },
+  {
+   "id": "fowlea-asperrimus",
+   "to": "Fowlea asperrima",
+   "kind": "spelling",
+   "evidence": "Fowlea asperrimus — PURKAYASTHA et al. 2019"
+  },
+  {
+   "id": "fowlea-flavipunctatus",
+   "to": "Fowlea flavipunctata",
+   "kind": "spelling",
+   "evidence": "Fowlea flavipunctatus — PURKAYASTHA et al. 2019"
+  },
+  {
+   "id": "fowlea-punctulatus",
+   "to": "Fowlea punctulata",
+   "kind": "spelling",
+   "evidence": "Fowlea punctulatus — PURKAYASTHA et al. 2019"
+  },
+  {
+   "id": "tachymenis-attenuata",
+   "to": "Galvarinus attenuatus",
+   "kind": "genus move",
+   "evidence": "Tachymenis attenuata WALKER 1945: 24"
+  },
+  {
+   "id": "tachymenis-chilensis",
+   "to": "Galvarinus chilensis",
+   "kind": "genus move",
+   "evidence": "Tachymenis chilensis — GIRARD 1854: 226"
+  },
+  {
+   "id": "tropidodipsas-annulifera",
+   "to": "Geophis annuliferus",
+   "kind": "genus move",
+   "evidence": "Tropidodipsas annulifera BOULENGER 1894: 297"
+  },
+  {
+   "id": "sibon-sanniolus",
+   "to": "Geophis sanniolus",
+   "kind": "genus move",
+   "evidence": "Sibon sanniolus — LINER 1994"
+  },
+  {
+   "id": "tropidodipsas-sartorii",
+   "to": "Geophis sartorii",
+   "kind": "genus move",
+   "evidence": "Tropidodipsas sartorii COPE 1863: 100"
+  },
+  {
+   "id": "gloydius-brevicauda",
+   "to": "Gloydius brevicaudus",
+   "kind": "spelling",
+   "evidence": "spelling: Gloydius brevicauda vs Gloydius brevicaudus (no RDB synonym line; one or two letters apart, same range)"
+  },
+  {
+   "id": "liopeltis-calamaria",
+   "to": "Gongylosoma calamaria",
+   "kind": "genus move",
+   "evidence": "Liopeltis calamaria — WALL 1921: 251"
+  },
+  {
+   "id": "liopeltis-frenata",
+   "to": "Gongylosoma frenata",
+   "kind": "genus move",
+   "evidence": "Liopeltis frenata — WHITAKER & CAPTAIN 2004"
+  },
+  {
+   "id": "gongylosoma-longicauda",
+   "to": "Gongylosoma longicaudus",
+   "kind": "spelling",
+   "evidence": "Gongylosoma longicauda — SMITH 1925"
+  },
+  {
+   "id": "liopeltis-pallidonuchalis",
+   "to": "Gongylosoma pallidonuchalis",
+   "kind": "genus move",
+   "evidence": "Liopeltis pallidonuchalis POYARKOV, NGUYEN & VOGEL 2019"
+  },
+  {
+   "id": "hapsidophrys-lineatus",
+   "to": "Hapsidophrys lineata",
+   "kind": "spelling",
+   "evidence": "Hapsidophrys lineatus FISCHER 1856: 111"
+  },
+  {
+   "id": "hapsidophrys-smaragdinus",
+   "to": "Hapsidophrys smaragdina",
+   "kind": "spelling",
+   "evidence": "Hapsidophrys smaragdinus – BARBOZA DU BOCAGE 1895: 13"
+  },
+  {
+   "id": "hebius-parallelum",
+   "to": "Hebius parallelus",
+   "kind": "spelling",
+   "evidence": "Hebius parallelum — GUO et al. 2014"
+  },
+  {
+   "id": "hypsiscopus-plumbea",
+   "to": "Hypsiscopus plumbeus",
+   "kind": "spelling",
+   "evidence": "Hypsiscopus plumbea — MURPHY & VORIS 2014: 26"
+  },
+  {
+   "id": "micrurus-collaris",
+   "to": "Leptomicrurus collaris",
+   "kind": "genus move",
+   "evidence": "Micrurus collaris — ROMANO 1971"
+  },
+  {
+   "id": "micrurus-narduccii",
+   "to": "Leptomicrurus narduccii",
+   "kind": "genus move",
+   "evidence": "Micrurus narduccii — SLOWINSKI 1995"
+  },
+  {
+   "id": "micrurus-renjifoi",
+   "to": "Leptomicrurus renjifoi",
+   "kind": "genus move",
+   "evidence": "Micrurus renjifoi — SLOWINSKI 2001 (by implication)"
+  },
+  {
+   "id": "micrurus-scutiventris",
+   "to": "Leptomicrurus scutiventris",
+   "kind": "genus move",
+   "evidence": "Micrurus scutiventris — SLOWINSKI 1995"
+  },
+  {
+   "id": "lycodon-albofuscus",
+   "to": "Lepturophis albofuscus",
+   "kind": "genus move",
+   "evidence": "Lycodon albofuscus — BOULENGER 1893: 357"
+  },
+  {
+   "id": "letheobia-decorosus",
+   "to": "Letheobia decorosa",
+   "kind": "spelling",
+   "evidence": "spelling: Letheobia decorosus vs Letheobia decorosa (no RDB synonym line; one or two letters apart, same range)"
+  },
+  {
+   "id": "stegonotus-admiraltiensis",
+   "to": "Lielaphis admiraltiensis",
+   "kind": "genus move",
+   "evidence": "Stegonotus admiraltiensis RUANE, RICHARDS, MCVAY, TJATURADI, KREY & AUSTIN 2017: 21"
+  },
+  {
+   "id": "stegonotus-aplini",
+   "to": "Lielaphis aplini",
+   "kind": "genus move",
+   "evidence": "Stegonotus aplini O’SHEA & RICHARDS 2021"
+  },
+  {
+   "id": "stegonotus-aruensis",
+   "to": "Lielaphis aruensis",
+   "kind": "genus move",
+   "evidence": "Stegonotus aruensis — KAISER et al. 2018: 31"
+  },
+  {
+   "id": "stegonotus-australis",
+   "to": "Lielaphis australis",
+   "kind": "genus move",
+   "evidence": "Stegonotus australis — KAISER et al. 2018: 27"
+  },
+  {
+   "id": "stegonotus-derooijae",
+   "to": "Lielaphis derooijae",
+   "kind": "genus move",
+   "evidence": "Stegonotus derooijae RUANE, RICHARDS, MCVAY, TJATURADI, KREY & AUSTIN 2017: 13"
+  },
+  {
+   "id": "stegonotus-diehli",
+   "to": "Lielaphis diehli",
+   "kind": "genus move",
+   "evidence": "Stegonotus diehli LINDHOLM 1905"
+  },
+  {
+   "id": "stegonotus-guentheri",
+   "to": "Lielaphis guentheri",
+   "kind": "genus move",
+   "evidence": "Stegonotus guentheri BOULENGER 1895: 31"
+  },
+  {
+   "id": "stegonotus-heterurus",
+   "to": "Lielaphis heterurus",
+   "kind": "genus move",
+   "evidence": "Stegonotus heterurus BOULENGER 1893: 367"
+  },
+  {
+   "id": "stegonotus-iridis",
+   "to": "Lielaphis iridis",
+   "kind": "genus move",
+   "evidence": "Stegonotus iridis RUANE, RICHARDS, MCVAY, TJATURADI, KREY & AUSTIN 2017"
+  },
+  {
+   "id": "stegonotus-keyensis",
+   "to": "Lielaphis keyensis",
+   "kind": "genus move",
+   "evidence": "Stegonotus keyensis — KAISER et al. 2018: 35"
+  },
+  {
+   "id": "stegonotus-melanolabiatus",
+   "to": "Lielaphis melanolabiatus",
+   "kind": "genus move",
+   "evidence": "Stegonotus melanolabiatus RUANE, RICHARDS, MCVAY, TJATURADI, KREY & AUSTIN 2017: 18"
+  },
+  {
+   "id": "stegonotus-modestus",
+   "to": "Lielaphis modestus",
+   "kind": "genus move",
+   "evidence": "Stegonotus modestus — WERNER 1899"
+  },
+  {
+   "id": "stegonotus-nancuro",
+   "to": "Lielaphis nancuro",
+   "kind": "genus move",
+   "evidence": "Stegonotus nancuro KAISER, KAISER, MECKE & O’SHEA 2021"
+  },
+  {
+   "id": "stegonotus-reticulatus",
+   "to": "Lielaphis reticulatus",
+   "kind": "genus move",
+   "evidence": "Stegonotus reticulatus BOULENGER 1895: 31"
+  },
+  {
+   "id": "lycodon-mackinnoni",
+   "to": "Lycodon bicolor",
+   "kind": "now part of another species",
+   "evidence": "Lycodon mackinnoni WALL 1906"
+  },
+  {
+   "id": "thamnodynastes-rutilus",
+   "to": "Mesotes rutilus",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes rutilus — VANZOLINI 1948: 382"
+  },
+  {
+   "id": "thamnodynastes-strigatus",
+   "to": "Mesotes strigatus",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes strigatus — BOULENGER 1886: 437"
+  },
+  {
+   "id": "hydrophis-gracilis",
+   "to": "Microcephalophis gracilis",
+   "kind": "genus move",
+   "evidence": "Hydrophis gracilis — FISCHER 1856: 54"
+  },
+  {
+   "id": "micropechis-ikaheka",
+   "to": "Micropechis ikaheca",
+   "kind": "spelling",
+   "evidence": "Micropechis ikaheka — BOULENGER 1896: 346"
+  },
+  {
+   "id": "myriopholis-blanfordi",
+   "to": "Myriopholis blanfordii",
+   "kind": "spelling",
+   "evidence": "Myriopholis blanfordi — ADALSTEINSSON, BRANCH, TRAPE, VITT & HEDGES 2009"
+  },
+  {
+   "id": "neelaps-bimaculatus",
+   "to": "Narophis bimaculatus",
+   "kind": "genus move",
+   "evidence": "Neelaps bimaculatus — COGGER 1983: 228"
+  },
+  {
+   "id": "neelaps-calonotus",
+   "to": "Neelaps calonotos",
+   "kind": "spelling",
+   "evidence": "Neelaps calonotus — GÜNTHER 1863: 24 (emend. for calonotos)"
+  },
+  {
+   "id": "oligodon-kheriensis",
+   "to": "Oligodon violaceus",
+   "kind": "now part of another species",
+   "evidence": "Oligodon kheriensis ACHARJI & RAY 1936: 519"
+  },
+  {
+   "id": "pareas-menglaensis",
+   "to": "Pareas berdmorei",
+   "kind": "now part of another species",
+   "evidence": "Pareas menglaensis WANG, CHE, LIU, KI, JIN, JIANG, SHI & GUO 2020"
+  },
+  {
+   "id": "phrynonax-polylepis",
+   "to": "Phrynonax sexcarinatus",
+   "kind": "now part of another species",
+   "evidence": "Phrynonax poecilonotus polylepis — AMARAL 1929: 313"
+  },
+  {
+   "id": "argyrogena-vittacaudata",
+   "to": "Platyceps vittacaudatus",
+   "kind": "genus move",
+   "evidence": "Argyrogena vittacaudata — WALLACH et al. 2014: 54"
+  },
+  {
+   "id": "philodryas-agassizii",
+   "to": "Pseudablabes agassizii",
+   "kind": "genus move",
+   "evidence": "Philodryas agassizii — WALLACH et al. 2014: 549"
+  },
+  {
+   "id": "philodryas-arnaldoi",
+   "to": "Pseudablabes arnaldoi",
+   "kind": "genus move",
+   "evidence": "Philodryas arnaldoi — GRAZZIOTIN et al. 2012"
+  },
+  {
+   "id": "philodryas-patagoniensis",
+   "to": "Pseudablabes patagoniensis",
+   "kind": "genus move",
+   "evidence": "Philodryas patagoniensis — HOGE 1964"
+  },
+  {
+   "id": "philodryas-pseudomamba",
+   "to": "Pseudablabes pseudomamba",
+   "kind": "genus move",
+   "evidence": "Philodryas pseudomamba DI PIETRO, SÁNCHEZ, POLJAK & ALCALDE 2026: 108"
+  },
+  {
+   "id": "lamprophis-abyssinicus",
+   "to": "Pseudoboodon abyssinicus",
+   "kind": "genus move",
+   "evidence": "Lamprophis abyssinicus MOCQUARD 1906: 249"
+  },
+  {
+   "id": "indotyphlops-exiguus",
+   "to": "Pseudoindotyphlops exiguus",
+   "kind": "genus move",
+   "evidence": "Indotyphlops exiguus — HEDGES et al. 2014"
+  },
+  {
+   "id": "indotyphlops-porrectus",
+   "to": "Pseudoindotyphlops porrectus",
+   "kind": "genus move",
+   "evidence": "Indotyphlops porrectus — HEDGES et al. 2014"
+  },
+  {
+   "id": "ramphotyphlops-acuticauda",
+   "to": "Ramphotyphlops acuticaudus",
+   "kind": "spelling",
+   "evidence": "Ramphotyphlops acuticauda — PYRON & BURBRINK 2013"
+  },
+  {
+   "id": "anilios-affinis",
+   "to": "Ramphotyphlops affinis",
+   "kind": "genus move",
+   "evidence": "Anilios affinis — WALLACH et al. 2014: 36"
+  },
+  {
+   "id": "anilios-ammodytes",
+   "to": "Ramphotyphlops ammodytes",
+   "kind": "genus move",
+   "evidence": "Anilios ammodytes — WALLACH et al. 2014: 36"
+  },
+  {
+   "id": "anilios-aspina",
+   "to": "Ramphotyphlops aspina",
+   "kind": "genus move",
+   "evidence": "Anilios aspina — SHEA 2015"
+  },
+  {
+   "id": "anilios-australis",
+   "to": "Ramphotyphlops australis",
+   "kind": "genus move",
+   "evidence": "Anilios australis GRAY 1845: 135"
+  },
+  {
+   "id": "anilios-batillus",
+   "to": "Ramphotyphlops batillus",
+   "kind": "genus move",
+   "evidence": "Anilios batillus — WALLACH et al 2014: 37"
+  },
+  {
+   "id": "anilios-bicolor",
+   "to": "Ramphotyphlops bicolor",
+   "kind": "genus move",
+   "evidence": "Anilios bicolor — WALLACH et al. 2014: 37"
+  },
+  {
+   "id": "anilios-bituberculatus",
+   "to": "Ramphotyphlops bituberculatus",
+   "kind": "genus move",
+   "evidence": "Anilios bituberculatus — WALLACH et al. 2014: 37"
+  },
+  {
+   "id": "anilios-broomi",
+   "to": "Ramphotyphlops broomi",
+   "kind": "genus move",
+   "evidence": "Anilios broomi — WALLACH et al. 2014: 37"
+  },
+  {
+   "id": "anilios-centralis",
+   "to": "Ramphotyphlops centralis",
+   "kind": "genus move",
+   "evidence": "Anilios centralis — WALLACH, WILLIAMS & BOUNDY 2014: 37"
+  },
+  {
+   "id": "anilios-chamodracaena",
+   "to": "Ramphotyphlops chamodracaena",
+   "kind": "genus move",
+   "evidence": "Anilios chamodracaena — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-diversus",
+   "to": "Ramphotyphlops diversus",
+   "kind": "genus move",
+   "evidence": "Anilios diversus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-endoterus",
+   "to": "Ramphotyphlops endoterus",
+   "kind": "genus move",
+   "evidence": "Anilios endoterus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-erycinus",
+   "to": "Ramphotyphlops erycinus",
+   "kind": "genus move",
+   "evidence": "Anilios erycinus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-fossor",
+   "to": "Ramphotyphlops fossor",
+   "kind": "genus move",
+   "evidence": "Anilios fossor SHEA 2015"
+  },
+  {
+   "id": "anilios-ganei",
+   "to": "Ramphotyphlops ganei",
+   "kind": "genus move",
+   "evidence": "Anilios ganei — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-grypus",
+   "to": "Ramphotyphlops grypus",
+   "kind": "genus move",
+   "evidence": "Anilios grypus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-guentheri",
+   "to": "Ramphotyphlops guentheri",
+   "kind": "genus move",
+   "evidence": "Anilios guentheri — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-hamatus",
+   "to": "Ramphotyphlops hamatus",
+   "kind": "genus move",
+   "evidence": "Anilios hamatus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-howi",
+   "to": "Ramphotyphlops howi",
+   "kind": "genus move",
+   "evidence": "Anilios howi — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-insperatus",
+   "to": "Ramphotyphlops insperatus",
+   "kind": "genus move",
+   "evidence": "Anilios insperatus VENCHI, WILSON & BORSBOOM 2015"
+  },
+  {
+   "id": "anilios-kimberleyensis",
+   "to": "Ramphotyphlops kimberleyensis",
+   "kind": "genus move",
+   "evidence": "Anilios kimberleyensis — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-leptosoma",
+   "to": "Ramphotyphlops leptosoma",
+   "kind": "genus move",
+   "evidence": "Anilios leptosoma — ELLIS et al. 2017"
+  },
+  {
+   "id": "anilios-leucoproctus",
+   "to": "Ramphotyphlops leucoproctus",
+   "kind": "genus move",
+   "evidence": "Anilios leucoproctus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-ligatus",
+   "to": "Ramphotyphlops ligatus",
+   "kind": "genus move",
+   "evidence": "Anilios ligatus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-longissimus",
+   "to": "Ramphotyphlops longissimus",
+   "kind": "genus move",
+   "evidence": "Anilios longissimus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-margaretae",
+   "to": "Ramphotyphlops margaretae",
+   "kind": "genus move",
+   "evidence": "Anilios margaretae — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-micromma",
+   "to": "Ramphotyphlops micromma",
+   "kind": "genus move",
+   "evidence": "Anilios micromma — EIPPER & EIPPER 2024: 321"
+  },
+  {
+   "id": "anilios-minimus",
+   "to": "Ramphotyphlops minimus",
+   "kind": "genus move",
+   "evidence": "Anilios minimus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-nema",
+   "to": "Ramphotyphlops nema",
+   "kind": "genus move",
+   "evidence": "Anilios nema — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-nigrescens",
+   "to": "Ramphotyphlops nigrescens",
+   "kind": "genus move",
+   "evidence": "Anilios nigrescens GRAY 1845: 135"
+  },
+  {
+   "id": "anilios-obtusifrons",
+   "to": "Ramphotyphlops obtusifrons",
+   "kind": "genus move",
+   "evidence": "Anilios obtusifrons ELLIS & DOUGHTY in ELLIS et al. 2017"
+  },
+  {
+   "id": "anilios-pilbarensis",
+   "to": "Ramphotyphlops pilbarensis",
+   "kind": "genus move",
+   "evidence": "Anilios pilbarensis — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-pinguis",
+   "to": "Ramphotyphlops pinguis",
+   "kind": "genus move",
+   "evidence": "Anilios pinguis — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-proximus",
+   "to": "Ramphotyphlops proximus",
+   "kind": "genus move",
+   "evidence": "Anilios proximus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-robertsi",
+   "to": "Ramphotyphlops robertsi",
+   "kind": "genus move",
+   "evidence": "Anilios robertsi — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-silvia",
+   "to": "Ramphotyphlops silvia",
+   "kind": "genus move",
+   "evidence": "Anilios silvia — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-splendidus",
+   "to": "Ramphotyphlops splendidus",
+   "kind": "genus move",
+   "evidence": "Anilios splendidus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-systenos",
+   "to": "Ramphotyphlops systenos",
+   "kind": "genus move",
+   "evidence": "Anilios systenos ELLIS & DOUGHTY in ELLIS et al. 2017"
+  },
+  {
+   "id": "anilios-torresianus",
+   "to": "Ramphotyphlops torresianus",
+   "kind": "genus move",
+   "evidence": "Anilios torresianus — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-tovelli",
+   "to": "Ramphotyphlops tovelli",
+   "kind": "genus move",
+   "evidence": "Anilios tovelli — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-troglodytes",
+   "to": "Ramphotyphlops troglodytes",
+   "kind": "genus move",
+   "evidence": "Anilios troglodytes — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-unguirostris",
+   "to": "Ramphotyphlops unguirostris",
+   "kind": "genus move",
+   "evidence": "Anilios unguirostris — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-vagurima",
+   "to": "Ramphotyphlops vagurima",
+   "kind": "genus move",
+   "evidence": "Anilios vagurima ELLIS 2019"
+  },
+  {
+   "id": "anilios-waitii",
+   "to": "Ramphotyphlops waitii",
+   "kind": "genus move",
+   "evidence": "Anilios waitii — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-wiedii",
+   "to": "Ramphotyphlops wiedii",
+   "kind": "genus move",
+   "evidence": "Anilios wiedii — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-yampiensis",
+   "to": "Ramphotyphlops yampiensis",
+   "kind": "genus move",
+   "evidence": "Anilios yampiensis — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-yirrikalae",
+   "to": "Ramphotyphlops yirrikalae",
+   "kind": "genus move",
+   "evidence": "Anilios yirrikalae — HEDGES et al. 2014"
+  },
+  {
+   "id": "anilios-zonula",
+   "to": "Ramphotyphlops zonula",
+   "kind": "genus move",
+   "evidence": "Anilios zonula ELLIS 2016"
+  },
+  {
+   "id": "rhinotyphlops-scortecci",
+   "to": "Rhinotyphlops scorteccii",
+   "kind": "spelling",
+   "evidence": "Rhinotyphlops scortecci — MCDIARMID, CAMPBELL & TOURÉ 1999: 87"
+  },
+  {
+   "id": "hebius-beddomei",
+   "to": "Sahyadriophis beddomei",
+   "kind": "genus move",
+   "evidence": "Hebius beddomei — GUO et al. 2014"
+  },
+  {
+   "id": "liodytes-pygaea",
+   "to": "Seminatrix pygaea",
+   "kind": "genus move",
+   "evidence": "Liodytes pygaea — MCVAY & CARSTENS 2013"
+  },
+  {
+   "id": "lycodon-alcalai",
+   "to": "Stegonotus alcalai",
+   "kind": "genus move",
+   "evidence": "Lycodon alcalai OTA & ROSS 1994: 159"
+  },
+  {
+   "id": "lycodon-bibonius",
+   "to": "Stegonotus bibonius",
+   "kind": "genus move",
+   "evidence": "Lycodon bibonius OTA & ROSS 1994: 162"
+  },
+  {
+   "id": "lycodon-chrysoprateros",
+   "to": "Stegonotus chrysoprateros",
+   "kind": "genus move",
+   "evidence": "Lycodon chrysoprateros OTA & ROSS 1994: 165"
+  },
+  {
+   "id": "lycodon-muelleri",
+   "to": "Stegonotus philippinensis",
+   "kind": "genus move + now part of another species",
+   "evidence": "Lycodon muelleri — LANZA 1999: 97"
+  },
+  {
+   "id": "lycodon-philippinus",
+   "to": "Stegonotus philippinus",
+   "kind": "genus move",
+   "evidence": "Lycodon philippinus — FIGUEROA et al. 2016"
+  },
+  {
+   "id": "lycodon-solivagus",
+   "to": "Stegonotus solivagus",
+   "kind": "genus move",
+   "evidence": "Lycodon solivagus OTA & ROSS 1994"
+  },
+  {
+   "id": "tomodon-ocellatus",
+   "to": "Tachymenis ocellata",
+   "kind": "genus move",
+   "evidence": "Tomodon ocellatus — BOULENGER 1886: 435"
+  },
+  {
+   "id": "pseudotomodon-trigonatus",
+   "to": "Tachymenis trigonatus",
+   "kind": "genus move",
+   "evidence": "Pseudotomodon trigonatus — SERIÉ 1936"
+  },
+  {
+   "id": "tachymenis-affinis",
+   "to": "Tachymenoides affinis",
+   "kind": "genus move",
+   "evidence": "Tachymenis affinis BOULENGER 1896: 119"
+  },
+  {
+   "id": "thamnodynastes-longicauda",
+   "to": "Thamnodynastes longicaudus",
+   "kind": "spelling",
+   "evidence": "Thamnodynastes longicauda — TREVINE et al. 2021"
+  },
+  {
+   "id": "adelophis-copei",
+   "to": "Thamnophis copei",
+   "kind": "genus move",
+   "evidence": "Adelophis copei DUGÈS in COPE 1879: 265"
+  },
+  {
+   "id": "adelophis-foxi",
+   "to": "Thamnophis foxi",
+   "kind": "genus move",
+   "evidence": "Adelophis foxi ROSSMAN & BLANEY 1968"
+  },
+  {
+   "id": "xyelodontophis-uluguruensis",
+   "to": "Thelotornis uluguruensis",
+   "kind": "genus move",
+   "evidence": "Xyelodontophis uluguruensis BROADLEY & WALLACH 2002: 66"
+  },
+  {
+   "id": "toxicodryas-adamanteus",
+   "to": "Toxicodryas adamantea",
+   "kind": "spelling",
+   "evidence": "Toxicodryas adamanteus GREENBAUM, ALLEN, VAUGHAN, PAUWELS, WALLACH, KUSAMBA, MUNINGA, ARISTOTE, MALI, BADJEDJEA, PENNER, RÖDEL, RIVERA, STERKHOVA, JOHNSON, TAPONDJOU & BROWN 2021: 27"
+  },
+  {
+   "id": "blythia-hmuifang",
+   "to": "Trachischium hmuifang",
+   "kind": "genus move",
+   "evidence": "Blythia hmuifang VOGEL, LALREMSANGA & VANLALHRIMA 2017"
+  },
+  {
+   "id": "blythia-reticulata",
+   "to": "Trachischium reticulata",
+   "kind": "genus move",
+   "evidence": "Blythia reticulata — THEOBALD 1868"
+  },
+  {
+   "id": "siagonodon-acutirostris",
+   "to": "Trilepida acutirostris",
+   "kind": "genus move",
+   "evidence": "Siagonodon acutirostris PINTO & CURCIO 2011"
+  },
+  {
+   "id": "craspedocephalus-rubeus",
+   "to": "Trimeresurus rubeus",
+   "kind": "genus move",
+   "evidence": "Craspedocephalus rubeus — WALLACH et al. 2014: 188"
+  },
+  {
+   "id": "paratapinophis-praemaxillaris",
+   "to": "Trimerodytes praemaxillaris",
+   "kind": "genus move",
+   "evidence": "Paratapinophis praemaxillaris ANGEL 1929: 78"
+  },
+  {
+   "id": "rhabdophis-spilogaster",
+   "to": "Tropidonophis spilogaster",
+   "kind": "genus move",
+   "evidence": "Rhabdophis spilogaster — HARDING & WELCH 1980"
+  },
+  {
+   "id": "trachyboa-boulengeri",
+   "to": "Tropidophis boulengeri",
+   "kind": "genus move",
+   "evidence": "Trachyboa boulengeri PERACCA 1910"
+  },
+  {
+   "id": "trachyboa-gularis",
+   "to": "Tropidophis gularis",
+   "kind": "genus move",
+   "evidence": "Trachyboa gularis PETERS 1860"
+  },
+  {
+   "id": "urotheca-dumerilli",
+   "to": "Urotheca dumerilii",
+   "kind": "spelling",
+   "evidence": "Urotheca dumerilli — GARMAN 1887: 280"
+  },
+  {
+   "id": "vipera-transcaucasiana",
+   "to": "Vipera meridionalis",
+   "kind": "now part of another species",
+   "evidence": "Vipera meridionalis transcaucasiana BOULENGER 1913: 283"
+  },
+  {
+   "id": "haldea-striatula",
+   "to": "Virginia striatula",
+   "kind": "genus move",
+   "evidence": "Haldea striatula – BAIRD & GIRARD 1853: 122"
+  },
+  {
+   "id": "coronella-brachyura",
+   "to": "Wallophis brachyura",
+   "kind": "genus move",
+   "evidence": "Coronella brachyura — BOULENGER 1890"
+  },
+  {
+   "id": "thamnodynastes-lanei",
+   "to": "Zonateres lanei",
+   "kind": "genus move",
+   "evidence": "Thamnodynastes lanei BAILEY, THOMAS & DA SILVA 2005"
+  },
+  {
+   "id": "fowlea-melanozostus",
+   "to": "Fowlea melanzosta",
+   "kind": "spelling",
+   "evidence": "Xenochrophis melanozostus — DAS 1996: 59 (RDB keeps the original spelling melanzosta)"
+  },
+  {
+   "id": "lycodon-flavozonatus",
+   "to": "Dinodon flavozonatus",
+   "kind": "genus move",
+   "evidence": "Lycodon flavozonatus — SILER et al. 2013 (by implication)"
+  },
+  {
+   "id": "pareas-xuelinensis",
+   "to": "Pareas yunnanensis",
+   "kind": "now part of another species",
+   "evidence": "Pareas xuelinensis LIU & RAO 2021: 128"
+  }
+ ],
+ "merge": [
+  {
+   "id": "liotyphlops-sousai",
+   "into": "liotyphlops-ternetzii",
+   "evidence": "Liotyphlops sousai MARRA-SANTOS & REIS 2018"
+  },
+  {
+   "id": "australiasis-amethystinus",
+   "into": "simalia-amethistina",
+   "evidence": "Australiasis amethystinus — WELLS & WELLINGTON 1984: 106"
+  },
+  {
+   "id": "toxicocalamus-buegersi",
+   "into": "toxicocalamus-buergersi",
+   "evidence": "spelling: Toxicocalamus buegersi vs Toxicocalamus buergersi (no RDB synonym line; one or two letters apart, same range)"
+  },
+  {
+   "id": "sinomicrurus-nigriventer",
+   "into": "sinomicrurus-macclellandi",
+   "evidence": "Sinomicrurus macclellandi nigriventer (WALL 1908)"
+  },
+  {
+   "id": "argyrophis-giandinhensis",
+   "into": "argyrophis-giadinhensis",
+   "evidence": "spelling: Argyrophis giandinhensis vs Argyrophis giadinhensis (no RDB synonym line; one or two letters apart, same range)"
+  },
+  {
+   "id": "xerotyphlops-luristanicus",
+   "into": "xerotyphlops-vermicularis",
+   "evidence": "Xerotyphlops luristanicus TORKI 2017"
+  },
+  {
+   "id": "sinomicrurus-houi",
+   "into": "sinomicrurus-kelloggi",
+   "evidence": "Sinomicrurus houi WANG, PENG & HUANG in PENG et al. 2018"
+  },
+  {
+   "id": "boiga-whitakeri",
+   "into": "boiga-dightoni",
+   "evidence": "Boiga whitakeri GANESH, MALLIK, ACHYUTHAN, SHANKER & VOGEL 2021"
+  },
+  {
+   "id": "trimeresurus-guoi",
+   "into": "trimeresurus-albolabris",
+   "evidence": "Trimeresurus albolabris guoi CHEN, SHI, VOGEL & DING 2021"
+  },
+  {
+   "id": "trimeresurus-yingjiangensis",
+   "into": "trimeresurus-popeiorum",
+   "evidence": "Trimeresurus yingjiangensis CHEN, ZHANG, SHI, TANG, GUO, SONG & DING 2019"
+  },
+  {
+   "id": "liasis-savuensis",
+   "into": "liasis-mackloti",
+   "evidence": "Liasis mackloti savuensis BRONGERSMA 1956"
+  },
+  {
+   "id": "liasis-dunni",
+   "into": "liasis-mackloti",
+   "evidence": "Liasis mackloti dunni STULL 1932"
+  },
+  {
+   "id": "cryptelytrops-honsonensis",
+   "into": "trimeresurus-honsonensis",
+   "evidence": "Cryptelytrops honsonensis GRISMER, NGO & GRISMER 2008"
+  },
+  {
+   "id": "thrasops-aethiopissa",
+   "into": "rhamnophis-aethiopissa",
+   "evidence": "Thrasops aethiopissa aethiopissa — TRAPE & ROUX-ESTÈVE 1995: 40"
+  },
+  {
+   "id": "leptotyphlops-tanae",
+   "into": "myriopholis-tanae",
+   "evidence": "Leptotyphlops tanae BROADLEY & WALLACH 2007: 28"
+  },
+  {
+   "id": "leptotyphlops-ionidesi",
+   "into": "myriopholis-ionidesi",
+   "evidence": "Leptotyphlops ionidesi BROADLEY & WALLACH 2007: 27"
+  },
+  {
+   "id": "vipera-illyrica",
+   "into": "vipera-ammodytes",
+   "evidence": "Vipera ammodytes illyrica LAURENTI 1768"
+  },
+  {
+   "id": "crotalus-tortugensis",
+   "into": "crotalus-atrox",
+   "evidence": "Crotalus tortugensis VAN DENBURGH & SLEVIN 1921 (fide CASTOE et al. 2007)"
+  },
+  {
+   "id": "hydrophis-cantoris",
+   "into": "microcephalophis-cantoris",
+   "evidence": "Hydrophis cantoris GÜNTHER 1864: 374"
+  },
+  {
+   "id": "ephalophis-greyi",
+   "into": "ephalophis-greyae",
+   "evidence": "Ephalophis greyi SMITH 1931: 397"
+  },
+  {
+   "id": "xenochrophis-piscator",
+   "into": "fowlea-piscator",
+   "evidence": "Xenochrophis piscator MALNATE & MINTON 1965"
+  },
+  {
+   "id": "leptodeira-polysticta",
+   "into": "leptodeira-septentrionalis",
+   "evidence": "Leptodeira septentrionalis polysticta (GÜNTHER 1895)"
+  },
+  {
+   "id": "zaocys-dhumnades",
+   "into": "ptyas-dhumnades",
+   "evidence": "Zaocys dhumnades — COPE 1860"
+  },
+  {
+   "id": "thamnophis-lineri",
+   "into": "thamnophis-bogerti",
+   "evidence": "Thamnophis lineri ROSSMAN & BURBRINK 2005: 25"
+  },
+  {
+   "id": "thamnophis-conanti",
+   "into": "thamnophis-bogerti",
+   "evidence": "Thamnophis conanti ROSSMAN & BURBRINK 2005: 29"
+  },
+  {
+   "id": "boiga-ochracea",
+   "into": "boiga-multomaculata",
+   "evidence": "Boiga multomaculata ochracea (THEOBALD 1868)"
+  },
+  {
+   "id": "liotyphlops-beui",
+   "into": "liotyphlops-ternetzii",
+   "evidence": "Liotyphlops beui — DIXON & KOFRON 1984: 258"
+  },
+  {
+   "id": "sinomicrurus-hatori",
+   "into": "sinomicrurus-sauteri",
+   "evidence": "Sinomicrurus sauteri hatori (TAKAHASHI 1930)"
+  },
+  {
+   "id": "atractus-tamaensis",
+   "into": "atractus-pamplonensis",
+   "evidence": "Atractus tamaensis ESQUEDA & LA MARCA 2005"
+  },
+  {
+   "id": "atractus-ochrosetrus",
+   "into": "atractus-ventrimaculatus",
+   "evidence": "Atractus ochrosetrus ESQUEDA & LA MARCA 2005"
+  },
+  {
+   "id": "psammophis-namibensis",
+   "into": "psammophis-leightoni",
+   "evidence": "Psammophis leightoni namibensis BROADLEY 1975"
+  },
+  {
+   "id": "micrurus-bernadi",
+   "into": "micrurus-tener",
+   "evidence": "Micrurus bernadi — SCHMIDT 1933"
+  },
+  {
+   "id": "micrurus-nebularis",
+   "into": "micrurus-ephippifer",
+   "evidence": "Micrurus nebularis ROZE 1989: 9"
+  },
+  {
+   "id": "micrurus-catamayensis",
+   "into": "micrurus-bocourti",
+   "evidence": "Micrurus catamayensis ROZE 1989 (fide VALENCIA et al. 2016)"
+  },
+  {
+   "id": "micrurus-steindachneri",
+   "into": "micrurus-ornatissimus",
+   "evidence": "Micrurus steindachneri — ROZE 1967"
+  },
+  {
+   "id": "micrurus-petersi",
+   "into": "micrurus-ornatissimus",
+   "evidence": "Micrurus steindachneri petersi ROZE 1967: 45"
+  },
+  {
+   "id": "micrurus-peruvianus",
+   "into": "micrurus-ornatissimus",
+   "evidence": "Micrurus peruvianus SCHMIDT 1936"
+  },
+  {
+   "id": "micrurus-pachecogili",
+   "into": "micrurus-ephippifer",
+   "evidence": "Micrurus pachecogili CAMPBELL 2000"
+  },
+  {
+   "id": "montivipera-latifii",
+   "into": "montivipera-raddei",
+   "evidence": "Montivipera raddei latifii (MERTENS, DAREVSKY & KLEMMER 1967)"
+  },
+  {
+   "id": "daboia-deserti",
+   "into": "daboia-mauritanica",
+   "evidence": "Daboia lebetina deserti — OBST 1983"
+  },
+  {
+   "id": "rena-myopica",
+   "into": "rena-dulcis",
+   "evidence": "Rena myopica — ADALSTEINSSON, BRANCH, TRAPE, VITT & HEDGES 2009"
+  },
+  {
+   "id": "vipera-barani",
+   "into": "vipera-berus",
+   "evidence": "Vipera berus barani BÖHME & JOGER 1983"
+  },
+  {
+   "id": "trimeresurus-andalasensis",
+   "into": "craspedocephalus-andalasensis",
+   "evidence": "Trimeresurus andalasensis DAVID, VOGEL, VIJAYAKUMAR & VIDAL 2006"
+  },
+  {
+   "id": "trimeresurus-wiroti",
+   "into": "craspedocephalus-wiroti",
+   "evidence": "Trimeresurus wiroti TRUTNAU 1981: 188"
+  },
+  {
+   "id": "trimeresurus-macrolepis",
+   "into": "craspedocephalus-macrolepis",
+   "evidence": "Trimeresurus macrolepis BEDDOME 1862: 2"
+  },
+  {
+   "id": "trimeresurus-strigatus",
+   "into": "craspedocephalus-strigatus",
+   "evidence": "Trimeresurus strigatus GRAY 1842: 49"
+  },
+  {
+   "id": "vipera-ebneri",
+   "into": "vipera-eriwanensis",
+   "evidence": "Vipera ursinii ebneri KNÖPFLER & SOCHUREK 1955"
+  },
+  {
+   "id": "polyodontognathus-caerulescens",
+   "into": "hydrophis-caerulescens",
+   "evidence": "Polyodontognathus caerulescens — WALL 1921: 375"
+  },
+  {
+   "id": "coluber-viridiflavus",
+   "into": "hierophis-viridiflavus",
+   "evidence": "Coluber viridiflavus viridiflavus — MERTENS 1967: 136"
+  },
+  {
+   "id": "elaphe-lineata",
+   "into": "zamenis-lineatus",
+   "evidence": "Elaphe lineata — LENK & WÜSTER 1999"
+  },
+  {
+   "id": "psammophis-trinasalis",
+   "into": "psammophis-leightoni",
+   "evidence": "Psammophis sibilans trinasalis WERNER 1902: 340"
+  },
+  {
+   "id": "sphalerosophis-microlepis",
+   "into": "spalerosophis-microlepis",
+   "evidence": "spelling: Sphalerosophis microlepis vs Spalerosophis microlepis (no RDB synonym line; one or two letters apart, same range)"
+  },
+  {
+   "id": "trimeresurus-buniana",
+   "into": "trimeresurus-sabahi",
+   "evidence": "Trimeresurus sabahi buniana GRISMER, GRISMER & MCGUIRE 2006"
+  },
+  {
+   "id": "walterinnesia-morgani",
+   "into": "walterinnesia-aegyptia",
+   "evidence": "Walterinnesia morgani — NILSON & RASTEGAR-POUYANI 2007"
+  },
+  {
+   "id": "alsophis-sajdaki",
+   "into": "alsophis-antiguae",
+   "evidence": "Alsophis antiguae sajdaki HENDERSON 1990"
+  },
+  {
+   "id": "emydocephalus-szczerbaki",
+   "into": "emydocephalus-annulatus",
+   "evidence": "Emydocephalus szczerbaki DOTSENKO 2011 (fide NANKIVELL et al. 2020)"
+  },
+  {
+   "id": "hydrophis-mcdowelli",
+   "into": "hydrophis-macdowelli",
+   "evidence": "Hydrophis mcdowelli — COGGER 2000: 717"
+  },
+  {
+   "id": "apostolepis-cerradoensis",
+   "into": "apostolepis-albicollaris",
+   "evidence": "Apostolepis cerradoensis DE LEMA 2003"
+  },
+  {
+   "id": "trimeresurus-toba",
+   "into": "trimeresurus-sabahi",
+   "evidence": "Trimeresurus sabahi toba DAVID, PETRI, VOGEL & DORIA 2009"
+  },
+  {
+   "id": "phisalixella-iarakaensis",
+   "into": "phisalixella-arctifasciata",
+   "evidence": "Phisalixella iarakaensis — NAGY et al. 2010"
+  },
+  {
+   "id": "trimeresurus-barati",
+   "into": "trimeresurus-sabahi",
+   "evidence": "Trimeresurus sabahi barati REGENASS & KRAMER 1981"
+  },
+  {
+   "id": "lycodryas-carleti",
+   "into": "lycodryas-gaimardi",
+   "evidence": "Lycodryas carleti — NAGY et al. 2010"
+  },
+  {
+   "id": "platyceps-tessellata",
+   "into": "platyceps-rhodorachis",
+   "evidence": "Platyceps tessellata — PERRY 2012"
+  },
+  {
+   "id": "stoliczkia-borneensis",
+   "into": "paraxenodermus-borneensis",
+   "evidence": "Stoliczkia borneensis — MANTHEY & GROSSMANN 1997: 394"
+  },
+  {
+   "id": "cerastes-boehmei",
+   "into": "cerastes-vipera",
+   "evidence": "Cerastes boehmei WAGNER & WILMS 2010"
+  },
+  {
+   "id": "oligodon-cattienensis",
+   "into": "oligodon-cinereus",
+   "evidence": "Oligodon cattienensis VASSILIEVA et al. 2013"
+  },
+  {
+   "id": "micrurus-tikuna",
+   "into": "micrurus-ornatissimus",
+   "evidence": "Micrurus tikuna FEITOSA, DA SILVA Jr, PIRES, ZAHER & COSTA-PRUDENTE 2015"
+  },
+  {
+   "id": "leptophis-haileyi",
+   "into": "leptophis-coeruleodorsus",
+   "evidence": "Leptophis haileyi MURPHY, CHARLES, LEHTINEN & KOELLER 2013"
+  },
+  {
+   "id": "vipera-walser",
+   "into": "vipera-berus",
+   "evidence": "Vipera berus walser GHIELMI, MENEGON, MARSDEN, LADDAGA & URSENBACHER 2016"
+  },
+  {
+   "id": "plecturus-aureus",
+   "into": "plectrurus-aureus",
+   "evidence": "spelling: Plecturus aureus vs Plectrurus aureus (no RDB synonym line; one or two letters apart, same range)"
+  },
+  {
+   "id": "plecturus-perroteti",
+   "into": "plectrurus-perroteti",
+   "evidence": "spelling: Plecturus perroteti vs Plectrurus perroteti (no RDB synonym line; one or two letters apart, same range)"
+  },
+  {
+   "id": "lycodon-anamallensis",
+   "into": "lycodon-fasciolatus",
+   "evidence": "Lycodon anamallensis GÜNTHER 1864: 318"
+  },
+  {
+   "id": "platyceps-insulanus",
+   "into": "platyceps-rhodorachis",
+   "evidence": "Platyceps insulanus — WALLACH et al. 2014: 554"
+  },
+  {
+   "id": "chionactis-annulata",
+   "into": "sonora-annulata",
+   "evidence": "Chionactis occipitalis annulata — SMITH & HOLLAND 1971"
+  },
+  {
+   "id": "coluber-slevini",
+   "into": "masticophis-slevini",
+   "evidence": "Coluber slevini — ENDERSON et al. 2009"
+  },
+  {
+   "id": "azemiops-kharini",
+   "into": "azemiops-feae",
+   "evidence": "Azemiops kharini ORLOV, RYABOV & NGUYEN 2013: 119"
+  },
+  {
+   "id": "rena-dissecta",
+   "into": "rena-dulcis",
+   "evidence": "Rena dissecta — ADALSTEINSSON et al. 2009"
+  },
+  {
+   "id": "morelia-kinghorni",
+   "into": "simalia-kinghorni",
+   "evidence": "Morelia kinghorni — HARVEY et al. 2000: 161"
+  },
+  {
+   "id": "lycodon-meridionalis",
+   "into": "lycodon-flavozonatus",
+   "evidence": "Lycodon meridionalis — HECHT et al. 2013 (RDB synonym of Dinodon flavozonatus)"
+  },
+  {
+   "id": "lycodon-meridionale",
+   "into": "lycodon-flavozonatus",
+   "evidence": "Lycodon meridionale — SILER et al. 2013 (RDB synonym of Dinodon flavozonatus)"
+  },
+  {
+   "id": "pareas-geminatus",
+   "into": "pareas-xuelinensis",
+   "evidence": "Pareas geminatus DING et al. 2020 (RDB synonym of Pareas yunnanensis)"
+  }
+ ],
+ "add": [
+  "Acanthophis wellsi",
+  "Achalinus dabieshanensis",
+  "Achalinus jianghuaensis",
+  "Achalinus nanshanensis",
+  "Achalinus quangi",
+  "Achalinus sheni",
+  "Achalinus vanhoensis",
+  "Ahaetulla flavescens",
+  "Ahaetulla fusca",
+  "Ahaetulla longirostris",
+  "Anguiculus dicaprioi",
+  "Apostolepis quinquelineata",
+  "Apostolepis rondoni",
+  "Arizona occidentalis",
+  "Aspidomorphus dimorphus",
+  "Atractus arangoi",
+  "Atractus dativus",
+  "Atractus muisca",
+  "Atractus nemosophis",
+  "Atractus pearti",
+  "Atractus tritono",
+  "Atractus uroborus",
+  "Atractus xaxi",
+  "Boa sigma",
+  "Boaedon arabicus",
+  "Boaedon broadleyi",
+  "Boaedon montanus",
+  "Boaedon subniger",
+  "Boiga ranawanei",
+  "Bothriechis hussaini",
+  "Bothriechis khwargi",
+  "Bothriechis klebbai",
+  "Bothriechis nigroadspersus",
+  "Bothriechis nitidus",
+  "Bothriechis rahimi",
+  "Bothriechis rasikusumorum",
+  "Bothriechis torvus",
+  "Brachyophis cornii",
+  "Brachyophis krameri",
+  "Brachyorrhos albus",
+  "Buhoma marlieri",
+  "Bungarus sagittatus",
+  "Bungarus wanghaotingi",
+  "Calamaria annamensis",
+  "Calamaria berezowskii",
+  "Calamaria jinggangensis",
+  "Calamaria synergis",
+  "Chironius cochranae",
+  "Chironius dracomaris",
+  "Chironius nigelnoriegai",
+  "Chironius whipala",
+  "Colubroelaps adleri",
+  "Crotalus brunneus",
+  "Crotalus exiguus",
+  "Cyclocorus lineatus",
+  "Cyclocorus nuchalis",
+  "Dasypeltis loveridgei",
+  "Demansia cyanochasma",
+  "Dendrelaphis anthracina",
+  "Dendrelaphis atra",
+  "Dendrelaphis melanarkys",
+  "Dendrelaphis roseni",
+  "Dendrelaphis thasuni",
+  "Dinodon calcarophilus",
+  "Dinodon duytan",
+  "Dinodon latifasciatus",
+  "Dinodon poyarkovi",
+  "Dinodon yunnanensis",
+  "Dipsadoboa riparia",
+  "Dispholidus pembae",
+  "Dispholidus punctatus",
+  "Duberria atriventris",
+  "Elaphe druzei",
+  "Erythrolamprus darwinnunezi",
+  "Fowlea unicolor",
+  "Geophis berillus",
+  "Geophis cansecoi",
+  "Gloydius variegatus",
+  "Gonyosoma iadinum",
+  "Grayia obscura",
+  "Hebius citrinoventer",
+  "Hebius gilhodesi",
+  "Hebius jingdongensis",
+  "Hebius maximus",
+  "Hebius shantianfangi",
+  "Hebius vogeli",
+  "Helicops acangussu",
+  "Hemachatus nyangensis",
+  "Herpetoreas abros",
+  "Herpetoreas davidi",
+  "Herpetoreas murlen",
+  "Hologerrhum dermali",
+  "Hologerrhum philippinum",
+  "Hypsiscopus indonesiensis",
+  "Hypsiscopus murphyi",
+  "Hypsiscopus wettsteini",
+  "Indotyphlops combank",
+  "Indotyphlops laca",
+  "Lachesis rhombeata",
+  "Lampropeltis floridana",
+  "Lampropeltis nigrita",
+  "Leptodeira approximans",
+  "Leptodeira pulchriceps",
+  "Leptodeira tarairiu",
+  "Leptophis bocourti",
+  "Leptophis bolivianus",
+  "Leptophis dibernardoi",
+  "Leptophis liocercus",
+  "Leptophis marginatus",
+  "Leptophis mystacinus",
+  "Leptophis nigromarginatus",
+  "Leptophis occidentalis",
+  "Leptophis praestans",
+  "Leptophis urostictus",
+  "Leptotyphlops lepezi",
+  "Letheobia wrayi",
+  "Levitonius mirus",
+  "Liotyphlops caracasensis",
+  "Liotyphlops petersii",
+  "Liotyphlops pino",
+  "Lycodon irwini",
+  "Lycodon neomaculatus",
+  "Lycodon walli",
+  "Lytorhynchus gaddi",
+  "Masticophis lineatus",
+  "Masticophis piceus",
+  "Metlapilcoatlus nummifer",
+  "Micrurus anibal",
+  "Micrurus apiatus",
+  "Micrurus balzani",
+  "Micrurus bolivianus",
+  "Micrurus bonita",
+  "Micrurus carvalhoi",
+  "Micrurus frontifasciatus",
+  "Micrurus helleri",
+  "Micrurus janisrozei",
+  "Micrurus michoacanensis",
+  "Micrurus oliveri",
+  "Micrurus ortoni",
+  "Myersophis alpestris",
+  "Myriopholis mackayi",
+  "Myrrophis dakkrongensis",
+  "Naja fuxi",
+  "Ninia guytudori",
+  "Ninia schmidti",
+  "Oligodon amabilis",
+  "Oligodon cicadophagus",
+  "Oligodon russelius",
+  "Oligodon speleoserpens",
+  "Oligodon transcaspicus",
+  "Oligodon zhangfujii",
+  "Opheodrys carinatus",
+  "Ophiophagus bungarus",
+  "Ophiophagus kaalinga",
+  "Ophiophagus salvatana",
+  "Ovophis anitae",
+  "Ovophis jenkinsi",
+  "Ovophis zhaoermii",
+  "Oxyrhabdium leporinum",
+  "Oxyrhabdium modestum",
+  "Paikwaophis kruki",
+  "Pantherophis quadrivittatus",
+  "Pareas baiseensis",
+  "Pareas capitulatus",
+  "Pareas dabieshanensis",
+  "Pareas dulongjiangensis",
+  "Pareas guanyinshanensis",
+  "Pareas melanops",
+  "Pareas orientalis",
+  "Phalotris bilineatus",
+  "Phalotris punctatus",
+  "Phalotris spegazzinii",
+  "Phalotris suspectus",
+  "Philothamnus chifunderai",
+  "Plagiopholis acuta",
+  "Plagiopholis maculosa",
+  "Plagiopholis pluvialis",
+  "Platyceps gallagheri",
+  "Platyceps hajarensis",
+  "Platyceps masirae",
+  "Platyceps smithii",
+  "Prosymna collaris",
+  "Protobothrops flavirostris",
+  "Psammophis trivirgatus",
+  "Pseudalsophis eibli",
+  "Pseudechis pailsei",
+  "Pseudechis rossignolii",
+  "Pseudoxenodon jacobsonii",
+  "Ptyas bachmaensis",
+  "Ramphotyphlops erebus",
+  "Rena klauberi",
+  "Rhabdophis formosanus",
+  "Rhabdophis hmongorum",
+  "Rhabdophis kaiyuanensis",
+  "Rhabdophis lateralis",
+  "Rhabdophis shuichengensis",
+  "Rhabdophis siamensis",
+  "Rhamphiophis maradiensis",
+  "Rhinophis dinarzardae",
+  "Rhinophis martin",
+  "Rhinophis siruvaniensis",
+  "Rhynchocalamus hejazicus",
+  "Sahyadriophis uttaraghati",
+  "Sibon hartwegi",
+  "Sibon leucomelas",
+  "Sibon nigralbus",
+  "Sibynophis grahami",
+  "Sinomicrurus annularis",
+  "Sinomicrurus boettgeri",
+  "Sinomicrurus gorei",
+  "Sinomicrurus iwasakii",
+  "Smithophis leptofasciatus",
+  "Smithophis mizoramensis",
+  "Sonora punctatissima",
+  "Spilotes megalolepis",
+  "Stegonotus dorsalis",
+  "Tachymenoides goodallae",
+  "Tachymenoides harrisonfordi",
+  "Tantilla carolina",
+  "Tantilla palamala",
+  "Tantilla selmae",
+  "Telescopus crocheti",
+  "Telescopus forskali",
+  "Telescopus geniezi",
+  "Telescopus guentheri",
+  "Telescopus insularis",
+  "Telescopus mazuchi",
+  "Telescopus reussi",
+  "Telescopus salvadori",
+  "Telescopus smidi",
+  "Telescopus somalicus",
+  "Telescopus urii",
+  "Telescopus wangariae",
+  "Teretrurus agumbensis",
+  "Teretrurus albiventer",
+  "Teretrurus hewstoni",
+  "Teretrurus periyarensis",
+  "Teretrurus siruvaniensis",
+  "Teretrurus travancoricus",
+  "Thamnophis ahumadai",
+  "Thelotornis oatesi",
+  "Toxicocalamus loennbergii",
+  "Toxicocalamus nymani",
+  "Trachischium nyalamense",
+  "Trimeresurus ayeyarwadyensis",
+  "Trimeresurus calamitas",
+  "Trimeresurus ciliaris",
+  "Trimeresurus cryptographicus",
+  "Trimeresurus cyanolabris",
+  "Trimeresurus erythrochloris",
+  "Trimeresurus hongheensis",
+  "Trimeresurus kirscheyi",
+  "Trimeresurus kraensis",
+  "Trimeresurus lanna",
+  "Trimeresurus loong",
+  "Trimeresurus nujiang",
+  "Trimeresurus pretiosus",
+  "Trimeresurus tenasserimensis",
+  "Trimeresurus uetzi",
+  "Trimeresurus whitteni",
+  "Tropidodipsas guerreroensis",
+  "Tropidophis leonae",
+  "Typhlops cubae",
+  "Uropeltis caudomaculata",
+  "Uropeltis guentheri",
+  "Xenopeltis intermedius",
+  "Xylophis chenkaruppan"
+ ],
+ "notes": [
+  "Lumped: Lycodon flavozonatus, L. meridionalis and L. meridionale are one species for RDB (Dinodon flavozonatus): the card lycodon-flavozonatus (photo, common name) keeps the species; the other two are merged into it.",
+  "Lumped: Pareas xuelinensis and P. geminatus are synonyms of Pareas yunnanensis: pareas-xuelinensis (has a photo) keeps it; pareas-geminatus is merged into it.",
+  "fowlea-melanozostus: RDB lists the spelling melanozostus as a synonym under Xenochrophis (Das 1996) and keeps melanzosta: renamed (spelling).",
+  "coluber-ibiboboca: probably Micrurus ibiboboca (RDB's original combination is Elaps ibiboboca Merrem 1820, not Coluber), kept and flagged - not merged without a source line.",
+  "apostolepis-collaris and the other names in 'not_in_rdb' are kept and flagged (no RDB synonym line found)."
+ ],
+ "add_overrides": {
+  "Boaedon subniger": {
+   "countries": [
+    "Somalia"
+   ],
+   "note": "RDB: northern Somalia (Sanaag region, Somaliland) -> Somalia"
+  },
+  "Lampropeltis floridana": {
+   "countries": [
+    "United States"
+   ],
+   "note": "RDB: S Florida -> United States"
+  },
+  "Ophiophagus salvatana": {
+   "countries": [
+    "Philippines"
+   ],
+   "note": "RDB: Philippine Islands (Luzon) -> Philippines"
+  },
+  "Cyclocorus lineatus": {
+   "type": "Other",
+   "venomous": false,
+   "note": "Family Cyclocoridae is new to SnakeList: no SnakeList card of the family or genus to take a type or venom status from; type 'Other', not marked venomous (no venom recorded in SnakeList's sources - not a checked 'harmless')."
+  },
+  "Cyclocorus nuchalis": {
+   "type": "Other",
+   "venomous": false,
+   "note": "Family Cyclocoridae is new to SnakeList: no SnakeList card of the family or genus to take a type or venom status from; type 'Other', not marked venomous (no venom recorded in SnakeList's sources - not a checked 'harmless')."
+  },
+  "Hologerrhum dermali": {
+   "type": "Other",
+   "venomous": false,
+   "note": "Family Cyclocoridae is new to SnakeList: no SnakeList card of the family or genus to take a type or venom status from; type 'Other', not marked venomous (no venom recorded in SnakeList's sources - not a checked 'harmless')."
+  },
+  "Hologerrhum philippinum": {
+   "type": "Other",
+   "venomous": false,
+   "note": "Family Cyclocoridae is new to SnakeList: no SnakeList card of the family or genus to take a type or venom status from; type 'Other', not marked venomous (no venom recorded in SnakeList's sources - not a checked 'harmless')."
+  },
+  "Levitonius mirus": {
+   "type": "Other",
+   "venomous": false,
+   "note": "Family Cyclocoridae is new to SnakeList: no SnakeList card of the family or genus to take a type or venom status from; type 'Other', not marked venomous (no venom recorded in SnakeList's sources - not a checked 'harmless')."
+  },
+  "Myersophis alpestris": {
+   "type": "Other",
+   "venomous": false,
+   "note": "Family Cyclocoridae is new to SnakeList: no SnakeList card of the family or genus to take a type or venom status from; type 'Other', not marked venomous (no venom recorded in SnakeList's sources - not a checked 'harmless')."
+  },
+  "Oxyrhabdium leporinum": {
+   "type": "Other",
+   "venomous": false,
+   "note": "Family Cyclocoridae is new to SnakeList: no SnakeList card of the family or genus to take a type or venom status from; type 'Other', not marked venomous (no venom recorded in SnakeList's sources - not a checked 'harmless')."
+  },
+  "Oxyrhabdium modestum": {
+   "type": "Other",
+   "venomous": false,
+   "note": "Family Cyclocoridae is new to SnakeList: no SnakeList card of the family or genus to take a type or venom status from; type 'Other', not marked venomous (no venom recorded in SnakeList's sources - not a checked 'harmless')."
+  }
+ }
+}
