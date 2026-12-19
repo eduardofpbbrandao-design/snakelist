@@ -445,7 +445,7 @@ def checklist_facts(c, rel="../", has_hab=False):
                  ("Invasive", yn("i", "Yes", "No")),
                  ("iNaturalist records", (a("Many", "f=chip-common") if FLAG["m"][2](c) else a("Few", "f=chip-rare") if FLAG["r"][2](c) else "Some") +
                   " <small>(%s)</small>" % ("none confirmed" if not c["spots"] else "in %s place%s" % ("{:,}".format(c["spots"]), "" if c["spots"] == 1 else "s")))]
-    rows.append(("Photos", "Yes" if c["photo"] else a("No photos yet", "f=chip-nophoto")))
+    rows.append(("Photos", "No verified image available" if c["fossil"] else "Yes" if c["photo"] else a("No photos yet", "f=chip-nophoto")))  # D19-CAT-EXTINCT: a fossil's card shows a placeholder
     if not (c["fossil"] and FLAG["z"][2](c)): rows.append(("Extinct", a("Yes", "f=chip-extinct") if FLAG["z"][2](c) else "No"))  # (a fossil says it in its tag)
     # v6.20: this is the app's habitat filter, worked out from the habitats of the places where the snake is recorded - not a
     # species-specific source. It is labelled so, and a list covering most kinds of habitat is not shown as the snake's habitat.
@@ -947,6 +947,75 @@ def plain(t):
     return t.replace("*", "")
 
 
+def fossil_name_status(st):
+    """a catalogue name status in plain words"""
+    if st.startswith("demoted card"): return "was a separate SnakeList card; now treated as this species"
+    return {"subjective synonym of": "junior synonym", "objective synonym of": "objective synonym", "replaced by": "replaced name",
+            "misspelling": "misspelling", "recombined as": "earlier combination", "valid": "other combination listed by PBDB",
+            "current PBDB combination of a SnakeList card": "current combination in PBDB"}.get(st, st)
+
+
+def fossil_catalog_html(c, e, other_names, R, esc):
+    """D19-CAT-EXTINCT: what the extinct-snake catalogue (data/fossil-catalog.json, tools/fossil_catalog.py) knows about a
+    fossil species - its name's status and group, the age range of its recorded fossils, the reference for its name and its
+    other names. Only what the catalogue records; nothing is estimated here."""
+    if not e and not other_names: return ""
+    out = ""
+    e = e or {}
+    pb = []
+    if e.get("pbdb_url"):
+        R.add("fcat-pbdb", {"title": "%s" % (e.get("sci") or c["sci"]), "publisher": "Paleobiology Database", "url": e["pbdb_url"]}); pb = ["fcat-pbdb"]
+    rk = []
+    if e.get("ref"):
+        R.add("fcat-ref", {"title": e["ref"]["text"], "url": ("https://doi.org/" + e["ref"]["doi"]) if e["ref"].get("doi") else (e.get("pbdb_url") or "")}); rk = ["fcat-ref"]
+    cls = []
+    grp = e.get("group") or ""
+    if grp and grp != c["family"]:
+        cls.append("Group: %s." % esc(grp).replace(" &gt; ", " &rsaquo; "))
+    st = e.get("pbdb") or ""
+    if e.get("manual"):
+        cls.append("Described in %s; not yet in the Paleobiology Database.%s" % (esc(re.search(r"\b(\d{4})\b", e["ref"]["text"]).group(1)) if e.get("ref") else "recent years", R.cite(rk)))
+    elif st == "valid" or e.get("status") == "added" or (not st and e.get("pbdb_url")):
+        cls.append("Listed as a valid species by the Paleobiology Database.%s" % R.cite(pb))
+    elif st == "not in PBDB":
+        cls.append("Not listed by the Paleobiology Database; SnakeList follows the published description cited on this page.")
+    elif e.get("current_name"):
+        cls.append("The Paleobiology Database now %s <i>%s</i>. SnakeList keeps the name it has always used, so links and saved lists keep working.%s" % (
+            "places this species in another genus, as" if "recombined" in st else "lists it as", esc(e["current_name"]), R.cite(pb)))
+    elif st:
+        cls.append("Status of this name in the Paleobiology Database: %s.%s" % (esc(st), R.cite(pb)))
+    if e.get("sci_fix"):
+        cls.append("Its name was misspelt &ldquo;%s&rdquo; in earlier versions of SnakeList." % esc(c["id"].replace("-", " ").capitalize()))
+    if e.get("disputed"):
+        cls.append("<b>Disputed:</b> %s" % esc(e["disputed"]))
+    if e.get("authority"):
+        # (for a name PBDB lists under another combination, its brackets belong to that combination, so they are not explained here)
+        cur = (e.get("status") or "").startswith("kept - other")
+        cls.append("Named by %s%s.%s" % (esc(e["authority"].strip("()")), " (first described in another genus; the brackets mean that)" if e["authority"].startswith("(") and not cur else "",
+                                         R.cite(rk)))
+    if e.get("authority_note"):
+        cls.append('<span class="sp-note">%s</span>' % esc(e["authority_note"]))
+    other_names = [x for x in (other_names or []) if x[0] != e.get("current_name")]
+    if other_names:
+        cls.append("Other names that refer to it: %s." % "; ".join("<i>%s</i> (%s)" % (esc(n), esc(fossil_name_status(s2)))
+                                                               for n, s2 in other_names))
+    if cls: out += '<h3>Name and classification</h3>' + "".join("<p>%s</p>" % x for x in cls)
+    rng = e.get("range_ma")
+    if rng and e.get("occurrences"):
+        f = lambda x: ("%d" % x) if float(x) >= 10 and float(x).is_integer() else ("%g" % round(float(x), 2))
+        out += ('<h3>Age range of its fossils</h3><p>%s %s in the Paleobiology Database %s dated between about %s and %s million years ago, from the age of '
+                'the rock layers they were found in. These are approximate ranges, not exact dates.%s</p>') % (
+            "Its" if e["occurrences"] > 1 else "Its one", ("%d recorded fossil occurrences" % e["occurrences"]) if e["occurrences"] > 1 else "recorded fossil occurrence",
+            "are" if e["occurrences"] > 1 else "is", f(rng[0]), f(rng[1]), R.cite(pb))
+        if e["occurrences"] == 1: out = out.replace("rock layers they were found in", "rock layer it was found in")
+        if e.get("age_outlier"):
+            out += ('<p class="sp-note">One record, %s, is more than 10 million years younger than all the others. It may extend the species&rsquo; time range, or it may be '
+                    'misidentified or misdated, so SnakeList does not use it for the age shown on this page until it is checked.</p>') % esc(e["age_outlier"])
+    elif rng:
+        out += '<h3>Age</h3><p>About %s to %s million years ago (approximate, as reported for its rock layer).%s</p>' % (rng[0], rng[1], R.cite(rk))
+    return out
+
+
 class Refs:
     """one page's numbered sources: cite() gives the little [1,2] links, numbered in the order
     they first appear on the page; list_html() the reference list they point to"""
@@ -1176,6 +1245,12 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     links = []
     ISTAT = load_json(INTRO_FILE); FOSSIL = {x["id"]: x for x in (load_json(FOSSIL_FILE) or [])}
     FPB = {k: v for k, v in load_json(FOSSIL_PBDB_FILE).items() if not k.startswith("_")}
+    # D19-CAT-EXTINCT: the extinct-snake catalogue (tools/fossil_catalog.py): name status, group, age range, reference, other names
+    _FC = load_json("data/fossil-catalog.json") or {}
+    FCAT = dict((_FC.get("existing") or {}), **(_FC.get("added") or {}))
+    FNAMES = {}
+    for _n, _v in (_FC.get("names") or {}).items():
+        if _v.get("card"): FNAMES.setdefault(_v["card"], []).append((_n, _v.get("status", "")))
     AUTH = {k: v for k, v in load_json(AUTH_FILE).items() if not k.startswith("_")}
     # ---- v6.6x field-guide redesign (H23): hero photo, quick facts, size ruler, related cards, Compare with... ----
     HEADY = load_json("data/photo-head.json")                      # how far down each photo tile the snake's head is (0-1)
@@ -1501,11 +1576,12 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         kf = []
         if c["fossil"]:
             fa = c["died"]
-            kf.append(("Status", "Extinct &ndash; known only from fossils"))
+            kf.append(("Status", "Extinct &ndash; known only from fossils" + (" (validity or classification disputed)" if (FCAT.get(c["id"]) or {}).get("disputed") else "")))
             kf.append(("Geological age", esc("%s, %s" % (fa[0][0].upper() + fa[0][1:], fa[1])) if fa else UNK))
             kf.append(("Fossils found in", '<a href="#range">%s</a>' % esc(plist(c["countries"], 3)) if c["countries"] else UNK))
             kf.append(("Estimated length", fact("length") or UNK))
             kf.append(("Diet", fact("diet") or UNK))
+            kf.append(("Known fossil material", fact("material") or UNK))
             kf.append(("First described", esc(("%s et al., %d" % (re.split(r",|&| and ", am[1])[0].strip(), am[2])) if am[1].count(",") >= 2 else "%s, %d" % (am[1], am[2])) if am else UNK))
             miss = [k for k, v in kf if v == UNK]
             if len(miss) >= 2:  # the same one line as a living species' page, instead of the same sentence three times
@@ -1610,9 +1686,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         photo = img_of(c); p = c["photo"]
         if c["fossil"]:  # no photo can exist, and its colours are unknown: no painted life reconstruction
             # (design preview: the new wording says what its 3D model is, since the page offers Explore in 3D)
-            ph = ('<figure class="sp-photo sp-nophoto sp-fossilfig"><div><b>Known only from fossils</b><span><span class="ds-o">No photo can exist, and its colours '
-                  'and pattern are unknown, so SnakeList shows no life reconstruction.</span><span class="ds-n">No photo can exist, and its real colours '
-                  'and pattern are unknown. No scientifically supported 3D reconstruction is available, so SnakeList does not invent one.</span></span></div></figure>')
+            # D19-CAT-EXTINCT: the same "No verified image available" placeholder as its card (species-photos/t/121-5.webp)
+            ph = ('<figure class="sp-photo sp-nophoto sp-fossilfig"><div><b>No verified image available</b><span><span class="ds-o">Known only from fossils. No licensed fossil photograph or scientific reconstruction has been checked yet, '
+                  'and its colours are unknown, so SnakeList does not invent a picture.</span><span class="ds-n">Known only from fossils. No licensed fossil photograph or '
+                  'scientific reconstruction has been checked yet, and its colours are unknown, so SnakeList does not invent a picture.</span></span></div></figure>')
         elif photo:
             who, _, lic = p[2].rpartition(", ")
             if not who: who, lic = p[2], ""
@@ -1675,6 +1752,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if not S.get("uncertainty") and FI.get("dispute"):
                 fos += '<h3>What is uncertain</h3><p>%s</p>' % esc(FI["dispute"])
             fos += paras("palaeoenvironment", "Its world") + paras("diet", "Diet")
+            fos += fossil_catalog_html(c, FCAT.get(c["id"]), FNAMES.get(c["id"]), R, esc)
             if not S and FI.get("sources"):
                 fos += '<p class="sp-note">From: %s</p>' % ", ".join('<a href="%s" rel="noopener">%s</a>' % (esc(u), esc(re.sub(r"^https?://(www\.)?", "", u).split("/")[0])) for u in FI["sources"])
             secs.append(("fossil", "Fossils and geological context", fos or '<p class="sp-muted">%s.</p>' % NO_SRC))

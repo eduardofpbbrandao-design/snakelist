@@ -31,7 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOSSIL_MARK = "// prehistoric snakes known only from fossil bones"
 CARDS_END = "\n      </div>\n    </artifact-sync>"
 CARD_INDENT = "\n        "
-PHOTO_ENTRY = '[121,5,"Illustration by SnakeList - known only from fossils, no photo can exist",0.22]'
+PHOTO_ENTRY = '[121,5,"Illustration by SnakeList - placeholder: no verified image available (known only from fossils)",0.22]'
 TYPES = {"Boa", "Colubrid", "Elapid", "Viper", "Pit Viper", "Python", "Cobra", "Sea Snake", "Watersnake", "Other"}
 CONTINENTS = {"Africa", "Asia", "Europe", "North America", "South America", "Oceania"}
 

@@ -2387,5 +2387,3840 @@
   "sites": [
    "Siwalik Group, Potwar Plateau, Pakistan - locality Y-908 (6.78 million years ago)"
   ]
+ },
+ "adinophis-fisaka": {
+  "sci": "Adinophis fisaka",
+  "src": {
+   "title": "Adinophis fisaka: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=315273"
+  },
+  "age": [
+   "Late Cretaceous",
+   69
+  ],
+  "age_from": {
+   "interval": "Maastrichtian",
+   "max": 72.2,
+   "min": 66.0,
+   "occurrence": "872504"
+  },
+  "countries": [
+   "Madagascar"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Maevarano Formation, Mahajanga, Madagascar - Maastrichtian (72.2 to 66 million years ago)"
+  ]
+ },
+ "afrotortrix-draaensis": {
+  "sci": "Afrotortrix draaensis",
+  "src": {
+   "title": "Afrotortrix draaensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=474218"
+  },
+  "age": [
+   "early Eocene",
+   48
+  ],
+  "age_from": {
+   "interval": "Ypresian-Lutetian",
+   "max": 56.0,
+   "min": 41.03,
+   "occurrence": "1628010"
+  },
+  "countries": [
+   "Algeria"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Glib Zegdou Formation, Bechar region, Algeria - Ypresian-Lutetian (56 to 41.03 million years ago)"
+  ]
+ },
+ "alamitophis-elongatus": {
+  "sci": "Alamitophis elongatus",
+  "src": {
+   "title": "Alamitophis elongatus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=277362"
+  },
+  "age": [
+   "Late Cretaceous",
+   69
+  ],
+  "age_from": {
+   "interval": "Maastrichtian-Early Maastrichtian",
+   "max": 72.2,
+   "min": 66.0,
+   "occurrence": "487581"
+  },
+  "countries": [
+   "Argentina"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Allen Formation, Río Negro, Argentina - Maastrichtian-Early Maastrichtian (72.2 to 66 million years ago)"
+  ]
+ },
+ "alamitophis-tingamarra": {
+  "sci": "Alamitophis tingamarra",
+  "src": {
+   "title": "Alamitophis tingamarra: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=72096"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "565461"
+  },
+  "countries": [
+   "Australia"
+  ],
+  "continents": [
+   "Oceania"
+  ],
+  "sites": [
+   "Queensland, Australia - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "albaneryx-depereti": {
+  "sci": "Albaneryx depereti",
+  "src": {
+   "title": "Albaneryx depereti: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489101"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Langhian-Serravallian",
+   "max": 15.98,
+   "min": 11.63,
+   "occurrence": "1083669"
+  },
+  "countries": [
+   "France"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Midi-Pyrenees, France - Langhian-Serravallian (15.98 to 11.63 million years ago)"
+  ]
+ },
+ "albaneryx-volynicus": {
+  "sci": "Albaneryx volynicus",
+  "src": {
+   "title": "Albaneryx volynicus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=319674"
+  },
+  "age": [
+   "late Miocene",
+   10
+  ],
+  "age_from": {
+   "interval": "Vallesian",
+   "max": 11.63,
+   "min": 8.725,
+   "occurrence": "484199"
+  },
+  "countries": [
+   "Ukraine",
+   "Hungary"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Khmel'nitsk'yi, Ukraine - Vallesian (11.63 to 8.72 million years ago)",
+   "Heves, Hungary - MN 9 (11.1 to 9.67 million years ago)"
+  ]
+ },
+ "amananulam-sanogoi": {
+  "sci": "Amananulam sanogoi",
+  "src": {
+   "title": "Amananulam sanogoi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=371033"
+  },
+  "age": [
+   "late Paleocene",
+   59
+  ],
+  "age_from": {
+   "interval": "Middle Paleocene-Late Paleocene",
+   "max": 61.66,
+   "min": 56.0,
+   "occurrence": "1403505"
+  },
+  "countries": [
+   "Mali"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Teberemt Formation, Mali - Middle Paleocene-Late Paleocene (61.66 to 56 million years ago)"
+  ]
+ },
+ "amaru-scagliai": {
+  "sci": "Amaru scagliai",
+  "src": {
+   "title": "Amaru scagliai: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=371060"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "1403652"
+  },
+  "countries": [
+   "Argentina"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Lumbrera Formation, Salta, Argentina - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "anomalophis-bolcensis": {
+  "sci": "Anomalophis bolcensis",
+  "src": {
+   "title": "Anomalophis bolcensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68087"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "533917"
+  },
+  "countries": [
+   "Italy"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Italy - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "archaeophis-turkmenicus": {
+  "sci": "Archaeophis turkmenicus",
+  "src": {
+   "title": "Archaeophis turkmenicus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=487616"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "1651036"
+  },
+  "countries": [
+   "Turkmenistan"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Danata Formation, Turkmenistan - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "bitis-olduvaiensis": {
+  "sci": "Bitis olduvaiensis",
+  "src": {
+   "title": "Bitis olduvaiensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489670"
+  },
+  "age": [
+   "early Pleistocene",
+   1.3
+  ],
+  "age_from": {
+   "interval": "Calabrian",
+   "max": 1.8,
+   "min": 0.774,
+   "occurrence": "229231"
+  },
+  "countries": [
+   "Tanzania"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Olduvai Formation, Tanzania - Calabrian (1.8 to 0.77 million years ago)"
+  ]
+ },
+ "boavus-brevis": {
+  "sci": "Boavus brevis",
+  "src": {
+   "title": "Boavus brevis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68102"
+  },
+  "age": [
+   "early Eocene",
+   48
+  ],
+  "age_from": {
+   "interval": "Bridgerian",
+   "max": 51.1,
+   "min": 45.9,
+   "occurrence": "1336070"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Bridger Formation, Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)"
+  ]
+ },
+ "boavus-occidentalis": {
+  "sci": "Boavus occidentalis",
+  "src": {
+   "title": "Boavus occidentalis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68100"
+  },
+  "age": [
+   "early Oligocene",
+   33
+  ],
+  "age_from": {
+   "interval": "Orellan",
+   "max": 33.9,
+   "min": 31.8,
+   "occurrence": "1642747"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Wind River Formation, Wyoming, United States - Wasatchian (56 to 51.1 million years ago)",
+   "Wasatch Formation, Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)",
+   "Bridger Formation, Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)",
+   "Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)",
+   "Sespe Formation, California, United States - Uintan (45.9 to 39.7 million years ago)",
+   "Sespe Formation, California, United States - Duchesnean (39.7 to 37 million years ago)",
+   "Brule Formation, South Dakota, United States - Orellan (33.9 to 31.8 million years ago)",
+   "Fleming Formation, Texas, United States - Early Barstovian (16.3 to 12.5 million years ago)"
+  ],
+  "age_outlier": "Fleming Formation, United States - Early Barstovian (16.3 to 12.5 million years ago)"
+ },
+ "boipeba-tayasuensis": {
+  "sci": "Boipeba tayasuensis",
+  "src": {
+   "title": "Boipeba tayasuensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=429340"
+  },
+  "age": [
+   "Late Cretaceous",
+   75
+  ],
+  "age_from": {
+   "interval": "Late Campanian-Early Maastrichtian",
+   "max": 83.6,
+   "min": 66.0,
+   "occurrence": "1537238"
+  },
+  "countries": [
+   "Brazil"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Adamantina Formation, São Paulo, Brazil - Late Campanian-Early Maastrichtian (83.6 to 66 million years ago)"
+  ]
+ },
+ "borealilysia-carinata": {
+  "sci": "Borealilysia carinata",
+  "src": {
+   "title": "Borealilysia carinata: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=67653"
+  },
+  "age": [
+   "early Eocene",
+   48
+  ],
+  "age_from": {
+   "interval": "Bridgerian",
+   "max": 51.1,
+   "min": 45.9,
+   "occurrence": "521304"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Bridger Formation, Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)"
+  ]
+ },
+ "cadurcoboa-insolita": {
+  "sci": "Cadurcoboa insolita",
+  "src": {
+   "title": "Cadurcoboa insolita: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=346412"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Priabonian",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "474213"
+  },
+  "countries": [
+   "France"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Quercy, Midi-Pyrenees Region, France - Priabonian (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "calamagras-angulatus": {
+  "sci": "Calamagras angulatus",
+  "src": {
+   "title": "Calamagras angulatus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=172895"
+  },
+  "age": [
+   "early Miocene",
+   21
+  ],
+  "age_from": {
+   "interval": "Harrisonian",
+   "max": 23.1,
+   "min": 18.5,
+   "occurrence": "520373"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "South Dakota, United States - Orellan (33.9 to 31.8 million years ago)",
+   "Brule Formation, Colorado, United States - Orellan (33.9 to 31.8 million years ago)",
+   "Brule Formation, South Dakota, United States - Orellan (33.9 to 31.8 million years ago)",
+   "Monroe Creek Formation, Wyoming, United States - Monroecreekian (24.7 to 23.1 million years ago)",
+   "Harrison Formation, Nebraska, United States - Harrisonian (23.1 to 18.5 million years ago)"
+  ]
+ },
+ "calamagras-floridanus": {
+  "sci": "Calamagras floridanus",
+  "src": {
+   "title": "Calamagras floridanus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=84030"
+  },
+  "age": [
+   "early Miocene",
+   17
+  ],
+  "age_from": {
+   "interval": "Hemingfordian",
+   "max": 18.5,
+   "min": 16.3,
+   "occurrence": "393404"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Alachua Formation, Florida, United States - Hemingfordian (18.5 to 16.3 million years ago)"
+  ]
+ },
+ "calamagras-gallicus": {
+  "sci": "Calamagras gallicus",
+  "src": {
+   "title": "Calamagras gallicus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68035"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "MP 10",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "1267024"
+  },
+  "countries": [
+   "France"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Picardie, France - MP 10 (56 to 48.07 million years ago)",
+   "Picardie, France - MP 8 + 9 (56 to 48.07 million years ago)",
+   "Marne, France - Ypresian (56 to 48.07 million years ago)",
+   "Lignites de Soissonais Formation, Marne, France - Ypresian (56 to 48.07 million years ago)",
+   "Champagne-Ardenne, France - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "calamagras-murivorus": {
+  "sci": "Calamagras murivorus",
+  "src": {
+   "title": "Calamagras murivorus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=172894"
+  },
+  "age": [
+   "early Oligocene",
+   33
+  ],
+  "age_from": {
+   "interval": "Orellan",
+   "max": 33.9,
+   "min": 31.8,
+   "occurrence": "1336300"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Brule Formation, Colorado, United States - Orellan (33.9 to 31.8 million years ago)",
+   "Brule Formation, Nebraska, United States - Orellan (33.9 to 31.8 million years ago)"
+  ]
+ },
+ "calamagras-platyspondyla": {
+  "sci": "Calamagras platyspondyla",
+  "src": {
+   "title": "Calamagras platyspondyla: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=84029"
+  },
+  "age": [
+   "early Miocene",
+   21
+  ],
+  "age_from": {
+   "interval": "Harrisonian",
+   "max": 23.1,
+   "min": 18.5,
+   "occurrence": "288092"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Florida, United States - Whitneyan (31.8 to 29.5 million years ago)",
+   "Gering Formation, Nebraska, United States - Geringian (29.5 to 24.7 million years ago)",
+   "Monroe Creek Formation, Wyoming, United States - Monroecreekian (24.7 to 23.1 million years ago)",
+   "Harrison Formation, Nebraska, United States - Harrisonian (23.1 to 18.5 million years ago)"
+  ]
+ },
+ "calamagras-primus": {
+  "sci": "Calamagras primus",
+  "src": {
+   "title": "Calamagras primus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68034"
+  },
+  "age": [
+   "early Eocene",
+   48
+  ],
+  "age_from": {
+   "interval": "Bridgerian",
+   "max": 51.1,
+   "min": 45.9,
+   "occurrence": "286293"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "San Jose Formation, New Mexico, United States - Wasatchian (56 to 51.1 million years ago)",
+   "Wasatch Formation, Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)",
+   "Bridger Formation, Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)"
+  ]
+ },
+ "calamagras-turkestanicus": {
+  "sci": "Calamagras turkestanicus",
+  "src": {
+   "title": "Calamagras turkestanicus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68037"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "297387"
+  },
+  "countries": [
+   "Kyrgyzstan"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Alai Beds Formation, Osh, Kyrgyzstan - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "calamagras-weigeli": {
+  "sci": "Calamagras weigeli",
+  "src": {
+   "title": "Calamagras weigeli: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68036"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Middle Miocene",
+   "max": 15.98,
+   "min": 11.63,
+   "occurrence": "280034"
+  },
+  "countries": [
+   "Canada",
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Cypress Hills Formation, Saskatchewan, Canada - Chadronian (37 to 33.9 million years ago)",
+   "Chadron Formation, North Dakota, United States - Chadronian (37 to 33.9 million years ago)",
+   "Rosebud Formation, South Dakota, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Arikaree Formation, Wyoming, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Fleming Formation, Texas, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Split Rock Formation, Wyoming, United States - Middle Miocene (15.98 to 11.63 million years ago)"
+  ]
+ },
+ "cerberophis-robustus": {
+  "sci": "Cerberophis robustus",
+  "src": {
+   "title": "Cerberophis robustus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=253234"
+  },
+  "age": [
+   "Late Cretaceous",
+   69
+  ],
+  "age_from": {
+   "interval": "Lancian",
+   "max": 72.2,
+   "min": 66.0,
+   "occurrence": "1092848"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Hell Creek Formation, Montana, United States - Lancian (72.2 to 66 million years ago)"
+  ]
+ },
+ "charina-prebottae": {
+  "sci": "Charina prebottae",
+  "src": {
+   "title": "Charina prebottae: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68098"
+  },
+  "age": [
+   "late Miocene",
+   7.1
+  ],
+  "age_from": {
+   "interval": "Hemphillian",
+   "max": 9.4,
+   "min": 4.7,
+   "occurrence": "289841"
+  },
+  "countries": [
+   "United States",
+   "Canada"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Runningwater Formation, Nebraska, United States - Early Hemingfordian (18.5 to 16.3 million years ago)",
+   "Pawnee Creek Formation, Colorado, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Rosebud Formation, South Dakota, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Arikaree Formation, Wyoming, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Valentine Formation, Nebraska, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Fort Randall Formation, South Dakota, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Wood Mountain Formation, Saskatchewan, Canada - Barstovian (16.3 to 12.5 million years ago)",
+   "Split Rock Formation, Wyoming, United States - Middle Miocene (15.98 to 11.63 million years ago)",
+   "Texas, United States - Hemphillian (9.4 to 4.7 million years ago)",
+   "Ash Hollow Formation, Nebraska, United States - Hemphillian (9.4 to 4.7 million years ago)"
+  ]
+ },
+ "coluber-acuminatus": {
+  "sci": "Coluber acuminatus",
+  "src": {
+   "title": "Coluber acuminatus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=345142"
+  },
+  "age": [
+   "early Pleistocene",
+   0.8
+  ],
+  "age_from": {
+   "interval": "Irvingtonian",
+   "max": 1.4,
+   "min": 0.21,
+   "occurrence": "1336926"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Pennsylvania, United States - Irvingtonian (1.4 to 0.21 million years ago)"
+  ]
+ },
+ "coluber-plioagellus": {
+  "sci": "Coluber plioagellus",
+  "src": {
+   "title": "Coluber plioagellus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489660"
+  },
+  "age": [
+   "late Miocene",
+   11
+  ],
+  "age_from": {
+   "interval": "Clarendonian",
+   "max": 12.5,
+   "min": 9.4,
+   "occurrence": "288665"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Ogallala Formation, Kansas, United States - Clarendonian (12.5 to 9.4 million years ago)"
+  ]
+ },
+ "coluber-pouchetii": {
+  "sci": "Coluber pouchetii",
+  "src": {
+   "title": "Coluber pouchetii: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489626"
+  },
+  "age": [
+   "late Miocene",
+   10
+  ],
+  "age_from": {
+   "interval": "MN 9",
+   "max": 11.1,
+   "min": 9.67,
+   "occurrence": "1266474"
+  },
+  "countries": [
+   "France",
+   "Hungary"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Midi-Pyrenees, France - MN 4 (16.9 to 15.98 million years ago)",
+   "Midi-Pyrenees, France - Langhian-Serravallian (15.98 to 11.63 million years ago)",
+   "Heves, Hungary - MN 9 (11.1 to 9.67 million years ago)"
+  ]
+ },
+ "conantophis-alachuaensis": {
+  "sci": "Conantophis alachuaensis",
+  "src": {
+   "title": "Conantophis alachuaensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=262177"
+  },
+  "age": [
+   "early Oligocene",
+   31
+  ],
+  "age_from": {
+   "interval": "Whitneyan",
+   "max": 31.8,
+   "min": 29.5,
+   "occurrence": "1110926"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Florida, United States - Whitneyan (31.8 to 29.5 million years ago)"
+  ]
+ },
+ "coprophis-dakotaensis": {
+  "sci": "Coprophis dakotaensis",
+  "src": {
+   "title": "Coprophis dakotaensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=344374"
+  },
+  "age": [
+   "early Oligocene",
+   33
+  ],
+  "age_from": {
+   "interval": "Orellan",
+   "max": 33.9,
+   "min": 31.8,
+   "occurrence": "1334267"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Brule Formation, South Dakota, United States - Orellan (33.9 to 31.8 million years ago)"
+  ]
+ },
+ "dakotaophis-greeni": {
+  "sci": "Dakotaophis greeni",
+  "src": {
+   "title": "Dakotaophis greeni: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489629"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Barstovian",
+   "max": 16.3,
+   "min": 12.5,
+   "occurrence": "288066"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Runningwater Formation, Nebraska, United States - Early Hemingfordian (18.5 to 16.3 million years ago)",
+   "Rosebud Formation, South Dakota, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Arikaree Formation, Wyoming, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Fort Randall Formation, South Dakota, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Fleming Formation, Texas, United States - Early Barstovian (16.3 to 12.5 million years ago)",
+   "Nebraska, United States - Barstovian (16.3 to 12.5 million years ago)"
+  ]
+ },
+ "daunophis-langi": {
+  "sci": "Daunophis langi",
+  "src": {
+   "title": "Daunophis langi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489095"
+  },
+  "age": [
+   "early Pliocene",
+   4.0
+  ],
+  "age_from": {
+   "interval": "Pliocene",
+   "max": 5.333,
+   "min": 2.58,
+   "occurrence": "298834"
+  },
+  "countries": [
+   "Myanmar"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Myanmar - Pliocene (5.33 to 2.58 million years ago)"
+  ]
+ },
+ "dawsonophis-wyomingensis": {
+  "sci": "Dawsonophis wyomingensis",
+  "src": {
+   "title": "Dawsonophis wyomingensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489275"
+  },
+  "age": [
+   "middle Eocene",
+   43
+  ],
+  "age_from": {
+   "interval": "Uintan",
+   "max": 45.9,
+   "min": 39.7,
+   "occurrence": "1111178"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Wagon Bed (\"Tepee Trail\") Formation, Wyoming, United States - Uintan (45.9 to 39.7 million years ago)"
+  ]
+ },
+ "dunnophis-cadurcensis": {
+  "sci": "Dunnophis cadurcensis",
+  "src": {
+   "title": "Dunnophis cadurcensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=72130"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Priabonian",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "474170"
+  },
+  "countries": [
+   "France"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Rhone, France - Lutetian (48.07 to 41.03 million years ago)",
+   "Quercy, Midi-Pyrenees Region, France - Bartonian (41.03 to 37.71 million years ago)",
+   "Perriere Formation, Quercy, Midi-Pyrenees Region, France - Priabonian (37.71 to 33.9 million years ago)",
+   "Quercy, Midi-Pyrenees Region, France - Priabonian (37.71 to 33.9 million years ago)",
+   "Perrière Formation, Quercy, Midi-Pyrenees Region, France - Priabonian (37.71 to 33.9 million years ago)",
+   "Perrière Formation, Quercy, France - Late Eocene (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "dunnophis-matronensis": {
+  "sci": "Dunnophis matronensis",
+  "src": {
+   "title": "Dunnophis matronensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=319695"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "Lutetian",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "1341462"
+  },
+  "countries": [
+   "France",
+   "Portugal"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Argiles d'lignite du Soissonnais Formation, Oise, France - Ypresian (56 to 48.07 million years ago)",
+   "Silveirinha Formation, Região Centro, Portugal - Early Eocene (56 to 48.07 million years ago)",
+   "Picardie, France - MP 10 (56 to 48.07 million years ago)",
+   "Lignites de Soissonais Formation, Marne, France - Ypresian (56 to 48.07 million years ago)",
+   "Picardie, France - MP 8 + 9 (56 to 48.07 million years ago)",
+   "Marne, France - Ypresian (56 to 48.07 million years ago)",
+   "Rhone, France - Lutetian (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "dunnophis-microechinis": {
+  "sci": "Dunnophis microechinis",
+  "src": {
+   "title": "Dunnophis microechinis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=67657"
+  },
+  "age": [
+   "early Eocene",
+   48
+  ],
+  "age_from": {
+   "interval": "Bridgerian",
+   "max": 51.1,
+   "min": 45.9,
+   "occurrence": "521309"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Bridger Formation, Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)"
+  ]
+ },
+ "elaphe-buisi": {
+  "sci": "Elaphe buisi",
+  "src": {
+   "title": "Elaphe buisi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489631"
+  },
+  "age": [
+   "late Miocene",
+   7.1
+  ],
+  "age_from": {
+   "interval": "Late Hemphillian",
+   "max": 9.4,
+   "min": 4.7,
+   "occurrence": "1108359"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Oklahoma, United States - Late Hemphillian (9.4 to 4.7 million years ago)"
+  ]
+ },
+ "elaphe-pliocenica": {
+  "sci": "Elaphe pliocenica",
+  "src": {
+   "title": "Elaphe pliocenica: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489634"
+  },
+  "age": [
+   "late Pliocene",
+   3.0
+  ],
+  "age_from": {
+   "interval": "Blancan",
+   "max": 4.7,
+   "min": 1.4,
+   "occurrence": "389759"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Ringold Formation, Washington, United States - Blancan (4.7 to 1.4 million years ago)",
+   "Idaho, United States - Blancan (4.7 to 1.4 million years ago)"
+  ]
+ },
+ "eoanilius-oligocenicus": {
+  "sci": "Eoanilius oligocenicus",
+  "src": {
+   "title": "Eoanilius oligocenicus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=72157"
+  },
+  "age": [
+   "early Miocene",
+   18
+  ],
+  "age_from": {
+   "interval": "Burdigalian",
+   "max": 20.45,
+   "min": 15.98,
+   "occurrence": "1098977"
+  },
+  "countries": [
+   "Germany",
+   "France",
+   "Turkey",
+   "Italy"
+  ],
+  "continents": [
+   "Asia",
+   "Europe"
+  ],
+  "sites": [
+   "Baden-Württemberg, Germany - MP 22 (33.9 to 27.3 million years ago)",
+   "Midi-Pyrenées, France - MP 22 (33.9 to 27.3 million years ago)",
+   "France - Rupelian (33.9 to 27.3 million years ago)",
+   "Baden-Württemberg, Germany - MP 28 (27.3 to 23.04 million years ago)",
+   "Baden-Württemberg, Germany - MP 27 (27.3 to 23.04 million years ago)",
+   "Bavaria, Germany - MP 30 (27.3 to 23.04 million years ago)",
+   "Ankara, Turkey - Early Miocene (23.04 to 15.98 million years ago)",
+   "Ankara, Turkey - MN 1 (23.04 to 22.4 million years ago)",
+   "Perfugas Formation, Sardinia, Italy - Burdigalian (20.45 to 15.98 million years ago)",
+   "Baden-Württemberg, Germany - MN 3 (20 to 16.9 million years ago)"
+  ]
+ },
+ "eomadtsoia-ragei": {
+  "sci": "Eomadtsoia ragei",
+  "src": {
+   "title": "Eomadtsoia ragei: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=400391"
+  },
+  "age": [
+   "Late Cretaceous",
+   69
+  ],
+  "age_from": {
+   "interval": "Maastrichtian",
+   "max": 72.2,
+   "min": 66.0,
+   "occurrence": "279992"
+  },
+  "countries": [
+   "Argentina"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "La Colonia Formation, Chubut, Argentina - Maastrichtian (72.2 to 66 million years ago)"
+  ]
+ },
+ "eryx-linxiaensis": {
+  "sci": "Eryx linxiaensis",
+  "src": {
+   "title": "Eryx linxiaensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=484400"
+  },
+  "age": [
+   "late Miocene",
+   6.5
+  ],
+  "age_from": {
+   "interval": "MN 12-MN 13",
+   "max": 7.9,
+   "min": 5.09,
+   "occurrence": "1646667"
+  },
+  "countries": [
+   "China"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Liushu Formation, Gansu, China - MN 12-MN 13 (7.9 to 5.09 million years ago)"
+  ]
+ },
+ "falseryx-neervelpensis": {
+  "sci": "Falseryx neervelpensis",
+  "src": {
+   "title": "Falseryx neervelpensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=135036"
+  },
+  "age": [
+   "early Oligocene",
+   31
+  ],
+  "age_from": {
+   "interval": "Rupelian",
+   "max": 33.9,
+   "min": 27.3,
+   "occurrence": "784718"
+  },
+  "countries": [
+   "Belgium"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Borgloon Formation, Brabant, Belgium - Rupelian (33.9 to 27.3 million years ago)"
+  ]
+ },
+ "falseryx-petersbuchi": {
+  "sci": "Falseryx petersbuchi",
+  "src": {
+   "title": "Falseryx petersbuchi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=72162"
+  },
+  "age": [
+   "early Miocene",
+   16
+  ],
+  "age_from": {
+   "interval": "MN 4",
+   "max": 16.9,
+   "min": 15.98,
+   "occurrence": "297932"
+  },
+  "countries": [
+   "Germany",
+   "Czechia"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Rhineland-Palatinate, Germany - MN 1 (23.04 to 22.4 million years ago)",
+   "Bavaria, Germany - MN 4 (16.9 to 15.98 million years ago)",
+   "Karlovy Vary, Czechia - MN 4 (16.9 to 15.98 million years ago)"
+  ]
+ },
+ "gaimanophis-tenuis": {
+  "sci": "Gaimanophis tenuis",
+  "src": {
+   "title": "Gaimanophis tenuis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=81598"
+  },
+  "age": [
+   "early Miocene",
+   19
+  ],
+  "age_from": {
+   "interval": "Colhuehuapian",
+   "max": 21.0,
+   "min": 17.5,
+   "occurrence": "582095"
+  },
+  "countries": [
+   "Argentina"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Sarmiento Formation, Chubut, Argentina - Colhuehuapian (21 to 17.5 million years ago)"
+  ]
+ },
+ "goinophis-minusculus": {
+  "sci": "Goinophis minusculus",
+  "src": {
+   "title": "Goinophis minusculus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=288341"
+  },
+  "age": [
+   "late Oligocene",
+   27
+  ],
+  "age_from": {
+   "interval": "Geringian",
+   "max": 29.5,
+   "min": 24.7,
+   "occurrence": "1107985"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Gering Formation, Nebraska, United States - Geringian (29.5 to 24.7 million years ago)"
+  ]
+ },
+ "headonophis-harrisoni": {
+  "sci": "Headonophis harrisoni",
+  "src": {
+   "title": "Headonophis harrisoni: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=346431"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Late Eocene",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "1341469"
+  },
+  "countries": [
+   "United Kingdom"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Lower Headon Beds Formation, England, United Kingdom - Late Eocene (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "helagras-orellanensis": {
+  "sci": "Helagras orellanensis",
+  "src": {
+   "title": "Helagras orellanensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68115"
+  },
+  "age": [
+   "early Oligocene",
+   33
+  ],
+  "age_from": {
+   "interval": "Orellan",
+   "max": 33.9,
+   "min": 31.8,
+   "occurrence": "707484"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Brule Formation, Nebraska, United States - Orellan (33.9 to 31.8 million years ago)"
+  ]
+ },
+ "helagras-prisciformis": {
+  "sci": "Helagras prisciformis",
+  "src": {
+   "title": "Helagras prisciformis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68114"
+  },
+  "age": [
+   "early Paleocene",
+   62
+  ],
+  "age_from": {
+   "interval": "Torrejonian",
+   "max": 63.4,
+   "min": 60.9,
+   "occurrence": "1336963"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Nacimiento Formation, New Mexico, United States - Puercan (66 to 63.4 million years ago)",
+   "Torrejon Formation, New Mexico, United States - Torrejonian (63.4 to 60.9 million years ago)"
+  ]
+ },
+ "heterodon-brevis": {
+  "sci": "Heterodon brevis",
+  "src": {
+   "title": "Heterodon brevis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489635"
+  },
+  "age": [
+   "late Miocene",
+   8.6
+  ],
+  "age_from": {
+   "interval": "Clarendonian-Hemphillian",
+   "max": 12.5,
+   "min": 4.7,
+   "occurrence": "1195615"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Florida, United States - Clarendonian-Hemphillian (12.5 to 4.7 million years ago)"
+  ]
+ },
+ "hibernophis-breithaupti": {
+  "sci": "Hibernophis breithaupti",
+  "src": {
+   "title": "Hibernophis breithaupti: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=494792"
+  },
+  "age": [
+   "early Oligocene",
+   33
+  ],
+  "age_from": {
+   "interval": "Orellan",
+   "max": 33.9,
+   "min": 31.8,
+   "occurrence": "897619"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "White River Formation, Wyoming, United States - Orellan (33.9 to 31.8 million years ago)"
+  ]
+ },
+ "huberophis-georgiensis": {
+  "sci": "Huberophis georgiensis",
+  "src": {
+   "title": "Huberophis georgiensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68091"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Priabonian",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "288072"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Twiggs Formation, Georgia, United States - Priabonian (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "indophis-fanambinana": {
+  "sci": "Indophis fanambinana",
+  "src": {
+   "title": "Indophis fanambinana: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=315274"
+  },
+  "age": [
+   "Late Cretaceous",
+   69
+  ],
+  "age_from": {
+   "interval": "Maastrichtian",
+   "max": 72.2,
+   "min": 66.0,
+   "occurrence": "1255923"
+  },
+  "countries": [
+   "Madagascar"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Maevarano Formation, Mahajanga, Madagascar - Maastrichtian (72.2 to 66 million years ago)"
+  ]
+ },
+ "indophis-sahnii": {
+  "sci": "Indophis sahnii",
+  "src": {
+   "title": "Indophis sahnii: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=84026"
+  },
+  "age": [
+   "Late Cretaceous",
+   69
+  ],
+  "age_from": {
+   "interval": "Late Maastrichtian",
+   "max": 72.2,
+   "min": 66.0,
+   "occurrence": "284116"
+  },
+  "countries": [
+   "India"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Andhra Pradesh, India - Late Maastrichtian (72.2 to 66 million years ago)",
+   "Intertrappean Beds Formation, Maharashtra, India - Late Maastrichtian (72.2 to 66 million years ago)",
+   "Gujarat, India - Maastrichtian (72.2 to 66 million years ago)"
+  ]
+ },
+ "itaboraiophis-depressus": {
+  "sci": "Itaboraiophis depressus",
+  "src": {
+   "title": "Itaboraiophis depressus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=315269"
+  },
+  "age": [
+   "early Eocene",
+   54
+  ],
+  "age_from": {
+   "interval": "Late Paleocene-Early Eocene",
+   "max": 59.24,
+   "min": 48.07,
+   "occurrence": "1255912"
+  },
+  "countries": [
+   "Brazil"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Rio de Janeiro, Brazil - Late Paleocene-Early Eocene (59.24 to 48.07 million years ago)"
+  ]
+ },
+ "kataria-anisodonta": {
+  "sci": "Kataria anisodonta",
+  "src": {
+   "title": "Kataria anisodonta: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=260657"
+  },
+  "age": [
+   "early Paleocene",
+   64
+  ],
+  "age_from": {
+   "interval": "Danian",
+   "max": 66.0,
+   "min": 61.66,
+   "occurrence": "1108176"
+  },
+  "countries": [
+   "Bolivia"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Santa Lucía Formation, Mizque, Bolivia - Danian (66 to 61.66 million years ago)"
+  ]
+ },
+ "krebsophis-thobanus": {
+  "sci": "Krebsophis thobanus",
+  "src": {
+   "title": "Krebsophis thobanus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=336169"
+  },
+  "age": [
+   "Late Cretaceous",
+   75
+  ],
+  "age_from": {
+   "interval": "Campanian-Maastrichtian",
+   "max": 83.6,
+   "min": 66.0,
+   "occurrence": "297398"
+  },
+  "countries": [
+   "Sudan"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Wadi Milk Formation, Sudan - Campanian-Maastrichtian (83.6 to 66 million years ago)"
+  ]
+ },
+ "lapparentophis-ragei": {
+  "sci": "Lapparentophis ragei",
+  "src": {
+   "title": "Lapparentophis ragei: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=397794"
+  },
+  "age": [
+   "Late Cretaceous",
+   97
+  ],
+  "age_from": {
+   "interval": "Early Cenomanian",
+   "max": 100.5,
+   "min": 93.9,
+   "occurrence": "1474040"
+  },
+  "countries": [
+   "Morocco"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Ifezouane Formation, Drâa-Tafilalet, Morocco - Early Cenomanian (100.5 to 93.9 million years ago)"
+  ]
+ },
+ "lunaophis-aquaticus": {
+  "sci": "Lunaophis aquaticus",
+  "src": {
+   "title": "Lunaophis aquaticus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=341248"
+  },
+  "age": [
+   "Late Cretaceous",
+   97
+  ],
+  "age_from": {
+   "interval": "Cenomanian",
+   "max": 100.5,
+   "min": 93.9,
+   "occurrence": "1329826"
+  },
+  "countries": [
+   "Venezuela"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "La Luna Formation, Trujillo, Venezuela - Cenomanian (100.5 to 93.9 million years ago)"
+  ]
+ },
+ "mesophis-nopcsai": {
+  "sci": "Mesophis nopcsai",
+  "src": {
+   "title": "Mesophis nopcsai: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=67714"
+  },
+  "age": [
+   "Late Cretaceous",
+   97
+  ],
+  "age_from": {
+   "interval": "Cenomanian",
+   "max": 100.5,
+   "min": 93.9,
+   "occurrence": "521711"
+  },
+  "countries": [
+   "Bosnia and Herzegovina"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Herzegovina, Bosnia and Herzegovina - Cenomanian (100.5 to 93.9 million years ago)"
+  ]
+ },
+ "messelopython-freyi": {
+  "sci": "Messelopython freyi",
+  "src": {
+   "title": "Messelopython freyi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=454988"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "MP 11",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "1607174"
+  },
+  "countries": [
+   "Germany"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Messel Formation, Hessen, Germany - MP 11 (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "natrix-sansaniensis": {
+  "sci": "Natrix sansaniensis",
+  "src": {
+   "title": "Natrix sansaniensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489647"
+  },
+  "age": [
+   "middle Miocene",
+   12
+  ],
+  "age_from": {
+   "interval": "MN 7 + 8",
+   "max": 12.75,
+   "min": 11.1,
+   "occurrence": "1089171"
+  },
+  "countries": [
+   "Czechia",
+   "France",
+   "Germany",
+   "Hungary"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Most Formation, Ústí nad Labem, Czechia - Burdigalian (20.45 to 15.98 million years ago)",
+   "Rhône-Alpes, France - Orleanian-Middle Miocene (20 to 11.63 million years ago)",
+   "Bavaria, Germany - MN 4 (16.9 to 15.98 million years ago)",
+   "Midi-Pyrenees, France - MN 4 (16.9 to 15.98 million years ago)",
+   "Midi-Pyrenees, France - Langhian-Serravallian (15.98 to 11.63 million years ago)",
+   "Sajovolgyi Formation, Nograd, Hungary - MN 6-MN 7 + 8 (13.82 to 11.1 million years ago)",
+   "Rhône-Alpes, France - MN 7 + 8 (12.75 to 11.1 million years ago)"
+  ]
+ },
+ "nebraskophis-skinneri": {
+  "sci": "Nebraskophis skinneri",
+  "src": {
+   "title": "Nebraskophis skinneri: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=111007"
+  },
+  "age": [
+   "late Miocene",
+   7.1
+  ],
+  "age_from": {
+   "interval": "Hemphillian",
+   "max": 9.4,
+   "min": 4.7,
+   "occurrence": "289849"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Valentine Formation, Nebraska, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Ash Hollow Formation, Nebraska, United States - Hemphillian (9.4 to 4.7 million years ago)"
+  ]
+ },
+ "neonatrix-crassa": {
+  "sci": "Neonatrix crassa",
+  "src": {
+   "title": "Neonatrix crassa: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=250518"
+  },
+  "age": [
+   "middle Miocene",
+   12
+  ],
+  "age_from": {
+   "interval": "MN 7 + 8",
+   "max": 12.75,
+   "min": 11.1,
+   "occurrence": "1084948"
+  },
+  "countries": [
+   "France"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Rhône-Alpes, France - MN 7 + 8 (12.75 to 11.1 million years ago)"
+  ]
+ },
+ "neonatrix-elongata": {
+  "sci": "Neonatrix elongata",
+  "src": {
+   "title": "Neonatrix elongata: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=110881"
+  },
+  "age": [
+   "late Miocene",
+   7.1
+  ],
+  "age_from": {
+   "interval": "Hemphillian",
+   "max": 9.4,
+   "min": 4.7,
+   "occurrence": "289856"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Rosebud Formation, South Dakota, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Valentine Formation, Nebraska, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Fort Randall Formation, South Dakota, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Fleming Formation, Texas, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Fleming Formation, Texas, United States - Early Barstovian (16.3 to 12.5 million years ago)",
+   "Ash Hollow Formation, Nebraska, United States - Hemphillian (9.4 to 4.7 million years ago)"
+  ]
+ },
+ "neonatrix-europaea": {
+  "sci": "Neonatrix europaea",
+  "src": {
+   "title": "Neonatrix europaea: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=250517"
+  },
+  "age": [
+   "middle Miocene",
+   12
+  ],
+  "age_from": {
+   "interval": "MN 7 + 8",
+   "max": 12.75,
+   "min": 11.1,
+   "occurrence": "1084947"
+  },
+  "countries": [
+   "France"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Rhône-Alpes, France - Orleanian-Middle Miocene (20 to 11.63 million years ago)",
+   "Midi-Pyrenees, France - MN 4 (16.9 to 15.98 million years ago)",
+   "Midi-Pyrenees, France - Langhian-Serravallian (15.98 to 11.63 million years ago)",
+   "Rhône-Alpes, France - MN 7 + 8 (12.75 to 11.1 million years ago)"
+  ]
+ },
+ "neonatrix-infera": {
+  "sci": "Neonatrix infera",
+  "src": {
+   "title": "Neonatrix infera: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=178478"
+  },
+  "age": [
+   "late Miocene",
+   11
+  ],
+  "age_from": {
+   "interval": "Late Clarendonian",
+   "max": 12.5,
+   "min": 9.4,
+   "occurrence": "925597"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Fleming Formation, Texas, United States - Early Barstovian (16.3 to 12.5 million years ago)",
+   "Ash Hollow Formation, Nebraska, United States - Late Clarendonian (12.5 to 9.4 million years ago)"
+  ]
+ },
+ "neonatrix-magna": {
+  "sci": "Neonatrix magna",
+  "src": {
+   "title": "Neonatrix magna: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=111008"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Barstovian",
+   "max": 16.3,
+   "min": 12.5,
+   "occurrence": "286980"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Valentine Formation, Nebraska, United States - Barstovian (16.3 to 12.5 million years ago)"
+  ]
+ },
+ "neonatrix-nova": {
+  "sci": "Neonatrix nova",
+  "src": {
+   "title": "Neonatrix nova: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=256066"
+  },
+  "age": [
+   "early Miocene",
+   16
+  ],
+  "age_from": {
+   "interval": "MN 4",
+   "max": 16.9,
+   "min": 15.98,
+   "occurrence": "1098292"
+  },
+  "countries": [
+   "Czechia"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Karlovy Vary, Czechia - MN 4 (16.9 to 15.98 million years ago)"
+  ]
+ },
+ "nessovophis-zhylga": {
+  "sci": "Nessovophis zhylga",
+  "src": {
+   "title": "Nessovophis zhylga: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65229"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "487803"
+  },
+  "countries": [
+   "Kazakhstan"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Chimkent, Kazakhstan - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "nigerophis-mirus": {
+  "sci": "Nigerophis mirus",
+  "src": {
+   "title": "Nigerophis mirus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=84025"
+  },
+  "age": [
+   "late Paleocene",
+   59
+  ],
+  "age_from": {
+   "interval": "Middle Paleocene-Late Paleocene",
+   "max": 61.66,
+   "min": 56.0,
+   "occurrence": "599202"
+  },
+  "countries": [
+   "Niger"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Niger - Middle Paleocene-Late Paleocene (61.66 to 56 million years ago)"
+  ]
+ },
+ "norisophis-begaa": {
+  "sci": "Norisophis begaa",
+  "src": {
+   "title": "Norisophis begaa: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=348879"
+  },
+  "age": [
+   "Late Cretaceous",
+   97
+  ],
+  "age_from": {
+   "interval": "Early Cenomanian",
+   "max": 100.5,
+   "min": 93.9,
+   "occurrence": "1353809"
+  },
+  "countries": [
+   "Morocco"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Drâa-Tafilalet, Morocco - Early Cenomanian (100.5 to 93.9 million years ago)"
+  ]
+ },
+ "nubianophis-afaahus": {
+  "sci": "Nubianophis afaahus",
+  "src": {
+   "title": "Nubianophis afaahus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=53203"
+  },
+  "age": [
+   "Late Cretaceous",
+   75
+  ],
+  "age_from": {
+   "interval": "Campanian-Maastrichtian",
+   "max": 83.6,
+   "min": 66.0,
+   "occurrence": "297396"
+  },
+  "countries": [
+   "Sudan"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Wadi Milk Formation, Sudan - Campanian-Maastrichtian (83.6 to 66 million years ago)"
+  ]
+ },
+ "ogmophis-compactus": {
+  "sci": "Ogmophis compactus",
+  "src": {
+   "title": "Ogmophis compactus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68095"
+  },
+  "age": [
+   "early Oligocene",
+   33
+  ],
+  "age_from": {
+   "interval": "Orellan",
+   "max": 33.9,
+   "min": 31.8,
+   "occurrence": "1336074"
+  },
+  "countries": [
+   "Canada",
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Cypress Hills Formation, Saskatchewan, Canada - Chadronian (37 to 33.9 million years ago)",
+   "Chadron Formation, North Dakota, United States - Chadronian (37 to 33.9 million years ago)",
+   "Brule Formation, Nebraska, United States - Orellan (33.9 to 31.8 million years ago)"
+  ]
+ },
+ "ogmophis-europaeus": {
+  "sci": "Ogmophis europaeus",
+  "src": {
+   "title": "Ogmophis europaeus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489105"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Langhian-Serravallian",
+   "max": 15.98,
+   "min": 11.63,
+   "occurrence": "484699"
+  },
+  "countries": [
+   "Poland"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Silesia, Poland - Langhian-Serravallian (15.98 to 11.63 million years ago)"
+  ]
+ },
+ "ogmophis-kansasensis": {
+  "sci": "Ogmophis kansasensis",
+  "src": {
+   "title": "Ogmophis kansasensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489662"
+  },
+  "age": [
+   "late Miocene",
+   11
+  ],
+  "age_from": {
+   "interval": "Clarendonian",
+   "max": 12.5,
+   "min": 9.4,
+   "occurrence": "288660"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Ogallala Formation, Kansas, United States - Clarendonian (12.5 to 9.4 million years ago)"
+  ]
+ },
+ "ogmophis-miocompactus": {
+  "sci": "Ogmophis miocompactus",
+  "src": {
+   "title": "Ogmophis miocompactus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68096"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Barstovian",
+   "max": 16.3,
+   "min": 12.5,
+   "occurrence": "288062"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Harrison Formation, Nebraska, United States - Harrisonian (23.1 to 18.5 million years ago)",
+   "Nebraska, United States - Early Miocene (23.04 to 15.98 million years ago)",
+   "Rosebud Formation, South Dakota, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Arikaree Formation, Wyoming, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Fort Randall Formation, South Dakota, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Fleming Formation, Texas, United States - Early Barstovian (16.3 to 12.5 million years ago)"
+  ]
+ },
+ "ogmophis-oregonensis": {
+  "sci": "Ogmophis oregonensis",
+  "src": {
+   "title": "Ogmophis oregonensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68093"
+  },
+  "age": [
+   "late Oligocene",
+   24
+  ],
+  "age_from": {
+   "interval": "Arikareean",
+   "max": 29.5,
+   "min": 18.5,
+   "occurrence": "1336072"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "John Day Formation, Oregon, United States - Arikareean (29.5 to 18.5 million years ago)"
+  ]
+ },
+ "ogmophis-pauperrimus": {
+  "sci": "Ogmophis pauperrimus",
+  "src": {
+   "title": "Ogmophis pauperrimus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=173178"
+  },
+  "age": [
+   "early Miocene",
+   17
+  ],
+  "age_from": {
+   "interval": "Hemingfordian",
+   "max": 18.5,
+   "min": 16.3,
+   "occurrence": "393403"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Alachua Formation, Florida, United States - Hemingfordian (18.5 to 16.3 million years ago)"
+  ]
+ },
+ "ogmophis-pliocompactus": {
+  "sci": "Ogmophis pliocompactus",
+  "src": {
+   "title": "Ogmophis pliocompactus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68097"
+  },
+  "age": [
+   "late Miocene",
+   11
+  ],
+  "age_from": {
+   "interval": "Clarendonian",
+   "max": 12.5,
+   "min": 9.4,
+   "occurrence": "288804"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Ogallala Formation, Kansas, United States - Clarendonian (12.5 to 9.4 million years ago)"
+  ]
+ },
+ "ogmophis-voorhiesi": {
+  "sci": "Ogmophis voorhiesi",
+  "src": {
+   "title": "Ogmophis voorhiesi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68092"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Priabonian",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "288073"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Wagon Bed (\"Tepee Trail\") Formation, Wyoming, United States - Uintan (45.9 to 39.7 million years ago)",
+   "Twiggs Formation, Georgia, United States - Priabonian (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "pachyophis-woodwardi": {
+  "sci": "Pachyophis woodwardi",
+  "src": {
+   "title": "Pachyophis woodwardi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=67713"
+  },
+  "age": [
+   "Late Cretaceous",
+   97
+  ],
+  "age_from": {
+   "interval": "Cenomanian",
+   "max": 100.5,
+   "min": 93.9,
+   "occurrence": "521710"
+  },
+  "countries": [
+   "Bosnia and Herzegovina"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Herzegovina, Bosnia and Herzegovina - Cenomanian (100.5 to 93.9 million years ago)"
+  ]
+ },
+ "palaeonaja-depereti": {
+  "sci": "Palaeonaja depereti",
+  "src": {
+   "title": "Palaeonaja depereti: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489667"
+  },
+  "age": [
+   "late Miocene",
+   6.9
+  ],
+  "age_from": {
+   "interval": "Turolian",
+   "max": 8.725,
+   "min": 5.09,
+   "occurrence": "419502"
+  },
+  "countries": [
+   "Spain"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Murcia, Spain - Turolian (8.72 to 5.09 million years ago)"
+  ]
+ },
+ "palaeophis-africanus": {
+  "sci": "Palaeophis africanus",
+  "src": {
+   "title": "Palaeophis africanus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=89504"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Priabonian",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "624648"
+  },
+  "countries": [
+   "Togo",
+   "Angola",
+   "United States"
+  ],
+  "continents": [
+   "Africa",
+   "North America"
+  ],
+  "sites": [
+   "Togo - Lutetian (48.07 to 41.03 million years ago)",
+   "Landana Formation, Cabinda, Angola - Lutetian (48.07 to 41.03 million years ago)",
+   "Aridal Formation, EH - Lutetian (48.07 to 41.03 million years ago)",
+   "Cabinda, Angola - Lutetian (48.07 to 41.03 million years ago)",
+   "Clinchfield Formation, Georgia, United States - Priabonian (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "palaeophis-casei": {
+  "sci": "Palaeophis casei",
+  "src": {
+   "title": "Palaeophis casei: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65241"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "287834"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Tuscahoma Formation, Mississippi, United States - Late Paleocene-Early Eocene (59.24 to 48.07 million years ago)",
+   "Nanjemoy Formation, Virginia, United States - Ypresian (56 to 48.07 million years ago)",
+   "Tuscahoma Formation, Mississippi, United States - Wasatchian (56 to 51.1 million years ago)",
+   "Mississippi, United States - Eocene (56 to 33.9 million years ago)"
+  ]
+ },
+ "palaeophis-ferganicus": {
+  "sci": "Palaeophis ferganicus",
+  "src": {
+   "title": "Palaeophis ferganicus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65242"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "297388"
+  },
+  "countries": [
+   "Kyrgyzstan",
+   "Tajikistan"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Alai Beds Formation, Osh, Kyrgyzstan - Ypresian (56 to 48.07 million years ago)",
+   "Bukhara Formation, Khudzhand, Tajikistan - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "palaeophis-grandis": {
+  "sci": "Palaeophis grandis",
+  "src": {
+   "title": "Palaeophis grandis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=231939"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "Lutetian",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "1034926"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Nanjemoy Formation, Virginia, United States - Ypresian (56 to 48.07 million years ago)",
+   "Nanjemoy Formation, Maryland, United States - Ypresian (56 to 48.07 million years ago)",
+   "Shark River Formation, New Jersey, United States - Lutetian (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "palaeophis-littoralis": {
+  "sci": "Palaeophis littoralis",
+  "src": {
+   "title": "Palaeophis littoralis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65240"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Early Eocene",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "289890"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Vincentown Formation, New Jersey, United States - Thanetian (59.24 to 56 million years ago)",
+   "Tuscahoma Formation, Mississippi, United States - Late Paleocene-Early Eocene (59.24 to 48.07 million years ago)",
+   "Tuscahoma Formation, Mississippi, United States - Wasatchian (56 to 51.1 million years ago)",
+   "Bashi Formation, Mississippi, United States - Early Eocene (56 to 48.07 million years ago)"
+  ]
+ },
+ "palaeophis-longus": {
+  "sci": "Palaeophis longus",
+  "src": {
+   "title": "Palaeophis longus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=380957"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "1429652"
+  },
+  "countries": [
+   "United Kingdom"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "London Clay Formation, England, United Kingdom - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "palaeophis-nessovi": {
+  "sci": "Palaeophis nessovi",
+  "src": {
+   "title": "Palaeophis nessovi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65294"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Priabonian",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "488851"
+  },
+  "countries": [
+   "Ukraine",
+   "Kazakhstan"
+  ],
+  "continents": [
+   "Asia",
+   "Europe"
+  ],
+  "sites": [
+   "Tavda Formation, Ukraine - Middle Eocene (48.07 to 37.71 million years ago)",
+   "Kiev Formation, Ukraine - Bartonian-Priabonian (41.03 to 33.9 million years ago)",
+   "Shorym Formation, Mangyshlak, Kazakhstan - Bartonian (41.03 to 37.71 million years ago)",
+   "Shorym Formation, Kazakhstan - Bartonian (41.03 to 37.71 million years ago)",
+   "Kuma Formation, Crimea, Ukraine - Bartonian (41.03 to 37.71 million years ago)",
+   "Tavda Formation, Kustanay, Kazakhstan - Priabonian (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "palaeophis-oweni": {
+  "sci": "Palaeophis oweni",
+  "src": {
+   "title": "Palaeophis oweni: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=423105"
+  },
+  "age": [
+   "middle Eocene",
+   39
+  ],
+  "age_from": {
+   "interval": "Bartonian",
+   "max": 41.03,
+   "min": 37.71,
+   "occurrence": "481960"
+  },
+  "countries": [
+   "Italy"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Orizzonte di Roncà Formation, Verona, Italy - Bartonian (41.03 to 37.71 million years ago)"
+  ]
+ },
+ "palaeophis-porcatus": {
+  "sci": "Palaeophis porcatus",
+  "src": {
+   "title": "Palaeophis porcatus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=380956"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "Lutetian",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "1429651"
+  },
+  "countries": [
+   "United Kingdom"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Earnley Formation, England, United Kingdom - Lutetian (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "palaeophis-tamdy": {
+  "sci": "Palaeophis tamdy",
+  "src": {
+   "title": "Palaeophis tamdy: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65290"
+  },
+  "age": [
+   "middle Eocene",
+   39
+  ],
+  "age_from": {
+   "interval": "Bartonian",
+   "max": 41.03,
+   "min": 37.71,
+   "occurrence": "488745"
+  },
+  "countries": [
+   "Uzbekistan",
+   "Ukraine"
+  ],
+  "continents": [
+   "Asia",
+   "Europe"
+  ],
+  "sites": [
+   "Uzbekistan - Bartonian (41.03 to 37.71 million years ago)",
+   "Kuma Formation, Crimea, Ukraine - Bartonian (41.03 to 37.71 million years ago)"
+  ]
+ },
+ "palaeophis-toliapicus": {
+  "sci": "Palaeophis toliapicus",
+  "src": {
+   "title": "Palaeophis toliapicus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65243"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "287833"
+  },
+  "countries": [
+   "United States",
+   "Germany",
+   "United Kingdom",
+   "France"
+  ],
+  "continents": [
+   "Europe",
+   "North America"
+  ],
+  "sites": [
+   "Nanjemoy Formation, Virginia, United States - Ypresian (56 to 48.07 million years ago)",
+   "Germany - Early Eocene (56 to 48.07 million years ago)",
+   "London Clay Formation, England, United Kingdom - Ypresian (56 to 48.07 million years ago)",
+   "Picardie, France - MP 10 (56 to 48.07 million years ago)"
+  ]
+ },
+ "palaeophis-typhaeus": {
+  "sci": "Palaeophis typhaeus",
+  "src": {
+   "title": "Palaeophis typhaeus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=89506"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "Lutetian",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "430551"
+  },
+  "countries": [
+   "France",
+   "United Kingdom"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Picardie, France - MP 10 (56 to 48.07 million years ago)",
+   "Selsey Formation, England, United Kingdom - Lutetian (48.07 to 41.03 million years ago)",
+   "Elmore Formation, England, United Kingdom - Lutetian (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "palaeophis-vastaniensis": {
+  "sci": "Palaeophis vastaniensis",
+  "src": {
+   "title": "Palaeophis vastaniensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=179266"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "663401"
+  },
+  "countries": [
+   "India"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Cambay Shale Formation, Gujarat, India - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "palaeophis-virginianus": {
+  "sci": "Palaeophis virginianus",
+  "src": {
+   "title": "Palaeophis virginianus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65238"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "Lutetian",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "150322"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Aquia Formation, Virginia, United States - Thanetian (59.24 to 56 million years ago)",
+   "Tuscahoma Formation, Mississippi, United States - Late Paleocene-Early Eocene (59.24 to 48.07 million years ago)",
+   "Nanjemoy Formation, Virginia, United States - Ypresian (56 to 48.07 million years ago)",
+   "Tuscahoma Formation, Mississippi, United States - Wasatchian (56 to 51.1 million years ago)",
+   "Bashi Formation, Mississippi, United States - Early Eocene (56 to 48.07 million years ago)",
+   "Lisbon Formation, Alabama, United States - Lutetian (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "palaeopython-cadurcensis": {
+  "sci": "Palaeopython cadurcensis",
+  "src": {
+   "title": "Palaeopython cadurcensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=346287"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Priabonian",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "474169"
+  },
+  "countries": [
+   "France",
+   "United Kingdom"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Quercy, Midi-Pyrenees Region, France - Bartonian (41.03 to 37.71 million years ago)",
+   "Languedoc-Roussillon Region, France - Bartonian (41.03 to 37.71 million years ago)",
+   "Perriere Formation, Quercy, Midi-Pyrenees Region, France - Priabonian (37.71 to 33.9 million years ago)",
+   "Quercy, Midi-Pyrenees Region, France - Priabonian (37.71 to 33.9 million years ago)",
+   "Perrière Formation, Quercy, Midi-Pyrenees Region, France - Priabonian (37.71 to 33.9 million years ago)",
+   "Perrière Formation, Quercy, France - Late Eocene (37.71 to 33.9 million years ago)",
+   "Quercy Phosphorites Formation, Languedoc-Roussillon-Midi-Pyrénées, France - Late Eocene-Early Miocene (37.71 to 15.98 million years ago)",
+   "Headon Beds Formation, England, United Kingdom - Late Eocene (37.71 to 33.9 million years ago)",
+   "Headon Hill Formation, England, United Kingdom - MP 17A-MP 17B (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "palaeopython-ceciliensis": {
+  "sci": "Palaeopython ceciliensis",
+  "src": {
+   "title": "Palaeopython ceciliensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489096"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "Lutetian",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "456605"
+  },
+  "countries": [
+   "Germany"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Sachsen-Anhalt, Germany - Lutetian (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "palaeopython-filholi": {
+  "sci": "Palaeopython filholi",
+  "src": {
+   "title": "Palaeopython filholi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=346288"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "MP 19",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "1340904"
+  },
+  "countries": [
+   "France"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Quercy Phosphorites Formation, Languedoc-Roussillon-Midi-Pyrénées, France - Late Eocene-Early Miocene (37.71 to 15.98 million years ago)",
+   "Quercy, Midi-Pyrenees Region, France - MP 19 (37.71 to 33.9 million years ago)",
+   "France - MP 19 (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "palaeopython-helveticus": {
+  "sci": "Palaeopython helveticus",
+  "src": {
+   "title": "Palaeopython helveticus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=387470"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Late Eocene",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "1446238"
+  },
+  "countries": [
+   "Switzerland"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Switzerland - Late Eocene (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "palaeopython-neglectus": {
+  "sci": "Palaeopython neglectus",
+  "src": {
+   "title": "Palaeopython neglectus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=346301"
+  },
+  "age": [
+   "late Oligocene",
+   27
+  ],
+  "age_from": {
+   "interval": "Late Eocene-Early Miocene",
+   "max": 37.71,
+   "min": 15.98,
+   "occurrence": "1341269"
+  },
+  "countries": [
+   "France"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Quercy Phosphorites Formation, Languedoc-Roussillon-Midi-Pyrénées, France - Late Eocene-Early Miocene (37.71 to 15.98 million years ago)"
+  ]
+ },
+ "paleryx-spinifer": {
+  "sci": "Paleryx spinifer",
+  "src": {
+   "title": "Paleryx spinifer: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489097"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "Lutetian",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "456604"
+  },
+  "countries": [
+   "Germany"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Sachsen-Anhalt, Germany - Lutetian (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "paraepicrates-brevispondylus": {
+  "sci": "Paraepicrates brevispondylus",
+  "src": {
+   "title": "Paraepicrates brevispondylus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=67656"
+  },
+  "age": [
+   "early Eocene",
+   48
+  ],
+  "age_from": {
+   "interval": "Bridgerian",
+   "max": 51.1,
+   "min": 45.9,
+   "occurrence": "521308"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Bridger Formation, Wyoming, United States - Bridgerian (51.1 to 45.9 million years ago)"
+  ]
+ },
+ "paraoxybelis-floridanus": {
+  "sci": "Paraoxybelis floridanus",
+  "src": {
+   "title": "Paraoxybelis floridanus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489652"
+  },
+  "age": [
+   "early Miocene",
+   17
+  ],
+  "age_from": {
+   "interval": "Hemingfordian",
+   "max": 18.5,
+   "min": 16.3,
+   "occurrence": "393407"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Alachua Formation, Florida, United States - Hemingfordian (18.5 to 16.3 million years ago)"
+  ]
+ },
+ "parapalaeophis-jeffshawi": {
+  "sci": "Parapalaeophis jeffshawi",
+  "src": {
+   "title": "Parapalaeophis jeffshawi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=523341"
+  },
+  "age": [
+   "early Paleocene",
+   63
+  ],
+  "age_from": {
+   "interval": "Danian-Selandian",
+   "max": 66.0,
+   "min": 59.24,
+   "occurrence": "2069887"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Porters Creek Formation, Alabama, United States - Danian-Selandian (66 to 59.24 million years ago)"
+  ]
+ },
+ "paraplatyspondylia-batesi": {
+  "sci": "Paraplatyspondylia batesi",
+  "src": {
+   "title": "Paraplatyspondylia batesi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=346428"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "MP 17A-MP 17B",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "298833"
+  },
+  "countries": [
+   "United Kingdom"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Headon Hill Formation, England, United Kingdom - MP 17A-MP 17B (37.71 to 33.9 million years ago)",
+   "Headon Beds Formation, England, United Kingdom - Late Eocene (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "paulacoutophis-perplexus": {
+  "sci": "Paulacoutophis perplexus",
+  "src": {
+   "title": "Paulacoutophis perplexus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=315271"
+  },
+  "age": [
+   "early Eocene",
+   54
+  ],
+  "age_from": {
+   "interval": "Late Paleocene-Early Eocene",
+   "max": 59.24,
+   "min": 48.07,
+   "occurrence": "1255913"
+  },
+  "countries": [
+   "Brazil"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Rio de Janeiro, Brazil - Late Paleocene-Early Eocene (59.24 to 48.07 million years ago)"
+  ]
+ },
+ "platyspondylophis-tadkeshwarensis": {
+  "sci": "Platyspondylophis tadkeshwarensis",
+  "src": {
+   "title": "Platyspondylophis tadkeshwarensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=345434"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "1337708"
+  },
+  "countries": [
+   "India"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Cambay Shale Formation, Gujarat, India - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "powellophis-andina": {
+  "sci": "Powellophis andina",
+  "src": {
+   "title": "Powellophis andina: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=463675"
+  },
+  "age": [
+   "late Paleocene",
+   59
+  ],
+  "age_from": {
+   "interval": "Selandian-Thanetian",
+   "max": 61.66,
+   "min": 56.0,
+   "occurrence": "1612684"
+  },
+  "countries": [
+   "Argentina"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Mealla Formation, Jujuy, Argentina - Selandian-Thanetian (61.66 to 56 million years ago)"
+  ]
+ },
+ "procerophis-sahnii": {
+  "sci": "Procerophis sahnii",
+  "src": {
+   "title": "Procerophis sahnii: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=180454"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "930834"
+  },
+  "countries": [
+   "India"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Cambay Shale Formation, Gujarat, India - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "pseudocemophora-antiqua": {
+  "sci": "Pseudocemophora antiqua",
+  "src": {
+   "title": "Pseudocemophora antiqua: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=489654"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Middle Miocene",
+   "max": 15.98,
+   "min": 11.63,
+   "occurrence": "280039"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Alachua Formation, Florida, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Arikaree Formation, Wyoming, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Split Rock Formation, Wyoming, United States - Middle Miocene (15.98 to 11.63 million years ago)"
+  ]
+ },
+ "pterosphenus-biswasi": {
+  "sci": "Pterosphenus biswasi",
+  "src": {
+   "title": "Pterosphenus biswasi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65237"
+  },
+  "age": [
+   "middle Eocene",
+   39
+  ],
+  "age_from": {
+   "interval": "Bartonian",
+   "max": 41.03,
+   "min": 37.71,
+   "occurrence": "481310"
+  },
+  "countries": [
+   "India"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Panandhro Formation, Gujarat, India - Bartonian (41.03 to 37.71 million years ago)"
+  ]
+ },
+ "pterosphenus-kutchensis": {
+  "sci": "Pterosphenus kutchensis",
+  "src": {
+   "title": "Pterosphenus kutchensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65236"
+  },
+  "age": [
+   "middle Eocene",
+   39
+  ],
+  "age_from": {
+   "interval": "Bartonian",
+   "max": 41.03,
+   "min": 37.71,
+   "occurrence": "481309"
+  },
+  "countries": [
+   "India"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Panandhro Formation, Gujarat, India - Bartonian (41.03 to 37.71 million years ago)"
+  ]
+ },
+ "pterosphenus-schweinfurthi": {
+  "sci": "Pterosphenus schweinfurthi",
+  "src": {
+   "title": "Pterosphenus schweinfurthi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=86282"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Priabonian",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "741168"
+  },
+  "countries": [
+   "Angola",
+   "Libya",
+   "Egypt"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Landana Formation, Cabinda, Angola - Lutetian (48.07 to 41.03 million years ago)",
+   "Libya - Bartonian-Late Eocene (41.03 to 33.9 million years ago)",
+   "Aridal Formation, EH - Bartonian (41.03 to 37.71 million years ago)",
+   "Qasr el-Sagha Formation, Egypt - Priabonian (37.71 to 33.9 million years ago)",
+   "Birket Qarun Formation, Egypt - Priabonian (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "pterosphenus-sheppardi": {
+  "sci": "Pterosphenus sheppardi",
+  "src": {
+   "title": "Pterosphenus sheppardi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65233"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Late Eocene",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "481316"
+  },
+  "countries": [
+   "Ecuador"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Seca Formation, Santa Elena, Ecuador - Late Eocene (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "pterygoboa-delawarensis": {
+  "sci": "Pterygoboa delawarensis",
+  "src": {
+   "title": "Pterygoboa delawarensis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68120"
+  },
+  "age": [
+   "early Miocene",
+   18
+  ],
+  "age_from": {
+   "interval": "Burdigalian",
+   "max": 20.45,
+   "min": 15.98,
+   "occurrence": "1118093"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Calvert Formation, Delaware, United States - Burdigalian (20.45 to 15.98 million years ago)"
+  ]
+ },
+ "pterygoboa-miocenica": {
+  "sci": "Pterygoboa miocenica",
+  "src": {
+   "title": "Pterygoboa miocenica: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=68119"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Barstovian",
+   "max": 16.3,
+   "min": 12.5,
+   "occurrence": "287799"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Rosebud Formation, South Dakota, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Nebraska, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Valentine Formation, Nebraska, United States - Barstovian (16.3 to 12.5 million years ago)"
+  ]
+ },
+ "python-euboicus": {
+  "sci": "Python euboicus",
+  "src": {
+   "title": "Python euboicus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=399188"
+  },
+  "age": [
+   "early Miocene",
+   20
+  ],
+  "age_from": {
+   "interval": "Early Miocene",
+   "max": 23.04,
+   "min": 15.98,
+   "occurrence": "1482718"
+  },
+  "countries": [
+   "Greece"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Euboea, Greece - Early Miocene (23.04 to 15.98 million years ago)"
+  ]
+ },
+ "rageryx-schmidi": {
+  "sci": "Rageryx schmidi",
+  "src": {
+   "title": "Rageryx schmidi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=451303"
+  },
+  "age": [
+   "early Eocene",
+   48
+  ],
+  "age_from": {
+   "interval": "Ypresian-Lutetian",
+   "max": 56.0,
+   "min": 41.03,
+   "occurrence": "1587411"
+  },
+  "countries": [
+   "Germany"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Messel Formation, Germany - Ypresian-Lutetian (56 to 41.03 million years ago)"
+  ]
+ },
+ "regina-intermedia": {
+  "sci": "Regina intermedia",
+  "src": {
+   "title": "Regina intermedia: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=155193"
+  },
+  "age": [
+   "early Pleistocene",
+   2.2
+  ],
+  "age_from": {
+   "interval": "Gelasian",
+   "max": 2.58,
+   "min": 1.8,
+   "occurrence": "1431842"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Florida, United States - Gelasian (2.58 to 1.8 million years ago)"
+  ]
+ },
+ "russellophis-crassus": {
+  "sci": "Russellophis crassus",
+  "src": {
+   "title": "Russellophis crassus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=180452"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "Ypresian",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "930832"
+  },
+  "countries": [
+   "India"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Cambay Shale Formation, Gujarat, India - Ypresian (56 to 48.07 million years ago)"
+  ]
+ },
+ "russellophis-tenuis": {
+  "sci": "Russellophis tenuis",
+  "src": {
+   "title": "Russellophis tenuis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=319694"
+  },
+  "age": [
+   "early Eocene",
+   52
+  ],
+  "age_from": {
+   "interval": "MP 10",
+   "max": 56.0,
+   "min": 48.07,
+   "occurrence": "1267075"
+  },
+  "countries": [
+   "France",
+   "United Kingdom"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Picardie, France - MP 10 (56 to 48.07 million years ago)",
+   "Picardie, France - MP 8 + 9 (56 to 48.07 million years ago)",
+   "Headon Hill Formation, England, United Kingdom - MP 17A-MP 17B (37.71 to 33.9 million years ago)"
+  ],
+  "age_outlier": "Headon Hill Formation, United Kingdom - MP 17A (37.71 to 33.9 million years ago)"
+ },
+ "simoliophis-libycus": {
+  "sci": "Simoliophis libycus",
+  "src": {
+   "title": "Simoliophis libycus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=63403"
+  },
+  "age": [
+   "Late Cretaceous",
+   97
+  ],
+  "age_from": {
+   "interval": "Cenomanian",
+   "max": 100.5,
+   "min": 93.9,
+   "occurrence": "463320"
+  },
+  "countries": [
+   "Libya",
+   "Morocco"
+  ],
+  "continents": [
+   "Africa"
+  ],
+  "sites": [
+   "Mizdah Formation, Awbari, Libya - Cenomanian (100.5 to 93.9 million years ago)",
+   "Aoufous Formation, Drâa-Tafilalet, Morocco - Early Cenomanian (100.5 to 93.9 million years ago)"
+  ]
+ },
+ "texasophis-bohemiacus": {
+  "sci": "Texasophis bohemiacus",
+  "src": {
+   "title": "Texasophis bohemiacus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=256067"
+  },
+  "age": [
+   "early Miocene",
+   16
+  ],
+  "age_from": {
+   "interval": "MN 4",
+   "max": 16.9,
+   "min": 15.98,
+   "occurrence": "1098293"
+  },
+  "countries": [
+   "Germany",
+   "Czechia"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Baden-Württemberg, Germany - MP 22 (33.9 to 27.3 million years ago)",
+   "Karlovy Vary, Czechia - MN 4 (16.9 to 15.98 million years ago)"
+  ]
+ },
+ "texasophis-fossilis": {
+  "sci": "Texasophis fossilis",
+  "src": {
+   "title": "Texasophis fossilis: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=83952"
+  },
+  "age": [
+   "middle Miocene",
+   14
+  ],
+  "age_from": {
+   "interval": "Barstovian",
+   "max": 16.3,
+   "min": 12.5,
+   "occurrence": "289356"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Pawnee Creek Formation, Colorado, United States - Hemingfordian (18.5 to 16.3 million years ago)",
+   "Fleming Formation, Texas, United States - Barstovian (16.3 to 12.5 million years ago)",
+   "Fleming Formation, Texas, United States - Early Barstovian (16.3 to 12.5 million years ago)"
+  ]
+ },
+ "texasophis-galbreathi": {
+  "sci": "Texasophis galbreathi",
+  "src": {
+   "title": "Texasophis galbreathi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=250272"
+  },
+  "age": [
+   "early Oligocene",
+   33
+  ],
+  "age_from": {
+   "interval": "Orellan",
+   "max": 33.9,
+   "min": 31.8,
+   "occurrence": "1083562"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Brule Formation, Colorado, United States - Orellan (33.9 to 31.8 million years ago)"
+  ]
+ },
+ "texasophis-hecki": {
+  "sci": "Texasophis hecki",
+  "src": {
+   "title": "Texasophis hecki: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=269476"
+  },
+  "age": [
+   "late Oligocene",
+   25
+  ],
+  "age_from": {
+   "interval": "MP 30",
+   "max": 27.3,
+   "min": 23.04,
+   "occurrence": "1139850"
+  },
+  "countries": [
+   "Germany"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Bavaria, Germany - MP 30 (27.3 to 23.04 million years ago)"
+  ]
+ },
+ "texasophis-meini": {
+  "sci": "Texasophis meini",
+  "src": {
+   "title": "Texasophis meini: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=250515"
+  },
+  "age": [
+   "middle Miocene",
+   12
+  ],
+  "age_from": {
+   "interval": "MN 7 + 8",
+   "max": 12.75,
+   "min": 11.1,
+   "occurrence": "1084905"
+  },
+  "countries": [
+   "France",
+   "Germany",
+   "Hungary"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Midi-Pyrenees, France - MN 4 (16.9 to 15.98 million years ago)",
+   "Upper Freshwater Molasse Formation, Bavaria, Germany - Langhian (15.98 to 13.82 million years ago)",
+   "Midi-Pyrenees, France - Langhian-Serravallian (15.98 to 11.63 million years ago)",
+   "Sajovolgyi Formation, Nograd, Hungary - MN 6-MN 7 + 8 (13.82 to 11.1 million years ago)",
+   "Rhône-Alpes, France - MN 7 + 8 (12.75 to 11.1 million years ago)"
+  ]
+ },
+ "texasophis-wilsoni": {
+  "sci": "Texasophis wilsoni",
+  "src": {
+   "title": "Texasophis wilsoni: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=83953"
+  },
+  "age": [
+   "late Miocene",
+   11
+  ],
+  "age_from": {
+   "interval": "Clarendonian",
+   "max": 12.5,
+   "min": 9.4,
+   "occurrence": "288825"
+  },
+  "countries": [
+   "United States"
+  ],
+  "continents": [
+   "North America"
+  ],
+  "sites": [
+   "Ogallala Formation, Kansas, United States - Clarendonian (12.5 to 9.4 million years ago)"
+  ]
+ },
+ "vectophis-wardi": {
+  "sci": "Vectophis wardi",
+  "src": {
+   "title": "Vectophis wardi: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=179226"
+  },
+  "age": [
+   "late Eocene",
+   36
+  ],
+  "age_from": {
+   "interval": "Late Eocene",
+   "max": 37.71,
+   "min": 33.9,
+   "occurrence": "408693"
+  },
+  "countries": [
+   "United Kingdom"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Lower Headon Beds Formation, England, United Kingdom - Late Eocene (37.71 to 33.9 million years ago)",
+   "Headon Hill Formation, England, United Kingdom - MP 17A-MP 17B (37.71 to 33.9 million years ago)"
+  ]
+ },
+ "vialovophis-zhylan": {
+  "sci": "Vialovophis zhylan",
+  "src": {
+   "title": "Vialovophis zhylan: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=65166"
+  },
+  "age": [
+   "late Paleocene",
+   58
+  ],
+  "age_from": {
+   "interval": "Late Paleocene",
+   "max": 59.24,
+   "min": 56.0,
+   "occurrence": "487318"
+  },
+  "countries": [
+   "Kazakhstan"
+  ],
+  "continents": [
+   "Asia"
+  ],
+  "sites": [
+   "Chimkent, Kazakhstan - Late Paleocene (59.24 to 56 million years ago)"
+  ]
+ },
+ "vipera-burgenlandica": {
+  "sci": "Vipera burgenlandica",
+  "src": {
+   "title": "Vipera burgenlandica: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=64911"
+  },
+  "age": [
+   "late Miocene",
+   8.3
+  ],
+  "age_from": {
+   "interval": "MN 11",
+   "max": 8.725,
+   "min": 7.9,
+   "occurrence": "392927"
+  },
+  "countries": [
+   "Austria"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Burgenland, Austria - MN 11 (8.72 to 7.9 million years ago)"
+  ]
+ },
+ "woutersophis-novus": {
+  "sci": "Woutersophis novus",
+  "src": {
+   "title": "Woutersophis novus: fossil occurrences",
+   "publisher": "Paleobiology Database",
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_no=317972"
+  },
+  "age": [
+   "middle Eocene",
+   44
+  ],
+  "age_from": {
+   "interval": "Lutetian",
+   "max": 48.07,
+   "min": 41.03,
+   "occurrence": "1263145"
+  },
+  "countries": [
+   "Belgium"
+  ],
+  "continents": [
+   "Europe"
+  ],
+  "sites": [
+   "Brussel Formation, Flanders, Belgium - Lutetian (48.07 to 41.03 million years ago)",
+   "Brussels Formation, Brussels, Belgium - Lutetian (48.07 to 41.03 million years ago)",
+   "Brussles Formation, Vlaams-Brabant, Belgium - Lutetian (48.07 to 41.03 million years ago)",
+   "Brussels Formation, Flanders, Belgium - Lutetian (48.07 to 41.03 million years ago)",
+   "Brussels Sand Formation, Brussels, Belgium - Lutetian (48.07 to 41.03 million years ago)",
+   "Brussels Formation, Brabant, Belgium - Lutetian (48.07 to 41.03 million years ago)",
+   "Brussel Sand Formation, Belgium - Lutetian (48.07 to 41.03 million years ago)"
+  ]
+ },
+ "tametara-mirim": {
+  "sci": "Tametara mirim",
+  "src": {
+   "title": "T. R. Simões, G. Sobral, S. Macrì, R. Ebel, T. S. Fachini, A. G. Martinelli, W. R. Nava, B. Paixão, L. M. Chiappe, N. Di-Poï, A. S. Hsiou. 2026. Exceptional brain and ecological diversity in the earliest snakes. Nature",
+   "publisher": "original description",
+   "url": "https://doi.org/10.1038/s41586-026-10809-9"
+  },
+  "age": [
+   "Late Cretaceous",
+   80
+  ],
+  "age_from": null,
+  "countries": [
+   "Brazil"
+  ],
+  "continents": [
+   "South America"
+  ],
+  "sites": [
+   "Adamantina Formation, Presidente Prudente, São Paulo, Brazil - Late Cretaceous (about 85 to 75 million years ago; per press coverage)"
+  ]
  }
 }

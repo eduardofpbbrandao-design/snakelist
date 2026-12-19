@@ -1,0 +1,95 @@
+{
+  "_about": "Hand-checked decisions for tools/fossil_catalog.py (D19-CAT-EXTINCT, 19 Dec 2026). Each decision names the published opinion it follows. 'demote': an existing fossil card that is not a separate valid extinct species; apply runs tools/remove_cards.py ID=TARGET, so anything a person marked on it moves to TARGET (and the old page becomes a redirect). 'disputed': kept, but its page says the validity/classification is disputed. 'current_name': an existing card whose name the Paleobiology Database now lists under another combination - the card keeps its id and name (no broken links or lost user data), its page names the current combination and both names are searchable. 'sci_fix': a misspelt scientific name on a card (id kept). 'exclude': PBDB 'valid' species that are NOT added, with the reason. 'not_in_pbdb': existing cards that PBDB does not list; kept on the original description named in data/fossil-additions.json or data/fossil-pbdb.json.",
+  "demote": {
+    "macrovipera-gedulyi": {
+      "target": "vipera-gedulyi",
+      "why": "Duplicate card: Macrovipera gedulyi and Vipera gedulyi are the same species, Vipera gedulyi Bolkay, 1913 (PBDB: Vipera (Daboia) gedulyi; Zerova 1992). The vipera-gedulyi card is kept.",
+      "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Vipera%20gedulyi"
+    },
+    "morelia-antiqua": {
+      "target": "morelia-riversleighensis",
+      "why": "Subjective junior synonym of Morelia riversleighensis (Smith & Plane, 1985) according to Scanlon (2001), Memoirs of the Association of Australasian Palaeontologists 25:1-35.",
+      "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Morelia%20antiqua"
+    },
+    "crotalus-potterensis": {
+      "target": "crotalus-viridis",
+      "why": "Pleistocene fossils named Crotalus potterensis Miller, 1912 are treated as the living Prairie Rattlesnake, Crotalus viridis (subjective synonym: Holman 2000, Fossil Snakes of North America). It is a fossil record of a living species, not an extinct species.",
+      "src": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Crotalus%20potterensis"
+    }
+  },
+  "disputed": {
+    "coniophis-precedens": "Validity disputed: Longrich, Bhullar & Gauthier (2012, Nature 488:205-208) redescribed Coniophis precedens Marsh, 1892 as a transitional early snake, but Head (2020) treats the name as a nomen dubium (the type material cannot be told apart reliably). SnakeList keeps it, labelled as disputed.",
+    "parviraptor-estesi": "Classification disputed: Caldwell et al. (2015, Nature Communications 6:5996) treated Parviraptor and other Jurassic-Early Cretaceous squamates as the oldest snakes; other authors doubt that these fragments are snakes. PBDB places Parviraptor in Squamata without a snake group.",
+    "najash-rionegrina": "A stem snake (Ophidia), outside crown-group Serpentes: it had small hind legs and a sacrum (Apesteguia & Zaher 2006; Garberoglio et al. 2019).",
+    "sanajeh-indicus": "Placed in Madtsoiidae by Wilson et al. (2010, PLoS Biology); PBDB lists it as a stem snake (Ophidia) without a family.",
+    "haasiophis-terrasanctus": "A hind-limbed marine snake of the Cenomanian (Pachyophiidae / Simoliophiidae); whether these snakes are stem snakes or close to modern blind and burrowing snakes is debated (Tchernov et al. 2000; Rieppel et al. 2003).",
+    "pachyrhachis-problematicus": "A hind-limbed marine snake of the Cenomanian (Pachyophiidae / Simoliophiidae); its position among snakes is debated (Caldwell & Lee 1997; Tchernov et al. 2000).",
+    "eupodophis-descouensi": "A hind-limbed marine snake of the Cenomanian (Pachyophiidae / Simoliophiidae); its position among snakes is debated (Rage & Escuillie 2000)."
+  },
+  "sci_fix": {
+    "anilioides-minuatos": {
+      "sci": "Anilioides minuatus",
+      "why": "PBDB lists 'minuatos' as a misspelling of Anilioides minuatus Auffenberg, 1963.",
+      "old_sci": "Anilioides minuatos"
+    }
+  },
+  "exclude": {
+    "tetrapodophis-amplectus": "Not treated as a snake here: Caldwell et al. (2021, Journal of Systematic Palaeontology) re-studied the only specimen and concluded it is a dolichosaur-like lizard, not a snake; the original snake interpretation (Martill et al. 2015) is disputed.",
+    "ophidion-*": "PBDB homonym check: genus name also used for a fish (Ophidiidae).",
+    "ophidium-*": "PBDB homonym check: genus name also used for a fish (Ophidiidae).",
+    "paleophis-virginianus": "Duplicate spelling: PBDB has both 'Paleophis virginianus' and 'Palaeophis virginianus' Lynn, 1934; only Palaeophis virginianus is added."
+  },
+  "authority_fix": {
+    "ogmophis-oregonensis": {
+      "authority": "Cope, 1884",
+      "why": "PBDB gives 'Cope 1844', which is impossible (E. D. Cope was born in 1840); the name dates from Cope's 1884 monograph on Tertiary vertebrates of the West. Year treated as uncertain."
+    },
+    "palaeophis-littoralis": {
+      "authority": "(Cope, 1868)",
+      "why": "PBDB gives 'Cope 1847', which is impossible (E. D. Cope was born in 1840); Cope named it Dinophis littoralis in 1868. Year treated as uncertain."
+    }
+  },
+  "family_override": {
+    "Ogmophis": {
+      "family": "",
+      "group": "Booidea (PBDB lists it in Loxocemidae; its family is uncertain)"
+    },
+    "Python": {
+      "family": "Pythonidae",
+      "group": "Pythonidae"
+    },
+    "Bitis": {
+      "family": "Viperidae",
+      "group": "Viperidae"
+    }
+  },
+  "manual_add": {
+    "tametara-mirim": {
+      "sci": "Tametara mirim",
+      "authority": null,
+      "family": "",
+      "group": "early snake (Serpentes; exact position as given in the original description)",
+      "type": "Other",
+      "countries": [
+        "Brazil"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "period": "Late Cretaceous",
+      "mya": 80,
+      "range_ma": [
+        85,
+        75
+      ],
+      "sites": [
+        "Adamantina Formation, Presidente Prudente, São Paulo, Brazil - Late Cretaceous (about 85 to 75 million years ago; per press coverage)"
+      ],
+      "ref": {
+        "text": "T. R. Simões, G. Sobral, S. Macrì, R. Ebel, T. S. Fachini, A. G. Martinelli, W. R. Nava, B. Paixão, L. M. Chiappe, N. Di-Poï, A. S. Hsiou. 2026. Exceptional brain and ecological diversity in the earliest snakes. Nature",
+        "doi": "10.1038/s41586-026-10809-9"
+      },
+      "why": "Described in July 2026, not yet in the Paleobiology Database; data from data/new-species.json (Nature DOI, Crossref, NHM press page). Authority wording not verified, so none is shown; age is the approximate range given in press coverage."
+    }
+  }
+}
