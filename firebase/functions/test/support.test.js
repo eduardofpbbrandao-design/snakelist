@@ -57,7 +57,7 @@ function setup(cfgOver) {
   const support = makeSupport({ stripe: () => st.s, db, serverTime: () => "SERVER_TIME", now: () => clock, config: () => scfg });
   const payments = makePayments({
     stripe: () => st.s, db, auth, ts: (x) => x, serverTime: () => "SERVER_TIME", support,
-    config: () => ({ priceId: "price_test", checkoutOpenTo: "admins", allowLocalhost: true, allowLive: false, secretKey: "offline", webhookSecret: WHSEC })
+    config: () => ({ mode: "test", launch: "closed", allowLocalhost: true, test: { priceId: "price_test", secretKey: "offline", webhookSecret: WHSEC }, live: { secretKey: "unset", webhookSecret: "unset", priceId: "" } })
   });
   let ev = 0;
   async function send(type, object, o) {

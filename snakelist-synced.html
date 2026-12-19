@@ -42350,8 +42350,10 @@ html.slp-on { overflow: hidden; }
      while events/config.js subscription.stripe.mode is not "live", EVERYONE sees Plus as Coming soon - the price
      (EUR 4.99 / year, billed yearly), what it will hold, no Subscribe button, no consent boxes, nothing that reaches
      Stripe. Members who already have a (sandbox) subscription still see their status and Manage subscription.
-     Switching to live is ONE config change: stripe.mode "live" + the live priceId (firebase/DEPLOY.md, "Going live");
-     Coming soon then disappears by itself. The server refuses checkout on its own as well (PLUS_SALES_OPEN, firebase/functions).
+     D19-PLUSLIVE (19 Dec 2026): TEST and LIVE are separate configurations - stripe.priceIds.test (sandbox) and
+     stripe.priceIds.live (real money) - and stripe.mode picks one. Going on sale is ONE explicit launch setting:
+     stripe.launch "public" (only together with mode "live"); anything else = Coming soon for everyone. The server has the
+     same two settings (PLUS_MODE / PLUS_LAUNCH in firebase/functions/.env) and refuses checkout on its own as well.
    TESTER MODE (the owner only, never production): open snakelist.com/?plus-test=1 (remembered in this browser,
      ?plus-test=0 turns it off) while signed in with an account listed in Firestore admins/{uid}. Only then does the page
      show the sandbox checkout, labelled TEST MODE everywhere (Stripe sandbox, test card, no real money). The flag on
@@ -42364,7 +42366,7 @@ html.slp-on { overflow: hidden; }
   var D = document, W = window;
   // used only until events/config.js (the one place for the price and Stripe ids) has loaded
   var DEF = { name: "SnakeList Plus", currency: "EUR", price: 4.99, interval: "year", intervalCount: 1, priceAnnounced: true,
-    customersCollection: "customers", activeStatuses: ["active", "trialing"], stripe: { priceId: "", mode: "test", backend: "functions", region: "europe-west1" } };
+    customersCollection: "customers", activeStatuses: ["active", "trialing"], stripe: { priceIds: {}, mode: "test", launch: "closed", backend: "functions", region: "europe-west1" } };
   function cfg() { var c = W.SL_EVENTS_CONFIG; return (W.SL_EVENTS && W.SL_EVENTS.cfg && W.SL_EVENTS.cfg.subscription) || (c && c.subscription) || DEF; }
   function evCfg() { return (W.SL_EVENTS && W.SL_EVENTS.cfg) || W.SL_EVENTS_CONFIG || null; }
   var cfgP = null;
@@ -42568,8 +42570,11 @@ html.slp-on { overflow: hidden; }
   // is SnakeList Plus on sale? Only once events/config.js subscription.stripe says so: backend "functions", a price id
   // and mode "live" (after the account holder has finished Stripe's live verification - firebase/DEPLOY.md "Going live").
   // Until then it is COMING SOON for everyone (H17). One switch: nothing else in the app needs changing.
-  function configured() { var s = cfg().stripe; return !!(s && s.backend === "functions" && /^price_\w+$/.test(s.priceId || "")); }
-  function launched() { var s = cfg().stripe; return configured() && s.mode === "live"; }
+  // the price of the selected mode (priceIds.test / priceIds.live; an old config's single priceId still works for test)
+  function priceFor() { var s = cfg().stripe || {}, ids = s.priceIds || {}; return (s.mode === "live" ? ids.live : ids.test || s.priceId) || ""; }
+  function configured() { var s = cfg().stripe; return !!(s && s.backend === "functions" && /^price_\w+$/.test(priceFor())); }
+  // on sale ONLY with the explicit launch setting "public" AND real payments (mode "live")
+  function launched() { var s = cfg().stripe; return configured() && s.mode === "live" && s.launch === "public"; }
   function soon() { return !launched(); }
   // TESTER MODE (owner only): ?plus-test=1 remembered in this browser AND an account in Firestore admins/{uid}
   var TESTK = "sl-plus-test";
@@ -42717,13 +42722,14 @@ html.slp-on { overflow: hidden; }
       '<p class="slp-muted" style="margin-top:10px">When it opens, this page will show how to get it. Everything else in SnakeList stays free for everyone.</p></div></div></section>';
     if (st === "artifact") return h + "<h4>" + ic("lock", 18) + "Payments work on snakelist.com</h4><p class=\"slp-muted\">This copy of SnakeList can’t take payments. Open <b>snakelist.com</b> to get Plus there.</p></div></div></section>";
     h += "<h4>" + ic("crown", 18) + "Get SnakeList Plus</h4>" +
-      (st === "test" ? '<div class="slp-note warn"><b>TEST MODE &mdash; tester only.</b> Stripe’s sandbox: no real money is charged. Test card: 4242 4242 4242 4242, any future date, any CVC. Nobody else sees this.</div>' : "") +
+      (st === "test" ? (sandbox() ? '<div class="slp-note warn"><b>TEST MODE &mdash; tester only.</b> Stripe’s sandbox: no real money is charged. Test card: 4242 4242 4242 4242, any future date, any CVC. Nobody else sees this.</div>'
+        : '<div class="slp-note warn"><b>REAL PAYMENT &mdash; tester only.</b> This is the live checkout: your real card is charged ' + esc(money(c.price)) + '. Use it once to check that everything works, then refund it in Stripe. Nobody else sees this.</div>') : "") +
       (r.lines ? '<ul class="slp-legal">' + r.lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "");
     if (!S.uid) return h + '<button type="button" class="slp-btn pri" data-act="signin" ' + full + ">Sign in to subscribe</button><p class=\"slp-muted\" style=\"margin-top:6px\">Plus is linked to your SnakeList account, so you need to be signed in.</p></div></div></section>";
     h += '<div class="slp-consents"><p class="slp-ctitle">Before you subscribe, tick both boxes:</p>' +
       '<label class="slp-check"><input type="checkbox" data-consent="start"> <span>' + esc(r.consentStart || "I want my subscription to start immediately, before the 14-day withdrawal period ends.") + "</span></label>" +
       '<label class="slp-check"><input type="checkbox" data-consent="lose"> <span>' + esc(r.consentLose || "I understand that, because it starts immediately, I lose my right of withdrawal once the digital content has been supplied.") + "</span></label></div>";
-    h += '<button type="button" class="slp-btn pri" data-act="buy" ' + (busy ? 'aria-disabled="true" ' : "") + full + ">" + ic("crown") + (busy ? "Opening secure checkout…" : (st === "test" ? "TEST: " : "") + "Subscribe for " + esc(money(c.price)) + " / " + esc(per())) + "</button>" +
+    h += '<button type="button" class="slp-btn pri" data-act="buy" ' + (busy ? 'aria-disabled="true" ' : "") + full + ">" + ic("crown") + (busy ? "Opening secure checkout…" : (st === "test" ? (sandbox() ? "TEST: " : "REAL PAYMENT: ") : "") + "Subscribe for " + esc(money(c.price)) + " / " + esc(per())) + "</button>" +
       '<p class="slp-msg" role="status" aria-live="polite"' + (buyMsg ? "" : " hidden") + ">" + esc(buyMsg) + "</p>" +
       '<p class="slp-muted" style="margin-top:6px">You pay on Stripe’s secure page. You’ll see the final price and any tax before paying and get a confirmation email.</p>';
     return h + "</div></div></section>";
@@ -42760,9 +42766,11 @@ html.slp-on { overflow: hidden; }
   function testHtml(i) {
     if (!testFlag()) return "";
     var pv = !pub() && W.SL_EVENTS && W.SL_EVENTS.setTestMode, h = "";
-    if (testFlag() && !launched()) h += "<p><b>Plus tester mode is on in this browser.</b> " + (i.tester ? "This account is a tester (admins list): the sandbox checkout above is open to it only, labelled TEST MODE. Real visitors see Coming soon."
+    if (testFlag() && !launched()) h += "<p><b>Plus tester mode is on in this browser.</b> " + (i.tester ? "This account is a tester (admins list): the " + (sandbox() ? "sandbox checkout above is open to it only, labelled TEST MODE" : "REAL checkout above is open to it only") + ". Real visitors see Coming soon."
       : i.signedIn ? "This account isn’t on the testers list (Firestore admins/{uid}), so nothing changes: checkout stays off." : "Sign in with a tester account to try the sandbox checkout.") +
-      '</p><button type="button" class="slp-btn" data-act="testoff">Turn tester mode off</button>';
+      '</p><button type="button" class="slp-btn" data-act="testoff">Turn tester mode off</button>' +
+      (i.tester ? '<p style="margin-top:10px"><b>Stripe setup check</b> &mdash; checks the test and live keys, prices, webhook and customer portal on the server. It only answers yes or no; no key or secret is ever shown.</p>' +
+        '<button type="button" class="slp-btn" data-act="setupcheck">Check Stripe setup</button><div class="slp-setup" aria-live="polite">' + setupHtml() + "</div>" : "");
     if (pv) h += '<p style="margin-top:10px"><b>Preview test switch</b> &mdash; pretend to be a subscriber. Only in this preview and this browser; it never changes your account and is not a real subscription.</p>' +
       '<button type="button" class="slp-btn" data-act="test" aria-pressed="' + i.test + '">' + (i.test ? "On" : "Off") + "</button>";
     return h ? '<section class="slp-tester" aria-label="Tester tools"><h4>Test mode &middot; tester tools</h4>' + h + "</section>" : "";
@@ -42790,6 +42798,7 @@ html.slp-on { overflow: hidden; }
       if (w === "portal") portal(a);
       if (w === "test" && W.SL_EVENTS) { W.SL_EVENTS.setTestMode(!W.SL_EVENTS.testMode()); changed(true); }
       if (w === "testoff") { try { localStorage.removeItem(TESTK); } catch (e) {} changed(true); }
+      if (w === "setupcheck") setupCheck(a);
       if (w === "promo") claimPromo();
       if (w === "revisit") revisit(a.getAttribute("data-ev"));
     });
@@ -42897,6 +42906,26 @@ html.slp-on { overflow: hidden; }
     return "req_" + s;
   }
   function here() { return location.href.split("#")[0].split("?")[0]; }
+  // D19-PLUSLIVE: the testers' Stripe setup check (plusSetupCheck function, admins only, yes/no answers - never a secret)
+  var SETUP = null;
+  function setupCheck(btn) {
+    if (busy) return; busy = true; btn.setAttribute("aria-disabled", "true"); btn.textContent = "Checking…";
+    callFn("plusSetupCheck", {}).then(function (d) { SETUP = d; }, function (e) { SETUP = { error: why(e, "The check").replace(/ Nothing was charged\.$/, "") }; })
+      .then(function () { busy = false; changed(true); });
+  }
+  function setupHtml() {
+    if (!SETUP) return "";
+    if (SETUP.error) return '<p class="slp-msg">' + esc(SETUP.error) + "</p>";
+    var yes = function (b) { return b ? "✔" : "✘"; }, row = function (k, r) {
+      if (!r || !r.configured) return "<li><b>" + k + ":</b> not set up yet" + (r && r.note ? " &mdash; " + esc(r.note) : "") + "</li>";
+      var part = function (n, x) { return n + " " + (x && x.checked === false ? "? (" + esc(x.why || "not checked") + ")" : yes(x && x.ok)); };
+      return "<li><b>" + k + ":</b> " + part("key", r.key) + " &middot; " + part("price", r.price) + " &middot; signing secret " + yes(r.webhookSecret && r.webhookSecret.set && r.webhookSecret.looksRight) +
+        " &middot; " + part("webhook", r.webhook) + " &middot; " + part("portal", r.portal) + "</li>";
+    };
+    return '<ul class="slp-legal">' + row("Test", SETUP.modes && SETUP.modes.test) + row("Live", SETUP.modes && SETUP.modes.live) + "</ul>" +
+      '<p class="slp-muted">Server settings: mode <b>' + esc(SETUP.mode || "") + "</b>, launch <b>" + esc(SETUP.launch || "") + "</b>. " +
+      (SETUP.readyToOpen ? "The live setup passed every check." : "The live setup isn’t ready yet.") + "</p>";
+  }
   function checkout(btn) {
     if (!S.uid || busy || !canBuy()) return;   // Coming soon: never reaches createCheckoutSession
     var run = ++payRun, dog = 0;
@@ -42904,7 +42933,7 @@ html.slp-on { overflow: hidden; }
     // never stay stuck on "Opening secure checkout…": give up after 45 s, or 20 s after a redirect that didn't happen
     var done = function (msg) { if (run !== payRun) return; payRun++; clearTimeout(dog); busy = false; buyMsg = msg || ""; render(); if (msg) toast(msg); };
     dog = setTimeout(function () { done("Checkout took too long to open - please try again. Nothing was charged."); }, 45000);
-    callFn("createCheckoutSession", { priceId: cfg().stripe.priceId, successUrl: here() + "?plus=success", cancelUrl: here() + "?plus=cancel", requestId: rid(), consents: { start: true, lose: true } })
+    callFn("createCheckoutSession", { priceId: priceFor(), successUrl: here() + "?plus=success", cancelUrl: here() + "?plus=cancel", requestId: rid(), consents: { start: true, lose: true } })
       .then(function (d) {
         if (run !== payRun) return;
         if (d.url && /^https:\/\/checkout\.stripe\.com\//.test(d.url)) {

@@ -58,19 +58,20 @@
       priceAnnounced: true,
       priceTba: "Price to be announced",
       // Stripe (public values only - the secret key lives in Google Secret Manager for our Cloud Functions, never here):
-      //   priceId   - the yearly EUR 4.99 price (price_...); empty = checkout stays switched off. The server
-      //               (firebase/functions, STRIPE_PRICE_ID) only ever sells its own allowed price, whatever this says
-      //   mode      - "test" = SnakeList Plus shows as COMING SOON to everyone (H17: until Stripe's live verification is
-      //               done); only the owner's tester mode (?plus-test=1 + admins/{uid}) gets the sandbox checkout
-      //               (card 4242 4242 4242 4242, nothing really charged). "live" (with the live priceId) = on sale:
-      //               Coming soon disappears by itself. The server has its own lock too (PLUS_SALES_OPEN) - see
-      //               firebase/DEPLOY.md "Going live" and docs/PLUS-LIVE-CHECKLIST.md
+      //   priceIds  - the yearly EUR 4.99 price in each Stripe mode: test = sandbox, live = real money. The server
+      //               (firebase/functions STRIPE_PRICE_ID / STRIPE_LIVE_PRICE_ID) only ever sells its own price for its mode
+      //   mode      - "test" (sandbox, card 4242 4242 4242 4242, nothing really charged) or "live" (real money).
+      //               Must match the server's PLUS_MODE.
+      //   launch    - THE launch setting (D19-PLUSLIVE). Anything but "public" = SnakeList Plus shows as COMING SOON to
+      //               everyone; only the owner's tester mode (?plus-test=1 + admins/{uid}) gets a checkout (in the selected
+      //               mode). "public" (only together with mode "live") = on sale for everyone. The server has the same
+      //               setting (PLUS_LAUNCH) - see firebase/DEPLOY.md "Going live" and docs/PLUS-LIVE-CHECKLIST.md
       //   backend   - "functions" = Subscribe / Manage subscription call our Cloud Functions (firebase/functions);
       //               anything else = nothing is called and the page says subscriptions are coming soon.
       //               Until the functions are deployed, Subscribe says "Payments aren't switched on yet".
       //   region    - where the functions run (firebase/functions/index.js REGION)
       //   portalUrl - optional Stripe customer-portal login link, only used when backend isn't "functions"
-      stripe: { priceId: "price_1Uhap3Rrk4Su0TFbGHLi2gyQ", mode: "test", backend: "functions", region: "europe-west1", portalUrl: "" },
+      stripe: { priceIds: { test: "price_1Uhap3Rrk4Su0TFbGHLi2gyQ", live: "price_1Uf5QmRp3maaJph4gsOnrtnQ" }, mode: "test", launch: "closed", backend: "functions", region: "europe-west1", portalUrl: "" },
       // Firestore path our stripeWebhook Cloud Function writes (clients can only read it)
       customersCollection: "customers",
       activeStatuses: ["active", "trialing"],

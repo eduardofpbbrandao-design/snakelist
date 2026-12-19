@@ -5,9 +5,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const Stripe = require("stripe");
-const { makePayments, safeUrl, periodEnd, invoiceSubscription } = require("../payments");
+const { makePayments, safeUrl, periodEnd, invoiceSubscription, keyMode } = require("../payments");
 
 const PRICE = "price_1Uhap3Rrk4Su0TFbGHLi2gyQ";
+const LIVE_PRICE = "price_1Uf5QmRp3maaJph4gsOnrtnQ";
+const LIVE_WHSEC = "offline-LIVE-webhook-secret-for-tests-only";
+const LIVE_KEY = "rk_live_" + "placeholder";
 const WHSEC = "offline-webhook-secret-for-tests-only";
 const DAY = 86400;
 
@@ -74,9 +77,13 @@ function setup(opts) {
   opts = opts || {};
   const db = fakeDb(), auth = fakeAuth(["alice", "bob", "owner"]), st = fakeStripe();
   db.docs.set("admins/owner", { role: "creator" });
-  const cfg = Object.assign({ priceId: PRICE, checkoutOpenTo: "admins", automaticTax: false, allowLocalhost: true, allowLive: false, secretKey: "offline", webhookSecret: WHSEC }, opts.cfg);
+  const c0 = opts.cfg || {};
+  const cfg = Object.assign({ mode: "test", launch: "closed", automaticTax: false, allowLocalhost: true }, c0,
+    { test: Object.assign({ secretKey: "offline", webhookSecret: WHSEC, priceId: PRICE }, c0.test),
+      live: Object.assign({ secretKey: "unset", webhookSecret: "unset", priceId: LIVE_PRICE }, c0.live) });
+  st.modes = [];
   const p = makePayments({
-    stripe: () => st.s, db, auth, config: () => cfg,
+    stripe: (mode) => { st.modes.push(mode); return st.s; }, db, auth, config: () => cfg,
     ts: (sec) => ({ seconds: sec, toMillis: () => sec * 1000 }), serverTime: () => "SERVER_TIME"
   });
   let ev = 0;
@@ -118,7 +125,7 @@ test("checkout: only the allow-listed price, never another", async () => {
 });
 
 test("checkout: no price configured -> switched off", async () => {
-  const { p } = setup({ cfg: { priceId: "" } });
+  const { p } = setup({ cfg: { test: { priceId: "" } } });
   await rejects(p.createCheckoutSession(call("owner", goodData())), "failed-precondition");
 });
 
@@ -140,40 +147,65 @@ test("checkout: both EU consents and a request id are required", async () => {
   await rejects(p.createCheckoutSession(call("owner", goodData({ requestId: "x" }))), "invalid-argument");
 });
 
-test("checkout: test mode -> only admins; 'everyone' opens it to all accounts (once sales are open)", async () => {
+test("checkout: closed (default) -> only admins, test mode only", async () => {
   let s = setup();
   await rejects(s.p.createCheckoutSession(call("alice", goodData())), "permission-denied");
-  s = setup({ cfg: { checkoutOpenTo: "everyone", salesOpen: true } });
-  await s.p.createCheckoutSession(call("alice", goodData()));
-  assert.equal(s.st.calls.sessions.length, 1);
-});
-
-// H17: SnakeList Plus is "Coming soon" until Stripe live verification is done - closed by default on the server too
-test("checkout: sales closed by default -> only the tester path (admins, never a live key)", async () => {
-  // the default config has no salesOpen at all: closed
-  let s = setup({ cfg: { checkoutOpenTo: "everyone" } });
-  await rejects(s.p.createCheckoutSession(call("alice", goodData())), "permission-denied");
-  assert.equal(s.st.calls.sessions.length, 0, "a normal account can't open checkout while sales are closed, even with CHECKOUT_OPEN_TO=everyone");
-  // salesOpen must be exactly true (not "true", not 1)
-  for (const v of ["true", 1, "yes"]) {
-    s = setup({ cfg: { checkoutOpenTo: "everyone", salesOpen: v } });
-    await rejects(s.p.createCheckoutSession(call("alice", goodData())), "permission-denied");
-  }
-  // a live key while sales are closed: refused even for the owner and even with ALLOW_LIVE_MODE on
-  s = setup({ cfg: { secretKey: "rk_live_" + "placeholder", allowLive: true } });
-  await rejects(s.p.createCheckoutSession(call("owner", goodData())), "failed-precondition");
-  assert.equal(s.st.calls.sessions.length, 0);
-  // the tester path still works: an admin account with a sandbox key
-  s = setup();
+  assert.equal(s.st.calls.sessions.length, 0, "a normal account can't open checkout while sales are closed");
   const r = await s.p.createCheckoutSession(call("owner", goodData()));
   assert.match(r.url, /^https:\/\/checkout\.stripe\.com\//);
-  // opened on purpose: live key + ALLOW_LIVE_MODE + PLUS_SALES_OPEN + everyone -> a normal account may buy
-  s = setup({ cfg: { secretKey: "rk_live_" + "placeholder", allowLive: true, salesOpen: true, checkoutOpenTo: "everyone" } });
-  await s.p.createCheckoutSession(call("alice", goodData()));
+  assert.deepEqual(s.st.modes.filter(Boolean), ["test"], "the test client was used");
+  // closed + live mode: nobody, not even the owner, can pay real money
+  s = setup({ cfg: { mode: "live", live: { secretKey: LIVE_KEY, webhookSecret: LIVE_WHSEC } } });
+  await rejects(s.p.createCheckoutSession(call("owner", goodData({ priceId: LIVE_PRICE }))), "failed-precondition");
+  assert.equal(s.st.calls.sessions.length, 0);
+  // an unknown launch value is "closed"
+  for (const v of ["open", "true", "", undefined, "PUBLIC"]) {
+    s = setup({ cfg: { launch: v } });
+    await rejects(s.p.createCheckoutSession(call("alice", goodData())), "permission-denied");
+  }
+});
+
+test("checkout: testers -> admins only, in the selected mode (the owner's one real purchase)", async () => {
+  let s = setup({ cfg: { launch: "testers", mode: "live", live: { secretKey: LIVE_KEY, webhookSecret: LIVE_WHSEC } } });
+  await rejects(s.p.createCheckoutSession(call("alice", goodData({ priceId: LIVE_PRICE }))), "permission-denied");
+  await s.p.createCheckoutSession(call("owner", goodData({ priceId: LIVE_PRICE })));
+  const [params, o] = s.st.calls.sessions[0];
+  assert.deepEqual(params.line_items, [{ price: LIVE_PRICE, quantity: 1 }], "live mode sells the LIVE price");
+  assert.match(o.idempotencyKey, /^snakelist-checkout-live-owner-/);
+  assert.equal(s.db.docs.get("customers/owner").stripeLiveCustomerId, "cus_1", "the live customer is kept apart");
+  assert.equal(s.db.docs.get("customers/owner").stripeCustomerId, undefined);
+  assert.ok(s.st.modes.includes("live") && !s.st.modes.includes("test"));
+  // the test price is refused in live mode, and the live price in test mode
+  await rejects(s.p.createCheckoutSession(call("owner", goodData({ priceId: PRICE, requestId: "req_other_one" }))), "invalid-argument");
+  s = setup({ cfg: { launch: "testers" } });
+  await rejects(s.p.createCheckoutSession(call("owner", goodData({ priceId: LIVE_PRICE }))), "invalid-argument");
+});
+
+test("checkout: public -> everyone signed in, but only with live mode and a live key", async () => {
+  let s = setup({ cfg: { launch: "public", mode: "live", live: { secretKey: LIVE_KEY, webhookSecret: LIVE_WHSEC } } });
+  await s.p.createCheckoutSession(call("alice", goodData({ priceId: LIVE_PRICE })));
   assert.equal(s.st.calls.sessions.length, 1);
-  // ... but sales open without ALLOW_LIVE_MODE still refuses a live key
-  s = setup({ cfg: { secretKey: "rk_live_" + "placeholder", salesOpen: true, checkoutOpenTo: "everyone" } });
+  // public + test mode: refused (nobody gets Plus with a test card)
+  s = setup({ cfg: { launch: "public" } });
   await rejects(s.p.createCheckoutSession(call("alice", goodData())), "failed-precondition");
+  // live mode without a live key ("unset", or a test key by mistake): refused
+  for (const k of ["unset", "sk_test_" + "x", "offline"]) {
+    s = setup({ cfg: { launch: "public", mode: "live", live: { secretKey: k } } });
+    await rejects(s.p.createCheckoutSession(call("alice", goodData({ priceId: LIVE_PRICE }))), "failed-precondition");
+    assert.equal(s.st.calls.sessions.length, 0);
+  }
+  // a live key put in the TEST configuration by mistake: refused
+  s = setup({ cfg: { launch: "testers", test: { secretKey: LIVE_KEY } } });
+  await rejects(s.p.createCheckoutSession(call("owner", goodData())), "failed-precondition");
+  assert.equal(keyMode("rk_live_x"), "live"); assert.equal(keyMode("sk_test_x"), "test"); assert.equal(keyMode("unset"), null);
+});
+
+test("checkout: a tester's test subscription doesn't block a real purchase (and the other way round)", async () => {
+  const s = setup({ cfg: { launch: "testers", mode: "live", live: { secretKey: LIVE_KEY, webhookSecret: LIVE_WHSEC } } });
+  s.db.docs.set("customers/owner/subscriptions/sub_t", { status: "active", livemode: false });
+  await s.p.createCheckoutSession(call("owner", goodData({ priceId: LIVE_PRICE })));
+  s.db.docs.set("customers/owner/subscriptions/sub_l", { status: "active", livemode: true });
+  await rejects(s.p.createCheckoutSession(call("owner", goodData({ priceId: LIVE_PRICE, requestId: "req_again_123" }))), "already-exists");
 });
 
 test("portal: existing members can still manage their subscription while sales are closed", async () => {
@@ -181,12 +213,6 @@ test("portal: existing members can still manage their subscription while sales a
   s.db.docs.set("customers/alice", { stripeCustomerId: "cus_alice" });
   const r = await s.p.createPortalSession(call("alice", { returnUrl: "https://snakelist.com/" }));
   assert.match(r.url, /^https:\/\/billing\.stripe\.com\//);
-});
-
-test("checkout: a live key is refused unless live mode is switched on", async () => {
-  const { p, st } = setup({ cfg: { secretKey: "rk_live_" + "placeholder" } });
-  await rejects(p.createCheckoutSession(call("owner", goodData())), "failed-precondition");
-  assert.equal(st.calls.sessions.length, 0);
 });
 
 test("checkout: one Stripe customer per account, stored in customers/{uid}", async () => {
@@ -335,14 +361,70 @@ test("webhook: the same event twice is handled once", async () => {
   assert.equal(db.docs.get("stripeEvents/evt_same").type, "customer.subscription.created");
 });
 
-test("webhook: live-mode events are ignored while live mode is off; other event types ignored", async () => {
+test("webhook: live events need the LIVE secret; a mode mix-up is ignored; other event types ignored", async () => {
   const { send, db, st } = setup();
   db.docs.set("customers/alice", { stripeCustomerId: "cus_alice" });
   st.subs.set("sub_L", sub("sub_L", "cus_alice", "alice", "active", 2e9));
+  // no live secret configured: a "live" event can only be signed with the test secret -> mix-up, nothing written
   const r = await send("customer.subscription.created", st.subs.get("sub_L"), { livemode: true });
-  assert.match(r.body, /live mode off/);
+  assert.match(r.body, /mix-up/);
   assert.equal(subDoc(db, "alice", "sub_L"), undefined);
+  // signed with an unknown secret: rejected
+  assert.equal((await send("customer.subscription.created", st.subs.get("sub_L"), { livemode: true, secret: LIVE_WHSEC })).status, 400);
   assert.equal((await send("charge.refunded", { id: "ch_1" })).body, "ignored");
+});
+
+test("webhook: real (live) subscribers keep being handled even when sales are closed again", async () => {
+  const s = setup({ cfg: { launch: "closed", mode: "test", live: { secretKey: LIVE_KEY, webhookSecret: LIVE_WHSEC } } });
+  s.db.docs.set("customers/alice", { stripeLiveCustomerId: "cus_live_alice", stripeCustomerId: "cus_test_alice" });
+  s.st.subs.set("sub_live", Object.assign(sub("sub_live", "cus_live_alice", "alice", "active", 2e9), { livemode: true }));
+  const r = await s.send("invoice.paid", { id: "in_1", subscription: "sub_live" }, { livemode: true, secret: LIVE_WHSEC });
+  assert.equal(r.body, "ok");
+  assert.equal(subDoc(s.db, "alice", "sub_live").livemode, true);
+  assert.equal(s.auth.users.get("alice").customClaims.stripeRole, "subscriber");
+  assert.ok(s.st.modes.includes("live"), "the live client read the subscription");
+  // the live customer id is never confused with the test one
+  assert.equal(s.db.docs.get("customers/alice").stripeCustomerId, "cus_test_alice");
+});
+
+test("portal: a live subscriber gets the live portal; a test subscriber the test one", async () => {
+  const s = setup({ cfg: { live: { secretKey: LIVE_KEY, webhookSecret: LIVE_WHSEC } } });
+  s.db.docs.set("customers/alice", { stripeLiveCustomerId: "cus_live_alice", stripeCustomerId: "cus_test_alice" });
+  s.db.docs.set("customers/alice/subscriptions/sub_l", { status: "active", livemode: true });
+  await s.p.createPortalSession(call("alice", { returnUrl: "https://snakelist.com/" }));
+  assert.equal(s.st.calls.portal.pop().customer, "cus_live_alice");
+  s.db.docs.set("customers/alice/subscriptions/sub_l", { status: "canceled", livemode: true });
+  s.db.docs.set("customers/alice/subscriptions/sub_t", { status: "active", livemode: false });
+  await s.p.createPortalSession(call("alice", { returnUrl: "https://snakelist.com/" }));
+  assert.equal(s.st.calls.portal.pop().customer, "cus_test_alice");
+});
+
+test("setup check: admins only, and it never returns a key or signing secret", async () => {
+  const s = setup({ cfg: { live: { secretKey: "rk_" + "live_SECRETVALUE123", webhookSecret: "whsec" + "_LIVESECRET456" }, test: { secretKey: "rk_" + "test_SECRETVALUE789", webhookSecret: "whsec" + "_TESTSECRET000" } } });
+  await rejects(s.p.checkSetup(call("alice", {})), "permission-denied");
+  s.st.s.prices.retrieve = async (id) => ({ id, active: true, currency: "eur", unit_amount: 499, recurring: { interval: "year", interval_count: 1 }, livemode: id === LIVE_PRICE });
+  s.st.s.webhookEndpoints.list = async () => ({ data: [{ id: "we_1", url: "https://europe-west1-x.cloudfunctions.net/stripeWebhook", status: "enabled",
+    enabled_events: ["checkout.session.completed", "customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted", "invoice.paid", "invoice.payment_failed"] }] });
+  s.st.s.billingPortal.configurations.list = async () => ({ data: [{ id: "bpc_1", active: true, features: { subscription_cancel: { enabled: true, mode: "at_period_end" },
+    payment_method_update: { enabled: true }, invoice_history: { enabled: true }, subscription_update: { enabled: false } } }] });
+  const r = await s.p.checkSetup(call("owner", {}));
+  const txt = JSON.stringify(r);
+  for (const secret of ["SECRETVALUE", "LIVESECRET", "TESTSECRET", "rk_live_", "whsec_"]) assert.ok(!txt.includes(secret), "must not leak " + secret);
+  assert.equal(r.modes.live.ok, true); assert.equal(r.modes.test.ok, true); assert.equal(r.readyToOpen, true);
+  assert.equal(r.modes.live.key.kind, "restricted");
+  // a wrong price, a missing event and plan switching are each caught
+  s.st.s.prices.retrieve = async (id) => ({ id, active: true, currency: "eur", unit_amount: 999, recurring: { interval: "month", interval_count: 1 }, livemode: true });
+  s.st.s.webhookEndpoints.list = async () => ({ data: [{ id: "we_1", url: "https://x/stripeWebhook", status: "enabled", enabled_events: ["invoice.paid"] }] });
+  s.st.s.billingPortal.configurations.list = async () => { const e = new Error("no"); e.type = "StripePermissionError"; throw e; };
+  const r2 = await s.p.checkSetup(call("owner", {}));
+  assert.equal(r2.modes.live.price.ok, false); assert.equal(r2.modes.live.webhook.ok, false);
+  assert.ok(r2.modes.live.webhook.endpoints[0].missingEvents.includes("checkout.session.completed"));
+  assert.equal(r2.modes.live.portal.checked, false); assert.match(r2.modes.live.portal.why, /isn't allowed/);
+  assert.equal(r2.readyToOpen, false);
+  // nothing configured for live: reported, not "ok"
+  const s3 = setup();
+  const r3 = await s3.p.checkSetup(call("owner", {}));
+  assert.equal(r3.modes.live.configured, false); assert.equal(r3.readyToOpen, false);
 });
 
 test("webhook: a Dashboard/test-clock customer tagged with firebaseUID is found, without replacing the account's own customer", async () => {

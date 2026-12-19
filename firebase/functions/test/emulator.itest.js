@@ -23,7 +23,7 @@ const { makePayments } = require("../payments");
   const claims = {};
   const auth = { getUser: async (uid) => ({ uid, customClaims: claims[uid] || {} }), setCustomUserClaims: async (uid, c) => { claims[uid] = c; } };
   const p = makePayments({ stripe: () => s, db, auth, ts: (x) => Timestamp.fromMillis(x * 1000), serverTime: () => FieldValue.serverTimestamp(),
-    config: () => ({ priceId: PRICE, checkoutOpenTo: "admins", allowLocalhost: true, allowLive: false, salesOpen: false, secretKey: "offline", webhookSecret: SECRET }) });
+    config: () => ({ mode: "test", launch: "closed", allowLocalhost: true, test: { priceId: PRICE, secretKey: "offline", webhookSecret: SECRET }, live: { secretKey: "unset", webhookSecret: "unset", priceId: "price_1Uf5QmRp3maaJph4gsOnrtnQ" } }) });
   // the real path today: sales closed ("Coming soon"), so only an account in admins/{uid} with a sandbox key may check out
   await assert.rejects(p.createCheckoutSession({ auth: { uid: "bob", token: {} }, data: { successUrl: "https://snakelist.com/", cancelUrl: "https://snakelist.com/", requestId: "req_emulator0", consents: { start: true, lose: true } } }), { code: "permission-denied" });
   await db.doc("admins/alice").set({ note: "emulator test" });

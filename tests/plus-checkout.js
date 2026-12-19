@@ -62,7 +62,7 @@ async function open(b, uid, activeFor, query, fn, admins, subs) {
     if (u.host === 'checkout.stripe.com' || u.host === 'billing.stripe.com') return r.fulfill({ status: 200, headers: { 'Content-Type': 'text/html' }, body: '<title>Stripe (fake)</title>' });
     if (u.origin + '/' !== HOST) return r.abort();
     if (u.searchParams.has('sl-time')) return r.fulfill({ status: 200, headers: { Date: new Date().toUTCString() }, body: '' });
-    if (u.pathname === '/events/config.js') return r.fulfill({ status: 200, headers: { 'Content-Type': 'application/javascript' }, body: fs.readFileSync(path.join(ROOT, 'events/config.js'), 'utf8').replace(/priceId: "[^"]*"/, 'priceId: "' + PRICE + '"') });
+    if (u.pathname === '/events/config.js') return r.fulfill({ status: 200, headers: { 'Content-Type': 'application/javascript' }, body: fs.readFileSync(path.join(ROOT, 'events/config.js'), 'utf8').replace(/test: "price_[^"]*"/, 'test: "' + PRICE + '"') });
     const f = path.join(ROOT, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname));
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     return r.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }, body: fs.readFileSync(f) });
@@ -212,7 +212,7 @@ const tick = (p) => p.evaluate(() => { document.querySelectorAll('#sl-plus-page 
   await ctx.close();
   // 7. without a price id: checkout stays off
   ({ ctx, p, errs } = await open(b, 'uidC', null));
-  await p.evaluate(() => { SL_EVENTS.cfg.subscription.stripe.priceId = ''; SL_EVENTS.subscribe.open(); });
+  await p.evaluate(() => { SL_EVENTS.cfg.subscription.stripe.priceIds = {}; SL_EVENTS.cfg.subscription.stripe.priceId = ''; SL_EVENTS.subscribe.open(); });
   s6 = await soon(p);
   ok(/Coming soon/i.test(s6.t) && /isn.t on sale yet/i.test(s6.t) && !s6.buy, 'no price id: Coming soon, nothing can be bought');
   await ctx.close();
@@ -236,12 +236,34 @@ const tick = (p) => p.evaluate(() => { document.querySelectorAll('#sl-plus-page 
   s6 = await soon(p);
   ok(/Coming soon/i.test(s6.t) && /isn.t on the testers list/.test(s6.t) && !s6.buy && !s6.boxes, 'public site: a non-admin account with the tester switch still sees Coming soon (and a note that it is not a tester)', s6.t.slice(-300));
   await ctx.close();
-  // going live is ONE config change: stripe.mode "live" -> Coming soon disappears for everyone, Subscribe appears (no TEST wording)
+  // D19-PLUSLIVE: going on sale needs the explicit launch setting "public" AND mode "live" - neither alone opens sales
+  for (const [mode, launch] of [['live', 'closed'], ['live', 'testers'], ['test', 'public']]) {
+    ({ ctx, p, errs } = await open(b, 'uidL', null, '', 'ok', []));
+    await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
+    await p.evaluate(([m, l]) => { SL_EVENTS.cfg.subscription.stripe.mode = m; SL_EVENTS.cfg.subscription.stripe.launch = l; SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }, [mode, launch]); await p.waitForTimeout(800);
+    s6 = await soon(p);
+    ok(/Coming soon/i.test(s6.t) && !s6.buy && !s6.boxes && s6.calls === 0, 'mode "' + mode + '" + launch "' + launch + '": still Coming soon for a normal account, nothing can be bought', s6.t.slice(-200));
+    await ctx.close();
+  }
   ({ ctx, p, errs } = await open(b, 'uidL', null, '', 'ok', []));
   await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
-  await p.evaluate(() => { SL_EVENTS.cfg.subscription.stripe.mode = 'live'; SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
+  await p.evaluate(() => { const st = SL_EVENTS.cfg.subscription.stripe; st.mode = 'live'; st.launch = 'public'; SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
   s6 = await soon(p);
-  ok(!/Coming soon/i.test(s6.t) && s6.buy && s6.boxes === 2 && !/TEST/.test(s6.t) && !/4242/.test(s6.t), 'mode "live": no Coming soon, a normal account sees Subscribe and the two consent boxes, no TEST wording', s6.t.slice(-200));
+  ok(!/Coming soon/i.test(s6.t) && s6.buy && s6.boxes === 2 && !/TEST/.test(s6.t) && !/4242/.test(s6.t), 'mode "live" + launch "public": no Coming soon, a normal account sees Subscribe and the two consent boxes, no TEST wording', s6.t.slice(-200));
+  await p.check('#sl-plus-page [data-consent="start"]'); await p.check('#sl-plus-page [data-consent="lose"]');
+  const lc = await p.evaluate(() => new Promise((res) => {
+    const n = window.__fake.calls.length; document.querySelector('#sl-plus-page [data-act="buy"]').click();
+    const t = setInterval(() => { if (window.__fake.calls.length > n) { clearInterval(t); res(window.__fake.calls[n]); } }, 10);
+    setTimeout(() => res(null), 8000);
+  }));
+  ok(lc && lc.data && lc.data.priceId === 'price_1Uf5QmRp3maaJph4gsOnrtnQ', 'live + public: Subscribe sends the LIVE price id price_1Uf5QmRp3maaJph4gsOnrtnQ', JSON.stringify(lc && lc.data));
+  await ctx.close();
+  // the owner's one real purchase: live mode, launch "testers", tester switch on -> REAL PAYMENT wording, no sandbox card
+  ({ ctx, p, errs } = await open(b, 'uidT', null, '?plus-test=1', 'ok', ['uidT']));
+  await p.waitForFunction(() => window.SL_EVENTS && SL_EVENTS.subscribe, null, { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => { const st = SL_EVENTS.cfg.subscription.stripe; st.mode = 'live'; st.launch = 'testers'; SL_EVENTS.pub = true; SL_EVENTS.subscribe.open(); }); await p.waitForTimeout(800);
+  const tt = await p.evaluate(() => document.getElementById('sl-plus-page').innerText);
+  ok(/REAL PAYMENT: Subscribe for/.test(tt) && /REAL PAYMENT/.test(tt) && !/4242/.test(tt) && /Check Stripe setup/.test(tt), 'live testers: the admin sees the REAL PAYMENT checkout (no test card) and the Stripe setup check button', tt.slice(-300));
   await ctx.close();
   // 8. checkout never stays stuck on "Opening secure checkout…": the function doesn't answer -> back to normal after 45 s
   ({ ctx, p, errs } = await open(b, 'uidH', null, null, 'hang'));
