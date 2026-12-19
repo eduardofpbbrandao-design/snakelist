@@ -1100,7 +1100,14 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
   // at once there, and at the end the opening's went away and the photo screen's (other flakes) showed: the snow "restarted".
   var introSnow = null;
   function introPlays() { var i = D.getElementById("intro"); return !!(i && !i.hidden && !i.classList.contains("intro-gone") && !window.__introDone); }
-  D.addEventListener("sl-intro-done", function () { var h = D.querySelector("#sl-hero > .xm-deco"); if (introSnow && h) { moveSnow(introSnow, h); introSnow = null; } });
+  // (if the photo screen was dressed before the opening - a busy device can do them in either order - it waited without snow:
+  // it takes the opening's canvas, or, if the opening never got one, makes its own only now. Never two at once.)
+  D.addEventListener("sl-intro-done", function () {
+    var h = D.querySelector("#sl-hero > .xm-deco"); if (!h) return;
+    if (introSnow) { moveSnow(introSnow, h); introSnow = null; }
+    else if (h.__xmWantSnow && !h.querySelector("canvas.xm-snow")) makeSnow(h);
+    h.__xmWantSnow = false;
+  });
   function decorate(host, withSnow) {
     if (!host || host.querySelector(":scope > .xm-deco")) return;
     if (host.id === "intro" && !introPlays()) return; // (D19: no opening this time - nothing to dress)
@@ -1111,6 +1118,7 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
     host.insertBefore(d, at || host.firstChild.nextSibling || null);
     if (withSnow) {
       if (host.id === "sl-hero" && introSnow) { if (!introPlays()) { moveSnow(introSnow, d); introSnow = null; } } // (else: at the opening's end)
+      else if (host.id === "sl-hero" && introPlays()) d.__xmWantSnow = true; // the opening isn't dressed yet: its snow comes over at the end
       else { var S = makeSnow(d); if (host.id === "intro") introSnow = S; }
     }
     var cl = corner("l"), cr = corner("r"); d.appendChild(cl); d.appendChild(cr);
@@ -1128,7 +1136,7 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
      still with reduce motion, and costs nothing per frame in layout - the sides are measured only on a resize. Not shown
      when the sides are too narrow (phones, tablets, laptops with a full-width page), nor while the cover fills the
      screen (it has its own snow), nor in the 3D viewer. */
-  var sideH = null, sideHero = false, sideG = null;
+  var sideH = null, sideHero = false, sideG = null, sideKnown = false;
   // the empty sides' widths: read once the page is idle (after the opening) and on a resize - never while it loads or scrolls
   function sideMeasure() {
     if (XM.kind !== "xm-app" || !D.body) return;
@@ -1150,9 +1158,12 @@ window.XM_ART={"bulbs":{"l":[[0.0694,0.3403],[0.1858,0.3737],[0.3188,0.3645],[0.
         h.__S = makeSnow(h, { dens: coarse ? .45 : .65, fixed: true, off: true, rim: true, lowres: coarse }); return h;
       });
       var hero = D.getElementById("sl-hero");
-      if (hero && "IntersectionObserver" in window) new IntersectionObserver(function (es) { var e = es[es.length - 1]; sideHero = e.isIntersecting && e.intersectionRatio > .9; sideApply(); }, { threshold: [0, .9, 1] }).observe(hero);
+      if (hero && "IntersectionObserver" in window) new IntersectionObserver(function (es) { var e = es[es.length - 1]; sideHero = e.isIntersecting && e.intersectionRatio > .9; sideKnown = true; sideApply(); }, { threshold: [0, .9, 1] }).observe(hero);
+      else sideKnown = true;
     }
-    sideH.forEach(function (h) { var o = !sideG.on || sideHero; if (h.hidden !== o) h.hidden = o; h.__S.off = o; });
+    // (D19: stays hidden until the photo screen's first report - it used to switch on for a moment while the photo still filled
+    // the screen, a second snow under the first one)
+    sideH.forEach(function (h) { var o = !sideG.on || sideHero || !sideKnown; if (h.hidden !== o) h.hidden = o; h.__S.off = o; });
     kick();
   }
   // (v6.68, Eduardo: "the snowflakes falling should start falling the second you enter snakelist when everything loads, same
