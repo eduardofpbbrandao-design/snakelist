@@ -1,0 +1,71 @@
+{
+  "id": "xerotyphlops-wilsoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wall, 1908)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Iran.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wall, 1908) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Maidan Mihaftan, 30 miles east of Shustar in southwest Iran.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *wilsoni* honours the collector of the type specimens, Lieutenant A.T. Wilson.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops wilsoni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xerotyphlops wilsoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xerotyphlops&species=wilsoni"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

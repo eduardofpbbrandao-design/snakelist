@@ -1,0 +1,64 @@
+{
+  "id": "eryx-vittatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Chernov, 1959",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Tajikistan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *vittatus* comes from Latin “vittatus” for ribbon, or decorated by a ribbon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Eryx tataricus vittatus*",
+      "*Eryx tataricus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eryx vittatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eryx&species=vittatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

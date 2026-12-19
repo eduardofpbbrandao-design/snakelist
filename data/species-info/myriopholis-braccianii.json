@@ -1,0 +1,88 @@
+{
+  "id": "myriopholis-braccianii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Scortecci, 1929)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eritrea, southern Sudan (Jumhūriyyat), Republic of South Sudan (RSS), S/southern Ethiopia, southern Somalia, Kenya (south to the Tana River).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 100–1900 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Scortecci, 1929) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Adi Ugri, Eritrea (14°53’N, 38°49’E, 1900 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *braccianii* honours Luigi Bracciani, an Italian explorer who was on the Corni-Calciati-Bracciani expedition to Eritrea (1922-1923), where he collected the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Glauconia cairi*",
+      "*Glauconia braccianii*",
+      "*Glauconia variabilis*",
+      "*Glauconia fiechteri*",
+      "*Leptotyphlops fiechteri*",
+      "*Leptotyphlops braccianii*",
+      "*Leptotyphlops variabilis*",
+      "*Leptotyphlops macrorhynchus*",
+      "*Leptotyphlops longicaudus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myriopholis braccianii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myriopholis&species=braccianii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

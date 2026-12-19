@@ -1,0 +1,57 @@
+{
+  "id": "bothrops-venezuelensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Sandner-Montilla, 1952",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Venezuela (Lara), Colombia (Norte de Santander, Boyacá).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *venezuelensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bothrops pifanoi*",
+      "*Bothrops venezuelae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrops venezuelensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=venezuelensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

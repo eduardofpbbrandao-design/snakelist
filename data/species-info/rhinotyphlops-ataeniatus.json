@@ -1,0 +1,85 @@
+{
+  "id": "rhinotyphlops-ataeniatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1912)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Somalia, eastern Ethiopia (Ogaden) northeastern Kenya;.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 25–1000 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1912) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dolo, la frontiera Italo-Etiopica (04°11’N, 42°05’E, elevation 200 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ataeniatus* comes from Latin taenia = band and the prefix a-, for without bands or lacking stripes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops unitaeniatus var*",
+      "*Typhlops somalicus*",
+      "*Typhlops unitaeniatus ataeniatus*",
+      "*Typhlops ataeniatus*",
+      "*Typhlops unitaenitus ataeniatus*",
+      "*Letheobia ataeniata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinotyphlops ataeniatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinotyphlops&species=ataeniatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

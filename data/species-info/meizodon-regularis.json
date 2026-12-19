@@ -1,0 +1,59 @@
+{
+  "id": "meizodon-regularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Fischer, 1856",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Kenya, Ethiopia, Cameroon, C/northern Democratic Republic of the Congo (Zaire), Central African Republic, Benin, Nigeria, Guinea (Conakry), Sierra Leone, Liberia, Ivory Coast, Republic of South Sudan (RSS), Sudan (Jumhūriyyat), Chad.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Peki, leg. Missionar WOLF 1851.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Enicognathus elegans*",
+      "*Coronella (Mizodon) regularis*",
+      "*Coronella coronata*",
+      "*Meizodon regularus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Meizodon regularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Meizodon&species=regularis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "cylindrophis-burmanus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith, 1943",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (= Burma).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Rangoon, Burma (= Myanmar).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *burmanus* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Cylindrophis rufus burmanus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cylindrophis burmanus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cylindrophis&species=burmanus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

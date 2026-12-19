@@ -1,0 +1,82 @@
+{
+  "id": "psammophis-schokari",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Forskål, 1775)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northwestern India (Rajasthan, Punjab, Jammu and Kashmir), Afghanistan (LEVITON 1959: 461), Pakistan, southern Turkmenistan, Middle East: Qatar, Saudi Arabia (incl. Farasan Islands), Oman, United Arab Emirates (UAE), Kuwait, Syria, Jordan, Iraq, Iran (Kavir desert), Yemen, Israel, Palestine (West Bank), Lebanon, Africa: Western Sahara (uncertain), Morocco, Algeria, Libya, Egypt, Sinai, Mali, Niger (uncertain), Mauritania, Nigeria, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Ethiopia, Eritrea, Somalia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Forskål, 1775) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Yemen; neotype locality: Hodeida, Yemen.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber schokari*",
+      "*Coluber lacrymans*",
+      "*Psammophis moniliger*",
+      "*Psammophis punctatus*",
+      "*Psammophis sibilans var*",
+      "*Psammophis sindanus*",
+      "*Psammophis moniliger sp*",
+      "*Psamophis schokari*",
+      "*Psammophis sibilans schokari*",
+      "*Psammophis schokari schokari*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis schokari",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=schokari"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

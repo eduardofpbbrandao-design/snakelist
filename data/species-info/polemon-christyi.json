@@ -1,0 +1,89 @@
+{
+  "id": "polemon-christyi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1903)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Democratic Republic of the Congo (Zaire; except in the west), Uganda, Tanzania, Zambia, Malawi, Kenya, Rwanda, Burundi, Malawi, Republic of South Sudan (RSS) (uncertain), Zambia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1903): “Descriptions of new snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (7) 12: 350-354.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1903) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *christyi* honours Dr. Cuthbert Christy (1863-1932), a Scottish physician who travelled extensively in the West Indies, South America, Africa and the Middle East.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "polemon-ater",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Miodon christyi*",
+      "*Miodon unicolor*",
+      "*Melanocalamus leopoldi*",
+      "*Miodon collaris christyi*",
+      "*Polemon leopoldi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Polemon christyi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Polemon&species=christyi"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1903. Descriptions of new snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (7) 12: 350-354",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar"
+  ]
+}

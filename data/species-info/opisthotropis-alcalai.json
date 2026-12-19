@@ -1,0 +1,96 @@
+{
+  "id": "opisthotropis-alcalai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Brown & Leviton, 1961",
+  "facts": {
+    "diet": {
+      "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Mindanao).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Aquatic, inhabiting flowing streams.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Brown & Leviton (1961): “Discovery of the snake genus Opisthotropis in the Philippine Islands, with description of a new species” Occasional Papers of the Natural History Museum of Stanford University (8): 1-11.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cugat Creek, on the west side of Dapitan Peak, Mt. Malindang, Zamboanga del Norte Province, Mindanao (2500 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *alcalai* honours Angel Alcala, the collector of the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis alcalai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=alcalai"
+    },
+    "desc": {
+      "title": "Brown,W.C. & Leviton,A.E. 1961. Discovery of the snake genus Opisthotropis in the Philippine Islands, with description of a new species. Occasional Papers of the Natural History Museum of Stanford University (8): 1-11",
+      "url": "https://www.researchgate.net/publication/39928077"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

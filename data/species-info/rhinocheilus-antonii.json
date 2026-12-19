@@ -1,0 +1,71 @@
+{
+  "id": "rhinocheilus-antonii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Dugès, 1886",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Sonora (uncertain), Nayarit).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dugès (1886): “Sur le Rhinocheilus antonii” Proc. Amer. Philos. Soc. 23: 290–291.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *antonii* honours Prof.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhinocheilus antonii antonii*",
+      "*Rhinocheilus lecontei antoni*",
+      "*Rhinocheilus lecontei antonii*",
+      "*Rhinocheilus lecontei*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinocheilus antonii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinocheilus&species=antonii"
+    },
+    "desc": {
+      "title": "Dugès, A. 1886. Sur le Rhinocheilus antonii. Proc. Amer. Philos. Soc. 23: 290–291",
+      "url": "https://www.biodiversitylibrary.org/page/6899045"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "eirenis-africanus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1914)",
+  "sections": {
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1914): “Descriptions of new species of snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (8) 14 (84): 482-485.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1914) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Erkowit, Red Sea Prov. of the Soudan.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *africanus* comes from its African origin.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Contia africana*",
+      "*Eirenis (Pediophis) africana*",
+      "*Eirenis africana*",
+      "*Eirenis (Pediophis) africanus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eirenis africanus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eirenis&species=africanus"
+    },
+    "desc": {
+      "title": "Boulenger, GEORGE A. 1914. Descriptions of new species of snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (8) 14 (84): 482-485.",
+      "url": "https://www.biodiversitylibrary.org/page/18616717"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

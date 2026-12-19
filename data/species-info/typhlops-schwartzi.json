@@ -1,0 +1,56 @@
+{
+  "id": "typhlops-schwartzi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Thomas, 1989",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Hispaniola (Dominican Republic).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 1.5 km W Jayaco, Monseñor Nouel Province, República Dominicana, 800 ft. elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *schwartzi* honours Albert Schwartz (1923-1992), a biologist and entomologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Typhlops schwartzi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Typhlops&species=schwartzi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "psammophis-zambiensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hughes & Wade, 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Zambia, Democratic Republic of the Congo (Zaire), Angola, central Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hughes & Wade (2002): “On the African leopard whip snake, Psammophis leopardinus Bocage, 1887 (Serpentes, Colubridae), with the description of a new species from Zambia” Bull. nat. Hist. Mus. Lond (Zool.), 68(2): 75-81.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from supposedly from 'Abercorn' (now Mbala) area of Zambia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *zambiensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "psammophis-leopardinus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Psammophis sibilans*",
+      "*Dromophis lineatus*",
+      "*Psammophis brevirostris leopardinus*",
+      "*Psammophis sibilans leopardinus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis zambiensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=zambiensis"
+    },
+    "desc": {
+      "title": "Hughes, B. & Wade, E. 2002. On the African leopard whip snake, Psammophis leopardinus Bocage, 1887 (Serpentes, Colubridae), with the description of a new species from Zambia. Bull. nat. Hist. Mus. Lond (Zool.), 68(2): 75-81",
+      "url": "https://doi.org/10.1017/S0968047002000080"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

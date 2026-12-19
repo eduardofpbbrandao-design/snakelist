@@ -1,0 +1,69 @@
+{
+  "id": "tantilla-bairdi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Stuart, 1941",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Guatemala (Alta Verapaz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1524–1550 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stuart (1941): “Some new snakes from Guatemala” Occ. Pap. Mus. Zool., Univ. Michigan (No. 452): 1-7.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Two km NE Finca Chichén (10 straight line km S Cobán) on Chamelco trail, ca. 1550 m elevation, Depto. Alta Verapaz, Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla bairdi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=bairdi"
+    },
+    "desc": {
+      "title": "Stuart,L.C. 1941. Some new snakes from Guatemala. Occ. Pap. Mus. Zool., Univ. Michigan (No. 452): 1-7",
+      "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/56891/OP452.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

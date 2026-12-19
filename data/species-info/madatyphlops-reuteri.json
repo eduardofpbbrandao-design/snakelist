@@ -1,0 +1,75 @@
+{
+  "id": "madatyphlops-reuteri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boettger, 1881)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar (Nosy Bé = Nossi Be, endemic).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Rainforest areas of low and mid-altitude.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boettger, 1881) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *reuteri* honours C. Reuter who collected the holotype on Nossi-Be, Madagascar, and gave it to Dr. H. Lenz, who forwarded it Boettger.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops reuteri*",
+      "*Typhlops lenzi*",
+      "*Lemuriatyphlops reuteri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Madatyphlops reuteri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Madatyphlops&species=reuteri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

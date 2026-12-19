@@ -1,0 +1,83 @@
+{
+  "id": "myriopholis-albiventer",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hallermann & Rödel, 1995)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Ivory Coast (southeastern edge of the Comoe National Park), Guinea (Conakry), southern Mali (TRAPE & MANÉ 2006), Burkina Faso.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hallermann & Rödel (1995): “A new species of Leptotyphlops (Serpentes: Leptotyphlopidae) of the longicaudus-group from West Africa” Stuttgarter Beitr. Naturk. Ser. A. (Biol.) 532: 1-8.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hallermann & Rödel, 1995) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ivory Coast, Comoe National Park, 8°45'N, 3°47'W.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *albiventer* comes from Latin “albus, -a, -um” = white and Latin “venter” = belly or stomach.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops albiventer*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myriopholis albiventer",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myriopholis&species=albiventer"
+    },
+    "desc": {
+      "title": "Hallermann, J. & M. O. Roedel 1995. A new species of Leptotyphlops (Serpentes: Leptotyphlopidae) of the longicaudus-group from West Africa. Stuttgarter Beitr. Naturk. Ser. A. (Biol.) 532: 1-8.",
+      "url": "http://www.biodiversitylibrary.org/item/104210"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

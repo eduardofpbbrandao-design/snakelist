@@ -1,0 +1,58 @@
+{
+  "id": "mimophis-mahfalensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Grandidier, 1867)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "S/central Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Grandidier, 1867) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Psammophis mahfalensis*",
+      "*Mimophis mahafalensis*",
+      "*Mimophis mahfalensis madagascariensis*",
+      "*Mimophis madagascariensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mimophis mahfalensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mimophis&species=mahfalensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

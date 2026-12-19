@@ -1,0 +1,65 @@
+{
+  "id": "echis-khosatzkii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cherlin, 1990",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Yemen, Oman.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Arábie, Chadramaut.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *khosatzkii* honours Cherlin’s teacher L. I. Chozackova (Leningrad University), to whom he owes the fact that he became a biologist (from the Czech translation by Tomáš Mazuch & Jiří Hejduk).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Echis khosatskii*",
+      "*Echis kozatskyi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Echis khosatzkii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Echis&species=khosatzkii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

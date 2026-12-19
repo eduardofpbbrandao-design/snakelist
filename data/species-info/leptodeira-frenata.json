@@ -1,0 +1,82 @@
+{
+  "id": "leptodeira-frenata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cope, 1886)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Oaxaca, Veracruz, Tabasco, Chiapas, Yucatan), Guatemala, Belize;.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 150–450 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cope, 1886) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tuxpeña, Campeche, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Sibon frenatum*",
+      "*Leptodeira frenatum*",
+      "*Leptodeira yucatanensis*",
+      "*Leptodeira frenata frenata*",
+      "*Leptodeira frenata malleisi*",
+      "*Leptodeira yucatanensis malleisi*",
+      "*Leptodeira frenata yucatanensis*",
+      "*Leptodira annulata var*",
+      "*Sibon annulatum yucatanensis*",
+      "*Leptodeira septentrionalis yucatanensis*",
+      "*Leptodeira yucatanensis yucatanensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptodeira frenata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptodeira&species=frenata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

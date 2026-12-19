@@ -1,0 +1,60 @@
+{
+  "id": "stoliczkia-vanhnuailianai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Lalronunga et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Mizoram).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Lalronunga et al. (2021): “A new species of Stoliczkia Jerdon, 1870 (Serpentes: Xenodermidae) from Mizoram, India” Zootaxa 4996 (3): 555-568.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tuinghaleng river near its confluence with Tuirivang river at the vicinity of Phulpui village, Aizawl District, Mizoram, India (23.573°N, 92.756°E, 235 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *vanhnuailianai* honours Vanhnuailiana, a famous Mizo chief and warrior of the Lushai Hills (in present day Mizoram state in India) in the mid 1800s. For nomenclatural purposes, the species epithet is considered a noun in apposition.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Stoliczkia vanhnuailianai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Stoliczkia&species=vanhnuailianai"
+    },
+    "desc": {
+      "title": "LALRONUNGA, S., LALHMANGAIHA, K., ZOSANGLIANA, I., LALHMINGLIANI, E., GOWER, D. J., DAS, A., & DEEPAK, V. 2021. A new species of Stoliczkia Jerdon, 1870 (Serpentes: Xenodermidae) from Mizoram, India. Zootaxa 4996 (3): 555-568",
+      "url": "https://doi.org/10.11646/zootaxa.4996.3.9"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

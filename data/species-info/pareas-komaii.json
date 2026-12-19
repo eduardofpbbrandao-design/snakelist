@@ -1,0 +1,59 @@
+{
+  "id": "pareas-komaii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Maki, 1931)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Taiwan, niger (synonym): China (Yunnan); Type locality: Yunnanfu (= Kunming Shi), Yunnan Prov., China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Maki, 1931) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Arisan (= Alishan, Jiayi, south-western Taiwan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amblycephalus komaii*",
+      "*Amblycephalus kuangtungensis*",
+      "*Amblycephalus monticola niger*",
+      "*Pareas (Eberhardtia) komaii*",
+      "*Pareas yunnanensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas komaii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=komaii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

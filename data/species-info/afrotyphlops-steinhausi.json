@@ -1,0 +1,67 @@
+{
+  "id": "afrotyphlops-steinhausi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Werner, 1909)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Nigeria, southern Cameroon, southeastern Central African Republic, northern Democratic Republic of the Congo (Zaire), Congo (Brazzaville).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Werner, 1909) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *steinhausi* honours Dr. Carl Otto Steinhaus (1870-1919), an expert on marine worms, who was an assistant at Naturhistorisches Museum zu Hamburg (1887), where the holotype resided when Werner described it and where Steinhaus was fully employed from 1900.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops steinhausi*",
+      "*Typhlops batesii*",
+      "*Typhlops intermedius*",
+      "*Typhlops steinhousi*",
+      "*Rhinotyphlops steinhausi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Afrotyphlops steinhausi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Afrotyphlops&species=steinhausi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

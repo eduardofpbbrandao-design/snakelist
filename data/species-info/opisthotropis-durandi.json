@@ -1,0 +1,86 @@
+{
+  "id": "opisthotropis-durandi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Teynié et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Laos (Louangphabang, Bokeo), Vietnam, possibly neighboring Thailand.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Teynié et al. (2014): “A new species of the genus Opisthotropis Günther, 1872 from northern Laos (Squamata: Natricidae)” Zootaxa 3774 (2): 165–182.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from vicinity of Muang Ngoi (20°42'10\"N, 102°41'21\"E), Ngoi District, Louangphabang Province, Lao People’s Democratic Republic (Laos), elevation about 370 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 88 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "opisthotropis-spenceri",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis durandi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=durandi"
+    },
+    "desc": {
+      "title": "TEYNIÉ, ALEXANDRE; ANNE LOTTIER, PATRICK DAVID, TRUONG QUANG NGUYEN & GERNOT VOGEL 2014. A new species of the genus Opisthotropis Günther, 1872 from northern Laos (Squamata: Natricidae). Zootaxa 3774 (2): 165–182",
+      "url": "http://biotaxa.org/Zootaxa/article/view/zootaxa.3774.2.4"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "similar",
+    "type"
+  ]
+}

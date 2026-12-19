@@ -1,0 +1,59 @@
+{
+  "id": "hemibungarus-mcclungi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Taylor, 1922",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Polillo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Polillo Id, Philippines.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Calliophis calligaster mcclungi*",
+      "*Hemibungarus calligaster mcclungi*",
+      "*Hemibungarus calligaster macclungi*",
+      "*Hemibungarus macclungi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hemibungarus mcclungi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hemibungarus&species=mcclungi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

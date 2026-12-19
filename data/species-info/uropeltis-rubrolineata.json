@@ -1,0 +1,72 @@
+{
+  "id": "uropeltis-rubrolineata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1875)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Western Ghats south of the Palghat Gap; Anaimalai and Travancore hills, Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1875) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Anamallays, Tinnevellys.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rubrolineata* comes from Latin rubrum, red, ruddy, painted red and Latin lineata, lined, for the bright red in life) stripe along each side of the body and tail.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Silybura rubrolineata*",
+      "*Uropeltis rubrolineatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Uropeltis rubrolineata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Uropeltis&species=rubrolineata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

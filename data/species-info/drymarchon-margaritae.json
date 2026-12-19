@@ -1,0 +1,65 @@
+{
+  "id": "drymarchon-margaritae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Roze, 1959",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Margarita Islands, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 1300 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Near San Francisco de Macanao, Isla Margarita, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *margaritae* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Drymarchon corais margaritae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Drymarchon margaritae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Drymarchon&species=margaritae"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

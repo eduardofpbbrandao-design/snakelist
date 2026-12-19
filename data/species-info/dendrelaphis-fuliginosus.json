@@ -1,0 +1,70 @@
+{
+  "id": "dendrelaphis-fuliginosus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Griffin, 1909",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Mindoro, Negros, Panay and Masbate).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Griffin (1909): “Two new species of snakes found in the Philippine islands” Philippine Journal of Science A4: 55–56.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fuliginosus* comes from the Latin adjective “fuliginosus” meaning brown or dark brown colouration.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrelaphis fuliginosus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrelaphis&species=fuliginosus"
+    },
+    "desc": {
+      "title": "Griffin, L.E. 1909. Two new species of snakes found in the Philippine islands. Philippine Journal of Science A4: 55–56",
+      "url": "http://biodiversitylibrary.org/page/34880273"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

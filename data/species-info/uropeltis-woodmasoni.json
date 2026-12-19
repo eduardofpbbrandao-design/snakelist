@@ -1,0 +1,68 @@
+{
+  "id": "uropeltis-woodmasoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Theobald, 1876)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Anamalai and Palni Hills, Travancore, Tinnevelly, Nilgiris, Kerala, Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Theobald, 1876) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *woodmasoni* honours Dr. James Wood-Mason (1846-1893), a lepidopterist and specialist in marine animals who worked for the Indian Museum (1877).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Silybura wood*",
+      "*Silybura melanogaster*",
+      "*Silybura nigra*",
+      "*Uropeltis wood*",
+      "*Uropeltis ruhunae*",
+      "*Uropeltis melanogaster*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Uropeltis woodmasoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Uropeltis&species=woodmasoni"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

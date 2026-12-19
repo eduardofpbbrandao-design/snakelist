@@ -1,0 +1,103 @@
+{
+  "id": "hebius-venningi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wall, 1910)",
+  "facts": {
+    "diet": {
+      "text": "Tadpoles and frogs",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Nagaland, Mizoram, Arunachal Pradesh, Manipur, Nagaland), northern Myanmar (= Burma; Chin state), China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Tadpoles and frogs.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wall, 1910) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Haka Chin Hills, Burma.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *venningi* honours Brigadier Francis Esmond Wingate Venning (1882-1970) who served in the Indian army (1902-1933) and was an ornithologist and zoologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 155–172 ventrals; 115–129 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus venningi*",
+      "*Natrix venningi*",
+      "*Natrix venningi venningi*",
+      "*Amphiesma venningi*",
+      "*Paranatrix venningi*",
+      "*Amphiesma venningi venningi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius venningi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=venningi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "diet",
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "psammophis-afroccidentalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Trape et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mauritania (northernmost record: Tidra island 19°44’N, 16°24’W), Senegal, Gambia, Guinea Bissau, Guinea, Mali (northenmost record: Tinjemban 16°44’N, 02°50’W and along the Niger River), Ivory Coast, Burkina Faso, Ghana, Togo, Benin, Niger (northernmost record: Azzel 17°03’N, 08°03’E), Nigeria and Chad (Mao). Possibly a relict population in southern Algeria (ZFMK 29365 from 200 km north of Tamanrasset, a damaged specimen previously assigned to P. rukwae by Böhme 1986 and to P. sibilans by Hughes 2012).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Trape et al. (2019): “On the Psammophis sibilans group (Serpentes, Lamprophiidae, Psammophiinae) north of 12°S, with the description of a new species from West Africa” Bonn zoological Bulletin 68 (1): 61–91.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dakar Hann, Senegal (14°43’N, 17°26’W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *afroccidentalis* comes from the contraction of Africa and occidentalis, Latin for western, referring to the region of Africa where this species is distributed.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 96–120 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Psammophis sibilans*",
+      "*Psammophis trinasalis*",
+      "*Psammophis sibilans sibilans*",
+      "*Psammophis phillipsii*",
+      "*Psammophis rukwae*",
+      "*Psammophis cf*",
+      "*Psammophis sudanensis*",
+      "*Psammophis aff*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis afroccidentalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=afroccidentalis"
+    },
+    "desc": {
+      "title": "Trape, Jean-François; Pierre-André Crochet, Donald G. Broadley, Patricia Sourouille, Youssouph Mané, Marius Burger, Wolfgang Böhme, Mostafa Saleh, Anna Karan, Benedetto Lanza & Oleg Mediannikov 2019. On the Psammophis sibilans group (Serpentes, Lamprophiidae, Psammophiinae) north of 12°S, with the description of a new species from West Africa. Bonn zoological Bulletin 68 (1): 61–91",
+      "url": "https://www.zoologicalbulletin.de/BzB_Volumes/Volume_68_1/061_trape_et_al_20190613.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

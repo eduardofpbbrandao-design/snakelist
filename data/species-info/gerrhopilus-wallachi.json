@@ -1,0 +1,40 @@
+{
+  "id": "gerrhopilus-wallachi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kraus, 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Oro Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Afore, 9.14 S, 148.39 E, 760 m a.s.l, Oro Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gerrhopilus wallachi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gerrhopilus&species=wallachi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "trimetopon-simile",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Dunn, 1930",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Costa Rica.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dunn (1930): “New snakes from Costa Rica and Panamá” Occ. Pap. Boston Soc. Nat. Hist. 5: 329-332.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Reventazon, Costa Rica.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *simile* comes from Latin simile, like, similar, resembling.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimetopon simile",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimetopon&species=simile"
+    },
+    "desc": {
+      "title": "Dunn, E. R. 1930. New snakes from Costa Rica and Panamá. Occ. Pap. Boston Soc. Nat. Hist. 5: 329-332."
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

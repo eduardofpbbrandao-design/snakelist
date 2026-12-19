@@ -1,0 +1,98 @@
+{
+  "id": "mintonophis-pakistanicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Mertens, 1959)",
+  "facts": {
+    "diet": {
+      "text": "Fish, frogs, crustaceans",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Pakistan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Fish, frogs, crustaceans.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 708 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Mertens, 1959) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Jati, unteres Indus-Gebiet, Sind, West-Pakistan.\". .",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pakistanicus* comes from its distribution in Pakistan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Enhydris pakistanica*",
+      "*Enhydrus pakistanica*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mintonophis pakistanicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mintonophis&species=pakistanicus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "diet",
+    "naming",
+    "size",
+    "type"
+  ]
+}

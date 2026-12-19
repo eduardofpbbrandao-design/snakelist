@@ -1,0 +1,51 @@
+{
+  "id": "poecilopholis-cameronensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1903",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cameroon, Equatorial Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1903): “Descriptions of new snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (7) 12: 350-354.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Efulen, S. Cameroon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Poecilopholis cameronensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Poecilopholis&species=cameronensis"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1903. Descriptions of new snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (7) 12: 350-354",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "liopholidophis-baderi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Glaw et al., 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "CE Madagascar (Andasibe).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Hotel Feon'ny Ala (18° 56.845'S, 48° 25.078'E, ca. 940 m a. s. l.), at ca. 2.5 km distance from the village of Andasibe, central eastern Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liopholidophis baderi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liopholidophis&species=baderi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

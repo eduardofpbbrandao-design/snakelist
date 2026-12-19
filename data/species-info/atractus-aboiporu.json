@@ -1,0 +1,61 @@
+{
+  "id": "atractus-aboiporu",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Melo-Sampaio et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Amap\u0019a).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Melo-Sampaio et al. (2019): “Systematic review of Atractus schach (Serpentes: Dipsadidae) species complex from the Guiana Shield with description of three new species” Systematics and Biodiversity, 17:3, 207-229, DOI: 10.1080/14772000.2019.1611674.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Serra do Navio, Amap\u0019a, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 133–135 ventrals in females; 15–16 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus aboiporu",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=aboiporu"
+    },
+    "desc": {
+      "title": "Melo-Sampaio, Paulo Roberto; Paulo Passos, Antoine Fouquet, Ana Lucia Da Costa Prudente & Omar Torres-Carvajal 2019. Systematic review of Atractus schach (Serpentes: Dipsadidae) species complex from the Guiana Shield with description of three new species. Systematics and Biodiversity, 17:3, 207-229, DOI: 10.1080/14772000.2019.1611674",
+      "url": "https://doi.org/10.1080/14772000.2019.1611674"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

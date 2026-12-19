@@ -1,0 +1,65 @@
+{
+  "id": "dendrophidion-boshelli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Dunn, 1944",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Volcanes, Municipio de Caparrapi, Cundinamarca, Colombia, elevation 250 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *boshelli* honours Dr. Jorge Boshell-Manrique, a physician and epidemiologist who became Director of the Instituto Samper Martinez.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrophidion boshelli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrophidion&species=boshelli"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

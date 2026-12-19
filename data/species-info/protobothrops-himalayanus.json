@@ -1,0 +1,94 @@
+{
+  "id": "protobothrops-himalayanus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pan et al., 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (southern Tibet), Nepal, Bhutan, India (Sikkim).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pan et al. (2013): “A New Species of the Genus Protobothrops (Squamata: Viperidae) from Southern Tibet, China and Sikkim, India” Asian Herpetological Research 4 (2): 109–115.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Jilong Valley, Jilong County, southern Tibet, China (85.35360° E, 28.37996° N; elevation 2708 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 1510 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Protobothrops jerdoni*",
+      "*Protobothrops sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Protobothrops himalayanus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Protobothrops&species=himalayanus"
+    },
+    "desc": {
+      "title": "PAN, Hujun; Basundhara CHETTRI, Daode YANG, Ke JIANG, Kai WANG, Liang ZHANG and Gernot VOGEL 2013. A New Species of the Genus Protobothrops (Squamata: Viperidae) from Southern Tibet, China and Sikkim, India. Asian Herpetological Research 4 (2): 109–115",
+      "url": "https://www.academia.edu/3877565/A_New_Species_of_the_Genus_Protobothrops_Squamata_Viperidae_from_Southern_Tibet_China_and_Sikkim_India?auto=view&amp;campaign=weekly_digest"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "size",
+    "type"
+  ]
+}

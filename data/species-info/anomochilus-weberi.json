@@ -1,0 +1,68 @@
+{
+  "id": "anomochilus-weberi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Lidth de Jeude, 1890)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Sumatra, Borneo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Lidth de Jeude, 1890) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *weberi* honours Dr. Max Wilhelm Carl Weber van Bosse (1852-1937), a German-Dutch physician and zoologist who was Director, Zoological Museum, Artis Amsterdam, from 1883 when he became a Dutch citizen.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Anomalochilus weberi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Anomochilus weberi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Anomochilus&species=weberi"
+    },
+    "wp": {
+      "title": "Anomochilus weberi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anomochilus_weberi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "hydrodynastes-gigas",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Duméril et al., 1854)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "French Guiana (along the coast), Suriname, southern Brazil (Amazonas, Para, Amapa, Marajo Island, Rio Grande do Sul, Rio Grande do Norte, Paraná, Rondonia, Goias, Distrito Federal, Maranhão, Mato Grosso, Mato Grosso do Sul, Paraíba, Piauí, São Paulo, Tocantins, Minas Gerais), eastern Bolivia (Beni), Paraguay, northern Argentina (Misiones, Corrientes, Entre Rios, Santa Fe, Chaco, Formosa), southern Venezuela (VertNET TCWC 83027), Guyana (VertNET RBINS 528471), Peru (uncertain).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Duméril et al., 1854) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Corrientes, Argentina.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gigas* comes from the giant “Gigas” in Greek mythology, the child of Uranus and Gaea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Xenodon gigas*",
+      "*Lejosophis gigas*",
+      "*Cyclagras gigas*",
+      "*Cyclagigas gigas*",
+      "*Hydrodynastes melanogigas*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrodynastes gigas",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrodynastes&species=gigas"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "bothrops-sazimai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Barbo et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Espírito Santo: Ilha dos Franceses).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Lizards (Gymnodactylus darwinii and Hemidactylus mabouia, n = 14), centipedes Scolopendromorpha (n = 6), and a conspecific snake (n = 1).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ilha dos Franceses (20°55'36\"S, 40°45'15\"W), municipality of Itapemirim, Itaoca beach, state of Espírito Santo, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 198–214 ventrals in females; 54–65 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrops sazimai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=sazimai"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "diet",
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

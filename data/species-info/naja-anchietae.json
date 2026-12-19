@@ -1,0 +1,69 @@
+{
+  "id": "naja-anchietae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bocage, 1879",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Angola, western Zambia, northern Namibia, northern Botswana, northwestern Zimbabwe, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Caconda, Angola.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *anchietae* honours José de Anchieta (9 Oct 1832 -14 Sep 1897), Portugese explorer of Africa.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Naja haje*",
+      "*Naia anchietae*",
+      "*Naja haje anchietae*",
+      "*Naja annulifera anchietae*",
+      "*Naja (Uraeus) anchietae*",
+      "*Uraeus anchietae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Naja anchietae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=anchietae"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

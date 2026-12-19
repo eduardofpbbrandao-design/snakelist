@@ -1,0 +1,70 @@
+{
+  "id": "calamaria-concolor",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Orlov et al., 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Thua Thien – Hue Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Tropical rain forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Orlov et al. (2010): “A new species of the genus Calamaria (Squamata: Ophidia: Colubridae) from Thua Thien-Hue Province, Vietnam” Russ. J. Herpetol. 17 (3):.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bach Ma Peak, Bach Ma National Park, on the Eco-tourist trail, Thua Thien – Hue Province, Vietnam (16°11’16.7’’ N 107°50’36.1’’ E; elevation 1400 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria concolor",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=concolor"
+    },
+    "desc": {
+      "title": "Orlov, Nikolai L.; Truong Quang Nguyen, Tao Thien Nguyen, Natalia B. Ananjeva, and Cuc Thu Ho 2010. A new species of the genus Calamaria (Squamata: Ophidia: Colubridae) from Thua Thien-Hue Province, Vietnam. Russ. J. Herpetol. 17 (3):",
+      "url": "http://rjh.folium.ru/index.php/rjh/issue/view/8/showToc"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

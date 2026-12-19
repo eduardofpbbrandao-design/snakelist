@@ -1,0 +1,75 @@
+{
+  "id": "adelphicos-veraepacis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Stuart, 1941",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stuart (1941): “Some new snakes from Guatemala” Occ. Pap. Mus. Zool., Univ. Michigan (No. 452): 1-7.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cloud forest above Finca Samac, 7 km west of Coban, Alta Verapaz, Guatemala, elevation about 1500 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *veraepacis* comes from its type locality (although Stuart originally wanted to name the species after the President of Guatemala, General Jorge Ubico, who, however, in “his characteristic modesty”, refused and suggested to name it after its locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 372 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Adelphicos veraepacis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Adelphicos&species=veraepacis"
+    },
+    "desc": {
+      "title": "Stuart,L.C. 1941. Some new snakes from Guatemala. Occ. Pap. Mus. Zool., Univ. Michigan (No. 452): 1-7",
+      "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/56891/OP452.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "naming",
+    "size",
+    "type"
+  ]
+}

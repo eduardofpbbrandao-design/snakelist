@@ -1,0 +1,71 @@
+{
+  "id": "eirenis-aurolineatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Venzmer, 1919)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Turkey.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Venzmer, 1919) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bolkar Dagi, Km 75 along the Taurus Rd. Bozanti-tarsus (S Turkey).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *aurolineatus* comes from the Latin adjective aureus = \"golden\" and Latin linea = line, stripe, for the golden yellow zones between the dark pattern on the head and neck, especially in juveniles.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Contia collaris var*",
+      "*Eirenis (Eirenis) aurolineatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eirenis aurolineatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eirenis&species=aurolineatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

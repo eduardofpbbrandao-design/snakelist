@@ -1,0 +1,80 @@
+{
+  "id": "trimeresurus-gunaleni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Vogel et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Sumatra).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Vogel et al. (2014): “On Trimeresurus sumatranus (Raffles, 1822), with the designation of a neotype and the description of a new species of pitviper from Sumatra (Squamata: Viperidae: Crotalinae)” Amphibian & Reptile Conservation 8 (2): 1–29.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mt. Sibayak, ca. 1,500–2,200 m elevation, west of Brastagi (Berastagi), Karo Regency (Kabupaten Karo), Sumatera Utara Province, Sumatra, Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 162–179 ventrals; 58–72 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus sumatranus*",
+      "*Trimeresurus (Parias) gunaleni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus gunaleni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=gunaleni"
+    },
+    "desc": {
+      "title": "Vogel G, David P, Sidik I. 2014. On Trimeresurus sumatranus (Raffles, 1822), with the designation of a neotype and the description of a new species of pitviper from Sumatra (Squamata: Viperidae: Crotalinae). Amphibian & Reptile Conservation 8 (2): 1–29",
+      "url": "http://amphibian-reptile-conservation.org/pdfs/Volume/Vol_8_no_2/ARC_8_2_[General_Section]_1-29_e80_high_res.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

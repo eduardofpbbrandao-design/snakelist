@@ -1,0 +1,77 @@
+{
+  "id": "omoadiphas-texiguatensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "McCranie & Castañeda, 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Honduras (Cordillera Nombre de Dios).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "McCranie & Castañeda (2004): “A new species of snake of the genus Omoadiphas (Reptilia: Squamata: Colubridae) from the Cordillera Nombre de Dios in northern Honduras” Proc. Biol. Soc. Washington 117 (3):311-316.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 2.5 km airline NNE of La Fortuna, Cerro Texiguat Wildlife refuge, Departamento de Yoro, Honduras (15°25’ 49’’N, 87° 18’ 32’’ W, 1690 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *texiguatensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17 rows; 24–35 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Omoadiphas texiguatensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Omoadiphas&species=texiguatensis"
+    },
+    "desc": {
+      "title": "McCranie, J.R.; Castaneda, F.E. 2004. A new species of snake of the genus Omoadiphas (Reptilia: Squamata: Colubridae) from the Cordillera Nombre de Dios in northern Honduras. Proc. Biol. Soc. Washington 117 (3):311-316.",
+      "url": "http://www.biodiversitylibrary.org/bibliography/3622"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

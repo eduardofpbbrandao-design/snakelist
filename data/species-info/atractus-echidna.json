@@ -1,0 +1,88 @@
+{
+  "id": "atractus-echidna",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Passos et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Nariño).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Rainforest near sea level.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Passos et al. (2009): “Pacific lowland snakes of the genus Atractus (Serpentes: Dipsadidae), with description of three new species” Zootaxa 2293: 1–34.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from estero San Antonio, Flor de la Briza, corregimiento Robles (01º42’N, 78º42’W, ca. 10 m), municipality of Tumaco, department of Nariño, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 201 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 127 ventrals in male; 36 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus echidna",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=echidna"
+    },
+    "desc": {
+      "title": "Passos, P.; Mueses-Cisneros, J.J.; Lynch, J.D. & Fernandes, R. 2009. Pacific lowland snakes of the genus Atractus (Serpentes: Dipsadidae), with description of three new species. Zootaxa 2293: 1–34",
+      "url": "https://www.academia.edu/12699892/"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "size",
+    "type"
+  ]
+}

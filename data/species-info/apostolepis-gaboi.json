@@ -1,0 +1,53 @@
+{
+  "id": "apostolepis-gaboi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Rodrigues, 1993",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Bahia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Brasil: Bahia: Oueimadas (10° 23' S, 42°30’ W).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Apostolepis gaboi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Apostolepis&species=gaboi"
+    },
+    "wp": {
+      "title": "Apostolepis gaboi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Apostolepis_gaboi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

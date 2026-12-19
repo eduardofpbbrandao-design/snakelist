@@ -1,0 +1,88 @@
+{
+  "id": "micrurus-diastema",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Duméril et al., 1854)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Mexico (Veracruz, Oaxaca, Yucatan, Chiapas, Puebla), Belize, Guatemala, Honduras ().",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 100–1680 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Duméril et al., 1854) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The lectotype, the specimen the name is based on, is a female.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *diastema* comes from Greek, diastema meaning a space or interval, apparently alluding to the long interspaces of red between the black bands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Elaps diastema*",
+      "*Elaps epistema*",
+      "*Elaps corallinus var*",
+      "*Elaps fulvius var*",
+      "*Micrurus diastema affinis*",
+      "*Elaps affinis*",
+      "*Micrurus affinis affinis*",
+      "*Micrurus diastema diastema*",
+      "*Micrurus diastema macdougalli*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus diastema",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=diastema"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

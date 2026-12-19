@@ -1,0 +1,67 @@
+{
+  "id": "bothrochilus-boa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schlegel, 1837)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Bismarck Archipelago, northeastern Papua New Guinea, Umboi, New Britain, Duke of York, Mioko, Gasmata, New Ireland, New Hannover, Tatau Islands, Nissan Atoll.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schlegel, 1837) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from New Ireland, Bismarck Archipelago.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tortrix boa*",
+      "*Nardoa boa*",
+      "*Nardoana boa*",
+      "*Liasis boa*",
+      "*Morelia boa*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrochilus boa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrochilus&species=boa"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

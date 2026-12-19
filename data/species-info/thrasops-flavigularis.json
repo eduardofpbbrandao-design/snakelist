@@ -1,0 +1,86 @@
+{
+  "id": "thrasops-flavigularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hallowell, 1852)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Nigeria, Gabon, Cameroon, eastern Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Equatorial Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hallowell (1852): “On a new genus and two new species of African serpents” Proc. Acad. Nat. Sci. Philadelphia 1852: 203-205.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hallowell, 1852) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *flavigularis* comes from its yellow throat (Latin “flavus = yellow, Latin “gula” = throat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 13–15 scale rows at midbody; 191–214 ventrals; 128–146 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dendrophis flavigularis*",
+      "*Hapsidophrys niger*",
+      "*Thrasops pustulatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Thrasops flavigularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thrasops&species=flavigularis"
+    },
+    "desc": {
+      "title": "Hallowell,E. 1852. On a new genus and two new species of African serpents. Proc. Acad. Nat. Sci. Philadelphia 1852: 203-205",
+      "url": "https://www.biodiversitylibrary.org/page/1779739"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "calamaria-gracillima",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1872)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Malaysia (Borneo: Sarawak).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only known from the type locality.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1872) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlocalamus gracillima*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria gracillima",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=gracillima"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution"
+  ]
+}

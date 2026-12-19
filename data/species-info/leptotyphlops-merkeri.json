@@ -1,0 +1,85 @@
+{
+  "id": "leptotyphlops-merkeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Werner, 1909)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "SC-Kenya, eastern Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Werner, 1909) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Moschi, base of Mt. Kilimanjaro, Tanzania (03°12’S, 37°22’E, 810 m). Elevation: 0-1500 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *merkeri* honours the collector of the type, H. Merker.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Glauconia merkeri*",
+      "*Glauconia conjuncta*",
+      "*Stenostoma conjuncta*",
+      "*Glauconia scutifrons*",
+      "*Glauconia signata*",
+      "*Glauconia distanti*",
+      "*Glauconia emini*",
+      "*Leptotyphlops distanti*",
+      "*Leptotyphlops conjuncta*",
+      "*Leptotyphlops conjuncta conjuncta*",
+      "*Leptotyphlops scutifrons merkeri*",
+      "*Leptotyphlops conjunctus conjunctus*",
+      "*Leptotyphlops emini emini*",
+      "*Leptotyphlops signatus*",
+      "*Leptotyphlops scutifrons*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptotyphlops merkeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptotyphlops&species=merkeri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

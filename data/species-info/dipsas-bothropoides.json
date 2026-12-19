@@ -1,0 +1,61 @@
+{
+  "id": "dipsas-bothropoides",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Mebert et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Minas Gerais, probably Bahia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Mebert et al. (2020): “A new species of snail-eating snake, Dipsas Cope, 1860 (Serpentes: Colubridae: Dipsadinae), from the Atlantic Forest of Brazil” South American Journal of Herpetology 17 (1): 43–62.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bothropoides* comes from the Latinized form of “bothros” derived from the Greek (ßóθρς), referring to the facial pit, and also referring to the genus Bothrops, the species-rich terrestrial Neotropical pitvipers.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 183 ventrals in female; 100 subcaudals in female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsas bothropoides",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=bothropoides"
+    },
+    "desc": {
+      "title": "Mebert K., Passos P., Fernandes D.S., Entiauspe-Neto O.M., Alvez F.Q., Machado A.S., Lopes R.T. 2020. A new species of snail-eating snake, Dipsas Cope, 1860 (Serpentes: Colubridae: Dipsadinae), from the Atlantic Forest of Brazil. South American Journal of Herpetology 17 (1): 43–62",
+      "url": "http://doi.org/10.2994/SAJH-D-17-00112.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

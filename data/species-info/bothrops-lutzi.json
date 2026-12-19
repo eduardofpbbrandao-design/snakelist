@@ -1,0 +1,76 @@
+{
+  "id": "bothrops-lutzi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Miranda-Ribeiro, 1915)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (northern Minas Gerais, western Bahia, eastern Goiás and Tocantins, Piauí, western Pernambuco, Ceará, isolated populations in eastern Bahia and possibly São Paulo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Miranda-Ribeiro, 1915) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Santa Maria, Rio Corrente (present Santa Maria da Vitória): Bahia: Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lutzi* honours the collector of the types, Adolpho Lutz (Rio São Francisco Expedition, 1912). See obituary and bibliography in Anonymous (1956).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lachesis lutzi*",
+      "*Bothrops iglesiasi*",
+      "*Bothrops neuwiedi bahiensis*",
+      "*Bothrops neuwiedi piauhyensis*",
+      "*Bothrops neuwiedi lutzi*",
+      "*Bothropoides lutzi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrops lutzi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=lutzi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

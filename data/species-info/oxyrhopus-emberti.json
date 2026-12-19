@@ -1,0 +1,86 @@
+{
+  "id": "oxyrhopus-emberti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gonzales et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Bolivia (Santa Cruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gonzales et al. (2020): “A new species of Oxyrhopus Wagler, 1830 (Serpentes: Dipsadidae) from the Bolivian Andes” An Acad Bras Cienc 92 (Suppl. 2): e20191428.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Santa Rosa de Lima (17,87° W,64,25° S), Provincia Florida, Departamento Santa Cruz, Bolivia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *emberti* honours German herpetologist Dirk Embert, who has provided extensive contributions to the Bolivian Herpetology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 1277 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 197–209 ventrals in females; 66–74 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oxyrhopus emberti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oxyrhopus&species=emberti"
+    },
+    "desc": {
+      "title": "Gonzales, L., Reichle, S., & Entiauspe-Neto, OM 2020. A new species of Oxyrhopus Wagler, 1830 (Serpentes: Dipsadidae) from the Bolivian Andes. An Acad Bras Cienc 92 (Suppl. 2): e20191428",
+      "url": "https://www.researchgate.net/publication/344418801_A_new_species_of_Oxyrhopus_Wagler_1830_Serpentes_Dipsadidae_from_the_Bolivian_Andes"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

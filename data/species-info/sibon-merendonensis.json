@@ -1,0 +1,76 @@
+{
+  "id": "sibon-merendonensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Rovito et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Rovito et al. (2012): “A new species of Sibon (Squamata: Colubridae) from the mountains of eastern Guatemala” Zootaxa 3266: 62–68.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Finca la Bendición, 4.0 km SE (by road) of soccer field at junction with road to Pinalito, then 7.6 km E (by road) of La Trementina, 14.93042°N, 89.4167°W (WGS84 Datum), 1364 m elevation, Departamento Zacapa, Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibon merendonensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibon&species=merendonensis"
+    },
+    "desc": {
+      "title": "ROVITO, SEAN M.; THEODORE J. PAPENFUSS 2012. A new species of Sibon (Squamata: Colubridae) from the mountains of eastern Guatemala. Zootaxa 3266: 62–68",
+      "url": "http://www.mapress.com/zootaxa/2012/f/z03266p068f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "type"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "saphenophis-antioquiensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Dunn, 1943)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 678 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dunn (1943): “Notes on Colombian herpetology I: A new snake of the genus Rhadinaea” Caldasia 2: 307-308.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Dunn, 1943) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from San Pedro, Antioquia, Colombia, elevation 2560 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *antioquiensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhadinaea antioquiensis*",
+      "*Lygophis antioquiensis*",
+      "*Saphenophis antioquensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Saphenophis antioquiensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Saphenophis&species=antioquiensis"
+    },
+    "desc": {
+      "title": "Dunn, E.R. 1943. Notes on Colombian herpetology I: A new snake of the genus Rhadinaea. Caldasia 2: 307-308",
+      "url": "https://www.jstor.org/journal/caldasia"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "naming",
+    "size",
+    "type"
+  ]
+}

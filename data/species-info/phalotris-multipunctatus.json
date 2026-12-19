@@ -1,0 +1,65 @@
+{
+  "id": "phalotris-multipunctatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Puorto & Ferrarezzi, 1993",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Brazil (Sao Paulo and Mato Grosso do Sul), Paraguay.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 380 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Brasil: Estado de São Paulo: município de Brotas (22 17S, 48 07W): Fazenda Elba.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *multipunctatus* comes from Latin multi-, much, many + Latin puncatatus, pointed; dotted/spottted.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Phalotris multipunctatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Phalotris&species=multipunctatus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

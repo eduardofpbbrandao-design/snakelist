@@ -1,0 +1,75 @@
+{
+  "id": "suta-ordensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Storr, 1984)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Northern Territory?, Western Australia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Storr (1984): “Revision of Denisonia suta (Serpentes: Elapidae) and the description of a new species closely related to it” Rec. West. Austr. Mus. 11 (3): 249-257.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Storr, 1984) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Argyle Downs, W.A, in 16˚17'S, 128˚47'E.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Denisonia ordensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Suta ordensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Suta&species=ordensis"
+    },
+    "desc": {
+      "title": "Storr G M 1984. Revision of Denisonia suta (Serpentes: Elapidae) and the description of a new species closely related to it. Rec. West. Austr. Mus. 11 (3): 249-257",
+      "url": "http://www.museum.wa.gov.au/research/records-supplements/#records"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

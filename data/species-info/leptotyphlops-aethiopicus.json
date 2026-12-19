@@ -1,0 +1,59 @@
+{
+  "id": "leptotyphlops-aethiopicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley & Wallach, 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ethiopia (Harerge Region), 1900-2000 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Harrar, Harerge Region, Ethiopia (09°18’N, 42°08’E, elevation ca. 2000 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Glauconia emini*",
+      "*Leptotyphlops emini*",
+      "*Leptotyphlops emini emini*",
+      "*Leptotyphlops nigricans*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptotyphlops aethiopicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptotyphlops&species=aethiopicus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

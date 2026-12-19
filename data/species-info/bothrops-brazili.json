@@ -1,0 +1,68 @@
+{
+  "id": "bothrops-brazili",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hoge, 1954",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Pará, Amazonas, Rondonia, northern Mato Grosso), eastern Ecuador, NE/eastern Peru.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hoge (1954): “A new Bothrops from Brazil - Bothrops brazili, sp” nov. Mem. Inst. Butantan 25: 15-21.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tomé Assú, Rio Acará-Mirim, Estado Pará, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *brazili* honours Dr. Vital Brazil Mineiro da Campanha, founder and former director of the Instituto (Seroterápico) de Butantan, NOT the species’ distribution in Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrops brazili",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=brazili"
+    },
+    "desc": {
+      "title": "Hoge,A.R. 1954. A new Bothrops from Brazil - Bothrops brazili, sp. nov. Mem. Inst. Butantan 25: 15-21",
+      "url": "http://bibliotecadigital.butantan.gov.br/colecao/memorias-do-instituto-butantan"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

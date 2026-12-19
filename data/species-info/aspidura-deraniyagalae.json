@@ -1,0 +1,69 @@
+{
+  "id": "aspidura-deraniyagalae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gans & Fetcho, 1982",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 199 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kanawarella Group Estate (near Namunukula), at 1520 m, Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *deraniyagalae* honours Professor Paulus Edward Peiris Deraniyagala (1900-1976), a scientist and zoologist who was Director ofall National Museums, Ceylon (Sri Lanka) (1939-1963).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aspidura deraniyagalae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aspidura&species=deraniyagalae"
+    },
+    "wp": {
+      "title": "Aspidura deraniyagalae",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aspidura_deraniyagalae"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "naming",
+    "size",
+    "type"
+  ]
+}

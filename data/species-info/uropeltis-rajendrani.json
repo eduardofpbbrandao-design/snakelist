@@ -1,0 +1,75 @@
+{
+  "id": "uropeltis-rajendrani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ganesh & Achyuthan, 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ganesh & Achyuthan (2020): “A new species of shieldtail snake (Reptilia: Squamata: Uropeltidae) from Kolli Hill complex, southern Eastern Ghats, peninsular India” Journal of Threatened Taxa 12(4): 15436–15442.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bodhamalai Hills near Salem and Namakkal District border, overlooking Panamarathupatti Town (11.535 ̊N 78.221 ̊E; 1,070m), Tamil Nadu State, peninsular India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rajendrani* honours Dr. Maria Viswasam Rajendran (2 Nov 1916–6 Aug 1993), ‘MVR’ for short, for his exhaustive studies on shieldtail snakes in Tamil Nadu, next only to Richard Henry Beddome and Frank Wall.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Uropeltis cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Uropeltis rajendrani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Uropeltis&species=rajendrani"
+    },
+    "desc": {
+      "title": "Ganesh, S.R. & N.S. Achyuthan 2020. A new species of shieldtail snake (Reptilia: Squamata: Uropeltidae) from Kolli Hill complex, southern Eastern Ghats, peninsular India. Journal of Threatened Taxa 12(4): 15436–15442",
+      "url": "https://doi.org/10.11609/jott.5680.12.4.15436-15442"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

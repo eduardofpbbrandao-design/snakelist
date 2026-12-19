@@ -1,0 +1,79 @@
+{
+  "id": "achalinus-pingbianensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Li et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (southeastern Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only known from a single specimen.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Li et al. (2020): “A new species of the genus Achalinus (Squamata: Xenodermatidae) from southeastern Yunnan Province, China” Zootaxa 4860 (1): 116–128.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pingbianensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 23 rows; 164 ventrals; 56 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus pingbianensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=pingbianensis"
+    },
+    "desc": {
+      "title": "LI, KE; MIN YU, YA-YONG WU, LIN-HONG LIAO, KUI TANG, QIN LIU, PENG GUO 2020. A new species of the genus Achalinus (Squamata: Xenodermatidae) from southeastern Yunnan Province, China. Zootaxa 4860 (1): 116–128",
+      "url": "https://doi.org/10.11646/zootaxa.4860.1.6"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

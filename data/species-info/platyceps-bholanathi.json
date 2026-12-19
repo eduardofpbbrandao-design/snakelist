@@ -1,0 +1,86 @@
+{
+  "id": "platyceps-bholanathi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Sharma, 1976)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Andhra Pradesh, Karnataka, Tamil Nadu, Telangana).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Sharma, 1976) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Nagarjuna hills (16° 31’ N, 79‚ 14 E), Andhra Pradesh.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bholanathi* honours the collector of the type, Mr. Bhola Nath.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 201–212 ventrals; 105–121 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber bholanathi*",
+      "*Eremiophis bholanathi*",
+      "*Argyrogena bholanathi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps bholanathi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=bholanathi"
+    },
+    "desc": {
+      "title": "Sharma, Vivek; Jose Louies, Aditya Vattam 2013. A Contribution to Coluber bholanathi Sharma, 1976 (Serpentes: Colubridae). Russ. J. Herpetol. 20 (4): 259-263",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/issue/view/72/showToc"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

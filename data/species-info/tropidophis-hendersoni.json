@@ -1,0 +1,76 @@
+{
+  "id": "tropidophis-hendersoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hedges & Garrido, 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Cuba.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hedges & Garrido (2002): “A new snake of the genus Tropidophis (Tropidophiidae) from eastern Cuba” Journal of Herpetology 36 (2): 157-161.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Guarda la Vaca, Holguín Province, Cuba (21°07’35’’ N, 77° 49’ 55’’ W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hendersoni* honours Robert W. Henderson, curator of amphibans and reptiles, Milwaukee Public Museum.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Wellsboa (Tonysilvaboa) hendersoni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidophis hendersoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidophis&species=hendersoni"
+    },
+    "desc": {
+      "title": "Hedges, S. B. & O. H. Garrido 2002. A new snake of the genus Tropidophis (Tropidophiidae) from eastern Cuba. Journal of Herpetology 36 (2): 157-161",
+      "url": "http://www.bioone.org/loi/hpet"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

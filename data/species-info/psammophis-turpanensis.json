@@ -1,0 +1,87 @@
+{
+  "id": "psammophis-turpanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Chen et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Xinjiang: Turpan Basin).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Chen et al. (2021): “A new species of Psammophis (Serpentes: Psammophiidae) from the Turpan Basin in northwest China” Zootaxa 4974 (1): 116-134.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Near Aydingkol Lake (42.70894°N, 89.25705°E),Turpan Basin, Xinjiang Uygur Autonomous Region, China, elevation 151 meters below sea level).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *turpanensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 209 ventrals in female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Taphrometopon lineolatum*",
+      "*Psammophis lineolatus*",
+      "*Taphrometopon turpanensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis turpanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=turpanensis"
+    },
+    "desc": {
+      "title": "CHEN, M., LIU, J., CAI, B., LI, J., WU, N., & GUO, X. 2021. A new species of Psammophis (Serpentes: Psammophiidae) from the Turpan Basin in northwest China. Zootaxa 4974 (1): 116-134",
+      "url": "https://doi.org/10.11646/zootaxa.4974.1.4"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

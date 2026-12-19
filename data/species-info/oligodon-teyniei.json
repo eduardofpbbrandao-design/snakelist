@@ -1,0 +1,53 @@
+{
+  "id": "oligodon-teyniei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "David et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Laos (Champasak).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from immediate vicinity of Ban Kiatngong (or Ban Khiet Ngong; 14°46'15''N, 106°02'16''E; alt. 90–300 m a.s.l.), at the northern limit of Xepian National Protected Area (Xepian NPA), Pathomphon District, Champasak Province, Laos.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 150–159 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon teyniei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=teyniei"
+    },
+    "desc": {
+      "title": "David, Patrick; Sjon Hauser & Gernot Vogel 2022. A NEW SPECIES OF THE GENUS Oligodon FITZINGER, 1826 (REPTILIA: COLUBRIDAE) FROM SOUTHERN LAOS Taprobanica 11 (1): 12-24",
+      "url": "https://doi.org/10.47605/tapro.v11i1.273"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "oligodon-erythrogaster",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1907",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Nepal eastwards to Sikkim, India.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1907): “Description of a New Snake from Nepal” Records of the Indian Museum 1: 217.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Nagarkote, Nepal, 85° 30’, 27° 35’, 2000 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon erythrogaster",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=erythrogaster"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1907. Description of a New Snake from Nepal. Records of the Indian Museum 1: 217",
+      "url": "http://www.biodiversitylibrary.org/bibliography/10294#/summary"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

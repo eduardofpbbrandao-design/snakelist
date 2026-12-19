@@ -1,0 +1,70 @@
+{
+  "id": "bothrops-lanceolatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Bonnaterre, 1790)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Lesser Antilles: Martinique, Vipera cærulescens: type locality: “Martinica” (= Martinique).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Bonnaterre, 1790) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lanceolatus* comes from Latin lanceolatus, a, um, ‘lanceolate’, lancehead shape.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber glaucus*",
+      "*Coluber lanceolatus*",
+      "*Coluber brasiliensis*",
+      "*Coluber tigrinus*",
+      "*Coluber megaera*",
+      "*Trigonocephalus lanceolatus*",
+      "*Lachesis lanceolatus*",
+      "*Bothrops lanceolata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrops lanceolatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=lanceolatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

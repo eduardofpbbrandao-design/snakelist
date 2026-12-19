@@ -1,0 +1,88 @@
+{
+  "id": "dipsas-nicholsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Dunn, 1933)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Panama (endemic).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dunn (1933): “A new snake from Panama” Copeia 1933 (4): 193-194.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Dunn, 1933) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chagres River and Pequeni River, Panama of the Río Chagres at approximately 9° 21’N, 79° 33’ W].",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Sibynomorphus nicholsi*",
+      "*Sibon nicholsi*",
+      "*Dipsas variegata nicholsi*",
+      "*Dipsas variegata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsas nicholsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=nicholsi"
+    },
+    "desc": {
+      "title": "Dunn, E.R. 1933. A new snake from Panama. Copeia 1933 (4): 193-194",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

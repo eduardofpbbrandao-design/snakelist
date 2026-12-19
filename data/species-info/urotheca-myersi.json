@@ -1,0 +1,76 @@
+{
+  "id": "urotheca-myersi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Savage & Lahanas, 1989",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Costa Rica.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 305 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Savage & Lahanas (1989): “A new species of colubrid snake (genus Urotheca) from the Cordillera de Talamanca of Costa Rica” Copeia 1989 (4): 892-896.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cordillera de Talamanca, near Finca de Jardin (2255 m), approx. 9.6 km south by road of Villa Mills, just south of Division, on the Carretera Interamericana (Ruta 2), Canton Perez Zeledon, Provincia de San Jose, Costa Rica.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *myersi* honours Charles W. Myers for his contributions to Neotropical herpetology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Urotheca myersi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Urotheca&species=myersi"
+    },
+    "desc": {
+      "title": "Savage J M; Lahanas P N 1989. A new species of colubrid snake (genus Urotheca) from the Cordillera de Talamanca of Costa Rica. Copeia 1989 (4): 892-896",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "naming",
+    "size",
+    "type"
+  ]
+}

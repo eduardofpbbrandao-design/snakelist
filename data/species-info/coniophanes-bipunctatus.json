@@ -1,0 +1,91 @@
+{
+  "id": "coniophanes-bipunctatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1858)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Mexico (Oaxaca, Yucatan, Campeche, Quintana Roo, Veracruz, Puebla), Guatemala, Honduras (), Belize, Nicaragua, Costa Rica, Panama, El Salvador (uncertain).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 0–1370 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Aquatic.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1858) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Palenque, Chiapas.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bipunctatus* comes from the pair of large dark spots on each ventral.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coronella bipunctatus*",
+      "*Tachymenis bipunctatus*",
+      "*Coniophanes bipunctatus bipunctatus*",
+      "*Glaphyrophis pictus*",
+      "*Coniophanes bipunctatus biseriatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Coniophanes bipunctatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Coniophanes&species=bipunctatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

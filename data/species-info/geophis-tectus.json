@@ -1,0 +1,72 @@
+{
+  "id": "geophis-tectus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Savage & Watling, 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from La Loma (= Buena Vista), Distrito de Chiriquí Grande, Provincia de Bocas del Toro, Panama; c. 8°50′N, 82°13′W (300 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 140 ventrals in males; 50 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Geophis brachycephalus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis tectus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=tectus"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "gloydius-chambensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kuttalam et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Chamba District, Himachal Pradesh).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kuttalam et al. (2022): “Phylogenetic and morphological analysis of Gloydius himalayanus (Serpentes, Viperidae, Crotalinae), with the description of a new species” European Journal of Taxonomy, 852(1), 1–30.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from India, Himachal Pradesh, Chamba District, Bhanjraru (32.83909° N, 76.14932° E) 1738 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Halys himalayanus*",
+      "*Ancistrodon himalayanus*",
+      "*Agkistrodon himalayanus*",
+      "*Agkistrodon himalayana*",
+      "*Gloydius himalayanus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gloydius chambensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=chambensis"
+    },
+    "desc": {
+      "title": "Kuttalam, S., Santra, V., Owens, J. B., Selvan, M., Mukherjee, N., Graham, S., Togridou, A., Bharti, O. K., Shi, J., Shanker, K., & Malhotra, A. 2022. Phylogenetic and morphological analysis of Gloydius himalayanus (Serpentes, Viperidae, Crotalinae), with the description of a new species. European Journal of Taxonomy, 852(1), 1–30",
+      "url": "https://doi.org/10.5852/ejt.2022.852.2003&lt;br /&gt;"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

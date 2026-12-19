@@ -1,0 +1,70 @@
+{
+  "id": "adelphicos-ibarrorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Campbell & Brodie, 1988",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "S/central Guatemala, 2000-2100 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 521 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 3 km SSE Chichicastenango, 2100 m elevation, in valley between Paxot and Caminibal, Quiché, Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ibarrorum* honours Professor Jorge Alfonso Ibarra (1921-2000), formerly Director of the Museo Nacional de Historia Natural, Guatemala, and German A. Ibarra, a naturalist and collector.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Adelphicos ibarrorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Adelphicos&species=ibarrorum"
+    },
+    "wp": {
+      "title": "Adelphicos ibarrorum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Adelphicos_ibarrorum"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "aspidomorphus-schlegelii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1872)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Irian Jaya), Papua New Guinea [East Sepik Province: Prince Alexander Mts., 3.5922°S, 143.4937°E, 270 m elevation (Kraus 2013); Aitape (McDowell 1967)].",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1872): “Seventh account of new species of snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (4) 9: 13-37.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1872) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Misool Island, Indonesia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *schlegelii* honours Hermann Schlegel (1804-1884), German herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "aspidomorphus-lineaticollis",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Diemenia schlegelii*",
+      "*Pseudelaps muelleri*",
+      "*Pseudelaps muelleri insulae*",
+      "*Aspidomorphus schlegeli*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aspidomorphus schlegelii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aspidomorphus&species=schlegelii"
+    },
+    "desc": {
+      "title": "Günther,A. 1872. Seventh account of new species of snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (4) 9: 13-37",
+      "url": "https://www.biodiversitylibrary.org/page/16085867#page/27/mode/1up"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "rhabdophis-adleri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Zhao, 1997",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Hainan; Lingshui, Mount Diaoluo, Dali Village).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Zhao (1997): “A new species of Rhabdophis (Serpentes: Colubridae) from Hainan Island, China” Asiatic Herpetological Research 7: 166-169.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dali Village in Mt. Diaoluo. Lingshui Co, Hainan Prov.; 225 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *adleri* honours Dr. Kraig Kerr Adler (b. 1940) former Professor of Biology at Cornell University.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhabdophis adleri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhabdophis&species=adleri"
+    },
+    "desc": {
+      "title": "Zhao, E. M. 1997. A new species of Rhabdophis (Serpentes: Colubridae) from Hainan Island, China. Asiatic Herpetological Research 7: 166-169",
+      "url": "https://www.biodiversitylibrary.org/page/2816750"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

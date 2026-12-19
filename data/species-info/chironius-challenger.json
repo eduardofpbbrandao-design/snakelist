@@ -1,0 +1,86 @@
+{
+  "id": "chironius-challenger",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kok, 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guyana, eastern Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kok (2010): “A new species of Chironius Fitzinger, 1826 (Squamata: Colubridae) from the Pantepui region, northeastern South America” Zootaxa 2611: 31–44.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from southeastern slope of Maringma Tepui, Cuyuni-Mazaruni District, Guyana (05° 12’ N, 060° 35’ W, 1500 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a subadult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Chironius fuscus*",
+      "*Chironius fuscus fuscus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chironius challenger",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chironius&species=challenger"
+    },
+    "desc": {
+      "title": "KOK, PHILIPPE J. R. 2010. A new species of Chironius Fitzinger, 1826 (Squamata: Colubridae) from the Pantepui region, northeastern South America. Zootaxa 2611: 31–44",
+      "url": "http://www.mapress.com/zootaxa/2010/f/z02611p044f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "rhadinaea-decorata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1858)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Oaxaca, Puebla, Hidalgo, Veracruz, San Luis Potosí, Chiapas), Guatemala, El Salvador (uncertain), Honduras (uncertain), Belize, Nicaragua, Costa Rica, Panama, Colombia, Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Terrestrial.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1858) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coronella decorata*",
+      "*Dromicus ignitus by*",
+      "*Diadophis decorata*",
+      "*Diadophis decoratus*",
+      "*Rhadinaea ignita*",
+      "*Erythrolamprus longicaudus*",
+      "*Rhadinaea decorata decorata*",
+      "*Rhadinea decorata*",
+      "*Rhadinaea decorate*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinaea decorata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinaea&species=decorata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

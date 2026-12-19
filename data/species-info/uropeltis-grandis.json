@@ -1,0 +1,85 @@
+{
+  "id": "uropeltis-grandis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Beddome, 1867)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Anaimalai hills, 4,000—4,700 feet, Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Beddome (1867): “Descriptions and figures of five new snakes from the Madras Presidency” Madras Quart. J. Med. Sci., 11: 14-16. [Reprint: J. Soc. Bibliogr. Nat. Sci., London, 1 (10): 315- 317, 1940.].",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Beddome, 1867) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from „Anamallay forests in moist woods at 4,000 feet elevation\", S India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *grandis* comes from Latin grandis, meaning \"big\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhinophis grandis*",
+      "*Silybura grandis*",
+      "*Uropeltis smithi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Uropeltis grandis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Uropeltis&species=grandis"
+    },
+    "desc": {
+      "title": "Beddome, R.H. 1867. Descriptions and figures of five new snakes from the Madras Presidency. Madras Quart. J. Med. Sci., 11: 14-16. [Reprint: J. Soc. Bibliogr. Nat. Sci., London, 1 (10): 315- 317, 1940.]",
+      "url": "https://archive.org/stream/madrasquarterly00chipgoog#page/n38/mode/2up"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "heteroliodon-fohy",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Glaw et al., 2005",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar (Antsiranana).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Glaw et al. (2005): “A new species of Heteroliodon (Reptilia: Squamata: Colubridae) from Montagne des Francais, Far Northern Madagascar” Herpetologica 61 (3): 275-280.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Montagne des Francais,, 12° 19’ 17’’ S, 49° 20’ 12’’E, 170 m elevation, Antsiranana Province, Far Northern Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fohy* comes from the Malagasy word for “short”, as opposed to the Malagasy word “lava” for “long” (as in its congener H. lava).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Heteroliodon fohy",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Heteroliodon&species=fohy"
+    },
+    "desc": {
+      "title": "Glaw, F.; Vences, M. & Nussbaum, R.A. 2005. A new species of Heteroliodon (Reptilia: Squamata: Colubridae) from Montagne des Francais, Far Northern Madagascar. Herpetologica 61 (3): 275-280",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

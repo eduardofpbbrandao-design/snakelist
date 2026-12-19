@@ -1,0 +1,69 @@
+{
+  "id": "dipsas-elegans",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1896)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (western versant of the Andes, inter-Andean valley of the upper Río Guayllabamba east of Quito), southwestern Colombia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1896) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptognathus elegans*",
+      "*Sibynomorphus elegans*",
+      "*Leptognathus maxillaris*",
+      "*Dipsas ellipsifera*",
+      "*Dipsas oreas elegans*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsas elegans",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=elegans"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

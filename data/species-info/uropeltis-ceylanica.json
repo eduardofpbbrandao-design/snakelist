@@ -1,0 +1,71 @@
+{
+  "id": "uropeltis-ceylanica",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cuvier, 1829",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Western Ghats from Castle Rock to Travancore, Kerala, Tamil Nadu); Restricted to Western Ghats by GANESH et al. 2014.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "The commonest species in the Travancore hills.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *ceylanica* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Uropeltis ceylanicus*",
+      "*Silybura brevis*",
+      "*Coloburus ceylanicus*",
+      "*Silybura ceylonica*",
+      "*Silybura nilgherriensis var*",
+      "*Uropeltis cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Uropeltis ceylanica",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Uropeltis&species=ceylanica"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming"
+  ]
+}

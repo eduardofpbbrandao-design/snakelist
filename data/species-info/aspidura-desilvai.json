@@ -1,0 +1,79 @@
+{
+  "id": "aspidura-desilvai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wickramasinghe et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka (Central Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 995–1700 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wickramasinghe et al. (2019): “A new species of Aspidura Wagler, 1830 (Squamata: Colubridae: Natricinae) from Knuckles, World Heritage Site, Sri Lanka” Zootaxa 4559 (2): 265–280.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 124–139 ventrals; 16–29 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "aspidura-ravanai",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    },
+    {
+      "id": "aspidura-trachyprocta",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Aspidura desilvai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aspidura&species=desilvai"
+    },
+    "desc": {
+      "title": "WICKRAMASINGHE, L. J. MENDIS; IMESH NUWAN BANDARA, DULAN RANGA VIDANAPATHIRANA, NETHU WICKRAMASINGHE 2019. A new species of Aspidura Wagler, 1830 (Squamata: Colubridae: Natricinae) from Knuckles, World Heritage Site, Sri Lanka. Zootaxa 4559 (2): 265–280",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4559.2.3"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "similar"
+  ]
+}

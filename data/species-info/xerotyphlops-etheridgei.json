@@ -1,0 +1,74 @@
+{
+  "id": "xerotyphlops-etheridgei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wallach, 2002)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mauritania.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (2002): “Typhlops etheridgei, a new species of African blindsnake in the Typhlops vermicularis species group from Mauritania (Serpentes: Typhlopidae)” Hamadryad 27 (1):108-122.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wallach, 2002) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops etheridgei*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xerotyphlops etheridgei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xerotyphlops&species=etheridgei"
+    },
+    "desc": {
+      "title": "Wallach, Van 2002. Typhlops etheridgei, a new species of African blindsnake in the Typhlops vermicularis species group from Mauritania (Serpentes: Typhlopidae). Hamadryad 27 (1):108-122",
+      "url": "https://hamadryad.org/index.php/journal"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

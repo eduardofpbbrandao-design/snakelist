@@ -1,0 +1,84 @@
+{
+  "id": "teretrurus-rhodogaster",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wall, 1921)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Shembaganur, Kodaikanal, Palnis, Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wall (1921): “A new snake of the family Uropeltidae” J. Bombay Nat. Hist. Soc. 28: 41-42.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wall, 1921) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from „Palnai HiIls\", S India (probably vicinity of Shembanagur).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rhodogaster* comes from Greek rhodon (ῥόδον) (a rose, hence red) and gaster (belly), in allusion to the reddish-orange venter of the species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Brachyophidium rhodogaster*",
+      "*Rhinophis rhodogaster*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Teretrurus rhodogaster",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Teretrurus&species=rhodogaster"
+    },
+    "desc": {
+      "title": "Wall,F. 1921. A new snake of the family Uropeltidae. J. Bombay Nat. Hist. Soc. 28: 41-42",
+      "url": "http://www.biodiversitylibrary.org/bibliography/7414"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

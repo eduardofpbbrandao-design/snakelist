@@ -1,0 +1,75 @@
+{
+  "id": "protobothrops-sieversorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Ziegler et al., 2000)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Quang Binh).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ziegler et al. (2000): “Triceratolepis sieversorum, a new genus and species of pitviper (Reptilia: Serpentes: Viperidae: Crotalinae) from Vietnam” Russ. J. Herpetol. 7 (3): 199-214.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Ziegler et al., 2000) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Phong Nha (village), Phong Nha Nature Reserve, Prov. Quang Binh, Vietnam, 100 m elevation. Only known from the type locality.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Triceratolepidophis sieversorum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Protobothrops sieversorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Protobothrops&species=sieversorum"
+    },
+    "desc": {
+      "title": "Ziegler, T., H. W. Herrmann, P. David, N. Orlov & O. S. G. Pauwels 2000. Triceratolepis sieversorum, a new genus and species of pitviper (Reptilia: Serpentes: Viperidae: Crotalinae) from Vietnam. Russ. J. Herpetol. 7 (3): 199-214",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/index"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

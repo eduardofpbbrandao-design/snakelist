@@ -1,0 +1,84 @@
+{
+  "id": "opisthotropis-jacobi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Angel & Bourret, 1933",
+  "facts": {
+    "diet": {
+      "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Vietnam [Lao Cai (Sa Pa), Tuyen Quang (Sinh Long), Cao Bang (Nguyen Binh), Bac Kan (Ngan Son, Cho Don), Lang Son (Mau Son), and Vinh Phuc (Tam Dao)], China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Aquatic, inhabiting flowing streams.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chapa, Tonkin-Yunnan border (now Sa Pa, Lao Cai Province, northern Vietnam).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *jacobi* honours Dr. Arnold F. V. Jacob (1870-1948), German entomologist and Professor at Technische Hochschule and Director, Staatliches Museum für Tierkunde Dresden (1906-1937).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis jacobi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=jacobi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

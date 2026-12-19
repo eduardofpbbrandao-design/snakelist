@@ -1,0 +1,79 @@
+{
+  "id": "hydrophis-viperinus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schmidt, 1852)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean, India, Pakistan, Sri Lanka, South Chinese Sea, northeast to coastal region of Fujian and Strait of Taiwan, Vietnam, China (Chinese Sea), Persian Gulf (Oman, United Arab Emirates (UAE), Iran, etc.) to Bay of Bengal, coasts of Malay Peninsula and Indonesia (Java, Borneo, Sumatra), Gulf of Thailand, Myanmar (= Burma).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schmidt, 1852) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Thalassophis viperina*",
+      "*Diseira praescutata*",
+      "*Hydrophis doliata*",
+      "*Hydrophis nigra*",
+      "*Hydrophis plumbea*",
+      "*Hydrophis jayakari*",
+      "*Hydrophis schistosus*",
+      "*Distira viperina*",
+      "*Disteira viperina*",
+      "*Hydrophis viperina*",
+      "*Praescutata viperina*",
+      "*Thalassophina viperina*",
+      "*Lapemis viperina*",
+      "*Thalassophina viperinus*",
+      "*Thalassophis viperinus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis viperinus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=viperinus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

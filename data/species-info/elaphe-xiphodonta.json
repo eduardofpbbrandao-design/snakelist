@@ -1,0 +1,61 @@
+{
+  "id": "elaphe-xiphodonta",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Qi et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Shaanxi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Qi et al. (2021): “A sheep in wolf's clothing: Elaphe xiphodonta sp” nov.(Squamata, Colubridae) and its possible mimicry to Protobothrops jerdonii. ZooKeys 1048: 23-47.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ningshaan County, Shaanxi Province, China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 21–21–17 rows; 202–204 ventrals; 67–68 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Elaphe xiphodonta",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elaphe&species=xiphodonta"
+    },
+    "desc": {
+      "title": "Qi, S., Shi, J. S., Ma, Y. B., Gao, Y. F., Bu, S. H., Grismer, L. L., Li, P.P. & Wang, Y. Y. 2021. A sheep in wolf's clothing: Elaphe xiphodonta sp. nov.(Squamata, Colubridae) and its possible mimicry to Protobothrops jerdonii. ZooKeys 1048: 23-47",
+      "url": "http://dx.doi.org/10.3897/zookeys.1048.65650"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

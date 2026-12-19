@@ -1,0 +1,73 @@
+{
+  "id": "anomochilus-leonardi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith, 1940",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Malaysia, Borneo (Sabah).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Smith (1940): “A new snake of the genus Anomochilus from the Malay Peninsula” Ann. Mag. Nat. Hist. (6) 35: 447-449.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‘‘Sungei Ngeram, near Merapoh, N. Pahang, Malay Peninsula, at about 800 feet elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *leonardi* honours G. R. Leonard who collected the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Anomochilus leonardi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Anomochilus&species=leonardi"
+    },
+    "desc": {
+      "title": "Smith, M.A. 1940. A new snake of the genus Anomochilus from the Malay Peninsula. Ann. Mag. Nat. Hist. (6) 35: 447-449.",
+      "url": "https://doi.org/10.1080/03745481.1940.9723701"
+    },
+    "wp": {
+      "title": "Anomochilus leonardi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anomochilus_leonardi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

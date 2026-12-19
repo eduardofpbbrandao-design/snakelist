@@ -1,0 +1,76 @@
+{
+  "id": "limaformosa-crossi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1895)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Benin, Nigeria, Mali, Central African Republic, Cameroon (Hughes 1983), Senegal, Burkina Faso, western Niger, Togo, Guinea (Conakry), Ivory Coast, Ghana, Republic of South Sudan (RSS), Chad, Liberia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1895) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Asaba, Nigeria.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *crossi* honours Dr. William Henry Crosse (1859-1903), a traveler and collector who operated in Nigeria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Simocephalus crossi*",
+      "*Simocephalus riggenbachi*",
+      "*Mehelya crossi*",
+      "*Mehelya crossii*",
+      "*Gonionotophis crossi*",
+      "*Limaformosa crossii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Limaformosa crossi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Limaformosa&species=crossi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

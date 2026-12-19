@@ -1,0 +1,70 @@
+{
+  "id": "tetracheilostoma-bilineatum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schlegel, 1839)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Martinique, St. Lucia, Barbados (Lesser Antilles).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schlegel, 1839) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bilineatum* comes from Latin bi-, ‘two’ and lineatus, a, um, from the participle of lineo, ‘marked with lines’, due to the presence of two light longitudinal stripes in this species (Schlegel 1839: 36).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops bilineatus*",
+      "*Typhlops (Fucephalus) bilineatus*",
+      "*Stenostoma bilineatum*",
+      "*Stenostoma (Tetracheilostoma) bilineatum*",
+      "*Glauconia bilineata*",
+      "*Leptotyphlops bilineata*",
+      "*Leptotyphlops bilineatus*",
+      "*Tetracheilostoma bilineata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tetracheilostoma bilineatum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tetracheilostoma&species=bilineatum"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

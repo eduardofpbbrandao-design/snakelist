@@ -1,0 +1,66 @@
+{
+  "id": "atractus-iridescens",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Peracca, 1896",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia, Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *iridescens* comes from Greek iridos (ἴριδος), rainbow + Latin -escens, participial ending denoting beginning of, becoming, incipiency, nascency.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 353 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 135–144 ventrals in females; 25–37 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus iridescens",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=iridescens"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "naming",
+    "size"
+  ]
+}

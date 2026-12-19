@@ -1,0 +1,68 @@
+{
+  "id": "xenophidion-schaeferi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther & Manthey, 1995",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Malaysia (Selangor).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther & Manthey (1995): “Xenophidion, a new genus with two new species of snakes from Malaysia (Serpentes, Colubridae)” Amphibia-Reptilia 16: 229-240.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Primary rainforest ca. 20 km north of Kuala Lumpur on the border of Templer Park, Province Selangor, Malay Peninsula.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Xenophidion schaefferi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xenophidion schaeferi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xenophidion&species=schaeferi"
+    },
+    "desc": {
+      "title": "Günther,R. & Manthey,U. 1995. Xenophidion, a new genus with two new species of snakes from Malaysia (Serpentes, Colubridae). Amphibia-Reptilia 16: 229-240",
+      "url": "http://booksandjournals.brillonline.com/content/journals/15685381"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

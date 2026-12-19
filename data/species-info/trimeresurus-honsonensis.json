@@ -1,0 +1,94 @@
+{
+  "id": "trimeresurus-honsonensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Grismer et al., 2008)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Grismer et al. (2008): “A new species of insular pitviper of the genus Cryptelytrops (Squamata: Viperidae) from southern Vietnam” Zootaxa 1715: 57-68.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Grismer et al., 2008) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Hon Son island in the Kien Hai District of the Kien Giang Province, Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 557 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 21 scale rows at midbody; 183–186 ventrals in females; 54–58 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Cryptelytrops honsonensis*",
+      "*Trimeresurus (Trimeresurus) honsonensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus honsonensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=honsonensis"
+    },
+    "desc": {
+      "title": "Grismer, L. Lee; Tri, Ngo Van; Grismer, Jesse L. 2008. A new species of insular pitviper of the genus Cryptelytrops (Squamata: Viperidae) from southern Vietnam. Zootaxa 1715: 57-68",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

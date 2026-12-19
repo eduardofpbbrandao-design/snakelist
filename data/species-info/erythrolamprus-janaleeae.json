@@ -1,0 +1,83 @@
+{
+  "id": "erythrolamprus-janaleeae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Dixon, 2000)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (eastern slopes of the Peruvian Andes from 854-2700 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dixon (2000): “Ecuadorian, Peruvian, and Bolivian snakes of the Liophis taeniurus complex with descriptions of two new species” Copeia 2000 (2): 482-490.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Dixon, 2000) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Moyobamba, Peru, 854 m elevation (probably near 6° 03’ S, 76° 58’ W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *janaleeae* honours Janalee P. Caldwell.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis janaleeae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus janaleeae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=janaleeae"
+    },
+    "desc": {
+      "title": "Dixon, J.R. 2000. Ecuadorian, Peruvian, and Bolivian snakes of the Liophis taeniurus complex with descriptions of two new species. Copeia 2000 (2): 482-490",
+      "url": "http://www.asihcopeiaonline.org/loi/cope"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

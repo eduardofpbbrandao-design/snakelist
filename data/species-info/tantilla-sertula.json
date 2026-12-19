@@ -1,0 +1,69 @@
+{
+  "id": "tantilla-sertula",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wilson & Campbell, 2000",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Guerrero, Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wilson & Campbell (2000): “A new species of the Calamarina group of the colubrid snake genus Tantilla (Reptilia: Squamata) from Guerrero, Mexico, with a review of and key to members of the group” Proc. Biol. Soc. Washington 113 (3): 820-827.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 0.8 km NNE of the junction of Mexico highway 200 on the road to La Unión (17°59’ N, 101°49’ W), Guerrero, Mexico; approx. elevation slightly above 150 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 161 ventrals; 30 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla sertula",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=sertula"
+    },
+    "desc": {
+      "title": "Wilson,L.D. & Campbell,J.A. 2000. A new species of the Calamarina group of the colubrid snake genus Tantilla (Reptilia: Squamata) from Guerrero, Mexico, with a review of and key to members of the group. Proc. Biol. Soc. Washington 113 (3): 820-827",
+      "url": "http://www.biodiversitylibrary.org/bibliography/3622"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

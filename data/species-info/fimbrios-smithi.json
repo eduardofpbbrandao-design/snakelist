@@ -1,0 +1,83 @@
+{
+  "id": "fimbrios-smithi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ziegler et al., 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Quang Binh province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ziegler et al. (2008): “A new species of the snake genus Fimbrios from Phong Nha—Ke Bang National Park, Truong Son, central Vietnam (Squamata: Xenodermatidae)” Zootaxa 1729: 37–48.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Phong Nha—Ke Bang National Park, Cha Noi region, Quang Binh province, central Vietnam, elevation of ca. 350 m above sea level.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *smithi* honours Malcolm A. Smith (1875-1958), British physician and herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of at least 440 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Fimbrios smithi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Fimbrios&species=smithi"
+    },
+    "desc": {
+      "title": "Ziegler, T.; David, P.; Miralles, A. van Kien, D. & Truong, N.Q.q 2008. A new species of the snake genus Fimbrios from Phong Nha—Ke Bang National Park, Truong Son, central Vietnam (Squamata: Xenodermatidae). Zootaxa 1729: 37–48",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

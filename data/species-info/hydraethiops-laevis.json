@@ -1,0 +1,67 @@
+{
+  "id": "hydraethiops-laevis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1904",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cameroon, Gabon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1904): “Descriptions of three new snakes” Ann. Mag. Nat. Hist. (7) 13 (78): 450-452.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Efulen, S. Cameroon.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *laevis* comes from Latin laevis, smooth; slippery, polished, plain.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydraethiops laevis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydraethiops&species=laevis"
+    },
+    "desc": {
+      "title": "Boulenger, GEORGE A. 1904. Descriptions of three new snakes. Ann. Mag. Nat. Hist. (7) 13 (78): 450-452",
+      "url": "https://www.biodiversitylibrary.org/page/16108536"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

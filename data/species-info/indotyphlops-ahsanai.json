@@ -1,0 +1,84 @@
+{
+  "id": "indotyphlops-ahsanai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Khan, 1999)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Pakistan (Punjab).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Khan (1999): “Two new species of blind snakes of genus Typhlops from Azad Kashmir and Punjab, Pakistan (Serpentes: Typhlopidae)” Russ. J. Herpetol. 6 (3): 231-240.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Khan, 1999) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from W of Charnali village, about 2 km W of Goi Madan, District Kotli, Azad Kashmir, 33°30'N 74°00'E, elevation 1320 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ahsanai* honours Professor Dr. Ahsanul-Islam (1927-1974), Principal of the Zoology Department, Government College, Lahore, Pakistan and former teacher of the describer of this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops ahsanai*",
+      "*Typhlops ahsanuli inc*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Indotyphlops ahsanai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=ahsanai"
+    },
+    "desc": {
+      "title": "Khan, M. S. 1999. Two new species of blind snakes of genus Typhlops from Azad Kashmir and Punjab, Pakistan (Serpentes: Typhlopidae). Russ. J. Herpetol. 6 (3): 231-240",
+      "url": "http://muhammadskhan.wildlifeofpakistan.com/researchpapers.htm"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

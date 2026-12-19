@@ -1,0 +1,65 @@
+{
+  "id": "telescopus-hoogstraali",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schmidt & Marx, 1956",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Israel, southwestern Jordan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Wadi el Sheikh, St. Catherine’s Monastery area, Sinai, elevation about 5000 feet.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hoogstraali* honours Harold \"Harry\" Hoogstraal (1917-1986), American medical zoologist, entomologist, and ecologist who travelled widely in Mexico, New Guinea, the Philippines, Africa and Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Telescopus fallax hoogstraali*",
+      "*Telescopus hoogstrallii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus hoogstraali",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=hoogstraali"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

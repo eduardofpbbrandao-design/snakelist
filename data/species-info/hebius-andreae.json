@@ -1,0 +1,83 @@
+{
+  "id": "hebius-andreae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Ziegler & Le Khac Quyet, 2006)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Quang Binh), Laos.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Ziegler & Le Khac Quyet, 2006) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from adjacent to Phong Nha –Ke Bang National Park, Thuong Hoa commune, Minh Hoa district, Quang Binh Prov, central Vietnam … in a limestone forest valley at an elevation of 450 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *andreae* honours Andrea Ziegler in recognition of her patience and support during the last decade of herpetological research of the senior author in Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 179 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amphiesma andreae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius andreae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=andreae"
+    },
+    "desc": {
+      "title": "Ziegler, Thomas; Vinh Quang Luu, Thanh Tung Nguyen, Ngoan Van Ha, Hanh Thi Ngo, Minh Duc Le, & Truong Quang Nguyen 2019. Rediscovery of Andrea’s keelback, Hebius andreae (Ziegler & Le, 2006): First country record for Laos and phylogenetic placement. Revue suisse de Zoologie 126(1): 61-71"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "mitophis-asbolepis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Thomas et al., 1985)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Hispaniola (southwestern Dominican Republic).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Thomas et al. (1985): “Three new species of thread snakes (Serpentes: Leptotyphlopidae) from Hispaniola” Proc. Biol. Soc. Washington 98: 204-220.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Thomas et al., 1985) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from West slope of Loma del Aguacate, 350 m, Sierra Martin Garcia, Barahona Province, República Dominicana.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops asbolepis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mitophis asbolepis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mitophis&species=asbolepis"
+    },
+    "desc": {
+      "title": "Thomas, R., R. W. McDiarmid, and F. G. Thompson. 1985. Three new species of thread snakes (Serpentes: Leptotyphlopidae) from Hispaniola. Proc. Biol. Soc. Washington 98: 204-220.",
+      "url": "http://www.biodiversitylibrary.org/bibliography/3622"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

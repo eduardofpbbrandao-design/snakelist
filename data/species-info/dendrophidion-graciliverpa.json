@@ -1,0 +1,78 @@
+{
+  "id": "dendrophidion-graciliverpa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cadle, 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cadle (2012): “Systematics of the Neotropical Snake Dendrophidion percarinatum (Serpentes: Colubridae), With Descriptions of Two New Species from Western Colombia and Ecuador and Supplementary Data on D” brunneum. Bull. Mus. Comp. Zool. Harvard 160 (6): 259-344.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 3 km E Pasaje, 30 m elevation, El Oro province, Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Drymobius dendrophis*",
+      "*Dendrophidion percarinatum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrophidion graciliverpa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrophidion&species=graciliverpa"
+    },
+    "desc": {
+      "title": "Cadle, John E. 2012. Systematics of the Neotropical Snake Dendrophidion percarinatum (Serpentes: Colubridae), With Descriptions of Two New Species from Western Colombia and Ecuador and Supplementary Data on D. brunneum. Bull. Mus. Comp. Zool. Harvard 160 (6): 259-344.",
+      "url": "http://www.mcz.harvard.edu/Publications/search_pubs.html?publication=bullmcz"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "type"
+  ]
+}

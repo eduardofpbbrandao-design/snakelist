@@ -1,0 +1,63 @@
+{
+  "id": "philothamnus-occidentalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley, 1966",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Republic of South Africa (Western Cape to Eastern Cape, KwaZulu-Natal, northeastern Free State, western Eswatini (Swaziland), Mpumalanga, Limpopo, northern Gauteng, northwestern Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Camperdown, Natal (=Camperdown, KwaZulu-Natal), approximately 50 km west of Durban.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Philothamnus natalensis occidentalis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Philothamnus occidentalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Philothamnus&species=occidentalis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

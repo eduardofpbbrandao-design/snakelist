@@ -1,0 +1,82 @@
+{
+  "id": "ramphotyphlops-depressus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Peters, 1880",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "South Pacific: Ternate, Halmahera, Morotai, Batjan, Batanta, Salawati, New Guinea, Manus, New Britain, Duke of York Island, Nissan Atoll, Solomon Islands (?), Bougainville, Shortland Group, Santa Isabel, New Republic of Georgia Group, Florida Group, Malaita, Guadalcanal, San Cristobal, Fiji Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Peters (1880): “Eine Mittheilung über neue oder weniger bekannte Amphibien des Berliner Zoologischen Museums (Leposoma dispar, Monopeltis (Phractogonus jugularis, Typhlops depressus, Leptocalamus drilineatus, Xenodon punctatus, Elapomorphus erythronotus, Hylomantis fallax)” Monatsber. Königl.-Preuss. Akad. Wiss. Berlin 1880: 217-224.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Duke of York Island, Bismarck Archipelago, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *depressus* comes from the Latin adjective depressa, referring to the depressed snout.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops aluensis*",
+      "*Typhlops depressus*",
+      "*Typhlops philococos*",
+      "*Typhlops philococcus*",
+      "*Typhlops buehleri*",
+      "*Ramphotyphlops aluensis*",
+      "*Ramphotyphlops buehleri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ramphotyphlops depressus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ramphotyphlops&species=depressus"
+    },
+    "desc": {
+      "title": "Peters,W.C.H. 1880. Eine Mittheilung über neue oder weniger bekannte Amphibien des Berliner Zoologischen Museums (Leposoma dispar, Monopeltis (Phractogonus jugularis, Typhlops depressus, Leptocalamus drilineatus, Xenodon punctatus, Elapomorphus erythronotus, Hylomantis fallax). Monatsber. Königl.-Preuss. Akad. Wiss. Berlin 1880: 217-224",
+      "url": "https://www.biodiversitylibrary.org/page/36277416"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

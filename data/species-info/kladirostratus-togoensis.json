@@ -1,0 +1,59 @@
+{
+  "id": "kladirostratus-togoensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Matschie, 1893)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cameroon, Togo, Uganda, Ivory Coast, Ghana.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Matschie, 1893) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *togoensis* comes from Latin “acuere” = sharp, or “acutus” = sharpened, pointed, or “acumen” = tip, or “acus” = needle.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Psammophis togoensis*",
+      "*Rhamphiophis togoensis*",
+      "*Rhamphiophis acutus garambensis*",
+      "*Rhamphiophis acutus togoensis*",
+      "*Psammophylax acutus togoensis*",
+      "*Psammophylax togoensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Kladirostratus togoensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Kladirostratus&species=togoensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming"
+  ]
+}

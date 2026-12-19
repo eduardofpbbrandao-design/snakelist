@@ -1,0 +1,86 @@
+{
+  "id": "hydrophis-fasciatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schneider, 1799)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean (coasts of Pakistan, India, Myanmar (= Burma), Thailand, Malaysia), Vietnam, Bangladesh, Arabian peninsula (uncertain), Coasts of Indonesia (Sumatra, Java), Coasts of Australia, Philippines, New Guinea, Coasts of Guangxi, Guangdong, Hainan, Fujian (China).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schneider, 1799) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from None given (M. A. Smith (1926: 96) stated that the type of Hydrophis fasciatus was labelled \"East Indies.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fasciatus* comes from Latin fascia = band, for the dorsal cross-bands in this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Disteira fasciata*",
+      "*Hydrophis gracilis*",
+      "*Hydrophis chloris*",
+      "*Micromastophis fasciatus*",
+      "*Aturia fasciata*",
+      "*Hydrophis (Hydrophis) fasciatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis fasciatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=fasciatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "homalophis-gyii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Murphy et al., 2005)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Borneo: Kalimantan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Murphy et al. (2005): “A new species of Enhydris (Serpentes: Colubridae: Homalopsinae) from the Kapuas River System, West Kalimantan, Indonesia” Raffles Bulletin of Zoology 53 (2): 271-275.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Murphy et al., 2005) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Indonesia (Kalimantan Barat), Sungai Kapuas at Putussibau (0° 52’ N, 112° 55’ E), where the Sibau River empties into the Kapuas River, Kapuas hulu Regency, West Kalimantan.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gyii* honours the late Burmese herpetologist Ko Ko Gyi, Professor at Rangoon University, and the first zoologist to revise the entire subfamily Homalopsinae in the 20th century.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 25–27 scale rows at midbody; 153 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Enhydris gyii*",
+      "*Hypsirhina doriae*",
+      "*Enhydris doriae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Homalophis gyii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Homalophis&species=gyii"
+    },
+    "desc": {
+      "title": "Murphy, J.C.; H.K. Voris & Auliya, M. 2005. A new species of Enhydris (Serpentes: Colubridae: Homalopsinae) from the Kapuas River System, West Kalimantan, Indonesia. Raffles Bulletin of Zoology 53 (2): 271-275",
+      "url": "http://lkcnhm.nus.edu.sg/nus/index.php/pastvolumes"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

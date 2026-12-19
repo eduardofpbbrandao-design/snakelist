@@ -1,0 +1,61 @@
+{
+  "id": "erythrolamprus-rochai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ascenso et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Amapá).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ascenso et al. (2019): “Taxonomic revision of the Erythrolamprus reginae species group, with description of a new species from Guiana Shield (Serpentes: Xenodontinae)” Zootaxa 4586 (1): 065–097.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Urucum region (00o50' N, 51°53' W; ca. 171 m asl), municipality of Serra do Navio, state of Amapá, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 131–135 ventrals; 56 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus rochai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=rochai"
+    },
+    "desc": {
+      "title": "ASCENSO, ALEXANDRE C.; JOÃO C. L. COSTA, ANA L. C. PRUDENTE 2019. Taxonomic revision of the Erythrolamprus reginae species group, with description of a new species from Guiana Shield (Serpentes: Xenodontinae). Zootaxa 4586 (1): 065–097",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4586.1.3"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

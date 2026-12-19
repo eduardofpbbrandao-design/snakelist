@@ -1,0 +1,86 @@
+{
+  "id": "laticauda-semifasciata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Reinwardt, 1837)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "South Chinese Sea (coasts of Fujian, Liaoning, Taiwan; China), South Korea, Philippines, Japan (Ryukyu), Taiwan, Indonesia, Philippine and Moluccas Islands, West Pacific Ocean from Japan in the north to Samoa islands in the south. Found in Russia once: in waters of the Far East Maritime Reserve (the Sea of Japan's Peter the Great Bay; KHALIKOV, pers. comm.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Reinwardt, 1837) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *semifasciata* comes from Latin semi-fasciata = half banded, from the distinctive black dorsal crossbars.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 195–205 ventrals; 38–43 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "hydrophis-melanocephalus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Platurus semifasciatus*",
+      "*Platurus fasciatus var*",
+      "*Pseudolaticauda semifasciata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Laticauda semifasciata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Laticauda&species=semifasciata"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "naming",
+    "similar"
+  ]
+}

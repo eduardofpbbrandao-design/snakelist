@@ -1,0 +1,83 @@
+{
+  "id": "amerotyphlops-tycherus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Townsend et al., 2008)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Townsend et al. (2008): “The largest blindsnake in Mesoamerica: a new species of Typhlops (Squamata: Typhlopidae) from an isolated karstic mountain in Honduras” Zootaxa 1932: 18–26.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Townsend et al., 2008) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from road between San José de Los Andes and El Cedral (14°54.241’N, 88°05.489’W), 1550 m elevation, western slope of Montaña de Santa Bárbara, Parque Nacional Montaña de Santa Bárbara, Depto. Santa Bárbara, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 371 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops tycherus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Amerotyphlops tycherus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Amerotyphlops&species=tycherus"
+    },
+    "desc": {
+      "title": "Townsend, Josiah H.; Wilson, L.D.; Ketzler, L.P. & Luque-Montes, I.R. 2008. The largest blindsnake in Mesoamerica: a new species of Typhlops (Squamata: Typhlopidae) from an isolated karstic mountain in Honduras. Zootaxa 1932: 18–26",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "size",
+    "type"
+  ]
+}

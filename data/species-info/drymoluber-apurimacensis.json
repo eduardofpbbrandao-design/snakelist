@@ -1,0 +1,77 @@
+{
+  "id": "drymoluber-apurimacensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Lehr et al., 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Apurímac).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1920–3300 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Lehr et al. (2004): “New species of Drymoluber (Reptilia: Squamata: Colubridae) from Southeastern Peru” Copeia 2004 (1): 46-52.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Abancay (13° 38’ 38’’ S, 72° 52’ 33’’ W), Provincia de Abancay, Dep. de Apurímac.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *apurimacensis* comes from the Quechuan words “apu”, referring to the mighty mountains, and “rimac”, which means “speaking”.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Drymoluber apurimacensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Drymoluber&species=apurimacensis"
+    },
+    "desc": {
+      "title": "Lehr, E.; Carrillo, N. & Hocking, P. 2004. New species of Drymoluber (Reptilia: Squamata: Colubridae) from Southeastern Peru. Copeia 2004 (1): 46-52",
+      "url": "http://www.asihcopeiaonline.org/loi/cope"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "lampropeltis-extenuata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Brown, 1890)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "USA (Florida).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 532 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Brown (1890): “On a new genus of Colubridae from Florida” Proc. Acad. Nat. Sci. Philadelphia 42: 199-200.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Brown, 1890) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lake Kerr, Florida.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *extenuata* comes from Latin extenuatus, make thin; diminish.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Stilosoma extenuatum*",
+      "*Stilosoma extenuatum arenicola*",
+      "*Stilosoma extenuatum multistictum*",
+      "*Stilosoma extenuatum arenicolor*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lampropeltis extenuata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lampropeltis&species=extenuata"
+    },
+    "desc": {
+      "title": "Brown,A.E. 1890. On a new genus of Colubridae from Florida. Proc. Acad. Nat. Sci. Philadelphia 42: 199-200",
+      "url": "http://www.biodiversitylibrary.org/bibliography/6885"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

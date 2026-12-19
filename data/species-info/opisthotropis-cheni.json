@@ -1,0 +1,80 @@
+{
+  "id": "opisthotropis-cheni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Zhao, 1999",
+  "facts": {
+    "diet": {
+      "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Guangdong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Aquatic, inhabiting flowing streams.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *cheni* honours Chen Yuan-Hui, a staff member of the National Mt. Mang Forestry Park, and collector of the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis cheni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=cheni"
+    },
+    "desc": {
+      "title": "Zhao, E.M. 2004. A Re-description of Opisthotropis cheni Zhao, 1999 (Serpentes: Colubridae). Sichuan Journal of Zoology 24 (3): 342-343",
+      "url": "http://en.cnki.com.cn/Journal_en/A-A006-SCDW.htm"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "cubatyphlops-anousius",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Thomas & Hedges, 2007)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cuba (Guantánamo Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Thomas & Hedges (2007): “Eleven new species of snakes of the genus Typhlops (Serpentes: Typhlopidae) from Hispaniola and Cuba” Zootaxa 1400: 1-26.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Thomas & Hedges, 2007) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 3.5 km E Tortuguilla, Guantánamo Province, Cuba, 10 meters elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops anousius*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cubatyphlops anousius",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cubatyphlops&species=anousius"
+    },
+    "desc": {
+      "title": "THOMAS R. & S.B. HEDGES 2007. Eleven new species of snakes of the genus Typhlops (Serpentes: Typhlopidae) from Hispaniola and Cuba. Zootaxa 1400: 1-26",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

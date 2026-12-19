@@ -1,0 +1,84 @@
+{
+  "id": "rhadinella-lisyae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "McCranie, 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "E/central Honduras (Olancho), elevations 1,300 m - 2,290 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1,300 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Broadleaf rainforest and elfin forest (Premontane Wet Forest and Lower Montane Wet Forest formations).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "McCranie (2017): “A new species of Rhadinella (Serpentes: Dipsadidae) from the Sierra de Agalta, Honduras” Mesoamerican Herpetology 4 (2): 244–253.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cerro La Picucha (14°58'N, 85°55'W; WGS 84); elevation 2,050 m asl, Montaña de Babilonia, Sierra de Agalta, Departamento de Olancho, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–17 rows; 79–87 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinella lisyae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinella&species=lisyae"
+    },
+    "desc": {
+      "title": "McCranie, J. R. 2017. A new species of Rhadinella (Serpentes: Dipsadidae) from the Sierra de Agalta, Honduras. Mesoamerican Herpetology 4 (2): 244–253",
+      "url": "http://mesoamericanherpetology.com/index.html"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

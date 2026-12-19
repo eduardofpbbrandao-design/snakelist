@@ -1,0 +1,59 @@
+{
+  "id": "omoadiphas-aurula",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Köhler et al., 2001",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (Corés).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Köhler et al. (2001): “A new genus and species of colubrid snake from the Sierra de Omoa of northwestern Honduras (Reptilia, Squamata)” Senckenbergiana biologica 81: 269-276.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from coffee finca near Buenos Aires (15°30.03'N 88°11.13'W, 1250 m elevation, Dep. Corés, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Omoadiphas aurula",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Omoadiphas&species=aurula"
+    },
+    "desc": {
+      "title": "KÖHLER, G., L.D. WILSON & J.R. MCCRANIE 2001. A new genus and species of colubrid snake from the Sierra de Omoa of northwestern Honduras (Reptilia, Squamata). Senckenbergiana biologica 81: 269-276"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

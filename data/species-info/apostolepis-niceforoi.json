@@ -1,0 +1,62 @@
+{
+  "id": "apostolepis-niceforoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Amaral, 1935",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Amazonas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *niceforoi* honours Brother Niceforo Maria (1888-1980), born Antoine Rouhaire, a French missionary in Colombia (where he used his monastic name).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 246–248 ventrals in male; 21–23 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Apostolepis niceforoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Apostolepis&species=niceforoi"
+    },
+    "wp": {
+      "title": "Apostolepis niceforoi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Apostolepis_niceforoi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

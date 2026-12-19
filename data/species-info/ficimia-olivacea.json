@@ -1,0 +1,46 @@
+{
+  "id": "ficimia-olivacea",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gray, 1849",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (incl. Oaxaca, Tamaulipas, San Luis Potosí, Querétaro, Hidalgo, Puebla, Veracruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ficimia olivaceus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ficimia olivacea",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ficimia&species=olivacea"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

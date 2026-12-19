@@ -1,0 +1,88 @@
+{
+  "id": "achalinus-timi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ziegler et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Vietnam (Son La).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only known from a single specimen.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ziegler et al. (2019): “Three new species of the snake genus Achalinus from Vietnam (Squamata: Xenodermatidae)” Zootaxa 4590 (2): 249-269.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from forest within the Copia Nature Reserve, near Hua Ty Village (21°20.105’N, 103°35.860’E), Co Ma Commune, Thuan Chau District, Son La Province, northern Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *timi* honours Tim N. Ziegler.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of at least 177.9 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 25–25–23 rows; 170 ventrals; 72 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus timi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=timi"
+    },
+    "desc": {
+      "title": "ZIEGLER, THOMAS; TRUONG QUANG NGUYEN, CUONG THE PHAM, TAO THIEN NGUYEN, ANH VAN PHAM, MONA VAN SCHINGEN, THAM THI NGUYEN, MINH DUC LE 2019. Three new species of the snake genus Achalinus from Vietnam (Squamata: Xenodermatidae). Zootaxa 4590 (2): 249-269",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4590.2.3"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

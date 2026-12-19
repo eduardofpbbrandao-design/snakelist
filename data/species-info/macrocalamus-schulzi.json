@@ -1,0 +1,77 @@
+{
+  "id": "macrocalamus-schulzi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Vogel & David, 1999",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Malaysia (Cameron Highlands, 1000-1800 m elevation in wet, forested mountains).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Vogel & David (1999): “A revision of the genus Macrocalamus (Serpentes: Colubridae), with description of a new species and a key to the genus” Raffles Bull. Zool., 47 (2): 309-332.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tanah Rata (4°29'N, 101°23'E), Cameron Highlands, Pahang, Malaysia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 15 scale rows at midbody; 114–136 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Macrocalamus sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Macrocalamus schulzi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Macrocalamus&species=schulzi"
+    },
+    "desc": {
+      "title": "Vogel, G. & P. David 1999. A revision of the genus Macrocalamus (Serpentes: Colubridae), with description of a new species and a key to the genus. Raffles Bull. Zool., 47 (2): 309-332",
+      "url": "https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/10/app/uploads/2017/04/47rbz309-332.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

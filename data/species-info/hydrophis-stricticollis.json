@@ -1,0 +1,61 @@
+{
+  "id": "hydrophis-stricticollis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1864",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean (Sri Lanka, India, Myanmar (= Burma), Bangladesh).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hydrophis obscurus*",
+      "*Hydrophis (Aturia) stricticollis*",
+      "*Aturia stricticollis*",
+      "*Hydrophis cf*",
+      "*Chitulia stricticollis*",
+      "*Chitulia (Dolichodira) stricticollis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis stricticollis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=stricticollis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

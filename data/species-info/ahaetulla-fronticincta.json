@@ -1,0 +1,73 @@
+{
+  "id": "ahaetulla-fronticincta",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1858)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (= Burma).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1858) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: 183–195 ventrals; 115–151 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dryiophis fronticinctus*",
+      "*Tragops fronticinctus*",
+      "*Dryophis fronticinctus*",
+      "*Ahaetulla fronticinctus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ahaetulla fronticincta",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ahaetulla&species=fronticincta"
+    },
+    "wp": {
+      "title": "Ahaetulla fronticincta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ahaetulla_fronticincta"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

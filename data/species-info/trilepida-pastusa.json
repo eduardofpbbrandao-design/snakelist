@@ -1,0 +1,54 @@
+{
+  "id": "trilepida-pastusa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Salazar-Valenzuela et al., 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (Carchi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Under dirt, stones, pasture and moss.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Salazar-Valenzuela et al. (2015): “A new species and country record of threadsnakes (Serpentes: Leptotyphlopidae: Epictinae) from northern Ecuador” Amphibian & Reptile Conservation 8 (1): 107–120.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trilepida pastusa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trilepida&species=pastusa"
+    },
+    "desc": {
+      "title": "Salazar-Valenzuela D, Martins A, Amador-Oyola L, Torres-Carvajal O. 2015. A new species and country record of threadsnakes (Serpentes: Leptotyphlopidae: Epictinae) from northern Ecuador. Amphibian & Reptile Conservation 8 (1): 107–120",
+      "url": "http://amphibian-reptile-conservation.org/pdfs/Volume/Vol_8_no_1/ARC_8_1_[Special_Section]_107-120_e89_low_res.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

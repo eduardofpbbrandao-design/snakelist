@@ -1,0 +1,59 @@
+{
+  "id": "chilorhinophis-butleri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Werner, 1907",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Republic of South Sudan (RSS), Tanzania, Mozambique, Uganda (uncertain), Kenya (uncertain), Rwanda (uncertain), Burundi (uncertain).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *butleri* honours Arthur Lennox Butler (1873-1939), a zoologist, curator at the Selangor Museum, Malaya, and later Superintendent of Game Preservation in Sudan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Parkerophis carpenteri*",
+      "*Chilorhinophis carpenteri*",
+      "*Chilorhinophis carpenteri liwalensis*",
+      "*Chilorhinophis butleri carpenteri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chilorhinophis butleri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chilorhinophis&species=butleri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

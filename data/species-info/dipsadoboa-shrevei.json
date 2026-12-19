@@ -1,0 +1,84 @@
+{
+  "id": "dipsadoboa-shrevei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Loveridge, 1932)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Angola, east through Democratic Republic of Congo (southern Zaire) and northern Zambia, Mozambique, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Loveridge, 1932) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Missao di Dondi, Bela Vista, Angola.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *shrevei* honours Benjamin Shreve (1908-1985), a volunteer herpetologist at the Harvard Museum of Comparative Zoology (being from a wealthy family of jewelers).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Crotaphopeltis shrevei*",
+      "*Crotaphopeltis werneri shrevei*",
+      "*Dipsadoboa shrevei shrevei*",
+      "*Dipsadoboa cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsadoboa shrevei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsadoboa&species=shrevei"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "oligodon-pseudotaeniatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "David et al., 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Thailand (Nakhon Ratchasima).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "David et al. (2008): “A revision of the Oligodon taeniatus (Günther, 1861) group (Squamata: Colubridae), with the description of three new species from the Indochinese Region” Zootaxa 1965: 1–49.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon pseudotaeniatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=pseudotaeniatus"
+    },
+    "desc": {
+      "title": "David, P.; Vogel, G. & van Rooijen, J. 2008. A revision of the Oligodon taeniatus (Günther, 1861) group (Squamata: Colubridae), with the description of three new species from the Indochinese Region. Zootaxa 1965: 1–49",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

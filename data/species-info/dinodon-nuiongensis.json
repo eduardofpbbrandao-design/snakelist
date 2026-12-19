@@ -1,0 +1,78 @@
+{
+  "id": "dinodon-nuiongensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Phan et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Lam Dong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Phan et al. (2026): “A new species of wolf snake (Squamata: Colubridae: Dinodon) from southern Vietnam” Zootaxa, 5875 (3), 201–224.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Nui Ong Nature Reserve, Lam Dong Province, Vietnam; coordinates 11°04'55.7\"N 107°46'53.2\"E; elevation 1100 m a.s.l.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nuiongensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 630 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 210 ventrals; 74–82 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dinodon nuiongensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dinodon&species=nuiongensis"
+    },
+    "desc": {
+      "title": "Phan, K.D., Le, M.V., Hoang, H.D., Vo, B.D., Murphy, R.W., Che, J. & Nguyen, S.N. 2026. A new species of wolf snake (Squamata: Colubridae: Dinodon) from southern Vietnam. Zootaxa, 5875 (3), 201–224",
+      "url": "https://doi.org/10.11646/zootaxa.5875.3.1&lt;br /&gt;"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

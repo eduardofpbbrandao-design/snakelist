@@ -1,0 +1,61 @@
+{
+  "id": "atractus-discovery",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Arteaga et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Arteaga et al. (2022): “Leaving no stone unturned: three additional new species of Atractus ground snakes (Serpentes, Colubridae) from Ecuador discovered using a biogeographical approach” ZooKeys 1121: 175–210.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from at Amaluza, Azuay province, Ecuador (S2.61582, W78.56537; 2002 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 168 ventrals in male; 27 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus discovery",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=discovery"
+    },
+    "desc": {
+      "title": "Arteaga A, Quezada A, Vieira J, Guayasamin JM 2022. Leaving no stone unturned: three additional new species of Atractus ground snakes (Serpentes, Colubridae) from Ecuador discovered using a biogeographical approach. ZooKeys 1121: 175–210",
+      "url": "https://doi.org/10.3897/zookeys.1121.86539"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "type"
+  ]
+}

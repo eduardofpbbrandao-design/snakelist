@@ -1,0 +1,57 @@
+{
+  "id": "elaphe-urartica",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Jablonski et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Turkey, Georgia, Armenia, Azerbaijan, Nagorno-Karabakh, Iran, Russia; Iraq.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bitlis Province, Turkey (Kısıklı Village, Süphan Mts.; 38.93\u0014N, 42.91\u0014E, 2,394 m elevation; Fig. 5 in Jablonski et al. 2019.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber sp*",
+      "*Tropidonotus sauromates*",
+      "*Elaphis sauromates*",
+      "*Elaphe quatuorlineata*",
+      "*Elaphe quatuorlineata sauromates*",
+      "*Elaphe sauromates*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Elaphe urartica",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elaphe&species=urartica"
+    },
+    "desc": {
+      "title": "Jablonski, D., & Ahmed, S. H. 2024. The first record of the rarely observed rat snake, Elaphe urartica Jablonski et al., 2019 (Squamata, Colubridae) for Iraq. Herpetozoa, 37, 73-76",
+      "url": "http://dx.doi.org/10.3897/herpetozoa.37.e117207"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

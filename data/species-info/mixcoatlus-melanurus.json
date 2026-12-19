@@ -1,0 +1,79 @@
+{
+  "id": "mixcoatlus-melanurus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Müller, 1924)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (southern Puebla, northwestern Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1600–2400 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Forests.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Müller, 1924) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus melanurus*",
+      "*Bothrops melanura*",
+      "*Trimeresurus garciai*",
+      "*Trimeresurus garciae*",
+      "*Porthidium melanurum*",
+      "*Bothrops melanurus*",
+      "*Porthidium melanurus*",
+      "*Ophryacus melanurus*",
+      "*Ophryacus melanurum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mixcoatlus melanurus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mixcoatlus&species=melanurus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

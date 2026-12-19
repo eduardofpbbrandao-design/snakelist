@@ -1,0 +1,83 @@
+{
+  "id": "hemorrhois-ravergieri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Ménétries, 1832)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Soviet Union (Caucasus), eastern shore of Caspian Sea east to eastern Kazakhstan, Armenia, Republic of Georgia, Azerbaijan, Turkmenistan, Uzbekistan, Tajikistan, Kyrgyzstan, Turkey, Iraq, Iran, Afghanistan, Pakistan, Jordan, Lebanon, Syria, western Mongolia, northwestern China (Xinjiang).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Ménétries, 1832) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Baku, Azerbaijan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "elaphe-dione",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Zamenis caudaelineatus*",
+      "*Zamenis ravergieri*",
+      "*Eremiophis ravergieri*",
+      "*Zamenis fedtschenkoi*",
+      "*Zamenis glazunowi*",
+      "*Coluber ravergieri nummifer*",
+      "*Elaphe dione plumbea*",
+      "*Elaphe caudaelineata*",
+      "*Coluber ravergieri cernovi*",
+      "*Coluber ravergieri*",
+      "*Haemorrhois caudalineata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hemorrhois ravergieri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hemorrhois&species=ravergieri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "similar",
+    "type"
+  ]
+}

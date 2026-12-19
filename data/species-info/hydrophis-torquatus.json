@@ -1,0 +1,81 @@
+{
+  "id": "hydrophis-torquatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1864",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesian Sea (western Malaysia, Sumatra, Borneo, Thailand), Cambodia (Tonle Sap).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *torquatus* comes from Latin torquata = to be adorned with a necklace or collar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hydrophis torquatus torquatus*",
+      "*Hydrophis torquata*",
+      "*Hydrophis (Aturia) torquatus*",
+      "*Aturia torquata torquata*",
+      "*Chitulia torquata*",
+      "*Chitulia (Dolichodira) torquatus*",
+      "*Hydrophis torquatus aagaardi*",
+      "*Aturia torquata aagaardi*",
+      "*Hydrophis aagaardi*",
+      "*Hydrophis torquatus diadema*",
+      "*Hydrophis diadema*",
+      "*Dolichodira diadema*",
+      "*Aturia torquata diadema*",
+      "*Chitulia torquata diadema*",
+      "*Hydrophis torquata diadema*",
+      "*Chitulia (Dolichodira) diadema*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis torquatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=torquatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming"
+  ]
+}

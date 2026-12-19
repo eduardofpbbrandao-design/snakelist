@@ -1,0 +1,48 @@
+{
+  "id": "pseudoeryx-relictualis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schargel et al., 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northwestern Venezuela (Zulia: Maracaibo Basin).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *relictualis* comes from the Latin word relictus, meaning \"abandoned or forsaken\", and the Latin adjective-forming suffix -alis, meaning \"pertaining to\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudoeryx relictualis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudoeryx&species=relictualis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

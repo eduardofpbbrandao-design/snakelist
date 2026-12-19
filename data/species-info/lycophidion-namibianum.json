@@ -1,0 +1,74 @@
+{
+  "id": "lycophidion-namibianum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley, 1991",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Namibia, Angola.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from west of Usakos, Karibib District, Namibia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *namibianum* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 193–207 ventrals in males; 38–42 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycophidion hellmichi*",
+      "*Lycophidion semicinctum*",
+      "*Lycophidion capense capense*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion namibianum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=namibianum"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "identification",
+    "naming",
+    "type"
+  ]
+}

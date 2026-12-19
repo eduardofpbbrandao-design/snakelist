@@ -1,0 +1,83 @@
+{
+  "id": "mussurana-quimi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Franco et al., 1997)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Sao Paulo, Parana, Santa Catarina, Minas Gerais, Goias, Rio Grande do Sul), Argentina (Misiones), Paraguay.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Franco et al. (1997): “Two new species of colubrid snakes of the genus Clelia from Brazil” Journal of Herpetology 31 (4): 483-490.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Franco et al., 1997) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Santo Antônio farm, city of Itú (23° 16 ́ S; 47° 19 ́W), São Paulo, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 1277 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Clelia quimi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mussurana quimi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mussurana&species=quimi"
+    },
+    "desc": {
+      "title": "Franco, F.L., Marques,O.A.V. & Puorto,G. 1997. Two new species of colubrid snakes of the genus Clelia from Brazil. Journal of Herpetology 31 (4): 483-490",
+      "url": "https://doi.org/10.2307/1565599"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

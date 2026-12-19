@@ -1,0 +1,52 @@
+{
+  "id": "helicops-boitata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Moraes-Da-Silva et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Mato Grosso).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Moraes-Da-Silva et al. (2019): “Chance, luck and a fortunate finding: a new species of watersnake of the genus Helicops Wagler, 1828 (Serpentes: Xenodontinae), from the Brazilian Pantanal wetlands” Zootaxa 4651 (3): 445–470.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Transpantaneira Road (16o25’21.18’’S, 56o40’12.64’’W; 124 m above sea level), municipality of Poconé, Mato Grosso state, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Helicops boitata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Helicops&species=boitata"
+    },
+    "desc": {
+      "title": "MORAES-DA-SILVA, ANTONIO; RENATA CECÍLIA AMARO, PEDRO M. SALES NUNES, CHRISTINE STRÜSSMANN, MAURO JUNIOR TEIXEIRA, ALBEDI JR. ANDRADE, VINÍCIUS SUDRÉ, RENATO RECODER, MIGUEL TREFAUT RODRIGUES, FELIPE FRANCO CURCIO 2019. Chance, luck and a fortunate finding: a new species of watersnake of the genus Helicops Wagler, 1828 (Serpentes: Xenodontinae), from the Brazilian Pantanal wetlands. Zootaxa 4651 (",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4651.3.3"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

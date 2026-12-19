@@ -1,0 +1,76 @@
+{
+  "id": "rhadinaea-gaigeae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bailey, 1937",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (San Luis Potosi, Tamaulipas, Quéretaro, Hidalgo, Guanajuato), crassa (invalid): Mexico (Hidalgo, southeastern San Luis Potosi, Durango); type locality: Durango, Hidalgo.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bailey (1937): “A new species of Rhadinaea from San Luis Potosi” Copeia 1937 (2): 118-119.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Alvarez, San Luis Potosi.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gaigeae* honours Helen Beulah Thompson Gaige (1890-1976), American herpetologist at the University of Michigan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhadinaea crassa*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinaea gaigeae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinaea&species=gaigeae"
+    },
+    "desc": {
+      "title": "Bailey, Joseph R. 1937. A new species of Rhadinaea from San Luis Potosi. Copeia 1937 (2): 118-119",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

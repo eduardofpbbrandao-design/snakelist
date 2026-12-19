@@ -1,0 +1,72 @@
+{
+  "id": "aspidura-guentheri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ferguson, 1876",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ferguson (1876): “Description of a new snake of the genus Aspidura from Ceylon” Proc. Zool. Soc. London 1876: 819-820.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Coast of the West Province, Ceylon.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *guentheri* honours Albert Günther (1830-1914), German-born zoologist at the British Museum.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aspidura guentheri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aspidura&species=guentheri"
+    },
+    "desc": {
+      "title": "Ferguson, W. 1876. Description of a new snake of the genus Aspidura from Ceylon. Proc. Zool. Soc. London 1876: 819-820",
+      "url": "http://www.biodiversitylibrary.org/bibliography/44963"
+    },
+    "wp": {
+      "title": "Aspidura guentheri",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aspidura_guentheri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

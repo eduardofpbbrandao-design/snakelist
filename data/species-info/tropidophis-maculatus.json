@@ -1,0 +1,67 @@
+{
+  "id": "tropidophis-maculatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Bibron, 1840)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Cuba, Isla de la Juventud.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Bibron, 1840) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *maculatus* comes from Latin maculatus, from Latin maculus, spotted; polluted; tainted.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leionotus maculatus*",
+      "*Ungalia dipsadina*",
+      "*Ungualia maculata*",
+      "*Ungalia maculata*",
+      "*Tropidophis maculatus maculatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidophis maculatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidophis&species=maculatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

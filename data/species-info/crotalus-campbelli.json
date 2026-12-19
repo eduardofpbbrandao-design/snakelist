@@ -1,0 +1,79 @@
+{
+  "id": "crotalus-campbelli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bryson Jr et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (western Jalisco, northwestern Colima, Nayarit).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 2515 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bryson Jr et al. (2014): “Multilocus species delimitation in the Crotalus triseriatus species group (Serpentes: Viperidae: Crotalinae), with the description of two new species” Zootaxa 3826 (3): 475–496.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Sierra de Cuale, 9 km N El Teosinte, municipality of Talpa de Allende, state of Jalisco, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 150–154 ventrals in males; 31–32 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Crotalus triseriatus*",
+      "*Crotalus triseriatus armstrongi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotalus campbelli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotalus&species=campbelli"
+    },
+    "desc": {
+      "title": "BRYSON, ROBERT W.; JR., CHARLES W. LINKEM, MICHAEL E. DORCAS, AMY LATHROP, JASON M. JONES, JAVIER ALVARADO-DÍAZ, CHRISTOPH I. GRÜNWALD & ROBERT W. MURPHY 2014. Multilocus species delimitation in the Crotalus triseriatus species group (Serpentes: Viperidae: Crotalinae), with the description of two new species. Zootaxa 3826 (3): 475–496",
+      "url": "https://www.researchgate.net/publication/263712108_Multilocus_species_delimitation_in_the_Crotalus_triseriatus_species_group_Serpentes_Viperidae_Crotalinae_with_the_description_of_two_new_species"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

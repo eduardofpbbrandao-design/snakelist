@@ -1,0 +1,68 @@
+{
+  "id": "plectrurus-aureus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Beddome, 1880",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Beddome (1880): “Description of a new snake of the genus Plectrurus from Malabar” Proc. Zool. Soc. London 1880: 182.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‚,Chambra mountain in Wynad, near Kalpatty — one under an old rotten log at 6,000 feet elevation, the other under a large stone at 4,500 feet, both in heavy evergreen forest.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *aureus* comes from the Latin adjective aureolus (= aureus) = \"golden\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Plectrurus aureus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Plectrurus&species=aureus"
+    },
+    "desc": {
+      "title": "Beddome, R.H. 1880. Description of a new snake of the genus Plectrurus from Malabar. Proc. Zool. Soc. London 1880: 182.",
+      "url": "http://www.biodiversitylibrary.org/bibliography/44963"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

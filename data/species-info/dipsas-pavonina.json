@@ -1,0 +1,76 @@
+{
+  "id": "dipsas-pavonina",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schlegel, 1837",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guyana, Suriname, French Guiana, Venezuela, Brazil (Amazonas, Para, Roraima), Bolivia, Ecuador, Peru.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *pavonina* comes from Latin pāvōnīna (inflection of pāvōnīnus), from pāvō, in reference to species' resemblence in coloring of a peacock feather.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 203–211 ventrals in males; 119–131 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptognathus pavoninus*",
+      "*Cochliophagus pavoninus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsas pavonina",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=pavonina"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "naming"
+  ]
+}

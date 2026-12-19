@@ -1,0 +1,68 @@
+{
+  "id": "rhinophis-homolepis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hemprich, 1820",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka (Ratnapura, Yatiyantota and Balangoda hills below 3,000 feet, Sabaraganuwa Province; hills of Central and Uva Provinces).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‚,Kandyan Hills.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *homolepis* comes from Greek homos (ὁμῶς), equally, likewise, alike + Greek lepis (λεπίς), scale, apparently after the homologenous scalation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Mitylia gerrardi*",
+      "*Mytilia gerrardi*",
+      "*Rhinophis trevelyanus*",
+      "*Rhinophis trevelyana*",
+      "*Rhinchophis trevelyana*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis homolepis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=homolepis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

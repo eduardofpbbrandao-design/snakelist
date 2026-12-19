@@ -1,0 +1,56 @@
+{
+  "id": "hydrophis-pachycercos",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Fischer, 1855",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean, South Chinese Sea, Vietnam, Neotype locality: obtained from a fish market at Phat Thien, Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *pachycercos* comes from Greek: Pachy = thick and cercos = hale.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hydrophis pachycerios*",
+      "*Chitulia pachycercos*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis pachycercos",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=pachycercos"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming"
+  ]
+}

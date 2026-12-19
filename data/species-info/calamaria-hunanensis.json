@@ -1,0 +1,61 @@
+{
+  "id": "calamaria-hunanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Zhang et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Hunan: Suining County, Shaoyang City).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Zhang et al. (2026): “A new species of Calamaria Boie, 1827 (Squamata: Calamariidae) from Hunan Province, South Central China” Zoological Research: Diversity and Conservation, 2026, 3(1): 1-12.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from forest path in Baiyanchong, Zengjiaqiao Village, Baiyu Town, Suining County, Shaoyang City, Hunan Province, China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 181 ventrals; 23 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria hunanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=hunanensis"
+    },
+    "desc": {
+      "title": "Zhang, Mengfei; Wenbo Zhu, Yifu Wei, Fu Shu, Qi Li, Vogel Gernot, Yandong Niu, Li Ding, Zening Chen, Keji Guo, Shengchao Shi. 2026. A new species of Calamaria Boie, 1827 (Squamata: Calamariidae) from Hunan Province, South Central China. Zoological Research: Diversity and Conservation, 2026, 3(1): 1-12",
+      "url": "http://dx.doi.org/10.24272/j.issn.2097-3772.2025.041"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

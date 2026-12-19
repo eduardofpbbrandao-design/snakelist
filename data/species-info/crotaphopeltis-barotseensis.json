@@ -1,0 +1,75 @@
+{
+  "id": "crotaphopeltis-barotseensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley, 1968",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Zambia, northern Botswana (Okavango Swamp, along Chobe River to upper Zambezi River), Angola, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley (1968): “A new species of Crotaphopeltis (Serpentes: Colubridae) from Barotseland, Zambia” Fieldiana. Zoology 51 (10): 135-139.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kalabo, Barotseland, Zambia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *barotseensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotaphopeltis barotseensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotaphopeltis&species=barotseensis"
+    },
+    "desc": {
+      "title": "Broadley, Donald G. 1968. A new species of Crotaphopeltis (Serpentes: Colubridae) from Barotseland, Zambia. Fieldiana. Zoology 51 (10): 135-139",
+      "url": "http://www.biodiversitylibrary.org/bibliography/42256"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

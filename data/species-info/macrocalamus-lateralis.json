@@ -1,0 +1,48 @@
+{
+  "id": "macrocalamus-lateralis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1864",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "West Malaysia (Pahang: Cameron Highlands, Bukit Fraser = Fraser's Hill; Perak: Bukit Larut = Maxwell's Hill), Thailand.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *lateralis* comes from Latin latus (lateris > later), side or flank, presumably for the dark-brown band on the side.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Macrocalamus lateralis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Macrocalamus&species=lateralis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

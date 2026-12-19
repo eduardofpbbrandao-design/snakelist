@@ -1,0 +1,75 @@
+{
+  "id": "thamnophis-atratus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kennicott, 1860",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "USA (coastal central California, southwestern Oregon).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from California.\" Listed as \"San Francisco, California,\" by Fitch, 1940: 89, and Cochran, 1961: 181.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *atratus* comes from Latin atratus, darkened, blackened, dingy; clothed in black, in, wearing mourning.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Eutaenia atrata*",
+      "*Eutaenia infernalis vidua*",
+      "*Thamnophis elegans aquaticus*",
+      "*Thamnophis couchi atratus*",
+      "*Thamnophis atratus atratus*",
+      "*Thamnophis elegans atratus*",
+      "*Thamnophis atratus hydrophilus*",
+      "*Thamnophis ordinoides hydrophila*",
+      "*Thamnophis couchii hydrophila*",
+      "*Thamnophis elegans hydrophilus*",
+      "*Thamnophis couchii hydrophilus*",
+      "*Thamnophis atratus zaxanthus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Thamnophis atratus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thamnophis&species=atratus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "geophis-nigroalbus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1908",
+  "sections": {
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Near Pavas, Valle, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nigroalbus* comes from Latin nigrum, black, dark and Latin albus, white, pale.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 134–143 ventrals in males; 42–46 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Geophis nigro*",
+      "*Catastoma nigroalbum*",
+      "*Geophis brachycephalus*",
+      "*Geophis negroalbus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis nigroalbus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=nigroalbus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "identification",
+    "naming",
+    "type"
+  ]
+}

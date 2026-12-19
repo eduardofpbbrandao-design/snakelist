@@ -1,0 +1,87 @@
+{
+  "id": "chironius-diamantina",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Fernandes & Hamdan, 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (central Bahia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Fernandes & Hamdan (2014): “A new species of Chironius Fitzinger, 1826 from the state of Bahia, Northeastern Brazil (Serpentes: Colubridae)” Zootaxa 3881 (6): 563–575.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from municipality of Morro do Chapéu (11° 33’ 9’’S, 41° 9’ 27’’W, about 1000 m elevation), oriental zone of Chapada Diamantina, state of Bahia, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "chironius-flavolineatus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    },
+    {
+      "id": "chironius-brazili",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Chironius flavolineatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chironius diamantina",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chironius&species=diamantina"
+    },
+    "desc": {
+      "title": "FERNANDES, DANIEL SILVA & BRENO HAMDAN 2014. A new species of Chironius Fitzinger, 1826 from the state of Bahia, Northeastern Brazil (Serpentes: Colubridae). Zootaxa 3881 (6): 563–575",
+      "url": "http://www.mapress.com/zootaxa/2014/f/z03881p575f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "similar",
+    "type"
+  ]
+}

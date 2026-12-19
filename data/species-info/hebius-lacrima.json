@@ -1,0 +1,61 @@
+{
+  "id": "hebius-lacrima",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Purkayastha & David, 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Arunachal Pradesh), China (Zhou et al. 2019).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Purkayastha & David (2019): “A new species of the snake genus Hebius Thompson from Northeast India (Squamata: Natricidae)” Zootaxa 4555 (1): 079–090.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Basar (27.980559°N, 94.688496°E), West Siang District, State of Arunachal Pradesh, India, at ca. 600 metres elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 147 ventrals; 89 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius lacrima",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=lacrima"
+    },
+    "desc": {
+      "title": "Purkayastha, JAYADITYA; PATRICK DAVID 2019. A new species of the snake genus Hebius Thompson from Northeast India (Squamata: Natricidae). Zootaxa 4555 (1): 079–090",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4555.1.6"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

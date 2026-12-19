@@ -1,0 +1,83 @@
+{
+  "id": "erythrolamprus-mertensi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Roze, 1964)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela (Aragua).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 345 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Roze (1964): “The snakes of the Leimadophis-Urotheca-Liophis complex from Parque Nacional Henri Pitter (Rancho Grande), Venezuela, with a description of a new genus and species” Senckenbergiana Biologica 45 (3/5): 533-542.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Roze, 1964) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *mertensi* honours Robert Mertens (1894-1975), Russian-born herpetologist who worked most of his life at the Senckenberg Museum in Frankfurt, Germany.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Umbrivaga mertensi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus mertensi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=mertensi"
+    },
+    "desc": {
+      "title": "Roze, Janis A 1964. The snakes of the Leimadophis-Urotheca-Liophis complex from Parque Nacional Henri Pitter (Rancho Grande), Venezuela, with a description of a new genus and species. Senckenbergiana Biologica 45 (3/5): 533-542"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size"
+  ]
+}

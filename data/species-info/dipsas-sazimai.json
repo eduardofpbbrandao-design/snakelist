@@ -1,0 +1,79 @@
+{
+  "id": "dipsas-sazimai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Fernandes et al., 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (atlantic forest in Espiritó Santo, Bahia, Rio de Janeiro, Alagoas, Sergipe (uncertain), NE São Paulo, Pernambuco).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Fernandes et al. (2010): “A new species of Dipsas Laurenti from the Atlantic Forest of Brazil (Serpentes: Dipsadidae)” Zootaxa 2691: 57–66.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Brazil, state of Rio de Janeiro, municipality of Casimiro de Abreu (22° 28’S, 42° 12’W, ca. 80 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 187–209 ventrals in males; 107–129 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsas sazimai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=sazimai"
+    },
+    "desc": {
+      "title": "FERNANDES, DANIEL S.; OTAVIO A. V. MARQUES & ANTÔNIO J. S. ARGÔLO 2010. A new species of Dipsas Laurenti from the Atlantic Forest of Brazil (Serpentes: Dipsadidae). Zootaxa 2691: 57–66",
+      "url": "http://www.mapress.com/zootaxa/2010/f/z02691p066f.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

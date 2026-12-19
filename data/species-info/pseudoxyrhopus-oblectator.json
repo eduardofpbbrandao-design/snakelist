@@ -1,0 +1,76 @@
+{
+  "id": "pseudoxyrhopus-oblectator",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cadle, 1999",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cadle (1999): “The dentation, systematics, and phylogeny of Pseudoxyrhopus and related genera from Madagascar (Serpentes: Colubridae), with description of a new species and a new genus” Bull. Mus. Comp. Zool. Harvard 155 (8): 381-443.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Madagascar: Fianarantsoa Prov; Fivondronana Ifanadiana. Ranomafana Nat. Park (northern sector), Mahajo Stream (southern tributary of the Ranomena River), 1,110 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *oblectator* comes from Latin oblectator, a masculine noun in apposition meaning charmer, delighter, or pleaser.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–21–19 rows; 160 ventrals; 50 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudoxyrhopus oblectator",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudoxyrhopus&species=oblectator"
+    },
+    "desc": {
+      "title": "Cadle, J. E. 1999. The dentation, systematics, and phylogeny of Pseudoxyrhopus and related genera from Madagascar (Serpentes: Colubridae), with description of a new species and a new genus. Bull. Mus. Comp. Zool. Harvard 155 (8): 381-443.",
+      "url": "https://www.biodiversitylibrary.org/page/4272439"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "identification",
+    "naming",
+    "type"
+  ]
+}

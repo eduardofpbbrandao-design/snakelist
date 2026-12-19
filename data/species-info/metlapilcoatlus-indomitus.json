@@ -1,0 +1,77 @@
+{
+  "id": "metlapilcoatlus-indomitus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Smith & Ferrari-Castro, 2008)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (Sierra de Botaderos and La Muralla), Nicaragua.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Smith & Ferrari-Castro (2008): “A new species of jumping pitviper of the genus Atropoides (Serpentes: Viperidae: Crotalinae) from the Sierra de Botaderos and the Sierra La Muralla, Honduras” Zootaxa 1948: 57–68.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Smith & Ferrari-Castro, 2008) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Atropoides indomitus*",
+      "*Atropoides mexicanus*",
+      "*Atropoides occiduus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Metlapilcoatlus indomitus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Metlapilcoatlus&species=indomitus"
+    },
+    "desc": {
+      "title": "Smith, E.N. & Ferrari-Castro, J.A. 2008. A new species of jumping pitviper of the genus Atropoides (Serpentes: Viperidae: Crotalinae) from the Sierra de Botaderos and the Sierra La Muralla, Honduras. Zootaxa 1948: 57–68",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

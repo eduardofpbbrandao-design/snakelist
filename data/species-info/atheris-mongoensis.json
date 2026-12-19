@@ -1,0 +1,45 @@
+{
+  "id": "atheris-mongoensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Collet & Trape, 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Democratic Republic of Congo (Katanga: Mbandaka region).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: 141–152 ventrals; 43–55 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atheris mongoensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atheris&species=mongoensis"
+    },
+    "wp": {
+      "title": "Atheris mongoensis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atheris_mongoensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

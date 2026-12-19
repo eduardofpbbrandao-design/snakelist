@@ -1,0 +1,62 @@
+{
+  "id": "atheris-matildae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Menegon et al., 2011",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Remote fragmented montane forest in Tanzania's Southern Highlands. Precise locality withheld until conservation insurance population secure. Additional information on the locality can be obtained for scientific purposes from the authors upon request. (www.atherismatildae.org).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atheris matildae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atheris&species=matildae"
+    },
+    "wp": {
+      "title": "Atheris matildae",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atheris_matildae"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "type"
+  ]
+}

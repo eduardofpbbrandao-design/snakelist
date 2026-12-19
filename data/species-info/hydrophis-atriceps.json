@@ -1,0 +1,69 @@
+{
+  "id": "hydrophis-atriceps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1864",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Thailand, Vietnam, Philippines, Indonesia (Borneo), Australia (Northern Territory, Western Australia?), Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *atriceps* comes from its color, Latin “ater, atra, atrum” = dark or black, and “-ceps”, a short form of “caput” = head.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hydrophis fasciatus atriceps*",
+      "*Hydrophis alcocki*",
+      "*Disteira cincinnatii*",
+      "*Hydrophis (Hydrophis) atriceps*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis atriceps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=atriceps"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "tropidonophis-elongatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Jan, 1865)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Ambon, Irian Jaya, Ceram = Seram, Ambon, Halmahera, Salawati, Numfoor and Biak; possibly Buru and Obi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Jan, 1865) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus picturatus var*",
+      "*Tropidonotus (Tropidonotus) picturatus*",
+      "*Tropidonotus elongatus*",
+      "*Tropidonotus doriae*",
+      "*Natrix elongata*",
+      "*Amphiesma elongata*",
+      "*Tropidonophis elongata*",
+      "*Tropidonophis (Alanbrygelus) alanbrygeli*",
+      "*Tropidonophis (Alanbrygelus) alanbrygeli sammywatsonae*",
+      "*Tropidonophis (Alanbrygelus) smythi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidonophis elongatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidonophis&species=elongatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

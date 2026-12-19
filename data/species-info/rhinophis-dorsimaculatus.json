@@ -1,0 +1,67 @@
+{
+  "id": "rhinophis-dorsimaculatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Deraniyagala, 1941",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Deraniyagala (1941): “A new fossorial snake (Rhinophis dorsimaculatus) from Ceylon” J. Bombay Nat. Hist. Soc. 42 4: 800-802.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Coastal village of Marichchukate, North Western Province, Ceylon.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *dorsimaculatus* comes from its dark dorsal blotches, from Latin dorsum (= back) and Latin macula = spot.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis dorsimaculatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=dorsimaculatus"
+    },
+    "desc": {
+      "title": "Deraniyagala. PAUL E. PIERIS 1941. A new fossorial snake (Rhinophis dorsimaculatus) from Ceylon. J. Bombay Nat. Hist. Soc. 42 4: 800-802.",
+      "url": "http://www.biodiversitylibrary.org/item/95250"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

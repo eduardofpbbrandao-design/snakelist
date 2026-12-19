@@ -1,0 +1,79 @@
+{
+  "id": "hydrophis-donaldi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ukuwela et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Australia (Queensland: Gulf of Carpentaria).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ukuwela et al. (2012): “Hydrophis donaldi (Elapidae, Hydrophiinae), a highly distinctive new species of sea snake from northern Australia” Zootaxa 3201: 45–57.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Gulf of Carpentaria, Weipa, Queensland, Australia (12°35'10.88\" S, 141°57'47.21\" E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "hydrophis-caerulescens",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis donaldi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=donaldi"
+    },
+    "desc": {
+      "title": "UKUWELA, KANISHKA D. B.; KATE L. SANDERS & BRYAN G. FRY 2012. Hydrophis donaldi (Elapidae, Hydrophiinae), a highly distinctive new species of sea snake from northern Australia. Zootaxa 3201: 45–57",
+      "url": "https://doi.org/10.11646/zootaxa.3201.1.3"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "similar",
+    "type"
+  ]
+}

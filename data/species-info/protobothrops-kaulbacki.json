@@ -1,0 +1,90 @@
+{
+  "id": "protobothrops-kaulbacki",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Smith, 1940)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Myanmar (= Burma), China (Yunnan (uncertain)), India (Arunachal Pradesh: Papum Pare District, Nagaland), Bhutan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Smith, 1940) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Pangnamdim, north of the Triangle, Upper Burma.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *kaulbacki* honours Lieutenant-Colonel Ronald John Henry Kaulback (1909-1995), a British intelligence officer, botanist and explorer who travelled extensively in Myanmar, Tibet, and China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 201–212 ventrals; 66–78 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus kaulbacki*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Protobothrops kaulbacki",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Protobothrops&species=kaulbacki"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

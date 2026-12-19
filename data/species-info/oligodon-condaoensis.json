@@ -1,0 +1,63 @@
+{
+  "id": "oligodon-condaoensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Vietnam (Hon Ba Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2016): “A new species of kukri snake (Squamata: Colubridae: Oligodon Fitzinger, 1826) from Con Dao Islands, southern Vietnam” Zootaxa 4139 (2): 261–273.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 552 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 168–176 ventrals; 13 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon condaoensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=condaoensis"
+    },
+    "desc": {
+      "title": "NGUYEN, SANG NGOC; VU DANG HOANG NGUYEN, SON HONG LE, ROBERT W. MURPHY 2016. A new species of kukri snake (Squamata: Colubridae: Oligodon Fitzinger, 1826) from Con Dao Islands, southern Vietnam. Zootaxa 4139 (2): 261–273",
+      "url": "https://www.researchgate.net/publication/305460655"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size"
+  ]
+}

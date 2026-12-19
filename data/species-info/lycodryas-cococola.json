@@ -1,0 +1,67 @@
+{
+  "id": "lycodryas-cococola",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hawlitschek et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Comoros Archipelago: Grand Comoro.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Comoros Archipelago, COMOROS,Grand Comoro, Lac Salé; volcanic rocks around lake (11.37375°S; 43.37306°E, 72 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 232–260 ventrals; 84–116 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycodryas cococola cococola*",
+      "*Lycodryas cococola innocens*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodryas cococola",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodryas&species=cococola"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

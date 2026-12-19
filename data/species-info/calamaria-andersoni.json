@@ -1,0 +1,77 @@
+{
+  "id": "calamaria-andersoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Yang & Zheng, 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Yang & Zheng (2018): “A New Species of the Genus Calamaria (Squamata: Colubridae) from Yunnan Province, China” Copeia 106 (3): 485-491.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from China, Yunnan Province, Yingjiang County, Tongbiguan Town, 24°32’53.30’’N, 97°35’59.10’’E, approx. 1520 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *andersoni* honours John Anderson (1833–1900) for his great pioneering work on the biodiversity inventory and research of the region.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 171 ventrals; 23 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Clamaria andersoni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria andersoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=andersoni"
+    },
+    "desc": {
+      "title": "Yang, Jian-Huan and Xi Zheng 2018. A New Species of the Genus Calamaria (Squamata: Colubridae) from Yunnan Province, China. Copeia 106 (3): 485-491",
+      "url": "https://doi.org/10.1643/CH-17-663"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

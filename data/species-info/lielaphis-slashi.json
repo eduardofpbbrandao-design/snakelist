@@ -1,0 +1,77 @@
+{
+  "id": "lielaphis-slashi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Huang et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Sanduan), 141.5829°E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Huang et al. (2026): “A new species of Papuan groundsnake (Squamata: Colubridae: Lielaphis) from New Guinea” Zootaxa, 5866 (2), 305–319.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Utai Village in Sanduan Province, Papua New Guinea, elevation 208 m above sea level (3.3961°S.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *slashi* honours Mr. Saul Hudson, known popularly and professionally as the musician “Slash,” in recognition for his life-long support of museums and zoos, and especially for his love of snakes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 181 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Stegonotus parvus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lielaphis slashi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lielaphis&species=slashi"
+    },
+    "desc": {
+      "title": "Huang, T., Austin, C.C., Bernstein, J.M., Iova, B., Roberts, J.R., Frederick, J.H. & Ruane, S. 2026. A new species of Papuan groundsnake (Squamata: Colubridae: Lielaphis) from New Guinea. Zootaxa, 5866 (2), 305–319",
+      "url": "https://doi.org/10.11646/zootaxa.5866.2.6&lt;br /&gt;"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

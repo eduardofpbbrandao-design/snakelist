@@ -1,0 +1,71 @@
+{
+  "id": "hebius-ngoclinhensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Le et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Kon Tum).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Le et al. (2026): “A new snake of the genus Hebius (Serpentes: Natricidae) from the Ngoc Linh Mountain Range, Vietnam” Zootaxa, 5748 (4), 480–498.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ngoclinhensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 143–148 ventrals; 95–97 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hebius khasiensis*",
+      "*Hebius khasiense*",
+      "*Hebius sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius ngoclinhensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=ngoclinhensis"
+    },
+    "desc": {
+      "title": "Le, M.V., Phan, K.D., Nguyen, T.L., Murphy, R.W., Lam, N.Q., Nguyen, S.N. & Che, J. 2026. A new snake of the genus Hebius (Serpentes: Natricidae) from the Ngoc Linh Mountain Range, Vietnam. Zootaxa, 5748 (4), 480–498",
+      "url": "https://doi.org/10.11646/zootaxa.5748.4.2"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "polemon-gabonensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Duméril, 1856)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "W/C/eastern Democratic Republic of the Congo (Zaire), Cameroon, Nigeria, Central African Republic, Congo (Brazzaville) (uncertain), Angola (Hellmich 1957).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Duméril, 1856) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gabonensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Elapomorphus gabonensis*",
+      "*Elapomorphus (Urobelus) gabonicus*",
+      "*Elapomorphus coecutiens*",
+      "*Miodon gabonensis*",
+      "*Miodon gabonensis gabonensis*",
+      "*Polemon gabonensis gabonensis*",
+      "*Polemon (Miodon) gabonensis*",
+      "*Polemon gabonensis schmidti*",
+      "*Miodon gabonensis schmidti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Polemon gabonensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Polemon&species=gabonensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

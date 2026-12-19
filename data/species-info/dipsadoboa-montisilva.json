@@ -1,0 +1,53 @@
+{
+  "id": "dipsadoboa-montisilva",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Branch et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mozambique (Zambezia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Branch et al. (2019): “A new species of tree snake (Dipsadoboa, Serpentes: Colubridae) from ‘sky island’ forests in northern Mozambique, with notes on other members of the Dipsadoboa werneri group” Zootaxa 4646 (3): 541–563.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dipsadoboa sp*",
+      "*Dipsadoboa cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsadoboa montisilva",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsadoboa&species=montisilva"
+    },
+    "desc": {
+      "title": "BRANCH, WILLIAM R.; JULIAN BAYLISS, GABRIELA B. BITTENCOURT-SILVA, WERNER CONRADIE, HANLIE M. ENGELBRECHT, SIMON P. LOADER, MICHELE MENEGON, CRISTÓVÃO NANVONAMUQUITXO, KRYSTAL A. TOLLEY 2019. A new species of tree snake (Dipsadoboa, Serpentes: Colubridae) from ‘sky island’ forests in northern Mozambique, with notes on other members of the Dipsadoboa werneri group. Zootaxa 4646 (3): 541–563",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4646.3.6"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "protobothrops-trungkhanhensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Orlov et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Cao Bang), China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 500–700 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Orlov et al. (2009): “Two New Species of Genera Protobothrops Hoge et Romano-Hoge, 1983 and Viridovipera Malhotra et Thorpe, 2004 (Ophidia: Viperidae: Crotalinae) from Karst Region in Northeastern Vietnam” Part I. Description of a New Species of Protobothrops Genus. Russ. J. Herpetol. 16 (1): 69-82.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Trung Khanh Nature Reserve, Trung Khanh district, Cao Bang province, N-E Vietnam, elevation 600 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Protobothrops trungkhanhensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Protobothrops&species=trungkhanhensis"
+    },
+    "desc": {
+      "title": "Orlov, Nikolai L.; Sergei A. Ryabov, and Nguyen Thien Tao 2009. Two New Species of Genera Protobothrops Hoge et Romano-Hoge, 1983 and Viridovipera Malhotra et Thorpe, 2004 (Ophidia: Viperidae: Crotalinae) from Karst Region in Northeastern Vietnam. Part I. Description of a New Species of Protobothrops Genus. Russ. J. Herpetol. 16 (1): 69-82",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/issue/view/13/showToc"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

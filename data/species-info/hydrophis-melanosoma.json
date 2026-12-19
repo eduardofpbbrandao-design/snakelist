@@ -1,0 +1,60 @@
+{
+  "id": "hydrophis-melanosoma",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1864",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "South Chinese Sea, Malaysia, Thailand, Indonesia (Borneo), New Guinea, Australia (Northern Territory?, Queensland, Western Australia?).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine and freshwater.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Distira melanosoma*",
+      "*Hydrophis floweri*",
+      "*Distira wrayi*",
+      "*Hydrophis (Mediohydrophis) melanosoma*",
+      "*Mediohydrophis melanosoma*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis melanosoma",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=melanosoma"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "atractus-alytogrammus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Köhler & Kieckbusch, 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Guaviare).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Köhler & Kieckbusch (2014): “Two new species of Atractus from Colombia (Reptilia, Squamata, Dipsadidae)” Zootaxa 3872 (3): 291–300.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Serrania de la Lindosa (2.46782°, -72.73155°), south of the municipality of San José del Guaviare, department of Guaviare, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 187 ventrals in male; 31 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus alytogrammus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=alytogrammus"
+    },
+    "desc": {
+      "title": "KÖHLER, GUNTHER & MAX KIECKBUSCH 2014. Two new species of Atractus from Colombia (Reptilia, Squamata, Dipsadidae). Zootaxa 3872 (3): 291–300",
+      "url": "https://www.academia.edu/8868928/"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

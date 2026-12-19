@@ -1,0 +1,99 @@
+{
+  "id": "naja-annulata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Peters, 1876",
+  "facts": {
+    "diet": {
+      "text": "Mostly fish",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cameroon, Gabon, Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Central African Republic, Tanzania, Equatorial Guinea, Rwanda, Burundi, Zambia, Angola, Republic of South Sudan (RSS), Malawi, Aspidelaps bocagei: Type locality: Gabon and Majumba.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Mostly fish.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Near and in rivers and lakes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lake Tanganyika, Zaire.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *annulata* comes from the diminutive form of Latin “anus” = ring.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Naja annulata annulata*",
+      "*Aspidelaps bocagei*",
+      "*Boulengerina annulata*",
+      "*Boulengerina annulata annulata*",
+      "*Naja (Boulengerina) annulata*",
+      "*Naja annulata stormsi*",
+      "*Boulengerina stormsi*",
+      "*Boulengerina annulata stormsi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Naja annulata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=annulata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

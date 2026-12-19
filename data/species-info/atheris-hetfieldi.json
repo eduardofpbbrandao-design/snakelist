@@ -1,0 +1,91 @@
+{
+  "id": "atheris-hetfieldi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ceríaco et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Equatorial Guinea (Bioko Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ceríaco et al. (2020): “The Bush Vipers, Genus Atheris Cope, 1862 (Squamata: Viperidae) of Bioko Island, Gulf of Guinea, with the Description of A New Species” Zootaxa 4838 (4): 581–593.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Moka road (3.38844°, 8.65878°, 1296 m), Bioko Island, Equatorial Guinea.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 52 cm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 25 scale rows at midbody; 153 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Atheris squamigera squamigera*",
+      "*Atheris chlorechis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atheris hetfieldi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atheris&species=hetfieldi"
+    },
+    "desc": {
+      "title": "Ceríaco, Luis M. P.; Mariana P. Marques and Aaron. M. Bauer. 2020. The Bush Vipers, Genus Atheris Cope, 1862 (Squamata: Viperidae) of Bioko Island, Gulf of Guinea, with the Description of A New Species. Zootaxa 4838 (4): 581–593",
+      "url": "https://doi.org/10.11646/zootaxa.4838.4.9"
+    },
+    "wp": {
+      "title": "Atheris hetfieldi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atheris_hetfieldi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

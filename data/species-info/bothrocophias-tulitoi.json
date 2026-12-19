@@ -1,0 +1,75 @@
+{
+  "id": "bothrocophias-tulitoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Angarita-Sierra et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Boyacá).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Angarita-Sierra et al. (2022): “Hidden in the highs: Two new species of the enigmatic genus of toadheaded pitvipers of the genus Bothrocophias” Vertebrate Zoology 72 971–996.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from vereda Ciénaga La Valvanera, municipality of Garagoa, department of Boyacá, Colombia. Coordinates: N 5.106535941, W –73.25888414; elevation 1,894 m asl.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tulitoi* honours the late Colombian educator Tulio Manuel Angarita Serrano (1941–2021, father of the first author), known as Tulito (employing the diminutive Spanish suffix “ito”) by his colleagues, friends, and relatives.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bothrocophias microphthalmus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrocophias tulitoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrocophias&species=tulitoi"
+    },
+    "desc": {
+      "title": "Angarita-Sierra T, Cubides-Cubillos SD, Hurtado-Gómez JP 2022. Hidden in the highs: Two new species of the enigmatic genus of toadheaded pitvipers of the genus Bothrocophias. Vertebrate Zoology 72 971–996",
+      "url": "https://doi.org/10.3897/vz.72.e87313"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "lampropeltis-webbi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bryson et al., 2005",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Pacific versant of the Sierra Madre Occidental in Mixed Boreal-Tropical habitat near the Durango/Sinaloa state border).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bryson et al. (2005): “New species of Lampropeltis (Serpentes: Colubridae) from the Sierra Madre Occidental, México” Journal of Herpetology 39 (2): 207-214.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 4.0 km west of El Palmito on Hwy. 40, Municipio Concordia, Sinaloa, México (23° 33’ 14.2’’ N, 105° 50’ 47.2’’ W), 2000 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *webbi* honours Robert G. Webb (1927-2018) for his countless hours of research on the herpetofauna of northwestern México.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lampropeltis webbi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lampropeltis&species=webbi"
+    },
+    "desc": {
+      "title": "Bryson, R.W.; Dixon, J.R. & Lazcano, D. 2005. New species of Lampropeltis (Serpentes: Colubridae) from the Sierra Madre Occidental, México. Journal of Herpetology 39 (2): 207-214",
+      "url": "http://www.bioone.org/loi/hpet"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

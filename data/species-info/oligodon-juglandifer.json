@@ -1,0 +1,64 @@
+{
+  "id": "oligodon-juglandifer",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wall, 1909)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern India (Sikkim, Meghalaya, Darjeeling, West Bengal), Bhutan, lipipengi (invalid): China (Tibet); Type locality: Beibeng, Medog, Tibet (29.239° N, 95.176° E, 680 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wall, 1909) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from neighbourhood of Darjeeling, about the Railway between the foot hills and Tindharia, i.e. at an altitude between about 500 and 2,800 feet.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Simotes albocinctus var*",
+      "*Oligodon lipipengi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon juglandifer",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=juglandifer"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

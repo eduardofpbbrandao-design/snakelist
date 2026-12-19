@@ -1,0 +1,92 @@
+{
+  "id": "phrynonax-poecilonotus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1858)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Mexico (incl. Chiapas, Oaxaca, Veracruz, Yucatán, Campeche, Quintana Roo), Guatemala, El Salvador (uncertain), Honduras, Belize, Nicaragua, Costa Rica, Panama.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Birds, bird eggs, small mammals, lizards, frogs, insects (with a preference for birds and their eggs).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1858) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Spilotes poecilonotus*",
+      "*Phrynonax poecilonotus poecilonotus*",
+      "*Pseustes poecilonotus*",
+      "*Pseustes shropshirei*",
+      "*Psuestes poecilonotus*",
+      "*Phrynonax poecilonotus argus*",
+      "*Spilotes argus*",
+      "*Pseustes poecilonotus argus*",
+      "*Phrynonax poecilonotus chrysobronchus*",
+      "*Spilotes chrysobronchus*",
+      "*Phrynonax chrysobronchus*",
+      "*Pseustes poecilonotus chrysobronchus*",
+      "*Tropidodipsas lunulata*",
+      "*Synchalinus corallioides*",
+      "*Phrynonax lunulatus*",
+      "*Phrynonax guentheri*",
+      "*Spilotes guentheri*",
+      "*Pseustes poecilonotus poecilonotus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Phrynonax poecilonotus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Phrynonax&species=poecilonotus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "habitat"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "yakacoatl-tlalli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cisneros-Bernal et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Puebla).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cisneros-Bernal et al. (2025): “Sticking our nose into the Sonorini tribe: A new genus and species of snake (Squamata: Colubridae: Sonorini) from the Balsas Basin of Mexico” PLoS One 20(12): e0337187.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from San Jerónimo Xayacatlán, Santo Domingo Tonahuixtla Municipality, Puebla, Mexico, 1335 m elevation (18.20517ºN, 97.89025ºW).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tlalli* comes from the Nahuatl word tlalli for land or earth.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–17 rows; 154–156 ventrals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Yakacoatl tlalli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Yakacoatl&species=tlalli"
+    },
+    "desc": {
+      "title": "Cisneros-Bernal AY, Palacios-Aguilar R, Hernández-Jiménez C, Smith EN, Flores-Villela O, Hernández-Morales C, et al. 2025. Sticking our nose into the Sonorini tribe: A new genus and species of snake (Squamata: Colubridae: Sonorini) from the Balsas Basin of Mexico. PLoS One 20(12): e0337187",
+      "url": "https://doi.org/10.1371/journal.pone.0337187"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

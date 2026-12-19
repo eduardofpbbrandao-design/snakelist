@@ -1,0 +1,76 @@
+{
+  "id": "hydrophis-peronii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Duméril, 1853)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Gulf of Siam, Vietnam, Thailand, China (South Chinese sea, coast of Guangdong and Strait of Taiwan), Indonesia, Philippines, Papua New Guinea, New Caledonia, Australia (Northern Territory, Queensland, Western Australia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Duméril, 1853) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *peronii* honours François Peron (1775-1810), French voyager and naturalist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Acalyptus superciliosus*",
+      "*Acalyptophis peronii*",
+      "*Pseudodisteira horrida*",
+      "*Acalyptophis peroni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis peronii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=peronii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "erythrolamprus-williamsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Roze, 1958)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Roze (1958): “A new species of the genus Urotheca (Serpentes: Colubridae) from Venezuela” Breviora (88): 1-5.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Roze, 1958) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from El Junquito, Distrito Federal, Venezuela, elevation 1900 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *williamsi* honours Dr. Ernest Edward Williams (1914-1998), a herpetologist, Museum of Comparative Zoology, Harvard.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 146–158 ventrals; 53–61 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Urotheca williamsi*",
+      "*Rhadinaea williamsi*",
+      "*Liophis williamsi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus williamsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=williamsi"
+    },
+    "desc": {
+      "title": "Roze,J.A. 1958. A new species of the genus Urotheca (Serpentes: Colubridae) from Venezuela. Breviora (88): 1-5",
+      "url": "https://www.biodiversitylibrary.org/page/3190592#page/223/mode/1up"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

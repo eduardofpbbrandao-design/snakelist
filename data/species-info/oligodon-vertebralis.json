@@ -1,0 +1,70 @@
+{
+  "id": "oligodon-vertebralis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1865",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Borneo: northern Sabah), West Malaysia, East Malaysia (Borneo: Sarawak).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only known from 2 specimens.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1865): “Fourth account of new Species of Snakes in the Collection of the British Museum” Ann. Mag. Nat. Hist. (3) 15: 89-98.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Simotes vertebralis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon vertebralis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=vertebralis"
+    },
+    "desc": {
+      "title": "Günther, A. 1865. Fourth account of new Species of Snakes in the Collection of the British Museum. Ann. Mag. Nat. Hist. (3) 15: 89-98.",
+      "url": "https://www.biodiversitylibrary.org/page/22251637"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution"
+  ]
+}

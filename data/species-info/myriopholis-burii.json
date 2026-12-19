@@ -1,0 +1,85 @@
+{
+  "id": "myriopholis-burii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1905)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Saudi Arabia, southwestern Yemen, 1350–1460 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1905): “Descriptions of three new snakes discovered in South Arabia by Mr” G.W. Bury. Ann. Mag. Nat. Hist. (7) xvi: 178-180.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1905) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from El Kubar (= Al Kubar), Upper Hushabi, near Yemen frontier, Saudi Arabia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *burii* honours the collector of the types, Mr. G.W. Bury.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops burii*",
+      "*Leptotyphlops blanfordi nursi*",
+      "*Leptotyphlops nursii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myriopholis burii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myriopholis&species=burii"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1905. Descriptions of three new snakes discovered in South Arabia by Mr. G.W. Bury. Ann. Mag. Nat. Hist. (7) xvi: 178-180",
+      "url": "http://biodiversitylibrary.org/page/19214805"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

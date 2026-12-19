@@ -1,0 +1,71 @@
+{
+  "id": "crotalus-culminatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Klauber, 1952",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Michoacan, Oaxaca, Morelos, México, Puebla, Guerrero), Uruapan, Michoacan, Mexico.\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Type locality: \"Hacienda... El Sabino near.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *culminatus* comes from Latin culmen, the top, summit, roof, gable + Latin -atus, having the nature of.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Crotalus durissus culminatus*",
+      "*Crotalus loeflingii*",
+      "*Crotalus durissus durissus*",
+      "*Crotalus simus culminatus*",
+      "*Crotalus simus simus*",
+      "*Crotalus simus*",
+      "*Caudisona culminatus*",
+      "*Crotalus culminates*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotalus culminatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotalus&species=culminatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

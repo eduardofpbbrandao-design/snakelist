@@ -1,0 +1,59 @@
+{
+  "id": "persiophis-fahimii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Rajabizadeh et al., 2020)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Iran (Kerman).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Rajabizadeh et al. (2020): “Additions to the phylogeny of colubrine snakes in Southwestern Asia, with description of a new genus and species (Serpentes: Colubridae: Colubrinae)” PeerJ 8: e9016.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Rajabizadeh et al., 2020) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Iran, Kerman province, 19 km NW of Orzueeyeh City, 1350 m elevation, 28.4582494, 56.36284089.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Persiophis fahimii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Persiophis&species=fahimii"
+    },
+    "desc": {
+      "title": "Rajabizadeh M, Pyron RA, Nazarov R, Poyarkov NA, Adriaens D, Herrel A. 2020. Additions to the phylogeny of colubrine snakes in Southwestern Asia, with description of a new genus and species (Serpentes: Colubridae: Colubrinae). PeerJ 8: e9016",
+      "url": "https://doi.org/10.7717/peerj.9016"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

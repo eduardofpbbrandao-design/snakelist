@@ -1,0 +1,70 @@
+{
+  "id": "dasypeltis-parascabra",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Trape et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guinea (Conakry), Ivory Coast, Liberia, Ghana, Togo, Nigeria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Trape et al. (2012): “When colour patterns reflect phylogeography: New species of Dasypeltis (Serpentes: Colubridae: Boigini) from West Africa” Comptes Rendus Biologies 335 (7): 488–501.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dalakan, Guinea (9°58’N, 9°32’W).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dasypeltis parascabra",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dasypeltis&species=parascabra"
+    },
+    "desc": {
+      "title": "Trape, S.; Mediannikov, O.; Trape, J.F. 2012. When colour patterns reflect phylogeography: New species of Dasypeltis (Serpentes: Colubridae: Boigini) from West Africa. Comptes Rendus Biologies 335 (7): 488–501",
+      "url": "http://www.sciencedirect.com/science/article/pii/S1631069112001151"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

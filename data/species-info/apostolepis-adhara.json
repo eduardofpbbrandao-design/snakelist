@@ -1,0 +1,78 @@
+{
+  "id": "apostolepis-adhara",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "França et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Tocantins, Goiás).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "França et al. (2018): “A new species of Apostolepis (Serpentes, Dipsadidae, Elapomorphini) from the Cerrado of Central Brazil” Zootaxa 4521 (4): 438-552.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from region surrounding the São Salvador Hydroelectric Power Plant (12°48’18.96’’S, 48°13’ 11.79’’W ca. 120 m above sea level; hereafter asl), municipality of São Salvador do Tocantins, state of Tocantins, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 238–239 ventrals; 36–37 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "apostolepis-nelsonjorgei",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Apostolepis adhara",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Apostolepis&species=adhara"
+    },
+    "desc": {
+      "title": "FRANÇA, DANIELLA. P. F.; FAUSTO E. BARBO, NELSON J. SILVA-JÚNIOR, HELDER L. R. SILVA, HUSSAM ZAHER 2018. A new species of Apostolepis (Serpentes, Dipsadidae, Elapomorphini) from the Cerrado of Central Brazil. Zootaxa 4521 (4): 438-552",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4521.4.3"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "similar",
+    "type"
+  ]
+}

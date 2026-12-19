@@ -1,0 +1,67 @@
+{
+  "id": "salvadora-bairdi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Jan, 1860",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Aguascalientes, Michoacan, Quéretaro, Durango, Sinaloa, Morelos, Oaxaca, Hidalgo, Guanajuato, southwestern Chihuahua, Jalisco, Sonora, Puebla, Guerrero, Nayarit, Veracruz, Zacatecas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *bairdi* honours Spencer Fullerton Baird (1823-1887), American naturalist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 175–209 ventrals; 82–108 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Salvadora bogerti*",
+      "*Salvadora grahamiae bairdi*",
+      "*Salvadora bairdii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Salvadora bairdi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Salvadora&species=bairdi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

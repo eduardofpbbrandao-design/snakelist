@@ -1,0 +1,94 @@
+{
+  "id": "tantilla-hendersoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Stafford, 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Belize.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stafford (2004): “A new speciesof Tantilla (Serpentes; Colubridae) of the taeniata group from Southern Belize” Journal of Herpetology 38 (1): 43-52.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 0.5 km east of Las Cuevas on trail to Monkey Tail River, Cayo District, elevation 580 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hendersoni* honours R.W. Henderson, Curator of herpetology at the Milwaukee Public Museum.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 153 ventrals in female; 64 subcaudals in female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "tantilla-impensa",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    },
+    {
+      "id": "tantilla-taeniata",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Tantilla hendersoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=hendersoni"
+    },
+    "desc": {
+      "title": "Stafford, P.J. 2004. A new speciesof Tantilla (Serpentes; Colubridae) of the taeniata group from Southern Belize. Journal of Herpetology 38 (1): 43-52",
+      "url": "http://www.bioone.org/loi/hpet"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

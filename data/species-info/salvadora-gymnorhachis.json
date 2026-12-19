@@ -1,0 +1,62 @@
+{
+  "id": "salvadora-gymnorhachis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hernández-Jiménez et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (mountains of north-central Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only six specimens of this species have been collected, all between 1960 and 2014.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hernández-Jiménez et al. (2019): “A new species of patch-nosed snake (Colubridae: Salvadora Baird and Girard, 1853) from Oaxaca, Mexico” Zootaxa 4564 (2): 588–600.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near San Pedro and San Pablo Ayutla, Distrito Mixe, Oaxaca, Mexico (17.00159° N, –96.08443° W; datum = WGS84), 2100 m elevation above sea level.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Salvadora gymnorhachis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Salvadora&species=gymnorhachis"
+    },
+    "desc": {
+      "title": "HERNÁNDEZ-JIMÉNEZ, CARLOS ALBERTO; OSCAR FLORES-VILLELA, JONATHAN ATWOOD CAMPBELL 2019. A new species of patch-nosed snake (Colubridae: Salvadora Baird and Girard, 1853) from Oaxaca, Mexico. Zootaxa 4564 (2): 588–600",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4564.2.14"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "type"
+  ]
+}

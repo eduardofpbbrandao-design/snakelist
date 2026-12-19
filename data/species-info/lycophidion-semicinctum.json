@@ -1,0 +1,57 @@
+{
+  "id": "lycophidion-semicinctum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Duméril et al., 1854",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guinea-Bissau, Guinea (Conakry), Ivory Coast, Ghana, Togo, Benin, Nigeria, Cameroon, Chad, Mali, Central African Republic, Gambia (HÅKANSSON 1981), Senegal, Burkina Faso, Niger, Sierra Leone.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *semicinctum* comes from Latin semi-, half, partly and Latin cinctus, surrounded, encircled.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 177 ventrals in male; 42 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion semicinctum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=semicinctum"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

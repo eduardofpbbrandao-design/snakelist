@@ -1,0 +1,61 @@
+{
+  "id": "apostolepis-kikoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Santos et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Mato Grosso).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Santos et al. (2018): “A new species of burrowing snake (Serpentes: Dipsadidae: Apostolepis) from the state of Mato Grosso, Central-West region of Brazil” Zoologia 35: 1-10.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Apostolepis sp*",
+      "*Apostolepis aff*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Apostolepis kikoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Apostolepis&species=kikoi"
+    },
+    "desc": {
+      "title": "Santos FM dos, Entiauspe-Neto OM, Araújo JS, de Souza MB, de Lema T, Strussmann C, de Albuquerque NR 2018. A new species of burrowing snake (Serpentes: Dipsadidae: Apostolepis) from the state of Mato Grosso, Central-West region of Brazil. Zoologia 35: 1-10",
+      "url": "https://doi.org/10.3897/zoologia.35.e26742"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

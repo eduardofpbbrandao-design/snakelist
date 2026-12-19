@@ -1,0 +1,93 @@
+{
+  "id": "boiga-hoeseli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ramadhan et al., 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Nusa Tenggara Islands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ramadhan et al. (2010): “New Species of Cat Snake (Serpentes: Colubridae) Morphologically Similar to Boiga cynodon from the Nusa Tenggara Islands, Indonesia” Asian Herpetological Research 1 (1): 22-30.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from La- rantuka, Flores.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hoeseli* honours J. K. P. van Hoesel who wrote the first guide book about snakes of Java, Ophidia Javanica in 1959. He died from a snake bite around 1960.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 1250 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Boiga hoeseli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boiga&species=hoeseli"
+    },
+    "desc": {
+      "title": "Ramadhan, Gilang; Djoko T. Iskandar and Dadang R. Subasri. 2010. New Species of Cat Snake (Serpentes: Colubridae) Morphologically Similar to Boiga cynodon from the Nusa Tenggara Islands, Indonesia. Asian Herpetological Research 1 (1): 22-30",
+      "url": "http://www.ahr-journal.com/"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "size",
+    "type"
+  ]
+}

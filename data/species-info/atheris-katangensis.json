@@ -1,0 +1,80 @@
+{
+  "id": "atheris-katangensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "de Witte, 1953",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Democratic Republic of the Congo (= Zaire), Zambia, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Trees (arboreal).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mubale-Munte, Upemba National Park, Zaire.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *katangensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: 24–31 scale rows at midbody; 38–42 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atheris katangensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atheris&species=katangensis"
+    },
+    "wp": {
+      "title": "Atheris katangensis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atheris_katangensis"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

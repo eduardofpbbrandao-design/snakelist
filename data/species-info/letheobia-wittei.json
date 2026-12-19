@@ -1,0 +1,75 @@
+{
+  "id": "letheobia-wittei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Roux-Estève, 1974)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Democratic Republic of the Congo (Libenge Territory, Equateur Province), Congo (Brazzaville) (uncertain).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Lowland rain forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Roux-Estève, 1974) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Vandia-Poshe, rég. riv. Liki-Bembe, terr. Libenge, Distr. Ubangi, Prov. Équateur, Zaire (ca. 04°30’N, 19°00’E, elevation 520 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhinotyphlops wittei*",
+      "*Typhlops vryjdaghi*",
+      "*Typhlops vrijdaghi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia wittei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=wittei"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

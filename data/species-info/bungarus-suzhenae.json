@@ -1,0 +1,60 @@
+{
+  "id": "bungarus-suzhenae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Chen et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan), Myanmar (Kachin State), India (Nagaland, Manipur).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Chen et al. (2021): “Multiple lines of evidence reveal a new species of Krait (Squamata, Elapidae, Bungarus) from Southwestern China and Northern Myanmar” ZooKeys 1025: 35.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from China, Yunnan Province, Yingjiang County (24.466941°N, 97.648691°E), 934 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bungarus multicinctus multicinctus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bungarus suzhenae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=suzhenae"
+    },
+    "desc": {
+      "title": "Chen, Z. N., Shi, S. C., Vogel, G., Ding, L., & Shi, J. S. 2021. Multiple lines of evidence reveal a new species of Krait (Squamata, Elapidae, Bungarus) from Southwestern China and Northern Myanmar. ZooKeys 1025: 35",
+      "url": "https://doi.org/10.3897/zookeys.1025.62305"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "trimeresurus-davidi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Chandramouli et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Car Nicobar).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Chandramouli et al. (2020): “A new species of green pit viper of the genus Trimeresurus Lacépède, 1804 (Reptilia: Serpentes: Viperidae) from the Nicobar Archipelago, Indian Ocean” Amphibian & Reptile Conservation 14(3): 169–176 (e264).",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chuckchucka Village (9.2161°N, 92.8109°E, 14 m asl), Car Nicobar.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *davidi* honours Patrick David, eminent French reptile taxonomist, for his immense contribution to the systematics of Asian pit vipers and, in particular, to the Nicobar snake fauna.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 166–179 ventrals; 46–70 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus albolabris*",
+      "*Trimeresurus (Trimeresurus) davidi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus davidi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=davidi"
+    },
+    "desc": {
+      "title": "Chandramouli SR, Campbell PD, Vogel G. 2020. A new species of green pit viper of the genus Trimeresurus Lacépède, 1804 (Reptilia: Serpentes: Viperidae) from the Nicobar Archipelago, Indian Ocean. Amphibian & Reptile Conservation 14(3): 169–176 (e264)",
+      "url": "http://amphibian-reptile-conservation.org/pdfs/Volume/Vol_14_no_3/ARC_14_3_[Taxonomy_Section]_169-176_e264.pdf?fbclid=IwAR1qY_XxqW2nq5in2_tuqY0uiz32QSkUCUriejnENC6IMTCgUbD6bWi37RA"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

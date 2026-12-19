@@ -1,0 +1,68 @@
+{
+  "id": "hebius-yanbianensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Sichuan, Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2018): “A new species of the genus Hebius (Squamata: Colubridae) from Sichuan, China” Zootaxa 4483 (2): 385–394.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Zemulong Town, Yanbian County (N 101°35′04.43′′, E 27°13′52.00′′), South Sichuan Province, China, at an elevation of 1, 974 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 172 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius yanbianensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=yanbianensis"
+    },
+    "desc": {
+      "title": "LIU, QIN; GUANG-HUI ZHONG, PING WANG, YANG LIU, PENG GUO 2018. A new species of the genus Hebius (Squamata: Colubridae) from Sichuan, China. Zootaxa 4483 (2): 385–394",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4483.2.10"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

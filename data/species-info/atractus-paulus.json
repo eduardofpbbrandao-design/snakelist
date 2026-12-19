@@ -1,0 +1,61 @@
+{
+  "id": "atractus-paulus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Melo-Sampaio & Venegas, 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Cajamarca Department).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Melo-Sampaio & Venegas (2023): “A new species of groundsnake genus Atractus Wagler, 1828 (Serpentes, Dipsadidae) from the Peruvian Andes revealed by unequivocal morphological characters” Evolutionary Systematics 7(2): 257-266.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Peru, Cajamarca Department: San Ignacio Province, Namballe District, Alto Ihuamaca (05°11'41.16\"S, 79°05'2.27\"W, 1641 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 166–167 ventrals in females; 26 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus paulus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=paulus"
+    },
+    "desc": {
+      "title": "Melo-Sampaio PR, Venegas PJ 2023. A new species of groundsnake genus Atractus Wagler, 1828 (Serpentes, Dipsadidae) from the Peruvian Andes revealed by unequivocal morphological characters. Evolutionary Systematics 7(2): 257-266",
+      "url": "https://doi.org/10.3897/evolsyst.7.102578"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

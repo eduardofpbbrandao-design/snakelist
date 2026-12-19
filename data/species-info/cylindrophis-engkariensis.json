@@ -1,0 +1,78 @@
+{
+  "id": "cylindrophis-engkariensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Stuebing, 1994",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Malaysia (Borneo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Dead leaves in old secondary, mixed dipterocarp forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stuebing (1994): “A new Species of Cylindrophis (Serpentes: Cylindrophiidae) from Sarawak, Western Borneo” Raffles Bull. Zool., Singapore, 42 (4): 967-973.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Nanga Segerak (1° 25’ N, 112° 00’ E), 245 m elevation, headwaters of the Engkari River, Lanjak-Entimau Wildlife Sanctuary, Lubok Antu District, Second Division, Sarawak, Malaysia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *engkariensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cylindrophis engkariensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cylindrophis&species=engkariensis"
+    },
+    "desc": {
+      "title": "Stuebing, R. 1994. A new Species of Cylindrophis (Serpentes: Cylindrophiidae) from Sarawak, Western Borneo. Raffles Bull. Zool., Singapore, 42 (4): 967-973.",
+      "url": "http://lkcnhm.nus.edu.sg/nus/index.php/pastvolumes"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

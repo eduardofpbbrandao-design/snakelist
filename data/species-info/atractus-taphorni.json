@@ -1,0 +1,86 @@
+{
+  "id": "atractus-taphorni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schargel & García-Pérez, 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela (Mérida: Cordillera de Mérida).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Schargel & García-Pérez (2002): “A new species and a new record of Atractus (Serpentes: Colubridae) from the Andes of Venezuela” Journal of Herpetology 36 (3): 398-402.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from La Carbonera, Cordillera de Mérida, 2200 m, Mérida, Venezuela (8°37’52’’ N, 71°22’08’’ W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *taphorni* honours Donal C. Taphorn, founder of the Museum of Zoology of the Biocentro-UNELLEZ (MCNG).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 433 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 150 ventrals in females; 17 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus taphorni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=taphorni"
+    },
+    "desc": {
+      "title": "Schargel, Walter E. and Juan E. García-Pérez 2002. A new species and a new record of Atractus (Serpentes: Colubridae) from the Andes of Venezuela. Journal of Herpetology 36 (3): 398-402",
+      "url": "https://doi.org/10.1670/0022-1511(2002)036[0398:ANSAAN]2.0.CO;2"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

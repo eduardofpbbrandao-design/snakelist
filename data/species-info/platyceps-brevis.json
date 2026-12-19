@@ -1,0 +1,72 @@
+{
+  "id": "platyceps-brevis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1895)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Somalia, eastern Ethiopia, Republic of South Sudan (RSS).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1895) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *brevis* comes from Latin “brevis, -e” = short.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis brevis*",
+      "*Zamenis tripraeocularis*",
+      "*Zamenis boschisi*",
+      "*Coluber boschisi*",
+      "*Coluber brevis*",
+      "*Coluber brevis boschisi*",
+      "*Coluber smithi*",
+      "*Eremiophis brevis*",
+      "*Haemorrhois brevis*",
+      "*Platyceps brevis brevis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps brevis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=brevis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

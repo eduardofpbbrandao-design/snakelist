@@ -1,0 +1,54 @@
+{
+  "id": "trachischium-sushantai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Raha et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Jammu, Kashmir).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Raha et al. (2018): “Description of a new species of genus Trachischium with a redescription of Trachischium fuscum (Serpentes: Colubridae: Natricinae)” Zootaxa 4370 (5): 549-561.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 152 ventrals; 23 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trachischium sushantai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trachischium&species=sushantai"
+    },
+    "desc": {
+      "title": "RAHA, SUJOY; SUNANDAN DAS, PROBHAT BAG, SUDIPTA DEBNATH, KOUSIK PRAMANICK 2018. Description of a new species of genus Trachischium with a redescription of Trachischium fuscum (Serpentes: Colubridae: Natricinae). Zootaxa 4370 (5): 549-561",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4370.5.6"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

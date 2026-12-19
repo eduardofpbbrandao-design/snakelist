@@ -1,0 +1,67 @@
+{
+  "id": "pseudoboodon-boehmei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Rasmussen & Largen, 1992",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Ethiopia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Rasmussen & Largen (1992): “A review of Pseudoboodon PERACCA with the description of a new species from Southwest Ethiopia (Serpentes, Dipsadidae, Lycodontinae, Boadontini)” Steenstrupia 18 (3): 65-80.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Godare Forest, Illubabor Province, Ethiopia (07°26’N 35°00’ E, elevation 820 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *boehmei* honours Wolfgang Böhme, German herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudoboodon boehmei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudoboodon&species=boehmei"
+    },
+    "desc": {
+      "title": "Rasmussen, J.B. & LARGEN,M.J. 1992. A review of Pseudoboodon PERACCA with the description of a new species from Southwest Ethiopia (Serpentes, Dipsadidae, Lycodontinae, Boadontini). Steenstrupia 18 (3): 65-80"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

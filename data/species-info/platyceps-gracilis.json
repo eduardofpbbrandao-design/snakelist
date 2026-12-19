@@ -1,0 +1,88 @@
+{
+  "id": "platyceps-gracilis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1862)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Gujarat, Maharashtra, Madhya Pradesh, Rajasthan, Gujarat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1862): “On new species of snakes in the collection of the British Museum” Ann. Mag. nat. Hist. (3) 9: 124-132.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1862) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gracilis* comes from Latin “gracilis”, meaning small or lanky, or gracile.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 206–222 ventrals; 118–127 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis gracilis*",
+      "*Tyria gracilis*",
+      "*Coluber gracilis*",
+      "*Eremiophis gracilis*",
+      "*Argyrogena gracilis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps gracilis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=gracilis"
+    },
+    "desc": {
+      "title": "Günther, A. 1862. On new species of snakes in the collection of the British Museum. Ann. Mag. nat. Hist. (3) 9: 124-132",
+      "url": "https://www.biodiversitylibrary.org/page/22219578"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

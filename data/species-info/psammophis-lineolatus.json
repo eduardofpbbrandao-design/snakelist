@@ -1,0 +1,76 @@
+{
+  "id": "psammophis-lineolatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Brandt, 1838)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "East shore of Caspian Sea to S/eastern Kazakhstan, Azerbaijan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan, Afghanistan, Iran, Pakistan, Mongolia, northwestern China (Gansu, Ningxia, Xinjiang).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Brandt, 1838) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lineolatus* comes from Latin linea (line), hence lined.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 180 ventrals; 81 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber (Taphrometopon) lineolatus*",
+      "*Coluber caspius*",
+      "*Taphrometopon lineolatum*",
+      "*Psammophis triticeus*",
+      "*Psammophis lineolatum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis lineolatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=lineolatus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

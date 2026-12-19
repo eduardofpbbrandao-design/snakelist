@@ -1,0 +1,77 @@
+{
+  "id": "opisthotropis-atra",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1872",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Unknown.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Known only from the type specimen.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1872): “Seventh account of new species of snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (4) 9: 13-37.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *atra* comes from Latin ater = black, for the brownish black color.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Opisthotropis ater*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis atra",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=atra"
+    },
+    "desc": {
+      "title": "Günther,A. 1872. Seventh account of new species of snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (4) 9: 13-37",
+      "url": "https://www.biodiversitylibrary.org/page/16085867#page/27/mode/1up"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "naming"
+  ]
+}

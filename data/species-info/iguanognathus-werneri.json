@@ -1,0 +1,60 @@
+{
+  "id": "iguanognathus-werneri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1898",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (endemic to Sumatra).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1898): “Description of a new genus of aglyphous colubrine snakes from Sumatra” Ann. Mag. Nat. Hist. (7) 2: 73 - 74.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *werneri* honours Professor Dr. Franz Josef Maria Werner (1867-1939), an Austrian explorer, zoologist, and herpetologist who worked at Naturhistorisches Museum Wien.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Iguanognathus werneri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Iguanognathus&species=werneri"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1898. Description of a new genus of aglyphous colubrine snakes from Sumatra. Ann. Mag. Nat. Hist. (7) 2: 73 - 74",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "compsophis-zeny",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cadle, 1996)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Madagascar (Fianarantsoa).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cadle (1996): “Systematics of snakes of the genus Geodipsas (Colubridae) from Madagascar, with descriptions of new species and observations on natural history” Bull. Mus. Comp. Zool. Harvard 155 (2): 33-87.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cadle, 1996) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 281 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Geodipsas zeny*",
+      "*Compsophis (Geodipsas) zeny*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Compsophis zeny",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Compsophis&species=zeny"
+    },
+    "desc": {
+      "title": "Cadle, J. E. 1996. Systematics of snakes of the genus Geodipsas (Colubridae) from Madagascar, with descriptions of new species and observations on natural history. Bull. Mus. Comp. Zool. Harvard 155 (2): 33-87.",
+      "url": "https://www.biodiversitylibrary.org/page/4272142#page/45/mode/1up"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "size"
+  ]
+}

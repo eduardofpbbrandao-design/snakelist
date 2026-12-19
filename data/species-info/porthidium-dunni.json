@@ -1,0 +1,94 @@
+{
+  "id": "porthidium-dunni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hartweg & Oliver, 1938)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (coastal plain of Oaxaca, western Chiapas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Terrestrial.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hartweg & Oliver (1938): “A contribution to the herpetology of the isthmus of Tehuantepec” III. Three new snakes from the Pacific slope. Occ. Pap. Mus. Zool. Univ. Michigan (390): 1-8.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hartweg & Oliver, 1938) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from in a milpa in the immediate vicinity of the village of Tehuantepec.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *dunni* honours Emmett Reid Dunn (1894-1956).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus dunni*",
+      "*Bothrops dunni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Porthidium dunni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Porthidium&species=dunni"
+    },
+    "desc": {
+      "title": "Hartweg, N., & OLIVER, J. A. 1938. A contribution to the herpetology of the isthmus of Tehuantepec. III. Three new snakes from the Pacific slope. Occ. Pap. Mus. Zool. Univ. Michigan (390): 1-8",
+      "url": "https://deepblue.lib.umich.edu/handle/2027.42/49534"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

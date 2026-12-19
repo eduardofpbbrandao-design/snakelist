@@ -1,0 +1,85 @@
+{
+  "id": "dipsas-copei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1872)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guyana, Suriname, French Guiana, southern Venezuela, Brazil (Roraima).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1872): “Seventh account of new species of snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (4) 9: 13-37.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1872) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *copei* honours Edward Drinker Cope (1840-1897), American herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dipsas copii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsas copei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=copei"
+    },
+    "desc": {
+      "title": "Günther,A. 1872. Seventh account of new species of snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (4) 9: 13-37",
+      "url": "https://www.biodiversitylibrary.org/page/16085867#page/27/mode/1up"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

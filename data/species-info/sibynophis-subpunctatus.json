@@ -1,0 +1,68 @@
+{
+  "id": "sibynophis-subpunctatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Duméril et al., 1854)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Gujarat, Maharashtra (Pune =Poona) district), Kerala, Tamil Nadu, Telangana), Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Duméril et al., 1854) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *subpunctatus* comes from Latin sub and pūnctātus, meaning “punctuated, pointed, spotted,” in reference to the dark spots on the belly of species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber humbertii*",
+      "*Oligodon subpunctatus*",
+      "*Oligodon spinaepunctatus*",
+      "*Enicognathus humberti*",
+      "*Polyodontophis subpunctatus*",
+      "*Rhadinaea melanocephala*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibynophis subpunctatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibynophis&species=subpunctatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

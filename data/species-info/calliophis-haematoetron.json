@@ -1,0 +1,79 @@
+{
+  "id": "calliophis-haematoetron",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Smith et al., 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Smith et al. (2008): “A new species of coralsnake of the genus Calliophis (Squamata: Elapidae) from the Central Province of Sri Lanka” Zootaxa 1847: 19–33.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Wasgomuwa National Park,, Sri Lanka, ca. 90 m elevation (ca. 7.648056° N 80.93583° E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 13 rows; 225–239 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Calliophis melanurus*",
+      "*Calliophis melanurus sinhaleyus*",
+      "*Calliophis sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calliophis haematoetron",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calliophis&species=haematoetron"
+    },
+    "desc": {
+      "title": "Smith, E.N.; KELUM MANAMENDRA-ARACHCHI & RUCHIRA SOMAWEERA 2008. A new species of coralsnake of the genus Calliophis (Squamata: Elapidae) from the Central Province of Sri Lanka. Zootaxa 1847: 19–33",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "typhlops-lumbricalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Linnaeus, 1758)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Bahama Islands: Little Bahama Bank (Water Cay, Little and Great Ragged islands) and Great Bahama Bank: Abaco Islands (Great and Little Abaco islands), Andros Island, Berry Islands (Great Harbour Cay), Bimini Islands (South Bimini Island), Cat Island, Eleuthera Island, Exuma Cays (Great and Little Exuma islands, Pipe Cay, Staniel Cay), Long Island, and New Providence Island.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Linnaeus, 1758) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lumbricalis* comes from Latin lumbricus = earthworm, based on the similarity to earthworms and their fossorial life style.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Anguis lumbricalis*",
+      "*Typhlops cubae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Typhlops lumbricalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Typhlops&species=lumbricalis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

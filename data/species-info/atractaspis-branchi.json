@@ -1,0 +1,60 @@
+{
+  "id": "atractaspis-branchi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Rödel et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Liberia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Liberia, Lofa region, Foya Forest, 08°01'16.2\"N, 010°25'31.4\"W, 317 m a.s.l, near a small rocky creek in primary lowland rainforest.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *branchi* honours William Roy “Bill” Branch (1946–2018), for his outstanding contributions to African herpetology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractaspis branchi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractaspis&species=branchi"
+    },
+    "wp": {
+      "title": "Atractaspis branchi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atractaspis_branchi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

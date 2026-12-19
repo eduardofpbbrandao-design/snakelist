@@ -1,0 +1,48 @@
+{
+  "id": "boaedon-subflavus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Trape & Mediannikov, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Chad, northeastern Cameroon, northern Central African Republic, Republic of South Sudan (RSS).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from village de Kumao (07°36’50\"N, 15°36’45\"E; altitude 553 m). Ce village est situé à 17 km au sud-ouest de Baïbokoum (Tchad, région du Logone Oriental). Il est distant de moins de 5 km de la frontière du Cameroun et de moins de 15 km de celle de la République Centrafricaine.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *subflavus* comes from the yellowish color that is typical for this species, from Latin sub-, close to, almost, about, and Latin flavus = yellow.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Boaedon subflavus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boaedon&species=subflavus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

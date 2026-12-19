@@ -1,0 +1,60 @@
+{
+  "id": "tantilla-briggsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Savitzky & Smith, 1971",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Savitzky & Smith (1971): “A new snake from Mexico of the taeniata group of Tantilla” Journal of Herpetology 5 (3-4): 167-171.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 12 de Julio, Oaxaca, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla briggsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=briggsi"
+    },
+    "desc": {
+      "title": "Savitzky,A.H. & SMITH,H.M. 1971. A new snake from Mexico of the taeniata group of Tantilla. Journal of Herpetology 5 (3-4): 167-171",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=jherpetology"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

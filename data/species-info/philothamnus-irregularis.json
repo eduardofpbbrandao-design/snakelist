@@ -1,0 +1,74 @@
+{
+  "id": "philothamnus-irregularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Leach, 1819)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ethiopia, Chad, Niger, Mali, Senegal, Central African Republic, Cameroon, Nigeria, Democratic Republic of Congo (Zaire), Senegal, Gambia (HÅKANSSON 1981), Ivory Coast (Rödel et al. 1999), Ghana, Guinea-Bissau, Burkina Faso, Togo, Benin, Sierra Leone, Liberia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Leach, 1819) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber caeruleus*",
+      "*Coluber azureus*",
+      "*Coluber caesius*",
+      "*Coluber irregularis*",
+      "*Dendrophis chenoni*",
+      "*Ahaetulla irregularis*",
+      "*Philothamnus irregularis var*",
+      "*Chlorophis irregularis*",
+      "*Coluber vernayi*",
+      "*Philothamnus irregularis irregularis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Philothamnus irregularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Philothamnus&species=irregularis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

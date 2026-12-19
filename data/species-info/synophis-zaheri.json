@@ -1,0 +1,76 @@
+{
+  "id": "synophis-zaheri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pyron et al., 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (El Oro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pyron et al. (2015): “Systematics of Nothopsini (Serpentes, Dipsadidae), with a new species of Synophis from the Pacific Andean slopes of southwestern Ecuador” ZooKeys 541: 109-147.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from vicinity of Buenaventura Reserve (Fundación Jocotoco), near Piñas, El Oro Province, SW Ecuador, 874 m elevation (-3.65, -79.76; Fig. 5), in a narrow band of cloud forest on the Pacific versant of the Andes.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *zaheri* comes from the preeminent Brazilian herpetologist Hussam El-Dine Zaher, for his innumerable contributions to South American herpetology and snake systematics.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 19 scale rows at midbody; 166–169 ventrals; 111–112 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Synophis zaheri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Synophis&species=zaheri"
+    },
+    "desc": {
+      "title": "Pyron RA, Guayasamin JM, Peñafiel N, Bustamante L, Arteaga A 2015. Systematics of Nothopsini (Serpentes, Dipsadidae), with a new species of Synophis from the Pacific Andean slopes of southwestern Ecuador. ZooKeys 541: 109-147",
+      "url": "http://dx.doi.org/10.3897/zookeys.541.6058"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

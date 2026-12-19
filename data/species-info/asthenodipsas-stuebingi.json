@@ -1,0 +1,83 @@
+{
+  "id": "asthenodipsas-stuebingi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Quah et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "East Malaysia (Borneo: Sabah).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Quah et al. (2019): “A taxonomic reappraisal of the Smooth Slug Snake Asthenodipsas laevis (Boie, 1827) (Squamata: Pareidae) in Borneo with the description of two new species” Zootaxa 4646 (3): 501–526.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Minduk Sirung (Alab–Mahua trail), Crocker Range Park, Sabah, East Malaysia (estimated: N 5.823240, E 116.347238, 1859 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 557 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 165–175 ventrals; 35–47 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amblycephalus laevis*",
+      "*Amblycephalus vertebralis*",
+      "*Asthenodipsas laevis*",
+      "*Internatus laevis*",
+      "*Pareas laevis*",
+      "*Asthenodipsas (Asthenodipsas) stuebingi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Asthenodipsas stuebingi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Asthenodipsas&species=stuebingi"
+    },
+    "desc": {
+      "title": "QUAH, EVAN S.H.; L. LEE GRISMER, KELVIN K.P. LIM, M.S. SHAHRUL ANUAR, & PAUL Y. IMBUN 2019. A taxonomic reappraisal of the Smooth Slug Snake Asthenodipsas laevis (Boie, 1827) (Squamata: Pareidae) in Borneo with the description of two new species. Zootaxa 4646 (3): 501–526",
+      "url": "https://doi.org/10.11646/zootaxa.4646.3.4"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

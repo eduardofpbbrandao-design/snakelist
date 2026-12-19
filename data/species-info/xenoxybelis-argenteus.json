@@ -1,0 +1,70 @@
+{
+  "id": "xenoxybelis-argenteus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Daudin, 1803)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia, Venezuela, Ecuador, Brazil (Roraima, Pará), Peru (Tambopata, Madre de Dios:), Guyana, Bolivia (Beni, Cochabamba, Pando), French Guiana, Suriname.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Daudin, 1803) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17 rows; 189–207 ventrals; 174–209 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber argenteus*",
+      "*Oxybelis argenteus*",
+      "*Philodryas argentea*",
+      "*Philodryas argenteus*",
+      "*Xenoxybelis argenteum*",
+      "*Xenoxybelis argentea*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xenoxybelis argenteus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xenoxybelis&species=argenteus"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

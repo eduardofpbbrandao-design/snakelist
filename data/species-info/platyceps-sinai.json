@@ -1,0 +1,85 @@
+{
+  "id": "platyceps-sinai",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schmidt & Marx, 1956)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Egypt, Sinai, Israel, Jordan, Saudi Arabia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Schmidt & Marx (1956): “The herpetology of Sinai” Fieldiana 39 (4): 21-40.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schmidt & Marx, 1956) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Wadi Feizan, Sinai.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *sinai* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lytorhynchus sinai*",
+      "*Haemorrhois sinai*",
+      "*Coluber sinai*",
+      "*Hemorrhois sinai*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps sinai",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=sinai"
+    },
+    "desc": {
+      "title": "Schmidt, K. P. & Marx, H. 1956. The herpetology of Sinai. Fieldiana 39 (4): 21-40",
+      "url": "http://www.biodiversitylibrary.org/bibliography/42256"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "hydrophis-macdowelli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kharin, 1983",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Northern Territory, Queensland, Western Australia), New Caledonia/Loyalty Islands, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kharin (1983): “A new species of the genus Hydrophis sensu lato (Serpentes, Hydrophiidae) from the North Australian Shelf” Zoologicheskii Zhurnal 62 (11): 1751-1753.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *macdowelli* honours Samuel Booker McDowell (1928-2014), American herpetologist and anatomist, who worked on sea snakes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Aturia macdowelli*",
+      "*Hydrophis mcdowelli*",
+      "*Hydrophis (Hydrophis) mcdowelli*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis macdowelli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=macdowelli"
+    },
+    "desc": {
+      "title": "Kharin V E 1983. A new species of the genus Hydrophis sensu lato (Serpentes, Hydrophiidae) from the North Australian Shelf. Zoologicheskii Zhurnal 62 (11): 1751-1753"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "philothamnus-punctatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Peters, 1867",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Coastal Mozambique, through eastern Tanzania (incl. Pemba, Zanzibar, Mafia Islands), Kenya to Somalia and eastern Ethiopia, northern Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *punctatus* comes from Latin “punctatus” (feminine pūnctāta) meaning \"spotted\" or \"pointed\".",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ahaetulla kirkii*",
+      "*Leptophis punctatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Philothamnus punctatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Philothamnus&species=punctatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

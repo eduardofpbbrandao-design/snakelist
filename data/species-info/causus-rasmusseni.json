@@ -1,0 +1,82 @@
+{
+  "id": "causus-rasmusseni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley, 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Zambia (from Ikelenge to Lalumbila), Angola (uncertain), Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley (2014): “A NEW SPECIES OF CAUSUS LICHTENSTEIN FROM THE CONGO/ZAMBEZI WATERSHED IN NORTH-WESTERN ZAMBIA (REPTILIA: SQUAMATA: VIPERIDAE)” Arnoldia Zimbabwe 10 (29): 341-350.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ikelenge, Mwililunga District, north-western Zambia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rasmusseni* honours the late Jens Bodker Rasmussen in recognition of his outstanding contributions to our knowledge of African snakes, in particular his last major paper dealing with the genus Causus, published posthumously in 2005.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Causus cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Causus rasmusseni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Causus&species=rasmusseni"
+    },
+    "desc": {
+      "title": "Broadley, D.G. 2014. A NEW SPECIES OF CAUSUS LICHTENSTEIN FROM THE CONGO/ZAMBEZI WATERSHED IN NORTH-WESTERN ZAMBIA (REPTILIA: SQUAMATA: VIPERIDAE). Arnoldia Zimbabwe 10 (29): 341-350"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

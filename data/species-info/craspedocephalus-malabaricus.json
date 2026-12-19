@@ -1,0 +1,73 @@
+{
+  "id": "craspedocephalus-malabaricus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Jerdon, 1854)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Maharashtra (South of Mahabaleshwar – N. Khaire (pers. comm.), Koyna) Karnataka (Castle Rock), Kerala, Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Jerdon, 1854) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trigonocephalus (Cophias) malabaricus*",
+      "*Trigonocephalus (Cophias) wardii*",
+      "*Trimeresurus anamallensis*",
+      "*Lachesis anamallensis*",
+      "*Lachesis coorgensis*",
+      "*Trimeresurus malabaricus*",
+      "*Trimeresurus (Craspedocephalus) malabaricus*",
+      "*Peltopelor malabaricus*",
+      "*Craspedocephalus (Peltopelor) malabaricus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Craspedocephalus malabaricus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Craspedocephalus&species=malabaricus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat"
+  ]
+}

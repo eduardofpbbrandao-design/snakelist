@@ -1,0 +1,84 @@
+{
+  "id": "rhadinella-tolpanorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Holm & Cruz-Díaz, 1994)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Honduras (Yoro), 1700-1900 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 381 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Holm & Cruz-Díaz (1994): “A new species of Rhadinaea (Colubridae) from a cloud forest in northern Honduras” Herpetologica 50 (1): 15-23.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Holm & Cruz-Díaz, 1994) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 0.8 km N and 1.5 km E Cerro San Francisco in the Cordillera Nombre de Dios at 1900 m, Department of Atlántida, Honduras (15˚27' N, 87˚18' W).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhadinaea tolpanorum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinella tolpanorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinella&species=tolpanorum"
+    },
+    "desc": {
+      "title": "Holm P A; Cruz D G A 1994. A new species of Rhadinaea (Colubridae) from a cloud forest in northern Honduras. Herpetologica 50 (1): 15-23",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=herpetologica"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

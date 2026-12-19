@@ -1,0 +1,79 @@
+{
+  "id": "lycophidion-capense",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Smith, 1831)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Namibia, Botswana, eastern Republic of South Africa (Transvaal, Natal, Cape, Eswatini (Swaziland)), Zimbabwe, Mozambique, Tanzania, Kenya, Burundi, Rwanda, Uganda, western Ethiopia, Eritrea, Somalia, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), southern Egypt, Zambia, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), N/E/southern Democratic Republic of the Congo (Zaire), Malawi, Central African Republic, Cameroon, Lesotho, vermiculatum (synonym): southern Tanzania, Malawi, N/central Mozambique, border to Zimbabwe; Type locality: Mbanja, near Lindi, Tanzania.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Smith, 1831) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *capense* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 159–200 ventrals in males; 29–52 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycodon capensis*",
+      "*Lycophidium capense*",
+      "*Lycophidion capense vermiculatum*",
+      "*Lycophidion capense capense*",
+      "*Lydodon capensis*",
+      "*Lycodon horstockii*",
+      "*Lycophidion horstokii*",
+      "*Lycophidion capense loveridgei*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion capense",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=capense"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

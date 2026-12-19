@@ -1,0 +1,64 @@
+{
+  "id": "psammophis-sibilans",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Linnaeus, 1758)",
+  "sections": {
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Linnaeus, 1758) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "psammophis-afroccidentalis",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Coluber sibilans*",
+      "*Coluber moniliger*",
+      "*Natrix sibilans*",
+      "*Coluber auritus*",
+      "*Coluber lacrymans*",
+      "*Psammophis moniliger*",
+      "*Psammophis sibilans var*",
+      "*Psammophis sibilans sibilans*",
+      "*Psammophis aff*",
+      "*Psammophis silibans*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Psammophis sibilans",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=sibilans"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "similar"
+  ]
+}

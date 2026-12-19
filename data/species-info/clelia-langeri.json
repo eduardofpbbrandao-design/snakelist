@@ -1,0 +1,67 @@
+{
+  "id": "clelia-langeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Reichle & Embert, 2005",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Bolivia (Florida: Santa Cruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Reichle & Embert (2005): “New species of Clelia (Colubridae) from the Inter-Andean dry valleys of Bolivia” Journal of Herpetology 39 (3):379-383.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from area of Villa Merced (18°6’S, 64°11’W), Province Florida, Department of Santa Cruz, Bolivia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Clelia langeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Clelia&species=langeri"
+    },
+    "desc": {
+      "title": "Reichle Steffen and Dirk Embert 2005. New species of Clelia (Colubridae) from the Inter-Andean dry valleys of Bolivia. Journal of Herpetology 39 (3):379-383",
+      "url": "http://www.bioone.org/loi/hpet"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

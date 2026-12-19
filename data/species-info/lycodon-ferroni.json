@@ -1,0 +1,69 @@
+{
+  "id": "lycodon-ferroni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Lanza, 1999",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Samar Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Lanza (1999): “A new species of Lycodon from the Philippines, with a key to the genus (Reptilia: Serpentes: Colubridae)” Tropical Zoology 12: 89-104.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ferroni* honours Cedric Ferron, a French speleologist who collected the snake holotype while on a caving expedition to Samar, Philippines.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 119 ventrals; 100 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodon ferroni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=ferroni"
+    },
+    "desc": {
+      "title": "Lanza,B. 1999. A new species of Lycodon from the Philippines, with a key to the genus (Reptilia: Serpentes: Colubridae). Tropical Zoology 12: 89-104",
+      "url": "https://doi.org/10.1080/03946975.1999.10539380"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

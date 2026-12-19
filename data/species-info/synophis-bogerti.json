@@ -1,0 +1,79 @@
+{
+  "id": "synophis-bogerti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Torres-Carvajal et al., 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (Napo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1000–1750 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Torres-Carvajal et al. (2015): “Description and phylogeny of three new species of Synophis (Colubridae, Dipsadinae) from the tropical Andes in Ecuador and Peru” ZooKeys 546: 153-179.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ecuador, Provincia Napo, Wildsumaco Wildlife Sanctuary, sendero Coatí (0°38'8.40\"S, 77°31'19.20\"W, 1000 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "synophis-bicolor",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Synophis bicolor*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Synophis bogerti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Synophis&species=bogerti"
+    },
+    "desc": {
+      "title": "Torres-Carvajal O, Echevarría LY, Venegas PJ, Chávez G, Camper JD 2015. Description and phylogeny of three new species of Synophis (Colubridae, Dipsadinae) from the tropical Andes in Ecuador and Peru. ZooKeys 546: 153-179",
+      "url": "http://dx.doi.org/10.3897/zookeys.546.6533"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "similar",
+    "type"
+  ]
+}

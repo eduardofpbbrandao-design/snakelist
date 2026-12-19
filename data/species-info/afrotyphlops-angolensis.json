@@ -1,0 +1,89 @@
+{
+  "id": "afrotyphlops-angolensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Bocage, 1866)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Angola, western Cameroon, southern Central African Republic, Gabon, Democratic Republic of the Congo (Zaire), Congo, western Kenya, Uganda, northern Tanzania, northern Zambia, Equatorial Guinea, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Bocage, 1866) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Duque de Bragança, Angola.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *angolensis* comes from its distribution in Angola.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Onychocephalus angolensis*",
+      "*Typhlops (Onychocephalus) congicus*",
+      "*Typhlops congicus*",
+      "*Typhlops adolfi*",
+      "*Typhlops tornieri*",
+      "*Typhlops dubius*",
+      "*Typhlops intermedius*",
+      "*Typhlops lestradei*",
+      "*Typhlops blanfordi lestradei*",
+      "*Typhlops ochraceus*",
+      "*Typhlops angolensis adolfi*",
+      "*Typhlops angolensis angolensis*",
+      "*Typhlops angolensis dubius*",
+      "*Typhlops angolensis irsaci*",
+      "*Typhlops angolensis polylepis*",
+      "*Typhlops congicus lestradei*",
+      "*Typhlops angolensis symoensi*",
+      "*Typhlops angolensis*",
+      "*Rhinotyplops angolensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Afrotyphlops angolensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Afrotyphlops&species=angolensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "siphlophis-longicaudatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Andersson, 1901)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Espirito Santo to Rio Grande do Sul, Rio de Janeiro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Andersson (1901): “Some new species of snakes from Cameroon and South America, belonging to the collections of the Royal Museum in Stockholm” Bihang till Kongliga Svenska Vet. Akad. Handlingar 27 (4): 1-26.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Andersson, 1901) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *longicaudatus* comes from Latin longus, long + Latin caudatus, provided with a tail.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidodipsas longicaudata*",
+      "*Siphlophis cervinus cervinus*",
+      "*Dipsas longicaudata*",
+      "*Siphlophis longicaudata*",
+      "*Siphlophis cinereus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Siphlophis longicaudatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Siphlophis&species=longicaudatus"
+    },
+    "desc": {
+      "title": "Andersson, L.G. 1901. Some new species of snakes from Cameroon and South America, belonging to the collections of the Royal Museum in Stockholm. Bihang till Kongliga Svenska Vet. Akad. Handlingar 27 (4): 1-26",
+      "url": "https://www.biodiversitylibrary.org/bibliography/13353#/summary"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

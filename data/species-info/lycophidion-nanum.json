@@ -1,0 +1,99 @@
+{
+  "id": "lycophidion-nanum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Broadley, 1968)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Mozambique, Zimbabwe, southern Mozambique.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley (1968): “The African Wolf Snakes (Serpentes, Colubridae): a new genus and species from Mozambique” Arnoldia (Rhodesia) 10 (4): 1-5.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Broadley, 1968) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Xiluvo, Manica e Sofala District, Mozambique at ca. 250 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nanum* comes from Greek nanos (νᾶνος), dwarf or Latin nana, nanus = small.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 151–161 ventrals in males; 25–28 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Cryptolycus nanus*",
+      "*Lycophidion nanus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion nanum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=nanum"
+    },
+    "desc": {
+      "title": "Broadley, D.G. 1968. The African Wolf Snakes (Serpentes, Colubridae): a new genus and species from Mozambique. Arnoldia (Rhodesia) 10 (4): 1-5"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "crotalus-transversus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Taylor, 1944",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Sierra Ajusco, south of Mexico City, Distrito Federal; northwestern Morelos).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Taylor (1944): “Two new species of Crotalid snakes from Mexico” Univ. Kansas Sci. Bull. 30 (4): 47-56.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *transversus* comes from Latin transversus, lying across/from side to side.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Aechmophrys (Cottonus) transversus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotalus transversus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotalus&species=transversus"
+    },
+    "desc": {
+      "title": "Taylor, Edward H. 1944. Two new species of Crotalid snakes from Mexico. Univ. Kansas Sci. Bull. 30 (4): 47-56",
+      "url": "http://www.biodiversitylibrary.org/bibliography/3179"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

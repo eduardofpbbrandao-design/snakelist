@@ -1,0 +1,69 @@
+{
+  "id": "ramphotyphlops-olivaceus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Gray, 1845)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Samar, Bubuan), British Solomon Islands (Barbour 1914), Indonesia (Borneo, Sangihe I, Ceram = Seram, Ambon, Mysool, Sulawesi), Malaysia (Sarawak).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Gray, 1845) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *olivaceus* comes from Latin olivaceus = olive-coloured.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Onychophis olivaceus*",
+      "*Onychocephalus (Onychophis) olivaceus*",
+      "*Onychocephalus olivaceus*",
+      "*Typhlops olivaceus*",
+      "*Typhlops ligorostris*",
+      "*Typhlops olivaceus olivaceus*",
+      "*Typhlina olivacea*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ramphotyphlops olivaceus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ramphotyphlops&species=olivaceus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "hydrodynastes-bicinctus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hermann, 1804)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guiana, Suriname, French Guiana, Brazil (Roraima, Amazonas, Rondonia, Pará, Maranhão, Goiás, Mato Grosso do Sul, São Paulo, Amapa, Tocantins), Colombia, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hermann, 1804) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bicinctus* comes from Latin bi-, two, twice; double; having two + Latin cinctus, surround/encircle/ring; enclose.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 164–180 ventrals in females; 60–85 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber bicinctus*",
+      "*Elaps schrankii*",
+      "*Xenodon bi*",
+      "*Liophis bi*",
+      "*Lejosophis bicinctus*",
+      "*Dugandia bicincta*",
+      "*Hydrodynastes bicintus*",
+      "*Hydrodynastes bicinctus bicinctus*",
+      "*Hydrodynastes bicinctus schultzi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrodynastes bicinctus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrodynastes&species=bicinctus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

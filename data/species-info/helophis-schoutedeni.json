@@ -1,0 +1,55 @@
+{
+  "id": "helophis-schoutedeni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(de Witte, 1942)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "W/central Democratic Republic of the Congo (Zaire), southeastern Congo (Brazzaville) (K. Jackson, pers. comm.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (de Witte, 1942) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *schoutedeni* honours the collector of the types, Dr. Henri Schouteden.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Pelophis schoutedeni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Helophis schoutedeni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Helophis&species=schoutedeni"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "thrasops-jacksonii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1895",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Tanzania, Kenya, Uganda, Rwanda, Burundi, eastern Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Angola, Central African Republic, northwestern Zambia, Cameroon, Gabon, Republic of South Sudan (RSS), Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kavirondo, Kenya.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *jacksonii* honours Sir Frederick John Jackson (1859-1929), English administrator, diplomat, explorer, naturalist, ornithologist, and the first Governor of the new Kenya colony (1889), and later Governor of Uganda (1911-1918).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhamnophis jacksonii*",
+      "*Thrasops jacksoni jacksoni*",
+      "*Thrasops jacksonii jacksonii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Thrasops jacksonii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thrasops&species=jacksonii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

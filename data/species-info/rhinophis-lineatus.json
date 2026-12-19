@@ -1,0 +1,68 @@
+{
+  "id": "rhinophis-lineatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gower & Maduwage, 2011",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gower & Maduwage (2011): “Two new species of Rhinophis Hemprich (Serpentes: Uropeltidae) from Sri Lanka” Zootaxa 2881: 51–68.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Harasbedda (07°03’N, 80°52’ E), elevation 1,460 m, near Ragala, Central Province.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhinophis drummondhayi*",
+      "*Rhinophis sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis lineatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=lineatus"
+    },
+    "desc": {
+      "title": "Gower, D.J. & Mduwage, K. 2011. Two new species of Rhinophis Hemprich (Serpentes: Uropeltidae) from Sri Lanka. Zootaxa 2881: 51–68",
+      "url": "http://www.mapress.com/zootaxa/2011/f/zt02881p068.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

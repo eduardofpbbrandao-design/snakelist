@@ -1,0 +1,75 @@
+{
+  "id": "fowlea-yunnanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Anderson, 1879)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (western Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Anderson, 1879) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from from ‘Muangla and Hotha at elevations of 2,000 and 4,500 feet’ (Muangla = Lianghe, Yingjiang County; Hotha = Husa, Longchuan County; both in Yunnan Province, southern China).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *yunnanensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Atretium schistosum var*",
+      "*Helicops schistosus var*",
+      "*Helicops schistosus yunnanensis*",
+      "*Helicops yunnanensis*",
+      "*Atretium yunnanensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Fowlea yunnanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Fowlea&species=yunnanensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

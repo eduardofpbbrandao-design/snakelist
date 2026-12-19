@@ -1,0 +1,88 @@
+{
+  "id": "agkistrodon-howardgloydi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Conant, 1984",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northwestern Costa Rica, western Nicaragua, southern Honduras.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from tropical dry forest, 0.8 km north of Mirador el Cañon del Tigre, Parque Nacional Santa Rosa, Guanacaste, Costa Rica.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *howardgloydi* honours Howard Kay Gloyd (1902-1978), American herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: 128–135 ventrals; 54–61 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "agkistrodon-russeolus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Agkistrodon bilineatus howardgloydi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Agkistrodon howardgloydi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Agkistrodon&species=howardgloydi"
+    },
+    "wp": {
+      "title": "Agkistrodon howardgloydi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Agkistrodon_howardgloydi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

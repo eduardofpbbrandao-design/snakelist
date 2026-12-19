@@ -1,0 +1,78 @@
+{
+  "id": "epictia-magnamaculata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Taylor, 1940)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Quintana Roo: Cozumel Island), Honduras (Islas de la Bahía: Bahía, Barbareta, Cayo Cochino Grande, Cayo Cochino Pequeño, Guanaja, Roatán, Utila; Islas del Cisne: Isla Pequeña, and Isla Grande), Colombia (Isla San Andres, Isla Providencia, Santa Catalina).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Taylor, 1940) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Isla Utila, Islas de la Bahia, Honduras, 16°06'N, 86°55'W, elevation 0–20 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Glauconia albifrons*",
+      "*Leptotyphlops albifrons*",
+      "*Glauconia (Leptotyphlops) albifrons*",
+      "*Leptotyphlops magnamaculata*",
+      "*Leptotyphlops phenops phenops*",
+      "*Leptotyphlops albifrons magnamaculata*",
+      "*Leptotyphlops phenops*",
+      "*Leptotyphlops goudotii magnamaculatus*",
+      "*Leptotyphlops goudotii goudotii*",
+      "*Leptotyphlops goudoti*",
+      "*Leptotyphlops goudoti magnamaculata*",
+      "*Leptotyphlops goudoti magnamaculatus*",
+      "*Leptotyphlops goudotti*",
+      "*Leptotyphlops goudotii*",
+      "*Leptotyphlops goudotti goudotti*",
+      "*Leptotyphlops tenella*",
+      "*Leptotyphlops tenellus*",
+      "*Leptotyphlops magnamaculatus*",
+      "*Leptotyphlops goudotii magnamaculata*",
+      "*Epictia goudotii*",
+      "*Leptotyphlops albifrons magnamaculatus*",
+      "*Crishagenus magnamaculata*",
+      "*Epictia goudotti*",
+      "*Leptotyphlops albifrons margaritae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Epictia magnamaculata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epictia&species=magnamaculata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "calamaria-abramovi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Orlov, 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Kon Tum).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Orlov (2009): “A New Species of the Genus Calamaria (Squamata: Ophidia: Colubridae) from the Central Highlands (Ngoc Linh Nature Reserve, Ngoc Linh Mountain, Kon Tum Province), Vietnam” Russ. J. Herpetol. 16 (2): 146-154.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from above Mang Xang Village, Ngoc Linh Mountain, Dac Glei District, Kon Tum Province, Vietnam (15°05' N 107°57' E, elevation 1700 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria abramovi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=abramovi"
+    },
+    "desc": {
+      "title": "Orlov, Nikolai L. 2009. A New Species of the Genus Calamaria (Squamata: Ophidia: Colubridae) from the Central Highlands (Ngoc Linh Nature Reserve, Ngoc Linh Mountain, Kon Tum Province), Vietnam. Russ. J. Herpetol. 16 (2): 146-154",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/issue/view/56/showToc"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

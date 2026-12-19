@@ -1,0 +1,83 @@
+{
+  "id": "liopeltis-stoliczkae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Sclater, 1891)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Sikkim, Mizoram, Arunachal Pradesh, Nagaland), Myanmar (= Burma), Cambodia, Laos, Thailand (Tak, Chiang Mai, Mae Hong Son, Phrae, Phetchabun, Loei).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sclater (1891): “Notes on a collection of snakes in the Indian Museum, with descriptions of several new species” J. Asiat. Soc. Bengal LX: 230-250.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Sclater, 1891) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Samagooting in the Naga hills of Assam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *stoliczkae* honours Dr. Ferdinand Stoliczka (1838-1874), a paleontologist and zoologist born in Moravia (Czech Republic).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ablabes stoliczkae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liopeltis stoliczkae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liopeltis&species=stoliczkae"
+    },
+    "desc": {
+      "title": "Sclater,W.L. 1891. Notes on a collection of snakes in the Indian Museum, with descriptions of several new species. J. Asiat. Soc. Bengal LX: 230-250",
+      "url": "http://www.biodiversitylibrary.org/bibliography/51678"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

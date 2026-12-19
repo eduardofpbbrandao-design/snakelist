@@ -1,0 +1,75 @@
+{
+  "id": "phalotris-sansebastiani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Jansen & Köhler, 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Bolivia (Santa Cruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Jansen & Köhler (2008): “A new species of Phalotris from the eastern lowlands of Bolivia (Reptilia, Squamata, Colubridae)” Senckenbergiana Biologica 88 (1): 103-110.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Hacienda San Sebastián, S 16° 21.676’, W 62° 0.017’, 550 elevation, Provincia Ñullo de Chávez, Departament of Santa Cruz, Bolivia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *sansebastiani* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 1.5 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Phalotris sansebastiani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Phalotris&species=sansebastiani"
+    },
+    "desc": {
+      "title": "Jansen, M; Kohler, G 2008. A new species of Phalotris from the eastern lowlands of Bolivia (Reptilia, Squamata, Colubridae). Senckenbergiana Biologica 88 (1): 103-110"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

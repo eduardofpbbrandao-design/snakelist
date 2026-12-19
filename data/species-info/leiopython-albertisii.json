@@ -1,0 +1,75 @@
+{
+  "id": "leiopython-albertisii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters & Doria, 1878)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Bismarck Archipelago, Normanby Island; Milne Bay Province: S end Sewa Bay, 10.03858°S, 150.97345°E, 54 m elevation; Northern Province: SW slope Mt. Trafalgar, 9.2238°S, 149.1561°E, 187 m elevation), Australia (northern islands of Torres Strait), Indonesia (Salawati, Biak, New Guinea: Irian Jaya).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters & Doria, 1878) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *albertisii* honours Italian naturalist Luigi Maria D’Albertis, who made a name for himself in New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liasis albertisii*",
+      "*Leiopython gracilis*",
+      "*Liasis albertisi*",
+      "*Morelia albertisii*",
+      "*Liasis fuscus albertisii*",
+      "*Liasis fuscus albertisi*",
+      "*Bothrochilus albertisii*",
+      "*Leiopython albertisii barkeri*",
+      "*Leiopython biakensis*",
+      "*Leiopython huonensis*",
+      "*Leiopython albertisi barkerorum*",
+      "*Bothrochilus biakensis*",
+      "*Bothrochilus huonensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leiopython albertisii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leiopython&species=albertisii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

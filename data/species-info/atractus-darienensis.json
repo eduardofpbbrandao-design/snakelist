@@ -1,0 +1,68 @@
+{
+  "id": "atractus-darienensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Myers, 2003",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama (Darién).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Myers (2003): “Rare Snakes—Five New Species from Eastern Panama: Reviews of Northern Atractus and Southern Geophis (Colubridae: Dipsadinae)” American Museum Novitates 3391: 1-47.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from at 500 m elevation above sea level on the north end of the Serranía de Pirre, Province of Darién, eastern Panama.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *darienensis* comes from an adjective derived from the eastern Panamanian Province of Darién.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus darienensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=darienensis"
+    },
+    "desc": {
+      "title": "Myers, C.W. 2003. Rare Snakes—Five New Species from Eastern Panama: Reviews of Northern Atractus and Southern Geophis (Colubridae: Dipsadinae). American Museum Novitates 3391: 1-47",
+      "url": "https://digitallibrary.amnh.org/bitstream/handle/2246/2881//v2/dspace/ingest/pdfSource/nov/N3391.pdf?sequence=1&amp;isAllowed=y"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

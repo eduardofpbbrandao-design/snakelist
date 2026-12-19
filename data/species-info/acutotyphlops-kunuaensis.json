@@ -1,0 +1,77 @@
+{
+  "id": "acutotyphlops-kunuaensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wallach, 1995",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Solomon Islands; Papua New Guinea (Bougainville Island), 0–915 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 221 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (1995): “A new genus for the Rhamphotyphlops subocularis species group (Serpentes: Typhlopidae), with description of a new species” Asiatic Herpetological Research 6: 132-150.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kunua, Bougainville Island, Papua New Guinea (5°46’S, 154°43’E, 30 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *kunuaensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Acutotyphlops kunuaensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Acutotyphlops&species=kunuaensis"
+    },
+    "desc": {
+      "title": "Wallach, V. 1995. A new genus for the Rhamphotyphlops subocularis species group (Serpentes: Typhlopidae), with description of a new species. Asiatic Herpetological Research 6: 132-150.",
+      "url": "http://biodiversitylibrary.org/bibliography/2804#/summary"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

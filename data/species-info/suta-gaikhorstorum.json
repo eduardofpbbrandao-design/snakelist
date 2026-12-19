@@ -1,0 +1,70 @@
+{
+  "id": "suta-gaikhorstorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Maryan et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Western Australia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Maryan et al. (2020): “What’s under the hood?” Phylogeny and taxonomy of the snake genera Parasuta Worrell and Suta Worrell (Squamata: Elapidae), with a description of a new species from the Pilbara, Western Australia. Zootaxa 4778 (1): 1–47.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 5 km S of Mount Tom Price Mine, (22°47′49′′S 117°47′20′′E), Western Australia, Australia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 460 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 168 ventrals; 34 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Suta gaikhorstorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Suta&species=gaikhorstorum"
+    },
+    "desc": {
+      "title": "MARYAN, BRAD; IAN G. BRENNAN, MARK N. HUTCHINSON, LUKAS S. GEIDANS 2020. What’s under the hood? Phylogeny and taxonomy of the snake genera Parasuta Worrell and Suta Worrell (Squamata: Elapidae), with a description of a new species from the Pilbara, Western Australia. Zootaxa 4778 (1): 1–47",
+      "url": "https://doi.org/10.11646/zootaxa.4778.1.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "oligodon-woodmasoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Sclater, 1891)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India: Nicobar Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sclater (1891): “Notes on a collection of snakes in the Indian Museum, with descriptions of several new species” J. Asiat. Soc. Bengal LX: 230-250.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Sclater, 1891) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *woodmasoni* honours the collector of the types, Mr. Wood-Mason.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Simotes woodmasoni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon woodmasoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=woodmasoni"
+    },
+    "desc": {
+      "title": "Sclater,W.L. 1891. Notes on a collection of snakes in the Indian Museum, with descriptions of several new species. J. Asiat. Soc. Bengal LX: 230-250",
+      "url": "http://www.biodiversitylibrary.org/bibliography/51678"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming"
+  ]
+}

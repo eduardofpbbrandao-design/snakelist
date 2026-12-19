@@ -1,0 +1,61 @@
+{
+  "id": "prosymna-confusa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Conradie et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Angola (Namibe Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Conradie et al. (2022): “Taxonomical review of Prosymna angolensis Boulenger, 1915 (Elapoidea, Prosymnidae) with the description of two new species” ZooKeys 1121: 97-143.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 20 km west of Lola on the road northwest to Camacuio, on the edge of Bentiaba River (-14.27583, 13.45806, 791 m a.s.l.), Namibe Province, Angola.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Prosymna angolensis*",
+      "*Prosymna ambigua*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Prosymna confusa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Prosymna&species=confusa"
+    },
+    "desc": {
+      "title": "Conradie W, Keates C, Baptista NL, Lobón-Rovira J 2022. Taxonomical review of Prosymna angolensis Boulenger, 1915 (Elapoidea, Prosymnidae) with the description of two new species. ZooKeys 1121: 97-143",
+      "url": "https://doi.org/10.3897/zookeys.1121.85693"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

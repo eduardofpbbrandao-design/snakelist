@@ -1,0 +1,72 @@
+{
+  "id": "amblyodipsas-rodhaini",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(de Witte, 1930)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Democratic Republic of the Congo (Zaire).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (de Witte, 1930) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lomami, Katanga, Congo-Kinshasa.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rodhaini* honours Dr. Jerome Alphonse Hubert Rodhain (1876-1956), physician, zoologist, and parasitologist at the School of Tropical Medicine, Universite Libre de Bruxelles.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amblyodipsas (Calamelaps) rodhaini*",
+      "*Calamelaps rodhaini*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Amblyodipsas rodhaini",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Amblyodipsas&species=rodhaini"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "amphiesmoides-ornaticeps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Werner, 1924)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Hainan, eastern Guangxi, Guangdong (uncertain), Fujian), Vietnam (Bac Giang, Hoa Binh, and Nghe An).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Werner, 1924) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus ornaticeps*",
+      "*Natrix andrewsi*",
+      "*Macropophis ornaticeps*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Amphiesmoides ornaticeps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Amphiesmoides&species=ornaticeps"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

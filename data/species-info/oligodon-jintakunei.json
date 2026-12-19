@@ -1,0 +1,78 @@
+{
+  "id": "oligodon-jintakunei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pauwels et al., 2002",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Thailand (Krabi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pauwels et al. (2002): “A New Species of Oligodon (Serpentes, Colubridae) from Southern Peninsular Thailand” Natural History Journal of Chulalongkorn University, 2 (2): 7-18.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Krabi Province, Thailand.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *jintakunei* honours the collector, Piboon jintakune.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon jintakunei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=jintakunei"
+    },
+    "desc": {
+      "title": "Pauwels, O.S.G., Wallach, V., David, P. & Chanhome, L. 2002. A New Species of Oligodon (Serpentes, Colubridae) from Southern Peninsular Thailand. Natural History Journal of Chulalongkorn University, 2 (2): 7-18",
+      "url": "http://www.pauwelsolivier.com/pub-scientific.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

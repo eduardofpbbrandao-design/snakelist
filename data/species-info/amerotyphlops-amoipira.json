@@ -1,0 +1,75 @@
+{
+  "id": "amerotyphlops-amoipira",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Rodrigues & Juncá, 2002)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Bahia, Minas Gerais, Alagoas, Sergipe).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Rodrigues & Juncá (2002): “Herpetofauna of Quaternary sand dunes of the middle Rio São Francisco, Bahia, Brazil” VII. Typhlops amoipira sp. nov., a possible relative of Typhlops yonenagae (Serpentes, Typhlopidae). Papéis Avulsos de Zoologia 42: 323-331.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Rodrigues & Juncá, 2002) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ibiraba (10°48’S, 42°50’W): state of Bahia: Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops amoipira*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Amerotyphlops amoipira",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Amerotyphlops&species=amoipira"
+    },
+    "desc": {
+      "title": "Rodrigues M. T. & Flora Acunã Juncá 2002. Herpetofauna of Quaternary sand dunes of the middle Rio São Francisco, Bahia, Brazil. VII. Typhlops amoipira sp. nov., a possible relative of Typhlops yonenagae (Serpentes, Typhlopidae). Papéis Avulsos de Zoologia 42: 323-331",
+      "url": "http://www.scielo.br/scielo.php?script=sci_serial&amp;pid=0031-1049&amp;lng=en&amp;nrm=iso"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

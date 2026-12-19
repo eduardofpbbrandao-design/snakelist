@@ -1,0 +1,70 @@
+{
+  "id": "crotalus-willardi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Meek, 1905",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "USA (southeastern Arizona: Santa Rita Mountains, Patagonia Mountains, Canelo Hills-Huachuca Mountains, Whetstone Mountains; southwestern New Mexico), Mexico (Sonora, Chihuahua, Nayarit, Durango: Sierra Madre Occidental and associated highlands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tombstone, Arizona; emended to \"the Huachucas,... a short distance above Hamburg in the middle branch of Ramsey Canyon,... at about 7000 feet\" elevation by SWARTH 1921.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *willardi* honours Professor F. C. Willard, of Tombstone, Arizona, its discoverer.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Crotalus willardi willardi*",
+      "*Aechmophrys (Cottonus) willardi*",
+      "*Crotalus willardi amabilis*",
+      "*Crotalus willardi meridionalis*",
+      "*Crotalus willardi obscurus*",
+      "*Crotalus obscurus*",
+      "*Crotalus willardi silus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotalus willardi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotalus&species=willardi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

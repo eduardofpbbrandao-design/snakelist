@@ -1,0 +1,66 @@
+{
+  "id": "lycophidion-multimaculatum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boettger, 1888",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Congo (Brazzaville), Angola, northern Namibia, southern Zaire, W/northern Zambia, Tanzania (Tatanda, Sumbawanga District), Cameroon, Republic of South Sudan (RSS), Sudan (Jumhūriyyat), Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *multimaculatum* comes from Latin multi- = many, and Latin macula = spot.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 159–182 ventrals in males; 26–38 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycophidion capense mut*",
+      "*Lycophidion capense multimaculatum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion multimaculatum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=multimaculatum"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

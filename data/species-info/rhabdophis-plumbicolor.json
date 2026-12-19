@@ -1,0 +1,98 @@
+{
+  "id": "rhabdophis-plumbicolor",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Cantor, 1839)",
+  "facts": {
+    "diet": {
+      "text": "Frogs and toads",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Madhya Pradesh, Maharashtra, Kerala, Tamil Nadu, Andhra Pradesh, Karnataka, Gujarat, Telangana, Odisha), Sri Lanka, Pakistan (Murray 1884), Myanmar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Frogs and toads.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Cantor, 1839) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Malwa, Central India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *plumbicolor* comes from its color (Latin “plumbum” = lead), which is misleading because it is mostly green or occasionally brownish.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidonotus plumbicolor*",
+      "*Trigonocephalus ellioti*",
+      "*Xenodon viridis*",
+      "*Amphiesma brachyurum*",
+      "*Macropisthodon plumbicolor*",
+      "*Macropisthodon plumbicolor plumbicolor*",
+      "*Macropisthodon plumbicolour*",
+      "*Rhabdhopis plumbicolor*",
+      "*Rhabdophis plumbicolor palabariya*",
+      "*Macropisthodon plumbicolor palabariya*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhabdophis plumbicolor",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhabdophis&species=plumbicolor"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

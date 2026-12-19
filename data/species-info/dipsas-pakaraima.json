@@ -1,0 +1,70 @@
+{
+  "id": "dipsas-pakaraima",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Macculloch & Lathrop, 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guyana (Mt. Ayanganna).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Macculloch & Lathrop (2004): “A new species of Dipsas (Squamata: Colubridae) from Guyana” Revista de Biologia Tropical 52(1): 239-247.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from NE plateau of Mt. Ayanganna 5°24' N, 59°57' W, 1490 m elevation, Guyana.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dipsas pakaraima",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dipsas&species=pakaraima"
+    },
+    "desc": {
+      "title": "MacCulloch, R. D. & A. Lathrop 2004. A new species of Dipsas (Squamata: Colubridae) from Guyana. Revista de Biologia Tropical 52(1): 239-247",
+      "url": "https://www.researchgate.net/publication/6450627_A_new_species_of_Dipsas_Squamata_Colubridae_from_Guyana"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

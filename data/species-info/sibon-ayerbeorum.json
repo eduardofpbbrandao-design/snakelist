@@ -1,0 +1,70 @@
+{
+  "id": "sibon-ayerbeorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Vera-Pérez, 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Cauca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Humid premontane forest and the transition toward tropical humid forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Vera-Pérez (2019): “A new species of Sibon Fitzinger, 1826 (Squamata: Colubridae) from Southwestern Colombia” Zootaxa 4701 (5): 443–453.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from sector La Cueva, Parque Nacional Natural Munchique, municipality of El Tambo, department of Cauca, Colombia (2°46’15.6’’ N, 76°58’48.6’’ W, 1135 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Sibon cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibon ayerbeorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibon&species=ayerbeorum"
+    },
+    "desc": {
+      "title": "VERA-PÉREZ, LUIS ENRIQUE 2019. A new species of Sibon Fitzinger, 1826 (Squamata: Colubridae) from Southwestern Colombia. Zootaxa 4701 (5): 443–453",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4701.5.4"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

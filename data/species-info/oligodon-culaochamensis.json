@@ -1,0 +1,54 @@
+{
+  "id": "oligodon-culaochamensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Quang Nam).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2017): “A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from Cu Lao Cham Islands, central Vietnam” Zootaxa 4286 (3): 333–346.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 15 or 17 scale rows at midbody; 167–169 ventrals in males; 63–66 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon culaochamensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=culaochamensis"
+    },
+    "desc": {
+      "title": "NGUYEN, SANG NGOC; LUAN THANH NGUYEN, VU DANG HOANG NGUYEN, HOA THI PHAN, KE JIANG & ROBERT W. MURPHY 2017. A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from Cu Lao Cham Islands, central Vietnam. Zootaxa 4286 (3): 333–346",
+      "url": "https://doi.org/10.11646/zootaxa.4286.3.2"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "distribution",
+    "identification"
+  ]
+}

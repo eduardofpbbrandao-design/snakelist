@@ -1,0 +1,73 @@
+{
+  "id": "incaspis-amaru",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Zaher et al., 2014)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Zaher et al., 2014) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from private land owned by Manuel Merchan, Termas de Aguas Calientes-Soldados (2°555'55'' S, 79°12'37'' W, ca. 3196 m elevation), Parroquia San Joaquín, Cantón Cuenca, Province of Azuay, Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 184 ventrals in male; 119 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Philodryas amaru*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Incaspis amaru",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Incaspis&species=amaru"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

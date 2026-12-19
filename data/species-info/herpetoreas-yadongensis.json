@@ -1,0 +1,76 @@
+{
+  "id": "herpetoreas-yadongensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Tan et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Xizang).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Tan et al. (2026): “A New Species of Herpetoreas from Southern Xizang, China, with Comments on the Systematic Position of H” sieboldii (Serpentes: Natricidae). Asian Herpetological Research, 2026, 17 (1): 34-44.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Yadong County (89.011° E, 27.303° N ), Xizang Autonomous Region, China, at an elevation of 1 873 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *yadongensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 215–219 ventrals; 89–90 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Herpetoreas yadongensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Herpetoreas&species=yadongensis"
+    },
+    "desc": {
+      "title": "TAN, Songwen; Ke LI, Zhichao ZHAO, et al. 2026. A New Species of Herpetoreas from Southern Xizang, China, with Comments on the Systematic Position of H. sieboldii (Serpentes: Natricidae). Asian Herpetological Research, 2026, 17 (1): 34-44",
+      "url": "https://doi.org/10.3724/ahr.2095-0357.2025.0054"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

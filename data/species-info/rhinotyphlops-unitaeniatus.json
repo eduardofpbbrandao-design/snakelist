@@ -1,0 +1,76 @@
+{
+  "id": "rhinotyphlops-unitaeniatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters, 1878)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Somalia, southeastern Ethiopia (uncertain), eastern Kenya, northeastern Tanzania;.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 20–1600 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters, 1878) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *unitaeniatus* comes from the Latin number unus (one) and Latin taenia = band, for having one band.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops (Letheobia) unitaeniatus*",
+      "*Typhlops unitaeniatus*",
+      "*Typhlops unitaeniatus unitaeniatus*",
+      "*Letheobia unitaeniatus*",
+      "*Letheobia unitaeniata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinotyphlops unitaeniatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinotyphlops&species=unitaeniatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

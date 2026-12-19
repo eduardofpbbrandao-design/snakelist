@@ -1,0 +1,77 @@
+{
+  "id": "lycophidion-acutirostre",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Günther, 1868",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Tanzania, northern Mozambique, southern Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1868): “Sixth account of new species of snakes in the collection of the British Museum” Ann. Mag. nat. Hist. (4) 1: 413-429.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *acutirostre* comes from Latin “acuere” = sharp, or “acutus” = sharpened, pointed, or “acumen” = tip, or “acus” = needle; “rostrum” = beak, proboscis, or (sometimes) trunk.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 132–156 ventrals in males; 28–31 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycophidium acutirostre*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycophidion acutirostre",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycophidion&species=acutirostre"
+    },
+    "desc": {
+      "title": "Günther, A. 1868. Sixth account of new species of snakes in the collection of the British Museum. Ann. Mag. nat. Hist. (4) 1: 413-429",
+      "url": "https://www.biodiversitylibrary.org/page/27741116"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

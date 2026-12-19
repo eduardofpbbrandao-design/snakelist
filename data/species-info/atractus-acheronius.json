@@ -1,0 +1,77 @@
+{
+  "id": "atractus-acheronius",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Passos et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela (Sierra de Perijá).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Passos et al. (2009): “Description of two new species from Venezuela in the highly diverse dipsadine genus Atractus (Serpentes: Colubridae)” Amphibia-Reptilia 30 (2): 233-243.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from upper Río Negro Valley (2200-2400 m), Sierra de Perijá, municipality of Machiques de Perijá (09° 52′ N, 72° 48′ W), state of Zulia, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *acheronius* comes from the Acheron River in Greek mythology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 166 ventrals in female; 23 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus acheronius",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=acheronius"
+    },
+    "desc": {
+      "title": "Passos, Paulo; Rivas Fuenmayor, Gilson; Barrio-Amorós, Cesar 2009. Description of two new species from Venezuela in the highly diverse dipsadine genus Atractus (Serpentes: Colubridae). Amphibia-Reptilia 30 (2): 233-243",
+      "url": "http://booksandjournals.brillonline.com/content/journals/15685381"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "tropidophis-steinleini",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Díaz & Cádiz, 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cuba (Guantánamo Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Díaz & Cádiz (2020): “A new species of Tropidophis (Squamata: Tropidophiidae) and molecular phylogeny of the Cuban radiation of the genus” Novitates Caribaea (16): 1-19; doi: 10.33800/nc.vi16.222.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 23 scale rows at midbody; 188 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidophis steinleini",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidophis&species=steinleini"
+    },
+    "desc": {
+      "title": "Díaz, L. M. & Cádiz, A. 2020. A new species of Tropidophis (Squamata: Tropidophiidae) and molecular phylogeny of the Cuban radiation of the genus. Novitates Caribaea (16): 1-19; doi: 10.33800/nc.vi16.222",
+      "url": "http://www.novitatescaribaea.do/index.php/novitates/article/view/222/208"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

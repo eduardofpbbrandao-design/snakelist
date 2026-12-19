@@ -1,0 +1,85 @@
+{
+  "id": "trilepida-nicefori",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Dunn, 1946)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Santander).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dunn (1946): “A new snake from the eastern Andes of Colombia” Caldasia, Bogotá, 4 (17): 121-122.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Dunn, 1946) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mogotes, Santander, Colombia, elevation 1746 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nicefori* honours Brother Niceforo Maria (1888-1980), born Antoine Rouhaire, a French missionary in Colombia (where he used his monastic name).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops nicefori*",
+      "*Rena nicefori*",
+      "*Tricheilostoma nicefori*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trilepida nicefori",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trilepida&species=nicefori"
+    },
+    "desc": {
+      "title": "Dunn, E.R. 1946. A new snake from the eastern Andes of Colombia. Caldasia, Bogotá, 4 (17): 121-122",
+      "url": "https://www.jstor.org/journal/caldasia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

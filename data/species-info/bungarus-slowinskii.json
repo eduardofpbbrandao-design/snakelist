@@ -1,0 +1,68 @@
+{
+  "id": "bungarus-slowinskii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kuch et al., 2005",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Vietnam (Yen Bai, Lao Cai, Quang Nam, Quang Tri, Thua Thien-Hue, Khammouane), Laos, northeastern Thailand (Nan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kuch et al. (2005): “A new species of krait (Squamata: Elapidae) from the Red River System of Nothern Vietnam” Copeia 2005 (4): 818-833.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Vietnam, Yen Bai Province, Van Yen District, from a stream near Na Hau Commune, 21°46’N, 104°32’E, 540 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *slowinskii* honours Joseph Bruno Slowinski (1963-2001), American herpetologist, who died from snakebite at age 38. For an obituary see Donnelly & Crother 2003. For more biographical details see James (2008) and Wedlich 2017.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bungarus slowinskii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=slowinskii"
+    },
+    "desc": {
+      "title": "Kuch, U.; Kizirian, D.; Nguyen, Q.T.; Lawson, R.; Donnelly, M.A. & Mebs, D. 2005. A new species of krait (Squamata: Elapidae) from the Red River System of Nothern Vietnam. Copeia 2005 (4): 818-833",
+      "url": "http://www.asihcopeiaonline.org/loi/cope"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

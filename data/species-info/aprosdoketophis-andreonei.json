@@ -1,0 +1,59 @@
+{
+  "id": "aprosdoketophis-andreonei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wallach et al., 2010",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Somalia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach et al. (2010): “Aprosdoketophis andreoni, a new genus and species of snake from Somalia (Serpentes: Colubridae: Boiginae)” African Journal of Herpetology 59 (2): 95-110.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *andreonei* honours Franco Andreone, Italian herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aprosdoketophis andreonei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aprosdoketophis&species=andreonei"
+    },
+    "desc": {
+      "title": "Wallach, V.; Lanza, B. & Nistri, A. 2010. Aprosdoketophis andreoni, a new genus and species of snake from Somalia (Serpentes: Colubridae: Boiginae). African Journal of Herpetology 59 (2): 95-110",
+      "url": "http://www.informaworld.com/smpp/content~db=all~content=a927402596~frm=titlelink"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming"
+  ]
+}

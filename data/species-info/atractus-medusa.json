@@ -1,0 +1,69 @@
+{
+  "id": "atractus-medusa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Passos et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Cauca: Gorgona Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Passos et al. (2009): “Pacific lowland snakes of the genus Atractus (Serpentes: Dipsadidae), with description of three new species” Zootaxa 2293: 1–34.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Playa Blanca, Gorgona Island (03º00’N, 78º12’W, ca. 0 m elevation), municipality of Guapi, department of Cauca, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *medusa* comes from the female monster Medusa (Greek: µέδουσα) of Greek mythology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 133 ventrals in male; 46 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus medusa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=medusa"
+    },
+    "desc": {
+      "title": "Passos, P.; Mueses-Cisneros, J.J.; Lynch, J.D. & Fernandes, R. 2009. Pacific lowland snakes of the genus Atractus (Serpentes: Dipsadidae), with description of three new species. Zootaxa 2293: 1–34",
+      "url": "https://www.academia.edu/12699892/"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

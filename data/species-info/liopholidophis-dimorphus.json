@@ -1,0 +1,68 @@
+{
+  "id": "liopholidophis-dimorphus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Glaw et al., 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Madagascar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Glaw et al. (2007): “Molecular phylogeny and systematics of the pseudoxyrhophiine snake genus Liopholidophis (Reptilia, Colubridae): evolution of its exceptional sexual dimorphism and descriptions of new taxa” Zoologica Scripta 36: 291–300.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Montagne d’Ambre, northern Madagascar, 12°30′S, 49°10′E, ca. 800 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 760 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liopholidophis dimorphus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liopholidophis&species=dimorphus"
+    },
+    "desc": {
+      "title": "Glaw, F.; Nagy, Z.T.; Franzen, M. & Vences, M. 2007. Molecular phylogeny and systematics of the pseudoxyrhophiine snake genus Liopholidophis (Reptilia, Colubridae): evolution of its exceptional sexual dimorphism and descriptions of new taxa. Zoologica Scripta 36: 291–300",
+      "url": "https://doi.org/10.1111/j.1463-6409.2007.00278.x"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

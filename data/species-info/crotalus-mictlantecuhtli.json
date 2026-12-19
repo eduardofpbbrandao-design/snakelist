@@ -1,0 +1,70 @@
+{
+  "id": "crotalus-mictlantecuhtli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Carbajal-Márquez et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Veracruz).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Open dry areas with rocky outcrops in tropi- cal deciduous forest and seasonal rain forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Carbajal-Márquez et al. (2020): “Accessing cryptic diversity in Neotropical rattlesnakes (Serpentes: Viperidae: Crotalus) with the description of two new species” Zootaxa 4729 (4): 451–481.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Veracruz city (19.18833°, -96.14000°; 13 m elevation), state of Veracruz, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Crotalus simus simus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotalus mictlantecuhtli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotalus&species=mictlantecuhtli"
+    },
+    "desc": {
+      "title": "Carbajal-Márquez, RUBÉN ALONSO; JOSÉ ROGELIO CEDEÑO-VÁZQUEZ, ARELY MARTÍNEZ-ARCE, EDGAR NERI-CASTRO, SALIMA C. MACHKOUR- M’RABET 2020. Accessing cryptic diversity in Neotropical rattlesnakes (Serpentes: Viperidae: Crotalus) with the description of two new species. Zootaxa 4729 (4): 451–481",
+      "url": "https://doi.org/10.11646/zootaxa.4729.4.1"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

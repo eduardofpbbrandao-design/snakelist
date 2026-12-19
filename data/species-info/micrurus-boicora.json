@@ -1,0 +1,77 @@
+{
+  "id": "micrurus-boicora",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bernarde et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Rondônia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bernarde et al. (2018): “A remarkable new species of coralsnake of the Micrurus hemprichii species group from the Brazilian Amazon” Salamandra 54 (4): 249-258.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Rondon II Hydroelectric Power Plant, Municipality of Pimenta Bueno, State of Rondônia, Brazil (11°57’S, 60°41’W; elevation 325 m above sea level).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a subadult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 155–166 ventrals; 19–23 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Micrurus hemprichii*",
+      "*Micrurus sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus boicora",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=boicora"
+    },
+    "desc": {
+      "title": "Bernarde, P. S., L. C. B. Turci, A. D. Abegg, F. L. Franco 2018. A remarkable new species of coralsnake of the Micrurus hemprichii species group from the Brazilian Amazon. Salamandra 54 (4): 249-258",
+      "url": "http://www.salamandra-journal.com/index.php/home/contents/2018-vol-54/1916-bernarde-p-s-l-c-b-turci-a-d-abegg-f-l-franco/file"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

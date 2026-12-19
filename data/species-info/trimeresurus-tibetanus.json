@@ -1,0 +1,79 @@
+{
+  "id": "trimeresurus-tibetanus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Huang, 1982",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Xizang = Tibet), Nepal, Bhutan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Huang (1982): “A new species of the Crotalidae snake from Tibetan” FUDAN JOURNAL (NATURAL SCIENCE) 21 (1): 116-118.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Phulchoki mountains (elevation 2700 m asl), Godavari village, Bagmati Prov. C Nepal.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *tibetanus* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus karanshahi*",
+      "*Himalayophis tibetanus*",
+      "*Himalayophis karanshahi*",
+      "*Trimeresurus (Himalayophis) tibetanus*",
+      "*Trimeresurus cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus tibetanus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=tibetanus"
+    },
+    "desc": {
+      "title": "Huang Z Y 1982. A new species of the Crotalidae snake from Tibetan. FUDAN JOURNAL (NATURAL SCIENCE) 21 (1): 116-118"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

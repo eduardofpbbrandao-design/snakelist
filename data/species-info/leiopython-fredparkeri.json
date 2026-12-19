@@ -1,0 +1,69 @@
+{
+  "id": "leiopython-fredparkeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schleip, 2008",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Western Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Schleip (2008): “Revision of the Genus Leiopython Hubrecht 1879 (Serpentes: Pythonidae) with the Redescription of Taxa Recently Described by Hoser (2000) and the Description of New Species” Journal of Herpetology 42 (4): 645.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Wipim, Western Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leiopython hoserae*",
+      "*Leiopython albertisii bennetti*",
+      "*Leiopython bennettorum*",
+      "*Bothrochilus hoserae*",
+      "*Leiopython meridionalis*",
+      "*Leiopython montanus*",
+      "*Bothrochilus fredparkeri*",
+      "*Bothrochilus bennettorum*",
+      "*Bothrochilus montanus*",
+      "*Bothrochilus meridionalis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leiopython fredparkeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leiopython&species=fredparkeri"
+    },
+    "desc": {
+      "title": "Schleip, Wulf D 2008. Revision of the Genus Leiopython Hubrecht 1879 (Serpentes: Pythonidae) with the Redescription of Taxa Recently Described by Hoser (2000) and the Description of New Species. Journal of Herpetology 42 (4): 645",
+      "url": "http://www.bioone.org/loi/hpet"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "tantilla-albiceps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Barbour, 1925",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama (Gatun Lake, Canal Zone).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Barbour (1925): “A new frog and a new snake from Panama” Occas. Pap. Boston Soc. Nat. Hist. 5: 155-156.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Barra Colorado Island, Gatun Lake, Canal Zone, Panama.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *albiceps* comes from Latin “albus, -a, -um” = white and the abbreviated term “-ceps” for “caput” = head.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla albiceps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=albiceps"
+    },
+    "desc": {
+      "title": "Barbour, T. 1925. A new frog and a new snake from Panama. Occas. Pap. Boston Soc. Nat. Hist. 5: 155-156",
+      "url": "http://www.biodiversitylibrary.org/ia/occasionalpapers05bost"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

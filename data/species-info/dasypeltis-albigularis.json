@@ -1,0 +1,60 @@
+{
+  "id": "dasypeltis-albigularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Tiutenko et al., 2026",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ethiopia (Harenna Forest).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Tiutenko et al. (2026): “A new species of ‘black’ egg-eating snake of the genus Dasypeltis Wagler (Squamata, Colubridae, Colubrinae, Boigini)” Herpetozoa 39: 343-366.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ethiopia; approximately 2 km south of Welmel river bridge, south of Hawo village, Harenna Forest; 6°35'44\"N, 39°35'43\"E; alt. 1659 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *albigularis* comes from Latin ‘albigularis’ = ‘white-throated’, referring to the pale ventral colouration on the lower parts of the head and anterior parts of the body of the new species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dasypeltis albigularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dasypeltis&species=albigularis"
+    },
+    "desc": {
+      "title": "Tiutenko A, Heller TL, Bates MF 2026. A new species of ‘black’ egg-eating snake of the genus Dasypeltis Wagler (Squamata, Colubridae, Colubrinae, Boigini). Herpetozoa 39: 343-366",
+      "url": "https://doi.org/10.3897/herpetozoa.39.e205043"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

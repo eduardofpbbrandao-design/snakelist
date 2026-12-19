@@ -1,0 +1,61 @@
+{
+  "id": "afrotyphlops-congestus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Duméril & Bibron, 1844)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Nigeria, Cameroon, Equatorial Guinea (Bioko = Fernando Po Island), Central African Republic, Gabon, W/C/eastern Democratic Republic of the Congo (Zaire), Congo-Brazzaville, Uganda, Angola.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Duméril & Bibron, 1844) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Onychocephalus congestus*",
+      "*Onychophis barrowii*",
+      "*Typhlops (Onychocephalus) crassatus*",
+      "*Typhlops (Aspidorhynchus) eschrichti var*",
+      "*Typhlops congestus*",
+      "*Typhlops punctatus congestus*",
+      "*Rhinotyphlops congestus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Afrotyphlops congestus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Afrotyphlops&species=congestus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

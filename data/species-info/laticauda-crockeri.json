@@ -1,0 +1,87 @@
+{
+  "id": "laticauda-crockeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Slevin, 1934",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Solomon Islands (Rennell).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Slevin (1934): “The Templeton Crocker Expedition to Western Polynesian and Melanesian Islands, 1933” No. 15. Notes on the reptiles and amphibians, with the description of a new species of sea-snake. Proc. Cal. Acad. Sci. 21 (15): 183-188.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lake Te-Nggano on Rennell Island.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *crockeri* honours Charles Templeton Crocker (1885-1948), a member of a California family that made its money from railways, having invested in the first transcontinental American railroad.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 192–210 ventrals; 24–39 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Laticauda laticaudata wolffi*",
+      "*Laticauda laticaudata crockeri*",
+      "*Laticauda wolffi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Laticauda crockeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Laticauda&species=crockeri"
+    },
+    "desc": {
+      "title": "Slevin, Joseph Richard 1934. The Templeton Crocker Expedition to Western Polynesian and Melanesian Islands, 1933. No. 15. Notes on the reptiles and amphibians, with the description of a new species of sea-snake. Proc. Cal. Acad. Sci. 21 (15): 183-188",
+      "url": "http://www.biodiversitylibrary.org/bibliography/3943"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

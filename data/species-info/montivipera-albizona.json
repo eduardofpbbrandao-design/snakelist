@@ -1,0 +1,69 @@
+{
+  "id": "montivipera-albizona",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Nilson et al., 1990)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Turkey (Kulmac Daglari mountain range).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nilson et al. (1990): “Vipera albizona, a new mountain viper from central Turkey, with comments on isolating effects of the Anatolian 'Diagonal'” Amphibia-Reptilia 11(3): 285-294.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Nilson et al., 1990) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from regions of the Kulmac Daglari mountain range, central Turkey, close to the Anatolian \"Diagonal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Vipera albizona*",
+      "*Vipera (Montivipera) albizona*",
+      "*Montivipera bulgardaghica albizona*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Montivipera albizona",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Montivipera&species=albizona"
+    },
+    "desc": {
+      "title": "Nilson G; Andren C; Flardh B 1990. Vipera albizona, a new mountain viper from central Turkey, with comments on isolating effects of the Anatolian 'Diagonal'. Amphibia-Reptilia 11(3): 285-294",
+      "url": "http://booksandjournals.brillonline.com/content/journals/15685381"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

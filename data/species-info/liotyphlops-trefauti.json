@@ -1,0 +1,68 @@
+{
+  "id": "liotyphlops-trefauti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Freire et al., 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Brazil (Alagoas, Bahia, Pernambuco), 50-640 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Freire et al. (2007): “A new species of Liotyphlops (Serpentes: Anomalepididae) from the Atlantic Rain Forest of Northeastern Brazil” Zootaxa 1393: 19-26.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Fazenda Bananeira, Municipality of Murici (9°14’S, 35°48’W, 640 m elevation), State of Alagoas, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *trefauti* honours Miguel Trefaut Rodrigues, Brazilian herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liotyphlops trefauti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liotyphlops&species=trefauti"
+    },
+    "desc": {
+      "title": "FREIRE, E.M.X.; U. CARAMASCHI & A.J.S. ARGOLO 2007. A new species of Liotyphlops (Serpentes: Anomalepididae) from the Atlantic Rain Forest of Northeastern Brazil. Zootaxa 1393: 19-26",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

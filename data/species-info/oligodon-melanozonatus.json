@@ -1,0 +1,68 @@
+{
+  "id": "oligodon-melanozonatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wall, 1922",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Arunachal Pradesh, Arunachal Pradesh), China (Xizang = Tibet).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wall (1922): “A new snake from the Northern frontier of Assam” Records of the Indian Museum 24: 29-30.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‘Upper Rotung Valley, Abor Hills, Assam frontier, at about 2000 feet elevation’ (in Arunachal Pradesh, north-eastern India).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Oligodon melanozonotus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon melanozonatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=melanozonatus"
+    },
+    "desc": {
+      "title": "Wall,F. 1922. A new snake from the Northern frontier of Assam. Records of the Indian Museum 24: 29-30",
+      "url": "http://www.biodiversitylibrary.org/bibliography/10294#/summary"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

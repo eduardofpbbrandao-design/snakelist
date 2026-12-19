@@ -1,0 +1,51 @@
+{
+  "id": "cerberus-dunsoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Murphy et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Micronesia: Palau Islands.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Murphy et al. (2012): “The dog-faced water snakes, a revision of the genus Cerberus Cuvier, (Squamata, Serpentes, Homalopsidae), with the description of a new species” Zootaxa 3484: 1–34.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Micronesia: Palau Islands: Arakabesang (formerly Ngerekebesang) Island (~7°20’N 134°27’E).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Cerberus dunsoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cerberus&species=dunsoni"
+    },
+    "desc": {
+      "title": "MURPHY, JOHN C.; HAROLD K. VORIS & DARYL R. KARNS, 2012. The dog-faced water snakes, a revision of the genus Cerberus Cuvier, (Squamata, Serpentes, Homalopsidae), with the description of a new species. Zootaxa 3484: 1–34",
+      "url": "http://www.mapress.com/zootaxa/2012/f/z03484p034f.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

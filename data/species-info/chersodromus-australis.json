@@ -1,0 +1,52 @@
+{
+  "id": "chersodromus-australis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Canseco-Márquez et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Oaxaca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Canseco-Márquez et al. (2018): “Taxonomic review of the rare Mexican snake genus Chersodromus (Serpentes: Dipsadidae), with the description of two new species” Zootaxa 4399 (2): 151–169.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from San Isidro La Gringa (17°04.591 ́ N, 94°03.844’ W; 350 m asl), Municipality of Santa María Chimalapa, Oaxaca, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chersodromus australis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chersodromus&species=australis"
+    },
+    "desc": {
+      "title": "CANSECO-MÁRQUEZ, LUIS; CYNTHIA G. RAMÍREZ-GONZÁLEZ, JONATHAN A. CAMPBELL 2018. Taxonomic review of the rare Mexican snake genus Chersodromus (Serpentes: Dipsadidae), with the description of two new species. Zootaxa 4399 (2): 151–169",
+      "url": "https://doi.org/10.11646/zootaxa.4399.2.1"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

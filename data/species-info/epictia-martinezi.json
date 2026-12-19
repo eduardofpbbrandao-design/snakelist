@@ -1,0 +1,71 @@
+{
+  "id": "epictia-martinezi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wallach, 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Western Honduras (near Antigua).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (2016): “Morphological review and taxonomic status of the Epictia phenops species group of Mesoamerica, with description of six new species and discussion of South American Epictia albifrons, E” goudotii, and E. tenella (Serpentes: Leptotyphlopidae: Epictinae). Mesoamerican Herpetology 3 (2): 216-374.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from between Río Lempa and Antigua, Departamento de Ocotepeque, Honduras, ca. 14°24.3’ N, 89°12.2’ W, elevation 730 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Glauconia albifrons*",
+      "*Leptotyphlops albifrons*",
+      "*Leptotyphlops goudotii phenops*",
+      "*Leptotyphlops phenops*",
+      "*Leptotyphlops goudotii*",
+      "*Leptotyphlops goudoti*",
+      "*Leptotyphlops goudotti*",
+      "*Leptotyphlops goudoti ater*",
+      "*Leptotyphlops goudutii*",
+      "*Epictia ater*",
+      "*Epictia goudotii*",
+      "*Epictia phenops*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Epictia martinezi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epictia&species=martinezi"
+    },
+    "desc": {
+      "title": "Wallach, Van. 2016. Morphological review and taxonomic status of the Epictia phenops species group of Mesoamerica, with description of six new species and discussion of South American Epictia albifrons, E. goudotii, and E. tenella (Serpentes: Leptotyphlopidae: Epictinae). Mesoamerican Herpetology 3 (2): 216-374",
+      "url": "http://mesoamericanherpetology.com/index.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

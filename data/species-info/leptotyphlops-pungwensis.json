@@ -1,0 +1,77 @@
+{
+  "id": "leptotyphlops-pungwensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley & Wallach, 1997",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mozambique (Pungwe Flats).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rare.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley & Wallach (1997): “A review of the worm snakes of Mozambique (Serpentes: Leptotyphlopidae) with the description of a new species” Arnoldia Zimbabwe 10 (11): 111-119.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from between Muda and Lamego railway sidings, Pungwe Flats, Mozambique (19°22'S: 34°22'E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pungwensis* comes from its type locality.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptotyphlops pungwensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptotyphlops&species=pungwensis"
+    },
+    "desc": {
+      "title": "Broadley D G. Wallach V. 1997. A review of the worm snakes of Mozambique (Serpentes: Leptotyphlopidae) with the description of a new species. Arnoldia Zimbabwe 10 (11): 111-119"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "liotyphlops-palauophis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Marra-Santos, 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (neighborhood of Bogota).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Marra-Santos (2023): “A new species of the genus Liotyphlops Peters, 1881 (Serpentes, Anomalepididae) from Colombia and the synonymization of Liotyphlops beui (Amaral, 1924) with Liotyphlops ternetzii (Boulenger, 1896)” ZooKeys 1146: 87–114.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Known only from the type locality in the neighborhood of Bogota, Colombia, according to the information provided by Cope (1899).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liotyphlops palauophis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liotyphlops&species=palauophis"
+    },
+    "desc": {
+      "title": "Marra-Santos FJ 2023. A new species of the genus Liotyphlops Peters, 1881 (Serpentes, Anomalepididae) from Colombia and the synonymization of Liotyphlops beui (Amaral, 1924) with Liotyphlops ternetzii (Boulenger, 1896). ZooKeys 1146: 87–114",
+      "url": "https://doi.org/10.3897/zookeys.1146.94607"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

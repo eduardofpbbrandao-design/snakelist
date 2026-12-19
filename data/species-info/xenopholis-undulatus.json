@@ -1,0 +1,77 @@
+{
+  "id": "xenopholis-undulatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Jensen, 1900)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Alagoas, Para, Goiás, Mato Grosso, Distrito Federal), Paraguay, Gerais.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Jensen, 1900) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lagoa Santa, Minas Gerais.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *undulatus* comes from Latin undulatus, that has a wave-like form or edge.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Oxyrhopus undulatus*",
+      "*Paroxyrhopus reticulatus*",
+      "*Oxyrhopus latifrontalis*",
+      "*Paroxyrhopus atropurpureus*",
+      "*Paroxyrhopus latifrontalis*",
+      "*Paroxyrhopus undulatus*",
+      "*Xenopholis reticulatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xenopholis undulatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xenopholis&species=undulatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

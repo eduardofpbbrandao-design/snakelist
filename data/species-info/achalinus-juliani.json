@@ -1,0 +1,95 @@
+{
+  "id": "achalinus-juliani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ziegler et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Vietnam (Cao Bang).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Lowland forest and limestone karst forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ziegler et al. (2019): “Three new species of the snake genus Achalinus from Vietnam (Squamata: Xenodermatidae)” Zootaxa 4590 (2): 249-269.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from forest of Duc Quang Commune (22°43.084’N, 106°39.653’E, at an elevation of 477 m above sea level), Ha Lang District, Cao Bang Province, northern Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *juliani* honours Julian L. Ziegler.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of at least 413 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 25–23–23 rows; 173–179 ventrals; 77–91 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus juliani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=juliani"
+    },
+    "desc": {
+      "title": "ZIEGLER, THOMAS; TRUONG QUANG NGUYEN, CUONG THE PHAM, TAO THIEN NGUYEN, ANH VAN PHAM, MONA VAN SCHINGEN, THAM THI NGUYEN, MINH DUC LE 2019. Three new species of the snake genus Achalinus from Vietnam (Squamata: Xenodermatidae). Zootaxa 4590 (2): 249-269",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4590.2.3"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

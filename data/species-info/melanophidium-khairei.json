@@ -1,0 +1,68 @@
+{
+  "id": "melanophidium-khairei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gower et al., 2016",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Maharashtra, Karnataka).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gower et al. (2016): “A reassessment of Melanophidium Günther, 1864 (Squamata: Serpentes: Uropeltidae) from the Western Ghats of peninsular India, with the description of a new species” Zootaxa 4085 (4): 481–503.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Amboli, Sindudurg district, Maharashtra, India (15° 57’ N, 73° 59’ E, 715 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *khairei* honours Mr Neelimkumar Khaire, Director of the Katraj Snake Park, Pune, Maharashtra, India, in recognition of his contribution to the knowledge, appreciation and conservation of snakes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Melanophidium punctatum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Melanophidium khairei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Melanophidium&species=khairei"
+    },
+    "desc": {
+      "title": "GOWER, DAVID J.; VARAD GIRI, ASHOK CAPTAIN, MARK WILKINSON 2016. A reassessment of Melanophidium Günther, 1864 (Squamata: Serpentes: Uropeltidae) from the Western Ghats of peninsular India, with the description of a new species. Zootaxa 4085 (4): 481–503",
+      "url": "http://dx.doi.org/10.11646/zootaxa.4085.4.2"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "sibon-irmelindicaprioae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Arteaga & Batista, 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Arteaga & Batista (2023): “A consolidated phylogeny of snail-eating snakes (Serpentes, Dipsadini), with the description of five new species from Colombia, Ecuador, and Panama” ZooKeys 1143: 1-49.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cerro Bailarín, Pavarandó, Comarca Emberá-Wounaan, Panama (7.69385, -78.04267; 852 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibon irmelindicaprioae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibon&species=irmelindicaprioae"
+    },
+    "desc": {
+      "title": "Arteaga, A., & Batista, A. 2023. A consolidated phylogeny of snail-eating snakes (Serpentes, Dipsadini), with the description of five new species from Colombia, Ecuador, and Panama. ZooKeys 1143: 1-49",
+      "url": "http://dx.doi.org/10.3897/zookeys.1143.93601"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

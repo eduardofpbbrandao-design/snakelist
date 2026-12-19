@@ -1,0 +1,76 @@
+{
+  "id": "coniophanes-longinquus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cadle, 1989",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador, Peru.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 336 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cadle (1989): “A new species of (Serpentes: Colubridae) from northwestern Peru” Herpetologica 45 (4): 411-424.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 1 km (airline) NNW Monte Seco, approximately 80 km ESE Chiclayo, 1300-1340 m elevation, Río Zaña, Department of Cajamarca, Peru.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *longinquus* comes from Latin longinquus, far removed, far off, remote, distant.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Coniophanes longinquus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Coniophanes&species=longinquus"
+    },
+    "desc": {
+      "title": "Cadle J E 1989. A new species of (Serpentes: Colubridae) from northwestern Peru. Herpetologica 45 (4): 411-424",
+      "url": "https://www.jstor.org/stable/3892831"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "naming",
+    "size",
+    "type"
+  ]
+}

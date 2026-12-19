@@ -1,0 +1,88 @@
+{
+  "id": "eirenis-persicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Anderson, 1872)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Turkmenistan, Iran, eastern Iraq, Pakistan, Afghanistan, southern Armenia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Anderson, 1872) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bushire, Iran, (28°55′13′′N, 50°50′09′′E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *persicus* comes from its distribution in Persia (now: Iran).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Cyclophis persicus*",
+      "*Pseudocyclophis walteri*",
+      "*Pseudocyclophis persicus*",
+      "*Contia persica*",
+      "*Contia angusticeps*",
+      "*Contia walteri*",
+      "*Contia mcmahoni*",
+      "*Contia zebrina*",
+      "*Eirenis persica*",
+      "*Contia persica walteri*",
+      "*Eirenis persicus walteri*",
+      "*Eirenis mcmahoni*",
+      "*Eirenis (Pseudocyclophis) persicus*",
+      "*Eirenis (Pseudocyclophis) walteri*",
+      "*Eirenis (Pseudocyclophis) angusticeps*",
+      "*Eirenis (Pseudocyclophis) mcmahoni*",
+      "*Eirenis walteri*",
+      "*Eirenis angusticeps*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eirenis persicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eirenis&species=persicus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

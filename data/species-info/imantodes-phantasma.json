@@ -1,0 +1,87 @@
+{
+  "id": "imantodes-phantasma",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Myers, 1982",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama (Darién region, 1000-1100 m elevation), Colombia (Chocó).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 1053 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Myers (1982): “Blunt-headed vine snakes (Imantodes) in Panama, including a new species and other revisionary notes” American Museum Novitates (2738): 1-50.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from SE slope of Cerro Cituro, 1020 m elevation, a peak on north end of the Serrania de Pirre, Darién, Panama.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *phantasma* comes from Latin phantasma, ghost; phantom; spirit.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Imantodes phantasma",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Imantodes&species=phantasma"
+    },
+    "desc": {
+      "title": "Myers, C W 1982. Blunt-headed vine snakes (Imantodes) in Panama, including a new species and other revisionary notes. American Museum Novitates (2738): 1-50",
+      "url": "https://hdl.handle.net/2246/9"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "size",
+    "type"
+  ]
+}

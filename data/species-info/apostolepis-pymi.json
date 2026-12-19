@@ -1,0 +1,60 @@
+{
+  "id": "apostolepis-pymi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1903",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Amazonas, Mato Grosso, Rondônia, Ceará, Pará).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1903): “Descriptions of new snakes in the collection of the British Museum” Ann. Mag. Nat. Hist. (7) 12: 350-354.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pymi* honours J. Pym, who owned the single male specimen upon which Boulenger based his description.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Apostolepis pymi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Apostolepis&species=pymi"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1903. Descriptions of new snakes in the collection of the British Museum. Ann. Mag. Nat. Hist. (7) 12: 350-354",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

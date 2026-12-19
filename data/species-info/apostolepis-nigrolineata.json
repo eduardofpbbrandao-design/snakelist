@@ -1,0 +1,71 @@
+{
+  "id": "apostolepis-nigrolineata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters, 1869)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Rondônia, Pará, Mato Grosso, Maranhão).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters, 1869) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nigrolineata* comes from Latin niger, nigra, nigrum = black or dark, and linea = stripe or line, referring to the dark lines on the dorsum of the species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Elapomorphus nigrolineatus*",
+      "*Apostolepis pymi*",
+      "*Apostolepis coronata*",
+      "*Apostolepis flavotorquata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Apostolepis nigrolineata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Apostolepis&species=nigrolineata"
+    },
+    "wp": {
+      "title": "Apostolepis nigrolineata",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Apostolepis_nigrolineata"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

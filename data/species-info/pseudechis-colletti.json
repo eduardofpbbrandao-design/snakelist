@@ -1,0 +1,60 @@
+{
+  "id": "pseudechis-colletti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1902",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (Queensland).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1902): “Description of a new snake of the genus Pseudechis from Queensland” Ann. Mag. Nat Hist. (7) 10: 494-495.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *colletti* honours Dr. Robert Collett (1842-1913), a Norwegian zoologist and ichthyologist who worked at Christiania (Oslo) Museum (1871-1913) and was Professor of Zoology at the university from 1884.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudechis colletti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudechis&species=colletti"
+    },
+    "desc": {
+      "title": "Boulenger, G. A. 1902. Description of a new snake of the genus Pseudechis from Queensland. Ann. Mag. Nat Hist. (7) 10: 494-495",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

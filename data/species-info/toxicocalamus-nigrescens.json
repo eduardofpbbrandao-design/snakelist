@@ -1,0 +1,61 @@
+{
+  "id": "toxicocalamus-nigrescens",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kraus, 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Milne Bay Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kraus (2017): “Two New Species of Toxicocalamus (Squamata: Elapidae) from Papua New Guinea” Journal of Herpetology 51 (4): 574-581.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from S slope Oya Waka, 9.4562°S, 150.5596°E (WGS84), 980 m elevation, Fergusson Island, Milne Bay Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 182–193 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Toxicocalamus nigrescens",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Toxicocalamus&species=nigrescens"
+    },
+    "desc": {
+      "title": "Kraus, Fred 2017. Two New Species of Toxicocalamus (Squamata: Elapidae) from Papua New Guinea. Journal of Herpetology 51 (4): 574-581",
+      "url": "http://www.bioone.org/doi/full/10.1670/17-035"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

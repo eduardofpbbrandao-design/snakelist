@@ -1,0 +1,60 @@
+{
+  "id": "eirenis-kermanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Rajabizadeh et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Iran (Kerman).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Rajabizadeh et al. (2012): “Review of Taxonomy and Distribution of the Eirenis medus group (Chernov, 1940) (Ophidia: Colubridae) with Description of a New Species of the Genus Eirenis from Kerman Province, Southeastern Iran” Russ. J. Herpetol. 19 (4): 307-313.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Iran, Kerman province, Sarduieh region, Babe Karafs village, (29°16’ N 57°15’ E), 2800 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eirenis kermanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eirenis&species=kermanensis"
+    },
+    "desc": {
+      "title": "Rajabizadeh, Mehdi; Josef F. Schmidtler, Nikolai Orlov,Gholamreza Soleimani 2012. Review of Taxonomy and Distribution of the Eirenis medus group (Chernov, 1940) (Ophidia: Colubridae) with Description of a New Species of the Genus Eirenis from Kerman Province, Southeastern Iran. Russ. J. Herpetol. 19 (4): 307-313",
+      "url": "http://www.folium.ru/rjh/index.php/rjh"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

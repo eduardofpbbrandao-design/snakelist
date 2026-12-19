@@ -1,0 +1,68 @@
+{
+  "id": "rhinophis-erangaviraji",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wickramasinghe et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka (Rakwana massif).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wickramasinghe et al. (2009): “A new species of Rhinophis Hemprich, 1820 (Reptilia: Serpentes: Uropeltidae) from Rakwana massif, Sri Lanka” Zootaxa 2044: 1-22.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‚Enselwatte Estate, Sinharaja Division (Army Camp Forest), Rakwana hills, Matara District, Southern Province (N 06º 23', E 080º 36'), 1042 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *erangaviraji* honours the late Mr. Eranga Viraj Dayarathne, an Instructor of the Reptiles group of the Young Zoologists’ Association of Sri Lanka, Department of National Zoological Gardens.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis erangaviraji",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=erangaviraji"
+    },
+    "desc": {
+      "title": "Wickramasinghe, L.J. Mendis; Vidanapathirana, D.R.; Wickramasinghe, N. & Ranwella, P.N. 2009. A new species of Rhinophis Hemprich, 1820 (Reptilia: Serpentes: Uropeltidae) from Rakwana massif, Sri Lanka. Zootaxa 2044: 1-22",
+      "url": "http://www.mapress.com/zootaxa/taxa/Reptilia.html"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

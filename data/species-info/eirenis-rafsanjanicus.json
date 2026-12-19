@@ -1,0 +1,59 @@
+{
+  "id": "eirenis-rafsanjanicus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Akbarpour et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "South-central Iran (Kerman).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Akbarpour et al. (2020): “A new species of the genus Eirenis Jan, 1863 (Squamata: Colubridae) from Kerman Province in South-central Iran” Zootaxa 4868 (1): 117-128.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Raviz village, 30.36275N 55.42825E, 2266 m elevation, Kerman Province, south-central Iran.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eirenis rafsanjanicus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eirenis&species=rafsanjanicus"
+    },
+    "desc": {
+      "title": "Akbarpour, Morteza; Nasrullah Rastegar-Pouyani; Behzad Fathinia; Eskandar Rastegar-Pouyani 2020. A new species of the genus Eirenis Jan, 1863 (Squamata: Colubridae) from Kerman Province in South-central Iran. Zootaxa 4868 (1): 117-128",
+      "url": "https://doi.org/10.11646/zootaxa.4868.1.6"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

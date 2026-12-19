@@ -1,0 +1,65 @@
+{
+  "id": "grayia-tholloni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Mocquard, 1897",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Uganda, Kenya, Tanzania, N/E/southern Democratic Republic of the Congo (Zaire), Congo, Angola, Central African Republic, Ethiopia, Gambia, Senegal (HR 26: 157; HR 27: 88), Nigeria, Guinea (Conakry), possibly Cameroon (Perret 1961), Zambia, southern Chad, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *tholloni* honours François-Romain Thollon, a botanist at the Muséum d’histoire naturelle (Paris) and the collector of the types.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 900 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Grayia fasciata*",
+      "*Grayia toloni*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Grayia tholloni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Grayia&species=tholloni"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "argyrophis-roxaneae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wallach, 2001)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Thailand (vicinity of Bangkok).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (2001): “Typhlops roxaneae, a new species of Thai blindsnake from the T” diardii species group, with a synopsis of the Typhlopidae of Thailand (Serpentes: Scolecophidia). Raffles Bulletin of Zoology 49 (1): 39-49.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wallach, 2001) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *roxaneae* honours Roxane Coombs, a special friend, talented artist, and excellent librarian.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops roxaneae*",
+      "*Asiatyphlops roxaneae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Argyrophis roxaneae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Argyrophis&species=roxaneae"
+    },
+    "desc": {
+      "title": "Wallach, V. 2001. Typhlops roxaneae, a new species of Thai blindsnake from the T. diardii species group, with a synopsis of the Typhlopidae of Thailand (Serpentes: Scolecophidia). Raffles Bulletin of Zoology 49 (1): 39-49",
+      "url": "http://lkcnhm.nus.edu.sg/nus/index.php/pastvolumes"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "xylophis-captaini",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gower & Winkler, 2007",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Kerala, Tamil Nadu).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gower & Winkler (2007): “Taxonomy of The IndIan snake Xylophis Beddome (Serpentes: Caenophidia), with description of a new species” Hamadryad 31 (2): 315-329.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from at Kannam, Kottayam District, in the state of Kerala at approximately 9° 32’ N, 76° 41’ E, 110 m elevation.The locality is situated between the Arabian Sea coast of peninsular India and the western foothills of the Western Ghats.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of up to 145 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Xylophis stenorhynchus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xylophis captaini",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xylophis&species=captaini"
+    },
+    "desc": {
+      "title": "Gower, D.J. & Winkler 2007. Taxonomy of The IndIan snake Xylophis Beddome (Serpentes: Caenophidia), with description of a new species. Hamadryad 31 (2): 315-329",
+      "url": "http://www.bmnh.org/PDFs/DG_07_Hamadryad.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "size",
+    "type"
+  ]
+}

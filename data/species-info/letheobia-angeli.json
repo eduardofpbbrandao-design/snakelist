@@ -1,0 +1,68 @@
+{
+  "id": "letheobia-angeli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Guibé, 1952)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guinea (Conakry).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Guibé (1952): “Typhlops Angeli (Serpent), New Species from Mount Nimba” Bull. Mus. nation. Hist. nat., Paris, (2) 24 (1): 79.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Guibé, 1952) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *angeli* honours F. Angel, French herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops angeli*",
+      "*Afrotyphlops angeli*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia angeli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=angeli"
+    },
+    "desc": {
+      "title": "Guibé, J. 1952. Typhlops Angeli (Serpent), New Species from Mount Nimba. Bull. Mus. nation. Hist. nat., Paris, (2) 24 (1): 79",
+      "url": "https://www.biodiversitylibrary.org/page/54570338#page/81/mode/1up"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

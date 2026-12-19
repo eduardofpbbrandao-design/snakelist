@@ -1,0 +1,60 @@
+{
+  "id": "thamnosophis-mavotenda",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Glaw et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Madagascar (Mahajanga).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Glaw et al. (2009): “Phylogenetic relationships of a new species of pseudoxyrhophiine snake (Reptilia: Lamprophiidae: Thamnosophis) suggest a biogeographical link between western and northern Madagascar” Organisms Diversity & Evolution 9 (1): 13-22.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from western Madagascar, Mahajanga Province, Tsingy de Bemaraha National Park, Bendrao forest, 18°47’ 04’’ S, 44° 51’ 37’’ E, 427 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Thamnosophis mavotenda",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thamnosophis&species=mavotenda"
+    },
+    "desc": {
+      "title": "Glaw, Frank; Zoltán T. Nagy, Jörn Köhler, Michael Franzen, Miguel Vences 2009. Phylogenetic relationships of a new species of pseudoxyrhophiine snake (Reptilia: Lamprophiidae: Thamnosophis) suggest a biogeographical link between western and northern Madagascar. Organisms Diversity & Evolution 9 (1): 13-22",
+      "url": "https://link.springer.com/journal/13127"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

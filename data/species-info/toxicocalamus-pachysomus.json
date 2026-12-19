@@ -1,0 +1,69 @@
+{
+  "id": "toxicocalamus-pachysomus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kraus, 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fossorial (digging).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kraus (2009): “NEW SPECIES OF TOXICOCALAMUS (SQUAMATA: ELAPIDAE) FROM PAPUA NEW GUINEA” Herpetologica 65 (4): 460.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from along Upaelisafupi Stream,10.4970833° S, 150.2329666° E, 715 m, Cloudy Mountains, Milne Bay Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Toxicocalamus pachysomus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Toxicocalamus&species=pachysomus"
+    },
+    "desc": {
+      "title": "Kraus, Fred 2009. NEW SPECIES OF TOXICOCALAMUS (SQUAMATA: ELAPIDAE) FROM PAPUA NEW GUINEA. Herpetologica 65 (4): 460",
+      "url": "http://www.bioone.org/loi/herp"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "type"
+  ]
+}

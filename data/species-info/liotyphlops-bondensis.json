@@ -1,0 +1,85 @@
+{
+  "id": "liotyphlops-bondensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Griffin, 1916)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Choco\u0019 and Antioquia; also found in Co\u0019rdoba, Sucre, Bolívar, Magdalena, and La Guajira).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Griffin (1916): “A catalog of the Ophidia from South America at present (June 1916) contained in the Carnegie Museum with descriptions of some new species” Mem. Carnegie Mus. 7 (3): 163-228.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Griffin, 1916) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bonda, Magdalena, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bondensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Helminthophis bondensis*",
+      "*Liotyphlops bondensis bondensis*",
+      "*Liotyphlops bondensis armandoi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liotyphlops bondensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liotyphlops&species=bondensis"
+    },
+    "desc": {
+      "title": "Griffin, L.F. 1916. A catalog of the Ophidia from South America at present (June 1916) contained in the Carnegie Museum with descriptions of some new species. Mem. Carnegie Mus. 7 (3): 163-228",
+      "url": "http://biodiversitylibrary.org/page/12301985"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

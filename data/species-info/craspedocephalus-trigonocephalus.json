@@ -1,0 +1,85 @@
+{
+  "id": "craspedocephalus-trigonocephalus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Donndorff, 1798)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka ().",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Donndorff, 1798) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *trigonocephalus* comes from Greek tria, treis = three, Greek gonia = corner, angle, and Greek kéfali (κεφάλη), head, for the triangular head.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber capite*",
+      "*Coluber capitetriangulatus*",
+      "*Vipera trigonocephala*",
+      "*Trigonocephalus nigromarginatus*",
+      "*Trigonocephalus sagittiformis*",
+      "*Megaera olivacea*",
+      "*Megaera trigonocephala*",
+      "*Trimeresurus capitetriangulatus*",
+      "*Lachesis trigonocephalus*",
+      "*Trimeresurus trigonocephalus*",
+      "*Trimeresurus (Craspedocephalus) trigonocephalus*",
+      "*Peltopelor trigonocephalus*",
+      "*Craspedocephalus (Peltopelor) trigonocephalus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Craspedocephalus trigonocephalus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Craspedocephalus&species=trigonocephalus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}

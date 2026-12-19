@@ -1,0 +1,75 @@
+{
+  "id": "rodriguesophis-chui",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Rodrigues, 1993)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Bahia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Rodrigues (1993): “Herpetofauna of palaeoquaternary sand dunes of the middle Sao Francisco River: Bahia: Brazil” 6. Two new species of Phimophis (Serpentes: Colubridae) with notes on the origin of psammophilic adaptations. Papéis Avulsos de Zoologia (São Paulo) 38 (11): 187-198.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Rodrigues, 1993) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Brazil: Bahia: Santo Inacio.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Phimophis chui*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rodriguesophis chui",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rodriguesophis&species=chui"
+    },
+    "desc": {
+      "title": "Rodrigues M T 1993. Herpetofauna of palaeoquaternary sand dunes of the middle Sao Francisco River: Bahia: Brazil. 6. Two new species of Phimophis (Serpentes: Colubridae) with notes on the origin of psammophilic adaptations. Papéis Avulsos de Zoologia (São Paulo) 38 (11): 187-198",
+      "url": "https://www.revistas.usp.br/paz/issue/archive"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

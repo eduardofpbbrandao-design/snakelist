@@ -1,0 +1,66 @@
+{
+  "id": "dasypeltis-crucifera",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bates, 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eritrea.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Bates (2018): “A revision of the egg-eating snakes of the genus Dasypeltis Wagler (Squamata: Colubridae: Colubrinae) in north-eastern Africa and south-western Arabia, with descriptions of three new species” Indago 34 (1): 1-95.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bogos, Eritrea.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dasypeltis scabra*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dasypeltis crucifera",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dasypeltis&species=crucifera"
+    },
+    "desc": {
+      "title": "Bates, M.F. & D.G. Broadley 2018. A revision of the egg-eating snakes of the genus Dasypeltis Wagler (Squamata: Colubridae: Colubrinae) in north-eastern Africa and south-western Arabia, with descriptions of three new species. Indago 34 (1): 1-95",
+      "url": "https://www.researchgate.net/publication/325398104_A_revision_of_the_egg-eating_snakes_of_the_genus_Dasypeltis_Wagler_Squamata_Colubridae_Colubrinae_in_north-eastern_Africa_and_south-western_Arabia_with_descriptions_of_three_new_species"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

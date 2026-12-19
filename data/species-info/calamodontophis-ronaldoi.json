@@ -1,0 +1,68 @@
+{
+  "id": "calamodontophis-ronaldoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Franco et al., 2006",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Brazil (Paraná).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Franco et al. (2006): “A NEW SPECIES OF CALAMODONTOPHIS AMARAL, 1963 (SERPENTES, COLUBRIDAE, XENODONTINAE) FROM SOUTHERN BRAZIL” South American J. Herp. 1 (3): 218-226.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from from the municipality of General Carneiro (26°25’S; 51°18’W – elevation 983 m a.s.l.), state of Paraná, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Calamodontophis dorsolineatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamodontophis ronaldoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamodontophis&species=ronaldoi"
+    },
+    "desc": {
+      "title": "Franco, F. L.; L.A. de Carvalho Cintra & de Lema, T. 2006. A NEW SPECIES OF CALAMODONTOPHIS AMARAL, 1963 (SERPENTES, COLUBRIDAE, XENODONTINAE) FROM SOUTHERN BRAZIL. South American J. Herp. 1 (3): 218-226",
+      "url": "http://www.bioone.org/toc/sajh/1/3"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

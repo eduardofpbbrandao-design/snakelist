@@ -1,0 +1,78 @@
+{
+  "id": "atheris-desaixi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ashe, 1968",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Kenya.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Trees (arboreal).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Chuka, Mount Kenya.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *desaixi* honours Frank De Saix, an American who was a Peace Corps volunteer in Kenya when he collected the holotype of this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its Wikipedia article, citing published descriptions, gives a maximum total length of 70 cm.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atheris desaixi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atheris&species=desaixi"
+    },
+    "wp": {
+      "title": "Atheris desaixi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atheris_desaixi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "habitat",
+    "naming",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "micrurus-limbatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Fraser, 1964",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (southern Veracruz: Sierra de los Tuxtlas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Fraser (1964): “Micrurus limbatus, a new coral snake from Veracruz, Mexico” Copeia 1964 (3): 570-573.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from from Bastonal. Sierra de Santa Marta, 900 m elevation, municipality of Catemaco. Veracruz. Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Micrurus limbatus limbatus*",
+      "*Micrurus limbatus spilosomus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus limbatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=limbatus"
+    },
+    "desc": {
+      "title": "Fraser,D.F. 1964. Micrurus limbatus, a new coral snake from Veracruz, Mexico. Copeia 1964 (3): 570-573",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

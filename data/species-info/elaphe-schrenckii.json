@@ -1,0 +1,79 @@
+{
+  "id": "elaphe-schrenckii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Strauch, 1873",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Russia (Amur River Basin of Siberia, Primorskiy Territory), Korea, N/central China (Jehol, Hopei, Shansi), eastern Mongolia, Introduced to Holland (Van de Koppel et al. 2012).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Semi-arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Russia: Hinggan Mountains, Strauch, 1873.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *schrenckii* honours Leopold von Schrenck (1826-1894), Russian Naturalist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber schrenkii*",
+      "*Coluber virgatus*",
+      "*Elaphe schrenckii schrenckii*",
+      "*Elaphe schrencki*",
+      "*Elaphe schrenki*",
+      "*Elaphe shrenki*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Elaphe schrenckii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elaphe&species=schrenckii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

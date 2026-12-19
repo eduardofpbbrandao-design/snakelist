@@ -1,0 +1,59 @@
+{
+  "id": "philothamnus-belli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1866)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sierra Leone, Guinea (Conakry).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Günther (1866): “Fifth account of new species of snakes in the collection of the British Museum” Ann. Mag. nat. Hist. (3) 18: 24-29.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1866) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Philothamnus belli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Philothamnus&species=belli"
+    },
+    "desc": {
+      "title": "Günther,A. 1866. Fifth account of new species of snakes in the collection of the British Museum. Ann. Mag. nat. Hist. (3) 18: 24-29",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

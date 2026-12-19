@@ -1,0 +1,76 @@
+{
+  "id": "enulius-bifoveatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "McCranie & Köhler, 1999",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (Islas de la Bahia).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "McCranie & Köhler (1999): “Two new species of colubrid snakes of the genus Enulius from Islas de la Bahia, Honduras” Carib. J. Sci. 35 (1-2): 14-22.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from from between Savannah Bight and East End (16°29.19’N, 85°50.30’W), less than 10 m elevation, Isla de Guanaja, Islas de la Bahía, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bifoveatus* comes from the Latin prefix “bi” (two, twice) and the adjectival form of the Latin noun fovea (pit), and refers to the two apical pits found in this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 181 ventrals in female; 120 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Enulius bifoveatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Enulius&species=bifoveatus"
+    },
+    "desc": {
+      "title": "Mccranie, J. R. & G. KÖHLER 1999. Two new species of colubrid snakes of the genus Enulius from Islas de la Bahia, Honduras. Carib. J. Sci. 35 (1-2): 14-22"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

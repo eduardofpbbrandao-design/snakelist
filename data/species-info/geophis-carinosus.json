@@ -1,0 +1,68 @@
+{
+  "id": "geophis-carinosus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Stuart, 1941",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Mexico (Oaxaca, Veracruz: Sierra de los Tuxtlas, adjacent Chiapas), Guatemala (Sierra de los Cuchamatanes in El Quiché and Huehuetenango).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stuart (1941): “Some new snakes from Guatemala” Occ. Pap. Mus. Zool., Univ. Michigan (No. 452): 1-7.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Finca San Francisco, 27 km northeast of Nebaj, El Quiché, Guatemala, ca. 1175 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *carinosus* comes from Latin carina, keel, ridge + Latin -osus, full of.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis carinosus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=carinosus"
+    },
+    "desc": {
+      "title": "Stuart,L.C. 1941. Some new snakes from Guatemala. Occ. Pap. Mus. Zool., Univ. Michigan (No. 452): 1-7",
+      "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/56891/OP452.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "afrotyphlops-schmidti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Laurent, 1956)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "E/southern Democratic Republic of the Congo (Zaire), Zambia, Angola, Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Laurent, 1956) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *schmidti* honours Karl Patterson Schmidt (1890-1957), American herpetologist who died from a Boomslang bite (Dispholidus typus; see Davis 1957 and RESETAR & VORIS 1997 for biographical notes).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops schmidti*",
+      "*Typhlops schmidti tanganicanus*",
+      "*Typhlops schmidti schmidti*",
+      "*Rhinotyphlops schmidti*",
+      "*Afrotyphlops schmidti laurenti*",
+      "*Typhlops schmidti wilsoni*",
+      "*Rhinotyphlops schmidti laurenti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Afrotyphlops schmidti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Afrotyphlops&species=schmidti"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

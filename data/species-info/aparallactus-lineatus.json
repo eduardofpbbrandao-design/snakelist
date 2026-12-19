@@ -1,0 +1,82 @@
+{
+  "id": "aparallactus-lineatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Peters, 1870)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guinea (Conakry), Liberia, Ghana, Cameroon (Hughes 1983), Ivory Coast.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Peters, 1870) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lineatus* comes from Latin “linea”, meaning stripe or line.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "Its scale counts, as given in its cited Wikipedia description: dorsal scales in 15 rows; 168 ventrals; 41 subcaudals.",
+        "src": [
+          "wp"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Uriechis (Metopophis) lineatus*",
+      "*Uriechis (Metopophis) lineata*",
+      "*Uriechis anomalus*",
+      "*Aparallactus anomalus*",
+      "*Elapops heterolepis*",
+      "*Elapops lineatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aparallactus lineatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aparallactus&species=lineatus"
+    },
+    "wp": {
+      "title": "Aparallactus lineatus",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aparallactus_lineatus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "hemibungarus-gemianulis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Peters, 1872",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Cebu, Negros, Panay).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Peters (1872): “Über drei neue Schlangenarten (Calamaria bitorques, Stenognathus brevirostris und Hemibungarus gemianulis) von den Philippinen” Monatsber. königl. Akad. Wiss. Berlin. 1872 (Juli): 585-587.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gemianulis* comes from Latin “geminus”, for “twin”, “double”, and Latin “anus” = ring, for the two pairs of double rings on the tail.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hemibungarus calligaster gemianulis*",
+      "*Calliophis calligaster gemianulis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hemibungarus gemianulis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hemibungarus&species=gemianulis"
+    },
+    "desc": {
+      "title": "Peters, Wilhem Carl Hartwig 1872. Über drei neue Schlangenarten (Calamaria bitorques, Stenognathus brevirostris und Hemibungarus gemianulis) von den Philippinen. Monatsber. königl. Akad. Wiss. Berlin. 1872 (Juli): 585-587",
+      "url": "https://www.biodiversitylibrary.org/page/35721553"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

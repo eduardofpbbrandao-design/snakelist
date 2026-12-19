@@ -1,0 +1,77 @@
+{
+  "id": "letheobia-acutirostrata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Andersson, 1916)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Democratic Republic of the Congo (Zaire).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Andersson (1916): “Notes on the reptiles and batrachians in the Zoological Museum at Gothenburg with an account of some new species” Göteborgs Kungliga Vetenskap och Vitter Hets-Samnalles Hndlingar Sjatte Foljden (Series B, 4) 17 (5) [ = Meddelanden fran Göteborgs Musei Zoologiska Afdelning, No. 9]: 1-41.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Andersson, 1916) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Irebu, Belgian Congo.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *acutirostrata* comes from Latin “acuere” = sharp, or “acutus” = sharpened, pointed, or “acumen” = tip, or “acus” = needle; “rostrum” = beak, proboscis, or trunk.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops acutirostratus*",
+      "*Typhlops avakubae*",
+      "*Typhlops caecus pitmani*",
+      "*Letheobia acutirostratus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia acutirostrata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=acutirostrata"
+    },
+    "desc": {
+      "title": "Andersson, L.G. 1916. Notes on the reptiles and batrachians in the Zoological Museum at Gothenburg with an account of some new species. Göteborgs Kungliga Vetenskap och Vitter Hets-Samnalles Hndlingar Sjatte Foljden (Series B, 4) 17 (5) [ = Meddelanden fran Göteborgs Musei Zoologiska Afdelning, No. 9]: 1-41"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

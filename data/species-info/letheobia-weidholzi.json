@@ -1,0 +1,69 @@
+{
+  "id": "letheobia-weidholzi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wallach & Gemel, 2018)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Cameroon (Faro), Nigeria, Chad.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach & Gemel (2018): “Typhlops weidholzi n” inedit., a new species of Letheobia from the republic of Cameroon, and a synopsis of the genus (Squamata: Serpentes: Scolecophidia: Typhlopidae). Herpetozoa 31 (1/2): 27 - 46.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wallach & Gemel, 2018) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *weidholzi* honours Alfred Weidholz, a Viennese private banker, who collected the type on one of several trips to Africa.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops weidholzi*",
+      "*Letheobia logonensis*",
+      "*Letheobia weildholzi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia weidholzi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=weidholzi"
+    },
+    "desc": {
+      "title": "Wallach, V. & Gemel, R. 2018. Typhlops weidholzi n. inedit., a new species of Letheobia from the republic of Cameroon, and a synopsis of the genus (Squamata: Serpentes: Scolecophidia: Typhlopidae). Herpetozoa 31 (1/2): 27 - 46",
+      "url": "http://www.zobodat.at/publikation_series.php?id=7269"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

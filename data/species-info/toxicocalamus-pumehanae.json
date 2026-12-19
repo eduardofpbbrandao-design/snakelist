@@ -1,0 +1,68 @@
+{
+  "id": "toxicocalamus-pumehanae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "O’Shea et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Oro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "O’Shea et al. (2018): “The taxonomic history of the enigmatic Papuan snake genus Toxicocalamus (Elapidae: Hydrophiinae), with the description of a new species from the Managalas Plateau of Oro Province, Papua New Guinea, and a revised dichotomous key” Amphibia-Reptilia 39 (4): 403-433.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Jarefa Camp village (09°12′ 19′′ S, 148°14′ 15′′ E; fig. 4), elevation 820 m, near Itokama (= Itogama), on the Managalas Plateau, Managalas Conservation Area, Ijvitari District, Oro Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a juvenile female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 235 ventrals; 35 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Toxicocalamus pumehanae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Toxicocalamus&species=pumehanae"
+    },
+    "desc": {
+      "title": "O’Shea, Mark; Allen Allison, Hinrich Kaiser 2018. The taxonomic history of the enigmatic Papuan snake genus Toxicocalamus (Elapidae: Hydrophiinae), with the description of a new species from the Managalas Plateau of Oro Province, Papua New Guinea, and a revised dichotomous key. Amphibia-Reptilia 39 (4): 403-433",
+      "url": "http://dx.doi.org/10.1163/15685381-20181052"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

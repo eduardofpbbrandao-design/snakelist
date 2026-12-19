@@ -1,0 +1,75 @@
+{
+  "id": "argyrophis-muelleri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Schlegel, 1839)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (= Burma), Thailand, Cambodia, Vietnam, West Malaysia (incl. Pulau Pinang, Pulau Langkawi), Singapore, Indonesia (Sumatra, Bangka, Nias, Weh, Borneo)., Typhlops nigro-albus: Type locality: “Sumatra” (DUMERIL & BIBRON 1844), Argyrophis bicolor: Type locality: “Singapore” (GRAY 1845), Typhlops schneideri: Type locality: “Bangkok, Thailand” (JAN 1863).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Schlegel, 1839) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *muelleri* honours Salomon Müller (1804-1864), a naturalist and taxidermist who collected animals in Indonesia for Schlegel.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops nigro*",
+      "*Argyrophis bicolor*",
+      "*Typhlops schneideri*",
+      "*Typhlops (Typhlops) nigroalbus*",
+      "*Typhlops nigroalbus*",
+      "*Typhlops muelleri*",
+      "*Typhlops kapaladua*",
+      "*Typhops nigroalbus*",
+      "*Typhlops diardi nigroalbus*",
+      "*Typhlops fusconotus*",
+      "*Typhlops diardi mulleri*",
+      "*Typhlops diardi muelleri*",
+      "*Asiatyphlops muelleri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Argyrophis muelleri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Argyrophis&species=muelleri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

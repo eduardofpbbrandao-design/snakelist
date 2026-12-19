@@ -1,0 +1,89 @@
+{
+  "id": "micrurus-dumerilii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Jan, 1858)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northwestern Venezuela, N/western Colombia (incl. Valle del Cauca), northern Ecuador, southeastern Panama.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 660 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Jan, 1858) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *dumerilii* honours Auguste M. C. Dumeril, one of the great French herpetologists of the last century.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Micrurus dumerilii dumerilii*",
+      "*Elaps dumerilii*",
+      "*Micrurus dumerilii antioquiensis*",
+      "*Micrurus antioquiensis*",
+      "*Micrurus carinicauda antioquiensis*",
+      "*Micrurus carinicaudus antioquiensis*",
+      "*Micrurus dumerilii carinicauda*",
+      "*Micrurus carinicauda*",
+      "*Micrurus dumerilii carinicaudus*",
+      "*Micrurus carinicauda carinicauda*",
+      "*Micrurus dumerili colombianus*",
+      "*Elaps colombianus*",
+      "*Micrurus dumerilii colombianus*",
+      "*Micrurus dumerilii transandinus*",
+      "*Micrurus transandinus*",
+      "*Micrurus carinicaudus transandinus*",
+      "*Micrurus dumerili venezuelensis*",
+      "*Micrurus dumerilii venezuelensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus dumerilii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=dumerilii"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size"
+  ]
+}

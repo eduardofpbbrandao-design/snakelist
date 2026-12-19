@@ -1,0 +1,67 @@
+{
+  "id": "bamanophis-dorri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Lataste, 1888)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mali, Burkina Faso, northern Ghana, northern Togo, northern Benin, Senegal, Guinea (Conakry), Mauritania.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Lataste, 1888) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from dans le fort et à côté du fort de Bakel, Haut-Senegal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Periops dorri*",
+      "*Zamenis dorri*",
+      "*Coluber dorri*",
+      "*Eremiophis dorri*",
+      "*Haemorrhois dorri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bamanophis dorri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bamanophis&species=dorri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

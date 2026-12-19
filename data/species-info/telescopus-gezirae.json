@@ -1,0 +1,77 @@
+{
+  "id": "telescopus-gezirae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley, 1994",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Sudan (Jumhūriyyat).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley (1994): “A collection of snakes from eastern Sudan, with the description of a new species of Telescopus Wagler, 1830 (Reptilia: Ophidia)” Journal of African Zoology 108 (2): 201-208.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Blue Nile, 30 km north of Sennar, Sudan.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *gezirae* honours Al Jazirah (or Gezira). one of the states that make up Sudan.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus gezirae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=gezirae"
+    },
+    "desc": {
+      "title": "Broadley, D.G. 1994. A collection of snakes from eastern Sudan, with the description of a new species of Telescopus Wagler, 1830 (Reptilia: Ophidia). Journal of African Zoology 108 (2): 201-208."
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

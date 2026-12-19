@@ -1,0 +1,83 @@
+{
+  "id": "trilepida-brevissima",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Shreve, 1964)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Shreve (1964): “A new species of the snake Leptotyphlops from Colombia” Breviora (211): 1-4.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Shreve, 1964) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Florencia, Caqueta, Colombia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *brevissima* comes from Latin brevissima, short, little, small, stunted.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops brevissimus*",
+      "*Tricheilostoma brevissimum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trilepida brevissima",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trilepida&species=brevissima"
+    },
+    "desc": {
+      "title": "Shreve, Benjamin 1964. A new species of the snake Leptotyphlops from Colombia. Breviora (211): 1-4",
+      "url": "http://www.mcz.harvard.edu/Publications/search_pubs.html?publication=Breviora"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

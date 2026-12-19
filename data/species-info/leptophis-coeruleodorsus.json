@@ -1,0 +1,89 @@
+{
+  "id": "leptophis-coeruleodorsus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Oliver, 1942",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia, Venezuela, Tobago, Trinidad, Isla de Margarita.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Trinidad, British West Indies. Here we restrict the type locality to Mt. St. Benedict, Tunapuna, Trinidad (~10°39’N 61°23’W). There are three well documented specimens collected from this location.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *coeruleodorsus* comes from Latin coerulea = dark colored, dark blue, and Latin dorsum = back, even though the dorsal color is usually not blue (but the green color can turn to blue in preservative).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 144–168 ventrals in males; 141–166 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ahaetulla liocercus*",
+      "*Dendrophis liocercus*",
+      "*Leptophis liocercus*",
+      "*Leptophis ahaetulla ortoni*",
+      "*Thalerophis richardi coeruleodorsus*",
+      "*Leptophis ahaetulla coeruleodorsus*",
+      "*Leptophis ahaetulla*",
+      "*Leptophis haileyi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptophis coeruleodorsus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptophis&species=coeruleodorsus"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "habitat",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

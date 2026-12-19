@@ -1,0 +1,101 @@
+{
+  "id": "rhadinella-rogerromani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Köhler & McCranie, 1999)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Nicaragua (Cerro Saslaya).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 286 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Köhler & McCranie (1999): “A new species of colubrid snake of the Rhadinea godmanni group from Cerro Saslaya, Nicaragua (Reptilia, Serpentes, Colubridae)” Senckenbergiana biologica 79 (2): 243-249.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Köhler & McCranie, 1999) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from S slope of Cerro Saslaya (13°46.0’N, 85°02.3’W), 1450 m elevation, Región Autónoma Atlántico Norte, Nicaragua.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rogerromani* honours Roger Roman, who is in charge of Nicaragua's Reserva de la Biosfera Bosawas, Managua.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 21–21–21 rows; 78–95 subcaudals in male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhadinaea rogerromani*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhadinella rogerromani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhadinella&species=rogerromani"
+    },
+    "desc": {
+      "title": "Köhler, G. & J. R. McCranie 1999. A new species of colubrid snake of the Rhadinea godmanni group from Cerro Saslaya, Nicaragua (Reptilia, Serpentes, Colubridae). Senckenbergiana biologica 79 (2): 243-249"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

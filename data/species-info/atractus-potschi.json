@@ -1,0 +1,78 @@
+{
+  "id": "atractus-potschi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Fernandes, 1995",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Brazil (Pernambuco, Sergipe, Alagoas, Bahia:,).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Fernandes (1995): “A new species of snake in the genus Atractus (Colubridae: Xenodontinae) from the northeastern Brazil” Journal of Herpetology 29 (3): 416-419.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *potschi* honours Dr. Sergio Potsch de Carvalho e Silva, a Brazilian herpetologist in the Department of Vertebrates, Museum Nacional, Rio de Janeiro.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 370 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 153–165 ventrals in females; 22–25 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus potschi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=potschi"
+    },
+    "desc": {
+      "title": "Fernandes, R. 1995. A new species of snake in the genus Atractus (Colubridae: Xenodontinae) from the northeastern Brazil. Journal of Herpetology 29 (3): 416-419",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=jherpetology"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size"
+  ]
+}

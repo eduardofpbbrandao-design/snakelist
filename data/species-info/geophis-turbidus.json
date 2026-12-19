@@ -1,0 +1,80 @@
+{
+  "id": "geophis-turbidus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pavón-Vázquez et al., 2013",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (northern Puebla).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pavón-Vázquez et al. (2013): “A New Species in the Geophis dubius Group (Squamata: Colubridae) from Northern Puebla, México” Herpetologica 69 (3): 358-370.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 3.5 km W of Xocoyolo, municipality of Cuetzalan, Puebla, Mexico (19859.4320N, 97833.3250W; datum 1⁄4 WGS84), 1225 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17 rows; 129–140 ventrals in females; 26–31 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Geophis rostralis*",
+      "*Geophis cf*",
+      "*Geophis carinosus*",
+      "*Geophis dubius*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis turbidus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=turbidus"
+    },
+    "desc": {
+      "title": "Pavón-Vázquez, Carlos J.; Luis Canseco-Márquez, and Adrián Nieto-Montes de Oca 2013. A New Species in the Geophis dubius Group (Squamata: Colubridae) from Northern Puebla, México. Herpetologica 69 (3): 358-370.",
+      "url": "http://www.bioone.org/doi/abs/10.1655/HERPETOLOGICA-D-12-00095?ai=uc&amp;ui=29q2&amp;af=H"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

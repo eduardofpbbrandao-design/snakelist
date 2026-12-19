@@ -1,0 +1,68 @@
+{
+  "id": "rhinophis-fergusonianus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1896",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern India (Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1896): “Description of a new earth snake from Travancore (Rhinophis fergusonianus)” J. Bombay Nat. Hist. Soc. 10: 236.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cardamon Hills, Travancore\", S India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fergusonianus* honours Harold Stuart Ferguson (1852-1921), a planter, zoologist, and herpetologist who spent most of his life in Travancore, southern India and later became Director of the Trivandrum museum (1894).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis fergusonianus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=fergusonianus"
+    },
+    "desc": {
+      "title": "Boulenger, G. A. 1896. Description of a new earth snake from Travancore (Rhinophis fergusonianus). J. Bombay Nat. Hist. Soc. 10: 236.",
+      "url": "http://www.biodiversitylibrary.org/bibliography/7414"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

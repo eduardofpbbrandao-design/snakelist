@@ -1,0 +1,105 @@
+{
+  "id": "toxicocalamus-lamingtoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Kinghorn, 1928)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (northern versant of the Owen Stanley Mts. in Oro Province and southern Morobe Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 100–940 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kinghorn (1928): “Notes on Some Reptiles and Batrachians from the Northern Division of Papua, With Descriptions of New Species of Apisthocalamus and Lygosoma” Rec. Austral. Mus. 16: 289-293.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Kinghorn, 1928) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mount Lamington district, Northern Division, Papua.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 428 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 160–178 ventrals in males; 41–53 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Apisthocalamus lamingtoni*",
+      "*Apistocalamus lamingtoni*",
+      "*Toxicocalamus (Apistocalamus) loriae*",
+      "*Toxicocalamus loriae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Toxicocalamus lamingtoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Toxicocalamus&species=lamingtoni"
+    },
+    "desc": {
+      "title": "Kinghorn, J. R. 1928. Notes on Some Reptiles and Batrachians from the Northern Division of Papua, With Descriptions of New Species of Apisthocalamus and Lygosoma. Rec. Austral. Mus. 16: 289-293.",
+      "url": "https://journals.australian.museum/kinghorn-1928-rec-aust-mus-163-123178/"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "size",
+    "type"
+  ]
+}

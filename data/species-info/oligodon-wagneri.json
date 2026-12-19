@@ -1,0 +1,44 @@
+{
+  "id": "oligodon-wagneri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "David & Vogel, 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Nias).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "David & Vogel (2012): “A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from Pulau Nias, Indonesia” Zootaxa 3201: 58–68.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Oligodon wagneri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=wagneri"
+    },
+    "desc": {
+      "title": "DAVID, PATRICK & GERNOT VOGEL 2012. A new species of the genus Oligodon Fitzinger, 1826 (Squamata: Colubridae) from Pulau Nias, Indonesia. Zootaxa 3201: 58–68",
+      "url": "https://doi.org/10.11646/zootaxa.3201.1.4"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution"
+  ]
+}

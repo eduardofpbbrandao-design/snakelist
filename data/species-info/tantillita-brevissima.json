@@ -1,0 +1,76 @@
+{
+  "id": "tantillita-brevissima",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Taylor, 1937)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Mexico (Oaxaca, Chiapas), Guatemala (Escuintla).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Taylor (1937): “Notes and comments on certain American and Mexican snakes of the genus Tantilla, with descriptions of new species” Transactions of the Kansas Academy of Science 39: 335-348.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Taylor, 1937) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mexico: Near Tonola, Chiapas.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tantilla brevissima*",
+      "*Tantilla excubitor*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantillita brevissima",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantillita&species=brevissima"
+    },
+    "desc": {
+      "title": "Taylor, Edward H. 1937. Notes and comments on certain American and Mexican snakes of the genus Tantilla, with descriptions of new species. Transactions of the Kansas Academy of Science 39: 335-348",
+      "url": "http://www.jstor.org/stable/3625188"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sibon-carri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Shreve, 1951)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guatemala, Honduras, El Salvador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Shreve (1951): “A new snake of the genus Tropidodipsas from Honduras” Copeia 1951 (1): 52.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Shreve, 1951) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Escuela Agricola Panamericana, near Tegucigalpa, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *carri* honours Dr. Archibald \"Archie\" Fairly Carr Jr. (1909-1987), a American conservationist who was Professor of Zoology, University of Florida, where he also got the PhD in Zoology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tropidodipsas carri*",
+      "*Sibon carri incertae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibon carri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibon&species=carri"
+    },
+    "desc": {
+      "title": "Shreve,B. 1951. A new snake of the genus Tropidodipsas from Honduras. Copeia 1951 (1): 52",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=copeia"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "thamnosophis-martae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Glaw et al., 2005)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northern Madagascar (Antsiranana).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Glaw et al. (2005): “A new species of colubrid snake (Liopholidophis) from northern Madagascar” Salamandra 41 (1-2): 83-90.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Glaw et al., 2005) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Montagne des Francais (12°19'34''E, 49°20'09'') ca 300 m elevation, Antsiranana Prov. N Madagascar, Distr. Montagne des Francais.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liopholidophis martae*",
+      "*Bibilava martae*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Thamnosophis martae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thamnosophis&species=martae"
+    },
+    "desc": {
+      "title": "Glaw, F., M. Franzen & M. Vences 2005. A new species of colubrid snake (Liopholidophis) from northern Madagascar. Salamandra 41 (1-2): 83-90",
+      "url": "https://salamandra-journal.com/index.php/contents/2005-vol-41/156-glaw-f-m-franzen-m-vences/file"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

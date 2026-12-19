@@ -1,0 +1,69 @@
+{
+  "id": "synophis-zamora",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Torres-Carvajal et al., 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (Zamora Chinchipe).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Torres-Carvajal et al. (2015): “Description and phylogeny of three new species of Synophis (Colubridae, Dipsadinae) from the tropical Andes in Ecuador and Peru” ZooKeys 546: 153-179.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ecuador (Zamora Chinchipe), Las Orquídeas, 4 km from río Nangaritza (4°15'47.52\"S, 78°41'27.93\"W, 1843 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "synophis-bogerti",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    },
+    {
+      "id": "synophis-lasallei",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Synophis zamora",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Synophis&species=zamora"
+    },
+    "desc": {
+      "title": "Torres-Carvajal O, Echevarría LY, Venegas PJ, Chávez G, Camper JD 2015. Description and phylogeny of three new species of Synophis (Colubridae, Dipsadinae) from the tropical Andes in Ecuador and Peru. ZooKeys 546: 153-179",
+      "url": "http://dx.doi.org/10.3897/zookeys.546.6533"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "similar",
+    "type"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "crotaphopeltis-braestrupi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Rasmussen, 1985",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Somalia (Bay, Jubbada Dhexe, Jubbada Hoose, Shabeellaha Dhexe, Shabeellaha Hoose), southeastern Kenya.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Rasmussen (1985): “A new species of Crotaphopeltis from east Africa, with remarks on the identity of Dipsas hippocrepis Reinhardt, 1843 (Serpentes: Boiginae)” Steenstrupia 11 (4): 113-129.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lower Juba Valley: ca. Mareri, Juba Sugar Project, Somalia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *braestrupi* honours Dr. Frits Wimpffen Braestrup (1906-1999), a Curator at the Zoological Museum in Copenhagen, and an expert on earwigs.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 19 scale rows at midbody; 47–58 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Crotaphopeltis braestrupi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotaphopeltis&species=braestrupi"
+    },
+    "desc": {
+      "title": "Rasmussen J B 1985. A new species of Crotaphopeltis from east Africa, with remarks on the identity of Dipsas hippocrepis Reinhardt, 1843 (Serpentes: Boiginae). Steenstrupia 11 (4): 113-129"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

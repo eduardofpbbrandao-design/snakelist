@@ -1,0 +1,96 @@
+{
+  "id": "calamaria-lovii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1887",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (Java, Borneo), Malaysia (Sarawak, Sabah).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1887): “Description of a new snake, of the genus Calamaria, from Borneo” Ann. Mag. nat. Hist. (5) 19: 169-170.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Rejang River, Sarawak, Malaysia, Singapore.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lovii* honours Brooke Low who gave the specimen to the London Natural History Museum.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Calamaria lowi*",
+      "*Calamaria lovi*",
+      "*Calamaria lovii lovii*",
+      "*Calamaria doerianense*",
+      "*Calamaria pavimentata*",
+      "*Calamaria javanica*",
+      "*Calamaria ventralis*",
+      "*Calamaria melanota*",
+      "*Calamaria javanica lineata*",
+      "*Calamaria fraseri*",
+      "*Calamaria lowi lowi*",
+      "*Calamaria lovii gimletti*",
+      "*Calamaria gimletti*",
+      "*Calamaria lowi gimletti*",
+      "*Calamaria gimlettii*",
+      "*Calamaria lovii ingermarxorum*",
+      "*Calamaria lovii ingermarxi*",
+      "*Calamaria lowii ingermarxi*",
+      "*Calamaria lowi ingermarxi*",
+      "*Calamaria lovii wermuthi*",
+      "*Calamaria lowi wermuthi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria lovii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=lovii"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1887. Description of a new snake, of the genus Calamaria, from Borneo. Ann. Mag. nat. Hist. (5) 19: 169-170",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

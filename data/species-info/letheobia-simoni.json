@@ -1,0 +1,68 @@
+{
+  "id": "letheobia-simoni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boettger, 1879)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Israel, Palestine (West Bank), Syria, northwestern Jordan (Franzen 2000), Lebanon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boettger, 1879) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *simoni* honours Hans Simon (d. 1898), a collector for Naturmuseum Senckenberg, Frankfurt.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Onychocephalus simoni*",
+      "*Typhlops simonii*",
+      "*Rhinotyphlops simoni*",
+      "*Typhlops simoni*",
+      "*Letheobia simonii*",
+      "*Rhinotyphlops simonii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia simoni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=simoni"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

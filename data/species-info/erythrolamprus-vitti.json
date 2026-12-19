@@ -1,0 +1,83 @@
+{
+  "id": "erythrolamprus-vitti",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Dixon, 2000)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (Pacific Andean slopes near the Colombian border), Colombia (south to Nariño, near Ipiales and to Santafe).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Dixon (2000): “Ecuadorian, Peruvian, and Bolivian snakes of the Liophis taeniurus complex with descriptions of two new species” Copeia 2000 (2): 482-490.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Dixon, 2000) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Maldonado, 1410 m, Carchi, Ecuador (0° 54’ N, 78° 06’ W).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *vitti* honours Laurie J. Vitt.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis vitti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus vitti",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=vitti"
+    },
+    "desc": {
+      "title": "Dixon, J.R. 2000. Ecuadorian, Peruvian, and Bolivian snakes of the Liophis taeniurus complex with descriptions of two new species. Copeia 2000 (2): 482-490",
+      "url": "http://www.asihcopeiaonline.org/loi/cope"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

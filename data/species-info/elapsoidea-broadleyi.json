@@ -1,0 +1,84 @@
+{
+  "id": "elapsoidea-broadleyi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Jakobsen, 1997",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Somalia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 770 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Jakobsen (1997): “A review of some East African members of the genus Elapsoidea Bocage with the description of a new species from Somalia and a key for the genus (Reptilia, Serpentes, Elapidae)” Steenstrupia 22: 59-82.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Gelib (=Jilib, 0˚28'N, 42˚50'E), Somalia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *broadleyi* honours Donald G. Broadley (1932-2016), famous African herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Elapsoidea loveridgei*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Elapsoidea broadleyi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elapsoidea&species=broadleyi"
+    },
+    "desc": {
+      "title": "Jakobsen A. 1997. A review of some East African members of the genus Elapsoidea Bocage with the description of a new species from Somalia and a key for the genus (Reptilia, Serpentes, Elapidae). Steenstrupia 22: 59-82."
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

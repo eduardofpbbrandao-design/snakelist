@@ -1,0 +1,83 @@
+{
+  "id": "indotyphlops-lazelli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wallach & Pauwels, 2004)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Hong Kong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach & Pauwels (2004): “Typhlops lazelli, a new species of Chinese blindsnake from Hong Kong (Serpentes: Typhlopidae)” Breviora (512): 1-21.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wallach & Pauwels, 2004) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from High West, Pokfulam, Hong Kong Island, China (22° 15’ 30’’ N, 114° 08’ 30’’ E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *lazelli* honours James D. Lazell (1939-2023), American herpetologist and conservationist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops lazelli*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Indotyphlops lazelli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=lazelli"
+    },
+    "desc": {
+      "title": "Wallach, V. & Pauwels, OS.G. 2004. Typhlops lazelli, a new species of Chinese blindsnake from Hong Kong (Serpentes: Typhlopidae). Breviora (512): 1-21",
+      "url": "http://www.mcz.harvard.edu/Publications/search_pubs.html?publication=Breviora"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

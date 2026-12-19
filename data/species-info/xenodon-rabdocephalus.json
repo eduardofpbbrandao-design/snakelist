@@ -1,0 +1,83 @@
+{
+  "id": "xenodon-rabdocephalus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wied-Neuwied, 1824)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Chiapas, Oaxaca, Guerrero, Veracruz, Campeche, Quintana Roo), Guatemala, Honduras, Nicaragua, Belize, El Salvador, Costa Rica, Panama, Colombia (incl. Valle del Cauca), Venezuela (Bolívar, Amazonas, Zulia), Ecuador, Brazil (Amapá, Rondonia, Pará, Espírito Santo, Bahia, Roraima, Pernambuco etc.), Bolivia (Beni), Peru (Pasco etc.), Guyana, Suriname, French Guiana; elevation (Honduras): 130 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wied-Neuwied, 1824) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‘Innern Sertong der Provinz Bahía.’’.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rabdocephalus* comes from the Greek rhabdos (= rod, staff) and kephale (= head), apparently in reference to the stout head shape in this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Coluber rabdocephalus*",
+      "*Xenodon colubrinus*",
+      "*Xenodon bertholdi*",
+      "*Xenodon angustirostris*",
+      "*Xenodon suspectus*",
+      "*Acanthophallus colubrinus*",
+      "*Xenodon bipraeoculis*",
+      "*Xenodon rabdocephalus mexicanus*",
+      "*Xenodon mexicanus*",
+      "*Xenodon rabdocephalus rabdocephalus*",
+      "*Xenodon rhabdocephalus*",
+      "*Xenodon rabdochephalus*",
+      "*Xenodon aff*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xenodon rabdocephalus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xenodon&species=rabdocephalus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

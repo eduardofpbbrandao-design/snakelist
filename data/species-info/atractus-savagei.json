@@ -1,0 +1,61 @@
+{
+  "id": "atractus-savagei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Salazar-Valenzuela et al., 2014",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (Carchi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Salazar-Valenzuela et al. (2014): “A New Species of Atractus (Serpentes: Dipsadidae) from the Andes of Ecuador” Herpetologica 70 (3): 350-363.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from surroundings of Chilmá Bajo on the way to Tres Marías waterfall, 0° 51’53.82’’N, 78°2’59.23’’W; datum 1⁄4 WGS84; 2071 m elevation), Tulcán County, Carchi Province, Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 161–165 ventrals in females; 26 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus savagei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=savagei"
+    },
+    "desc": {
+      "title": "Salazar-Valenzuela, David; Omar Torres-Carvajal, and Paulo Passos 2014. A New Species of Atractus (Serpentes: Dipsadidae) from the Andes of Ecuador. Herpetologica 70 (3): 350-363.",
+      "url": "http://www.bioone.org/doi/abs/10.1655/HERPETOLOGICA-D-13-00045?ai=uc&amp;ui=29q2&amp;af=H"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

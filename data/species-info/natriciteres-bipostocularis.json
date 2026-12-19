@@ -1,0 +1,87 @@
+{
+  "id": "natriciteres-bipostocularis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Broadley, 1962",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Zambia, Democratic Republic of the Congo (Zaire), central Angola, Malawi;.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 1320–1585 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley (1962): “Serpentes, Colubridae, Natriciteres olivacea bipostocularis n” subsp. Occ. Pap. Nat. Mus. South. Rhodesia 3 (26B): 785-786.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chisansa, Abercorn, Northern Rhodesia at 5300 ft.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bipostocularis* comes from Latin Latin “bis” = two, double, Latin post = behind, after, and Latin oculus = eye, apparently for the two postocular scales.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Natriciteres olivacea bipostocularis*",
+      "*Neusterophis fuliginoides*",
+      "*Natriciteres olivacea uluguruensis*",
+      "*Natriciteres variegata bipostocularis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Natriciteres bipostocularis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natriciteres&species=bipostocularis"
+    },
+    "desc": {
+      "title": "Broadley, D.G. 1962. Serpentes, Colubridae, Natriciteres olivacea bipostocularis n. subsp. Occ. Pap. Nat. Mus. South. Rhodesia 3 (26B): 785-786"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

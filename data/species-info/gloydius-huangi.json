@@ -1,0 +1,76 @@
+{
+  "id": "gloydius-huangi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wang et al., 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Tibet).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wang et al. (2019): “A New Species of Plateau Pit Viper (Reptilia: Serpentes: Gloydius) from the Upper Lancang (= Mekong) Valley in the Hengduan Mountain Region, Tibet, China” Journal of Herpetology 53 (1): 224-236.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Jinduo, Chagyab County, Chamdo, Tibet, China (30.2050°N, 97.2869°E, WGS 84, 3,046 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *huangi* honours Chinese herpetologist Dr. Song Huang from Huangshan University, who has made continuous contributions to research on Chinese snakes in Tibet and the HMR.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 532 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Gloydius strauchi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gloydius huangi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=huangi"
+    },
+    "desc": {
+      "title": "Wang, Kai; Jinlong Ren, Wenjie Dong, Ke Jiang, Jingsong Shi, Cameron D. Siler and Jing Che 2019. A New Species of Plateau Pit Viper (Reptilia: Serpentes: Gloydius) from the Upper Lancang (= Mekong) Valley in the Hengduan Mountain Region, Tibet, China. Journal of Herpetology 53 (1): 224-236",
+      "url": "https://www.bioone.org/journals/journal-of-herpetology/volume-53/issue-3/18-126/A-New-Species-of-Plateau-Pit-Viper-Reptilia--Serpentes/10.1670/18-126.full"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

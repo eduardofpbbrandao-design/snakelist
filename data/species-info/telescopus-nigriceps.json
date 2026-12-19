@@ -1,0 +1,74 @@
+{
+  "id": "telescopus-nigriceps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Ahl, 1924)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Jordan (Werner 1988), central Iraq (Leviton et al. 1992), Syria (Martens 1993), Turkey (Kilis and Sanliurfa provinces; Göçmen et al. 2007), Iran.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Ahl, 1924) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nigriceps* comes from the black coloration of the head, from Latin niger, nigra, nigrum = black, and -ceps, a short form of Latin caput = head.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 187 ventrals; 55 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tarbophis nigriceps*",
+      "*Telescopus fallax nigriceps*",
+      "*Telescopus nicriceps*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus nigriceps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=nigriceps"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

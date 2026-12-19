@@ -1,0 +1,50 @@
+{
+  "id": "parafimbrios-lao",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Teynié et al., 2015",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Laos (Louangphabang), Vietnam (Son La), Thailand, China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Rocky evergreen forest, with some remaining trees of primary forest, surrounding a rugged karst formation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from vicinity of Muang Ngoi (20°42.005'N, 102°41.730'E; datum WGS84), Ngoi District, Louangphabang Province, Laos, at an elevation ca. 360 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Parafimbrios lao",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Parafimbrios&species=lao"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

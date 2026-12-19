@@ -1,0 +1,98 @@
+{
+  "id": "dendrelaphis-girii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Vogel & van Rooijen, 2011",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Karnataka, Tamil Nadu, Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Vogel & van Rooijen (2011): “A NEW SPECIES OF Dendrelaphis (SERPENTES: COLUBRIDAE) FROM THE WESTERN GHATS - INDIA” Taprobanica 3 (2): 77-85.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Castle Rock, District Belgaum, Karnataka, India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *girii* honours Varad Giri, the curator of the herpetological collection of the Bombay Natural History Society.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 15 scale rows at midbody; 166–173 ventrals; 140–147 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dendrophis bifrenalis*",
+      "*Ahaetulla bifrenalis*",
+      "*Dendrelaphis pictus bifrenalis*",
+      "*Dendrelaphis bifrenalis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrelaphis girii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrelaphis&species=girii"
+    },
+    "desc": {
+      "title": "Vogel, Gernot & Johan van Rooijen 2011. A NEW SPECIES OF Dendrelaphis (SERPENTES: COLUBRIDAE) FROM THE WESTERN GHATS - INDIA. Taprobanica 3 (2): 77-85.",
+      "url": "https://www.academia.edu/10165238/Taprobanica_Journal_2011_Volume_3_Number_2?email_work_card=view-paper"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

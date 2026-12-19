@@ -1,0 +1,61 @@
+{
+  "id": "gloydius-angusticeps",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Shi et al., 2018",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Sichuan, Qinghai, and Gansu.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 3150–3653 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Shi et al. (2018): “A New Species of the Gloydius strauchi Complex (Crotalinae: Viperidae: Serpentes) from Qinghai, Sichuan, and Gansu, China” Russ. J. Herpetol. 25 (2): 126-138.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Xiaman Village, Zoige Country, Aba Tibetan and Qiang Autonomous Prefecture, Sichuan Province (33.74°N 102.50°E, 3569 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gloydius angusticeps",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=angusticeps"
+    },
+    "desc": {
+      "title": "Shi, Jingsong; Diancheng Yang, Wuyuan Zhang, Lifang Peng, Nikolai L. Orlov, Fan Jiang, Li Ding, Mian Hou, Xinlei Huang, Song Huang, Pipeng Li 2018. A New Species of the Gloydius strauchi Complex (Crotalinae: Viperidae: Serpentes) from Qinghai, Sichuan, and Gansu, China. Russ. J. Herpetol. 25 (2): 126-138",
+      "url": "http://rjh.folium.ru/index.php/rjh/issue/view/93/showToc"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "bothrocophias-myrringae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Angarita-Sierra et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Colombia (Cundinamarca).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Angarita-Sierra et al. (2022): “Hidden in the highs: Two new species of the enigmatic genus of toadheaded pitvipers of the genus Bothrocophias” Vertebrate Zoology 72 971–996.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from vereda Mundo Nuevo, municipality of La Calera, department of Cundinamarca, Colombia, coordinates: N 4.660602778, W –73.88491667; elevation 2,761 m. a.s.l.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *myrringae* comes from the Latin translation of the Spanish nickname “Mirringa,” which means “pinch” or something very small.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bothrocophias microphthalmus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothrocophias myrringae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrocophias&species=myrringae"
+    },
+    "desc": {
+      "title": "Angarita-Sierra T, Cubides-Cubillos SD, Hurtado-Gómez JP 2022. Hidden in the highs: Two new species of the enigmatic genus of toadheaded pitvipers of the genus Bothrocophias. Vertebrate Zoology 72 971–996",
+      "url": "https://doi.org/10.3897/vz.72.e87313"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

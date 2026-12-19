@@ -1,0 +1,52 @@
+{
+  "id": "anomalepis-mexicana",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Jan, 1860",
+  "sections": {
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *mexicana* comes from the (erroneous) occurrence in Mexico (the original type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Anomalepis mexicanus*",
+      "*Anomalepis dentatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Anomalepis mexicana",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Anomalepis&species=mexicana"
+    },
+    "wp": {
+      "title": "Anomalepis mexicana",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anomalepis_mexicana"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming"
+  ]
+}

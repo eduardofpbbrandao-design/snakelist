@@ -1,0 +1,68 @@
+{
+  "id": "achalinus-dehuaensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Li et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Fujian).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Li et al. (2021): “A new species of the Achalinus rufescens complex (Xenodermidae: Achalinus) from Fujian Province, China” Zootaxa 5026 (2): 239-254.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Nancheng Town, Dehua County, Fujian Province, China, at an elevation of 455 m above sea level.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a juvenile male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 23 rows; 142–149 ventrals in males; 74–81 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus dehuaensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=dehuaensis"
+    },
+    "desc": {
+      "title": "LI, K., WU, Y. Y., XU, R. Y., ZHU, F., REN, J. L., GUO, P., & DONG, B. J. 2021. A new species of the Achalinus rufescens complex (Xenodermidae: Achalinus) from Fujian Province, China. Zootaxa 5026 (2): 239-254",
+      "url": "https://doi.org/10.11646/zootaxa.5026.2.5"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

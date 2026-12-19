@@ -1,0 +1,80 @@
+{
+  "id": "kladirostratus-acutus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1888)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Angola, N/southern Democratic Republic of the Congo (Zaire), Congo (Brazzaville), western Tanzania, Burundi, Zambia, western Uganda, Cameroon, Nigeria, Benin (uncertain), Ghana, Ivory Coast (RÖDEL et al. 1999), Republic of South Sudan (RSS), Malawi.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1888) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Barotse flood plains in western Zambia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *acutus* comes from Latin “acuere” = sharp, or “acutus” = sharpened, pointed, or “acumen” = tip, or “acus” = needle.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Psammophis acutus*",
+      "*Rhamphiophis acutus wittei*",
+      "*Rhamphiophis acutus*",
+      "*Rhamphiophis acutus acutus*",
+      "*Psammophylax acutus acutus*",
+      "*Psammophylax acutus*",
+      "*Kladirostratus acutus acutus*",
+      "*Kladirostratus acutus jappi*",
+      "*Rhamphiophis acutus jappi*",
+      "*Psammophylax acutus jappi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Kladirostratus acutus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Kladirostratus&species=acutus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "pseudoboodon-sandfordorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Spawls, 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Ethiopia (central highlands).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Spawls (2004): “A New Species of Pseudoboodon (Reptilia: Serpentes) from the Central Highlands of Ethiopia; with notes on some other members of the genus” African Journal of Herpetology 53 (1): 13-19.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mugher River Gorge, near Keriyo Hamlet (09° 24' N 38° 39' E, elevation 1 800 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudoboodon sandfordorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudoboodon&species=sandfordorum"
+    },
+    "desc": {
+      "title": "Spawls, Stephen. 2004. A New Species of Pseudoboodon (Reptilia: Serpentes) from the Central Highlands of Ethiopia; with notes on some other members of the genus. African Journal of Herpetology 53 (1): 13-19",
+      "url": "http://www.tandfonline.com/loi/ther20"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

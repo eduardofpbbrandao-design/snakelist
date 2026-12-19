@@ -1,0 +1,80 @@
+{
+  "id": "platyceps-variabilis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1905)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Saudi Arabia, southwestern Yemen.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1905): “Descriptions of three new snakes discovered in South Arabia by Mr” G.W. Bury. Ann. Mag. Nat. Hist. (7) xvi: 178-180.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1905) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from El Kubar (5 males and 6 females), Schaf Ravine (1 male and 1 female).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis variabilis*",
+      "*Coluber variabilis*",
+      "*Platyceps variabilis manseri*",
+      "*Coluber manseri*",
+      "*Coluber variabilis manseri*",
+      "*Platyceps manseri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps variabilis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=variabilis"
+    },
+    "desc": {
+      "title": "Boulenger, G.A. 1905. Descriptions of three new snakes discovered in South Arabia by Mr. G.W. Bury. Ann. Mag. Nat. Hist. (7) xvi: 178-180",
+      "url": "http://biodiversitylibrary.org/page/19214805"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

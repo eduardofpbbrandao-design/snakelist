@@ -1,0 +1,83 @@
+{
+  "id": "mussurana-montana",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Franco et al., 1997)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (northwestern Sao Paulo, southern Minas Gerais, Rio de Janeiro).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Franco et al. (1997): “Two new species of colubrid snakes of the genus Clelia from Brazil” Journal of Herpetology 31 (4): 483-490.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Franco et al., 1997) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from city of Guaratingueta (22°49' S; 45°93' W), Sodre mill, state of Sao Paulo, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *montana* comes from Latin “montanus”, meaning “pertaining to mountains.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Clelia montana*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Mussurana montana",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Mussurana&species=montana"
+    },
+    "desc": {
+      "title": "Franco, F.L., Marques,O.A.V. & Puorto,G. 1997. Two new species of colubrid snakes of the genus Clelia from Brazil. Journal of Herpetology 31 (4): 483-490",
+      "url": "https://doi.org/10.2307/1565599"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

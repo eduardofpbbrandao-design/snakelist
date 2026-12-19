@@ -1,0 +1,79 @@
+{
+  "id": "chamaelycus-fasciatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Günther, 1858)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "W/C/eastern Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Gabon, Equatorial Guinea, Cameroon, Nigeria, probably Benin (Hughes 2013), Togo, Ghana, Ivory Coast, Liberia, Sierra Leone, Central African Republic, western Uganda.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Günther, 1858) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *fasciatus* comes from Latin fascia = band, for the dorsal cross-bands in this species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "lycophidion-irroratum",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Alopecion fasciatum*",
+      "*Lycophidium irroratum*",
+      "*Lycophidium fasciatum*",
+      "*Lycophidium werneri*",
+      "*Lycophidion fasciatum*",
+      "*Oophilositum fasciatum*",
+      "*Chamaelycus werneri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chamaelycus fasciatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chamaelycus&species=fasciatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar"
+  ]
+}

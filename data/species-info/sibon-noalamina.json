@@ -1,0 +1,77 @@
+{
+  "id": "sibon-noalamina",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Lotzkat et al., 2012",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Panama.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Fully arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Lotzkat et al. (2012): “A new species of Sibon (Squamata: Colubroidea: Dipsadidae) from the Cordillera Central of western Panama, with comments on other species of the genus in the area” Zootaxa 3485: 26–40.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from headwaters of Río Chiriquí Malí, approximately 6.4 km NW Fortuna dam (8.7891°N, 82.2155°W, 1050 m elevation), Bosque Protector Palo Seco, Comarca Ngöbe-Buglé (formerly province of Bocas del Toro), Panama.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dipsas articulata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sibon noalamina",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sibon&species=noalamina"
+    },
+    "desc": {
+      "title": "Lotzkat, S.; A. Hertz; G. Köhler. 2012. A new species of Sibon (Squamata: Colubroidea: Dipsadidae) from the Cordillera Central of western Panama, with comments on other species of the genus in the area. Zootaxa 3485: 26–40",
+      "url": "http://www.mapress.com/zootaxa/2012/f/zt03485p040.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "habitat",
+    "type"
+  ]
+}

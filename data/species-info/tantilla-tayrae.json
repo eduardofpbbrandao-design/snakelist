@@ -1,0 +1,69 @@
+{
+  "id": "tantilla-tayrae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wilson, 1983",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Mexico (Chiapas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 760–960 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wilson (1983): “A new species of Tantilla of the taeniata group from Chiapas, Mexico” Journal of Herpetology 17 (1): 54-59.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Finca San Jeronimo, 7.5 km N (by rd.) Cacoahatan (= Cacahoatán or Cacahuatán), elevation 760 m, Volcan Tacana, Municipio de Union Juarez, Chiapas, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla tayrae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=tayrae"
+    },
+    "desc": {
+      "title": "Wilson L D 1983. A new species of Tantilla of the taeniata group from Chiapas, Mexico. Journal of Herpetology 17 (1): 54-59",
+      "url": "http://www.jstor.org/action/showPublication?journalCode=jherpetology"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

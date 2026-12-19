@@ -1,0 +1,84 @@
+{
+  "id": "tricheilostoma-greenwelli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wallach & Boundy, 2005)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Nigeria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach & Boundy (2005): “Leptotyphlops greenwelli: a new wormsnake of the L-bicolor species group from Nigeria (Serpentes: Leptotyphlopidae)” Annals of the Carnegie Museum 74(1):39-44.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wallach & Boundy, 2005) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Vicinity of University of Ibadan Zoological Garden, city of Ibadan, Ob adan Province, Oyo state, Western Region, SW Nigeria, 7° 23’ N, 3° 54’ E, elevation ca. 150 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *greenwelli* honours J. Richard Greewell, the founder, editor, and secretary of the International Society of Cryptozoology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops greenwelli*",
+      "*Guinea greenwelli*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tricheilostoma greenwelli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tricheilostoma&species=greenwelli"
+    },
+    "desc": {
+      "title": "Wallach, V., and J. Boundy 2005. Leptotyphlops greenwelli: a new wormsnake of the L-bicolor species group from Nigeria (Serpentes: Leptotyphlopidae). Annals of the Carnegie Museum 74(1):39-44",
+      "url": "https://doi.org/10.2992/0097-4463(2005)74[39:LGANWO]2.0.CO;2"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

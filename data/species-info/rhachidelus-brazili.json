@@ -1,0 +1,103 @@
+{
+  "id": "rhachidelus-brazili",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Boulenger, 1908",
+  "facts": {
+    "diet": {
+      "text": "Bird eggs",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Bird eggs.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Rhachidelus brazili is known from only two specimens in Argentina.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a male measuring 1320 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Boulenger (1908): “On a new genus of snake from Brazil” Ann. Mag. Nat. Hist. (8) 2: 31-32.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Near São Paulo, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *brazili* honours Dr. Vital Brazil Mineiro da Campanha, founder and former director of the Instituto (Seroterápico) de Butantan, NOT the species’ distribution in Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rachidelus brazili*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhachidelus brazili",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhachidelus&species=brazili"
+    },
+    "desc": {
+      "title": "Boulenger,G.A. 1908. On a new genus of snake from Brazil. Ann. Mag. Nat. Hist. (8) 2: 31-32",
+      "url": "http://biodiversitylibrary.org/bibliography/15774"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "diet",
+    "naming",
+    "size",
+    "type"
+  ]
+}

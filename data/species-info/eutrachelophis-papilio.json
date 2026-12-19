@@ -1,0 +1,90 @@
+{
+  "id": "eutrachelophis-papilio",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Zaher & Prudente, 2019",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Amazonas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Known from only 6 individuals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Forest floor, moving near tree roots, in a terra firme forest, with large trees and streams nearby.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Zaher & Prudente (2019): “The enigmatic Amazonian genus Eutrachelophis: morphological evidence and description of new taxa (Serpentes: Dipsadidae: Xenodontini)” Amphibia-Reptilia 41: 215-231.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Fazenda Scheffer (8°20′S, 65°43′W), Ituxi River, Municipality of Labrea, state of Amazonas, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 139–145 ventrals; 68–76 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Taeniophallus occipitalis*",
+      "*Eutrachelophis undescribed species*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Eutrachelophis papilio",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eutrachelophis&species=papilio"
+    },
+    "desc": {
+      "title": "Zaher, Hussam and Ana L.C. Prudente 2019. The enigmatic Amazonian genus Eutrachelophis: morphological evidence and description of new taxa (Serpentes: Dipsadidae: Xenodontini). Amphibia-Reptilia 41: 215-231",
+      "url": "https://doi.org/10.1163/15685381-20191279"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "habitat",
+    "identification",
+    "type"
+  ]
+}

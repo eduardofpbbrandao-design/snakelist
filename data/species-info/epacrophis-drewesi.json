@@ -1,0 +1,74 @@
+{
+  "id": "epacrophis-drewesi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Wallach, 1996)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Kenya.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wallach (1996): “Leptotyphlops drewesi n” sp., a worm snake from central Kenya (Serpentes: Leptotyphlopidae). Journal of African Zoology 110 (6): 425-431.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Wallach, 1996) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from northern base of Mount Kenya, 10 km south of Isiolo, Eastern Region, Kenya (0°21’N, 37°35’E, elevation ca. 1400 m).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops drewesi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Epacrophis drewesi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epacrophis&species=drewesi"
+    },
+    "desc": {
+      "title": "Wallach,V. 1996. Leptotyphlops drewesi n. sp., a worm snake from central Kenya (Serpentes: Leptotyphlopidae). Journal of African Zoology 110 (6): 425-431",
+      "url": "https://www.researchgate.net/publication/290266479"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "calamaria-sangi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2009",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Kon Tum).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2009): “A new species of reed snake, Calamaria Boie, 1827 (Squamata: Colubridae), from central Vietnam” Hamadryad 34 (1): 1-8.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mang Canh Commune (14°41.950'N, 108°14.642'E), Kon Plong District, Kon Tum Province, Vietnam; 1,200 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria sangi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=sangi"
+    },
+    "desc": {
+      "title": "Nguyen, Truong Q.; Koch, A. & Ziegler, T. 2009. A new species of reed snake, Calamaria Boie, 1827 (Squamata: Colubridae), from central Vietnam. Hamadryad 34 (1): 1-8",
+      "url": "https://www.researchgate.net/publication/236013675_A_new_species_of_reed_snake_Calamaria_Boie_1827_Squamata_Colubridae_from_central_Vietnam"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "atractus-cerberus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Arteaga et al., 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Arteaga et al. (2017): “Molecular phylogeny of Atractus (Serpentes, Dipsadidae), with emphasis on Ecuadorian species and the description of three new taxa” ZooKeys 661: 91-123.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from at Pacoche, province of Manabí, Ecuador (S1.06664, W80.88123; 280 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 152–157 ventrals; 25–26 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus cerberus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=cerberus"
+    },
+    "desc": {
+      "title": "Arteaga A, Mebert K, Valencia JH, Cisneros-Heredia DF, Peñafiel N, Reyes-Puig C, Vieira-Fernandes JL, Guayasamin JM 2017. Molecular phylogeny of Atractus (Serpentes, Dipsadidae), with emphasis on Ecuadorian species and the description of three new taxa. ZooKeys 661: 91-123.",
+      "url": "https://doi.org/10.3897/zookeys.661.11224"
+    }
+  },
+  "ready": false,
+  "not_ready": "only 1 further sourced section(s)",
+  "sections_found": [
+    "identification",
+    "type"
+  ]
+}

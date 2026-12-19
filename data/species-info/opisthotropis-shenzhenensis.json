@@ -1,0 +1,68 @@
+{
+  "id": "opisthotropis-shenzhenensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Wang et al., 2017",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Guangdong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Wang et al. (2017): “Revisions of two poorly known species of Opisthotropis Günther, 1872 (Squamata: Colubridae: Natricinae) with description of a new species from China” Zootaxa 4247 (4): 391-412; DOI: http://dx.doi.org/10.11646/zootaxa.4247.4.3.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mt. Wutong (22°34′54.8′′N, 114°12′2.7′′E; 260 m a.s.l.), Shenzhen City, Guangdong Province, China.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 162–179 ventrals; 53–60 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis shenzhenensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=shenzhenensis"
+    },
+    "desc": {
+      "title": "WANG, YING-YONG; QIANG GUO, ZU-YAO LIU, ZHI-TONG LYU, JIAN WANG, LIN LUO, YAN-JUN SUN, YAN-WU ZHANG 2017. Revisions of two poorly known species of Opisthotropis Günther, 1872 (Squamata: Colubridae: Natricinae) with description of a new species from China. Zootaxa 4247 (4): 391-412; DOI: http://dx.doi.org/10.11646/zootaxa.4247.4.3",
+      "url": "https://www.researchgate.net/publication/315684348_Revisions_of_two_poorly_known_species_of_Opisthotropis_Gunther_1872_Squamata_Colubridae_Natricinae_with_description_of_a_new_species_from_China"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "myriopholis-parkeri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Broadley, 1999)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ethiopia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Broadley (1999): “A new species of worm snake from Ethiopia (Serpentes: Leptotyphlopidae)” Arnoldia Zimbabwe 10 (14): 141-144.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Broadley, 1999) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Degeh Bur, Harerege Region, Ethiopia (8° 13’ N, 43° 30’ E), elevation 1067 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *parkeri* honours Dr. Hampton Wildman Parker (1897-1968), who first suggested that the Degeh Bur specimen might represent an undescribed species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops parkeri*",
+      "*Leptotyphlops cairi*",
+      "*Rhinoleptus parkeri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myriopholis parkeri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myriopholis&species=parkeri"
+    },
+    "desc": {
+      "title": "Broadley, Donald G. 1999. A new species of worm snake from Ethiopia (Serpentes: Leptotyphlopidae). Arnoldia Zimbabwe 10 (14): 141-144"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

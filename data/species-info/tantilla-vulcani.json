@@ -1,0 +1,96 @@
+{
+  "id": "tantilla-vulcani",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Campbell, 1998",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guatemala (Escuintla, San Marcos, Suchitepéquez, Quezaltenango), Mexico (Oaxaca, southeastern Chiapas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "text": "It has been recorded at elevations of 305–960 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Campbell (1998): “Comments on the identities of certain Tantilla (Squamata: Colubridae) from Guatemala, with descriptions of two new species” Scientific Papers, Natural History Museum, University of Kansas, (7):1-14.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Finca El Carmen, Km 197.5 on CA-2, 518 m elevation, Quezaltenango, Guatemala.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 246 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 139–147 ventrals in males; 37–45 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tantilla fusca*",
+      "*Tantilla jani*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla vulcani",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=vulcani"
+    },
+    "desc": {
+      "title": "Campbell, Jonathan A. 1998. Comments on the identities of certain Tantilla (Squamata: Colubridae) from Guatemala, with descriptions of two new species. Scientific Papers, Natural History Museum, University of Kansas, (7):1-14.",
+      "url": "https://doi.org/10.5962/bhl.title.16234"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "identification",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "opisthotropis-maculosa",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Stuart & Chuaynkern, 2007",
+  "facts": {
+    "diet": {
+      "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms",
+      "src": [
+        "rdb"
+      ]
+    }
+  },
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Thailand (Nong Khai Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Fishes, frogs, tadpoles, freshwater shrimp and earthworms.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Only known from the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Aquatic, inhabiting flowing streams.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Thailand, Nong Khai Province, Boong Klar District, Phu Wua Wildlife Sanctuary, at marker 027 on footpath to Lad Phleuy Waterfall, 18° 14’ 31.0’’ N, 103° 57’ 44.5’’ E, 190 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Opisthotropis maculosus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Opisthotropis maculosa",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Opisthotropis&species=maculosa"
+    },
+    "desc": {
+      "title": "Stuart, B.L., Seateun, S., Chuaynkern, Y., Ren, J.-L., Bernstein, J.M. & Phimmachak, S. 2026. A new Opisthotropis Günther, 1872 (Colubridae: Natricinae) from northern Laos allied to the enigmatic Opisthotropis maculosa Stuart & Chuaynkern, 2007. Zootaxa, 5785 (3), 508–526",
+      "url": "https://doi.org/10.11646/zootaxa.5785.3.5"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "diet",
+    "distribution",
+    "habitat",
+    "type"
+  ]
+}

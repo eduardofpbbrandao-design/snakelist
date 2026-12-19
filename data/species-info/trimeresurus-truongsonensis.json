@@ -1,0 +1,87 @@
+{
+  "id": "trimeresurus-truongsonensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Orlov et al., 2004",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Central Vietnam (May be more widely distributed in Quang Binh Province beyond the type locality and southwards to Quang Tri Prov.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Partly arboreal.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Orlov et al. (2004): “A new species of Trimeresurus (Ophidia: Viperidae: Crotalinae) from Karst region in Central Vietnam” Russ. J. Herpetol. 11 (2): 139-149.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Phong Nha, Ke Bang National Park, Quang Binh Province, 600 m, Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *truongsonensis* comes from the mountain range Truong Son (= Annamite mountains) where the species occurs.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Viridovipera truongsonensis*",
+      "*Trimeresurus (Viridovipera) truongsonensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus truongsonensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=truongsonensis"
+    },
+    "desc": {
+      "title": "Orlov, N. L., S. A. Ryabov, B. N. Thanh & H Cuc, T. 2004. A new species of Trimeresurus (Ophidia: Viperidae: Crotalinae) from Karst region in Central Vietnam. Russ. J. Herpetol. 11 (2): 139-149",
+      "url": "http://www.folium.ru/rjh/index.php/rjh/index"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming",
+    "type"
+  ]
+}

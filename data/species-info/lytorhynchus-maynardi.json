@@ -1,0 +1,56 @@
+{
+  "id": "lytorhynchus-maynardi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Alcock & Finn, 1897",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Pakistan, southern Afghanistan, Iran (Sistan, Baluchistan: 500-580 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Near Robat I, 4500 ft.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *maynardi* honours Colonel F. P. Maynard (d. 1921) of the Indian Medical Service, an army physician and a naturalist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lytorhynchus maynardi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lytorhynchus&species=maynardi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "hydrophis-lapemoides",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Gray, 1849)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indian Ocean, Persian Gulf, coasts off Oman, United Arab Emirates, Qatar, Iran, Pakistan, Sri Lanka, India (inlcuding Gujarat), Bangladesh, Malaysia (Penang island), Thailand.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Marine.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It gives birth to live young.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The lectotype (the specimen the name is based on) is a female measuring 610 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Gray, 1849) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Aturia lapemoides*",
+      "*Hydrophis holdsworthii*",
+      "*Hydrophis stewartii*",
+      "*Hydrophis dayanus*",
+      "*Distira lapemoides*",
+      "*Hydrophis lapemidoides*",
+      "*Hydrophis (Aturia) lapemoides*",
+      "*Chitulia lapemoides*",
+      "*Chitulia (Chitulia) stewartii*",
+      "*Chitulia (Chitulia) lapemoides*",
+      "*Hydrophis lapemiodes*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hydrophis lapemoides",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=lapemoides"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "size"
+  ]
+}

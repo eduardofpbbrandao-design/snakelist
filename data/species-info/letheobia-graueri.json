@@ -1,0 +1,79 @@
+{
+  "id": "letheobia-graueri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Sternfeld, 1912)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Eastern Democratic Republic of the Congo (Zaire), Rwanda, Burundi, western Tanzania, western Uganda.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "habitat": [
+      {
+        "label": "Recorded habitat",
+        "text": "Forest and savanna (miombo woodland).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Sternfeld, 1912) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *graueri* honours Rudolf Grauer (1870-1927), an Austrian explorer and zoologist who collected in the then Belgian Congo (1909 and 1910-1927). See http://de.wikipedia.org/wiki/Rudolf_Grauer for more details.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Typhlops graueri*",
+      "*Typhlops leptosoma*",
+      "*Typhlops kibarae*",
+      "*Typhlops leptosoma polli*",
+      "*Typhlops gracilis polli*",
+      "*Tphlops graveri*",
+      "*Rhinotyphlops graueri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia graueri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=graueri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "habitat",
+    "naming"
+  ]
+}
