@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style id="sl-first-frame">html{background:#06140b}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Track every snake species you've seen. A checklist of the world's 4,098 living snake species (and 175 extinct ones) with photos, range maps down to states and provinces, a wishlist and a where-does-it-live quiz.">
 <meta name="theme-color" content="#1F5A3A">
@@ -804,6 +805,9 @@ window.SL_DEEP_LINK = (function () {
 // light background before the opening itself has arrived - a pale flash at the start); the opening's own script keeps it
 // (sl-intro-lock, same rule) and takes it off when the opening ends
 try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN)) document.documentElement.classList.add("sl-intro-lock"); } catch (e) {}
+// D19-OPENING: the website's very first line of style (build-site.py: sl-first-frame) already paints the opening's dark green, before
+// anything else of the page has arrived; from here on html.sl-intro-lock (or the page itself, when there is no opening) decides
+try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNode.removeChild(ff0); } catch (e) {}
 </script>
 <script id="sl-hero-pick">
     // P18 perf (phone loading): moved here from the top of the body. The website puts ~0.8 MB of styles in the head; the photo's
@@ -1095,6 +1099,10 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .intro.intro-glide-js .photo-zoom, .intro.intro-glide-js .photo-scrim { transition: none; } /* moved by the opening's own timeline (see fade()) */
   .intro-line { transform-origin: 50% 50%; will-change: transform; }
   .intro-gone { display: none; }
+  /* D19-OPENING: an opening dressed for Christmas keeps its corners and snow to the end (they are the photo screen's own) - its
+     wipe fades everything else of it (with --co: reduced motion's plain fade; the glide fades the logo itself, on its clock) */
+  .intro.intro-keepdeco.intro-wipe { opacity: 1; transition: none; }
+  .intro.intro-calmout > :not(.xm-deco), .intro.intro-calmout::before, .intro.intro-calmout::after { opacity: 0 !important; transition: opacity var(--co, .65s) ease !important; }
   /* H7 / G13 (OPEN): the opening's Skip button - bottom right, clear of the home bar and of the Christmas garland at the top */
   .intro-skip { position: fixed; z-index: 60; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 16px; margin: 0; border-radius: 99px; cursor: pointer;
@@ -1119,16 +1127,29 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   /* the zoom-in and the slow drift sit on two elements: two transform animations on one element
      can't run on the GPU, so the drift used to run on the main thread and froze whenever the page
      behind was being drawn (the end of the opening) - now the browser animates both on its own */
-  .photo-zoom { position: absolute; inset: -4%; will-change: transform, opacity; animation: wall-in 1.6s cubic-bezier(.25,.6,.3,1) both; }
+  /* D19-OPENING (19 Dec 2026, Eduardo: "it stop suddenly"): the wall comes in WHOLE - one fade of all eight photos together (it used
+     to open photo by photo from the middle, so for a moment only some columns were there) - and it never stands still: under
+     its zoom-in it keeps creeping back, slowly and evenly, from its first frame until the hand-over (the drift used to start
+     only after 1.6 s and to grow against the end of the zoom-in, so the wall looked frozen). Transform and opacity only:
+     the graphics chip plays them, a busy page can't hold them. Three layers, one move each, so none is ever taken off another:
+     .photo-in - the zoom-in and the fade-in; .photo-wall - the creep; .photo-zoom - the hand-over's push and fade (its script).
+     (The zoom-in and the fade-in used to sit on .photo-zoom, and the hand-over - put on the clock early, at the start of the
+     look - took them off before they had even started: the wall appeared at once, at full strength, and then stood still.) */
+  .photo-zoom { position: absolute; inset: -4%; will-change: transform, opacity; }
+  .photo-in { position: absolute; inset: 0; will-change: transform, opacity; animation: wall-in 1.6s cubic-bezier(.25,.6,.3,1) both, wall-fade 0.9s cubic-bezier(.3,.5,.4,1) both; }
+  html.sl-calm .photo-in { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .photo-in { animation: none; } }
   .photo-wall {
     will-change: transform;
     contain: paint;
     position: absolute; inset: 0;
     display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr);
     gap: 3px;
-    animation: wall-drift 16s 1.6s ease-in-out infinite alternate;
+    animation: wall-creep 10s linear both;
   }
-  .photo-wall .ph { background-size: cover; background-position: center; opacity: 0; will-change: opacity, transform; animation: ph-in 0.95s cubic-bezier(.25,.6,.3,1) forwards; }
+  .photo-wall .ph { background-size: cover; background-position: center; }
+  .intro:not(.intro-hold) .photo-wall .ph { transition: opacity 0.45s ease; } /* (only a photo late for the start fades in on its own) */
+  .photo-wall .ph > img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
   /* v6.20: the wall opens from the middle outwards (round the logo first, then the outer photos), one smooth wave */
   .photo-wall .ph-2 { animation-delay: 0.02s } .photo-wall .ph-7 { animation-delay: 0.07s }
   .photo-wall .ph-3 { animation-delay: 0.12s } .photo-wall .ph-6 { animation-delay: 0.17s }
@@ -1145,7 +1166,9 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
     will-change: transform, opacity; animation: intro-sheen 3.2s 0.3s ease-in-out forwards; }
   @keyframes intro-sheen { 0% { opacity: 0; transform: translateX(-22%); } 35% { opacity: 1; } 100% { opacity: 0.85; transform: translateX(14%); } }
   @media (prefers-reduced-motion: reduce) { .intro::before { animation: none; opacity: 1; transform: none; } .photo-scrim::after { animation: none; opacity: 0; } }
-  .photo-wall .ph.ph-wait { animation-play-state: paused; } /* v5.73: its photo is still arriving - it fades in the moment it is ready */
+  .photo-wall .ph.ph-wait { opacity: 0; } /* v5.73: its photo is still arriving - it fades in the moment it is ready (D19: only if the wall had to start without it) */
+  @keyframes wall-fade { from { opacity: 0.01; } to { opacity: 1; } }
+  @keyframes wall-creep { from { transform: scale(1); } to { transform: scale(0.94); } } /* (D19: x the zoom-in's 1.08 -> 1: always covers the screen) */
   @keyframes ph-in   { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
   @keyframes wall-in { from { transform: scale(1.08); } to { transform: scale(1); } }
   @keyframes wall-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
@@ -3371,6 +3394,7 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
   .hero-media .hero-fillc { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.4s ease;
     filter: blur(46px) saturate(1.12) brightness(calc(0.82 * var(--fill-lift, 1))); transform: scale(1.1); pointer-events: none; }
   .hero-media.fill-drawn .hero-fillc { opacity: 1; } .hero-media.fill-drawn .hero-fill { visibility: hidden; }
+  .hero-media.fill-baked .hero-fillc { filter: none; } /* D19-OPENING: its blur and colour are already in the picture (fillAround) */
   /* v5.05: the same soft blur and colour fade as at the bottom, on the top and both sides too (narrower, so the photo stays the main thing) */
   .hero-edges b { position: absolute; pointer-events: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .hero-edges { opacity: 0.4; } /* v6.20: only a hint of SnakeList green at the screen's edges - the photo's own light reaches them */
@@ -9500,7 +9524,7 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
     })();
   </script>
   <div class="intro intro-hold" id="intro" aria-hidden="true">
-    <div class="photo-zoom" aria-hidden="true"><div class="photo-wall">
+    <div class="photo-zoom" aria-hidden="true"><div class="photo-in"><div class="photo-wall">
       <div class="ph ph-1" style="background-image:url(data/ui/1310f8ba59b7c4.jpg)"></div>
       <div class="ph ph-2" style="background-image:url(data/ui/d72b01d04aafa7.jpg)"></div>
       <div class="ph ph-3" style="background-image:url(data/ui/1c35c8d9842dba.jpg)"></div>
@@ -9509,7 +9533,7 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
       <div class="ph ph-6" style="background-image:url(data/ui/f8ed05f817f3fe.jpg)"></div>
       <div class="ph ph-7" style="background-image:url(data/ui/4a931cdd90e77d.jpg)"></div>
       <div class="ph ph-8" style="background-image:url(data/ui/7d26a36a3fa206.jpg)"></div>
-    </div></div>
+    </div></div></div>
     <div class="photo-scrim" aria-hidden="true"></div>
     <div class="intro-loading" role="status"><i aria-hidden="true"></i><span>Loading SnakeList&hellip;</span></div>
 
@@ -10150,6 +10174,8 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
         var md = heroEl && heroEl.querySelector(".hero-media"), hp = md && md.querySelector("img:not(.hero-fill)");
         if (heroNext && !photoOk) heroWait(md, hp);
         var line = intro.querySelector(".intro-line"), calm = RM(), fast = window.__introSkipped ? HURRY : 1;
+        var keepDeco = !!intro.querySelector(":scope > .xm-deco"), content = intro.querySelector(".intro-content"); // (D19: see land())
+        if (keepDeco) intro.classList.add("intro-keepdeco");
         // the photo's logo (still hidden) takes the opening logo's exact size, so nothing grows or shrinks on screen
         try { if (heroNext && line && window.__matchHeroLogo) window.__matchHeroLogo(line.getBoundingClientRect().width || line.offsetWidth); } catch (e) {} // (v6.47, Eduardo: "don't shrink SnakeList and then make it big": its size as seen on screen, zoom included)
         if (md && heroNext) md.style.transition = "none"; // (its settle is played below, on this clock)
@@ -10162,8 +10188,12 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
           mark("landed");
           if (heroEl) heroEl.classList.add("hero-landed");
           // the photo's identical logo is now under the gliding one: the opening fades (no crossfade between two logos)
+          var out = calm ? 650 : T.out;
+          // D19-OPENING: the opening's Christmas corners and snow stay (they are the photo screen's own: the same corners in the same
+          // place, and the same snow canvas, handed over at the end - xmas.js) - everything else of the opening fades
+          if (keepDeco && !faded) { intro.classList.add("intro-keepdeco", "intro-calmout"); intro.style.setProperty("--co", Math.round(out / fast) + "ms"); intro.classList.add("intro-wipe"); setTimeout(end, out / fast + 60); return; }
           intro.classList.add("intro-wipe");
-          var out = calm ? 650 : T.out, fa = faded || (intro.animate ? intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: out / fast, easing: "ease", fill: "forwards" }) : null);
+          var fa = faded || (intro.animate ? intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: out / fast, easing: "ease", fill: "forwards" }) : null);
           if (fa) { if (!faded) anims.push(fa); fa.finished.then(end, end); } setTimeout(end, out / fast + 600); // (and never later than this)
         };
         if (!canGlide) {
@@ -10191,7 +10221,9 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
         // hero-landed, the words - follows whenever the page gets to it; nothing on screen waits for it)
         var htl = heroNext.querySelector(".hero-title");
         if (htl) add(htl.animate([{ opacity: 0 }, { opacity: 1 }], opt(1, "linear", Math.max(0, T.glide - 1))));
-        var fo = add(intro.animate([{ opacity: 1 }, { opacity: 0 }], opt(T.out, "ease", T.glide)));
+        // (D19: with Christmas corners and snow, only the logo fades here - the rest of the opening has already faded with the wall,
+        // and the corners and the snow are the photo screen's own; see land())
+        var fo = add((keepDeco && content ? content : intro).animate([{ opacity: 1 }, { opacity: 0 }], opt(T.out, "ease", T.glide)));
         // (H7: the Skip button fades on the same clock as the opening - played by the graphics chip, so a busy page can't leave it
         // standing on the photo after the opening has gone)
         var skb = document.getElementById("intro-skip");
@@ -10386,7 +10418,7 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
           // v5.12: its final size (the photo's logo), set the moment before it appears
           try { var hr0 = document.getElementById("sl-hero"); if (hr0 && hr0.__placeLogo) hr0.__placeLogo(); else if (window.__sizeIntroLogo) window.__sizeIntroLogo(); } catch (e) {}
           // a returning visitor: the same wall, played faster (its green light keeps its own pace - it has already started)
-          try { if (T.rate !== 1 && intro.getAnimations) intro.getAnimations({ subtree: true }).forEach(function (an) { if (an.animationName && an.animationName !== "intro-light" && an.animationName !== "wall-drift") an.playbackRate = T.rate; }); } catch (e) {}
+          try { if (T.rate !== 1 && intro.getAnimations) intro.getAnimations({ subtree: true }).forEach(function (an) { if (an.animationName && an.animationName !== "intro-light" && an.animationName !== "wall-drift" && an.animationName !== "wall-creep") an.playbackRate = T.rate; }); } catch (e) {}
           intro.classList.remove("intro-hold");
           // I3: after the clip the logo is simply there, complete (the clip has just shown it): every part of it at its end
           if (afterClip) try { intro.getAnimations({ subtree: true }).forEach(function (an) { try { var ti = an.effect && an.effect.getComputedTiming(); if (ti && isFinite(ti.endTime)) an.finish(); } catch (e) {} }); } catch (e) {}
@@ -10418,10 +10450,13 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
         [].slice.call(intro.querySelectorAll(".ph")).forEach(function (el) {
           var m = /url\((['"]?)(.*?)\1\)/.exec(el.style.backgroundImage || "");
           if (!m || !window.Image) return;
-          var im = new Image(); im.src = m[2];
+          var im = new Image(); im.decoding = "sync"; im.src = m[2];
           el.classList.add("ph-wait");
+          // D19-OPENING: the decoded photo itself goes into its place, as a picture drawn with the wall (decoding "sync") - a CSS
+          // background was decoded again while the wall was being drawn, so photos popped in one by one after the wall's fade
           var ok = function () { el.classList.remove("ph-wait"); };
-          waits.push(im.decode ? im.decode().then(ok, ok) : new Promise(function (r) { im.onload = im.onerror = function () { ok(); r(); }; if (im.complete) { ok(); r(); } }));
+          var put = function () { try { im.alt = ""; im.draggable = false; el.appendChild(im); el.style.backgroundImage = "none"; } catch (e) {} ok(); };
+          waits.push(im.decode ? im.decode().then(put, ok) : new Promise(function (r) { im.onload = im.onerror = function () { ok(); r(); }; if (im.complete) { ok(); r(); } }));
         });
         var fontsIn = Promise.resolve();
         try { if (document.fonts && document.fonts.load) fontsIn = Promise.all([document.fonts.load('600 1em "SL Mark"', "SnakeList"), document.fonts.load('500 1em "SL Mark"', "List")]).catch(function () {}); } catch (e) {}
@@ -10760,6 +10795,17 @@ html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-
         // a dark photo (taken at night, with a flash) still lights the room a little: its surround is lifted gently
         try { var px = c.getImageData(0, 0, W, H).data, sum = 0, n = 0; for (var q = 0; q < px.length; q += 16) { sum += 0.2126 * px[q] + 0.7152 * px[q + 1] + 0.0722 * px[q + 2]; n++; }
           var lum = sum / n / 255; md.style.setProperty("--fill-lift", Math.max(0.8, Math.min(1.55, 0.3 / Math.max(lum, 0.05))).toFixed(2)); } catch (e2) {}
+        // D19-OPENING: its soft blur and colour are drawn into the (tiny) picture itself, once - the same look as the CSS filter
+        // (blur 46 px on screen = 46/20 px here, then the same saturate and brightness), which the graphics chip otherwise worked out
+        // again on every frame of the hand-over and the photo's settle (the costliest thing on screen then). Kept as CSS where a
+        // browser can't filter a canvas.
+        try {
+          if (typeof c.filter === "string") {
+            var lift = parseFloat(md.style.getPropertyValue("--fill-lift")) || 1, t3 = document.createElement("canvas"); t3.width = W; t3.height = H; t3.getContext("2d").drawImage(cv, 0, 0);
+            c.clearRect(0, 0, W, H); c.filter = "blur(" + (46 * k).toFixed(2) + "px) saturate(1.12) brightness(" + (0.82 * lift).toFixed(3) + ")"; c.drawImage(t3, 0, 0); c.filter = "none";
+            md.classList.add("fill-baked");
+          }
+        } catch (e3) { md.classList.remove("fill-baked"); }
         md.classList.add("fill-drawn"); cv.__key = key;
         // v5.78: the blurred copy of the photo underneath is no longer seen (the drawn surround replaces it) - let it go from memory
         var hf = md.querySelector("img.hero-fill"); if (hf && hf.getAttribute("src")) { hf.removeAttribute("srcset"); hf.removeAttribute("src"); }
