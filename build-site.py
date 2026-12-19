@@ -47,6 +47,7 @@ head = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style id="sl-first-frame">html{{background:#06140b}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#1F5A3A">

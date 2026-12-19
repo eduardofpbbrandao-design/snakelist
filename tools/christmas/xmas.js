@@ -699,12 +699,23 @@
     if (D.hidden || still() || D.documentElement.classList.contains("sl3d-lock")) { simLast = 0; return; }
     if (busy()) { simLast = 0; simRaf = requestAnimationFrame(simFrame); return; }
     var any = false;
+    simTwin();
     for (var i = 0; i < SIMS.length; i++) {
       var S = SIMS[i];
       if (!S.on || !S.host.isConnected) continue;   // (hidden or off screen: its IntersectionObserver says so - nothing is measured per frame)
       any = true; if (dt) simStep(S, dt, now / 1000, rdt); simDraw(S);
     }
     if (any) simRaf = requestAnimationFrame(simFrame); else simLast = 0;
+  }
+  // D19-OPENING: the photo screen's logo is the opening's logo's twin (same letters, same size): while the opening is on screen the
+  // snow lying on the photo's logo is kept exactly the same as on the opening's, so when the opening's logo fades away over it at
+  // the end nothing changes - the snow on the letters used to jump to another shape there (and look as if it started again)
+  function simTwin() {
+    var a = null, b = null;
+    for (var i = 0; i < SIMS.length; i++) { var h = SIMS[i].host; if (!h.closest) continue; if (h.closest("#intro")) a = SIMS[i]; else if (h.closest("#sl-hero")) b = SIMS[i]; }
+    if (!a || !b || !a.on || !a.cells || !b.cells || a.cells.length !== b.cells.length || D.getElementById("intro").classList.contains("intro-gone")) return;
+    for (var k = 0; k < a.cells.length; k++) { b.cells[k].h = a.cells[k].h; b.cells[k].hd = a.cells[k].hd; }
+    b.dirty = true;
   }
   function simKick() {
     if (still()) { SIMS.slice().forEach(simKill); return; }
@@ -941,23 +952,36 @@
   var snows = [], raf = 0, last = 0;
   // falling snow stays still (drawn once) with reduce motion - the device's setting or SnakeList's own calm mode
   function still() { return RM.matches || D.documentElement.classList.contains("sl-calm"); }
+  function watchHost(S) {
+    // its size and whether it is on screen, from its cover (again when the canvas moves to another cover - see moveSnow)
+    if (S.ro) S.ro.disconnect(); if (S.io) S.io.disconnect();
+    if ("ResizeObserver" in window) { S.ro = new ResizeObserver(function (es) { var r = es[es.length - 1].contentRect; S.rw = r.width; S.rh = r.height; if (S.w) size(S); }); S.ro.observe(S.host); }
+    // v6.50 (memory): a snow canvas off screen (or under a hidden cover) for a couple of seconds lets its picture go;
+    // it is made again, the same size, as soon as it is back on screen
+    if ("IntersectionObserver" in window) { S.io = new IntersectionObserver(function (es) {
+      S.on = es[es.length - 1].isIntersecting; clearTimeout(S.rt);
+      if (S.on) { if (!S.w) size(S); } else S.rt = setTimeout(function () { if (!S.on) release(S); }, 2000);
+      kick();
+    }); S.io.observe(S.host); }
+  }
   function makeSnow(host, opt) {
     var c = D.createElement("canvas"); c.className = "xm-snow"; c.setAttribute("aria-hidden", "true");
     host.appendChild(c);
     var S = { host: host, cv: c, g: c.getContext("2d"), w: 0, h: 0, dpr: 1, fl: [], on: true, dens: (opt && opt.dens) || 1, rim: !!(opt && opt.rim), lowres: !!(opt && opt.lowres), fixed: !!(opt && opt.fixed), off: !!(opt && opt.off) };
-    if ("ResizeObserver" in window) new ResizeObserver(function (es) { var r = es[es.length - 1].contentRect; S.rw = r.width; S.rh = r.height; if (S.w) size(S); }).observe(host);
+    watchHost(S);
     size(S); snows.push(S);
-    // v6.50 (memory): a snow canvas off screen (or under a hidden cover) for a couple of seconds lets its picture go;
-    // it is made again, the same size, as soon as it is back on screen
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
-      S.on = es[es.length - 1].isIntersecting; clearTimeout(S.rt);
-      if (S.on) { if (!S.w) size(S); } else S.rt = setTimeout(function () { if (!S.on) release(S); }, 2000);
-      kick();
-    }).observe(host);
     kick();
     return S;
   }
   XM.makeSnow = makeSnow;
+  // D19-OPENING: the same snow canvas goes on to another cover (the opening's snow becomes the photo screen's when the opening
+  // ends): the same element, with its picture and its flakes - the snow never stops or starts again
+  function moveSnow(S, host) {
+    if (!S || !host || S.host === host) return;
+    S.host = host; host.insertBefore(S.cv, host.firstChild);
+    watchHost(S);
+  }
+  XM.moveSnow = moveSnow;
   function release(S) { if (!S.w) return; S.cv.width = S.cv.height = 1; S.w = S.h = 0; S.fl = []; }
   function size(S) {
     // (4 Dec 2026: the size comes from the host's ResizeObserver - measuring it here, while the opening plays and the page is
@@ -1070,15 +1094,30 @@
     });
     return c;
   }
+  // D19-OPENING (19 Dec 2026): ONE snow for the opening and the photo screen. The opening's cover makes it; the photo screen (under
+  // the opening while it plays) makes none of its own and takes that same canvas when the opening ends - two snows used to fall
+  // at once there, and at the end the opening's went away and the photo screen's (other flakes) showed: the snow "restarted".
+  var introSnow = null;
+  function introPlays() { var i = D.getElementById("intro"); return !!(i && !i.hidden && !i.classList.contains("intro-gone") && !window.__introDone); }
+  D.addEventListener("sl-intro-done", function () { var h = D.querySelector("#sl-hero > .xm-deco"); if (introSnow && h) { moveSnow(introSnow, h); introSnow = null; } });
   function decorate(host, withSnow) {
     if (!host || host.querySelector(":scope > .xm-deco")) return;
+    if (host.id === "intro" && !introPlays()) return; // (D19: no opening this time - nothing to dress)
     var d = D.createElement("div"); d.className = "xm-deco"; d.setAttribute("aria-hidden", "true");
     // (1 Dec 2026: on a slow phone the cover can be seen while its own opening tag is all that has been read - nothing to place it by
     // yet: it is dressed on the next look, instead of an error)
     var at = host.querySelector(":scope > .intro-content, :scope > .hero-copy"); if (!at && !host.firstChild) return;
     host.insertBefore(d, at || host.firstChild.nextSibling || null);
-    if (withSnow) makeSnow(d);
-    d.appendChild(corner("l")); d.appendChild(corner("r"));
+    if (withSnow) {
+      if (host.id === "sl-hero" && introSnow) { if (!introPlays()) { moveSnow(introSnow, d); introSnow = null; } } // (else: at the opening's end)
+      else { var S = makeSnow(d); if (host.id === "intro") introSnow = S; }
+    }
+    var cl = corner("l"), cr = corner("r"); d.appendChild(cl); d.appendChild(cr);
+    // D19: the decorations come in once, all together - when both pine corners can be drawn (they used to appear piece by piece:
+    // the lights first, then one corner, then the other), with one soft fade (xmas.css: .xm-deco / .xm-in). Never later than 2.5 s.
+    var shown = false, show = function () { if (shown) return; shown = true; requestAnimationFrame(function () { d.classList.add("xm-in"); }); };
+    Promise.all([cl, cr].map(function (c) { var im = c.querySelector("img"); return im && im.decode ? im.decode().catch(function () {}) : null; })).then(show, show);
+    setTimeout(show, 2500);
   }
 
   /* ================= snow beside the page on wide screens =================

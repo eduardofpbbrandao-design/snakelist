@@ -53,6 +53,10 @@ html.xm .xm-sim > canvas { position: absolute; left: 0; top: 0; width: 100%; hei
 
 /* ============ the opening cover: pine corners, fairy lights and snow (never take clicks) ============ */
 html.xm .xm-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+/* D19-OPENING: the cover's pine corners, lights and snow come in once, together, with one soft fade (xmas.js decorate: when both
+   corners can be drawn) - they used to pop in piece by piece over the opening */
+html.xm .xm-deco { opacity: 0; transition: opacity .38s ease-out; }
+html.xm .xm-deco.xm-in { opacity: 1; }
 html.xm .intro > .xm-deco { z-index: 1; }
 html.xm .intro > .intro-content { z-index: 2; }
 html.xm .xm-corner { position: absolute; top: 0; width: clamp(150px, 31vw, 470px); aspect-ratio: 520 / 380; }
