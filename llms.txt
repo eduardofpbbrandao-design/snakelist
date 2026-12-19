@@ -6,7 +6,7 @@ The app itself is one large interactive page. Every species also has its own sma
 
 ## Species
 - [All snake species A-Z](https://snakelist.com/species/): every species, by family, with links to each species page
-- [Sitemap](https://snakelist.com/sitemap.xml): every public page, including all species, country, family and genus pages
+- [Sitemap](https://snakelist.com/sitemap.xml): a sitemap index - living species, extinct species, families and genera, places (countries, states and provinces, cities) and the other pages
 - Species pages look like https://snakelist.com/species/coastal-taipan-oxyuranus-scutellatus (common name, then scientific name)
 
 ## Browse

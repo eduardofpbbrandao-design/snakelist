@@ -323,6 +323,7 @@ APP = [""]
 MODELS = {}       # "Explore in 3D": each species' model profile (species/3d/models.json), for its JSON-LD
 THIN_PAGES = set()  # species pages kept out of search (see "thin" in pages())
 PAGE_LASTMOD = {} # species page URL -> the day its content last changed (data/page-dates.json), for sitemap.xml
+PAGE_GONE = set()  # seo-p19: the species pages of extinct / fossil snakes (build-site.py lists them in sitemap-extinct.xml)
 CITIES = {}
 NONSOV = set()
 
@@ -1323,8 +1324,18 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # the meta description: the 3D viewer first (so it survives truncation), then what the page says
         cut = desc.startswith(label + " ")
         has = (["photos"] if img_of(c) else []) + (["facts", "where its fossils were found"] if c["fossil"] else (["a range map"] if c["countries"] else []) + ["facts"])
-        mdesc = (("See %s, with %s. " if c["fossil"] else "Explore %s in 3D, with %s. ") % (label if c["is_sci"] else "the " + label, ", ".join(has[:-1]) + " and " + has[-1] if len(has) > 1 else has[0])) + (
-            ("It " + desc[len(label) + 1:]) if cut else desc)
+        # seo-p19: what the page says about this snake comes first (a search result shows only the first ~150 characters, and
+        # every description used to spend them on the same "Explore ... in 3D, with photos..." opening), naming it both ways;
+        # what the page offers follows. Every description stays unique: it names the scientific name.
+        _has = has + (["an interactive 3D model"] if MODELS.get(c["id"]) and not c["fossil"] else [])
+        _what = ", ".join(_has[:-1]) + " and " + _has[-1] if len(_has) > 1 else _has[0]
+        _the = "" if c["is_sci"] or re.search(r"\w's? ", nm) else "The "  # "Werner's Green Tree Snake", not "The Werner's..."
+        if cut: _body = _the + desc
+        elif not c["is_sci"] and desc.startswith("The " + nm + " "): _body = _the + label + desc[len("The " + nm):]
+        elif not c["is_sci"] and desc.startswith(nm + " "): _body = _the + label + desc[len(nm):]
+        else: _body = label + ": " + desc
+        _tail = " With " + _what + "."
+        mdesc = _body if len(_body) + len(_tail) > 300 else _body + _tail
         mdesc = mdesc if len(mdesc) <= 300 else mdesc[:297].rsplit(" ", 1)[0] + "..."
         url = SITE + "species/" + page_name(c)
         # link previews: SnakeList's own copy of the photo on snakelist.com where it has one
@@ -2236,10 +2247,14 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                "parentTaxon": {"@type": "Taxon", "name": c["genus"], "taxonRank": "genus",
                                "parentTaxon": {"@type": "Taxon", "name": c["family"], "taxonRank": "family"} if c["family"] else None} if c["genus"] else None},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                  {"@type": "ListItem", "position": 1, "name": "SnakeList", "item": SITE},
-                  {"@type": "ListItem", "position": 2, "name": "All species", "item": SITE + "species/"},
-                  {"@type": "ListItem", "position": 3, "name": nm, "item": url}]}]
+                  {"@type": "ListItem", "position": i + 1, "name": n_, "item": u_} for i, (n_, u_) in enumerate(
+                      [("SnakeList", SITE), ("All species", SITE + "species/")] +
+                      # seo-p19: the same trail as the visible breadcrumb (sp-crumbs / crumb_tax): its family and genus pages
+                      ([(c["family"], SITE + "species/family/" + slugify(c["family"]))] if c["family"] else []) +
+                      ([(c["genus"], SITE + "species/genus/" + slugify(c["genus"]))] if c["genus"] and not c["fossil"] else []) +
+                      [(nm, url)])]}]
         if not ld[0]["alternateName"]: del ld[0]["alternateName"]
+        if img == SITE + "snakelist-logo.png": del ld[0]["image"]  # seo-p19: no photo - the logo is not a picture of this snake
         if not ld[0]["parentTaxon"]: del ld[0]["parentTaxon"]
         elif not ld[0]["parentTaxon"]["parentTaxon"]: del ld[0]["parentTaxon"]["parentTaxon"]
         if m3 and not c["fossil"]:  # fossils: no 3D reconstruction is shown (the viewer says so), so no 3DModel either
@@ -2247,7 +2262,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             ld.append({"@context": "https://schema.org", "@type": "3DModel", "@id": url + "#real", "name": "%s 3D model" % (nm if not c["is_sci"] else sci),
                        "url": url + "#real", "description": m3 + " It opens in an interactive WebGL viewer on this page (the \u201c3D\u201d button); it is not a scan of a real snake.",
                        "about": {"@id": tax_id}, "isPartOf": {"@type": "WebPage", "@id": url, "url": url, "name": title},
-                       "image": img, "isAccessibleForFree": True, "inLanguage": "en",
+                       **({"image": img} if img != SITE + "snakelist-logo.png" else {}), "isAccessibleForFree": True, "inLanguage": "en",
                        "creator": {"@type": "Organization", "name": "SnakeList", "url": SITE}})
         # H23 (SEO): the page itself - a WebPage whose main subject is the Taxon above, with its photo (credit and licence)
         # and the day its content last changed (data/page-dates.json, filled in where "Page generated" is)
@@ -2260,6 +2275,15 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if not _who: _who, _lic = c["photo"][2], ""
             wp["primaryImageOfPage"] = {"@type": "ImageObject", "url": img, "caption": img_alt, "creditText": _who}
             if lic_url(_lic): wp["primaryImageOfPage"]["license"] = lic_url(_lic)
+            # seo-p19 (Google image licence metadata): the photo shown at the top of the page (contentUrl = its src), who took
+            # it, and the page it came from, which states its licence (acquireLicensePage) - only what the photo record holds
+            _io = wp["primaryImageOfPage"]; _io["contentUrl"] = img_of(c); _io["url"] = img_of(c)
+            _dd = re.search(r'href="([^"]+)" rel="license', photo_credit(c["photo"]))  # the very deed the caption links to
+            if _dd: _io["license"] = H.unescape(_dd.group(1))
+            _io["creator"] = {"@type": "Person", "name": _who}; _io["copyrightNotice"] = _who if "publicdomain" not in (_io.get("license") or "") else None
+            if not _io["copyrightNotice"]: del _io["copyrightNotice"]  # CC0 / public domain: no copyright to state
+            _src = re.search(r'href="([^"]+)"', src_link(c["photo"], "x") or "")
+            if _src and _io.get("license"): _io["acquireLicensePage"] = H.unescape(_src.group(1))
         ld.append(wp)
         nterr = sum(1 for n in c["countries"] if n in NONSOV)
         if c["fossil"]:
@@ -2387,6 +2411,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         pd = dates.get(page_name(c), page, json.dumps([{k: v for k, v in c.items() if not (k == "introduced" and not v)}, info, IST, FI, PB, G, AUTH.get(c["id"]), MODELS.get(c["id"]), [x["id"] for x in rel_g + rel_f], pub_missing, st_rows, cities],
                                                       sort_keys=True, default=lambda o: sorted(map(str, o)) if isinstance(o, (set, frozenset)) else str(o), ensure_ascii=False))
         PAGE_LASTMOD[url] = pd
+        if c["fossil"] or c["extinct"]: PAGE_GONE.add(url)
+        # seo-p19: the field-guide layout has no #ecology section (habitat is in "Range & habitat", #where): the Quick facts
+        # "More" / "See Habitat below" links pointed at nothing on 145 pages
+        if 'id="ecology"' not in page and 'id="where"' in page: page = page.replace('href="#ecology"', 'href="#where"')
         page = page.replace(GEN_MARK, fmt_date(pd)).replace(GEN_ISO, pd)
         open("%s/%s.html" % (OUT, page_name(c)), "w", encoding="utf-8").write(page)
         if page_name(c) != c["id"]:  # the old address (and the app's ?sp ids) still lead here
@@ -3205,6 +3233,9 @@ INDEX = """<!doctype html>
 <meta name="description" content="Every one of the {n} snake species in SnakeList, by family and by country - each with its photo, range map and facts.">
 <link rel="canonical" href="{url}"><meta name="author" content="{author}"><meta name="robots" content="index,follow">
 <meta property="og:title" content="All {n} snake species | SnakeList"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
+<meta property="og:site_name" content="SnakeList"><meta property="og:description" content="Every one of the {n} snake species in SnakeList, by family and by country - each with its photo, range map and facts.">
+<meta property="og:image" content="https://snakelist.com/snakelist-logo.png"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"SnakeList","item":"https://snakelist.com/"}},{{"@type":"ListItem","position":2,"name":"All species","item":"{url}"}}]}}</script>
 <link rel="icon" href="../favicon.ico" sizes="any">""" + FONT_PRELOAD + """<link rel="stylesheet" href="sp.css">""" + DS_HEAD + """<script src="sl-fx.js" defer></script>
 </head><body>
 {site_head}

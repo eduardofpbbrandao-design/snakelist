@@ -65,7 +65,9 @@ def meta(s, name):
 
 
 def main():
-    urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
+    # seo-p19: sitemap.xml is a sitemap index - read the child sitemaps it names
+    urls = [u for s in re.findall(r"<loc>https://snakelist\.com/(sitemap-[a-z]+\.xml)</loc>", open("sitemap.xml").read())
+            for u in re.findall(r"<loc>([^<]+)</loc>", open(s).read())]
     pages = {}
     for u in urls:
         f = local(u)

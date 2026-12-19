@@ -277,7 +277,7 @@ async function scrollThrough(p) {
   }
   await p.goto(BASE + 'donate/'); await p.waitForURL(/\/support\/$/, { timeout: 5000 }).catch(() => {});
   ok(/\/support\/$/.test(p.url()), '/donate/ -> /support/');
-  const sm = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
+  const ROOT = path.join(__dirname, '..'); const sm = [...fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/snakelist\.com\/(sitemap-[a-z]+\.xml)<\/loc>/g)].map((m) => fs.readFileSync(path.join(ROOT, m[1]), 'utf8')).join(''); // seo-p19: the sitemap index's children
   ok(sm.includes('<loc>https://snakelist.com/support/</loc>'), 'sitemap.xml lists /support/');
   await ctx.close();
 
