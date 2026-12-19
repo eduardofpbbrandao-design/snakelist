@@ -407,7 +407,13 @@ def authority(info, c):
     if len(_AUTH) == 1:  # a recently described species' authority (data/new-species.json) where nothing else gives one
         try: _AUTH.append({x["id"]: x["authority"] for x in json.load(open("data/new-species.json", encoding="utf-8")).get("species") or [] if x.get("id") and x.get("authority")})
         except (OSError, ValueError, KeyError, TypeError): _AUTH.append({})
-    a = (info.get(c["id"]) or {}).get("authority", "") or _AUTH[0].get(c["id"], "") or _AUTH[1].get(c["id"], "")
+    if len(_AUTH) == 2:  # D19-CAT-EXTINCT: a fossil species' authority from the extinct-snake catalogue (PBDB; tools/fossil_catalog.py)
+        try:
+            _fc = json.load(open("data/fossil-catalog.json", encoding="utf-8"))
+            _AUTH.append({k: v["authority"] for part in ("existing", "added") for k, v in (_fc.get(part) or {}).items()
+                          if v.get("authority") and v.get("status") not in ("demoted", "kept - other current combination")})
+        except (OSError, ValueError, KeyError, TypeError): _AUTH.append({})
+    a = (info.get(c["id"]) or {}).get("authority", "") or _AUTH[0].get(c["id"], "") or _AUTH[1].get(c["id"], "") or (_AUTH[2].get(c["id"], "") if c.get("fossil") else "")
     m = re.match(r"^\(?(.*?),?\s*(\d{4})\)?$", a.strip())
     return (a, m.group(1).strip(), int(m.group(2)), a.strip().startswith("(")) if m else None
 
