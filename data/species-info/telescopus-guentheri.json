@@ -1,0 +1,60 @@
+{
+  "id": "telescopus-guentheri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Anderson, 1895)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "E UAE, northern Oman.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Anderson, 1895) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Muscat, Oman.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tarbophis guentheri*",
+      "*Tarbophis obtusus*",
+      "*Tarbophis guenteri*",
+      "*Telescopus dhara*",
+      "*Telescopus dhara dhara*",
+      "*Telescopus dhara guentheri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus guentheri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=guentheri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

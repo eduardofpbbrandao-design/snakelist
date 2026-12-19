@@ -1,0 +1,55 @@
+{
+  "id": "telescopus-salvadori",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ribeiro-Júnior et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Oman.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Al Wusta, Yalooni, Jiddat al Harasis, Oman (19.55°N, 57.06°E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *salvadori* honours Salvador Carranza (1968, Barcelona) for his valuable contribution to the knowledge of diversity and conservation of reptiles from the Arabian Peninsula.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Telescopus dhara*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus salvadori",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=salvadori"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

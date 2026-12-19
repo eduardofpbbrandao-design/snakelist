@@ -1,0 +1,48 @@
+{
+  "id": "ophiophagus-salvatana",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gowri Shankar et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippine Islands (Luzon).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Luzon, Benguet Province, Baguio; 16.40° N, 120.60° E.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *salvatana* comes from the Tagalog word salvatana (Tagalog is a vernacular language spoken in Luzon and adjacent regions of the Philippines, of Austronesian origin), the name for the king cobra in the Luzon region (northern Philippines).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ophiophagus salvatana",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ophiophagus&species=salvatana"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

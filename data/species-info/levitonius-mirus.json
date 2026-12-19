@@ -1,0 +1,50 @@
+{
+  "id": "levitonius-mirus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Weinell et al., 2020",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Eastern Samar, Leyte).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "label": "Recorded food",
+        "text": "Unknown, but skull morphology suggests that they eat slender-bodied prey, such as earthworms.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Philippines, Samar Island, Eastern Samar Province, Taft, Barangay San Rafael (11.8298 ºN, 125.2768 ºE), 187 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Levitonius mirus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Levitonius&species=mirus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "diet",
+    "distribution",
+    "type"
+  ]
+}

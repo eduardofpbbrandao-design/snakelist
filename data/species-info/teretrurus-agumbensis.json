@@ -1,0 +1,48 @@
+{
+  "id": "teretrurus-agumbensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cyriac et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Karnataka).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Agumbe (13.575378° N, 76.6343686° E; 697 m elevation), in the Malnad region of the Central Western Ghats, in Shivamogga district, Karnataka, India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *agumbensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Teretrurus agumbensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Teretrurus&species=agumbensis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

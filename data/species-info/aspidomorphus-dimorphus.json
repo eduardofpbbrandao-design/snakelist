@@ -1,0 +1,77 @@
+{
+  "id": "aspidomorphus-dimorphus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kraus, 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Milne Bay Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kraus (2025): “A new species of Aspidomorphus (Serpentes: Elapidae) from Papua New Guinea” Zootaxa 5631 (1): 153–165.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from forest NNW Mt. Rio, ~5 km S Araeda village, 11.4787°S, 153.4199°E, 170 m a.s.l, Sudest Island, Milne Bay Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *dimorphus* comes from the Greek adjective di-, meaning “two”, and the feminine Greek noun morphe, meaning “form”.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 154–161 ventrals in males; 26–29 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Aspidomorphus lineaticollis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Aspidomorphus dimorphus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aspidomorphus&species=dimorphus"
+    },
+    "desc": {
+      "title": "Kraus, F. 2025. A new species of Aspidomorphus (Serpentes: Elapidae) from Papua New Guinea. Zootaxa 5631 (1): 153–165",
+      "url": "https://doi.org/10.11646/zootaxa.5631.1.7"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

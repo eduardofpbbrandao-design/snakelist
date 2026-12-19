@@ -1,0 +1,49 @@
+{
+  "id": "protobothrops-flavirostris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Grassby-Lewis et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Laos (Vientiane).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from environs of the Khan Kham Cave in Vang Vieng District, Vientiane Province, Laos (elevation 360 m a.s.l.; approximate coordinates: 18.90°N, 102.43°E; exact coordinates are not released for conservation purposes).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 23–21–17 rows; 215 ventrals; 79 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Protobothrops flavirostris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Protobothrops&species=flavirostris"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

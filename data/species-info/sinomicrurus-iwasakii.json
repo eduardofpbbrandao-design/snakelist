@@ -1,0 +1,86 @@
+{
+  "id": "sinomicrurus-iwasakii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Maki, 1935)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Japan (Ryukyu Islands: Ishigaki).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Maki (1935): “A new poisonous snake (Calliophis iwasakii) from Loo-Choo” Transactions of the Natural History Society of Formosa, Taihoku 25: 216–219.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Maki, 1935) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Banna-san, Ishigakijima.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 210–233 ventrals in males; 35–40 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Calliophis iwasakii*",
+      "*Micrurus macclellandi iwasakii*",
+      "*Calliophis macclellandi iwasakii*",
+      "*Sinomicrurus macclellandi iwasakii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Sinomicrurus iwasakii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Sinomicrurus&species=iwasakii"
+    },
+    "desc": {
+      "title": "Maki, M. 1935. A new poisonous snake (Calliophis iwasakii) from Loo-Choo. Transactions of the Natural History Society of Formosa, Taihoku 25: 216–219"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

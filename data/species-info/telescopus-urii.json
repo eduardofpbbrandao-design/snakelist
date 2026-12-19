@@ -1,0 +1,58 @@
+{
+  "id": "telescopus-urii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ribeiro-Júnior et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Israel, Palestine, Jordan, Egypt (Sinai), northwestern Saudi Arabia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ma’ale Efra-rayim, Shomeron (Samaria), West Bank (32.07°N, 35.40°E), Palestine.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *urii* honours Uri Roll (1975, Israel), who is making major contributions to the knowledge of the distributions and conservation needs of reptiles and other animals in Israel and worldwide.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tarbophis dhara*",
+      "*Tarbophis guentheri*",
+      "*Telescopus dhara*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus urii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=urii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

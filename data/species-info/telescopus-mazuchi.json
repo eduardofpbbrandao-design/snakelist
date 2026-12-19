@@ -1,0 +1,68 @@
+{
+  "id": "telescopus-mazuchi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ribeiro-Júnior et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Somalia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Hargeisa, Somalia (9.56°N, 44.07°E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *mazuchi* honours Tomáš Mazuch (1982, Pardubice), a Czech herpetologist based at the Mendel University in Brno.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tarbophis obtusus*",
+      "*Tarbophis guentheri*",
+      "*Tarbophis dhara*",
+      "*Telescopus dhara obtusus*",
+      "*Telescopus dhara somalicus*",
+      "*Telescopus dhara*",
+      "*Telescopus obtusus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus mazuchi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=mazuchi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

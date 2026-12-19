@@ -1,0 +1,79 @@
+{
+  "id": "erythrolamprus-darwinnunezi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Torres-Carvajal et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Ecuador (Pastaza).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Torres-Carvajal et al. (2024): “A New Species of Erythrolamprus (Serpentes: Dipsadidae) from the Andes of Ecuador” Journal of Herpetology 58 (2): 198-208.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Llanganates National Park, near boundary with Asociación de la Nacionalidad Kichwa Agroecológica Kushillu Urku Community Reserve (1.270°S, 78.056°W, 2,037 m), Pastaza Province, Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *darwinnunezi* honours Darwin Núñez, Ecuadorian herpetologist, in recognition for his extensive field collections that have contributed to science and conservation of the herpetofauna of Ecuador.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 143–154 ventrals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Liophis epinephelus lamonae*",
+      "*Erythrolamprus epinephelus*",
+      "*Erythrolamprus sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Erythrolamprus darwinnunezi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Erythrolamprus&species=darwinnunezi"
+    },
+    "desc": {
+      "title": "Torres-Carvajal, Omar, Hinojosa, Katherin C., and Paucar, Diego A. 2024. A New Species of Erythrolamprus (Serpentes: Dipsadidae) from the Andes of Ecuador. Journal of Herpetology 58 (2): 198-208",
+      "url": "https://doi.org/10.1670/2237051"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

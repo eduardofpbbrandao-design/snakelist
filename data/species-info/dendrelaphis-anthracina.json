@@ -1,0 +1,86 @@
+{
+  "id": "dendrelaphis-anthracina",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kraus, 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Milne Bay Province: Sudest Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kraus (2025): “New species of snakes of the genus Dendrelaphis (Squamata: Colubridae) from the Milne Bay Islands, Papua New Guinea” Zootaxa 5618(4): 451-480.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from far side of ridge due west of Camp 1, 11.4918° S, 153.3846° E, ~80 m a.s.l, Sudest Island, Milne Bay Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *anthracina* comes from the feminine Latin adjective meaning “coal black” in recognition of its shiny black coloration.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a snout–vent length of up to 960 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 178–188 ventrals in males; 134–139 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Dendrelaphis papuensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dendrelaphis anthracina",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrelaphis&species=anthracina"
+    },
+    "desc": {
+      "title": "KRAUS, F. 2025. New species of snakes of the genus Dendrelaphis (Squamata: Colubridae) from the Milne Bay Islands, Papua New Guinea. Zootaxa 5618(4): 451-480",
+      "url": "https://doi.org/10.11646/zootaxa.5618.4.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

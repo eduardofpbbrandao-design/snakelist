@@ -1,0 +1,76 @@
+{
+  "id": "bungarus-wanghaotingi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pope, 1928",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Hong Kong, Fujian), Laos, Vietnam, Myanmar.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pope (1928): “Four new snakes and a new lizard from South China” American Museum Novitates 325: 1-4.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Yuankiang, China.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *wanghaotingi* honours Mr. Wang Hao-t'ing, of Peking, who for two years faithfully painted reptiles and amphibians from life for the Third Asiatic Expedition.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bungarus multicinctus wanghaotingi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bungarus wanghaotingi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=wanghaotingi"
+    },
+    "desc": {
+      "title": "Pope,C.H. 1928. Four new snakes and a new lizard from South China. American Museum Novitates 325: 1-4",
+      "url": "https://hdl.handle.net/2246/9"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

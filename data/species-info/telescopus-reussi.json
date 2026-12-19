@@ -1,0 +1,62 @@
+{
+  "id": "telescopus-reussi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ribeiro-Júnior et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Saudi Arabia.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ar Riyad, Saudi Arabia (24.63°N, 46.72°E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *reussi* honours Adolph Reuss (1804–1878), a herpetologist and researcher at the Senckenberg Museum (Frankfurt am Main, Germany), who described T. obtusus, the senior taxon of the African species of the T. dhara species group.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Telescopus dhara*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus reussi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=reussi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "plagiopholis-pluvialis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cai et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Sichuan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cai et al. (2025): “Redescription of Plagiopholis styani (Serpentes, Pseudoxenodontidae), with description of two new species from China” Zoosystematics and Evolution 101(4): 1775-1797.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Longdong Village, Huangwan Town, Emeishan City, Sichuan Province, China (29.5798°N, 103.2937°E, 1324 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pluvialis* comes from Latin pluvialis, meaning ‘related to rain’ or ‘rainy,’ indicating that the species inhabits particularly moist environments, especially within the West China Rain Zone in China.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 102–110 ventrals in males; 26–31 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trirhinopholis styani*",
+      "*Plagiopholis styani*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Plagiopholis pluvialis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Plagiopholis&species=pluvialis"
+    },
+    "desc": {
+      "title": "Cai B, Xu Y, Vogel G, Peng L, Xu J, Cheng L, Liang D, Li M, Wang Y, Ma S 2025. Redescription of Plagiopholis styani (Serpentes, Pseudoxenodontidae), with description of two new species from China. Zoosystematics and Evolution 101(4): 1775-1797",
+      "url": "https://doi.org/10.3897/zse.101.152739&lt;br /&gt;"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

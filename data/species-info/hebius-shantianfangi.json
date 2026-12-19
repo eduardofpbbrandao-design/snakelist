@@ -1,0 +1,61 @@
+{
+  "id": "hebius-shantianfangi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2025): “A new species of the genus Hebius (Squamata, Natricidae), previously confused with H” boulengeri (Gressitt, 1937). ZooKeys 1254: 263-282.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Longlin Village, Mengla Town, Mengla County, Xishuangbanna Prefecture, Yunnan Province, China; 21°38′15′′N, 101°27′0′′E, 1,040 m.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 148–155 ventrals; 90–105 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius shantianfangi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=shantianfangi"
+    },
+    "desc": {
+      "title": "Liu S, Wang J, Hou M, Zhang L, Wang Q, Zong C, Zhou J, Rao D, David P, Vogel G 2025. A new species of the genus Hebius (Squamata, Natricidae), previously confused with H. boulengeri (Gressitt, 1937). ZooKeys 1254: 263-282",
+      "url": "https://doi.org/10.3897/zookeys.1254.161130"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

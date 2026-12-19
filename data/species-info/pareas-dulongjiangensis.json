@@ -1,0 +1,69 @@
+{
+  "id": "pareas-dulongjiangensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan), Myanmar (Kachin).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2023): “A New Species of Pareas Wagler, 1830 (Squamata, Pareidae) from Northwestern Yunnan, China” Taxonomy 3(2):169-182.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kongdang Village, Dulongjiang Township, Gongshan County, Nujiang Prefecture; Yunnan Province, China (27°50′16′′ N, 98°19′30′′ E; 1460 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15 rows; 76 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Pareas (Eberhardtia) dulongjiangensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas dulongjiangensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=dulongjiangensis"
+    },
+    "desc": {
+      "title": "Liu S, Yang M, Rao J, Guo Y, Rao D. 2023. A New Species of Pareas Wagler, 1830 (Squamata, Pareidae) from Northwestern Yunnan, China. Taxonomy 3(2):169-182",
+      "url": "https://doi.org/10.3390/taxonomy3020013"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

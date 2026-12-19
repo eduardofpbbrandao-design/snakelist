@@ -1,0 +1,78 @@
+{
+  "id": "dinodon-duytan",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Nghe An).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2025): “Taxonomic reassessment of the Lycodon rufozonatus species complex (Serpentes, Colubridae), with re-evaluation of Dinodon rufozonatum walli, and description of a new species from north-central Vietnam” ZooKeys 1251: 293-322.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Khe Choang Areas within Pu Mat National Park, Chau Khe Commune, Con Cuong District, Nghe An Province, Vietnam (ca 18.964811°N, 104.651873°E; altitude 550 m asl).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 980 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 217–230 ventrals; 80–95 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycodon duytan*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dinodon duytan",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dinodon&species=duytan"
+    },
+    "desc": {
+      "title": "Nguyen TV, Poyarkov NA, Vogel G 2025. Taxonomic reassessment of the Lycodon rufozonatus species complex (Serpentes, Colubridae), with re-evaluation of Dinodon rufozonatum walli, and description of a new species from north-central Vietnam. ZooKeys 1251: 293-322",
+      "url": "https://doi.org/10.3897/zookeys.1251.157817"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

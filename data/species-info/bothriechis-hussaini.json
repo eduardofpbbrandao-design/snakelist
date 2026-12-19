@@ -1,0 +1,78 @@
+{
+  "id": "bothriechis-hussaini",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Arteaga et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Ecuador, northwestern Peru.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Arteaga et al. (2024): “Systematic revision of the Eyelash Palm-Pitviper Bothriechis schlegelii (Serpentes, Viperidae), with the description of five new species and revalidation of three” Evolutionary Systematics 8(1): 15-64.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Buenaventura Biological Reserve, El Oro province, Ecuador (-3.65467, -79.76794; 524 m.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hussaini* honours Prince Hussain Aga Khan, who has devoted his life, influence, and wealth to environmental conservation since he was eleven years old.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 608 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 21–23 scale rows at midbody; 140–151 ventrals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bothriechis hussaini",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothriechis&species=hussaini"
+    },
+    "desc": {
+      "title": "Arteaga A, Pyron RA, Batista A, Vieira J, Meneses Pelayo E, Smith EN, Barrio Amorós CL, Koch C, Agne S, Valencia JH, Bustamante L, Harris KJ 2024. Systematic revision of the Eyelash Palm-Pitviper Bothriechis schlegelii (Serpentes, Viperidae), with the description of five new species and revalidation of three. Evolutionary Systematics 8(1): 15-64",
+      "url": "https://doi.org/10.3897/evolsyst.8.114527"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

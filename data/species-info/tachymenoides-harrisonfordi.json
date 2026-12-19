@@ -1,0 +1,52 @@
+{
+  "id": "tachymenoides-harrisonfordi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Lehr et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Junin).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Lehr et al. (2023): “A new species of Tachymenoides (Serpentes: Dipsadidae: Tachymenini) from the puna of the Otishi National Park in Peru” Salamandra 59 (3): 199–206.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *harrisonfordi* honours Harrison Ford, actor and conservationist, in recognition of his work for Conservation International and his voice for nature (e.g., “Nature is speaking – Harrison Ford is The Ocean”).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tachymenoides harrisonfordi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tachymenoides&species=harrisonfordi"
+    },
+    "desc": {
+      "title": "Lehr, Edgar; Juan C. Cusi, Maura I. Fernandez, Ricardo J. Vera & Alessandro Catenazzi 2023. A new species of Tachymenoides (Serpentes: Dipsadidae: Tachymenini) from the puna of the Otishi National Park in Peru. Salamandra 59 (3): 199–206",
+      "url": "https://www.salamandra-journal.com/index.php/home/contents/2023-vol-59/2121-lehr-e-j-c-cusi-m-i-fernandez-r-j-vera-a-catenazzi/"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "elaphe-druzei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Jablonski et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Israel (Israeli controlled Golan Heights), Lebanon, Syria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Majdal Shams, Hermon, Israeli controlled Golan Heights (33.27° N, 35.77° E; 1100 m elevation). Collected by Yaakov Pessah.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Elaphe druzei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elaphe&species=druzei"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

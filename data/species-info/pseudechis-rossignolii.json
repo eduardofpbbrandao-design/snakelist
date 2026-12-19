@@ -1,0 +1,75 @@
+{
+  "id": "pseudechis-rossignolii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hoser, 2000)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southern Papua New Guinea, Indoneisa (Irian Jaya).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hoser (2000): “A New Species of Snake (Serpentes: Elapidae) from Irian Jaya” Litteratura Serpentium 20 (6):178-186.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hoser, 2000) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *rossignolii* honours Fred Rossignoli of Ringwood, Victoria, as tribute to his work involving Australian reptiles, in particular through his educational lectures at schools and other educational institutions.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Pailsus rossignolii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudechis rossignolii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudechis&species=rossignolii"
+    },
+    "desc": {
+      "title": "Hoser, Raymond 2000. A New Species of Snake (Serpentes: Elapidae) from Irian Jaya. Litteratura Serpentium 20 (6):178-186",
+      "url": "http://www.smuggled.com/pap1.htm"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

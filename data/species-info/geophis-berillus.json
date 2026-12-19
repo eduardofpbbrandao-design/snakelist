@@ -1,0 +1,59 @@
+{
+  "id": "geophis-berillus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Barragán-Reséndiz et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (México).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Barragán-Reséndiz et al. (2022): “A New Species of Snake of the Geophis sieboldi Group (Squamata: Dipsadidae) from Estado de México, Mexico” Herpetologica 78 (4): 268-276.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Rancho el Pinalito, municipality of Valle de Bravo, Estado de México, Mexico (19.09238N, 100.080288W; datum WGS84 in all cases), 2,328-m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis berillus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=berillus"
+    },
+    "desc": {
+      "title": "Barragán-Reséndiz, Lesly Montserrat, Pavón-Vázquez, Carlos J., Cervantes-Burgos, Romina Itzel, Trujano-Ortega, Marysol, Canseco-Márquez, Luis, et al. 2022. A New Species of Snake of the Geophis sieboldi Group (Squamata: Dipsadidae) from Estado de México, Mexico. Herpetologica 78 (4): 268-276",
+      "url": "https://doi.org/10.1655/Herpetologica-D-22-00011"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

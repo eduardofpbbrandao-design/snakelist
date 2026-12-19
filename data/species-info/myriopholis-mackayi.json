@@ -1,0 +1,67 @@
+{
+  "id": "myriopholis-mackayi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Malonza, 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Kenya.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Malonza (2023): “A new species of threadsnake in the genus Myriopholis (Squamata: Scolecophidia: Leptotyplophidae) from southeastern Kenya,” African Journal of Herpetology.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Kyulu Railway Station (the old one-meter gauge railway), Tsavo East National Park, Makueni County, Kenya (2.92838°S, 38.40811°E, elevation 565 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *mackayi* honours Alex Duff-MacKay, the first curator of the Section of Herpetology, National Museums of Kenya, and collector of the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a total length of 160 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Myriopholis mackayi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Myriopholis&species=mackayi"
+    },
+    "desc": {
+      "title": "Malonza, Patrick K. 2023. A new species of threadsnake in the genus Myriopholis (Squamata: Scolecophidia: Leptotyplophidae) from southeastern Kenya,. African Journal of Herpetology",
+      "url": "http://dx.doi.org/10.1080/21564574.2023.2227189"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "naming",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "dinodon-poyarkovi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen & Vogel, 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Quang Binh).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Phong Nha-Ke Bang National Park, Minh Hoa District, Quang Binh Province, Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *poyarkovi* honours Nikolay A. Poyarkov, an Assistant Professor at the lomonosov Moscow State university (Moscow, russia), in recognition of his contribution to the herpetology, especially on the Indo-Burma region including Vietnam.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 817 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 10–15 ventrals; 83–92 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycodon poyarkovi*",
+      "*Lycodon paucifasciatus*",
+      "*Dinodon rosozonatum*",
+      "*Lycodon cf*",
+      "*Dinodon rufozonatum*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dinodon poyarkovi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dinodon&species=poyarkovi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

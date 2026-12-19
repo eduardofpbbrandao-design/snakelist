@@ -1,0 +1,69 @@
+{
+  "id": "pareas-guanyinshanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2024): “Description of a New Species of the Pareas hamptoni Complex from Yunnan, China, with Confirmation of P” hamptoni Sensu Stricto in China (Squamata, Pareidae). Animals 14: 421.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Guanyinshan Provincial Nature Reserve, Shuijingwan Village, Ganiang Township, Yuanyang County, Honghe Prefecture, Yunnan Province, China (23°3′5′′ N, 102°51′54′′ E; 1750 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *guanyinshanensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15 rows; 189–192 ventrals; 72–89 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas guanyinshanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=guanyinshanensis"
+    },
+    "desc": {
+      "title": "Liu, S.; Mo, M.; Li, M.; Li, B.; Luo, X.; Rao, D.; Li, S. 2024. Description of a New Species of the Pareas hamptoni Complex from Yunnan, China, with Confirmation of P. hamptoni Sensu Stricto in China (Squamata, Pareidae). Animals 14: 421",
+      "url": "https://doi.org/10.3390/ani14030421"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

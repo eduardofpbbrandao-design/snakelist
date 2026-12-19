@@ -1,0 +1,61 @@
+{
+  "id": "dendrelaphis-thasuni",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Atthanagoda et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka (Maragala mountain).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Atthanagoda et al. (2025): “A new species of Dendrelaphis Boulenger, 1890 (Reptilia: Colubridae) from an isolated misty mountain in the South Eastern dry part of Sri Lanka” Amphibian & Reptile Conservation 19(1): 28–47 (e340).",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *thasuni* honours Amarasinghe Achchige Thasun Amarasinghe, Indonesian herpetologist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "dendrelaphis-caudolineolatus",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "sources": {
+    "rdb": {
+      "title": "Dendrelaphis thasuni",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendrelaphis&species=thasuni"
+    },
+    "desc": {
+      "title": "Atthanagoda A, de Silva A, Vogel G, Udayanga S, Bandara C, Madawala M, Grismer L, Karunarathna S. 2025. A new species of Dendrelaphis Boulenger, 1890 (Reptilia: Colubridae) from an isolated misty mountain in the South Eastern dry part of Sri Lanka. Amphibian & Reptile Conservation 19(1): 28–47 (e340)"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "similar"
+  ]
+}

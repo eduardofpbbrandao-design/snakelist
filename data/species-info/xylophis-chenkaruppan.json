@@ -1,0 +1,69 @@
+{
+  "id": "xylophis-chenkaruppan",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Narayanan et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Narayanan et al. (2025): “Hidden in the Sky Islands: A new species of Xylophis Beddome, 1878 (Serpentes: Pareidae: Xylophiinae) from montane habitats of Wayanad in the Western Ghats of India” Zootaxa 5666 (4): 509–528.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Vellarimala Hills, Wayanad district, Kerala, India (11.4677°N, 76.1463°E; 1409 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *chenkaruppan* comes from two words from Malayalam language, “Chem” = red and “Karupp” = black, in reference to the red and black dorsal coloration of the new species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 13 scale rows at midbody; 126–131 ventrals; 23–38 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Xylophis chenkaruppan",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Xylophis&species=chenkaruppan"
+    },
+    "desc": {
+      "title": "Narayanan, S., Das, S., Ghosh, A., Palot, M.J., Umesh, P., Gower, D.J. & Deepak, V. 2025. Hidden in the Sky Islands: A new species of Xylophis Beddome, 1878 (Serpentes: Pareidae: Xylophiinae) from montane habitats of Wayanad in the Western Ghats of India. Zootaxa 5666 (4): 509–528",
+      "url": "https://doi.org/10.11646/zootaxa.5666.4.3&lt;br /&gt;"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

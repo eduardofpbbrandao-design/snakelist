@@ -1,0 +1,88 @@
+{
+  "id": "herpetoreas-davidi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (Rakhine), India (Arunachal Pradesh, Mizoram).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2024): “Taxonomic reassessment of the Herpetoreas xenura (Wall, 1907)(Squamata: Serpentes: Natricidae) from Myanmar with description of a new species” European Journal of Taxonomy, 932, 158-203.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from MYANMAR, Daung Stream, within Rakhine Yoma Elephant Sanctuary, Gwa Township, Rakhine State; 17.5844166667° N, 94.6812777778° E, WGS 84; ca 120 m a.s.l.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *davidi* honours Patrick David (MNHN, Paris, France), French reptile taxonomist.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 552 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 151–156 ventrals; 97–100 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amphiesma xenura*",
+      "*Herpetoreas xenura*",
+      "*Herpetoreas sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Herpetoreas davidi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Herpetoreas&species=davidi"
+    },
+    "desc": {
+      "title": "Nguyen T.V., Lalremsanga H.T., Biakzuala L. & Vogel G. 2024. Taxonomic reassessment of the Herpetoreas xenura (Wall, 1907)(Squamata: Serpentes: Natricidae) from Myanmar with description of a new species. European Journal of Taxonomy, 932, 158-203",
+      "url": "https://doi.org/10.5852/ejt.2024.932.2519"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

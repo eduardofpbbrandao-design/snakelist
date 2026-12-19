@@ -1,0 +1,60 @@
+{
+  "id": "ramphotyphlops-erebus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kraus, 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Papua New Guinea (Milne Bay Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kraus (2023): “A new species of Ramphotyphlops Fitzinger, 1843 (Squamata: Typhlopidae) in the R” flaviventer Group from Woodlark Island, Papua New Guinea. JAD 2023; 5 (2):63-71.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from collected by mine workers and given to F. Kraus at Bomagai Camp, 9.1192° S, 152.7515° E, 91 m a.s.l, Woodlark Island, Milne Bay Province, Papua New Guinea.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *erebus* comes from the Latinized name of the Greek primeval god of darkness; it is a noun in apposition.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ramphotyphlops erebus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ramphotyphlops&species=erebus"
+    },
+    "desc": {
+      "title": "Kraus F. 2023. A new species of Ramphotyphlops Fitzinger, 1843 (Squamata: Typhlopidae) in the R. flaviventer Group from Woodlark Island, Papua New Guinea. JAD 2023; 5 (2):63-71",
+      "url": "https://www.researchgate.net/publication/375330004"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

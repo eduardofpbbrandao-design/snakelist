@@ -1,0 +1,68 @@
+{
+  "id": "achalinus-dabieshanensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Zhang et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Anhui).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Zhang et al. (2023): “A New Species of the Genus Achalinus (Squamata: Xenodermidae) from the Dabie Mountains, Anhui, China” Animals 13 (4): 708.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Fuziling Provincial Reserve in the Dabie Mountains (30°57′47.88′′ N, 116°04′37.20′′ E; 1361 m a.s.l.), Huoshan County, Luan City, Anhui Province, China.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 23 rows; 141–155 ventrals; 45–55 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus dabieshanensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=dabieshanensis"
+    },
+    "desc": {
+      "title": "Zhang, C., Liu, K., Huang, R., Hu, T., Yu, L., Sun, R.,... & Zhang, B. 2023. A New Species of the Genus Achalinus (Squamata: Xenodermidae) from the Dabie Mountains, Anhui, China. Animals 13 (4): 708",
+      "url": "https://doi.org/10.3390/ani13040708"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

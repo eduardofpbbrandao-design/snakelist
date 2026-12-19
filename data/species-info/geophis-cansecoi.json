@@ -1,0 +1,61 @@
+{
+  "id": "geophis-cansecoi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Grünwald et al., 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Veracruz: northern slopes of the Sierra de Misantla,between the cities of Misantla and Xalapa).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Grünwald et al. (2021): “A new species of Geophis (Dipsadidae) from Veracruz, Mexico, with comments on the validity of related taxa” Amphibian & Reptile Conservation 15(2): 289–310 (e294).",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from 0.9 km south of Los Capulines, on Misantla-Chiconquiaco Hwy, Municipio de Yecuatla, (19.811724°, -96.824587°, datum WGS84, 1,590 m asl), Veracruz, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 134–142 ventrals in females; 28–35 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Geophis cansecoi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Geophis&species=cansecoi"
+    },
+    "desc": {
+      "title": "Grünwald CI, Ahumada-Carrillo IT, Grünwald AJ, Montaño-Ruvalcaba CE, García-Vázquez UO. 2021. A new species of Geophis (Dipsadidae) from Veracruz, Mexico, with comments on the validity of related taxa. Amphibian & Reptile Conservation 15(2): 289–310 (e294)",
+      "url": "http://amphibian-reptile-conservation.org/pdfs/Volume/Vol_15_no_2/ARC_15_2_[Taxonomy_Section]_289-310_e294.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

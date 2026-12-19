@@ -61,6 +61,11 @@
       "title": "Atractus gaigeae",
       "publisher": "The Reptile Database",
       "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=gaigeae"
+    },
+    "wp": {
+      "title": "Atractus gaigeae",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atractus_gaigeae"
     }
   },
   "ready": false,

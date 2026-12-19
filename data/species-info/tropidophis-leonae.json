@@ -1,0 +1,67 @@
+{
+  "id": "tropidophis-leonae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Landestoy, 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southwestern Dominican Republic (Barahona Peninsula).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Landestoy (2023): “A remarkable new snake of the genus Tropidophis (Squamata: Tropidophiidae) from southern Hispaniola” Novitates Caribaea, (21): 1-17.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from limestone foothills of Loma Las Trincheras, Paso Sena, 4 km N of Pedernales, Pedernales Province.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a female.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *leonae* honours Dominican biologist and friend of the author, Yolanda (a.k.a “Yoli”) M. León, a tireless advocate of conservation efforts in the Dominican Republic and whose support also contributed to Landestoy’s work.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tropidophis leonae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidophis&species=leonae"
+    },
+    "desc": {
+      "title": "Landestoy, M. A. 2023. A remarkable new snake of the genus Tropidophis (Squamata: Tropidophiidae) from southern Hispaniola. Novitates Caribaea, (21): 1-17",
+      "url": "https://doi.org/10.33800/nc.vi21.323"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

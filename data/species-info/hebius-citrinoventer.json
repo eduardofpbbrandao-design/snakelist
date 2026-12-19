@@ -1,0 +1,76 @@
+{
+  "id": "hebius-citrinoventer",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Xu et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Xu et al. (2024): “A new species of the genus Hebius (Squamata, Natricidae) from Yunnan, China” ZooKeys 1206: 255-274.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tongbiguan Town, Yingjiang County, Dehong Dai and Jingpo Autonomous Prefecture, Yunnan Province, China (24°36′30.60′′N, 97°39′27.00′′E, 1300 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult female.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *citrinoventer* comes from Latin “citrinus” (yellowish-orange or orange) and Latin “venter” (the belly or underside), based on the pale orange venter of the new species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–17–17 rows; 146–151 ventrals; 113 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius citrinoventer",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=citrinoventer"
+    },
+    "desc": {
+      "title": "Xu Y-H, Yang D-C, Gong Y-A, Ouyang K-C, Weng S-Y, Deng J-D, Huang S, Peng L-F 2024. A new species of the genus Hebius (Squamata, Natricidae) from Yunnan, China. ZooKeys 1206: 255-274",
+      "url": "https://doi.org/10.3897/zookeys.1206.123841"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

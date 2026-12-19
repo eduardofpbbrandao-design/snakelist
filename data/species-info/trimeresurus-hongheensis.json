@@ -1,0 +1,86 @@
+{
+  "id": "trimeresurus-hongheensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liang et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liang et al. (2025): “Integrative taxonomy identifies a new species of Trimeresurus Lacépède, (Reptilia: Serpentes: Viperidae) from Yunnan Province, China” Zoological Research: Diversity and Conservation.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mingjiu Town, Mengzi City, Honghe Hani and Yi Autonomous Prefecture, Yunnan Province, China (103.646°N, 23.431°E; elevation 1735 m a.s.l).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *hongheensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 19 or 21 scale rows at midbody; 150–165 ventrals in males; 61–76 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Viridovipera gumprechti*",
+      "*Trimeresurus gumprechti*",
+      "*Trimeresurus (Viridovipera) gumprechti*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus hongheensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=hongheensis"
+    },
+    "desc": {
+      "title": "Liang, Yating; Li Ding, Xin Wang, Gernot Vogel, Shengchao Shi, Xiong Gong, Zhengjun Wu, Zening Chen 2025. Integrative taxonomy identifies a new species of Trimeresurus Lacépède, (Reptilia: Serpentes: Viperidae) from Yunnan Province, China. Zoological Research: Diversity and Conservation",
+      "url": "http://dx.doi.org/10.57760/sciencedb.zrdc.00042"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

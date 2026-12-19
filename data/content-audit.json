@@ -1,5 +1,5 @@
 {
- "broad": 1214,
+ "broad": 1141,
  "funfacts_dupes_dropped": 9,
  "length_label: Average adult length": 3,
  "length_label: Average and maximum length": 10,
@@ -8,12 +8,12 @@
  "length_label: Typical adult length": 47,
  "length_label: Typical and maximum length": 59,
  "living_pages": 4290,
- "narrow": 2461,
- "no_verified_diet": 4150,
+ "narrow": 2121,
+ "no_verified_diet": 4095,
  "no_verified_length": 4140,
  "no_verified_reproduction": 4087,
- "noindex_thin_pages": 2420,
- "published_range_wider": 23,
+ "noindex_thin_pages": 1897,
+ "published_range_wider": 128,
  "recognise_dupes_dropped": 183,
  "size_class_estimate_genus": 3982,
  "size_class_estimate_model": 75,
@@ -22,6 +22,6 @@
  "venom: Mildly venomous": 550,
  "venom: Not venomous": 2804,
  "venom: Venomous": 936,
- "with_account": 216,
- "without_account": 4074
+ "with_account": 2476,
+ "without_account": 1814
 }

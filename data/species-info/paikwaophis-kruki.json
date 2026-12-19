@@ -1,0 +1,51 @@
+{
+  "id": "paikwaophis-kruki",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kok & Means, 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Guyana.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kok & Means (2023): “Hiding in the mists: molecular phylogenetic position and description of a new genus and species of snake (Dipsadidae: Xenodontinae) from the remote cloud forest of the Lost World” Zoological Journal of the Linnean Society, zlad082.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from ‘Sloth Camp’, which is located on a broad ridge running downhill along the west fork of the Paikwa River from the bottom of the talus slope below the vertical cliff wall of Wei-Assipu-tepui.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Paikwaophis kruki",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Paikwaophis&species=kruki"
+    },
+    "desc": {
+      "title": "Kok, P. J., & Means, D. B. 2023. Hiding in the mists: molecular phylogenetic position and description of a new genus and species of snake (Dipsadidae: Xenodontinae) from the remote cloud forest of the Lost World. Zoological Journal of the Linnean Society, zlad082",
+      "url": "https://doi.org/10.1093/zoolinnean/zlad082"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "tantilla-carolina",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Palacios-Aguilar et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Guerrero).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "label": "How often it is found",
+        "text": "Apparently only known from the holotype.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Palacios-Aguilar et al. (2022): “Out of the Past: A new species of Tantilla of the calamarina group (Squamata: Colubridae) from southeastern coastal Guerrero, Mexico, with comments on relationships within members of the group” Amphibian & Reptile Conservation, 16(2): 120-132.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tezonapan (= Tecoanapa), north of Ayutla, Guerrero, Mexico.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *carolina* comes from the Hungarian Freedom Fighter Karolina Laszló, in recognition of her dedication to the maintenance of human rights for all peoples in the face of totalitarianism, beginning with the Hungarian Revolution in 1956.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla carolina",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=carolina"
+    },
+    "desc": {
+      "title": "Palacios-Aguilar, R., Fucsko, L. A., Jiménez-Arcos, V. H., Wilson, L. D., & Mata-Silva, V. 2022. Out of the Past: A new species of Tantilla of the calamarina group (Squamata: Colubridae) from southeastern coastal Guerrero, Mexico, with comments on relationships within members of the group. Amphibian & Reptile Conservation, 16(2): 120-132",
+      "url": "https://www.researchgate.net/profile/Ricardo-Palacios-Aguilar/publication/365358495_Out_of_the_Past_A_new_species_of_Tantilla_of_the_calamarina_group_Squamata_Colubridae_from_southeastern_coastal_Guerrero_Mexico_with_comments_on_relationships_among_m"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "conservation",
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

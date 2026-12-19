@@ -1,0 +1,61 @@
+{
+  "id": "pareas-melanops",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2025): “A new species of Pareas (Squamata: Pareidae) from southwestern Yunnan, China” Zoologia (Curitiba), 42, e24068.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *melanops* comes from Greek “melanos” for “black” and “ops” for “eye”, and is given in reference to the conspicuous uniform black iris coloration of the new species.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 172–176 ventrals; 68–77 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas melanops",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=melanops"
+    },
+    "desc": {
+      "title": "Liu, S., Li, Z., Yang, T., & Rao, D. 2025. A new species of Pareas (Squamata: Pareidae) from southwestern Yunnan, China. Zoologia (Curitiba), 42, e24068",
+      "url": "https://doi.org/10.1590/S1984-4689.v42.e24068"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

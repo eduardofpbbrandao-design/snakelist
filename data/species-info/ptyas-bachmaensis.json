@@ -1,0 +1,69 @@
+{
+  "id": "ptyas-bachmaensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Thua Thien-Hue, Kon Tum).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2024): “A new species of green rat snake (Squamata: Colubridae: Ptyas) from Vietnam” Zoological Research: Diversity and Conservation.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Bach Ma Mountain, Bach Ma National Park, Phu Loc District, Thua Thien-Hue Province, Vietnam; coordinates N16°11′40′′, E107°51′40′′; elevation 1330 m above sea level (a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *bachmaensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 14 scale rows at midbody; 194–199 ventrals; 132–138 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ptyas bachmaensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ptyas&species=bachmaensis"
+    },
+    "desc": {
+      "title": "Nguyen, S. N., Vo, B. D., Orlov, N. L., Phan, K. D., Van Le, M., Nguyen, L. T.,... & Che, J. 2024. A new species of green rat snake (Squamata: Colubridae: Ptyas) from Vietnam. Zoological Research: Diversity and Conservation",
+      "url": "http://dx.doi.org/10.24272/j.issn.2097-3772.2024.013"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

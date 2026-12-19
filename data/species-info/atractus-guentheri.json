@@ -68,6 +68,11 @@
       "title": "Atractus guentheri",
       "publisher": "The Reptile Database",
       "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=guentheri"
+    },
+    "wp": {
+      "title": "Atractus guentheri",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atractus_guentheri"
     }
   },
   "ready": true,

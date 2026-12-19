@@ -1,0 +1,68 @@
+{
+  "id": "lytorhynchus-gaddi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nikolsky, 1907",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Saudi Arabia, Oman, Yemen, Iraq, southwestern Iran.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dizful, Iran.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 173–195 ventrals; 33–47 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lytorhynchus diadema mesopotamicus*",
+      "*Lytorhynchus diadema arabicus*",
+      "*Lytorhynchus diadema gaddi*",
+      "*Lytorhynchus diadema*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lytorhynchus gaddi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lytorhynchus&species=gaddi"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

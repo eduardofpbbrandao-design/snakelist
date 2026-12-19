@@ -1,0 +1,60 @@
+{
+  "id": "letheobia-wrayi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Malonza, 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Southeastern Kenya (Taita Hills).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Malonza (2024): “A new species of gracile blind snake in the genus Letheobia (Squamata: Scolecophidia: Typhlopidae) from Sagalla Hill, south-eastern Kenya” African Journal of Herpetology, 1-8.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lata Dam, Sagalla Hill, Taita Hills in Taita-Taveta County, south-eastern Kenya (3.4995° S; 38.5736°E, 1064 m elevation).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *wrayi* honours Joseph Wray, a missionary of the Church Society of England (Church of England) who arrived on Sagalla Hill in 1883 and built one of the first churches in Kenya.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Letheobia wrayi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Letheobia&species=wrayi"
+    },
+    "desc": {
+      "title": "Malonza, P. K. 2024. A new species of gracile blind snake in the genus Letheobia (Squamata: Scolecophidia: Typhlopidae) from Sagalla Hill, south-eastern Kenya. African Journal of Herpetology, 1-8",
+      "url": "https://doi.org/10.1080/21564574.2023.2279710"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

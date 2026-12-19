@@ -1,0 +1,71 @@
+{
+  "id": "uropeltis-caudomaculata",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gower et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Tamil Nadu, Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gower et al. (2024): “A new species of Uropeltis Cuvier, 1829 (Serpentes: Uropeltidae) from the eastern escarpment of the southern Western Ghats, India” Zootaxa 5477(3): 333-357.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *caudomaculata* honours the lateral yellow spot on each side of the base of the tail (in specimens from Meghamalai), rather than a stripe as occurs in many congeners, including, typically, its closest known relative, U. pulneyensis.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 200 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Uropeltis dindigalensis*",
+      "*Uropeltis cf*",
+      "*Uropeltis pulneyensis*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Uropeltis caudomaculata",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Uropeltis&species=caudomaculata"
+    },
+    "desc": {
+      "title": "GOWER, D. J., DAS, S., DEEPAK, V., GERARD, J. D., & NARAYANAN, S. 2024. A new species of Uropeltis Cuvier, 1829 (Serpentes: Uropeltidae) from the eastern escarpment of the southern Western Ghats, India. Zootaxa 5477(3): 333-357",
+      "url": "http://dx.doi.org/10.11646/ZOOTAXA.5477.3.4"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

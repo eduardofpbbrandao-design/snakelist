@@ -1,0 +1,85 @@
+{
+  "id": "trimeresurus-nujiang",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liang et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liang et al. (2025): “A new species of the genus Trimeresurus Lacépède, 1804 (Reptilia, Squamata, Viperidae) from Southwestern China” Zoosystematics and Evolution 101(4): 1653-1668.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Cikai Town, Gongshan County, Nujiang Lisu Autonomous Prefecture, Yunnan Province, China (27°46'1.32\"N, 98°40'50.78\"E; altitude ca. 1537 m a.s.l).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nujiang* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 804 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 164–173 ventrals in males; 59–68 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus nujiang",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=nujiang"
+    },
+    "desc": {
+      "title": "Liang Y-T, Ding L, Vogel G, Chen Z-N, Wu Z-J 2025. A new species of the genus Trimeresurus Lacépède, 1804 (Reptilia, Squamata, Viperidae) from Southwestern China. Zoosystematics and Evolution 101(4): 1653-1668",
+      "url": "https://doi.org/10.3897/zse.101.162424"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

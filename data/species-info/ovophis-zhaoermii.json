@@ -1,0 +1,77 @@
+{
+  "id": "ovophis-zhaoermii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2025): “A new species of the genus Ovophis Burger in Hoge & Romano-Hoge, 1981 (Serpentes, Viperidae) from southern Yunnan, China” ZooKeys 1230: 287-302.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Yuanyang Guanyinshan Provincial Nature Reserve, Yuanyang County, Honghe Hani and Yi Autonomous Prefecture, Yunnan Province, China (23°1'43\"N, 102°56'11\"E; 2400 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *zhaoermii* comes from renowned Chinese herpetologist, Prof.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 22–21–17 rows; 146–148 ventrals; 57–64 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Ovophis zhaomermii*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ovophis zhaoermii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ovophis&species=zhaoermii"
+    },
+    "desc": {
+      "title": "Liu S, Hou M, Mo M, Li M, Li B, Luo X, Rao D, Li S 2025. A new species of the genus Ovophis Burger in Hoge & Romano-Hoge, 1981 (Serpentes, Viperidae) from southern Yunnan, China. ZooKeys 1230: 287-302",
+      "url": "https://doi.org/10.3897/zookeys.1230.142967"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

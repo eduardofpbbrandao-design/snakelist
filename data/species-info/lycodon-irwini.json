@@ -1,0 +1,87 @@
+{
+  "id": "lycodon-irwini",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Naveen et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Great Nicobar Island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Naveen et al. (2025): “A ‘Crikey’new snake: An insular Lycodon Fitzinger, 1826 (Squamata, Colubridae) from the Nicobar Archipelago, India” Evolutionary Systematics, 9, 221-228.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near Gandhi Nagar, Great Nicobar Island (6.810923°N, 93.878795°E; 140 m asl).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *irwini* honours Stephen Robert Irwin (22 February 1962–1964 September 2006), the renowned Australian zookeeper, conservationist, television personality, and wildlife educator.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 1197 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 223–238 ventrals; 78–94 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycodon subcinctus*",
+      "*Lycodon cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Lycodon irwini",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=irwini"
+    },
+    "desc": {
+      "title": "Naveen, R. S., Mirza, Z. A., Choure, G., & Chandramouli, S. R. 2025. A ‘Crikey’new snake: An insular Lycodon Fitzinger, 1826 (Squamata, Colubridae) from the Nicobar Archipelago, India. Evolutionary Systematics, 9, 221-228",
+      "url": "http://dx.doi.org/10.3897/evolsyst.9.170645"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "chironius-dracomaris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Sudré et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Ceará).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Sudré et al. (2024): “Revision of the Chironius bicarinatus complex (Serpentes: Colubridae): Redefined species boundaries and description of a new species” Vertebrate Zoology 74: 85-120.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Horto Florestal (4°13′23.9′′S, 38°55′28.1′′W; ~800 m a.s.l.), Granja neighborhood, municipality of Pacoti, state of Ceará, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 154–162 ventrals in females; 124–135 subcaudals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Chironius carinatus carinatus*",
+      "*Chironius bicarinatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chironius dracomaris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chironius&species=dracomaris"
+    },
+    "desc": {
+      "title": "Sudré V, Andrade-Junior A, Folly M, Azevedo JAR, Ávila RW, Curcio FF, Nunes PMS, Passos P 2024. Revision of the Chironius bicarinatus complex (Serpentes: Colubridae): Redefined species boundaries and description of a new species. Vertebrate Zoology 74: 85-120",
+      "url": "https://doi.org/10.3897/vz.74.e106238"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

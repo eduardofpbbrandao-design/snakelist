@@ -1,0 +1,60 @@
+{
+  "id": "rhinophis-siruvaniensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Cyriac et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Kerala).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Cyriac et al. (2025): “A new species of Rhinophis Hemprich, 1820 (Squamata, Uropeltidae) from Siruvani Hills, Western Ghats, India” Evolutionary Systematics 9(2): 191-201.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from India, Kerala, Palakkad District, Attappadi, Jellipara; 11.056783°N, 76.607611°E; 781 m a.s.l.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *siruvaniensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis siruvaniensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=siruvaniensis"
+    },
+    "desc": {
+      "title": "Cyriac VP, Umesh PK, Achyuthan NS, Kulkarni V, Ganesh SR 2025. A new species of Rhinophis Hemprich, 1820 (Squamata, Uropeltidae) from Siruvani Hills, Western Ghats, India. Evolutionary Systematics 9(2): 191-201",
+      "url": "https://doi.org/10.3897/evolsyst.9.150536"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

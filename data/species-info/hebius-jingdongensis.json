@@ -1,0 +1,77 @@
+{
+  "id": "hebius-jingdongensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ma et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Ma et al. (2023): “A New Species of the Genus Hebius Thompson, 1913 (Serpentes: Natricidae) from Yunnan, China” Asian Herpetol Res, 2023, 14(3): 212–226.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mt. Ailao Ecological Station (101.01 °E, 24.52 °N, ca 2400 m a.s.l.) located at Jingdong in Yunnan, China.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *jingdongensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 163–166 ventrals; 71–74 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amphiesma octolineata*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius jingdongensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=jingdongensis"
+    },
+    "desc": {
+      "title": "Ma S., Shi S. C., Ayi B. D., Jiang J. P. 2023. A New Species of the Genus Hebius Thompson, 1913 (Serpentes: Natricidae) from Yunnan, China. Asian Herpetol Res, 2023, 14(3): 212–226",
+      "url": "https://doi.org/https://doi.org/10.3724/ahr.2095-0357.2023.0008"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

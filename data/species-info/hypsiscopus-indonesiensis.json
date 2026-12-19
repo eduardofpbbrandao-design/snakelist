@@ -1,0 +1,68 @@
+{
+  "id": "hypsiscopus-indonesiensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hamidy et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Indonesia (South Sulawesi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hamidy et al. (2023): “A NEW SPECIES OF WATER SNAKE GENUS HYPSISCOPUS (SERPENTES: HOMALOPSIDAE) FROM SULAWESI, INDONESIA” TREUBIA 50(1): 21-38.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Lengkona Bay, Towuti Lake, South Sulawesi.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *indonesiensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Hypsiscopus sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hypsiscopus indonesiensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hypsiscopus&species=indonesiensis"
+    },
+    "desc": {
+      "title": "Hamidy, A., Zakky, Q., Fitriyana, N., & Endarwin, W. 2023. A NEW SPECIES OF WATER SNAKE GENUS HYPSISCOPUS (SERPENTES: HOMALOPSIDAE) FROM SULAWESI, INDONESIA. TREUBIA 50(1): 21-38",
+      "url": "http://dx.doi.org/10.14203/treubia.v50i1.4511"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

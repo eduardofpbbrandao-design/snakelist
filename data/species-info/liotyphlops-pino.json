@@ -1,0 +1,60 @@
+{
+  "id": "liotyphlops-pino",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Antúnez-Fonseca et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Honduras (Atlántida).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Antúnez-Fonseca et al. (2024): “A new species of the genus Liotyphlops Peters, 1881 (Serpentes: Anomalepididae) from the Caribbean coast of Honduras” Zootaxa 5543 (1): 97-110.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Pico Bonito National Park (15°42′15.96′′N, 86°55′08.82′′W; WGS84; 42 m above sea level), village of El Pino, municipality of El Porvenir, department of Atlántida, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pino* comes from the village of El Pino (= “The Pine”), located in the municipality of El Porvenir, department of Atlántida, Honduras.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Liotyphlops pino",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Liotyphlops&species=pino"
+    },
+    "desc": {
+      "title": "ANTÚNEZ-FONSECA, C. A., RAMOS-GALDAMEZ, J. O. S. U. E., SOLÍS, J. M., DIAZ-RICAURTE, J. C., & WILSON, L. D. 2024. A new species of the genus Liotyphlops Peters, 1881 (Serpentes: Anomalepididae) from the Caribbean coast of Honduras. Zootaxa 5543 (1): 97-110",
+      "url": "http://dx.doi.org/10.11646/ZOOTAXA.5543.1.5"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

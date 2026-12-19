@@ -1,0 +1,78 @@
+{
+  "id": "tantilla-selmae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Azevedo et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Santa Catarina).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Azevedo et al. (2024): “Integrated evidence sheds light on the taxonomy of the widespread Tantilla melanocephala species complex (Serpentes: Colubridae) and indicates the existence of a new species from southern South America” Organisms Diversity & Evolution, 1-29.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from municipality of Lages (28° 15′ 45.8′′ S, 50° 26′ 05.0′′ W; approx. 1032 m above sea level), state of Santa Catarina, southern Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *selmae* honours Dr. Selma Maria de Almeida‐Santos for her invaluable contribution to the knowledge of reproductive biology of Brazilian snakes and lizards.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 128–150 ventrals in males; 42–58 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Tantilla cf*",
+      "*Tantilla aff*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla selmae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=selmae"
+    },
+    "desc": {
+      "title": "Azevedo, W. S. dos; Franco, F. L., Menezes, L., Kunz, T. S. & Grazziotin, F. G. 2024. Integrated evidence sheds light on the taxonomy of the widespread Tantilla melanocephala species complex (Serpentes: Colubridae) and indicates the existence of a new species from southern South America. Organisms Diversity & Evolution, 1-29",
+      "url": "https://doi.org/10.1007/s13127-023-00636-5"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "tachymenoides-goodallae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Lehr et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Peru (Pasco).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Lehr et al. (2025): “A New Species of Tachymenoides (Serpentes: Dipsadidae: Tachymenini) from Peru with Comments on the Taxonomic Status of Galvarinus tarmensis (Walker, 1945)” Taxonomy, 5(2): 18.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from mountain ridge close to the radio tower at Chacos (10°39′05.7′′ S, 75°17′39.3′′ W; WGS84) in the buffer zone of the Yanachaga Chemill.n National Park, 2836 m a.s.l, Distrito Oxapampa, Provincia Oxapampa, Pasco, Peru.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a male.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *goodallae* comes from ethologist and conservationist Dr. Jane Goodall for her scientific accomplishments and worldwide conservation activism.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Galvarinus tarmensis*",
+      "*Thamnodynastes sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tachymenoides goodallae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tachymenoides&species=goodallae"
+    },
+    "desc": {
+      "title": "Lehr, E., Lundberg, M., Cusi, J. C., Sites, J. W., Jr., Torres, C., & Aguilar-Puntriano, C. 2025. A New Species of Tachymenoides (Serpentes: Dipsadidae: Tachymenini) from Peru with Comments on the Taxonomic Status of Galvarinus tarmensis (Walker, 1945). Taxonomy, 5(2): 18",
+      "url": "https://doi.org/10.3390/taxonomy5020018"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

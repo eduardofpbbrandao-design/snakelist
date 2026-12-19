@@ -1,0 +1,89 @@
+{
+  "id": "micrurus-anibal",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nascimento et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Rio de Janeiro, Paraná).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nascimento et al. (2024): “Integrative taxonomy of Micrurus ibiboboca (Merrem, 1820)(Serpentes, Elapidae) reveals three new species of coral snake” Systematics and Biodiversity, 22(1): 2315958.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Iguaba Grande municipality (22° 51'00.7\"S, 42° 11'35.3\"W), state of Rio de Janeiro, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *anibal* honours Anibal Rafael Melgarejo Gimenez, a Uruguayan herpetologist and toxicologist based in Brazil, who contributed to the studies of Brazilian snakes, including coral snakes.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 210–228 ventrals in males; 20–25 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "micrurus-ibiboboca",
+      "text": "named as a similar species in The Reptile Database's notes on this snake.",
+      "src": [
+        "rdb"
+      ]
+    }
+  ],
+  "synonyms": {
+    "names": [
+      "*Micrurus helleri*",
+      "*Micrurus ibiboboca*",
+      "*Micrurus lemniscatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Micrurus anibal",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=anibal"
+    },
+    "desc": {
+      "title": "Nascimento, L. R., Graboski, R., Silva JR, N. J., & Prudente, A. L. 2024. Integrative taxonomy of Micrurus ibiboboca (Merrem, 1820)(Serpentes, Elapidae) reveals three new species of coral snake. Systematics and Biodiversity, 22(1): 2315958",
+      "url": "https://doi.org/10.1080/14772000.2024.2315958"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "similar",
+    "type"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "indotyphlops-laca",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "O’Shea et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Timor-Leste.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "O’Shea et al. (2023): “Anteaters” under the airport: a slender new species of blindsnake, genus Indotyphlops, from Timor-Leste (Scolecophidia: Typhlopidae: Asiatyphlopinae)” Canadian Journal of Zoology. 101(6): 486-498.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from near the fuel depot at Nicolau Lobato International Airport, Dili Municipality, Timor-Leste (8.5485°S, 125.5204°E, elevation ca. 10 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *laca* honours Agivedo “Laca” Varela Ribeiro, a citizen of Timor-Leste and a native of Raça in Lautém, the country's easternmost municipality (on behalf of the Timorese members of the research team).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Indotyphlops laca",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=laca"
+    },
+    "desc": {
+      "title": "O’Shea, Mark; Van Wallach, Emma Hsiao, and Hinrich Kaiser. 2023. Anteaters” under the airport: a slender new species of blindsnake, genus Indotyphlops, from Timor-Leste (Scolecophidia: Typhlopidae: Asiatyphlopinae). Canadian Journal of Zoology. 101(6): 486-498",
+      "url": "https://doi.org/10.1139/cjz-2022-0097"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

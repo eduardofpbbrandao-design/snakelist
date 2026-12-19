@@ -1,0 +1,88 @@
+{
+  "id": "gonyosoma-iadinum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Poyarkov et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam, Laos.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Poyarkov et al. (2025): “A new species of the Gonyosoma prasinum species complex (Squamata: Serpentes: Colubridae) from Indochina” Zootaxa 5673 (3), 355–384.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Chu Yang Sin National Park in Bong Krang Commune, Lak District, Dak Lak Province, Vietnam (12.39328°N, 108.34684°E; altitude 1,200 m asl.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *iadinum* comes from the Latinised form of the classical Greek ἰαδίνως (iadinos), meaning “jade”.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 807 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 19 scale rows at midbody; 198–210 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Gonyosoma prasinum*",
+      "*Elaphe prasina*",
+      "*Rhynchophis prasinus*",
+      "*Gonyosoma cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Gonyosoma iadinum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gonyosoma&species=iadinum"
+    },
+    "desc": {
+      "title": "Poyarkov, N.A., Bragin, A.M., Idiiatullina, S.S., Tran, T.A., Le, D.X., David, P. & Nguyen, T.V. 2025. A new species of the Gonyosoma prasinum species complex (Squamata: Serpentes: Colubridae) from Indochina. Zootaxa 5673 (3), 355–384",
+      "url": "https://doi.org/10.11646/zootaxa.5673.3.2"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

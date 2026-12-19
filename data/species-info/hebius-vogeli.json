@@ -1,0 +1,79 @@
+{
+  "id": "hebius-vogeli",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Phu Tho), China (Guangxi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tam Dao Hill Station within Tam Dao National Park, Phu Tho Province, Vietnam, ca. 21.437° N, 105.638° E; altitude 600 m asl.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *vogeli* honours Dr. Gernot VOGEL (Heidelberg, Germany) in recognition of his outstanding contributions to the taxonomy of the genus Hebius and other Asian snake taxa.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 471 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 158–172 ventrals; 125–126 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Amphiesma optatum*",
+      "*Hebius optatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hebius vogeli",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hebius&species=vogeli"
+    },
+    "desc": {
+      "title": "NGUYEN, Tan Van; MaoLiang LI, JunJie HUANG, BuYing HAN, Duc Trong NGUYEN, Nikolay A. POYARKOV, Patrick DAVID and JinLong REN 2025. Taxonomic reassessment of Hebius optatus (Hu & Zhao, 1966) (Squamata: Natricidae), with the Description of a New Species from Vietnam and China Asian Herpetological Research",
+      "url": "https://doi.org/10.3724/ahr.2095-0357.2025.0026"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

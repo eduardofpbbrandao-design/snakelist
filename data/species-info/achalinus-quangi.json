@@ -1,0 +1,61 @@
+{
+  "id": "achalinus-quangi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Pham et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Son La).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Pham et al. (2023): “Achalinus quangi, a new odd-scaled snake species from Vietnam” Zootaxa 5270 (1): 48-66.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *quangi* honours Assoc.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 139–141 ventrals in males; 75–84 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Achalinus quangi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Achalinus&species=quangi"
+    },
+    "desc": {
+      "title": "PHAM, A. N. H. VAN; LE, M. D., NGO, H. T., ONG, A. V., ZIEGLER, T., & NGUYEN, T. Q. 2023. Achalinus quangi, a new odd-scaled snake species from Vietnam. Zootaxa 5270 (1): 48-66",
+      "url": "https://doi.org/10.11646/zootaxa.5270.1.2"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

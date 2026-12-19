@@ -1,0 +1,60 @@
+{
+  "id": "hologerrhum-dermali",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Brown et al., 2001",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Philippines (Panay).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Brown et al. (2001): “A new snake of the genus Hologerrhum Günther (Reptilia; Squamata; Colubridae) from Panay Island, Philippines” Asiatic Herpetological Research. 9:9-22.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *dermali* honours Ronal “Dermal” Crombie.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Hologerrhum dermali",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hologerrhum&species=dermali"
+    },
+    "desc": {
+      "title": "Brown, Rafe M., Alan E. Leviton, John W. Ferner and Rogelio V. Sison 2001. A new snake of the genus Hologerrhum Günther (Reptilia; Squamata; Colubridae) from Panay Island, Philippines. Asiatic Herpetological Research. 9:9-22",
+      "url": "http://biodiversitylibrary.org/bibliography/2804#/summary"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

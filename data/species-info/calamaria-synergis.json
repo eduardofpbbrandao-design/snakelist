@@ -1,0 +1,61 @@
+{
+  "id": "calamaria-synergis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Zhang et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Zhang et al. (2025): “A new species of the genus Calamaria H” Boie in F. Boie, 1827 (Squamata, Calamariidae) from Xishuangbanna, Yunnan Province, China. ZooKeys, 1253, 255-275.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mountain Jinuo, Jing-hong City, Xishuangbanna Dai Autonomous Prefecture, Yunnan Province, China (22.009245°N, 101.014120°E; elevation 1,050 m asl.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 161–166 ventrals; 20–23 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Calamaria synergis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calamaria&species=synergis"
+    },
+    "desc": {
+      "title": "Zhang, T., Xu, Y., Van Nguyen, T., Poyarkov, N. A., Vogel, G., Wang, X., & Huang, S. 2025. A new species of the genus Calamaria H. Boie in F. Boie, 1827 (Squamata, Calamariidae) from Xishuangbanna, Yunnan Province, China. ZooKeys, 1253, 255-275",
+      "url": "https://doi.org/10.3897/zookeys.1253.161412"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

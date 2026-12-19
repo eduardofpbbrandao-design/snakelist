@@ -1,0 +1,94 @@
+{
+  "id": "pseudechis-pailsei",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Hoser, 1998)",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Australia (northern Queensland).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "label": "Type specimen",
+        "text": "The holotype (the specimen the name is based on) is a female measuring 1071 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hoser (1998): “A new snake from Queensland, Australia (Serpentes: Elapidae)” Monitor 10 (1): 5-9; 31.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Hoser, 1998) show this.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from East Leichardt Dam, near Mount Isa, Queensland, Lat. 20° 47’, Long. 139° 47’, Australia.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pailsei* honours Victorian reptile breeder Roy Pails.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Pailsus pailsei*",
+      "*Pailsus pailsi*",
+      "*Pseudechis pailsi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pseudechis pailsei",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudechis&species=pailsei"
+    },
+    "desc": {
+      "title": "Hoser, Raymond 1998. A new snake from Queensland, Australia (Serpentes: Elapidae). Monitor 10 (1): 5-9; 31",
+      "url": "http://www.smuggled.com/pap1.htm"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "naming",
+    "size",
+    "type"
+  ]
+}

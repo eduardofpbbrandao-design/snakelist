@@ -1,0 +1,85 @@
+{
+  "id": "smithophis-leptofasciatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Muansanga et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Mizoram).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Muansanga et al. (2025): “A NEW SPECIES OF THE GENUS Smithophis GIRI, GOWER, DAS ET AL., 2019 (REPTILIA: SERPENTES: NATRICIDAE) FROM MIZORAM, NORTHEAST INDIA” Taprobanica 14 (2): 158-165.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Maubuang Village (23.485089°N, 92.703705°E; alt. 983 m a.s.l.), Aizawl District, Mizoram, India.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a sub-adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 329 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 195–201 ventrals; 67–78 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Smithophis bicolor*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Smithophis leptofasciatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Smithophis&species=leptofasciatus"
+    },
+    "desc": {
+      "title": "Muansanga, Lal; Jayaditya Purkayastha Vanlal Hruaia, Mathipi Vabeiryureilai, Lal Biakzuala, Ht Decemson, Hmar T. Lalremsanga & Sanath C. Bohra 2025. A NEW SPECIES OF THE GENUS Smithophis GIRI, GOWER, DAS ET AL., 2019 (REPTILIA: SERPENTES: NATRICIDAE) FROM MIZORAM, NORTHEAST INDIA. Taprobanica 14 (2): 158-165",
+      "url": "https://doi.org/10.47605/tapro.v14i2.367"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

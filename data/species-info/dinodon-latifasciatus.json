@@ -1,0 +1,86 @@
+{
+  "id": "dinodon-latifasciatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Nguyen et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (Sagaing), China (Xizang).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Nguyen et al. (2025): “A new species of wolf snake Lycodon Fitzinger, 1826 from China and Myanmar (Squamata: Colubridae), and new data on Lycodon gongshan Vogel & Luo, 2011” Zootaxa 5621(1): 1-51.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Laung Nguk Village, Lahe Township, Khandi District, Sagaing region, Myanmar (26.159833°N, 95.522527°E; altitude ca. 950 meters asl.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *latifasciatus* comes from Latin “latus” meaning “broad”, or “wide”, and “fascia”, meaning “band”, in reference to the distinct dorsal coloration that putatively distinguishes this new species from other Lycodon.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum total length of 871 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 206–216 ventrals; 90–96 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Lycodon latifasciatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dinodon latifasciatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dinodon&species=latifasciatus"
+    },
+    "desc": {
+      "title": "NGUYEN, T. A. VAN., LEE, J. L., JIANG, K., DING, L., CHIT, M. T., POYARKOV, N. A., & VOGEL, G. 2025. A new species of wolf snake Lycodon Fitzinger, 1826 from China and Myanmar (Squamata: Colubridae), and new data on Lycodon gongshan Vogel & Luo, 2011. Zootaxa 5621(1): 1-51",
+      "url": "https://doi.org/10.11646/zootaxa.5621.1.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "size",
+    "type"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "chironius-cochranae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hoge & Romano, 1969",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Northeastern Brazil, eastern Venezuela, Guyana, Suriname, Trinidad.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hoge & Romano (1969): “A new species of Chironius (Serpentes–Colubridae)” Mem\u0001orias do Instituto Butantan, 34, 93–96.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Agua Preta, Estado Pará, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *cochranae* honours Doris Cochran, American herpetologist at the USNM.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 12–12–10 rows; 163–173 ventrals; 156–172 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Herpetodryas macrophthalmus*",
+      "*Chironius multiventris cochranae*",
+      "*Chironius multiventris cochrane*",
+      "*Chironius multiventris*",
+      "*Chironius cf*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Chironius cochranae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chironius&species=cochranae"
+    },
+    "desc": {
+      "title": "Hoge, A. R., & Romano, S. A. 1969. A new species of Chironius (Serpentes–Colubridae). Mem\u0001orias do Instituto Butantan, 34, 93–96",
+      "url": "https://bibliotecadigital.butantan.gov.br/edicao/memorias-do-instituto-butantan-volume-xxxiv-1969/111"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

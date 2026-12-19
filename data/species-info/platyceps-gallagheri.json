@@ -1,0 +1,56 @@
+{
+  "id": "platyceps-gallagheri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Schätti et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Oman.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *gallagheri* honours Michael Desmond Gallagher (1921-2014), the collector of the holotype and an unlocated Khasab specimen, for his invaluable impact on the investigation of reptiles in the Sultanate of Oman and the support he offered to this project.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis ventrimaculatus*",
+      "*Zamenis ladacensis*",
+      "*Zamenis rhodorhachis*",
+      "*Zamenis karelinii*",
+      "*Coluber karelinii*",
+      "*Coluber karelini*",
+      "*Coluber r*",
+      "*Platyceps cf*",
+      "*Platyceps rhodorachis*",
+      "*Platyceps r*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps gallagheri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=gallagheri"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming"
+  ]
+}

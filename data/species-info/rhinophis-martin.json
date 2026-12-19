@@ -1,0 +1,61 @@
+{
+  "id": "rhinophis-martin",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gower et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka (Sabaragamuwa).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gower et al. (2024): “Two new species of the shieldtail snake genus Rhinophis Hemprich, 1820 (Serpentes: Uropeltidae), from the Rakwana and the Knuckles Massifs of Sri Lanka” Zootaxa 5458 (3): 332-360.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *martin* honours the late Martin Wijesinghe (1939–2021), in recognition of his conservation and education actions and advocacy, especially with respect to forest biota and ecosystems of southwestern Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 190 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis martin",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=martin"
+    },
+    "desc": {
+      "title": "GOWER, D. J., SAMPAIO, F. L., VIDANAPATHIRANA, D. R., & WICKRAMASINGHE, L. M. 2024. Two new species of the shieldtail snake genus Rhinophis Hemprich, 1820 (Serpentes: Uropeltidae), from the Rakwana and the Knuckles Massifs of Sri Lanka. Zootaxa 5458 (3): 332-360",
+      "url": "https://doi.org/10.11646/zootaxa.5458.3.2"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

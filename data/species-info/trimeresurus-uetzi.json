@@ -1,0 +1,63 @@
+{
+  "id": "trimeresurus-uetzi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Vogel et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (Pakhokku), India (Mizoram).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mauk Village, Gangaw township, Pakhokku District, Magway region, Myanmar (22.3490000000°N, 94.1537777778°E; altitude ca. 185 m a.s.l).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus gramineus*",
+      "*Trimesurus gramineus*",
+      "*Lachesis gramineus*",
+      "*Trimeresurus albolabris*",
+      "*Trimeresurus albolabris albolabris*",
+      "*Cryptelytrops albolabris*",
+      "*Trimeresurus cf*",
+      "*Trimeresurus septentrionalis*",
+      "*Trimeresurus septentrionalis uetzi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus uetzi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=uetzi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

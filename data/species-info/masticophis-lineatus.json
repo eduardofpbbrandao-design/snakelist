@@ -1,0 +1,63 @@
+{
+  "id": "masticophis-lineatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Bocourt, 1890",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Sinaloa, Morelos, Chihuahua near the border of Sonora, Colima, Zacatecas).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name",
+        "text": "The name *lineatus* comes from Latin lineatus, lined.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Bascanion lineatum*",
+      "*Masticophis flagellum lineatus*",
+      "*Coluber lineatus*",
+      "*Coluber striolatus*",
+      "*Masticophis flagellum striolatus*",
+      "*Masticophis striolatus striolatus*",
+      "*Masticophis striolatus*",
+      "*Masticophis mentovarius striolatus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Masticophis lineatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Masticophis&species=lineatus"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

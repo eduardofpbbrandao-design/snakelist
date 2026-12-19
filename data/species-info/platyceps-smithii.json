@@ -1,0 +1,54 @@
+{
+  "id": "platyceps-smithii",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "(Boulenger, 1895)",
+  "sections": {
+    "reproduction": [
+      {
+        "text": "It lays eggs (oviparous).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Name history",
+        "text": "It was first described in a different genus; the brackets around its authority (Boulenger, 1895) show this.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Zamenis smithii*",
+      "*Zamenis florulentus*",
+      "*Coluber smithi*",
+      "*Coronella semiornata fuscorosea*",
+      "*Coluber florulentus smithi*",
+      "*Coluber florulentus*",
+      "*Coluber taylori*",
+      "*Coluber florulentis*",
+      "*Coluber brevis smithi*",
+      "*Platyceps brevis smithi*",
+      "*Platyceps smithi*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Platyceps smithii",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Platyceps&species=smithii"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": []
+}

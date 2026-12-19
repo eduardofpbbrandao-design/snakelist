@@ -1,0 +1,37 @@
+{
+  "id": "ovophis-jenkinsi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Qiu et al., 2024",
+  "sections": {
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Tongbiguan Township, Yingjiang County, Yunnan Province, China (24°36′33″N, 97°39′29″E; 1,343 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is an adult male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Ovophis jenkinsi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ovophis&species=jenkinsi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "type"
+  ]
+}

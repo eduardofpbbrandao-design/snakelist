@@ -1,0 +1,52 @@
+{
+  "id": "herpetoreas-murlen",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Lalremsanga et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "India (Mizoram, Champhai District: Murlen National Park).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Lalremsanga et al. (2022): “Molecular phylogenetic analyses of lesser known colubrid snakes reveal a new species of Herpetoreas (Squamata: Colubridae: Natricinae), and new insights into the systematics of Gongylosoma scriptum and its allies from northeastern India” SALAMANDRA, 58(2): 101-115.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Murlen National Park (coordinates: 23.62627° N, 93.28936° E, 1,763 m asl.), Champhai District, Mizoram, northeastern India.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Herpetoreas murlen",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Herpetoreas&species=murlen"
+    },
+    "desc": {
+      "title": "Lalremsanga, H. T., Bal, A. K., Vogel, G., & Biakzuala, L. 2022. Molecular phylogenetic analyses of lesser known colubrid snakes reveal a new species of Herpetoreas (Squamata: Colubridae: Natricinae), and new insights into the systematics of Gongylosoma scriptum and its allies from northeastern India. SALAMANDRA, 58(2): 101-115",
+      "url": "https://www.researchgate.net/profile/Amit-Kumar-Bal/publication/360620507_Molecular_phylogenetic_analyses_of_lesser_known_colubrid_snakes_reveal_a_new_species_of_Herpetoreas_Squamata_Colubridae_Natricinae_and_new_insights_into_the_systematics_of_Gong"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

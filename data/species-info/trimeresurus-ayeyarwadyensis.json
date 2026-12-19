@@ -1,0 +1,69 @@
+{
+  "id": "trimeresurus-ayeyarwadyensis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Chan et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Myanmar (Pyapon).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Chan et al. (2023): “﻿A new species of pit-viper from the Ayeyarwady and Yangon regions in Myanmar (Viperidae, Trimeresurus)” ZooKeys 1186: 221-234.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Ayeyarwady Region, Pyapon District, Bogalay Township, Mein Ma Hla Kyun Wildlife Sanctuary, Mi Gyaung Gaung Pok Camp (16°00'45.1\"N, 95°19'30.6\"E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *ayeyarwadyensis* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 150–170 ventrals; 71–76 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus ayeyarwadyensis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=ayeyarwadyensis"
+    },
+    "desc": {
+      "title": "Chan KO, Anuar S, Sankar A, Law IT, Law IS, Shivaram R, Christian C, Mulcahy DG, Malhotra A 2023. ﻿A new species of pit-viper from the Ayeyarwady and Yangon regions in Myanmar (Viperidae, Trimeresurus). ZooKeys 1186: 221-234",
+      "url": "https://doi.org/10.3897/zookeys.1186.110422"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

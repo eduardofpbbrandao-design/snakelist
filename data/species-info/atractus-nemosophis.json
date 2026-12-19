@@ -1,0 +1,48 @@
+{
+  "id": "atractus-nemosophis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Esqueda et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela (Trujillo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from under a rock, being a place intervened with remnants of a semicadufolious forest and the incorporation of grassland for livestock (Anthromes), next to the road that goes from Alto Tomón to Monte Carmelo, 9°12′42.32′′ N and 70°44′0.16′′O, 1890 m, Trujillo state, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *nemosophis* comes from Greek “nemos,” = forest or wood with pasture for cattle, and ophis = “snake”, for the habitat, a semicaducifolious forest.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Atractus nemosophis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atractus&species=nemosophis"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming",
+    "type"
+  ]
+}

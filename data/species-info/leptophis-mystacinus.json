@@ -1,0 +1,77 @@
+{
+  "id": "leptophis-mystacinus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Albuquerque et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Brazil (Tocantins, Minas Gerais).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Albuquerque et al. (2025): “A new species of parrot snake, Leptophis (Serpentes: Colubridae) from the Brazilian Cerrado” PeerJ, 13, e18528.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from municipality of Pium, Instituto Araguaia (10\u000126′34′′S, 49\u000110′55′′W; datum = WGS 84), state of Tocantins, Brazil.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a female.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 158–166 ventrals in males; 153–164 subcaudals in males.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptophis ahaetulla*",
+      "*Leptophis liocercus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Leptophis mystacinus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Leptophis&species=mystacinus"
+    },
+    "desc": {
+      "title": "Albuquerque, N. R., Martins, R. H., Carvalho, P. S., Shepard, D. B., & Santana, D. J. 2025. A new species of parrot snake, Leptophis (Serpentes: Colubridae) from the Brazilian Cerrado. PeerJ, 13, e18528",
+      "url": "http://dx.doi.org/10.7717/peerj.18528"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

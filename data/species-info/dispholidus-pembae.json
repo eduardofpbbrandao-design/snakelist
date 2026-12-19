@@ -1,0 +1,52 @@
+{
+  "id": "dispholidus-pembae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Hughes, 2021",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Tanzania (Pemba island).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Hughes (2021): “Description of a new species of Boomslang (Dispholidus Duvernoy, 1832) from the island of Pemba (Zanzibar Archipelago, Tanzania)” Bull. Soc. Herp. France 177: 47-64.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *pembae* refers to the place where the first specimen was found (its type locality).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Dispholidus pembae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dispholidus&species=pembae"
+    },
+    "desc": {
+      "title": "HUGHES, Barry 2021. Description of a new species of Boomslang (Dispholidus Duvernoy, 1832) from the island of Pemba (Zanzibar Archipelago, Tanzania). Bull. Soc. Herp. France 177: 47-64",
+      "url": "http://lashf.org/wp-content/uploads/2021/12/BulletinSHF_n177.pdf"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

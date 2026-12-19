@@ -1,0 +1,69 @@
+{
+  "id": "bungarus-sagittatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Aksornneam et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Thailand (Ratchaburi).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Aksornneam et al. (2024): “A new species of krait of the genus Bungarus (Squamata, Elapidae) from Ratchaburi Province, western Thailand” Zoosystematics and Evolution 100(1): 141-154.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Thailand, Ratchaburi Province, Suan Phueng District, Suan Phueng Subdistrict, Khao Krachom (13°33'57\"N, 99°11'43\"E, 834 m elevation.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *sagittatus* comes from sagittata (L.) meaning arrow and in reference to the dark triangular shape on subcaudals which resembles a barbed arrow.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 15–15–15 rows; 215–217 ventrals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Bungarus sagittatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=sagittatus"
+    },
+    "desc": {
+      "title": "Aksornneam A, Rujirawan A, Yodthong S, Sung Y-H, Aowphol A 2024. A new species of krait of the genus Bungarus (Squamata, Elapidae) from Ratchaburi Province, western Thailand. Zoosystematics and Evolution 100(1): 141-154",
+      "url": "https://doi.org/10.3897/zse.100.116601"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

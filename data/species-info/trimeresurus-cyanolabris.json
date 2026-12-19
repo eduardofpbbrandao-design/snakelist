@@ -1,0 +1,81 @@
+{
+  "id": "trimeresurus-cyanolabris",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Idiiatullina et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Ninh Thuan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Idiiatullina et al. (2024): “A new species of green pitviper of the Trimeresurus macrops complex (Reptilia: Serpentes: Viperidae) from South Central Coastal Region of Vietnam” Zootaxa 5474 (4): 375-411.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Nui Chua National Park in thai An Village, Vinh hai Commune, Ninh hai District, Ninh Thuan Province, Vietnam (11.77757°N, 109.17603°E; altitude 155 m a.s.l.).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "size": [
+      {
+        "text": "Its published diagnosis gives a maximum snout–vent length of 638 mm.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 166–178 ventrals; 52–75 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Trimeresurus albolabris*",
+      "*Trimeresurus macrops*",
+      "*Trimeresurus (Trimeresurus) macrops*",
+      "*Trimeresurus stejnegeri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Trimeresurus cyanolabris",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=cyanolabris"
+    },
+    "desc": {
+      "title": "IDIIATULLINA, S. S., VAN NGUYEN, T. A. N., BRAGIN, A. M., PAWANGKHANANT, P., LE, D. X., VOGEL, G.,... & POYARKOV, N. A. 2024. A new species of green pitviper of the Trimeresurus macrops complex (Reptilia: Serpentes: Viperidae) from South Central Coastal Region of Vietnam. Zootaxa 5474 (4): 375-411",
+      "url": "http://dx.doi.org/10.11646/ZOOTAXA.5474.4.3"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "size",
+    "type"
+  ]
+}

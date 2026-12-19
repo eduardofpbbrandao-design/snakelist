@@ -1,0 +1,57 @@
+{
+  "id": "colubroelaps-adleri",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Poyarkov et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Khanh Hoa).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Dam Bay Research Station, Hon Tre Island, within Nha Trang Bay in Vinh Nguyen Ward, Nha Trang City, Khanh Hoa Province, Vietnam (12.198°N, 109.289°E; at the elevation of 30 m asl.).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *adleri* honours Dr. Kraig Adler, Professor Emeritus at Cornell University (New York, USA), in recognition of his outstanding support to the international herpetological community as well as his remarkable scientific contribution to Asian herpetology.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 14–14–14 rows; 234 ventrals; 30 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Colubroelaps adleri",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Colubroelaps&species=adleri"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

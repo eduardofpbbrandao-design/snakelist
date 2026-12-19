@@ -1,0 +1,52 @@
+{
+  "id": "tantilla-palamala",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Esqueda et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Venezuela (Trujillo).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Esqueda et al. (2025): “Morphological and molecular analyses of mountain centipede snake (Serpentes: Tantilla) reveal a new species from Venezuelan Andes” Academia Biology 2025;3.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from under a rock on the edge of the road that leads to Cudum, between Niquitao and Las Mesitas, 9° 3′53.08′′N and 70°26′ 53.35′′W, 2214 m elev, Trujillo state, Venezuela.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Tantilla palamala",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tantilla&species=palamala"
+    },
+    "desc": {
+      "title": "Esqueda LF, Rojas-Runjaic FJM, Correa C, Ortiz JC, Guerrero P, Jiménez-Bolaños JD, Bazó S, Moreno-Pérez PA, Aguilar M, Urra F. 2025. Morphological and molecular analyses of mountain centipede snake (Serpentes: Tantilla) reveal a new species from Venezuelan Andes. Academia Biology 2025;3",
+      "url": "https://doi.org/10.20935/AcadBiol7534"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "type"
+  ]
+}

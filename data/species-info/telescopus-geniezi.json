@@ -1,0 +1,59 @@
+{
+  "id": "telescopus-geniezi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Ribeiro-Júnior et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Algeria.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mertoutek, North Hoggar, Algeria (24.23°N, 5.54°E).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *geniezi* honours Philippe Geniez, French researcher at the Centre for Functional and Evolutionary Ecology in Montpellier, France, where he works with diversity and conservation of reptiles, mostly in North-West Africa.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Telescopus obtusus*",
+      "*Telescopus dhara obtusus*",
+      "*Telescopus dhara*",
+      "*Telescopus obtusus obtusus*",
+      "*Telescopus tripolitanus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Telescopus geniezi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Telescopus&species=geniezi"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "naming",
+    "type"
+  ]
+}

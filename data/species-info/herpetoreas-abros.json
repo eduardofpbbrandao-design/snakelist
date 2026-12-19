@@ -1,0 +1,69 @@
+{
+  "id": "herpetoreas-abros",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Liu et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Yunnan).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Liu et al. (2024): “A New Species of Herpetoreas Günther, 1860 (Serpentes: Natricidae) from Yunnan, China” Diversity, 16(12), 768.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Xima Town, Yingjiang County, Dehong Prefecture, Yunnan Province, China (24◦47′17′′ N, 97◦40′30′′ E, 1550 m).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *abros* comes from Greek “abros” (aβρóς), meaning “cute”, “handsome”, and “delicate”.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 19–19–17 rows; 165 ventrals; 89 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Herpetoreas abros",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Herpetoreas&species=abros"
+    },
+    "desc": {
+      "title": "Liu, S., Hou, M., Zhou, H., Zuo, C., Yin, F., & Rao, D. 2024. A New Species of Herpetoreas Günther, 1860 (Serpentes: Natricidae) from Yunnan, China. Diversity, 16(12), 768",
+      "url": "https://doi.org/10.3390/d16120768"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "rhabdophis-hmongorum",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Kane et al., 2023",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Vietnam (Lao Cai).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Kane et al. (2023): “A new species of the genus Rhabdophis Fitzinger, 1843 (Squamata: Colubridae) from the Hoang Lien range, northwest Vietnam” Zootaxa 5343(2): 101-125.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Mount Fansipan, Hoang Lien National Park, Sa Pa District, Lao Cai Province, Vietnam (22.320588 N, 103.770308 E, 2602 m elevation; Fig. 8 in Kane et al. 2023).",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Type specimen",
+        "text": "The holotype, the specimen the name is based on, is a male.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives dorsal scales in 17–17–15 rows; 151 ventrals; 59 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhabdophis sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhabdophis hmongorum",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhabdophis&species=hmongorum"
+    },
+    "desc": {
+      "title": "KANE, D., TAPLEY, B., VAN LA, T. O. I., & NGUYEN, L. T. 2023. A new species of the genus Rhabdophis Fitzinger, 1843 (Squamata: Colubridae) from the Hoang Lien range, northwest Vietnam. Zootaxa 5343(2): 101-125",
+      "url": "http://dx.doi.org/10.11646/ZOOTAXA.5343.2.1"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}

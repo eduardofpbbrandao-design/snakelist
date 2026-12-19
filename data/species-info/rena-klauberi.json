@@ -1,0 +1,61 @@
+{
+  "id": "rena-klauberi",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Flores-Villela et al., 2022",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Mexico (Jalisco).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Flores-Villela et al. (2022): “A new species of blindsnake from Jalisco, Mexico (Squamata: Leptotyphlopidae)” Revista Mexicana de Biodiversidad, 93: 933933.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *klauberi* honours Laurence Monroe Klauber, in recognition of his valuable contributions to North American herpetology, and especially to our knowledge of the genus Leptotyphlops (= Rena) from North America.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Leptotyphlops sp*",
+      "*Rena sp*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rena klauberi",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rena&species=klauberi"
+    },
+    "desc": {
+      "title": "Flores-Villela, O. A., Smith, E. N., Canseco-Márquez, L., & Campbell, J. A. 2022. A new species of blindsnake from Jalisco, Mexico (Squamata: Leptotyphlopidae). Revista Mexicana de Biodiversidad, 93: 933933",
+      "url": "https://doi.org/10.22201/ib.20078706e.2022.93.3933"
+    }
+  },
+  "ready": false,
+  "not_ready": "no size or identification statement in RDB (description withheld) or a cited Wikipedia description",
+  "sections_found": [
+    "distribution",
+    "naming"
+  ]
+}

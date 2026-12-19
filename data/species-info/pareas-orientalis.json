@@ -1,0 +1,77 @@
+{
+  "id": "pareas-orientalis",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Zhang et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "China (Anhui).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Zhang et al. (2025): “Taxonomic and distributional revision of Pareas boulengeri (Reptilia, Squamata, Pareidae), including two new species from eastern and central China” Zoosystematics and Evolution 101(4): 1621-1638.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Fengteng Village (29.5992°N, 117.9743°E; elevation 249 m a.s.l.), Xiuning County, Huangshan City, Anhui Province, China.",
+        "src": [
+          "rdb"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *orientalis* comes from the Latin orientalis (eastern), in reference to the distribution.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 175–187 ventrals; 69–75 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Pareas boulengeri*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas orientalis",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=orientalis"
+    },
+    "desc": {
+      "title": "Zhang C-wen, Xu S-hang, Luo T, Liu C, Yu L, Zhou J, Pan T, Zhang B-wei 2025. Taxonomic and distributional revision of Pareas boulengeri (Reptilia, Squamata, Pareidae), including two new species from eastern and central China. Zoosystematics and Evolution 101(4): 1621-1638",
+      "url": "https://doi.org/10.3897/zse.101.156697"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming",
+    "type"
+  ]
+}

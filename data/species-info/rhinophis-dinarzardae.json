@@ -1,0 +1,69 @@
+{
+  "id": "rhinophis-dinarzardae",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Gower et al., 2024",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Sri Lanka (Central Province).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Gower et al. (2024): “Two new species of the shieldtail snake genus Rhinophis Hemprich, 1820 (Serpentes: Uropeltidae), from the Rakwana and the Knuckles Massifs of Sri Lanka” Zootaxa 5458 (3): 332-360.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Name",
+        "text": "The name *dinarzardae* comes from our colleague and friend Dr. Dinarzarde C. Raheem, in recognition of her high-quality contributions to the knowledge of the terrestrial (especially snail) biodiversity of Sri Lanka.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 17 scale rows at midbody; 205 ventrals in females.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "synonyms": {
+    "names": [
+      "*Rhinophis philippinus*"
+    ],
+    "src": [
+      "rdb"
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Rhinophis dinarzardae",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Rhinophis&species=dinarzardae"
+    },
+    "desc": {
+      "title": "GOWER, D. J., SAMPAIO, F. L., VIDANAPATHIRANA, D. R., & WICKRAMASINGHE, L. M. 2024. Two new species of the shieldtail snake genus Rhinophis Hemprich, 1820 (Serpentes: Uropeltidae), from the Rakwana and the Knuckles Massifs of Sri Lanka. Zootaxa 5458 (3): 332-360",
+      "url": "https://doi.org/10.11646/zootaxa.5458.3.2"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "naming"
+  ]
+}

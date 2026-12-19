@@ -1,0 +1,61 @@
+{
+  "id": "pareas-capitulatus",
+  "reviewed": "2026-12-19",
+  "status": "limited",
+  "generator": "tools/species_accounts.py",
+  "authority": "Stuart et al., 2025",
+  "sections": {
+    "distribution": [
+      {
+        "label": "Native",
+        "text": "Laos (Xekong).",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "label": "Original description",
+        "text": "Stuart et al. (2025): “A new species in the Pareas hamptoni group (Squamata, Pareidae) from southeastern Laos” Zoological Research: Diversity and Conservation.",
+        "src": [
+          "rdb",
+          "desc"
+        ]
+      },
+      {
+        "label": "Type locality",
+        "text": "The first specimens described came from Laos, Xekong Province, Dakchung District, Dakchung Plateau, Phou Ajol, 15.68239°N, 107.19424°E, 1,475 m.a.s.l.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "label": "Scales",
+        "text": "The diagnosis in its description gives 175 ventrals; 75 subcaudals.",
+        "src": [
+          "rdb"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rdb": {
+      "title": "Pareas capitulatus",
+      "publisher": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=capitulatus"
+    },
+    "desc": {
+      "title": "Stuart, B. L., Seateun, S., Sivongxay, N., Souvannavong, S., & Phimmachak, S. 2025. A new species in the Pareas hamptoni group (Squamata, Pareidae) from southeastern Laos. Zoological Research: Diversity and Conservation",
+      "url": "https://www.zrdc.ac.cn/en/article/pdf/preview/5c801a0d-6ebd-490f-9e0d-b5e0f705d063.pdf"
+    }
+  },
+  "ready": true,
+  "sections_found": [
+    "distribution",
+    "identification",
+    "type"
+  ]
+}
