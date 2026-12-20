@@ -422,6 +422,10 @@ def apply(approved_path, cache, dry, fetch):
         if not p or not p.get("found"): log.append("SKIP add %s: no RDB page" % n); continue
         ov = (ap.get("add_overrides") or {}).get(n) or {}   # reviewed by hand: countries RDB names in words the parser misses, etc.
         countries = ov.get("countries") or countries_of(p.get("dist"), known)
+        # p20: sourced country corrections (data/country-corrections.json) - never put a removed country on a new card
+        import country_corrections
+        _cc = country_corrections.load().get(cid) or {"off": set(), "add": []}
+        countries = [x for x in countries if x not in _cc["off"]] + [x for x in _cc["add"] if x not in countries]
         en = p.get("common_en") or []
         gf = sorted((-sum(1 for x in C.values() if not x["gone"] and x["sci"].split(" ")[0] == n.split(" ")[0] and x["family"] == f), f)
                     for f in {x["family"] for x in C.values() if x["sci"].split(" ")[0] == n.split(" ")[0] and x["family"]})

@@ -1550,7 +1550,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         F = (info or {}).get("facts", {})
         # data-seo: countries its sourced published distribution names where SnakeList has no records of it (its map and its
         # "recorded in N countries" come from observation records) - named, so a missing country never reads as outside its range
-        pub_missing = [] if gone else [x for x in published_countries(published_native_texts(S.get("distribution")), ISO_NAMES) if x not in c["countries"]]
+        pub_missing = [] if gone else [x for x in published_countries(published_native_texts(S.get("distribution")), ISO_NAMES) if x not in c["countries"] and x not in country_corr_off(c["id"])]  # p20: not a country the check removed
         if pub_missing: HAB_STATS["published_range_wider"] += 1
         FI = FOSSIL.get(c["id"], {}) if c["fossil"] else {}
         PB = FPB.get(c["id"]) if c["fossil"] else None
@@ -2458,6 +2458,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                       "Shaded countries are those where SnakeList has records of it &ndash; it does not live everywhere inside them, and a country "
                       "with no records is not necessarily outside its range.") + (" Its published distribution also names %s." % esc(plist([the_country(x) for x in pub_missing], 6)) if pub_missing else ""))))
                     if codes or icodes or ishapes or dots else '<p class="sp-muted">No range data for this snake yet.</p>')
+        if not c["fossil"]:  # p20 country corrections: the removed countries and why, under the map note
+            kw["mapnote"] += country_corr_note(R, c["id"], rdb_url)
         # v6.98: the cards and their contents list (sticky beside them on a computer, a jump menu on a phone - sv.js)
         _cards, _toc = [], []
         # ==== v7.04 pages: STATUS SLOT ====
@@ -3030,6 +3032,42 @@ def range_add_load():
     return RANGE_ADD
 
 
+# ==== p20 country corrections ====
+# data/country-corrections.json (tools/country_corrections.py): countries a sourced check took off a species card. The
+# page names them with the reason, so a visitor who saw the old list (or another site's) knows it was checked, not lost.
+COUNTRY_CORR = {}
+
+
+def country_corr(cid):
+    if not COUNTRY_CORR:
+        COUNTRY_CORR.update((load_json("data/country-corrections.json") or {}).get("species") or {"_": {}})
+    return COUNTRY_CORR.get(cid) or {}
+
+
+def country_corr_off(cid):
+    return {e["country"] for e in country_corr(cid).get("countries", []) if e["status"] in ("remove", "introduced", "historical")}
+
+
+def country_corr_note(R, cid, rdb_url):
+    """<p> naming the removed countries, grouped by reason, citing the species' Reptile Database account"""
+    groups = {}
+    for e in country_corr(cid).get("countries", []):
+        if e["status"] == "remove":  # the audit's shorthand spelled out for visitors
+            why = re.sub(r"\bRDB\b", "The Reptile Database", e["reason"])
+            why = re.sub(r"\b(?:the )?GARD( 2017)?(?: range(?: map)?)?", lambda m: "the GARD expert range map" + (" of 2017" if m.group(1) else ""), why)
+            groups.setdefault(why, []).append(e["country"])
+    if not groups: return ""
+    cite = ""
+    if rdb_url:
+        R.add("cc-rdb", {"title": "The Reptile Database: species account (distribution and comments)", "url": H.unescape(rdb_url), "publisher": "The Reptile Database"})
+        cite = R.cite(["cc-rdb"])
+    def _and(L): return L[0] if len(L) == 1 else ", ".join(L[:-1]) + " and " + L[-1]
+    parts = ["<li><b>%s</b> &ndash; %s</li>" % (H.escape(_and([the_country(x) for x in sorted(cs)])), H.escape(why, quote=False)) for why, cs in groups.items()]
+    return ('<div class="sp-note sp-cnote"><p>Checked on 20 December 2026 and taken off its country list, because a reliable source shows '
+            'it does not live there%s:</p><ul>%s</ul></div>' % (cite, "".join(parts)))
+# ==== end p20 country corrections ====
+
+
 def range_add_cite(R, cid, keys=("rdb", "gard", "who2017")):
     """[n] links for the sources of a species' added countries (only those its additions use)"""
     D = range_add_load(); S = D.get("_sources") or {}
@@ -3490,7 +3528,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sp-det{margin:10px 0 0}.sp-det summary{cursor:pointer;color:var(--link);font-size:14.5px;font-weight:600}.sp-det ul{margin:8px 0;padding-left:20px;font-size:14.5px}
 .sp-refs{padding-left:22px;font-size:14px;margin:0 0 10px}.sp-refs li{margin:0 0 6px;overflow-wrap:anywhere}.sp-refs li:target{background:var(--tag);border-radius:6px}
 .sp-dates{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--muted);margin-top:14px!important;padding-top:10px;border-top:1px solid var(--line)}
-.sp-mapnote{margin:8px 0 0}.sp-intro-box p{margin:0 0 10px}
+.sp-mapnote{margin:8px 0 0}.sp-cnote{margin:10px 0 0}.sp-cnote p,body.p18 .sv-secs .sp-sec .sp-cnote p{margin:0 0 4px;font-size:14px;line-height:1.5;color:inherit}.sp-cnote li{font-size:14px;line-height:1.5}.sp-cnote ul{margin:0;padding-left:18px}.sp-cnote li{margin:3px 0}.sp-intro-box p{margin:0 0 10px}
 .cy-about{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0 0;max-width:820px}.cy-about p{margin:0 0 8px;line-height:1.6}
 .cy-about .sp-ref{font-size:11px}.cy-about .sp-refs{font-size:13px;margin:6px 0 0}.cy-about details summary{cursor:pointer;color:var(--link);font-size:13.5px;font-weight:600}.cy-about .sp-note{margin:4px 0 0}
 .sp-head{grid-template-areas:'photo title';grid-template-rows:auto;margin-bottom:0}@media (max-width:720px){.sp-head{grid-template-areas:'photo' 'title'}}

@@ -43,6 +43,9 @@ MIN_AREA = 0.02     # square degrees of a GARD range inside a country to count a
 MIN_FRAC = 0.02     # ... or this share of the whole range
 # Countries a source names but SnakeList knows the species no longer lives in: never added (reason kept in the output)
 EXCLUDE = {("crotalus-horridus", "Canada"): "Extirpated in Canada (Ontario): COSEWIC status 'Extirpated' for the Timber Rattlesnake; The Reptile Database still lists Canada (Ontario) as part of its range"}
+# p20: countries the sourced country audit took off a card (data/country-corrections.json: remove / introduced / historical)
+import country_corrections  # noqa: E402
+EXCLUDE.update(country_corrections.off_pairs())
 SKIP_NAMES = {"Crimea", "Southern Kuril Islands", "Jersey"}   # disputed / ambiguous: never added automatically
 
 # The Reptile Database's spellings -> SnakeList's country names

@@ -12,12 +12,15 @@ For each species with sourced additions:
 It is idempotent: the record countries are data-countries minus the old data-cadd, so running it again (after the
 additions file changes) gives the same cards. A species no longer in the file gets its records back exactly.
 
+Then (p20) applies data/country-corrections.json (tools/country_corrections.py): sourced removals / additions win.
+
 Run: python3 tools/apply_range_additions.py  (then python3 build-site.py)
 """
-import collections, json, os, re
+import collections, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 APP = "snakelist-synced.html"
 CONT_ORDER = ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"]
 # countries on two continents: which one a species lives on there is not known from the country alone - no continent added
@@ -67,6 +70,10 @@ def main():
         return t
 
     s2 = re.sub(r'<div class="card" data-id="[^"]*"[^>]*>', fix, s)
+    # p20: the sourced country corrections (data/country-corrections.json) win over records and additions
+    import country_corrections
+    s2, ncorr = country_corrections.apply_text(s2)
+    print("country corrections applied to cards:", ncorr)
     if s2 != s:
         open(APP, "w", encoding="utf-8").write(s2)
     print("cards changed:", changed[0])

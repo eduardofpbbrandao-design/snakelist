@@ -1,0 +1,3544 @@
+{
+ "_about": "Per-species decisions for countries questioned on SnakeList species cards (country audit p20, 20 Dec 2026). status: keep (native, sourced; includes spelling/territory differences), unsure (kept on the card, listed for review), remove (shown wrong by a reliable source - the reason is given), add (a verified native country that was missing), introduced / historical (none needed in this audit). Read by tools/apply_range_additions.py (cards), tools/range_gaps.py (never re-adds a removed country) and tools/taxonomy_sync.py (new cards). Re-run: python3 tools/apply_range_additions.py && python3 build-site.py",
+ "_date": "2026-12-20",
+ "_sources": {
+  "rdb": "The Reptile Database species account (url per species), read 14-20 Dec 2026",
+  "gard": "GARD 1.7 expert range maps (Roll et al. 2017; Caetano et al. 2022), as drawn in data/ranges/<id>.json; overlap with the country >= 0.02 sq. degrees or 2% of the range",
+  "hughes2013": "Hughes, B. 2013. Snakes of Benin, West Africa. Bull. Soc. Herp. France 144: 101-159 (cited by RDB)",
+  "trape2019": "Trape, J.-F. et al. 2019. Revision of Psammophis sibilans/phillipsii (Bull. Soc. Herp. France), as summarised by RDB",
+  "trape2016": "Trape, J.-F. & Mediannikov, O. 2016. Boaedon revision (Bull. Soc. Herp. France 159), as summarised by RDB",
+  "cadle2012": "Cadle, J.E. 2012 / Cadle, J.E. & Savage, J.M. 2012. Dendrophidion revisions (Zootaxa), as summarised by RDB",
+  "costa2022": "Costa, J.C.L. et al. 2022. Leptodeira revision (as summarised by RDB)",
+  "bernal2025": "Bernal, M.H. 2025 (Colombian snake checklist, cited by RDB)",
+  "leviton2018": "Leviton, A.E. et al. 2018. Synopsis of the Snakes of the Philippines. Proc. Cal. Acad. Sci. 64(14): 399-568",
+  "thorpe2007": "Thorpe, R.S. et al. 2007 / Wüster 1998: Daboia siamensis separated from D. russelii (RDB lists India, Pakistan, Sri Lanka under D. russelii)",
+  "keogh2001": "Keogh, J.S., Barker, D.G. & Shine, R. 2001. Python curtus complex split into P. curtus (Sumatra), P. brongersmai and P. breitensteini (RDB distributions)",
+  "david2004": "David, P. et al. 2004 (cited by RDB: P. curtus not in Thailand)",
+  "liu2021": "Liu, S. & Rao, D. 2021. Amblycephalus niger removed from the synonymy of Pareas komaii (cited by RDB)",
+  "branch2019": "Branch, W.R. et al. 2019. Dipsadoboa shrevei kageleri elevated to species (Tanzania) (cited by RDB)",
+  "nguyen2025": "Nguyen et al. 2025. Vietnamese Hebius optatus redescribed as H. vogeli (cited by RDB)",
+  "marques2018": "Marques, M.P. et al. 2018. Atlas of Angolan reptiles (cited by RDB)",
+  "trapebalde2014": "Trape, J.-F. & Baldé, C. 2014. Snakes of Guinea (cited by RDB, p. 320)",
+  "shestopal2024": "Shestopal, A. & Shcherbina 2024 (cited by RDB: E. elegans not in Turkmenistan)",
+  "mahlow2013": "Mahlow, K. et al. 2013 (cited by RDB: E. coronelloides not in Israel)",
+  "bar2021": "Bar, A., Haimovitch, G. & Meiri, S. 2021. Field Guide to the Amphibians and Reptiles of Israel (cited by RDB: older Mt Hermon reports not confirmed)",
+  "dominguez2011": "Domínguez, M. & Díaz, R.E. 2011. Typhlops lumbricalis restricted to the Bahamas (cited by RDB)",
+  "wallachglaw2009": "Wallach, V. & Glaw, F. 2009 / Nagy, Glaw & Vences 2010 (cited by RDB: Comoro records = L. maculatus)",
+  "jadin2024": "Jadin, R.C. et al. 2024. Rectifying a century of misidentifications: sipo snakes (Chironius) on Trinidad. Systematics and Biodiversity 22(1): 2338064",
+  "orlov2014": "Orlov, N.L., Sundukov, Y. & Kropachev, I. 2014. First records of Gloydius blomhoffii at Kunashir Island (cited by RDB)",
+  "barbo2016": "Barbo, F.E. et al. 2016. Bothrops sazimai, a new insular lancehead from Ilha dos Franceses, Espírito Santo, Brazil (RDB)",
+  "spawls2018": "Spawls, S. 2018 pers. comm. to RDB / Spawls et al. 2018 Field Guide to East African Reptiles (cited by RDB)"
+ },
+ "species": {
+  "afrotyphlops-elegans": {
+   "countries": [
+    {
+     "country": "Sao Tome and Principe",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Principe Island\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Afrotyphlops/elegans",
+      "gard (0.0125 sq. deg., 92.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "afrotyphlops-schmidti": {
+   "countries": [
+    {
+     "country": "South Africa",
+     "status": "unsure",
+     "reason": "RDB: DR Congo, Zambia, Angola, Malawi; no source for or against South Africa. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Afrotyphlops/schmidti"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "alsophis-sanctonum": {
+   "countries": [
+    {
+     "country": "France",
+     "status": "keep",
+     "reason": "Terre-de-Haut, Îles des Saintes (Guadeloupe) is France.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Alsophis/sanctonum",
+      "gard (0.0003 sq. deg., 75.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "amblyodipsas-katangensis": {
+   "countries": [
+    {
+     "country": "Tanzania",
+     "status": "keep",
+     "reason": "RDB: ionidesi (subspecies) in SE Tanzania; GARD agrees.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Amblyodipsas/katangensis",
+      "gard (8.65 sq. deg., 52.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "antillotyphlops-annae": {
+   "countries": [
+    {
+     "country": "Saint Barthélemy",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"St. Barthélmy\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Antillotyphlops/annae",
+      "gard (0.0013 sq. deg., 91.7% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "antillotyphlops-catapontus": {
+   "countries": [
+    {
+     "country": "British Virgin Islands",
+     "status": "keep",
+     "reason": "RDB: Puerto Rico Bank; type locality Anegada, British Virgin Islands.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Antillotyphlops/catapontus",
+      "gard (0.0021 sq. deg., 0.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "antillotyphlops-geotomus": {
+   "countries": [
+    {
+     "country": "Antigua and Barbuda",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Barbuda, Antigua\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Antillotyphlops/geotomus",
+      "gard (0.0346 sq. deg., 77.9% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "antillotyphlops-guadeloupensis": {
+   "countries": [
+    {
+     "country": "France",
+     "status": "keep",
+     "reason": "Guadeloupe is an overseas region of France (SnakeList lists it under France).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Antillotyphlops/guadeloupensis",
+      "gard (0.122 sq. deg., 97.2% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "antillotyphlops-monensis": {
+   "countries": [
+    {
+     "country": "United States",
+     "status": "remove",
+     "reason": "Isla Mona is part of Puerto Rico, which SnakeList lists as its own place (already on the card); other Puerto Rico endemics (e.g. Chilabothrus monensis) are not listed under the United States.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Antillotyphlops/monensis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "antillotyphlops-platycephalus": {
+   "countries": [
+    {
+     "country": "Turks and Caicos Islands",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Caicos Islands\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Antillotyphlops/platycephalus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "aparallactus-lineatus": {
+   "countries": [
+    {
+     "country": "Benin",
+     "status": "remove",
+     "reason": "RDB: \"Has been erroneously listed for Benin but does not occur there (Hughes 2013)\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Aparallactus/lineatus",
+      "hughes2013"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "apostolepis-nigrolineata": {
+   "countries": [
+    {
+     "country": "Guyana",
+     "status": "keep",
+     "reason": "GARD expert range covers part of Guyana.",
+     "sources": [
+      "gard (13.5 sq. deg., 4.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractaspis-irregularis": {
+   "countries": [
+    {
+     "country": "Gabon",
+     "status": "keep",
+     "reason": "RDB: irregularis (subspecies) line names Gabon; \"presence highly likely\"; GARD and WHO 2017 agree (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractaspis/irregularis",
+      "gard (20.3 sq. deg., 3.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractaspis-microlepidota": {
+   "countries": [
+    {
+     "country": "Benin",
+     "status": "remove",
+     "reason": "RDB: \"Has been erroneously listed for Benin but does not occur there (Hughes 2013)\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractaspis/microlepidota",
+      "hughes2013"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ethiopia",
+     "status": "keep",
+     "reason": "RDB comment: reported from Ethiopia by Largen & Rasmussen 1993.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractaspis/microlepidota"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Kenya",
+     "status": "remove",
+     "reason": "East African populations are Atractaspis fallax (formerly a subspecies of A. microlepidota); RDB gives A. fallax for Ethiopia, Somalia, Kenya, South Sudan, Tanzania and A. microlepidota only for West Africa and South Sudan. Not in the GARD range.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractaspis/microlepidota",
+      "https://reptile-database.reptarium.cz/species?genus=Atractaspis&species=fallax",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Somalia",
+     "status": "remove",
+     "reason": "East African populations are Atractaspis fallax (formerly a subspecies of A. microlepidota); RDB gives A. fallax for Ethiopia, Somalia, Kenya, South Sudan, Tanzania and A. microlepidota only for West Africa and South Sudan. Not in the GARD range.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractaspis/microlepidota",
+      "https://reptile-database.reptarium.cz/species?genus=Atractaspis&species=fallax",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractaspis-micropholis": {
+   "countries": [
+    {
+     "country": "Benin",
+     "status": "keep",
+     "reason": "GARD expert range covers part of Benin.",
+     "sources": [
+      "gard (0.129 sq. deg., 0.2% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Mauritania",
+     "status": "keep",
+     "reason": "GARD expert range covers part of Mauritania.",
+     "sources": [
+      "gard (1.05 sq. deg., 1.6% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Senegal",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Sénégambie\". GARD range also covers it.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractaspis/micropholis",
+      "gard (12.7 sq. deg., 18.9% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractus-dapsilis": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "unsure",
+     "reason": "RDB: Brazil (Pará, Amazonas), Suriname; no source for or against French Guiana. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractus/dapsilis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractus-erythromelas": {
+   "countries": [
+    {
+     "country": "Colombia",
+     "status": "remove",
+     "reason": "RDB: \"not in Colombia fide Bernal (2025)\"; RDB gives Venezuela (Mérida) only.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractus/erythromelas",
+      "bernal2025"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractus-favae": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "unsure",
+     "reason": "RDB: Suriname, Guyana; GARD touches French Guiana only at a sliver. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractus/favae",
+      "gard (0.0113 sq. deg., 0.1% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractus-fuliginosus": {
+   "countries": [
+    {
+     "country": "Colombia",
+     "status": "keep",
+     "reason": "RDB: univittatus line names Colombia (Meta).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractus/fuliginosus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Tobago\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractus/fuliginosus",
+      "gard (0.013 sq. deg., 0.5% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractus-punctiventris": {
+   "countries": [
+    {
+     "country": "Brazil",
+     "status": "remove",
+     "reason": "Colombian endemic known from fewer than 10 specimens, all from Meta, Boyacá and Casanare (RDB, Passos et al. 2016); no record from Brazil; not in the GARD range.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractus/punctiventris",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "atractus-thalesdelemai": {
+   "countries": [
+    {
+     "country": "Paraguay",
+     "status": "keep",
+     "reason": "RDB: kangueryensis (synonym) in Paraguay (Itapúa); GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Atractus/thalesdelemai",
+      "gard (0.0543 sq. deg., 38.4% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "bitis-peringueyi": {
+   "countries": [
+    {
+     "country": "Namibia",
+     "status": "keep",
+     "reason": "Type locality in Namibia (Damaraland near Walvis Bay, RDB) and 95% of the GARD range is in Namibia (the Namib Desert). RDB's own distribution line (\"Angola\", and a note \"not in Namibia fide Joger et al. 2010\") contradicts its type locality.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Bitis/peringueyi",
+      "gard (10.8 sq. deg., 94.5% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "South Africa",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD (field guides give the Namib from S Angola to Lüderitz, Namibia); no source says the record was wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Bitis/peringueyi",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "boaedon-fradei": {
+   "countries": [
+    {
+     "country": "Kenya",
+     "status": "unsure",
+     "reason": "RDB: Angola, Botswana, Namibia, DR Congo (Katanga), Zambia ?, Malawi (described 2020); no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fradei"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Uganda",
+     "status": "unsure",
+     "reason": "RDB: Angola, Botswana, Namibia, DR Congo (Katanga), Zambia ?, Malawi (described 2020); no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fradei"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "boaedon-fuliginosus": {
+   "countries": [
+    {
+     "country": "Angola",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Democratic Republic of the Congo",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ethiopia",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Kenya",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Rwanda",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Somalia",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Tanzania",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Uganda",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zambia",
+     "status": "remove",
+     "reason": "RDB: B. fuliginosus \"restricted to West Africa by Trape & Mediannikov 2016 ... Hence reports from Uganda, to Eritrea; DR Congo (except in the east), Congo, Ethiopia and Somalia, Tanzania, Zambia, Yemen, Kenya, South Sudan, Rwanda, Burundi, Djibouti, and Angola correspond to other species now\". (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Mozambique",
+     "status": "unsure",
+     "reason": "RDB still lists southern Africa (Botswana, South Africa) for this species, and does not say these were reassigned; not settled. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Namibia",
+     "status": "unsure",
+     "reason": "RDB still lists southern Africa (Botswana, South Africa) for this species, and does not say these were reassigned; not settled. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sudan",
+     "status": "unsure",
+     "reason": "RDB still lists southern Africa (Botswana, South Africa) for this species, and does not say these were reassigned; not settled. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zimbabwe",
+     "status": "unsure",
+     "reason": "RDB still lists southern Africa (Botswana, South Africa) for this species, and does not say these were reassigned; not settled. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sao Tome and Principe",
+     "status": "keep",
+     "reason": "RDB: \"São Tomé und Principé\"; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "gard (0.0688 sq. deg., 0.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "boaedon-lineatus": {
+   "countries": [
+    {
+     "country": "Angola",
+     "status": "keep",
+     "reason": "RDB: \"angolensis: Angola\" in the distribution; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/lineatus",
+      "gard (7.28 sq. deg., 1.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "boaedon-mendesi": {
+   "countries": [
+    {
+     "country": "Angola",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Benin",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Cameroon",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Central African Republic",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Democratic Republic of the Congo",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ethiopia",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ghana",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ivory Coast",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Kenya",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Malawi",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Mozambique",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Namibia",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Nigeria",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Rwanda",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Senegal",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sierra Leone",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Somalia",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "South Africa",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sudan",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Tanzania",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Togo",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Uganda",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zambia",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zimbabwe",
+     "status": "remove",
+     "reason": "Boaedon mendesi is endemic to Príncipe Island, São Tomé and Príncipe (RDB: \"Príncipe Island, Gulf of Guinea (endemic)\"; type locality Santo Cristo, Príncipe). The mainland countries on the card do not belong to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sao Tome and Principe",
+     "status": "add",
+     "reason": "Its whole range (RDB: Príncipe Island, endemic; type locality on Príncipe). Was missing from the card.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/mendesi"
+     ],
+     "questioned": false
+    }
+   ]
+  },
+  "boaedon-olivaceus": {
+   "countries": [
+    {
+     "country": "Benin",
+     "status": "unsure",
+     "reason": "RDB: \"Not reported from Benin ... but possibly Benin (Hughes 2013)\"; GARD covers a little. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/olivaceus",
+      "hughes2013",
+      "gard (0.513 sq. deg., 0.2% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "boaedon-paralineatus": {
+   "countries": [
+    {
+     "country": "Cameroon",
+     "status": "keep",
+     "reason": "GARD covers N Cameroon; Trape & Mediannikov 2016 map (RDB).",
+     "sources": [
+      "gard (0.537 sq. deg., 7.8% of range)",
+      "trape2016"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Kenya",
+     "status": "unsure",
+     "reason": "RDB: S Chad, Central African Republic, Nigeria; no source for or against Kenya. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/paralineatus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "boaedon-variegatus": {
+   "countries": [
+    {
+     "country": "Ghana",
+     "status": "remove",
+     "reason": "Angolan species: RDB gives Angola (Benguela) only, with localities mapped by Hallermann et al. 2020; West African house snakes are B. lineatus. Record mis-assigned.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/variegatus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sierra Leone",
+     "status": "remove",
+     "reason": "Angolan species: RDB gives Angola (Benguela) only, with localities mapped by Hallermann et al. 2020; West African house snakes are B. lineatus. Record mis-assigned.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Boaedon/variegatus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "bothrops-lanceolatus": {
+   "countries": [
+    {
+     "country": "France",
+     "status": "keep",
+     "reason": "Martinique is an overseas region of France.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Bothrops/lanceolatus",
+      "gard (0.0866 sq. deg., 96.2% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "bothrops-pirajai": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "remove",
+     "reason": "Endemic to the Atlantic Forest of southern Bahia, Brazil (RDB; type locality Ilhéus); the Guianas are ~3,000 km away in Amazonia, where no record exists; not in the GARD range. Record mis-assigned.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Bothrops/pirajai",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Suriname",
+     "status": "remove",
+     "reason": "Endemic to the Atlantic Forest of southern Bahia, Brazil (RDB; type locality Ilhéus); the Guianas are ~3,000 km away in Amazonia, where no record exists; not in the GARD range. Record mis-assigned.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Bothrops/pirajai",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "bothrops-sazimai": {
+   "countries": [
+    {
+     "country": "France",
+     "status": "remove",
+     "reason": "A data error: the name of the Brazilian island it is endemic to, \"Ilha dos Franceses\", was read as France. RDB: Brazil (Espírito Santo: Ilha dos Franceses) only; Barbo et al. 2016.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Bothrops/sazimai",
+      "barbo2016"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "bungarus-candidus": {
+   "countries": [
+    {
+     "country": "China",
+     "status": "unsure",
+     "reason": "RDB: Xie et al. 2018 merged B. multicinctus into B. candidus, Chen et al. 2021 separated them again; Chinese records unsettled. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Bungarus/candidus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "India",
+     "status": "unsure",
+     "reason": "Not named by RDB; GARD touches India only at a sliver. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Bungarus/candidus",
+      "gard (0.0348 sq. deg., 0.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "calamaria-leucogaster": {
+   "countries": [
+    {
+     "country": "Philippines",
+     "status": "unsure",
+     "reason": "RDB: Sumatra, Borneo; GARD touches the Philippines only at a sliver. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Calamaria/leucogaster",
+      "gard (0.0113 sq. deg., 0.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "calamaria-lovii": {
+   "countries": [
+    {
+     "country": "Vietnam",
+     "status": "keep",
+     "reason": "RDB: subspecies ingermarxi in Vietnam (Buon Luoi); GARD agrees.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Calamaria/lovii",
+      "gard (0.223 sq. deg., 0.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "calamophis-jobiensis": {
+   "countries": [
+    {
+     "country": "Australia",
+     "status": "remove",
+     "reason": "Endemic to Yapen (Jobi) Island, Indonesia (RDB; type locality Ansus, Yapen); no record from Australia; not in the GARD range.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Calamophis/jobiensis",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Indonesia",
+     "status": "add",
+     "reason": "Its whole range: Yapen (Jobi) Island, Indonesia (RDB; type locality). Was missing from the card.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Calamophis/jobiensis"
+     ],
+     "questioned": false
+    }
+   ]
+  },
+  "calliophis-salitan": {
+   "countries": [
+    {
+     "country": "Philippines",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Philippine Islands\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Calliophis/salitan",
+      "gard (0.0186 sq. deg., 98.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "candoia-aspera": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "keep",
+     "reason": "RDB: New Guinea, Bismarck Archipelago; type locality Duke of York Island.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Candoia/aspera",
+      "gard (20.7 sq. deg., 49.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "chilabothrus-granti": {
+   "countries": [
+    {
+     "country": "US Virgin Islands",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Virgin Islands (US)\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Chilabothrus/granti",
+      "gard (0.0041 sq. deg., 5.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "chilabothrus-schwartzi": {
+   "countries": [
+    {
+     "country": "Bahamas",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Bahama Is.\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Chilabothrus/schwartzi",
+      "gard (0.0493 sq. deg., 96.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "chironius-cochranae": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "RDB: NE Brazil, E Venezuela, Guyana, Suriname, Trinidad (Jadin et al. 2024).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/species?genus=Chironius&species=cochranae",
+      "jadin2024"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "chironius-spixii": {
+   "countries": [
+    {
+     "country": "Ecuador",
+     "status": "unsure",
+     "reason": "RDB: Colombia, Venezuela; no source for or against Ecuador. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Chironius/spixii"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "chironius-vincenti": {
+   "countries": [
+    {
+     "country": "Saint Vincent and the Grenadines",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"St. Vincent\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Chironius/vincenti",
+      "gard (0.0263 sq. deg., 96.1% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "chrysopelea-rhodopleuron": {
+   "countries": [
+    {
+     "country": "Malaysia",
+     "status": "remove",
+     "reason": "Endemic to the Moluccas (Ambon) and Sulawesi (RDB); no record from Malaysia, whose flying snakes are other Chrysopelea species; not in the GARD range.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Chrysopelea/rhodopleuron",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "corallus-cookii": {
+   "countries": [
+    {
+     "country": "Saint Vincent and the Grenadines",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"St. Vincent\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Corallus/cookii",
+      "gard (0.0277 sq. deg., 95.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "cubatyphlops-biminiensis": {
+   "countries": [
+    {
+     "country": "Bahamas",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Bahama Is.\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Cubatyphlops/biminiensis",
+      "gard (0.064 sq. deg., 44.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "cubatyphlops-paradoxus": {
+   "countries": [
+    {
+     "country": "Bahamas",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Bahama Is.\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Cubatyphlops/paradoxus",
+      "gard (0.0161 sq. deg., 96.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "daboia-siamensis": {
+   "countries": [
+    {
+     "country": "India",
+     "status": "remove",
+     "reason": "Belongs to Russell's Viper, Daboia russelii: RDB gives D. russelii for Pakistan, India, Nepal, Sri Lanka, Bangladesh and D. siamensis for Myanmar, Thailand, Cambodia, China, Taiwan, Indonesia (split from D. russelii).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Daboia/siamensis",
+      "thorpe2007",
+      "https://reptile-database.reptarium.cz/species?genus=Daboia&species=russelii"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Pakistan",
+     "status": "remove",
+     "reason": "Belongs to Russell's Viper, Daboia russelii: RDB gives D. russelii for Pakistan, India, Nepal, Sri Lanka, Bangladesh and D. siamensis for Myanmar, Thailand, Cambodia, China, Taiwan, Indonesia (split from D. russelii).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Daboia/siamensis",
+      "thorpe2007",
+      "https://reptile-database.reptarium.cz/species?genus=Daboia&species=russelii"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sri Lanka",
+     "status": "remove",
+     "reason": "Belongs to Russell's Viper, Daboia russelii: RDB gives D. russelii for Pakistan, India, Nepal, Sri Lanka, Bangladesh and D. siamensis for Myanmar, Thailand, Cambodia, China, Taiwan, Indonesia (split from D. russelii).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Daboia/siamensis",
+      "thorpe2007",
+      "https://reptile-database.reptarium.cz/species?genus=Daboia&species=russelii"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "dasypeltis-gansi": {
+   "countries": [
+    {
+     "country": "Central African Republic",
+     "status": "keep",
+     "reason": "GARD expert range covers part of the Central African Republic.",
+     "sources": [
+      "gard (2.77 sq. deg., 6.5% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "demansia-olivacea": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "unsure",
+     "reason": "RDB and GARD give only N Australia; no source found for or against New Guinea. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Demansia/olivacea"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "dendrelaphis-terrificus": {
+   "countries": [
+    {
+     "country": "Philippines",
+     "status": "remove",
+     "reason": "RDB: \"Not in the Philippines fide Leviton et al. 2018, although reported from there, e.g. by Taylor 1922\". Sulawesi endemic. (GARD 2017 still drew the old range.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dendrelaphis/terrificus",
+      "leviton2018"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "dendrophidion-nuchale": {
+   "countries": [
+    {
+     "country": "Colombia",
+     "status": "remove",
+     "reason": "RDB: \"restricted to N Venezuela fide CADLE & SAVAGE 2012 ... Most of that range is now assigned to D. clarkii\" (RDB: D. clarkii in Costa Rica, Panama, Colombia, Ecuador).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dendrophidion/nuchale",
+      "cadle2012"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ecuador",
+     "status": "remove",
+     "reason": "RDB: \"restricted to N Venezuela fide CADLE & SAVAGE 2012 ... Most of that range is now assigned to D. clarkii\" (RDB: D. clarkii in Costa Rica, Panama, Colombia, Ecuador).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dendrophidion/nuchale",
+      "cadle2012"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "dendrophidion-vinitor": {
+   "countries": [
+    {
+     "country": "Costa Rica",
+     "status": "remove",
+     "reason": "RDB: \"Populations from Honduras, Nicaragua, Costa Rica, Panama have been assigned to other species by CADLE 2012, primarily D. apharocybe\"; RDB gives D. apharocybe for exactly these four countries. (GARD 2017 still drew the old range.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dendrophidion/vinitor",
+      "cadle2012"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Honduras",
+     "status": "remove",
+     "reason": "RDB: \"Populations from Honduras, Nicaragua, Costa Rica, Panama have been assigned to other species by CADLE 2012, primarily D. apharocybe\"; RDB gives D. apharocybe for exactly these four countries. (GARD 2017 still drew the old range.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dendrophidion/vinitor",
+      "cadle2012"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Nicaragua",
+     "status": "remove",
+     "reason": "RDB: \"Populations from Honduras, Nicaragua, Costa Rica, Panama have been assigned to other species by CADLE 2012, primarily D. apharocybe\"; RDB gives D. apharocybe for exactly these four countries. (GARD 2017 still drew the old range.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dendrophidion/vinitor",
+      "cadle2012"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Panama",
+     "status": "remove",
+     "reason": "RDB: \"Populations from Honduras, Nicaragua, Costa Rica, Panama have been assigned to other species by CADLE 2012, primarily D. apharocybe\"; RDB gives D. apharocybe for exactly these four countries. (GARD 2017 still drew the old range.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dendrophidion/vinitor",
+      "cadle2012"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "dipsadoboa-shrevei": {
+   "countries": [
+    {
+     "country": "Tanzania",
+     "status": "remove",
+     "reason": "RDB: \"Not in Tanzania fide Branch et al. 2019\"; the Tanzanian form is D. kageleri (RDB: Tanzania).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dipsadoboa/shrevei",
+      "branch2019"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "dipsadoboa-unicolor": {
+   "countries": [
+    {
+     "country": "Benin",
+     "status": "unsure",
+     "reason": "RDB: \"Not reported from Benin ... but possibly Benin (Hughes 2013)\"; GARD covers a little. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dipsadoboa/unicolor",
+      "hughes2013",
+      "gard (2.26 sq. deg., 0.6% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Gabon",
+     "status": "keep",
+     "reason": "GARD expert range covers part of Gabon.",
+     "sources": [
+      "gard (21.1 sq. deg., 5.7% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "dipsas-latifrontalis": {
+   "countries": [
+    {
+     "country": "Ecuador",
+     "status": "unsure",
+     "reason": "RDB: Venezuela, Colombia; no source for or against Ecuador. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dipsas/latifrontalis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "echis-leucogaster": {
+   "countries": [
+    {
+     "country": "Tunisia",
+     "status": "remove",
+     "reason": "RDB: \"Reports from Tunisia appear to represent E. pyramidum lucidus\". (WHO 2017 used the older identification.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Echis/leucogaster"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "eirenis-coronelloides": {
+   "countries": [
+    {
+     "country": "Israel",
+     "status": "remove",
+     "reason": "RDB: \"not in ... Israel fide MAHLOW et al. 2013\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Eirenis/coronelloides",
+      "mahlow2013"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "eirenis-medus": {
+   "countries": [
+    {
+     "country": "Iraq",
+     "status": "keep",
+     "reason": "GARD expert range covers part of Iraq.",
+     "sources": [
+      "gard (0.168 sq. deg., 0.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "eirenis-persicus": {
+   "countries": [
+    {
+     "country": "Turkey",
+     "status": "remove",
+     "reason": "RDB: \"Not in Turkey fide A. Avci, 21 May 2020\"; after Rajabizadeh et al. 2015 split the species, its range is Turkmenistan, Iran, Iraq, Pakistan, Afghanistan, Armenia (RDB); GARD 2017 drew the old wider species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Eirenis/persicus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "elapsoidea-guentherii": {
+   "countries": [
+    {
+     "country": "Ghana",
+     "status": "remove",
+     "reason": "RDB: range W/E/S DR Congo, Congo, Angola, Zambia, Zimbabwe, Malawi (map in Broadley 1971); Loveridge 1944 used a much broader species reaching \"Togo, Nigeria, Senegambia\", and even Cameroon reports are \"probably in error\". Old broad concept.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Elapsoidea/guentherii"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Tanzania",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD; neighbouring Zambia/Malawi are in range. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Elapsoidea/guentherii"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "enhydris-jagorii": {
+   "countries": [
+    {
+     "country": "Cambodia",
+     "status": "unsure",
+     "reason": "RDB gives Thailand only (Bernstein et al. 2021: may be conspecific with E. longicauda / E. innominata); no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Enhydris/jagorii"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Laos",
+     "status": "unsure",
+     "reason": "RDB gives Thailand only (Bernstein et al. 2021: may be conspecific with E. longicauda / E. innominata); no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Enhydris/jagorii"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Vietnam",
+     "status": "unsure",
+     "reason": "RDB gives Thailand only (Bernstein et al. 2021: may be conspecific with E. longicauda / E. innominata); no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Enhydris/jagorii"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "epictia-diaplocia": {
+   "countries": [
+    {
+     "country": "Brazil",
+     "status": "remove",
+     "reason": "RDB: \"reports of this species from Brazil appear to represent E. tenella\" (M. Hoogmoed); RDB gives NE Peru only.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Epictia/diaplocia"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "erythrolamprus-breviceps": {
+   "countries": [
+    {
+     "country": "Venezuela",
+     "status": "keep",
+     "reason": "RDB: canaima in Venezuela; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Erythrolamprus/breviceps",
+      "gard (29.2 sq. deg., 7.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "erythrolamprus-ocellatus": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Tobago\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Erythrolamprus/ocellatus",
+      "gard (0.0201 sq. deg., 94.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "erythrolamprus-pseudoreginae": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Tobago\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Erythrolamprus/pseudoreginae",
+      "gard (0.0146 sq. deg., 97.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "erythrolamprus-zweifeli": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Trinidad\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Erythrolamprus/zweifeli",
+      "gard (0.328 sq. deg., 2.9% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "eryx-elegans": {
+   "countries": [
+    {
+     "country": "Turkmenistan",
+     "status": "remove",
+     "reason": "RDB: \"Not in Turkmenistan fide Shestopal & Shcherbina 2024\"; NE Iran/Kopet Dagh populations are E. jaculus.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Eryx/elegans",
+      "shestopal2024"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "ficimia-olivacea": {
+   "countries": [
+    {
+     "country": "United States",
+     "status": "remove",
+     "reason": "The Texas population is Ficimia streckeri (RDB: \"USA (S Texas), Mexico...\"); RDB gives F. olivacea for Mexico only.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Ficimia/olivacea",
+      "https://reptile-database.reptarium.cz/species?genus=Ficimia&species=streckeri",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "geophis-chalybeus": {
+   "countries": [
+    {
+     "country": "Guatemala",
+     "status": "unsure",
+     "reason": "RDB: Mexico (Veracruz) only; no source found for or against Guatemala. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Geophis/chalybeus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "gloydius-blomhoffii": {
+   "countries": [
+    {
+     "country": "Southern Kuril Islands",
+     "status": "keep",
+     "reason": "RDB: Russia (Kunashir Island, Kuril Archipelago), confirmed by Orlov et al. 2014.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Gloydius/blomhoffii",
+      "orlov2014"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "gonyosoma-margaritatum": {
+   "countries": [
+    {
+     "country": "Indonesia",
+     "status": "keep",
+     "reason": "GARD expert range covers Indonesian Borneo/Sumatra (70% of its range).",
+     "sources": [
+      "gard (43.1 sq. deg., 69.9% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hebius-modestus": {
+   "countries": [
+    {
+     "country": "Vietnam",
+     "status": "remove",
+     "reason": "RDB: \"Records from Vietnam are questionable according to DAVID et al. (2005) ... not in Laos, Vietnam, Cambodia\" (P. David, 2021).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hebius/modestus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hebius-optatus": {
+   "countries": [
+    {
+     "country": "Vietnam",
+     "status": "remove",
+     "reason": "RDB: \"Populations from Vietnam have been redescribed as H. vogeli by Nguyen et al. 2025\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hebius/optatus",
+      "nguyen2025"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hemorrhois-ravergieri": {
+   "countries": [
+    {
+     "country": "Israel",
+     "status": "remove",
+     "reason": "RDB: \"Older reports from Israel (Mt. Hermon) have not been confirmed (Bar et al. 2021)\"; not in Israel's current herpetofauna.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hemorrhois/ravergieri",
+      "bar2021"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrelaps-darwiniensis": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "keep",
+     "reason": "RDB: Coral Sea (S New Guinea).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrelaps/darwiniensis"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Indonesia",
+     "status": "keep",
+     "reason": "RDB: S New Guinea (the south coast of New Guinea is shared by Papua New Guinea and Indonesia's Papua).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrelaps/darwiniensis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-belcheri": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "keep",
+     "reason": "RDB: Indian Ocean (... New Guinea), Indonesia and New Guinea.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/belcheri"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Fiji",
+     "status": "unsure",
+     "reason": "Not named by RDB; no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/belcheri"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-coggeri": {
+   "countries": [
+    {
+     "country": "Fiji",
+     "status": "keep",
+     "reason": "RDB type locality: Fiji, Port Suva.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/coggeri"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-cyanocinctus": {
+   "countries": [
+    {
+     "country": "Japan",
+     "status": "unsure",
+     "reason": "RDB: \"Presence in Japan uncertain\". Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/cyanocinctus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Saudi Arabia",
+     "status": "keep",
+     "reason": "RDB: Persian Gulf coasts.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/cyanocinctus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Singapore",
+     "status": "unsure",
+     "reason": "RDB names Malaysia and the South China Sea but not Singapore; no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/cyanocinctus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-hardwickii": {
+   "countries": [
+    {
+     "country": "Malaysia",
+     "status": "keep",
+     "reason": "RDB: Straits of Malacca, Indo-Australian Archipelago.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/hardwickii"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-lapemoides": {
+   "countries": [
+    {
+     "country": "Bahrain",
+     "status": "keep",
+     "reason": "RDB: Persian Gulf (a sea snake of the Gulf coasts); Gasperetti 1988 (Snakes of Arabia) in RDB's references.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/lapemoides"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Saudi Arabia",
+     "status": "keep",
+     "reason": "RDB: Persian Gulf (a sea snake of the Gulf coasts); Gasperetti 1988 (Snakes of Arabia) in RDB's references.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/lapemoides"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-melanosoma": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "keep",
+     "reason": "RDB names New Guinea; listed in O'Shea 1996, Snakes of Papua New Guinea (RDB references).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/melanosoma"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-pacificus": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "keep",
+     "reason": "RDB names New Guinea and the Bismarck Archipelago; type locality New Britain, Papua New Guinea.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/pacificus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-peronii": {
+   "countries": [
+    {
+     "country": "Malaysia",
+     "status": "keep",
+     "reason": "RDB: Gulf of Siam and South China Sea (coasts shared by Malaysia).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/peronii"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Myanmar",
+     "status": "unsure",
+     "reason": "Not named by RDB; no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/peronii"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-spiralis": {
+   "countries": [
+    {
+     "country": "Australia",
+     "status": "unsure",
+     "reason": "Not named by RDB; no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/spiralis"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Saudi Arabia",
+     "status": "keep",
+     "reason": "RDB: Indian Ocean: Persian Gulf (the Gulf coast of Saudi Arabia).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/spiralis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "hydrophis-viperinus": {
+   "countries": [
+    {
+     "country": "Malaysia",
+     "status": "keep",
+     "reason": "RDB: coasts of the Malay Peninsula.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/viperinus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Singapore",
+     "status": "keep",
+     "reason": "RDB: coasts of the Malay Peninsula.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hydrophis/viperinus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "incaspis-simonsii": {
+   "countries": [
+    {
+     "country": "Chile",
+     "status": "keep",
+     "reason": "RDB: angustilineatus in Chile; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Incaspis/simonsii",
+      "gard (0.666 sq. deg., 3.8% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "indotyphlops-longissimus": {
+   "countries": [
+    {
+     "country": "Sri Lanka",
+     "status": "unsure",
+     "reason": "RDB: distribution unknown (type locality \"North America\", in error); no source found for or against Sri Lanka. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Indotyphlops/longissimus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "kladirostratus-togoensis": {
+   "countries": [
+    {
+     "country": "Democratic Republic of the Congo",
+     "status": "unsure",
+     "reason": "RDB: Cameroon, Togo, Uganda, Ivory Coast, Ghana - DR Congo lies between; no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Kladirostratus/togoensis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "leptodeira-annulata": {
+   "countries": [
+    {
+     "country": "Costa Rica",
+     "status": "remove",
+     "reason": "RDB: \"Reports from Mexico, Guatemala, Belize ?, El Salvador, Nicaragua, Costa Rica represent L. rhombifera\" (elevated to species; Costa et al. 2022); RDB gives L. rhombifera for Guatemala, Costa Rica, El Salvador, Honduras, Nicaragua, Panama.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Leptodeira/annulata",
+      "costa2022",
+      "https://reptile-database.reptarium.cz/species?genus=Leptodeira&species=rhombifera"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "El Salvador",
+     "status": "remove",
+     "reason": "RDB: \"Reports from Mexico, Guatemala, Belize ?, El Salvador, Nicaragua, Costa Rica represent L. rhombifera\" (elevated to species; Costa et al. 2022); RDB gives L. rhombifera for Guatemala, Costa Rica, El Salvador, Honduras, Nicaragua, Panama.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Leptodeira/annulata",
+      "costa2022",
+      "https://reptile-database.reptarium.cz/species?genus=Leptodeira&species=rhombifera"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Guatemala",
+     "status": "remove",
+     "reason": "RDB: \"Reports from Mexico, Guatemala, Belize ?, El Salvador, Nicaragua, Costa Rica represent L. rhombifera\" (elevated to species; Costa et al. 2022); RDB gives L. rhombifera for Guatemala, Costa Rica, El Salvador, Honduras, Nicaragua, Panama.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Leptodeira/annulata",
+      "costa2022",
+      "https://reptile-database.reptarium.cz/species?genus=Leptodeira&species=rhombifera"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Honduras",
+     "status": "remove",
+     "reason": "RDB: \"Reports from Mexico, Guatemala, Belize ?, El Salvador, Nicaragua, Costa Rica represent L. rhombifera\" (elevated to species; Costa et al. 2022); RDB gives L. rhombifera for Guatemala, Costa Rica, El Salvador, Honduras, Nicaragua, Panama.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Leptodeira/annulata",
+      "costa2022",
+      "https://reptile-database.reptarium.cz/species?genus=Leptodeira&species=rhombifera"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Mexico",
+     "status": "remove",
+     "reason": "RDB: \"Reports from Mexico, Guatemala, Belize ?, El Salvador, Nicaragua, Costa Rica represent L. rhombifera\" (elevated to species; Costa et al. 2022); RDB gives L. rhombifera for Guatemala, Costa Rica, El Salvador, Honduras, Nicaragua, Panama.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Leptodeira/annulata",
+      "costa2022",
+      "https://reptile-database.reptarium.cz/species?genus=Leptodeira&species=rhombifera"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Nicaragua",
+     "status": "remove",
+     "reason": "RDB: \"Reports from Mexico, Guatemala, Belize ?, El Salvador, Nicaragua, Costa Rica represent L. rhombifera\" (elevated to species; Costa et al. 2022); RDB gives L. rhombifera for Guatemala, Costa Rica, El Salvador, Honduras, Nicaragua, Panama.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Leptodeira/annulata",
+      "costa2022",
+      "https://reptile-database.reptarium.cz/species?genus=Leptodeira&species=rhombifera"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Suriname",
+     "status": "keep",
+     "reason": "GARD expert range covers it; between RDB's Guyana/French Guiana/Venezuela.",
+     "sources": [
+      "gard (11.8 sq. deg., 1.2% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "GARD expert range covers it; between RDB's Guyana/French Guiana/Venezuela.",
+     "sources": [
+      "gard (0.417 sq. deg., 0.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "leptophis-coeruleodorsus": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Trinidad, Tobago\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Leptophis/coeruleodorsus",
+      "gard (0.4 sq. deg., 75.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "leptophis-riveti": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Trinidad\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Leptophis/riveti",
+      "gard (0.0663 sq. deg., 0.6% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "letheobia-feae": {
+   "countries": [
+    {
+     "country": "Sao Tome and Principe",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Sao Tome I\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Letheobia/feae",
+      "gard (0.0685 sq. deg., 98.1% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "letheobia-gracilis": {
+   "countries": [
+    {
+     "country": "Zimbabwe",
+     "status": "unsure",
+     "reason": "RDB names N Zambia, W Tanzania, S DR Congo, Malawi; no source for or against Zimbabwe. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Letheobia/gracilis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "letheobia-newtoni": {
+   "countries": [
+    {
+     "country": "Sao Tome and Principe",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Sao Tome I\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Letheobia/newtoni",
+      "gard (0.0687 sq. deg., 98.2% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "liophidium-mayottensis": {
+   "countries": [
+    {
+     "country": "France",
+     "status": "keep",
+     "reason": "Mayotte (type locality) is an overseas department of France.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Liophidium/mayottensis",
+      "gard (0.0284 sq. deg., 17.1% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "lycodon-rosozonatus": {
+   "countries": [
+    {
+     "country": "Russia",
+     "status": "keep",
+     "reason": "RDB (Dinodon rosozonatus, read 20 Dec 2026) names \"China (Hainan), Vietnam, Russia (Primorsky)\". Kept because a reliable source names it; listed for review because it is surprising for a Hainan species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/species?genus=Dinodon&species=rosozonatus"
+     ],
+     "questioned": true
+    }
+   ],
+   "continents": {
+    "remove": [
+     "Europe"
+    ],
+    "why": "Russia (Primorsky Krai) is in Asia; \"Europe\" came only from Russia counting as European."
+   }
+  },
+  "lycodryas-gaimardi": {
+   "countries": [
+    {
+     "country": "Comoros",
+     "status": "remove",
+     "reason": "RDB: \"Records from Comoro are doubtful (WALLACH & GLAW 2009) and represent L. maculatus comorensis\"; L. gaimardi is a Madagascar species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Lycodryas/gaimardi",
+      "wallachglaw2009"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "lycodryas-maculatus": {
+   "countries": [
+    {
+     "country": "Comoros",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Comoro Islands\". RDB synonym sanctijohannis: Anjouan.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Lycodryas/maculatus",
+      "gard (0.132 sq. deg., 97.1% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "lycophidion-irroratum": {
+   "countries": [
+    {
+     "country": "Guinea-Bissau",
+     "status": "keep",
+     "reason": "GARD expert range covers part of Guinea-Bissau.",
+     "sources": [
+      "gard (2.54 sq. deg., 1.7% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Equatorial Guinea",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD; no source says it is wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Lycophidion/irroratum"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Namibia",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD; no source says it is wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Lycophidion/irroratum"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "lycophidion-laterale": {
+   "countries": [
+    {
+     "country": "Benin",
+     "status": "unsure",
+     "reason": "RDB: \"has not been found there although it probably does occur there (Hughes 2013)\"; GARD covers part. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Lycophidion/laterale",
+      "hughes2013",
+      "gard (0.671 sq. deg., 0.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "lycophidion-meleagre": {
+   "countries": [
+    {
+     "country": "Benin",
+     "status": "unsure",
+     "reason": "RDB: Angola, W DR Congo, Tanzania, Kenya; no source for or against Benin. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Lycophidion/meleagre"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "madatyphlops-comorensis": {
+   "countries": [
+    {
+     "country": "Comoros",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Comoro Islands\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Madatyphlops/comorensis",
+      "gard (0.117 sq. deg., 97.4% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "madatyphlops-eudelini": {
+   "countries": [
+    {
+     "country": "France",
+     "status": "keep",
+     "reason": "Mayotte is an overseas department of France (SnakeList lists it under France).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Madatyphlops/eudelini"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "malayotyphlops-denrorum": {
+   "countries": [
+    {
+     "country": "Philippines",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Philippine Islnds (Luzon)\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Malayotyphlops/denrorum",
+      "gard (0.036 sq. deg., 100.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "meizodon-coronatus": {
+   "countries": [
+    {
+     "country": "Ghana",
+     "status": "keep",
+     "reason": "RDB type locality \"Côte d'or\" = Ghana; GARD covers part of Ghana.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Meizodon/coronatus",
+      "gard (11.6 sq. deg., 3.7% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Uganda",
+     "status": "remove",
+     "reason": "RDB: \"Not in East Africa (i.e. Kenya, Tanzania, Uganda, Rwanda, Burundi) ... East African populations have been assigned to Meizodon regularis\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Meizodon/coronatus",
+      "spawls2018"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "meizodon-regularis": {
+   "countries": [
+    {
+     "country": "Ghana",
+     "status": "keep",
+     "reason": "Type locality Peki, Ghana (RDB); GARD covers part of Ghana.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Meizodon/regularis",
+      "gard (6.12 sq. deg., 2.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "metlapilcoatlus-borealis": {
+   "countries": [
+    {
+     "country": "Mexico",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"México (Hidalgo, San Luis Potosí, Querétaro, N Veracruz)\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Metlapilcoatlus/borealis"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Belize",
+     "status": "remove",
+     "reason": "Northern Mexican species (RDB: Hidalgo, San Luis Potosí, Querétaro, N Veracruz); the Central American jumping pit vipers are M. mexicanus and relatives (RDB: M. mexicanus in Belize, Guatemala, Honduras, Costa Rica, Panama...). Range of the older wide species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Metlapilcoatlus/borealis",
+      "https://reptile-database.reptarium.cz/species?genus=Metlapilcoatlus&species=mexicanus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Costa Rica",
+     "status": "remove",
+     "reason": "Northern Mexican species (RDB: Hidalgo, San Luis Potosí, Querétaro, N Veracruz); the Central American jumping pit vipers are M. mexicanus and relatives (RDB: M. mexicanus in Belize, Guatemala, Honduras, Costa Rica, Panama...). Range of the older wide species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Metlapilcoatlus/borealis",
+      "https://reptile-database.reptarium.cz/species?genus=Metlapilcoatlus&species=mexicanus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Guatemala",
+     "status": "remove",
+     "reason": "Northern Mexican species (RDB: Hidalgo, San Luis Potosí, Querétaro, N Veracruz); the Central American jumping pit vipers are M. mexicanus and relatives (RDB: M. mexicanus in Belize, Guatemala, Honduras, Costa Rica, Panama...). Range of the older wide species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Metlapilcoatlus/borealis",
+      "https://reptile-database.reptarium.cz/species?genus=Metlapilcoatlus&species=mexicanus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Honduras",
+     "status": "remove",
+     "reason": "Northern Mexican species (RDB: Hidalgo, San Luis Potosí, Querétaro, N Veracruz); the Central American jumping pit vipers are M. mexicanus and relatives (RDB: M. mexicanus in Belize, Guatemala, Honduras, Costa Rica, Panama...). Range of the older wide species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Metlapilcoatlus/borealis",
+      "https://reptile-database.reptarium.cz/species?genus=Metlapilcoatlus&species=mexicanus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Panama",
+     "status": "remove",
+     "reason": "Northern Mexican species (RDB: Hidalgo, San Luis Potosí, Querétaro, N Veracruz); the Central American jumping pit vipers are M. mexicanus and relatives (RDB: M. mexicanus in Belize, Guatemala, Honduras, Costa Rica, Panama...). Range of the older wide species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Metlapilcoatlus/borealis",
+      "https://reptile-database.reptarium.cz/species?genus=Metlapilcoatlus&species=mexicanus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "micrurus-annellatus": {
+   "countries": [
+    {
+     "country": "Bolivia",
+     "status": "unsure",
+     "reason": "GARD covers Bolivia, but RDB notes that Bolivian forms (balzanii, bolivianus) are now separate species; not settled. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Micrurus/annellatus",
+      "gard (24 sq. deg., 27.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "micrurus-circinalis": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Trinidad\". WHO 2017 and GARD agree.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Micrurus/circinalis",
+      "gard (0.395 sq. deg., 10.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "micrurus-diutius": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "keep",
+     "reason": "RDB: \"C Guianas\"; GARD agrees.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Micrurus/diutius",
+      "gard (5.44 sq. deg., 4.7% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Suriname",
+     "status": "keep",
+     "reason": "RDB: \"C Guianas\"; GARD agrees.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Micrurus/diutius",
+      "gard (9.57 sq. deg., 8.2% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Trinidad\". (type locality Tunapuna, Trinidad).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Micrurus/diutius"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "micrurus-paraensis": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "unsure",
+     "reason": "RDB: Brazil, S Suriname; no source for or against French Guiana. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Micrurus/paraensis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "micrurus-psyches": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "GARD expert range covers Trinidad.",
+     "sources": [
+      "gard (0.395 sq. deg., 1.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "myriopholis-boueti": {
+   "countries": [
+    {
+     "country": "Gambia",
+     "status": "keep",
+     "reason": "RDB: debilis (synonym) in this country; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Myriopholis/boueti",
+      "gard (0.872 sq. deg., 0.2% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ghana",
+     "status": "keep",
+     "reason": "RDB: debilis (synonym) in this country; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Myriopholis/boueti",
+      "gard (0.883 sq. deg., 0.2% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Guinea",
+     "status": "keep",
+     "reason": "RDB: debilis (synonym) in this country; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Myriopholis/boueti",
+      "gard (0.879 sq. deg., 0.2% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Guinea-Bissau",
+     "status": "keep",
+     "reason": "RDB: debilis (synonym) in this country; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Myriopholis/boueti",
+      "gard (0.298 sq. deg., 0.1% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ivory Coast",
+     "status": "keep",
+     "reason": "RDB: debilis (synonym) in this country; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Myriopholis/boueti",
+      "gard (0.566 sq. deg., 0.1% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Nigeria",
+     "status": "keep",
+     "reason": "RDB: debilis (synonym) in this country; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Myriopholis/boueti",
+      "gard (0.893 sq. deg., 0.2% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Togo",
+     "status": "unsure",
+     "reason": "RDB lists Togo under debilis but also \"Not listed for Togo by Segniagbeto et al. 2012\". Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Myriopholis/boueti"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "myriopholis-parkeri": {
+   "countries": [
+    {
+     "country": "Kenya",
+     "status": "keep",
+     "reason": "GARD expert range: half of the range is in Kenya.",
+     "sources": [
+      "gard (0.0369 sq. deg., 50.6% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "myron-richardsonii": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "keep",
+     "reason": "GARD expert range covers southern Papua New Guinea; listed in O'Shea 1996.",
+     "sources": [
+      "gard (2.6 sq. deg., 12.5% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "naja-philippinensis": {
+   "countries": [
+    {
+     "country": "Pakistan",
+     "status": "remove",
+     "reason": "Philippine endemic: RDB names only the Philippines (Luzon, Mindoro, Masbate...), as do Leviton et al. 2018 and the GARD range map; no published record from Pakistan, where other cobras (Naja naja / N. oxiana) live. A record mis-assigned to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Naja/philippinensis",
+      "leviton2018",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Thailand",
+     "status": "remove",
+     "reason": "Philippine endemic: RDB names only the Philippines (Luzon, Mindoro, Masbate...), as do Leviton et al. 2018 and the GARD range map; no published record from Thailand, where other cobras (N. kaouthia / N. siamensis) live. A record mis-assigned to this species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Naja/philippinensis",
+      "leviton2018",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "natriciteres-bipostocularis": {
+   "countries": [
+    {
+     "country": "Tanzania",
+     "status": "keep",
+     "reason": "GARD expert range covers part of Tanzania (next to Abercorn, the type locality).",
+     "sources": [
+      "gard (0.868 sq. deg., 1.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "ninia-franciscoi": {
+   "countries": [
+    {
+     "country": "Trinidad and Tobago",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Trinidad\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Ninia/franciscoi",
+      "gard (0.0354 sq. deg., 100.0% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "ophiophagus-salvatana": {
+   "countries": [
+    {
+     "country": "Philippines",
+     "status": "keep",
+     "reason": "RDB: Philippine Islands (Luzon) (hand-mapped on 19 Dec).",
+     "sources": [
+      "rdb"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "oxyrhopus-doliatus": {
+   "countries": [
+    {
+     "country": "Peru",
+     "status": "remove",
+     "reason": "RDB: \"Not in Peru where it is represented by O. erdisii\" (Zaher & Caramaschi 2000).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Oxyrhopus/doliatus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "pareas-komaii": {
+   "countries": [
+    {
+     "country": "China",
+     "status": "remove",
+     "reason": "RDB's line \"niger (synonym): China (Yunnan)\" is out of date: Liu & Rao 2021 removed P. niger from P. komaii; RDB gives P. niger for Yunnan. P. komaii is endemic to Taiwan (You et al. 2015).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Pareas/komaii",
+      "liu2021",
+      "https://reptile-database.reptarium.cz/species?genus=Pareas&species=niger"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Thailand",
+     "status": "remove",
+     "reason": "Taiwan endemic (RDB; You et al. 2015 revalidation); no published record from Thailand; not in the GARD range. Record mis-assigned.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Pareas/komaii",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "phalotris-tricolor": {
+   "countries": [
+    {
+     "country": "Argentina",
+     "status": "remove",
+     "reason": "RDB: \"Argentinian reports of this species were actually Phalotris punctatus\". (GARD 2017 drew the old range.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Phalotris/tricolor"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "philodryas-mattogrossensis": {
+   "countries": [
+    {
+     "country": "Bolivia",
+     "status": "keep",
+     "reason": "GARD expert range covers a part of Bolivia.",
+     "sources": [
+      "gard (0.0415 sq. deg., 0.1% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "philothamnus-irregularis": {
+   "countries": [
+    {
+     "country": "Angola",
+     "status": "remove",
+     "reason": "RDB: \"Not in Angola fide Marques et al. 2018\"; Angolan records are probably P. angolensis or P. hoplogaster.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis",
+      "marques2018"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Kenya",
+     "status": "unsure",
+     "reason": "RDB: not in East Africa fide S. Spawls 2018 \"but probably there fide Chippaux & Jackson 2019\" - sources disagree. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Tanzania",
+     "status": "unsure",
+     "reason": "RDB: not in East Africa fide S. Spawls 2018 \"but probably there fide Chippaux & Jackson 2019\" - sources disagree. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Uganda",
+     "status": "unsure",
+     "reason": "RDB: not in East Africa fide S. Spawls 2018 \"but probably there fide Chippaux & Jackson 2019\" - sources disagree. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Malawi",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD; older literature used a broader species, but no source names the records as wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zambia",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD; older literature used a broader species, but no source names the records as wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zimbabwe",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD; older literature used a broader species, but no source names the records as wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "platyceps-brevis": {
+   "countries": [
+    {
+     "country": "Kenya",
+     "status": "keep",
+     "reason": "GARD expert range: 46% of the range is in Kenya.",
+     "sources": [
+      "gard (32.2 sq. deg., 46.4% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Tanzania",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD; no source says it is wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Platyceps/brevis"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "platyceps-florulentus": {
+   "countries": [
+    {
+     "country": "Nigeria",
+     "status": "keep",
+     "reason": "RDB: perreti in Cameroon, Nigeria; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Platyceps/florulentus",
+      "gard (2.5 sq. deg., 1.1% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "polemon-ater": {
+   "countries": [
+    {
+     "country": "Zambia",
+     "status": "keep",
+     "reason": "RDB comment: \"Specimens from Zambia were found in miombo woodland\" (Broadley et al. 2003, as P. christyi).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Polemon/ater"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "polemon-barthii": {
+   "countries": [
+    {
+     "country": "Benin",
+     "status": "remove",
+     "reason": "RDB: \"Not in Benin fide Hughes 2013\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Polemon/barthii",
+      "hughes2013"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "prosymna-meleagris": {
+   "countries": [
+    {
+     "country": "Central African Republic",
+     "status": "remove",
+     "reason": "RDB (after Chirio et al. 2011): \"apparently not in ... S Sudan, Mali, ... Central African Republic ... as reported previously\". Not in the GARD range.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Prosymna/meleagris",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Mali",
+     "status": "remove",
+     "reason": "RDB (after Chirio et al. 2011): \"apparently not in ... S Sudan, Mali, ... Central African Republic ... as reported previously\". Not in the GARD range.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Prosymna/meleagris",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "South Sudan",
+     "status": "remove",
+     "reason": "RDB (after Chirio et al. 2011): \"apparently not in ... S Sudan, Mali, ... Central African Republic ... as reported previously\". Not in the GARD range.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Prosymna/meleagris",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sudan",
+     "status": "unsure",
+     "reason": "RDB's note says \"S Sudan\" (old southern Sudan, now South Sudan); no source for or against Sudan itself. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Prosymna/meleagris"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Chad",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD, but no source says it is wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Prosymna/meleagris"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "protobothrops-sieversorum": {
+   "countries": [
+    {
+     "country": "Laos",
+     "status": "keep",
+     "reason": "GARD expert range covers central Laos next to Phong Nha (58% of the range); RDB still says known only from the type locality.",
+     "sources": [
+      "gard (3.13 sq. deg., 57.7% of range)",
+      "https://reptile-database.reptarium.cz/Protobothrops/sieversorum"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "psammophis-afroccidentalis": {
+   "countries": [
+    {
+     "country": "Guinea-Bissau",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Guinea Bissau\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/afroccidentalis",
+      "gard (0.535 sq. deg., 2.9% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "psammophis-phillipsii": {
+   "countries": [
+    {
+     "country": "Egypt",
+     "status": "remove",
+     "reason": "The Nile Valley Psammophis is P. sibilans (RDB: P. sibilans \"limited to the Nile Valley of Egypt\"); P. phillipsii is a West/Central African species (Trape et al. 2019).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Malawi",
+     "status": "remove",
+     "reason": "Southern/eastern African populations are P. mossambicus (elevated by Trape et al. 2019; RDB gives P. mossambicus for Angola, Zambia, Mozambique, Malawi ...); RDB's P. phillipsii range is West Africa to Nigeria plus Tanzania and South Sudan.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "trape2019",
+      "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=mossambicus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Mozambique",
+     "status": "remove",
+     "reason": "Southern/eastern African populations are P. mossambicus (elevated by Trape et al. 2019; RDB gives P. mossambicus for Angola, Zambia, Mozambique, Malawi ...); RDB's P. phillipsii range is West Africa to Nigeria plus Tanzania and South Sudan.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "trape2019",
+      "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=mossambicus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zambia",
+     "status": "remove",
+     "reason": "Southern/eastern African populations are P. mossambicus (elevated by Trape et al. 2019; RDB gives P. mossambicus for Angola, Zambia, Mozambique, Malawi ...); RDB's P. phillipsii range is West Africa to Nigeria plus Tanzania and South Sudan.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "trape2019",
+      "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=mossambicus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zimbabwe",
+     "status": "remove",
+     "reason": "Southern/eastern African populations are P. mossambicus (elevated by Trape et al. 2019; RDB gives P. mossambicus for Angola, Zambia, Mozambique, Malawi ...); RDB's P. phillipsii range is West Africa to Nigeria plus Tanzania and South Sudan.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "trape2019",
+      "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=mossambicus"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Cameroon",
+     "status": "unsure",
+     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "gard (28.4 sq. deg., 12.6% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Central African Republic",
+     "status": "unsure",
+     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "gard (45.1 sq. deg., 20.0% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Chad",
+     "status": "unsure",
+     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "gard (14.1 sq. deg., 6.2% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Democratic Republic of the Congo",
+     "status": "unsure",
+     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "gard (2.47 sq. deg., 1.1% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Gabon",
+     "status": "unsure",
+     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "gard (21.1 sq. deg., 9.3% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Republic of the Congo",
+     "status": "unsure",
+     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "gard (28 sq. deg., 12.4% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Guinea-Bissau",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Guinea Bissau\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "gard (1.98 sq. deg., 0.9% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Angola",
+     "status": "unsure",
+     "reason": "GARD touches Angola; RDB gives Angola to P. mossambicus. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "gard (0.136 sq. deg., 0.1% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Kenya",
+     "status": "unsure",
+     "reason": "RDB names Tanzania (iNaturalist) and South Sudan, so East Africa is possible; no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Uganda",
+     "status": "unsure",
+     "reason": "RDB names Tanzania (iNaturalist) and South Sudan, so East Africa is possible; no source for or against. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "psammophis-sibilans": {
+   "countries": [
+    {
+     "country": "Algeria",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Angola",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Benin",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Burkina Faso",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Cameroon",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Central African Republic",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Democratic Republic of the Congo",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Gambia",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Ghana",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Guinea-Bissau",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Kenya",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Malawi",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Mali",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Mozambique",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Namibia",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Nigeria",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Republic of the Congo",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Senegal",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Sierra Leone",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Somalia",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "South Africa",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Tanzania",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Togo",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Uganda",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zambia",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Zimbabwe",
+     "status": "remove",
+     "reason": "Psammophis sibilans was split by Trape et al. 2019: \"P. sibilans, as currently construed, is limited to the Nile Valley of Egypt\" and NE Africa (RDB: Egypt, Sudan, Ethiopia, Niger, Saudi Arabia); older reports from West, Central, East and southern Africa are P. afroccidentalis, P. phillipsii, P. mossambicus and others. RDB also says it is erroneous for Algeria, not in East Africa, Angola, Sierra Leone, Benin. (GARD 2017 drew the old wide species.)",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophis/sibilans",
+      "trape2019"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "psammophylax-tritaeniatus": {
+   "countries": [
+    {
+     "country": "Burundi",
+     "status": "keep",
+     "reason": "RDB: subniger in Burundi, Rwanda; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophylax/tritaeniatus",
+      "gard (2.01 sq. deg., 0.6% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Rwanda",
+     "status": "keep",
+     "reason": "RDB: subniger in Burundi, Rwanda; GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophylax/tritaeniatus",
+      "gard (1.21 sq. deg., 0.4% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Kenya",
+     "status": "unsure",
+     "reason": "Not named by RDB or GARD; no source says it is wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Psammophylax/tritaeniatus"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "pseudocerastes-persicus": {
+   "countries": [
+    {
+     "country": "Israel",
+     "status": "remove",
+     "reason": "RDB: \"Reports from Israel are now considered as P. fieldi\" (RDB gives P. fieldi for Israel).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Pseudocerastes/persicus",
+      "https://reptile-database.reptarium.cz/species?genus=Pseudocerastes&species=fieldi"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "python-curtus": {
+   "countries": [
+    {
+     "country": "Thailand",
+     "status": "remove",
+     "reason": "RDB: \"Not in Thailand (DAVID et al. 2004)\"; the Thai and Malayan short-tailed python is P. brongersmai.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Python/curtus",
+      "david2004",
+      "keogh2001"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Malaysia",
+     "status": "remove",
+     "reason": "P. curtus is restricted to Sumatra (RDB); Malaysian populations are P. brongersmai (West Malaysia) and P. breitensteini (Sabah, Sarawak), split by Keogh et al. 2001.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Python/curtus",
+      "keogh2001"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "ramphotyphlops-depressus": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "keep",
+     "reason": "RDB: New Guinea, Manus, New Britain, Duke of York (type locality, Papua New Guinea).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Ramphotyphlops/depressus",
+      "gard (4.5 sq. deg., 72.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "ramphotyphlops-similis": {
+   "countries": [
+    {
+     "country": "Israel",
+     "status": "remove",
+     "reason": "New Guinea endemic (RDB: Indonesia, West Papua; type locality Dore, New Guinea); no Ramphotyphlops lives in the Middle East. Record mis-assigned.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Ramphotyphlops/similis",
+      "gard (does not cover it)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "siagonodon-cupinensis": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "keep",
+     "reason": "Between the RDB localities (Amapá, Brazil and Suriname); the GARD expert range covers part of French Guiana.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Siagonodon/cupinensis",
+      "gard (1.58 sq. deg., 1.9% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "tetracheilostoma-bilineatum": {
+   "countries": [
+    {
+     "country": "France",
+     "status": "keep",
+     "reason": "Martinique is an overseas region of France.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Tetracheilostoma/bilineatum",
+      "gard (0.067 sq. deg., 64.3% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "thrasops-flavigularis": {
+   "countries": [
+    {
+     "country": "Liberia",
+     "status": "remove",
+     "reason": "RDB: \"not in Liberia or Sierra Leone fide TRAPE & BALDÉ 2014\"; the type locality \"Liberia\" was an error, corrected to Gabon (Loveridge 1944).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Thrasops/flavigularis",
+      "trapebalde2014"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "trilepida-dimidiata": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "unsure",
+     "reason": "RDB: \"Not listed for French Guiana by STARACE 1998\"; no source found that it occurs there, none that it was wrong. Kept, listed for review.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Trilepida/dimidiata"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "tropidophis-bucculentus": {
+   "countries": [
+    {
+     "country": "United States",
+     "status": "keep",
+     "reason": "Navassa Island is a United States territory (SnakeList has no separate Navassa place).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Tropidophis/bucculentus",
+      "gard (0.0003 sq. deg., 56.2% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "tropidophis-parkeri": {
+   "countries": [
+    {
+     "country": "Cayman Islands",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Little Cayman Island\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Tropidophis/parkeri",
+      "gard (0.0032 sq. deg., 88.2% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "typhlophis-squamosus": {
+   "countries": [
+    {
+     "country": "Venezuela",
+     "status": "keep",
+     "reason": "RDB: ayarzaguenai in Venezuela (Bolívar); GARD agrees (published range addition).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Typhlophis/squamosus",
+      "gard (30.6 sq. deg., 18.2% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "typhlops-gonavensis": {
+   "countries": [
+    {
+     "country": "Haiti",
+     "status": "keep",
+     "reason": "Gonâve Island belongs to Haiti (type locality \"Gonave Island, Haiti\").",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Typhlops/gonavensis",
+      "gard (0.035 sq. deg., 98.5% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "typhlops-lumbricalis": {
+   "countries": [
+    {
+     "country": "Bahamas",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Bahama Islands\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Typhlops/lumbricalis",
+      "gard (0.166 sq. deg., 93.6% of range)"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Cuba",
+     "status": "remove",
+     "reason": "RDB: \"restricted to the Bahamas Islands by DOMINGUEZ & DIAZ 2011. Populations from other localities have been assigned to other species\" (T. cubae, T. silus, T. jamaicensis...).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Typhlops/lumbricalis",
+      "dominguez2011"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Dominican Republic",
+     "status": "remove",
+     "reason": "RDB: \"restricted to the Bahamas Islands by DOMINGUEZ & DIAZ 2011. Populations from other localities have been assigned to other species\" (T. cubae, T. silus, T. jamaicensis...).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Typhlops/lumbricalis",
+      "dominguez2011"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Haiti",
+     "status": "remove",
+     "reason": "RDB: \"restricted to the Bahamas Islands by DOMINGUEZ & DIAZ 2011. Populations from other localities have been assigned to other species\" (T. cubae, T. silus, T. jamaicensis...).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Typhlops/lumbricalis",
+      "dominguez2011"
+     ],
+     "questioned": true
+    },
+    {
+     "country": "Jamaica",
+     "status": "remove",
+     "reason": "RDB: \"restricted to the Bahamas Islands by DOMINGUEZ & DIAZ 2011. Populations from other localities have been assigned to other species\" (T. cubae, T. silus, T. jamaicensis...).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Typhlops/lumbricalis",
+      "dominguez2011"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "urotheca-multilineata": {
+   "countries": [
+    {
+     "country": "Colombia",
+     "status": "remove",
+     "reason": "RDB: \"not in Colombia fide Bernal (2025)\"; Dunn 1944 assigned the Bogotá form to U. lateristriga.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Urotheca/multilineata",
+      "bernal2025"
+     ],
+     "questioned": true
+    }
+   ]
+  },
+  "vipera-ursinii": {
+   "countries": [
+    {
+     "country": "Bosnia and Herzegovina",
+     "status": "keep",
+     "reason": "Spelling/name difference only: RDB writes \"Bosnia and Hercegovina\".",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Vipera/ursinii",
+      "gard (2.69 sq. deg., 20.6% of range)"
+     ],
+     "questioned": true
+    }
+   ]
+  }
+ }
+}
