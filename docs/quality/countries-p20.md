@@ -43,6 +43,22 @@ Sources: **RDB** = The Reptile Database species account (Distribution row and it
 
 `docs/evidence/countries-p20/`: before/after of the Bothrops sazimai, Naja philippinensis and Daboia siamensis range sections and of the app with Location = France and search "lancehead", at 1366 and 390 px.
 
+## Tests (20 Dec 2026, built site, one at a time)
+
+| test | result |
+|---|---|
+| tests/countries-p20.js (new) | 54 / 0: every flagged country has a decision with reason + source; removed off / kept on / added on the cards in snakelist-synced.html and index.html; provinces of removed countries gone; range-additions never re-adds; sazimai, philippinensis, siamensis, mendesi, komaii pages (map codes, lists, removal note); France, Pakistan, Philippines, Sri Lanka country pages; Location filter France / Pakistan / Philippines / Sri Lanka / Cuba / Bahamas / Russia / Sao Tome at 1366 + 390; Israel count = cards; no console errors |
+| tests/ranges-v707.js | 47 / 0 (one check widened on purpose: a verified addition from the corrections also counts as published range) |
+| tests/catalog-p19.js | 56 / 0 |
+| tests/data-seo.js | ALL PASSED |
+| tests/species-p18.js | 572 / 0 |
+| tests/shell-v698.js index.html | ALL PASSED |
+| tests/home-p17.js | 17 / 0 |
+| tests/mobile-p18.js | 221 / 0 |
+| tests/map-place-species.js | all passed |
+| tests/country-card.js | ALL PASSED |
+| tests/new-filters.js | 85 / 3 - the same 3 fail on the base build e0e83afb5 (Recently described sort x2, 29 cards without common name); not related |
+
 ## Removed countries (by species)
 
 | species | removed | reason | sources |
