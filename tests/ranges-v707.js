@@ -40,7 +40,9 @@ function speciesPage(id) {
   const fossils = new Set([...app.split('// prehistoric snakes known only from fossil bones')[1].split(']')[0].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]));
   const extinct = new Set([...app.split('const EXTINCT = ')[1].split('};')[0].matchAll(/"([a-z0-9-]+)": "(?:Extinct|Possibly extinct)/g)].map((m) => m[1]));
   ok(all.every(([id, L]) => C[id] && L.every((e) => C[id].countries.includes(e.country) && C[id].cadd.includes(e.country))), 'every addition is on its card (data-countries and data-cadd) in snakelist-synced.html');
-  ok(Object.entries(C).every(([id, c]) => c.cadd.every((n) => (D.species[id] || []).some((e) => e.country === n))), 'no card has a data-cadd country the additions file does not list');
+  // p20: a verified addition from data/country-corrections.json ("add") is also published range
+  const CC = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/country-corrections.json'), 'utf8')).species;
+  ok(Object.entries(C).every(([id, c]) => c.cadd.every((n) => (D.species[id] || []).some((e) => e.country === n) || ((CC[id] || {}).countries || []).some((e) => e.status === 'add' && e.country === n))), 'no card has a data-cadd country the additions file (or the p20 country corrections) does not list');
   ok(JSON.stringify(C) === JSON.stringify(B), 'the built index.html has the same species countries as snakelist-synced.html');
   ok([...fossils, ...extinct].every((id) => !C[id] || !C[id].cadd.length) && all.every(([id]) => !fossils.has(id) && !extinct.has(id)), 'no fossil or extinct species affected (' + fossils.size + ' fossils, ' + extinct.size + ' extinct)');
   const st = D._stats || {};
