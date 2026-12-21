@@ -1,5 +1,5 @@
 // FC18 (18 Dec 2026, docs/quality/filters-classic-p18.md) - the classic filter design and the selection logic:
-//  - big buttons: one calm colour, icon tile never brighter than its button, no neon (light + dark)
+//  - big buttons: no neon (light + dark); P21 (21 Dec 2026): each button its own light natural colour, a line icon without a tile
 //  - options: muted at rest (photos desaturated, text pills neutral), natural colour when picked; no tick, no underline, no glow,
 //    nothing moves when one is clicked (every chip's box is measured before and after)
 //  - Snake family / habitats / colours: several at once = any of them (OR); categories combine with AND - every count is checked
@@ -64,11 +64,13 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
     const c = await p.evaluate((SECS) => SECS.map((s) => { const d = document.querySelector(`#fsecs > .fsec[data-sec="${s}"]`), sm = d.querySelector('summary');
       return { s, btn: getComputedStyle(d).backgroundColor, tile: getComputedStyle(sm, '::before').backgroundColor, ico: getComputedStyle(d.querySelector('.fsec-t'), '::before').backgroundColor }; }), SECS);
     const cv = async (col) => p.evaluate((col) => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = col; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); }, col);
-    let worst = 0, brighter = [], icons = new Set();
-    for (const x of c) { const bt = await cv(x.btn), tl = await cv(x.tile); worst = Math.max(worst, sat(tl), sat(bt)); if (lum(tl) > lum(bt) + 0.002) brighter.push(x.s); icons.add(x.ico); }
-    ok(!brighter.length, M + ': no icon tile is brighter than its button (' + (brighter.join(',') || 'none') + ')');
-    ok(worst <= 0.15, M + ': tiles and buttons are calm, no neon (max chroma ' + worst.toFixed(2) + ')');
-    ok(icons.size === 1, M + ': all ten icons in one colour (' + [...icons].join(' ') + ')');
+    // P21 (21 Dec 2026, docs/quality/filters-p21.md): no icon tile any more (summary::before is the line icon itself); each button has
+    // its own light natural colour (Eduardo: "Do not make every button exactly the same color"); still no neon
+    let worst = 0, wIco = 0, btns = new Set();
+    for (const x of c) { const bt = await cv(x.btn), ic = await cv(x.tile); worst = Math.max(worst, sat(bt)); wIco = Math.max(wIco, sat(ic)); btns.add(x.btn); }
+    ok(worst <= (dark ? 0.3 : 0.14), M + ': buttons are calm natural tints, no neon (max chroma ' + worst.toFixed(2) + ')');
+    ok(wIco <= 0.3, M + ': line icons are deep (day) / soft pastel (night) colours, no neon (max chroma ' + wIco.toFixed(2) + ')');
+    ok(btns.size === 10, M + ': ten coordinated colours, one per button (P21)');
     await ctx.close();
   }
 
@@ -79,7 +81,7 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
   await p.click(sum('family')); await p.waitForTimeout(700);
   // muted -> natural (photo buttons)
   const f0 = await p.evaluate(() => getComputedStyle(document.querySelector('#type-chips .chip[data-type="Viper"]')).filter);
-  ok(/grayscale\(0\.85\)/.test(f0), 'unselected photo button is greyed (filter ' + f0 + ')');
+  ok(/grayscale\(0\.5\)/.test(f0), 'unselected photo button is muted, not greyed out (P21: was grayscale 0.85) (filter ' + f0 + ')');
   // lead review: the unpicked words stay readable whatever the photo is - worst case worked out over a black and a white photo
   const phc = await p.evaluate(() => { const c = document.querySelector('#type-chips .chip[data-type="Boa"]'), cs = getComputedStyle(c);
     const m = cs.boxShadow.match(/rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/), ink = cs.color.match(/[\d.]+/g).map(Number);
@@ -99,8 +101,9 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
   ok(/rgb\(47, 93, 67\) 0px 0px 0px 1px inset/.test(ring) && /0px 0px 0px 2.5px inset/.test(ring), 'picked photo button: a forest ring + a cream inner edge, drawn inside the box (' + ring.slice(0, 90) + ')');
   // the count badge: at the tile's top-right corner, off the icon glyph, at least 18px
   const bd = await p.evaluate(() => { const s = document.querySelector('#fsecs > .fsec.sl-fghost > summary') || document.querySelector('#fsecs > .fsec[data-sec="family"] > summary');
-    const n = s.querySelector('.fsec-n'), r = n.getBoundingClientRect(), sr = s.getBoundingClientRect(), g = s.querySelector('.fsec-t'), gr = g.getBoundingClientRect(), gb = getComputedStyle(g, '::before');
-    const gl = gr.left + parseFloat(gb.left), gt = gr.top + gr.height / 2 - parseFloat(gb.height) / 2, gw = parseFloat(gb.width);
+    // P21: the icon is summary::before (18px, first in the row after the summary's left padding), the badge sits on its top-right corner
+    const n = s.querySelector('.fsec-n'), r = n.getBoundingClientRect(), sr = s.getBoundingClientRect(), gb = getComputedStyle(s, '::before');
+    const gl = sr.left + parseFloat(getComputedStyle(s).paddingLeft), gt = sr.top + sr.height / 2 - parseFloat(gb.height) / 2, gw = parseFloat(gb.width);
     const over = Math.max(0, Math.min(r.right, gl + gw) - Math.max(r.left, gl)) * Math.max(0, Math.min(r.bottom, gt + gw) - Math.max(r.top, gt));
     return { w: r.width, h: r.height, over, txt: getComputedStyle(n, '::after').content, ring: getComputedStyle(n).boxShadow }; });
   ok(bd.w >= 18 && bd.h >= 18 && bd.over <= 4 && /1.5px/.test(bd.ring) && bd.txt === '"1"', 'count badge: ' + bd.w + 'x' + bd.h + 'px at the tile corner, overlap with the icon glyph ' + bd.over.toFixed(1) + 'px2, 1.5px ring (' + bd.ring + ')');

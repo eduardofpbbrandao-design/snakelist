@@ -155,8 +155,28 @@ SEC_ICON = {  # FC18 (18 Dec 2026): classic, recognisable outline icons - 24x24 
 # P18 (18 Dec 2026, docs/quality/filters2-p18.md): Eduardo: "The bright yellow-green icon looks too neon... Use the real SnakeList
 # palette". The big buttons now take their own calm, earthy colours (not the vivid chip palette PAL): (light = deep colour for the
 # line icon / badge / open border, dark = soft pastel for the same on the dark surface). Distinct from each other, none saturated.
-SEC_PAL = {k: ("#355f45", "#b3cfba") for k in ("family", "location", "habitats", "traits", "venom", "danger", "repro", "other", "cons", "mine")}
-# FC18: one colour for all ten big buttons (forest by day, sage at night) - the ten P18 hues read as "random colours"
+# P21 (21 Dec 2026, docs/quality/filters-p21.md): Eduardo: "THE BIG FILTER BUTTONS ARE STILL TOO DARK... Use beautiful, natural SnakeList
+# colors: Fresh forest green. Soft emerald. Sage green. Muted mint. Natural olive... Do not make every button exactly the same color."
+# Root cause of the darkness: at night every button was --fc-surface #17392a (relative luminance 0.033) with a #12301f tile - DARKER
+# than the page (#1d5636, 0.072), so the row read as ten near-black blocks; by day all ten were the same near-white. Now each button
+# has its own light, natural colour from one family (same lightness, different hue), worked out in docs/quality/filters-p21.md:
+#   section: (light bg, light border, light icon+dot, dark bg, dark border, dark icon+dot)
+#   light: bg luminance 0.84-0.86 (the page is 0.75), ink #1d2a22 on it >= 12:1, icon >= 5.5:1
+#   dark:  bg luminance 0.15 (twice the page's, 4.5x the old buttons'), text #f7faf5 on it 5.0:1, soft pastel icon >= 3.2:1 (chroma <= 0.27)
+SEC_COL = {
+    "family": ("#daf4e2", "#97cdad", "#2b6845", "#367853", "#52a476", "#9fd8b8"),  # Fresh forest green
+    "location": ("#d3f4e6", "#91cdb8", "#256852", "#307860", "#49a486", "#94d9c2"),  # Soft emerald
+    "habitats": ("#eaf2d8", "#bbc89b", "#546231", "#5e733b", "#849d57", "#c3d1a3"),  # Natural olive
+    "traits": ("#dcf3eb", "#9ccbbf", "#30665a", "#3d7669", "#59a191", "#a6d5ca"),  # Muted mint
+    "venom": ("#e5f2e5", "#afcab2", "#436549", "#517457", "#789e7f", "#bbd1bf"),  # Sage green
+    "danger": ("#f2f0da", "#cac49c", "#645e31", "#6c6e4a", "#95986b", "#cccdb5"),  # Moss gold by day, warm sage at night
+    "repro": ("#e4f3db", "#adcb9d", "#446632", "#51753e", "#73a15c", "#b7d4a8"),  # Fern
+    "other": ("#e6f1ed", "#b3c8c3", "#47625f", "#55716e", "#7d9a97", "#bdcfcd"),  # Sage grey
+    "cons": ("#dff3de", "#9ecda0", "#336837", "#407844", "#60a465", "#acd6af"),  # Leaf green
+    "mine": ("#e1f2f0", "#a2cacb", "#386468", "#447377", "#679ea2", "#afd2d4"),  # Seafoam
+}
+# (--sl / --sd: the deep / pastel accent of each section, used by its icon, the phone sheet tile and the "N selected" badge)
+SEC_PAL = {k: (v[2], v[5]) for k, v in SEC_COL.items()}
 
 
 # ---------------------------------------------------------------- FC18 filter design tokens (18 Dec 2026)
@@ -167,22 +187,22 @@ SEC_PAL = {k: ("#355f45", "#b3cfba") for k in ("family", "location", "habitats",
 #   single-selected = a group whose options replace each other (Venomous / Non-venomous...) - the same look as selected
 #   multi-selected  = several lit in one group (any of them) - the same look, the section badge says "N selected"
 TOKENS = """html[data-sl-fstyle] {
-  --fc-surface: #fbfcf8; --fc-panel: #f3f5ee; --fc-ink: #1d2a22; --fc-ink-mut: #5a6659; --fc-line: #d8dfd2; --fc-focus: #2f5d43;
+  --fc-surface: #fbfcf8; --fc-pop: #fbfcf8; --fc-panel: #f3f5ee; --fc-ink: #1d2a22; --fc-ink-mut: #5a6659; --fc-line: #d8dfd2; --fc-focus: #2f5d43;
   --fc-accent: #355f45; --fc-accent-ink: #f8f7f0; --fc-tile: #edf1e7; --fc-tile-line: #d6dece; --fc-icon: #355f45; --fc-open: #eaf0e5;
   --fc-opt-bg: #f6f5ee; --fc-opt-line: #d9dccf; --fc-opt-ink: #3e4a40;
   --fc-chip-on-bg: #e3ebdf; --fc-chip-on-line: #a9bfa9; --fc-chip-on-ink: #1f3d2b;
-  --fc-veil: rgba(16,20,17,.5); --fc-veil-on: rgba(10,14,11,.38); --fc-photo-edge: rgba(250,248,238,.95);
-  --fc-ph-veil: rgba(238,242,233,.8); --fc-ph-ink: #1d2a22; --fc-ph-ink-mut: #4b5a4d; --fc-ph-line: #cfd8c9; --fc-ph-ring: #2f5d43;
-  --fc-ph-rest: grayscale(.85); --fc-ph-hover: grayscale(.4);
-  --fc-f-rest: saturate(.2); --fc-f-hover: saturate(.7); --fc-f-on: none; --fc-dur: .18s;
+  --fc-veil: rgba(16,20,17,.5); --fc-veil-on: rgba(10,14,11,.24); --fc-photo-edge: rgba(250,248,238,.95);
+  --fc-ph-veil: rgba(240,244,235,.74); --fc-ph-ink: #1d2a22; --fc-ph-ink-mut: #4b5a4d; --fc-ph-line: #cfd8c9; --fc-ph-ring: #2f5d43;
+  --fc-ph-rest: grayscale(.5); --fc-ph-hover: grayscale(.2);
+  --fc-f-rest: saturate(.5); --fc-f-hover: saturate(.8); --fc-f-on: none; --fc-dur: .18s;
 }
 html[data-sl-theme="dark"][data-sl-fstyle] {
-  --fc-surface: #17392a; --fc-panel: rgba(0,0,0,.2); --fc-ink: #eef4ef; --fc-ink-mut: #b6c4b9; --fc-line: #3b5446; --fc-focus: #b3cfba;
+  --fc-surface: #17392a; --fc-pop: #245a40; --fc-panel: rgba(0,0,0,.2); --fc-ink: #eef4ef; --fc-ink-mut: #b6c4b9; --fc-line: #3b5446; --fc-focus: #b3cfba;
   --fc-accent: #b3cfba; --fc-accent-ink: #10241a; --fc-tile: #12301f; --fc-tile-line: #2d4a3a; --fc-icon: #b8d2bf; --fc-open: #1d4130;
-  --fc-opt-bg: rgba(0,0,0,.2); --fc-opt-line: rgba(255,255,255,.16); --fc-opt-ink: #e8efe9;
+  --fc-opt-bg: rgba(255,255,255,.07); --fc-opt-line: rgba(255,255,255,.2); --fc-opt-ink: #e8efe9;
   --fc-chip-on-bg: #24493a; --fc-chip-on-line: #4f7562; --fc-chip-on-ink: #e6efe8;
-  --fc-veil: rgba(6,12,9,.56); --fc-veil-on: rgba(6,12,9,.4); --fc-photo-edge: rgba(240,244,236,.9);
-  --fc-ph-veil: rgba(34,62,48,.8); --fc-ph-ink: #e8efe9; --fc-ph-ink-mut: #c3cfc6; --fc-ph-line: rgba(255,255,255,.14); --fc-ph-ring: #b3cfba;
+  --fc-veil: rgba(6,12,9,.56); --fc-veil-on: rgba(6,12,9,.3); --fc-photo-edge: rgba(240,244,236,.9);
+  --fc-ph-veil: rgba(34,66,50,.72); --fc-ph-ink: #e8efe9; --fc-ph-ink-mut: #c3cfc6; --fc-ph-line: rgba(255,255,255,.14); --fc-ph-ring: #b3cfba;
 }
 @media (prefers-reduced-motion: reduce) { html[data-sl-fstyle] { --fc-dur: 0s; } }"""
 
@@ -221,6 +241,11 @@ def build_css():
         w("%s #habitat-chips :is(%s) { --vl: var(--hl-%s); --vd: var(--hd-%s); }" % (P, sels, h, h))
     for sec, (l, d) in SEC_PAL.items():  # P18: calm section colours (SEC_HUE was the vivid chip palette)
         w('%s #fsecs .fsec[data-sec="%s"] { --sl: %s; --sd: %s; }' % (P, sec, l, d))
+    # P21: each big button's own light colour (bg, border, icon + dot), light and dark
+    for sec, c in SEC_COL.items():
+        w('%s #fsecs .fsec[data-sec="%s"] { --b-bg-l: %s; --b-ln-l: %s; --b-ac-l: %s; --b-bg-d: %s; --b-ln-d: %s; --b-ac-d: %s; }' % ((S, sec) + c))
+    w("%s #fsecs .fsec { --bbg: var(--b-bg-l, #e5f2e5); --bln: var(--b-ln-l, #afcab2); --bac: var(--b-ac-l, #436549); --bink: #1d2a22; }" % S)
+    w("%s #fsecs .fsec { --bbg: var(--b-bg-d, #517457); --bln: var(--b-ln-d, #789e7f); --bac: var(--b-ac-d, #b2d7b9); --bink: #f7faf5; }" % D)
     for code, (l, d) in CONS.items():
         w('%s #fsecs .chip[data-cons="%s"] { --vl: %s; --vd: %s; }' % (S, code, l, d))
     # ---- mode switch: --v is the hue for this theme, --on the text on a solid fill
@@ -262,6 +287,7 @@ def build_css():
 %(S)s #fsecs .trait-chip[data-trait="black"] { --dot: #1c1c1c; }
 /* FC18: a colour characteristic, picked, is filled with that real colour (both themes, cream text) */
 %(S)s #fsecs .trait-chip[data-trait="black"] { --v: #2c2f2b !important; --on: #f6f4ec !important; }
+%(S)s #fsecs .trait-chip:is([data-trait="black"], [data-trait="green"], [data-trait="red"]) { --vt: var(--fc-opt-ink); } /* P21: readable at rest at night too */
 %(S)s #fsecs .trait-chip[data-trait="green"] { --v: #3d7a46 !important; --on: #f6f4ec !important; }
 %(S)s #fsecs .trait-chip[data-trait="red"] { --v: #a63b2d !important; --on: #f6f4ec !important; }
 %(S)s #fsecs .trait-chip:is([data-trait="brown"], [data-trait="grey"], [data-trait="yellow"], [data-trait="orange"], [data-trait="blue"], [data-trait="white"], [data-trait="purple"])::before {
@@ -310,7 +336,7 @@ def build_css():
     B = 'html[data-sl-fstyle="b"] #fsecs .chip'
     w("""%(B)s { border-radius: 999px !important; }
 %(B)s%(NP)s { background: var(--fc-opt-bg) !important; border-color: var(--fc-opt-line) !important;
-  color: color-mix(in srgb, var(--v) 45%%, var(--fc-opt-ink)) !important; box-shadow: none !important; }
+  color: color-mix(in srgb, var(--vt, var(--v)) 45%%, var(--fc-opt-ink)) !important; box-shadow: none !important; }
 %(B)s%(NP)s .chip-n { color: var(--fc-ink-mut) !important; }
 @media (hover: hover) { %(B)s%(NP)s:not(.active):hover { border-color: color-mix(in srgb, var(--v) 45%%, var(--fc-opt-line)) !important; } }
 %(B)s%(NP)s.active { background: var(--v) !important; border-color: var(--v) !important; color: var(--on) !important; box-shadow: none !important; }
@@ -398,7 +424,7 @@ html[data-sl-fstyle] .fbar-pill:focus-visible { outline: 2px solid var(--fc-focu
 
 # ---------------------------------------------------------------- P17 (16 Dec 2026, docs/quality/filters-p17.md)
 # The big filter buttons: tinted in their own colour with a solid icon tile, the open one filled (same size, same weight -
-# no tick, no extra border), a short fade when a panel opens, the hover preview (#sl-fprev), the management row
+# no tick, no extra border), a short fade when a panel opens, the hover preview (#sl-fprev; P21: replaced by the drop-down panel), the management row
 # (#sl-fmgmt: Show all sections / Hide all sections, Clear all filters) and, in the phone Filters sheet, one line under each
 # section name saying what is inside.
 P17_CSS = """/* ==== P17 big filter buttons (P18, 18 Dec 2026: calm palette - docs/quality/filters2-p18.md) ==== */
@@ -410,28 +436,92 @@ P17_CSS = """/* ==== P17 big filter buttons (P18, 18 Dec 2026: calm palette - do
    the filter surface with a neutral hairline, a small cream/sage tile (never brighter than the button) with a forest line icon
    (sage at night). Hover = a forest hairline; open = a soft sage fill + forest hairline; filters on = forest hairline + badge.
    Same size and weight in every state, no tick, no glow, no extra border. */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost) { background: var(--fc-surface) !important; border-color: var(--fc-line) !important; }
-@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover { background: var(--fc-surface) !important;
-  border-color: color-mix(in srgb, var(--fc-accent) 55%%, var(--fc-surface)) !important; } }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--fc-accent) 75%%, var(--fc-surface)) !important; }
-html[data-sl-fstyle] #fsecs > .fsec.sl-fghost { background: var(--fc-open) !important; border-color: color-mix(in srgb, var(--fc-accent) 70%%, var(--fc-surface)) !important; }
+/* P21 (21 Dec 2026, docs/quality/filters-p21.md): Eduardo: "THE BIG FILTER BUTTONS ARE STILL TOO DARK... lighter, fresher, more elegant,
+   and unmistakably SnakeList". Each big button wears its own light natural colour (SEC_COL: forest green, emerald, olive, mint,
+   sage, moss gold, fern, sage grey, leaf, seafoam - one lightness, different hues): a clean tinted fill, a hairline of the same hue,
+   a simple line icon and a small dot of its colour beside the label. By day the fills sit just above the page's sage; at night
+   they are mid greens LIGHTER than the page (they used to be #17392a, darker than the page). Hover = the hairline deepens and a
+   soft shadow (no brighter cover); open = its panel drops down right under it (the P21 drop-down rules below). Same size and
+   weight in every state, no tick, no glow, no extra border. */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) { background: var(--bbg) !important; border: 1px solid var(--bln) !important;
+  box-shadow: 0 1px 2px rgba(22,60,38,.07) !important; transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+html[data-sl-theme="dark"][data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) { box-shadow: 0 1px 3px rgba(0,0,0,.18) !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary { color: var(--bink) !important; gap: 9px !important; padding: 0 12px 0 14px !important;
+  font: 600 14px/1 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; letter-spacing: .005em; }
+@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover {
+  border-color: color-mix(in srgb, var(--bac) 60%%, var(--bln)) !important; box-shadow: 0 3px 10px -3px rgba(22,60,38,.22) !important; } }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--bac) 70%%, var(--bln)) !important; }
+/* open: the hairline takes the button's own deep colour (the same 1px), the arrow turns; the panel hangs right under it */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(.sl-fd, .sl-fghost) { border-color: var(--bac) !important; box-shadow: 0 3px 10px -3px rgba(22,60,38,.22) !important; }
 html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !important; }
-%(S)s #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 8px; background: var(--fc-tile) !important; box-shadow: inset 0 0 0 1px var(--fc-tile-line) !important; }
-%(S)s #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--fc-icon) !important; }
-%(S)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--fc-accent) !important; color: var(--fc-accent-ink) !important; box-shadow: none !important; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: var(--fc-ink-mut); opacity: .9; }
-/* FC18: on the desktop row the "N selected" count is a small badge on the icon tile's corner - it no longer widens the button,
-   so picking the first filter of a section never pushes the buttons after it sideways (screen readers still hear "N selected") */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary { position: relative; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden]) { position: absolute !important; left: 38px; top: -5px;
+/* keyboard focus: a ring in the button's own colour that follows the pill (it was a square light-green box) - never after a mouse click */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary { border-radius: 999px !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary:focus { outline: none !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary:focus-visible { outline: 2px solid var(--bac) !important; outline-offset: 3px !important; }
+/* the icon (a simple line drawing in the button's deep colour - pastel at night) and the small dot beside the label */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary::before { width: 18px !important; height: 18px !important; border-radius: 0 !important; box-shadow: none !important;
+  background: var(--bac) !important; -webkit-mask: var(--fs-ico) center / contain no-repeat; mask: var(--fs-ico) center / contain no-repeat; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary .fsec-t { display: inline-flex; align-items: center; gap: 7px; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary .fsec-t::before { position: static !important; flex: none; width: 6px !important; height: 6px !important;
+  margin: 0 !important; border-radius: 50%%; background: var(--bac) !important; -webkit-mask: none !important; mask: none !important; opacity: .7; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fd):not(.sl-fghost) > summary .fsec-t::before { display: none; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: color-mix(in srgb, var(--bac) 55%%, var(--bink)) !important; opacity: .85; transition: transform .2s ease; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > summary .fsec-arrow { transform: rotate(180deg); }
+/* phones / tablets (the Filters sheet): the section's tile takes the same light colour as its button, the icon its deep colour */
+%(S)s #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 8px; background: var(--bbg) !important; box-shadow: inset 0 0 0 1px var(--bln) !important; }
+%(S)s #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--bac) !important; }
+%(S)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--bac) !important; color: #fff !important; box-shadow: none !important; }
+%(D)s #fsecs .fsec > summary .fsec-n:not([hidden]) { color: #10241a !important; }
+/* P21 phones / small tablets (the Filters sheet): each section is a light button of its own colour too (was a plain list row), and the
+   open one becomes a clean panel of the filter surface with its colour as the edge */
+html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec { background: var(--bbg) !important; border: 1px solid var(--bln) !important; border-radius: 14px !important;
+  margin: 0 0 8px !important; overflow: hidden; transition: background-color .18s ease, border-color .18s ease; }
+html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec > summary { padding: 0 12px !important; min-height: 60px; color: var(--bink); }
+html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec > summary .fsec-t[data-sub]::after { color: color-mix(in srgb, var(--bink) 72%%, var(--bbg)) !important; }
+html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec > summary .fsec-arrow { color: var(--bac); opacity: .9; }
+html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary::before { background: rgba(255,255,255,.62) !important; }
+html[data-sl-theme="dark"][data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary::before { background: rgba(255,255,255,.1) !important; }
+html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec[open] { background: var(--fc-pop) !important; border-color: var(--bac) !important; }
+html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec[open] > summary { background: var(--bbg); border-bottom: 1px solid var(--bln) !important; }
+html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec[open] > .fsec-body { background: transparent !important; margin: 0 !important; padding: 12px !important; }
+/* FC18: on the desktop row the "N selected" count is a small badge on the icon's corner - it never widens the button, so picking the
+   first filter of a section never pushes the buttons after it sideways (screen readers still hear "N selected") */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary { position: relative; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary .fsec-n:not([hidden]) { position: absolute !important; left: 24px; top: -7px;
   min-width: 18px; min-height: 18px !important; height: 18px; padding: 0 5px !important; box-sizing: border-box; justify-content: center; margin: 0 !important;
-  font-size: 0 !important; line-height: 0 !important; box-shadow: 0 0 0 1.5px var(--fc-surface) !important; pointer-events: none; z-index: 1; }
-/* (the open button's copy sits on the sage "open" fill: its ring takes that colour) */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fghost > summary .fsec-n:not([hidden]) { box-shadow: 0 0 0 1.5px var(--fc-open) !important; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden])::after { content: attr(data-n); font: 700 11px/1 Inter, system-ui, sans-serif; }
+  font-size: 0 !important; line-height: 0 !important; box-shadow: 0 0 0 1.5px var(--bbg) !important; pointer-events: none; z-index: 1; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary .fsec-n:not([hidden])::after { content: attr(data-n); font: 700 11px/1 Inter, system-ui, sans-serif; }
+/* P21 drop-down: "When hovering over a major filter button, its corresponding filter panel should appear directly underneath it."
+   When ONE section is open on the button row (a mouse resting on its button, a click or a tap), it keeps its place in the row (no
+   copy, nothing moves) and its panel hangs right under the button, over the list (nothing below jumps). The script sets --fd-x
+   (to keep the panel inside the filter area), --fd-w and --fd-h (it never runs off the bottom of the screen; it scrolls inside).
+   "Expand all sections" (several open) keeps the full-width panels under the row, as before. */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd { order: 0 !important; flex: 0 0 auto !important; position: relative; z-index: 30;
+  border-radius: var(--sl-r-pill, 999px) !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > summary { min-height: 40px !important; border-bottom: 0 !important; border-radius: inherit !important; }
+@media (pointer: coarse) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > summary { min-height: 44px !important; } } /* (the same touch size as closed) */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > summary .fsec-t { flex: 0 1 auto !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > .fsec-body { position: absolute; z-index: 1; top: calc(100%% + 7px); left: var(--fd-x, -1px);
+  width: var(--fd-w, 760px); max-height: var(--fd-h, 70vh); overflow: auto; overscroll-behavior: contain; box-sizing: border-box; margin: 0 !important;
+  padding: 16px 20px 0 !important; border-radius: 16px; background: var(--fc-pop); border: 1px solid var(--bln);
+  box-shadow: 0 22px 44px -18px rgba(15,40,25,.38), 0 3px 10px rgba(15,40,25,.08); color: var(--fs-ink, inherit); cursor: auto; }
+html[data-sl-theme="dark"][data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > .fsec-body { box-shadow: 0 24px 46px -16px rgba(0,0,0,.6), 0 3px 10px rgba(0,0,0,.25); }
+/* (a short accent line in the button's colour along the panel's top ties the panel to its button) */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > .fsec-body::before { content: ""; display: block; height: 3px; margin: -16px -20px 14px; background: var(--bac); opacity: .55; }
+/* the live count at the foot of the panel (the list itself is under the panel) */
+#fsecs .sl-fd-foot { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px -20px 0; padding: 10px 20px;
+  background: var(--fc-pop); border-top: 1px solid var(--fs-line, #d8dfd2); font: 600 13px/1.3 Inter, system-ui, sans-serif; color: var(--fs-mut, #5a6659); }
+#fsecs .sl-fd-foot b { color: var(--fs-ink, #1d2a22); font-weight: 650; }
+#fsecs .sl-fd-foot button { min-height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--bln); background: var(--bbg); color: var(--bink);
+  font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; }
+@media (hover: hover) { #fsecs .sl-fd-foot button:hover { border-color: var(--bac); } }
+#fsecs .sl-fd-foot button:focus { outline: none; }
+#fsecs .sl-fd-foot button:focus-visible { outline: 2px solid var(--fc-focus); outline-offset: 2px; }
+html:not(.sl-fs-mode) #fsecs > .fsec:not(.sl-fd) .sl-fd-foot, html.sl-fs-mode #fsecs .sl-fd-foot { display: none; }
 @keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
+  html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost):not(.sl-fd) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
+  html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > .fsec-body { animation: slFp17In .16s cubic-bezier(.2,.7,.3,1) backwards; }
   html[data-sl-fstyle].sl-fs-mode #fsecs > .fsec[open] > .fsec-body { animation: slFp17In .18s ease-out backwards; }
 }
 /* the management row: small and quiet, above the big buttons */
@@ -453,31 +543,6 @@ html[data-sl-fstyle].sl-fs-mode #fsecs > .sl-fmgmt :is(#sl-fm-clear, .sl-fm-sep)
 html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t { flex: 1 1 0; min-width: 0; }
 html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after { content: attr(data-sub); display: block; margin-top: 2px; overflow: hidden; white-space: nowrap;
   text-overflow: ellipsis; font: 500 12.5px/1.3 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fs-mut); letter-spacing: 0; }
-/* the preview (P18: a refined list - icon tile + name, then what is inside with live counts; mouse hover and keyboard focus) */
-#sl-fprev { --p-surf: #fbfcf8; --p-ink: #18261e; --p-mut: #5b6858; --p-line: #dde5d7;
-  position: fixed; z-index: 45; left: 0; top: 0; box-sizing: border-box; width: 300px; max-width: calc(100vw - 24px); padding: 12px 14px 12px;
-  border-radius: 14px; background: var(--p-surf); border: 1px solid var(--p-line); color: var(--p-ink);
-  box-shadow: 0 16px 36px -14px rgba(15,40,25,.30), 0 2px 6px rgba(15,40,25,.06); pointer-events: none;
-  opacity: 0; transform: translateY(-4px); transition: opacity .14s ease, transform .14s ease; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-#sl-fprev.sl-fp-2 { width: 440px; }
-html[data-sl-theme="dark"] #sl-fprev { --p-surf: #183a2b; --p-ink: #eef4ef; --p-mut: #b6c4b9; --p-line: #36513f; box-shadow: 0 18px 38px -12px rgba(0,0,0,.6); }
-#sl-fprev[hidden] { display: none; }
-#sl-fprev.on { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { #sl-fprev { transition: none; transform: none; } }
-#sl-fprev .sl-fp-h { display: flex; align-items: center; gap: 9px; margin: 0 0 8px; padding: 0 0 9px; border-bottom: 1px solid var(--p-line); }
-#sl-fprev .sl-fp-i { width: 24px; height: 24px; border-radius: 7px; flex: none; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--c, #4a6b59) 14%%, var(--p-surf)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, #4a6b59) 20%%, transparent); }
-#sl-fprev .sl-fp-i::before { content: ""; width: 15px; height: 15px; background: var(--c, #4a6b59); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
-#sl-fprev .sl-fp-t { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
-#sl-fprev .sl-fp-k { font-weight: 500; font-size: 11.5px; line-height: 1.2; color: var(--p-mut); margin-left: auto; white-space: nowrap; }
-#sl-fprev .sl-fp-l { display: grid; grid-template-columns: 1fr; column-gap: 18px; margin: 0; padding: 0; list-style: none; }
-#sl-fprev.sl-fp-2 .sl-fp-l { grid-template-columns: 1fr 1fr; grid-auto-flow: column; }
-#sl-fprev .sl-fp-c { display: flex; align-items: center; gap: 8px; min-height: 26px; font-size: 12.5px; font-weight: 550; line-height: 1.2; min-width: 0; }
-#sl-fprev .sl-fp-c i { width: 7px; height: 7px; border-radius: 50%%; background: var(--cc, var(--c, #4a6b59)); flex: none; opacity: .85; }
-#sl-fprev .sl-fp-c span { line-height: 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
-#sl-fprev .sl-fp-c b { line-height: 16px; margin-left: auto; padding-left: 6px; font-weight: 500; font-size: 11.5px; color: var(--p-mut); font-variant-numeric: tabular-nums; }
-#sl-fprev .sl-fp-m { margin: 7px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--p-line); font-size: 11.5px; line-height: 1.35; color: var(--p-mut); }
-#sl-fprev .sl-fp-m b { font-weight: 600; color: var(--p-ink); }
 """
 
 
@@ -545,7 +610,8 @@ JS = r"""<script id="sl-fstyle-js">
 
 P17_JS = r"""<script id="sl-fp17-js">
 // P17 (16 Dec 2026, docs/quality/filters-p17.md): the big filter buttons.
-//  - a mouse resting on a closed one shows a small preview of what is inside (#sl-fprev), built from the real buttons in
+//  - (P21: the preview below was replaced by the real panel dropping down under its button - see P21 further down)
+//  - a mouse resting on a closed one showed a small preview of what is inside (#sl-fprev), built from the real buttons in
 //    that section; it sits under the row of big buttons (never over them), never takes a click, and goes when the mouse does
 //  - a click opens one panel at a time (the one open before closes) unless "Show all sections" opened them all
 //  - the management row above them: "Show all sections" / "Hide all sections" and "Clear all filters" (only when one is on)
@@ -593,82 +659,105 @@ P17_JS = r"""<script id="sl-fp17-js">
     });
     return out;
   }
-  var topC = null; // the countries with the most species in SnakeList (all species, worked out once)
-  function countries() {
-    if (topC) return topC; var m = {};
-    [].forEach.call(D.querySelectorAll("#grid .card[data-countries]"), function (c) { c.getAttribute("data-countries").split("|").forEach(function (k) { if (k) m[k] = (m[k] || 0) + 1; }); });
-    topC = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 4).map(function (k) { return [k, m[k]]; });
-    return topC;
-  }
-  function more(d, shown, all) {
-    var sec = d.dataset.sec;
-    if (sec === "family") return all > shown ? "and " + (all - shown) + " more snake families" : "";
-    if (sec === "traits") return "and many more to search - colours, patterns, body shapes";
-    if (sec === "location") { var c = countries(); return c.length ? "Most species: " + c.map(function (x) { return x[0] + " " + x[1].toLocaleString("en-US"); }).join(" \u00b7 ") : "and every country, state and city"; }
-    if (sec === "habitats") return all > shown ? "and " + (all - shown) + " more habitats and regions" : "";
-    return all > shown ? "and " + (all - shown) + " more" : "";
-  }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
 
-  // ---------- the preview: mouse resting on a closed big button, or keyboard focus on it ----------
-  // P18: it starts only after a REAL pointer movement onto a button (Chrome re-sends the mouse position when the layout moves
-  // under a still mouse - e.g. after "Clear all filters" - and that used to pop up the Location preview by itself)
+  // ---------- P21 (21 Dec 2026, docs/quality/filters-p21.md): the panel drops down right under its button ----------
+  // (replaces the P17/P18 hover preview #sl-fprev: a mouse resting on a big button now opens the real panel under it)
+  //  - ONE open section on the button row = a drop-down: it keeps its place (no copy), its panel hangs under it, over the list
+  //  - mouse (hover-capable, fine pointer): resting on a button ~0.15 s opens its panel; moving into the panel keeps it open; leaving
+  //    both closes it after 0.3 s. A click on the button keeps it open ("pinned") until a second click, Esc, Done or a click elsewhere.
+  //  - touch / pen: a tap opens, a second tap (or a tap elsewhere) closes - no hover. Keyboard: Enter / Space opens, Esc closes.
+  //  - "Expand all sections" or the filter search (several open) = the full-width panels under the row, as before
   var fine = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)");
-  var pop = null, timer = 0, cur = null, pend = null, lx = null, ly = null;
-  function hide() {
-    clearTimeout(timer); timer = 0; cur = null; pend = null;
-    if (pop && !pop.hidden) { pop.classList.remove("on"); pop.hidden = true; }
-  }
+  var hovT = 0, outT = 0, foot = null;
+  function hide() { clearTimeout(hovT); hovT = 0; pend = null; } // (only cancels a pending hover-open now)
+  function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
+  function drop() { return fsecs.querySelector(":scope > .fsec.sl-fd"); }
   function place(d) {
-    var s = d.querySelector(":scope > summary"), r = s.getBoundingClientRect(), bottom = r.bottom;
-    // under the whole row of big buttons (closed ones and the copies of open ones), so it never covers one
-    [].forEach.call(fsecs.querySelectorAll(":scope > .fsec:not([open]), :scope > .sl-fghost"), function (e) { var b = e.getBoundingClientRect(); if (b.height && b.bottom > bottom) bottom = b.bottom; });
-    var w = pop.offsetWidth, h = pop.offsetHeight, x = Math.max(12, Math.min(r.left, W.innerWidth - w - 12)), y = bottom + 8;
-    if (y + h > W.innerHeight - 8) { var top = fsecs.getBoundingClientRect().top - h - 8; if (top > 8) y = top; }
-    pop.style.left = Math.round(x) + "px"; pop.style.top = Math.round(y) + "px";
+    var r = d.getBoundingClientRect(), f = fsecs.getBoundingClientRect(), w = Math.min(f.width, 920), room = f.right - r.left, left;
+    if (room >= Math.min(w, 640)) { w = Math.min(w, room); left = r.left; } // (its left edge right under the button's)
+    else left = Math.max(f.left, f.right - w); // (near the right end: as wide as it needs, kept inside the filter area)
+    var bw = d.clientLeft || 0;
+    d.style.setProperty("--fd-x", Math.round(left - r.left - bw) + "px");
+    d.style.setProperty("--fd-w", Math.round(w) + "px");
+    d.style.setProperty("--fd-h", Math.max(300, Math.round(W.innerHeight - r.bottom - 20)) + "px");
   }
-  function show(d, kb) {
-    if (!pop) { pop = D.createElement("div"); pop.id = "sl-fprev"; pop.setAttribute("aria-hidden", "true"); pop.hidden = true; D.body.appendChild(pop); }
-    var all = items(d), list = all.slice(0, 8), cs = getComputedStyle(d), m = more(d, list.length, all.length);
-    var t = (d.querySelector(".fsec-t") || {}).textContent || "";
-    pop.style.setProperty("--c", (cs.getPropertyValue("--s") || "").trim() || "#4a6b59");
-    pop.style.setProperty("--ico", (cs.getPropertyValue("--fs-ico") || "").trim() || "none");
-    pop.classList.toggle("sl-fp-2", list.length > 4);
-    pop.innerHTML = '<div class="sl-fp-h"><span class="sl-fp-i"></span><span class="sl-fp-t">' + esc(t) + '</span><span class="sl-fp-k">' + (kb ? "Enter to open" : "Click to open") + "</span></div>" +
-      '<ul class="sl-fp-l"' + (list.length > 4 ? ' style="grid-template-rows:repeat(' + Math.ceil(list.length / 2) + ',auto)"' : "") + ">" + list.map(function (x) { return '<li class="sl-fp-c"' + (x.c ? ' style="--cc:' + esc(x.c) + '"' : "") + "><i></i><span>" + esc(x.t) + "</span>" + (x.n ? "<b>" + esc(x.n) + "</b>" : "") + "</li>"; }).join("") + "</ul>" +
-      (m ? '<p class="sl-fp-m">' + esc(m) + "</p>" : "");
-    pop.hidden = false; place(d); cur = d;
-    requestAnimationFrame(function () { if (cur === d) pop.classList.add("on"); });
+  function count() {
+    if (!foot) return;
+    var rc = D.getElementById("result-count"), m = rc && /^([\d,]+)/.exec(rc.textContent.trim());
+    var b = foot.querySelector("b"), t = m ? m[1] + " species" : "";
+    if (b.textContent !== t) b.textContent = t;
   }
-  function arm(d, ms, still, kb) {
-    hide();
-    if (d.open || d.classList.contains("sl-fghost") || !d.dataset.sec || sheet()) return;
-    pend = d; timer = setTimeout(function () { pend = null; timer = 0; if (still() && !d.open && !sheet()) show(d, kb); }, ms);
+  function footer(d) {
+    if (!foot) {
+      foot = D.createElement("div"); foot.className = "sl-fd-foot";
+      foot.innerHTML = '<span><b></b> shown</span><button type="button">Done</button>';
+      foot.querySelector("button").addEventListener("click", function () { var o = drop(); if (o) close(o, true); });
+      var rc = D.getElementById("result-count"); if (rc && W.MutationObserver) new MutationObserver(count).observe(rc, { childList: true, characterData: true, subtree: true });
+    }
+    var body = d.querySelector(":scope > .fsec-body"); if (body && foot.parentNode !== body) body.appendChild(foot);
+    count();
+  }
+  // which section (if any) is the drop-down: exactly one open, on the button row (not the phone sheet)
+  function syncDrop() {
+    var open = secs().filter(function (o) { return o.open; }), one = !sheet() && open.length === 1 ? open[0] : null;
+    secs().forEach(function (o) { if (o !== one && o.classList.contains("sl-fd")) { o.classList.remove("sl-fd"); o.__hov = false; } });
+    fsecs.classList.toggle("sl-fdrop", !!one);
+    if (one) { one.classList.add("sl-fd"); place(one); footer(one); }
+  }
+  W.SL_FDROP_SYNC = syncDrop;
+  function close(d, focus) {
+    clearTimeout(outT); outT = 0; d.__hov = false; d.open = false; syncDrop(); ghostSync();
+    if (focus) { var s = d.querySelector(":scope > summary"); try { s.focus({ preventScroll: true }); } catch (x) {} }
+  }
+  function openOne(d, hov) {
+    secs().forEach(function (o) { if (o !== d && o.open) { o.open = false; o.__hov = false; } });
+    d.__hov = !!hov; d.open = true; syncDrop(); ghostSync();
   }
   function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
+  fsecs.addEventListener("toggle", function () { syncDrop(); }, true);
+  // mouse: hover-intent open, and close a hover-opened panel once the mouse has left both the button and its panel.
+  // Only a REAL pointer movement arms it (P18 lesson: Chrome re-sends the mouse position when the layout moves under a still mouse -
+  // e.g. after "Clear all filters" - which must never open a panel by itself)
+  var lx = null, ly = null, pend = null;
   D.addEventListener("mousemove", function (e) {
     var moved = e.clientX !== lx || e.clientY !== ly; lx = e.clientX; ly = e.clientY;
     if (!moved || !fine || !fine.matches || sheet()) return;
-    var d = target(e); if (!d || d === cur || d === pend) return;
-    arm(d, 420, function () { return d.matches(":hover"); }, false);
+    var cur = drop(); if (cur && cur.contains(e.target)) { clearTimeout(outT); outT = 0; }
+    var d = target(e); if (!d || d === pend || d.classList.contains("sl-fghost") || d.open) return;
+    var open = secs().filter(function (o) { return o.open; });
+    if (open.length > 1 || (open.length === 1 && !open[0].__hov)) return; // (all expanded, or a clicked one stays until clicked away)
+    clearTimeout(hovT); pend = d;
+    hovT = setTimeout(function () { hovT = 0; pend = null; if (d.matches(":hover") && !d.open && !sheet()) openOne(d, true); }, open.length ? 90 : 150);
   }, { passive: true });
-  fsecs.addEventListener("mouseout", function (e) { var d = target(e); if (!d || (d !== cur && d !== pend)) return; if (e.relatedTarget && d.contains(e.relatedTarget)) return; hide(); });
-  fsecs.addEventListener("focusin", function (e) {
-    var s = e.target; if (!s.matches || !s.matches("#fsecs > .fsec > summary")) return;
-    var ok = false; try { ok = s.matches(":focus-visible"); } catch (x) {} if (!ok) return;
-    var d = s.parentNode; arm(d, 450, function () { return D.activeElement === s; }, true);
+  fsecs.addEventListener("mouseout", function (e) {
+    var s = target(e); if (s && !s.open && !(e.relatedTarget && s.contains(e.relatedTarget))) { hide(); pend = null; }
+    var d = drop(); if (!d || !d.__hov) return;
+    if (e.relatedTarget && d.contains(e.relatedTarget)) return;
+    clearTimeout(outT);
+    outT = setTimeout(function () {
+      outT = 0; if (!d.__hov || !d.open || d.matches(":hover")) return;
+      var a = D.activeElement; if (a && d.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return; // (typing in its search box)
+      close(d, false);
+    }, 300);
   });
-  fsecs.addEventListener("focusout", function (e) { var d = target(e); if (d && (d === cur || d === pend)) hide(); });
-  fsecs.addEventListener("pointerdown", hide, true);
-  W.addEventListener("scroll", hide, { passive: true });
-  W.addEventListener("resize", hide);
-  D.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  // a click / tap anywhere else closes the drop-down (it lies over the list)
+  D.addEventListener("pointerdown", function (e) {
+    var d = drop(); if (!d || d.contains(e.target)) return;
+    if (e.target.closest && e.target.closest("#fsecs > .fsec > summary")) return; // (another big button: its click handles it)
+    if (e.target.closest && e.target.closest("[role=dialog], [aria-modal=true], #sl-fsheet")) return;
+    close(d, false);
+  }, true);
+  D.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var d = drop(); if (d) close(d, d.contains(D.activeElement)); });
+  // keyboard: when focus leaves an open drop-down for another control, it closes (it would cover the buttons under it)
+  fsecs.addEventListener("focusout", function (e) {
+    var d = drop(); if (!d || !e.relatedTarget || d.contains(e.relatedTarget) || !d.contains(e.target)) return;
+    if (d.matches(":hover")) return;
+    close(d, false);
+  });
+  W.addEventListener("resize", function () { syncDrop(); });
+  W.addEventListener("scroll", function () { var d = drop(); if (d) d.style.setProperty("--fd-h", Math.max(300, Math.round(W.innerHeight - d.getBoundingClientRect().bottom - 20)) + "px"); }, { passive: true });
 
   // ---------- a click on a big button: one panel at a time, and the row never moves ----------
-  // (v7.06 put a copy of the open button in its place - but only a frame after the panel had opened, so for a frame or more
-  // the row closed up and the buttons after it jumped left and up, then back. Now the panel opens and its copy appears in
-  // the same moment, and closing takes the copy away in the same moment too.)
-  function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
   fsecs.addEventListener("click", function (e) {
     var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); if (!s) return;
     var d = s.parentNode; hide();
@@ -676,15 +765,16 @@ P17_JS = r"""<script id="sl-fp17-js">
     if (d.classList.contains("sl-fghost")) {
       var real = d.__slOf; if (!real) return;
       e.preventDefault(); e.stopPropagation();
-      real.open = false; ghostSync();
+      real.open = false; syncDrop(); ghostSync();
       var rs = real.querySelector(":scope > summary"); try { (rs || real).focus({ preventScroll: true }); } catch (x) {}
       return;
     }
     e.preventDefault();
-    if (d.open) { d.open = false; ghostSync(); return; }
+    if (d.open && d.__hov) { d.__hov = false; clearTimeout(outT); outT = 0; return; } // P21: the mouse opened it - a click keeps it open
+    if (d.open) { close(d, false); return; }
     var open = secs().filter(function (o) { return o.open; });
-    if (open.length === 1) open[0].open = false; // (several open = "Show all sections" or the filter search: leave them)
-    d.open = true; ghostSync();
+    if (open.length === 1) { open[0].open = false; open[0].__hov = false; } // (several open = "Expand all sections" or the filter search: leave them)
+    d.__hov = false; d.open = true; syncDrop(); ghostSync();
   }, true);
 
   // ---------- the management row ----------
@@ -707,7 +797,7 @@ P17_JS = r"""<script id="sl-fp17-js">
     hide();
     var s = secs(), every = s.every(function (d) { return d.open; }), y = bAll.getBoundingClientRect().top;
     s.forEach(function (d) { if (d.open === every) d.open = !every; });
-    ghostSync();
+    syncDrop(); ghostSync();
     // the button keeps its place on the screen (closing everything above it would otherwise move the page)
     requestAnimationFrame(function () { var dy = bAll.getBoundingClientRect().top - y; if (Math.abs(dy) > 1 && !fsecs.closest("#sl-fsheet")) W.scrollBy(0, dy); paintAll(); });
     paintAll();

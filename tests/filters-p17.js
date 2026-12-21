@@ -27,7 +27,8 @@ async function open(b, { w = 1366, h = 768, dark = false } = {}) {
 }
 // every big button's box on every frame from now until stop()
 const rec = (p) => p.evaluate(() => { window.__g = []; window.__gOn = true; (function loop() { if (!window.__gOn) return;
-  const r = {}; document.querySelectorAll('#fsecs > .fsec').forEach((d) => { if (d.open) return; const b = d.querySelector('summary').getBoundingClientRect();
+  const r = {}; document.querySelectorAll('#fsecs > .fsec').forEach((d) => { if (d.open && !d.classList.contains('sl-fd')) return; // (P21: an open drop-down keeps its place in the row: measured too)
+ const b = d.querySelector('summary').getBoundingClientRect();
     r[(d.classList.contains('sl-fghost') ? 'G-' + (d.__slOf && d.__slOf.dataset.sec) : d.dataset.sec)] = [b.x, b.y, b.width, b.height].map((v) => Math.round(v * 10) / 10); });
   window.__g.push({ r, sy: scrollY, n: document.querySelectorAll('#fsecs > .fsec[open]').length }); requestAnimationFrame(loop); })(); });
 const stop = (p) => p.evaluate(() => { window.__gOn = false; return window.__g; });
@@ -49,56 +50,52 @@ const sum = (sec) => `#fsecs > .fsec[data-sec="${sec}"]:not(.sl-fghost) > summar
   // 1. icons + colours
   const look = await p.evaluate((SECS) => SECS.map((s) => { const d = document.querySelector(`#fsecs > .fsec[data-sec="${s}"]`); const cs = getComputedStyle(d); const t = d.querySelector('.fsec-t');
     const ib = getComputedStyle(t, '::before'), tile = getComputedStyle(d.querySelector('summary'), '::before');
-    return { s, ico: cs.getPropertyValue('--fs-ico').trim(), mask: ib.webkitMaskImage || ib.maskImage, iw: ib.width, tw: tile.width, hue: cs.getPropertyValue('--s').trim(), bg: cs.backgroundColor, tile: tile.backgroundColor }; }), SECS);
+    // P21: the line icon is drawn by summary::before (no tile any more), .fsec-t::before is the small dot beside the label
+    return { s, ico: cs.getPropertyValue('--fs-ico').trim(), mask: tile.webkitMaskImage || tile.maskImage, iw: tile.width, tw: ib.width, hue: cs.getPropertyValue('--s').trim(), bg: cs.backgroundColor, tile: tile.backgroundColor }; }), SECS);
   ok(look.every((x) => /^url\("data:image\/svg\+xml/.test(x.ico) && /svg/.test(x.mask)), 'icons: all 10 big buttons have their icon (inline SVG mask)');
   ok(new Set(look.map((x) => x.ico)).size === 10, 'icons: 10 different icons');
   ok(look.every((x) => x.ico.includes("stroke-width='1.8'") && x.ico.includes("stroke-linecap='round'") && x.ico.includes("viewBox='0 0 24 24'")), 'icons: one style (24 grid, 1.8 stroke, round caps) - FC18 classic set');
-  ok(look.every((x) => x.iw === '18px' && x.tw === '30px'), 'icons: 18px icon on a 30px tile (P18: was 28) (' + look[0].iw + ' / ' + look[0].tw + ')');
-  // FC18 (18 Dec 2026, Eduardo: natural SnakeList colours, no random colours): all ten big buttons share one calm colour now
-  ok(new Set(look.map((x) => x.hue)).size === 1, 'colours: one calm colour for every big button - FC18 (' + look[0].hue + ')');
-  ok(new Set(look.map((x) => x.tile)).size === 1, 'colours: one quiet icon tile for every big button - FC18');
+  ok(look.every((x) => x.iw === '18px' && x.tw === '6px'), 'icons: 18px line icon and a 6px dot beside the label - P21 (' + look[0].iw + ' / ' + look[0].tw + ')');
+  // P21 (21 Dec 2026, Eduardo: "Do not make every button exactly the same color"): each big button its own light natural colour
+  ok(new Set(look.map((x) => x.bg)).size === 10, 'colours: ten coordinated light colours, one per big button - P21 (' + look.slice(0, 3).map((x) => x.bg).join(' ') + ' ...)');
   // labels centred, no tick
   const geo = await p.evaluate(() => [...document.querySelectorAll('#fsecs > .fsec > summary')].map((s) => { const a = s.getBoundingClientRect(), t = s.querySelector('.fsec-t').getBoundingClientRect(); return Math.abs((a.top + a.height / 2) - (t.top + t.height / 2)); }));
   ok(Math.max(...geo) <= 1, 'labels vertically centred in the big buttons (max off-centre ' + Math.max(...geo).toFixed(2) + 'px)');
-  // 2. hover preview
+  // 2. hover (P21: the preview pop-up was replaced by the real panel dropping down under its button - tests/filters-p21.js)
   let bb = await (await p.$(sum('traits'))).boundingBox();
-  await p.mouse.move(bb.x + 50, bb.y + 20); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => { const e = document.getElementById('sl-fprev'); return !e || e.hidden; }), 'preview: not shown at once (short wait first)');
+  await p.mouse.move(bb.x + 50, bb.y + 20); await p.waitForTimeout(60);
+  ok(await p.evaluate(() => !document.querySelector('#fsecs > .fsec[data-sec="traits"]').open), 'hover: nothing opens at once (short wait first)');
   await p.waitForTimeout(700);
-  let pv = await p.evaluate(() => { const e = document.getElementById('sl-fprev'); if (!e || e.hidden) return null; const r = e.getBoundingClientRect();
-    const rowBottom = Math.max(...[...document.querySelectorAll('#fsecs > .fsec:not([open])')].map((d) => d.getBoundingClientRect().bottom));
-    return { t: e.textContent, chips: e.querySelectorAll('.sl-fp-c').length, top: r.top, left: r.left, right: r.right, rowBottom, pe: getComputedStyle(e).pointerEvents, op: getComputedStyle(e).opacity, aria: e.getAttribute('aria-hidden') }; });
-  ok(pv && pv.chips >= 5 && /Characteristics/.test(pv.t) && /Black/.test(pv.t) && /Striped/.test(pv.t), 'preview: Characteristics shows its real characteristics (' + (pv && pv.t.slice(0, 90)) + ')');
-  ok(pv && pv.top >= pv.rowBottom && pv.left >= 0 && pv.right <= 1366, 'preview: under the row of big buttons, inside the window (never over a button)');
-  ok(pv && pv.pe === 'none' && pv.aria === 'true', 'preview: never takes a click, hidden from screen readers (the section itself holds the same buttons)');
-  await p.mouse.move(bb.x + 50, bb.y + 140); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => document.getElementById('sl-fprev').hidden), 'preview: goes when the mouse leaves');
-  bb = await (await p.$(sum('family'))).boundingBox(); await p.mouse.move(bb.x + 50, bb.y + 20); await p.waitForTimeout(900);
-  pv = await p.evaluate(() => document.getElementById('sl-fprev').textContent);
-  ok(/Boidae/.test(pv) && /Colubridae/.test(pv) && /families/.test(pv) && /\d/.test(pv), 'preview: Snake family shows its families with counts and the number of other families (P18) (' + pv.slice(0, 80) + ')');
+  let pv = await p.evaluate(() => { const d = document.querySelector('#fsecs > .fsec[data-sec="traits"]'); if (!d.open) return null; const r = d.querySelector('.fsec-body').getBoundingClientRect(), s = d.querySelector('summary').getBoundingClientRect();
+    return { t: d.querySelector('.fsec-body').textContent, top: r.top, sb: s.bottom, left: r.left, right: r.right }; });
+  ok(pv && /Black/.test(pv.t) && /Striped/.test(pv.t), 'hover: Characteristics opens its real panel');
+  ok(pv && pv.top >= pv.sb && pv.top - pv.sb < 14 && pv.left >= 0 && pv.right <= 1366, 'hover: the panel is right under its button, inside the window');
+  await p.mouse.move(bb.x + 50, 890, { steps: 4 }); await p.waitForTimeout(800);
+  ok(await p.evaluate(() => !document.querySelector('#fsecs > .fsec[open]')), 'hover: it goes when the mouse leaves');
   bb = await (await p.$(sum('habitats'))).boundingBox(); await p.mouse.move(bb.x + 50, bb.y + 20); await p.waitForTimeout(900);
-  pv = await p.evaluate(() => document.getElementById('sl-fprev').textContent);
-  ok(/Rainforests/.test(pv), 'preview: Habitats shows habitat names (' + pv.slice(0, 70) + ')');
+  ok(await p.evaluate(() => /Rainforests/.test(document.querySelector('#fsecs > .fsec[data-sec="habitats"]').textContent) && document.querySelector('#fsecs > .fsec[data-sec="habitats"]').open), 'hover: Habitats opens with its habitat names');
   // 3. clicks: the row never moves, one panel at a time, no scrolling
   await rec(p); await p.mouse.down(); await p.mouse.up(); await p.waitForTimeout(900);
-  ok(await p.evaluate(() => document.getElementById('sl-fprev').hidden), 'preview: goes on click');
+  ok(await p.evaluate(() => document.querySelector('#fsecs > .fsec[data-sec="habitats"]').open), 'a click on the hover-opened button keeps it open (P21)');
   let fr = await stop(p), sh = shift(fr);
   ok(sh.max <= 0.5 && sh.scroll.length === 1, 'click to open Habitats: no other big button moves or resizes on any frame (' + fr.length + ' frames, max ' + sh.max + 'px ' + sh.at + '), page does not scroll');
-  ok(await p.evaluate(() => document.querySelectorAll('#fsecs > .fsec[open]').length === 1 && document.querySelectorAll('#fsecs > .sl-fghost').length === 1), 'one panel open, one copy of its button in the row');
-  const gh = await p.evaluate(() => { const g = document.querySelector('#fsecs > .sl-fghost'), o = document.querySelector('#fsecs > .fsec[data-sec="location"]'); const a = getComputedStyle(g), c = getComputedStyle(o), s = g.querySelector('summary');
+  ok(await p.evaluate(() => document.querySelectorAll('#fsecs > .fsec[open]').length === 1 && document.querySelectorAll('#fsecs > .sl-fghost').length === 0 && document.querySelector('#fsecs > .fsec.sl-fd')), 'one panel open, dropping down under its own button (P21: no copy needed - the button keeps its place)');
+  const gh = await p.evaluate(() => { const g = document.querySelector('#fsecs > .fsec.sl-fd'), o = document.querySelector('#fsecs > .fsec[data-sec="location"]'); const a = getComputedStyle(g), c = getComputedStyle(o), s = g.querySelector('summary');
     return { bw: a.borderTopWidth, bwo: c.borderTopWidth, fw: getComputedStyle(s).fontWeight, fwo: getComputedStyle(o.querySelector('summary')).fontWeight, bg: a.backgroundColor, bgo: c.backgroundColor, out: a.outlineStyle + getComputedStyle(s).outlineStyle, txt: s.textContent }; });
   ok(gh.bw === gh.bwo && gh.fw === gh.fwo, 'open button: same border width and weight as at rest (no extra border, no size change)');
-  ok(gh.bg !== gh.bgo, 'open button: shown by colour fill');
+  const op = await p.evaluate(() => { const d = document.querySelector('#fsecs > .fsec.sl-fd'), x = document.createElement('i'); x.style.color = getComputedStyle(d).getPropertyValue('--bac'); d.appendChild(x); const c = getComputedStyle(x).color; x.remove();
+    return { bd: getComputedStyle(d).borderTopColor, ac: c, arrow: getComputedStyle(d.querySelector('.fsec-arrow')).transform }; });
+  ok(op.bd === op.ac && op.arrow !== 'none', 'open button: shown by its own deep hairline and the turned arrow (P21) (' + op.bd + ', ' + op.arrow + ')');
   ok(!/[\u2713\u2714\u2705\u2611]/.test(gh.txt), 'open button: no tick');
   await rec(p); await p.click(sum('traits')); await p.waitForTimeout(900); fr = await stop(p); sh = shift(fr);
   ok(sh.max <= 0.5 && sh.scroll.length === 1 && sh.maxOpen <= 1, 'switch Habitats -> Characteristics: nothing moves (max ' + sh.max + 'px ' + sh.at + '), never two panels (max open ' + sh.maxOpen + ')');
-  await rec(p); await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(900); fr = await stop(p); sh = shift(fr);
+  await rec(p); await p.click(sum('traits')); await p.waitForTimeout(900); fr = await stop(p); sh = shift(fr);
   ok(sh.max <= 0.5 && sh.scroll.length === 1, 'close by clicking the button again: nothing moves (max ' + sh.max + 'px ' + sh.at + ')');
   ok(await p.evaluate(() => !document.querySelector('#fsecs > .fsec[open]') && !document.querySelector('#fsecs > .sl-fghost')), 'closed: no panel, no copy left');
   // keyboard: Enter on a big button opens it, Enter on its copy closes it
   await p.focus(sum('venom')); await p.keyboard.press('Enter'); await p.waitForTimeout(500);
   ok(await p.evaluate(() => document.querySelector('#fsecs > .fsec[data-sec="venom"]').open), 'keyboard: Enter opens a section');
-  await p.focus('#fsecs > .sl-fghost > summary').catch(() => {}); await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+  await p.focus(sum('venom')).catch(() => {}); await p.keyboard.press('Enter'); await p.waitForTimeout(500);
   ok(await p.evaluate(() => !document.querySelector('#fsecs > .fsec[open]')), 'keyboard: Enter on its button closes it');
   // 4. management row
   const m0 = await p.evaluate(() => { const r = document.getElementById('sl-fmgmt'), a = document.getElementById('sl-fm-all'), c = document.getElementById('sl-fm-clear'), f = document.querySelector('#fsecs > .fsec');
@@ -126,8 +123,8 @@ const sum = (sec) => `#fsecs > .fsec[data-sec="${sec}"]:not(.sl-fghost) > summar
   // ---------------- desktop, dark: the preview and the buttons follow the theme
   ({ ctx, p } = await open(b, { w: 1366, dark: true }));
   bb = await (await p.$(sum('danger'))).boundingBox(); await p.mouse.move(bb.x + 50, bb.y + 20); await p.waitForTimeout(900);
-  const dk = await p.evaluate(() => { const e = document.getElementById('sl-fprev'); return e && !e.hidden ? getComputedStyle(e).backgroundColor + ' ' + getComputedStyle(e).color + ' ' + e.textContent.slice(0, 60) : null; });
-  ok(dk && /rgb\(24, 58, 43\)/.test(dk) && /Generally low risk/.test(dk), 'dark: the preview is dark with light words (' + dk + ')');
+  const dk = await p.evaluate(() => { const d = document.querySelector('#fsecs > .fsec[data-sec="danger"]'); if (!d.open) return null; const e = d.querySelector('.fsec-body'); return getComputedStyle(e).backgroundColor + ' ' + getComputedStyle(e).color + ' ' + e.textContent.slice(0, 80); });
+  ok(dk && /rgb\((3[0-9]|[4-9][0-9]), /.test(dk) && /Generally low risk/.test(dk), 'dark: the drop-down panel is a fresh mid green (not near-black) with light words (' + dk + ')');
   ok(p.errs.length === 0, 'dark: no page errors ' + p.errs.join(' | '));
   await ctx.close();
   // ---------------- phone 390 (touch): no preview, one line under each section in the sheet, taps never move the list
