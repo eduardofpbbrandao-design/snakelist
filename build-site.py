@@ -319,7 +319,12 @@ open("index.html", "w", encoding="utf-8").write(head + site_app + "\n</body>\n</
 # every crawler is welcome on the public pages; the AI ones named too, so it's never in doubt
 # seo-p19: the app's source file (snakelist-synced.html, a 14 MB copy of the home page with no canonical) and the developer folders
 # (tools/, design/: test renders, logo drafts, page sources) are public files on GitHub Pages but not pages for search
-_DIS = "".join("Disallow: %s\n" % d for d in ("/snakelist-synced.html", "/tools/", "/design/"))
+# D21-NOINTERNAL: SnakeList's own working notes (checklist, project notes, quality write-ups, test scripts, server code, raw review
+# data) are files in the repository, so GitHub Pages serves them too - they are not pages for visitors or search results.
+# The licence/attribution notes under docs/ that the site links to stay open.
+_DIS = "".join("Disallow: %s\n" % d for d in ("/snakelist-synced.html", "/tools/", "/design/", "/tests/", "/firebase/",
+    "/docs/", "/data/taxonomy/", "/data/fossil-catalog/", "/CLAUDE.md", "/SNAKELIST_IMPROVEMENT_MASTER_CHECKLIST.md", "/SETUP.md",
+    "/VIDEO_CHECKLIST.md")) + "Allow: /docs/attribution.md\nAllow: /docs/licence/\n"
 open("robots.txt", "w").write("User-agent: *\nAllow: /\n" + _DIS + "\n" + "".join("User-agent: %s\nAllow: /\n" % b + _DIS + "\n" for b in (
     "Googlebot", "Bingbot", "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Applebot")) +
     f"Sitemap: {SITE}sitemap.xml\n")
