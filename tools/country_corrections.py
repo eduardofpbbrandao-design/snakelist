@@ -3,7 +3,9 @@
 
 The file holds one decision per questioned country of a species card, each with a reason and sources:
   keep       native, supported by a source (includes spelling / territory differences) - nothing changes
-  unsure     cannot be verified either way - kept on the card, listed for review - nothing changes
+  uncertain  evidence insufficient either way (taxo-p21, 21 Dec 2026; replaces the old "unsure") - kept on the card (so the
+             Location filter still finds it) but listed in the card's data-cunc attribute, shown on the species page as "not
+             confirmed" with the entry's "public" text, and left out of the quiz answers
   remove     shown wrong by a reliable source (parse error, mis-assigned record, split species...) - taken off the card
   add        a verified native country the card was missing - put on the card (as "published range", data-cadd)
   introduced / historical   reserved (none needed so far): such a country would be taken off the native list here and
@@ -33,10 +35,11 @@ def load(path=PATH):
         return {}
     out = {}
     for cid, v in json.load(open(path, encoding="utf-8")).get("species", {}).items():
-        e = {"off": set(), "add": [], "cont_off": set((v.get("continents") or {}).get("remove") or [])}
+        e = {"off": set(), "add": [], "unc": set(), "cont_off": set((v.get("continents") or {}).get("remove") or [])}
         for c in v.get("countries", []):
             if c["status"] in OFF: e["off"].add(c["country"])
             elif c["status"] == "add": e["add"].append(c["country"])
+            elif c["status"] == "uncertain": e["unc"].add(c["country"])  # taxo-p21
         out[cid] = e
     return out
 
@@ -111,6 +114,8 @@ def apply_tag(tag, corr, cont, iso):
         co2 = sorted(co2, key=lambda x: CONT_ORDER.index(x) if x in CONT_ORDER else 99)
     if co2 != co:
         t = re.sub(r'data-continents="[^"]*"', 'data-continents="%s"' % "|".join(co2), t, count=1)
+    # taxo-p21: the countries kept on the card whose records are not confirmed (data-cunc, read by the quiz and species pages)
+    t = _set(t, "cunc", "|".join(sorted(e.get("unc", set()) & set(final))))
     return t
 
 
@@ -139,6 +144,8 @@ def check(s, corr=None):
         cs = set(a.get("countries", "").split("|"))
         bad += ["%s still lists %s" % (a["id"], c) for c in e["off"] if c in cs]
         bad += ["%s misses %s" % (a["id"], c) for c in e["add"] if c not in cs]
+        unc = set(x for x in a.get("cunc", "").split("|") if x)
+        bad += ["%s: uncertain %s not marked (data-cunc)" % (a["id"], c) for c in e.get("unc", set()) if c in cs and c not in unc]
     return bad
 
 
