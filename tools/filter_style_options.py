@@ -162,18 +162,18 @@ SEC_ICON = {  # FC18 (18 Dec 2026): classic, recognisable outline icons - 24x24 
 # has its own light, natural colour from one family (same lightness, different hue), worked out in docs/quality/filters-p21.md:
 #   section: (light bg, light border, light icon+dot, dark bg, dark border, dark icon+dot)
 #   light: bg luminance 0.84-0.86 (the page is 0.75), ink #1d2a22 on it >= 12:1, icon >= 5.5:1
-#   dark:  bg luminance 0.15 (twice the page's, 4.5x the old buttons'), text #f7faf5 on it 5.0:1, pastel icon >= 3:1
+#   dark:  bg luminance 0.15 (twice the page's, 4.5x the old buttons'), text #f7faf5 on it 5.0:1, soft pastel icon >= 3.2:1 (chroma <= 0.27)
 SEC_COL = {
-    "family": ("#daf4e2", "#97cdad", "#2b6845", "#367853", "#52a476", "#8fdfb2"),  # Fresh forest green
-    "location": ("#d3f4e6", "#91cdb8", "#256852", "#307860", "#49a486", "#7ce1c0"),  # Soft emerald
-    "habitats": ("#eaf2d8", "#bbc89b", "#546231", "#5e733b", "#849d57", "#bfd796"),  # Natural olive
-    "traits": ("#dcf3eb", "#9ccbbf", "#30665a", "#3d7669", "#59a191", "#96dccb"),  # Muted mint
-    "venom": ("#e5f2e5", "#afcab2", "#436549", "#517457", "#789e7f", "#b2d7b9"),  # Sage green
-    "danger": ("#f2f0da", "#cac49c", "#645e31", "#6c6e4a", "#95986b", "#cfd1a7"),  # Moss gold
-    "repro": ("#e4f3db", "#adcb9d", "#446632", "#51753e", "#73a15c", "#afda99"),  # Fern
-    "other": ("#e6f1ed", "#b3c8c3", "#47625f", "#55716e", "#7d9a97", "#b5d5d0"),  # Sage grey
-    "cons": ("#dff3de", "#9ecda0", "#336837", "#407844", "#60a465", "#a0dda5"),  # Leaf green
-    "mine": ("#e1f2f0", "#a2cacb", "#386468", "#447377", "#679ea2", "#a5d7db"),  # Seafoam
+    "family": ("#daf4e2", "#97cdad", "#2b6845", "#367853", "#52a476", "#9fd8b8"),  # Fresh forest green
+    "location": ("#d3f4e6", "#91cdb8", "#256852", "#307860", "#49a486", "#94d9c2"),  # Soft emerald
+    "habitats": ("#eaf2d8", "#bbc89b", "#546231", "#5e733b", "#849d57", "#c3d1a3"),  # Natural olive
+    "traits": ("#dcf3eb", "#9ccbbf", "#30665a", "#3d7669", "#59a191", "#a6d5ca"),  # Muted mint
+    "venom": ("#e5f2e5", "#afcab2", "#436549", "#517457", "#789e7f", "#bbd1bf"),  # Sage green
+    "danger": ("#f2f0da", "#cac49c", "#645e31", "#6c6e4a", "#95986b", "#cccdb5"),  # Moss gold by day, warm sage at night
+    "repro": ("#e4f3db", "#adcb9d", "#446632", "#51753e", "#73a15c", "#b7d4a8"),  # Fern
+    "other": ("#e6f1ed", "#b3c8c3", "#47625f", "#55716e", "#7d9a97", "#bdcfcd"),  # Sage grey
+    "cons": ("#dff3de", "#9ecda0", "#336837", "#407844", "#60a465", "#acd6af"),  # Leaf green
+    "mine": ("#e1f2f0", "#a2cacb", "#386468", "#447377", "#679ea2", "#afd2d4"),  # Seafoam
 }
 # (--sl / --sd: the deep / pastel accent of each section, used by its icon, the phone sheet tile and the "N selected" badge)
 SEC_PAL = {k: (v[2], v[5]) for k, v in SEC_COL.items()}
@@ -448,7 +448,7 @@ html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .s
 html[data-sl-theme="dark"][data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) { box-shadow: 0 1px 3px rgba(0,0,0,.18) !important; }
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary { color: var(--bink) !important; gap: 9px !important; padding: 0 12px 0 14px !important;
   font: 600 14px/1 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; letter-spacing: .005em; }
-@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd):not(.sl-fghost):hover {
+@media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover {
   border-color: color-mix(in srgb, var(--bac) 60%%, var(--bln)) !important; box-shadow: 0 3px 10px -3px rgba(22,60,38,.22) !important; } }
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--bac) 70%%, var(--bln)) !important; }
 /* open: the hairline takes the button's own deep colour (the same 1px), the arrow turns; the panel hangs right under it */
@@ -665,7 +665,7 @@ P17_JS = r"""<script id="sl-fp17-js">
   //  - "Expand all sections" or the filter search (several open) = the full-width panels under the row, as before
   var fine = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)");
   var hovT = 0, outT = 0, foot = null;
-  function hide() { clearTimeout(hovT); hovT = 0; } // (only cancels a pending hover-open now)
+  function hide() { clearTimeout(hovT); hovT = 0; pend = null; } // (only cancels a pending hover-open now)
   function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
   function drop() { return fsecs.querySelector(":scope > .fsec.sl-fd"); }
   function place(d) {
@@ -711,18 +711,22 @@ P17_JS = r"""<script id="sl-fp17-js">
   }
   function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
   fsecs.addEventListener("toggle", function () { syncDrop(); }, true);
-  // mouse: hover-intent open, and close a hover-opened panel once the mouse has left both the button and its panel
-  fsecs.addEventListener("mouseover", function (e) {
-    if (!fine || !fine.matches || sheet()) return;
+  // mouse: hover-intent open, and close a hover-opened panel once the mouse has left both the button and its panel.
+  // Only a REAL pointer movement arms it (P18 lesson: Chrome re-sends the mouse position when the layout moves under a still mouse -
+  // e.g. after "Clear all filters" - which must never open a panel by itself)
+  var lx = null, ly = null, pend = null;
+  D.addEventListener("mousemove", function (e) {
+    var moved = e.clientX !== lx || e.clientY !== ly; lx = e.clientX; ly = e.clientY;
+    if (!moved || !fine || !fine.matches || sheet()) return;
     var cur = drop(); if (cur && cur.contains(e.target)) { clearTimeout(outT); outT = 0; }
-    var d = target(e); if (!d || d.classList.contains("sl-fghost") || d.open) return;
+    var d = target(e); if (!d || d === pend || d.classList.contains("sl-fghost") || d.open) return;
     var open = secs().filter(function (o) { return o.open; });
     if (open.length > 1 || (open.length === 1 && !open[0].__hov)) return; // (all expanded, or a clicked one stays until clicked away)
-    clearTimeout(hovT);
-    hovT = setTimeout(function () { hovT = 0; if (d.matches(":hover") && !d.open && !sheet()) openOne(d, true); }, open.length ? 90 : 150);
-  });
+    clearTimeout(hovT); pend = d;
+    hovT = setTimeout(function () { hovT = 0; pend = null; if (d.matches(":hover") && !d.open && !sheet()) openOne(d, true); }, open.length ? 90 : 150);
+  }, { passive: true });
   fsecs.addEventListener("mouseout", function (e) {
-    var s = target(e); if (s && !s.open && !(e.relatedTarget && s.contains(e.relatedTarget))) hide();
+    var s = target(e); if (s && !s.open && !(e.relatedTarget && s.contains(e.relatedTarget))) { hide(); pend = null; }
     var d = drop(); if (!d || !d.__hov) return;
     if (e.relatedTarget && d.contains(e.relatedTarget)) return;
     clearTimeout(outT);

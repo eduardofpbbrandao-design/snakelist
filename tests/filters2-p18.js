@@ -1,4 +1,6 @@
 // P18 (18 Dec 2026, docs/quality/filters2-p18.md) - the ten big filter buttons, calm palette + better preview:
+// (P21, 21 Dec 2026: updated where the brief changed the design - each button its own light colour; the preview pop-up was
+//  replaced by the real panel dropping down under its button; the still-mouse guard is kept and still tested)
 //  no neon (icon tiles and buttons are soft tints, icons deep by day / soft pastel by night, saturation measured), ten distinct
 //  colours, open = calm colour fill with the same size; the preview lists real contents for EVERY section (Snake family ->
 //  Colubridae, Viperidae, Elapidae, Boidae, Pythonidae ... with counts; Location -> continents + countries with most species;
@@ -30,84 +32,76 @@ const colours = (p) => p.evaluate((SECS) => {
   const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = '#000'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255]; };
   return SECS.map((s) => { const d = document.querySelector(`#fsecs > .fsec[data-sec="${s}"]`), sm = d.querySelector('summary');
-    return { s, btn: rgb(getComputedStyle(d).backgroundColor), tile: rgb(getComputedStyle(sm, '::before').backgroundColor), ico: rgb(getComputedStyle(d.querySelector('.fsec-t'), '::before').backgroundColor), hue: getComputedStyle(d).getPropertyValue('--s').trim() }; });
+    // P21: on the button row the line icon is summary::before (no tile any more); in the phone sheet summary::before is the tile
+    return { s, btn: rgb(getComputedStyle(d).backgroundColor), tile: rgb(getComputedStyle(sm, '::before').backgroundColor), ico: rgb(getComputedStyle(sm, '::before').backgroundColor), hue: getComputedStyle(d).getPropertyValue('--s').trim() }; });
 }, SECS);
 // chroma (max - min of r,g,b): how colourful a fill is, fair for light AND dark colours (the P17 night tile #d0e47f was 0.40, its day tile #5a6c12 0.35)
 const sat = ([r, g, b]) => Math.max(r, g, b) - Math.min(r, g, b);
 const f2 = (v) => v.toFixed(2);
+// P21: hovering a big button opens its real panel right under it (the preview pop-up #sl-fprev is gone)
 async function hoverPreview(p, sec) {
   const bb = await (await p.$(sum(sec))).boundingBox();
   await p.mouse.move(bb.x + 40, bb.y + bb.height / 2 - 3); await p.mouse.move(bb.x + 44, bb.y + bb.height / 2); await p.waitForTimeout(800);
-  return p.evaluate(() => { const e = document.getElementById('sl-fprev'); if (!e || e.hidden) return null;
-    return { t: e.textContent, n: e.querySelectorAll('.sl-fp-c').length, counts: e.querySelectorAll('.sl-fp-c b').length, w: e.getBoundingClientRect().width, r: e.getBoundingClientRect().right }; });
+  return p.evaluate((sec) => { const d = document.querySelector(`#fsecs > .fsec[data-sec="${sec}"]`); if (!d.open || !d.classList.contains('sl-fd')) return null; const e = d.querySelector('.fsec-body');
+    return { t: e.textContent, n: e.querySelectorAll('.chip').length, w: e.getBoundingClientRect().width, r: e.getBoundingClientRect().right }; }, sec);
 }
+const openNow = (p) => p.evaluate(() => { const d = document.querySelector('#fsecs > .fsec[open]'); return d ? d.dataset.sec : ''; });
 (async () => {
   const b = await chromium.launch();
   for (const dark of [false, true]) {
     const { ctx, p } = await open(b, { w: 1366, dark });
     const M = dark ? 'dark' : 'light';
     const c = await colours(p);
-    const maxTile = Math.max(...c.map((x) => sat(x.tile))), maxBtn = Math.max(...c.map((x) => sat(x.btn)));
-    ok(maxTile <= 0.16, M + ': icon tiles are soft tints, no fluorescent fill (max tile chroma ' + f2(maxTile) + ')');
-    ok(maxBtn <= 0.14, M + ': buttons at rest are the plain filter surface (max chroma ' + f2(maxBtn) + ')');
+    // P21 (21 Dec 2026): each big button has its own light natural colour; none near-black, none neon
+    const maxBtn = Math.max(...c.map((x) => sat(x.btn))), lum = (x) => 0.2126 * x[0] + 0.7152 * x[1] + 0.0722 * x[2];
+    ok(maxBtn <= (dark ? 0.3 : 0.14), M + ': buttons are soft natural tints, no fluorescent fill (max chroma ' + f2(maxBtn) + ')');
+    ok(c.every((x) => lum(x.btn) >= (dark ? 0.35 : 0.85)), M + ': no near-black button (min brightness ' + f2(Math.min(...c.map((x) => lum(x.btn)))) + ')');
     if (!dark) ok(c.every((x) => Math.max(...x.ico) <= 0.7), 'light: line icons are deep colours (brightest channel ' + f2(Math.max(...c.map((x) => Math.max(...x.ico)))) + ')');
     else ok(c.every((x) => sat(x.ico) <= 0.3), 'dark: line icons are soft pastels, not neon - P17 night icons/tiles were 0.36-0.45 (max chroma ' + f2(Math.max(...c.map((x) => sat(x.ico)))) + ')');
     const fam = c.find((x) => x.s === 'family');
-    ok(!(fam.tile[1] > 0.75 && fam.tile[0] > 0.6 && fam.tile[2] < 0.55) && sat(fam.tile) <= 0.16, M + ': Snake family tile is not yellow-green (rgb ' + fam.tile.map((v) => Math.round(v * 255)).join(',') + ')');
-    // FC18 (18 Dec 2026): Eduardo asked for natural SnakeList colours, no random colours - one calm colour for all ten now
-    ok(new Set(c.map((x) => x.hue)).size === 1, M + ': one calm colour for all ten big buttons - FC18 (' + c.map((x) => x.s + '=' + x.hue).join(' ') + ')');
-    // open = calm colour fill, same size, no tick
+    ok(!(fam.btn[1] > 0.75 && fam.btn[0] > 0.6 && fam.btn[2] < 0.55), M + ': Snake family is not yellow-green (rgb ' + fam.btn.map((v) => Math.round(v * 255)).join(',') + ')');
+    ok(new Set(c.map((x) => x.btn.join())).size === 10, M + ': ten coordinated colours, not all the same - P21');
+    // open = the panel drops down under the button; the button keeps its size, no tick
     const w0 = await p.evaluate(() => [...document.querySelectorAll('#fsecs > .fsec:not([open]) > summary')].map((s) => Math.round(s.getBoundingClientRect().width * 10) / 10));
-    await p.click(sum('habitats')); await p.waitForTimeout(700); await p.mouse.move(5, 5); await p.waitForTimeout(200);
-    const g = await p.evaluate(() => { const gh = document.querySelector('#fsecs > .sl-fghost'); const s = gh.querySelector('summary'); return { w: s.getBoundingClientRect().width, bg: getComputedStyle(gh).backgroundColor, txt: s.textContent }; });
+    await p.click(sum('habitats')); await p.waitForTimeout(700); await p.mouse.move(5, 5); await p.waitForTimeout(500);
+    const g = await p.evaluate(() => { const gh = document.querySelector('#fsecs > .fsec.sl-fd'); const s = gh.querySelector('summary'); return { w: s.getBoundingClientRect().width, txt: s.textContent }; });
     ok(Math.abs(g.w - w0[2]) <= 0.5, M + ': the open button keeps its size (' + g.w + ' vs ' + w0[2] + ')');
     ok(!/[\u2713\u2714\u2705\u2611]/.test(g.txt), M + ': no tick on the open button');
-    const ob = await p.evaluate(() => { const cv = document.createElement('canvas').getContext('2d'); cv.fillStyle = getComputedStyle(document.querySelector('#fsecs > .sl-fghost')).backgroundColor; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); });
-    const rest = c.find((x) => x.s === 'location').btn, dist = Math.max(...ob.map((v, i) => Math.abs(v - rest[i])));
-    ok(sat(ob) <= 0.2 && dist >= 0.03, M + ': open = calm tint of its colour, visibly different from rest (difference ' + f2(dist) + ', chroma ' + f2(sat(ob)) + ')');
-    await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(600);
+    await p.click(sum('habitats')); await p.waitForTimeout(600);
     if (!dark) {
-      // the preview lists real contents for EVERY section
-      // D19-CAT (19 Dec 2026): Colubridae grew past 2,100 with the species added from The Reptile Database
-      const want = { family: [/Colubridae\s*2,\d{3}/, /Viperidae\s*\d/, /Elapidae/, /Boidae/, /Pythonidae/, /more snake families/], location: [/Asia\s*1,\d{3}/, /Africa/, /Most species: [A-Z]/],
-        habitats: [/Rainforests\s*\d/, /Deserts/, /more habitats and regions/], traits: [/Black/, /Striped/], venom: [/Venomous\s*1,\d{3}/, /Non-venomous/], danger: [/Generally low risk/, /Medically significant venom/],
-        repro: [/Lays eggs\s*\d/, /live young/], other: [/Often recorded/, /New species/, /and \d+ more/], cons: [/Least Concern/, /Critically Endangered/], mine: [/Want to see/, /My sightings/] };
+      // hovering opens the REAL panel of every section, with its real contents
+      const want = { family: [/Boa/, /Colubrid/, /Elapid/, /Python/, /Viper/], location: [/Asia/, /Africa/], habitats: [/Rainforests/, /Deserts/], traits: [/Black/, /Striped/],
+        venom: [/Venomous/, /Non-venomous/], danger: [/Generally low risk/, /Medically significant venom/], repro: [/Lays eggs/, /live young/], other: [/Often recorded/, /New species/],
+        cons: [/Least Concern/, /Critically Endangered/], mine: [/Want to see/, /My sightings/] };
       for (const s of SECS) {
-        await p.mouse.move(5, 5); await p.waitForTimeout(150);
+        await p.mouse.move(5, 5); await p.waitForTimeout(500);
         const pv = await hoverPreview(p, s);
         const miss = pv ? want[s].filter((re) => !re.test(pv.t)) : want[s];
-        ok(pv && pv.n >= 2 && !miss.length && pv.r <= 1366, 'preview ' + s + ': ' + (pv ? pv.n + ' items, ' + pv.counts + ' counts: ' + pv.t.replace(/Click to open/, '').slice(0, 120) : 'NOT SHOWN') + (miss.length ? ' MISSING ' + miss.join(' ') : ''));
+        ok(pv && pv.n >= 2 && !miss.length && pv.r <= 1366, 'hover ' + s + ': its panel opens under it (' + (pv ? pv.n + ' options' : 'NOT SHOWN') + ')' + (miss.length ? ' MISSING ' + miss.join(' ') : ''));
       }
-      const fo = await p.evaluate(() => { const e = document.querySelector('#sl-fprev .sl-fp-l'); return e ? [...e.children].slice(0, 5).map((x) => x.querySelector('span').textContent) : []; });
-      // keyboard focus
-      await p.mouse.move(5, 5); await p.waitForTimeout(200);
+      await p.mouse.move(5, 5); await p.waitForTimeout(600);
+      // keyboard focus alone opens nothing (Enter does - tests/filters-p21.js)
       await p.focus(sum('family')); await p.keyboard.press('Tab'); await p.waitForTimeout(800);
-      const kb = await p.evaluate(() => { const e = document.getElementById('sl-fprev'); return { f: document.activeElement && document.activeElement.parentNode.dataset.sec, t: e && !e.hidden ? e.textContent : null }; });
-      ok(kb.f === 'location' && kb.t && /Location/.test(kb.t) && /Enter to open/.test(kb.t), 'keyboard: Tab onto Location shows its preview ("Enter to open") (' + JSON.stringify(kb).slice(0, 120) + ')');
-      await p.keyboard.press('Tab'); await p.waitForTimeout(800);
-      const kb2 = await p.evaluate(() => { const e = document.getElementById('sl-fprev'); return e && !e.hidden ? e.textContent.slice(0, 40) : null; });
-      ok(kb2 && /Habitats/.test(kb2), 'keyboard: the next Tab moves the preview to Habitats (' + kb2 + ')');
-      await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-      ok(await p.evaluate(() => document.getElementById('sl-fprev').hidden), 'keyboard: Escape hides it');
+      ok((await openNow(p)) === '', 'keyboard: Tab onto a big button does not open anything by itself');
       await p.evaluate(() => document.activeElement.blur());
-      // still mouse + moving layout: no preview. Turn a filter on, put the mouse where Location sits once the filter is cleared
+      // still mouse + moving layout: nothing opens. Turn a filter on, put the mouse where Location sits once the filter is cleared
       const L0 = await (await p.$(sum('location'))).boundingBox();
       await p.evaluate(() => document.getElementById('chip-venom').click()); await p.waitForTimeout(1200);
       const L1 = await (await p.$(sum('location'))).boundingBox();
       const pt = { x: L0.x + 30, y: L0.y + L0.height / 2 };
       const under = await p.evaluate((pt) => { const e = document.elementFromPoint(pt.x, pt.y); const s = e && e.closest('#fsecs > .fsec > summary'); return s ? s.parentNode.dataset.sec : (e ? e.tagName + '.' + e.className : ''); }, pt);
       await p.mouse.move(pt.x, pt.y); await p.waitForTimeout(900);
-      await p.evaluate(() => { const e = document.getElementById('sl-fprev'); if (e) { e.hidden = true; e.classList.remove('on'); } });
+      await p.evaluate(() => { const d = document.querySelector('#fsecs > .fsec[open]'); if (d) d.open = false; });
+      await p.waitForTimeout(300);
       // the mouse now stays still and the filters are cleared (the row moves under it)
       await p.evaluate(() => document.getElementById('sl-fm-clear').click()); await p.waitForTimeout(1600);
       const L2 = await (await p.$(sum('location'))).boundingBox();
-      const after = await p.evaluate((pt) => { const e = document.elementFromPoint(pt.x, pt.y); const s = e && e.closest('#fsecs > .fsec > summary'); const v = document.getElementById('sl-fprev'); return { sec: s ? s.parentNode.dataset.sec : '', shown: !!(v && !v.hidden), txt: v && !v.hidden ? v.textContent.slice(0, 30) : '' }; }, pt);
+      const after = await p.evaluate((pt) => { const e = document.elementFromPoint(pt.x, pt.y); const s = e && e.closest('#fsecs > .fsec > summary'); const d = document.querySelector('#fsecs > .fsec[open]'); return { sec: s ? s.parentNode.dataset.sec : '', open: d ? d.dataset.sec : '' }; }, pt);
       console.log('  (layout: Location y ' + L0.y + ' -> ' + L1.y + ' with a filter on -> ' + L2.y + ' after Clear all; under the still mouse before: ' + under + ', after: ' + after.sec + ')');
-      ok(!after.shown || after.txt.indexOf('Location') < 0 || under === 'location', 'Clear all with a still mouse: no preview pops up for the button that moved under it (' + JSON.stringify(after) + ')');
+      ok(after.open === '' || under === after.open, 'Clear all with a still mouse: no panel opens for the button that moved under it (' + JSON.stringify(after) + ')');
       await p.mouse.move(pt.x + 4, pt.y + 1); await p.waitForTimeout(900);
-      const again = await p.evaluate(() => { const v = document.getElementById('sl-fprev'); return v && !v.hidden ? v.textContent.slice(0, 20) : null; });
-      ok(after.sec !== 'location' || (again && /Location/.test(again)), '...and a real movement then shows it (' + again + ')');
-      ok(fo.length > 0, 'preview list present');
+      const again = await openNow(p);
+      ok(after.sec !== 'location' || again === 'location', '...and a real movement then opens it (' + again + ')');
     }
     ok(p.errs.length === 0, M + ': no page errors ' + p.errs.join(' | '));
     await ctx.close();
@@ -120,6 +114,7 @@ async function hoverPreview(p, sec) {
   ok(/Colubridae/.test(subs[0]) && /Asia/.test(subs[1]) && subs.every((x) => x.length > 3), 'phone sheet: each section says what is inside (' + subs.slice(0, 3).join(' | ') + ')');
   const ph = await colours(p);
   ok(Math.max(...ph.map((x) => sat(x.tile))) <= 0.16, 'phone sheet: soft icon tiles (max chroma ' + f2(Math.max(...ph.map((x) => sat(x.tile)))) + ')');
+  ok(new Set(ph.map((x) => x.btn.join())).size === 10 && Math.max(...ph.map((x) => sat(x.btn))) <= 0.14, 'phone sheet: each section a light button of its own colour (P21)');
   await p.tap(sum('family')); await p.waitForTimeout(800);
   ok(await p.evaluate(() => { const e = document.getElementById('sl-fprev'); return !e || e.hidden; }), 'phone: no preview on a touch screen');
   ok(p.errs.length === 0, 'phone: no page errors ' + p.errs.join(' | '));
