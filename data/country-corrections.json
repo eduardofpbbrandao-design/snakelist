@@ -1,6 +1,6 @@
 {
- "_about": "Per-species decisions for countries questioned on SnakeList species cards (country audit p20, 20 Dec 2026). status: keep (native, sourced; includes spelling/territory differences), unsure (kept on the card, listed for review), remove (shown wrong by a reliable source - the reason is given), add (a verified native country that was missing), introduced / historical (none needed in this audit). Read by tools/apply_range_additions.py (cards), tools/range_gaps.py (never re-adds a removed country) and tools/taxonomy_sync.py (new cards). Re-run: python3 tools/apply_range_additions.py && python3 build-site.py",
- "_date": "2026-12-20",
+ "_about": "Per-species decisions for countries questioned on SnakeList species cards (country audit p20, 20 Dec 2026; the 59 'unsure' entries and the 17 renamed cards resolved 21 Dec 2026, taxo-p21). status: keep (native, sourced; includes spelling/territory differences), uncertain (kept on the card and findable in the Location filter, but shown on the species page as 'not confirmed' with the 'public' text; card attribute data-cunc), remove (shown wrong or not recorded by a reliable source - the reason is given), add (a verified native country that was missing), introduced / historical (none needed so far). previous_status: the status before the 21 Dec review. Read by tools/apply_range_additions.py (cards), tools/range_gaps.py (never re-adds a removed country), tools/taxonomy_sync.py (new cards) and build_species.py (species pages). Re-run: python3 tools/apply_range_additions.py && python3 build-site.py",
+ "_date": "2026-12-21",
  "_sources": {
   "rdb": "The Reptile Database species account (url per species), read 14-20 Dec 2026",
   "gard": "GARD 1.7 expert range maps (Roll et al. 2017; Caetano et al. 2022), as drawn in data/ranges/<id>.json; overlap with the country >= 0.02 sq. degrees or 2% of the range",
@@ -27,7 +27,30 @@
   "jadin2024": "Jadin, R.C. et al. 2024. Rectifying a century of misidentifications: sipo snakes (Chironius) on Trinidad. Systematics and Biodiversity 22(1): 2338064",
   "orlov2014": "Orlov, N.L., Sundukov, Y. & Kropachev, I. 2014. First records of Gloydius blomhoffii at Kunashir Island (cited by RDB)",
   "barbo2016": "Barbo, F.E. et al. 2016. Bothrops sazimai, a new insular lancehead from Ilha dos Franceses, Espírito Santo, Brazil (RDB)",
-  "spawls2018": "Spawls, S. 2018 pers. comm. to RDB / Spawls et al. 2018 Field Guide to East African Reptiles (cited by RDB)"
+  "spawls2018": "Spawls, S. et al. 2018. Field Guide to East African Reptiles, 2nd ed. (cited by RDB)",
+  "repfocus": "Midtgaard, R. RepFocus - A Survey of the Reptiles of the World (repfocus.dk), genus pages with country lists per species, read 21 Dec 2026",
+  "bates2014": "Bates, M.F. et al. (eds) 2014. Atlas and Red List of the Reptiles of South Africa, Lesotho and Swaziland. Suricata 1, SANBI (Bitis + Causus: 13 species in the region)",
+  "arteaga2018": "Arteaga, A. et al. 2018. Systematics of South American snail-eating snakes (Dipsas, Sibon), with the description of five new species from Ecuador and Peru. ZooKeys 766: 79-147",
+  "chen2021": "Chen, Z.-N. et al. 2021. A new species of Bungarus from Yunnan, China (B. suzhenae). ZooKeys 1025: 35-71 ('the records of B. candidus in China should be attributed to B. wanghaotingi')",
+  "murphy2007": "Murphy, J.C. 2007. Homalopsid Snakes: Evolution in the Mud (Krieger) - Enhydris subtaeniata revalidated; J.C. Murphy, serpentresearch.com account of E. jagorii (2014)",
+  "sang2009": "Nguyen, S.V., Ho, C.T. & Nguyen, T.Q. 2009. Herpetofauna of Vietnam (cited by RDB: Vietnamese 'E. jagorii' are E. subtaeniata)",
+  "shea2007": "Shea, G.M. & Scanlon, J.D. 2007 / Shea 1998 (cited by RDB: New Guinea Demansia is D. vestigiata; D. papuensis confined to Australia)",
+  "kaiser2018": "Kaiser, H., Lambert, S.M., Arifin, U. & O'Shea, M. 2018. Stegonotus australis revalidated for the Australian 'S. cucullatus' (cited by RDB)",
+  "figueroa2023": "Figueroa, A., Low, M.E.Y. & Lim, K.K.P. 2023. Singapore's herpetofauna: updated and annotated checklist. Zootaxa (H. cyanocinctus: 'Uncertain', no credible records)",
+  "rasmussen2014": "Rasmussen, A.R. 2014 (cited by RDB: Microcephalophis gracilis not in Australian waters; Australian reports doubtful or misidentified)",
+  "bernstein2022": "Bernstein, J.M. et al. 2022. Hypsiscopus murphyi described for the populations of China and northern Indochina (cited by RDB)",
+  "bernstein2026": "Bernstein, J.M. et al. 2026 (cited by RDB): Lycodon split into Lycodon / Dinodon / Dryocalamus / Stegonotus / Lielaphis; Lycodon muelleri renamed Stegonotus philippinensis",
+  "dipietro2026": "Di Pietro, D.O. et al. 2026. Morphological and molecular variation reveal cryptic diversity in the racer Philodryas patagoniensis. Vertebrate Zoology 76: 93-119 (new species P. pseudomamba)",
+  "lopespassos2023": "Lopes, R.T. & Passos, P. 2023 (cited by RDB): Phrynonax sexcarinatus revalidated, P. polylepis its junior synonym",
+  "trevine2022": "Trevine, V.C. et al. 2022 (cited by RDB): Thamnodynastes split, Dryophylax and Mesotes resurrected",
+  "tiutenko2025": "Tiutenko, A., Maliuk, A. & Koch 2025 (cited by RDB): new genus Elaiophis for Lamprophis/Lycodonomorphus inornatus",
+  "dufresnes2024": "Dufresnes, C. et al. 2024 (cited by RDB): transcaucasiana a subspecies of Vipera meridionalis, not of V. ammodytes",
+  "greenbaum2021": "Greenbaum, E. et al. 2021. Toxicodryas adamanteus described (DR Congo); spelling adamantea used by Badjedjea et al. 2023 (cited by RDB)",
+  "kuijpers2024": "Kuijpers 2024, as cited by RepFocus (Dryophylax ramonriveroi not in Guyana or French Guiana)",
+  "chirio2011": "Chirio, L. et al. 2011 (cited by RDB: Prosymna meleagris apparently not in S Sudan, Mali, CAR...)",
+  "trape2023": "Trape, J.-F. 2023. Guide des serpents d'Afrique occidentale, savane et désert (cited by RDB: Prosymna collaris revalidated, maps)",
+  "leviton1965": "Leviton, A.E. 1965 (cited by RDB: Lycodon muelleri restricted to Luzon; Philippines endemic)",
+  "harikrishnan2010": "Harikrishnan, S. et al. 2010. Recent records of snakes from Nicobar Islands, India. J. Threatened Taxa 2(11): 1297-1300 (cited by RDB under L. subcinctus)"
  },
  "species": {
   "afrotyphlops-elegans": {
@@ -48,12 +71,15 @@
    "countries": [
     {
      "country": "South Africa",
-     "status": "unsure",
-     "reason": "RDB: DR Congo, Zambia, Angola, Malawi; no source for or against South Africa. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from South Africa: RDB gives E/S DR Congo, Zambia, Angola, Malawi; RepFocus gives Angola, DR Congo, Zambia, and lists only A. bibronii, A. fornasinii, A. mucruso and A. schlegelii for South Africa.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Afrotyphlops/schmidti"
+      "https://reptile-database.reptarium.cz/Afrotyphlops/schmidti",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -289,12 +315,16 @@
    "countries": [
     {
      "country": "French Guiana",
-     "status": "unsure",
-     "reason": "RDB: Brazil (Pará, Amazonas), Suriname; no source for or against French Guiana. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Described in 2019 from Pará, Brazil; RDB gives Brazil (Pará, Amazonas) and Suriname, RepFocus Brazil only. The same 2019 revision assigned French Guiana material to other species (A. trefauti, A. schach). No published French Guiana record found, but no source rules it out.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Atractus/dapsilis"
+      "https://reptile-database.reptarium.cz/Atractus/dapsilis",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "No published record from French Guiana was found; it is known from neighbouring Suriname and Brazil."
     }
    ]
   },
@@ -316,13 +346,17 @@
    "countries": [
     {
      "country": "French Guiana",
-     "status": "unsure",
-     "reason": "RDB: Suriname, Guyana; GARD touches French Guiana only at a sliver. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB and RepFocus: Guyana and Suriname only (type locality unknown); RepFocus' French Guiana list does not include it. The GARD map touches French Guiana at a sliver (0.1% of the range). No record found either way.",
      "sources": [
       "https://reptile-database.reptarium.cz/Atractus/favae",
-      "gard (0.0113 sq. deg., 0.1% of range)"
+      "repfocus",
+      "gard"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Known from neighbouring Suriname and Guyana; no published record from French Guiana was found."
     }
    ]
   },
@@ -391,13 +425,16 @@
     },
     {
      "country": "South Africa",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD (field guides give the Namib from S Angola to Lüderitz, Namibia); no source says the record was wrong. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from South Africa: a Namib Desert species of Namibia and southern Angola (type locality near Walvis Bay, Namibia; RepFocus: Namibia). South Africa's national reptile atlas (Bates et al. 2014) lists 13 Bitis and Causus species for the region, and Bitis peringueyi is not among the 11 Bitis RepFocus lists for South Africa. The dwarf adder that reaches South Africa from the Lüderitz coast is B. schneideri.",
      "sources": [
       "https://reptile-database.reptarium.cz/Bitis/peringueyi",
-      "gard (does not cover it)"
+      "bates2014",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -405,21 +442,27 @@
    "countries": [
     {
      "country": "Kenya",
-     "status": "unsure",
-     "reason": "RDB: Angola, Botswana, Namibia, DR Congo (Katanga), Zambia ?, Malawi (described 2020); no source for or against. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from East Africa: described in 2020 from Angola; RDB gives Angola, N Botswana, NE Namibia, Katanga (DR Congo), Zambia ?, Malawi; RepFocus gives Angola, Botswana, DR Congo, Namibia, Zambia and lists only B. olivaceus for Kenya.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Boaedon/fradei"
+      "https://reptile-database.reptarium.cz/Boaedon/fradei",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Uganda",
-     "status": "unsure",
-     "reason": "RDB: Angola, Botswana, Namibia, DR Congo (Katanga), Zambia ?, Malawi (described 2020); no source for or against. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from East Africa: described in 2020 from Angola; RDB gives Angola, N Botswana, NE Namibia, Katanga (DR Congo), Zambia ?, Malawi; RepFocus gives Angola, Botswana, DR Congo, Namibia, Zambia and lists B. lineatus, B. montanus, B. olivaceus and B. radfordi for Uganda.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Boaedon/fradei"
+      "https://reptile-database.reptarium.cz/Boaedon/fradei",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -517,39 +560,58 @@
     },
     {
      "country": "Mozambique",
-     "status": "unsure",
-     "reason": "RDB still lists southern Africa (Botswana, South Africa) for this species, and does not say these were reassigned; not settled. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Trape & Mediannikov 2016 restricted B. fuliginosus to West Africa, and RepFocus lists only B. capensis for Mozambique; but RDB still lists southern Africa (Botswana, South Africa) for B. fuliginosus and notes the restricted range 'remains a bit unclear'. Not settled.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus"
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Older books list this house snake across southern Africa, but a 2016 revision restricted it to West Africa and the house snakes here may belong to another species (Boaedon capensis). Not yet settled."
     },
     {
      "country": "Namibia",
-     "status": "unsure",
-     "reason": "RDB still lists southern Africa (Botswana, South Africa) for this species, and does not say these were reassigned; not settled. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Trape & Mediannikov 2016 restricted B. fuliginosus to West Africa; RepFocus lists B. capensis, B. fradei, B. mentalis and B. variegatus for Namibia; but RDB still lists Botswana and South Africa for B. fuliginosus. Not settled.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus"
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Older books list this house snake across southern Africa, but a 2016 revision restricted it to West Africa and the house snakes here may belong to other species. Not yet settled."
     },
     {
      "country": "Sudan",
-     "status": "unsure",
-     "reason": "RDB still lists southern Africa (Botswana, South Africa) for this species, and does not say these were reassigned; not settled. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Trape & Mediannikov 2016 restricted B. fuliginosus to West Africa; RDB: reports from Uganda to Eritrea, Ethiopia, South Sudan, Djibouti and others 'correspond to other species now'. Sudan is not in RDB's range, and RepFocus lists B. lineatus, B. longilineatus, B. montanus and B. paralineatus for Sudan.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus"
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Zimbabwe",
-     "status": "unsure",
-     "reason": "RDB still lists southern Africa (Botswana, South Africa) for this species, and does not say these were reassigned; not settled. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Trape & Mediannikov 2016 restricted B. fuliginosus to West Africa, and RepFocus lists only B. capensis for Zimbabwe; but RDB still lists Botswana and South Africa for B. fuliginosus. Not settled.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus"
+      "https://reptile-database.reptarium.cz/Boaedon/fuliginosus",
+      "trape2016",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Older books list this house snake across southern Africa, but a 2016 revision restricted it to West Africa and the house snakes here may belong to another species (Boaedon capensis). Not yet settled."
     },
     {
      "country": "Sao Tome and Principe",
@@ -810,14 +872,16 @@
    "countries": [
     {
      "country": "Benin",
-     "status": "unsure",
-     "reason": "RDB: \"Not reported from Benin ... but possibly Benin (Hughes 2013)\"; GARD covers a little. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: 'Not reported from Benin according to Ullenbruch et al. 2010, but possibly Benin (Hughes 2013)'. Expected (it lives in Togo and Nigeria on both sides) but no record yet.",
      "sources": [
       "https://reptile-database.reptarium.cz/Boaedon/olivaceus",
-      "hughes2013",
-      "gard (0.513 sq. deg., 0.2% of range)"
+      "hughes2013"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Expected in Benin (it lives in Togo and Nigeria on either side), but not yet recorded there (Hughes 2013)."
     }
    ]
   },
@@ -835,12 +899,16 @@
     },
     {
      "country": "Kenya",
-     "status": "unsure",
-     "reason": "RDB: S Chad, Central African Republic, Nigeria; no source for or against Kenya. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from Kenya: described in 2016 (Trape & Mediannikov) from Chad; RDB gives S Chad, Central African Republic, Nigeria; RepFocus adds Cameroon, South Sudan, Sudan and lists only B. olivaceus for Kenya.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Boaedon/paralineatus"
+      "https://reptile-database.reptarium.cz/Boaedon/paralineatus",
+      "trape2016",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -922,22 +990,28 @@
    "countries": [
     {
      "country": "China",
-     "status": "unsure",
-     "reason": "RDB: Xie et al. 2018 merged B. multicinctus into B. candidus, Chen et al. 2021 separated them again; Chinese records unsettled. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Chen et al. 2021 (ZooKeys 1025) revised the B. candidus / multicinctus / wanghaotingi complex: 'the records of B. candidus in China should be attributed to B. wanghaotingi'. RDB's B. candidus range has no Chinese locality.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Bungarus/candidus"
+      "https://reptile-database.reptarium.cz/Bungarus/candidus",
+      "chen2021"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "India",
-     "status": "unsure",
-     "reason": "Not named by RDB; GARD touches India only at a sliver. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Not named by RDB (Cambodia, Laos, Indonesia, Malaysia, Thailand, Vietnam); the GARD map touches India only at a sliver. No published Indian record found, but none shown wrong.",
      "sources": [
       "https://reptile-database.reptarium.cz/Bungarus/candidus",
-      "gard (0.0348 sq. deg., 0.0% of range)"
+      "gard"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Not named in The Reptile Database's range; no published record from India was found."
     }
    ]
   },
@@ -945,13 +1019,16 @@
    "countries": [
     {
      "country": "Philippines",
-     "status": "unsure",
-     "reason": "RDB: Sumatra, Borneo; GARD touches the Philippines only at a sliver. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: Sumatra, Borneo (Kalimantan, Sarawak, Sabah); the GARD map touches the Philippines only at a sliver. No published Philippine record found.",
      "sources": [
       "https://reptile-database.reptarium.cz/Calamaria/leucogaster",
-      "gard (0.0113 sq. deg., 0.0% of range)"
+      "gard"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Known from Borneo and Sumatra; no published record from the Philippines was found."
     }
    ]
   },
@@ -1066,12 +1143,15 @@
    "countries": [
     {
      "country": "Ecuador",
-     "status": "unsure",
-     "reason": "RDB: Colombia, Venezuela; no source for or against Ecuador. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: Colombia, Venezuela (map in Dixon et al. 1993). No Ecuadorian record found, but Ecuador's checklist could not be checked here.",
      "sources": [
       "https://reptile-database.reptarium.cz/Chironius/spixii"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Known from Colombia and Venezuela; no published record from Ecuador was found."
     }
    ]
   },
@@ -1199,12 +1279,16 @@
    "countries": [
     {
      "country": "Papua New Guinea",
-     "status": "unsure",
-     "reason": "RDB and GARD give only N Australia; no source found for or against New Guinea. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Australian species (RDB: Kimberley to W Queensland; type locality Port Essington). The whip snakes of New Guinea are D. vestigiata (RDB: 'D. atra in NG is now known as D. vestigiata', Shea & Scanlon 2007); D. papuensis is confined to Australia.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Demansia/olivacea"
+      "https://reptile-database.reptarium.cz/Demansia/olivacea",
+      "https://reptile-database.reptarium.cz/Demansia/vestigiata",
+      "shea2007"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -1308,14 +1392,16 @@
    "countries": [
     {
      "country": "Benin",
-     "status": "unsure",
-     "reason": "RDB: \"Not reported from Benin ... but possibly Benin (Hughes 2013)\"; GARD covers a little. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: 'Not reported from Benin according to Ullenbruch et al. 2010, but possibly Benin (Hughes 2013)'. Expected, not yet recorded.",
      "sources": [
       "https://reptile-database.reptarium.cz/Dipsadoboa/unicolor",
-      "hughes2013",
-      "gard (2.26 sq. deg., 0.6% of range)"
+      "hughes2013"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Expected in Benin (it lives in Togo and Nigeria on either side), but not yet recorded there (Hughes 2013)."
     },
     {
      "country": "Gabon",
@@ -1332,12 +1418,15 @@
    "countries": [
     {
      "country": "Ecuador",
-     "status": "unsure",
-     "reason": "RDB: Venezuela, Colombia; no source for or against Ecuador. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Arteaga et al. 2018 revalidated D. latifrontalis as 'known only from two localities in the Venezuelan Andes and one in the Northern Colombian Andes'; the Ecuadorian snail-eaters once filed under the D. peruana / latifrontalis complex are D. palmeri (eastern slopes of the Ecuadorian and Peruvian Andes).",
      "sources": [
-      "https://reptile-database.reptarium.cz/Dipsas/latifrontalis"
+      "https://reptile-database.reptarium.cz/Dipsas/latifrontalis",
+      "arteaga2018"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -1407,12 +1496,15 @@
     },
     {
      "country": "Tanzania",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD; neighbouring Zambia/Malawi are in range. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from Tanzania: RDB gives DR Congo, Congo, Angola, Zambia, Zimbabwe, Malawi (map in Broadley 1971) and notes that Loveridge 1944 used a much broader species reaching Kenya; RepFocus lists E. boulengeri, E. loveridgei and E. nigra for Tanzania.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Elapsoidea/guentherii"
+      "https://reptile-database.reptarium.cz/Elapsoidea/guentherii",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -1420,30 +1512,45 @@
    "countries": [
     {
      "country": "Cambodia",
-     "status": "unsure",
-     "reason": "RDB gives Thailand only (Bernstein et al. 2021: may be conspecific with E. longicauda / E. innominata); no source for or against. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Records of E. jagorii from these countries are the Mekong mud snake, Enhydris subtaeniata (type locality Kompong Speu, Cambodia), which Smith 1943 had merged with E. jagorii and Murphy 2007 separated again; RDB: 'records of E. jagorii from Vietnam are E. subtaeniata'. E. jagorii itself is known only from around Bangkok, Thailand (Murphy).",
      "sources": [
-      "https://reptile-database.reptarium.cz/Enhydris/jagorii"
+      "https://reptile-database.reptarium.cz/Enhydris/jagorii",
+      "https://reptile-database.reptarium.cz/Enhydris/subtaeniata",
+      "murphy2007",
+      "sang2009"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Laos",
-     "status": "unsure",
-     "reason": "RDB gives Thailand only (Bernstein et al. 2021: may be conspecific with E. longicauda / E. innominata); no source for or against. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Records of E. jagorii from these countries are the Mekong mud snake, Enhydris subtaeniata (type locality Kompong Speu, Cambodia), which Smith 1943 had merged with E. jagorii and Murphy 2007 separated again; RDB: 'records of E. jagorii from Vietnam are E. subtaeniata'. E. jagorii itself is known only from around Bangkok, Thailand (Murphy).",
      "sources": [
-      "https://reptile-database.reptarium.cz/Enhydris/jagorii"
+      "https://reptile-database.reptarium.cz/Enhydris/jagorii",
+      "https://reptile-database.reptarium.cz/Enhydris/subtaeniata",
+      "murphy2007",
+      "sang2009"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Vietnam",
-     "status": "unsure",
-     "reason": "RDB gives Thailand only (Bernstein et al. 2021: may be conspecific with E. longicauda / E. innominata); no source for or against. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Records of E. jagorii from these countries are the Mekong mud snake, Enhydris subtaeniata (type locality Kompong Speu, Cambodia), which Smith 1943 had merged with E. jagorii and Murphy 2007 separated again; RDB: 'records of E. jagorii from Vietnam are E. subtaeniata'. E. jagorii itself is known only from around Bangkok, Thailand (Murphy).",
      "sources": [
-      "https://reptile-database.reptarium.cz/Enhydris/jagorii"
+      "https://reptile-database.reptarium.cz/Enhydris/jagorii",
+      "https://reptile-database.reptarium.cz/Enhydris/subtaeniata",
+      "murphy2007",
+      "sang2009"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -1549,12 +1656,15 @@
    "countries": [
     {
      "country": "Guatemala",
-     "status": "unsure",
-     "reason": "RDB: Mexico (Veracruz) only; no source found for or against Guatemala. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: Mexico (Veracruz) only (synonymy after Wilson & Townsend 2007). No Guatemalan record found; none shown wrong.",
      "sources": [
       "https://reptile-database.reptarium.cz/Geophis/chalybeus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Known from Veracruz, Mexico; no published record from Guatemala was found."
     }
    ]
   },
@@ -1661,12 +1771,15 @@
     },
     {
      "country": "Fiji",
-     "status": "unsure",
-     "reason": "Not named by RDB; no source for or against. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: Philippines, Gulf of Thailand, Vietnam, Indonesia, New Guinea, Australia; not in the Solomon Islands (McCoy 2015). No published Fijian record found.",
      "sources": [
       "https://reptile-database.reptarium.cz/Hydrophis/belcheri"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "A sea snake of Southeast Asian and New Guinea waters; no published record from Fiji was found."
     }
    ]
   },
@@ -1687,12 +1800,15 @@
    "countries": [
     {
      "country": "Japan",
-     "status": "unsure",
-     "reason": "RDB: \"Presence in Japan uncertain\". Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: 'Presence in Japan uncertain' (its range names the East China Sea, Taiwan and Korea, next to Japan). No Japanese record found.",
      "sources": [
       "https://reptile-database.reptarium.cz/Hydrophis/cyanocinctus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "The Reptile Database calls its presence in Japanese waters uncertain."
     },
     {
      "country": "Saudi Arabia",
@@ -1705,12 +1821,16 @@
     },
     {
      "country": "Singapore",
-     "status": "unsure",
-     "reason": "RDB names Malaysia and the South China Sea but not Singapore; no source for or against. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Reported by Cantor 1847 (no specimen) and called common by Lim & Lee 1989, but the 2023 Singapore checklist (Figueroa et al.) classes it 'Uncertain' with no credible record.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Hydrophis/cyanocinctus"
+      "https://reptile-database.reptarium.cz/Hydrophis/cyanocinctus",
+      "figueroa2023"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Reported from Singapore waters in older books, but Singapore's 2023 checklist found no credible record."
     }
    ]
   },
@@ -1788,12 +1908,15 @@
     },
     {
      "country": "Myanmar",
-     "status": "unsure",
-     "reason": "Not named by RDB; no source for or against. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: Gulf of Siam, Vietnam, Thailand, China, Indonesia, Philippines, Papua New Guinea, New Caledonia, Australia. No Myanmar record found.",
      "sources": [
       "https://reptile-database.reptarium.cz/Hydrophis/peronii"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Not named in The Reptile Database's range; no published record from Myanmar was found."
     }
    ]
   },
@@ -1801,12 +1924,15 @@
    "countries": [
     {
      "country": "Australia",
-     "status": "unsure",
-     "reason": "Not named by RDB; no source for or against. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB names the Indian Ocean to New Caledonia but not Australia; no Australian museum record found in a quick search. Not shown wrong.",
      "sources": [
       "https://reptile-database.reptarium.cz/Hydrophis/spiralis"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Not named in The Reptile Database's range; no published record from Australian waters was found."
     },
     {
      "country": "Saudi Arabia",
@@ -1859,12 +1985,15 @@
    "countries": [
     {
      "country": "Sri Lanka",
-     "status": "unsure",
-     "reason": "RDB: distribution unknown (type locality \"North America\", in error); no source found for or against Sri Lanka. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: 'Distribution: unknown' (type locality 'North America', in error); status of the species unclear. The only country on the card, with no source found for it.",
      "sources": [
       "https://reptile-database.reptarium.cz/Indotyphlops/longissimus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Where this blind snake lives is not known: its only specimen has a wrong locality. No source confirms Sri Lanka."
     }
    ]
   },
@@ -1872,12 +2001,15 @@
    "countries": [
     {
      "country": "Democratic Republic of the Congo",
-     "status": "unsure",
-     "reason": "RDB: Cameroon, Togo, Uganda, Ivory Coast, Ghana - DR Congo lies between; no source for or against. Kept, listed for review.",
+     "status": "keep",
+     "reason": "Named by RepFocus (Cameroon, DR Congo, Ghana, Guinea, Ivory Coast, South Sudan, Togo, Uganda); lies between RDB's Cameroon and Uganda.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Kladirostratus/togoensis"
+      "https://reptile-database.reptarium.cz/Kladirostratus/togoensis",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -2015,12 +2147,15 @@
    "countries": [
     {
      "country": "Zimbabwe",
-     "status": "unsure",
-     "reason": "RDB names N Zambia, W Tanzania, S DR Congo, Malawi; no source for or against Zimbabwe. Kept, listed for review.",
+     "status": "keep",
+     "reason": "Named by RepFocus (Burundi, DR Congo, Tanzania, Zambia, Zimbabwe; the only Letheobia it lists for Zimbabwe); RDB names neighbouring Zambia and Malawi.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Letheobia/gracilis"
+      "https://reptile-database.reptarium.cz/Letheobia/gracilis",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -2112,21 +2247,28 @@
     },
     {
      "country": "Equatorial Guinea",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD; no source says it is wrong. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Not named by RDB or RepFocus (RepFocus lists only L. laterale for Equatorial Guinea), but it lives in neighbouring Cameroon. No record either way.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Lycophidion/irroratum"
+      "https://reptile-database.reptarium.cz/Lycophidion/irroratum",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Lives in neighbouring Cameroon, but no published record from Equatorial Guinea was found."
     },
     {
      "country": "Namibia",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD; no source says it is wrong. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from Namibia: a West and Central African forest wolf snake (RDB: Sierra Leone to South Sudan; RepFocus the same); RepFocus lists L. capense, L. hellmichi, L. multimaculatum and L. namibianum for Namibia.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Lycophidion/irroratum"
+      "https://reptile-database.reptarium.cz/Lycophidion/irroratum",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -2134,14 +2276,16 @@
    "countries": [
     {
      "country": "Benin",
-     "status": "unsure",
-     "reason": "RDB: \"has not been found there although it probably does occur there (Hughes 2013)\"; GARD covers part. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: 'Has been erroneously listed for Benin but has not been found there although it probably does occur there (Hughes 2013)'. Expected, not yet recorded.",
      "sources": [
       "https://reptile-database.reptarium.cz/Lycophidion/laterale",
-      "hughes2013",
-      "gard (0.671 sq. deg., 0.3% of range)"
+      "hughes2013"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Expected in Benin (it lives in Togo and Nigeria on either side), but not yet recorded there (Hughes 2013)."
     }
    ]
   },
@@ -2149,12 +2293,16 @@
    "countries": [
     {
      "country": "Benin",
-     "status": "unsure",
-     "reason": "RDB: Angola, W DR Congo, Tanzania, Kenya; no source for or against Benin. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from Benin: RDB and RepFocus give Angola, DR Congo, Tanzania and Kenya only; Benin's wolf snakes are L. irroratum and L. semicinctum (RepFocus, after Hughes 2013).",
      "sources": [
-      "https://reptile-database.reptarium.cz/Lycophidion/meleagre"
+      "https://reptile-database.reptarium.cz/Lycophidion/meleagre",
+      "repfocus",
+      "hughes2013"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -2304,13 +2452,17 @@
    "countries": [
     {
      "country": "Bolivia",
-     "status": "unsure",
-     "reason": "GARD covers Bolivia, but RDB notes that Bolivian forms (balzanii, bolivianus) are now separate species; not settled. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Depends on the taxonomy: RepFocus (which keeps M. balzani as a synonym) lists Bolivia; RDB treats the Bolivian forms M. balzanii and M. bolivianus as separate species and gives M. annellatus for SE Peru and W Brazil only.",
      "sources": [
       "https://reptile-database.reptarium.cz/Micrurus/annellatus",
-      "gard (24 sq. deg., 27.0% of range)"
+      "repfocus",
+      "gard"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Whether this coral snake lives in Bolivia depends on whether the Bolivian coral snakes M. balzanii and M. bolivianus are counted as part of it; experts disagree."
     }
    ]
   },
@@ -2365,12 +2517,16 @@
    "countries": [
     {
      "country": "French Guiana",
-     "status": "unsure",
-     "reason": "RDB: Brazil, S Suriname; no source for or against French Guiana. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: Brazil, S Suriname; RepFocus: Brazil, Suriname. No French Guiana record found.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Micrurus/paraensis"
+      "https://reptile-database.reptarium.cz/Micrurus/paraensis",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Known from Brazil and southern Suriname; no published record from French Guiana was found."
     }
    ]
   },
@@ -2451,12 +2607,15 @@
     },
     {
      "country": "Togo",
-     "status": "unsure",
-     "reason": "RDB lists Togo under debilis but also \"Not listed for Togo by Segniagbeto et al. 2012\". Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB names Togo for the synonym debilis, but also 'Not listed for Togo by Segniagbeto et al. 2012' (Togo's checklist). Sources disagree.",
      "sources": [
       "https://reptile-database.reptarium.cz/Myriopholis/boueti"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Listed for Togo under an older name, but Togo's 2012 checklist does not include it."
     }
    ]
   },
@@ -2630,57 +2789,81 @@
     },
     {
      "country": "Kenya",
-     "status": "unsure",
-     "reason": "RDB: not in East Africa fide S. Spawls 2018 \"but probably there fide Chippaux & Jackson 2019\" - sources disagree. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: not in East Africa fide S. Spawls 2018, 'but probably there fide Chippaux & Jackson 2019'. Sources disagree.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis",
+      "spawls2018"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Experts disagree about whether this green snake reaches East Africa."
     },
     {
      "country": "Tanzania",
-     "status": "unsure",
-     "reason": "RDB: not in East Africa fide S. Spawls 2018 \"but probably there fide Chippaux & Jackson 2019\" - sources disagree. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: not in East Africa fide S. Spawls 2018, 'but probably there fide Chippaux & Jackson 2019'. Sources disagree.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis",
+      "spawls2018"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Experts disagree about whether this green snake reaches East Africa."
     },
     {
      "country": "Uganda",
-     "status": "unsure",
-     "reason": "RDB: not in East Africa fide S. Spawls 2018 \"but probably there fide Chippaux & Jackson 2019\" - sources disagree. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: not in East Africa fide S. Spawls 2018, 'but probably there fide Chippaux & Jackson 2019'. Sources disagree.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis",
+      "spawls2018"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Experts disagree about whether this green snake reaches East Africa."
     },
     {
      "country": "Malawi",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD; older literature used a broader species, but no source names the records as wrong. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Not named by RDB or GARD. The similar P. angolensis, long confused and once synonymised with P. irregularis (Loveridge 1958), is the green snake RDB gives for Malawi, Zambia and Zimbabwe; the old records may belong to it, but no source says so.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis",
+      "https://reptile-database.reptarium.cz/Philothamnus/angolensis"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Older books used a broader idea of this species; the green snakes recorded here may belong to the similar Philothamnus angolensis. Not confirmed."
     },
     {
      "country": "Zambia",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD; older literature used a broader species, but no source names the records as wrong. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Not named by RDB or GARD. The similar P. angolensis, long confused and once synonymised with P. irregularis (Loveridge 1958), is the green snake RDB gives for Malawi, Zambia and Zimbabwe; the old records may belong to it, but no source says so.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis",
+      "https://reptile-database.reptarium.cz/Philothamnus/angolensis"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Older books used a broader idea of this species; the green snakes recorded here may belong to the similar Philothamnus angolensis. Not confirmed."
     },
     {
      "country": "Zimbabwe",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD; older literature used a broader species, but no source names the records as wrong. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Not named by RDB or GARD. The similar P. angolensis, long confused and once synonymised with P. irregularis (Loveridge 1958), is the green snake RDB gives for Malawi, Zambia and Zimbabwe; the old records may belong to it, but no source says so.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Philothamnus/irregularis"
+      "https://reptile-database.reptarium.cz/Philothamnus/irregularis",
+      "https://reptile-database.reptarium.cz/Philothamnus/angolensis"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Older books used a broader idea of this species; the green snakes recorded here may belong to the similar Philothamnus angolensis. Not confirmed."
     }
    ]
   },
@@ -2697,12 +2880,15 @@
     },
     {
      "country": "Tanzania",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD; no source says it is wrong. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Platyceps smithii, formerly a subspecies of P. brevis, is the racer of S Kenya and Tanzania (RDB) - 'the only (sub)species of Coluber south of the equator' (Broadley & Schätti 1997); RDB gives P. brevis for Somalia, E Ethiopia and South Sudan.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Platyceps/brevis"
+      "https://reptile-database.reptarium.cz/Platyceps/brevis",
+      "https://reptile-database.reptarium.cz/Platyceps/smithii"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -2781,21 +2967,30 @@
     },
     {
      "country": "Sudan",
-     "status": "unsure",
-     "reason": "RDB's note says \"S Sudan\" (old southern Sudan, now South Sudan); no source for or against Sudan itself. Kept, listed for review.",
+     "status": "remove",
+     "reason": "RDB (after Chirio et al. 2011): 'apparently not in ... S Sudan, Mali, ... Central African Republic ... as reported previously'; the Sudanese records come from the old wide species that included P. greigerti and P. collaris, which RDB gives for Sudan.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Prosymna/meleagris"
+      "https://reptile-database.reptarium.cz/Prosymna/meleagris",
+      "chirio2011",
+      "https://reptile-database.reptarium.cz/Prosymna/collaris"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Chad",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD, but no source says it is wrong. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "Not named by RDB or GARD (RDB: Senegal to Cameroon). The Prosymna of Chad listed by RDB is P. collaris (revalidated by Trape 2023), so the record may belong to it, but no source says so.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Prosymna/meleagris"
+      "https://reptile-database.reptarium.cz/Prosymna/meleagris",
+      "https://reptile-database.reptarium.cz/Prosymna/collaris",
+      "trape2023"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "The shovel-snout recorded in Chad may be the similar Prosymna collaris; not confirmed."
     }
    ]
   },
@@ -2885,63 +3080,81 @@
     },
     {
      "country": "Cameroon",
-     "status": "unsure",
-     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "status": "remove",
+     "reason": "After the revision of Trape et al. 2019, P. phillipsii is a West African species (RDB, fide Trape et al. 2019: Gambia to Nigeria); the Central and southern African sand snakes formerly called P. phillipsii are P. mossambicus, which RepFocus lists for all these countries ('includes what was previously considered the eastern and southern African populations of phillipsii'). Pauwels & Brecko 2020 re-identified Central African 'P. phillipsii' photos as P. mossambicus.",
      "sources": [
       "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
-      "gard (28.4 sq. deg., 12.6% of range)"
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Central African Republic",
-     "status": "unsure",
-     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "status": "remove",
+     "reason": "After the revision of Trape et al. 2019, P. phillipsii is a West African species (RDB, fide Trape et al. 2019: Gambia to Nigeria); the Central and southern African sand snakes formerly called P. phillipsii are P. mossambicus, which RepFocus lists for all these countries ('includes what was previously considered the eastern and southern African populations of phillipsii'). Pauwels & Brecko 2020 re-identified Central African 'P. phillipsii' photos as P. mossambicus.",
      "sources": [
       "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
-      "gard (45.1 sq. deg., 20.0% of range)"
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Chad",
-     "status": "unsure",
-     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "status": "remove",
+     "reason": "After the revision of Trape et al. 2019, P. phillipsii is a West African species (RDB, fide Trape et al. 2019: Gambia to Nigeria); the Central and southern African sand snakes formerly called P. phillipsii are P. mossambicus, which RepFocus lists for all these countries ('includes what was previously considered the eastern and southern African populations of phillipsii'). Pauwels & Brecko 2020 re-identified Central African 'P. phillipsii' photos as P. mossambicus.",
      "sources": [
       "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
-      "gard (14.1 sq. deg., 6.2% of range)"
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Democratic Republic of the Congo",
-     "status": "unsure",
-     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "status": "remove",
+     "reason": "After the revision of Trape et al. 2019, P. phillipsii is a West African species (RDB, fide Trape et al. 2019: Gambia to Nigeria); the Central and southern African sand snakes formerly called P. phillipsii are P. mossambicus, which RepFocus lists for all these countries ('includes what was previously considered the eastern and southern African populations of phillipsii'). Pauwels & Brecko 2020 re-identified Central African 'P. phillipsii' photos as P. mossambicus.",
      "sources": [
       "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
-      "gard (2.47 sq. deg., 1.1% of range)"
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Gabon",
-     "status": "unsure",
-     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "status": "remove",
+     "reason": "After the revision of Trape et al. 2019, P. phillipsii is a West African species (RDB, fide Trape et al. 2019: Gambia to Nigeria); the Central and southern African sand snakes formerly called P. phillipsii are P. mossambicus, which RepFocus lists for all these countries ('includes what was previously considered the eastern and southern African populations of phillipsii'). Pauwels & Brecko 2020 re-identified Central African 'P. phillipsii' photos as P. mossambicus.",
      "sources": [
       "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
-      "gard (21.1 sq. deg., 9.3% of range)"
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Republic of the Congo",
-     "status": "unsure",
-     "reason": "GARD covers it and RDB's comment discusses specimens \"in Nigeria, Cameroon, and central African forests\", but RDB's distribution (Trape et al. 2019) stops at Nigeria. Kept, listed for review.",
+     "status": "remove",
+     "reason": "After the revision of Trape et al. 2019, P. phillipsii is a West African species (RDB, fide Trape et al. 2019: Gambia to Nigeria); the Central and southern African sand snakes formerly called P. phillipsii are P. mossambicus, which RepFocus lists for all these countries ('includes what was previously considered the eastern and southern African populations of phillipsii'). Pauwels & Brecko 2020 re-identified Central African 'P. phillipsii' photos as P. mossambicus.",
      "sources": [
       "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
-      "gard (28 sq. deg., 12.4% of range)"
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Guinea-Bissau",
@@ -2955,31 +3168,44 @@
     },
     {
      "country": "Angola",
-     "status": "unsure",
-     "reason": "GARD touches Angola; RDB gives Angola to P. mossambicus. Kept, listed for review.",
+     "status": "remove",
+     "reason": "After the revision of Trape et al. 2019, P. phillipsii is a West African species (RDB, fide Trape et al. 2019: Gambia to Nigeria); the Central and southern African sand snakes formerly called P. phillipsii are P. mossambicus, which RepFocus lists for all these countries ('includes what was previously considered the eastern and southern African populations of phillipsii'). Pauwels & Brecko 2020 re-identified Central African 'P. phillipsii' photos as P. mossambicus.",
      "sources": [
       "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
-      "gard (0.136 sq. deg., 0.1% of range)"
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     },
     {
      "country": "Kenya",
-     "status": "unsure",
-     "reason": "RDB names Tanzania (iNaturalist) and South Sudan, so East Africa is possible; no source for or against. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB names Tanzania (an iNaturalist record) and South Sudan beside the West African range, but RepFocus (P. phillipsii restricted to West Africa) gives only P. mossambicus and other species for Kenya and Uganda. Sources disagree.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Psammophis/phillipsii"
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "After a 2019 revision this sand snake is mainly West African; East African records may belong to Psammophis mossambicus. Not settled."
     },
     {
      "country": "Uganda",
-     "status": "unsure",
-     "reason": "RDB names Tanzania (iNaturalist) and South Sudan, so East Africa is possible; no source for or against. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB names Tanzania (an iNaturalist record) and South Sudan beside the West African range, but RepFocus (P. phillipsii restricted to West Africa) gives only P. mossambicus and other species for Kenya and Uganda. Sources disagree.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Psammophis/phillipsii"
+      "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
+      "trape2019",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "After a 2019 revision this sand snake is mainly West African; East African records may belong to Psammophis mossambicus. Not settled."
     }
    ]
   },
@@ -3271,12 +3497,15 @@
     },
     {
      "country": "Kenya",
-     "status": "unsure",
-     "reason": "Not named by RDB or GARD; no source says it is wrong. Kept, listed for review.",
+     "status": "remove",
+     "reason": "Not recorded from Kenya: RDB gives S Tanzania southwards; RepFocus lists only P. multisquamis for Kenya (P. tritaeniatus 'previously included multisquamis and variabilis').",
      "sources": [
-      "https://reptile-database.reptarium.cz/Psammophylax/tritaeniatus"
+      "https://reptile-database.reptarium.cz/Psammophylax/tritaeniatus",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure"
     }
    ]
   },
@@ -3393,12 +3622,16 @@
    "countries": [
     {
      "country": "French Guiana",
-     "status": "unsure",
-     "reason": "RDB: \"Not listed for French Guiana by STARACE 1998\"; no source found that it occurs there, none that it was wrong. Kept, listed for review.",
+     "status": "uncertain",
+     "reason": "RDB: 'Not listed for French Guiana by Starace 1998'; RDB and RepFocus give Guyana, Suriname, N Brazil (Roraima). No record either way.",
      "sources": [
-      "https://reptile-database.reptarium.cz/Trilepida/dimidiata"
+      "https://reptile-database.reptarium.cz/Trilepida/dimidiata",
+      "repfocus"
      ],
-     "questioned": true
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure",
+     "public": "Known from neighbouring Suriname and Guyana; French Guiana's snake guide (Starace 1998) does not list it."
     }
    ]
   },
@@ -3537,6 +3770,653 @@
       "gard (2.69 sq. deg., 20.6% of range)"
      ],
      "questioned": true
+    }
+   ]
+  },
+  "antillotyphlops-richardi": {
+   "countries": [
+    {
+     "country": "British Virgin Islands",
+     "status": "keep",
+     "reason": "RDB names Anegada, which is in the British Virgin Islands (type locality St. Thomas, US Virgin Islands).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Antillotyphlops/richardii"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "lycodon-ruhstrati": {
+   "countries": [
+    {
+     "country": "Japan",
+     "status": "remove",
+     "reason": "Not recorded from Japan: RDB gives Taiwan, China, N Vietnam and Laos (subspecies abditus); RepFocus gives China, Laos, Taiwan, Vietnam and lists D. orientale, D. rufozonatum, D. semicarinatum, D. multifasciatum and D. walli as the wolf snakes of Japan.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dinodon/ruhstrati",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Laos",
+     "status": "add",
+     "reason": "RDB: subspecies abditus in Vietnam and Laos; RepFocus also lists Laos.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dinodon/ruhstrati",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "lycodon-subcinctus": {
+   "countries": [
+    {
+     "country": "Philippines",
+     "status": "remove",
+     "reason": "The Philippine (Palawan) population is Dinodon sealei, formerly a subspecies of this species and now a separate species (RDB: Malaysia (East Malaysia), Philippines (Palawan)); SnakeList has its own card for it.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dinodon/subcinctus",
+      "https://reptile-database.reptarium.cz/Dinodon/sealei"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Cambodia",
+     "status": "uncertain",
+     "reason": "RDB's current range (S Thailand, Peninsular Malaysia, Singapore, Indonesia, East Timor) leaves Cambodia, Myanmar and Vietnam out, while its reference list still cites records from there; RepFocus assigns mainland records north of the Isthmus of Kra to another taxon (the revalidated 'maculatus' form). Taxonomy in flux.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dinodon/subcinctus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "Older records from here may belong to a recently separated wolf snake; not yet settled.",
+     "renamed_card": true
+    },
+    {
+     "country": "Myanmar",
+     "status": "uncertain",
+     "reason": "RDB's current range (S Thailand, Peninsular Malaysia, Singapore, Indonesia, East Timor) leaves Cambodia, Myanmar and Vietnam out, while its reference list still cites records from there; RepFocus assigns mainland records north of the Isthmus of Kra to another taxon (the revalidated 'maculatus' form). Taxonomy in flux.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dinodon/subcinctus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "Older records from here may belong to a recently separated wolf snake; not yet settled.",
+     "renamed_card": true
+    },
+    {
+     "country": "Vietnam",
+     "status": "uncertain",
+     "reason": "RDB's current range (S Thailand, Peninsular Malaysia, Singapore, Indonesia, East Timor) leaves Cambodia, Myanmar and Vietnam out, while its reference list still cites records from there; RepFocus assigns mainland records north of the Isthmus of Kra to another taxon (the revalidated 'maculatus' form). Taxonomy in flux.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dinodon/subcinctus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "Older records from here may belong to a recently separated wolf snake; not yet settled.",
+     "renamed_card": true
+    },
+    {
+     "country": "India",
+     "status": "uncertain",
+     "reason": "Nicobar Island records (Harikrishnan et al. 2010, cited by RDB) exist, but RDB's current range does not name India and RepFocus omits it. Not settled.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dinodon/subcinctus",
+      "harikrishnan2010",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "Recorded from the Nicobar Islands, but its current published range leaves India out; not yet settled.",
+     "renamed_card": true
+    }
+   ]
+  },
+  "lycodon-tristrigatus": {
+   "countries": [
+    {
+     "country": "Malaysia",
+     "status": "keep",
+     "reason": "RDB: Borneo (Sabah, Sarawak), which are Malaysian states (the earlier parser missed them).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dryocalamus/tristrigatus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Brunei",
+     "status": "keep",
+     "reason": "RepFocus: Brunei, Indonesia (Kalimantan, Natuna), Malaysia (Sabah, Sarawak); Brunei lies inside Sarawak on Borneo.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dryocalamus/tristrigatus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "thamnodynastes-ramonriveroi": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "uncertain",
+     "reason": "RDB: Venezuela, Suriname, Guyana, Brazil. RepFocus lists French Guiana but adds that Kuijpers 2024 concluded it does not occur in Guyana or French Guiana. Sources disagree.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Dryophylax/ramonriveroi",
+      "repfocus",
+      "kuijpers2024"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "Reported from French Guiana, but a 2024 study of the Guianas' snakes concluded it does not live there. Not settled.",
+     "renamed_card": true
+    }
+   ]
+  },
+  "lycodonomorphus-inornatus": {
+   "countries": [
+    {
+     "country": "Tanzania",
+     "status": "remove",
+     "reason": "Not recorded from Tanzania: a southern African species (RDB: South Africa and Eswatini; RepFocus: South Africa (7 provinces) and Eswatini); RepFocus lists Lycodonomorphus bicolor and L. whytii as Tanzania's water snakes.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Elaiophis/inornatus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "euprepiophis-conspicillata": {
+   "countries": [
+    {
+     "country": "Southern Kuril Islands",
+     "status": "keep",
+     "reason": "RDB: 'Russia: Kunasir' (Kunashir, one of the Southern Kuril Islands, which SnakeList lists as its own territory beside Russia).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Euprepiophis/conspicillatus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "fowlea-flavipunctatus": {
+   "countries": [
+    {
+     "country": "Indonesia",
+     "status": "remove",
+     "reason": "Not recorded from Indonesia: RDB gives mainland Southeast Asia, S China, Taiwan, West Malaysia and Bangladesh; RepFocus the same, and lists only F. melanzosta (Sumatra, Java, Bali) for Indonesia - SnakeList has its own card for it (Javan Keelback).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Fowlea/flavipunctata",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "hypsiscopus-plumbea": {
+   "countries": [
+    {
+     "country": "China",
+     "status": "remove",
+     "reason": "RDB: 'Populations from China and northern Indochina are now considered as a new species, H. murphyi' (Bernstein et al. 2022), whose range includes China and Taiwan; SnakeList has its own card for it (Murphy's Mud Snake).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hypsiscopus/plumbeus",
+      "bernstein2022"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Taiwan",
+     "status": "remove",
+     "reason": "RDB: 'Populations from China and northern Indochina are now considered as a new species, H. murphyi' (Bernstein et al. 2022), whose range includes China and Taiwan; SnakeList has its own card for it (Murphy's Mud Snake).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Hypsiscopus/plumbeus",
+      "bernstein2022"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "stegonotus-australis": {
+   "countries": [
+    {
+     "country": "Papua New Guinea",
+     "status": "remove",
+     "reason": "Kaiser et al. 2018 revalidated this species for the Australian populations formerly called S. cucullatus; RDB gives Australia (Queensland), RepFocus Australia (Northern Territory, Queensland incl. Torres Strait Islands). New Guinea's ground snakes are other species.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Lielaphis/australis",
+      "kaiser2018",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "thamnodynastes-strigatus": {
+   "countries": [
+    {
+     "country": "Bolivia",
+     "status": "uncertain",
+     "reason": "Not named by RDB (Argentina, Uruguay, Paraguay, S/SE Brazil) or RepFocus (Argentina, Brazil, Paraguay, Uruguay). No Bolivian record found, but none shown wrong.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Mesotes/strigatus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "Not named in its published range (Argentina, Uruguay, Paraguay, southern Brazil); no record from Bolivia was found.",
+     "renamed_card": true
+    },
+    {
+     "country": "Paraguay",
+     "status": "add",
+     "reason": "RDB and RepFocus both name Paraguay.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Mesotes/strigatus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Uruguay",
+     "status": "add",
+     "reason": "RDB and RepFocus both name Uruguay.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Mesotes/strigatus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "hydrophis-gracilis": {
+   "countries": [
+    {
+     "country": "Australia",
+     "status": "remove",
+     "reason": "RDB: 'Not in Australian waters fide Rasmussen 2014. Reports from Australia are doubtful or misidentifications (e.g. of H. elegans)'.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis",
+      "rasmussen2014"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Pakistan",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Pakistan.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "India",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: India.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Sri Lanka",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Sri Lanka.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Bangladesh",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Bangladesh.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Myanmar",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Myanmar.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Thailand",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Thailand.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Philippines",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Philippines.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "China",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: China.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Vietnam",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Vietnam.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Oman",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Oman.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "United Arab Emirates",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: United Arab Emirates.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Iran",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Iran.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Malaysia",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Malaysia.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Indonesia",
+     "status": "add",
+     "reason": "RDB names it for the Indian Ocean and South China Sea coasts: Indonesia.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Microcephalophis/gracilis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "phrynonax-polylepis": {
+   "countries": [
+    {
+     "country": "French Guiana",
+     "status": "keep",
+     "reason": "RepFocus lists French Guiana; the name Spilotes fasciatus, now a synonym, was based on a specimen 'from the Maroni' (the Suriname-French Guiana border river; RDB).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Phrynonax/sexcarinatus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Guyana",
+     "status": "keep",
+     "reason": "RepFocus lists Guyana; the type locality of P. polylepis is Suriname, next door (RDB).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Phrynonax/sexcarinatus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Venezuela",
+     "status": "uncertain",
+     "reason": "RDB contradicts itself: its distribution names 'Venezuela (Trinidad)', but its comment says 'not in Venezuela fide Natera-Mumaw et al. 2015'; RepFocus lists Venezuela.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Phrynonax/sexcarinatus",
+      "repfocus"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "Sources disagree: a 2015 Venezuelan checklist does not include it.",
+     "renamed_card": true
+    }
+   ]
+  },
+  "philodryas-patagoniensis": {
+   "countries": [
+    {
+     "country": "Bolivia",
+     "status": "uncertain",
+     "reason": "Di Pietro et al. 2026 split the species: P. patagoniensis in the strict sense lives in open habitats, and the forest form of the Chaco and beyond is the new P. pseudomamba. RDB now gives Argentina and Uruguay only (map: Di Pietro et al. 2026), without saying which species the Bolivia populations are.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Pseudablabes/patagoniensis",
+      "dipietro2026"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "A 2026 study split this species in two; it is not yet published which of the two lives here.",
+     "renamed_card": true
+    },
+    {
+     "country": "Brazil",
+     "status": "uncertain",
+     "reason": "Di Pietro et al. 2026 split the species: P. patagoniensis in the strict sense lives in open habitats, and the forest form of the Chaco and beyond is the new P. pseudomamba. RDB now gives Argentina and Uruguay only (map: Di Pietro et al. 2026), without saying which species the Brazil populations are.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Pseudablabes/patagoniensis",
+      "dipietro2026"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "A 2026 study split this species in two; it is not yet published which of the two lives here.",
+     "renamed_card": true
+    },
+    {
+     "country": "Paraguay",
+     "status": "uncertain",
+     "reason": "Di Pietro et al. 2026 split the species: P. patagoniensis in the strict sense lives in open habitats, and the forest form of the Chaco and beyond is the new P. pseudomamba. RDB now gives Argentina and Uruguay only (map: Di Pietro et al. 2026), without saying which species the Paraguay populations are.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Pseudablabes/patagoniensis",
+      "dipietro2026"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "public": "A 2026 study split this species in two; it is not yet published which of the two lives here.",
+     "renamed_card": true
+    }
+   ]
+  },
+  "lycodon-muelleri": {
+   "countries": [
+    {
+     "country": "Vietnam",
+     "status": "remove",
+     "reason": "Philippine endemic: RDB gives Philippines (Batan, Luzon, Mindoro, Polillo) only, type locality restricted to Luzon (Leviton 1965); no record from Vietnam.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Stegonotus/philippinensis",
+      "leviton1965"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "toxicodryas-adamanteus": {
+   "countries": [
+    {
+     "country": "Central African Republic",
+     "status": "keep",
+     "reason": "RDB names 'CAR' in the range given by Greenbaum et al. 2021 (the earlier parser did not read the abbreviation).",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Toxicodryas/adamantea",
+      "greenbaum2021"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    }
+   ]
+  },
+  "vipera-transcaucasiana": {
+   "countries": [
+    {
+     "country": "China",
+     "status": "remove",
+     "reason": "Not recorded from China: RDB gives Greece, Turkey, Georgia, Azerbaijan (transcaucasiana: Georgia, NW Azerbaijan, N Turkey; type locality Borjomi, Georgia). No viper of the nose-horned viper group lives in China.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Vipera/meridionalis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
+    },
+    {
+     "country": "Azerbaijan",
+     "status": "add",
+     "reason": "RDB: transcaucasiana in Republic of Georgia, NW Azerbaijan, N Turkey.",
+     "sources": [
+      "https://reptile-database.reptarium.cz/Vipera/meridionalis"
+     ],
+     "questioned": true,
+     "checked": "2026-12-21",
+     "previous_status": "unsure (renamed card)",
+     "renamed_card": true
     }
    ]
   }

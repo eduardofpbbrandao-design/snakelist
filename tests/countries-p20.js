@@ -26,8 +26,8 @@ const list = (s) => (s || '').split('|').filter(Boolean);
   for (const [id, qs] of MM) for (const q of qs) if (!(C[id] && C[id].countries.some((e) => e.country === q))) missing.push(id + '/' + q);
   ok(MM.length === 148 && !missing.length, 'every one of the 148 flagged species and each questioned country has a decision' + (missing.length ? ' - missing ' + missing.slice(0, 5) : ''));
   const all = Object.entries(C).flatMap(([id, v]) => v.countries.map((e) => ({ id, ...e })));
-  ok(all.every((e) => ['keep', 'unsure', 'remove', 'add', 'introduced', 'historical'].includes(e.status) && e.reason && e.reason.length > 20 && e.sources && e.sources.length), 'every decision has a status, a written reason and at least one source (' + all.length + ')');
-  const rem = all.filter((e) => e.status === 'remove'), add = all.filter((e) => e.status === 'add'), kept = all.filter((e) => e.status === 'keep' || e.status === 'unsure');
+  ok(all.every((e) => ['keep', 'unsure', 'uncertain', 'remove', 'add', 'introduced', 'historical'].includes(e.status) && e.reason && e.reason.length > 20 && e.sources && e.sources.length), 'every decision has a status, a written reason and at least one source (' + all.length + ')');
+  const rem = all.filter((e) => e.status === 'remove'), add = all.filter((e) => e.status === 'add'), kept = all.filter((e) => e.status === 'keep' || e.status === 'unsure' || e.status === 'uncertain');  // taxo-p21: unsure -> uncertain
   // ---- B. cards in the canonical app and in the built site
   for (const f of ['snakelist-synced.html', 'index.html']) {
     const K = cards(rd(f));
