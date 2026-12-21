@@ -9291,6 +9291,10 @@ html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost)
 /* open: the hairline takes the button's own deep colour (the same 1px), the arrow turns; the panel hangs right under it */
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(.sl-fd, .sl-fghost) { border-color: var(--bac) !important; box-shadow: 0 3px 10px -3px rgba(22,60,38,.22) !important; }
 html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !important; }
+/* keyboard focus: a ring in the button's own colour that follows the pill (it was a square light-green box) - never after a mouse click */
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary { border-radius: 999px !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary:focus { outline: none !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary:focus-visible { outline: 2px solid var(--bac) !important; outline-offset: 3px !important; }
 /* the icon (a simple line drawing in the button's deep colour - pastel at night) and the small dot beside the label */
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary::before { width: 18px !important; height: 18px !important; border-radius: 0 !important; box-shadow: none !important;
   background: var(--bac) !important; -webkit-mask: var(--fs-ico) center / contain no-repeat; mask: var(--fs-ico) center / contain no-repeat; }

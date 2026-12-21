@@ -129,6 +129,11 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
     ok((await state(p, 'habitats')).drop, 'keyboard: Enter on a big button opens its panel under it');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     ok(!(await state(p, 'habitats')).open && (await p.evaluate(() => document.activeElement && document.activeElement.closest('.fsec') && document.activeElement.closest('.fsec').dataset.sec)) === 'habitats', 'Esc closes it and keeps focus on its button');
+    const ring = await p.evaluate(() => { const s = document.activeElement, cs = getComputedStyle(s); return { o: cs.outlineStyle, r: parseFloat(cs.borderTopLeftRadius) }; });
+    ok(ring.o === 'solid' && ring.r >= 20, 'keyboard focus ring follows the pill (outline ' + ring.o + ', radius ' + ring.r + 'px)');
+    await p.mouse.click(20, 880); await p.waitForTimeout(200);
+    await p.click(sum('repro')); await p.waitForTimeout(300); await p.click(sum('repro')); await p.waitForTimeout(300);
+    ok((await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle)) === 'none', 'no ring or extra border after a mouse click');
     // expand all still works (full-width panels, no drop-down)
     await p.click('#sl-fm-all'); await p.waitForTimeout(700);
     const ex = await p.evaluate(() => { const o = [...document.querySelectorAll('#fsecs > .fsec:not(.sl-fghost)')]; return { open: o.filter((d) => d.open).length, drop: o.filter((d) => d.classList.contains('sl-fd')).length }; });
