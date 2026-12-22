@@ -8995,8 +8995,10 @@ html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
    the two main accent tokens are a bright yellow-green: --gold #9be07c (HSL 101/62%/68%: titles, map buttons and headings, icons) and
    --sl-primary #8fd46c (100/55%/63%: the selected tab, primary buttons, Seen, focus). They are replaced by a natural sage-emerald of the
    same lightness (hue 138-142, saturation 36-42%): still light enough for AA on the forest night page, no longer fluorescent.
-   Day mode is unchanged (its accents are already the forest #3f7d43). Remove this block to undo. */
-:root[data-sl-theme="dark"] {
+   Day mode is unchanged (its accents are already the forest #3f7d43). Remove this block to undo.
+   (Written for every element that carries data-sl-theme="dark" - not only <html> - because some panels carry the attribute too and
+   would otherwise re-declare the old tokens.) */
+[data-sl-theme="dark"][data-sl-theme] {
   --gold: #a3d4b0; --map-on: #8fc9a0;
   --sl-primary: #93cfa5; --sl-primary-hover: #a7d9b6; --sl-primary-press: #80bf94;
   --sl-primary-tint: rgba(147,207,165,.14); --sl-primary-tint-hover: rgba(147,207,165,.22);
@@ -9024,6 +9026,33 @@ html .len-units button[aria-checked="true"] { background: var(--sl-primary); col
   :root[data-sl-theme="dark"] .sl-root #grid .card:not(.done) .card-bottom .seen-btn:hover, :root[data-sl-theme="dark"] .sl-root #grid .card .card-bottom .td-card-btn:hover { background-color: rgba(255,255,255,.1); }
   :root[data-sl-theme="dark"] .sl-root #grid .card .card-bottom .map-btn:hover { background-color: rgba(190,228,201,.16); }
 }
+</style>
+<style id="sl-p22-tabs-css">
+/* ==== P22 PROPOSAL B3 - main navigation: a calm selected state (22 Dec 2026, docs/quality/design-p22.md) - NEEDS EDUARDO'S APPROVAL ====
+   Eduardo: "REMOVE THE BIG OVAL SELECTED-TAB EFFECT... DO NOT USE UNDERLINES OR NEON COLORS". The selected tab was a pill (radius 999px)
+   of green tint with bright-green words at night, and it was bolder (600 vs 500) so its width changed when you switched tabs.
+   Now: a softly rounded rectangle (radius 10px; 12px for the phone/tablet tiles) of the page's own light surface with a hairline - like
+   a selected segment - dark words and a forest icon by day, white words and a sage icon at night. The weight stays 500 in every state
+   (a 0.3px text stroke gives the emphasis without changing the width): no size change, no layout jump, no underline, no glow, no
+   bounce, a 160 ms colour/surface fade only. Remove this block to undo. */
+html .sl-root .tabs .tab-btn.tab-btn.tab-btn { border-radius: 10px; font-weight: 500; box-shadow: inset 0 0 0 1px transparent;
+  transition: background-color .16s ease, color .16s ease, box-shadow .16s ease; }
+html .sl-root .tabs .tab-btn.tab-btn.tab-btn.active { background: rgba(255,255,255,.66); color: #1f3324; font-weight: 500; -webkit-text-stroke: .3px currentColor;
+  box-shadow: inset 0 0 0 1px rgba(47,107,51,.2), 0 1px 2px rgba(24,48,28,.07); }
+html .sl-root .tabs .tab-btn.tab-btn.tab-btn.active :is(svg, .ic, .tab-star) { color: #2f6b33; }
+@media (hover: hover) {
+  html .sl-root .tabs .tab-btn.tab-btn.tab-btn:not(.active):hover { background: rgba(255,255,255,.34); }
+  html .sl-root .tabs .tab-btn.tab-btn.tab-btn.active:hover { background: rgba(255,255,255,.74); }
+}
+html[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.tab-btn.active { background: rgba(255,255,255,.09); color: #f3f8f4;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 1px 2px rgba(0,0,0,.12); }
+html[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.tab-btn.active :is(svg, .ic, .tab-star) { color: #a3d4b0; }
+@media (hover: hover) {
+  html[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.tab-btn:not(.active):hover { background: rgba(255,255,255,.05); }
+  html[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.tab-btn.active:hover { background: rgba(255,255,255,.12); }
+}
+@media (max-width: 1023px) { html .sl-root .tabs .tab-btn.tab-btn.tab-btn { border-radius: 12px; } }
+@media (prefers-reduced-motion: reduce) { html .sl-root .tabs .tab-btn.tab-btn.tab-btn { transition: none; } }
 </style>
 <style id="sl-fstyle-css">
 /* ==== v7.05 FILTER DESIGN B "MODERN WILDLIFE" (everyone's filter look since 13 Dec 2026) ====================
@@ -46394,6 +46423,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 </script>
 
 <!-- ==== mobile p18 (end) ==== -->
+
 
 
 
