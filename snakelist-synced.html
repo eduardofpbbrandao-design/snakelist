@@ -38831,6 +38831,31 @@ html.sl-level-lock { scrollbar-gutter: auto !important; }
     content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; }
 }
 </style>
+<style id="sl-audit-p22-css">
+/* audit-p22 (22 Dec 2026, docs/quality/audit-p22.md): functional fixes only - nothing here changes how SnakeList looks.
+   Touch screens: a card's "Want to see" (28 px), its bell (34 px) and heart (36 px), the home "Bookmarks" button and the
+   Plus panel's "Not now" (27 px) were smaller than a finger. Each now answers a taller, invisible tap area around the same
+   drawn button (the touch rules in #sl-ds-css only apply to the "New design" preview). */
+@media (pointer: coarse) {
+  #grid .wish-btn, #grid .follow-btn, .sl-me .bm-home, .slp-x { position: relative; }
+  #grid .wish-btn::after, #grid .follow-btn::after, .fav-btn.fav-heart::after, .sl-me .bm-home::after, .slp-x::after { content: ""; position: absolute; }
+  #grid .wish-btn::after { inset: -8px -4px; }
+  #grid .follow-btn::after { inset: -5px; border-radius: 50%; }
+  .fav-btn.fav-heart::after { inset: -4px; border-radius: 50%; }
+  .sl-me .bm-home::after, .slp-x::after { inset: -7px -2px; }
+}
+/* phone on its side, full-screen map: the map tools took more than half of the 390 px height and left a 174 px strip of map.
+   The phones' fold button (it hides the row of tools, the colour choice stays) is offered here too. */
+@media (max-height: 500px) and (pointer: coarse) {
+  #mx-bar.mx-full .sl-mx-fold { order: 0; display: inline-grid; place-items: center; flex: none; width: 40px; min-height: 34px; padding: 0; margin-left: 4px;
+    border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text); cursor: pointer; position: relative; }
+  #mx-bar.mx-full .sl-mx-fold svg { width: 18px; height: 18px; }
+  #mx-bar.mx-full .sl-mx-fold[aria-expanded="false"] svg { transform: rotate(180deg); }
+  #mx-bar.mx-full .sl-mx-fold::after { content: ""; position: absolute; inset: -5px -2px; }
+  #mx-bar.mx-full.sl-mx-folded .mx-b:not(.mx-segb), #mx-bar.mx-full.sl-mx-folded .layers-wrap { display: none !important; }
+}
+</style>
+
 <script>
 // a11y-perf: layers (dialogs, sheets, the 3D viewer...), how a card's sighting is read out, and a card photo's buttons.
 //  - a layer that covers the screen: the keyboard goes into it, everything behind it is inert (not reachable by Tab or a
@@ -39048,7 +39073,9 @@ html .globe-stage.full { border-style: solid; border-color: var(--earth-void); b
   function tops() {
     var L = [];
     var s = stage(); if (s) L.push(s);
-    try { (W.SL_LAYERS ? W.SL_LAYERS() : []).forEach(function (sel) { var e = D.querySelector(sel); if (e && L.indexOf(e) < 0) L.push(e); }); } catch (e) {}
+    try { (W.SL_LAYERS ? W.SL_LAYERS() : []).forEach(function (sel) { var e = D.querySelector(sel); if (e && L.indexOf(e) < 0 && sel !== "#sl-plus-page") L.push(e); }); } catch (e) {}
+    /* audit-p22 (22 Dec): the Plus page (#sl-plus-page) adds and removes its own "#plus" step; counting it here too added a
+       second step, so closing it left "#plus" in the address and a Back press that did nothing */
     return L;
   }
   function closeTop(L) {
@@ -40759,7 +40786,10 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
       el.querySelector(".go").addEventListener("click", function () { bye(); begin(t[0], { opener: $("tab-" + tab) }); });
       el.querySelector(".x").addEventListener("click", bye);
       setTimeout(bye, 15000);
-      D.addEventListener("click", function off(e) { if (e.target.closest && e.target.closest(".tabs .tab-btn") && activeTab() !== tab) { bye(); D.removeEventListener("click", off, true); } }, true);
+      /* audit-p22 (22 Dec): the tip stayed on the next tab ("New to the map?" over the Quiz) - this listener runs in the
+         capture phase, before the tab has changed, and the phones' bottom bar is not a .tabs button. Now it looks once the
+         click has done its work, for any click that changed the tab. */
+      D.addEventListener("click", function off() { setTimeout(function () { if (activeTab() !== tab || D.body.classList.contains("xm-cabin-on")) { bye(); D.removeEventListener("click", off, true); } }, 0); }, true);
     };
     if (W.SL_whenPrompt) W.SL_whenPrompt(function () { setTimeout(shown, 600); }, { here: true }); else setTimeout(shown, 1200); // (H9: it answers opening this tab, so being on it is not "busy")
   }
