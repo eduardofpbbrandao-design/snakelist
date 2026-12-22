@@ -1301,6 +1301,18 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     # v6.79 the Sightings tab's journal (snakelist-synced.html script#sl-sj-boot loads sightings/sj.js + sj.css when needed)
     if os.path.isdir(os.path.join(ROOT, "sightings")):
         for f in sorted(os.listdir(os.path.join(ROOT, "sightings"))):
+            # p22: this copy is offline and at its file limit, so the live-only iNaturalist part (inat.js/css) stays out;
+            # its sections say honestly that they need the live website
+            if f in ("inat.js", "inat.css"):
+                continue
+            if f == "sj.js":
+                sjt = open(os.path.join(ROOT, "sightings", f), encoding="utf-8").read()
+                a = sjt.index("function renderInat()"); b = sjt.index("// ==== p22 sightings (end)", a)
+                o = "This part of Sightings couldn\\'t load - check your connection and try again."
+                assert sjt[a:b].count(o) == 1, "p22 sj.js message changed"
+                sjt = sjt[:a] + sjt[a:b].replace(o, "Real iNaturalist observations need the live website - open snakelist.com to explore them.") + sjt[b:]
+                put("sightings/" + f, data=sjt)
+                continue
             if f.endswith((".js", ".css")):
                 put("sightings/" + f, src=os.path.join(ROOT, "sightings", f))
     # v7.05 "Music from its home" (sightings/music.js): this copy is at its file limit (500 + the page; 511 max), so the 18 short
