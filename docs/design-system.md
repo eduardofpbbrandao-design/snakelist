@@ -33,10 +33,10 @@ Rules:
 - The wordmark/logo gradient is part of the logo and does not change without Eduardo.
 
 ## 3. Big filter buttons *(proposal B1)*
-Ten categories, ONE coordinated green family (hue 104-168: forest, emerald, moss, juniper, sage, olive-sage, fern, sage grey, leaf, spruce),
-same lightness and similar saturation, so they read as a set with gentle variation, not random colours and not one identical green.
-Day: very light leaf tints (L about 0.88) with a darker same-hue icon and line - close to the v7.14 white buttons Eduardo liked.
-Night: calm mid forest greens (L about 0.11), not near-black (v7.14 was 0.033) and not v7.15's olive/blue-grey/khaki mix.
+Ten categories, greens only (v2 after review): forest, emerald, fern, jade, pine, moss green, leaf, sage, mint green, spruce - hue 134-157,
+small steps of hue, lightness and saturation, equal visual weight. No olive, khaki, gold, grey or blue-grey.
+Day: soft natural green tints (luminance 0.80-0.84; page 0.75), hairline and icon+dot in a deeper tone of the button's own green.
+Night: mid forest greens (luminance 0.125-0.145, v7.14 was 0.033), white words >= 5.2:1, soft own-green icons.
 Source of truth: `SEC_COL` in `tools/filter_style_options.py` (the v7.15 table is kept as `SEC_COL_V715` for an easy revert).
 Behaviour (Part A, approved type of change): hover shows a short description card after 250 ms; only a click opens the panel; no checkmarks on
 picked buttons; labels vertically centred.

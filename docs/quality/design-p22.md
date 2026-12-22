@@ -90,7 +90,7 @@ have looked the same since v7.05. So nothing can simply be restored as a whole; 
 | # | What | Block / file | Restore or new, and why | Pictures |
 |---|---|---|---|---|
 | B0 | Night accents `--gold` #9be07c and `--sl-primary` #8fd46c (the neon green the audit found on 26+ elements: selected tab words, map buttons, headings, primary buttons, focus ring, phone sheet "Show species") -> sage-emerald #a3d4b0 / #93cfa5; length-unit gradient -> plain primary | `sl-p22-neon-css` in snakelist-synced.html | new (these neon values were in every version since the night theme); day unchanged | compare-neon-map-dark.jpg, compare-mobile-390-sheet-dark.jpg; audit: design-p22-colour-audit.md |
-| B1 | Big filter buttons: one coordinated green family (forest, emerald, moss, juniper, sage, olive-sage, fern, sage grey, leaf, spruce) | `SEC_COL` in tools/filter_style_options.py (old table kept as `SEC_COL_V715`) | restores v7.14's calm near-white look by day, with only a hint of colour; at night a calm mid forest green instead of v7.14 near-black or v7.15's olive/blue-grey/khaki | compare-filters-rest/hover/open-{light,dark}.jpg |
+| B1 (v2) | Big filter buttons, greens only: forest, emerald, fern, jade, pine, moss green, leaf, sage, mint green, spruce (hue 134-157). v1 still had olive/khaki/grey/blue-grey and looked almost like v7.15 at night - reworked after the lead's review | `SEC_COL` in tools/filter_style_options.py (old table kept as `SEC_COL_V715`) | restores v7.14's calm near-white look by day, with only a hint of colour; at night a calm mid forest green instead of v7.14 near-black or v7.15's olive/blue-grey/khaki | compare-filters-rest/hover/open-{light,dark}.jpg |
 | B2 | Dark species cards slightly brighter emerald | `sl-p22-cards-css` | new, subtle: card L 0.108 -> 0.129, card vs page 1.29 -> 1.47, border vs card 1.48 -> 1.63; name 5.9:1 (white), scientific name 4.9 -> 5.1:1, tags 5.0:1, "See more info" 4.6 -> 5.0:1 | compare-cards-dark.jpg, compare-mobile-390-cards-dark.jpg |
 | B3 | Main tabs: no pill; a quiet rounded rectangle with a hairline, same weight (no width change), .16 s | `sl-p22-tabs-css` | new (v7.05 underline not allowed; v7.14 = same pill) | compare-tabs-{light,dark}.jpg, compare-mobile-390-*.jpg |
 | B4 | docs/design-system.md, tools/visual-regression.js, baseline in docs/evidence/visual-baseline/ | - | new | - |
@@ -114,3 +114,8 @@ Notes:
 | filters-hover-p22 (the "nothing at once" wait shortened from 120 to 40 ms after one timing flake at 1920) | 97/0 |
 
 Baseline: `PORT=9571 PAGE=index.html node tools/visual-regression.js docs/evidence/visual-baseline` -> 18 screenshots (1.2 MB) of the A + B0-B3 proposal. If Eduardo rejects some of B0-B3, re-run it after the merge so the baseline is the approved look.
+
+### B1 v2 (after the lead's review)
+v1 at night was almost the same as v7.15 (olive Habitats/Reproduction, khaki Danger, grey Other, blue-grey My lists). v2 uses greens only,
+hue 134-157, with small steps. Table (light bg, light line, light icon+dot, dark bg, dark line, dark icon+dot) is in `SEC_COL`
+with measured luminance and contrast per row. Re-tested: filters-p21 44/0, filters2-p18 34/0, buttons-p18 264/0, filters-hover-p22 97/0.
