@@ -123,7 +123,7 @@ async function saveSettings(p) {
     const before = await p.evaluate(() => [localStorage.getItem('sl-web-state'), localStorage.getItem('sl-sj-records')]);
     await toSightings(p);
     const tabs = await p.evaluate(() => [...document.querySelectorAll('#sj-nav [role=tab]')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
-    ok(tabs.length === 3 && /^My Sightings/.test(tabs[0]) && tabs[1] === 'Community Sightings' && tabs[2] === 'Species Discovered', 'three main sections: My Sightings, Community Sightings, Species Discovered (' + tabs.join(' / ') + ')');
+    ok(tabs.length === 4 && /^My Sightings/.test(tabs[0]) && /^Community Sightings/.test(tabs[1]) && /^Explore Map/.test(tabs[2]) && /^Wild Feed/.test(tabs[3]), 'p22: four main sections: My Sightings, Community Sightings, Explore Map, Wild Feed (Species Discovered inside Community) (' + tabs.join(' / ') + ')');
     const chips = await p.evaluate(() => [...document.querySelectorAll('#sj-subnav [data-sub]')].map((b) => b.textContent.trim()));
     ok(chips.join(',') === 'Journal,Map,Favourites,Seen list' && await p.isVisible('#sj-subnav'), 'My Sightings keeps Journal / Map / Favourites / Seen list as chips (no extra tabs)');
     await p.click('#sj-tab-map'); await p.waitForTimeout(300);

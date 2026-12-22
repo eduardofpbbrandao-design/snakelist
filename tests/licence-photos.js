@@ -35,7 +35,7 @@ async function page(ctx, opts) {
     const J = (o) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(o) });
     // photos (iNaturalist's open data / static servers): any snake tile, so the screenshots show a photo
     if (/(inaturalist-open-data\.s3\.amazonaws\.com|static\.inaturalist\.org)\/photos\//.test(u)) return r.fulfill({ status: 200, contentType: 'image/webp', body: TILE });
-    if (/api\.inaturalist\.org\/v1\/observations\?/.test(u) && !opts.noInat) return J({ total_results: FIX.length, results: FIX });
+    if (/api\.inaturalist\.org\/v[12]\/observations\?/.test(u) && !opts.noInat) return J({ total_results: FIX.length, results: FIX });
     return r.abort();
   });
   return p;

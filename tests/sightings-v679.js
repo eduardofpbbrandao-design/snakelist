@@ -28,7 +28,7 @@ async function open(b, vp, opts) {
     const u = r.request().url(); p.outside.push({ u, body: r.request().postData() || '' });
     const J = (o) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(o) });
     if (/static\.inaturalist\.org\/photos\//.test(u)) return opts.inatDown ? r.abort() : r.fulfill({ status: 200, contentType: 'image/png', body: PNG });
-    if (/api\.inaturalist\.org\/v1\/observations\?/.test(u)) return opts.inatDown ? r.abort() : J({ total_results: FIX.length, results: FIX });
+    if (/api\.inaturalist\.org\/v[12]\/observations\?/.test(u)) /* (p22: the Sightings map asks v2 with fields) */ return opts.inatDown ? r.abort() : J({ total_results: FIX.length, results: FIX });
     return r.abort();
   });
   if (opts.blockSj) await p.route(/sightings\/sj\.js/, (r) => r.abort());
@@ -77,7 +77,7 @@ async function exifJpeg(p) {
     ok(await p.evaluate(() => document.getElementById('sj-host').hidden), 'the inner tabs are not shown on the Species Checklist');
     await toSightings(p);
     // v6.94: three sections (My Sightings, Community Sightings, Species Discovered); My Sightings keeps Journal / Map / Favourites / Seen list as chips
-    ok(await p.evaluate(() => !document.getElementById('sj-host').hidden && document.querySelectorAll('#sj-nav [role=tab]').length === 3 && document.querySelectorAll('#sj-subnav [data-sub]').length === 4), 'Sightings has 3 sections, and My Sightings has Journal, Map, Favourites, Seen list');
+    ok(await p.evaluate(() => !document.getElementById('sj-host').hidden && document.querySelectorAll('#sj-nav [role=tab]').length === 4 && document.querySelectorAll('#sj-subnav [data-sub]').length === 4), 'Sightings has 4 sections (p22), and My Sightings has Journal, Map, Favourites, Seen list');
     ok(await p.evaluate(() => getComputedStyle(document.getElementById('grid')).display === 'none'), 'My Sightings (the journal) puts the Seen list cards away');
     // ---- migration: the 4 encounters logged with Mark seen are in the journal, and nothing saved changed
     let R = await recs(p);
