@@ -1,0 +1,4972 @@
+[
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgba(4, 16, 8, 0.25) 0%, rgba(4, 16, 8, 0.08) 12%, rgba(4, 16, 8, 0) 24%, rgba(4, 16, 8, 0) 50%, rgba(6, 22, 12, 0.07) 60%, rgba(6, 22, 12, 0.16",
+  "kind": "gradient",
+  "n": 1,
+  "area": 1220400,
+  "sel": ".hero-media > div.hero-shade",
+  "box": [
+   0,
+   0,
+   1356,
+   900
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(26, 70, 48) 0%, rgba(26, 70, 48, 0.58) 25%, rgba(26, 70, 48, 0.22) 55%, rgba(26, 70, 48, 0.06) 80%, rgba(26, 70, 48, 0) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 146448,
+  "sel": ".hero-edges > b.he-t",
+  "box": [
+   0,
+   0,
+   1356,
+   108
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.25)), url(\"http://127.0.0.1:9571/species-photos/hab/0.jpg\")",
+  "kind": "gradient",
+  "n": 19,
+  "area": 104412.478515625,
+  "sel": ".chip-row > span.chip.hab-chip",
+  "box": [
+   404,
+   1775,
+   142,
+   36
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(238, 241, 226) 0%, rgb(220, 234, 208) 46%, rgb(195, 221, 176) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   1180,
+   900,
+   112
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(90deg, rgb(26, 70, 48) 0%, rgba(26, 70, 48, 0.58) 25%, rgba(26, 70, 48, 0.22) 55%, rgba(26, 70, 48, 0.06) 80%, rgba(26, 70, 48, 0) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 97621.875,
+  "sel": ".hero-edges > b.he-l",
+  "box": [
+   0,
+   0,
+   108,
+   900
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(270deg, rgb(26, 70, 48) 0%, rgba(26, 70, 48, 0.58) 25%, rgba(26, 70, 48, 0.22) 55%, rgba(26, 70, 48, 0.06) 80%, rgba(26, 70, 48, 0) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 97621.875,
+  "sel": ".hero-edges > b.he-r",
+  "box": [
+   1248,
+   0,
+   108,
+   900
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(156, 226, 126) 0%, rgb(116, 199, 90) 0%, rgb(91, 176, 72) 32%, rgb(60, 134, 45) 100%)",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 84283.125,
+  "sel": ".hero-line > div.intro-title.xm-simon",
+  "box": [
+   364,
+   397,
+   533,
+   158
+  ],
+  "screen": "home",
+  "theme": "light",
+  "crop": "crops/home-light-0.jpg"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   87,
+   171,
+   69
+  ],
+  "hsl": [
+   109,
+   0.42,
+   0.47
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 30853.9716796875,
+  "sel": ".hero-below > p.hero-sub.hero-words",
+  "box": [
+   20,
+   571,
+   1316,
+   23
+  ],
+  "bestArea": 30391.375,
+  "screen": "home",
+  "theme": "light",
+  "crop": "crops/home-light-1.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(111, 194, 85) 0%, rgb(87, 171, 69) 55%, rgb(68, 146, 54) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 30391.375,
+  "sel": ".hero-below > p.hero-sub.hero-words",
+  "box": [
+   20,
+   571,
+   1316,
+   23
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   159,
+   224,
+   138
+  ],
+  "hsl": [
+   105,
+   0.58,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 27451.828125,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   968,
+   299,
+   66
+  ],
+  "bestArea": 19762.875,
+  "screen": "home",
+  "theme": "light",
+  "crop": "crops/home-light-2.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(122, 203, 95) 0%, rgb(104, 189, 81) 45%, rgb(88, 173, 70) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 26249.34375,
+  "sel": ".intro-title > em",
+  "box": [
+   702,
+   411,
+   196,
+   134
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(132, 204, 105) 0%, rgb(91, 171, 70) 0%, rgb(69, 146, 58) 32%, rgb(39, 101, 34) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 19762.875,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   968,
+   299,
+   66
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(244, 248, 238), rgb(226, 238, 216))",
+  "kind": "gradient",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   1210,
+   59,
+   51
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   255,
+   231,
+   167
+  ],
+  "hsl": [
+   44,
+   1,
+   0.83
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   1300,
+   202,
+   36
+  ],
+  "bestArea": 7256.8125,
+  "screen": "home",
+  "theme": "light",
+  "crop": "crops/home-light-3.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(200, 54, 74), rgb(142, 28, 46))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   1300,
+   202,
+   36
+  ],
+  "screen": "home",
+  "theme": "light",
+  "crop": "crops/home-light-4.jpg"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   158,
+   27,
+   50
+  ],
+  "hsl": [
+   349,
+   0.71,
+   0.36
+  ],
+  "kind": "harsh",
+  "n": 1,
+  "area": 3324.234375,
+  "sel": ".sl-ev-b-txt > small",
+  "box": [
+   121,
+   1206,
+   173,
+   19
+  ],
+  "bestArea": 3324.234375,
+  "screen": "home",
+  "theme": "light",
+  "crop": "crops/home-light-5.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(135deg, rgb(88, 179, 81) 0%, rgb(127, 194, 102) 160%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 1378.59375,
+  "sel": ".len-units > button",
+  "box": [
+   563,
+   2260,
+   41,
+   34
+  ],
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   232,
+   196,
+   106
+  ],
+  "hsl": [
+   43,
+   0.73,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 908.2849992588162,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   811,
+   1251,
+   49,
+   9
+  ],
+  "bestArea": 459.04208475351334,
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   233,
+   199,
+   106
+  ],
+  "hsl": [
+   44,
+   0.74,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 575.001220703125,
+  "sel": ".slp-cic > svg",
+  "box": [
+   946,
+   1032,
+   20,
+   20
+  ],
+  "bestArea": 400,
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   230,
+   189,
+   87
+  ],
+  "hsl": [
+   43,
+   0.74,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 245.43863122165203,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   829,
+   1191,
+   16,
+   15
+  ],
+  "bestArea": 245.43863122165203,
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   226,
+   184,
+   87
+  ],
+  "hsl": [
+   42,
+   0.71,
+   0.61
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 114.53794080764055,
+  "sel": ".sl-ev-b-scene > circle",
+  "box": [
+   834,
+   1250,
+   5,
+   5
+  ],
+  "bestArea": 28.634975112974644,
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   233,
+   207,
+   138
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.73
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 58.54997418820858,
+  "sel": "g > path",
+  "box": [
+   750,
+   1276,
+   3,
+   16
+  ],
+  "bestArea": 43.22055280208588,
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   237,
+   217,
+   161
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.78
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 54.417550660669804,
+  "sel": "g > path",
+  "box": [
+   742,
+   1274,
+   22,
+   1
+  ],
+  "bestArea": 23.801181077957153,
+  "screen": "home",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(238, 241, 226) 0%, rgb(220, 234, 208) 46%, rgb(195, 221, 176) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   900,
+   112
+  ],
+  "screen": "sightings",
+  "theme": "light"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   159,
+   224,
+   138
+  ],
+  "hsl": [
+   105,
+   0.58,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 27451.828125,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "bestArea": 19762.875,
+  "screen": "sightings",
+  "theme": "light",
+  "crop": "crops/sightings-light-0.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(132, 204, 105) 0%, rgb(91, 171, 70) 0%, rgb(69, 146, 58) 32%, rgb(39, 101, 34) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 19762.875,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "screen": "sightings",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(244, 248, 238), rgb(226, 238, 216))",
+  "kind": "gradient",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   310,
+   59,
+   51
+  ],
+  "screen": "sightings",
+  "theme": "light"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   255,
+   231,
+   167
+  ],
+  "hsl": [
+   44,
+   1,
+   0.83
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   400,
+   202,
+   36
+  ],
+  "bestArea": 7256.8125,
+  "screen": "sightings",
+  "theme": "light",
+  "crop": "crops/sightings-light-1.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(200, 54, 74), rgb(142, 28, 46))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   400,
+   202,
+   36
+  ],
+  "screen": "sightings",
+  "theme": "light",
+  "crop": "crops/sightings-light-2.jpg"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   158,
+   27,
+   50
+  ],
+  "hsl": [
+   349,
+   0.71,
+   0.36
+  ],
+  "kind": "harsh",
+  "n": 1,
+  "area": 3324.234375,
+  "sel": ".sl-ev-b-txt > small",
+  "box": [
+   121,
+   306,
+   173,
+   19
+  ],
+  "bestArea": 3324.234375,
+  "screen": "sightings",
+  "theme": "light",
+  "crop": "crops/sightings-light-3.jpg"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   232,
+   196,
+   106
+  ],
+  "hsl": [
+   43,
+   0.73,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 908.2879912033677,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   811,
+   351,
+   49,
+   9
+  ],
+  "bestArea": 459.0450766980648,
+  "screen": "sightings",
+  "theme": "light",
+  "crop": "crops/sightings-light-4.jpg"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   233,
+   199,
+   106
+  ],
+  "hsl": [
+   44,
+   0.74,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 574.9998474121094,
+  "sel": ".slp-cic > svg",
+  "box": [
+   946,
+   132,
+   20,
+   20
+  ],
+  "bestArea": 400,
+  "screen": "sightings",
+  "theme": "light",
+  "crop": "crops/sightings-light-5.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   230,
+   189,
+   87
+  ],
+  "hsl": [
+   43,
+   0.74,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 245.4376514032483,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   829,
+   291,
+   16,
+   15
+  ],
+  "bestArea": 245.4376514032483,
+  "screen": "sightings",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   226,
+   184,
+   87
+  ],
+  "hsl": [
+   42,
+   0.71,
+   0.61
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 114.53745089843869,
+  "sel": ".sl-ev-b-scene > circle",
+  "box": [
+   841,
+   324,
+   5,
+   5
+  ],
+  "bestArea": 28.634485201910138,
+  "screen": "sightings",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   233,
+   207,
+   138
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.73
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 58.550054440274835,
+  "sel": "g > path",
+  "box": [
+   750,
+   376,
+   3,
+   16
+  ],
+  "bestArea": 43.22063305415213,
+  "screen": "sightings",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   237,
+   217,
+   161
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.78
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 54.417073329910636,
+  "sel": "g > path",
+  "box": [
+   742,
+   374,
+   22,
+   1
+  ],
+  "bestArea": 23.801181077957153,
+  "screen": "sightings",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(238, 241, 226) 0%, rgb(220, 234, 208) 46%, rgb(195, 221, 176) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 53760,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   1280,
+   42
+  ],
+  "screen": "map",
+  "theme": "light"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   159,
+   224,
+   138
+  ],
+  "hsl": [
+   105,
+   0.58,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 27451.828125,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "bestArea": 19762.875,
+  "screen": "map",
+  "theme": "light",
+  "crop": "crops/map-light-0.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(132, 204, 105) 0%, rgb(91, 171, 70) 0%, rgb(69, 146, 58) 32%, rgb(39, 101, 34) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 19762.875,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "screen": "map",
+  "theme": "light"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   255,
+   231,
+   167
+  ],
+  "hsl": [
+   44,
+   1,
+   0.83
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   330,
+   202,
+   36
+  ],
+  "bestArea": 7256.8125,
+  "screen": "map",
+  "theme": "light",
+  "crop": "crops/map-light-1.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(200, 54, 74), rgb(142, 28, 46))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   330,
+   202,
+   36
+  ],
+  "screen": "map",
+  "theme": "light",
+  "crop": "crops/map-light-2.jpg"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   233,
+   199,
+   106
+  ],
+  "hsl": [
+   44,
+   0.74,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 575.0000762939453,
+  "sel": ".slp-cic > svg",
+  "box": [
+   946,
+   132,
+   20,
+   20
+  ],
+  "bestArea": 400,
+  "screen": "map",
+  "theme": "light",
+  "crop": "crops/map-light-3.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(238, 241, 226) 0%, rgb(220, 234, 208) 46%, rgb(195, 221, 176) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   900,
+   112
+  ],
+  "screen": "quiz",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(120% 170% at 50% 0%, rgb(98, 25, 15) 0%, rgb(44, 12, 8) 58%, rgb(20, 5, 4) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 63230,
+  "sel": ".quiz-level-row > button.quiz-level-btn.quiz-level-imp",
+  "box": [
+   358,
+   1039,
+   640,
+   99
+  ],
+  "screen": "quiz",
+  "theme": "light"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   159,
+   224,
+   138
+  ],
+  "hsl": [
+   105,
+   0.58,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 27451.828125,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "bestArea": 19762.875,
+  "screen": "quiz",
+  "theme": "light",
+  "crop": "crops/quiz-light-0.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(132, 204, 105) 0%, rgb(91, 171, 70) 0%, rgb(69, 146, 58) 32%, rgb(39, 101, 34) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 19762.875,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "screen": "quiz",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(244, 248, 238), rgb(226, 238, 216))",
+  "kind": "gradient",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   310,
+   59,
+   51
+  ],
+  "screen": "quiz",
+  "theme": "light"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   255,
+   231,
+   167
+  ],
+  "hsl": [
+   44,
+   1,
+   0.83
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   400,
+   202,
+   36
+  ],
+  "bestArea": 7256.8125,
+  "screen": "quiz",
+  "theme": "light",
+  "crop": "crops/quiz-light-1.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(200, 54, 74), rgb(142, 28, 46))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   400,
+   202,
+   36
+  ],
+  "screen": "quiz",
+  "theme": "light",
+  "crop": "crops/quiz-light-2.jpg"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   158,
+   27,
+   50
+  ],
+  "hsl": [
+   349,
+   0.71,
+   0.36
+  ],
+  "kind": "harsh",
+  "n": 1,
+  "area": 3324.234375,
+  "sel": ".sl-ev-b-txt > small",
+  "box": [
+   121,
+   306,
+   173,
+   19
+  ],
+  "bestArea": 3324.234375,
+  "screen": "quiz",
+  "theme": "light",
+  "crop": "crops/quiz-light-3.jpg"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   232,
+   196,
+   106
+  ],
+  "hsl": [
+   43,
+   0.73,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 908.2879912033677,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   811,
+   351,
+   49,
+   9
+  ],
+  "bestArea": 459.0450766980648,
+  "screen": "quiz",
+  "theme": "light",
+  "crop": "crops/quiz-light-4.jpg"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   233,
+   199,
+   106
+  ],
+  "hsl": [
+   44,
+   0.74,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 575.0000762939453,
+  "sel": ".slp-cic > svg",
+  "box": [
+   946,
+   132,
+   20,
+   20
+  ],
+  "bestArea": 400,
+  "screen": "quiz",
+  "theme": "light",
+  "crop": "crops/quiz-light-5.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   230,
+   189,
+   87
+  ],
+  "hsl": [
+   43,
+   0.74,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 245.4376514032483,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   829,
+   291,
+   16,
+   15
+  ],
+  "bestArea": 245.4376514032483,
+  "screen": "quiz",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   226,
+   184,
+   87
+  ],
+  "hsl": [
+   42,
+   0.71,
+   0.61
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 114.53745089843869,
+  "sel": ".sl-ev-b-scene > circle",
+  "box": [
+   841,
+   324,
+   5,
+   5
+  ],
+  "bestArea": 28.634485201910138,
+  "screen": "quiz",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   233,
+   207,
+   138
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.73
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 58.550054440274835,
+  "sel": "g > path",
+  "box": [
+   750,
+   376,
+   3,
+   16
+  ],
+  "bestArea": 43.22063305415213,
+  "screen": "quiz",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   237,
+   217,
+   161
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.78
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 54.417073329910636,
+  "sel": "g > path",
+  "box": [
+   742,
+   374,
+   22,
+   1
+  ],
+  "bestArea": 23.801181077957153,
+  "screen": "quiz",
+  "theme": "light"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(closest-side, rgba(255, 214, 140, 0.55), rgba(255, 190, 100, 0.18) 60%, rgba(255, 190, 100, 0))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 16599.561767578125,
+  "sel": ".xc-pr > i.xc-halo",
+  "box": [
+   382,
+   1247,
+   271,
+   61
+  ],
+  "screen": "cabin",
+  "theme": "light",
+  "crop": "crops/cabin-light-0.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   255,
+   90,
+   36
+  ],
+  "hsl": [
+   15,
+   1,
+   0.57
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 7754.085388977081,
+  "sel": ".xc-fl > path",
+  "box": [
+   879,
+   1073,
+   39,
+   66
+  ],
+  "bestArea": 2580.310607999563,
+  "screen": "cabin",
+  "theme": "light",
+  "crop": "crops/cabin-light-1.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(255, 95, 102), rgb(226, 40, 58))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 4440.23876953125,
+  "sel": ".xc-pr > span.xc-tag",
+  "box": [
+   470,
+   1104,
+   95,
+   47
+  ],
+  "screen": "cabin",
+  "theme": "light",
+  "crop": "crops/cabin-light-2.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   255,
+   157,
+   30
+  ],
+  "hsl": [
+   34,
+   1,
+   0.56
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 4008.0808293931186,
+  "sel": ".xc-fl > path",
+  "box": [
+   885,
+   1089,
+   28,
+   48
+  ],
+  "bestArea": 1333.3916335199028,
+  "screen": "cabin",
+  "theme": "light",
+  "crop": "crops/cabin-light-3.jpg"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   239,
+   219,
+   176
+  ],
+  "hsl": [
+   41,
+   0.66,
+   0.81
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 1833.8246716372669,
+  "sel": ".xc-star > path",
+  "box": [
+   518,
+   675,
+   44,
+   42
+  ],
+  "bestArea": 1833.8246716372669,
+  "screen": "cabin",
+  "theme": "light",
+  "crop": "crops/cabin-light-4.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   255,
+   216,
+   74
+  ],
+  "hsl": [
+   47,
+   1,
+   0.65
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 1493.9927423521876,
+  "sel": ".xc-fl > path",
+  "box": [
+   890,
+   1106,
+   17,
+   30
+  ],
+  "bestArea": 495.9807474911213,
+  "screen": "cabin",
+  "theme": "light",
+  "crop": "crops/cabin-light-5.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   214,
+   166,
+   58
+  ],
+  "hsl": [
+   42,
+   0.66,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 837.4232807350345,
+  "sel": ".xc-star > path",
+  "box": [
+   526,
+   698,
+   14,
+   19
+  ],
+  "bestArea": 253.45468822401017,
+  "screen": "cabin",
+  "theme": "light"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   255,
+   229,
+   138
+  ],
+  "hsl": [
+   47,
+   1,
+   0.77
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 739.324951171875,
+  "sel": ".xc-tag > b",
+  "box": [
+   496,
+   1111,
+   44,
+   17
+  ],
+  "bestArea": 739.324951171875,
+  "screen": "cabin",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   232,
+   206,
+   147
+  ],
+  "hsl": [
+   42,
+   0.65,
+   0.74
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 565.8051042598672,
+  "sel": ".xc-star > path",
+  "box": [
+   540,
+   698,
+   14,
+   19
+  ],
+  "bestArea": 253.45468822401017,
+  "screen": "cabin",
+  "theme": "light"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   255,
+   217,
+   138
+  ],
+  "hsl": [
+   41,
+   1,
+   0.77
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 292.389177730307,
+  "sel": ".xc-tl > ellipse",
+  "box": [
+   493,
+   1066,
+   7,
+   10
+  ],
+  "bestArea": 72.22655127570033,
+  "screen": "cabin",
+  "theme": "light"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   234,
+   176,
+   157
+  ],
+  "hsl": [
+   15,
+   0.65,
+   0.77
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 7041.71630859375,
+  "sel": ".fg-badges > a.fg-b.p18-dgb",
+  "box": [
+   780,
+   164,
+   263,
+   27
+  ],
+  "bestArea": 7041.71630859375,
+  "screen": "species-page",
+  "theme": "light",
+  "crop": "crops/species-page-light-0.jpg"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   234,
+   176,
+   157
+  ],
+  "hsl": [
+   15,
+   0.65,
+   0.77
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 7041.71630859375,
+  "sel": ".fg-badges > a.fg-b.p18-dgb",
+  "box": [
+   780,
+   164,
+   263,
+   27
+  ],
+  "bestArea": 7041.71630859375,
+  "screen": "species-page",
+  "theme": "light",
+  "crop": "crops/species-page-light-1.jpg"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   240,
+   180,
+   162
+  ],
+  "hsl": [
+   14,
+   0.72,
+   0.79
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 2375.291748046875,
+  "sel": ".fg-badges > span.fg-b.fg-b-danger",
+  "box": [
+   780,
+   131,
+   89,
+   27
+  ],
+  "bestArea": 2375.291748046875,
+  "screen": "species-page",
+  "theme": "light",
+  "crop": "crops/species-page-light-2.jpg"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   240,
+   180,
+   162
+  ],
+  "hsl": [
+   14,
+   0.72,
+   0.79
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 2375.291748046875,
+  "sel": ".fg-badges > span.fg-b.fg-b-danger",
+  "box": [
+   780,
+   131,
+   89,
+   27
+  ],
+  "bestArea": 2375.291748046875,
+  "screen": "species-page",
+  "theme": "light",
+  "crop": "crops/species-page-light-3.jpg"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   201,
+   164,
+   0
+  ],
+  "hsl": [
+   49,
+   1,
+   0.39
+  ],
+  "kind": "harsh",
+  "n": 1,
+  "area": 660,
+  "sel": "dd > span.sp-cat.cat-VU",
+  "box": [
+   486,
+   1387,
+   30,
+   22
+  ],
+  "bestArea": 660,
+  "screen": "species-page",
+  "theme": "light",
+  "crop": "crops/species-page-light-4.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgba(4, 16, 8, 0.25) 0%, rgba(4, 16, 8, 0.08) 12%, rgba(4, 16, 8, 0) 24%, rgba(4, 16, 8, 0) 50%, rgba(6, 22, 12, 0.07) 60%, rgba(6, 22, 12, 0.16",
+  "kind": "gradient",
+  "n": 1,
+  "area": 1220400,
+  "sel": ".hero-media > div.hero-shade",
+  "box": [
+   0,
+   0,
+   1356,
+   900
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(26, 70, 48) 0%, rgba(26, 70, 48, 0.58) 25%, rgba(26, 70, 48, 0.22) 55%, rgba(26, 70, 48, 0.06) 80%, rgba(26, 70, 48, 0) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 146448,
+  "sel": ".hero-edges > b.he-t",
+  "box": [
+   0,
+   0,
+   1356,
+   108
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.25)), url(\"http://127.0.0.1:9571/species-photos/hab/0.jpg\")",
+  "kind": "gradient",
+  "n": 19,
+  "area": 104412.478515625,
+  "sel": ".chip-row > span.chip.hab-chip",
+  "box": [
+   404,
+   1775,
+   142,
+   36
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   228,
+   197,
+   122
+  ],
+  "hsl": [
+   42,
+   0.66,
+   0.69
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   1180,
+   900,
+   112
+  ],
+  "bestArea": 100800,
+  "screen": "home",
+  "theme": "dark",
+  "crop": "crops/home-dark-0.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(33, 107, 69) 0%, rgb(18, 61, 42) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   1180,
+   900,
+   112
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(90deg, rgb(26, 70, 48) 0%, rgba(26, 70, 48, 0.58) 25%, rgba(26, 70, 48, 0.22) 55%, rgba(26, 70, 48, 0.06) 80%, rgba(26, 70, 48, 0) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 97621.875,
+  "sel": ".hero-edges > b.he-l",
+  "box": [
+   0,
+   0,
+   108,
+   900
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(270deg, rgb(26, 70, 48) 0%, rgba(26, 70, 48, 0.58) 25%, rgba(26, 70, 48, 0.22) 55%, rgba(26, 70, 48, 0.06) 80%, rgba(26, 70, 48, 0) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 97621.875,
+  "sel": ".hero-edges > b.he-r",
+  "box": [
+   1248,
+   0,
+   108,
+   900
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(156, 226, 126) 0%, rgb(116, 199, 90) 0%, rgb(91, 176, 72) 32%, rgb(60, 134, 45) 100%)",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 84283.125,
+  "sel": ".hero-line > div.intro-title.xm-simon",
+  "box": [
+   364,
+   397,
+   533,
+   158
+  ],
+  "screen": "home",
+  "theme": "dark",
+  "crop": "crops/home-dark-1.jpg"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   76,
+   195,
+   134
+  ],
+  "hsl": [
+   149,
+   0.5,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 68800,
+  "sel": "div#slp-card",
+  "box": [
+   918,
+   987,
+   400,
+   172
+  ],
+  "bestArea": 68800,
+  "screen": "home",
+  "theme": "dark",
+  "crop": "crops/home-dark-2.jpg"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   76,
+   195,
+   134
+  ],
+  "hsl": [
+   149,
+   0.5,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 68800,
+  "sel": "div#slp-card",
+  "box": [
+   918,
+   987,
+   400,
+   172
+  ],
+  "bestArea": 68800,
+  "screen": "home",
+  "theme": "dark",
+  "crop": "crops/home-dark-3.jpg"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   87,
+   171,
+   69
+  ],
+  "hsl": [
+   109,
+   0.42,
+   0.47
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 30853.9716796875,
+  "sel": ".hero-below > p.hero-sub.hero-words",
+  "box": [
+   20,
+   571,
+   1316,
+   23
+  ],
+  "bestArea": 30391.375,
+  "screen": "home",
+  "theme": "dark",
+  "crop": "crops/home-dark-4.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(111, 194, 85) 0%, rgb(87, 171, 69) 55%, rgb(68, 146, 54) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 30391.375,
+  "sel": ".hero-below > p.hero-sub.hero-words",
+  "box": [
+   20,
+   571,
+   1316,
+   23
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   159,
+   224,
+   138
+  ],
+  "hsl": [
+   105,
+   0.58,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 27451.828125,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   968,
+   299,
+   66
+  ],
+  "bestArea": 19762.875,
+  "screen": "home",
+  "theme": "dark",
+  "crop": "crops/home-dark-5.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(122, 203, 95) 0%, rgb(104, 189, 81) 45%, rgb(88, 173, 70) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 26249.34375,
+  "sel": ".intro-title > em",
+  "box": [
+   702,
+   411,
+   196,
+   134
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(156, 226, 126) 0%, rgb(116, 199, 90) 0%, rgb(91, 176, 72) 32%, rgb(60, 134, 45) 100%)",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 19762.875,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   968,
+   299,
+   66
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   227,
+   197,
+   122
+  ],
+  "hsl": [
+   43,
+   0.65,
+   0.68
+  ],
+  "kind": "glow",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   1210,
+   59,
+   51
+  ],
+  "bestArea": 3018.046875,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgba(255, 248, 237, 0.086), rgba(255, 248, 237, 0.024) 55%, rgba(0, 0, 0, 0.16))",
+  "kind": "gradient",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   1210,
+   59,
+   51
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   226,
+   188,
+   91
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 8766.109375,
+  "sel": "button#slp-chip",
+  "box": [
+   677,
+   931,
+   190,
+   34
+  ],
+  "bestArea": 6351.390625,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   226,
+   188,
+   91
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 8766.109375,
+  "sel": "button#slp-chip",
+  "box": [
+   677,
+   931,
+   190,
+   34
+  ],
+  "bestArea": 6351.390625,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 8473.71875,
+  "sel": "button#tab-guide",
+  "box": [
+   38,
+   1362,
+   177,
+   42
+  ],
+  "bestArea": 7434,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(122, 203, 95) 0%, rgb(104, 189, 81) 45%, rgb(88, 173, 70) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 7688.953125,
+  "sel": ".sl-titletext > em",
+  "box": [
+   232,
+   964,
+   105,
+   73
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(200, 54, 74), rgb(142, 28, 46))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   1300,
+   202,
+   36
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 6965.78125,
+  "sel": "button#bm-home",
+  "box": [
+   251,
+   1143,
+   110,
+   27
+  ],
+  "bestArea": 2976.75,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   218,
+   231,
+   169
+  ],
+  "hsl": [
+   73,
+   0.56,
+   0.78
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 6683.0625,
+  "sel": "#cons-other > span.chip.nf-wait",
+  "box": [
+   431,
+   2053,
+   186,
+   36
+  ],
+  "bestArea": 6683.0625,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   237,
+   227,
+   154
+  ],
+  "hsl": [
+   53,
+   0.7,
+   0.77
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 5269.5,
+  "sel": "#cons-threat > span.chip.nf-wait",
+  "box": [
+   431,
+   1854,
+   146,
+   36
+  ],
+  "bestArea": 5269.5,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   243,
+   223,
+   163
+  ],
+  "hsl": [
+   45,
+   0.77,
+   0.8
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 3731.90625,
+  "sel": ".slp-ctx > span.slp-badge",
+  "box": [
+   1092,
+   1004,
+   112,
+   22
+  ],
+  "bestArea": 2414.71875,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   158,
+   27,
+   50
+  ],
+  "hsl": [
+   349,
+   0.71,
+   0.36
+  ],
+  "kind": "harsh",
+  "n": 1,
+  "area": 3324.234375,
+  "sel": ".sl-ev-b-txt > small",
+  "box": [
+   121,
+   1206,
+   173,
+   19
+  ],
+  "bestArea": 3324.234375,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   240,
+   204,
+   122
+  ],
+  "hsl": [
+   42,
+   0.8,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 2413,
+  "sel": "span > b",
+  "box": [
+   387,
+   1309,
+   105,
+   16
+  ],
+  "bestArea": 1682.75,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(135deg, rgb(88, 179, 81) 0%, rgb(143, 212, 108) 160%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 1378.59375,
+  "sel": ".len-units > button",
+  "box": [
+   563,
+   2260,
+   41,
+   34
+  ],
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   232,
+   196,
+   106
+  ],
+  "hsl": [
+   43,
+   0.73,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 908.2849992588162,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   811,
+   1251,
+   49,
+   9
+  ],
+  "bestArea": 459.04208475351334,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 6,
+  "area": 779.1822171458043,
+  "sel": "#tab-guide > svg",
+  "box": [
+   52,
+   1375,
+   17,
+   17
+  ],
+  "bestArea": 289,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   143,
+   211,
+   166
+  ],
+  "hsl": [
+   140,
+   0.44,
+   0.69
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 655.455322265625,
+  "sel": ".sl-ev-xn > svg",
+  "box": [
+   261,
+   1311,
+   15,
+   15
+  ],
+  "bestArea": 225,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   233,
+   199,
+   106
+  ],
+  "hsl": [
+   44,
+   0.74,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 575.001220703125,
+  "sel": ".slp-cic > svg",
+  "box": [
+   946,
+   1032,
+   20,
+   20
+  ],
+  "bestArea": 400,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   226,
+   189,
+   92
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 323.4375,
+  "sel": "#slp-chip > svg",
+  "box": [
+   690,
+   941,
+   15,
+   15
+  ],
+  "bestArea": 225,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   230,
+   189,
+   87
+  ],
+  "hsl": [
+   43,
+   0.74,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 245.43863122165203,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   829,
+   1191,
+   16,
+   15
+  ],
+  "bestArea": 245.43863122165203,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 233.84162817895412,
+  "sel": "#bm-home > svg",
+  "box": [
+   263,
+   1150,
+   13,
+   13
+  ],
+  "bestArea": 169,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   226,
+   184,
+   87
+  ],
+  "hsl": [
+   42,
+   0.71,
+   0.61
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 114.53794080764055,
+  "sel": ".sl-ev-b-scene > circle",
+  "box": [
+   834,
+   1250,
+   5,
+   5
+  ],
+  "bestArea": 28.634975112974644,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   143,
+   211,
+   166
+  ],
+  "hsl": [
+   140,
+   0.44,
+   0.69
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 98.5546875,
+  "sel": "svg > path",
+  "box": [
+   529,
+   1312,
+   9,
+   10
+  ],
+  "bestArea": 95.5078125,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   233,
+   207,
+   138
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.73
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 58.54997418820858,
+  "sel": "g > path",
+  "box": [
+   750,
+   1276,
+   3,
+   16
+  ],
+  "bestArea": 43.22055280208588,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   237,
+   217,
+   161
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.78
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 54.417550660669804,
+  "sel": "g > path",
+  "box": [
+   742,
+   1274,
+   22,
+   1
+  ],
+  "bestArea": 23.801181077957153,
+  "screen": "home",
+  "theme": "dark"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   228,
+   197,
+   122
+  ],
+  "hsl": [
+   42,
+   0.66,
+   0.69
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   900,
+   112
+  ],
+  "bestArea": 100800,
+  "screen": "sightings",
+  "theme": "dark",
+  "crop": "crops/sightings-dark-0.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(33, 107, 69) 0%, rgb(18, 61, 42) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   900,
+   112
+  ],
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   76,
+   195,
+   134
+  ],
+  "hsl": [
+   149,
+   0.5,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 68800,
+  "sel": "div#slp-card",
+  "box": [
+   918,
+   87,
+   400,
+   172
+  ],
+  "bestArea": 68800,
+  "screen": "sightings",
+  "theme": "dark",
+  "crop": "crops/sightings-dark-1.jpg"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   76,
+   195,
+   134
+  ],
+  "hsl": [
+   149,
+   0.5,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 68800,
+  "sel": "div#slp-card",
+  "box": [
+   918,
+   87,
+   400,
+   172
+  ],
+  "bestArea": 68800,
+  "screen": "sightings",
+  "theme": "dark",
+  "crop": "crops/sightings-dark-2.jpg"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   159,
+   224,
+   138
+  ],
+  "hsl": [
+   105,
+   0.58,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 27451.828125,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "bestArea": 19762.875,
+  "screen": "sightings",
+  "theme": "dark",
+  "crop": "crops/sightings-dark-3.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(156, 226, 126) 0%, rgb(116, 199, 90) 0%, rgb(91, 176, 72) 32%, rgb(60, 134, 45) 100%)",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 19762.875,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "screen": "sightings",
+  "theme": "dark",
+  "crop": "crops/sightings-dark-4.jpg"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   227,
+   197,
+   122
+  ],
+  "hsl": [
+   43,
+   0.65,
+   0.68
+  ],
+  "kind": "glow",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   310,
+   59,
+   51
+  ],
+  "bestArea": 3018.046875,
+  "screen": "sightings",
+  "theme": "dark",
+  "crop": "crops/sightings-dark-5.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgba(255, 248, 237, 0.086), rgba(255, 248, 237, 0.024) 55%, rgba(0, 0, 0, 0.16))",
+  "kind": "gradient",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   310,
+   59,
+   51
+  ],
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 9788.75,
+  "sel": "#sl-empty-go > button.sl-btn.is-primary",
+  "box": [
+   556,
+   1229,
+   245,
+   40
+  ],
+  "bestArea": 9788.75,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 9788.75,
+  "sel": "#sl-empty-go > button.sl-btn.is-primary",
+  "box": [
+   556,
+   1229,
+   245,
+   40
+  ],
+  "bestArea": 9788.75,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 9788.75,
+  "sel": "#sl-empty-go > button.sl-btn.is-primary",
+  "box": [
+   556,
+   1229,
+   245,
+   40
+  ],
+  "bestArea": 9788.75,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   226,
+   188,
+   91
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 8766.109375,
+  "sel": "button#slp-chip",
+  "box": [
+   677,
+   31,
+   190,
+   34
+  ],
+  "bestArea": 6351.390625,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   226,
+   188,
+   91
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 8766.109375,
+  "sel": "button#slp-chip",
+  "box": [
+   677,
+   31,
+   190,
+   34
+  ],
+  "bestArea": 6351.390625,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(122, 203, 95) 0%, rgb(104, 189, 81) 45%, rgb(88, 173, 70) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 7688.953125,
+  "sel": ".sl-titletext > em",
+  "box": [
+   232,
+   64,
+   105,
+   73
+  ],
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 8,
+  "area": 7291.78125,
+  "sel": "button#bm-home",
+  "box": [
+   251,
+   243,
+   110,
+   27
+  ],
+  "bestArea": 2976.75,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(200, 54, 74), rgb(142, 28, 46))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   400,
+   202,
+   36
+  ],
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 6761.71875,
+  "sel": "button#tab-sightings",
+  "box": [
+   387,
+   462,
+   141,
+   42
+  ],
+  "bestArea": 5922,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   184,
+   237,
+   175
+  ],
+  "hsl": [
+   111,
+   0.63,
+   0.81
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 4962.34375,
+  "sel": "button#sj-tab-mine",
+  "box": [
+   43,
+   537,
+   142,
+   35
+  ],
+  "bestArea": 4962.34375,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   243,
+   223,
+   163
+  ],
+  "hsl": [
+   45,
+   0.77,
+   0.8
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 3731.90625,
+  "sel": ".slp-ctx > span.slp-badge",
+  "box": [
+   1092,
+   104,
+   112,
+   22
+  ],
+  "bestArea": 2414.71875,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   158,
+   27,
+   50
+  ],
+  "hsl": [
+   349,
+   0.71,
+   0.36
+  ],
+  "kind": "harsh",
+  "n": 1,
+  "area": 3324.234375,
+  "sel": ".sl-ev-b-txt > small",
+  "box": [
+   121,
+   306,
+   173,
+   19
+  ],
+  "bestArea": 3324.234375,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   184,
+   237,
+   175
+  ],
+  "hsl": [
+   111,
+   0.63,
+   0.81
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 2500.0625,
+  "sel": "button#sj-tab-journal",
+  "box": [
+   38,
+   587,
+   74,
+   34
+  ],
+  "bestArea": 2500.0625,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   184,
+   237,
+   175
+  ],
+  "hsl": [
+   111,
+   0.63,
+   0.81
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 2500.0625,
+  "sel": "button#sj-tab-journal",
+  "box": [
+   38,
+   587,
+   74,
+   34
+  ],
+  "bestArea": 2500.0625,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   240,
+   204,
+   122
+  ],
+  "hsl": [
+   42,
+   0.8,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 2413,
+  "sel": "span > b",
+  "box": [
+   387,
+   409,
+   105,
+   16
+  ],
+  "bestArea": 1682.75,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   184,
+   238,
+   176
+  ],
+  "hsl": [
+   112,
+   0.65,
+   0.81
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 1370.3125,
+  "sel": ".sj-muted > button.sj-link",
+  "box": [
+   700,
+   1055,
+   69,
+   20
+  ],
+  "bestArea": 1370.3125,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   232,
+   196,
+   106
+  ],
+  "hsl": [
+   43,
+   0.73,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 908.2879912033677,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   811,
+   351,
+   49,
+   9
+  ],
+  "bestArea": 459.0450766980648,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   143,
+   211,
+   166
+  ],
+  "hsl": [
+   140,
+   0.44,
+   0.69
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 655.4549789428711,
+  "sel": ".sl-ev-xn > svg",
+  "box": [
+   261,
+   411,
+   15,
+   15
+  ],
+  "bestArea": 225,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   233,
+   199,
+   106
+  ],
+  "hsl": [
+   44,
+   0.74,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 574.9998474121094,
+  "sel": ".slp-cic > svg",
+  "box": [
+   946,
+   132,
+   20,
+   20
+  ],
+  "bestArea": 400,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   226,
+   189,
+   92
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 323.4375,
+  "sel": "#slp-chip > svg",
+  "box": [
+   690,
+   41,
+   15,
+   15
+  ],
+  "bestArea": 225,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 309.55544704850763,
+  "sel": "#install-btn > svg",
+  "box": [
+   885,
+   40,
+   16,
+   16
+  ],
+  "bestArea": 256,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   230,
+   189,
+   87
+  ],
+  "hsl": [
+   43,
+   0.74,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 245.4376514032483,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   829,
+   291,
+   16,
+   15
+  ],
+  "bestArea": 245.4376514032483,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 233.8421654170379,
+  "sel": "#bm-home > svg",
+  "box": [
+   263,
+   250,
+   13,
+   13
+  ],
+  "bestArea": 169,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   226,
+   184,
+   87
+  ],
+  "hsl": [
+   42,
+   0.71,
+   0.61
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 114.53745089843869,
+  "sel": ".sl-ev-b-scene > circle",
+  "box": [
+   841,
+   324,
+   5,
+   5
+  ],
+  "bestArea": 28.634485201910138,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   143,
+   211,
+   166
+  ],
+  "hsl": [
+   140,
+   0.44,
+   0.69
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 98.5546875,
+  "sel": "svg > path",
+  "box": [
+   529,
+   412,
+   9,
+   10
+  ],
+  "bestArea": 95.5078125,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   233,
+   207,
+   138
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.73
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 58.550054440274835,
+  "sel": "g > path",
+  "box": [
+   750,
+   376,
+   3,
+   16
+  ],
+  "bestArea": 43.22063305415213,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   237,
+   217,
+   161
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.78
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 54.417073329910636,
+  "sel": "g > path",
+  "box": [
+   742,
+   374,
+   22,
+   1
+  ],
+  "bestArea": 23.801181077957153,
+  "screen": "sightings",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   76,
+   195,
+   134
+  ],
+  "hsl": [
+   149,
+   0.5,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 68800,
+  "sel": "div#slp-card",
+  "box": [
+   918,
+   87,
+   400,
+   172
+  ],
+  "bestArea": 68800,
+  "screen": "map",
+  "theme": "dark",
+  "crop": "crops/map-dark-0.jpg"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   76,
+   195,
+   134
+  ],
+  "hsl": [
+   149,
+   0.5,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 68800,
+  "sel": "div#slp-card",
+  "box": [
+   918,
+   87,
+   400,
+   172
+  ],
+  "bestArea": 68800,
+  "screen": "map",
+  "theme": "dark",
+  "crop": "crops/map-dark-1.jpg"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   228,
+   197,
+   122
+  ],
+  "hsl": [
+   42,
+   0.66,
+   0.69
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 53760,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   1280,
+   42
+  ],
+  "bestArea": 53760,
+  "screen": "map",
+  "theme": "dark",
+  "crop": "crops/map-dark-2.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(33, 107, 69) 0%, rgb(18, 61, 42) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 53760,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   1280,
+   42
+  ],
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 7,
+  "area": 34734.84375,
+  "sel": "h3#map-top-h",
+  "box": [
+   55,
+   1326,
+   1246,
+   20
+  ],
+  "bestArea": 24920,
+  "screen": "map",
+  "theme": "dark",
+  "crop": "crops/map-dark-3.jpg"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   159,
+   224,
+   138
+  ],
+  "hsl": [
+   105,
+   0.58,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 27451.828125,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "bestArea": 19762.875,
+  "screen": "map",
+  "theme": "dark",
+  "crop": "crops/map-dark-4.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(156, 226, 126) 0%, rgb(116, 199, 90) 0%, rgb(91, 176, 72) 32%, rgb(60, 134, 45) 100%)",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 19762.875,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "screen": "map",
+  "theme": "dark",
+  "crop": "crops/map-dark-5.jpg"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 11,
+  "area": 19142.71875,
+  "sel": "button#mx-plain",
+  "box": [
+   52,
+   592,
+   77,
+   30
+  ],
+  "bestArea": 2298.28125,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   226,
+   188,
+   91
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 8766.109375,
+  "sel": "button#slp-chip",
+  "box": [
+   677,
+   31,
+   190,
+   34
+  ],
+  "bestArea": 6351.390625,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   226,
+   188,
+   91
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 8766.109375,
+  "sel": "button#slp-chip",
+  "box": [
+   677,
+   31,
+   190,
+   34
+  ],
+  "bestArea": 6351.390625,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(122, 203, 95) 0%, rgb(104, 189, 81) 45%, rgb(88, 173, 70) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 7688.953125,
+  "sel": ".sl-titletext > em",
+  "box": [
+   232,
+   64,
+   105,
+   73
+  ],
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(200, 54, 74), rgb(142, 28, 46))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   330,
+   202,
+   36
+  ],
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 4315.21875,
+  "sel": "button#tab-map",
+  "box": [
+   839,
+   392,
+   83,
+   42
+  ],
+  "bestArea": 3475.5,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   243,
+   223,
+   163
+  ],
+  "hsl": [
+   45,
+   0.77,
+   0.8
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 3731.90625,
+  "sel": ".slp-ctx > span.slp-badge",
+  "box": [
+   1092,
+   104,
+   112,
+   22
+  ],
+  "bestArea": 2414.71875,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 3093.75,
+  "sel": ".sl-tour-tip > button.go",
+  "box": [
+   798,
+   869,
+   86,
+   36
+  ],
+  "bestArea": 3093.75,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 3093.75,
+  "sel": ".sl-tour-tip > button.go",
+  "box": [
+   798,
+   869,
+   86,
+   36
+  ],
+  "bestArea": 3093.75,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 3093.75,
+  "sel": ".sl-tour-tip > button.go",
+  "box": [
+   798,
+   869,
+   86,
+   36
+  ],
+  "bestArea": 3093.75,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   240,
+   204,
+   122
+  ],
+  "hsl": [
+   42,
+   0.8,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 2413,
+  "sel": "span > b",
+  "box": [
+   387,
+   339,
+   105,
+   16
+  ],
+  "bestArea": 1682.75,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 6,
+  "area": 829.7550434535369,
+  "sel": "#tab-map > svg.ic",
+  "box": [
+   853,
+   405,
+   17,
+   17
+  ],
+  "bestArea": 289,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   143,
+   211,
+   166
+  ],
+  "hsl": [
+   140,
+   0.44,
+   0.69
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 655.4549789428711,
+  "sel": ".sl-ev-xn > svg",
+  "box": [
+   261,
+   341,
+   15,
+   15
+  ],
+  "bestArea": 225,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   233,
+   199,
+   106
+  ],
+  "hsl": [
+   44,
+   0.74,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 575.0000762939453,
+  "sel": ".slp-cic > svg",
+  "box": [
+   946,
+   132,
+   20,
+   20
+  ],
+  "bestArea": 400,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   226,
+   189,
+   92
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 323.4375,
+  "sel": "#slp-chip > svg",
+  "box": [
+   690,
+   41,
+   15,
+   15
+  ],
+  "bestArea": 225,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 233.84227286465466,
+  "sel": "#bm-home > svg",
+  "box": [
+   263,
+   250,
+   13,
+   13
+  ],
+  "bestArea": 169,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   143,
+   211,
+   166
+  ],
+  "hsl": [
+   140,
+   0.44,
+   0.69
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 98.5546875,
+  "sel": "svg > path",
+  "box": [
+   529,
+   342,
+   9,
+   10
+  ],
+  "bestArea": 95.5078125,
+  "screen": "map",
+  "theme": "dark"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   228,
+   197,
+   122
+  ],
+  "hsl": [
+   42,
+   0.66,
+   0.69
+  ],
+  "kind": "glow",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   900,
+   112
+  ],
+  "bestArea": 100800,
+  "screen": "quiz",
+  "theme": "dark",
+  "crop": "crops/quiz-dark-0.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(33, 107, 69) 0%, rgb(18, 61, 42) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 100800,
+  "sel": "button#sl-ev-banner",
+  "box": [
+   38,
+   280,
+   900,
+   112
+  ],
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   76,
+   195,
+   134
+  ],
+  "hsl": [
+   149,
+   0.5,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 68800,
+  "sel": "div#slp-card",
+  "box": [
+   918,
+   87,
+   400,
+   172
+  ],
+  "bestArea": 68800,
+  "screen": "quiz",
+  "theme": "dark",
+  "crop": "crops/quiz-dark-1.jpg"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   76,
+   195,
+   134
+  ],
+  "hsl": [
+   149,
+   0.5,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 68800,
+  "sel": "div#slp-card",
+  "box": [
+   918,
+   87,
+   400,
+   172
+  ],
+  "bestArea": 68800,
+  "screen": "quiz",
+  "theme": "dark",
+  "crop": "crops/quiz-dark-2.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(120% 170% at 50% 0%, rgb(98, 25, 15) 0%, rgb(44, 12, 8) 58%, rgb(20, 5, 4) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 63230,
+  "sel": ".quiz-level-row > button.quiz-level-btn.quiz-level-imp",
+  "box": [
+   358,
+   1039,
+   640,
+   99
+  ],
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   159,
+   224,
+   138
+  ],
+  "hsl": [
+   105,
+   0.58,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 27451.828125,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "bestArea": 19762.875,
+  "screen": "quiz",
+  "theme": "dark",
+  "crop": "crops/quiz-dark-3.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(156, 226, 126) 0%, rgb(116, 199, 90) 0%, rgb(91, 176, 72) 32%, rgb(60, 134, 45) 100%)",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 19762.875,
+  "sel": ".sl-title > span.sl-titletext.xm-simon",
+  "box": [
+   38,
+   68,
+   299,
+   66
+  ],
+  "screen": "quiz",
+  "theme": "dark",
+  "crop": "crops/quiz-dark-4.jpg"
+ },
+ {
+  "prop": "boxShadow",
+  "rgb": [
+   227,
+   197,
+   122
+  ],
+  "hsl": [
+   43,
+   0.65,
+   0.68
+  ],
+  "kind": "glow",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   310,
+   59,
+   51
+  ],
+  "bestArea": 3018.046875,
+  "screen": "quiz",
+  "theme": "dark",
+  "crop": "crops/quiz-dark-5.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgba(255, 248, 237, 0.086), rgba(255, 248, 237, 0.024) 55%, rgba(0, 0, 0, 0.16))",
+  "kind": "gradient",
+  "n": 4,
+  "area": 12072.1875,
+  "sel": ".sl-ev-clock > div.sl-ev-g",
+  "box": [
+   375,
+   310,
+   59,
+   51
+  ],
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 6,
+  "area": 9861.359375,
+  "sel": "button#bm-home",
+  "box": [
+   251,
+   243,
+   110,
+   27
+  ],
+  "bestArea": 2976.75,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderTopColor",
+  "rgb": [
+   226,
+   188,
+   91
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 8766.109375,
+  "sel": "button#slp-chip",
+  "box": [
+   677,
+   31,
+   190,
+   34
+  ],
+  "bestArea": 6351.390625,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "borderLeftColor",
+  "rgb": [
+   226,
+   188,
+   91
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 8766.109375,
+  "sel": "button#slp-chip",
+  "box": [
+   677,
+   31,
+   190,
+   34
+  ],
+  "bestArea": 6351.390625,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(circle at 30% 40%, rgb(122, 203, 95) 0%, rgb(104, 189, 81) 45%, rgb(88, 173, 70) 100%)",
+  "kind": "gradient",
+  "n": 1,
+  "area": 7688.953125,
+  "sel": ".sl-titletext > em",
+  "box": [
+   232,
+   64,
+   105,
+   73
+  ],
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(160deg, rgb(200, 54, 74), rgb(142, 28, 46))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 7256.8125,
+  "sel": ".sl-ev-xnav > button.sl-ev-xn.is-hot",
+  "box": [
+   38,
+   400,
+   202,
+   36
+  ],
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 4371.65625,
+  "sel": "button#tab-quiz",
+  "box": [
+   925,
+   462,
+   84,
+   42
+  ],
+  "bestArea": 3531.9375,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   243,
+   223,
+   163
+  ],
+  "hsl": [
+   45,
+   0.77,
+   0.8
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 3731.90625,
+  "sel": ".slp-ctx > span.slp-badge",
+  "box": [
+   1092,
+   104,
+   112,
+   22
+  ],
+  "bestArea": 2414.71875,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   158,
+   27,
+   50
+  ],
+  "hsl": [
+   349,
+   0.71,
+   0.36
+  ],
+  "kind": "harsh",
+  "n": 1,
+  "area": 3324.234375,
+  "sel": ".sl-ev-b-txt > small",
+  "box": [
+   121,
+   306,
+   173,
+   19
+  ],
+  "bestArea": 3324.234375,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 2973.46875,
+  "sel": ".idg-card-tx > em",
+  "box": [
+   710,
+   771,
+   71,
+   42
+  ],
+  "bestArea": 2973.46875,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   240,
+   204,
+   122
+  ],
+  "hsl": [
+   42,
+   0.8,
+   0.71
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 2413,
+  "sel": "span > b",
+  "box": [
+   387,
+   409,
+   105,
+   16
+  ],
+  "bestArea": 1682.75,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   232,
+   196,
+   106
+  ],
+  "hsl": [
+   43,
+   0.73,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 908.2879912033677,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   811,
+   351,
+   49,
+   9
+  ],
+  "bestArea": 459.0450766980648,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   143,
+   212,
+   108
+  ],
+  "hsl": [
+   100,
+   0.55,
+   0.63
+  ],
+  "kind": "neon",
+  "n": 6,
+  "area": 782.9507901063189,
+  "sel": "#tab-quiz > svg.ic",
+  "box": [
+   939,
+   475,
+   17,
+   17
+  ],
+  "bestArea": 289,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   143,
+   211,
+   166
+  ],
+  "hsl": [
+   140,
+   0.44,
+   0.69
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 655.4549789428711,
+  "sel": ".sl-ev-xn > svg",
+  "box": [
+   261,
+   411,
+   15,
+   15
+  ],
+  "bestArea": 225,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   233,
+   199,
+   106
+  ],
+  "hsl": [
+   44,
+   0.74,
+   0.66
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 575.0000762939453,
+  "sel": ".slp-cic > svg",
+  "box": [
+   946,
+   132,
+   20,
+   20
+  ],
+  "bestArea": 400,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   226,
+   189,
+   92
+  ],
+  "hsl": [
+   43,
+   0.7,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 323.4375,
+  "sel": "#slp-chip > svg",
+  "box": [
+   690,
+   41,
+   15,
+   15
+  ],
+  "bestArea": 225,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   230,
+   189,
+   87
+  ],
+  "hsl": [
+   43,
+   0.74,
+   0.62
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 245.4376514032483,
+  "sel": ".sl-ev-b-scene > path",
+  "box": [
+   829,
+   291,
+   16,
+   15
+  ],
+  "bestArea": 245.4376514032483,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   155,
+   224,
+   124
+  ],
+  "hsl": [
+   101,
+   0.62,
+   0.68
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 233.84227286465466,
+  "sel": "#bm-home > svg",
+  "box": [
+   263,
+   250,
+   13,
+   13
+  ],
+  "bestArea": 169,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   226,
+   184,
+   87
+  ],
+  "hsl": [
+   42,
+   0.71,
+   0.61
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 114.53745089843869,
+  "sel": ".sl-ev-b-scene > circle",
+  "box": [
+   841,
+   324,
+   5,
+   5
+  ],
+  "bestArea": 28.634485201910138,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   143,
+   211,
+   166
+  ],
+  "hsl": [
+   140,
+   0.44,
+   0.69
+  ],
+  "kind": "neon",
+  "n": 2,
+  "area": 98.5546875,
+  "sel": "svg > path",
+  "box": [
+   529,
+   412,
+   9,
+   10
+  ],
+  "bestArea": 95.5078125,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   233,
+   207,
+   138
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.73
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 58.550054440274835,
+  "sel": "g > path",
+  "box": [
+   750,
+   376,
+   3,
+   16
+  ],
+  "bestArea": 43.22063305415213,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   237,
+   217,
+   161
+  ],
+  "hsl": [
+   44,
+   0.68,
+   0.78
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 54.417073329910636,
+  "sel": "g > path",
+  "box": [
+   742,
+   374,
+   22,
+   1
+  ],
+  "bestArea": 23.801181077957153,
+  "screen": "quiz",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "radial-gradient(closest-side, rgba(255, 214, 140, 0.55), rgba(255, 190, 100, 0.18) 60%, rgba(255, 190, 100, 0))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 16599.561767578125,
+  "sel": ".xc-pr > i.xc-halo",
+  "box": [
+   382,
+   1247,
+   271,
+   61
+  ],
+  "screen": "cabin",
+  "theme": "dark",
+  "crop": "crops/cabin-dark-0.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   255,
+   90,
+   36
+  ],
+  "hsl": [
+   15,
+   1,
+   0.57
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 7754.088336586952,
+  "sel": ".xc-fl > path",
+  "box": [
+   879,
+   1073,
+   39,
+   66
+  ],
+  "bestArea": 2580.323824286461,
+  "screen": "cabin",
+  "theme": "dark",
+  "crop": "crops/cabin-dark-1.jpg"
+ },
+ {
+  "prop": "backgroundImage",
+  "gradient": "linear-gradient(rgb(255, 95, 102), rgb(226, 40, 58))",
+  "kind": "saturated gradient",
+  "n": 1,
+  "area": 4440.23876953125,
+  "sel": ".xc-pr > span.xc-tag",
+  "box": [
+   470,
+   1104,
+   95,
+   47
+  ],
+  "screen": "cabin",
+  "theme": "dark",
+  "crop": "crops/cabin-dark-2.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   255,
+   157,
+   30
+  ],
+  "hsl": [
+   34,
+   1,
+   0.56
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 4008.0867891572416,
+  "sel": ".xc-fl > path",
+  "box": [
+   885,
+   1089,
+   28,
+   48
+  ],
+  "bestArea": 1333.3962504416704,
+  "screen": "cabin",
+  "theme": "dark",
+  "crop": "crops/cabin-dark-3.jpg"
+ },
+ {
+  "prop": "stroke",
+  "rgb": [
+   239,
+   219,
+   176
+  ],
+  "hsl": [
+   41,
+   0.66,
+   0.81
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 1833.8246716372669,
+  "sel": ".xc-star > path",
+  "box": [
+   518,
+   675,
+   44,
+   42
+  ],
+  "bestArea": 1833.8246716372669,
+  "screen": "cabin",
+  "theme": "dark",
+  "crop": "crops/cabin-dark-4.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   255,
+   216,
+   74
+  ],
+  "hsl": [
+   47,
+   1,
+   0.65
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 1493.9926029741764,
+  "sel": ".xc-fl > path",
+  "box": [
+   890,
+   1106,
+   17,
+   30
+  ],
+  "bestArea": 495.9801203198731,
+  "screen": "cabin",
+  "theme": "dark",
+  "crop": "crops/cabin-dark-5.jpg"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   214,
+   166,
+   58
+  ],
+  "hsl": [
+   42,
+   0.66,
+   0.53
+  ],
+  "kind": "neon",
+  "n": 4,
+  "area": 837.4232807350345,
+  "sel": ".xc-star > path",
+  "box": [
+   526,
+   698,
+   14,
+   19
+  ],
+  "bestArea": 253.45468822401017,
+  "screen": "cabin",
+  "theme": "dark"
+ },
+ {
+  "prop": "color",
+  "rgb": [
+   255,
+   229,
+   138
+  ],
+  "hsl": [
+   47,
+   1,
+   0.77
+  ],
+  "kind": "neon",
+  "n": 1,
+  "area": 739.324951171875,
+  "sel": ".xc-tag > b",
+  "box": [
+   496,
+   1111,
+   44,
+   17
+  ],
+  "bestArea": 739.324951171875,
+  "screen": "cabin",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   232,
+   206,
+   147
+  ],
+  "hsl": [
+   42,
+   0.65,
+   0.74
+  ],
+  "kind": "neon",
+  "n": 3,
+  "area": 565.8051042598672,
+  "sel": ".xc-star > path",
+  "box": [
+   540,
+   698,
+   14,
+   19
+  ],
+  "bestArea": 253.45468822401017,
+  "screen": "cabin",
+  "theme": "dark"
+ },
+ {
+  "prop": "fill",
+  "rgb": [
+   255,
+   217,
+   138
+  ],
+  "hsl": [
+   41,
+   1,
+   0.77
+  ],
+  "kind": "neon",
+  "n": 5,
+  "area": 292.389177730307,
+  "sel": ".xc-tl > ellipse",
+  "box": [
+   493,
+   1066,
+   7,
+   10
+  ],
+  "bestArea": 72.22655127570033,
+  "screen": "cabin",
+  "theme": "dark"
+ },
+ {
+  "prop": "backgroundColor",
+  "rgb": [
+   201,
+   164,
+   0
+  ],
+  "hsl": [
+   49,
+   1,
+   0.39
+  ],
+  "kind": "harsh",
+  "n": 1,
+  "area": 660,
+  "sel": "dd > span.sp-cat.cat-VU",
+  "box": [
+   486,
+   1387,
+   30,
+   22
+  ],
+  "bestArea": 660,
+  "screen": "species-page",
+  "theme": "dark",
+  "crop": "crops/species-page-dark-0.jpg"
+ }
+]
