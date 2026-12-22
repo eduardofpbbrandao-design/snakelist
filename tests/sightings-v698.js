@@ -25,7 +25,7 @@ async function open(b, vp, phone) {
   const p = await ctx.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
   await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => {
     const u = r.request().url();
-    if (/api\.inaturalist\.org\/v1\/observations/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ total_results: 0, results: [] }) });
+    if (/api\.inaturalist\.org\/v[12]\/observations/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ total_results: 0, results: [] }) });
     return r.abort();
   });
   await p.addInitScript((st) => {

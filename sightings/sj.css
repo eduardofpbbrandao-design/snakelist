@@ -737,3 +737,25 @@ html[data-sl-theme="dark"] .sj-form select, html[data-sl-theme="dark"] .sj-tools
 .sj-dot.sl.nid { background: #c8693e; }
 .sj-key-cl { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #3f8f3a; color: #fff; font: 700 11px 'Inter', sans-serif; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
 .sj-pins .sj-mk { width: 16px; height: 16px; }
+
+/* ==== p22 sightings (22 Dec, docs/quality/sightings-p22.md): the four sections (My Sightings · Community Sightings ·
+   Explore Map · Wild Feed). Eduardo: no big oval/pill, no underline, no neon or glow, no size change or layout jump.
+   The open section is a soft, slightly rounded sage surface with deep-green words; the others are quiet text. The
+   weight never changes (600 for all), so nothing moves when another section is picked. ==== */
+#sj-nav { gap: 2px; padding: 0; border: 0; background: none; border-radius: 0; }
+html[data-sl-theme="dark"] #sj-nav { background: none; }
+#sj-nav button { font-weight: 600; padding: 8px 13px; border-radius: 8px; color: var(--text-muted); transition: background-color .15s ease, color .15s ease; }
+#sj-nav button:hover { background: var(--sl-primary-tint, rgba(63,125,67,.10)); color: var(--text); }
+#sj-nav button[aria-selected="true"], #sj-nav button[aria-selected="true"]:hover { background: rgba(63,125,67,.13); color: var(--sl-primary-ink, #2f6b33); font-weight: 600; box-shadow: none; }
+html[data-sl-theme="dark"] #sj-nav button[aria-selected="true"], html[data-sl-theme="dark"] #sj-nav button[aria-selected="true"]:hover { background: rgba(214,240,200,.13); color: #eaf7e1; box-shadow: none; }
+#sj-nav button[aria-selected="true"] svg { color: var(--sl-primary, #3f7d43); }
+html[data-sl-theme="dark"] #sj-nav button[aria-selected="true"] svg { color: #b9e3a3; }
+#sj-nav .sj-ns { display: none; }
+@media (prefers-reduced-motion: reduce) { #sj-nav button { transition: none; } }
+@media (max-width: 560px) {
+  #sj-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 2px; }
+  #sj-nav button { flex-direction: column; justify-content: center; gap: 3px; padding: 7px 2px; font-size: 12px; line-height: 1.15; white-space: normal; text-align: center; }
+  #sj-nav .sj-nl { display: none; } #sj-nav .sj-ns { display: inline; }
+  #sj-nav .sj-nav-n { position: absolute; margin: -4px 0 0 30px; }
+  #sj-nav button { position: relative; }
+}

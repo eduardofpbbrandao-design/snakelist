@@ -30,7 +30,7 @@
   if (W.SL_SJ && W.SL_SJ.ready) return;
   var KEY = "sl-sj-records", FKEY = "sl-sj-favs", FMETA = "sl-sj-fav-meta", PKEY = "sl-sj-photo:", SUBKEY = "sl-sj-sub";
   // Community sharing (v6.94) is in sightings/community.js; it shows "opens soon" by itself until the rules are deployed
-  var COMMUNITY_LIVE = false, CV = "702t";
+  var COMMUNITY_LIVE = false, CV = "702t", IV = "p22b"; // (IV: sightings/inat.js + inat.css, p22)
   var MAX_PHOTOS = 4, PHOTO_PX = 1280, PHOTO_Q = 0.8;
   var INAT = "https://api.inaturalist.org/v1/", SNAKES = 85553;
 
@@ -703,8 +703,10 @@
   // ------------------------------------------------------------------ UI: the inner tabs
   var root = null, sub = "journal", host = null;
   // the three sections (#sj-nav) and My Sightings' chips (#sj-subnav)
-  var SUBS = ["journal", "map", "favs", "seen", "community", "discovered"], MINE = ["journal", "map", "favs", "seen"], SECS = ["mine", "community", "discovered"];
-  function secOf(s) { return MINE.indexOf(s) >= 0 ? "mine" : s; }
+  // p22 (22 Dec, docs/quality/sightings-p22.md): four sections - My Sightings, Community Sightings (real iNaturalist
+  // observations + the members' part), Explore Map, Wild Feed. Species Discovered stays reachable from Community.
+  var SUBS = ["journal", "map", "favs", "seen", "community", "discovered", "explore", "feed"], MINE = ["journal", "map", "favs", "seen"], SECS = ["mine", "community", "explore", "feed"];
+  function secOf(s) { return MINE.indexOf(s) >= 0 ? "mine" : s === "discovered" ? "community" : s; }
   function show(which, how) {
     host = D.getElementById("sj-host"); root = D.getElementById("sj-root");
     if (!root) return;
@@ -761,8 +763,32 @@
     if (sub === "journal") renderJournal();
     else if (sub === "map") renderMap();
     else if (sub === "favs") renderFavs();
-    else if (sub === "community" || sub === "discovered") renderComm();
+    else if (sub === "discovered") renderComm();
+    else if (sub === "community" || sub === "explore" || sub === "feed") renderInat(); // (p22)
   }
+  // ==== p22 sightings (start): Community Sightings / Explore Map / Wild Feed - sightings/inat.js + inat.css, loaded the
+  // first time one of them is opened (nothing on the first page load) ====
+  var inatP = null;
+  function loadInat() {
+    if (W.SL_SJI) return Promise.resolve(W.SL_SJI);
+    if (inatP) return inatP;
+    inatP = new Promise(function (res, rej) {
+      var l = D.createElement("link"); l.rel = "stylesheet"; l.href = "sightings/inat.css?v=" + IV; D.head.appendChild(l);
+      var sc = D.createElement("script"); sc.src = "sightings/inat.js?v=" + IV; sc.async = true;
+      sc.onload = function () { W.SL_SJI ? res(W.SL_SJI) : rej(new Error("inat")); };
+      sc.onerror = function () { inatP = null; sc.remove(); l.remove(); rej(new Error("inat")); };
+      D.head.appendChild(sc);
+    });
+    return inatP;
+  }
+  function renderInat() {
+    var want = sub;
+    if (!W.SL_SJI) root.innerHTML = '<div class="sj-wrap"><p class="sjc-loading" role="status">Loading…</p></div>';
+    loadInat().then(function (M) { if (sub === want && root && !root.hidden) M.render(root, want); }, function () {
+      if (sub === want) root.innerHTML = '<div class="sj-wrap"><p class="sj-none">This part of Sightings couldn\'t load - check your connection and try again.</p></div>';
+    });
+  }
+  // ==== p22 sightings (end) ====
   // Community Sightings / Species Discovered: sightings/community.js, loaded the first time
   var commP = null;
   function loadComm() {
@@ -981,9 +1007,9 @@
         if (n === 1) {
           var p = c.l[0];
           if (p.kind === "pick") return '<span class="sj-mk pick" style="' + pos + '" aria-hidden="true"></span>';
-          return '<button type="button" class="sj-mk ' + (p.kind === "sl" ? "sl" : "in") + (p.status === "needs-id" ? " nid" : "") + '" data-ck="' + i + '" style="' + pos + '" aria-label="' + esc(p.name + (p.kind === "sl" ? ", your sighting" : ", iNaturalist observation")) + '"></button>';
+          return '<button type="button" class="sj-mk ' + (p.kind === "sl" ? "sl" : "in") + (p.status === "needs-id" ? " nid" : "") + (p.cls ? " " + p.cls : "") + '" data-ck="' + i + '" style="' + pos + '" aria-label="' + esc(p.name + (p.kind === "sl" ? ", your sighting" : ", iNaturalist observation")) + '"></button>';
         }
-        return '<button type="button" class="sj-cl ' + (sl === n ? "sl" : sl ? "mix" : "in") + '" data-ck="' + i + '" style="' + pos + '" aria-label="' + n + ' sightings here - show them"><span>' + n + "</span></button>";
+        return '<button type="button" class="sj-cl ' + (sl === n ? "sl" : sl ? "mix" : "in") + (c.l[0].cls ? " sji-c" + (c.l.some(function (p) { return / hl\b/.test(p.cls || ""); }) ? " hl" : "") : "") + '" data-ck="' + i + '" style="' + pos + '" aria-label="' + n + ' sightings here - show them"><span>' + n + "</span></button>";
       }).join("");
       if (LN) inner.insertAdjacentHTML("afterbegin", '<svg class="sj-order" width="' + Math.round(pr.w) + '" height="' + Math.round(pr.h) + '" aria-hidden="true"><polyline points="' + LN.map(function (p) { return ((p.lng + 180) / 360 * pr.w).toFixed(1) + "," + ((90 - p.lat) / 180 * pr.h).toFixed(1); }).join(" ") + '"></polyline></svg>');
     }
@@ -1062,7 +1088,9 @@
     // version - an older cache could hold photos that are not CC0 / CC BY)
     try { var c = JSON.parse(sessionStorage.getItem("sl-sj-inat2") || "null"); if (c && c.t > now() - 30 * 60e3 && !force) { INATS = c.l; return Promise.resolve(INATS); } } catch (e) {}
     inatState = "loading"; inatErr = "";
-    var url = INAT + "observations?taxon_id=" + SNAKES + "&geo=true&verifiable=true&order_by=observed_on&order=desc&per_page=120";
+    // p22: the same search through iNaturalist's API v2 with only the fields used here - about 120 KB instead of ~7 MB
+    var url = "https://api.inaturalist.org/v2/observations?taxon_id=" + SNAKES + "&geo=true&verifiable=true&order_by=observed_on&order=desc&per_page=120" +
+      "&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,license_code,taxon.name,taxon.preferred_common_name,user.login,user.name,photos.url,photos.license_code,photos.attribution";
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw new Error("iNaturalist answered " + r.status); return r.json(); }).then(function (d) {
       INATS = (d.results || []).map(inatObs).filter(Boolean); inatState = "ok";
       try { sessionStorage.setItem("sl-sj-inat2", JSON.stringify({ t: now(), l: INATS })); } catch (e) {}
@@ -2327,7 +2355,7 @@
     _k: { esc: esc, IC: IC, sp: sp, species: species, tile: tile, openSpecies: openSpecies, sheet: sheet, toast: toast, statusOf: statusOf, stats: stats, all: all,
       photosOf: photosOf, displayName: displayName, root: function () { return root; }, sub: function () { return sub; }, show: show,
       // (for sightings/year.js, v7.04)
-      dateLabel: dateLabel, countLine: countLine, years: yearsWithData, isFavS: isFavS, favToggle: favToggle, plural: plural, openSession: openSession }
+      cv: CV, dateLabel: dateLabel, countLine: countLine, years: yearsWithData, isFavS: isFavS, favToggle: favToggle, plural: plural, openSession: openSession }
   };
   init();
   // the boot script may have asked for an inner tab before this file arrived
