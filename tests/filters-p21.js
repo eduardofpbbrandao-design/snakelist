@@ -1,9 +1,9 @@
 // P21 (21 Dec 2026, docs/quality/filters-p21.md) - lighter big filter buttons + the panel dropping down under its button.
 //  - every big button: its own light natural colour (light: luminance >= 0.78, dark: lighter than the page, never near-black),
 //    text >= 4.5:1, not all the same colour; a small dot beside the label; a line icon
-//  - mouse: resting on a button opens ITS panel right under it; the row and the list below do not move; moving into the panel keeps
-//    it open; leaving closes it; a click keeps it open; a click elsewhere / Esc / Done closes it; keyboard Enter opens it
-//  - touch (iPad-size row): a tap opens, a second tap closes - no hover
+//  - (P22, 22 Dec 2026: Eduardo no longer wants the panel opening on hover) mouse: resting on a button shows a short description card,
+//    nothing opens; a click opens the panel in the page under the rows (as in v7.14); a click on its button / Esc / Done closes it
+//  - touch (iPad-size row): a tap opens, a second tap closes - no hover card
 //  - "Expand all sections" still opens every panel (full width, as before)
 //  - picked options: no tick, no overlay pseudo-element, photo veil neutral (no colour wash); Venomous / Non-venomous replace each other
 //  - phone sheet: each section is a light button of its own colour; zero page errors
@@ -63,44 +63,28 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
     await ctx.close();
   }
 
-  // ---------------- 2. desktop mouse: hover opens the panel right under its button, nothing moves
+  // ---------------- 2. desktop mouse (P22, 22 Dec 2026: hover shows a short description card; ONLY a click opens the panel, in the page
+  //                    under the rows as in v7.14 - the P21 hover drop-down is gone; see tests/filters-hover-p22.js for the card itself)
   {
     const { ctx, p } = await open(b, { w: 1366, h: 900 });
     const rows0 = await rowBoxes(p), g0 = await gridTop(p);
     await p.hover(sum('traits')); await p.waitForTimeout(700);
     let st = await state(p, 'traits');
-    ok(st.open && st.drop, 'hover on Characteristics opens its panel as a drop-down (' + JSON.stringify(st) + ')');
-    const geo = await p.evaluate((sel) => { const d = document.querySelector(sel), s = d.querySelector('summary').getBoundingClientRect(), bd = d.querySelector('.fsec-body').getBoundingClientRect();
-      return { sb: s.bottom, sl: s.left, bt: bd.top, bl: bd.left, bw: bd.width, vis: getComputedStyle(d.querySelector('.fsec-body')).visibility }; }, sec('traits'));
-    ok(geo.bt >= geo.sb && geo.bt - geo.sb <= 14 && Math.abs(geo.bl - geo.sl) <= 3, `its panel starts right under the button (gap ${Math.round(geo.bt - geo.sb)}px, left ${Math.round(geo.bl)} vs button ${Math.round(geo.sl)}, width ${Math.round(geo.bw)})`);
-    ok((await rowBoxes(p)) === rows0, 'no button in the row moved or changed size when the panel opened');
-    ok((await gridTop(p)) === g0, 'the species list below did not jump (grid top ' + g0 + ')');
-    // into the panel: stays open
-    const pb = await p.evaluate((sel) => { const r = document.querySelector(sel + ' .fsec-body').getBoundingClientRect(); return [r.left + r.width / 2, r.top + 60]; }, sec('traits'));
-    await p.mouse.move(pb[0], pb[1], { steps: 6 }); await p.waitForTimeout(800);
-    ok((await state(p, 'traits')).open, 'moving into the panel keeps it open');
-    // away: closes
-    await p.mouse.move(20, 880, { steps: 6 }); await p.waitForTimeout(800);
-    ok(!(await state(p, 'traits')).open, 'leaving the button and panel closes it');
-    ok((await rowBoxes(p)) === rows0 && (await gridTop(p)) === g0, 'after closing, the row and the list are where they were');
-    // hover across: switches panels; the old preview pop-up is gone
-    await p.hover(sum('family')); await p.waitForTimeout(500);
-    await p.hover(sum('location')); await p.waitForTimeout(500);
-    let a = await state(p, 'family'), c = await state(p, 'location');
-    ok(!a.open && c.open && c.drop, 'moving to the next button shows its panel instead (one at a time)');
-    ok(!(await p.evaluate(() => { const e = document.getElementById('sl-fprev'); return e && !e.hidden; })), 'no separate preview pop-up any more');
-    // click pins it
-    await p.click(sum('location')); await p.mouse.move(20, 880, { steps: 5 }); await p.waitForTimeout(800);
-    ok((await state(p, 'location')).open, 'a click on a hover-opened button keeps its panel open');
-    await p.mouse.click(20, 880); await p.waitForTimeout(400);
-    ok(!(await state(p, 'location')).open, 'a click elsewhere closes it');
-    // click opens / second click closes, Esc, Done
+    const cardOn = () => p.evaluate(() => { const e = document.getElementById('sl-fdesc'); return !!(e && e.classList.contains('on')); });
+    ok(!st.open && !st.drop && (await cardOn()), 'hover on Characteristics: a description card, its panel stays closed (' + JSON.stringify(st) + ')');
+    ok((await rowBoxes(p)) === rows0 && (await gridTop(p)) === g0, 'hover: no button and not the list moved');
+    await p.mouse.move(20, 880, { steps: 6 }); await p.waitForTimeout(400);
+    ok(!(await cardOn()), 'leaving the button hides the card');
+    ok(!(await p.evaluate(() => { const e = document.getElementById('sl-fprev'); return e && !e.hidden; })), 'no old preview pop-up');
+    // click opens (in the page, a copy of the button stays in the row) / a click on the copy closes, Esc, Done
     await p.click(sum('venom')); await p.waitForTimeout(400);
-    ok((await state(p, 'venom')).drop, 'a click opens the panel under its button');
-    await p.click(sum('venom')); await p.waitForTimeout(400);
-    ok(!(await state(p, 'venom')).open, 'a second click closes it');
-    await p.click(sum('venom')); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-    ok(!(await state(p, 'venom')).open, 'Esc closes it');
+    st = await state(p, 'venom');
+    const ghost = await p.evaluate(() => document.querySelectorAll('#fsecs > .sl-fghost').length);
+    ok(st.open && !st.drop && ghost === 1, 'a click opens the panel under the rows (no drop-down, one copy of the button in the row)');
+    await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(400);
+    ok(!(await state(p, 'venom')).open, 'a second click (on its button in the row) closes it');
+    await p.click(sum('venom')); await p.waitForTimeout(300); await p.focus('#chip-venom'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    ok(!(await state(p, 'venom')).open, 'Esc inside the panel closes it');
     await p.click(sum('venom')); await p.waitForTimeout(300);
     await p.click(sec('venom') + ' .sl-fd-foot button'); await p.waitForTimeout(300);
     ok(!(await state(p, 'venom')).open, '"Done" at the foot of the panel closes it');
@@ -114,7 +98,7 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
     const nv = await p.evaluate(() => { const c = document.getElementById('chip-nonvenom'), a = getComputedStyle(c, '::after'), t = c.textContent;
       return { tick: /[\u2713\u2714\u2705\u2611\u2612\u2717]/.test(t), after: a.content !== 'none' && a.display !== 'none' && a.content !== '""' ? a.content : '' }; });
     ok(!nv.tick && !nv.after, 'a picked option has no tick and no overlay pseudo-element');
-    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(300);
     // photo option: natural photo when picked, the veil is neutral grey (no colour wash)
     await p.click(sum('family')); await p.waitForTimeout(500);
     await p.click('#type-chips .chip[data-type="Viper"]'); await p.waitForTimeout(900);
@@ -123,16 +107,16 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
       return { f: cs.filter, veil, other: getComputedStyle(document.querySelector('#type-chips .chip[data-type="Boa"]')).filter }; });
     ok(ph.f === 'none' && ph.veil && Math.max(...ph.veil.slice(0, 3)) - Math.min(...ph.veil.slice(0, 3)) <= 8, 'picked photo option = the real photo, neutral veil only (' + ph.f + ', veil ' + ph.veil + ')');
     ok(/grayscale\(0\.[3-6]/.test(ph.other), 'unpicked photo options are muted, not greyed out (' + ph.other + ')');
-    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(300);
     // keyboard
     await p.focus(sum('habitats')); await p.keyboard.press('Enter'); await p.waitForTimeout(400);
-    ok((await state(p, 'habitats')).drop, 'keyboard: Enter on a big button opens its panel under it');
+    ok((await state(p, 'habitats')).open, 'keyboard: Enter on a big button opens its panel');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     ok(!(await state(p, 'habitats')).open && (await p.evaluate(() => document.activeElement && document.activeElement.closest('.fsec') && document.activeElement.closest('.fsec').dataset.sec)) === 'habitats', 'Esc closes it and keeps focus on its button');
     const ring = await p.evaluate(() => { const s = document.activeElement, cs = getComputedStyle(s); return { o: cs.outlineStyle, r: parseFloat(cs.borderTopLeftRadius) }; });
     ok(ring.o === 'solid' && ring.r >= 20, 'keyboard focus ring follows the pill (outline ' + ring.o + ', radius ' + ring.r + 'px)');
     await p.mouse.click(20, 880); await p.waitForTimeout(200);
-    await p.click(sum('repro')); await p.waitForTimeout(300); await p.click(sum('repro')); await p.waitForTimeout(300);
+    await p.click(sum('repro')); await p.waitForTimeout(300); await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(300);
     ok((await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle)) === 'none', 'no ring or extra border after a mouse click');
     // expand all still works (full-width panels, no drop-down)
     await p.click('#sl-fm-all'); await p.waitForTimeout(700);
@@ -143,24 +127,24 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
     await ctx.close();
   }
 
-  // ---------------- 3. touch, iPad landscape row (1366x1024) and iPad portrait-wide row (1024x1366): tap opens, tap closes
+  // ---------------- 3. touch, iPad landscape row (1366x1024) and iPad portrait-wide row (1024x1366): tap opens, tap closes, no hover card
   for (const [w, h] of [[1366, 1024], [1024, 1366]]) {
     const { ctx, p } = await open(b, { w, h, touch: true, mobile: true });
     const sheet = await p.evaluate(() => document.documentElement.classList.contains('sl-fs-mode'));
     if (sheet) { ok(true, `${w}x${h}: uses the Filters sheet (skip row test)`); await ctx.close(); continue; }
-    const rows0 = await rowBoxes(p), g0 = await gridTop(p);
+    const before = await p.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round).join(','); }, sum('habitats'));
     await p.tap(sum('habitats')); await p.waitForTimeout(600);
     const st = await state(p, 'habitats');
-    ok(st.open && st.drop, `${w}x${h} touch: a tap opens Habitats under its button`);
-    const rows1 = await rowBoxes(p), g1 = await gridTop(p);
-    ok(rows1 === rows0 && g1 === g0, `${w}x${h} touch: nothing moved` + (rows1 === rows0 && g1 === g0 ? '' : ` (grid ${g0}->${g1}; ${rows0} -> ${rows1})`));
-    await p.tap(sum('habitats')); await p.waitForTimeout(600);
+    ok(st.open && !st.drop, `${w}x${h} touch: a tap opens Habitats (in the page under the rows)`);
+    const gb = await p.evaluate(() => { const g = document.querySelector('#fsecs > .sl-fghost > summary'); if (!g) return ''; const r = g.getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round).join(','); });
+    ok(gb === before, `${w}x${h} touch: its button keeps its place in the row (${before} -> ${gb})`);
+    ok(await p.evaluate(() => { const e = document.getElementById('sl-fdesc'); return !e || !e.classList.contains('on'); }), `${w}x${h} touch: no hover description card`);
+    ok(/rainforests/.test(await p.evaluate((sel) => (document.querySelector(sel + ' .sl-fdesc-in') || {}).textContent || '', sec('habitats'))), `${w}x${h} touch: the description is the first line of the opened panel`);
+    await p.tap('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(600);
     ok(!(await state(p, 'habitats')).open, `${w}x${h} touch: a second tap closes it`);
     await p.tap(sum('cons')); await p.waitForTimeout(500);
     const vp = await p.evaluate((sel) => { const r = document.querySelector(sel + ' .fsec-body').getBoundingClientRect(); return [r.left, r.right, innerWidth]; }, sec('cons'));
     ok(vp[0] >= 0 && vp[1] <= vp[2], `${w}x${h}: the panel stays on screen (${vp.map(Math.round)})`);
-    await p.touchscreen.tap(12, h - 40); await p.waitForTimeout(500);
-    ok(!(await state(p, 'cons')).open, `${w}x${h} touch: a tap elsewhere closes it`);
     await ctx.close();
   }
 

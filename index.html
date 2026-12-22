@@ -9278,32 +9278,31 @@ html[data-sl-fstyle] .fbar-pill:focus-visible { outline: 2px solid var(--fc-focu
    sage, moss gold, fern, sage grey, leaf, seafoam - one lightness, different hues): a clean tinted fill, a hairline of the same hue,
    a simple line icon and a small dot of its colour beside the label. By day the fills sit just above the page's sage; at night
    they are mid greens LIGHTER than the page (they used to be #17392a, darker than the page). Hover = the hairline deepens and a
-   soft shadow (no brighter cover); open = its panel drops down right under it (the P21 drop-down rules below). Same size and
+   soft shadow (no brighter cover); open = (P22) its panel in the page under the rows, a copy of the button kept selected in the row. Same size and
    weight in every state, no tick, no glow, no extra border. */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) { background: var(--bbg) !important; border: 1px solid var(--bln) !important;
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) { background: var(--bbg) !important; border: 1px solid var(--bln) !important;
   box-shadow: 0 1px 2px rgba(22,60,38,.07) !important; transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
-html[data-sl-theme="dark"][data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) { box-shadow: 0 1px 3px rgba(0,0,0,.18) !important; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary { color: var(--bink) !important; gap: 9px !important; padding: 0 12px 0 14px !important;
+html[data-sl-theme="dark"][data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) { box-shadow: 0 1px 3px rgba(0,0,0,.18) !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary { color: var(--bink) !important; gap: 9px !important; padding: 0 12px 0 14px !important;
   font: 600 14px/1 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; letter-spacing: .005em; }
 @media (hover: hover) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):hover {
   border-color: color-mix(in srgb, var(--bac) 60%, var(--bln)) !important; box-shadow: 0 3px 10px -3px rgba(22,60,38,.22) !important; } }
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:not([open]):not(.sl-fghost):has(> summary > .fsec-n:not([hidden])) { border-color: color-mix(in srgb, var(--bac) 70%, var(--bln)) !important; }
 /* open: the hairline takes the button's own deep colour (the same 1px), the arrow turns; the panel hangs right under it */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(.sl-fd, .sl-fghost) { border-color: var(--bac) !important; box-shadow: 0 3px 10px -3px rgba(22,60,38,.22) !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fghost { border-color: var(--bac) !important; box-shadow: 0 3px 10px -3px rgba(22,60,38,.22) !important; }
 html[data-sl-fstyle] #fsecs > .fsec.sl-fghost > summary { font-weight: 600 !important; }
 /* keyboard focus: a ring in the button's own colour that follows the pill (it was a square light-green box) - never after a mouse click */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary { border-radius: 999px !important; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary { border-radius: 999px !important; }
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary:focus { outline: none !important; }
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary:focus-visible { outline: 2px solid var(--bac) !important; outline-offset: 3px !important; }
 /* the icon (a simple line drawing in the button's deep colour - pastel at night) and the small dot beside the label */
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary::before { width: 18px !important; height: 18px !important; border-radius: 0 !important; box-shadow: none !important;
   background: var(--bac) !important; -webkit-mask: var(--fs-ico) center / contain no-repeat; mask: var(--fs-ico) center / contain no-repeat; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary .fsec-t { display: inline-flex; align-items: center; gap: 7px; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary .fsec-t::before { position: static !important; flex: none; width: 6px !important; height: 6px !important;
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-t { display: inline-flex; align-items: center; gap: 7px; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-t::before { position: static !important; flex: none; width: 6px !important; height: 6px !important;
   margin: 0 !important; border-radius: 50%; background: var(--bac) !important; -webkit-mask: none !important; mask: none !important; opacity: .7; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fd):not(.sl-fghost) > summary .fsec-t::before { display: none; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) > summary .fsec-t::before { display: none; }
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: color-mix(in srgb, var(--bac) 55%, var(--bink)) !important; opacity: .85; transition: transform .2s ease; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > summary .fsec-arrow { transform: rotate(180deg); }
 /* phones / tablets (the Filters sheet): the section's tile takes the same light colour as its button, the icon its deep colour */
 html[data-sl-fstyle] #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 8px; background: var(--bbg) !important; box-shadow: inset 0 0 0 1px var(--bln) !important; }
 html[data-sl-fstyle] #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--bac) !important; }
@@ -9323,42 +9322,48 @@ html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec[open] > summa
 html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec[open] > .fsec-body { background: transparent !important; margin: 0 !important; padding: 12px !important; }
 /* FC18: on the desktop row the "N selected" count is a small badge on the icon's corner - it never widens the button, so picking the
    first filter of a section never pushes the buttons after it sideways (screen readers still hear "N selected") */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary { position: relative; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary .fsec-n:not([hidden]) { position: absolute !important; left: 24px; top: -7px;
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary { position: relative; }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden]) { position: absolute !important; left: 24px; top: -7px;
   min-width: 18px; min-height: 18px !important; height: 18px; padding: 0 5px !important; box-sizing: border-box; justify-content: center; margin: 0 !important;
   font-size: 0 !important; line-height: 0 !important; box-shadow: 0 0 0 1.5px var(--bbg) !important; pointer-events: none; z-index: 1; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fd, .sl-fghost) > summary .fsec-n:not([hidden])::after { content: attr(data-n); font: 700 11px/1 Inter, system-ui, sans-serif; }
-/* P21 drop-down: "When hovering over a major filter button, its corresponding filter panel should appear directly underneath it."
-   When ONE section is open on the button row (a mouse resting on its button, a click or a tap), it keeps its place in the row (no
-   copy, nothing moves) and its panel hangs right under the button, over the list (nothing below jumps). The script sets --fd-x
-   (to keep the panel inside the filter area), --fd-w and --fd-h (it never runs off the bottom of the screen; it scrolls inside).
-   "Expand all sections" (several open) keeps the full-width panels under the row, as before. */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd { order: 0 !important; flex: 0 0 auto !important; position: relative; z-index: 30;
-  border-radius: var(--sl-r-pill, 999px) !important; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > summary { min-height: 40px !important; border-bottom: 0 !important; border-radius: inherit !important; }
-@media (pointer: coarse) { html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > summary { min-height: 44px !important; } } /* (the same touch size as closed) */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > summary .fsec-t { flex: 0 1 auto !important; }
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > .fsec-body { position: absolute; z-index: 1; top: calc(100% + 7px); left: var(--fd-x, -1px);
-  width: var(--fd-w, 760px); max-height: var(--fd-h, 70vh); overflow: auto; overscroll-behavior: contain; box-sizing: border-box; margin: 0 !important;
-  padding: 16px 20px 0 !important; border-radius: 16px; background: var(--fc-pop); border: 1px solid var(--bln);
-  box-shadow: 0 22px 44px -18px rgba(15,40,25,.38), 0 3px 10px rgba(15,40,25,.08); color: var(--fs-ink, inherit); cursor: auto; }
-html[data-sl-theme="dark"][data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > .fsec-body { box-shadow: 0 24px 46px -16px rgba(0,0,0,.6), 0 3px 10px rgba(0,0,0,.25); }
-/* (a short accent line in the button's colour along the panel's top ties the panel to its button) */
-html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > .fsec-body::before { content: ""; display: block; height: 3px; margin: -16px -20px 14px; background: var(--bac); opacity: .55; }
-/* the live count at the foot of the panel (the list itself is under the panel) */
-#fsecs .sl-fd-foot { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px -20px 0; padding: 10px 20px;
-  background: var(--fc-pop); border-top: 1px solid var(--fs-line, #d8dfd2); font: 600 13px/1.3 Inter, system-ui, sans-serif; color: var(--fs-mut, #5a6659); }
+html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost) > summary .fsec-n:not([hidden])::after { content: attr(data-n); font: 700 11px/1 Inter, system-ui, sans-serif; }
+/* P22 (22 Dec 2026, docs/quality/design-p22.md): Eduardo: "I do NOT want the entire filter panel opening on hover. ON HOVER, SHOW A
+   SMALL DESCRIPTION OF WHAT THE CATEGORY CONTAINS." The P21 drop-down (a panel hanging over the list on hover) is gone: a click
+   opens the section's panel in the page under the rows of buttons again (as in v7.14), and a mouse resting on a big button shows
+   a small description card (#sl-fdesc) right under it. The card is fixed-position (no layout shift) and never takes a click
+   (pointer-events: none). The same words are the first line inside the opened panel and the section's subtitle in the phone
+   Filters sheet (touch screens have no hover), and every button points at them with aria-describedby. */
+#sl-fdesc { position: fixed; z-index: 2147483000; left: 0; top: 0; box-sizing: border-box; width: max-content; max-width: min(300px, calc(100vw - 16px));
+  padding: 9px 13px 10px; border-radius: 10px; background: var(--fc-pop, #fbfcf8); color: var(--fc-ink, #1d2a22);
+  border: 1px solid var(--fd-line, #d8dfd2); box-shadow: 0 10px 26px -12px rgba(15,40,25,.34), 0 2px 6px rgba(15,40,25,.07);
+  font: 500 13px/1.42 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; text-align: left;
+  pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(-3px); transition: opacity .14s ease, transform .14s ease, visibility 0s linear .14s; }
+#sl-fdesc.on { opacity: 1; visibility: visible; transform: none; transition: opacity .14s ease, transform .14s ease, visibility 0s; }
+#sl-fdesc.up { transform: translateY(3px); } #sl-fdesc.up.on { transform: none; }
+#sl-fdesc b { display: block; margin: 0 0 2px; font-weight: 650; font-size: 13px; color: var(--fc-ink, #1d2a22); }
+#sl-fdesc span { color: var(--fc-ink-mut, #5a6659); }
+/* (a small pointer towards the button, in the card's own surface and hairline) */
+#sl-fdesc::before { content: ""; position: absolute; top: -6px; left: var(--fd-ax, 24px); width: 10px; height: 10px; margin-left: -5px; background: inherit;
+  border: inherit; border-right: 0; border-bottom: 0; transform: rotate(45deg); border-radius: 2px 0 0 0; }
+#sl-fdesc.up::before { top: auto; bottom: -6px; transform: rotate(225deg); }
+html[data-sl-theme="dark"] #sl-fdesc { box-shadow: 0 12px 28px -12px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.2); }
+@media (prefers-reduced-motion: reduce) { #sl-fdesc, #sl-fdesc.on { transition: none; transform: none; } }
+/* the description as the first line inside an opened panel (desktop row and tablets; the phone sheet shows it as the subtitle) */
+#fsecs .sl-fdesc-in { margin: 0 0 12px; font: 500 13px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fs-mut, #5a6659); max-width: 70ch; }
+html.sl-fs-mode #fsecs .sl-fdesc-in { display: none; }
+/* the live count + Done at the foot of a single opened panel */
+#fsecs .sl-fd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 0; padding: 10px 0 0;
+  border-top: 1px solid var(--fs-line, #d8dfd2); font: 600 13px/1.3 Inter, system-ui, sans-serif; color: var(--fs-mut, #5a6659); }
 #fsecs .sl-fd-foot b { color: var(--fs-ink, #1d2a22); font-weight: 650; }
 #fsecs .sl-fd-foot button { min-height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--bln); background: var(--bbg); color: var(--bink);
   font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; }
 @media (hover: hover) { #fsecs .sl-fd-foot button:hover { border-color: var(--bac); } }
 #fsecs .sl-fd-foot button:focus { outline: none; }
 #fsecs .sl-fd-foot button:focus-visible { outline: 2px solid var(--fc-focus); outline-offset: 2px; }
-html:not(.sl-fs-mode) #fsecs > .fsec:not(.sl-fd) .sl-fd-foot, html.sl-fs-mode #fsecs .sl-fd-foot { display: none; }
+html.sl-fs-mode #fsecs .sl-fd-foot { display: none; }
 @keyframes slFp17In { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost):not(.sl-fd) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
-  html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec.sl-fd > .fsec-body { animation: slFp17In .16s cubic-bezier(.2,.7,.3,1) backwards; }
+  html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) { animation: slFp17In .2s cubic-bezier(.2,.7,.3,1) backwards; }
   html[data-sl-fstyle].sl-fs-mode #fsecs > .fsec[open] > .fsec-body { animation: slFp17In .18s ease-out backwards; }
 }
 /* the management row: small and quiet, above the big buttons */
@@ -9378,8 +9383,9 @@ html[data-sl-fstyle].sl-fs-mode #fsecs > .sl-fmgmt { margin: 0 0 4px -6px; }
 html[data-sl-fstyle].sl-fs-mode #fsecs > .sl-fmgmt :is(#sl-fm-clear, .sl-fm-sep) { display: none; }
 /* phones (the Filters sheet): what each section holds, in one quiet line under its name (there is no hover on a touch screen) */
 html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t { flex: 1 1 0; min-width: 0; }
-html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after { content: attr(data-sub); display: block; margin-top: 2px; overflow: hidden; white-space: nowrap;
-  text-overflow: ellipsis; font: 500 12.5px/1.3 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fs-mut); letter-spacing: 0; }
+/* (P22: the subtitle is the section's short description - the same words as the desktop hover card - on up to two lines) */
+html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after { content: attr(data-sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  margin-top: 2px; overflow: hidden; white-space: normal; font: 500 12.5px/1.3 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fs-mut); letter-spacing: 0; }
 
 </style>
 </head>
@@ -46461,104 +46467,115 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     return out;
   }
 
-  // ---------- P21 (21 Dec 2026, docs/quality/filters-p21.md): the panel drops down right under its button ----------
-  // (replaces the P17/P18 hover preview #sl-fprev: a mouse resting on a big button now opens the real panel under it)
-  //  - ONE open section on the button row = a drop-down: it keeps its place (no copy), its panel hangs under it, over the list
-  //  - mouse (hover-capable, fine pointer): resting on a button ~0.15 s opens its panel; moving into the panel keeps it open; leaving
-  //    both closes it after 0.3 s. A click on the button keeps it open ("pinned") until a second click, Esc, Done or a click elsewhere.
-  //  - touch / pen: a tap opens, a second tap (or a tap elsewhere) closes - no hover. Keyboard: Enter / Space opens, Esc closes.
-  //  - "Expand all sections" or the filter search (several open) = the full-width panels under the row, as before
+  // ---------- P22 (22 Dec 2026, docs/quality/design-p22.md): hover = a small description, click = the panel ----------
+  // Eduardo: "I do NOT want the entire filter panel opening on hover. ON HOVER, SHOW A SMALL DESCRIPTION OF WHAT THE CATEGORY CONTAINS."
+  //  - mouse (hover-capable, fine pointer): resting ~0.25 s on a closed big button shows a small card (#sl-fdesc) right under it
+  //    (above it when there is no room; kept on the screen). It is fixed-position and never takes a click; it goes when the mouse
+  //    leaves, on a click, a scroll or Esc. (P21's drop-down panel on hover is gone.)
+  //  - ONLY a click / tap / Enter opens the panel: in the page under the rows of buttons, as in v7.14 (a copy of the button stays
+  //    selected in the row - sl-ux706 #7), one panel at a time unless "Expand all sections" opened them all
+  //  - touch: no card; the description is the first line inside the opened panel and the subtitle in the phone Filters sheet
+  //  - screen readers: every big button's aria-describedby points at its description
+  var DESC = {"family": "Filter snakes by family, including Viperidae, Elapidae, Colubridae, Pythonidae and more.", "location": "Find snakes by country, region and geographic distribution.", "habitats": "Find snakes by where they live: rainforests, deserts, wetlands, mountains, coasts and more.", "traits": "Explore snakes by color, patterns, scales, horns, rattles and other physical characteristics.", "venom": "Filter by scientifically documented venomous and poisonous characteristics.", "danger": "Filter by risk to people, from generally low risk to medically significant venom.", "repro": "Filter by how snakes have their young: laying eggs or giving birth to live young.", "other": "Filter by how common or well known a snake is, new and extinct species, introduced or invasive snakes, and photos.", "cons": "Filter by IUCN Red List status, from Least Concern to Critically Endangered and Extinct.", "mine": "Show only snakes on your own lists: Following, Want to see, your sightings or species you have not seen yet."};
   var fine = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)");
-  var hovT = 0, outT = 0, foot = null;
-  function hide() { clearTimeout(hovT); hovT = 0; pend = null; } // (only cancels a pending hover-open now)
-  function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
-  function drop() { return fsecs.querySelector(":scope > .fsec.sl-fd"); }
-  function place(d) {
-    var r = d.getBoundingClientRect(), f = fsecs.getBoundingClientRect(), w = Math.min(f.width, 920), room = f.right - r.left, left;
-    if (room >= Math.min(w, 640)) { w = Math.min(w, room); left = r.left; } // (its left edge right under the button's)
-    else left = Math.max(f.left, f.right - w); // (near the right end: as wide as it needs, kept inside the filter area)
-    var bw = d.clientLeft || 0;
-    d.style.setProperty("--fd-x", Math.round(left - r.left - bw) + "px");
-    d.style.setProperty("--fd-w", Math.round(w) + "px");
-    d.style.setProperty("--fd-h", Math.max(300, Math.round(W.innerHeight - r.bottom - 20)) + "px");
+  var hovT = 0, pend = null, card = null, cur = null, lastTouch = 0, foot = null;
+  function descOf(d) { return DESC[d.dataset.sec] || ""; }
+  function inPanel() {
+    secs().forEach(function (d) {
+      var t = descOf(d), body = d.querySelector(":scope > .fsec-body"), sm = d.querySelector(":scope > summary"); if (!t || !body || !sm) return;
+      var id = "sl-fdesc-" + d.dataset.sec, p = D.getElementById(id);
+      if (!p) { p = D.createElement("p"); p.id = id; p.className = "sl-fdesc-in"; p.textContent = t; }
+      if (body.firstElementChild !== p) body.insertBefore(p, body.firstChild);
+      var by = (sm.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+      if (by.indexOf(id) < 0) { by.push(id); sm.setAttribute("aria-describedby", by.join(" ")); }
+    });
   }
+  function hide() {
+    clearTimeout(hovT); hovT = 0; pend = null; cur = null;
+    if (card && card.classList.contains("on")) card.classList.remove("on");
+  }
+  function show(d) {
+    var t = descOf(d); if (!t || d.open || sheet()) return;
+    if (!card) { card = D.createElement("div"); card.id = "sl-fdesc"; card.setAttribute("aria-hidden", "true"); D.body.appendChild(card); }
+    var nm = d.querySelector(":scope > summary .fsec-t"), title = nm ? nm.firstChild && nm.firstChild.nodeType === 3 ? nm.firstChild.nodeValue.trim() : nm.textContent.trim() : "";
+    card.innerHTML = ""; var b = D.createElement("b"); b.textContent = title; var sp = D.createElement("span"); sp.textContent = t; card.appendChild(b); card.appendChild(sp);
+    var ln = getComputedStyle(d).getPropertyValue("--bln").trim(); card.style.setProperty("--fd-line", ln || "");
+    var r = d.getBoundingClientRect(), vw = D.documentElement.clientWidth, vh = W.innerHeight;
+    card.classList.remove("up"); card.style.left = "0px"; card.style.top = "0px";
+    var cw = card.offsetWidth, ch = card.offsetHeight, gap = 9;
+    var x = Math.max(8, Math.min(r.left, vw - cw - 8)), y = r.bottom + gap, up = y + ch > vh - 8 && r.top - gap - ch >= 8;
+    if (up) { y = r.top - gap - ch; card.classList.add("up"); }
+    card.style.left = Math.round(x) + "px"; card.style.top = Math.round(y) + "px";
+    card.style.setProperty("--fd-ax", Math.round(Math.max(14, Math.min(cw - 14, r.left + Math.min(26, r.width / 2) - x))) + "px");
+    cur = d; card.offsetWidth; card.classList.add("on");
+  }
+  function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
+  // only a REAL pointer movement arms it (P18 lesson: Chrome re-sends the mouse position when the layout moves under a still mouse)
+  var lx = null, ly = null;
+  D.addEventListener("touchstart", function () { lastTouch = Date.now(); hide(); }, { passive: true, capture: true });
+  D.addEventListener("mousemove", function (e) {
+    var moved = e.clientX !== lx || e.clientY !== ly; lx = e.clientX; ly = e.clientY;
+    if (!moved || !fine || !fine.matches || sheet() || Date.now() - lastTouch < 900) return;
+    var d = target(e);
+    if (!d || d.classList.contains("sl-fghost") || d.open) { if (cur || pend) hide(); return; }
+    if (d === cur || d === pend) return;
+    var quick = !!(card && card.classList.contains("on"));
+    clearTimeout(hovT); pend = d;
+    hovT = setTimeout(function () { hovT = 0; pend = null; if (d.matches(":hover") && !d.open && !sheet()) show(d); }, quick ? 80 : 250);
+  }, { passive: true });
+  fsecs.addEventListener("mouseout", function (e) {
+    var d = target(e); if (!d || (e.relatedTarget && d.contains(e.relatedTarget))) return;
+    if (d === cur || d === pend) hide();
+  });
+  // keyboard: the same card while a big button has the keyboard focus (never after a mouse click)
+  fsecs.addEventListener("focusin", function (e) {
+    var d = target(e); if (!d || d.classList.contains("sl-fghost") || sheet()) return;
+    var s = d.querySelector(":scope > summary"); if (!s || !s.matches(":focus-visible")) return;
+    clearTimeout(hovT); hovT = setTimeout(function () { if (s.matches(":focus") && !d.open) show(d); }, 250);
+  });
+  fsecs.addEventListener("focusout", function (e) { var d = target(e); if (d && (d === cur || d === pend)) hide(); });
+  D.addEventListener("pointerdown", hide, true);
+  D.addEventListener("keydown", function (e) { if (e.key === "Escape" && (cur || pend)) hide(); }, true);
+  // Esc inside an opened panel (or on its button) closes that panel and puts the focus back on its button
+  fsecs.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || sheet()) return;
+    var d = e.target.closest && e.target.closest("#fsecs > .fsec:not(.sl-fghost)"); if (!d || !d.open) return;
+    var open = secs().filter(function (o) { return o.open; }); if (open.length !== 1) return;
+    e.preventDefault(); d.open = false; ghostSync();
+    var s = d.querySelector(":scope > summary"); try { s.focus({ preventScroll: true }); } catch (x) {}
+  });
+  W.addEventListener("scroll", function () { if (cur || pend) hide(); }, { passive: true, capture: true });
+  W.addEventListener("resize", hide); W.addEventListener("blur", hide);
+
+  // the live count + Done at the foot of a single opened panel (Done closes it)
+  function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
   function count() {
     if (!foot) return;
     var rc = D.getElementById("result-count"), m = rc && /^([\d,]+)/.exec(rc.textContent.trim());
     var b = foot.querySelector("b"), t = m ? m[1] + " species" : "";
     if (b.textContent !== t) b.textContent = t;
   }
-  function footer(d) {
+  function syncFoot() {
+    var open = secs().filter(function (o) { return o.open; });
+    if (open.length !== 1 || sheet()) { if (foot && foot.parentNode) foot.remove(); return; }
     if (!foot) {
       foot = D.createElement("div"); foot.className = "sl-fd-foot";
       foot.innerHTML = '<span><b></b> shown</span><button type="button">Done</button>';
-      foot.querySelector("button").addEventListener("click", function () { var o = drop(); if (o) close(o, true); });
+      foot.querySelector("button").addEventListener("click", function () {
+        var o = foot.closest(".fsec"); if (!o) return; o.open = false; ghostSync();
+        var s = o.querySelector(":scope > summary"); try { s.focus({ preventScroll: true }); } catch (x) {}
+      });
       var rc = D.getElementById("result-count"); if (rc && W.MutationObserver) new MutationObserver(count).observe(rc, { childList: true, characterData: true, subtree: true });
     }
-    var body = d.querySelector(":scope > .fsec-body"); if (body && foot.parentNode !== body) body.appendChild(foot);
+    var body = open[0].querySelector(":scope > .fsec-body"); if (body && foot.parentNode !== body) body.appendChild(foot);
     count();
   }
-  // which section (if any) is the drop-down: exactly one open, on the button row (not the phone sheet)
-  function syncDrop() {
-    var open = secs().filter(function (o) { return o.open; }), one = !sheet() && open.length === 1 ? open[0] : null;
-    secs().forEach(function (o) { if (o !== one && o.classList.contains("sl-fd")) { o.classList.remove("sl-fd"); o.__hov = false; } });
-    fsecs.classList.toggle("sl-fdrop", !!one);
-    if (one) { one.classList.add("sl-fd"); place(one); footer(one); }
-  }
-  W.SL_FDROP_SYNC = syncDrop;
-  function close(d, focus) {
-    clearTimeout(outT); outT = 0; d.__hov = false; d.open = false; syncDrop(); ghostSync();
-    if (focus) { var s = d.querySelector(":scope > summary"); try { s.focus({ preventScroll: true }); } catch (x) {} }
-  }
-  function openOne(d, hov) {
-    secs().forEach(function (o) { if (o !== d && o.open) { o.open = false; o.__hov = false; } });
-    d.__hov = !!hov; d.open = true; syncDrop(); ghostSync();
-  }
-  function target(e) { var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); return s ? s.parentNode : null; }
-  fsecs.addEventListener("toggle", function () { syncDrop(); }, true);
-  // mouse: hover-intent open, and close a hover-opened panel once the mouse has left both the button and its panel.
-  // Only a REAL pointer movement arms it (P18 lesson: Chrome re-sends the mouse position when the layout moves under a still mouse -
-  // e.g. after "Clear all filters" - which must never open a panel by itself)
-  var lx = null, ly = null, pend = null;
-  D.addEventListener("mousemove", function (e) {
-    var moved = e.clientX !== lx || e.clientY !== ly; lx = e.clientX; ly = e.clientY;
-    if (!moved || !fine || !fine.matches || sheet()) return;
-    var cur = drop(); if (cur && cur.contains(e.target)) { clearTimeout(outT); outT = 0; }
-    var d = target(e); if (!d || d === pend || d.classList.contains("sl-fghost") || d.open) return;
-    var open = secs().filter(function (o) { return o.open; });
-    if (open.length > 1 || (open.length === 1 && !open[0].__hov)) return; // (all expanded, or a clicked one stays until clicked away)
-    clearTimeout(hovT); pend = d;
-    hovT = setTimeout(function () { hovT = 0; pend = null; if (d.matches(":hover") && !d.open && !sheet()) openOne(d, true); }, open.length ? 90 : 150);
-  }, { passive: true });
-  fsecs.addEventListener("mouseout", function (e) {
-    var s = target(e); if (s && !s.open && !(e.relatedTarget && s.contains(e.relatedTarget))) { hide(); pend = null; }
-    var d = drop(); if (!d || !d.__hov) return;
-    if (e.relatedTarget && d.contains(e.relatedTarget)) return;
-    clearTimeout(outT);
-    outT = setTimeout(function () {
-      outT = 0; if (!d.__hov || !d.open || d.matches(":hover")) return;
-      var a = D.activeElement; if (a && d.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return; // (typing in its search box)
-      close(d, false);
-    }, 300);
-  });
-  // a click / tap anywhere else closes the drop-down (it lies over the list)
-  D.addEventListener("pointerdown", function (e) {
-    var d = drop(); if (!d || d.contains(e.target)) return;
-    if (e.target.closest && e.target.closest("#fsecs > .fsec > summary")) return; // (another big button: its click handles it)
-    if (e.target.closest && e.target.closest("[role=dialog], [aria-modal=true], #sl-fsheet")) return;
-    close(d, false);
-  }, true);
-  D.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var d = drop(); if (d) close(d, d.contains(D.activeElement)); });
-  // keyboard: when focus leaves an open drop-down for another control, it closes (it would cover the buttons under it)
-  fsecs.addEventListener("focusout", function (e) {
-    var d = drop(); if (!d || !e.relatedTarget || d.contains(e.relatedTarget) || !d.contains(e.target)) return;
-    if (d.matches(":hover")) return;
-    close(d, false);
-  });
-  W.addEventListener("resize", function () { syncDrop(); });
-  W.addEventListener("scroll", function () { var d = drop(); if (d) d.style.setProperty("--fd-h", Math.max(300, Math.round(W.innerHeight - d.getBoundingClientRect().bottom - 20)) + "px"); }, { passive: true });
+  W.SL_FDROP_SYNC = syncFoot; // (kept name: older code may call it)
+  fsecs.addEventListener("toggle", function () { hide(); syncFoot(); }, true);
+  inPanel();
 
   // ---------- a click on a big button: one panel at a time, and the row never moves ----------
+  // (the panel opens and the copy of its button appears in the same moment; closing takes the copy away in the same moment too)
   fsecs.addEventListener("click", function (e) {
     var s = e.target.closest && e.target.closest("#fsecs > .fsec > summary"); if (!s) return;
     var d = s.parentNode; hide();
@@ -46566,16 +46583,15 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     if (d.classList.contains("sl-fghost")) {
       var real = d.__slOf; if (!real) return;
       e.preventDefault(); e.stopPropagation();
-      real.open = false; syncDrop(); ghostSync();
+      real.open = false; ghostSync();
       var rs = real.querySelector(":scope > summary"); try { (rs || real).focus({ preventScroll: true }); } catch (x) {}
       return;
     }
     e.preventDefault();
-    if (d.open && d.__hov) { d.__hov = false; clearTimeout(outT); outT = 0; return; } // P21: the mouse opened it - a click keeps it open
-    if (d.open) { close(d, false); return; }
+    if (d.open) { d.open = false; ghostSync(); return; }
     var open = secs().filter(function (o) { return o.open; });
-    if (open.length === 1) { open[0].open = false; open[0].__hov = false; } // (several open = "Expand all sections" or the filter search: leave them)
-    d.__hov = false; d.open = true; syncDrop(); ghostSync();
+    if (open.length === 1) open[0].open = false; // (several open = "Expand all sections" or the filter search: leave them)
+    d.open = true; ghostSync();
   }, true);
 
   // ---------- the management row ----------
@@ -46598,7 +46614,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     hide();
     var s = secs(), every = s.every(function (d) { return d.open; }), y = bAll.getBoundingClientRect().top;
     s.forEach(function (d) { if (d.open === every) d.open = !every; });
-    syncDrop(); ghostSync();
+    ghostSync();
     // the button keeps its place on the screen (closing everything above it would otherwise move the page)
     requestAnimationFrame(function () { var dy = bAll.getBoundingClientRect().top - y; if (Math.abs(dy) > 1 && !fsecs.closest("#sl-fsheet")) W.scrollBy(0, dy); paintAll(); });
     paintAll();
@@ -46623,12 +46639,13 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     }).observe(bar, { attributes: true, attributeFilter: ["class"], childList: true, subtree: true });
   })();
 
-  // ---------- phones: one line under each section name ----------
+  // ---------- phones: one line under each section name (P22: the same short description as the hover card) ----------
   function subs() {
+    inPanel();
     secs().forEach(function (d) {
       var t = d.querySelector(":scope > summary .fsec-t"); if (!t) return;
-      var it = items(d).slice(0, 4).map(function (x) { return x.t; });
-      var v = it.length ? it.join(", ") + "\u2026" : "";
+      var v = descOf(d);
+      if (!v) { var it = items(d).slice(0, 4).map(function (x) { return x.t; }); v = it.length ? it.join(", ") + "\u2026" : ""; }
       if (v && t.getAttribute("data-sub") !== v) t.setAttribute("data-sub", v);
     });
   }

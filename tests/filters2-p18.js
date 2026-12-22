@@ -38,14 +38,16 @@ const colours = (p) => p.evaluate((SECS) => {
 // chroma (max - min of r,g,b): how colourful a fill is, fair for light AND dark colours (the P17 night tile #d0e47f was 0.40, its day tile #5a6c12 0.35)
 const sat = ([r, g, b]) => Math.max(r, g, b) - Math.min(r, g, b);
 const f2 = (v) => v.toFixed(2);
-// P21: hovering a big button opens its real panel right under it (the preview pop-up #sl-fprev is gone)
+// P22 (22 Dec 2026): hovering a big button shows a small description card under it (#sl-fdesc); its panel opens only on a click
 async function hoverPreview(p, sec) {
   const bb = await (await p.$(sum(sec))).boundingBox();
   await p.mouse.move(bb.x + 40, bb.y + bb.height / 2 - 3); await p.mouse.move(bb.x + 44, bb.y + bb.height / 2); await p.waitForTimeout(800);
-  return p.evaluate((sec) => { const d = document.querySelector(`#fsecs > .fsec[data-sec="${sec}"]`); if (!d.open || !d.classList.contains('sl-fd')) return null; const e = d.querySelector('.fsec-body');
-    return { t: e.textContent, n: e.querySelectorAll('.chip').length, w: e.getBoundingClientRect().width, r: e.getBoundingClientRect().right }; }, sec);
+  return p.evaluate(() => { const e = document.getElementById('sl-fdesc'); if (!e || !e.classList.contains('on')) return null;
+    return { t: e.textContent, open: document.querySelectorAll('#fsecs > .fsec[open]').length, w: e.getBoundingClientRect().width, r: e.getBoundingClientRect().right }; });
 }
-const openNow = (p) => p.evaluate(() => { const d = document.querySelector('#fsecs > .fsec[open]'); return d ? d.dataset.sec : ''; });
+// which button's description card is showing ('' = none) - P22: the hover card, not an opened panel
+const openNow = (p) => p.evaluate(() => { const e = document.getElementById('sl-fdesc'); if (!e || !e.classList.contains('on')) return ''; const t = e.querySelector('b').textContent;
+  const d = [...document.querySelectorAll('#fsecs > .fsec:not(.sl-fghost)')].find((x) => x.querySelector('.fsec-t').textContent.trim().startsWith(t)); return d ? d.dataset.sec : '?'; });
 (async () => {
   const b = await chromium.launch();
   for (const dark of [false, true]) {
@@ -61,28 +63,28 @@ const openNow = (p) => p.evaluate(() => { const d = document.querySelector('#fse
     const fam = c.find((x) => x.s === 'family');
     ok(!(fam.btn[1] > 0.75 && fam.btn[0] > 0.6 && fam.btn[2] < 0.55), M + ': Snake family is not yellow-green (rgb ' + fam.btn.map((v) => Math.round(v * 255)).join(',') + ')');
     ok(new Set(c.map((x) => x.btn.join())).size === 10, M + ': ten coordinated colours, not all the same - P21');
-    // open = the panel drops down under the button; the button keeps its size, no tick
+    // open = (P22) the panel opens in the page under the rows, a copy of the button stays in the row: same size, no tick
     const w0 = await p.evaluate(() => [...document.querySelectorAll('#fsecs > .fsec:not([open]) > summary')].map((s) => Math.round(s.getBoundingClientRect().width * 10) / 10));
     await p.click(sum('habitats')); await p.waitForTimeout(700); await p.mouse.move(5, 5); await p.waitForTimeout(500);
-    const g = await p.evaluate(() => { const gh = document.querySelector('#fsecs > .fsec.sl-fd'); const s = gh.querySelector('summary'); return { w: s.getBoundingClientRect().width, txt: s.textContent }; });
+    const g = await p.evaluate(() => { const gh = document.querySelector('#fsecs > .sl-fghost'); const s = gh.querySelector('summary'); return { w: s.getBoundingClientRect().width, txt: s.textContent }; });
     ok(Math.abs(g.w - w0[2]) <= 0.5, M + ': the open button keeps its size (' + g.w + ' vs ' + w0[2] + ')');
     ok(!/[\u2713\u2714\u2705\u2611]/.test(g.txt), M + ': no tick on the open button');
-    await p.click(sum('habitats')); await p.waitForTimeout(600);
+    await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(600);
     if (!dark) {
-      // hovering opens the REAL panel of every section, with its real contents
-      const want = { family: [/Boa/, /Colubrid/, /Elapid/, /Python/, /Viper/], location: [/Asia/, /Africa/], habitats: [/Rainforests/, /Deserts/], traits: [/Black/, /Striped/],
-        venom: [/Venomous/, /Non-venomous/], danger: [/Generally low risk/, /Medically significant venom/], repro: [/Lays eggs/, /live young/], other: [/Often recorded/, /New species/],
-        cons: [/Least Concern/, /Critically Endangered/], mine: [/Want to see/, /My sightings/] };
+      // P22: hovering shows each section's short description (what it contains); no panel opens
+      const want = { family: [/Viperidae/, /Elapidae/, /Colubridae/, /Pythonidae/], location: [/country/, /region/], habitats: [/rainforests/, /deserts/], traits: [/color/, /patterns/],
+        venom: [/venomous/, /poisonous/], danger: [/low risk/, /medically significant venom/], repro: [/laying eggs/, /live young/], other: [/common/, /new and extinct/],
+        cons: [/Least Concern/, /Critically Endangered/], mine: [/Want to see/, /sightings/] };
       for (const s of SECS) {
         await p.mouse.move(5, 5); await p.waitForTimeout(500);
         const pv = await hoverPreview(p, s);
         const miss = pv ? want[s].filter((re) => !re.test(pv.t)) : want[s];
-        ok(pv && pv.n >= 2 && !miss.length && pv.r <= 1366, 'hover ' + s + ': its panel opens under it (' + (pv ? pv.n + ' options' : 'NOT SHOWN') + ')' + (miss.length ? ' MISSING ' + miss.join(' ') : ''));
+        ok(pv && pv.open === 0 && !miss.length && pv.r <= 1366 && pv.w <= 300, 'hover ' + s + ': a short description under it, no panel opens (' + (pv ? Math.round(pv.w) + 'px wide' : 'NOT SHOWN') + ')' + (miss.length ? ' MISSING ' + miss.join(' ') : ''));
       }
       await p.mouse.move(5, 5); await p.waitForTimeout(600);
-      // keyboard focus alone opens nothing (Enter does - tests/filters-p21.js)
+      // keyboard focus alone opens no panel (Enter does - tests/filters-hover-p22.js)
       await p.focus(sum('family')); await p.keyboard.press('Tab'); await p.waitForTimeout(800);
-      ok((await openNow(p)) === '', 'keyboard: Tab onto a big button does not open anything by itself');
+      ok((await p.evaluate(() => document.querySelectorAll('#fsecs > .fsec[open]').length)) === 0, 'keyboard: Tab onto a big button does not open its panel by itself');
       await p.evaluate(() => document.activeElement.blur());
       // still mouse + moving layout: nothing opens. Turn a filter on, put the mouse where Location sits once the filter is cleared
       const L0 = await (await p.$(sum('location'))).boundingBox();
@@ -98,7 +100,8 @@ const openNow = (p) => p.evaluate(() => { const d = document.querySelector('#fse
       const L2 = await (await p.$(sum('location'))).boundingBox();
       const after = await p.evaluate((pt) => { const e = document.elementFromPoint(pt.x, pt.y); const s = e && e.closest('#fsecs > .fsec > summary'); const d = document.querySelector('#fsecs > .fsec[open]'); return { sec: s ? s.parentNode.dataset.sec : '', open: d ? d.dataset.sec : '' }; }, pt);
       console.log('  (layout: Location y ' + L0.y + ' -> ' + L1.y + ' with a filter on -> ' + L2.y + ' after Clear all; under the still mouse before: ' + under + ', after: ' + after.sec + ')');
-      ok(after.open === '' || under === after.open, 'Clear all with a still mouse: no panel opens for the button that moved under it (' + JSON.stringify(after) + ')');
+      const card2 = await openNow(p);
+      ok(after.open === '' && (card2 === '' || card2 === under), 'Clear all with a still mouse: no panel and no description card appear for the button that moved under it (' + JSON.stringify(after) + ', card ' + JSON.stringify(card2) + ')');
       await p.mouse.move(pt.x + 4, pt.y + 1); await p.waitForTimeout(900);
       const again = await openNow(p);
       ok(after.sec !== 'location' || again === 'location', '...and a real movement then opens it (' + again + ')');
@@ -111,12 +114,12 @@ const openNow = (p) => p.evaluate(() => { const d = document.querySelector('#fse
   await p.evaluate(() => document.getElementById('grid').scrollIntoView()); await p.waitForTimeout(300);
   await p.tap('#sl-fbtn'); await p.waitForTimeout(1500);
   const subs = await p.evaluate((SECS) => SECS.map((s) => (document.querySelector(`#fsecs > .fsec[data-sec="${s}"] .fsec-t`).getAttribute('data-sub') || '')), SECS);
-  ok(/Colubridae/.test(subs[0]) && /Asia/.test(subs[1]) && subs.every((x) => x.length > 3), 'phone sheet: each section says what is inside (' + subs.slice(0, 3).join(' | ') + ')');
+  ok(/Colubridae/.test(subs[0]) && /country/.test(subs[1]) && subs.every((x) => x.length > 3), 'phone sheet: each section says what is inside - P22: its short description (' + subs.slice(0, 3).join(' | ') + ')');
   const ph = await colours(p);
   ok(Math.max(...ph.map((x) => sat(x.tile))) <= 0.16, 'phone sheet: soft icon tiles (max chroma ' + f2(Math.max(...ph.map((x) => sat(x.tile)))) + ')');
   ok(new Set(ph.map((x) => x.btn.join())).size === 10 && Math.max(...ph.map((x) => sat(x.btn))) <= 0.14, 'phone sheet: each section a light button of its own colour (P21)');
   await p.tap(sum('family')); await p.waitForTimeout(800);
-  ok(await p.evaluate(() => { const e = document.getElementById('sl-fprev'); return !e || e.hidden; }), 'phone: no preview on a touch screen');
+  ok(await p.evaluate(() => { const e = document.getElementById('sl-fdesc'); return !e || !e.classList.contains('on'); }), 'phone: no description card on a touch screen');
   ok(p.errs.length === 0, 'phone: no page errors ' + p.errs.join(' | '));
   await ctx.close(); await b.close();
   console.log('\n' + passes + ' passed, ' + fails + ' failed');
