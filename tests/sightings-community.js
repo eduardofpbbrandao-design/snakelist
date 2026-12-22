@@ -87,7 +87,11 @@ async function toSightings(p) {
   await p.waitForTimeout(300);
 }
 async function section(p, id, wait) {
-  await p.click('#sj-tab-' + id);
+  // p22 (22 Dec): Community Sightings opens on real iNaturalist observations; the members' part is its "SnakeList members"
+  // switch, and Species Discovered is reached from there (no longer a section of its own)
+  if (id === 'discovered') await p.evaluate(() => window.SL_SJ.show('discovered', { push: true }));
+  else await p.click('#sj-tab-' + id);
+  if (id === 'community') { await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 15000 }); if (await p.getAttribute('#sj-root [data-ix="src"][data-v="sl"]', 'aria-pressed') !== 'true') await p.click('#sj-root [data-ix="src"][data-v="sl"]'); }
   if (wait) await p.waitForFunction((w) => !!document.querySelector(w), wait, { timeout: 15000 });
   await p.waitForTimeout(250);
 }

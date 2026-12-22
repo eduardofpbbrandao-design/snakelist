@@ -754,7 +754,7 @@ html[data-sl-theme="dark"] #sj-nav button[aria-selected="true"] svg { color: #b9
 @media (prefers-reduced-motion: reduce) { #sj-nav button { transition: none; } }
 @media (max-width: 560px) {
   #sj-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 2px; }
-  #sj-nav button { flex-direction: column; justify-content: center; gap: 3px; padding: 7px 2px; font-size: 12px; line-height: 1.2; white-space: nowrap; text-align: center; }
+  #sj-nav button { flex-direction: column; justify-content: center; gap: 3px; padding: 7px 2px; font-size: 12px; line-height: 1.15; white-space: normal; text-align: center; }
   #sj-nav .sj-nl { display: none; } #sj-nav .sj-ns { display: inline; }
   #sj-nav .sj-nav-n { position: absolute; margin: -4px 0 0 30px; }
   #sj-nav button { position: relative; }

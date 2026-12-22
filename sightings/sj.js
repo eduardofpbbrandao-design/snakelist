@@ -1088,7 +1088,9 @@
     // version - an older cache could hold photos that are not CC0 / CC BY)
     try { var c = JSON.parse(sessionStorage.getItem("sl-sj-inat2") || "null"); if (c && c.t > now() - 30 * 60e3 && !force) { INATS = c.l; return Promise.resolve(INATS); } } catch (e) {}
     inatState = "loading"; inatErr = "";
-    var url = INAT + "observations?taxon_id=" + SNAKES + "&geo=true&verifiable=true&order_by=observed_on&order=desc&per_page=120";
+    // p22: the same search through iNaturalist's API v2 with only the fields used here - about 120 KB instead of ~7 MB
+    var url = "https://api.inaturalist.org/v2/observations?taxon_id=" + SNAKES + "&geo=true&verifiable=true&order_by=observed_on&order=desc&per_page=120" +
+      "&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,license_code,taxon.name,taxon.preferred_common_name,user.login,user.name,photos.url,photos.license_code,photos.attribution";
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw new Error("iNaturalist answered " + r.status); return r.json(); }).then(function (d) {
       INATS = (d.results || []).map(inatObs).filter(Boolean); inatState = "ok";
       try { sessionStorage.setItem("sl-sj-inat2", JSON.stringify({ t: now(), l: INATS })); } catch (e) {}

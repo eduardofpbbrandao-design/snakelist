@@ -198,20 +198,26 @@
   function filterBar(view) {
     var famOpt = '<option value="">All snake families</option>' + FAMS.map(function (f) { return '<option value="' + f[0] + '"' + (+F.fam === f[0] ? " selected" : "") + ">" + esc(f[2] + " (" + f[1] + ")") + "</option>"; }).join("");
     var g = function (v, l) { return '<button type="button" data-ix="grade" data-v="' + v + '" aria-pressed="' + (F.grade === v) + '">' + l + "</button>"; };
-    return '<div class="sji-filters" role="search" aria-label="Filter the observations">' +
+    // phones: the filters fold under one "Filters" row (open by itself on wider screens), so the observations come first
+    var n = (F.place ? 1 : 0) + (F.taxon || F.fam ? 1 : 0) + (view !== "feed" && F.grade !== "any" ? 1 : 0) + (view === "community" && F.all ? 1 : 0);
+    var open = W.innerWidth > 700 || fdOpen;
+    return '<details class="sji-fd"' + (open ? " open" : "") + '><summary class="sji-fsum">' + I.search + "<span>Filters" + (n ? ' <b class="sji-fn">' + n + "</b>" : "") + "</span>" +
+      (n ? '<small>' + esc(filterWords().trim()) + "</small>" : "<small>Place, snake, family, ID</small>") + "</summary>" +
+      '<div class="sji-filters" role="search" aria-label="Filter the observations">' +
       acBox("place", "Country, state or region", F.place ? F.place.name : "") +
       acBox("taxon", "Species, genus or family", F.taxon ? (F.taxon.common ? F.taxon.common + " (" + F.taxon.name + ")" : F.taxon.name) : "") +
       '<label class="sji-sel"><span class="sr-only">Family</span><select data-ix="fam" aria-label="Family"' + (F.taxon ? " disabled" : "") + ">" + famOpt + "</select></label>" +
       (view === "feed" ? "" : '<div class="sji-seg" role="group" aria-label="Identification">' + g("any", "Any ID") + g("research", "Research Grade") + g("needs_id", "Needs ID") + "</div>") +
       (view === "community" ? '<label class="sji-check"><input type="checkbox" data-ix="all"' + (F.all ? " checked" : "") + '><span>Include observations whose photo can\'t be shown</span></label>' : "") +
-      "</div>";
+      "</div></details>";
   }
   function acBox(kind, ph, val) {
     return '<div class="sji-ac" data-ac="' + kind + '">' + I.search + '<input type="search" autocomplete="off" spellcheck="false" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '" value="' + esc(val) + '" data-acin="' + kind + '"' + (val ? ' class="on"' : "") + ">" +
       (val ? '<button type="button" class="sji-ac-x" data-ix="clear-' + kind + '" aria-label="Clear ' + (kind === "place" ? "the place" : "the snake") + '">' + I.x + "</button>" : "") +
       '<ul class="sji-ac-list" role="listbox" hidden></ul></div>';
   }
-  var acT = 0;
+  var acT = 0, fdOpen = false;
+  D.addEventListener("toggle", function (e) { if (e.target && e.target.classList && e.target.classList.contains("sji-fd") && W.innerWidth <= 700) fdOpen = e.target.open; }, true);
   function acInput(inp) {
     var kind = inp.getAttribute("data-acin"), box = inp.parentNode, ul = box.querySelector(".sji-ac-list"), q = inp.value.trim();
     clearTimeout(acT);
@@ -269,9 +275,9 @@
   // ------------------------------------------------------------------ Community Sightings
   var CL = { key: "", list: [], total: 0, state: "", err: null, more: false };
   function renderCommunity() {
-    var h = '<div class="sj-wrap sji">' + head("Community Sightings", "Real snake encounters from around the world, newest first - public observations from iNaturalist and, once it opens, sightings SnakeList members choose to share.") +
-      '<div class="sji-src" role="group" aria-label="Source"><button type="button" data-ix="src" data-v="inat" aria-pressed="' + (src === "inat") + '"><span class="sji-badge in">iNaturalist</span>Public observations</button>' +
-      '<button type="button" data-ix="src" data-v="sl" aria-pressed="' + (src === "sl") + '"><span class="sji-badge sl">SnakeList Member</span>Members\' sightings</button></div>';
+    var h = '<div class="sj-wrap sji">' + head("Community Sightings", "Real snake encounters from around the world, newest first: public observations from iNaturalist, and soon sightings SnakeList members choose to share.") +
+      '<div class="sji-src" role="group" aria-label="Source"><button type="button" data-ix="src" data-v="inat" aria-pressed="' + (src === "inat") + '"><i class="sji-sd in"></i>iNaturalist<span class="sji-lw"> observations</span></button>' +
+      '<button type="button" data-ix="src" data-v="sl" aria-pressed="' + (src === "sl") + '"><i class="sji-sd sl"></i>SnakeList members</button></div>';
     if (src === "sl") {
       root.innerHTML = h + '<p class="sji-disc"><button type="button" class="sj-btn sj-sm" data-ix="disc">Species discovered by members</button></p><div class="sji-members" id="sji-members"></div></div>';
       var box = D.getElementById("sji-members");
@@ -375,7 +381,7 @@
     W.SL_SJ.mapShow(box, mapPts, function (L) { openPop(L); }).then(function (m) {
       EM.map = m;
       var f = EM.pending; EM.pending = null;
-      if (f) { m.centre(f.lat, f.lng, 8); setTimeout(function () { highlight(f.id, true); }, 400); }
+      if (f) { flyBox([f.lng - 2.5, f.lng + 2.5, f.lat - 1.8, f.lat + 1.8]); setTimeout(function () { highlight(f.id, true); }, 400); }
       else if (F.place && F.place.bb) flyBox(F.place.bb);
       setTimeout(function () { mapLoad(); }, 350);
     }, function () { box.innerHTML = stateBox("err", "The map isn't available here.", ""); });
@@ -460,10 +466,10 @@
   // ------------------------------------------------------------------ Wild Feed
   var FD = { mode: "discover", key: "", list: [], state: "", err: null, page: 1, more: true, pick: false };
   FD.pick = lsGet("sl-sji-pick") === "1";
-  var MODES = [["discover", "Discover"], ["recent", "Recent Observations"], ["featured", "Featured Photography"], ["picked", "Picked for You"]];
+  var MODES = [["discover", "Discover", "Discover"], ["recent", "Recent Observations", "Recent"], ["featured", "Featured Photography", "Featured"], ["picked", "Picked for You", "For You"]];
   function renderFeed() {
     var h = '<div class="sj-wrap sji sji-feedv">' + head("Wild Feed", "Beautiful, openly licensed photos of wild snakes from iNaturalist, one at a time. Scroll down for the next one.") +
-      '<div class="sji-modes" role="group" aria-label="Feed">' + MODES.map(function (m) { return '<button type="button" data-ix="mode" data-v="' + m[0] + '" aria-pressed="' + (FD.mode === m[0]) + '">' + m[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="sji-modes" role="group" aria-label="Feed">' + MODES.map(function (m) { return '<button type="button" data-ix="mode" data-v="' + m[0] + '" aria-pressed="' + (FD.mode === m[0]) + '"><span class="sji-lw">' + m[1] + '</span><span class="sji-ls">' + m[2] + "</span></button>"; }).join("") + "</div>" +
       (FD.mode === "picked" ? pickedIntro() : "") +
       filterBar("feed") +
       '<div class="sji-feed" id="sji-feed" tabindex="0" aria-label="Wild Feed photos"></div>' + attribution() + "</div>";
@@ -537,7 +543,7 @@
   function postHTML(o) {
     var fav = W.SL_SJ && W.SL_SJ._k && W.SL_SJ._k.isFavS ? W.SL_SJ._k.isFavS("inat:" + o.id) : false, seen = o.sl ? seenState(o.sl) : null;
     return '<article class="sji-post" data-oid="' + o.id + '">' +
-      '<figure class="sji-post-ph"><img src="' + esc(size(o.photo, "large")) + '" alt="' + esc(title(o) + (o.place ? ", photographed in " + o.place : "")) + '" loading="lazy" decoding="async"></figure>' +
+      '<figure class="sji-post-ph"><img src="' + esc(size(o.photo, "large")) + '" alt="' + esc(title(o) + (o.place ? ", photographed in " + o.place : "")) + '" loading="' + (FD.list.indexOf(o) < 2 ? "eager" : "lazy") + '" decoding="async"></figure>' +
       '<div class="sji-post-b"><div class="sji-post-t"><h3 class="sji-name">' + esc(title(o)) + "</h3>" + sciLine(o) + "</div>" +
       '<p class="sji-cap">' + I.pin + "<span>" + placeLine(o) + " · " + esc(dateText(o.date)) + "</span></p>" +
       '<p class="sji-credit">Photo: ' + esc(o.photoBy) + " · " + (deed(o.photoLic) ? '<a href="' + deed(o.photoLic) + '" target="_blank" rel="noopener">' + esc(licLabel(o.photoLic)) + "</a>" : esc(licLabel(o.photoLic))) + ' · observed by ' + esc(o.user) + ' on <a href="' + esc(o.url) + '" target="_blank" rel="noopener">iNaturalist</a></p>' +
@@ -590,7 +596,7 @@
   }
   function renderExploreKeepMap(placeMoved) {
     // the filter row is drawn again; the map stays where it is (or flies to the chosen place)
-    var wrap = root.querySelector(".sji-filters"); if (wrap) wrap.outerHTML = filterBar("explore");
+    var wrap = root.querySelector(".sji-fd"); if (wrap) wrap.outerHTML = filterBar("explore");
     var pop = root.querySelector(".sji-pop"); if (pop) pop.remove();
     if (placeMoved && F.place && F.place.bb) flyBox(F.place.bb);
     EM.list = []; if (EM.map) EM.map.redraw();
@@ -631,6 +637,7 @@
   }
 
   W.SL_SJI = { render: render, viewOnMap: viewOnMap, obs: function (id) { return OBS[id] || null; }, filters: function () { return JSON.parse(JSON.stringify(F)); },
-    mapState: function () { return { state: EM.state, n: EM.list.length, total: EM.total, hl: EM.hl, key: EM.key }; }, VIDEO_ON: VIDEO_ON,
+    mapState: function () { return { state: EM.state, n: EM.list.length, total: EM.total, hl: EM.hl, key: EM.key }; },
+    mapObs: function () { return EM.list.filter(function (o) { return o.lat != null; }).map(function (o) { return { id: o.id, lat: o.lat, lng: o.lng, approx: o.approx }; }); }, VIDEO_ON: VIDEO_ON,
     _norm: norm };
 })();

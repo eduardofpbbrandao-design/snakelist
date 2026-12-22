@@ -8,7 +8,7 @@ html[data-sl-theme="dark"] .sji { --sji-rg: #7cc493; --sji-ni: #e2b867; --sji-ca
 
 /* source switch: iNaturalist / SnakeList members */
 .sji-src { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.sji-src button { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 6px 13px 6px 7px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font: 600 13.5px 'Inter', sans-serif; cursor: pointer; }
+.sji-src button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font: 600 13.5px 'Inter', sans-serif; cursor: pointer; }
 .sji-src button:hover { color: var(--text); border-color: var(--sl-primary, #3f7d43); }
 .sji-src button[aria-pressed="true"] { color: var(--text); border-color: var(--sl-primary, #3f7d43); background: var(--sl-primary-tint, rgba(63,125,67,.10)); }
 .sji-src button:focus-visible { outline: 2px solid var(--sl-focus, #1f6f2a); outline-offset: 2px; }
@@ -57,7 +57,9 @@ html[data-sl-theme="dark"] .sji-seg button[aria-pressed="true"], html[data-sl-th
 .sji-pickbox b { color: var(--text); }
 
 /* the line that says what is shown */
-.sji-count { margin: 0 0 12px; font: 500 13.5px/1.45 'Inter', sans-serif; color: var(--text-muted); display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 20px; }
+.sji-count { margin: 0 0 12px; font: 500 13.5px/1.45 'Inter', sans-serif; color: var(--text-muted); min-height: 20px; }
+.sji-count .sji-spin { display: inline-block; vertical-align: -2px; margin-right: 7px; }
+.sji-count .sj-btn { margin-left: 6px; vertical-align: middle; }
 .sji-count b { color: var(--text); font-weight: 600; }
 .sji-errline { color: var(--text); }
 .sji-spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--sl-primary, #3f7d43); animation: sji-spin .8s linear infinite; }
@@ -144,7 +146,7 @@ html[data-sl-theme="dark"] .sji .sji-save.on, html[data-sl-theme="dark"] .sji [d
 .sji-pop .sj-pop-h .sji-badge { font-size: 11px; }
 .sji-pop1 { display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 4px; }
 .sji-pop-img { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 10px; background: #dfe9da; }
-.sji-pop .sji-noph { height: 120px; border-radius: 10px; background-color: rgba(63,125,67,.06); }
+.sji-pop .sji-noph { height: 78px; flex-direction: row; font-size: 12px; border-radius: 10px; background-color: rgba(63,125,67,.06); }
 .sji-pop .sji-acts { padding-top: 4px; }
 
 /* Wild Feed: one photo at a time, scrolled vertically (scroll snap) */
@@ -177,3 +179,31 @@ html[data-sl-theme="dark"] .sji .sji-save.on, html[data-sl-theme="dark"] .sji [d
 }
 @media (min-width: 701px) and (max-width: 1100px) { .sji-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .sji-disc { margin: 0 0 6px; }
+
+/* source dots (Community: iNaturalist / SnakeList members) */
+.sji-sd { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.sji-sd.in { background: #2f7a4a; } .sji-sd.sl { background: #b7832c; }
+html[data-sl-theme="dark"] .sji-sd.in { background: #8fd0a0; } html[data-sl-theme="dark"] .sji-sd.sl { background: #e2b867; }
+
+/* the filters: one "Filters" row on phones (wider screens show them open, without the row) */
+.sji-fd { margin: 0 0 4px; }
+.sji-fsum { display: none; }
+.sji-fsum::-webkit-details-marker { display: none; }
+@media (max-width: 700px) {
+  .sji-src { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sji-src button { padding: 6px 8px; font-size: 13px; }
+  .sji-fd { margin: 0 0 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .sji-fsum { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box; cursor: pointer; list-style: none; font: 600 14px 'Inter', sans-serif; color: var(--text); }
+  .sji-fsum svg { color: var(--sl-primary, #3f7d43); }
+  .sji-fsum small { flex: 1 1 100%; margin: -2px 0 2px 23px; font: 500 12px/1.35 'Inter', sans-serif; color: var(--text-muted); }
+  .sji-fsum::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: rotate(45deg); position: absolute; right: 18px; }
+  .sji-fd { position: relative; }
+  .sji-fd[open] .sji-fsum::after { transform: rotate(-135deg); }
+  .sji-fd .sji-filters { padding: 2px 10px 12px; margin: 0; }
+  .sji-fn { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: rgba(63,125,67,.15); color: var(--sl-primary-ink, #2f6b33); font: 700 11px 'Inter', sans-serif; }
+  html[data-sl-theme="dark"] .sji-fn { background: rgba(214,240,200,.16); color: #eaf7e1; }
+  .sji .sji-head .sj-lead { font-size: 14px; }
+}
+
+.sji-ls { display: none; }
+@media (max-width: 700px) { .sji-lw { display: none; } .sji-ls { display: inline; } .sji-modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; box-sizing: border-box; } .sji-modes button { padding: 5px 4px; } }

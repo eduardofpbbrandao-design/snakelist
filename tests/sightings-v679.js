@@ -226,7 +226,8 @@ async function exifJpeg(p) {
     await p.click('#sj-tab-favs'); await p.waitForTimeout(300);
     ok(await p.evaluate((id) => !!document.querySelector('.sj-favv .sj-card[data-id="' + id + '"]') && /Viperine Water Snake/.test(document.querySelector('.sj-favv').textContent), r2.id), 'Favourites shows the favourite sighting and the favourite iNaturalist observation');
     // ---- S10: eligible public sightings (Community) - honest "coming soon", nothing uploaded
-    await p.click('#sj-tab-community'); await p.waitForSelector('.sjc-soon', { timeout: 15000 });
+    await p.click('#sj-tab-community'); await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 20000 }); await p.click('#sj-root [data-ix="src"][data-v="sl"]'); // (p22: the members' part of Community Sightings)
+    await p.waitForSelector('.sjc-soon', { timeout: 15000 });
     const comm = await p.evaluate(() => document.querySelector('#sj-root').textContent);
     ok(/Community sharing opens soon/.test(comm) && /nothing is uploaded/.test(comm) && /1\s*of your sightings is marked Public/.test(comm.replace(/\s+/g, ' ')), 'Community says sharing is not live yet, nothing is uploaded, and counts your Public sightings', 10);
     await shot(p, 'desk-community');
@@ -308,7 +309,8 @@ async function exifJpeg(p) {
     await p.click('#sj-tab-journal'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => [...document.querySelectorAll('.sj-card .sj-ph')].every((e) => e.classList.contains('none') ? !!e.querySelector('.sj-ph-q') : true)), tag + ': cards without any photo show a placeholder, not a broken image', 17);
     for (const s of ['favs', 'community', 'seen']) { if (s === 'seen') await p.click('#sj-tab-mine'); await p.click('#sj-tab-' + s); await p.waitForTimeout(300); const o = await p.evaluate(() => document.documentElement.scrollWidth); ok(o <= 391, tag + ': ' + s + ' fits the phone (' + o + 'px)', 16); }
-    await p.click('#sj-tab-community'); await shot(p, 'phone-community' + (dark ? '-dark' : ''));
+    await p.click('#sj-tab-community'); await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 20000 }); await p.click('#sj-root [data-ix="src"][data-v="sl"]'); // (p22: the members' part of Community Sightings)
+    await shot(p, 'phone-community' + (dark ? '-dark' : ''));
     ok(p.errs.length === 0, tag + ': no page errors (' + p.errs.join(' | ').slice(0, 300) + ')');
     await ctx.close();
   }
