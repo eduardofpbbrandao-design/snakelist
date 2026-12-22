@@ -104,43 +104,52 @@ limit; check the count when building.
 
 ## Tests (real API, 22 Dec 2026)
 
-`tests/sightings-p22.js` on the built page (`PAGE=index.html`): **61 passed, 0 failed** (run 2). It covers: default My
-Sightings, 4 sections, selected tab style (radius 8 px, no underline, no shadow, identical box before/after), 24 real cards
-with links/badges/observer/date/grade, photo credits CC0/CC BY only, count line, genus/family wording, Load more (`id_below`,
-older, no duplicates), place filter (Costa Rica), Research Grade filter, species filter (Boa imperator), family filter
-(Viperidae), members "opens soon", View on Map -> highlighted popup, Explore Map in Australia / Costa Rica / India / USA
-(every loaded observation inside the view; marker -> popup), Wild Feed (credits, no video, scroll-snap, more on scroll,
-Save not Seen, Featured, Picked off by default), phones 320 / 390 (light + dark) and tablet 768 with no sideways scroll,
-offline message, and 5 observations re-read from `/v1/observations/<id>`.
+`tests/sightings-p22.js` on the built page (`PAGE=index.html`): **61 passed, 0 failed** (two full runs, 22 Dec; the ids
+below are from the final run, whose screenshots are in the evidence folder; raw list: `docs/evidence/sightings-p22/observed-ids.json`).
+It covers: default My Sightings, 4 sections, selected tab style (radius 8 px, no underline, no shadow, identical box
+before/after), 24 real cards with links/badges/observer/date/grade, photo credits CC0/CC BY only, count line,
+genus/family wording, Load more (`id_below`, older, no duplicates), place filter (Costa Rica), Research Grade filter,
+species filter (Boa imperator), family filter (Viperidae), members "opens soon", View on Map -> highlighted popup, Explore
+Map in Australia / Costa Rica / India / USA (every loaded observation inside the view; the marker nearest the centre ->
+popup), Wild Feed (credits, no video, scroll-snap, more on scroll, Save not Seen, Featured, Picked off by default),
+phones 320 / 390 (light + dark) and tablet 768 with no sideways scroll, offline message, 5 observations re-read from
+`/v1/observations/<id>`.
 
-Observation ids verified (all real, 22 Dec 2026):
-
-| Check | Observation ids |
+| Check | Observation ids (real, 22 Dec 2026) |
 |---|---|
-| Community cards (first 10) | 421309993, 421309836, 421309833, 421309825, 421309714, 421303617, 421293598, 421293584, 421293578, 421287094 |
-| View on Map (highlighted + popup) | 421309993 |
+| Community cards (first 10) | 421314307, 421309993, 421309836, 421309833, 421309825, 421309714, 421303617, 421293598, 421293584, 421293580 |
+| View on Map (highlighted + popup) | 421314307 (False Coral Snake, Anilius scytale, rafaelbernhard, Brazil) |
 | Place filter Costa Rica | 421210291, 421022565, 420977691, 420958073, 420816959, 420806981 |
 | Species filter Boa imperator | 420565901, 420247293, 420120390, 417354133, 415565280, 412628109 |
 | Family filter Viperidae | 421216635, 421210291, 421188778, 421170595, 421170525, 421170426 |
-| Map Australia (popup 421293212, Eastern Brown Snake, thenakedenviro, Moura QLD) | 421306941, 421296073, 421293212, 421289036, 421276067 (100 of 93,017 in view) |
-| Map Costa Rica (popup 421272769) | 421272769, 421253649, 421210429, 421252540, 421208162 (100 of 46,678) |
-| Map "India" box (the map's wider view also covers SE Asia; popup 421260810, Vietnam) | 421310312, 421307247, 421217707, 421217713, 421217718 (100 of 93,725) |
-| Map USA box (popup 421262724, Yucatán - the view is wider than the USA) | 421255559, 421262724, 421254608, 421256371, 421277926 (100 of 1,424,391) |
-| Wild Feed (Discover) | 412887394, 419711963, 126548838, 21195079, 26236505, 116440460, 245657195, 287494497 |
+| Map Australia - popup 421168767 (Olive Python, marcgardner, NT) | 421314374, 421306941, 421296073, 421293212, 421289036 (100 of 93,023 in view) |
+| Map Costa Rica - popup 421179580 (Köhler's Vine Snake, jonfife, "approximate (obscured by iNaturalist)") | 421272769, 421253649, 421210429, 421252540, 421208162 (100 of 46,678) |
+| Map India - popup 421037621 (Chequered Keelback, bugfreebird, Maharashtra) | 421310312, 421307247, 421217707, 421217713, 421217718 (100 of 93,732; the view is wider than India) |
+| Map USA - popup 421099956 (Common Garter Snake, envy_eao, Nebraska) | 421255559, 421262724, 421254608, 421256371, 421277926 (100 of 1,424,392) |
+| Wild Feed (Discover, random) | 9740853, 30722448, 1466895, 281692305, 110552241, 193377930, 287361123, 103349416 |
 | Featured Photography | 111494406 (Atheris ceratophora, 46 faves), 18630850, 58409270 |
 
-Spot-check against `https://api.inaturalist.org/v1/observations/<id>` (name · observer · date · photo licence; for the card
-ids the card's observer, scientific name and photo id were compared and matched):
+Spot-check against `https://api.inaturalist.org/v1/observations/<id>` (for card ids the card's observer, scientific name
+and photo id were compared and matched):
 
 | id | Taxon | Observer | Observed | Photo licence | Notes |
 |---|---|---|---|---|---|
+| 421314307 | Anilius scytale (False Coral Snake) | rafaelbernhard | 2026-12-20 | cc-by | Needs ID, Brazil |
 | 421309993 | Erythrolamprus poecilogyrus (Yellow-bellied Liophis) | cris_de_los_humedales | 2026-12-21 | cc0 | Needs ID, Paraguay |
-| 421309836 | Colubridae (family) | cris_de_los_humedales | 2026-12-21 | cc0 | shown as "Colubrid Snakes / Family Colubridae", family-level tag |
-| 412887394 | Calamaria schmidti | rob21 | 2026-10-02 | cc-by | obscured=true -> "approximate" |
+| 9740853 | Spilotes sulphureus (Amazon Puffing Snake) | vincentvosriberalta | 2018-02-03 | cc-by | Research Grade, Bolivia (feed) |
 | 421210291 | Bothriechis nigroadspersus | andabata | 2026-11-28 | cc0 | Research Grade, Costa Rica |
 | 420565901 | Boa imperator | trevvan | 2026-12-16 | cc-by | Research Grade, Roatán (Honduras) |
 
-Existing tests: see the lead report (results listed there with any failures that were already on the base).
+Earlier run (same test, same day) also checked 421309836 (Colubridae, family-level - shown as "Colubrid Snakes / Family
+Colubridae" with the family-level tag) and 412887394 (Calamaria schmidti, rob21, obscured=true -> "approximate").
+
+Existing tests on the built page (PORT 9561): sightings-community 88/0, sightings-v679 91/0, sightings-v698 ALL PASSED
+(100), sightings-sessions 74/0, trips 44/0, licence-photos 38/0, mapsight-p17 28/0, shell-v698 ALL PASSED, home-p17 17/0.
+sightings-card 23/1 and map-sightings 2 FAILED fail identically on the untouched v7.15 base (main Map tab's Sightings
+layer: a phone dot under the bottom bar; Portugal living-species caption) - not caused by this work.
+Test updates (because the product changed, not to hide failures): sightings-community + sightings-v679 expect four
+sections and open the members' part through Community's "SnakeList members" switch; sightings-v679, sightings-v698,
+trips and licence-photos mock `/v[12]/observations` because the My Sightings map now asks API v2.
 
 ## Remaining limitations (honest)
 
@@ -152,6 +161,7 @@ Existing tests: see the lead report (results listed there with any failures that
 - Wild Feed: no Wikimedia Commons photos yet (iNaturalist only); no videos (VIDEO_ON = false, Eduardo's rule). No video
   candidates were researched in this round.
 - Picked for You picks one followed / journal species per page through `taxon_name` (a simple approach).
+- The phone tab label for Explore Map is "Explore" (changed after the test run, so the after-*-phone*.jpg test shots still read "Map"; after-journal-phone-*.jpg show the final label).
 - Places search shows iNaturalist's place names (some local-language place_guess text, e.g. Japanese, comes straight from
   the observer).
 - The claude.ai offline copy shows the "can't reach iNaturalist" message instead of observations.
