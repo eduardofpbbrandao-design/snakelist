@@ -1418,7 +1418,7 @@ Rule for these rows: visual-identity changes (colours, buttons, cards, logo, fav
 | ID | Request | Status | Evidence |
 |---|---|---|---|
 | D22-NEON | Audit every colour; remove neon green, fluorescent yellow, over-bright icons, harsh button backgrounds, random saturated colours, artificial gradients; coordinated (not identical) natural colours | IN PROGRESS (helper design-p22) | |
-| D22-LOGO | Standalone S logo + favicon: smaller natural eye, head proportions, S shape, scales, balance; optimized variants 16/32/48/192/512; keep the S design; show tab-size previews before replacing | IN PROGRESS (helper design-p22) - needs approval | |
+| D22-LOGO | Standalone S logo + favicon: smaller natural eye, head proportions, S shape, scales, balance; optimized variants 16/32/48/192/512; keep the S design; show tab-size previews before replacing | PROPOSAL READY - WAITING FOR EDUARDO'S APPROVAL | docs/quality/icon-p22.md; previews docs/evidence/icon-p22/ (tab strip at true 16 px and 32 px, size ladder, home screen). Eye 48% -> 25% of head width at 16 px; hand-drawn 16 px version; Christmas set too. Nothing live changed. |
 | D22-CARDS | Dark-mode species cards slightly brighter (natural forest/emerald), borders, text/scientific-name contrast, badges, buttons, hover; subtle | IN PROGRESS (helper design-p22) - needs approval | |
 | D22-FHOVER | Big filter buttons: hover shows a SHORT description under the button (examples given); only a click opens the full panel; touch: accessible way to read it without surprise overlays | IN PROGRESS (helper design-p22) | |
 | D22-RESTORE | Review Git history/screenshots, find last good colours/buttons/icons/spacing/cards; restore individual better elements, keep new features/data | IN PROGRESS (helper design-p22) | |
