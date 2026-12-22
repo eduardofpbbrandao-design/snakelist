@@ -276,7 +276,7 @@
   var CL = { key: "", list: [], total: 0, state: "", err: null, more: false };
   function renderCommunity() {
     var h = '<div class="sj-wrap sji">' + head("Community Sightings", "Real snake encounters from around the world, newest first: public observations from iNaturalist, and soon sightings SnakeList members choose to share.") +
-      '<div class="sji-src" role="group" aria-label="Source"><button type="button" data-ix="src" data-v="inat" aria-pressed="' + (src === "inat") + '"><i class="sji-sd in"></i>iNaturalist<span class="sji-lw"> observations</span></button>' +
+      '<div class="sji-src" role="group" aria-label="Source"><button type="button" data-ix="src" data-v="inat" aria-pressed="' + (src === "inat") + '"><i class="sji-sd in"></i><span>iNaturalist<span class="sji-lw"> observations</span></span></button>' +
       '<button type="button" data-ix="src" data-v="sl" aria-pressed="' + (src === "sl") + '"><i class="sji-sd sl"></i>SnakeList members</button></div>';
     if (src === "sl") {
       root.innerHTML = h + '<p class="sji-disc"><button type="button" class="sj-btn sj-sm" data-ix="disc">Species discovered by members</button></p><div class="sji-members" id="sji-members"></div></div>';
