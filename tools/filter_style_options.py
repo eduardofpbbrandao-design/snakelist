@@ -163,7 +163,26 @@ SEC_ICON = {  # FC18 (18 Dec 2026): classic, recognisable outline icons - 24x24 
 #   section: (light bg, light border, light icon+dot, dark bg, dark border, dark icon+dot)
 #   light: bg luminance 0.84-0.86 (the page is 0.75), ink #1d2a22 on it >= 12:1, icon >= 5.5:1
 #   dark:  bg luminance 0.15 (twice the page's, 4.5x the old buttons'), text #f7faf5 on it 5.0:1, soft pastel icon >= 3.2:1 (chroma <= 0.27)
+# P22 PROPOSAL B1 (22 Dec 2026, docs/quality/design-p22.md) - NEEDS EDUARDO'S APPROVAL. Eduardo: "Ugly large filter buttons", "Do not turn
+# every button into the same shade of green. Use coordinated variation, not random colors", "neither neon nor excessively dark". v7.15's
+# fills went from mint to olive cream to moss gold to blue-grey (they read as random), and v7.14's night buttons were near-black.
+# Now: ONE family (greens, hue 104-168), ONE lightness per theme, the variation is a small step of hue: by day a near-white leaf tint (like
+# v7.14's clean buttons, luminance ~0.885) with a hairline, icon and dot in the button's deep green; at night a calm mid forest green
+# (luminance ~0.11: lighter than the page 0.072 - not v7.14's near-black 0.033 - and quieter than v7.15's 0.15) with soft sage icons.
+# The v7.15 table is kept below (SEC_COL_V715) - to undo, use it again.
 SEC_COL = {
+    "family": ("#ebf4ee", "#b8d6c2", "#2d6740", "#396849", "#538d66", "#b7dcc3"),  # Forest green  (L day 0.885, night 0.113)
+    "location": ("#ebf4f0", "#b8d6c9", "#2d674f", "#396854", "#538d75", "#b7dccd"),  # Emerald  (L day 0.887, night 0.114)
+    "habitats": ("#edf4ec", "#bed4ba", "#386331", "#42643c", "#5e8957", "#bedab9"),  # Moss green  (L day 0.888, night 0.106)
+    "traits": ("#ebf4f2", "#b8d6cd", "#2d6756", "#39685a", "#538d7d", "#b7dcd2"),  # Juniper  (L day 0.888, night 0.115)
+    "venom": ("#ebf4ed", "#b8d6bd", "#2d6737", "#396841", "#538d5d", "#b7dcbd"),  # Sage green  (L day 0.885, night 0.112)
+    "danger": ("#eef3ec", "#c2d2bc", "#406034", "#48623f", "#66865a", "#c3d8bb"),  # Olive-sage  (L day 0.883, night 0.105)
+    "repro": ("#ebf4eb", "#b8d6b8", "#2d672d", "#396839", "#538d53", "#b7dcb7"),  # Fern  (L day 0.884, night 0.111)
+    "other": ("#edf2ef", "#bfcec6", "#3b5947", "#445c4e", "#617f6e", "#c0d3c8"),  # Sage grey  (L day 0.877, night 0.094)
+    "cons": ("#ebf4ec", "#b8d6bb", "#2d6733", "#39683e", "#538d59", "#b7dcbb"),  # Leaf green  (L day 0.884, night 0.111)
+    "mine": ("#eaf3f3", "#b8d6d0", "#2d675b", "#39685e", "#538d82", "#b7dcd5"),  # Spruce  (L day 0.888, night 0.116)
+}
+SEC_COL_V715 = {
     "family": ("#daf4e2", "#97cdad", "#2b6845", "#367853", "#52a476", "#9fd8b8"),  # Fresh forest green
     "location": ("#d3f4e6", "#91cdb8", "#256852", "#307860", "#49a486", "#94d9c2"),  # Soft emerald
     "habitats": ("#eaf2d8", "#bbc89b", "#546231", "#5e733b", "#849d57", "#c3d1a3"),  # Natural olive
