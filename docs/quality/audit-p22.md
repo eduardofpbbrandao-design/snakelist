@@ -67,8 +67,10 @@ species range map; intro has no errors or overlaps; dark mode has the same resul
 ## Tests
 - `tests/audit-p22.js` (new): A tip, B Plus history, C tap areas (390/768/1024 touch + 1366 mouse unchanged), D Christmas
   Tasks row (320/360/430), E landscape map fold, F general sweep (9 viewports, light + dark at 390/768/1366, home + 8 tabs:
-  no page errors, no sideways scroll, no overlapping fixed controls). Results: see the final report / commit message.
-- Existing tests run one at a time - results in the report.
+  no page errors, no sideways scroll, no overlapping fixed controls). Result: A-E 51/0 + F sweep 41/0 (the one early FAIL
+  was the test's own 430 px threshold, corrected). On the v7.15 base A, B, C, D and E fail (before shots / numbers above).
+- Existing tests, one at a time on the built page: shell-v698 173/0, home-p17 17/0, mobile-p18 221/0, buttons-p18 264/0,
+  map-place-species 11/0, country-card 38/0 (ALL PASSED), achievements-v680 82/0, species-p18 572/0.
 
 ## Unfinished / uncertain
 - #6 (two selected tabs with the Cabin) and #7 (floating Bookmarks pill over cards) are reported, not fixed (owner / decision).
