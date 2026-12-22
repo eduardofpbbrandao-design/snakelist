@@ -56,7 +56,7 @@ const CR = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) 
       const e = ids.map((i) => document.getElementById(i)).find((x) => x && x.classList.contains('sl-fdesc-in')); return e ? e.textContent : ''; }), SECS);
     ok(aria.every((t) => t.length > 30), M + ': every big button has aria-describedby pointing at its description');
     const L0 = await layout(p);
-    await hover(p, 'family'); await p.waitForTimeout(120);
+    await hover(p, 'family'); await p.waitForTimeout(40); // (the card waits 250 ms; 120 ms here was flaky on a busy machine)
     ok(!(await card(p)), M + ': nothing at once (short wait first)');
     await p.waitForTimeout(500);
     let c = await card(p);

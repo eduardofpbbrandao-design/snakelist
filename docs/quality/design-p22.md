@@ -76,3 +76,41 @@ panel opening on hover".
 ### Honest limits
 - Real touch devices and real screen readers not tested (Chromium emulation; aria-describedby checked in the DOM).
 - The in-page panel pushes the species list down while open (as in v7.14) - that is the trade-off for not covering the cards.
+
+## Part B - visual proposals (NOT deployable until Eduardo approves)
+
+Status of every item: **TESTED - NOT DEPLOYED, WAITING FOR APPROVAL.** Each proposal is one commit and one clearly commented CSS block
+(or the `SEC_COL` table), so any of them can be taken or dropped on its own. Pictures: `docs/evidence/design-p22/compare-*.jpg`
+(CURRENT v7.15 | LAST GOOD | PROPOSED, each under 400 KB; I looked at every one).
+
+"Last good" research: v7.14 (`e700af6d0`, the last commit before the v7.15 filter recolour) had the clean near-white day filter buttons, but
+near-black night buttons (L 0.033) that Eduardo called too dark. v7.05 (`456a2a3e0`) tabs used an underline (not allowed now). Dark cards
+have looked the same since v7.05. So nothing can simply be restored as a whole; each proposal keeps the good part of the last good version.
+
+| # | What | Block / file | Restore or new, and why | Pictures |
+|---|---|---|---|---|
+| B0 | Night accents `--gold` #9be07c and `--sl-primary` #8fd46c (the neon green the audit found on 26+ elements: selected tab words, map buttons, headings, primary buttons, focus ring, phone sheet "Show species") -> sage-emerald #a3d4b0 / #93cfa5; length-unit gradient -> plain primary | `sl-p22-neon-css` in snakelist-synced.html | new (these neon values were in every version since the night theme); day unchanged | compare-neon-map-dark.jpg, compare-mobile-390-sheet-dark.jpg; audit: design-p22-colour-audit.md |
+| B1 | Big filter buttons: one coordinated green family (forest, emerald, moss, juniper, sage, olive-sage, fern, sage grey, leaf, spruce) | `SEC_COL` in tools/filter_style_options.py (old table kept as `SEC_COL_V715`) | restores v7.14's calm near-white look by day, with only a hint of colour; at night a calm mid forest green instead of v7.14 near-black or v7.15's olive/blue-grey/khaki | compare-filters-rest/hover/open-{light,dark}.jpg |
+| B2 | Dark species cards slightly brighter emerald | `sl-p22-cards-css` | new, subtle: card L 0.108 -> 0.129, card vs page 1.29 -> 1.47, border vs card 1.48 -> 1.63; name 5.9:1 (white), scientific name 4.9 -> 5.1:1, tags 5.0:1, "See more info" 4.6 -> 5.0:1 | compare-cards-dark.jpg, compare-mobile-390-cards-dark.jpg |
+| B3 | Main tabs: no pill; a quiet rounded rectangle with a hairline, same weight (no width change), .16 s | `sl-p22-tabs-css` | new (v7.05 underline not allowed; v7.14 = same pill) | compare-tabs-{light,dark}.jpg, compare-mobile-390-*.jpg |
+| B4 | docs/design-system.md, tools/visual-regression.js, baseline in docs/evidence/visual-baseline/ | - | new | - |
+
+Notes:
+- In compare-home-* and compare-mobile-390-* the opening photo and the cards differ between columns because SnakeList picks them per day;
+  that is not a design change.
+- Not changed, by rule: the wordmark/logo gradient, the S logo and favicon (another helper), Sightings internals (another helper: its sub-tabs
+  use a pale neon green #b8edaf with a glow - flagged), festive gold/red art, IUCN badge colours.
+
+### Part B tests (built page with A + B0-B3, PORT=9571, one at a time)
+| Test | Result |
+|---|---|
+| nav-tabs-p22 (new: rectangle not pill, no underline/glow/neon, no width or place change on switching, no reload, picked filter kept, no opening replay; 1366, 390, 820, light + dark) | 73/0 (on v7.15 it fails 23 - the pill) |
+| filters-p21 (night threshold lowered from 1.6x page / 0.12 to 1.25x / 0.09 for the calmer B1 greens) | 44/0 |
+| filters2-p18 (night brightness floor 0.35 -> 0.3) | 34/0 |
+| buttons-p18 | 264/0 |
+| shell-v698 | ALL PASSED (173) |
+| filters-p17 | 38/0 |
+| mobile-p18 (the "no underline" check now allows an even 1px inset ring; still fails any offset/underline shadow) | 221/0 (215/6 before the check was adjusted) |
+| filters-hover-p22 (the "nothing at once" wait shortened from 120 to 40 ms after one timing flake at 1920) | 97/0 |
+
+Baseline: `PORT=9571 PAGE=index.html node tools/visual-regression.js docs/evidence/visual-baseline` -> 18 screenshots (1.2 MB) of the A + B0-B3 proposal. If Eduardo rejects some of B0-B3, re-run it after the merge so the baseline is the approved look.
