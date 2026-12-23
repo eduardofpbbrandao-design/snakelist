@@ -1,11 +1,12 @@
 PASS A0 a new visitor starts in English (no language switched on by itself)
 PASS A0 English: Google Translate is not loaded (0)
 PASS B1 picking Portuguese translates the app (in place)
-PASS A1 the choice is saved: sl-lang=pt, sl-lang-at, googtrans cookie ({"l":"pt","at":1798051040698,"c":"googtrans=/en/pt"})
+PASS A1 the choice is saved: sl-lang=pt, sl-lang-at, googtrans cookie ({"l":"pt","at":1798051552280,"c":"googtrans=/en/pt"})
 PASS A1 no separate "Make default" step any more (a pick is remembered)
 PASS B2 the common name is translated on the card (Jararaca-do-cerrado (paulensis))
 PASS B2 the scientific name is not (translate="no"): Bothrops pauloensis
 PASS B2 nav/menu words are translated (simulated): Sobre
+PASS B2 the map toolbar words drawn with CSS are translated too: {"bm":"\"Favoritos\"","nm":"\"Perto de mim\""}
 PASS B3 the map box / See more info address (SL_SP_PAGE_URL) is the real page: species/cerrado-lancehead-pauloensis-bothrops-pauloensis.html
 PASS B3 with the scientific name rewritten too (Bothrops paulensis) the address is still species/cerrado-lancehead-pauloensis-bothrops-pauloensis.html
 PASS B4 clicking the translated card name opens /species/cerrado-lancehead-pauloensis-bothrops-pauloensis.html
@@ -30,6 +31,14 @@ PASS no page errors in the app ()
 PASS D3 English at 360px: no label fades (they fit)
 PASS D3 English: Google Translate never loaded
 PASS A7 English species page: no translation started
+PASS E ?tab=map: Portuguese on the direct link and after a reload (pt)
+PASS E ?tab=sightings&sj=nothing-here: Portuguese on the direct link and after a reload (pt)
+PASS E ?tab=updates: Portuguese on the direct link and after a reload (pt)
+PASS E ?fam=Viperidae: Portuguese on the direct link and after a reload (pt)
+PASS E ?q=Bothrops: Portuguese on the direct link and after a reload (pt)
+PASS E ?sp=bothrops-pauloensis: Portuguese on the direct link and after a reload (pt)
+PASS E ?vs=bothrops-pauloensis: Portuguese on the direct link and after a reload (pt)
+PASS E #plus: Portuguese on the direct link and after a reload (pt)
 PASS C status 404 first for Eduardo's translated address
 PASS C Eduardo's translated address /species/jararaca-do-cerrado-paulensis-bothrops-paulensis -> /species/cerrado-lancehead-pauloensis-bothrops-pauloensis
 PASS C status 404 first for ... with .html
@@ -46,4 +55,4 @@ PASS C an unknown species address stays a real 404 (status 404, no redirect)
 PASS C ... with 3 "Did you mean" Bothrops suggestions: /species/bothrops-sonene /species/brazil-s-lancehead-oligobalius-bothrops-oligobalius /species/jabre-s-lancehead-bothrops-jabrensis
 PASS C a non-species unknown address: a plain 404 (never sent to the home page)
 
-47 passed, 0 failed
+56 passed, 0 failed

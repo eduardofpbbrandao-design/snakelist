@@ -27,7 +27,7 @@ const ID = 'bothrops-pauloensis', REAL = 'species/cerrado-lancehead-pauloensis-b
 // outside translate="no" / .notranslate (as Google does), now and in whatever is added later
 const FAKE_GT = `(function () {
   var DICT = [["Cerrado Lancehead", "Jararaca-do-cerrado"], ["pauloensis", "paulensis"], ["See more info", "Weitere Informationen anzeigen"],
-    ["Open SnakeList", "Abrir SnakeList"], ["Species", "Especies"], ["Install", "Instalar"], ["About", "Sobre"], ["Mark Seen", "Als gesehen markieren"]];
+    ["Open SnakeList", "Abrir SnakeList"], ["Species", "Especies"], ["Install", "Instalar"], ["About", "Sobre"], ["Mark Seen", "Als gesehen markieren"], ["Bookmarks", "Favoritos"], ["Near me", "Perto de mim"]];
   function skip(n) { for (var e = n.parentNode; e && e.nodeType === 1; e = e.parentNode) { if (e.getAttribute("translate") === "no" || e.classList.contains("notranslate") || /^(SCRIPT|STYLE|TEXTAREA)$/.test(e.tagName)) return true; } return false; }
   function run(root, all) { var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n, list = [];
     while ((n = w.nextNode())) list.push(n);
@@ -89,6 +89,11 @@ const translated = (p) => p.waitForFunction(() => /translated-/.test(document.do
     ok(names && names.s.trim() === 'Bothrops pauloensis' && names.tr === 'no', 'B2 the scientific name is not (translate="no"): ' + (names && names.s));
     const nav = await p.evaluate(() => document.body.innerText.match(/Abrir SnakeList|Especies|Sobre/g) || []);
     ok(nav.length > 0, 'B2 nav/menu words are translated (simulated): ' + [...new Set(nav)].join(', '));
+    // words drawn by CSS (::after) follow the translation too
+    await p.waitForTimeout(2000);
+    const pseudo = await p.evaluate(() => { window.SL_TX_PSEUDO(); const b = document.querySelector('#globe-bm'), n = document.querySelector('#nm-toggle');
+      return { bm: b ? getComputedStyle(b, '::after').content : 'none', nm: n ? getComputedStyle(n, '::after').content : 'none' }; });
+    ok(/Favoritos/.test(pseudo.bm) && /Perto de mim/.test(pseudo.nm), 'B2 the map toolbar words drawn with CSS are translated too: ' + JSON.stringify(pseudo));
     // every species link stays the real page
     const links = await p.evaluate((id) => ({ api: window.SL_SP_PAGE_URL(id) }), ID);
     ok(links.api.indexOf(REAL) === 0, 'B3 the map box / See more info address (SL_SP_PAGE_URL) is the real page: ' + links.api);
@@ -146,6 +151,21 @@ const translated = (p) => p.waitForFunction(() => /translated-/.test(document.do
     await pe.goto(BASE + REAL, { waitUntil: 'domcontentloaded' }); await pe.waitForTimeout(1200);
     ok(e.gt.n === 0 && !(await pe.evaluate(() => document.documentElement.hasAttribute('data-sl-lang'))), 'A7 English species page: no translation started');
     await e.ctx.close();
+
+    // ---------------- E: routes keep the language (direct links + reload) ----------------
+    const R = await ctxWith(b, null, 'pt');
+    for (const q of ['?tab=map', '?tab=sightings&sj=nothing-here', '?tab=updates', '?fam=Viperidae', '?q=Bothrops', '?sp=' + ID, '?vs=' + ID, '#plus']) {
+      const pr = await R.ctx.newPage(); const errsR = []; pr.on('pageerror', (e) => errsR.push(String(e).slice(0, 120)));
+      await pr.goto(BASE + PAGE + q, { waitUntil: 'domcontentloaded', timeout: 120000 });
+      const t1 = await translated(pr);
+      await pr.waitForTimeout(800);
+      await pr.reload({ waitUntil: 'domcontentloaded', timeout: 120000 });
+      const t2 = await translated(pr);
+      const code = await pr.evaluate(() => window.SL_LANG && window.SL_LANG.code());
+      ok(t1 && t2 && code === 'pt', 'E ' + q + ': Portuguese on the direct link and after a reload (' + code + ')' + (errsR.length ? ' errors: ' + errsR.join(' | ') : ''));
+      await pr.close();
+    }
+    await R.ctx.close();
 
     // ---------------- C: the 404 resolver ----------------
     const c = await ctxWith(b);

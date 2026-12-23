@@ -46879,10 +46879,12 @@ html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after 
    is kept): the words are clipped inside their own button and, only when they really don't fit, fade out at the end of the line
    (the logical end - the left in right-to-left languages). The whole label stays in the button for screen readers. */
 #grid .card-bottom .map-btn, #grid .card-bottom .seen-btn { overflow: hidden; }
-#grid .card-bottom .seen-btn > .lbl-mark, #grid .card-bottom .seen-btn > .lbl-seen { min-width: 0; overflow: hidden; }
+#grid .card-bottom .seen-btn > .lbl-mark, #grid .card-bottom .seen-btn > .lbl-seen { min-width: 0; overflow: hidden; justify-content: safe center; }
 .sl-ll-t { display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }
 .sl-ll-fade { justify-content: flex-start !important; text-align: start;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); }
+/* (Google Translate marks a right-to-left page with html.translated-rtl but keeps it dir="ltr": the words are clipped at their own end) */
+html.translated-rtl .sl-ll-t, html.translated-rtl .sl-ll-fade, html.translated-rtl #grid .card-bottom .seen-btn > span { direction: rtl; }
 html.translated-rtl .sl-ll-fade, [dir="rtl"] .sl-ll-fade {
   -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); }
 </style>
@@ -46925,4 +46927,38 @@ html.translated-rtl .sl-ll-fade, [dir="rtl"] .sl-ll-fade {
   if (D.readyState === "complete") soon(800); else W.addEventListener("load", function () { soon(800); });
 })();
 /* ---- sl-lang-fit shared end ---- */
+// D23B-LANG (lang-p23): words SnakeList draws with CSS (::before / ::after "content") are invisible to Google Translate, so in another
+// language the map's toolbar said "Bookmarks", "Full screen", "Near me"... in English. The same words sit here as real (invisible)
+// text; once Google has translated them, the CSS shows the translation instead. English: nothing is added at all.
+(function () {
+  var D = document, W = window, pool = null, st = null, t = 0;
+  var PSEUDO = [ // [English words, the selector that draws them]
+    ["Bookmarks", "#mx-bar #globe-bm::after"], ["Full screen", "#mx-bar #globe-full::after"], ["Exit", ".globe-stage.full #mx-bar #globe-full::after"],
+    ["Layers", "#mx-bar .layers-btn:not([data-mx-style])::after"], ["My lists", "#mx-bar .mx-mine::after"], ["Near me", "#mx-bar #nm-toggle::after"],
+    ["Active filters:", ".fbar::before"], ["This snake", ".cmp-col.main::before"], ["No photo", ".sl-noimg::after"]];
+  function on() { return /\btranslated-(ltr|rtl)\b/.test(D.documentElement.className); }
+  function q(x) { return '"' + String(x).replace(/["\\]/g, "\\$&").replace(/[\n\r]+/g, " ") + '"'; }
+  function paint() {
+    t = 0; if (!pool) return;
+    var css = "";
+    if (on()) [].forEach.call(pool.children, function (sp, i) { var tx = sp.textContent.trim(), en = PSEUDO[i][0];
+      if (tx && tx !== en) css += "html.translated-ltr body " + PSEUDO[i][1] + ", html.translated-rtl body " + PSEUDO[i][1] + " { content: " + q(tx) + "; }\n"; });
+    if (st.textContent !== css) st.textContent = css;
+  }
+  function start() {
+    if (pool || !on()) return;
+    pool = D.createElement("div"); pool.id = "sl-tx-pool"; pool.setAttribute("aria-hidden", "true");
+    // (in view but unseen: Google translates what is on screen first)
+    pool.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1;white-space:nowrap";
+    PSEUDO.forEach(function (x) { var sp = D.createElement("span"); sp.textContent = x[0]; pool.appendChild(sp); pool.appendChild(D.createTextNode(" ")); });
+    // (the spaces between them are text nodes: only the spans are read)
+    [].slice.call(pool.childNodes).forEach(function (n) { if (n.nodeType === 3) n.remove(); });
+    [].forEach.call(pool.children, function (sp) { sp.style.display = "block"; });
+    D.body.appendChild(pool); st = D.createElement("style"); st.id = "sl-tx-pseudo"; D.head.appendChild(st);
+    new MutationObserver(function () { if (!t) t = setTimeout(paint, 300); }).observe(pool, { childList: true, subtree: true, characterData: true });
+    setTimeout(paint, 1500); setTimeout(paint, 5000);
+  }
+  if (W.MutationObserver) new MutationObserver(function () { if (on()) start(); if (pool) { if (!t) t = setTimeout(paint, 300); } }).observe(D.documentElement, { attributes: true, attributeFilter: ["class"] });
+  W.SL_TX_PSEUDO = function () { start(); paint(); return st ? st.textContent : ""; };
+})();
 </script>
