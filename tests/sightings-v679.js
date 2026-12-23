@@ -28,7 +28,7 @@ async function open(b, vp, opts) {
     const u = r.request().url(); p.outside.push({ u, body: r.request().postData() || '' });
     const J = (o) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(o) });
     if (/static\.inaturalist\.org\/photos\//.test(u)) return opts.inatDown ? r.abort() : r.fulfill({ status: 200, contentType: 'image/png', body: PNG });
-    if (/api\.inaturalist\.org\/v1\/observations\?/.test(u)) return opts.inatDown ? r.abort() : J({ total_results: FIX.length, results: FIX });
+    if (/api\.inaturalist\.org\/v[12]\/observations\?/.test(u)) /* (p22: the Sightings map asks v2 with fields) */ return opts.inatDown ? r.abort() : J({ total_results: FIX.length, results: FIX });
     return r.abort();
   });
   if (opts.blockSj) await p.route(/sightings\/sj\.js/, (r) => r.abort());
@@ -77,7 +77,7 @@ async function exifJpeg(p) {
     ok(await p.evaluate(() => document.getElementById('sj-host').hidden), 'the inner tabs are not shown on the Species Checklist');
     await toSightings(p);
     // v6.94: three sections (My Sightings, Community Sightings, Species Discovered); My Sightings keeps Journal / Map / Favourites / Seen list as chips
-    ok(await p.evaluate(() => !document.getElementById('sj-host').hidden && document.querySelectorAll('#sj-nav [role=tab]').length === 3 && document.querySelectorAll('#sj-subnav [data-sub]').length === 4), 'Sightings has 3 sections, and My Sightings has Journal, Map, Favourites, Seen list');
+    ok(await p.evaluate(() => !document.getElementById('sj-host').hidden && document.querySelectorAll('#sj-nav [role=tab]').length === 4 && document.querySelectorAll('#sj-subnav [data-sub]').length === 4), 'Sightings has 4 sections (p22), and My Sightings has Journal, Map, Favourites, Seen list');
     ok(await p.evaluate(() => getComputedStyle(document.getElementById('grid')).display === 'none'), 'My Sightings (the journal) puts the Seen list cards away');
     // ---- migration: the 4 encounters logged with Mark seen are in the journal, and nothing saved changed
     let R = await recs(p);
@@ -226,7 +226,8 @@ async function exifJpeg(p) {
     await p.click('#sj-tab-favs'); await p.waitForTimeout(300);
     ok(await p.evaluate((id) => !!document.querySelector('.sj-favv .sj-card[data-id="' + id + '"]') && /Viperine Water Snake/.test(document.querySelector('.sj-favv').textContent), r2.id), 'Favourites shows the favourite sighting and the favourite iNaturalist observation');
     // ---- S10: eligible public sightings (Community) - honest "coming soon", nothing uploaded
-    await p.click('#sj-tab-community'); await p.waitForSelector('.sjc-soon', { timeout: 15000 });
+    await p.click('#sj-tab-community'); await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 20000 }); await p.click('#sj-root [data-ix="src"][data-v="sl"]'); // (p22: the members' part of Community Sightings)
+    await p.waitForSelector('.sjc-soon', { timeout: 15000 });
     const comm = await p.evaluate(() => document.querySelector('#sj-root').textContent);
     ok(/Community sharing opens soon/.test(comm) && /nothing is uploaded/.test(comm) && /1\s*of your sightings is marked Public/.test(comm.replace(/\s+/g, ' ')), 'Community says sharing is not live yet, nothing is uploaded, and counts your Public sightings', 10);
     await shot(p, 'desk-community');
@@ -308,7 +309,8 @@ async function exifJpeg(p) {
     await p.click('#sj-tab-journal'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => [...document.querySelectorAll('.sj-card .sj-ph')].every((e) => e.classList.contains('none') ? !!e.querySelector('.sj-ph-q') : true)), tag + ': cards without any photo show a placeholder, not a broken image', 17);
     for (const s of ['favs', 'community', 'seen']) { if (s === 'seen') await p.click('#sj-tab-mine'); await p.click('#sj-tab-' + s); await p.waitForTimeout(300); const o = await p.evaluate(() => document.documentElement.scrollWidth); ok(o <= 391, tag + ': ' + s + ' fits the phone (' + o + 'px)', 16); }
-    await p.click('#sj-tab-community'); await shot(p, 'phone-community' + (dark ? '-dark' : ''));
+    await p.click('#sj-tab-community'); await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 20000 }); await p.click('#sj-root [data-ix="src"][data-v="sl"]'); // (p22: the members' part of Community Sightings)
+    await shot(p, 'phone-community' + (dark ? '-dark' : ''));
     ok(p.errs.length === 0, tag + ': no page errors (' + p.errs.join(' | ').slice(0, 300) + ')');
     await ctx.close();
   }

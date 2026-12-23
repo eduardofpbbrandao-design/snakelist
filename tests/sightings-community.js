@@ -87,7 +87,11 @@ async function toSightings(p) {
   await p.waitForTimeout(300);
 }
 async function section(p, id, wait) {
-  await p.click('#sj-tab-' + id);
+  // p22 (22 Dec): Community Sightings opens on real iNaturalist observations; the members' part is its "SnakeList members"
+  // switch, and Species Discovered is reached from there (no longer a section of its own)
+  if (id === 'discovered') await p.evaluate(() => window.SL_SJ.show('discovered', { push: true }));
+  else await p.click('#sj-tab-' + id);
+  if (id === 'community') { await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 15000 }); if (await p.getAttribute('#sj-root [data-ix="src"][data-v="sl"]', 'aria-pressed') !== 'true') await p.click('#sj-root [data-ix="src"][data-v="sl"]'); }
   if (wait) await p.waitForFunction((w) => !!document.querySelector(w), wait, { timeout: 15000 });
   await p.waitForTimeout(250);
 }
@@ -119,7 +123,7 @@ async function saveSettings(p) {
     const before = await p.evaluate(() => [localStorage.getItem('sl-web-state'), localStorage.getItem('sl-sj-records')]);
     await toSightings(p);
     const tabs = await p.evaluate(() => [...document.querySelectorAll('#sj-nav [role=tab]')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
-    ok(tabs.length === 3 && /^My Sightings/.test(tabs[0]) && tabs[1] === 'Community Sightings' && tabs[2] === 'Species Discovered', 'three main sections: My Sightings, Community Sightings, Species Discovered (' + tabs.join(' / ') + ')');
+    ok(tabs.length === 4 && /^My Sightings/.test(tabs[0]) && /^Community Sightings/.test(tabs[1]) && /^Explore Map/.test(tabs[2]) && /^Wild Feed/.test(tabs[3]), 'p22: four main sections: My Sightings, Community Sightings, Explore Map, Wild Feed (Species Discovered inside Community) (' + tabs.join(' / ') + ')');
     const chips = await p.evaluate(() => [...document.querySelectorAll('#sj-subnav [data-sub]')].map((b) => b.textContent.trim()));
     ok(chips.join(',') === 'Journal,Map,Favourites,Seen list' && await p.isVisible('#sj-subnav'), 'My Sightings keeps Journal / Map / Favourites / Seen list as chips (no extra tabs)');
     await p.click('#sj-tab-map'); await p.waitForTimeout(300);
