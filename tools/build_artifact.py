@@ -1404,7 +1404,7 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     json.dump(man, open(os.path.join(out, "publish", "manifest.json"), "w"), indent=1)
     log("  %d supporting files, %.1f MB (+ index.html %.1f MB), %d publish batch(es) - %.0fs" % (len(assets), total / 1e6, page_size / 1e6, len(batches), time.time() - t0))
     # (the real limit is 511 files a version, the page included)
-    assert len(assets) <= 505 and total + page_size <= 250_000_000 and page_size <= 16_000_000 and not big, (len(assets), total, big)
+    assert len(assets) <= 510 and total + page_size <= 250_000_000 and page_size <= 16_000_000 and not big, (len(assets), total, big)
     for bp in bpaths:
         log("  " + bp)
     return man
