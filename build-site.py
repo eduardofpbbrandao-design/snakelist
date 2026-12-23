@@ -23,6 +23,10 @@ def _fix_totals(path):
     try: t = open(path, encoding="utf-8").read()
     except OSError: return
     t2 = re.sub(r"\b\d,\d{3}(?=(?:</[a-z]+>)? (?:snake )?species\b)", N_TXT, t)
+    # D23-COUNTS (catalog-p23): "all 4,098 living snake species in the world (and 175 extinct ones)" in About SnakeList's
+    # description was never matched by the line above (the word "living" sits between), so it kept the 18 Dec totals
+    t2 = re.sub(r"\b\d,\d{3}(?= living snake species\b)", L_TXT, t2)
+    t2 = re.sub(r"(\(and )\d[\d,]*(?= extinct ones\))", r"\g<1>" + G_TXT, t2)
     t2 = re.sub(r'(<span data-sl-total>)[\d,]+(</span>)', r"\g<1>" + N_TXT + r"\2", t2)
     t2 = re.sub(r'(<span data-sl-living>)[\d,]+(</span>)', r"\g<1>" + L_TXT + r"\2", t2)
     t2 = re.sub(r'(<span data-sl-gone>)[\d,]+(</span>)', r"\g<1>" + G_TXT + r"\2", t2)
@@ -607,3 +611,14 @@ print("built index.html")
 # Google AdSense on every other public page too (species, country, about, install, privacy, terms...)
 import subprocess, sys
 subprocess.run([sys.executable, "tools/add_adsense.py"], check=True)
+
+# D23-TESTS (catalog-p23, 23 Dec 2026): last, every list and total the build wrote is compared with the catalogue (the checklist
+# cards) - the All species page, species/family/genus/country pages, sitemaps, search names, synonyms, merged ids, Camera ID
+# classes, 3D profiles, About stats, llms.txt. If an accepted species would go missing anywhere, the build FAILS here
+# (report: docs/quality/catalog-p23-diff.md). Set SL_CATALOG_CHECK=0 only to debug a half-finished change - never to publish.
+if os.environ.get("SL_CATALOG_CHECK", "1") != "0":
+    _cc = subprocess.run([sys.executable, "tools/catalog_consistency.py"])
+    if _cc.returncode:
+        print("\n" + "!" * 78 + "\nBUILD FAILED: the catalogue check found species missing or inconsistent (see the CATALOG FAIL lines above\n"
+              "and docs/quality/catalog-p23-diff.md). Fix them before publishing.\n" + "!" * 78)
+        sys.exit(1)

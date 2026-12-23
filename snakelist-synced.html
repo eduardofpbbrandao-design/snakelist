@@ -10041,8 +10041,15 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
   var tpl3 = document.createElement("template");
   function namesFrag(c) { stats.names++; var o = light.get(c)[2]; tpl3.innerHTML = (o[0] || "") + (o[1] || ""); return tpl3.content; }
   function unent(t) { return t.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, function (m, e) { return { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: "\u00a0" }[e]; }); }
+  // is the card's big name its scientific name (no common name)?
+  function nameIsSci(c) { var d = light.get(c); if (d && d[2] && d[2][0] != null) return /^<[^>]*class="card-name[^"]*\bis-sci\b/.test(d[2][0]); var n = qs.call(c, ".card-name"); return !!(n && n.classList.contains("is-sci")); }
   // a card's name or scientific name as text, without asking the card for an element (k: 0 name, 1 scientific name)
   function nameText(c, k) {
+    // D23-CAUSE (catalog-p23): a snake with no common name shows its scientific name as its big name and keeps the words
+    // "No common name" in its .card-sci line, so k=1 gave "No common name" for 713 species - the map's species index and
+    // Red List lookup, "Similar snakes" (genus "No"), the sightings habitat filter and the species pickers all lost them.
+    // The scientific name of such a card is its big name.
+    if (k === 1 && nameIsSci(c)) return nameText(c, 0);
     var d = light.get(c);
     if (d && d[2] && d[2][k] != null) { var m = /^<[^>]*>([\s\S]*)<\/[a-z]+>$/.exec(d[2][k]); if (m) return unent(m[1].replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, "")); }
     var el = qs.call(c, "." + KEEP[k]); return el ? el.textContent : "";
@@ -10303,7 +10310,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
     isLight: function (c) { return light.has(c); },
     nameText: nameText,
     // is the card's big name its scientific name (no common name)?
-    nameIsSci: function (c) { var d = light.get(c); if (d && d[2] && d[2][0] != null) return /^<[^>]*class="card-name[^"]*\bis-sci\b/.test(d[2][0]); var n = qs.call(c, ".card-name"); return !!(n && n.classList.contains("is-sci")); },
+    nameIsSci: nameIsSci,
     // a card's tag elements (read only) without making the card whole
     // (v6.52: read once per kind of tag row - most cards share theirs - instead of building it again for every card)
     tagEls: function (c) {
@@ -12119,11 +12126,34 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
   // syn: {id: "older name|..."} - searching an older scientific name finds the species; acc: {id: accepted name} - a card
   // whose name changed keeps its id (everything a person marked stays on it), so its genus is read from the accepted name
   const TAXO = window.SL_TAXO = (() => { try { const d = JSON.parse(document.getElementById("taxo-data").textContent); return { syn: d.syn || {}, acc: d.acc || {}, v: d.v || "" }; } catch (err) { return { syn: {}, acc: {}, v: "" }; } })();
+  // D23-CAUSE (catalog-p23): an outside name (an iNaturalist taxon) that is one of SnakeList's older names for a species
+  // (#taxo-data synonyms, #fossil-names) -> that species' id, so data matched by name (Red List status, sightings) still
+  // reaches a renamed species. Only a name that belongs to one species and keeps its species name (a genus move or a
+  // spelling change, not a split or a lump) is used. Accepted names always win: callers try them first.
+  window.SL_SYN_ID = (() => {
+    let M = null;
+    const stem = (n) => (String(n).toLowerCase().trim().split(/\s+/)[1] || "").slice(0, 4);
+    return (name) => {
+      if (!M) {
+        M = {}; const seen = {};
+        const add = (id, n) => { const k = String(n).toLowerCase().trim(); if (!k) return; if (seen[k] && seen[k] !== id) M[k] = ""; else { seen[k] = id; if (M[k] !== "") M[k] = id; } };
+        Object.keys(TAXO.syn).forEach((id) => TAXO.syn[id].split("|").forEach((n) => add(id, n)));
+        try { const F = JSON.parse(document.getElementById("fossil-names").textContent) || {}; Object.keys(F).forEach((id) => (F[id] || []).forEach((n) => add(id, n))); } catch (err) {}
+      }
+      const k = String(name || "").toLowerCase().trim(), id = M[k];
+      if (!id) return "";
+      const acc = (TAXO.acc[id] || id.replace(/-/g, " "));
+      return stem(acc) && stem(acc) === stem(k) ? id : "";
+    };
+  })();
   // ==== D19-CAT - end ====
   // (v6.52: a light card's names are read from what it keeps, without building anything - see "light cards")
   const nameText = (c, k) => window.SL_LIGHT ? window.SL_LIGHT.nameText(c, k) : (c.querySelector(k ? ".card-sci" : ".card-name") || {}).textContent || "";
   // D19-CAT-EXTINCT: other names of fossil cards (synonyms, earlier or current combinations; #fossil-names, tools/fossil_catalog.py) are searchable too
   const FOSSIL_NAMES = (() => { try { return JSON.parse(document.getElementById("fossil-names").textContent) || {}; } catch (err) { return {}; } })();
+  // D23-SEARCH (catalog-p23): a card merged into another species (SL_ALIAS, old id "genus-species") leaves its old scientific
+  // name behind - typing it ("Lycodon unicolor", "Coluber tisiphone") now finds the species it is part of, as its old page does
+  const ALIAS_NAMES = (() => { const o = {}; const A = window.SL_ALIAS || {}; Object.keys(A).forEach((old) => { o[A[old]] = (o[A[old]] || "") + " " + old.replace(/-/g, " "); }); return o; })();
   // data-search used to be baked into every card, which cost ~0.4MB of markup.
   // Building it once at load is far cheaper than shipping it.
   cards.forEach((c) => {
@@ -12137,6 +12167,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
       c.dataset.type + " " + (c.dataset.family || "") + " " + c._continents.join(" ") + " " +
       c._countries.join(" ") + (TAXO.syn[c.dataset.id] ? " " + TAXO.syn[c.dataset.id].replace(/\|/g, " ") : "") // D19-CAT-SEARCH: older names
       + (FOSSIL_NAMES[c.dataset.id] ? " " + FOSSIL_NAMES[c.dataset.id].join(" ") : "") // D19-CAT-EXTINCT: fossil other names
+      + (ALIAS_NAMES[c.dataset.id] || "") // D23-SEARCH: names of former cards merged into this species
     ).toLowerCase();
   });
   const TOTAL = cards.length;
@@ -12451,7 +12482,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
     const page = (code, n) => fetch("https://api.inaturalist.org/v1/observations/species_counts?taxon_id=85553&csi=" + code + "&per_page=500&page=" + n)
       .then((r) => { if (!r.ok) throw r; return r.json(); })
       .then((d) => {
-        (d.results || []).forEach((x) => { const nm = x.taxon && String(x.taxon.name || "").toLowerCase(), id = nm && bySci[nm.split(" ").slice(0, 2).join(" ")]; if (id && !m[id]) m[id] = code; });
+        (d.results || []).forEach((x) => { const nm = x.taxon && String(x.taxon.name || "").toLowerCase(), n2 = nm && nm.split(" ").slice(0, 2).join(" "), id = nm && (bySci[n2] || window.SL_SYN_ID(n2)); if (id && !m[id]) m[id] = code; }); // D23-CAUSE: + older names
         if ((d.total_results || 0) > n * 500 && n < 8) return new Promise((ok) => setTimeout(ok, 400)).then(() => page(code, n + 1));
       });
     ["LC", "NT", "VU", "EN", "CR", "EW", "EX", "DD"].reduce((pr, code) => pr.then(() => { const q = page(code, 1); return code === "DD" ? q.catch(() => {}) : q; }), Promise.resolve()).then(() => {
@@ -13294,8 +13325,8 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
     if (!dataUrl) return;
     if (document.body.classList.contains("sl-creator")) { copyPhoto(dataUrl, card.querySelector(".send-photo-btn")); return; }
     if (window.SL_sendToCreator) { window.SL_sendToCreator(card); return; } // v6.63: sent into SnakeList (script#sl-sightings2)
-    const name = card.querySelector(".card-name").textContent, sci = card.querySelector(".card-sci").textContent;
-    const subject = "SnakeList photo: " + name + (sci && sci !== "No common name" ? " (" + sci + ")" : "");
+    const name = card.querySelector(".card-name").textContent, sci = sciOf(card).trim(); // D23-CAUSE
+    const subject = "SnakeList photo: " + name + (sci && sci !== "No common name" && sci !== name.trim() ? " (" + sci + ")" : "");
     const body = "Here's my photo of the " + name + " for the SnakeList map.\n\nSpecies: " + name + "\nScientific name: " + sci +
       "\nWhere I saw it: \n\n(The photo is attached.)";
     const bin = atob(dataUrl.split(",")[1]), bytes = new Uint8Array(bin.length);
@@ -16161,7 +16192,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
       "Checking " + candidates.length + " species with a known range in " + city.state + " against iNaturalist sightings near " + city.name + "…";
     document.getElementById("city-search-list").innerHTML = "";
     Promise.all(candidates.map((card) => {
-      const sci = card.querySelector(".card-sci").textContent;
+      const sci = sciOf(card).trim(); // D23-CAUSE: the real scientific name, also for a snake with no common name
       const name = card.querySelector(".card-name").textContent;
       return fetch("https://api.inaturalist.org/v1/observations?taxon_name=" + encodeURIComponent(sci) +
         "&lat=" + city.lat + "&lng=" + city.lng + "&radius=25&per_page=0")
@@ -16196,7 +16227,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
   }
   function runCityLookup(wantMost) {
     if (!cityLookupCard) return;
-    const sci = cityLookupCard.querySelector(".card-sci").textContent;
+    const sci = sciOf(cityLookupCard).trim(); // D23-CAUSE: not "No common name"
     const name = cityLookupCard.querySelector(".card-name").textContent;
     const codes = cityLookupCard.getAttribute("data-states").split("|");
     const cities = [];
@@ -22602,7 +22633,7 @@ window.SL_GEO_READY = new Promise(function (res) {
         .then(function (r) { if (!r.ok) throw r; return r.json(); })
         .then(function (d) {
           (d.results || []).forEach(function (x) {
-            var nm = x.taxon && String(x.taxon.name || "").toLowerCase(), id = nm && bySci[nm.split(" ").slice(0, 2).join(" ")];
+            var nm = x.taxon && String(x.taxon.name || "").toLowerCase(), n2 = nm && nm.split(" ").slice(0, 2).join(" "), id = nm && (bySci[n2] || (window.SL_SYN_ID && window.SL_SYN_ID(n2))); // D23-CAUSE: + older names
             if (id && !m[id]) m[id] = code;
           });
           if ((d.total_results || 0) > n * 500 && n < 8) return new Promise(function (ok) { setTimeout(ok, 400); }).then(function () { return page(code, n + 1); });
@@ -25943,7 +25974,7 @@ window.SL_LIC = (function () {
   var habCache = {}, SCI2ID = null;
   function sciToId(sci) {
     if (!SCI2ID) { SCI2ID = {}; [].slice.call(document.querySelectorAll("#grid .card")).forEach(function (c) { var e = window.SL_LIGHT ? window.SL_LIGHT.nameText(c, 1) : (c.querySelector(".card-sci") || {}).textContent; if (e) SCI2ID[e.trim().toLowerCase()] = c.dataset.id; }); }
-    return SCI2ID[sci] || "";
+    return SCI2ID[sci] || (window.SL_SYN_ID && window.SL_SYN_ID(sci)) || ""; // D23-CAUSE: + older names
   }
   function habSet() { // id -> 1 for the picked habitat's snakes, or null
     var h = habOn && st.hab && HAB_IDX[st.hab.toLowerCase()];
@@ -31668,9 +31699,11 @@ window.SL_LIC = (function () {
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function show(d) {
-    var key = here && here.cc ? here.cc.toUpperCase() + ":" + here.prov : null, list = [], anyHere = false;
+    var key = here && here.cc ? here.cc.toUpperCase() + ":" + here.prov : null, list = [], anyHere = false, got = {};
     for (var i = 0; i < d.length; i++) {
-      var info = cardInfo(classes[i]); if (!info) continue;
+      // D23-CAUSE (catalog-p23): 16 of the recogniser's classes are old ids of species merged into another (SL_ALIAS, e.g.
+      // vipera-walser -> Vipera berus); they used to be dropped - now they count for the species they are part of
+      var info = cardInfo(classes[i]) || cardInfo((window.SL_ALIAS || {})[classes[i]]); if (!info) continue;
       var inCountry = here && here.country ? info.countries.indexOf(here.country) >= 0 : true;
       // invasive populations count as living there too (Burmese pythons in Florida)
       var intro = here && (window.SL_INTRODUCED || {})[info.id];
@@ -31685,7 +31718,8 @@ window.SL_LIC = (function () {
       // seen near that spot on iNaturalist: a big push up; never seen there: pushed down
       var nn = near && Object.keys(near.m).length ? (near.m[info.sci.toLowerCase()] || 0) : null;
       if (w && nn != null) w *= nn ? 1.6 + 1.4 * Math.log(1 + nn) / Math.log(1 + 50) : 0.4;
-      list.push({ info: info, p: d[i], s: d[i] * w, near: nn });
+      if (got[info.id]) { got[info.id].p += d[i]; got[info.id].s += d[i] * w; continue; } // (D23: one row per species)
+      list.push(got[info.id] = { info: info, p: d[i], s: d[i] * w, near: nn });
     }
     if (!anyHere) list.forEach(function (x) { x.s = x.p; });
     list.sort(function (a, b) { return b.s - a.s; });
@@ -36729,7 +36763,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     var simUse = simNear.length ? simNear : sim.slice(0, 2), genus = (sp.sci || "").split(" ")[0];
     simUse.forEach(function (id) {
       var sc = card(id); if (!sc) return;
-      var ssci = ((sc.querySelector(".card-sci") || {}).textContent || "").trim();
+      var ssci = ((window.SL_LIGHT ? window.SL_LIGHT.nameText(sc, 1) : (sc.querySelector(".card-sci") || {}).textContent) || "").trim(); // D23-CAUSE
       var rel = ssci.split(" ")[0] === genus ? "same genus" : "same family";
       simTxt.push((sc.dataset.name || ssci) + " (" + rel + (sc.dataset.venomous === "1" ? ", venomous" : "") + ")");
     });
