@@ -125,7 +125,7 @@ async function arrowState(p) {
   return p.evaluate(() => {
     const d = document.getElementById('sl-map-down'), cp = document.getElementById('country-panel');
     const r = d && !d.hidden ? d.getBoundingClientRect() : null, cr = cp.getBoundingClientRect();
-    return { shown: !!r && r.width > 0 && getComputedStyle(d).display !== 'none', rect: r && { l: r.left, t: r.top, r: r.right, b: r.bottom }, cpTop: cr.top, cpOpen: !cp.hidden, ih: innerHeight, sy: scrollY, cw: document.body.getBoundingClientRect().width + 2 * document.body.getBoundingClientRect().left, end: scrollY >= document.documentElement.scrollHeight - innerHeight - 2 };
+    return { sheet: cp.classList.contains('slm-sheet'), away: cp.classList.contains('slm-away'), shown: !!r && r.width > 0 && getComputedStyle(d).display !== 'none', rect: r && { l: r.left, t: r.top, r: r.right, b: r.bottom }, cpTop: cr.top, cpOpen: !cp.hidden, ih: innerHeight, sy: scrollY, cw: document.body.getBoundingClientRect().width + 2 * document.body.getBoundingClientRect().left, end: scrollY >= document.documentElement.scrollHeight - innerHeight - 2 };
   });
 }
 // the arrow over a map button / back to top / another floating button?
@@ -164,7 +164,9 @@ async function arrowTests(b, label, vp, dark) {
     await shot(p, label + '-map-1-arrow');
     await p.click('#sl-map-down'); await p.waitForTimeout(1400);
     s = await arrowState(p);
-    ok(s.cpTop >= -2 && (s.cpTop <= 40 || (s.end && s.cpTop < s.ih - 90)), label + ': a tap glides to the top of the panel (its top now at ' + Math.round(s.cpTop) + 'px' + (s.end ? ', the page\'s end' : '') + ')');
+    // (p23: on a phone held upright the panel is a bottom sheet over the map - the tap goes to the map, and the sheet shows)
+    if (s.sheet) ok(!s.away && s.cpTop > 0 && s.cpTop < s.ih - 90, label + ': a tap glides to the map, and the panel is back as its bottom sheet (top at ' + Math.round(s.cpTop) + 'px)');
+    else ok(s.cpTop >= -2 && (s.cpTop <= 40 || (s.end && s.cpTop < s.ih - 90)), label + ': a tap glides to the top of the panel (its top now at ' + Math.round(s.cpTop) + 'px' + (s.end ? ', the page\'s end' : '') + ')');
     ok(!s.shown, label + ': ...and the arrow goes');
     await shot(p, label + '-map-2-after-tap');
     // back up: it comes back; from the keyboard it goes on into the panel

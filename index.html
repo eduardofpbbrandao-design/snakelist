@@ -4092,6 +4092,64 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
   body.map-full .photo-lightbox, body.sl-spinfo .photo-lightbox { z-index: 450; }
   @media (prefers-reduced-motion: reduce) { .hm-panel, .layers-pop, .sp-info { animation: none; } }
 </style>
+<style id="sl-map-p23-css">
+#mx-bar #lt-toggle::after { content: "Latest"; }
+/* (the extra button: at laptop widths the bar drops "Species " and the words "Full screen" (its icon stays) so it still fits on one row) */
+@container (max-width: 1400px) { #mx-bar .lbl-l { display: none; } }
+@container (min-width: 1181px) and (max-width: 1400px) { .mx-bar#mx-bar #globe-full::after { content: none; } }
+/* phones held upright: a map panel becomes one rounded bottom sheet above the bottom bar */
+.slm-sheet { position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: var(--slm-b, 0px) !important; width: auto !important; max-width: none !important;
+  height: var(--slm-h, 50vh) !important; max-height: none !important; margin: 0 !important; transform: none !important; z-index: 66 !important;
+  border-radius: 18px 18px 0 0 !important; border-bottom: 0 !important; box-shadow: 0 -6px 22px rgba(24,48,28,.16), 0 -1px 0 rgba(24,48,28,.06) !important;
+  transition: height .28s cubic-bezier(.2,.8,.2,1), transform .25s ease; display: flex; flex-direction: column; overflow: hidden; }
+.slm-sheet.slm-drag { transition: none; }
+.slm-sheet.slm-away { transform: translateY(105%) !important; pointer-events: none; }
+.slm-grab { flex: none; display: flex; align-items: center; justify-content: center; width: 100%; height: 22px; margin: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
+.slm-grab span { display: block; width: 40px; height: 4.5px; border-radius: 3px; background: rgba(60,80,66,.30); }
+.slm-grab:focus-visible { outline: none; } .slm-grab:focus-visible span { background: var(--sl-primary, #3f7d43); box-shadow: 0 0 0 3px rgba(63,125,67,.25); }
+html[data-sl-theme="dark"] .slm-grab span { background: rgba(220,235,225,.32); }
+.slm-sheet [data-sheet-drag] { touch-action: none; }
+.slm-sheet [data-sheet-scroll] { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.slm-sheet[data-sheet="collapsed"] [data-sheet-scroll] { overflow: hidden; }
+.slm-sheet.slm-under { transform: translateY(105%) !important; visibility: hidden; pointer-events: none; }
+/* the map's own panels as the sheet (phones held upright) */
+#country-panel.slm-sheet { padding: 0 14px 10px !important; background: var(--surface, #fbfdf8) !important; border: 1px solid var(--border, rgba(47,93,58,.16)) !important; }
+#country-panel.slm-sheet .cp-head { flex: none; padding-top: 2px; }
+#country-panel.slm-sheet .cp-sub, #country-panel.slm-sheet .cp-page { flex: none; }
+#country-panel.slm-sheet .cp-list { max-height: none !important; padding-bottom: 8px; }
+#mf-panel.slm-sheet .mf-head { padding-top: 0; }
+#mf-panel.slm-sheet .mf-body { max-height: none !important; }
+#mf-panel.slm-sheet .mf-foot, #mf-panel.slm-sheet .mf-cnote { flex: none; }
+#mf-panel.slm-sheet .slm-grab span { background: rgba(255,255,255,.45); }
+#gx-panel.slm-sheet .gx-grab { display: none; }
+#gx-panel.slm-sheet .gx-body { max-height: none !important; }
+#sg-pop.slm-sheet { left: 0 !important; right: 0 !important; inset: auto 0 var(--slm-b, 0px) 0 !important; padding: 0 !important; background: var(--surface, #fbfdf8) !important; border: 1px solid var(--border, rgba(47,93,58,.16)) !important; }
+#sg-pop.slm-sheet > .sgv-card { flex: 1 1 auto; min-height: 0; height: auto !important; max-height: none !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+#sg-pop.slm-sheet .sg2-grab { display: none; }
+#sg-pop.slm-sheet .sgv-scroll { max-height: none !important; }
+html[data-sl-theme="dark"] #country-panel.slm-sheet, html[data-sl-theme="dark"] #sg-pop.slm-sheet { background: #13241a !important; }
+@media (prefers-reduced-motion: reduce) { .slm-sheet { transition: none; } }
+</style>
+<style id="sl-photo-p23-css">
+.photo-lightbox .pl-frame, .photo-lightbox .pl-img { border-radius: 14px; }
+.photo-lightbox .pl-frame .pl-img { border-radius: 0; }
+.photo-lightbox .pl-nav { position: absolute; top: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-top: -23px; padding: 0;
+  border: 1px solid rgba(163,212,176,.28); border-radius: 50%; background: rgba(10,20,14,.72); color: #eef3e6; cursor: pointer; box-sizing: border-box; }
+.photo-lightbox .pl-nav svg { width: 20px; height: 20px; display: block; pointer-events: none; }
+.photo-lightbox .pl-nav:hover { background: rgba(10,20,14,.92); border-color: rgba(163,212,176,.6); }
+.photo-lightbox .pl-nav:focus-visible { outline: none; border: 2px solid #a3d4b0; }
+.photo-lightbox .pl-prev { left: max(10px, env(safe-area-inset-left)); }
+.photo-lightbox .pl-next { right: max(10px, env(safe-area-inset-right)); }
+.photo-lightbox .pl-nav[hidden] { display: none; }
+.photo-lightbox .pl-count { margin: 4px 0 0; text-align: center; color: #9fb196; font: 500 11.5px 'Inter', sans-serif; letter-spacing: .02em; }
+.photo-lightbox .pl-count:empty { display: none; }
+.photo-lightbox .pl-load { position: absolute; right: 12px; bottom: 12px; z-index: 2; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(238,243,230,.25); border-top-color: #eef3e6;
+  opacity: 0; transition: opacity .2s ease .35s; pointer-events: none; animation: plSpin .8s linear infinite; }
+.photo-lightbox .pl-frame.pl-loading .pl-load { opacity: .85; }
+@keyframes plSpin { to { transform: rotate(360deg); } }
+@media (max-width: 599px) { .photo-lightbox .pl-nav { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); margin-top: 0; width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .photo-lightbox .pl-load { animation: none; border-top-color: rgba(238,243,230,.25); } }
+</style>
 <style>
   /* every dropdown / suggestion panel in the app: the same deep green as the heatmap panel */
   .country-menu, .gmenu { background: linear-gradient(160deg, #256846, #22623f) !important; color: #f0f8ec;
@@ -34133,6 +34191,299 @@ window.SL_LIC = (function () {
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
 </script>
+<!-- ==== p23 map (23 Dec 2026, docs/quality/map-p23.md): "Latest" map action (Latest Snake Sightings, sightings/latest.js,
+     loaded only when pressed) + the phones' map bottom sheet (window.SL_MAP_SHEET: collapsed / half / expanded, drag or
+     swipe, one sheet at a time) ==== -->
+
+<script id="sl-map-p23">
+(function () {
+  "use strict";
+  var D = document, W = window, V = "p23";
+  // ---------------------------------------------------------------- the phones' bottom sheet
+  var Q = W.matchMedia ? W.matchMedia("(max-width: 767px) and (orientation: portrait)") : null;
+  var cur = null, stack = []; // (one sheet shows at a time: one opened over another hides it until it closes)
+  function phone() { return !!(Q && Q.matches); }
+  function bottomGap() { var n = D.getElementById("sl-bnav"); if (!n || D.body.classList.contains("map-full")) return 0; var r = n.getBoundingClientRect(), s = getComputedStyle(n); return s.display === "none" || s.visibility === "hidden" || r.top >= innerHeight - 1 ? 0 : Math.max(0, Math.round(innerHeight - r.top)); }
+  function sizes(h) { var av = innerHeight - bottomGap(); return { collapsed: Math.min(h.o.peek || 112, av - 40), half: Math.round(av * 0.52), expanded: Math.max(200, av - 58) }; }
+  function attach(el, o) {
+    o = o || {};
+    if (cur && cur.el === el) return cur;
+    if (cur) { cur.el.classList.add("slm-under"); stack.push(cur); }
+    var h = cur = { el: el, o: o, st: o.start || "half", on: false };
+    var grab = D.createElement("button"); grab.type = "button"; grab.className = "slm-grab"; grab.innerHTML = "<span></span>";
+    h.grab = grab;
+    function apply() {
+      if (h.dead) return;
+      var want = phone();
+      if (want !== h.on) {
+        h.on = want; el.classList.toggle("slm-sheet", want);
+        if (want) el.insertBefore(grab, el.firstChild); else { if (grab.parentNode) grab.remove(); el.style.removeProperty("--slm-h"); el.removeAttribute("data-sheet"); }
+      }
+      if (!want) return;
+      // (only what changed is written: other code watches these panels, and needless writes would wake it)
+      var z = sizes(h), put = function (k, v) { if (el.style.getPropertyValue(k) !== v) el.style.setProperty(k, v); };
+      put("--slm-b", bottomGap() + "px"); put("--slm-h", z[h.st] + "px");
+      if (el.getAttribute("data-sheet") !== h.st) el.setAttribute("data-sheet", h.st);
+      var lab = "Panel size: " + h.st + ". Press to change, or drag"; if (grab.getAttribute("aria-label") !== lab) grab.setAttribute("aria-label", lab);
+    }
+    h.apply = apply;
+    h.set = function (st) { if (!/^(collapsed|half|expanded)$/.test(st)) return; h.st = st; apply(); };
+    h.state = function () { return h.on ? h.st : ""; };
+    h.refresh = function () { if (h.on && grab.parentNode !== el) el.insertBefore(grab, el.firstChild); apply(); };
+    grab.addEventListener("click", function () { if (h.moved) return; h.set(h.st === "collapsed" ? "half" : h.st === "half" ? "expanded" : "collapsed"); });
+    // dragging: the handle and the header always drag; the scrolling part drags only when it can't scroll that way
+    var g = null;
+    function start(y, t) { g = { y0: y, h0: el.getBoundingClientRect().height, t: t, last: [[t, y]], drag: false }; h.moved = false; }
+    function move(y, t) {
+      var dy = y - g.y0;
+      if (!g.drag) { if (Math.abs(dy) < 6) return false; g.drag = true; h.moved = true; el.classList.add("slm-drag"); }
+      var z = sizes(h), nh = Math.max(z.collapsed - 30, Math.min(z.expanded + 20, g.h0 - dy));
+      el.style.setProperty("--slm-h", nh + "px");
+      g.last.push([t, y]); if (g.last.length > 6) g.last.shift();
+      return true;
+    }
+    function end() {
+      if (!g) return; var was = g; g = null;
+      el.classList.remove("slm-drag");
+      if (!was.drag) return;
+      var a = was.last[0], b = was.last[was.last.length - 1], v = (b[1] - a[1]) / Math.max(1, b[0] - a[0]); // px per ms (down = +)
+      var z = sizes(h), hh = el.getBoundingClientRect().height, order = ["collapsed", "half", "expanded"];
+      var best = order.reduce(function (p, k) { return Math.abs(z[k] - hh) < Math.abs(z[p] - hh) ? k : p; }, "half");
+      if (Math.abs(v) > 0.45) { // a flick goes on to the next size that way
+        var i = order.indexOf(best), dir = v < 0 ? 1 : -1;
+        if ((dir > 0 && z[best] <= hh) || (dir < 0 && z[best] >= hh)) best = order[Math.max(0, Math.min(2, i + dir))];
+      }
+      h.set(best);
+      setTimeout(function () { h.moved = false; }, 0);
+    }
+    function isDragZone(t) { return t === grab || grab.contains(t) || !!(t.closest && t.closest("[data-sheet-drag]") && !t.closest("button, a, input, select, textarea, label")); }
+    el.addEventListener("pointerdown", function (e) { if (!h.on || e.pointerType === "touch" || !isDragZone(e.target)) return; start(e.clientY, e.timeStamp); try { e.target.setPointerCapture(e.pointerId); } catch (er) {} }); // (captured by what was pressed, so a plain click still reaches the handle)
+    el.addEventListener("pointermove", function (e) { if (g && e.pointerType !== "touch") move(e.clientY, e.timeStamp); });
+    el.addEventListener("pointerup", function (e) { if (e.pointerType !== "touch") end(); });
+    el.addEventListener("pointercancel", function (e) { if (e.pointerType !== "touch") end(); });
+    var sc = null;
+    el.addEventListener("touchstart", function (e) {
+      if (!h.on || e.touches.length !== 1) return;
+      var t = e.target; sc = t.closest && t.closest("[data-sheet-scroll]");
+      if (isDragZone(t)) { sc = null; start(e.touches[0].clientY, e.timeStamp); g.always = true; }
+      else if (sc && el.contains(sc)) { start(e.touches[0].clientY, e.timeStamp); g.sc = sc; g.top = sc.scrollTop; }
+    }, { passive: true });
+    el.addEventListener("touchmove", function (e) {
+      if (!g || !h.on) return;
+      var y = e.touches[0].clientY, dy = y - g.y0;
+      if (!g.drag && !g.always) {
+        if (Math.abs(dy) < 6) return;
+        // the list scrolls, unless it is at its top and the finger pulls down, or the sheet isn't full height yet and the finger pushes up
+        var canDown = dy > 0 && g.sc.scrollTop <= 0, canUp = dy < 0 && h.st !== "expanded";
+        if (!canDown && !canUp) { g = null; return; }
+      }
+      if (move(y, e.timeStamp) && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    el.addEventListener("touchend", end, { passive: true });
+    el.addEventListener("touchcancel", end, { passive: true });
+    // the sheet steps aside while the map is scrolled out of sight (it belongs to the map)
+    var stage = D.getElementById("globe-stage");
+    if (W.IntersectionObserver && stage) { h.io = new IntersectionObserver(function (es) { var en = es[es.length - 1], away = h.on && en.intersectionRatio < 0.12 && !D.body.classList.contains("map-full"); if (el.classList.contains("slm-away") !== away) el.classList.toggle("slm-away", away); }, { threshold: [0, 0.12, 0.3] }); h.io.observe(stage); }
+    h.onR = function () { apply(); }; W.addEventListener("resize", h.onR); if (Q && Q.addEventListener) Q.addEventListener("change", h.onR);
+    h.detach = function () { detach(h); };
+    apply();
+    // the map stays in view above the sheet: if less than ~240 px of it would show, the page scrolls so the map's top is near
+    // the top of the screen (the tools above it scroll away; nothing on the map moves)
+    if (h.on && stage && !D.body.classList.contains("map-full")) {
+      var sr = stage.getBoundingClientRect(), top = innerHeight - bottomGap() - sizes(h)[h.st], vis = Math.min(sr.bottom, top) - Math.max(sr.top, 0);
+      if (vis < 240 && sr.top > 10) { try { W.scrollBy({ top: sr.top - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { W.scrollBy(0, sr.top - 8); } }
+    }
+    return h;
+  }
+  function detach(h) {
+    if (!h || h.dead) return; h.dead = true;
+    if (h.io) h.io.disconnect(); W.removeEventListener("resize", h.onR); if (Q && Q.removeEventListener) Q.removeEventListener("change", h.onR);
+    h.el.classList.remove("slm-sheet", "slm-drag", "slm-away", "slm-under"); h.el.removeAttribute("data-sheet"); h.el.style.removeProperty("--slm-h"); h.el.style.removeProperty("--slm-b");
+    if (h.grab.parentNode) h.grab.remove();
+    var i = stack.indexOf(h); if (i >= 0) stack.splice(i, 1);
+    if (cur === h) { cur = stack.pop() || null; if (cur) { cur.el.classList.remove("slm-under"); cur.apply(); } }
+  }
+  // the map's own panels become the sheet on a phone held upright, while they show (their own open / close code is untouched):
+  // [panel id, its scrolling part, what drags it besides the handle, its close button, collapsed height]
+  var ADOPT = [["country-panel", ".cp-list", ".cp-head", "#cp-close", 132], ["mf-panel", ".mf-body", ".mf-head, .mf-cnote", ".mf-x", 120],
+    ["gx-panel", ".gx-body", ".gx-crumbs", ".gx-x", 150], ["sg-pop", ".sgv-scroll", "", ".sg-x", 150]];
+  function adopt(cfg) {
+    var el = D.getElementById(cfg[0]); if (!el || el._slx) return !!el; el._slx = 1;
+    var h = null;
+    function mark() { var sc = el.querySelector(cfg[1]); if (sc && !sc.hasAttribute("data-sheet-scroll")) sc.setAttribute("data-sheet-scroll", ""); if (cfg[2]) [].forEach.call(el.querySelectorAll(cfg[2]), function (d) { if (!d.hasAttribute("data-sheet-drag")) d.setAttribute("data-sheet-drag", ""); }); }
+    function sync() {
+      var v = phone() && !el.hidden && el.isConnected && !(el.closest(".sj-lent"));
+      if (v && !h) {
+        // (a safety stop: if other code keeps closing what this opens, leave that panel as it was)
+        var t = Date.now(); el._slxN = t - (el._slxT || 0) < 1500 ? (el._slxN || 0) + 1 : 0; el._slxT = t; if (el._slxN > 6) return; mark(); h = attach(el, { peek: cfg[4], start: "half", close: function () { var x = el.querySelector(cfg[3]); if (x) x.click(); } }); h.adopted = true; }
+      else if (!v && h) { var hh = h; h = null; hh.detach(); }
+      else if (v && h) { mark(); if (h.grab.parentNode !== el) h.refresh(); }
+    }
+    new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["hidden"], childList: true });
+    if (Q && Q.addEventListener) Q.addEventListener("change", sync);
+    sync();
+    return true;
+  }
+  function adoptAll(n) { var left = ADOPT.filter(function (c) { return !adopt(c); }); if (left.length && n < 120) setTimeout(function () { adoptAll(n + 1); }, 500); }
+  W.SL_MAP_SHEET = { attach: attach, current: function () { return cur; }, phone: phone };
+
+  // ---------------------------------------------------------------- "Latest" in the map tools (My wildlife group)
+  var loading = null;
+  function need() {
+    if (W.SL_LATEST) return Promise.resolve(W.SL_LATEST);
+    if (loading) return loading;
+    var js = function (src) { return new Promise(function (res, rej) { var s = D.createElement("script"); s.src = src; s.async = true; s.onload = res; s.onerror = function () { s.remove(); rej(new Error(src)); }; D.head.appendChild(s); }); };
+    var css = function (href) { if (D.querySelector('link[href^="' + href.split("?")[0] + '"]')) return; var l = D.createElement("link"); l.rel = "stylesheet"; l.href = href; D.head.appendChild(l); };
+    css("sightings/inat.css?v=" + V); css("sightings/latest.css?v=" + V);
+    loading = (W.SL_SJI ? Promise.resolve() : js("sightings/inat.js?v=" + V)).then(function () { return js("sightings/latest.js?v=" + V); }).then(function () {
+      if (!W.SL_LATEST) throw new Error("latest"); return W.SL_LATEST;
+    });
+    loading.catch(function () { loading = null; });
+    return loading;
+  }
+  function addBtn() {
+    if (D.getElementById("lt-toggle")) return true;
+    var bm = D.getElementById("globe-bm"), row = bm && bm.closest("#mx-bar .mx-row");
+    if (!row) return false;
+    var b = D.createElement("button");
+    b.type = "button"; b.id = "lt-toggle"; b.className = "mx-b lt-toggle"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "lt-panel");
+    b.setAttribute("aria-label", "Latest snake sightings: the newest public observations, near you or worldwide");
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>';
+    bm.insertAdjacentElement("afterend", b);
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-busy", "true");
+      need().then(function (L) { b.removeAttribute("aria-busy"); L.toggle(); }, function () {
+        b.removeAttribute("aria-busy");
+        if (W.SL_TOAST) try { W.SL_TOAST("Latest sightings couldn't load - check your connection and try again."); } catch (e) {}
+      });
+    });
+    return true;
+  }
+  function tryAdd(n) { if (addBtn() || n > 120) return; setTimeout(function () { tryAdd(n + 1); }, 500); }
+  function boot() { tryAdd(0); adoptAll(0); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
+  // leaving the Map tab (or the map lent to a Sightings view) closes the panel
+  D.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest(".tab-btn, #sl-bnav a, #sl-bnav button");
+    if (t && W.SL_LATEST && W.SL_LATEST.isOpen() && !/tab-map|map/i.test(t.id + " " + (t.getAttribute("data-tab") || ""))) W.SL_LATEST.close();
+  }, true);
+  W.SL_LATEST_NEED = need;
+})();
+</script>
+<!-- ==== p23 map (end) ==== -->
+<!-- ==== p23 photo viewer (23 Dec 2026, docs/quality/map-p23.md, row D23B-PHOTO): the same viewer (its long buttons, zoom,
+     credit and See more info are unchanged) gains previous / next (arrows, swipe, the arrow keys), + / - / 0 keys, a quiet
+     loading sign, a slightly softer corner (14 px, kept while zoomed: the frame clips the zoomed photo), and on closing the
+     page is exactly where it was and the focus goes back to what opened it ==== -->
+
+<script id="sl-photo-p23">
+(function () {
+  "use strict";
+  var D = document, W = window;
+  function start() {
+    var box = D.querySelector(".photo-lightbox"); if (!box || box._p23) return !!box; box._p23 = 1;
+    var frame = box.querySelector(".pl-frame"), fig = box.querySelector("figure"), hql = box.querySelector(".pl-hql");
+    var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var prev = D.createElement("button"), next = D.createElement("button");
+    prev.type = next.type = "button"; prev.className = "pl-nav pl-prev"; next.className = "pl-nav pl-next";
+    prev.setAttribute("aria-label", "Previous photo"); next.setAttribute("aria-label", "Next photo");
+    prev.innerHTML = svg("M15 18l-6-6 6-6"); next.innerHTML = svg("M9 18l6-6-6-6");
+    box.appendChild(prev); box.appendChild(next);
+    var count = D.createElement("p"); count.className = "pl-count"; count.setAttribute("aria-live", "polite"); fig.appendChild(count);
+    var load = D.createElement("span"); load.className = "pl-load"; load.setAttribute("aria-hidden", "true"); frame.appendChild(load);
+    // which photo is showing, and the row of photos it belongs to (the cards in the list as they are shown now)
+    var CUR = "", SEQ = [], opener = null, y0 = 0, x0 = 0, own = false, lastDown = null;
+    var P = function () { return W.SL_PHOTOS && W.SL_PHOTOS.items || {}; };
+    function hasPhoto(id) { return !!(P()[id] || (W.SL_EXTRA_PHOTOS && W.SL_EXTRA_PHOTOS[id])) && !(W.SL_PHOTO_OFF && W.SL_PHOTO_OFF(id)); }
+    function gridSeq() {
+      var g = D.getElementById("grid"); if (!g) return [];
+      return [].filter.call(g.getElementsByClassName("card"), function (c) { return c.offsetParent !== null && hasPhoto(c.dataset.id); }).map(function (c) { return c.dataset.id; });
+    }
+    function listSeq(el) { // a list of "See photo" buttons (the map's country list...)
+      var host = el.parentNode; for (var i = 0; i < 4 && host && host.querySelectorAll("[data-sp].cp-photo").length < 2; i++) host = host.parentNode;
+      if (!host) return [];
+      var seen = {}, out = [];
+      [].forEach.call(host.querySelectorAll(".cp-photo[data-sp]:not(.cp-seesp)"), function (b) { var id = b.getAttribute("data-sp"); if (!seen[id] && hasPhoto(id) && b.offsetParent !== null) { seen[id] = 1; out.push(id); } });
+      return out;
+    }
+    D.addEventListener("click", function (e) { if (!box.classList.contains("open")) lastDown = e.target; }, true);
+    // every opener goes through window.SL_openPhoto, except a card's own photo band (the viewer's own click handler): both are seen here
+    var orig = W.SL_openPhoto;
+    if (orig && !orig._p23) { W.SL_openPhoto = function (id) { CUR = id; return orig.apply(this, arguments); }; W.SL_openPhoto._p23 = 1; }
+    function nameOf(id) {
+      var c = D.querySelector('#grid .card[data-id="' + (W.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+      if (!c) return ["", ""];
+      var nm = c.querySelector(".card-name"), sci = c.querySelector(".card-sci");
+      return [nm ? nm.textContent : "", nm && nm.classList.contains("is-sci") ? "" : sci ? sci.textContent : ""];
+    }
+    function paintNav() {
+      var i = SEQ.indexOf(CUR), many = SEQ.length > 1 && i >= 0;
+      prev.hidden = next.hidden = !many;
+      if (many) { prev.disabled = i === 0; next.disabled = i === SEQ.length - 1; prev.style.opacity = i === 0 ? ".35" : ""; next.style.opacity = i === SEQ.length - 1 ? ".35" : ""; }
+      count.textContent = many ? (i + 1) + " / " + SEQ.length : "";
+    }
+    function go(d) {
+      var i = SEQ.indexOf(CUR), j = i + d; if (i < 0 || j < 0 || j >= SEQ.length) return false;
+      var n = nameOf(SEQ[j]); own = true;
+      W.SL_openPhoto(SEQ[j], n[0], n[1]);
+      own = false; paintNav(); loading();
+      try { (d < 0 ? prev : next).focus({ preventScroll: true }); } catch (e) {}
+      return true;
+    }
+    prev.addEventListener("click", function (e) { e.stopPropagation(); go(-1); });
+    next.addEventListener("click", function (e) { e.stopPropagation(); go(1); });
+    // the quiet loading sign: until the large copy is in (or a few seconds at most - the card's own photo is already showing)
+    var lt = 0;
+    function loading() { frame.classList.add("pl-loading"); clearTimeout(lt); lt = setTimeout(function () { frame.classList.remove("pl-loading"); }, 6000); }
+    if (hql) new MutationObserver(function () { if (hql.classList.contains("on")) { frame.classList.remove("pl-loading"); clearTimeout(lt); } }).observe(hql, { attributes: true, attributeFilter: ["class"] });
+    // opened / closed
+    new MutationObserver(function () {
+      var open = box.classList.contains("open");
+      if (open && !box._was) {
+        box._was = true; y0 = W.scrollY; x0 = W.scrollX;
+        var t = lastDown, card = t && t.closest && t.closest("#grid .card"), sp = t && t.closest && t.closest(".cp-photo[data-sp]");
+        opener = card || (t && t.closest && t.closest("button, a, [tabindex]")) || D.activeElement;
+        if (card && !CUR) CUR = card.dataset.id;
+        if (card) { CUR = card.dataset.id; SEQ = gridSeq(); }
+        else if (sp) SEQ = listSeq(sp);
+        else SEQ = CUR && gridSeq().indexOf(CUR) >= 0 ? gridSeq() : [];
+        paintNav(); loading();
+      } else if (!open && box._was) {
+        box._was = false; frame.classList.remove("pl-loading");
+        var o = opener; opener = null; CUR = ""; SEQ = [];
+        // the page stays exactly where it was, and the keyboard goes back to what opened the photo
+        if (Math.abs(W.scrollY - y0) > 1 || Math.abs(W.scrollX - x0) > 1) W.scrollTo(x0, y0);
+        if (o && o.isConnected && o.focus) setTimeout(function () { try { o.focus({ preventScroll: true }); } catch (e) {} if (Math.abs(W.scrollY - y0) > 1) W.scrollTo(x0, y0); }, 0);
+      }
+    }).observe(box, { attributes: true, attributeFilter: ["class"] });
+    // keys: left / right = previous / next, + / - = zoom, 0 = fit (Esc and Tab are the viewer's own)
+    D.addEventListener("keydown", function (e) {
+      if (!box.classList.contains("open") || e.altKey || e.ctrlKey || e.metaKey) return;
+      var z = function (k) { var b = box.querySelector('.pl-zoom [data-z="' + k + '"]'); if (b) b.click(); };
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { if (frame.classList.contains("zoomed")) return; if (go(e.key === "ArrowLeft" ? -1 : 1)) e.preventDefault(); }
+      else if (e.key === "+" || e.key === "=") { e.preventDefault(); z("in"); }
+      else if (e.key === "-" || e.key === "_") { e.preventDefault(); z("out"); }
+      else if (e.key === "0") { e.preventDefault(); z("reset"); }
+    });
+    // swipe left / right on the photo (only while it isn't zoomed in - then a drag looks around, as before)
+    var sw = null;
+    frame.addEventListener("pointerdown", function (e) { sw = frame.classList.contains("zoomed") || !e.isPrimary ? null : { x: e.clientX, y: e.clientY, t: e.timeStamp, n: 1 }; }, true);
+    frame.addEventListener("pointerdown", function (e) { if (sw && !e.isPrimary) sw = null; });
+    frame.addEventListener("pointerup", function (e) {
+      if (!sw || frame.classList.contains("zoomed")) { sw = null; return; }
+      var dx = e.clientX - sw.x, dy = e.clientY - sw.y, s = sw; sw = null;
+      if (Math.abs(dx) > 55 && Math.abs(dy) < Math.abs(dx) * 0.6 && e.timeStamp - s.t < 700) go(dx < 0 ? 1 : -1);
+    }, true);
+    W.SL_PHOTO_P23 = { state: function () { return { open: box.classList.contains("open"), id: CUR, n: SEQ.length, i: SEQ.indexOf(CUR) }; }, go: go };
+    return true;
+  }
+  function tryStart(n) { if (start() || n > 120) return; setTimeout(function () { tryStart(n + 1); }, 500); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { tryStart(0); }); else tryStart(0);
+})();
+</script>
+<!-- ==== p23 photo viewer (end) ==== -->
+
+
 
 
 <script>
@@ -37667,6 +38018,10 @@ window.SL_welcome = function (u, back) {
     if (!B.contains("tab-map") || B.contains("map-full") || document.documentElement.classList.contains("sl-modal-on")) return null;
     var stage = document.getElementById("globe-stage"); if (!stage || !stage.offsetParent) return null;
     var sb = stage.getBoundingClientRect().bottom, best = null, bt = 0;
+    // p23: on phones held upright the panel is a bottom sheet over the map (#sl-map-p23); it steps aside while the map is out of
+    // sight. With the map still below the screen, the arrow goes to the map, and the sheet comes back with it
+    var st0 = stage.getBoundingClientRect().top;
+    if (st0 > innerHeight - 90 && document.querySelector(".slm-sheet.slm-away:not(.slm-under):not([hidden])")) return stage;
     [].forEach.call(document.querySelectorAll(BELOW), function (el) {
       if (el.hidden || !el.offsetParent || stage.contains(el) || getComputedStyle(el).position === "fixed") return;
       var r = el.getBoundingClientRect();

@@ -30,7 +30,7 @@
   if (W.SL_SJ && W.SL_SJ.ready) return;
   var KEY = "sl-sj-records", FKEY = "sl-sj-favs", FMETA = "sl-sj-fav-meta", PKEY = "sl-sj-photo:", SUBKEY = "sl-sj-sub";
   // Community sharing (v6.94) is in sightings/community.js; it shows "opens soon" by itself until the rules are deployed
-  var COMMUNITY_LIVE = false, CV = "702t", IV = "p22b"; // (IV: sightings/inat.js + inat.css, p22)
+  var COMMUNITY_LIVE = false, CV = "702t", IV = "p23"; // (IV: sightings/inat.js + inat.css, p22; p23: helpers shared with the main map's Latest Sightings)
   var MAX_PHOTOS = 4, PHOTO_PX = 1280, PHOTO_Q = 0.8;
   var INAT = "https://api.inaturalist.org/v1/", SNAKES = 85553;
 

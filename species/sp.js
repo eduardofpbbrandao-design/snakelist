@@ -123,7 +123,7 @@ if(n-tap<320){if(Z.k>1.01){Z.k=1;Z.x=0;Z.y=0;ap(true)}else zt(2.5,e.clientX-r.le
 fr.addEventListener('pointerup',up);fr.addEventListener('pointercancel',up);
 fr.addEventListener('wheel',function(e){e.preventDefault();var r=fr.getBoundingClientRect();zt(Z.k*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top,false)},{passive:false});
 zb.addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b)return;var z=b.getAttribute('data-z');if(z==='0'){Z.k=1;Z.x=0;Z.y=0;ap(true)}else zt(Z.k*(z==='in'?1.6:1/1.6),fr.clientWidth/2,fr.clientHeight/2,true)});
-function close(){o.remove();document.removeEventListener('keydown',k);try{im.focus({preventScroll:true})}catch(e){}}function k(e){if(e.key==='Escape')close()}
+function close(){o.remove();document.removeEventListener('keydown',k);try{im.focus({preventScroll:true})}catch(e){}}function k(e){if(e.key==='Escape'){close();return}if(e.altKey||e.ctrlKey||e.metaKey)return;var zz=function(v){var q=zb.querySelector('[data-z="'+v+'"]');if(q)q.click()};if(e.key==='+'||e.key==='='){e.preventDefault();zz('in')}else if(e.key==='-'||e.key==='_'){e.preventDefault();zz('out')}else if(e.key==='0'){e.preventDefault();zz('0')}else if(e.key==='Tab'){var f=[].slice.call(o.querySelectorAll('button'));var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}}}
 o.addEventListener('click',function(e){if(e.target===o||e.target===x||e.target===hint)close()});document.addEventListener('keydown',k)})}
 // no photo built in: find one now - only its best sighting marked Alive (never a dead snake; never a map,
 // range map or drawing)

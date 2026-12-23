@@ -27,7 +27,10 @@
   "use strict";
   var D = document, W = window;
   if (W.SL_SJI) return;
-  var K = (W.SL_SJ && W.SL_SJ._k) || {};
+  // (p23 map: read sj.js's helpers when they are used, not once at load - the main map's Latest Sightings can load this file
+  // before sj.js, and the Sightings views must still get the helpers once sj.js is there)
+  var K = {};
+  ["IC", "cv", "esc", "openSpecies", "sp", "species", "toast"].forEach(function (n) { Object.defineProperty(K, n, { get: function () { var k = W.SL_SJ && W.SL_SJ._k; return k ? k[n] : undefined; } }); });
   var esc = K.esc || function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var IC = K.IC || {};
   var V2 = "https://api.inaturalist.org/v2/", V1 = "https://api.inaturalist.org/v1/", SNAKES = 85553;
@@ -109,9 +112,9 @@
   var BYSCI = null;
   function slSpecies(sci) {
     if (!sci) return null;
-    if (!BYSCI) { BYSCI = {}; try { (K.species ? K.species() : []).forEach(function (s) { if (s.sci) BYSCI[s.sci.toLowerCase()] = s; }); } catch (e) {} }
+    if (!BYSCI && K.species) { BYSCI = {}; try { K.species().forEach(function (s) { if (s.sci) BYSCI[s.sci.toLowerCase()] = s; }); } catch (e) {} }
     var two = String(sci).split(/\s+/).slice(0, 2).join(" ").toLowerCase();
-    var s = BYSCI[two];
+    var s = BYSCI ? BYSCI[two] : null;
     if (!s && W.SL_ALIAS) try { var a = W.SL_ALIAS[two] || W.SL_ALIAS[two.replace(/ /g, "-")]; if (a && K.sp) s = K.sp(a); } catch (e) {}
     return s || null;
   }
@@ -639,5 +642,9 @@
   W.SL_SJI = { render: render, viewOnMap: viewOnMap, obs: function (id) { return OBS[id] || null; }, filters: function () { return JSON.parse(JSON.stringify(F)); },
     mapState: function () { return { state: EM.state, n: EM.list.length, total: EM.total, hl: EM.hl, key: EM.key }; },
     mapObs: function () { return EM.list.filter(function (o) { return o.lat != null; }).map(function (o) { return { id: o.id, lat: o.lat, lng: o.lng, approx: o.approx }; }); }, VIDEO_ON: VIDEO_ON,
-    _norm: norm };
+    _norm: norm,
+    // p23 map (Latest Snake Sightings on the main map, sightings/latest.js): the same request queue (<= 1 a second, cache),
+    // the same observation wording, licence rule and privacy rule - one implementation
+    _k: { api: api, V1: V1, V2: V2, SNAKES: SNAKES, FIELDS: FIELDS, title: title, sciLine: sciLine, dateText: dateText, gradeChip: gradeChip,
+      credit: credit, placeLine: placeLine, size: size, licLabel: licLabel, deed: deed, errText: errText, esc: esc, I: I, GRADE: GRADE, keep: keep, phPlaceholder: phPlaceholder, placeType: placeType, M3: function () { return M3; } } };
 })();
