@@ -2586,10 +2586,23 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         '<li><a href="country/%s">%s</a> <small>%s</small></li>' % (slugify(n), esc(n), "{:,}".format(k)) for n, k in countries) +
         '<section id="by-family"><h2>Snake families</h2><ul class="sp-hubs">%s</ul></section>' % "".join(
         '<li><a href="family/%s">%s</a> <small>%s</small></li>' % (slugify(f), esc(f), "{:,}".format(len(L))) for f, L in fams if f))
-    body = '<div id="az">' + "".join('<section class="sx-fam" id="%s"><h2>%s <small>%s</small></h2><ul class="sp-az">%s</ul></section>' % (
-        fid(f), ('<a href="family/%s">%s</a>' % (slugify(f), esc(f))) if f else "Other snakes", "{:,}".format(len(L)), "".join('<li><a href="%s">%s</a>%s</li>' % (
-            page_name(x), esc(x["name"]), (" <i>%s</i>" % esc(x["sci"])) if not x["is_sci"] else "") for x in sorted(L, key=lambda x: x["name"].lower())))
-        for f, L in fams) + '</div><p id="sx-none" class="sp-muted" hidden>No snake matches that name. Try part of the name, or the scientific name.</p>'
+    # D23-SEEMORE (23 Dec 2026, Eduardo: "each family should have a see more instead of showing hundreds of species or
+    # thousands"): a family shows its first AZ_CLIP species (A-Z), then "See more (N)" opens the rest in place ("See less"
+    # closes it). Every link stays in the HTML - only html.js hides the rest (.sp-clip/.sp-x, as the species pages' "See all"),
+    # so search engines and visitors without JavaScript still get every species; the page's search looks through all of them.
+    AZ_CLIP = 15
+    def az_family(f, L):
+        L = sorted(L, key=lambda x: x["name"].lower()); clip = len(L) > AZ_CLIP + 2  # never hide just one or two
+        lis = "".join('<li%s><a href="%s">%s</a>%s</li>' % (' class="sp-x"' if clip and i >= AZ_CLIP else "", page_name(x), esc(x["name"]),
+                      (" <i>%s</i>" % esc(x["sci"])) if not x["is_sci"] else "") for i, x in enumerate(L))
+        fam_name = esc(f) if f else "other"
+        more = ('<button type="button" class="sp-all sx-more" aria-expanded="false" aria-controls="%s-l" aria-label="See %s more %s species" data-all="See more (%s)">See more (%s)</button>'
+                % (fid(f), "{:,}".format(len(L) - AZ_CLIP), fam_name, "{:,}".format(len(L) - AZ_CLIP), "{:,}".format(len(L) - AZ_CLIP))) if clip else ""
+        return '<section class="sx-fam" id="%s"><h2>%s <small>%s</small></h2><ul class="sp-az%s" id="%s-l">%s</ul>%s</section>' % (
+            fid(f), ('<a href="family/%s">%s</a>' % (slugify(f), esc(f))) if f else "Other snakes", "{:,}".format(len(L)),
+            " sp-clip" if clip else "", fid(f), lis, more)
+    body = '<div id="az">' + "".join(az_family(f, L) for f, L in fams) + \
+        '</div><p id="sx-none" class="sp-muted" hidden>No snake matches that name. Try part of the name, or the scientific name.</p>'
     body = tools + jump + hub_lists + body
     cslugs = json.dumps({n: slugify(n) for n, k in countries}, ensure_ascii=False).replace("</", "<\\/")
     open(OUT + "/index.html", "w", encoding="utf-8").write(INDEX.format(taxo=index_taxo_note(cards), n="{:,}".format(len(cards)), nliving="{:,}".format(sum(1 for c in cards if not (c["extinct"] or c["fossil"]))), ngone="{:,}".format(sum(1 for c in cards if c["extinct"] or c["fossil"])), body=body, author=AUTHOR, url=SITE + "species/",
@@ -3431,7 +3444,7 @@ INDEX = """<!doctype html>
 <meta property="og:site_name" content="SnakeList"><meta property="og:description" content="Every one of the {n} snake species in SnakeList, by family and by country - each with its photo, range map and facts.">
 <meta property="og:image" content="https://snakelist.com/snakelist-logo.png"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"SnakeList","item":"https://snakelist.com/"}},{{"@type":"ListItem","position":2,"name":"All species","item":"{url}"}}]}}</script>
-<link rel="icon" href="../favicon.ico" sizes="any">""" + FONT_PRELOAD + """<link rel="stylesheet" href="sp.css">""" + DS_HEAD + """<script src="sl-fx.js" defer></script>
+<link rel="icon" href="../favicon.ico" sizes="any">""" + FONT_PRELOAD + """<link rel="stylesheet" href="sp.css">""" + DS_HEAD + """<script>document.documentElement.className+=" js"</script><script src="sl-fx.js" defer></script>
 </head><body>
 {site_head}
 <main class="sp-main"><nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../">SnakeList</a> &rsaquo; <span aria-current="page">All species</span></nav>
@@ -3442,6 +3455,9 @@ var q=document.getElementById('sx-q'),n=document.getElementById('sx-n'),none=doc
 secs.forEach(function(s){{s._li=[].slice.call(s.querySelectorAll('li')).map(function(li){{return [li,li.textContent.toLowerCase()]}})}});
 function run(){{var t=q.value.trim().toLowerCase(),hit=0;secs.forEach(function(s){{var k=0;s._li.forEach(function(e){{var m=!t||e[1].indexOf(t)>=0;e[0].hidden=!m;if(m)k++}});s.hidden=!k;hit+=k}});
 document.body.classList.toggle('sx-searching',!!t);none.hidden=hit>0;n.textContent=t?(hit===1?'1 match':hit.toLocaleString('en')+' matches'):''}}
+[].forEach.call(document.querySelectorAll('.sx-more[data-all]'),function(b){{b.addEventListener('click',function(){{var l=document.getElementById(b.getAttribute('aria-controls')),o=!l.classList.contains('sp-open');
+l.classList.toggle('sp-open',o);b.textContent=o?'See less':b.dataset.all;b.setAttribute('aria-expanded',o?'true':'false');
+if(!o){{var h=b.parentNode.querySelector('h2'),r=h.getBoundingClientRect();if(r.top<0)h.scrollIntoView({{block:'start'}})}}}})}});
 q.addEventListener('input',function(){{clearTimeout(t0);t0=setTimeout(run,120)}});
 document.getElementById('sx-c').addEventListener('change',function(){{var v=this.value.trim().toLowerCase();for(var k in C)if(k.toLowerCase()===v){{location.href='country/'+C[k];return}}}});
 document.getElementById('sx-cf').addEventListener('submit',function(e){{e.preventDefault();var v=document.getElementById('sx-c').value.trim().toLowerCase();
@@ -3468,7 +3484,7 @@ CSS = """.sl-nophoto{display:flex;align-items:center;justify-content:center;widt
 .sx-row{display:flex;gap:8px}.sx-box button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:0;background:var(--g);color:#102A20;cursor:pointer}.sx-box .sp-note{margin:6px 0 0;min-height:1em}
 .sx-jump{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600;margin:6px 0}.sx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
 .sx-chips a{display:inline-block;padding:4px 11px;border-radius:999px;border:1px solid var(--tagline);background:var(--tag);color:var(--text);text-decoration:none;font-size:13px}.sx-chips small{color:var(--muted)}
-.sx-searching #by-country,.sx-searching #by-family,.sx-searching .sx-chips{display:none}.sx-fam{scroll-margin-top:12px}.sx-fam h2 a{color:inherit}
+.sx-searching #by-country,.sx-searching #by-family,.sx-searching .sx-chips{display:none}.sx-searching .sp-clip>.sp-x:not([hidden]){display:list-item}.sx-searching .sx-more{display:none!important}.sx-fam .sx-more{margin:2px 0 0}.sx-fam{scroll-margin-top:12px}.sx-fam h2 a{color:inherit}
 .sp-hubs{columns:3 200px;column-gap:24px;padding:0;list-style:none}.sp-hubs li{break-inside:avoid;margin:2px 0}
 :root{--bg:#f1f6ee;--card:#fbfdf9;--text:#1d6b33;--muted:#4b7a55;--line:#d5e4cf;--g:#58b351;--land:#d7dccb;--on:#58b351;--in:#e07a1f;--sea:#e3ecef;--tag:#e3f0dc;--tagline:#a9cf9c;--link:#2a7a2f;--link-hover:#24321f}
 @media (prefers-color-scheme:dark){:root{--bg:#22623f;--card:#256846;--text:#dff5d6;--muted:#bfe3c6;--line:#37855f;--g:#58b351;--land:#3a7c5a;--on:#58b351;--in:#f0a04b;--sea:#1b5034;--tag:#2c7a57;--tagline:#4a9a6c;--link:#dcf7d0;--link-hover:#9be07c}}
