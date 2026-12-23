@@ -46879,7 +46879,8 @@ html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after 
    is kept): the words are clipped inside their own button and, only when they really don't fit, fade out at the end of the line
    (the logical end - the left in right-to-left languages). The whole label stays in the button for screen readers. */
 #grid .card-bottom .map-btn, #grid .card-bottom .seen-btn { overflow: hidden; }
-#grid .card-bottom .seen-btn > .lbl-mark, #grid .card-bottom .seen-btn > .lbl-seen { min-width: 0; overflow: hidden; justify-content: safe center; }
+#grid .card-bottom .seen-btn { grid-template-columns: minmax(0, 1fr); }
+#grid .card-bottom .seen-btn > .lbl-mark, #grid .card-bottom .seen-btn > .lbl-seen { min-width: 0; max-width: 100%; justify-self: stretch; overflow: hidden; justify-content: safe center; }
 .sl-ll-t { display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }
 .sl-ll-fade { justify-content: flex-start !important; text-align: start;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); }
