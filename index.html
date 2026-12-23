@@ -34271,6 +34271,12 @@ window.SL_LIC = (function () {
     h.onR = function () { apply(); }; W.addEventListener("resize", h.onR); if (Q && Q.addEventListener) Q.addEventListener("change", h.onR);
     h.detach = function () { detach(h); };
     apply();
+    // the map stays in view above the sheet: if less than ~240 px of it would show, the page scrolls so the map's top is near
+    // the top of the screen (the tools above it scroll away; nothing on the map moves)
+    if (h.on && stage && !D.body.classList.contains("map-full")) {
+      var sr = stage.getBoundingClientRect(), top = innerHeight - bottomGap() - sizes(h)[h.st], vis = Math.min(sr.bottom, top) - Math.max(sr.top, 0);
+      if (vis < 240 && sr.top > 10) { try { W.scrollBy({ top: sr.top - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) { W.scrollBy(0, sr.top - 8); } }
+    }
     return h;
   }
   function detach(h) {
@@ -37996,6 +38002,10 @@ window.SL_welcome = function (u, back) {
     if (!B.contains("tab-map") || B.contains("map-full") || document.documentElement.classList.contains("sl-modal-on")) return null;
     var stage = document.getElementById("globe-stage"); if (!stage || !stage.offsetParent) return null;
     var sb = stage.getBoundingClientRect().bottom, best = null, bt = 0;
+    // p23: on phones held upright the panel is a bottom sheet over the map (#sl-map-p23); it steps aside while the map is out of
+    // sight. With the map still below the screen, the arrow goes to the map, and the sheet comes back with it
+    var st0 = stage.getBoundingClientRect().top;
+    if (st0 > innerHeight - 90 && document.querySelector(".slm-sheet.slm-away:not(.slm-under):not([hidden])")) return stage;
     [].forEach.call(document.querySelectorAll(BELOW), function (el) {
       if (el.hidden || !el.offsetParent || stage.contains(el) || getComputedStyle(el).position === "fixed") return;
       var r = el.getBoundingClientRect();

@@ -260,14 +260,14 @@ const sheetH = (p) => p.evaluate(() => { const e = document.getElementById('lt-p
         await touchDrag(p, cdp, 120, cy, cy - 120, 4, 80); h = await sheetH(p);
         ok(h.st === 'half' || h.st === 'expanded', 'H flick up -> ' + h.st);
         // the map outside the sheet still drags
-        const v0 = await p.evaluate(() => window.SL_MAP_VIEW());
+        await p.evaluate(() => window.SL_MAP_CAM.centre(20, 10, 3, 0)); await p.waitForTimeout(600); // (zoomed in: the whole world fits a phone, so it can't pan)
+        const v0 = await p.evaluate(() => window.SL_MAP_CAM.get());
         const mr = await p.evaluate(() => { const g = document.getElementById('globe').getBoundingClientRect(), s = document.getElementById('lt-panel').getBoundingClientRect(); return { x: g.left + g.width / 2, y: Math.max(g.top + 20, Math.min(g.bottom, s.top) - 60) }; });
-        await touchDrag(p, cdp, mr.x - 60, mr.y, mr.y, 1, 10); // (a tap-sized nothing first)
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: mr.x + 80, y: mr.y }] });
         for (let i = 1; i <= 8; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: mr.x + 80 - i * 20, y: mr.y }] }); await sleep(25); }
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(500);
-        const v1 = await p.evaluate(() => window.SL_MAP_VIEW());
-        ok(v0 && v1 && Math.abs((v1.w + v1.e) - (v0.w + v0.e)) > 1, 'H dragging the map above the sheet still pans the map');
+        const v1 = await p.evaluate(() => window.SL_MAP_CAM.get());
+        ok(v0 && v1 && Math.hypot(v1.fx - v0.fx, v1.fy - v0.fy) > 1e-4, 'H dragging the map above the sheet still pans the map (' + JSON.stringify([v0, v1].map((v) => v && [+v.fx.toFixed(4), +v.fy.toFixed(4)])) + ')');
         // one sheet at a time: Filters over it, Done brings Latest back
         await p.click('#mf-toggle'); await p.waitForTimeout(700);
         const two = await p.evaluate(() => ({ mf: document.getElementById('mf-panel').className, lt: document.getElementById('lt-panel').className, ltVis: getComputedStyle(document.getElementById('lt-panel')).visibility }));
