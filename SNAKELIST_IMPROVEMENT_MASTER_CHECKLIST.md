@@ -1456,3 +1456,4 @@ Rule for these rows: visual-identity changes (colours, buttons, cards, logo, fav
 | D23-ROOT | Root cause of neon returning: tokens, hardcoded colours, overrides, inline styles, dark mode, hover, selected, seasonal (Christmas) overrides, old stylesheets, specificity, caching; fix at the source, not another override | IN PROGRESS (helper design-p22, resumed) | |
 | D23-FSELECT | Keep multi-select, mutually exclusive pairs replace each other, counts, Clear all, Reset, stable animations, responsive | IN PROGRESS | |
 | D23-FVERIFY | Real before/after browser screenshots, hover + selection, desktop + mobile, verified on the deployed site | NOT STARTED | |
+| D23-SEEMORE | Eduardo 23 Dec: "In the species page of snakelist each family should have a see more instead of showing hundreds of speckes or thousands" - All Species page: each family shows a short list + "See more" | IN PROGRESS (helper catalog-p23) | |
