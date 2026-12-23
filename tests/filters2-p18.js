@@ -57,7 +57,8 @@ const openNow = (p) => p.evaluate(() => { const e = document.getElementById('sl-
     // P21 (21 Dec 2026): each big button has its own light natural colour; none near-black, none neon
     const maxBtn = Math.max(...c.map((x) => sat(x.btn))), lum = (x) => 0.2126 * x[0] + 0.7152 * x[1] + 0.0722 * x[2];
     ok(maxBtn <= (dark ? 0.3 : 0.14), M + ': buttons are soft natural tints, no fluorescent fill (max chroma ' + f2(maxBtn) + ')');
-    ok(c.every((x) => lum(x.btn) >= (dark ? 0.35 : 0.85)), M + ': no near-black button (min brightness ' + f2(Math.min(...c.map((x) => lum(x.btn)))) + ')');
+    ok(c.every((x) => lum(x.btn) >= (dark ? 0.3 : 0.7)), // (P22 B1: v7.14 near-black was ~0.2; P23 day sage ~0.8)
+    M + ': no near-black button (min brightness ' + f2(Math.min(...c.map((x) => lum(x.btn)))) + ')');
     if (!dark) ok(c.every((x) => Math.max(...x.ico) <= 0.7), 'light: line icons are deep colours (brightest channel ' + f2(Math.max(...c.map((x) => Math.max(...x.ico)))) + ')');
     else ok(c.every((x) => sat(x.ico) <= 0.3), 'dark: line icons are soft pastels, not neon - P17 night icons/tiles were 0.36-0.45 (max chroma ' + f2(Math.max(...c.map((x) => sat(x.ico)))) + ')');
     const fam = c.find((x) => x.s === 'family');

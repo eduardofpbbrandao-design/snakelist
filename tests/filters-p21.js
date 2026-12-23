@@ -56,7 +56,8 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
       if (dot) dots++; if (ico) icons++;
     }
     const pageL = L(page);
-    ok(dark ? minL > pageL * 1.6 && minL >= 0.12 : minL >= 0.78, `${M}: every big button is light (button luminance ${minL.toFixed(3)}-${maxL.toFixed(3)}, page ${pageL.toFixed(3)}${dark ? ', before 0.033' : ''})`);
+    ok(dark ? minL > pageL * 1.25 && minL >= 0.09 : minL >= 0.5 && maxL <= pageL - 0.05, // (P23: day = soft sage a step deeper than the page, not white; night = mid forest green ~0.13, v7.14 was 0.033)
+      `${M}: every big button is a natural mid tone (not near-black, not white) (button luminance ${minL.toFixed(3)}-${maxL.toFixed(3)}, page ${pageL.toFixed(3)}${dark ? ', before 0.033' : ''})`);
     ok(minCR >= 4.5, `${M}: label contrast >= 4.5:1 on every button (worst ${minCR.toFixed(2)}:1)`);
     ok(bgs.size >= 8, `${M}: not all the same colour (${bgs.size} different fills for 10 buttons)`);
     ok(dots === 10 && icons === 10, `${M}: a small dot beside each label (${dots}/10) and a line icon (${icons}/10)`);
@@ -114,7 +115,7 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     ok(!(await state(p, 'habitats')).open && (await p.evaluate(() => document.activeElement && document.activeElement.closest('.fsec') && document.activeElement.closest('.fsec').dataset.sec)) === 'habitats', 'Esc closes it and keeps focus on its button');
     const ring = await p.evaluate(() => { const s = document.activeElement, cs = getComputedStyle(s); return { o: cs.outlineStyle, r: parseFloat(cs.borderTopLeftRadius) }; });
-    ok(ring.o === 'solid' && ring.r >= 20, 'keyboard focus ring follows the pill (outline ' + ring.o + ', radius ' + ring.r + 'px)');
+    ok(ring.o === 'solid' && ring.r >= 10, 'keyboard focus ring follows the rounded button (P23: 12px corners) (outline ' + ring.o + ', radius ' + ring.r + 'px)');
     await p.mouse.click(20, 880); await p.waitForTimeout(200);
     await p.click(sum('repro')); await p.waitForTimeout(300); await p.click('#fsecs > .sl-fghost > summary'); await p.waitForTimeout(300);
     ok((await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle)) === 'none', 'no ring or extra border after a mouse click');
@@ -154,7 +155,7 @@ const CHECK = /[\u2713\u2714\u2705\u2611\u2612\u2717]/;
     await p.evaluate(() => { const x = document.querySelector('.sl-fbtn'); x && x.click(); }); await p.waitForTimeout(900);
     const t = new Set(); let minL = 1;
     for (const s of SECS) { const c = await col(p, sec(s), 'backgroundColor'); if (!c) continue; t.add(c.join()); minL = Math.min(minL, L(c)); }
-    ok(t.size >= 8 && minL >= (dark ? 0.12 : 0.78), `390 ${dark ? 'dark' : 'light'} sheet: each section is a button in its own light colour (${t.size} colours, min luminance ${minL.toFixed(3)})`);
+    ok(t.size >= 8 && minL >= (dark ? 0.09 : 0.5), `390 ${dark ? 'dark' : 'light'} sheet: each section is a button in its own light colour (${t.size} colours, min luminance ${minL.toFixed(3)})`);
     const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok(ov <= 0, '390: no sideways overflow (' + ov + ')');
     await ctx.close();
