@@ -102,8 +102,7 @@ const header = (p) => p.evaluate(() => {
           return { shadow: cs.boxShadow, bbw: parseFloat(cs.borderBottomWidth), bb: cs.borderBottomColor, bg: cs.backgroundColor, ah: ar.height, oh: orr.height, n: o.length,
             cut: o.filter((x) => { const b = x.getBoundingClientRect(), tr = t.getBoundingClientRect(); return b.right > tr.right + 1 || b.left < tr.left - 1; }).map((x) => x.textContent.trim()), sw: t.scrollWidth, cw: t.clientWidth };
         });
-        // P22 B3: an even 1px inset ring (same on all four sides) and a tiny soft drop shadow are allowed; an inset shadow with a vertical offset (an underline) is not
-        ok((r.shadow === 'none' || !r.shadow.split(/,(?![^(]*\))/).some((x) => /inset/.test(x) && !/\) 0px 0px 0px/.test(x))) && (r.bbw === 0 || /rgba\(0, 0, 0, 0\)|transparent/.test(r.bb)), `${w}px: no underline on the open tab (shadow ${r.shadow}, border ${r.bbw}px)`);
+        ok(r.shadow === 'none' && (r.bbw === 0 || /rgba\(0, 0, 0, 0\)|transparent/.test(r.bb)), `${w}px: no underline on the open tab (shadow ${r.shadow}, border ${r.bbw}px)`);
         ok(r.bg !== 'rgba(0, 0, 0, 0)', `${w}px: the open tab is filled (${r.bg})`);
         ok(Math.abs(r.ah - r.oh) < 1 || w <= 900, `${w}px: the open tab is as tall as the others (${r.ah}/${r.oh})`);
         ok(r.n === 8 && !r.cut.length && r.sw <= r.cw + 1, `${w}px: all ${r.n} tabs on screen (cut: ${r.cut.join(', ') || 'none'})`);

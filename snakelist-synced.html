@@ -46122,52 +46122,6 @@ html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
 html .len-units button[aria-checked="true"] { background: var(--sl-primary); color: var(--sl-on-primary); }
 </style>
 
-<style id="sl-p22-cards-css">
-/* ==== P22 PROPOSAL B2 - dark-mode species cards a little brighter (22 Dec 2026, docs/quality/design-p22.md) - NEEDS EDUARDO'S APPROVAL ====
-   Eduardo: "The species cards in dark mode are too dark. However, I do NOT want bright or neon cards. Make them just a little brighter...
-   a beautiful, natural forest-green or emerald surface." Only the cards in the species list change (the rest of the night palette stays):
-   surface #24684a -> #2a7151 (relative luminance 0.105 -> 0.133; the page is 0.075), border #37855f -> #4a9572, scientific name and tags
-   a little lighter, "See more info" a neutral sage tint instead of the yellow-green one, secondary buttons sit on the card (no box of the
-   old card colour), hover = a slightly lighter surface + border (no glow, no movement). Remove this block to undo. */
-:root[data-sl-theme="dark"] .sl-root #grid .card { background-color: #2a7151; border-color: #4a9572; }
-@media (hover: hover) { :root[data-sl-theme="dark"] .sl-root #grid .card:hover { background-color: #2e7856; border-color: #5aa381; } }
-:root[data-sl-theme="dark"] .sl-root #grid .card .card-name { color: #ffffff; }
-:root[data-sl-theme="dark"] .sl-root #grid .card .card-sci { color: #e6f3ea; }
-:root[data-sl-theme="dark"] .sl-root #grid .card .tag { border-color: #5a9f7d; color: #e4f1e8; background-color: rgba(255,255,255,.045); }
-:root[data-sl-theme="dark"] .sl-root #grid .card:not(.done) .card-bottom .seen-btn, :root[data-sl-theme="dark"] .sl-root #grid .card .card-bottom .td-card-btn { background-color: rgba(255,255,255,.05); border-color: #5a9f7d; }
-:root[data-sl-theme="dark"] .sl-root #grid .card .card-bottom .map-btn { background-color: rgba(190,228,201,.1); color: #ffffff; }
-@media (hover: hover) {
-  :root[data-sl-theme="dark"] .sl-root #grid .card:not(.done) .card-bottom .seen-btn:hover, :root[data-sl-theme="dark"] .sl-root #grid .card .card-bottom .td-card-btn:hover { background-color: rgba(255,255,255,.1); }
-  :root[data-sl-theme="dark"] .sl-root #grid .card .card-bottom .map-btn:hover { background-color: rgba(190,228,201,.16); }
-}
-</style>
-<style id="sl-p22-tabs-css">
-/* ==== P22 PROPOSAL B3 - main navigation: a calm selected state (22 Dec 2026, docs/quality/design-p22.md) - NEEDS EDUARDO'S APPROVAL ====
-   Eduardo: "REMOVE THE BIG OVAL SELECTED-TAB EFFECT... DO NOT USE UNDERLINES OR NEON COLORS". The selected tab was a pill (radius 999px)
-   of green tint with bright-green words at night, and it was bolder (600 vs 500) so its width changed when you switched tabs.
-   Now: a softly rounded rectangle (radius 10px; 12px for the phone/tablet tiles) of the page's own light surface with a hairline - like
-   a selected segment - dark words and a forest icon by day, white words and a sage icon at night. The weight stays 500 in every state
-   (a 0.3px text stroke gives the emphasis without changing the width): no size change, no layout jump, no underline, no glow, no
-   bounce, a 160 ms colour/surface fade only. Remove this block to undo. */
-html .sl-root .tabs .tab-btn.tab-btn.tab-btn { border-radius: 10px; font-weight: 500; box-shadow: inset 0 0 0 1px transparent;
-  transition: background-color .16s ease, color .16s ease, box-shadow .16s ease; }
-html .sl-root .tabs .tab-btn.tab-btn.tab-btn.active { background: rgba(255,255,255,.66); color: #1f3324; font-weight: 500; -webkit-text-stroke: .3px currentColor;
-  box-shadow: inset 0 0 0 1px rgba(47,107,51,.2), 0 1px 2px rgba(24,48,28,.07); }
-html .sl-root .tabs .tab-btn.tab-btn.tab-btn.active :is(svg, .ic, .tab-star) { color: #2f6b33; }
-@media (hover: hover) {
-  html .sl-root .tabs .tab-btn.tab-btn.tab-btn:not(.active):hover { background: rgba(255,255,255,.34); }
-  html .sl-root .tabs .tab-btn.tab-btn.tab-btn.active:hover { background: rgba(255,255,255,.74); }
-}
-html[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.tab-btn.active { background: rgba(255,255,255,.09); color: #f3f8f4;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 1px 2px rgba(0,0,0,.12); }
-html[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.tab-btn.active :is(svg, .ic, .tab-star) { color: #a3d4b0; }
-@media (hover: hover) {
-  html[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.tab-btn:not(.active):hover { background: rgba(255,255,255,.05); }
-  html[data-sl-theme="dark"] .sl-root .tabs .tab-btn.tab-btn.tab-btn.active:hover { background: rgba(255,255,255,.12); }
-}
-@media (max-width: 1023px) { html .sl-root .tabs .tab-btn.tab-btn.tab-btn { border-radius: 12px; } }
-@media (prefers-reduced-motion: reduce) { html .sl-root .tabs .tab-btn.tab-btn.tab-btn { transition: none; } }
-</style>
 
 <style id="sl-fstyle-css">
 /* ==== v7.05 FILTER DESIGN B "MODERN WILDLIFE" (everyone's filter look since 13 Dec 2026) ====================
