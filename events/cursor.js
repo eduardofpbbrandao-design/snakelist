@@ -660,6 +660,8 @@
     var tp = tapNow(); if (tp) pref.tap = tp;
     // R61: the app's Text size (window.SL_TS, Settings > Display) rides along the same way, as "ts" (85/90/100/115/130)
     try { if (window.SL_TS) pref.ts = String(window.SL_TS.get()); } catch (e) {}
+    // D23B-LANGKEEP (lang-p23): the language picked in SnakeList (window.SL_LANG_PREF) and when, as "lang" + "langAt" - inside p
+    try { if (window.SL_LANG_PREF) { var lp = window.SL_LANG_PREF.get(); if (lp.at) { pref.lang = lp.lang; pref.langAt = lp.at; } } } catch (e) {}
     var data = { cursor: { v: 2, p: JSON.stringify(pref), presets: JSON.stringify(presets), u: JSON.stringify(unlocks) }, updated: EV.serverTimestamp() };
     EV.db().then(function (db) { return db.collection("prefs").doc(u.uid).set(data); }).catch(function () {});
   }
@@ -673,6 +675,8 @@
           pref = norm(JSON.parse(c.p || "{}"));
           if (typeof pref.tap === "string" && window.SL_CLICKFX) window.SL_CLICKFX.set(pref.tap, { fromAccount: true });
           if (typeof pref.ts === "string" && window.SL_TS && +pref.ts !== window.SL_TS.get()) window.SL_TS.set(+pref.ts, { fromAccount: true });
+          // D23B-LANGKEEP: the most recent explicit language choice wins - the account's if it is newer, else this device's goes up
+          try { var LP = window.SL_LANG_PREF; if (LP) { if (typeof pref.lang === "string" && LP.fromAccount(pref.lang, pref.langAt)) {} else if (LP.get().at > (+pref.langAt || 0)) setTimeout(saveAccount, 0); } } catch (e) {}
           var ps = JSON.parse(c.presets || "[]"); if (Array.isArray(ps)) { var have = {}; presets.forEach(function (x) { have[x.name] = 1; }); ps.forEach(function (x) { if (x && x.name && !have[x.name]) presets.push(x); }); presets = presets.slice(0, MAXP); }
           var uu = JSON.parse(c.u || "{}"); Object.keys(uu || {}).forEach(function (k) { if (unlocks[k] == null) unlocks[k] = uu[k]; });
         } else if (c.colour) pref = norm({ colour: c.colour, effect: c.effect || "none" });

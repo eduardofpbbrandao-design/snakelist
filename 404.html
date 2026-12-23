@@ -45,6 +45,15 @@ h2 { margin: 0 0 10px; font: 600 15px/1.3 Inter, sans-serif; color: var(--head);
 .chips a:hover { border-color: var(--accent); }
 .note { margin: 24px 0 0; font-size: 13.5px; color: var(--muted); }
 code { font: 13px/1.4 ui-monospace, Menlo, monospace; background: var(--chip); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+/* D23B-404 (lang-p23): "Did you mean" - the closest species to the address asked for */
+.dym { margin: 0 0 24px; padding: 14px 16px; border-radius: 16px; background: var(--chip); border: 1px solid var(--chip-line); }
+.dym h2 { margin-bottom: 8px; }
+.dym ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.dym a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: var(--text); background: var(--card); border: 1px solid var(--line); }
+.dym a:hover { border-color: var(--accent); }
+.dym a b { font-weight: 600; }
+.dym a i { color: var(--muted); }
+.moving { margin: 0 0 18px; font-weight: 600; color: var(--head); }
 @media (max-width: 480px) { form { flex-direction: column; } form input { flex: none; } .btn { width: 100%; } .row .btn { flex: 1 1 100%; } }
 </style>
 </head>
@@ -55,6 +64,8 @@ code { font: 13px/1.4 ui-monospace, Menlo, monospace; background: var(--chip); p
     <p class="eyebrow">Error 404 &middot; page not found</p>
     <h1>This page isn&rsquo;t on SnakeList</h1>
     <p class="lead">The link may be old or mistyped<span id="nf-path-wrap" hidden> (<code id="nf-path"></code>)</span>. Search for the snake you wanted, or start again from the checklist.</p>
+    <p class="moving" id="nf-moving" hidden></p>
+    <div class="dym" id="nf-dym" hidden><h2>Did you mean&hellip;</h2><ul id="nf-dym-list"></ul></div>
     <form action="/" method="get" role="search">
       <label for="nf-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search SnakeList</label>
       <input id="nf-q" name="q" type="search" placeholder="Search snakes, families or places&hellip;" autocomplete="off" enterkeyhint="search">
@@ -89,6 +100,77 @@ code { font: 13px/1.4 ui-monospace, Menlo, monospace; background: var(--chip); p
     if (words.length >= 3 && words.length <= 60) document.getElementById("nf-q").value = words;
   } catch (e) {}
 })();
+// D23B-404 (lang-p23, 23 Dec 2026): a species address that isn't a page - an old one, a typo, or one built from names Google
+// Translate had rewritten (Eduardo's /species/jararaca-do-cerrado-paulensis-bothrops-paulensis) - goes to the species' real page
+// when there is exactly one it can be: the last two words (genus + epithet) are a species, an older name of one (synonym, merged
+// card, SL_ALIAS), or the epithet is at most 2 letters off a single species of that genus. Otherwise this stays a real 404 page
+// (GitHub Pages answered 404) with the 3 closest species under "Did you mean". The list: species/slug-index.json (build-site.py).
+(function () {
+  var path; try { path = decodeURIComponent(location.pathname || "/"); } catch (e) { path = location.pathname || "/"; }
+  var m = /^\/species\/([^\/]+?)(?:\.html?)?\/?$/i.exec(path); if (!m) return;
+  function slug(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  var seg = slug(m[1]), W = seg.split("-").filter(Boolean); if (W.length < 2) return;
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j; for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) { cur = [i]; var lo = i;
+      for (j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < lo) lo = cur[j]; }
+      if (lo > max) return max + 1; prev = cur; }
+    return prev[b.length];
+  }
+  var local = location.protocol === "file:";
+  fetch("/species/slug-index.json", { cache: "force-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (X) {
+    var S = {}, other = {}, byG = {}, nameTo = {};
+    X.s.forEach(function (r) { var o = { id: r[0], name: r[1], other: r[2] || [] }; S[o.id] = o;
+      var n = slug(o.name); o.page = (X.p && X.p[o.id]) || (n && n !== o.id ? n + "-" + o.id : o.id); o.nslug = n;
+      if (n) (nameTo[n] = nameTo[n] || []).push(o);
+      o.other.forEach(function (k) { (other[k] = other[k] || []).push(o); });
+      var g = o.id.split("-")[0]; (byG[g] = byG[g] || []).push(o); });
+    Object.keys(X.a || {}).forEach(function (k) { if (S[X.a[k]]) (other[k] = other[k] || []).push(S[X.a[k]]); });
+    function href(o) { return "/species/" + o.page + (local ? ".html" : ""); }
+    function go(o, why) {
+      if ("/species/" + o.page === path.replace(/\.html?$/, "")) return; // (never a loop)
+      var mv = document.getElementById("nf-moving"); mv.hidden = false; mv.textContent = "Opening " + (o.name || o.id) + "\u2026";
+      document.documentElement.setAttribute("data-nf-resolved", o.id + "|" + why);
+      location.replace(href(o) + location.search + location.hash);
+    }
+    var g = W[W.length - 2], ep = W[W.length - 1], key = g + "-" + ep;
+    // 1. genus + epithet is a species, or an older name of exactly one
+    if (S[key]) return go(S[key], "exact");
+    if (other[key] && other[key].length === 1) return go(other[key][0], "older-name");
+    // 2. the epithet a few letters off (a typo, or a translator "correcting" it: pauloensis -> paulensis) - one species of the genus
+    if (byG[g] && ep.length >= 4) {
+      var best = 3, hits = [];
+      byG[g].forEach(function (o) { var d = lev(ep, o.id.slice(g.length + 1), 2); if (d < best) { best = d; hits = [o]; } else if (d === best) hits.push(o); });
+      Object.keys(other).forEach(function (k) { if (k.indexOf(g + "-") !== 0) return; var d = lev(ep, k.slice(g.length + 1), 2);
+        other[k].forEach(function (o) { if (d < best) { best = d; hits = [o]; } else if (d === best && hits.indexOf(o) < 0) hits.push(o); }); });
+      if (best <= 2 && hits.length === 1) return go(hits[0], "epithet~" + best);
+    }
+    // 3. the genus a letter off, the epithet exact - one species
+    if (!byG[g] && g.length >= 4) {
+      var gh = []; Object.keys(byG).forEach(function (gg) { if (lev(g, gg, 1) <= 1) byG[gg].forEach(function (o) { if (o.id === gg + "-" + ep) gh.push(o); }); });
+      if (gh.length === 1) return go(gh[0], "genus~1");
+    }
+    // 4. the address is exactly a page's common-name part (an old page whose scientific name changed)
+    for (var k = W.length - 1; k >= 2; k--) { var nm = W.slice(0, k).join("-"); if (nameTo[nm] && nameTo[nm].length === 1) return go(nameTo[nm][0], "common-name"); }
+    // otherwise: a real 404, with the 3 closest species
+    var words = {}; W.forEach(function (x) { if (x.length > 2) words[x] = 1; });
+    var scored = X.s.map(function (r) { var o = S[r[0]], parts = o.id.split("-"), sc = 0;
+      if (parts[0] === g) sc += 3; else if (lev(g, parts[0], 2) <= 2) sc += 1.5;
+      var d = lev(ep, parts[1], 3); if (d <= 3) sc += 3 - d;
+      var nw = o.nslug ? o.nslug.split("-") : [], hit = 0; nw.forEach(function (x) { if (words[x]) hit++; }); if (nw.length) sc += 2 * hit / nw.length;
+      return [sc, o]; }).filter(function (x) { return x[0] >= 2; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
+    if (!scored.length) return;
+    var ul = document.getElementById("nf-dym-list");
+    scored.forEach(function (x) { var o = x[1], sci = (X.n && X.n[o.id]) || o.id.charAt(0).toUpperCase() + o.id.slice(1).replace("-", " ");
+      var li = document.createElement("li"), a = document.createElement("a"); a.href = href(o);
+      if (o.name) { var b = document.createElement("b"); b.textContent = o.name; a.appendChild(b); }
+      var i = document.createElement("i"); i.textContent = sci; i.setAttribute("translate", "no"); i.className = "notranslate"; a.appendChild(i);
+      li.appendChild(a); ul.appendChild(li); });
+    document.getElementById("nf-dym").hidden = false;
+  }).catch(function () {});
+})();
 </script>
+<script src="/species/sl-lang.js" defer></script>
 </body>
 </html>

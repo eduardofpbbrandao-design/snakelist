@@ -10026,7 +10026,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
       if (out[k] == null) { el = null; for (var i = 0; i < c.children.length; i++) if (c.children[i].classList.contains(KEEP[k])) { el = c.children[i]; break; } if (el) ref = el.nextSibling; continue; }
       tpl2.innerHTML = out[k]; el = tpl2.content.firstChild;
       if (!el) continue;
-      if (k === 1 && window.SL_SCI_NOTRANSLATE) { el.setAttribute("translate", "no"); el.classList.add("notranslate"); }
+      if (window.SL_SCI_NOTRANSLATE && el.classList && (k === 1 ? !el.classList.contains("no-common") : k === 0 && el.classList.contains("is-sci"))) { el.setAttribute("translate", "no"); el.classList.add("notranslate"); } // D23B-404: + a no-common-name card's big name, never "No common name"
       c.insertBefore(el, ref);
     }
   }
@@ -21798,7 +21798,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   function spPageUrl(card) {
     var id = card.dataset.id, nmEl = card.querySelector(".card-name");
     var slug = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
-    var nm = nmEl && !nmEl.classList.contains("is-sci") ? slug(nmEl.textContent) : "";
+    var nm = nmEl && !nmEl.classList.contains("is-sci") ? slug(card.getAttribute("data-name") || nmEl.textContent) : ""; // D23B-404 (lang-p23): from data-name, never the (Google-translated) words on screen
     if (nm && nm !== id) id = nm + "-" + id;
     if (window.claude && window.claude.use) return "https://snakelist.com/species/" + id;
     return "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");
@@ -21840,8 +21840,8 @@ window.SL_GEO_READY = new Promise(function (res) {
           (ph.by ? '<p class="sp-info-credit">' + spEsc(ph.by) + "</p>" : "")
         : '<div class="sp-info-photo none">No photo yet</div>') +
       '<div class="sp-info-main">' +
-      '<h3 id="sp-info-name"' + (isSci ? ' class="is-sci"' : "") + ">" + spEsc(name) + "</h3>" +
-      '<p class="sp-info-sci">' + (isSci ? "No common name" : spEsc(sci)) + "</p>" +
+      '<h3 id="sp-info-name"' + (isSci ? ' class="is-sci notranslate" translate="no"' : "") + ">" + spEsc(name) + "</h3>" +
+      (isSci ? '<p class="sp-info-sci no-common">No common name</p>' : '<p class="sp-info-sci notranslate" translate="no">' + spEsc(sci) + "</p>") + /* D23B-404 (lang-p23) */
       '<dl class="sp-info-facts"><dt>Type</dt><dd>' + spEsc(c.dataset.type || "Not documented") + "</dd>" +
       "<dt>Family</dt><dd>" + spEsc(fam || "Not documented") + "</dd>" +
       "<dt>Venom</dt><dd>" + (window.SL_VENOM_WORD ? window.SL_VENOM_WORD(id, c.dataset.venomous === "1") : c.dataset.venomous === "1" ? "Venomous" : "Non-venomous") + "</dd>" + /* data-seo: the species pages' words (v7.06 pages2: from data/danger.json, as the pages) */
@@ -24799,7 +24799,7 @@ window.SL_LIC = (function () {
     var id = card.dataset.id, nmEl = card.querySelector(".card-name");
     // the page's address carries the common name too (species/california-kingsnake-lampropeltis-californiae), same as build_species.page_name
     var slug = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
-    var nm = nmEl && !nmEl.classList.contains("is-sci") ? slug(nmEl.textContent) : "";
+    var nm = nmEl && !nmEl.classList.contains("is-sci") ? slug(card.getAttribute("data-name") || nmEl.textContent) : ""; // D23B-404 (lang-p23): from data-name, never the (Google-translated) words on screen
     if (nm && nm !== id) id = nm + "-" + id;
     if (window.claude && window.claude.use) { window.open("https://snakelist.com/species/" + id, "_blank", "noopener"); return; }
     location.href = "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");
@@ -33219,7 +33219,7 @@ window.SL_welcome = function (u, back) {
   function pageUrl(card) {
     var id = card.dataset.id, nmEl = card.querySelector(".card-name");
     var slug = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
-    var nm = nmEl && !nmEl.classList.contains("is-sci") ? slug(nmEl.textContent) : "";
+    var nm = nmEl && !nmEl.classList.contains("is-sci") ? slug(card.getAttribute("data-name") || nmEl.textContent) : ""; // D23B-404 (lang-p23): from data-name, never the (Google-translated) words on screen
     if (nm && nm !== id) id = nm + "-" + id;
     if (window.claude && window.claude.use) return "https://snakelist.com/species/" + id;
     return "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");
@@ -34038,14 +34038,37 @@ window.SL_welcome = function (u, back) {
   // everything else stay); "Make default" (under the search field) makes SnakeList open in it every time.
   //   sl-lang-default: the language SnakeList opens in ("en" or a code) - a language picked before v6.28 becomes the default
   //   sl-lang-now (this visit, sessionStorage): the language picked during this visit; sl-lang: the language on screen now
-  var DEF = lsGet("sl-lang-default"); if (!DEF) { DEF = lsGet("sl-lang") || "en"; lsSet("sl-lang-default", DEF); }
+  // D23B-LANGKEEP (lang-p23, 23 Dec 2026, Eduardo: the language must never reset on refresh, a species page, the map, filters,
+  // sign-in or coming back later): ONE source of truth - localStorage "sl-lang" (no key = English) - read by every page
+  // (species/sl-lang.js on the species, family, country, About... pages). Picking a language IS remembering it; "sl-lang-at" is
+  // when it was picked (the most recent explicit choice wins between this device and the account, events/cursor.js).
+  // "sl-lang-default" (the v6.28 "Make default") is kept equal to it for older readers; "sl-lang-now" (this visit) is only read once
+  // to carry a language picked before this change over.
   var nowL = null; try { nowL = sessionStorage.getItem("sl-lang-now"); } catch (e) {}
-  var cur = nowL || DEF || "en";
-  lsSet("sl-lang", cur === "en" ? null : cur);
+  var cur = lsGet("sl-lang") || nowL || lsGet("sl-lang-default") || "en";
+  if (cur === "auto") cur = "en";
+  lsSet("sl-lang", cur === "en" ? null : cur); lsSet("sl-lang-default", cur);
   // never translated: scientific names, the SnakeList name and logo
+  // D23B-404 (lang-p23): every scientific name everywhere in the app (cards, a no-common-name card's big name, search suggestions,
+  // the map's box, quick preview, compare, quiz, photo captions...) - also the ones drawn later, watched while a language is on -
+  // and never "No common name" (that one is meant to be translated)
+  var KEEP_SEL = ".card-sci:not(.no-common), .card-name.is-sci, #sp-info-name.is-sci, .sp-info-sci:not(.no-common), .sg-sci, .sg2-sci, .slx-sci, .quiz-sci, .qp-sci, .map-sci, .fp-sci, .cmp-sci, .sl-tsz-sci, [data-sci]:not(main):not(body):not(section):not(article):not(.card):not(div), a[href*=\"species/\"] i, .sl-title, .sl-titletext, .signin-title, .intro-title, .eyebrow .sl-ver";
+  function keepIn(root) {
+    if (!root || !root.querySelectorAll) return;
+    if (root.matches && root.matches(KEEP_SEL)) { root.setAttribute("translate", "no"); root.classList.add("notranslate"); }
+    root.querySelectorAll(KEEP_SEL).forEach(function (el) { if (el.getAttribute("translate") !== "no") { el.setAttribute("translate", "no"); el.classList.add("notranslate"); } });
+  }
+  var keepMO = null;
   function keep() {
     window.SL_SCI_NOTRANSLATE = true; // (and the light cards' scientific names, as they are put back)
-    document.querySelectorAll(".card-sci, .sl-title, .sl-titletext, .signin-title, .intro-title, .sp-info-sci, [data-sci], .eyebrow .sl-ver").forEach(function (el) { el.setAttribute("translate", "no"); el.classList.add("notranslate"); });
+    keepIn(document.body);
+    if (keepMO || !window.MutationObserver) return;
+    var q = [], t = 0;
+    keepMO = new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) { var n = ms[i].addedNodes[j]; if (n.nodeType === 1 && !/^(FONT|SCRIPT|STYLE)$/.test(n.tagName)) q.push(n); }
+      if (q.length && !t) t = setTimeout(function () { var a = q; q = []; t = 0; a.forEach(keepIn); }, 0);
+    });
+    keepMO.observe(document.body, { childList: true, subtree: true });
   }
   function setCookie(v) {
     var host = location.hostname, parts = host.split("."), dom = parts.length > 1 ? "." + parts.slice(-2).join(".") : "";
@@ -34084,12 +34107,18 @@ window.SL_welcome = function (u, back) {
     } catch (e) {}
     var sel = document.querySelector("#gt-host select.goog-te-combo, select.goog-te-combo"); if (sel) { sel.value = "en"; sel.dispatchEvent(new Event("change")); }
   }
-  function setNow(code) { cur = code; lsSet("sl-lang", code === "en" ? null : code); try { sessionStorage.setItem("sl-lang-now", code); } catch (e) {} paintBtn(); paintDef(); document.dispatchEvent(new CustomEvent("sl-lang-changed", { detail: code })); }
-  function translateTo(code) {
+  function setNow(code, fromAccount, at) {
+    cur = code; lsSet("sl-lang", code === "en" ? null : code); lsSet("sl-lang-default", code); lsSet("sl-lang-at", String(at || Date.now()));
+    try { sessionStorage.setItem("sl-lang-now", code); } catch (e) {}
+    paintBtn(); paintDef(); document.dispatchEvent(new CustomEvent("sl-lang-changed", { detail: code }));
+    // D23B-LANGKEEP: signed in, the choice is saved in the account too (prefs/{uid}.cursor.p, events/cursor.js) - not when it came from there
+    if (!fromAccount) { try { var C = window.SL_EVENTS && window.SL_EVENTS.cursor; if (C && C.syncTap) C.syncTap(); } catch (e) {} }
+  }
+  function translateTo(code, fromAccount, at) {
     if (code === cur) return;
-    if (code === "en") { setNow("en"); setCookie(null); restore(); return; } // back to English: the page as written
+    if (code === "en") { setNow("en", fromAccount, at); setCookie(null); restore(); return; } // back to English: the page as written
     if (window.claude && window.claude.use) { note("Translation works on snakelist.com - this copy can't load Google Translate."); return; }
-    setNow(code); keep();
+    setNow(code, fromAccount, at); keep();
     setCookie("/en/" + code);
     loadGT().then(function () { apply(code); }, function () { note("Couldn't reach Google Translate - check your connection and try again."); });
   }
@@ -34109,6 +34138,7 @@ window.SL_welcome = function (u, back) {
     defB.setAttribute("aria-label", is ? nameOf(cur) + " is the default language" : "Make " + nameOf(cur) + " the default language");
     defB.disabled = is; defB.classList.toggle("is-def", is);
   }
+  defB.hidden = true; defB.style.display = "none"; // D23B-LANGKEEP: a picked language is always remembered - nothing to "make default" any more
   defB.addEventListener("click", function () { lsSet("sl-lang-default", cur); paintDef(); var p = menu.querySelector(".lang-note"); p.textContent = "SnakeList will now open in " + nameOf(cur) + "."; q.focus(); });
   function fold(t) { return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function render() {
@@ -34141,7 +34171,13 @@ window.SL_welcome = function (u, back) {
     if (mid) ul.scrollTop = Math.max(0, t - (ul.clientHeight - li.offsetHeight) / 2); else if (t < ul.scrollTop) ul.scrollTop = t; else if (b > ul.scrollTop + ul.clientHeight) ul.scrollTop = b - ul.clientHeight; }
   var NOTE = menu.querySelector(".lang-note").textContent;
   btn.addEventListener("click", function (e) { e.stopPropagation(); if (menu.hidden) open(); else close(); });
-  window.SL_LANG = { open: function (a) { if (menu.hidden) open(a); else close(); }, name: function () { var n = LANGS.find(function (l) { return l[0] === cur; }); return n ? (n[0] === "en" ? "English" : n[1]) : "English"; }, menu: menu };
+  // D23B-LANGKEEP: the account side (events/cursor.js) - get() for saving, fromAccount() when signing in: the newer choice wins
+  window.SL_LANG_PREF = {
+    get: function () { return { lang: cur, at: +(lsGet("sl-lang-at") || 0) }; },
+    fromAccount: function (lang, at) { at = +at || 0; if (!lang || typeof lang !== "string" || !LANGS.some(function (l) { return l[0] === lang; })) return false;
+      if (at <= +(lsGet("sl-lang-at") || 0) || lang === cur) return false; translateTo(lang, true, at); return true; }
+  };
+  window.SL_LANG = { code: function () { return cur; }, open: function (a) { if (menu.hidden) open(a); else close(); }, name: function () { var n = LANGS.find(function (l) { return l[0] === cur; }); return n ? (n[0] === "en" ? "English" : n[1]) : "English"; }, menu: menu };
   q.addEventListener("input", render);
   q.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { close(); try { (menu.__from || btn).focus(); } catch (er) {} }
@@ -34155,7 +34191,10 @@ window.SL_welcome = function (u, back) {
   paintBtn();
   // picked on an earlier visit: SnakeList opens in that language again
   if (cur !== "en" && !(window.claude && window.claude.use)) { keep(); setCookie("/en/" + cur); loadGT().then(function () { apply(cur); }, function () {}); }
-  else if (cur === "en" && /googtrans=/.test(document.cookie)) setCookie(null);
+  else {
+    if (cur === "en" && /googtrans=/.test(document.cookie)) setCookie(null);
+    (window.requestIdleCallback || setTimeout)(function () { window.SL_SCI_NOTRANSLATE = true; keepIn(document.body); }, { timeout: 4000 }); // (a browser's own translate keeps them too)
+  }
 })();
 </script>
 <script>
@@ -41324,7 +41363,7 @@ html.sl-on-map .ck-bar:not(.nm-bar) { bottom: auto; top: 12px; }
   // the species page's own address (the same as build_species.page_name: common-name-scientific-name), no redirect hop
   function pageUrl(card) {
     var id = card.getAttribute("data-id"), nmEl = card.querySelector(".card-name");
-    var nm = nmEl && !nmEl.classList.contains("is-sci") ? slug(nmEl.textContent) : "";
+    var nm = nmEl && !nmEl.classList.contains("is-sci") ? slug(card.getAttribute("data-name") || nmEl.textContent) : ""; // D23B-404 (lang-p23): from data-name, never the (Google-translated) words on screen
     if (nm && nm !== id) id = nm + "-" + id;
     if (inClaude) return "https://snakelist.com/species/" + id;
     return "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");

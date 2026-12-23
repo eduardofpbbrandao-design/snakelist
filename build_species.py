@@ -623,6 +623,11 @@ def build(app):
     # the Christmas preview switch (tools/xmas_loader.js), on every page that loads sp.js, country.js or sl-fx.js
     # (all of them live in species/, so the site root is one folder up from the script)
     FX_JS += XMAS_LOADER_JS
+    # D23B-LANG (lang-p23): the language picked in the app (localStorage sl-lang) on every page that loads sp.js, country.js or
+    # sl-fx.js, and on its own as species/sl-lang.js for the few pages that load none of them (404, About snakes, Christmas, Donate)
+    _lang_js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "sl_lang_pages.js"), encoding="utf-8").read()
+    FX_JS += "\n" + _lang_js
+    open(OUT + "/sl-lang.js", "w", encoding="utf-8").write(_lang_js)
     FX_JS += CB_STATE_JS
     # PREVIEW "design": the app's design system (its "sl-ds shared" part: buttons, focus ring, links, filled-green contrast),
     # scoped under html.sl-pv-design, plus the night version of the filled green (the pages follow the device's night mode)

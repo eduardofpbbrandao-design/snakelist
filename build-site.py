@@ -622,3 +622,6 @@ if os.environ.get("SL_CATALOG_CHECK", "1") != "0":
         print("\n" + "!" * 78 + "\nBUILD FAILED: the catalogue check found species missing or inconsistent (see the CATALOG FAIL lines above\n"
               "and docs/quality/catalog-p23-diff.md). Fix them before publishing.\n" + "!" * 78)
         sys.exit(1)
+
+# D23B-404 (lang-p23): species/slug-index.json for 404.html - a mistyped, old or translated species address goes to its page
+subprocess.run([sys.executable, "tools/build_slug_index.py"], check=True)
