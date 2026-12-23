@@ -626,6 +626,12 @@ def build(app):
     # D23B-LANG (lang-p23): the language picked in the app (localStorage sl-lang) on every page that loads sp.js, country.js or
     # sl-fx.js, and on its own as species/sl-lang.js for the few pages that load none of them (404, About snakes, Christmas, Donate)
     _lang_js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "sl_lang_pages.js"), encoding="utf-8").read()
+    # D23B-LONGLBL: + the app's long-label fit (its "sl-lang-fit shared" part and #sl-lang-p23-css), so the pages' buttons fade the same way
+    _fit = re.search(r"/\* ---- sl-lang-fit shared start ---- .*?\*/(.*?)/\* ---- sl-lang-fit shared end ---- \*/", app, re.S)
+    _fitcss = re.search(r'<style id="sl-lang-p23-css">(.*?)</style>', app, re.S)
+    if _fit and _fitcss:
+        _lang_js += ("\n(function () { if (document.getElementById('sl-lang-p23-css')) return; var s = document.createElement('style'); s.id = 'sl-lang-p23-css'; s.textContent = " +
+                     json.dumps(re.sub(r"/\*.*?\*/", "", _fitcss.group(1), flags=re.S).strip()) + "; (document.head || document.documentElement).appendChild(s); })();\n" + _fit.group(1).strip() + "\n")
     FX_JS += "\n" + _lang_js
     open(OUT + "/sl-lang.js", "w", encoding="utf-8").write(_lang_js)
     FX_JS += CB_STATE_JS
@@ -3890,6 +3896,7 @@ body.p18 .p18-tx{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8
 body.p18 .p18-tx small{font-size:13px;color:var(--p18-soft)}
 body.p18 .p18-txl,body.p18 .sx-meta dt{font:700 11.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 body.p18 .sx-meta{grid-template-columns:62px minmax(0,1fr);column-gap:0}
+body.p18 .sx-meta{grid-template-columns:minmax(62px,max-content) minmax(0,1fr)}body.p18 .sx-meta dt{padding-inline-end:8px}
 body.p18 .fg-hero .p18-lo .p18-bg{filter:blur(22px) saturate(.85) brightness(.82)}
 @media (max-width:899px){body.p18 .fg-hero .p18-lo .p18-bg{display:none!important}}
 /* p18 (lead review): a small photo fills its half (cover) whenever that enlarges it at most ~1.6x (panel <= 870x580 for a

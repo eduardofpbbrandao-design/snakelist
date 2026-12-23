@@ -323,6 +323,44 @@ try{var g=!off&&guess();if(on||g)load(g,true)}catch(e){}})();
   if (D.body) start(); else D.addEventListener("DOMContentLoaded", start);
 })();
 
+(function () { if (document.getElementById('sl-lang-p23-css')) return; var s = document.createElement('style'); s.id = 'sl-lang-p23-css'; s.textContent = "#grid .card-bottom .map-btn, #grid .card-bottom .seen-btn { overflow: hidden; }\n#grid .card-bottom .seen-btn > .lbl-mark, #grid .card-bottom .seen-btn > .lbl-seen { min-width: 0; overflow: hidden; }\n.sl-ll-t { display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }\n.sl-ll-fade { justify-content: flex-start !important; text-align: start;\n  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); }\nhtml.translated-rtl .sl-ll-fade, [dir=\"rtl\"] .sl-ll-fade {\n  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); }"; (document.head || document.documentElement).appendChild(s); })();
+(function () {
+  if (window.__slFit) return; window.__slFit = 1;
+  var D = document, W = window;
+  // compact one-line controls: the card's See more info / Mark seen (app); the species pages' card buttons
+  var SEL = "#grid .card-bottom .map-btn, #grid .card-bottom .seen-btn > .lbl-mark, #grid .card-bottom .seen-btn > .lbl-seen, .sl-cb";
+  function plain(el) { var cs = getComputedStyle(el); return cs.backgroundImage === "none" && /rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor) && !parseFloat(cs.borderLeftWidth) && !parseFloat(cs.borderRightWidth); }
+  function fit(el) {
+    if (!el.isConnected || !el.offsetWidth) return;
+    var tgt = el.classList.contains("sl-ll-t") ? el : el.querySelector(":scope > .sl-ll-t") || el;
+    var over = tgt.scrollWidth - tgt.clientWidth > 1;
+    if (over && tgt === el && !plain(el)) {
+      // a button with its own border/background: the words go in a span, so only they fade (never the button's edge)
+      var sp = D.createElement("span"); sp.className = "sl-ll-t";
+      [].slice.call(el.childNodes).forEach(function (n) { if (n.nodeType === 3 || (n.nodeType === 1 && !/^(svg|img|i)$/i.test(n.tagName) && !(n.classList && n.classList.contains("ic")))) sp.appendChild(n); });
+      el.appendChild(sp); tgt = sp; over = tgt.scrollWidth - tgt.clientWidth > 1;
+    }
+    if (tgt.classList.contains("sl-ll-fade") !== over) tgt.classList.toggle("sl-ll-fade", over);
+  }
+  var t = 0;
+  function all() { t = 0; var a = D.querySelectorAll(SEL); for (var i = 0; i < a.length; i++) fit(a[i]); }
+  function soon(ms) { if (!t) t = setTimeout(all, ms || 250); }
+  W.SL_FIT_LABELS = all;
+  W.addEventListener("resize", function () { soon(200); });
+  D.addEventListener("sl-lang-changed", function () { soon(1500); });
+  if (W.MutationObserver) {
+    // while a translation is on, its words arrive bit by bit: checked again once they settle (only then - nothing to do in English)
+    var on = function () { return /\btranslated-/.test(D.documentElement.className); };
+    new MutationObserver(function () { if (on()) soon(600); }).observe(D.documentElement, { attributes: true, attributeFilter: ["class"] });
+    var go = function () { new MutationObserver(function (ms) {
+      if (!on()) return;
+      for (var i = 0; i < ms.length; i++) { var n = ms[i].target; if (n.nodeType !== 1) n = n.parentNode; if (n && n.closest && n.closest(".card-bottom, .sl-cb")) { soon(500); return; } }
+    }).observe(D.body, { childList: true, subtree: true, characterData: true }); };
+    if (D.body) go(); else D.addEventListener("DOMContentLoaded", go);
+  }
+  if (D.readyState === "complete") soon(800); else W.addEventListener("load", function () { soon(800); });
+})();
+
 (function(){function paint(){var st=null;try{st=JSON.parse(localStorage.getItem('sl-web-state')||'null')}catch(e){}st=st||{};
 var D={},W={};(st.done||[]).forEach(function(i){D[i]=1});(st.wish||[]).forEach(function(i){W[i]=1});
 [].forEach.call(document.querySelectorAll('.sl-cb-seen[data-sp]'),function(b){var on=!!D[b.getAttribute('data-sp')];b.classList.toggle('is-on',on);b.setAttribute('aria-label',on?'Seen - open it in SnakeList':'Mark Seen in SnakeList')});

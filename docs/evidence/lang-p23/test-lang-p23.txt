@@ -1,0 +1,49 @@
+PASS A0 a new visitor starts in English (no language switched on by itself)
+PASS A0 English: Google Translate is not loaded (0)
+PASS B1 picking Portuguese translates the app (in place)
+PASS A1 the choice is saved: sl-lang=pt, sl-lang-at, googtrans cookie ({"l":"pt","at":1798051040698,"c":"googtrans=/en/pt"})
+PASS A1 no separate "Make default" step any more (a pick is remembered)
+PASS B2 the common name is translated on the card (Jararaca-do-cerrado (paulensis))
+PASS B2 the scientific name is not (translate="no"): Bothrops pauloensis
+PASS B2 nav/menu words are translated (simulated): Sobre
+PASS B3 the map box / See more info address (SL_SP_PAGE_URL) is the real page: species/cerrado-lancehead-pauloensis-bothrops-pauloensis.html
+PASS B3 with the scientific name rewritten too (Bothrops paulensis) the address is still species/cerrado-lancehead-pauloensis-bothrops-pauloensis.html
+PASS B4 clicking the translated card name opens /species/cerrado-lancehead-pauloensis-bothrops-pauloensis.html
+PASS A2 the species page opens in Portuguese
+PASS B5 the species page's scientific names are translate="no"
+PASS A3 after a refresh the species page is still Portuguese
+PASS A4 still Portuguese on /species/family/viperidae
+PASS A4 still Portuguese on /species/genus/bothrops
+PASS A4 still Portuguese on /species/country/brazil
+PASS A4 still Portuguese on /about-snakelist.html
+PASS A4 still Portuguese on /about-snakes/
+PASS A4 still Portuguese on /install.html
+PASS A4 still Portuguese on /privacy.html
+PASS A4 still Portuguese on /species/no-such-snake-xyz
+PASS A5 a new tab opens SnakeList in Portuguese
+PASS A5 ... and translated
+PASS D1 the long label stays inside its button, never over the 3D button (6 cards)
+PASS D1 ... and fades at the end only where it doesn't fit: {"txt":"Weitere Informationen anzeigen","inside":true,"fade":true,"mask":"linear-gradient(to right, rgb(0, 0, 0) calc(100% - 19.5px), rgba(0, 0, 0, 0) calc(100% - 2px))","noOverlap":true}
+PASS D2 right-to-left: the fade is on the left (linear-gradient(to left, rgb(0, 0, 0) calc(100% - 19.5px), r)
+PASS A6 back to English: no language kept, cookie gone
+PASS no page errors in the app ()
+PASS D3 English at 360px: no label fades (they fit)
+PASS D3 English: Google Translate never loaded
+PASS A7 English species page: no translation started
+PASS C status 404 first for Eduardo's translated address
+PASS C Eduardo's translated address /species/jararaca-do-cerrado-paulensis-bothrops-paulensis -> /species/cerrado-lancehead-pauloensis-bothrops-pauloensis
+PASS C status 404 first for ... with .html
+PASS C ... with .html /species/jararaca-do-cerrado-paulensis-bothrops-paulensis.html -> /species/cerrado-lancehead-pauloensis-bothrops-pauloensis
+PASS C status 404 first for capitals and a slash
+PASS C capitals and a slash /species/Bothrops-Pauloensis/ -> /species/cerrado-lancehead-pauloensis-bothrops-pauloensis
+PASS C status 404 first for a typo in the epithet
+PASS C a typo in the epithet /species/cerrado-lancehead-bothrops-pauloensi -> /species/cerrado-lancehead-pauloensis-bothrops-pauloensis
+PASS C status 404 first for an older name (synonym) with no page of its own
+PASS C an older name (synonym) with no page of its own /species/zamenophis-australis -> /species/slaty-grey-snake-stegonotus-australis
+PASS C status 404 first for another older name, after other words
+PASS C another older name, after other words /species/old-name-lydodon-keyensis -> /species/kei-island-groundsnake-stegonotus-keyensis
+PASS C an unknown species address stays a real 404 (status 404, no redirect)
+PASS C ... with 3 "Did you mean" Bothrops suggestions: /species/bothrops-sonene /species/brazil-s-lancehead-oligobalius-bothrops-oligobalius /species/jabre-s-lancehead-bothrops-jabrensis
+PASS C a non-species unknown address: a plain 404 (never sent to the home page)
+
+47 passed, 0 failed
