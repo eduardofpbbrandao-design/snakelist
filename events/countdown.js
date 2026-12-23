@@ -391,6 +391,13 @@
       (T ? '<button type="button" class="sl-ev-xn' + (T.ready ? " is-hot" : "") + '" data-xnav="tasks">' + ic("gift", 15) + "<span><i class=\"xn-l\">Christmas t</i><i class=\"xn-s\">T</i>asks <b>" + esc(tk).replace(" to play", "<i class=\"xn-l\"> to play</i>") + "</b></span></button>" : "") +
       (window.XM && XM.cabin ? '<button type="button" class="sl-ev-xn" data-xnav="cabin">' + ic("cabintree", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>" : "");
   }
+  // home-p23 (D23B-PANELS): the box stays where it is when only other homepage panels (the quiz, a festival) stand between it
+  // and the tabs - Settings > Homepage panels can put them in another order (it used to be pulled back next to the tabs 4x a second)
+  function aboveTabs(el, tabs) {
+    if (el.parentNode !== tabs.parentNode) return false;
+    for (var n = el.nextElementSibling; n && n !== tabs; n = n.nextElementSibling) if (!n.matches("#sl-quizp, #sl-fest-banner, .sl-ny-card")) return false;
+    return n === tabs;
+  }
   // returns true when minimised (the banner itself needn't be drawn)
   function pubWrap(tabs, st) {
     if (!W) {
@@ -400,7 +407,7 @@
       PILL = D.createElement("button"); PILL.type = "button"; PILL.className = "sl-ev-pill"; PILL.id = "sl-ev-pill"; PILL.hidden = true;
       W.appendChild(B);
     }
-    if (!W.isConnected || W.nextElementSibling !== tabs) tabs.parentNode.insertBefore(W, tabs);
+    if (!W.isConnected || !aboveTabs(W, tabs)) tabs.parentNode.insertBefore(W, tabs);
     var min = false;
     W.className = "sl-ev-pubwrap sl-ev-t-" + st.ev.theme;
     B.hidden = false;

@@ -122,7 +122,12 @@
     sync: function () {
       if (T.pending) return T.pending;
       var t0 = performance.now();
-      T.pending = fetch(probeUrl(), { method: "HEAD", cache: "no-store", credentials: "same-origin" }).then(function (r) {
+      // home-p23 (D23B-PANELS, 23 Dec 2026 - Eduardo: the Christmas panels "can take approximately five minutes to appear"):
+      // the Advent row, "Live now" and the rest of the event wait for this check. It used to be asked ONCE: a probe that
+      // failed was only asked again by the 10-minute resync, and one that hung on a poor connection kept T.pending set, so
+      // even that resync never ran. Now each probe gives up after 6 s and a failed one is retried soon (2, 4, 8, 15, 30 s...).
+      var ac = window.AbortController ? new AbortController() : null, tmo = setTimeout(function () { if (ac) ac.abort(); }, 6000);
+      T.pending = fetch(probeUrl(), { method: "HEAD", cache: "no-store", credentials: "same-origin", signal: ac ? ac.signal : undefined }).then(function (r) {
         var t1 = performance.now(), h = r.headers.get("Date"), d = h ? Date.parse(h) : NaN;
         if (!isFinite(d)) throw new Error("no Date header");
         // the header is whole seconds, stamped about halfway through the round trip
@@ -133,7 +138,12 @@
         EV.ls.set("sl-ev-skew", Math.round(T.base - Date.now()));
         EV.emit("time", EV.time.now());
         return EV.time.now();
-      }).catch(function (e) { T.failed = true; EV.emit("time", null); return null; }).then(function (v) { T.pending = null; return v; });
+      }).catch(function (e) { T.failed = true; EV.emit("time", null); return null; }).then(function (v) {
+        clearTimeout(tmo); T.pending = null;
+        if (v == null && T.base == null) { var w = [2000, 4000, 8000, 15000][T.retries || 0] || 30000; T.retries = (T.retries || 0) + 1; clearTimeout(T.rt); T.rt = setTimeout(function () { if (!D.hidden) EV.time.sync(); }, w); }
+        else T.retries = 0;
+        return v;
+      });
       return T.pending;
     }
   };
