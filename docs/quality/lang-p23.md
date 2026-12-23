@@ -124,3 +124,21 @@ after-shots and the long-label measurements.
 - The translation itself is Google's: quality, the moment of English before it arrives on each page load, and any word it leaves.
 - `aria-*` attributes and canvas/image text (above).
 - Account sync not exercised against a real Firebase project in this environment.
+
+## Regression run (built page, one at a time, after the last change)
+
+lang-p23 56/0 · shell-v698 173/0 · home-p17 17/0 · species-p18 572/0 · catalog-p23 56/0 · filters-hover-p22 97/0 · neon-p23 63/0 ·
+mobile-p18 221/0 · buttons-p18 264/0 · sightings-p22 61/0 (passed/failed).
+
+## Shared code touched (merge notes)
+
+- `snakelist-synced.html`: the language menu IIFE (persistence block, `keep()`/`keepIn` + observer, `setNow`, `translateTo`,
+  `SL_LANG_PREF`, `SL_LANG.code`, "Make default" hidden); the `nameText`-light-card rebuild line (`SL_SCI_NOTRANSLATE` also for a
+  no-common-name big name); `spRender()` (map box: sci `translate="no"`, "No common name" gets class `no-common`); one line in each
+  of the 4 `pageUrl`/`spPageUrl`/card-click builders (`data-name`); new blocks at the end: `<style id="sl-lang-p23-css">`,
+  `<script id="sl-lang-p23">` (long-label fit "sl-lang-fit shared" + CSS-drawn words pool).
+- `events/cursor.js` `saveAccount()` + the `auth` handler (lang/langAt in `prefs/{uid}.cursor.p`).
+- `build_species.py` (loader + fit copied into FX_JS / `species/sl-lang.js`; `.sx-meta` label column), `build-site.py` (runs
+  `tools/build_slug_index.py`), `404.html`, `tools/about-snakes/page.src.html` (loads `../species/sl-lang.js`).
+- New: `tools/sl_lang_pages.js`, `tools/build_slug_index.py`, `species/sl-lang.js`, `species/slug-index.json`, `tests/lang-p23.js`,
+  `tests/fixtures/ghpages-serve.py`.
