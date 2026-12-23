@@ -1,0 +1,88 @@
+# Panel timing logs (home-p23). Columns: ms after navigation when first visible | element | text
+
+## BEFORE - live snakelist.com v7.17, returning visitor, 1366, real network (country panel waited for an idle pop-up turn: 21.8 s)
+introDone at 4499
+  1237        .sl-root.intro-on | Loading SnakeList… nakeList SnakeList nakeList Explore•Identify•Disc
+  1296        .sl-header | 
+  1299        .eyebrow-row | 
+  1300        .sl-title | 
+  1300        .sl-sub | 
+  1300        .sl-browse | 
+  1300        .sl-me | 
+  1300        .tabs | 
+  1300        #guide-controls | 
+  1300        #sl-achrow.sl-achrow | 
+  1300        .controls | 
+  1300        #fsecs.fsecs | 
+  2496        #result-count.result-count | 
+  2496        #sl-ev-pub.sl-ev-pubwrap.sl-ev-t-xmas | 
+  2496        #sl-ev-banner.sl-ev-banner.sl-ev-t-xmas | 
+  2497        ARTIFACT-SYNC | 
+  2497        #more-row.more-row | 
+  3233        .sl-ev-xnav | 
+  3562        #slp-card.slp-card | 
+  3562        .sl-resbar | 
+  5450        .sl-root | SnakeList nakeList Explore•Identify•Discover Monocled Cobra Naja kao
+ 18250        .xm-side.xm-side-all | 
+ 21773        #sl-ipc.sl-nudge.sl-ipc | See snakes from: 🇺🇸 United States 191 species · on the map ×
+errors []
+
+## INTERMEDIATE - phone 390, 4x CPU + throttled network, panel code at the END of the 15 MB page (quiz panel 30.3 s, 17 s after the list)
+introDone at 7463
+  2069        .sl-root.intro-on | 
+  3768        .sl-header | 
+  3779        .eyebrow-row | 
+  3788        .sl-title | 
+  3789        .sl-sub | 
+  3790        .sl-browse | 
+  3794        .sl-me | 
+  3799        .tabs | 
+  4343        #guide-controls | 
+  4343        #sl-achrow.sl-achrow | 
+  4343        .controls | 
+  4343        #fsecs.fsecs | 
+  6245        #sl-ev-pub.sl-ev-pubwrap.sl-ev-t-xmas | 
+  6245        #sl-ev-banner.sl-ev-banner.sl-ev-t-xmas | 
+  6903        .sl-ev-xnav | 
+  7900        #sl-slowconn | Poor connection – SnakeList may take longer to load.
+ 13064        #result-count.result-count | 
+ 13064        ARTIFACT-SYNC | 
+ 13064        #more-row.more-row | 
+ 15413        .sl-root | SnakeList nakeList Explore•Identify•Discover Monocled Cobra Naja kao
+ 18191        .sl-resbar | 4,591 species in SnakeList (4,284 living, 307 extinct) · showing the f
+ 20145        #slp-card.slp-card | SnakeList Plus COMING SOON Learn more Not now
+ 30292        #slp-card.slp-card.m18-hp-c | SnakeList Plus COMING SOON Learn more Not now
+ 30292        #sl-quizp.sl-quizw.m18-hp-c | How Well Do You Know Snakes? 🐍 Try the Snake Quiz
+ 30292        #sl-ipc.sl-nudge.sl-ipc | See snakes from: 🇺🇸 United States 191 species · on the map ×
+ 35482        #sl-slowconn.out | Poor connection – SnakeList may take longer to load.
+errors []
+
+## AFTER - same phone/throttle, panel code right after the tabs (quiz panel 5.0 s, before the list at 13.5 s)
+introDone at 6671
+  2005        .sl-root.intro-on | 
+  3546        .sl-header | 
+  3563        .eyebrow-row | 
+  3563        .sl-title | 
+  3564        .sl-sub | 
+  3564        .sl-browse | 
+  3564        .sl-me | 
+  4290        .tabs | 
+  5011        #sl-quizp.sl-quizw.m18-hp-c | 
+  5456        #guide-controls | 
+  5456        #sl-achrow.sl-achrow | 
+  5456        .controls | 
+  5457        #fsecs.fsecs | 
+  6271        #sl-ev-pub.sl-ev-pubwrap.sl-ev-t-xmas | 
+  6271        #sl-ev-banner.sl-ev-banner.sl-ev-t-xmas | 
+  7234        .sl-ev-xnav | 
+  7621        #sl-slowconn | Poor connection – SnakeList may take longer to load.
+ 13485        #result-count.result-count | 
+ 13485        ARTIFACT-SYNC | 
+ 13485        #more-row.more-row | 
+ 16552        .sl-root | SnakeList nakeList Explore•Identify•Discover European Adder Vipera b
+ 18986        .sl-resbar | 4,591 species in SnakeList (4,284 living, 307 extinct) · showing the f
+ 20584        #sl-ipc.sl-nudge.sl-ipc | See snakes from: 🇺🇸 United States 191 species · on the map ×
+ 22165        #slp-card.slp-card | SnakeList Plus COMING SOON Learn more Not now
+ 29620        #slp-card.slp-card.m18-hp-c | SnakeList Plus COMING SOON Learn more Not now
+ 34207        #sl-slowconn.out | Poor connection – SnakeList may take longer to load.
+errors []

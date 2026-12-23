@@ -4764,6 +4764,179 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
       <button class="tab-btn" id="tab-quiz" type="button"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"></path><path d="M12 17.5h.01"></path></svg> Quiz</button>
       <button class="tab-btn" id="tab-cam" type="button"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="4"></circle></svg> Camera</button>
     </div>
+<style id="sl-home-p23-css">
+/* home-p23 (23 Dec 2026, docs/quality/home-p23.md) - D23B-QUIZPANEL, D23B-COUNTRY, D23B-SEARCHCHIP */
+/* ---- the Snake Quiz panel: a homepage panel like the season's box (same width, radius and calm surface), not a pop-up ---- */
+/* (#sl-quizp is the stack item: the same column as the tabs and the season's box - 900 / 1280 / 1560 px wide, centred) */
+.sl-body > #sl-quizp { box-sizing: border-box; width: 100%; max-width: 900px; margin: 0 auto 14px; }
+@media (min-width: 960px) { .sl-body > #sl-quizp { max-width: 1280px; } }
+@media (min-width: 1680px) { .sl-root .sl-body > #sl-quizp { max-width: 1560px; } }
+@media (max-width: 959px) { .sl-body > #sl-quizp { margin-bottom: 12px; } }
+#sl-quizp > .sl-quizp { box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; max-width: 900px; margin: 0;
+  padding: 10px 14px 10px 10px; border: 1px solid var(--border, rgba(47,107,51,.22)); border-radius: 18px; background: var(--surface, #f7fbf2);
+  color: var(--text, #1c3a22); font-family: var(--sl-font-ui, 'Inter', sans-serif); }
+.sl-quizp-ph { position: relative; flex: none; width: 132px; height: 88px; margin: 0; border-radius: 12px; overflow: hidden; background: #24452b; }
+.sl-quizp-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
+.sl-quizp-tx { flex: 1 1 auto; min-width: 0; }
+.sl-quizp-tx h2 { margin: 0 0 3px; font: 700 17px/1.25 var(--sl-font-ui, 'Inter', sans-serif); letter-spacing: 0; color: inherit; }
+.sl-quizp-tx p { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--text-muted, #4b6650); }
+.sl-quizp-cr { display: block; margin-top: 5px; font-size: 10.5px; line-height: 1.3; color: var(--text-muted, #4b6650); opacity: .85; }
+.sl-quizp-cr i { font-style: italic; }
+.sl-quizp .sl-quizp-go { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px;
+  border-radius: 12px; font: 600 14px/1 var(--sl-font-ui, 'Inter', sans-serif); white-space: nowrap; cursor: pointer; }
+.sl-quizp .sl-quizp-go svg { flex: none; }
+body.tab-quiz .sl-body > #sl-quizp { display: none; }            /* (on the Quiz itself it would only repeat it) */
+@media (max-width: 600px) {
+  #sl-quizp > .sl-quizp { flex-wrap: wrap; gap: 10px 12px; padding: 10px; }
+  .sl-quizp-ph { width: 92px; height: 72px; }
+  .sl-quizp-tx { flex-basis: calc(100% - 104px); }
+  .sl-quizp-tx h2 { font-size: 15.5px; }
+  .sl-quizp-tx p { font-size: 13px; }
+  .sl-quizp .sl-quizp-go { width: 100%; }
+}
+/* compact (Settings > Homepage panels > Compact, or a phone's second panel): one short line, no photo (and so no credit) */
+#sl-quizp.m18-hp-c > .sl-quizp { flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
+#sl-quizp.m18-hp-c .sl-quizp-ph, #sl-quizp.m18-hp-c .sl-quizp-tx p, #sl-quizp.m18-hp-c .sl-quizp-cr { display: none; }
+#sl-quizp.m18-hp-c .sl-quizp-tx { flex-basis: auto; }
+#sl-quizp.m18-hp-c .sl-quizp-tx h2 { margin: 0; font-size: 14px; line-height: 1.25; }
+#sl-quizp.m18-hp-c .sl-quizp-go { width: auto; min-height: 38px; padding: 0 14px; font-size: 13.5px; }
+@media (max-width: 380px) { #sl-quizp.m18-hp-c .sl-quizp-go .sl-quizp-gl { display: none; } }
+
+/* ---- "See snakes from": one quiet line under the search box, in the page's own type (it was a card with a serif title,
+   20 px off the column, dropped in between the filters and the list whenever the page was idle) ---- */
+/* (#sl-ipc = the column, as wide as the search box and lined up with it; .p23-in = the visible line inside it) */
+html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { position: relative; left: auto; right: auto; top: auto; bottom: auto; transform: none; z-index: auto;
+  box-sizing: border-box; display: block; width: 100%; max-width: 900px; margin: 10px auto 2px; padding: 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none; animation: none; font-family: var(--sl-font-ui, 'Inter', sans-serif); }
+html #guide-controls > .sl-nudge.sl-ipc.p23-ipc[hidden] { display: none !important; }
+@media (min-width: 960px) { html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { max-width: 1280px; } }
+@media (min-width: 1680px) { html .sl-root #guide-controls > .sl-nudge.sl-ipc.p23-ipc { max-width: 1560px; } }
+html #guide-controls > .sl-ipc.p23-ipc > .p23-in { box-sizing: border-box; display: flex; align-items: center; width: fit-content; max-width: 100%; padding: 3px 4px;
+  border: 1px solid var(--border, rgba(47,107,51,.22)); border-radius: 12px; background: var(--surface, #f7fbf2); color: var(--text, #1c3a22); }
+html.sl-prompt-hold #guide-controls > .sl-nudge.sl-ipc.p23-ipc { visibility: visible !important; pointer-events: auto !important; } /* (a part of the page, not a pop-up) */
+html #guide-controls > .sl-ipc.p23-ipc .ipc-go { flex: 0 1 auto; gap: 9px; padding: 3px 10px 3px 4px; min-height: 36px; border-radius: 9px; }
+html #guide-controls > .sl-ipc.p23-ipc .ipc-pin { width: 28px; height: 28px; }
+html #guide-controls > .sl-ipc.p23-ipc .ipc-pin svg { width: 16px; height: 16px; }
+html #guide-controls > .sl-ipc.p23-ipc .nd-t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; font-family: inherit; }
+html #guide-controls > .sl-ipc.p23-ipc .nd-t b { font: 600 14px/1.3 var(--sl-font-ui, 'Inter', sans-serif); }
+html #guide-controls > .sl-ipc.p23-ipc .ipc-n { display: inline; margin: 0; font-size: 12.5px; }
+html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; width: 32px; height: 32px; margin: 0 0 0 2px; transform: none; }
+@media (max-width: 600px) {
+  html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { margin: 8px 0 0; }
+  html #guide-controls > .sl-ipc.p23-ipc > .p23-in { width: 100%; }
+  html #guide-controls > .sl-ipc.p23-ipc .ipc-go { flex: 1 1 auto; }
+  html #guide-controls > .sl-ipc.p23-ipc .nd-t b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html #guide-controls > .sl-ipc.p23-ipc .ipc-n { font-size: 12px; white-space: nowrap; }
+}
+
+/* ---- the Search chip among the active filters (the pills' own look; the word before it quieter) ---- */
+.fbar > .fbar-q { display: contents; }
+.fbar > .fbar-q[hidden] { display: none; }
+.fbar-pill .fbar-k { font-weight: 500; opacity: .78; }
+.fbar-pill .fbar-qv { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fbar-pill[data-k]::before { content: attr(data-k) ":"; font-weight: 500; opacity: .78; margin-right: -2px; }
+</style>
+<script id="sl-home-p23-early">
+// home-p23 (23 Dec 2026, docs/quality/home-p23.md): the Snake Quiz homepage panel (D23B-QUIZPANEL) and where "See snakes from"
+// goes (D23B-COUNTRY). Right after the tabs on purpose (D23B-PANELS): this page is ~15 MB, and code at its end runs only once
+// all of it has arrived - on a slow phone 20-30 s after the list is already on screen; panels made there turned up late and
+// pushed the list down. Here they are made before the list is drawn.
+(function () {
+  "use strict";
+  var D = document, W = window;
+  /* ---------- D23B-COUNTRY: where "See snakes from" goes, and when ---------- */
+  // Under the search box (#guide-controls > .controls), once. It goes in at once while the opening or its photo covers the list,
+  // or when that spot is off screen (above it, the page is moved by its height so nothing you read moves). While the spot is on
+  // screen it waits (a scroll, a tab change or a resize puts it in as soon as it can) - it never pops into view under your eyes.
+  var wantIpc = null;
+  function slot() { var g = D.getElementById("guide-controls"); return g && g.querySelector(":scope > .controls"); }
+  function covered() {
+    if (!W.__introDone) return true;
+    var i = D.getElementById("intro"); if (i && !i.hidden && !i.classList.contains("intro-gone")) return true;
+    var h = D.getElementById("sl-hero"); return !!(h && !h.hidden && !W.__heroEntered && h.getBoundingClientRect().bottom > 0);
+  }
+  function tryIpc() {
+    var p = wantIpc; if (!p) return;
+    var a = slot(); if (!a) return;
+    if (p.parentNode === a.parentNode && p.previousElementSibling === a) { wantIpc = null; return; }
+    var g = a.parentNode, r = a.getBoundingClientRect(), vh = W.innerHeight || 800;
+    var shown = g.offsetParent !== null && r.height > 0, above = r.bottom <= 0, below = r.bottom >= vh;
+    if (shown && !above && !below && !covered()) return; // (on screen now: later)
+    var grid = D.getElementById("grid"), y0 = grid ? grid.getBoundingClientRect().top : 0;
+    p.classList.add("m18-inline", "p23-ipc"); p.hidden = false;
+    if (!p.querySelector(":scope > .p23-in")) { var inn = D.createElement("div"); inn.className = "p23-in"; while (p.firstChild) inn.appendChild(p.firstChild); p.appendChild(inn); }
+    g.insertBefore(p, a.nextSibling);
+    wantIpc = null;
+    if (shown && above && !covered()) { var dy = grid ? grid.getBoundingClientRect().top - y0 : 0; if (dy) { try { W.scrollTo({ top: W.scrollY + dy, left: W.scrollX, behavior: "instant" }); } catch (e) { W.scrollBy(0, dy); } } }
+    if (W.SL_HOME_PANELS) W.SL_HOME_PANELS.apply();
+  }
+  W.SL_IPC_PLACE = function (p) { if (!p) return; wantIpc = p; tryIpc(); };
+  var rt = 0; function soon() { if (!wantIpc || rt) return; rt = setTimeout(function () { rt = 0; tryIpc(); }, 120); }
+  W.addEventListener("scroll", soon, { passive: true }); W.addEventListener("resize", soon);
+  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".tab-btn, .sl-bnav button, .sl-bnav a")) setTimeout(tryIpc, 50); }, true);
+  if (W.SL_IPC_WAIT) { var w0 = W.SL_IPC_WAIT; W.SL_IPC_WAIT = null; W.SL_IPC_PLACE(w0); }
+  else { var old = D.getElementById("sl-ipc"); if (old && !old.classList.contains("p23-ipc")) W.SL_IPC_PLACE(old); }
+
+  /* ---------- D23B-QUIZPANEL: "How Well Do You Know Snakes?" ---------- */
+  // A real photo from SnakeList's licensed opening set (species-photos/hero/CREDITS.txt: Emerald Tree Boa, Corallus caninus,
+  // photo eloise kerroux, CC BY 4.0, iNaturalist observation 138380737), credited on the panel. Its button opens the Quiz tab.
+  var QUIZ_IMG = "species-photos/hero/corallus-caninus-900.webp";
+  function quizPanel() {
+    if (D.getElementById("sl-quizp")) return;
+    var tabs = D.querySelector(".sl-body > .tabs"), qt = D.getElementById("tab-quiz");
+    if (!tabs || !qt) return;
+    var w = D.createElement("div"); w.id = "sl-quizp"; w.className = "sl-quizw";
+    var s = D.createElement("section"); s.className = "sl-quizp"; s.setAttribute("aria-labelledby", "sl-quizp-h"); w.appendChild(s);
+    s.innerHTML = '<figure class="sl-quizp-ph"><img src="' + QUIZ_IMG + '" alt="Emerald Tree Boa (Corallus caninus)" width="900" height="583" loading="lazy" decoding="async"></figure>' +
+      '<div class="sl-quizp-tx"><h2 id="sl-quizp-h">How Well Do You Know Snakes? <span aria-hidden="true">\uD83D\uDC0D</span></h2>' +
+      "<p>Test your knowledge, identify species, and discover fascinating snake facts.</p>" +
+      '<small class="sl-quizp-cr">Emerald Tree Boa, <i translate="no">Corallus caninus</i> &middot; Photo: eloise kerroux &middot; iNaturalist &middot; CC BY 4.0</small></div>' +
+      '<button type="button" class="sl-btn is-primary sl-quizp-go"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"></path><path d="M12 17.2h.01"></path></svg><span>Try <span class="sl-quizp-gl">the </span>Snake Quiz</span></button>';
+    var img = s.querySelector("img"); img.addEventListener("error", function () { var f = s.querySelector(".sl-quizp-ph"), c = s.querySelector(".sl-quizp-cr"); if (f) f.remove(); if (c) c.remove(); });
+    s.querySelector(".sl-quizp-go").addEventListener("click", function () {
+      var t = D.getElementById("tab-quiz"); if (!t) return;
+      if (!t.classList.contains("active")) t.click();
+      var q = D.getElementById("quiz-panel") || t; setTimeout(function () { try { (q.offsetParent ? q : t).scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }, 60);
+    });
+    // in the panel stack above the tabs (the order is Settings' - SL_HOME_PANELS.apply puts it right)
+    tabs.parentNode.insertBefore(w, tabs);
+    if (W.SL_HOME_PANELS) W.SL_HOME_PANELS.apply();
+  }
+  // straight away: the panel is in place while the opening still covers the page, so it never appears late or pushes anything
+  quizPanel(); if (!D.getElementById("sl-quizp")) D.addEventListener("DOMContentLoaded", quizPanel);
+
+  // Until Settings' own panel code (M18-PANELS, near the end of the page) has arrived, the same rules for the quiz panel here:
+  // switched off, compact on a phone when it is not the first panel, and the order of the panels above the tabs - so nothing
+  // changes size or place when that code arrives.
+  function hp() {
+    var c = null; try { c = JSON.parse(localStorage.getItem("sl-home-panels") || "null"); } catch (e) {}
+    c = c && typeof c === "object" ? c : {};
+    var order = Array.isArray(c.order) ? c.order.slice() : [];
+    ["season", "fest", "quiz", "country", "plus"].forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    return { order: order, off: c.off && typeof c.off === "object" ? c.off : {}, compact: c.compact === "on" || c.compact === "off" ? c.compact : "auto" };
+  }
+  function early() {
+    if (W.SL_HOME_PANELS) return true; // (Settings' code is in: it does this from now on)
+    var q = D.getElementById("sl-quizp"), tabs = D.querySelector(".sl-body > .tabs"); if (!q || !tabs) return false;
+    var c = hp(), phone = W.matchMedia("(max-width: 600px)").matches, qi = c.order.indexOf("quiz");
+    var notFirst = (!c.off.season && c.order.indexOf("season") < qi) || (!c.off.fest && D.getElementById("sl-fest-banner") && c.order.indexOf("fest") < qi);
+    if (q.classList.contains("m18-hp-off") !== !!c.off.quiz) q.classList.toggle("m18-hp-off", !!c.off.quiz);
+    var cmp = c.compact === "on" || (c.compact === "auto" && phone && notFirst);
+    if (q.classList.contains("m18-hp-c") !== cmp) q.classList.toggle("m18-hp-c", cmp);
+    var map = { season: D.getElementById("sl-ev-pub"), fest: D.getElementById("sl-fest-banner"), quiz: q };
+    var st = c.order.map(function (k) { return map[k]; }).filter(function (e) { return e && e.parentNode === tabs.parentNode; });
+    var cur = [], n = tabs.previousElementSibling;
+    while (n && st.indexOf(n) >= 0) { cur.unshift(n); n = n.previousElementSibling; }
+    if (cur.length !== st.length || cur.some(function (e, i) { return e !== st[i]; })) st.forEach(function (e) { tabs.parentNode.insertBefore(e, tabs); });
+    return false;
+  }
+  if (!early() && W.MutationObserver) {
+    var body = D.querySelector(".sl-body");
+    if (body) { var mo = new MutationObserver(function () { if (early()) mo.disconnect(); }); mo.observe(body, { childList: true }); }
+  }
+
+})();
+</script>
 
     <!-- ==== v6.79 Sightings tab (start): the inner tabs of the Sightings tab - v6.94: three sections, My Sightings (chips:
          Journal, Map, Favourites, Seen list - the old My Sightings cards), Community Sightings, Species Discovered. The journal itself is sightings/sj.js + sj.css, loaded when needed. ==== -->
@@ -46867,145 +47040,12 @@ html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after 
   D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sl-fbtn")) subs(); }, true);
 })();
 </script>
-<style id="sl-home-p23-css">
-/* home-p23 (23 Dec 2026, docs/quality/home-p23.md) - D23B-QUIZPANEL, D23B-COUNTRY, D23B-SEARCHCHIP */
-/* ---- the Snake Quiz panel: a homepage panel like the season's box (same width, radius and calm surface), not a pop-up ---- */
-/* (#sl-quizp is the stack item: the same column as the tabs and the season's box - 900 / 1280 / 1560 px wide, centred) */
-.sl-body > #sl-quizp { box-sizing: border-box; width: 100%; max-width: 900px; margin: 0 auto 14px; }
-@media (min-width: 960px) { .sl-body > #sl-quizp { max-width: 1280px; } }
-@media (min-width: 1680px) { .sl-root .sl-body > #sl-quizp { max-width: 1560px; } }
-@media (max-width: 959px) { .sl-body > #sl-quizp { margin-bottom: 12px; } }
-#sl-quizp > .sl-quizp { box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; max-width: 900px; margin: 0;
-  padding: 10px 14px 10px 10px; border: 1px solid var(--border, rgba(47,107,51,.22)); border-radius: 18px; background: var(--surface, #f7fbf2);
-  color: var(--text, #1c3a22); font-family: var(--sl-font-ui, 'Inter', sans-serif); }
-.sl-quizp-ph { position: relative; flex: none; width: 132px; height: 88px; margin: 0; border-radius: 12px; overflow: hidden; background: #24452b; }
-.sl-quizp-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
-.sl-quizp-tx { flex: 1 1 auto; min-width: 0; }
-.sl-quizp-tx h2 { margin: 0 0 3px; font: 700 17px/1.25 var(--sl-font-ui, 'Inter', sans-serif); letter-spacing: 0; color: inherit; }
-.sl-quizp-tx p { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--text-muted, #4b6650); }
-.sl-quizp-cr { display: block; margin-top: 5px; font-size: 10.5px; line-height: 1.3; color: var(--text-muted, #4b6650); opacity: .85; }
-.sl-quizp-cr i { font-style: italic; }
-.sl-quizp .sl-quizp-go { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px;
-  border-radius: 12px; font: 600 14px/1 var(--sl-font-ui, 'Inter', sans-serif); white-space: nowrap; cursor: pointer; }
-.sl-quizp .sl-quizp-go svg { flex: none; }
-body.tab-quiz .sl-body > #sl-quizp { display: none; }            /* (on the Quiz itself it would only repeat it) */
-@media (max-width: 600px) {
-  #sl-quizp > .sl-quizp { flex-wrap: wrap; gap: 10px 12px; padding: 10px; }
-  .sl-quizp-ph { width: 92px; height: 72px; }
-  .sl-quizp-tx { flex-basis: calc(100% - 104px); }
-  .sl-quizp-tx h2 { font-size: 15.5px; }
-  .sl-quizp-tx p { font-size: 13px; }
-  .sl-quizp .sl-quizp-go { width: 100%; }
-}
-/* compact (Settings > Homepage panels > Compact, or a phone's second panel): one short line, no photo (and so no credit) */
-#sl-quizp.m18-hp-c > .sl-quizp { flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
-#sl-quizp.m18-hp-c .sl-quizp-ph, #sl-quizp.m18-hp-c .sl-quizp-tx p, #sl-quizp.m18-hp-c .sl-quizp-cr { display: none; }
-#sl-quizp.m18-hp-c .sl-quizp-tx { flex-basis: auto; }
-#sl-quizp.m18-hp-c .sl-quizp-tx h2 { margin: 0; font-size: 14px; line-height: 1.25; }
-#sl-quizp.m18-hp-c .sl-quizp-go { width: auto; min-height: 38px; padding: 0 14px; font-size: 13.5px; }
-@media (max-width: 380px) { #sl-quizp.m18-hp-c .sl-quizp-go .sl-quizp-gl { display: none; } }
-
-/* ---- "See snakes from": one quiet line under the search box, in the page's own type (it was a card with a serif title,
-   20 px off the column, dropped in between the filters and the list whenever the page was idle) ---- */
-/* (#sl-ipc = the column, as wide as the search box and lined up with it; .p23-in = the visible line inside it) */
-html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { position: relative; left: auto; right: auto; top: auto; bottom: auto; transform: none; z-index: auto;
-  box-sizing: border-box; display: block; width: 100%; max-width: 900px; margin: 10px auto 2px; padding: 0; border: 0; border-radius: 0;
-  background: none; box-shadow: none; animation: none; font-family: var(--sl-font-ui, 'Inter', sans-serif); }
-html #guide-controls > .sl-nudge.sl-ipc.p23-ipc[hidden] { display: none !important; }
-@media (min-width: 960px) { html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { max-width: 1280px; } }
-@media (min-width: 1680px) { html .sl-root #guide-controls > .sl-nudge.sl-ipc.p23-ipc { max-width: 1560px; } }
-html #guide-controls > .sl-ipc.p23-ipc > .p23-in { box-sizing: border-box; display: flex; align-items: center; width: fit-content; max-width: 100%; padding: 3px 4px;
-  border: 1px solid var(--border, rgba(47,107,51,.22)); border-radius: 12px; background: var(--surface, #f7fbf2); color: var(--text, #1c3a22); }
-html.sl-prompt-hold #guide-controls > .sl-nudge.sl-ipc.p23-ipc { visibility: visible !important; pointer-events: auto !important; } /* (a part of the page, not a pop-up) */
-html #guide-controls > .sl-ipc.p23-ipc .ipc-go { flex: 0 1 auto; gap: 9px; padding: 3px 10px 3px 4px; min-height: 36px; border-radius: 9px; }
-html #guide-controls > .sl-ipc.p23-ipc .ipc-pin { width: 28px; height: 28px; }
-html #guide-controls > .sl-ipc.p23-ipc .ipc-pin svg { width: 16px; height: 16px; }
-html #guide-controls > .sl-ipc.p23-ipc .nd-t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; font-family: inherit; }
-html #guide-controls > .sl-ipc.p23-ipc .nd-t b { font: 600 14px/1.3 var(--sl-font-ui, 'Inter', sans-serif); }
-html #guide-controls > .sl-ipc.p23-ipc .ipc-n { display: inline; margin: 0; font-size: 12.5px; }
-html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; width: 32px; height: 32px; margin: 0 0 0 2px; transform: none; }
-@media (max-width: 600px) {
-  html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { margin: 8px 0 0; }
-  html #guide-controls > .sl-ipc.p23-ipc > .p23-in { width: 100%; }
-  html #guide-controls > .sl-ipc.p23-ipc .ipc-go { flex: 1 1 auto; }
-  html #guide-controls > .sl-ipc.p23-ipc .nd-t b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  html #guide-controls > .sl-ipc.p23-ipc .ipc-n { font-size: 12px; white-space: nowrap; }
-}
-
-/* ---- the Search chip among the active filters (the pills' own look; the word before it quieter) ---- */
-.fbar > .fbar-q { display: contents; }
-.fbar > .fbar-q[hidden] { display: none; }
-.fbar-pill .fbar-k { font-weight: 500; opacity: .78; }
-.fbar-pill .fbar-qv { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fbar-pill[data-k]::before { content: attr(data-k) ":"; font-weight: 500; opacity: .78; margin-right: -2px; }
-</style>
 <script id="sl-home-p23">
-// home-p23 (23 Dec 2026, docs/quality/home-p23.md): the Snake Quiz homepage panel (D23B-QUIZPANEL), "See snakes from" placed
-// under the search box without moving what you are reading (D23B-COUNTRY), the Search chip kept in step (D23B-SEARCHCHIP).
+// home-p23 (23 Dec 2026, docs/quality/home-p23.md): the Search chip kept in step (D23B-SEARCHCHIP). The quiz panel and the
+// country line are in #sl-home-p23-early, just after the tabs.
 (function () {
   "use strict";
   var D = document, W = window;
-  /* ---------- D23B-COUNTRY: where "See snakes from" goes, and when ---------- */
-  // Under the search box (#guide-controls > .controls), once. It goes in at once while the opening or its photo covers the list,
-  // or when that spot is off screen (above it, the page is moved by its height so nothing you read moves). While the spot is on
-  // screen it waits (a scroll, a tab change or a resize puts it in as soon as it can) - it never pops into view under your eyes.
-  var wantIpc = null;
-  function slot() { var g = D.getElementById("guide-controls"); return g && g.querySelector(":scope > .controls"); }
-  function covered() {
-    if (!W.__introDone) return true;
-    var i = D.getElementById("intro"); if (i && !i.hidden && !i.classList.contains("intro-gone")) return true;
-    var h = D.getElementById("sl-hero"); return !!(h && !h.hidden && !W.__heroEntered && h.getBoundingClientRect().bottom > 0);
-  }
-  function tryIpc() {
-    var p = wantIpc; if (!p) return;
-    var a = slot(); if (!a) return;
-    if (p.parentNode === a.parentNode && p.previousElementSibling === a) { wantIpc = null; return; }
-    var g = a.parentNode, r = a.getBoundingClientRect(), vh = W.innerHeight || 800;
-    var shown = g.offsetParent !== null && r.height > 0, above = r.bottom <= 0, below = r.bottom >= vh;
-    if (shown && !above && !below && !covered()) return; // (on screen now: later)
-    var grid = D.getElementById("grid"), y0 = grid ? grid.getBoundingClientRect().top : 0;
-    p.classList.add("m18-inline", "p23-ipc"); p.hidden = false;
-    if (!p.querySelector(":scope > .p23-in")) { var inn = D.createElement("div"); inn.className = "p23-in"; while (p.firstChild) inn.appendChild(p.firstChild); p.appendChild(inn); }
-    g.insertBefore(p, a.nextSibling);
-    wantIpc = null;
-    if (shown && above && !covered()) { var dy = grid ? grid.getBoundingClientRect().top - y0 : 0; if (dy) { try { W.scrollTo({ top: W.scrollY + dy, left: W.scrollX, behavior: "instant" }); } catch (e) { W.scrollBy(0, dy); } } }
-    if (W.SL_HOME_PANELS) W.SL_HOME_PANELS.apply();
-  }
-  W.SL_IPC_PLACE = function (p) { if (!p) return; wantIpc = p; tryIpc(); };
-  var rt = 0; function soon() { if (!wantIpc || rt) return; rt = setTimeout(function () { rt = 0; tryIpc(); }, 120); }
-  W.addEventListener("scroll", soon, { passive: true }); W.addEventListener("resize", soon);
-  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".tab-btn, .sl-bnav button, .sl-bnav a")) setTimeout(tryIpc, 50); }, true);
-  if (W.SL_IPC_WAIT) { var w0 = W.SL_IPC_WAIT; W.SL_IPC_WAIT = null; W.SL_IPC_PLACE(w0); }
-  else { var old = D.getElementById("sl-ipc"); if (old && !old.classList.contains("p23-ipc")) W.SL_IPC_PLACE(old); }
-
-  /* ---------- D23B-QUIZPANEL: "How Well Do You Know Snakes?" ---------- */
-  // A real photo from SnakeList's licensed opening set (species-photos/hero/CREDITS.txt: Emerald Tree Boa, Corallus caninus,
-  // photo eloise kerroux, CC BY 4.0, iNaturalist observation 138380737), credited on the panel. Its button opens the Quiz tab.
-  var QUIZ_IMG = "species-photos/hero/corallus-caninus-900.webp";
-  function quizPanel() {
-    if (D.getElementById("sl-quizp")) return;
-    var tabs = D.querySelector(".sl-body > .tabs"), qt = D.getElementById("tab-quiz");
-    if (!tabs || !qt) return;
-    var w = D.createElement("div"); w.id = "sl-quizp"; w.className = "sl-quizw";
-    var s = D.createElement("section"); s.className = "sl-quizp"; s.setAttribute("aria-labelledby", "sl-quizp-h"); w.appendChild(s);
-    s.innerHTML = '<figure class="sl-quizp-ph"><img src="' + QUIZ_IMG + '" alt="Emerald Tree Boa (Corallus caninus)" width="900" height="583" loading="lazy" decoding="async"></figure>' +
-      '<div class="sl-quizp-tx"><h2 id="sl-quizp-h">How Well Do You Know Snakes? <span aria-hidden="true">\uD83D\uDC0D</span></h2>' +
-      "<p>Test your knowledge, identify species, and discover fascinating snake facts.</p>" +
-      '<small class="sl-quizp-cr">Emerald Tree Boa, <i translate="no">Corallus caninus</i> &middot; Photo: eloise kerroux &middot; iNaturalist &middot; CC BY 4.0</small></div>' +
-      '<button type="button" class="sl-btn is-primary sl-quizp-go"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"></path><path d="M12 17.2h.01"></path></svg><span>Try <span class="sl-quizp-gl">the </span>Snake Quiz</span></button>';
-    var img = s.querySelector("img"); img.addEventListener("error", function () { var f = s.querySelector(".sl-quizp-ph"), c = s.querySelector(".sl-quizp-cr"); if (f) f.remove(); if (c) c.remove(); });
-    s.querySelector(".sl-quizp-go").addEventListener("click", function () {
-      var t = D.getElementById("tab-quiz"); if (!t) return;
-      if (!t.classList.contains("active")) t.click();
-      var q = D.getElementById("quiz-panel") || t; setTimeout(function () { try { (q.offsetParent ? q : t).scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }, 60);
-    });
-    // in the panel stack above the tabs (the order is Settings' - SL_HOME_PANELS.apply puts it right)
-    tabs.parentNode.insertBefore(w, tabs);
-    if (W.SL_HOME_PANELS) W.SL_HOME_PANELS.apply();
-  }
-  // straight away: the panel is in place while the opening still covers the page, so it never appears late or pushes anything
-  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", quizPanel); else quizPanel();
-
   /* ---------- D23B-SEARCHCHIP: a search set by code (Back, a refresh, a bookmark, the x in the box) updates the chip too ---------- */
   var rc = D.getElementById("result-count");
   if (rc && W.SL_FBAR_PAINT) { var pt = 0; new MutationObserver(function () { clearTimeout(pt); pt = setTimeout(W.SL_FBAR_PAINT, 40); }).observe(rc, { childList: true, characterData: true, subtree: true }); W.SL_FBAR_PAINT(); }

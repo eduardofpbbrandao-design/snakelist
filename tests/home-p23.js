@@ -270,7 +270,8 @@ const chip = (p, sel) => p.evaluate((sel) => { const c = document.querySelector(
           const inn = e.querySelector('.p23-in') || e, r = inn.getBoundingClientRect(), c = getComputedStyle(e), ctl = document.querySelector('#guide-controls > .controls').getBoundingClientRect();
           const others = [...document.querySelectorAll('#guide-controls > *:not(#sl-ipc), .sl-resbar, #grid .card')].filter((x) => x.offsetParent && getComputedStyle(x).display !== 'none').map((x) => x.getBoundingClientRect()).filter((b) => b.width > 0 && b.height > 0);
           const hit = others.filter((b) => !(b.right <= r.left || b.left >= r.right || b.bottom <= r.top || b.top >= r.bottom)).length;
-          return { pos: c.position, prev: e.previousElementSibling && e.previousElementSibling.classList.contains('controls'), top: Math.round(r.top + scrollY), left: Math.round(r.left), ctlLeft: Math.round(ctl.left), right: r.right, h: Math.round(r.height), vw: innerWidth, hit, vis: c.visibility, txt: inn.textContent.replace(/\s+/g, ' ').trim() };
+          let pv = e.previousElementSibling; while (pv && (pv.hidden || getComputedStyle(pv).display === 'none')) pv = pv.previousElementSibling; // (hidden helpers such as the phone's filter sheet may sit between)
+          return { pos: c.position, prev: !!(pv && pv.classList.contains('controls')) && r.top - ctl.bottom >= 0 && r.top - ctl.bottom <= 20, top: Math.round(r.top + scrollY), left: Math.round(r.left), ctlLeft: Math.round(ctl.left), right: r.right, h: Math.round(r.height), vw: innerWidth, hit, vis: c.visibility, txt: inn.textContent.replace(/\s+/g, ' ').trim() };
         });
         const g1 = await geo();
         ok(g1 && g1.pos !== 'fixed' && g1.prev, `${w}: "See snakes from" is in the page right under the search box (${g1 && g1.pos})`);
