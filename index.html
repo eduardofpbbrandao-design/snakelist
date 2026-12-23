@@ -127,7 +127,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"8ab5309b6b",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"b28214f0b7",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -9411,6 +9411,78 @@ html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t { flex: 1 1 0; mi
 html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after { content: attr(data-sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   margin-top: 2px; overflow: hidden; white-space: normal; font: 500 12.5px/1.3 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fs-mut); letter-spacing: 0; }
 
+</style>
+<style id="sl-home-p23-css">
+/* home-p23 (23 Dec 2026, docs/quality/home-p23.md) - D23B-QUIZPANEL, D23B-COUNTRY, D23B-SEARCHCHIP */
+/* ---- the Snake Quiz panel: a homepage panel like the season's box (same width, radius and calm surface), not a pop-up ---- */
+/* (#sl-quizp is the stack item: the same column as the tabs and the season's box - 900 / 1280 / 1560 px wide, centred) */
+.sl-body > #sl-quizp { box-sizing: border-box; width: 100%; max-width: 900px; margin: 0 auto 14px; }
+@media (min-width: 960px) { .sl-body > #sl-quizp { max-width: 1280px; } }
+@media (min-width: 1680px) { .sl-root .sl-body > #sl-quizp { max-width: 1560px; } }
+@media (max-width: 959px) { .sl-body > #sl-quizp { margin-bottom: 12px; } }
+#sl-quizp > .sl-quizp { box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; max-width: 900px; margin: 0;
+  padding: 10px 14px 10px 10px; border: 1px solid var(--border, rgba(47,107,51,.22)); border-radius: 18px; background: var(--surface, #f7fbf2);
+  color: var(--text, #1c3a22); font-family: var(--sl-font-ui, 'Inter', sans-serif); }
+.sl-quizp-ph { position: relative; flex: none; width: 132px; height: 88px; margin: 0; border-radius: 12px; overflow: hidden; background: #24452b; }
+.sl-quizp-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
+.sl-quizp-tx { flex: 1 1 auto; min-width: 0; }
+.sl-quizp-tx h2 { margin: 0 0 3px; font: 700 17px/1.25 var(--sl-font-ui, 'Inter', sans-serif); letter-spacing: 0; color: inherit; }
+.sl-quizp-tx p { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--text-muted, #4b6650); }
+.sl-quizp-cr { display: block; margin-top: 5px; font-size: 10.5px; line-height: 1.3; color: var(--text-muted, #4b6650); opacity: .85; }
+.sl-quizp-cr i { font-style: italic; }
+.sl-quizp .sl-quizp-go { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px;
+  border-radius: 12px; font: 600 14px/1 var(--sl-font-ui, 'Inter', sans-serif); white-space: nowrap; cursor: pointer; }
+.sl-quizp .sl-quizp-go svg { flex: none; }
+body.tab-quiz .sl-body > #sl-quizp { display: none; }            /* (on the Quiz itself it would only repeat it) */
+@media (max-width: 600px) {
+  #sl-quizp > .sl-quizp { flex-wrap: wrap; gap: 10px 12px; padding: 10px; }
+  .sl-quizp-ph { width: 92px; height: 72px; }
+  .sl-quizp-tx { flex-basis: calc(100% - 104px); }
+  .sl-quizp-tx h2 { font-size: 15.5px; }
+  .sl-quizp-tx p { font-size: 13px; }
+  .sl-quizp .sl-quizp-go { width: 100%; }
+}
+/* compact (Settings > Homepage panels > Compact, or a phone's second panel): one short line, no photo (and so no credit) */
+#sl-quizp.m18-hp-c > .sl-quizp { flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
+#sl-quizp.m18-hp-c .sl-quizp-ph, #sl-quizp.m18-hp-c .sl-quizp-tx p, #sl-quizp.m18-hp-c .sl-quizp-cr { display: none; }
+#sl-quizp.m18-hp-c .sl-quizp-tx { flex-basis: auto; }
+#sl-quizp.m18-hp-c .sl-quizp-tx h2 { margin: 0; font-size: 14px; line-height: 1.25; }
+#sl-quizp.m18-hp-c .sl-quizp-go { width: auto; min-height: 38px; padding: 0 14px; font-size: 13.5px; }
+@media (max-width: 380px) { #sl-quizp.m18-hp-c .sl-quizp-go .sl-quizp-gl { display: none; } }
+
+/* ---- "See snakes from": one quiet line under the search box, in the page's own type (it was a card with a serif title,
+   20 px off the column, dropped in between the filters and the list whenever the page was idle) ---- */
+/* (#sl-ipc = the column, as wide as the search box and lined up with it; .p23-in = the visible line inside it) */
+html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { position: relative; left: auto; right: auto; top: auto; bottom: auto; transform: none; z-index: auto;
+  box-sizing: border-box; display: block; width: 100%; max-width: 900px; margin: 10px auto 2px; padding: 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none; animation: none; font-family: var(--sl-font-ui, 'Inter', sans-serif); }
+html #guide-controls > .sl-nudge.sl-ipc.p23-ipc[hidden] { display: none !important; }
+@media (min-width: 960px) { html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { max-width: 1280px; } }
+@media (min-width: 1680px) { html .sl-root #guide-controls > .sl-nudge.sl-ipc.p23-ipc { max-width: 1560px; } }
+html #guide-controls > .sl-ipc.p23-ipc > .p23-in { box-sizing: border-box; display: flex; align-items: center; width: fit-content; max-width: 100%; padding: 3px 4px;
+  border: 1px solid var(--border, rgba(47,107,51,.22)); border-radius: 12px; background: var(--surface, #f7fbf2); color: var(--text, #1c3a22); }
+html.sl-prompt-hold #guide-controls > .sl-nudge.sl-ipc.p23-ipc { visibility: visible !important; pointer-events: auto !important; } /* (a part of the page, not a pop-up) */
+html #guide-controls > .sl-ipc.p23-ipc .ipc-go { flex: 0 1 auto; gap: 9px; padding: 3px 10px 3px 4px; min-height: 36px; border-radius: 9px; }
+html #guide-controls > .sl-ipc.p23-ipc .ipc-pin { width: 28px; height: 28px; }
+html #guide-controls > .sl-ipc.p23-ipc .ipc-pin svg { width: 16px; height: 16px; }
+html #guide-controls > .sl-ipc.p23-ipc .nd-t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; font-family: inherit; }
+html #guide-controls > .sl-ipc.p23-ipc .nd-t b { font: 600 14px/1.3 var(--sl-font-ui, 'Inter', sans-serif); }
+html #guide-controls > .sl-ipc.p23-ipc .ipc-n { display: inline; margin: 0; font-size: 12.5px; }
+html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; width: 32px; height: 32px; margin: 0 0 0 2px; transform: none; }
+@media (max-width: 600px) {
+  html #guide-controls > .sl-nudge.sl-ipc.p23-ipc { margin: 8px 0 0; }
+  html #guide-controls > .sl-ipc.p23-ipc > .p23-in { width: 100%; }
+  html #guide-controls > .sl-ipc.p23-ipc .ipc-go { flex: 1 1 auto; }
+  html #guide-controls > .sl-ipc.p23-ipc .nd-t b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html #guide-controls > .sl-ipc.p23-ipc .ipc-n { font-size: 12px; white-space: nowrap; }
+}
+
+/* ---- the Search chip among the active filters (the pills' own look; the word before it quieter) ---- */
+.fbar > .fbar-q { display: contents; }
+.fbar > .fbar-q[hidden] { display: none; }
+.fbar-pill .fbar-k { font-weight: 500; opacity: .78; }
+.fbar-pill .fbar-qv { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fbar-pill[data-k]::before { content: attr(data-k) ":"; font-weight: 500; opacity: .78; margin-right: -2px; }
 </style>
 </head>
 <body>
@@ -20495,13 +20567,18 @@ html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after 
         popularOnly, uncommonOnly, exoticOnly, venomousOnly, nonVenomousOnly, constrictorOnly, nonConstrictorOnly, invasiveOnly, commonOnly, rareOnly,
         snakeEaterOnly, noPhotoOnly, extinctOnly, dangerFilters: dangerFilters.slice(), mineFollow, mineWish, mineSeen, traitFilters,
         newSpOnly, hasPhotoOnly, mineNotSeen, consFilters, originFilter, lenMin, lenMax, lenUnknown, sciFilters };
+      { const si = document.getElementById("search"); if (si) pos.f.qText = si.value; } // (home-p23: the words as typed - "Bothrops", not "bothrops")
       sessionStorage.setItem("sl-list-pos", JSON.stringify(pos));
     } catch (err) {}
   };
   window.addEventListener("beforeunload", () => { savePos(); posSnapAt = Date.now(); });
   window.addEventListener("pagehide", () => { if (Date.now() - posSnapAt > 3000) savePos(); posSnapAt = 0; });
   // coming back: the search and filters you had, then the tab you were on (a list tab's place is restored by refresh() below)
-  if (backNav) try {
+  // home-p23 (D23B-SEARCHFILT): a refresh (or the reload a language change makes) keeps the search and the filters too - the
+  // same saved state as Back. Only within half an hour, and never for a link that asks for something particular.
+  const p23Reload = (() => { try { const n = performance.getEntriesByType("navigation")[0]; if (backNav || !n || n.type !== "reload" || /[?&](sp|map|f|hab|type|fam|q|tab|vs)=/.test(location.search)) return false;
+    const s = JSON.parse(sessionStorage.getItem("sl-list-pos") || "null"); return !!(s && s.f && Date.now() - (+s.t || 0) < 30 * 60000); } catch (e) { return false; } })();
+  if (backNav || p23Reload) try {
     const s = JSON.parse(sessionStorage.getItem("sl-list-pos") || "null");
     const f = s && s.f;
     if (f) {
@@ -20518,10 +20595,10 @@ html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary .fsec-t[data-sub]::after 
       newSpOnly = B(f.newSpOnly); hasPhotoOnly = B(f.hasPhotoOnly); mineNotSeen = B(f.mineNotSeen); consFilters = A(f.consFilters);
       originFilter = f.originFilter === "native" || f.originFilter === "introduced" ? f.originFilter : ""; lenMin = N(f.lenMin); lenMax = N(f.lenMax); lenUnknown = B(f.lenUnknown); sciFilters = sciClean(f.sciFilters);
       if (consFilters.length) setTimeout(() => consLoad(), 0);
-      const si = document.getElementById("search"); if (si) si.value = query;
+      const si = document.getElementById("search"); if (si) si.value = typeof f.qText === "string" && f.qText.trim() ? f.qText : query;
       window.SL_RESTORED_FILTERS = true;
     }
-    if (s && s.tab && s.tab !== "guide") {
+    if (backNav && s && s.tab && s.tab !== "guide") {
       const go = (n) => { if (!window.__introDone && document.getElementById("intro") && n < 40) { setTimeout(() => go(n + 1), 250); return; }
         if (afterTestPhoto(() => go(n))) return;
         const b = document.getElementById("tab-" + s.tab); if (b && !b.classList.contains("active")) b.click();
@@ -30450,6 +30527,7 @@ window.SL_LIC = (function () {
     secs.forEach(function (d) {
       var a = d.dataset.sec === "mine" ? [] : actives(d), n = d.querySelector(".fsec-n");
       if (d.dataset.sec === "mine") a = [].slice.call(d.querySelectorAll(".chip.active")).map(function (c) { return { el: c, label: c.textContent.replace(/\s*[\d,]+\s*$/, "").trim() }; });
+      a.forEach(function (x) { x.k = PILLK[d.dataset.sec] || ""; }); // (home-p23: "Family: Viper", "Place: Brazil" - the word is drawn by CSS, the text stays the filter's name)
       // only what changed is written - writing the same words again counted as a change for the watcher below,
       // which painted again 30 ms later, for ever (the page was re-styled ~30 times a second and scrolling stuttered)
       var nt = a.length + " selected";
@@ -30458,11 +30536,28 @@ window.SL_LIC = (function () {
       if (n.textContent !== nt) n.textContent = nt;
       all = all.concat(a);
     });
-    if (bar.classList.contains("on") !== all.length > 0) bar.classList.toggle("on", all.length > 0);
-    var ph = all.map(function (x, i) { return '<button type="button" class="fbar-pill" data-i="' + i + '" aria-label="Remove ' + x.label.replace(/"/g, "") + '">' + x.label.replace(/</g, "&lt;") + " <i>&times;</i></button>"; }).join("");
+    // home-p23 (D23B-SEARCHCHIP): the search is one of the active filters - "Search: Bothrops" in its own chip before them
+    // (#fbar-q, outside #fbar-pills so every count of the filter pills stays a count of filters)
+    var sq = document.getElementById("search"), qv = sq ? sq.value.trim() : "", on = all.length > 0 || !!qv;
+    if (bar.classList.contains("on") !== on) bar.classList.toggle("on", on);
+    if (!qBox) { qBox = document.createElement("span"); qBox.id = "fbar-q"; qBox.className = "fbar-q"; bar.insertBefore(qBox, pills); }
+    var qh = qv ? '<button type="button" class="fbar-pill fbar-qpill" data-q="1" aria-label="Clear the search ' + qv.replace(/[<>"&]/g, "") + '"><span class="fbar-k">Search:</span> <span class="fbar-qv" translate="no">' + qv.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span> <i>&times;</i></button>" : "";
+    if (qh !== qHtml) { qHtml = qh; qBox.innerHTML = qh; qBox.hidden = !qv; }
+    var ph = all.map(function (x, i) { return '<button type="button" class="fbar-pill" data-i="' + i + '"' + (x.k ? ' data-k="' + x.k + '"' : "") + ' aria-label="Remove ' + x.label.replace(/"/g, "") + '">' + x.label.replace(/</g, "&lt;") + " <i>&times;</i></button>"; }).join("");
     if (ph !== pillsHtml) { pillsHtml = ph; pills.innerHTML = ph; }
   }
+  var qBox = null, qHtml = null;
+  window.SL_FBAR_PAINT = function () { paint(); };
   var pillsHtml = null;
+  var PILLK = { family: "Family", location: "Place", habitats: "Habitat", traits: "Looks", venom: "Venom", danger: "Danger", repro: "Young", other: "Other", cons: "Status", mine: "My lists" };
+  // the search chip: its x empties the search box (the list follows at once); typing in the box redraws the chip
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest(".fbar-qpill"); if (!b) return;
+    var cl = document.getElementById("clear"), sb = document.getElementById("search");
+    if (cl) cl.click(); else if (sb) { sb.value = ""; sb.dispatchEvent(new Event("input")); }
+    setTimeout(paint, 0);
+  });
+  (function () { var sb = document.getElementById("search"); if (sb) { sb.addEventListener("input", function () { setTimeout(paint, 0); }); sb.addEventListener("change", function () { setTimeout(paint, 0); }); } })();
   // remove one: the same tap as on the filter itself (a picked place's chip removes it when tapped)
   function off(x) { x.el.click(); } // the chip itself, never the little photo button inside it
   pills.addEventListener("click", function (e) { var b = e.target.closest(".fbar-pill"); if (b && all[+b.dataset.i]) off(all[+b.dataset.i]); });
@@ -40753,20 +40848,20 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function hide() { if (panel) panel.hidden = true; }
   function away() { var t = +lsGet(OFF) || 0; return Date.now() - t < TTL; }
   function canShow() {
-    if (away() || ssGet("sl-ipc-shown")) return false;
-    // not when SnakeList was opened on something particular (a species, a country, a tab...) or you came back to it
-    if (/[?&](sp|map|f|hab|type|fam|q|tab)=/.test(location.search) || window.SL_CAME_BACK || window.SL_QUICK_REOPEN) return false;
-    var tb = document.getElementById("tab-map"); if (tb && tb.classList.contains("active")) return false; // already on the Map
+    // home-p23 (D23B-COUNTRY): it is a fixed part of the page now, under the search box - not a pop-up. It is simply there
+    // (on every visit, coming back included) until its x is pressed; it no longer depends on this tab's history or on
+    // which pop-up is on screen, so it no longer turns up at a random moment.
+    if (away()) return false;
     if (window.SL_COUNTRY_CARD) return false; // (PREVIEW: the country card at the top of the checklist says it instead)
-    return !document.querySelector(".signin-page.open, .signin-sheet.open, dialog[open]");
+    return true;
   }
   function show(pl) {
     if (!canShow()) return;
     ssSet("sl-ipc-shown", "1");
     if (!panel) {
       panel = document.createElement("div"); panel.className = "sl-nudge sl-ipc"; panel.id = "sl-ipc";
-      panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "See the snakes of your country");
-      document.body.appendChild(panel);
+      panel.setAttribute("role", "region"); panel.setAttribute("aria-label", "See the snakes of your country"); // (home-p23: a part of the page, not a dialog)
+      panel.hidden = true; // (home-p23: not into the page here - SL_IPC_PLACE (#sl-home-p23) puts it under the search box)
       panel.addEventListener("click", function (e) {
         if (e.target.closest(".nd-x")) { lsSet(OFF, String(Date.now())); hide(); return; }
         var g = e.target.closest(".ipc-go"); if (!g) return;
@@ -40775,14 +40870,13 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       });
     }
     var f = flag(pl.code);
-    panel.innerHTML = '<button type="button" class="ipc-go" data-cc="' + esc(pl.code) + '" title="Your approximate country, from your internet connection">' +
+    panel.innerHTML = '<button type="button" class="ipc-go" data-cc="' + esc(pl.code) + '">' +
       '<span class="ipc-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.7 3.8 5.8 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.8-3.8-9S9.5 5.7 12 3z"></path></svg></span>' +
       '<span class="nd-t"><b>See snakes from: ' + (f ? '<span class="ipc-flag" translate="no" aria-hidden="true">' + f + "</span> " : "") + esc(pl.name) + "</b>" +
       '<span class="ipc-n">' + esc(pl.n.toLocaleString()) + " species · on the map</span></span>" +
       '</button>' +
       '<button type="button" class="nd-x" aria-label="Close">&times;</button>';
-    panel.hidden = false;
-    if (window.SL_promptShown) window.SL_promptShown();
+    if (window.SL_IPC_PLACE) window.SL_IPC_PLACE(panel); else window.SL_IPC_WAIT = panel; // (the page's end not read yet: placed from there)
     // (ui-pass, Eduardo: it stays where it is until its X is pressed - no longer hidden after 10 s, on a scroll or on a tab change)
   }
   function start() {
@@ -40790,16 +40884,15 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     lookup().then(function (r) {
       if (!r) return;
       var go = function () { var pl = place(r.cc); if (pl) show(pl); };
-      if (window.SL_whenPrompt) window.SL_whenPrompt(go); else go();
+      go(); // (home-p23: no longer waits for a pop-up turn - SL_IPC_PLACE only puts it in where it moves nothing you are looking at)
     }, function () {});
   }
   // after the opening has finished and SnakeList is drawn, when the page is idle (nothing here competes with the opening)
   function whenIdle(fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 4000 }); else setTimeout(fn, 1500); }
-  function begin() { whenIdle(start); }
-  function afterOpening() {
-    if (window.__introDone || !document.getElementById("intro")) begin();
-    else document.addEventListener("sl-intro-done", begin, { once: true });
-  }
+  function begin() { start(); } // (home-p23: no idle wait - it is ready before the list is seen; the look-up itself is one small request)
+  // home-p23 (D23B-PANELS): looked up while the opening plays (the panel is in the page, under the opening), so it is ready
+  // the moment the list shows - it used to start only after the opening and then wait for an idle moment and a pop-up turn
+  function afterOpening() { begin(); }
   if (window.SL_WHEN_DRAWN) window.SL_WHEN_DRAWN(afterOpening);
   else if (document.readyState === "complete") afterOpening(); else window.addEventListener("load", afterOpening, { once: true });
   // for the map's "See the snakes near you" box (your country instead of your exact location) and the tests
@@ -45222,7 +45315,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   // ---------- counts: active filters on the button and the sheet's title, the species count on "Show" ----------
   var rc = D.getElementById("result-count");
   function count() {
-    var n = fbar.querySelectorAll(".fbar-pill").length;
+    var n = fbar.querySelectorAll("#fbar-pills .fbar-pill").length; // (home-p23: the Search chip is not a filter)
     badge.hidden = !n; if (badge.textContent !== String(n)) badge.textContent = n;
     btn.classList.toggle("has-n", n > 0);
     btn.setAttribute("aria-label", n ? "Filters, " + n + " on" : "Filters");
@@ -46304,10 +46397,11 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   var PANELS = {
     season: { label: "Christmas & New Year countdown", sub: "The seasonal event panel at the top of the checklist", sel: "#sl-ev-banner, #sl-ev-pub, .sl-ny-card" },
     fest: { label: "Festivals", sub: "Three Kings, Lunar New Year, Carnival... when one is near", sel: "#sl-fest-banner" },
-    country: { label: "Snakes of your country", sub: "\u201cSee snakes from\u201d - a short notice above the species", sel: "#sl-ipc" },
+    quiz: { label: "Snake Quiz", sub: "\u201cHow Well Do You Know Snakes?\u201d - a photo and a button to the quiz", sel: "#sl-quizp" },
+    country: { label: "Snakes of your country", sub: "\u201cSee snakes from\u201d - one line under the search box", sel: "#sl-ipc" },
     plus: { label: "SnakeList Plus (promotion)", sub: "The small Plus card in the header", sel: "#slp-card", promo: true }
   };
-  var KEYS = ["season", "fest", "country", "plus"];
+  var KEYS = ["season", "fest", "quiz", "country", "plus"];
   function cfg() {
     var c = null; try { c = JSON.parse(lg(HPK) || "null"); } catch (e) {}
     c = c && typeof c === "object" ? c : {};
@@ -46335,6 +46429,16 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
           if (e.classList.contains("m18-hp-c") !== compact) e.classList.toggle("m18-hp-c", compact);
         });
       });
+      // home-p23 (D23B-PANELS): the panels that stand together above the tabs (the season's, a festival's, the quiz) are put in
+      // the order chosen in Settings - only moved when that order is not already so (no needless redraw)
+      var tabs = D.querySelector(".sl-body > .tabs");
+      if (tabs) {
+        var st = [];
+        c.order.forEach(function (k) { if (k === "season" || k === "fest" || k === "quiz") els(k).forEach(function (e) { if (e.parentNode === tabs.parentNode && (e.id === "sl-ev-pub" || e.id === "sl-fest-banner" || e.id === "sl-quizp" || e.classList.contains("sl-ny-card") || (e.id === "sl-ev-banner"))) st.push(e); }); });
+        var cur = [], n = tabs.previousElementSibling;
+        while (n && st.indexOf(n) >= 0) { cur.unshift(n); n = n.previousElementSibling; }
+        if (cur.length !== st.length || cur.some(function (e, i) { return e !== st[i]; })) st.forEach(function (e) { tabs.parentNode.insertBefore(e, tabs); });
+      }
     } finally { applying = false; }
   }
   W.SL_HOME_PANELS = { apply: applyPanels, cfg: cfg, set: function (c) { save(c); } };
@@ -46343,7 +46447,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     var later = function () { if (applying) return; clearTimeout(t); t = setTimeout(applyPanels, 60); };
     var mo = new MutationObserver(function (ms) {
       if (applying) return;
-      for (var i = 0; i < ms.length; i++) { var n = ms[i]; if (n.type === "childList" || (n.target && n.target.matches && n.target.matches("#sl-ev-banner, #sl-ev-pub, .sl-ny-card, #sl-fest-banner, #sl-ipc, #slp-card"))) { later(); return; } }
+      for (var i = 0; i < ms.length; i++) { var n = ms[i]; if (n.type === "childList" || (n.target && n.target.matches && n.target.matches("#sl-ev-banner, #sl-ev-pub, .sl-ny-card, #sl-fest-banner, #sl-ipc, #slp-card, #sl-quizp"))) { later(); return; } }
     });
     if (body) mo.observe(body, { childList: true });
     if (head) mo.observe(head, { childList: true });
@@ -46410,6 +46514,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 
   /* ================= M18-FLOAT: "See snakes from" in the page, above the species ================= */
   function placeIpc() {
+    if (W.SL_IPC_PLACE) return; // (home-p23: #sl-home-p23 places it once, under the search box, without moving the page)
     var p = D.getElementById("sl-ipc"); if (!p) return;
     var slot = D.getElementById("guide-controls");
     if (slot) {
@@ -46731,6 +46836,79 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function soon() { (W.requestIdleCallback || function (f) { return setTimeout(f, 200); })(subs, { timeout: 2500 }); }
   if (D.readyState === "complete") soon(); else W.addEventListener("load", function () { setTimeout(soon, 600); });
   D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sl-fbtn")) subs(); }, true);
+})();
+</script>
+
+<script id="sl-home-p23">
+// home-p23 (23 Dec 2026, docs/quality/home-p23.md): the Snake Quiz homepage panel (D23B-QUIZPANEL), "See snakes from" placed
+// under the search box without moving what you are reading (D23B-COUNTRY), the Search chip kept in step (D23B-SEARCHCHIP).
+(function () {
+  "use strict";
+  var D = document, W = window;
+  /* ---------- D23B-COUNTRY: where "See snakes from" goes, and when ---------- */
+  // Under the search box (#guide-controls > .controls), once. It goes in at once while the opening or its photo covers the list,
+  // or when that spot is off screen (above it, the page is moved by its height so nothing you read moves). While the spot is on
+  // screen it waits (a scroll, a tab change or a resize puts it in as soon as it can) - it never pops into view under your eyes.
+  var wantIpc = null;
+  function slot() { var g = D.getElementById("guide-controls"); return g && g.querySelector(":scope > .controls"); }
+  function covered() {
+    if (!W.__introDone) return true;
+    var i = D.getElementById("intro"); if (i && !i.hidden && !i.classList.contains("intro-gone")) return true;
+    var h = D.getElementById("sl-hero"); return !!(h && !h.hidden && !W.__heroEntered && h.getBoundingClientRect().bottom > 0);
+  }
+  function tryIpc() {
+    var p = wantIpc; if (!p) return;
+    var a = slot(); if (!a) return;
+    if (p.parentNode === a.parentNode && p.previousElementSibling === a) { wantIpc = null; return; }
+    var g = a.parentNode, r = a.getBoundingClientRect(), vh = W.innerHeight || 800;
+    var shown = g.offsetParent !== null && r.height > 0, above = r.bottom <= 0, below = r.bottom >= vh;
+    if (shown && !above && !below && !covered()) return; // (on screen now: later)
+    var grid = D.getElementById("grid"), y0 = grid ? grid.getBoundingClientRect().top : 0;
+    p.classList.add("m18-inline", "p23-ipc"); p.hidden = false;
+    if (!p.querySelector(":scope > .p23-in")) { var inn = D.createElement("div"); inn.className = "p23-in"; while (p.firstChild) inn.appendChild(p.firstChild); p.appendChild(inn); }
+    g.insertBefore(p, a.nextSibling);
+    wantIpc = null;
+    if (shown && above && !covered()) { var dy = grid ? grid.getBoundingClientRect().top - y0 : 0; if (dy) { try { W.scrollTo({ top: W.scrollY + dy, left: W.scrollX, behavior: "instant" }); } catch (e) { W.scrollBy(0, dy); } } }
+    if (W.SL_HOME_PANELS) W.SL_HOME_PANELS.apply();
+  }
+  W.SL_IPC_PLACE = function (p) { if (!p) return; wantIpc = p; tryIpc(); };
+  var rt = 0; function soon() { if (!wantIpc || rt) return; rt = setTimeout(function () { rt = 0; tryIpc(); }, 120); }
+  W.addEventListener("scroll", soon, { passive: true }); W.addEventListener("resize", soon);
+  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".tab-btn, .sl-bnav button, .sl-bnav a")) setTimeout(tryIpc, 50); }, true);
+  if (W.SL_IPC_WAIT) { var w0 = W.SL_IPC_WAIT; W.SL_IPC_WAIT = null; W.SL_IPC_PLACE(w0); }
+  else { var old = D.getElementById("sl-ipc"); if (old && !old.classList.contains("p23-ipc")) W.SL_IPC_PLACE(old); }
+
+  /* ---------- D23B-QUIZPANEL: "How Well Do You Know Snakes?" ---------- */
+  // A real photo from SnakeList's licensed opening set (species-photos/hero/CREDITS.txt: Emerald Tree Boa, Corallus caninus,
+  // photo eloise kerroux, CC BY 4.0, iNaturalist observation 138380737), credited on the panel. Its button opens the Quiz tab.
+  var QUIZ_IMG = "species-photos/hero/corallus-caninus-900.webp";
+  function quizPanel() {
+    if (D.getElementById("sl-quizp")) return;
+    var tabs = D.querySelector(".sl-body > .tabs"), qt = D.getElementById("tab-quiz");
+    if (!tabs || !qt) return;
+    var w = D.createElement("div"); w.id = "sl-quizp"; w.className = "sl-quizw";
+    var s = D.createElement("section"); s.className = "sl-quizp"; s.setAttribute("aria-labelledby", "sl-quizp-h"); w.appendChild(s);
+    s.innerHTML = '<figure class="sl-quizp-ph"><img src="' + QUIZ_IMG + '" alt="Emerald Tree Boa (Corallus caninus)" width="900" height="583" loading="lazy" decoding="async"></figure>' +
+      '<div class="sl-quizp-tx"><h2 id="sl-quizp-h">How Well Do You Know Snakes? <span aria-hidden="true">\uD83D\uDC0D</span></h2>' +
+      "<p>Test your knowledge, identify species, and discover fascinating snake facts.</p>" +
+      '<small class="sl-quizp-cr">Emerald Tree Boa, <i translate="no">Corallus caninus</i> &middot; Photo: eloise kerroux &middot; iNaturalist &middot; CC BY 4.0</small></div>' +
+      '<button type="button" class="sl-btn is-primary sl-quizp-go"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"></path><path d="M12 17.2h.01"></path></svg><span>Try <span class="sl-quizp-gl">the </span>Snake Quiz</span></button>';
+    var img = s.querySelector("img"); img.addEventListener("error", function () { var f = s.querySelector(".sl-quizp-ph"), c = s.querySelector(".sl-quizp-cr"); if (f) f.remove(); if (c) c.remove(); });
+    s.querySelector(".sl-quizp-go").addEventListener("click", function () {
+      var t = D.getElementById("tab-quiz"); if (!t) return;
+      if (!t.classList.contains("active")) t.click();
+      var q = D.getElementById("quiz-panel") || t; setTimeout(function () { try { (q.offsetParent ? q : t).scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }, 60);
+    });
+    // in the panel stack above the tabs (the order is Settings' - SL_HOME_PANELS.apply puts it right)
+    tabs.parentNode.insertBefore(w, tabs);
+    if (W.SL_HOME_PANELS) W.SL_HOME_PANELS.apply();
+  }
+  // straight away: the panel is in place while the opening still covers the page, so it never appears late or pushes anything
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", quizPanel); else quizPanel();
+
+  /* ---------- D23B-SEARCHCHIP: a search set by code (Back, a refresh, a bookmark, the x in the box) updates the chip too ---------- */
+  var rc = D.getElementById("result-count");
+  if (rc && W.SL_FBAR_PAINT) { var pt = 0; new MutationObserver(function () { clearTimeout(pt); pt = setTimeout(W.SL_FBAR_PAINT, 40); }).observe(rc, { childList: true, characterData: true, subtree: true }); W.SL_FBAR_PAINT(); }
 })();
 </script>
 

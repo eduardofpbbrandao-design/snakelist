@@ -401,7 +401,9 @@
         else if (w === "tz") openInfo();
       });
     }
-    if (!CARD.isConnected || CARD.nextElementSibling !== tabs) tabs.parentNode.insertBefore(CARD, tabs);
+    // (home-p23: other homepage panels - the quiz, a festival - may stand between it and the tabs, in the order chosen in Settings)
+    var nx = CARD.nextElementSibling; while (nx && nx !== tabs && nx.matches("#sl-quizp, #sl-fest-banner")) nx = nx.nextElementSibling;
+    if (!CARD.isConnected || CARD.parentNode !== tabs.parentNode || nx !== tabs) tabs.parentNode.insertBefore(CARD, tabs);
     var left = Math.max(0, MID - t), counting = ph === "before" || ph === "final";
     var key = ph + "|" + (counting ? "" : "x") + "|" + live() + "|" + viewerTz() + "|" + xmasRow(t).length;
     if (key !== lastKey) { lastKey = key; CARD.innerHTML = cardHtml(t, ph); CARD.setAttribute("data-phase", ph); }
