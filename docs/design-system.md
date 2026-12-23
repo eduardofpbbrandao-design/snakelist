@@ -15,7 +15,7 @@ Defined in the `sl-ds7-css` block of `snakelist-synced.html` (`:root` = day, `[d
 
 | Token | Day | Night (v7.15) | Night *(proposal B0)* | Use |
 |---|---|---|---|---|
-| `--sl-primary` | #3f7d43 | #8fd46c (neon) | **#93cfa5** | primary buttons, selected states |
+| `--sl-primary` | #3f7d43 | #8fd46c (neon, until v7.16) | **#93cfa5** (live from P23, set in sl-ds7-css itself) | primary buttons, selected states |
 | `--sl-primary-hover` / `-press` | darker forest | - | #a7d9b6 / #80bf94 | |
 | `--sl-primary-tint` | rgba(63,125,67,.1x) | rgba(143,212,108,..) | rgba(147,207,165,.14) | soft selected backgrounds |
 | `--sl-focus` | forest | #b8f09f | #b9e0c5 | keyboard focus ring |
@@ -32,14 +32,21 @@ Rules:
 - Gold and red are only for festive (Christmas) art and Plus "Coming soon"; the IUCN Red List badges keep the IUCN colours.
 - The wordmark/logo gradient is part of the logo and does not change without Eduardo.
 
-## 3. Big filter buttons *(proposal B1)*
-Ten categories, greens only (v2 after review): forest, emerald, fern, jade, pine, moss green, leaf, sage, mint green, spruce - hue 134-157,
-small steps of hue, lightness and saturation, equal visual weight. No olive, khaki, gold, grey or blue-grey.
-Day: soft natural green tints (luminance 0.80-0.84; page 0.75), hairline and icon+dot in a deeper tone of the button's own green.
-Night: mid forest greens (luminance 0.125-0.145, v7.14 was 0.033), white words >= 5.2:1, soft own-green icons.
-Source of truth: `SEC_COL` in `tools/filter_style_options.py` (the v7.15 table is kept as `SEC_COL_V715` for an easy revert).
-Behaviour (Part A, approved type of change): hover shows a short description card after 250 ms; only a click opens the panel; no checkmarks on
-picked buttons; labels vertically centred.
+## 3. Big filter buttons (P23 - approved by Eduardo on 23 Dec, docs/quality/design-p23-neon-root.md)
+Ten categories, greens only: forest, emerald, fern, jade, pine, moss green, leaf, sage, mint green, spruce. Small steps of hue,
+lightness and saturation, all with equal visual weight. No olive, khaki, gold, grey, blue-grey or neon.
+- Day: soft sage surfaces (saturation about 25%, luminance about 0.62, a step deeper than the page's 0.75). Words #1d2a22 at least 9:1.
+  The hairline, line icon and small dot use a deeper tone of the button's own green.
+- Night: mid forest greens (luminance 0.13-0.14; v7.14 was 0.033). Cream words #f7faf5 at least 5.2:1, with soft own-green icons.
+- Shape: 12px rounded rectangle, no shadow or glow. Icons are one outline set: 24 grid, 1.75 stroke, 18px (20px in the phone sheet),
+  no tiles.
+- Picked options and counts use `--sl-emerald`. At night it is #7fbf98, not #34d399.
+- Source of truth: `SEC_COL` in `tools/filter_style_options.py`. The v7.15 table is kept as `SEC_COL_V715`.
+- Behaviour: hover shows a short description card after 250 ms, and only a click opens the panel. Picked buttons have no checkmarks,
+  and labels are vertically centred.
+- Guard: `tests/neon-p23.js` must pass. It finds no fluorescent and no almost-black colour in the row, hover card, focus ring, open or
+  picked panels and the phone sheet, in light and dark, with Christmas on.
+- Rule: change a token or rule **where it is defined**. Never add another override block on top; that is how neon kept coming back.
 
 ## 4. Main navigation tabs *(proposal B3)*
 Selected tab = a softly rounded rectangle (10px radius, 12px on tablets and phones), a faint inset hairline and a light raised fill

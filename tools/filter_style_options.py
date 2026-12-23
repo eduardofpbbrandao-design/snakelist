@@ -510,8 +510,9 @@ html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec:is(:not([open]), .sl-fghost
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec[open]:not(.sl-fghost) > summary .fsec-t::before { display: none; }
 html[data-sl-fstyle]:not(.sl-fs-mode) #fsecs > .fsec > summary .fsec-arrow { color: color-mix(in srgb, var(--bac) 55%%, var(--bink)) !important; opacity: .85; transition: transform .2s ease; }
 /* phones / tablets (the Filters sheet): the section's tile takes the same light colour as its button, the icon its deep colour */
-%(S)s #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 8px; background: var(--bbg) !important; box-shadow: inset 0 0 0 1px var(--bln) !important; }
-%(S)s #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 18px; height: 18px; margin-top: -9px; background: var(--bac) !important; }
+/* P23: no icon tile ("No neon icon tiles") - the 30px box only keeps the icon's place; the line icon itself is drawn by .fsec-t::before */
+%(S)s #fsecs .fsec > summary::before { width: 30px; height: 30px; border-radius: 0; background: transparent !important; box-shadow: none !important; }
+%(S)s #fsecs .fsec > summary .fsec-t::before { left: -34px; width: 20px; height: 20px; margin-top: -10px; background: var(--bac) !important; }
 %(S)s #fsecs .fsec > summary .fsec-n:not([hidden]) { background: var(--bac) !important; color: #fff !important; box-shadow: none !important; }
 %(D)s #fsecs .fsec > summary .fsec-n:not([hidden]) { color: #10241a !important; }
 /* P21 phones / small tablets (the Filters sheet): each section is a light button of its own colour too (was a plain list row), and the
@@ -521,8 +522,6 @@ html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec { background:
 html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec > summary { padding: 0 12px !important; min-height: 60px; color: var(--bink); }
 html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec > summary .fsec-t[data-sub]::after { color: color-mix(in srgb, var(--bink) 72%%, var(--bbg)) !important; }
 html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec > summary .fsec-arrow { color: var(--bac); opacity: .9; }
-html[data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary::before { background: rgba(255,255,255,.62) !important; }
-html[data-sl-theme="dark"][data-sl-fstyle].sl-fs-mode #fsecs .fsec > summary::before { background: rgba(255,255,255,.1) !important; }
 html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec[open] { background: var(--fc-pop) !important; border-color: var(--bac) !important; }
 html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec[open] > summary { background: var(--bbg); border-bottom: 1px solid var(--bln) !important; }
 html[data-sl-fstyle].sl-fs-mode .sl-root #sl-fsheet #fsecs > .fsec[open] > .fsec-body { background: transparent !important; margin: 0 !important; padding: 12px !important; }

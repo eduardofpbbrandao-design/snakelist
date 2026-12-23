@@ -70,5 +70,39 @@ Shape: a 12px rounded rectangle ("modest rounded corners"), with no shadow and n
 1.75 stroke, 18px, no tiles.
 See the comment on each row of `SEC_COL` for the measured luminance and contrast.
 
-## Tests
-See `docs/quality/design-p22.md` (P23 section) and the final report.
+## Colour table (`SEC_COL`)
+Columns, in order: day background, day line, day icon and dot, night background, night line, night icon and dot.
+The last column gives the contrast of the words, day / night.
+
+| Button | Green (hue) | day bg | day line | day icon | night bg | night line | night icon | words |
+|---|---|---|---|---|---|---|---|---|
+| family | Forest (142) | #b7d6bc | #71b67c | #27572f | #2f7649 | #3e9c60 | #95d1ab | 9.5:1 / 5.2:1 |
+| location | Emerald (152) | #bad7c4 | #72b589 | #275637 | #2f7353 | #3f9a70 | #92d0b4 | 9.7:1 / 5.4:1 |
+| habitats | Fern (136) | #b8d5ba | #76b57b | #27572b | #307242 | #419c5a | #95d1a5 | 9.4:1 / 5.5:1 |
+| traits | Jade (154) | #b7d6c3 | #70b58a | #275638 | #2e7456 | #3d9b72 | #92d0b6 | 9.5:1 / 5.3:1 |
+| venom | Pine (147) | #b5d4bd | #73b584 | #275733 | #2e704c | #409b69 | #94d1af | 9.3:1 / 5.6:1 |
+| danger | Moss green (139) | #bbd6bf | #78b47f | #27572d | #337649 | #439b5f | #95d1a8 | 9.6:1 / 5.2:1 |
+| repro | Leaf (134) | #bcd8bd | #73b676 | #275729 | #2f733f | #409c56 | #95d1a3 | 9.7:1 / 5.5:1 |
+| other | Sage (148) | #bad4c1 | #79b388 | #275734 | #337351 | #459a6d | #93d1b0 | 9.4:1 / 5.4:1 |
+| cons | Mint green (144) | #b4d5bb | #70b67e | #275731 | #2f774c | #3d9b63 | #94d1ad | 9.4:1 / 5.2:1 |
+| mine | Spruce (157) | #b9d5c5 | #75b490 | #27563b | #306f57 | #429a79 | #92d0b9 | 9.5:1 / 5.6:1 |
+
+## Tests (built page, PORT=9571, one at a time, 23 Dec)
+| Test | Result |
+|---|---|
+| neon-p23 (new) | 63/0. Live v7.16 fails 26 of the same checks |
+| filters-p21 | 44/0. Day threshold changed: "light >= 0.78" became "a mid tone >= 0.5 and below the page". Focus ring: radius >= 10px |
+| filters2-p18 | 34/0. Day brightness floor 0.85 -> 0.7 |
+| filters-hover-p22 | 97/0. One run failed 96/1 on the 1920 flip check (card null); an unchanged rerun passed 97/0 |
+| filters-p17 | 38/0. Icon stroke 1.8 -> 1.75 |
+| filters-classic-p18 | 47/0 |
+| buttons-p18 | 264/0 |
+| mobile-p18 | 221/0 |
+| shell-v698 | ALL PASSED (173) |
+| home-p17 | 17/0 |
+
+## Evidence (`docs/evidence/design-p23/`, BEFORE live v7.16 | AFTER)
+- `frow-{light,dark}.jpg`: the row at rest.
+- `fhover-{light,dark}.jpg`: the description card on hover.
+- `fpicked-{light,dark}.jpg`: Conservation open with Least Concern and Vulnerable picked; the button shows the count badge.
+- `m390sheet-{light,dark}.jpg`, `m390sheetpick-{light,dark}.jpg`: the phone sheet, and the sheet with Venom open and Venomous picked.

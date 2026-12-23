@@ -119,3 +119,9 @@ Baseline: `PORT=9571 PAGE=index.html node tools/visual-regression.js docs/eviden
 v1 at night was almost the same as v7.15 (olive Habitats/Reproduction, khaki Danger, grey Other, blue-grey My lists). v2 uses greens only,
 hue 134-157, with small steps. Table (light bg, light line, light icon+dot, dark bg, dark line, dark icon+dot) is in `SEC_COL`
 with measured luminance and contrast per row. Re-tested: filters-p21 44/0, filters2-p18 34/0, buttons-p18 264/0, filters-hover-p22 97/0.
+
+## P23 (23 Dec 2026) - B0 + B1 approved, root cause fixed at source
+Eduardo's 23 Dec brief ("REMOVE THE NEON COLORS NOW ... USE CLASSIC, NATURAL SNAKELIST COLORS") approved shipping B0 and B1. B2 and
+B3 are still waiting, and are taken out of the deployable state (commit ad74cf558). The B0 override block is replaced by fixes at the
+source; see `docs/quality/design-p23-neon-root.md`. Light buttons are now soft sage, not pale mint. The buttons have 12px corners,
+and the phone sheet has no icon tiles. Evidence (BEFORE live v7.16 | AFTER): `docs/evidence/design-p23/`.
