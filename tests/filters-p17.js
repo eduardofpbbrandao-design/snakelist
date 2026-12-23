@@ -53,7 +53,7 @@ const sum = (sec) => `#fsecs > .fsec[data-sec="${sec}"]:not(.sl-fghost) > summar
     return { s, ico: cs.getPropertyValue('--fs-ico').trim(), mask: tile.webkitMaskImage || tile.maskImage, iw: tile.width, tw: ib.width, hue: cs.getPropertyValue('--s').trim(), bg: cs.backgroundColor, tile: tile.backgroundColor }; }), SECS);
   ok(look.every((x) => /^url\("data:image\/svg\+xml/.test(x.ico) && /svg/.test(x.mask)), 'icons: all 10 big buttons have their icon (inline SVG mask)');
   ok(new Set(look.map((x) => x.ico)).size === 10, 'icons: 10 different icons');
-  ok(look.every((x) => x.ico.includes("stroke-width='1.8'") && x.ico.includes("stroke-linecap='round'") && x.ico.includes("viewBox='0 0 24 24'")), 'icons: one style (24 grid, 1.8 stroke, round caps) - FC18 classic set');
+  ok(look.every((x) => x.ico.includes("stroke-width='1.75'") && x.ico.includes("stroke-linecap='round'") && x.ico.includes("viewBox='0 0 24 24'")), 'icons: one style (24 grid, 1.75 stroke, round caps) - FC18 classic set (P23 stroke)');
   ok(look.every((x) => x.iw === '18px' && x.tw === '6px'), 'icons: 18px line icon and a 6px dot beside the label - P21 (' + look[0].iw + ' / ' + look[0].tw + ')');
   // P21 (21 Dec 2026, Eduardo: "Do not make every button exactly the same color"): each big button its own light natural colour
   ok(new Set(look.map((x) => x.bg)).size === 10, 'colours: ten coordinated light colours, one per big button - P21 (' + look.slice(0, 3).map((x) => x.bg).join(' ') + ' ...)');

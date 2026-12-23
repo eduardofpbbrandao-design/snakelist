@@ -280,7 +280,7 @@ html.sl-pv-design .sp-rl-mb{display:flex;width:100%;align-items:center;justify-c
    scrollbar-color/width (set on everything, so a panel's own setting can't fall back to the default); Safari and older Chrome
    use the ::-webkit-scrollbar parts. Things that hide their scrollbar (scrollbar-width: none) still hide it. */
 :root { --sl-sb: rgba(63,143,58,.6); --sl-sb-hover: #3f8f3a; }
-[data-sl-theme="dark"], [data-sl-theme="dark"] * { --sl-sb: rgba(155,224,124,.72); --sl-sb-hover: #b8f09f; }
+[data-sl-theme="dark"], [data-sl-theme="dark"] * { --sl-sb: rgba(163,212,176,.72); --sl-sb-hover: #b9e0c5; }
 *, *::before, *::after { scrollbar-width: thin; scrollbar-color: var(--sl-sb) transparent !important; }
 ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
@@ -306,8 +306,8 @@ html.sl-pv-design{--ds-primary: #2e7d32; --ds-primary-hover: #276d2c; --ds-prima
   --ds-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ds-display: 'Fraunces', Georgia, serif;
   --ds-tap: 44px;}
-html.sl-pv-design[data-sl-theme="dark"]{--ds-primary: #8fd46c; --ds-primary-hover: #a5e486; --ds-primary-press: #7cc35a; --ds-on-primary: #0e2f1e;
-  --ds-focus: #b8f09f; --ds-danger: #f0a58a; --ds-danger-hover: #f6bba5; --ds-on-danger: #2a0e06;}
+html.sl-pv-design[data-sl-theme="dark"]{--ds-primary: #93cfa5; --ds-primary-hover: #a7d9b6; --ds-primary-press: #80bf94; --ds-on-primary: #0e2f1e;
+  --ds-focus: #b9e0c5; --ds-danger: #f0a58a; --ds-danger-hover: #f6bba5; --ds-on-danger: #2a0e06;}
 html.sl-pv-design :where(a, button, [role="button"], [role="tab"], [role="link"], summary, input, select, textarea, [tabindex]):focus-visible{outline: 3px solid var(--ds-focus); outline-offset: 2px;}
 html.sl-pv-design :where(p, li, dd, td, figcaption, .sp-note, .sl-sub) a:not([class]){font-weight: 600;}
 html.sl-pv-design :where(p, li, dd, td, figcaption, .sp-note, .sl-sub) a:not([class]):focus-visible{text-decoration-line: underline !important; text-underline-offset: 3px;}
