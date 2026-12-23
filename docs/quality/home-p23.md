@@ -72,7 +72,12 @@ Evidence: `docs/evidence/home-p23/`. No version bump, nothing pushed.
 - `snakelist-synced.html`: main app script - `savePos()` (qText), the Back restore block (`p23Reload`, `backNav &&` on the tab restore); fbar script `paint()` (+`PILLK`, search chip, `SL_FBAR_PAINT`); `sl-shell698-js count()` selector; "See snakes from" script `canShow()`, `show()`, `start()`, `begin()`/`afterOpening()`; `sl-m18-js` PANELS/KEYS (+quiz), `applyPanels()` (stack order), watcher selector, `placeIpc()` early return. New blocks: `<style id="sl-home-p23-css">` + `<script id="sl-home-p23-early">` right after the tabs, `<script id="sl-home-p23">` at the end.
 
 ## Tests
-`tests/home-p23.js` (PORT=9621, built page): **A 14/14, B 24/24, C+D 20/20, E 36/36** (last full run: see the lead report for the regression suite).
+`tests/home-p23.js` (PORT=9621, built page): last full run 93/94, the one miss was a test check (hidden filter sheet between the search box and the line at 768) - fixed in the test, part E then 36/36.
+
+Existing tests, one at a time on the built page: home-p17 17/17, filters-p21 44/44, filters-hover-p22 97/97, filters-p17 38/38, filters2-p18 34/34, buttons-p18 264/264, neon-p23 63/63, catalog-p23 56/56, audit-p22 76/76, prompt-gate 9/9, ip-country 41/41, country-card 38/38, filters-classic-p18 47/47, christmas-r4 77/77, xmas-v699 20/20, xmas-h12-h15 22/22, shell-v698 173/173 (the first try timed out on a cold start; passed on re-run), sightings-p22 60/60 (one flaky Google frame CSP report on the first run).
+- mobile-p18: 2 checks hard-coded the old 4-row Settings list -> updated for the Snake Quiz row, 221/221.
+- events: 2 "banner sits right above the tabs" checks -> now allow the homepage panels (quiz, festival) between, as the Settings order allows. Remaining 3-4 failures are the same on the base commit fcc8d0511 (no countdown with xmasPublic false / after the event - countdownAlways; long-task timing with Sparkling Particles is machine-dependent).
+- danger-filter-v706 (4 fails) and sci-filters-v706 (9 fails): identical counts on the base commit - pre-existing, chip colour/wording checks from v7.06, not touched here.
 
 ## Unfinished / honest notes
 - I could not reproduce "five minutes" on my connection; the fixes remove the code paths that can produce minutes-long waits (one failed or hung time check -> 10 minutes; end-of-page panel code on slow phones). Please verify on Eduardo's phone after deploy.

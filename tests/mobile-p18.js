@@ -132,13 +132,13 @@ const header = (p) => p.evaluate(() => {
       await p.setViewportSize({ width: 390, height: 844 });
       await p.click('#set-btn'); await p.waitForSelector('#m18-set-hp', { timeout: 10000 });
       const rows = await p.evaluate(() => [...document.querySelectorAll('#m18-set-hp .m18-hp-row')].map((r) => r.getAttribute('data-k')));
-      ok(rows.join() === 'season,fest,country,plus', 'Settings > Homepage panels lists ' + rows.join(', '));
+      ok(rows.join() === 'season,fest,quiz,country,plus', 'Settings > Homepage panels lists ' + rows.join(', ')); // (home-p23: + Snake Quiz)
       const box = await p.evaluate(() => { const r = document.getElementById('m18-set-hp').getBoundingClientRect(); return { l: r.left, r: r.right, iw: innerWidth }; });
       ok(box.l >= 0 && box.r <= box.iw, 'the section fits the phone');
       await p.click('#m18-set-hp [data-hp="fest"]'); await p.waitForTimeout(300);
       ok(await p.evaluate(() => getComputedStyle(document.getElementById('sl-fest-banner')).display === 'none'), 'switching Festivals off hides its banner');
       await p.click('#m18-set-hp [data-k="plus"] [data-mv="-1"]'); await p.waitForTimeout(200);
-      ok((await p.evaluate(() => window.SL_HOME_PANELS.cfg().order.join())) === 'season,fest,plus,country', 'the up button moves a panel up');
+      ok((await p.evaluate(() => window.SL_HOME_PANELS.cfg().order.join())) === 'season,fest,quiz,plus,country', 'the up button moves a panel up');
       await p.click('#m18-set-hp [data-max="1"]'); await p.waitForTimeout(300);
       const m1 = await p.evaluate(() => ({ plus: getComputedStyle(document.getElementById('slp-card')).display, xm: getComputedStyle(document.querySelector('.sl-ev-banner')).display }));
       ok(m1.plus === 'none' && m1.xm !== 'none', 'most at once = 1: only the Christmas panel shows');

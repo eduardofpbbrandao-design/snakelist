@@ -99,7 +99,7 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     const adds = await p.evaluate(() => window.__evAdds);
     // (Eduardo, 30 Nov 2026: the countdown box is there from the start - its files are fetched straight away, not after the opening)
     ok(adds.length > 0 && !adds[0].introDone, 'the countdown\'s files are requested straight away, while the opening is still playing (' + adds.length + ')');
-    ok(await p.evaluate(() => document.getElementById('sl-ev-pub').nextElementSibling === document.querySelector('.tabs')), 'banner sits right above the tabs');
+    ok(await p.evaluate(() => (() => { let n = document.getElementById('sl-ev-pub').nextElementSibling; while (n && n.matches('#sl-quizp, #sl-fest-banner')) n = n.nextElementSibling; return n === document.querySelector('.tabs'); })() /* home-p23: homepage panels (Snake Quiz) may follow it, in the Settings order */), 'banner sits right above the tabs');
     const bt = await p.textContent('#sl-ev-pub');
     ok(/SnakeList Christmas 2026/.test(bt) && /Comes December 1/.test(bt) && /Opens in/i.test(bt), 'banner: "SnakeList Christmas 2026 - Comes December 1 - Opens in"');
     await shot(p, 'public-desktop-nov24-banner');
@@ -222,7 +222,7 @@ const noOverflow = (p) => p.evaluate(() => document.documentElement.scrollWidth 
     const { ctx, p, errs } = await open(b, { time: T('2026-12-01T04:58:00Z'), ctx: { timezoneId: 'America/New_York' } });
     await p.waitForSelector('#sl-ev-banner');
     ok(await p.evaluate(() => /Christmas 2026/.test(document.getElementById('sl-ev-banner').textContent)), 'banner above the tabs names the event');
-    ok(await p.evaluate(() => document.getElementById('sl-ev-banner').nextElementSibling === document.querySelector('.tabs')), 'banner sits right above the tabs');
+    ok(await p.evaluate(() => (() => { let n = document.getElementById('sl-ev-banner').nextElementSibling; while (n && n.matches('#sl-quizp, #sl-fest-banner')) n = n.nextElementSibling; return n === document.querySelector('.tabs'); })() /* home-p23 */), 'banner sits right above the tabs');
     await p.click('#sl-ev-banner');
     await p.waitForSelector('#sl-ev-cd .sl-ev-clock');
     const txt = await p.textContent('#sl-ev-cd');
