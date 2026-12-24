@@ -1,0 +1,22 @@
+# URGENT — make every SnakeList species page appear in Google search
+
+Goal: "Corn Snake SnakeList", "King Cobra SnakeList", "Green Anaconda SnakeList", "Inland Taipan SnakeList", "Bothrops paulensis SnakeList", "Ball Python SnakeList" lead to the right species page; also compete for plain "Corn Snake" / "King Cobra". Don't just add keywords to the homepage; fix every species page.
+
+1. Find out why species pages aren't appearing, on the live site: indexed? discoverable URLs? excluded? unique titles? wrong canonicals? JS hiding content? crawlable links? sitemaps correct? 404s? language switching breaking URLs? duplicate/thin content? Use Search Console where access exists. Report actual problems.
+2. A permanent indexable page per accepted species, stable URL (e.g. /species/pantherophis-guttatus), not broken by language; direct links + refresh work; 200 for existing, real 404 for missing; old links redirect; no login; discoverable via internal links. Fix the language-related 404.
+3. Unique titles, e.g. "Corn Snake (Pantherophis guttatus) — Facts, Photos & Range | SnakeList"; "King Cobra (Ophiophagus hannah) — Species Guide | SnakeList". Current taxonomy. Titles for species without common names. No generic title.
+4. Species-specific meta descriptions from genuinely available info (identification, habitat, distribution, scientific name, photos, conservation, biology). No mass duplicates; don't promise what the page lacks.
+5. Meaningful HTML for crawlers (static generation/prerender): title, scientific name, H1, overview, taxonomy, facts, internal links, metadata. Keep interactivity.
+6. Complete XML sitemaps (sitemap index if needed) for every eligible living + extinct species; every URL works; canonical format; no removed species; synonyms redirect/point to accepted taxon; languages handled; updates when species added. Submit in Search Console. No broken/duplicate URLs.
+7. Internal links from checklist, A–Z, family pages, regional guides, habitat pages, similar species, directories, articles. Real crawlable <a href>. Species beyond the first 60 cards discoverable.
+8. Search appearance "Corn Snake (Pantherophis guttatus) — SnakeList" + useful description; structured data where supported; real photos with good alt text. No fake ratings or misleading structured data.
+9. Better content per species: authentic photos, identification, classification, range, habitat, size, diet, behaviour, reproduction, venom/human safety, conservation, verified facts, similar species, references. No generic repetition; no invented info.
+10. Languages: stable canonicals, valid alternates/hreflang only where separate URLs exist, consistent translated metadata, stable ids; no broken pages or bad duplicate translations.
+11. Every accepted species discoverable: searchable names, working page, correct family, photos where available, metadata, links, sitemap. No page for a species that's only in a counter.
+12. Image search: descriptive alt, stable URLs, sensible dimensions, surrounding info, attribution, licence metadata. No wrong-species photos; respect licences.
+13. Search Console (where access exists): indexed status, crawled/discovered-not-indexed, duplicate canonicals, soft 404, rendering, sitemaps, impressions, clicks, positions; request indexing for repaired pages. Indexing/rankings not instant or guaranteed.
+14. Test real searches (Corn Snake SnakeList, King Cobra SnakeList, Green Anaconda SnakeList, Bothrops paulensis SnakeList, Pantherophis guttatus, SnakeList snake species, Snake species list); record URLs and positions only when verifiable. Don't invent rankings.
+15. Automated SEO tests: every accepted species has a working URL, unique title, metadata, correct canonical, no accidental 404, valid sitemap URLs, crawlable links, language switching doesn't break routes, private/unfinished pages not indexed. Run on species-data or routing changes.
+16. Verify live: deploy, open species URLs directly, refresh, switch languages, check titles/metadata, sitemap entries, A–Z links, Search Console, record results. Don't call SEO fixed just because a sitemap exists.
+
+FINAL: species name + SnakeList should find the page easily; compete on plain species names; fix indexing, metadata, titles, broken URLs, language routing; complete sitemaps; crawlable pages; better content and photos; all accepted species discoverable; use Search Console to verify; NO KEYWORD STUFFING OR MANIPULATIVE SEO; DO NOT PROMISE GOOGLE'S FIRST POSITION WITHOUT EVIDENCE; ACTUALLY IMPLEMENT, TEST, DEPLOY AND VERIFY.
