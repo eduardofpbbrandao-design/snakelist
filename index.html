@@ -47486,7 +47486,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   var PSEUDO = [ // [English words, the selector that draws them]
     ["Bookmarks", "#mx-bar #globe-bm::after"], ["Full screen", "#mx-bar #globe-full::after"], ["Exit", ".globe-stage.full #mx-bar #globe-full::after"],
     ["Layers", "#mx-bar .layers-btn:not([data-mx-style])::after"], ["My lists", "#mx-bar .mx-mine::after"], ["Near me", "#mx-bar #nm-toggle::after"],
-    ["Active filters:", ".fbar::before"], ["This snake", ".cmp-col.main::before"], ["No photo", ".sl-noimg::after"]];
+    ["Active filters:", ".fbar::before"], ["This snake", ".cmp-col.main::before"], ["No photo", ".sl-noimg::after"], ["No openly licensed photo yet", ".card[data-ph-off]::before"]];
   // lang-fix-p23b: the kind of filter in an active-filter chip ("Family: Viper", "Place: Brazil" - home-p23 draws the word with
   // .fbar-pill[data-k]::before { content: attr(data-k) ":" }), with its colon, so a language's own spacing comes with it ("Famille :")
   ["Family", "Place", "Habitat", "Looks", "Venom", "Danger", "Young", "Other", "Status", "My lists"].forEach(function (k) { PSEUDO.push([k + ":", '.fbar-pill[data-k="' + k + '"]::before']); });
