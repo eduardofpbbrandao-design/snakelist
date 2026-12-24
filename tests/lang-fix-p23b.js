@@ -29,12 +29,12 @@ const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 's
 // translate="no" / .notranslate, now and whenever the page adds or changes text (as Google does)
 const FAKE_GT = `(function () {
   var DICTS = {
-    pt: [["Latest snake sightings", "Avistamentos recentes de cobras"], ["With a photo SnakeList can show", "Com uma foto que o SnakeList pode mostrar"],
+    pt: [["Latest snake sightings", "Avistamentos recentes de cobras"], ["Only with an open-licence photo", "Só com foto de licença aberta"],
       ["Or search a place…", "Ou pesquise um local…"], ["Observed date", "Data de observação"], ["Upload time", "Hora de upload"], ["Species Checklist", "Lista de Espécies"],
       ["Want to see", "Quero ver"], ["Worldwide", "Mundialmente"], ["Near me", "Perto de mim"], ["24 hours", "24 horas"], ["7 days", "7 dias"], ["30 days", "30 dias"],
       ["Custom", "Personalizado"], ["By", "Por"], ["Showing the newest", "Mostrando as mais recentes"], ["species match", "espécies correspondentes"],
       ["Sightings", "Avistamentos"], ["Following", "Seguindo"], ["Search:", "Pesquisar:"], ["Family:", "Família:"], ["Place:", "Local:"], ["Viper", "Víbora"]],
-    de: [["Latest snake sightings", "Neueste Schlangensichtungen"], ["With a photo SnakeList can show", "Mit einem Foto, das SnakeList zeigen kann"],
+    de: [["Latest snake sightings", "Neueste Schlangensichtungen"], ["Only with an open-licence photo", "Nur mit Foto unter offener Lizenz"],
       ["Or search a place…", "Oder einen Ort suchen…"], ["Observed date", "Beobachtungsdatum"], ["Upload time", "Hochladezeit"], ["Species Checklist", "Artencheckliste"],
       ["Want to see", "Möchte ich sehen"], ["Worldwide", "Weltweit"], ["Near me", "In meiner Nähe"], ["24 hours", "24 Stunden"], ["7 days", "7 Tage"], ["30 days", "30 Tage"],
       ["Custom", "Benutzerdefiniert"], ["By", "Nach"], ["Showing the newest", "Angezeigt werden die neuesten"], ["species match", "passende Arten"],

@@ -194,7 +194,7 @@
       (S.mode === "place" ? '<button type="button" class="sji-ac-x" data-lt="clear-place" aria-label="Clear the place">' + I.x + "</button>" : "") + '<ul class="sji-ac-list" role="listbox" hidden></ul></div>' +
       '<div class="lt-when"><div class="lt-time" role="group" aria-label="Time">' + seg("Time", TIMES.map(function (t) { return ["time", t[0], t[1]]; }), S.time).replace(/^<div class="lt-seg"/, '<div class="lt-seg lt-seg-t"') + "</div>" +
       '<label class="lt-by"><span>By</span><select data-lt="by" aria-label="Time means"><option value="observed"' + (S.by === "observed" ? " selected" : "") + '>Observed date</option><option value="created"' + (S.by === "created" ? " selected" : "") + ">Upload time</option></select></label>" +
-      '<label class="lt-ph sji-check"><input type="checkbox" data-lt="photos"' + (S.photos ? " checked" : "") + "> With a photo SnakeList can show</label></div>" +
+      '<label class="lt-ph sji-check"><input type="checkbox" data-lt="photos"' + (S.photos ? " checked" : "") + "> Only with an open-licence photo</label></div>" +
       (r.custom ? '<div class="lt-dates"><label>From <input type="date" data-lt="from" value="' + esc(S.from) + '" max="' + ymd(new Date()) + '"></label><label>To <input type="date" data-lt="to" value="' + esc(S.to) + '" max="' + ymd(new Date()) + '"></label></div>' : "") +
       "</div>";
     var ctlw = listv.querySelector(".lt-ctlw"), key = [S.mode === "place" && S.place ? S.place.id : "", !!r.custom].join("|");
