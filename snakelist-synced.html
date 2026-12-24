@@ -1249,8 +1249,11 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
     padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: rgba(10,22,14,0.62);
     color: #fff; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: background 0.15s ease; }
   .wish-btn:hover { background: rgba(10,22,14,0.8); }
-  .wish-btn .wish-on, .card.wish .wish-btn .wish-off { display: none; }
-  .card.wish .wish-btn .wish-on { display: inline; }
+  /* lang-cards-p23c: the label not in use is kept out of sight but still laid out (1px, clipped) instead of display:none -
+     Google Translate's widget reads a display:none label separately, marks it as done and never sends it, so after a tap on
+     "Want to see" the card said "Want to see" in English in Portuguese. Laid out, it is translated with the rest of the card. */
+  .wish-btn .wish-on, .card.wish .wish-btn .wish-off { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .card.wish .wish-btn .wish-on { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: inherit; }
   .card.wish .wish-btn { background: #f2b33d; border-color: #f2b33d; color: #3a2a05; }
   .card.done .wish-row { display: none; } /* already seen - nothing left to wish for */
   .note-btn { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.35; text-align: left;
@@ -10285,6 +10288,7 @@ html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; wid
     var h = window.SL_CARD_HOOKS;
     if (h) for (i = 0; i < h.length; i++) try { h[i](c); } catch (e) {}
     if (lazyIds) outWatch(c);
+    gtMask(c, !shownNow || !shownNow.has(c.getAttribute("data-id"))); // lang-cards-p23c
   }
   // A light card still answers questions about the parts it kept (its names, sighting, photo).
   // Asked for anything else (a button, its tags), it is made whole first - so nothing anywhere
@@ -10337,6 +10341,7 @@ html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; wid
     for (i = 0; i < todo.length; i++) full(todo[i]);
   }
   function show(ids) {
+    if (ids) gtSync(ids); // lang-cards-p23c: Google Translate sees the shown cards only
     if (!stats.light || !ids) return;
     var i, c;
     if (ids.length < LAZY_MIN || !lazyOK()) { lazyIds = null; for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) full(c); } return; }
@@ -10370,6 +10375,44 @@ html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; wid
     });
     pre.parentNode.removeChild(pre);
   }
+  // lang-cards-p23c (24 Dec 2026, docs/quality/lang-cards-p23c.md): in a Google-translated language, the cards that are not
+  // on the list (light cards, and whole cards a filter hid) carry translate="no", and the shown whole cards do not.
+  // Why: Google's page widget (element.js, "legacy" mode) walks the whole page, hidden parts too. Each run of text it reads
+  // goes into a batch that is sent for translation only once one of its elements is on screen, and the text node is marked
+  // as taken (an expando "_gt_..." = 1) the moment it is read. A hidden card's name is read and marked, but its batch is never
+  // sent (it never comes on screen), and Google never reads a marked node again. So a card a search, a filter, a sort or
+  // "Show more" brought out kept its English name for good, although Google translated the rest of the card (its tags and
+  // buttons are new elements, built as the card is made whole; the name and its text node are the same ones). Measured live
+  // (24 Dec): ~1,900-2,700 hidden names marked at load; every name left in English after a search was a marked one.
+  // Inside translate="no" Google reads nothing and marks nothing, so a card's text is fresh to it when the card is shown and
+  // the attribute is removed; that change (and the new parts) start Google's next pass, which translates the card.
+  // It also keeps ~4,500 hidden cards' names out of Google's requests (it sent them in batches of 100+ hidden names).
+  // Removing the attribute is a change Google reacts to (its observer ignores only elements whose class has "translate").
+  var gtNo = new WeakSet(), shownNow = null, gtOff = null;
+  function gtMask(c, hide) {
+    if (hide && !gtOff) { if (!gtNo.has(c)) { gtNo.add(c); c.setAttribute("translate", "no"); } }
+    else if (gtNo.has(c)) { gtNo.delete(c); c.removeAttribute("translate"); }
+  }
+  function gtSync(ids) {
+    var was = shownNow, off = allowed(), i, c; // English: nothing is closed (and what was closed opens again)
+    if (ids) shownNow = new Set(ids);
+    // the usual case (a letter typed, a filter): only the cards that leave or join the list change (~1 ms on a slow phone,
+    // instead of ~8 ms for going through all 4,591 cards)
+    if (ids && was && off === gtOff) {
+      if (off) return;
+      was.forEach(function (id) { if (!shownNow.has(id)) { var x = cardById(id); if (x) gtMask(x, true); } });
+      for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c) gtMask(c, light.has(c)); }
+      return;
+    }
+    gtOff = off;
+    var all = qsa.call(grid, ".card");
+    for (i = 0; i < all.length; i++) { c = all[i]; gtMask(c, light.has(c) || !shownNow || !shownNow.has(c.getAttribute("data-id"))); }
+  }
+  gtSync(null);
+  // a language chosen later, or English again (the language menu says so first; Google then adds / removes "translated-ltr")
+  var gtRe = function () { if (allowed() !== gtOff) gtSync(null); };
+  document.addEventListener("sl-lang-changed", gtRe);
+  new MutationObserver(gtRe).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   var pageStyle = document.getElementById("page-style");
   if (pageStyle) new MutationObserver(function () {
     var t = pageStyle.textContent, e = t.lastIndexOf("{display:flex}"), ids = [], m, re = /data-id="([^"]+)"|#slcard-([^,{\s.]+)/g; // (P17-SHOWALL: or by its id; several display rules)
